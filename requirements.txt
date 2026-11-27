@@ -1,0 +1,8 @@
+statspai>=1.46.6
+wooldridge>=0.4.5
+numpy
+pandas
+matplotlib
+jupytext
+nbconvert
+ipykernel

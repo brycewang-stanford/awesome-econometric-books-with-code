@@ -1,0 +1,27 @@
+name: parity
+
+# Re-runs every chapter with the latest StatsPAI and compares it with the
+# committed Stata results (parity/stata_results/*.csv). Stata is not needed.
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly, to catch regressions in new StatsPAI releases
+  workflow_dispatch:
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Compare StatsPAI with Stata
+        run: |
+          for book in books/*/; do
+            if [ -d "$book/parity/stata_results" ]; then
+              python tools/compare.py "$book"
+            fi
+          done
