@@ -5,7 +5,8 @@ or add StatsPAI code for a book.
 
 ## Add a book to the list
 
-Open a pull request that adds one row to the right table in `README.md`. A book
+Open a pull request that adds one row to the right table in both `README.md` (Chinese, the default)
+and `README_EN.md` (English). A book
 qualifies if it is an econometrics textbook (or a closely related applied
 statistics text) whose official or companion code is in Python, R or Stata.
 Link the free online edition when one exists, otherwise the publisher's page,

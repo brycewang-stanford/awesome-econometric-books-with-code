@@ -24,6 +24,18 @@
 import numpy as np
 import statspai as sp
 import wooldridge as woo
+import pandas as pd
+
+
+def textbook_data(name):
+    """Read the textbook's own data file, the one Stata's `bcuse` loads.
+
+    A few files in the `wooldridge` package differ slightly from it (401k,
+    jtrain, mlb1, rdchem, vote1, ...), so those are read from the source.
+    """
+    url = f"http://fmwww.bc.edu/ec-p/data/wooldridge/{name}.dta"
+    df = pd.read_stata(url, convert_categoricals=False)
+    return df.astype({c: "float64" for c in df.columns if df[c].dtype == "float32"})
 
 # %% [markdown]
 # ## Example 3.1 — Determinants of college GPA
@@ -65,7 +77,7 @@ print(ex3_2.summary())
 # Stata: `regress prate mrate age`
 
 # %%
-k401 = woo.data("401k")
+k401 = textbook_data("401k")
 ex3_3 = sp.regress("prate ~ mrate + age", data=k401)
 print(ex3_3.summary())
 

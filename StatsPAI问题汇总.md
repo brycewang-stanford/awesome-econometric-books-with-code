@@ -1,0 +1,219 @@
+# StatsPAI 与 Stata 差异及问题汇总
+
+本文件汇总在用 StatsPAI 复现教材例题、并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序：先列结果与 Stata 不一致的，再列默认值差异、API 不一致和警告误报。最后一节是数据来源造成的差异，与 StatsPAI 无关。
+
+- **StatsPAI 版本**：1.46.6（PyPI）
+- **Stata 版本**：18 MP
+- **比对方法**：`tools/compare.py` 逐项比较系数、标准误、N 和检验统计量。相对误差不超过 1e-4 记为一致，实际多数在 1e-10 以内。
+- **复现时间**：2026-11-28
+
+每条问题下的复现代码都已在本机独立重跑确认。
+
+## 总体结果
+
+| 教材 | 范围 | 与 Stata 一致 | 不一致 |
+|---|---|---|---|
+| Wooldridge《Introductory Econometrics》第 7 版 | 第 2–18 章的全部数据例题 | **349 / 350** | 1（问题 A2） |
+| Cunningham《Causal Inference: The Mixtape》（2021） | 第 2、4–10 章，书中自带的 Stata 代码 | **248 / 248**（有 6 处要在 StatsPAI 端绕开，见 A3、A4、B4–B7） | 0 |
+
+---
+
+## A. 结果与 Stata 不一致（优先修复）
+
+### A1. `PanelResults.hausman_test()` 与 Stata `hausman fe re` 不一致，而且 docstring 声称两者等价 · 严重：高
+
+- **现象**：对 Wooldridge 例 14.4（wagepan）的 FE 结果调用 `fe.hausman_test()`，得到 **37.01**。Stata `hausman fe re` 得 **26.36**。独立函数 `sp.hausman(fe, re)` 得 **26.3609**，与 Stata 一致。
+- **原因**：`hausman_test()` 在内部重新估计 RE 模型，但只放进 FE 能识别的回归元，去掉了不随时间变化的 `educ`、`black`、`hisp`、`exper`。检验的是另一个 RE 模型，用户却以为在比较自己拟合的 RE。
+- **危害**：静默给出另一个数字；docstring 又写着等价于 Stata，用户无从察觉。
+- **复现**：
+
+```python
+import statspai as sp, wooldridge as woo
+wp = woo.data("wagepan")
+fe = sp.panel(wp, "lwage ~ expersq + married + union + d81 + d82 + d83 + d84 + d85 + d86 + d87",
+              entity="nr", time="year", method="fe")
+re = sp.panel(wp, "lwage ~ educ + black + hisp + exper + expersq + married + union"
+                  " + d81 + d82 + d83 + d84 + d85 + d86 + d87",
+              entity="nr", time="year", method="re")
+fe.hausman_test()["statistic"]   # 37.0099
+sp.hausman(fe, re)["statistic"]  # 26.3609 = Stata
+```
+
+- **建议**：`hausman_test()` 接受一个已拟合的 RE 结果作为参数；不传时在结果里明确写出所用的 RE 设定。同时改正 docstring 中“等价于 Stata `hausman fe re`”的说法。
+
+### A2. `sp.heckman` 两步法的 `n_obs` 与 Stata 及自身的 MLE 不一致 · 严重：中
+
+- **现象**：Wooldridge 例 17.5（mroz）。两步法 `n_obs = 428`（被选择样本），`method="mle"` 却是 `753`；Stata 两种方法的 `e(N)` 都是 753，另有 `e(N_selected) = 428`。系数和标准误与 Stata 一致，相对误差不超过 2e-7。
+- **危害**：同一个函数换个 `method`，N 的含义就变了，回归表上的 N 与 Stata 对不上。这是本次 350 项比对中唯一的 ❌。
+- **复现**：
+
+```python
+m = woo.data("mroz")
+kw = dict(y="lwage", x=["educ", "exper", "expersq"], select="inlf",
+          z=["educ", "exper", "expersq", "nwifeinc", "age", "kidslt6", "kidsge6"])
+sp.heckman(m, **kw).n_obs                 # 428
+sp.heckman(m, method="mle", **kw).n_obs   # 753
+```
+
+- **建议**：两种方法统一按 Stata 处理：`n_obs` 是总样本，另设 `n_selected` / `n_censored`。
+
+### A3. `sp.jive` 不检查共线性，静默给出错误估计 · 严重：高
+
+- **现象**：Mixtape 例 7.2（`judge_fe.dta`，法官固定效应）。控制变量里有和为 1 的虚拟变量 `t1`–`t6`，同时带常数项。Stata `jive guilt (jail3 = $judge_pre) $control2, robust` 自动去掉 `t6` 和 `judge_pre_8`，得到 jail3 = **0.1624352**（SE 0.0701409）。`sp.jive` 拿到同样的完整变量列表，返回 jail3 = **0.159891**，常数项为 −1、`t1` 为 1.5 这样的无意义数值，**没有任何警告**。
+- **原因（推测）**：求 X̂'X 的逆之前没有做秩检查，奇异矩阵被伪逆或数值误差“算”了出来。
+- **验证**：手动去掉 `t6` 和 `judge_pre_8` 后与 Stata 完全一致，说明 `variant="jive1"` 本身就是 Stata 的 UJIVE1，问题只在共线性处理。
+- **复现**：
+
+```python
+from mixtape_data import read_data          # books/causal-inference-mixtape/
+judge = read_data("judge_fe.dta")
+judge_pre = [f"judge_pre_{i}" for i in range(1, 9)]
+x_min = ["day", "day2", "day3", "bailDate", "t1", "t2", "t3", "t4", "t5", "t6"]
+sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_min, z=judge_pre, robust="hc1").params["jail3"]
+# 0.1599 —— Stata: 0.1624
+```
+
+- **建议**：与 `sp.regress` 的 `collinear="omit"` 一致，先剔除共线列（Stata 的规则是去掉最后一列）并报告；至少要抛出警告。
+
+### A4. datetime 列被静默展开成逐日虚拟变量 · 严重：高（性能和结果都受影响）
+
+- **现象**：`sp.regress("guilt ~ jail3 + bailDate", d)` 里的 `bailDate` 是 `datetime64`，这是 pandas 读 Stata `%td` 日期的默认类型。StatsPAI 把它当成分类变量，**每个日期生成一个虚拟变量**。在 33.2 万行的 `judge_fe` 上占用 11 GB 内存、运行很多分钟；Stata 则把它当作天数，只是一个连续变量。
+- **危害**：模型设定被静默改变，从一个线性时间趋势变成了日期固定效应，而且数据稍大就耗尽内存。
+- **建议**：遇到 datetime 列时抛错或警告，提示用户转成数值（或者像 Stata 一样默认转成天数）。
+
+---
+
+## B. 默认值与 Stata 不同（数字会差，但有选项可对齐）
+
+### B1. Newey–West 标准误：默认不做小样本修正，与 Stata `newey` 不同
+
+- **现象**：例 12.7（prminwge）中，`sp.regress(..., robust="hac", hac_lags=2)` 给出 se(lmincov) = **0.0426**，Stata `newey, lag(2)` 是 **0.0457**。加上 `hac_small=True` 后为 0.0457，与 Stata 一致。
+- **复现**：
+
+```python
+pr = woo.data("prminwge")
+f = "lprepop ~ lmincov + lprgnp + lusgnp + t"
+sp.regress(f, pr, robust="hac", hac_lags=2).std_errors["lmincov"]                  # 0.0426
+sp.regress(f, pr, robust="hac", hac_lags=2, hac_small=True).std_errors["lmincov"]  # 0.0457
+```
+
+- **建议**：在 docstring 和 Stata 迁移文档里写明 `newey` 对应 `hac_small=True`；或者参照 `robust="hc1"` 的命名，提供一个 `vce="newey"` 预设。
+
+### B2. `sp.estat(r, "white", version="fstat")` 静默忽略 `version`
+
+- **现象**：`version="fstat"` 返回的仍是 chi2(2) = 16.2684，与不传时完全相同，既不报错也不警告。
+- **复现**：
+
+```python
+h = woo.data("hprice1"); r = sp.regress("price ~ lotsize + sqrft + bdrms", h)
+sp.estat(r, "white", variables="fitted", version="fstat")   # 仍是 chi2(2) 16.27
+```
+
+- **建议**：实现 F 版本，或者对不支持的 `version` 抛出 `ValueError`。项目的原则本来就是“参数从不被静默丢弃”。
+
+### B3. Stata 与教材默认不同的几处（StatsPAI 已有对应选项，只需补文档）
+
+- **RESET**：Stata `estat ovtest` 加到 4 次方，`sp.estat(r, "reset")` 默认 3 次方（与 Wooldridge 和 R 相同）。迁移表可以注明对应 Stata 时用 `powers=4`。
+- **Breusch–Pagan**：Stata `estat hettest` 默认用拟合值、正态版本；StatsPAI 默认用全部回归元、Koenker 版本（与教材相同）。对应 Stata 时用 `estat hettest, rhs iid`。
+
+### B4. `sp.test` 拒绝对被删除（共线）项的约束；Stata `test` 静默跳过
+
+- **现象**：Mixtape 例 7.2 的第一阶段。Stata `test $judge_pre` 自动跳过被删除的 `judge_pre_8`，StatsPAI 抛 `MethodIncompatibility: 'judge_pre_8' ... omitted`。
+- **建议**：像 Stata 一样跳过并注明，或者加一个 `skip_omitted=True` 选项。直接报错虽然更“诚实”，但每次都要手写过滤。
+
+### B5. 分析权重为 0 时报错；Stata `[aweight=]` 静默删去这些行
+
+- **现象**：Mixtape 例 9.4（`abortion.dta`）里有 1 行 `totpop = 0`。`sp.regress(..., weights="totpop")` 报 “weights must be strictly positive”；Stata 删去该行，N = 736。
+- **建议**：删去零权重行并在 `data_info` 里报告删了几行（负权重才报错）。
+
+### B6. 完全共线时去掉的虚拟变量与 Stata 不同
+
+- **现象**：Stata `regress` 去掉 `t1`（第一阶段去掉 `judge_pre_2`），StatsPAI 去掉最后一个共线列。关心的系数不受影响，但回归表与 Stata 对不上。
+- **建议**：提供 `collinear="omit_first"` 选项，或者改成与 Stata 相同的规则。
+
+### B7. `sp.iv` 和 `sp.ivreg` 的小样本默认与 `ivregress` 不同
+
+- **现象**：StatsPAI 默认 `small=True`（t 分布和自由度修正），Stata `ivregress 2sls` 默认是大样本（z 分布，不修正）。对应 Stata 默认时要写 `sp.iv(..., small=False)`；Wooldridge 的 do 文件则在 Stata 端加 `small` 来对齐。
+- **建议**：在迁移文档里明确写出来。
+
+### B8. `sp.synth` 缺少 `mspeperiod()`；placebo 的供体池与书中做法不同
+
+- **现象一**：书中 `synth ..., mspeperiod(1985(1)1993)` 的拟合窗口包括 1993 年，基于回归的 V 也用这个窗口。StatsPAI 只能用 `treatment_time=1994` 加显式的 predictor 窗口来近似，之后与 Stata 一致到四舍五入。
+- **现象二**：Stata 用保留三位小数的权重合成序列，`e(RMSPE)` 却用未舍入的权重计算，需要注意。
+- **现象三**：内置的 `placebo=True` 在 placebo 的供体池里去掉了真实处理单位（德州），书中的循环则保留它，结果因此不同。
+- **建议**：增加 `mspe_period=` 参数；给 `placebo` 加 `keep_treated_in_donors=` 选项，并在文档里写明默认做法。
+
+---
+
+## C. API 不一致与使用摩擦（不影响数字，影响可用性）
+
+1. **常数项命名不统一**。`sp.regress` 和 `sp.glm` 叫 `Intercept`，`sp.poisson` 叫 `_cons`，`sp.qreg`、`sp.panel` 和 `sp.tobit` 叫 `const`。后果之一是 `sp.glm(..., family="poisson").std_errors / sp.poisson(...).std_errors` 在常数项一行得到 NaN（例 17.3，计算 QMLE 标准误之比时遇到）。建议统一为一个名字。
+2. **`sp.ivreg` 总把内生变量放在最后，不按公式顺序**（Wooldridge 第 15–16 章和 Mixtape 第 7 章都遇到）。`"lwage ~ (educ ~ fatheduc + motheduc) + exper + expersq"` 的系数顺序是 `Intercept, exper, expersq, educ`，Stata `ivregress` 则把内生变量放在最前。建议保持公式顺序。
+3. **`sp.panel` 会重排公式中的项，并把 `I(exper**2)` 改名为 `I[exper ** 2]`**。`"lwage ~ married + C(year) + I(exper**2) + union"` 的结果顺序是 `married, year[...], I[exper ** 2], union`，命名也与 `sp.regress` 不一致。
+4. **`sp.panel(..., robust=True)` 抛 `MethodIncompatibility`**。`sp.panel` 只接受 `robust="robust"`，`sp.regress` 用的是 `"hc1"`，同一个参数在两个函数里取值不同。
+5. **`method="fd"` 没有保留常数项的选项**。现在等同于 `regress D.y D.x, nocons`，而 Wooldridge 第 13 章的一阶差分回归都带截距，只能退回 `sp.regress`。建议加 `constant=True` 参数。
+6. **RE 的 θ 和方差分量不是公开属性**。目前只能从私有的 `_lm_result.theta` 和 `.variance_decomposition` 取到，`model_info`、`diagnostics` 和 `to_dict` 里都没有。Stata 的 `xtreg, re theta` 会报告 θ。
+7. **`sp.three_sls` 的结果（`SURResult`）没有 `params` 或 `std_errors`**，`.tidy()` 抛出 `MethodIncompatibility: SURResult has no estimate table`，`.params_all` 是没有标签的数组，只能从 `.equations` 逐个方程取。它也因此不能直接放进 `sp.regtable`。
+8. **`sp.heckman(method="mle")` 的 `params` 把 `select:*`、`athrho`、`lambda` 混在一起**，与两步法的结构不同，比较或制表时要手动拆开。
+9. **`UnitRootResult`、`CointegrationResult` 没有 `params`**，`var.granger_table` 返回的是 DataFrame，与其他结果对象的约定（`params`、`tidy()`）不一致。
+10. **公式中 `inf` 作为变量名出现在交互项里会失败**。单独的 `inf` 可以，`partyWH:inf` 不行（Wooldridge 例 10.6 的 fair 数据）：
+
+    ```python
+    sp.regress("demvote ~ partyWH + incum + partyWH:gnews + partyWH:inf", woo.data("fair"))
+    # MethodIncompatibility: numbers besides '0' and '1' are only allowed with **
+    ```
+
+    主效应已经做了保护，建议把同样的保护推广到交互项。
+11. **小摩擦**：
+    - `residuals` 和 `fitted_values` 是方法而不是属性，写成 `r.residuals` 拿到的是绑定方法，不报错。
+    - `predict()` 返回 ndarray 而不是带索引的 Series。
+    - 结果对象没有 `df_resid`。
+    - `sp.test` 返回的 `df` 是元组 `(q, df_r)`。
+
+---
+
+## D. 警告误报与噪声
+
+1. **把年份虚拟变量当成“聚合层面的回归元”报警**。在混合截面中对 `d82`–`d87` 报 “`'d82' is constant within each 'year'` … but the standard errors are classical”，第 13 章和第 16 章每个年份虚拟变量各报一次。在面板中，又把年份虚拟变量报成 “assigned at the 'educ' level (13 groups)” 或 “assigned at the 'fare' level (363 groups)”（第 14 章）。这些年份效应本来就是时间固定效应，不是需要聚类的组层面处理变量。建议对 `C(year)` 或时间虚拟变量不报这个警告。
+2. **无截距回归报 “outcome has zero variance”**。稳健 LM 检验的标准做法是把常数 1 对 `ur1`、`ur2` 做无截距回归（例 8.3），这时 y 本来就是常数，报警属于误报。建议无截距时不检查这一项，或者改用非中心化 R²。
+3. **时间序列中的列表删除警告过多**。每个带滞后项的回归都会报 “1 of 49 rows dropped”，第 11、12、18 章各有十几条。删除的只是滞后项造成的开头几行，建议用 `sp.lag` 或 `sp.diff` 生成的列不报警，或者把警告合并为一条。
+4. **`sp.regtable` 的样本量不同警告**。时间序列中比较不同滞后阶数的模型时，样本量本来就不同（第 9、11、12、18 章），每张表都会提示。可以保留，但建议提供一个关掉提示的参数。
+
+---
+
+## E. 数据差异（非 StatsPAI 问题，供参考）
+
+- **PyPI 包与 `bcuse` 数据不同**。PyPI `wooldridge` 包里有 6 个数据集与 Stata `bcuse`（教材原始 .dta）不完全相同：
+  - `401k`：`totemp` 有 2 行不同
+  - `jtrain`：`sales` 有 25 行不同
+  - `mlb1`：`whitepop` 有 25 行不同
+  - `rdchem`：`rdintens` 和 `profmarg`，`bcuse` 四舍五入到 2 位小数
+  - `vote1`：`expendA`、`expendB`、`shareA` 有最大 0.005 的舍入差异
+  - `phillips`：`bcuse` 只到 1996 年，第 7 版和 PyPI 到 2003 年
+
+  本仓库对前 5 个数据集改读教材原始 .dta，之后全部一致；`phillips` 由 Stata 端补齐缺少的年份。
+- **.dta 中对数变量是 float 精度**。不少 .dta 文件把对数变量存成 `float`，与 `np.log` 相差约 1e-4。do 文件里已统一改为 double 精度重新计算。
+- **Mixtape 书中代码自身的陷阱**（不是 StatsPAI 的问题）：
+  - Hansen 数据中 `bac1 >= 0.08` 是 float 变量和 double 常数比较，恰好等于 0.080 的 909 名司机被编码为未超标。
+  - `ri.do` 的 p 值依赖 `gsort` 对并列值的排序：注释里写 0.6，Stata 18 实际给出 0.371。
+- **一个可选改进**：如果 `sp.load_dataset` 内置 Wooldridge 数据，可以直接用教材原始文件，避免上面的差异。
+
+---
+
+## 附：已确认与 Stata 完全一致的功能（Wooldridge 全书）
+
+- **OLS 与检验**：`sp.regress`（经典、HC1、聚类、加权），`sp.test`，`lincom`，`sp.estat` 的 hettest、white、reset、bgodfrey、durbinalt、archlm、beta、endogenous、overid、firststage
+- **其他线性模型**：`sp.prais`（PW 和 CO），`sp.qreg`，`sp.panel`（FE、RE、FD、Mundlak），`sp.hausman`，`sp.ivreg`，`sp.three_sls`
+- **受限因变量**：`sp.logit`、`sp.probit` 和 `sp.margins`（APE 与 PEA，`I(x**2)` 的处理与 `c.x##c.x` 相同），`sp.tobit`，`sp.poisson` 与 `sp.glm`（QMLE），`sp.intreg`，`sp.truncreg`，`sp.heckman`（除 N 外）
+- **时间序列**：`sp.unitroot`（ADF），`sp.engle_granger`，`sp.var` 与 Granger 检验
+
+## 附：已确认与 Stata 完全一致的功能（Mixtape 全书）
+
+- **设计估计**：`sp.rdrobust`，`sp.rddensity`，`sp.iv` 和 `sp.ivreg`（包括法官固定效应 2SLS），`sp.jive`（剔除共线列之后），`sp.panel`
+- **匹配与加权**：IPW 和 teffects 类估计（ipw，psmatch 的 nn(5) 与 nn(3)），CEM
+- **DiD 与合成控制**：事件研究，Bacon 分解，DDD，`sp.synth`（权重、RMSPE、gaps 与 placebo p 值）
+- **随机化推断**：精确随机化推断
+
+逐项数字见：
+- Wooldridge：[`books/wooldridge-introductory-econometrics/parity/PARITY.md`](books/wooldridge-introductory-econometrics/parity/PARITY.md)
+- Mixtape：[`books/causal-inference-mixtape/parity/PARITY.md`](books/causal-inference-mixtape/parity/PARITY.md)

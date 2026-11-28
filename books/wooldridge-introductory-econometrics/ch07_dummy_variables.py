@@ -21,12 +21,19 @@
 import numpy as np
 import statspai as sp
 import wooldridge as woo
+import pandas as pd
 
-PARITY_NOTES = {
-    "ex7_8": "data, not estimator: the `wooldridge` package's `lsalary`/`lcost` differ from the bcuse "
-    ".dta by up to 5e-6; this moves the tiny `lcost` coefficient (0.0008, se 0.025) by 3e-5 SEs. "
-    "On Stata's own data StatsPAI matches to 1e-13",
-}
+
+def textbook_data(name):
+    """Read the textbook's own data file, the one Stata's `bcuse` loads.
+
+    A few files in the `wooldridge` package differ slightly from it (401k,
+    jtrain, mlb1, rdchem, vote1, ...), so those are read from the source.
+    """
+    url = f"http://fmwww.bc.edu/ec-p/data/wooldridge/{name}.dta"
+    df = pd.read_stata(url, convert_categoricals=False)
+    return df.astype({c: "float64" for c in df.columns if df[c].dtype == "float32"})
+
 
 # %% [markdown]
 # ## Example 7.1 — Hourly wage equation
@@ -65,7 +72,7 @@ print(ex7_2_simple.params)
 # Stata: `regress hrsemp grant lsales lemploy if year == 1988`
 
 # %%
-jtrain = woo.data("jtrain")
+jtrain = textbook_data("jtrain")
 jtrain88 = jtrain[jtrain["year"] == 1988]
 ex7_3 = sp.regress("hrsemp ~ grant + lsales + lemploy", data=jtrain88)
 print(ex7_3.summary())
@@ -142,7 +149,7 @@ print(ex7_6_inter.params.head(4))
 # ```
 
 # %%
-lawsch85 = woo.data("lawsch85")
+lawsch85 = textbook_data("lawsch85")
 lawsch85["r61_100"] = ((lawsch85["rank"] > 60) & (lawsch85["rank"] <= 100)).astype(int)
 ex7_8 = sp.regress(
     "lsalary ~ top10 + r11_25 + r26_40 + r41_60 + r61_100 + LSAT + GPA + llibvol + lcost",
@@ -186,7 +193,7 @@ print(f"F (female, female:educ) = {ex7_10_f['statistic']:.2f}, p = {ex7_10_f['pv
 # ```
 
 # %%
-mlb1 = woo.data("mlb1")
+mlb1 = textbook_data("mlb1")
 ex7_11 = sp.regress(
     "np.log(salary) ~ years + gamesyr + bavg + hrunsyr + rbisyr + runsyr + fldperc + allstar"
     " + black + hispan + black:percblck + hispan:perchisp",

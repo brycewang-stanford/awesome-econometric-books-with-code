@@ -4,7 +4,7 @@
 * Data: set the global mixtape to a local copy of the book's files to avoid
 * downloading them; by default they are read from the book's repository.
 version 18
-clear all
+clear
 set more off
 adopath + "../../../tools/stata"
 if "$mixtape" == "" global mixtape "https://github.com/scunning1975/mixtape/raw/master"

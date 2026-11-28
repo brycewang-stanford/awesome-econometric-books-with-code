@@ -28,6 +28,18 @@
 # %%
 import statspai as sp
 import wooldridge as woo
+import pandas as pd
+
+
+def textbook_data(name):
+    """Read the textbook's own data file, the one Stata's `bcuse` loads.
+
+    A few files in the `wooldridge` package differ slightly from it (401k,
+    jtrain, mlb1, rdchem, vote1, ...), so those are read from the source.
+    """
+    url = f"http://fmwww.bc.edu/ec-p/data/wooldridge/{name}.dta"
+    df = pd.read_stata(url, convert_categoricals=False)
+    return df.astype({c: "float64" for c in df.columns if df[c].dtype == "float32"})
 
 # %% [markdown]
 # ## Example 14.1 — Effect of job training on firm scrap rates
@@ -39,7 +51,7 @@ import wooldridge as woo
 # Stata: `xtset fcode year` then `xtreg lscrap d88 d89 grant grant_1, fe`
 
 # %%
-jtrain = woo.data("jtrain")
+jtrain = textbook_data("jtrain")
 ex14_1 = sp.panel(jtrain, "lscrap ~ d88 + d89 + grant + grant_1",
                   entity="fcode", time="year", method="fe")
 print(ex14_1.summary())

@@ -7,7 +7,10 @@ The book reads every file from Scott Cunningham's public GitHub repository::
 
 ``read_data`` does the same and keeps a copy under ``~/.cache/mixtape-data``
 (override with ``MIXTAPE_CACHE``), so each file is downloaded once. Value
-labels are not converted: variables keep the numeric codes Stata uses.
+labels and dates are not converted: variables keep the numbers Stata uses
+(a ``%td`` date stays a count of days since 1 January 1960, as in a Stata
+regression; a pandas datetime column would enter a formula as one dummy per
+date).
 """
 
 from __future__ import annotations
@@ -28,4 +31,4 @@ def read_data(name: str) -> pd.DataFrame:
     path = CACHE / name
     if not path.exists():
         urllib.request.urlretrieve(BASE + name, path)
-    return pd.read_stata(path, convert_categoricals=False)
+    return pd.read_stata(path, convert_categoricals=False, convert_dates=False)

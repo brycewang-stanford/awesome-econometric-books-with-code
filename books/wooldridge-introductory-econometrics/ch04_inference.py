@@ -34,17 +34,19 @@ from scipy import stats
 
 import statspai as sp
 import wooldridge as woo
+import pandas as pd
 
-# Read by tools/compare.py: why some examples are not identical to the Stata run.
-_DATA_NOTE = (
-    "data, not estimator: the `wooldridge` package and `bcuse` files differ in {}; "
-    "on the bcuse file StatsPAI matches Stata to 1e-13"
-)
-PARITY_NOTES = {
-    "ex4_6": _DATA_NOTE.format("`totemp` for 2 firms (bcuse rounds 144387 to 140000, 117414 to 120000)"),
-    "ex4_8": _DATA_NOTE.format("`profmarg` (bcuse rounds it to 2 decimals)"),
-    "ex4_10c": _DATA_NOTE.format("`bensal` for 2 schools (7th significant digit)"),
-}
+
+def textbook_data(name):
+    """Read the textbook's own data file, the one Stata's `bcuse` loads.
+
+    A few files in the `wooldridge` package differ slightly from it (401k,
+    jtrain, mlb1, rdchem, vote1, ...), so those are read from the source.
+    """
+    url = f"http://fmwww.bc.edu/ec-p/data/wooldridge/{name}.dta"
+    df = pd.read_stata(url, convert_categoricals=False)
+    return df.astype({c: "float64" for c in df.columns if df[c].dtype == "float32"})
+
 
 # %% [markdown]
 # ## Example 4.1 — Hourly wage equation
@@ -74,7 +76,7 @@ print(f"t = {ex4_1_t_exper:.3f}, critical value = {stats.t.ppf(0.95, df_r):.3f},
 # `regress math10 ltotcomp lstaff lenroll`
 
 # %%
-meap93 = woo.data("meap93")
+meap93 = textbook_data("meap93")
 ex4_2a = sp.regress("math10 ~ totcomp + staff + enroll", data=meap93)
 ex4_2b = sp.regress("math10 ~ ltotcomp + lstaff + lenroll", data=meap93)
 print(sp.regtable(ex4_2a, ex4_2b, model_labels=["levels", "logs"]))
@@ -149,7 +151,7 @@ print(f"t = {(ex4_5.params['lnox'] + 1) / ex4_5.std_errors['lnox']:.3f}, "
 # Stata: `regress prate mrate age totemp`
 
 # %%
-k401 = woo.data("401k")
+k401 = textbook_data("401k")
 ex4_6 = sp.regress("prate ~ mrate + age + totemp", data=k401)
 print(ex4_6.summary())
 
@@ -165,7 +167,7 @@ print(ex4_6.summary())
 # Stata: `regress lscrap hrsemp lsales lemploy if year == 1987 & union == 0`
 
 # %%
-jtrain = woo.data("jtrain")
+jtrain = textbook_data("jtrain")
 jtrain87 = jtrain[(jtrain["year"] == 1987) & (jtrain["union"] == 0)]
 ex4_7 = sp.regress("lscrap ~ hrsemp + lsales + lemploy", data=jtrain87)
 print(ex4_7.summary())
@@ -181,7 +183,7 @@ print(f"t(hrsemp) = {t:.3f}, one-sided p (H1: beta < 0) = {stats.t.cdf(t, ex4_7.
 # Stata: `regress lrd lsales profmarg`
 
 # %%
-rdchem = woo.data("rdchem")
+rdchem = textbook_data("rdchem")
 ex4_8 = sp.regress("lrd ~ lsales + profmarg", data=rdchem)
 print(ex4_8.summary())
 ci = ex4_8.conf_int()
@@ -234,7 +236,7 @@ print(f"theta = {sec4_4_totcoll.params['jc']:.5f}, se = {sec4_4_totcoll.std_erro
 # `test bavg hrunsyr rbisyr`
 
 # %%
-mlb1 = woo.data("mlb1")
+mlb1 = textbook_data("mlb1")
 sec4_5_ur = sp.regress("lsalary ~ years + gamesyr + bavg + hrunsyr + rbisyr", data=mlb1)
 print(sec4_5_ur.summary())
 sec4_5_f = sp.test(sec4_5_ur, ["bavg = 0", "hrunsyr = 0", "rbisyr = 0"])

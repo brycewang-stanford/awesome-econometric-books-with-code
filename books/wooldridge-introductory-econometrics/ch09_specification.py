@@ -21,6 +21,18 @@
 import numpy as np
 import statspai as sp
 import wooldridge as woo
+import pandas as pd
+
+
+def textbook_data(name):
+    """Read the textbook's own data file, the one Stata's `bcuse` loads.
+
+    A few files in the `wooldridge` package differ slightly from it (401k,
+    jtrain, mlb1, rdchem, vote1, ...), so those are read from the source.
+    """
+    url = f"http://fmwww.bc.edu/ec-p/data/wooldridge/{name}.dta"
+    df = pd.read_stata(url, convert_categoricals=False)
+    return df.astype({c: "float64" for c in df.columns if df[c].dtype == "float32"})
 
 # %% [markdown]
 # ## Example 9.1 — Economic model of crime
@@ -143,7 +155,7 @@ print(sp.regtable(ex9_4_static, ex9_4_lagged, model_labels=["Static", "Lagged cr
 # Stata: `regress lsalary LSAT GPA llibvol lcost rank`
 
 # %%
-lawsch85 = woo.data("lawsch85")
+lawsch85 = textbook_data("lawsch85")
 print(lawsch85[["LSAT", "GPA", "libvol", "cost", "rank"]].isna().sum())
 sec9_5_missing = sp.regress("np.log(salary) ~ LSAT + GPA + np.log(libvol) + np.log(cost) + rank",
                             data=lawsch85)
@@ -157,11 +169,7 @@ print(f"rows in data: {len(lawsch85)}, used: {sec9_5_missing.nobs}")
 # Stata: `regress rdintens sales profmarg`, then the same `if sales < 39709`.
 
 # %%
-rdchem = woo.data("rdchem")
-# The `wooldridge` package recomputes `rdintens` and `profmarg` at full
-# precision; the textbook's data file (Stata's `bcuse rdchem`) rounds them to
-# two decimals. Round them so the estimates are the book's.
-rdchem[["rdintens", "profmarg"]] = rdchem[["rdintens", "profmarg"]].round(2)
+rdchem = textbook_data("rdchem")
 small = rdchem.query("sales < sales.max()")
 ex9_8_all = sp.regress("rdintens ~ sales + profmarg", data=rdchem)
 ex9_8_drop = sp.regress("rdintens ~ sales + profmarg", data=small)

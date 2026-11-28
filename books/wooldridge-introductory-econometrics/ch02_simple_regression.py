@@ -24,6 +24,18 @@
 import numpy as np
 import statspai as sp
 import wooldridge as woo
+import pandas as pd
+
+
+def textbook_data(name):
+    """Read the textbook's own data file, the one Stata's `bcuse` loads.
+
+    A few files in the `wooldridge` package differ slightly from it (401k,
+    jtrain, mlb1, rdchem, vote1, ...), so those are read from the source.
+    """
+    url = f"http://fmwww.bc.edu/ec-p/data/wooldridge/{name}.dta"
+    df = pd.read_stata(url, convert_categoricals=False)
+    return df.astype({c: "float64" for c in df.columns if df[c].dtype == "float32"})
 
 # %% [markdown]
 # ## Example 2.3 — CEO salary and return on equity
@@ -65,7 +77,7 @@ print(ex2_4.summary())
 # Stata: `regress voteA shareA`
 
 # %%
-vote1 = woo.data("vote1")
+vote1 = textbook_data("vote1")
 ex2_5 = sp.regress("voteA ~ shareA", data=vote1)
 print(ex2_5.summary())
 
@@ -130,7 +142,7 @@ print(ex2_11.summary())
 # Stata: `regress math10 lnchprg`
 
 # %%
-meap93 = woo.data("meap93")
+meap93 = textbook_data("meap93")
 ex2_12 = sp.regress("math10 ~ lnchprg", data=meap93)
 print(ex2_12.summary())
 

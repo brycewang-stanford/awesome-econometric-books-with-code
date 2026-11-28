@@ -1,18 +1,19 @@
-# Awesome Econometric Books in Python
+<p align="center"><a href="README_EN.md">English</a> · <b>简体中文</b></p>
+
+# Awesome 计量经济学教材 —— 附 StatsPAI 的 Python 版
 
 [![parity](https://github.com/brycewang-stanford/awesome-econometric-books-in-Python/actions/workflows/parity.yml/badge.svg)](https://github.com/brycewang-stanford/awesome-econometric-books-in-Python/actions/workflows/parity.yml)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue)](requirements.txt)
 [![StatsPAI](https://img.shields.io/badge/built%20with-StatsPAI-0a7d5a)](https://github.com/brycewang-stanford/StatsPAI)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-A curated list of econometrics textbooks that come with code, plus a
-**Python version of each book written in
-[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)**, and every example
-is checked against Stata number by number.
+这是一份计量经济学教材清单，收录配有 **Python、R 或 Stata** 代码的教材；
+同时为每本书提供**用 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
+编写的 Python 版**，并与 Stata 逐个数字核对。
 
-Most econometrics textbooks teach with Stata or R. This repo shows you can
-work through the same book in Python and get **the same coefficients,
-standard errors, test statistics and N** as the book's Stata output.
+大多数计量教材用 Stata 或 R 讲授。本仓库要说明的是：用 Python 把同一本书
+从头做到尾，得到的**系数、标准误、检验统计量和样本量 N** 与书中的 Stata
+结果完全一致。
 
 ```python
 import statspai as sp
@@ -21,31 +22,33 @@ import wooldridge as woo
 mroz = woo.data("mroz")
 mroz = mroz[mroz["lwage"].notna()]
 
-# Wooldridge Example 15.1 — Stata: ivregress 2sls lwage (educ = fatheduc), small
+# Wooldridge 例 15.1。Stata: ivregress 2sls lwage (educ = fatheduc), small
 ex15_1 = sp.ivreg("lwage ~ (educ ~ fatheduc)", data=mroz)
 print(ex15_1.summary())
 ```
 
----
+## 本仓库已完成的 StatsPAI 版
 
-## Contents
+| 教材 | 章节 | 与 Stata 18 的一致性 | 入口 |
+|---|---|---|---|
+| Wooldridge, *Introductory Econometrics*（第 7 版） | 第 2–18 章，书中全部数据例题 | **350 个中 349 个完全一致** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
+| Cunningham, *Causal Inference: The Mixtape*（2021） | 第 2–10 章，书中全部 Stata 代码 | **248 个全部一致** | [books/causal-inference-mixtape](books/causal-inference-mixtape/) |
 
-- [The Python version: StatsPAI](#the-python-version-statspai)
-- [Books with a StatsPAI version](#books-with-a-statspai-version)
-- [The list](#the-list)
-- [How parity is checked](#how-parity-is-checked)
-- [Quick start](#quick-start)
-- [Contributing](#contributing)
+每本书都按章提供一个 Python 脚本（以及已运行的 notebook）、对应的 Stata
+do 文件和一份一致性报告。“完全一致”指系数、标准误、N 和检验统计量的相对
+误差不超过 1e-4（大多在 1e-10 以内）；每个例外都写明了原因。Wooldridge
+目前唯一未解决的是例 17.5（Heckman 两步法）：系数完全相同，但 StatsPAI
+报告的 N 是 428（被选择的样本），Stata 报告的是 753（probit 用的样本）。
+复现过程中发现的 StatsPAI 问题汇总在
+[StatsPAI问题汇总.md](StatsPAI问题汇总.md)。
 
----
+## Python 版：StatsPAI
 
-## The Python version: StatsPAI
-
-Every replication here uses **[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)**
-(`pip install statspai`, Python ≥ 3.10), an open-source Python toolkit for
-econometrics and causal inference. The point is to give each Stata command a
-single Python call, instead of assembling it from `statsmodels`, `linearmodels`
-and hand-written formulas:
+本仓库的全部复现都使用
+**[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)**
+（`pip install statspai`，需要 Python ≥ 3.10），一个开源的计量经济学与因果
+推断 Python 工具包。每条 Stata 命令对应一次 Python 调用，不必再用
+`statsmodels`、`linearmodels` 和手写公式拼凑：
 
 | Stata | StatsPAI |
 |---|---|
@@ -54,166 +57,160 @@ and hand-written formulas:
 | `estat hettest, rhs iid` | `sp.estat(model, "hettest")` |
 | `ivregress 2sls y (x = z), small` | `sp.ivreg("y ~ (x ~ z)", data=df)` |
 | `xtreg y x, fe` / `xtreg y x, re` | `sp.panel(df, "y ~ x", entity="id", time="t", method="fe")` |
-| `prais y x, corc` | `sp.prais(...)` |
-| `reg3 (y1 = …) (y2 = …)` | `sp.three_sls(...)` |
-| `logit`, `probit`, `tobit`, `heckman`, `truncreg` | `sp.logit`, `sp.probit`, `sp.tobit`, `sp.heckman`, `sp.truncreg` |
+| `prais y x, corc` · `reg3` | `sp.prais(...)` · `sp.three_sls(...)` |
+| `logit` · `probit` · `tobit` · `heckman` · `truncreg` | `sp.logit` · `sp.probit` · `sp.tobit` · `sp.heckman` · `sp.truncreg` |
+| `teffects psmatch` | `sp.match(df, y=..., treat=..., covariates=..., method="psm")` |
+| `rdrobust y x, c(0.5)` · `rddensity` | `sp.rdrobust(df, y="y", x="x", c=0.5)` · `sp.rddensity(...)` |
+| `synth y …, trunit(48) trperiod(1994)` | `sp.synth(df, outcome="y", unit=..., time=..., treated_unit=48, treatment_time=1994)` |
+| `bacondecomp` | `sp.bacon_decomposition(...)` |
 
-Each chapter script names the Stata command above every StatsPAI call.
+每个章节脚本都在 StatsPAI 调用上方注明它对应的 Stata 命令；每本书的
+README 列出章节目录和已知差异。脚本是
+[jupytext](https://jupytext.readthedocs.io/) percent 格式的普通 Python
+文件：可以直接运行，也可以在 VS Code 或 Jupyter 里当 notebook 打开，或者
+直接看 `notebooks/` 里已运行的版本。
 
-Each chapter script is plain Python in
-[jupytext](https://jupytext.readthedocs.io/) percent format. You can run it as
-a script, open it in VS Code or Jupyter as a notebook, or read the executed
-notebook in `notebooks/`.
+## 教材清单
 
----
+🐍 Python · 📘 R · 📊 Stata · 🆓 可免费在线阅读 ·
+**StatsPAI** = 本仓库中可运行的 StatsPAI 代码，附与 Stata 的一致性结果
 
-## Books with a StatsPAI version
+- [入门与综合计量经济学](#入门与综合计量经济学)
+- [因果推断与政策评估](#因果推断与政策评估)
+- [微观计量与面板数据](#微观计量与面板数据)
+- [时间序列与预测](#时间序列与预测)
+- [金融计量经济学](#金融计量经济学)
+- [经济学编程及相关教材](#经济学编程及相关教材)
 
-| Book | Chapters | Examples checked | Parity with Stata 18 | Code |
-|---|---|---:|---|---|
-| Wooldridge, *Introductory Econometrics: A Modern Approach*, 7th ed. | 2–18 | 350 | **345 ✅ · 4 ⚠️ · 1 ❌** | [`books/wooldridge-introductory-econometrics`](books/wooldridge-introductory-econometrics) |
+## 入门与综合计量经济学
 
-Next in line: Stock & Watson, *Introduction to Econometrics*; Angrist & Pischke,
-*Mostly Harmless Econometrics*; Cunningham, *Causal Inference: The Mixtape*;
-Huntington-Klein, *The Effect*.
+| 书名 | 作者 | 代码 | | StatsPAI |
+|---|---|---|:-:|:-:|
+| [*Introductory Econometrics: A Modern Approach*](https://www.stata.com/bookstore/introductory-econometrics/) (8e, 2025) | Wooldridge | 数据：[Python](https://pypi.org/project/wooldridge/), [R](https://cran.r-project.org/package=wooldridge) | | [✅ 7e](books/wooldridge-introductory-econometrics/) |
+| [*Using Python for Introductory Econometrics*](http://www.upfie.net/) (2e, 2024) | Heiss, Brunner | 🐍 [代码](https://github.com/danielbr2/U.FIE) | 🆓 | |
+| [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | 📘 | 🆓 | |
+| [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) （Stock & Watson 配套） | Hanck, Arnold, Gerber, Schmelzer | 📘 [代码](https://github.com/mca91/EconometricsWithR) | 🆓 | |
+| [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 配套资料 | | |
+| [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) （对应 POE 第 4 版） | Colonescu | 📘 [数据](https://github.com/ccolonescu/PoEdata) | 🆓 | |
+| [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | 📊 [文件](https://www.stata.com/texts/s4poe5/) | | |
+| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | 📘📊 + MATLAB | | |
+| [*Probability and Statistics for Economists*](https://users.ssc.wisc.edu/~behansen/probability/) (2022) | Hansen | 📘 | | |
+| [*Applied Econometrics with R*](https://www.zeileis.org/teaching/AER/) (2008) | Kleiber, Zeileis | 📘 [AER](https://cran.r-project.org/package=AER) | | |
+| [*An Introduction to Modern Econometrics Using Stata*](https://www.stata.com/bookstore/modern-econometrics-stata/) (2e, 2026) | Baum | 📊 [数据](https://www.stata-press.com/data/imeus2.html) | | |
+| [*Data Analysis for Business, Economics, and Policy*](https://gabors-data-analysis.com/) (2021) | Békés, Kézdi | 🐍📘📊 [代码](https://github.com/gabors-data-analysis/da_case_studies) | | |
+| [*Doing Economics*](https://books.core-econ.org/doing-economics/index.html) (CORE Econ) | Tipoe, Becker | 🐍📘 + Excel | 🆓 | |
+| [*Learning Microeconometrics with R*](https://www.routledge.com/Learning-Microeconometrics-with-R/Adams/p/book/9780367255381) (2021) | Adams | 📘 [网站](https://sites.google.com/view/microeconometricswithr/) | | |
+| [*Quantitative Social Science*](https://github.com/kosukeimai/qss) (2017; Stata 版 2021) | Imai | 📘📊 | | |
 
-### Wooldridge, *Introductory Econometrics* (7e)
+## 因果推断与政策评估
 
-| Chapter | Python (StatsPAI) | Stata reference | Examples | Parity |
-|---|---|---|---:|---|
-| 2 The simple regression model | [`ch02`](books/wooldridge-introductory-econometrics/ch02_simple_regression.py) · [notebook](books/wooldridge-introductory-econometrics/notebooks/ch02_simple_regression.ipynb) | [`ch02.do`](books/wooldridge-introductory-econometrics/stata/ch02.do) | 10 | ✅ all |
-| 3 Multiple regression | [`ch03`](books/wooldridge-introductory-econometrics/ch03_multiple_regression.py) | [`ch03.do`](books/wooldridge-introductory-econometrics/stata/ch03.do) | 12 | ✅ all |
-| 4 Inference | [`ch04`](books/wooldridge-introductory-econometrics/ch04_inference.py) | [`ch04.do`](books/wooldridge-introductory-econometrics/stata/ch04.do) | 32 | 29 ✅ · 3 ⚠️ data |
-| 5 OLS asymptotics | [`ch05`](books/wooldridge-introductory-econometrics/ch05_ols_asymptotics.py) | [`ch05.do`](books/wooldridge-introductory-econometrics/stata/ch05.do) | 6 | ✅ all |
-| 6 Further issues | [`ch06`](books/wooldridge-introductory-econometrics/ch06_further_issues.py) | [`ch06.do`](books/wooldridge-introductory-econometrics/stata/ch06.do) | 29 | ✅ all |
-| 7 Dummy variables | [`ch07`](books/wooldridge-introductory-econometrics/ch07_dummy_variables.py) | [`ch07.do`](books/wooldridge-introductory-econometrics/stata/ch07.do) | 25 | 24 ✅ · 1 ⚠️ data |
-| 8 Heteroskedasticity | [`ch08`](books/wooldridge-introductory-econometrics/ch08_heteroskedasticity.py) | [`ch08.do`](books/wooldridge-introductory-econometrics/stata/ch08.do) | 26 | ✅ all |
-| 9 Specification and data issues | [`ch09`](books/wooldridge-introductory-econometrics/ch09_specification.py) | [`ch09.do`](books/wooldridge-introductory-econometrics/stata/ch09.do) | 22 | ✅ all |
-| 10 Basic time series regression | [`ch10`](books/wooldridge-introductory-econometrics/ch10_time_series.py) | [`ch10.do`](books/wooldridge-introductory-econometrics/stata/ch10.do) | 20 | ✅ all |
-| 11 Further issues with time series | [`ch11`](books/wooldridge-introductory-econometrics/ch11_time_series_further.py) | [`ch11.do`](books/wooldridge-introductory-econometrics/stata/ch11.do) | 9 | ✅ all |
-| 12 Serial correlation | [`ch12`](books/wooldridge-introductory-econometrics/ch12_serial_correlation.py) | [`ch12.do`](books/wooldridge-introductory-econometrics/stata/ch12.do) | 23 | ✅ all |
-| 13 Pooled cross sections, simple panels | [`ch13`](books/wooldridge-introductory-econometrics/ch13_pooled_panel.py) | [`ch13.do`](books/wooldridge-introductory-econometrics/stata/ch13.do) | 23 | ✅ all |
-| 14 Advanced panel methods | [`ch14`](books/wooldridge-introductory-econometrics/ch14_panel_methods.py) | [`ch14.do`](books/wooldridge-introductory-econometrics/stata/ch14.do) | 14 | ✅ all |
-| 15 Instrumental variables and 2SLS | [`ch15`](books/wooldridge-introductory-econometrics/ch15_iv_2sls.py) | [`ch15.do`](books/wooldridge-introductory-econometrics/stata/ch15.do) | 24 | ✅ all |
-| 16 Simultaneous equations | [`ch16`](books/wooldridge-introductory-econometrics/ch16_simultaneous_equations.py) | [`ch16.do`](books/wooldridge-introductory-econometrics/stata/ch16.do) | 11 | ✅ all |
-| 17 Limited dependent variables | [`ch17`](books/wooldridge-introductory-econometrics/ch17_limited_dependent.py) | [`ch17.do`](books/wooldridge-introductory-econometrics/stata/ch17.do) | 36 | 35 ✅ · 1 ❌ |
-| 18 Advanced time series topics | [`ch18`](books/wooldridge-introductory-econometrics/ch18_advanced_time_series.py) | [`ch18.do`](books/wooldridge-introductory-econometrics/stata/ch18.do) | 28 | ✅ all |
+| 书名 | 作者 | 代码 | | StatsPAI |
+|---|---|---|:-:|:-:|
+| [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 第 2 版 *The Remix* 在线) | Cunningham | 🐍📘📊 [代码](https://github.com/scunning1975/mixtape) | 🆓 | [✅](books/causal-inference-mixtape/) |
+| [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [代码](https://github.com/NickCH-K/causalbook) | 🆓 | |
+| [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | 🐍 [代码](https://github.com/matheusfacure/python-causality-handbook) | 🆓 | |
+| [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | 🐍 [代码](https://github.com/matheusfacure/causal-inference-in-python-code) | | |
+| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) | | |
+| [*Mastering 'Metrics*](https://www.masteringmetrics.com/) (2014) | Angrist, Pischke | 📊 [do-files](https://www.masteringmetrics.com/resources/) | | |
+| [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | 🐍📘📊 + SAS | 🆓 | |
+| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 [代码](https://github.com/rdpackages-replication/CIT_2020_CUP) | 🆓 | |
+| [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | 🐍📘 [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 🆓 | |
+| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | 📘 [代码](https://github.com/r-causal/causal-inference-in-R) | 🆓 | |
 
-Full detail, example by example: [`parity/PARITY.md`](books/wooldridge-introductory-econometrics/parity/PARITY.md).
+## 微观计量与面板数据
 
-The 4 ⚠️ are caused by the data, not the estimator. The `wooldridge` Python
-package rounds a few values differently from Stata's `bcuse` files. When you
-run StatsPAI on the `bcuse` file, it matches Stata to 1e-13. The one ❌ is
-`ex17_5` (Heckman two-step). The coefficients are identical, but StatsPAI
-reports N = 428 (the selected sample), while Stata's `e(N)` is 753 (the
-probit sample).
+| 书名 | 作者 | 代码 | | StatsPAI |
+|---|---|---|:-:|:-:|
+| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 共 2 卷) | Cameron, Trivedi | 📊 [数据](https://www.stata-press.com/data/mus2.html) | | |
+| [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | 📊 [程序](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) | | |
+| [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | 📘 [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) | | |
+| [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | 📊 SPost13 | | |
+| [*Multilevel and Longitudinal Modeling Using Stata*](https://www.stata.com/bookstore/multilevel-longitudinal-modeling-stata/) (4e, 2022) | Rabe-Hesketh, Skrondal | 📊 [数据](https://www.stata-press.com/data/mlmus4.html) | | |
+| [*Interpreting and Visualizing Regression Models Using Stata*](https://www.stata.com/bookstore/interpreting-visualizing-regression-models/) (2e, 2021) | Mitchell | 📊 [数据](https://www.stata-press.com/data/ivrm2.html) | | |
 
----
+## 时间序列与预测
 
-## The list
+| 书名 | 作者 | 代码 | | StatsPAI |
+|---|---|---|:-:|:-:|
+| [*Forecasting: Principles and Practice*](https://otexts.com/fpp3/) (3e) · [*the Pythonic Way*](https://otexts.com/fpppy/) (2025) | Hyndman, Athanasopoulos (+ Garza, Challu, Mergenthaler, Olivares) | 📘 [fpp3](https://github.com/robjhyndman/fpp3) · 🐍 | 🆓 | |
+| [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | 📘 [astsa](https://github.com/nickpoison/astsa) | | |
+| [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | 📊 [数据](https://www.stata-press.com/data/itsus1r.html) | | |
+| [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | 📘 | | |
 
-Econometrics textbooks with official or companion code. **Python version**
-shows what exists in Python today. A link to this repo means a StatsPAI version
-checked against Stata.
+## 金融计量经济学
 
-### Textbooks with Python code
+| 书名 | 作者 | 代码 | | StatsPAI |
+|---|---|---|:-:|:-:|
+| [*Introductory Econometrics for Finance*](https://www.cambridge.org/features/economics/brooks/) (4e, 2019) | Brooks | 🐍📘📊 + EViews 指南 | | |
+| [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | 🐍📘 [代码](https://github.com/tidy-finance/website) | 🆓 | |
+| [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | 📘 | | |
+| [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | 📘 | | |
 
-| Book | Author(s) | Free online | Code | Python version |
-|---|---|:-:|---|---|
-| *Using Python for Introductory Econometrics* (companion to Wooldridge) | Heiss & Brunner | ✓ | [upfie.net](http://www.upfie.net/) | Official (statsmodels) · **[StatsPAI ✅](books/wooldridge-introductory-econometrics)** |
-| *Causal Inference: The Mixtape* | Cunningham | ✓ | [mixtape.scunning.com](https://mixtape.scunning.com/) | Official (Python, R, Stata) · StatsPAI planned |
-| *The Effect* | Huntington-Klein | ✓ | [theeffectbook.net](https://theeffectbook.net/) | Official (Python, R, Stata) · StatsPAI planned |
-| *Causal Inference for the Brave and True* | Facure | ✓ | [python-causality-handbook](https://matheusfacure.github.io/python-causality-handbook/) | Official |
-| *Applied Causal Inference Powered by ML and AI* | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | ✓ | [causalml-book.org](https://causalml-book.org/) | Official (Python, R) |
-| *Causal Inference: What If* | Hernán & Robins | ✓ | [whatifbook](https://miguelhernan.org/whatifbook) | Companion (Python, R, Stata, SAS) |
-| *Data Analysis for Business, Economics, and Policy* | Békés & Kézdi | — | [gabors-data-analysis.com](https://gabors-data-analysis.com/) | Official (Python, R, Stata) |
-| *QuantEcon Lectures* | Sargent & Stachurski | ✓ | [python.quantecon.org](https://python.quantecon.org/) | Official |
-| *Coding for Economists* | Turrell | ✓ | [coding-for-economists](https://aeturrell.github.io/coding-for-economists/) | Official |
-| *Python for Econometrics, Statistics and Data Analysis* | Sheppard | ✓ | [kevinsheppard.com](https://www.kevinsheppard.com/teaching/python/notes/) | Official |
-| *Mostly Harmless Econometrics* | Angrist & Pischke | — | [mostly-harmless-replication](https://github.com/vikjam/mostly-harmless-replication) | Community (Python, R, Stata) · StatsPAI planned |
+## 经济学编程及相关教材
 
-### Textbooks with R code
+| 书名 | 作者 | 代码 | | StatsPAI |
+|---|---|---|:-:|:-:|
+| [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | 🐍 [代码](https://github.com/bashtage/python-introduction) | 🆓 | |
+| [*Coding for Economists*](https://aeturrell.github.io/coding-for-economists/) | Turrell | 🐍 | 🆓 | |
+| [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | 🐍 + Julia | 🆓 | |
+| [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | 🐍📘 [ISLP](https://github.com/intro-stat-learning/ISLP) | 🆓 | |
+| [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | 📘 + Stan | 🆓 | |
+| [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | 🐍 [代码](https://github.com/gdsbook/book) | 🆓 | |
 
-| Book | Author(s) | Free online | Code | Python version |
-|---|---|:-:|---|---|
-| *Using R for Introductory Econometrics* (companion to Wooldridge) | Heiss | ✓ | [urfie.net](http://www.urfie.net/) | **[StatsPAI ✅](books/wooldridge-introductory-econometrics)** |
-| *Introduction to Econometrics with R* (companion to Stock & Watson) | Hanck, Arnold, Gerber, Schmelzer | ✓ | [econometrics-with-r.org](https://www.econometrics-with-r.org/) | StatsPAI planned |
-| *Principles of Econometrics with R* (companion to Hill, Griffiths & Lim) | Colonescu | ✓ | [bookdown.org/ccolonescu/RPoE4](https://bookdown.org/ccolonescu/RPoE4/) | — |
-| *Econometrics* | Hansen | ✓ | [ssc.wisc.edu/~bhansen](https://users.ssc.wisc.edu/~bhansen/econometrics/) | — (R, Stata, MATLAB) |
+## 如何核对一致性
 
-### Textbooks with Stata code
+1. `stata/` 中的 do 文件在 Stata 18 中运行每个例题，并用两个小工具
+   （[`tools/stata`](tools/stata)）导出每个系数、标准误、N 和检验统计量。
+2. [`tools/compare.py`](tools/compare.py) 运行 Python 脚本，收集所有按例题
+   命名的结果（`ex8_4`、`ex15_5_robust` 等），逐项与 Stata 导出结果比较。
+3. ✅ 表示最大相对误差 ≤ 1e-4（`.dta` 数据浮点存储的精度上限），⚠️ 表示
+   ≤ 1e-2，❌ 表示更大。每个 ⚠️ 或 ❌ 都写明原因；绝不为了凑出一致而调整
+   代码。
 
-| Book | Author(s) | Free online | Code | Python version |
-|---|---|:-:|---|---|
-| *Introductory Econometrics: A Modern Approach* | Wooldridge | — | [Stata Press](https://www.stata.com/bookstore/introductory-econometrics/) · `ssc install bcuse` | **[StatsPAI ✅](books/wooldridge-introductory-econometrics)** |
-| *Econometric Analysis of Cross Section and Panel Data* | Wooldridge | — | [Stata Press](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) | — |
-| *Microeconometrics Using Stata* | Cameron & Trivedi | — | [Stata Press](https://www.stata.com/bookstore/microeconometrics-stata/) | — |
-| *Using Stata for Principles of Econometrics* | Adkins & Hill | — | [Stata Press](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) | — |
+Stata 结果已提交到仓库，因此 [CI 工作流](.github/workflows/parity.yml)
+不需要 Stata，就能在每次推送和每周定时用最新版 StatsPAI 重跑所有教材。
+如果某个 StatsPAI 新版本改变了任何一个数字，构建就会失败。
 
----
-
-## How parity is checked
-
-Each book has three parts:
-
-```
-books/<book>/
-├── chNN_<topic>.py        the Python version (StatsPAI)
-├── stata/chNN.do          the same examples in Stata 18
-└── parity/
-    ├── stata_results/     what the do-files export (committed)
-    └── PARITY.md          StatsPAI vs Stata, example by example
-```
-
-1. The do-files run every example in Stata and export each coefficient,
-   standard error, N and test statistic with two small helpers
-   ([`tools/stata`](tools/stata)).
-2. [`tools/compare.py`](tools/compare.py) runs the Python scripts. It collects
-   every result named after an example (`ex8_4`, `ex15_5_robust`, …) and
-   compares it with the Stata export, term by term.
-3. ✅ means the largest relative difference is ≤ 1e-4, which is the float
-   storage limit of `.dta` data. ⚠️ means ≤ 1e-2, and ❌ means anything larger.
-   A ⚠️ or ❌ always gets a written reason. The code is never tuned to force
-   a match.
-
-The Stata results are committed, so the [CI workflow](.github/workflows/parity.yml)
-re-runs every book against the latest StatsPAI release on every push and every
-week, without needing Stata. A StatsPAI release that changes a number breaks
-the build.
-
----
-
-## Quick start
+## 快速开始
 
 ```bash
 git clone https://github.com/brycewang-stanford/awesome-econometric-books-in-Python.git
 cd awesome-econometric-books-in-Python
 python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python ≥ 3.10
 
-# run one chapter
+# 运行一章
 .venv/bin/python books/wooldridge-introductory-econometrics/ch15_iv_2sls.py
 
-# re-check a whole book against Stata
+# 把整本书重新与 Stata 核对一遍
 .venv/bin/python tools/compare.py books/wooldridge-introductory-econometrics
 
-# build the notebooks
+# 生成 notebook
 .venv/bin/python tools/build_notebooks.py books/wooldridge-introductory-econometrics
 ```
 
-The data come from the [`wooldridge`](https://pypi.org/project/wooldridge/)
-package, which has the same files as Stata's `bcuse`.
+## 仓库结构
 
----
+```text
+books/<book>/
+├── README.md          章节目录、Stata → StatsPAI 命令对照、已知差异
+├── chNN_<topic>.py    每章一个 StatsPAI 脚本（jupytext percent 格式）
+├── notebooks/         同一批脚本的运行结果
+├── stata/chNN.do      Stata 参照运行
+└── parity/            Stata 导出的数字和 PARITY.md
+tools/
+├── compare.py         StatsPAI 与 Stata 逐例比较
+├── build_notebooks.py 脚本 → 已运行的 notebook
+└── stata/             pex / psc：把 Stata 估计结果导出为 CSV
+```
 
-## Contributing
+## 参与贡献
 
-You can contribute in two ways: add a book to the list, or write the StatsPAI
-version of a book. [CONTRIBUTING.md](CONTRIBUTING.md) describes the folder
-layout and naming rules. If StatsPAI gets a number wrong, please open an issue at
-[StatsPAI](https://github.com/brycewang-stanford/StatsPAI/issues) with a minimal
-reproduction.
+欢迎为清单补充新教材，或为某本书编写新的 StatsPAI 章节，详见
+[CONTRIBUTING.md](CONTRIBUTING.md)。如果发现 StatsPAI 算错了某个数字，
+请到 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI/issues)
+提交 issue，并附上最小复现示例。
 
-## License
+## 许可
 
-[MIT](LICENSE). The textbooks belong to their authors and publishers. This
-repo contains only original code and links.
+代码采用 [MIT](LICENSE) 许可。各教材版权归其作者和出版社所有；本仓库不复制
+任何教材正文，只包含在公开数据上重跑书中例题的代码。

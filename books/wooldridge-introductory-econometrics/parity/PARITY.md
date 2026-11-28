@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**345 ✅ · 4 ⚠️ · 1 ❌**
+**349 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch02_simple_regression
 
@@ -13,9 +13,9 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex2_3` | EconometricResults | 2 | 2.4e-16 | 3.2e-16 | 209 | ✅ |  |
 | `ex2_4` | EconometricResults | 2 | 2.0e-15 | 6.5e-16 | 526 | ✅ |  |
-| `ex2_5` | EconometricResults | 2 | 1.2e-05 | 2.9e-05 | 173 | ✅ |  |
+| `ex2_5` | EconometricResults | 2 | 2.7e-16 | 1.3e-15 | 173 | ✅ |  |
 | `ex2_8_r2` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex2_9_r2` | scalar | 1 | 5.9e-06 |  |  | ✅ |  |
+| `ex2_9_r2` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
 | `ex2_10` | EconometricResults | 2 | 8.1e-08 | 5.3e-08 | 526 | ✅ |  |
 | `ex2_11` | EconometricResults | 2 | 4.3e-08 | 1.1e-08 | 209 | ✅ |  |
 | `ex2_12` | EconometricResults | 2 | 3.5e-16 | 6.0e-16 | 408 | ✅ |  |
@@ -46,33 +46,33 @@ relative differences over the terms of the example (constant included).
 | `ex4_1` | EconometricResults | 4 | 1.4e-07 | 3.7e-08 | 526 | ✅ |  |
 | `ex4_1_t_exper` | scalar | 1 | 1.1e-07 |  |  | ✅ |  |
 | `ex4_2a` | EconometricResults | 4 | 1.5e-13 | 2.1e-13 | 408 | ✅ |  |
-| `ex4_2b` | EconometricResults | 4 | 9.3e-06 | 4.7e-07 | 408 | ✅ |  |
+| `ex4_2b` | EconometricResults | 4 | 5.5e-16 | 6.4e-16 | 408 | ✅ |  |
 | `ex4_3` | EconometricResults | 4 | 2.4e-15 | 4.4e-15 | 141 | ✅ |  |
 | `ex4_4` | EconometricResults | 2 | 2.7e-16 | 2.5e-16 | 97 | ✅ |  |
 | `ex4_4_test` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
 | `ex4_5` | EconometricResults | 5 | 4.9e-06 | 7.8e-07 | 506 | ✅ |  |
 | `ex4_5_test` | scalar | 1 | 5.4e-05 |  |  | ✅ |  |
-| `ex4_6` | EconometricResults | 4 | 5.5e-03 | 1.7e-03 | 1534 | ⚠️ | data, not estimator: the `wooldridge` package and `bcuse` files differ in `totemp` for 2 firms (bcuse rounds 144387 to 140000, 117414 to 120000); on the bcuse file StatsPAI matches Stata to 1e-13 |
-| `ex4_7` | EconometricResults | 4 | 4.6e-07 | 3.8e-07 | 29 | ✅ |  |
-| `ex4_8` | EconometricResults | 3 | 1.7e-04 | 5.1e-05 | 32 | ⚠️ | data, not estimator: the `wooldridge` package and `bcuse` files differ in `profmarg` (bcuse rounds it to 2 decimals); on the bcuse file StatsPAI matches Stata to 1e-13 |
-| `ex4_8_ci_lo` | scalar | 1 | 1.0e-05 |  |  | ✅ |  |
-| `ex4_8_ci_hi` | scalar | 1 | 5.3e-06 |  |  | ✅ |  |
+| `ex4_6` | EconometricResults | 4 | 5.5e-14 | 3.6e-13 | 1534 | ✅ |  |
+| `ex4_7` | EconometricResults | 4 | 8.6e-16 | 1.8e-15 | 29 | ✅ |  |
+| `ex4_8` | EconometricResults | 3 | 1.8e-15 | 8.1e-16 | 32 | ✅ |  |
+| `ex4_8_ci_lo` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
+| `ex4_8_ci_hi` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec4_4_twoyear` | EconometricResults | 4 | 3.3e-14 | 2.2e-13 | 6763 | ✅ |  |
 | `sec4_4_lincom` | scalar | 1 | 3.5e-13 |  |  | ✅ |  |
 | `sec4_4_lincom_est` | scalar | 1 | 3.4e-13 |  |  | ✅ |  |
 | `sec4_4_totcoll` | EconometricResults | 4 | 3.9e-13 | 2.1e-13 | 6763 | ✅ |  |
-| `sec4_5_ur` | EconometricResults | 6 | 1.0e-05 | 1.0e-07 | 353 | ✅ |  |
-| `sec4_5_f` | scalar | 1 | 2.0e-06 |  |  | ✅ |  |
-| `sec4_5_r` | EconometricResults | 3 | 3.2e-07 | 9.3e-08 | 353 | ✅ |  |
-| `sec4_5_f_r2` | scalar | 1 | 2.0e-06 |  |  | ✅ |  |
-| `sec4_5_overall_f` | scalar | 1 | 1.5e-07 |  |  | ✅ |  |
+| `sec4_5_ur` | EconometricResults | 6 | 5.4e-14 | 4.3e-14 | 353 | ✅ |  |
+| `sec4_5_f` | scalar | 1 | 2.1e-14 |  |  | ✅ |  |
+| `sec4_5_r` | EconometricResults | 3 | 1.4e-15 | 1.2e-14 | 353 | ✅ |  |
+| `sec4_5_f_r2` | scalar | 1 | 5.6e-16 |  |  | ✅ |  |
+| `sec4_5_overall_f` | scalar | 1 | 1.2e-15 |  |  | ✅ |  |
 | `ex4_9` | EconometricResults | 6 | 6.7e-15 | 2.0e-15 | 1191 | ✅ |  |
 | `ex4_9_f` | scalar | 1 | 2.6e-15 |  |  | ✅ |  |
 | `ex4_9_r` | EconometricResults | 4 | 5.7e-15 | 2.4e-15 | 1191 | ✅ |  |
-| `ex4_10a` | EconometricResults | 2 | 2.1e-06 | 3.3e-07 | 408 | ✅ |  |
-| `ex4_10b` | EconometricResults | 4 | 3.7e-06 | 2.2e-07 | 408 | ✅ |  |
-| `ex4_10c` | EconometricResults | 6 | 1.3e-04 | 2.1e-07 | 408 | ⚠️ | data, not estimator: the `wooldridge` package and `bcuse` files differ in `bensal` for 2 schools (7th significant digit); on the bcuse file StatsPAI matches Stata to 1e-13 |
-| `ex4_10_test` | scalar | 1 | 9.4e-06 |  |  | ✅ |  |
+| `ex4_10a` | EconometricResults | 2 | 3.4e-16 | 6.9e-16 | 408 | ✅ |  |
+| `ex4_10b` | EconometricResults | 4 | 1.1e-14 | 5.0e-15 | 408 | ✅ |  |
+| `ex4_10c` | EconometricResults | 6 | 7.8e-14 | 2.6e-14 | 408 | ✅ |  |
+| `ex4_10_test` | scalar | 1 | 3.9e-15 |  |  | ✅ |  |
 | `sec4_5_hprice` | EconometricResults | 5 | 7.4e-14 | 2.5e-15 | 88 | ✅ |  |
 | `sec4_5_hprice_f` | scalar | 1 | 1.0e-14 |  |  | ✅ |  |
 
@@ -129,18 +129,18 @@ relative differences over the terms of the example (constant included).
 | `ex7_1_simple` | EconometricResults | 2 | 3.5e-16 | 4.0e-16 | 526 | ✅ |  |
 | `ex7_2` | EconometricResults | 4 | 4.6e-15 | 4.0e-15 | 141 | ✅ |  |
 | `ex7_2_simple` | EconometricResults | 2 | 9.8e-16 | 1.2e-15 | 141 | ✅ |  |
-| `ex7_3` | EconometricResults | 4 | 3.4e-06 | 3.2e-07 | 105 | ✅ |  |
+| `ex7_3` | EconometricResults | 4 | 8.2e-15 | 6.9e-16 | 105 | ✅ |  |
 | `ex7_4` | EconometricResults | 5 | 2.5e-15 | 1.4e-15 | 88 | ✅ |  |
 | `ex7_5` | EconometricResults | 7 | 3.0e-07 | 8.0e-08 | 526 | ✅ |  |
 | `ex7_6` | EconometricResults | 9 | 3.2e-07 | 8.4e-08 | 526 | ✅ |  |
 | `ex7_6_lincom` | scalar | 1 | 5.0e-07 |  |  | ✅ |  |
 | `ex7_6_inter` | EconometricResults | 9 | 3.2e-07 | 8.4e-08 | 526 | ✅ |  |
-| `ex7_8` | EconometricResults | 10 | 8.0e-04 | 7.2e-07 | 136 | ⚠️ | data, not estimator: the `wooldridge` package's `lsalary`/`lcost` differ from the bcuse .dta by up to 5e-6; this moves the tiny `lcost` coefficient (0.0008, se 0.025) by 3e-5 SEs. On Stata's own data StatsPAI matches to 1e-13 |
-| `ex7_8_f` | scalar | 1 | 6.3e-06 |  |  | ✅ |  |
+| `ex7_8` | EconometricResults | 10 | 8.0e-13 | 1.5e-14 | 136 | ✅ |  |
+| `ex7_8_f` | scalar | 1 | 1.7e-14 |  |  | ✅ |  |
 | `ex7_10` | EconometricResults | 8 | 1.6e-06 | 8.1e-08 | 526 | ✅ |  |
 | `ex7_10_f` | scalar | 1 | 2.2e-07 |  |  | ✅ |  |
-| `ex7_11` | EconometricResults | 13 | 1.3e-05 | 1.3e-07 | 330 | ✅ |  |
-| `ex7_11_f` | scalar | 1 | 3.7e-06 |  |  | ✅ |  |
+| `ex7_11` | EconometricResults | 13 | 1.4e-05 | 3.4e-08 | 330 | ✅ |  |
+| `ex7_11_f` | scalar | 1 | 3.5e-06 |  |  | ✅ |  |
 | `sec7_4` | EconometricResults | 8 | 5.3e-07 | 3.5e-09 | 366 | ✅ |  |
 | `sec7_4_chow` | scalar | 1 | 8.8e-09 |  |  | ✅ |  |
 | `sec7_4_slopes` | scalar | 1 | 6.5e-08 |  |  | ✅ |  |
@@ -202,10 +202,10 @@ relative differences over the terms of the example (constant included).
 | `ex9_4_static` | EconometricResults | 3 | 6.7e-07 | 9.0e-08 | 46 | ✅ |  |
 | `ex9_4_lagged` | EconometricResults | 4 | 8.9e-06 | 2.3e-07 | 46 | ✅ |  |
 | `sec9_5_missing` | EconometricResults | 6 | 1.2e-05 | 4.9e-07 | 136 | ✅ |  |
-| `ex9_8_all` | EconometricResults | 3 | 2.3e-08 | 7.3e-09 | 32 | ✅ |  |
-| `ex9_8_drop` | EconometricResults | 3 | 1.7e-08 | 3.9e-09 | 31 | ✅ |  |
-| `sec9_6_lad_all` | QuantileRegressionResult | 3 | 2.2e-07 | 2.7e-08 | 32 | ✅ |  |
-| `sec9_6_lad_drop` | QuantileRegressionResult | 3 | 4.0e-08 | 4.8e-09 | 31 | ✅ |  |
+| `ex9_8_all` | EconometricResults | 3 | 8.3e-13 | 3.9e-13 | 32 | ✅ |  |
+| `ex9_8_drop` | EconometricResults | 3 | 2.0e-13 | 1.9e-13 | 31 | ✅ |  |
+| `sec9_6_lad_all` | QuantileRegressionResult | 3 | 1.2e-12 | 6.6e-13 | 32 | ✅ |  |
+| `sec9_6_lad_drop` | QuantileRegressionResult | 3 | 6.5e-14 | 3.5e-14 | 31 | ✅ |  |
 | `ex9_10_all` | EconometricResults | 4 | 2.3e-05 | 3.7e-06 | 51 | ✅ |  |
 | `ex9_10_nodc` | EconometricResults | 4 | 4.9e-06 | 2.1e-06 | 50 | ✅ |  |
 
@@ -308,7 +308,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex14_1` | PanelResults | 4 | 1.8e-07 | 2.8e-08 | 162 | ✅ |  |
+| `ex14_1` | PanelResults | 4 | 3.8e-15 | 9.2e-16 | 162 | ✅ |  |
 | `ex14_2` | PanelResults | 16 | 3.7e-05 | 9.1e-09 | 4360 | ✅ |  |
 | `ex14_2_ftest` | scalar | 1 | 3.4e-07 |  |  | ✅ |  |
 | `ex14_4_pooled` | PanelResults | 15 | 4.4e-07 | 1.3e-10 | 4360 | ✅ |  |
@@ -349,8 +349,8 @@ relative differences over the terms of the example (constant included).
 | `ex15_8_sargan` | scalar | 1 | 8.8e-07 |  |  | ✅ |  |
 | `ex15_9_ols` | EconometricResults | 18 | 2.3e-13 | 6.7e-14 | 1129 | ✅ |  |
 | `ex15_9` | EconometricResults | 18 | 1.6e-11 | 1.2e-12 | 1129 | ✅ |  |
-| `ex15_10_fs` | EconometricResults | 2 | 2.0e-07 | 9.3e-10 | 45 | ✅ |  |
-| `ex15_10` | EconometricResults | 2 | 2.5e-07 | 6.1e-08 | 45 | ✅ |  |
+| `ex15_10_fs` | EconometricResults | 2 | 1.1e-15 | 3.4e-16 | 45 | ✅ |  |
+| `ex15_10` | EconometricResults | 2 | 2.2e-15 | 4.6e-15 | 45 | ✅ |  |
 
 ## ch16_simultaneous_equations
 

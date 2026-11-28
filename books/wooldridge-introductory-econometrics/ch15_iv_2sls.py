@@ -26,6 +26,18 @@
 # %%
 import statspai as sp
 import wooldridge as woo
+import pandas as pd
+
+
+def textbook_data(name):
+    """Read the textbook's own data file, the one Stata's `bcuse` loads.
+
+    A few files in the `wooldridge` package differ slightly from it (401k,
+    jtrain, mlb1, rdchem, vote1, ...), so those are read from the source.
+    """
+    url = f"http://fmwww.bc.edu/ec-p/data/wooldridge/{name}.dta"
+    df = pd.read_stata(url, convert_categoricals=False)
+    return df.astype({c: "float64" for c in df.columns if df[c].dtype == "float32"})
 
 # %% [markdown]
 # ## Example 15.1 — Return to education for married women
@@ -256,7 +268,7 @@ print(f"2SLS educ: {ex15_9.params['educ']:.4f} (se {ex15_9.std_errors['educ']:.4
 # Stata: `ivregress 2sls clscrap (chrsemp = cgrant) if year == 1988, small`
 
 # %%
-jtrain = woo.data("jtrain")
+jtrain = textbook_data("jtrain")
 jt88 = jtrain[jtrain["year"] == 1988]
 ex15_10_fs = sp.regress("chrsemp ~ cgrant", data=jt88.dropna(subset=["clscrap", "chrsemp"]))
 ex15_10 = sp.ivreg("clscrap ~ (chrsemp ~ cgrant)", data=jt88)
