@@ -279,6 +279,18 @@ print(sp.regtable(ex7_12, ex7_12_robust, model_labels=["usual SE", "robust SE"])
 # A rise in `pcnv` (proportion of prior arrests that led to conviction) of
 # 0.5 lowers the probability of arrest by about 0.077, i.e. 7.7 points.
 #
+# Adding the race dummies:
+#
+# Stata: `regress arr86 pcnv avgsen tottime ptime86 qemp86 black hispan`
+
+# %%
+ex7_12_race = sp.regress(arr + " + black + hispan", data=crime1)
+print(ex7_12_race.params[["black", "hispan"]])
+
+# %% [markdown]
+# Black men are about 17 points, and Hispanic men about 10 points, more likely
+# to be arrested than the base group, holding the other factors fixed.
+#
 # ## Section 7.6 — Program evaluation: job training and earnings
 #
 # A raw comparison suggests that training *lowers* 1998 earnings; controlling

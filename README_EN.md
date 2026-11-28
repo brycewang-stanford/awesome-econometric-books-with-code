@@ -32,8 +32,9 @@ print(ex15_1.summary())
 
 | Book | Chapters | Parity with Stata 18 | Start here |
 |---|---|---|---|
-| Wooldridge, *Introductory Econometrics* (7e) | 2–18, every data example | **349 / 350 identical** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
-| Cunningham, *Causal Inference: The Mixtape* (2021) | 2–10, the book's Stata code | **248 / 248 identical** | [books/causal-inference-mixtape](books/causal-inference-mixtape/) |
+| Wooldridge, *Introductory Econometrics* (7e) | 2–18, every data example | **368 / 369 identical** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
+| Cunningham, *Causal Inference: The Mixtape* (2021) | 2–10, every do-file in the book's `Do/` folder (simulations shown, not compared) | **312 / 312 identical** | [books/causal-inference-mixtape](books/causal-inference-mixtape/) |
+| Angrist, Pischke, *Mastering 'Metrics* (2014) | 1, 3–6, all of the authors' public Stata code and data | **425 / 427 identical**; the other 2 are a Stata precision problem | [books/mastering-metrics](books/mastering-metrics/) |
 
 Each edition has one Python script per chapter (also as an executed notebook),
 the matching Stata do-file, and a parity report. "Identical" means
@@ -42,7 +43,27 @@ coefficients, standard errors, N and test statistics agree to a relative
 one open case in Wooldridge is Example 17.5 (Heckman two-step): the
 coefficients are identical, but StatsPAI reports N = 428 (the selected sample)
 while Stata reports 753 (the probit sample). StatsPAI issues found along the
-way are collected in [StatsPAI问题汇总.md](StatsPAI问题汇总.md) (in Chinese).
+way are collected in [StatsPAI问题汇总.md](StatsPAI问题汇总.md) (Wooldridge, Mixtape) and
+[StatsPAI问题汇总-mastering-metrics.md](StatsPAI问题汇总-mastering-metrics.md) (in Chinese).
+
+## Next up: books to translate into StatsPAI
+
+In priority order. Each book has Stata or R code and data released by its
+authors or publisher; each StatsPAI edition will be checked against Stata
+example by example, like the two above.
+
+| # | Book | Official code | Data | Main methods |
+|:-:|---|---|---|---|
+| 1 | Angrist, Pischke, *Mastering 'Metrics* (2014) ✅ [done](books/mastering-metrics/) | 📊 [one do-file bundle per table](https://www.masteringmetrics.com/resources/) | [all data](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | Randomized trials, regression, IV, RD, DiD |
+| 2 | Angrist, Pischke, *Mostly Harmless Econometrics* (2009) | 📊 [MHE Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive) · 🐍📘📊 [community](https://github.com/vikjam/mostly-harmless-replication) | with the code (.dta) | Matching, 2SLS, robust and clustered SEs, RD, DiD |
+| 3 | Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD* (2020, 2024) | 🐍📘📊 [Foundations](https://github.com/rdpackages-replication/CIT_2020_CUP) · [Extensions](https://github.com/rdpackages-replication/CIT_2024_CUP) | with the code (.dta / .csv) | rdrobust, rddensity, rdplot, local randomization |
+| 4 | Hill, Griffiths, Lim, *Principles of Econometrics* 5e (Adkins, Hill, *Using Stata for POE5*) | 📊 [all do-files](https://www.stata.com/texts/s4poe5/s4poe5_dofiles.zip) | [all Stata data](https://www.stata.com/texts/s4poe5/s4poe5_statadata.zip) | OLS, ARCH/GARCH, VAR/VEC, unit roots, panel, limited dependent variables |
+| 5 | Cameron, Trivedi, *Microeconometrics Using Stata* 2e (2022) | 📊 [mus2.zip](https://www.stata-press.com/data/mus2/mus2.zip) (do-files and data) | with the code | Count models, quantile regression, nonlinear panel, GMM, bootstrap, lasso |
+| 6 | Hernán, Robins, *Causal Inference: What If* (2020) | 📊 [Stata](https://miguelhernan.org/s/stata_part2.zip) · 📘 [R](https://miguelhernan.org/s/Rcode_WhatIf_part2.zip) · 🐍 [Python](https://github.com/jrfiedler/causal_inference_python_code) · 📘📊 [Murray](https://remlapmot.github.io/cibookex-r/) | [nhefs.dta](https://miguelhernan.org/s/nhefs.dta) | IPW, g-formula, propensity scores, IV, g-estimation, survival |
+| 7 | Stock, Watson, *Introduction to Econometrics* 4e (2019) | 📊 [replication files](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) · 📘 [*Econometrics with R*](https://www.econometrics-with-r.org/) | same page | HAC SEs, panel, IV, time series |
+| 8 | Huntington-Klein, *The Effect* 2e (2025) | 🐍📘📊 inside [each chapter](https://theeffectbook.net/) | [causaldata](https://github.com/NickCH-K/causaldata) | Matching, DiD, event study, fixed effects, synthetic control |
+| 9 | Hansen, *Econometrics* (2022) | 📘📊 + MATLAB [all programs](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip) | [all data](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | GMM, bootstrap, nonparametrics, threshold models |
+| 10 | Wooldridge, *Econometric Analysis of Cross Section and Panel Data* 2e (2010) | 📊 [UCLA OARC examples](https://stats.oarc.ucla.edu/stata/examples/eacspd/) (some chapters) | [Stata data](https://www.stata.com/texts/eacsap/) | Graduate companion to Wooldridge's introductory book |
 
 ## The Python version: StatsPAI
 
@@ -93,10 +114,11 @@ read the executed notebooks in `notebooks/`.
 | [*Using Python for Introductory Econometrics*](http://www.upfie.net/) (2e, 2024) | Heiss, Brunner | 🐍 [code](https://github.com/danielbr2/U.FIE) | 🆓 | |
 | [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | 📘 | 🆓 | |
 | [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) (companion to Stock & Watson) | Hanck, Arnold, Gerber, Schmelzer | 📘 [code](https://github.com/mca91/EconometricsWithR) | 🆓 | |
+| [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | 📊 [replication files and data](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) | | |
 | [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 supplements | | |
 | [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) (for POE 4e) | Colonescu | 📘 [data](https://github.com/ccolonescu/PoEdata) | 🆓 | |
 | [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | 📊 [files](https://www.stata.com/texts/s4poe5/) | | |
-| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | 📘📊 + MATLAB | | |
+| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | 📘📊 + MATLAB [programs](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip), [data](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | | |
 | [*Probability and Statistics for Economists*](https://users.ssc.wisc.edu/~behansen/probability/) (2022) | Hansen | 📘 | | |
 | [*Applied Econometrics with R*](https://www.zeileis.org/teaching/AER/) (2008) | Kleiber, Zeileis | 📘 [AER](https://cran.r-project.org/package=AER) | | |
 | [*An Introduction to Modern Econometrics Using Stata*](https://www.stata.com/bookstore/modern-econometrics-stata/) (2e, 2026) | Baum | 📊 [data](https://www.stata-press.com/data/imeus2.html) | | |
@@ -110,13 +132,13 @@ read the executed notebooks in `notebooks/`.
 | Book | Authors | Code | | StatsPAI |
 |---|---|---|:-:|:-:|
 | [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 2nd ed. *The Remix* online) | Cunningham | 🐍📘📊 [code](https://github.com/scunning1975/mixtape) | 🆓 | [✅](books/causal-inference-mixtape/) |
-| [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [code](https://github.com/NickCH-K/causalbook) | 🆓 | |
+| [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [data](https://github.com/NickCH-K/causaldata) | 🆓 | |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | 🐍 [code](https://github.com/matheusfacure/python-causality-handbook) | 🆓 | |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | 🐍 [code](https://github.com/matheusfacure/causal-inference-in-python-code) | | |
-| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | 🐍📘📊 [community](https://github.com/vikjam/mostly-harmless-replication) | | |
-| [*Mastering 'Metrics*](https://www.masteringmetrics.com/) (2014) | Angrist, Pischke | 📊 [do-files](https://www.masteringmetrics.com/resources/) | | |
-| [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | 🐍📘📊 + SAS | 🆓 | |
-| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 [code](https://github.com/rdpackages-replication/CIT_2020_CUP) | 🆓 | |
+| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | 📊 [official](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), 🐍📘📊 [community](https://github.com/vikjam/mostly-harmless-replication) | | |
+| [*Mastering 'Metrics*](https://www.masteringmetrics.com/) (2014) | Angrist, Pischke | 📊 [do-files](https://www.masteringmetrics.com/resources/), [data](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | | [✅](books/mastering-metrics/) |
+| [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | 🐍📘📊 + SAS [code and data](https://miguelhernan.org/whatifbook) | 🆓 | |
+| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 code: [2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 🆓 | |
 | [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | 🐍📘 [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 🆓 | |
 | [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | 📘 [code](https://github.com/r-causal/causal-inference-in-R) | 🆓 | |
 
@@ -124,7 +146,8 @@ read the executed notebooks in `notebooks/`.
 
 | Book | Authors | Code | | StatsPAI |
 |---|---|---|:-:|:-:|
-| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 2 vols) | Cameron, Trivedi | 📊 [data](https://www.stata-press.com/data/mus2.html) | | |
+| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 2 vols) | Cameron, Trivedi | 📊 [do-files and data](https://www.stata-press.com/data/mus2.html) | | |
+| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | 📊 [data](https://www.stata.com/texts/eacsap/), [UCLA examples](https://stats.oarc.ucla.edu/stata/examples/eacspd/) | | |
 | [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | 📊 [programs](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) | | |
 | [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | 📘 [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) | | |
 | [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | 📊 SPost13 | | |

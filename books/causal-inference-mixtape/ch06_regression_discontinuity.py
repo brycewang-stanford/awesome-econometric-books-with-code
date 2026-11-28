@@ -26,6 +26,7 @@
 # %%
 import matplotlib.pyplot as plt
 import numpy as np
+import pandas as pd
 import statspai as sp
 from mixtape_data import read_data
 
@@ -39,6 +40,97 @@ def three(formula_lhs_rhs, data, **kw):
 
 
 # %% [markdown]
+# ## Simulated discontinuities (`rdd_simulate1.do`–`rdd_simulate4.do`; illustration, no parity)
+#
+# The chapter opens with simulated data (Stata code by Marcelo Perraillon).
+# Stata's and NumPy's random numbers differ, so the draws differ from the
+# book's; the lessons do not.
+#
+# **Continuity and a jump.** A test score $X \sim N(50, 25)$, censored at 0 and
+# 100; treatment if $X > 50$. The potential outcome $Y^1$ is continuous at the
+# cutoff; the observed outcome jumps by 40 there.
+#
+# Stata: `gen y1 = 25 + 0*D + 1.5*x + rnormal(0, 20)`, then
+# `gen y = 25 + 40*D + 1.5*x + rnormal(0, 20)` and `lfit` on each side.
+
+# %%
+rng = np.random.default_rng(1234567)
+x = np.clip(rng.normal(50, 25, size=1000), 0, None)
+x = x[x <= 100]
+sim = pd.DataFrame({"x": x, "D": (x > 50).astype(int)})
+sim["y1"] = 25 + 0 * sim["D"] + 1.5 * sim["x"] + rng.normal(0, 20, size=len(sim))
+sim["y"] = 25 + 40 * sim["D"] + 1.5 * sim["x"] + rng.normal(0, 20, size=len(sim))
+
+fig, axes = plt.subplots(1, 2, figsize=(11, 4), sharey=True)
+for ax, col, title in [(axes[0], "y1", "Potential outcome $Y^1$: continuous"),
+                       (axes[1], "y", "Observed outcome: a jump of 40")]:
+    for side, color in [(0, "gray"), (1, "steelblue")]:
+        part = sim[sim["D"] == side]
+        ax.scatter(part["x"], part[col], s=4, color=color)
+        line = sp.regress(f"{col} ~ x", data=part)
+        grid = np.linspace(part["x"].min(), part["x"].max(), 50)
+        ax.plot(grid, line.params["Intercept"] + line.params["x"] * grid, color="red")
+    ax.axvline(50, color="black", ls=":")
+    ax.set_title(title)
+    ax.set_xlabel("Test score (X)")
+plt.show()
+print(sp.regress("y ~ D + x", data=sim).params.round(2).to_dict())
+
+# %% [markdown]
+# **Nonlinearity mistaken for a discontinuity.** Now $X \sim N(100, 50)$, the
+# cutoff is 140 and there is no treatment effect, but $Y$ is quadratic in $X$.
+# A linear fit "finds" a jump; a cubic, or a cubic with different
+# coefficients on each side, does not.
+#
+# Stata:
+# ```stata
+# gen y = 10000 + 0*D - 100*x + x2 + rnormal(0, 1000)
+# reg y D x
+# reg y D x x2 x3
+# reg y D##c.(x x2 x3)
+# ```
+# (the last one is run below with $x$ centred at the cutoff; see the comment)
+
+# %%
+rng = np.random.default_rng(1234567)
+x = np.clip(rng.normal(100, 50, size=1000), 0, None)
+x = x[x <= 280]
+nl = pd.DataFrame({"x": x, "D": (x > 140).astype(int)})
+nl["x2"], nl["x3"] = nl["x"] ** 2, nl["x"] ** 3
+nl["y"] = 10000 + 0 * nl["D"] - 100 * nl["x"] + nl["x2"] + rng.normal(0, 1000, size=len(nl))
+
+# With different polynomials on each side, D is the gap where the polynomial
+# terms are zero. The book's `D##c.(x x2 x3)` uses raw x, so its D is the gap
+# at x = 0, far from the data; centring x at the cutoff makes D the jump at 140.
+nl["xc"] = nl["x"] - 140
+nl["xc2"], nl["xc3"] = nl["xc"] ** 2, nl["xc"] ** 3
+fits = {
+    "linear": sp.regress("y ~ D + x", data=nl),
+    "cubic": sp.regress("y ~ D + x + x2 + x3", data=nl),
+    "cubic, each side": sp.regress("y ~ D * (xc + xc2 + xc3)", data=nl),
+}
+book_interacted = sp.regress("y ~ D * (x + x2 + x3)", data=nl)
+print(f"book's uncentred D##c.(x x2 x3): D = {book_interacted.params['D']:.0f} "
+      f"(se {book_interacted.std_errors['D']:.0f}), the gap at x = 0")
+print(pd.DataFrame({k: {"D": f.params["D"], "se(D)": f.std_errors["D"]} for k, f in fits.items()}).T.round(1))
+
+fig, axes = plt.subplots(1, 3, figsize=(14, 4), sharey=True)
+for ax, (name, fit) in zip(axes, fits.items()):
+    ax.scatter(nl["x"], nl["y"], s=4, color="gray")
+    order = nl.sort_values("x")
+    yhat = pd.Series(fit.fitted_values(), index=nl.index).loc[order.index]
+    for side in (0, 1):
+        mask = order["D"] == side
+        ax.plot(order.loc[mask, "x"], yhat[mask], color="red")
+    ax.axvline(140, color="black", ls=":")
+    ax.set_title(f"{name}: D = {fit.params['D']:.0f}")
+    ax.set_xlabel("Test score (X)")
+plt.show()
+
+# %% [markdown]
+# The linear model reports a large, significant "effect" at the cutoff that
+# is only curvature; both cubic specifications put the jump at 140 near zero.
+#
 # ## 6.1 — Close elections only (`lmb_1.do`)
 #
 # ```stata

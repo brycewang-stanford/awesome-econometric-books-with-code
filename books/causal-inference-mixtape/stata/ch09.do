@@ -1,6 +1,6 @@
 * Cunningham, Causal Inference: The Mixtape (2021), Chapter 9 -- Stata reference run.
-* The book's code (castle_1.do, castle_2.do, castle_5.do, abortion_dd.do,
-* abortion_ddd.do) plus the export lines. These regressions carry dozens of
+* The book's code (castle_1.do, castle_2.do, castle_4.do, castle_5.do, abortion_dd.do,
+* abortion_ddd.do, abortion_dd2.do, abortion_ddd2.do) plus the export lines. These regressions carry dozens of
 * fixed-effect and trend dummies, some dropped for collinearity, so the
 * coefficients the book reports (post, the leads and lags, the repeal-by-year
 * interactions) are exported one by one with psc.
@@ -99,5 +99,46 @@ forvalues y = 1986/2000 {
     }
 }
 psc ex9_5_n e(N)
+
+* 9.6 DD for black women 20-24 (abortion_dd2.do)
+use "$mixtape/abortion.dta", clear
+char year[omit] 1985
+xi: reg lnr i.repeal*i.year i.fip acc ir pi alcohol crack poverty income ur if (race==2 & sex==2 & age==20) [aweight=totpop], cluster(fip)
+forvalues y = 1986/2000 {
+    capture local se = _se[_IrepXyea_1_`y']
+    if _rc == 0 & `se' > 0 {
+        psc ex9_6_dd_`y' _b[_IrepXyea_1_`y']
+        psc ex9_6_dd_`y'_se _se[_IrepXyea_1_`y']
+    }
+}
+psc ex9_6_n e(N)
+
+* 9.6 DDD: 20-24 vs 25-29 year-olds (abortion_ddd2.do)
+use "$mixtape/abortion.dta", clear
+gen younger2 = 0
+replace younger2 = 1 if age == 20
+gen yr2 = (repeal==1) & (younger2==1)
+gen wm = (wht==1) & (male==1)
+gen wf = (wht==1) & (male==0)
+gen bm = (wht==0) & (male==1)
+gen bf = (wht==0) & (male==0)
+char year[omit] 1985
+char repeal[omit] 0
+char younger2[omit] 0
+char fip[omit] 1
+char fa[omit] 0
+char yr2[omit] 0
+xi: reg lnr i.repeal*i.year i.younger2*i.repeal i.younger2*i.year i.yr2*i.year i.fip*t acc pi ir alcohol crack poverty income ur if bf==1 & (age==20 | age==25) [aweight=totpop], cluster(fip)
+forvalues y = 1986/2000 {
+    capture local se = _se[_Iyr2Xyea_1_`y']
+    if _rc == 0 & `se' > 0 {
+        psc ex9_7_ddd_`y' _b[_Iyr2Xyea_1_`y']
+        psc ex9_7_ddd_`y'_se _se[_Iyr2Xyea_1_`y']
+    }
+}
+psc ex9_7_n e(N)
+
+* 9.7 Baker's simulation (baker.do) uses Stata's random numbers; the Python
+* notebook redraws the same process with NumPy, so there is nothing to compare.
 
 parity_close

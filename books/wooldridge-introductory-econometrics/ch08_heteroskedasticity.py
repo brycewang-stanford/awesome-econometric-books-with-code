@@ -85,6 +85,14 @@ crime1 = woo.data("crime1")
 crime1["avgsensq"] = crime1["avgsen"] ** 2
 included = "pcnv + ptime86 + qemp86 + inc86 + black + hispan"
 
+# The unrestricted model, with usual and robust standard errors
+# Stata: `regress narr86 pcnv avgsen avgsensq ptime86 qemp86 inc86 black hispan[, vce(robust)]`
+full = "narr86 ~ pcnv + avgsen + avgsensq + ptime86 + qemp86 + inc86 + black + hispan"
+ex8_3_full = sp.regress(full, data=crime1)
+ex8_3_full_robust = sp.regress(full, data=crime1, robust="hc1")
+print(sp.regtable(ex8_3_full, ex8_3_full_robust, model_labels=["usual SE", "robust SE"]))
+
+# %%
 restricted = sp.regress(f"narr86 ~ {included}", data=crime1)
 crime1["utilde"] = restricted.residuals()
 

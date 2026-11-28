@@ -94,6 +94,8 @@ regress arr86 pcnv avgsen tottime ptime86 qemp86
 pex ex7_12
 regress arr86 pcnv avgsen tottime ptime86 qemp86, vce(robust)
 pex ex7_12_robust
+regress arr86 pcnv avgsen tottime ptime86 qemp86 black hispan
+pex ex7_12_race
 
 * Section 7.6: job training and earnings
 bcuse jtrain98, clear nodesc

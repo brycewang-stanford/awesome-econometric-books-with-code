@@ -1,6 +1,8 @@
 * Cunningham, Causal Inference: The Mixtape (2021), Chapter 2 -- Stata reference run.
 * The book's code (yule.do, reganat.do) plus the export lines (pex/psc) that feed
 * ../parity/stata_results/ch02.csv. Run from this folder.
+* ols.do, ols2.do, ols3.do and cluster1.do ... cluster4b.do are simulations that use
+* Stata's random numbers; the Python notebook redraws them with NumPy (no parity).
 * Data: set the global mixtape to a local copy of the book's files to avoid
 * downloading them; by default they are read from the book's repository.
 version 18

@@ -102,6 +102,12 @@ pex ex15_5
 ivregress 2sls lwage exper expersq (educ = motheduc fatheduc), vce(robust) small
 endoglast
 pex ex15_5_robust
+* Example 15.8: huseduc as a third instrument
+ivregress 2sls lwage exper expersq (educ = motheduc fatheduc huseduc), small
+estat overid
+psc ex15_8_hus_sargan r(sargan)
+endoglast
+pex ex15_8_hus
 
 * Example 15.6
 use `wage2', clear

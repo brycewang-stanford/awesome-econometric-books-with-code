@@ -1,5 +1,5 @@
 * Cunningham, Causal Inference: The Mixtape (2021), Chapter 10 -- Stata reference run.
-* The book's code (synth_1.do ... synth_3.do, texas_synth.do) plus the export
+* The book's code (synth_1.do ... synth_7.do, texas_synth.do) plus the export
 * lines. The book saves every fit to .dta files under ../data/synth; here the results are
 * read from e() instead, which holds the same numbers.
 * Packages: synth (ssc install synth).
@@ -37,7 +37,8 @@ forvalues i = 1/16 {
     psc ex10_1_gap_`y' YT[`i', 1] - YS[`i', 1]
 }
 
-* 10.2 Placebo inference: the post/pre RMSPE ratio of every state (synth_2.do, synth_3.do)
+* 10.2 Placebo inference: the post/pre RMSPE ratio of every state (synth_3.do ... synth_6.do;
+* synth_7.do draws the placebo gaps, a figure only)
 * As in the book, "pre" is 1985-1993 and "post" 1994-2000.
 local statelist 1 2 4 5 6 8 9 10 11 12 13 15 16 17 18 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 45 46 47 48 49 51 53 55
 tempname R

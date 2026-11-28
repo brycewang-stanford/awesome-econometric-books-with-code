@@ -84,6 +84,14 @@ local smax = r(max)
 regress rdintens sales profmarg if sales < `smax'
 pex ex9_8_drop
 
+* Example 9.9: R&D intensity in logs
+regress lrd lsales profmarg
+pex ex9_9_all
+test lsales = 1
+psc ex9_9_unit r(F)
+regress lrd lsales profmarg if sales < `smax'
+pex ex9_9_drop
+
 * Section 9.6: least absolute deviations
 qreg rdintens sales profmarg
 pex sec9_6_lad_all

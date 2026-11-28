@@ -31,6 +31,10 @@ psc ex8_2_f_robust r(F)
 * Example 8.3: usual and robust LM tests for avgsen, avgsensq
 bcuse crime1, clear nodesc
 gen avgsensq = avgsen^2
+regress narr86 pcnv avgsen avgsensq ptime86 qemp86 inc86 black hispan
+pex ex8_3_full
+regress narr86 pcnv avgsen avgsensq ptime86 qemp86 inc86 black hispan, vce(robust)
+pex ex8_3_full_robust
 regress narr86 pcnv ptime86 qemp86 inc86 black hispan
 predict utilde, residuals
 regress utilde pcnv ptime86 qemp86 inc86 black hispan avgsen avgsensq

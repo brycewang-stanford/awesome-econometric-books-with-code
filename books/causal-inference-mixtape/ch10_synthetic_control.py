@@ -99,7 +99,7 @@ plt.legend()
 plt.show()
 
 # %% [markdown]
-# ## 10.2 — Placebo inference (`synth_2.do`, `synth_3.do`)
+# ## 10.2 — Placebo inference (`synth_3.do`–`synth_7.do`)
 #
 # Re-assign the "treatment" to each state in turn, fit its synthetic control,
 # and compare the ratio of post- to pre-period RMSPE. Texas's ratio is the
@@ -118,16 +118,20 @@ statelist = [1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23
              49, 51, 53, 55]
 
 
-def rmspe_ratio(unit):
+def placebo_gap(unit):
     placebo = sp.synth(texas, outcome="bmprison", unit="statefip", time="year", treated_unit=unit,
                        treatment_time=1994, special_predictors=predictors,
                        v_method="regression", placebo=False)
     w = placebo.model_info["weights"].set_index("unit")["weight"].round(3)
-    g = wide[unit] - synthetic(w[w > 0])
+    return wide[unit] - synthetic(w[w > 0])
+
+
+def rmspe_ratio(g):
     return np.sqrt((g.loc[1994:] ** 2).mean()) / np.sqrt((g.loc[:1993] ** 2).mean())
 
 
-ratios = pd.Series({s: rmspe_ratio(s) for s in statelist}).sort_values(ascending=False)
+gaps = pd.DataFrame({s: placebo_gap(s) for s in statelist})
+ratios = gaps.apply(rmspe_ratio).sort_values(ascending=False)
 for state, ratio in ratios.items():
     globals()[f"ex10_2_ratio_{state}"] = ratio
 ex10_2_ratio_tx = ratios[48]
@@ -141,4 +145,18 @@ print(f"Texas: ratio {ex10_2_ratio_tx:.2f}, rank {list(ratios.index).index(48) +
 plt.hist(ratios, bins=20, color="lightgray", edgecolor="black")
 plt.axvline(ex10_2_ratio_tx, color="red")
 plt.xlabel("Post/pre RMSPE ratio")
+plt.show()
+
+# %% [markdown]
+# All the placebo gaps on one picture (`synth_7.do`), Texas in black.
+
+# %%
+for state in statelist:
+    if state != 48:
+        plt.plot(gaps.index, gaps[state], color="gray", lw=0.5)
+plt.plot(gaps.index, gaps[48], color="black", lw=2, label="Texas")
+plt.axhline(0, ls="--", color="black", lw=0.8)
+plt.axvline(1993, ls="--", color="black", lw=0.8)
+plt.ylabel("Gap in black male prisoner prediction error")
+plt.legend()
 plt.show()

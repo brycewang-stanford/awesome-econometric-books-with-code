@@ -28,6 +28,10 @@ psc ex11_5_natural nr[1,1]
 * Example 11.6: fertility in first differences
 bcuse fertil3, clear nodesc
 tsset year
+regress gfr L.gfr
+pex ex11_6_ar_gfr
+regress pe L.pe
+pex ex11_6_ar_pe
 regress D.gfr D.pe
 pex ex11_6
 regress D.gfr D.pe LD.pe L2D.pe
@@ -45,5 +49,11 @@ regress lhrwage loutphr t
 pex ex11_7_levels
 regress D.lhrwage D.loutphr
 pex ex11_7
+
+* Example 11.8: fertility equation with the lagged dependent variable
+bcuse fertil3, clear nodesc
+tsset year
+regress D.gfr D.pe LD.pe L2D.pe LD.gfr
+pex ex11_8
 
 parity_close

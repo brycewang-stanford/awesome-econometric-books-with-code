@@ -6,7 +6,7 @@ set more off
 adopath + "../../../tools/stata"
 
 * Load every dataset first: bcuse clears programs defined in memory.
-foreach d in mroz openness prison {
+foreach d in mroz openness consump prison {
     tempfile `d'
     bcuse `d', clear nodesc
     save ``d''
@@ -68,6 +68,19 @@ pex ex16_6_fs
 ivregress 2sls inf lpcinc (open = lland), small
 endoglast
 pex ex16_6
+
+* Example 16.7: testing the permanent income hypothesis
+use `consump', clear
+tsset year
+ivregress 2sls gc (gy r3 = L.gc L.gy L.r3), small
+test gy r3
+psc ex16_7_ftest r(F)
+predict uh if e(sample), residuals
+endoglast
+pex ex16_7
+ivregress 2sls gc L.uh (gy r3 = L.gc L.gy L.r3), small
+endoglast
+pex ex16_7_serial
 
 * Example 16.8: prison population and violent crime
 use `prison', clear

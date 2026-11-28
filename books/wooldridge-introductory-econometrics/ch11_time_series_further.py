@@ -104,15 +104,27 @@ print(f"Estimated natural rate of unemployment: {ex11_5_natural:.2f}%")
 # `gfr` and `pe` look like unit-root processes, so Example 10.4 is re-estimated
 # in first differences, first without and then with two lags of $\Delta pe$.
 #
+# The first-order autocorrelations of the levels show why: both are close to one.
+#
 # Stata:
 # ```stata
 # tsset year
+# regress gfr L.gfr
+# regress pe L.pe
 # regress D.gfr D.pe
 # regress D.gfr D.pe LD.pe L2D.pe
 # ```
 
 # %%
 fertil3 = woo.data("fertil3")
+fertil3["gfr_lag"] = sp.lag(fertil3, "gfr", 1, time="year")
+fertil3["pe_lag"] = sp.lag(fertil3, "pe", 1, time="year")
+ex11_6_ar_gfr = sp.regress("gfr ~ gfr_lag", data=fertil3)
+ex11_6_ar_pe = sp.regress("pe ~ pe_lag", data=fertil3)
+print(f"rho(gfr) = {ex11_6_ar_gfr.params['gfr_lag']:.3f}, "
+      f"rho(pe) = {ex11_6_ar_pe.params['pe_lag']:.3f}")
+
+# %%
 fertil3["d_gfr"] = sp.diff(fertil3, "gfr", time="year")
 fertil3["d_pe"] = sp.diff(fertil3, "pe", time="year")
 fertil3[["d_pe_1", "d_pe_2"]] = sp.lag(fertil3, "d_pe", [1, 2], time="year")
@@ -150,3 +162,21 @@ print(sp.regtable(ex11_7_levels, ex11_7, model_labels=["Levels + trend", "First 
 # The levels regression suffers from highly persistent series (its residuals
 # are strongly autocorrelated); the regression in differences is the one to
 # read.
+#
+# ## Example 11.8 — Fertility equation: is the model dynamically complete?
+#
+# Add the lagged dependent variable to the differenced model of Example 11.6.
+# If $\Delta gfr_{t-1}$ matters, the distributed lag alone was not dynamically
+# complete.
+#
+# Stata: `regress D.gfr D.pe LD.pe L2D.pe LD.gfr`
+
+# %%
+fertil3["d_gfr_1"] = sp.lag(fertil3, "d_gfr", 1, time="year")
+ex11_8 = sp.regress("d_gfr ~ d_pe + d_pe_1 + d_pe_2 + d_gfr_1", data=fertil3)
+print(ex11_8.summary())
+
+# %% [markdown]
+# The coefficient on $\Delta gfr_{t-1}$ is about 0.30 with a t statistic near
+# 2.8: the earlier model was not dynamically complete, so its errors are
+# serially correlated.

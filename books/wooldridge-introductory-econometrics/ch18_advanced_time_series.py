@@ -249,6 +249,38 @@ print(pd.DataFrame({"RMSE": [ex18_9_rmse_ar1, ex18_9_rmse_adl],
 # %% [markdown]
 # Adding lagged inflation lowers both the RMSE and the MAE out of sample.
 #
+# ## Example 18.10 — Two-year-ahead forecast for the unemployment rate
+#
+# Forecasting 1998 from 1996 with the AR(1) + lagged inflation model needs
+# forecasts of both 1997 unemployment and 1997 inflation. Inflation comes from
+# its own AR(1), estimated on the same years.
+#
+# Stata:
+# ```stata
+# regress inf inf_1 if year <= 1996
+# scalar inf97 = _b[_cons] + _b[inf_1]*inf[1996]
+# * then, with the AR(1) + inf_1 model of Example 18.8:
+# scalar unem98 = _b[_cons] + _b[unem_1]*unem97hat + _b[inf_1]*inf97
+# ```
+
+# %%
+ex18_10_inf_ar1 = sp.regress("inf ~ inf_1", data=est)
+y1996 = phillips[phillips["year"] == 1996].iloc[0]
+ex18_10_inf1997 = (ex18_10_inf_ar1.params["Intercept"]
+                   + ex18_10_inf_ar1.params["inf_1"] * y1996["inf"])
+b = ex18_8_adl.params
+ex18_10_unem1998 = (b["Intercept"] + b["unem_1"] * ex18_8_f_adl
+                    + b["inf_1"] * ex18_10_inf1997)
+print(f"inflation forecast for 1997:            {ex18_10_inf1997:.2f}")
+print(f"unemployment forecast for 1997 (18.8):  {ex18_8_f_adl:.2f}")
+print(f"two-year-ahead forecast for 1998:       {ex18_10_unem1998:.2f}")
+print(f"actual 1998 unemployment:               "
+      f"{phillips.loc[phillips['year'] == 1998, 'unem'].iloc[0]:.1f}")
+
+# %% [markdown]
+# The two-year-ahead forecast is about 5.37; unemployment actually fell to 4.5
+# in 1998. Forecast errors compound as the horizon grows.
+#
 # ## Section 18.5 — A vector autoregression
 #
 # The two forecasting equations of a VAR(1) in `unem` and `inf`; its

@@ -134,6 +134,57 @@ print(ex16_6.summary())
 # more percentage point of openness lowers inflation by about a third of a
 # point.
 #
+# ## Example 16.7 — Testing the permanent income hypothesis
+#
+# Campbell and Mankiw (1990): under the pure permanent income hypothesis,
+# consumption growth `gc` is unpredictable, so the growth of disposable income
+# `gy` and the real interest rate `r3` should not explain it. Both are
+# endogenous; their lags, and lagged consumption growth, are the instruments
+# (annual US data, 1959–1995).
+#
+# Stata:
+# ```stata
+# tsset year
+# ivregress 2sls gc (gy r3 = L.gc L.gy L.r3), small
+# test gy r3
+# ```
+
+# %%
+consump = woo.data("consump")      # gc_1, gy_1, r3_1 are the first lags
+ex16_7 = sp.ivreg("gc ~ (gy + r3 ~ gc_1 + gy_1 + r3_1)", data=consump)
+print(ex16_7.summary())
+ex16_7_ftest = sp.test(ex16_7, ["gy = 0", "r3 = 0"])
+print(f"H0: gy and r3 do not matter, F = {ex16_7_ftest['statistic']:.2f}, "
+      f"p = {ex16_7_ftest['pvalue']:.4f}")
+
+# %% [markdown]
+# A 1 percent rise in income growth raises consumption growth by about 0.59
+# percent, strong evidence against the pure PIH; the real interest rate does
+# not matter.
+#
+# ### Serial correlation after 2SLS (Section 15.7)
+#
+# Add the lagged 2SLS residual and re-estimate by 2SLS. Here $\hat u_{t-1}$ is
+# an exact linear combination of the instruments ($gc_{t-1}$, $gy_{t-1}$,
+# $r3_{t-1}$ and the constant), so one instrument drops out and the model
+# becomes just identified. Stata notes "L.r3 omitted because of collinearity";
+# StatsPAI gives the same estimates.
+#
+# Stata:
+# ```stata
+# predict uh if e(sample), residuals
+# ivregress 2sls gc L.uh (gy r3 = L.gc L.gy L.r3), small
+# ```
+
+# %%
+consump.loc[ex16_7.sample_index, "uh"] = ex16_7.residuals()
+consump["uh_1"] = consump["uh"].shift(1)       # rows are consecutive years
+ex16_7_serial = sp.ivreg("gc ~ uh_1 + (gy + r3 ~ gc_1 + gy_1 + r3_1)", data=consump)
+print(f"rho = {ex16_7_serial.params['uh_1']:.3f} (se {ex16_7_serial.std_errors['uh_1']:.3f})")
+
+# %% [markdown]
+# No evidence of AR(1) serial correlation.
+#
 # ## Example 16.8 — Effect of prison population on violent crime rates
 #
 # Levitt (1996): yearly growth of violent crime on growth of the prison

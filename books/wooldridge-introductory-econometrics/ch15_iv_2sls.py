@@ -236,6 +236,22 @@ print(f"n R-squared = {aux.nobs * aux.r2:.4f}")
 # $nR^2 \approx 0.378$ with a $\chi^2_1$ p-value of about 0.54: the
 # overidentifying restriction is not rejected.
 #
+# Adding the husband's education as a third instrument:
+#
+# Stata: `ivregress 2sls lwage exper expersq (educ = motheduc fatheduc huseduc), small`,
+# then `estat overid`
+
+# %%
+ex15_8_hus = sp.ivreg("lwage ~ exper + expersq + (educ ~ motheduc + fatheduc + huseduc)",
+                      data=mroz)
+ex15_8_hus_sargan = sp.estat(ex15_8_hus, "overid", print_results=False)["statistic"]
+print(f"2SLS educ: {ex15_8_hus.params['educ']:.4f} (se {ex15_8_hus.std_errors['educ']:.4f})")
+print(f"Sargan nR-squared, 2 df: {ex15_8_hus_sargan:.3f}")
+
+# %% [markdown]
+# The estimate rises to about 0.080 and is more precise; the two
+# overidentifying restrictions are still not rejected (p about 0.57).
+#
 # ## Example 15.9 — Effect of education on fertility
 #
 # Parents' education as instruments for a woman's education, with age, race,

@@ -74,6 +74,20 @@ print(lsdv.params[["d88", "d89", "grant", "grant_1"]])
 print(ex14_1.params)
 
 # %% [markdown]
+# ### Without the lagged grant
+#
+# If the grant only works with a lag, dropping `grant_1` hides the effect.
+#
+# Stata: `xtreg lscrap d88 d89 grant, fe`
+
+# %%
+ex14_1_nolag = sp.panel(jtrain, "lscrap ~ d88 + d89 + grant",
+                        entity="fcode", time="year", method="fe")
+print(ex14_1_nolag.summary())
+
+# %% [markdown]
+# The contemporaneous grant effect is now only about −0.08 and insignificant.
+#
 # ## Example 14.2 — Has the return to education changed over time?
 #
 # Education is constant for these men (1980–1987), so its level effect is
@@ -103,6 +117,26 @@ print(ex14_2.summary())
 # %%
 ex14_2_ftest = sp.test(ex14_2, [f"{v}=0" for v in inter])
 print(ex14_2_ftest)
+
+# %% [markdown]
+# ## Example 14.3 — Fixed effects with an unbalanced panel
+#
+# Back to the scrap-rate data of Example 14.1, now controlling for firm size
+# with log sales and log employment. Sales or employment are missing for some
+# firm-years, so the panel becomes unbalanced; FE uses every firm observed at
+# least twice.
+#
+# Stata: `xtreg lscrap d88 d89 grant grant_1 lsales lemploy, fe`
+
+# %%
+ex14_3 = sp.panel(jtrain, "lscrap ~ d88 + d89 + grant + grant_1 + lsales + lemploy",
+                  entity="fcode", time="year", method="fe")
+print(ex14_3.summary())
+
+# %% [markdown]
+# Both grant effects grow somewhat in magnitude once firm size is held fixed:
+# the lagged grant now lowers the scrap rate by about
+# $100\,[\exp(-0.536) - 1] \approx -41$ percent, on 148 observations.
 
 # %% [markdown]
 # ## Example 14.4 — A wage equation using panel data

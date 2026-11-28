@@ -3,9 +3,13 @@
 Jeffrey M. Wooldridge, *Introductory Econometrics: A Modern Approach*, 7th ed.
 (Cengage, 2020). Every data example in Chapters 2–18 is re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
-Stata 18, one number at a time.
+Stata 18, one number at a time. Coverage was cross-checked against three
+independent lists of the book's examples: Heiss's *Using Python for
+Introductory Econometrics*, the SHAZAM example scripts and a chapter-by-chapter
+Stata replication. Examples that only quote published estimates (7.7, 7.9) or
+are purely algebraic have no data and are not included.
 
-**Parity with Stata: 349 / 350 results identical** (coefficients, standard
+**Parity with Stata: 368 / 369 results identical** (coefficients, standard
 errors, N and test statistics, relative difference ≤ 1e-4, mostly ≤ 1e-10).
 The one exception is listed [below](#known-differences). Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -35,18 +39,18 @@ one Stata's `bcuse` loads.
 | 4 | [Multiple regression: inference](ch04_inference.py) | 4.1–4.10, `lincom`, F tests, R² form of F | [ipynb](notebooks/ch04_inference.ipynb) | [do](stata/ch04.do) | 32/32 ✅ |
 | 5 | [OLS asymptotics](ch05_ols_asymptotics.py) | 5.2, 5.3 LM test, CLT simulation | [ipynb](notebooks/ch05_ols_asymptotics.ipynb) | [do](stata/ch05.do) | 6/6 ✅ |
 | 6 | [Further issues](ch06_further_issues.py) | 6.1–6.8: beta coefficients, quadratics, interactions, prediction intervals, predicting *y* from log *y* | [ipynb](notebooks/ch06_further_issues.ipynb) | [do](stata/ch06.do) | 29/29 ✅ |
-| 7 | [Qualitative information](ch07_dummy_variables.py) | 7.1–7.6, 7.8, 7.10–7.12, Chow test, LPM, program evaluation | [ipynb](notebooks/ch07_dummy_variables.ipynb) | [do](stata/ch07.do) | 25/25 ✅ |
-| 8 | [Heteroskedasticity](ch08_heteroskedasticity.py) | 8.1–8.9: robust SEs, robust F and LM, Breusch–Pagan, White, WLS, FGLS | [ipynb](notebooks/ch08_heteroskedasticity.ipynb) | [do](stata/ch08.do) | 26/26 ✅ |
-| 9 | [Specification and data issues](ch09_specification.py) | 9.1–9.4, 9.8, 9.10: RESET, nonnested tests, proxy variables, outliers, LAD | [ipynb](notebooks/ch09_specification.ipynb) | [do](stata/ch09.do) | 22/22 ✅ |
+| 7 | [Qualitative information](ch07_dummy_variables.py) | 7.1–7.6, 7.8, 7.10–7.12, Chow test, LPM, program evaluation | [ipynb](notebooks/ch07_dummy_variables.ipynb) | [do](stata/ch07.do) | 26/26 ✅ |
+| 8 | [Heteroskedasticity](ch08_heteroskedasticity.py) | 8.1–8.9: robust SEs, robust F and LM, Breusch–Pagan, White, WLS, FGLS | [ipynb](notebooks/ch08_heteroskedasticity.ipynb) | [do](stata/ch08.do) | 28/28 ✅ |
+| 9 | [Specification and data issues](ch09_specification.py) | 9.1–9.4, 9.8–9.10: RESET, nonnested tests, proxy variables, missing data, outliers, LAD | [ipynb](notebooks/ch09_specification.ipynb) | [do](stata/ch09.do) | 25/25 ✅ |
 | 10 | [Time series regression](ch10_time_series.py) | 10.1–10.11: FDL, long-run propensity, trends, seasonality | [ipynb](notebooks/ch10_time_series.ipynb) | [do](stata/ch10.do) | 20/20 ✅ |
-| 11 | [Further time series issues](ch11_time_series_further.py) | 11.4–11.7, random-walk simulation | [ipynb](notebooks/ch11_time_series_further.ipynb) | [do](stata/ch11.do) | 9/9 ✅ |
+| 11 | [Further time series issues](ch11_time_series_further.py) | 11.4–11.8, random-walk simulation, dynamic completeness | [ipynb](notebooks/ch11_time_series_further.ipynb) | [do](stata/ch11.do) | 12/12 ✅ |
 | 12 | [Serial correlation](ch12_serial_correlation.py) | 12.1–12.9: Durbin, Breusch–Godfrey, Prais–Winsten, Cochrane–Orcutt, Newey–West, ARCH | [ipynb](notebooks/ch12_serial_correlation.ipynb) | [do](stata/ch12.do) | 23/23 ✅ |
 | 13 | [Pooled cross sections, simple panel methods](ch13_pooled_panel.py) | 13.1–13.9: DiD, first differences, clustered SEs | [ipynb](notebooks/ch13_pooled_panel.ipynb) | [do](stata/ch13.do) | 23/23 ✅ |
-| 14 | [Advanced panel methods](ch14_panel_methods.py) | 14.1, 14.2, 14.4: FE, RE, Hausman, correlated RE (Mundlak), clustering | [ipynb](notebooks/ch14_panel_methods.ipynb) | [do](stata/ch14.do) | 14/14 ✅ |
-| 15 | [IV and 2SLS](ch15_iv_2sls.py) | 15.1–15.10: first stages, endogeneity and overidentification tests, panel IV | [ipynb](notebooks/ch15_iv_2sls.ipynb) | [do](stata/ch15.do) | 24/24 ✅ |
-| 16 | [Simultaneous equations](ch16_simultaneous_equations.py) | 16.5, 16.6, 16.8: 2SLS and 3SLS | [ipynb](notebooks/ch16_simultaneous_equations.ipynb) | [do](stata/ch16.do) | 11/11 ✅ |
+| 14 | [Advanced panel methods](ch14_panel_methods.py) | 14.1–14.4: FE, unbalanced panels, RE, Hausman, correlated RE (Mundlak), clustering | [ipynb](notebooks/ch14_panel_methods.ipynb) | [do](stata/ch14.do) | 16/16 ✅ |
+| 15 | [IV and 2SLS](ch15_iv_2sls.py) | 15.1–15.10: first stages, endogeneity and overidentification tests, panel IV | [ipynb](notebooks/ch15_iv_2sls.ipynb) | [do](stata/ch15.do) | 26/26 ✅ |
+| 16 | [Simultaneous equations](ch16_simultaneous_equations.py) | 16.5–16.8: 2SLS, 3SLS, the permanent income hypothesis, serial correlation after 2SLS | [ipynb](notebooks/ch16_simultaneous_equations.ipynb) | [do](stata/ch16.do) | 14/14 ✅ |
 | 17 | [Limited dependent variables](ch17_limited_dependent.py) | 17.1–17.5: logit, probit, APE/PEA, Tobit, Poisson/QMLE, censored regression, Heckit, truncated regression | [ipynb](notebooks/ch17_limited_dependent.ipynb) | [do](stata/ch17.do) | 35/36 ❌ |
-| 18 | [Advanced time series](ch18_advanced_time_series.py) | 18.1–18.9: distributed lags, Dickey–Fuller, Engle–Granger, ECM, forecasting, VAR | [ipynb](notebooks/ch18_advanced_time_series.ipynb) | [do](stata/ch18.do) | 28/28 ✅ |
+| 18 | [Advanced time series](ch18_advanced_time_series.py) | 18.1–18.10: distributed lags, Dickey–Fuller, Engle–Granger, ECM, one- and two-step forecasts, VAR | [ipynb](notebooks/ch18_advanced_time_series.ipynb) | [do](stata/ch18.do) | 31/31 ✅ |
 
 ## From Stata to StatsPAI
 

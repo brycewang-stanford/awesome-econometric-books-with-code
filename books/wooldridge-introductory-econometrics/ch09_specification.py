@@ -178,6 +178,29 @@ print(sp.regtable(ex9_8_all, ex9_8_drop, model_labels=["All firms", "Largest fir
 # %% [markdown]
 # Dropping a single firm triples the sales coefficient and makes it significant.
 #
+# ## Example 9.9 — R&D intensity in logs
+#
+# In the constant-elasticity form the largest firm no longer drives the result.
+# Is the elasticity of R&D with respect to sales equal to one?
+#
+# Stata:
+# ```stata
+# regress lrd lsales profmarg
+# test lsales = 1
+# regress lrd lsales profmarg if sales < 39709
+# ```
+
+# %%
+ex9_9_all = sp.regress("lrd ~ lsales + profmarg", data=rdchem)
+ex9_9_drop = sp.regress("lrd ~ lsales + profmarg", data=small)
+ex9_9_unit = sp.test(ex9_9_all, "lsales = 1")
+print(sp.regtable(ex9_9_all, ex9_9_drop, model_labels=["All firms", "Largest firm dropped"]))
+print(f"H0: elasticity = 1, F = {ex9_9_unit['statistic']:.3f}, p = {ex9_9_unit['pvalue']:.3f}")
+
+# %% [markdown]
+# The elasticity is about 1.08 with or without the largest firm, and a unit
+# elasticity is not rejected: in logs the outlier hardly matters.
+#
 # ## Section 9.6 — Least absolute deviations (LAD)
 #
 # LAD estimates the conditional median and is far less sensitive to the

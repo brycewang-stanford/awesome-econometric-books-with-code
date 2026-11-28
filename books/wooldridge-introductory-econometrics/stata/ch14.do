@@ -11,6 +11,12 @@ bcuse jtrain, clear nodesc
 xtset fcode year
 xtreg lscrap d88 d89 grant grant_1, fe
 pex ex14_1
+xtreg lscrap d88 d89 grant, fe
+pex ex14_1_nolag
+
+* Example 14.3: unbalanced panel, controlling for firm size
+xtreg lscrap d88 d89 grant grant_1 lsales lemploy, fe
+pex ex14_3
 
 * Example 14.2
 bcuse wagepan, clear nodesc

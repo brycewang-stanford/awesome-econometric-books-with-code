@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**349 ✅ · 0 ⚠️ · 1 ❌**
+**368 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch02_simple_regression
 
@@ -148,6 +148,7 @@ relative differences over the terms of the example (constant included).
 | `sec7_5_lpm_robust` | EconometricResults | 8 | 1.6e-08 | 7.4e-09 | 753 | ✅ |  |
 | `ex7_12` | EconometricResults | 6 | 1.8e-13 | 1.1e-13 | 2725 | ✅ |  |
 | `ex7_12_robust` | EconometricResults | 6 | 1.8e-13 | 2.1e-13 | 2725 | ✅ |  |
+| `ex7_12_race` | EconometricResults | 8 | 2.5e-13 | 1.1e-13 | 2725 | ✅ |  |
 | `sec7_6_simple` | EconometricResults | 2 | 5.0e-16 | 2.0e-16 | 1130 | ✅ |  |
 | `sec7_6_controls` | EconometricResults | 6 | 1.3e-14 | 2.4e-15 | 1130 | ✅ |  |
 
@@ -161,6 +162,8 @@ relative differences over the terms of the example (constant included).
 | `ex8_2_robust` | EconometricResults | 7 | 3.3e-08 | 8.5e-09 | 366 | ✅ |  |
 | `ex8_2_f_usual` | scalar | 1 | 4.5e-09 |  |  | ✅ |  |
 | `ex8_2_f_robust` | scalar | 1 | 1.9e-09 |  |  | ✅ |  |
+| `ex8_3_full` | EconometricResults | 9 | 1.3e-08 | 1.8e-08 | 2725 | ✅ |  |
+| `ex8_3_full_robust` | EconometricResults | 9 | 1.3e-08 | 1.1e-08 | 2725 | ✅ |  |
 | `ex8_3_lm_usual` | scalar | 1 | 8.4e-08 |  |  | ✅ |  |
 | `ex8_3_lm_robust` | scalar | 1 | 1.3e-07 |  |  | ✅ |  |
 | `ex8_4` | EconometricResults | 4 | 1.6e-14 | 3.0e-14 | 88 | ✅ |  |
@@ -204,6 +207,9 @@ relative differences over the terms of the example (constant included).
 | `sec9_5_missing` | EconometricResults | 6 | 1.2e-05 | 4.9e-07 | 136 | ✅ |  |
 | `ex9_8_all` | EconometricResults | 3 | 8.3e-13 | 3.9e-13 | 32 | ✅ |  |
 | `ex9_8_drop` | EconometricResults | 3 | 2.0e-13 | 1.9e-13 | 31 | ✅ |  |
+| `ex9_9_all` | EconometricResults | 3 | 1.8e-15 | 8.1e-16 | 32 | ✅ |  |
+| `ex9_9_drop` | EconometricResults | 3 | 6.0e-16 | 3.2e-15 | 31 | ✅ |  |
+| `ex9_9_unit` | scalar | 1 | 9.1e-16 |  |  | ✅ |  |
 | `sec9_6_lad_all` | QuantileRegressionResult | 3 | 1.2e-12 | 6.6e-13 | 32 | ✅ |  |
 | `sec9_6_lad_drop` | QuantileRegressionResult | 3 | 6.5e-14 | 3.5e-14 | 31 | ✅ |  |
 | `ex9_10_all` | EconometricResults | 4 | 2.3e-05 | 3.7e-06 | 51 | ✅ |  |
@@ -243,10 +249,13 @@ relative differences over the terms of the example (constant included).
 | `ex11_4_f` | scalar | 1 | 3.1e-07 |  |  | ✅ |  |
 | `ex11_5` | EconometricResults | 2 | 2.1e-08 | 7.6e-09 | 48 | ✅ |  |
 | `ex11_5_natural` | scalar | 1 | 4.7e-09 |  |  | ✅ |  |
+| `ex11_6_ar_gfr` | EconometricResults | 2 | 1.1e-14 | 4.0e-16 | 71 | ✅ |  |
+| `ex11_6_ar_pe` | EconometricResults | 2 | 2.2e-15 | 1.5e-15 | 71 | ✅ |  |
 | `ex11_6` | EconometricResults | 2 | 1.1e-15 | 1.3e-15 | 71 | ✅ |  |
 | `ex11_6_lags` | EconometricResults | 4 | 1.1e-15 | 1.7e-15 | 69 | ✅ |  |
 | `ex11_7_levels` | EconometricResults | 3 | 1.1e-07 | 4.1e-07 | 41 | ✅ |  |
 | `ex11_7` | EconometricResults | 2 | 1.4e-06 | 1.1e-06 | 40 | ✅ |  |
+| `ex11_8` | EconometricResults | 5 | 2.9e-14 | 1.9e-15 | 69 | ✅ |  |
 
 ## ch12_serial_correlation
 
@@ -309,8 +318,10 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex14_1` | PanelResults | 4 | 3.8e-15 | 9.2e-16 | 162 | ✅ |  |
+| `ex14_1_nolag` | PanelResults | 3 | 3.6e-15 | 1.2e-15 | 162 | ✅ |  |
 | `ex14_2` | PanelResults | 16 | 3.7e-05 | 9.1e-09 | 4360 | ✅ |  |
 | `ex14_2_ftest` | scalar | 1 | 3.4e-07 |  |  | ✅ |  |
+| `ex14_3` | PanelResults | 6 | 1.1e-13 | 1.8e-15 | 148 | ✅ |  |
 | `ex14_4_pooled` | PanelResults | 15 | 4.4e-07 | 1.3e-10 | 4360 | ✅ |  |
 | `ex14_4_re` | PanelResults | 15 | 1.4e-06 | 8.6e-09 | 4360 | ✅ |  |
 | `ex14_4_fe` | PanelResults | 10 | 3.2e-07 | 9.9e-09 | 4360 | ✅ |  |
@@ -347,6 +358,8 @@ relative differences over the terms of the example (constant included).
 | `ex15_7_wu` | scalar | 1 | 3.7e-07 |  |  | ✅ |  |
 | `ex15_7_durbin` | scalar | 1 | 3.6e-07 |  |  | ✅ |  |
 | `ex15_8_sargan` | scalar | 1 | 8.8e-07 |  |  | ✅ |  |
+| `ex15_8_hus` | EconometricResults | 4 | 7.2e-07 | 1.2e-08 | 428 | ✅ |  |
+| `ex15_8_hus_sargan` | scalar | 1 | 4.1e-07 |  |  | ✅ |  |
 | `ex15_9_ols` | EconometricResults | 18 | 2.3e-13 | 6.7e-14 | 1129 | ✅ |  |
 | `ex15_9` | EconometricResults | 18 | 1.6e-11 | 1.2e-12 | 1129 | ✅ |  |
 | `ex15_10_fs` | EconometricResults | 2 | 1.1e-15 | 3.4e-16 | 45 | ✅ |  |
@@ -363,6 +376,9 @@ relative differences over the terms of the example (constant included).
 | `ex16_5_3sls_wage` | SimpleNamespace | 5 | 2.0e-07 | 4.4e-08 | 428 | ✅ |  |
 | `ex16_6_fs` | EconometricResults | 3 | 3.4e-06 | 1.5e-07 | 114 | ✅ |  |
 | `ex16_6` | EconometricResults | 3 | 4.0e-06 | 3.0e-08 | 114 | ✅ |  |
+| `ex16_7` | EconometricResults | 3 | 2.5e-14 | 2.1e-14 | 35 | ✅ |  |
+| `ex16_7_ftest` | scalar | 1 | 9.5e-15 |  |  | ✅ |  |
+| `ex16_7_serial` | EconometricResults | 4 | 4.7e-07 | 3.4e-08 | 34 | ✅ |  |
 | `ex16_8_fs` | EconometricResults | 25 | 1.2e-12 | 1.3e-13 | 714 | ✅ |  |
 | `ex16_8_ols` | EconometricResults | 24 | 3.6e-13 | 1.3e-13 | 714 | ✅ |  |
 | `ex16_8` | EconometricResults | 24 | 2.6e-12 | 1.5e-13 | 714 | ✅ |  |
@@ -436,6 +452,9 @@ relative differences over the terms of the example (constant included).
 | `ex18_9_rmse_adl` | scalar | 1 | 4.5e-08 |  |  | ✅ |  |
 | `ex18_9_mae_ar1` | scalar | 1 | 1.1e-07 |  |  | ✅ |  |
 | `ex18_9_mae_adl` | scalar | 1 | 5.1e-08 |  |  | ✅ |  |
+| `ex18_10_inf_ar1` | EconometricResults | 2 | 3.5e-16 | 1.3e-16 | 48 | ✅ |  |
+| `ex18_10_inf1997` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex18_10_unem1998` | scalar | 1 | 2.9e-09 |  |  | ✅ |  |
 | `sec18_5_var_unem_inf1` | scalar | 1 | 3.0e-16 |  |  | ✅ |  |
 | `sec18_5_var_unem_inf1_se` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec18_5_var_inf_unem1` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |

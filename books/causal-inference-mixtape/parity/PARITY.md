@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**248 ✅ · 0 ⚠️ · 0 ❌**
+**312 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_probability_regression
 
@@ -24,6 +24,8 @@ relative differences over the terms of the example (constant included).
 | `ex4_2_ate` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex4_2_ri_p_one` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex4_2_ri_p_two` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex4_2_ks_d` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex4_2_ks_p` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex4_3_sdo` | scalar | 1 | 0 |  |  | ✅ |  |
 
 ## ch05_matching
@@ -219,6 +221,68 @@ relative differences over the terms of the example (constant included).
 | `ex9_5_ddd_1999_se` | scalar | 1 | 3.3e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_2000` | scalar | 1 | 7.7e-13 |  |  | ✅ |  |
 | `ex9_5_ddd_2000_se` | scalar | 1 | 7.9e-14 |  |  | ✅ |  |
+| `ex9_6_n` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex9_6_dd_1986` | scalar | 1 | 3.6e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1986_se` | scalar | 1 | 1.4e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1987` | scalar | 1 | 4.1e-15 |  |  | ✅ |  |
+| `ex9_6_dd_1987_se` | scalar | 1 | 6.8e-15 |  |  | ✅ |  |
+| `ex9_6_dd_1988` | scalar | 1 | 4.1e-15 |  |  | ✅ |  |
+| `ex9_6_dd_1988_se` | scalar | 1 | 1.6e-15 |  |  | ✅ |  |
+| `ex9_6_dd_1989` | scalar | 1 | 7.7e-15 |  |  | ✅ |  |
+| `ex9_6_dd_1989_se` | scalar | 1 | 1.9e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1990` | scalar | 1 | 1.8e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1990_se` | scalar | 1 | 7.3e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1991` | scalar | 1 | 1.4e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1991_se` | scalar | 1 | 9.2e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1992` | scalar | 1 | 1.7e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1992_se` | scalar | 1 | 3.3e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1993` | scalar | 1 | 2.4e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1993_se` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
+| `ex9_6_dd_1994` | scalar | 1 | 2.9e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1994_se` | scalar | 1 | 1.2e-13 |  |  | ✅ |  |
+| `ex9_6_dd_1995` | scalar | 1 | 4.0e-13 |  |  | ✅ |  |
+| `ex9_6_dd_1995_se` | scalar | 1 | 1.9e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1996` | scalar | 1 | 7.4e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1996_se` | scalar | 1 | 7.1e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1997` | scalar | 1 | 9.5e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1997_se` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1998` | scalar | 1 | 1.6e-13 |  |  | ✅ |  |
+| `ex9_6_dd_1998_se` | scalar | 1 | 2.8e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1999` | scalar | 1 | 5.2e-13 |  |  | ✅ |  |
+| `ex9_6_dd_1999_se` | scalar | 1 | 2.4e-14 |  |  | ✅ |  |
+| `ex9_6_dd_2000` | scalar | 1 | 5.2e-13 |  |  | ✅ |  |
+| `ex9_6_dd_2000_se` | scalar | 1 | 1.9e-14 |  |  | ✅ |  |
+| `ex9_7_n` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex9_7_ddd_1986` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1986_se` | scalar | 1 | 9.6e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1987` | scalar | 1 | 1.8e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1987_se` | scalar | 1 | 1.6e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1988` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1988_se` | scalar | 1 | 3.1e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1989` | scalar | 1 | 1.9e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1989_se` | scalar | 1 | 2.9e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1990` | scalar | 1 | 4.3e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1990_se` | scalar | 1 | 1.7e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1991` | scalar | 1 | 2.6e-12 |  |  | ✅ |  |
+| `ex9_7_ddd_1991_se` | scalar | 1 | 2.4e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1992` | scalar | 1 | 4.9e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1992_se` | scalar | 1 | 3.6e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1993` | scalar | 1 | 1.0e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1993_se` | scalar | 1 | 4.8e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1994` | scalar | 1 | 1.4e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1994_se` | scalar | 1 | 2.1e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1995` | scalar | 1 | 2.5e-12 |  |  | ✅ |  |
+| `ex9_7_ddd_1995_se` | scalar | 1 | 2.6e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1996` | scalar | 1 | 2.0e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1996_se` | scalar | 1 | 1.0e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1997` | scalar | 1 | 1.7e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1997_se` | scalar | 1 | 8.5e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1998` | scalar | 1 | 7.7e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1998_se` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1999` | scalar | 1 | 3.6e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1999_se` | scalar | 1 | 2.8e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_2000` | scalar | 1 | 8.1e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_2000_se` | scalar | 1 | 5.5e-15 |  |  | ✅ |  |
 
 ## ch10_synthetic_control
 

@@ -1,5 +1,8 @@
 * Cunningham, Causal Inference: The Mixtape (2021), Chapter 6 -- Stata reference run.
 * The book's code (lmb_1.do ... lmb_10.do; hansen1.do, hansen2.do) plus the export lines.
+* rdd_simulate1.do ... rdd_simulate4.do are simulations (Stata's random numbers),
+* redrawn with NumPy in the notebook; rdd_overtime.do plots a count of RDD papers
+* from a spreadsheet the book does not distribute.
 * Packages: rdrobust, rddensity, lpdensity (net install from the rdpackages / nppackages
 * repositories, see below).
 version 18

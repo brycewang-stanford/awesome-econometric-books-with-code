@@ -19,10 +19,42 @@
 # %%
 import itertools
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statspai as sp
 from mixtape_data import read_data
+
+# %% [markdown]
+# ## Independence: random assignment and the simple difference in means (illustration, no parity)
+#
+# Ten patients with known potential outcomes; the ATE is 0.6. Assign five to
+# treatment at random and compute the simple difference in mean outcomes
+# (SDO). Under random assignment the SDO is unbiased: averaged over many
+# draws it equals the ATE.
+#
+# Stata (`independence.do`): `simulate mean, reps(10000): gap`, where `gap`
+# draws `drawnorm random`, sorts on it and treats the first five. Stata's and
+# NumPy's random numbers differ, so the 10,000 draws differ; with only
+# $\binom{10}{5} = 252$ possible assignments the expectation can also be
+# computed exactly.
+
+# %%
+y1 = np.array([7, 5, 5, 7, 4, 10, 1, 5, 3, 9])
+y0 = np.array([1, 6, 1, 8, 2, 1, 10, 6, 7, 8])
+ate = (y1 - y0).mean()
+
+rng = np.random.default_rng(1)
+sdo_draws = np.empty(10_000)
+for r in range(sdo_draws.size):
+    d = np.zeros(10, dtype=bool)
+    d[rng.permutation(10)[:5]] = True
+    sdo_draws[r] = y1[d].mean() - y0[~d].mean()
+
+exact = np.mean([y1[list(c)].mean() - np.delete(y0, c).mean()
+                 for c in itertools.combinations(range(10), 5)])
+print(f"ATE = {ate:.2f}; mean SDO over 10,000 draws = {sdo_draws.mean():.4f}; "
+      f"exact mean over all 252 assignments = {exact:.4f}")
 
 # %% [markdown]
 # ## 4.1 — Fisher's lady tasting tea
@@ -67,6 +99,40 @@ print(f"exact p-value: one-sided {ex4_2_ri_p_one:.4f}, two-sided |ATE| {ex4_2_ri
 # `gsort` happens to order ties. Counting the assignments with a statistic at
 # least as large, the unambiguous definition used above, gives 30/70 in both
 # Stata and StatsPAI.
+#
+# ### Another test statistic: Kolmogorov–Smirnov (`ks.do`)
+#
+# A difference in means misses treatment effects that change the spread but
+# not the mean. The KS statistic is the largest gap between the two empirical
+# distribution functions. The book's example: 20 control and 20 treated
+# outcomes with very different variances.
+#
+# Stata: the book's `ks.do` draws the two kernel densities; the test is
+# `ksmirnov y, by(d)`.
+
+# %%
+ks = pd.DataFrame({
+    "d": [0] * 20 + [1] * 20,
+    "y": [0.22, -0.87, -2.39, -1.79, 0.37, -1.54, 1.28, -0.31, -0.74, 1.72,
+          0.38, -0.17, -0.62, -1.10, 0.30, 0.15, 2.30, 0.19, -0.50, -0.09,
+          -5.13, -2.19, -2.43, -3.83, 0.50, -3.25, 4.32, 1.63, 5.18, -0.43,
+          7.11, 4.87, -3.10, -5.81, 3.76, 6.31, 2.58, 0.07, 5.76, 3.50],
+})
+ks_test = sp.ksmirnov(ks, y="y", by="d")
+print(ks_test)
+ex4_2_ks_d, ex4_2_ks_p = ks_test.statistic, ks_test.pvalue
+print(f"difference in means: {ks.groupby('d').y.mean().diff().iloc[-1]:.3f}")
+
+for g, label in [(1, "Treatment"), (0, "Control")]:
+    pd.Series(ks.loc[ks.d == g, "y"]).plot.kde(label=label, ls="-" if g else "--")
+plt.title("Kolmogorov-Smirnov test")
+plt.legend()
+plt.show()
+
+# %% [markdown]
+# D = 0.45: the two distribution functions are 45 points apart at their
+# widest, and equal distributions are rejected at the 5% level (asymptotic
+# p ≈ 0.035, as in Stata).
 #
 # ## 4.3 — Thornton (2008): cash incentives and learning HIV results
 #

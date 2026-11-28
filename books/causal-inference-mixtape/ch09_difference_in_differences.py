@@ -23,6 +23,7 @@
 
 # %%
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 import statspai as sp
 from mixtape_data import read_data
@@ -184,3 +185,140 @@ for y, term in ddd_terms.items():
     globals()[f"ex9_5_ddd_{y}"] = ddd.params[term]
     globals()[f"ex9_5_ddd_{y}_se"] = ddd.std_errors[term]
 coefplot(ddd, ddd_terms, "Repeal × 15–19 × year (DDD), black women")
+
+# %% [markdown]
+# ## 9.6 — The same DD and DDD for black women aged 20–24 (`abortion_dd2.do`, `abortion_ddd2.do`)
+#
+# If repeal lowered gonorrhea through cohort selection, the effect should move
+# with the treated cohorts as they age: for 20–24 year-olds it should appear
+# later than for 15–19 year-olds.
+#
+# Stata:
+# ```stata
+# xi: reg lnr i.repeal*i.year i.fip acc ir pi alcohol crack poverty income ur ///
+#     if (race==2 & sex==2 & age==20) [aweight=totpop], cluster(fip)
+# gen younger2 = age == 20
+# gen yr2 = (repeal==1) & (younger2==1)
+# xi: reg lnr i.repeal*i.year i.younger2*i.repeal i.younger2*i.year i.yr2*i.year i.fip*t ///
+#     acc pi ir alcohol crack poverty income ur ///
+#     if bf==1 & (age==20 | age==25) [aweight=totpop], cluster(fip)
+# ```
+
+# %%
+bf20 = abortion[(abortion.race == 2) & (abortion.sex == 2) & (abortion.age == 20)
+                & (abortion.totpop > 0)]
+dd20 = sp.regress(f"lnr ~ C(repeal)*C(year) + C(fip) + {controls}", data=bf20,
+                  weights="totpop", cluster="fip")
+ex9_6_n = dd20.nobs
+for y, term in dd_terms.items():
+    globals()[f"ex9_6_dd_{y}"] = dd20.params[term]
+    globals()[f"ex9_6_dd_{y}_se"] = dd20.std_errors[term]
+coefplot(dd20, dd_terms, "Repeal × year, black women 20–24")
+
+# %%
+abortion["younger2"] = (abortion.age == 20).astype(int)
+abortion["yr2"] = ((abortion.repeal == 1) & (abortion.younger2 == 1)).astype(int)
+bf2025 = abortion[(abortion.wht == 0) & (abortion.male == 0) & abortion.age.isin([20, 25])
+                  & (abortion.totpop > 0)]
+ddd20 = sp.regress("lnr ~ C(repeal)*C(year) + C(younger2)*C(repeal) + C(younger2)*C(year)"
+                   " + C(yr2)*C(year) + C(fip)*t + acc + pi + ir + alcohol + crack + poverty"
+                   " + income + ur", data=bf2025, weights="totpop", cluster="fip")
+ex9_7_n = ddd20.nobs
+ddd20_terms = {y: f"C(yr2)[T.1]:C(year)[T.{y}.0]" for y in years}
+for y, term in ddd20_terms.items():
+    globals()[f"ex9_7_ddd_{y}"] = ddd20.params[term]
+    globals()[f"ex9_7_ddd_{y}_se"] = ddd20.std_errors[term]
+coefplot(ddd20, ddd20_terms, "Repeal × 20–24 × year (DDD), black women")
+
+# %% [markdown]
+# ## 9.7 — Why TWFE fails with staggered timing: Baker's simulation (`baker.do`; illustration, no parity)
+#
+# 1,000 firms in 40 states, 1980–2009. Four groups of states adopt in 1986,
+# 1992, 1998 and 2004, so every firm is eventually treated. Two outcomes:
+#
+# * `y2`: a constant effect $te_g$ (about 10, 8, 6 and 4 by group);
+# * `y`: an effect that grows each year, $te_g \times (year - t_g + 1)$.
+#
+# Stata draws the data with `set seed 20200403`; NumPy's generator gives
+# different draws of the same process.
+
+# %%
+rng = np.random.default_rng(20200403)
+firms = pd.DataFrame({"state": np.repeat(np.arange(1, 41), 25)})
+firms["firms"] = rng.uniform(0, 5, size=len(firms))    # firm fixed effect
+firms["id"] = np.arange(1, len(firms) + 1)
+baker = firms.loc[firms.index.repeat(30)].reset_index(drop=True)
+baker["n"] = np.tile(np.arange(1, 31), len(firms))
+baker["year"] = 1979 + baker["n"]
+baker["group"] = pd.cut(baker["state"], [0, 10, 20, 30, 40], labels=[1, 2, 3, 4]).astype(int)
+baker["treat_date"] = baker["group"].map({1: 1986, 2: 1992, 3: 1998, 4: 2004})
+baker["treat"] = (baker["year"] >= baker["treat_date"]).astype(int)
+baker["e"] = rng.normal(0, 0.5 ** 2, size=len(baker))
+baker["te"] = rng.normal(baker["group"].map({1: 10, 2: 8, 3: 6, 4: 4}), 0.2 ** 2)
+baker["y"] = (baker["firms"] + baker["n"]
+              + baker["treat"] * baker["te"] * (baker["year"] - baker["treat_date"] + 1) + baker["e"])
+baker["y2"] = baker["firms"] + baker["n"] + baker["te"] * baker["treat"] + baker["e"]
+
+# %% [markdown]
+# TWFE with firm and year fixed effects, as `areg y i.year treat, a(id) robust`.
+# `sp.feols` with `vcov="hetero"` reproduces `areg`'s robust standard errors;
+# `sp.panel(..., robust="robust")` would cluster by firm, as `xtreg, fe
+# vce(robust)` does.
+
+# %%
+twfe_const = sp.feols("y2 ~ treat + C(year) | id", data=baker, vcov="hetero")
+twfe_dyn = sp.feols("y ~ treat + C(year) | id", data=baker, vcov="hetero")
+treated = baker["treat"] == 1
+truth = pd.Series({
+    "constant effect (y2)": baker.loc[treated, "te"].mean(),
+    "growing effect (y)": (baker["te"] * (baker["year"] - baker["treat_date"] + 1))[treated].mean(),
+})
+print(pd.DataFrame({"TWFE": [twfe_const.params["treat"], twfe_dyn.params["treat"]],
+                    "true ATT": truth.values}, index=truth.index).round(2))
+
+# %% [markdown]
+# With effects that are constant over time (but differ across groups) TWFE
+# gives a variance-weighted average of the group effects: 7.0, against an ATT
+# of 8.0 that weights each group by its treated years. With effects that grow
+# over time it does not even get the sign right. The Goodman-Bacon decomposition shows why: half of
+# the weight falls on "later vs earlier treated" comparisons, in which
+# already-treated firms, whose effects are still growing, serve as controls.
+
+# %%
+baker_bacon = sp.bacon_decomposition(baker, y="y", treat="treat", time="year", id="id")
+print(baker_bacon["summary"].round(3))
+print(f"TWFE = weighted sum of the 2x2s: {baker_bacon['weighted_sum']:.3f}")
+
+# %% [markdown]
+# The book's event study, `areg y i.year dd1-dd23 dd25-dd48, a(id) robust`,
+# puts in every lead and lag but −1. With no never-treated firms, relative
+# time, calendar time and the firm effects are collinear: a linear trend in
+# relative time cannot be separated from the year effects. Stata drops the
+# last six lags; StatsPAI drops the last six year dummies instead. The
+# remaining coefficients then differ completely between the two, and neither
+# set is interpretable on its own.
+#
+# Callaway and Sant'Anna's estimator, with the not-yet-treated firms as
+# controls, recovers the dynamic effects (it cannot use 2004 onward, when no
+# firm is left untreated).
+
+# %%
+cs = sp.callaway_santanna(baker, y="y", g="treat_date", t="year", i="id",
+                          control_group="notyettreated", estimator="reg")
+print(cs.summary())
+
+# %%
+es = cs.model_info["event_study"]
+baker["rel"] = baker["year"] - baker["treat_date"]
+cells = baker[baker["year"] < 2004]          # the ATT(g,t) cells CS can estimate
+true_es = (cells[cells["rel"] >= 0].assign(eff=lambda d: d["te"] * (d["rel"] + 1))
+           .groupby(["rel", "treat_date"])["eff"].mean()      # each ATT(g, t)
+           .groupby("rel").mean())                            # averaged over cohorts
+plt.errorbar(es["relative_time"], es["att"], yerr=1.96 * es["se"], fmt="o", ms=3,
+             capsize=2, label="Callaway–Sant'Anna")
+plt.plot(true_es.index, true_es.values, "r--", label="true effect")
+plt.axhline(0, color="black", lw=0.8)
+plt.axvline(-0.5, color="gray", ls=":")
+plt.xlabel("Years since treatment")
+plt.legend()
+plt.show()

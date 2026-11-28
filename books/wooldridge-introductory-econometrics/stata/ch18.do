@@ -95,6 +95,18 @@ psc ex18_9_mae_ar1 r(mean)
 summarize ae2, meanonly
 psc ex18_9_mae_adl r(mean)
 
+* Example 18.10: two-year-ahead forecast of unemployment for 1998
+summarize inf if year == 1996, meanonly
+scalar inf96 = r(mean)
+summarize f2 if year == 1997, meanonly
+scalar unem97hat = r(mean)
+regress inf inf_1 if year <= 1996
+pex ex18_10_inf_ar1
+scalar inf97hat = _b[_cons] + _b[inf_1]*inf96
+psc ex18_10_inf1997 inf97hat
+quietly regress unem unem_1 inf_1 if year <= 1996
+psc ex18_10_unem1998 _b[_cons] + _b[unem_1]*unem97hat + _b[inf_1]*inf97hat
+
 * Section 18.5: VAR(1) in unem and inf, through 1996
 var unem inf if year <= 1996, lags(1)
 psc sec18_5_var_unem_inf1 _b[unem:L.inf]
