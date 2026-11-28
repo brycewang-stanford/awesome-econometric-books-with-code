@@ -1,0 +1,362 @@
+id,term,b,se
+sec14_0_tab,mean_nextGPA, 2.570517223948089125, .9103839096683634668
+sec14_0_tab,min_nextGPA,-2.38418582654276e-08,0
+sec14_0_tab,p25_nextGPA,                    2,0
+sec14_0_tab,p50_nextGPA,  2.70000004768371582,0
+sec14_0_tab,p75_nextGPA, 3.259999990463256836,0
+sec14_0_tab,max_nextGPA, 4.300000190734863281,0
+sec14_0_tab,N_nextGPA,                40582,0
+sec14_0_tab,mean_X,-.9614435215666169432, .8640088424779819309
+sec14_0_tab,min_X, -2.79999995231628418,0
+sec14_0_tab,p25_X,-1.610000014305114746,0
+sec14_0_tab,p50_X,-1.019999980926513672,0
+sec14_0_tab,p75_X, -.379999995231628418,0
+sec14_0_tab,max_X,  1.60000002384185791,0
+sec14_0_tab,N_X,                40582,0
+sec14_0_tab,mean_T, .1411463210290276604, .3481767141850182767
+sec14_0_tab,min_T,                    0,0
+sec14_0_tab,p25_T,                    0,0
+sec14_0_tab,p50_T,                    0,0
+sec14_0_tab,p75_T,                    0,0
+sec14_0_tab,max_T,                    1,0
+sec14_0_tab,N_T,                40582,0
+sec14_0_tab,mean_hsgrade_pct, 51.00332659799911283, 28.71222770331102936
+sec14_0_tab,min_hsgrade_pct,                    1,0
+sec14_0_tab,p25_hsgrade_pct,                   26,0
+sec14_0_tab,p50_hsgrade_pct,                   52,0
+sec14_0_tab,p75_hsgrade_pct,                   76,0
+sec14_0_tab,max_hsgrade_pct,                  100,0
+sec14_0_tab,N_hsgrade_pct,                40582,0
+sec14_0_tab,mean_totcredits_year1, 4.584039722044256138, .5054746371055683918
+sec14_0_tab,min_totcredits_year1,                    3,0
+sec14_0_tab,p25_totcredits_year1,                    4,0
+sec14_0_tab,p50_totcredits_year1,                    5,0
+sec14_0_tab,p75_totcredits_year1,                    5,0
+sec14_0_tab,max_totcredits_year1,                  6.5,0
+sec14_0_tab,N_totcredits_year1,                40582,0
+sec14_0_tab,mean_age_at_entry, 18.65588191809176521, .7354109260044869867
+sec14_0_tab,min_age_at_entry,                   17,0
+sec14_0_tab,p25_age_at_entry,                   18,0
+sec14_0_tab,p50_age_at_entry,                   19,0
+sec14_0_tab,p75_age_at_entry,                   19,0
+sec14_0_tab,max_age_at_entry,                   21,0
+sec14_0_tab,N_age_at_entry,                40582,0
+sec14_0_tab,mean_male, .3800946232319747931, .4854158082037643429
+sec14_0_tab,min_male,                    0,0
+sec14_0_tab,p25_male,                    0,0
+sec14_0_tab,p50_male,                    0,0
+sec14_0_tab,p75_male,                    1,0
+sec14_0_tab,max_male,                    1,0
+sec14_0_tab,N_male,                40582,0
+sec14_0_tab,mean_bpl_north_america, .8696219999014341839, .3367229886669181327
+sec14_0_tab,min_bpl_north_america,                    0,0
+sec14_0_tab,p25_bpl_north_america,                    1,0
+sec14_0_tab,p50_bpl_north_america,                    1,0
+sec14_0_tab,p75_bpl_north_america,                    1,0
+sec14_0_tab,max_bpl_north_america,                    1,0
+sec14_0_tab,N_bpl_north_america,                40582,0
+ex14_18,_scalar,                40582,
+ex14_19,_scalar,                  429,
+sec14_6_tab_campus1,x1,-.0299999993294477463,                   39
+sec14_6_tab_campus1,x2,-.0199999995529651642,                   41
+sec14_6_tab_campus1,x3,-.0099999997764825821,                   23
+sec14_6_tab_campus1,x4,-5.00000000000000e-06,                   94
+sec14_6_tab_campus1,x5, .0099999997764825821,                   28
+sec14_6_tab_campus1,x6, .0199999995529651642,                   52
+sec14_6_tab_campus1,x7, .0299999993294477463,                   16
+sec14_6_tab_campus2,x1,-.0299999993294477463,                   22
+sec14_6_tab_campus2,x2,-.0199999995529651642,                    5
+sec14_6_tab_campus2,x3,-.0099999997764825821,                   13
+sec14_6_tab_campus2,x4,-5.00000000000000e-06,                   50
+sec14_6_tab_campus2,x5, .0099999997764825821,                   10
+sec14_6_tab_campus2,x6, .0199999995529651642,                   29
+sec14_6_tab_campus2,x7, .0299999993294477463,                    4
+sec14_6_tab_campus3,x1,-.0299999993294477463,                   46
+sec14_6_tab_campus3,x2,-.0199999995529651642,                   26
+sec14_6_tab_campus3,x3,-.0099999997764825821,                   29
+sec14_6_tab_campus3,x4,-5.00000000000000e-06,                   64
+sec14_6_tab_campus3,x5, .0099999997764825821,                   29
+sec14_6_tab_campus3,x6, .0199999995529651642,                   41
+sec14_6_tab_campus3,x7, .0299999993294477463,                   27
+ex14_20,f_l, .2405436836810395107, .0130914540121430008
+ex14_20,f_r, .2099842494579889085, .0117217709536401992
+ex14_20,T_q,-1.739067546592226954,0
+ex14_20,pv_q, .0820228823208113966,0
+ex14_20,h_l, .4319755293589929157,0
+ex14_20,h_r, .5316512447725448842,0
+ex14_20,N_h_l,                 5249,0
+ex14_20,N_h_r,                 3503,0
+ex14_20_cov,tau_cl, 1.427575341176705592, 1.335694348454379288
+ex14_20_cov,tau_bc, 1.520069102893430113, 1.412436078377564463
+ex14_20_cov,h_l, .3030386721508258607,0
+ex14_20_cov,h_r, .3030386721508258607,0
+ex14_20_cov,b_l, .8095360144196582786,0
+ex14_20_cov,b_r, .8095360144196582786,0
+ex14_20_cov,N_h_l,                 3501,0
+ex14_20_cov,N_h_r,                 2268,0
+ex14_20_cov,_N,                40582,
+ex14_20_plot,J_l,                  562,0
+ex14_20_plot,J_r,                  392,0
+ex14_20_plot,coef_l1,   30.590630242176303,0
+ex14_20_plot,coef_l2,-18.64129379978112411,0
+ex14_20_plot,coef_l3,-5.233295398444170132,0
+ex14_20_plot,coef_l4,-4.989030892465962097,0
+ex14_20_plot,coef_l5,-.7563185294966388028,0
+ex14_20_plot,coef_r1, 32.61070820329450726,0
+ex14_20_plot,coef_r2,-18.42976735465163074,0
+ex14_20_plot,coef_r3, 12.30978579659858951,0
+ex14_20_plot,coef_r4,-1.854295136290602386,0
+ex14_20_plot,coef_r5,-1.403791571707188268,0
+ex14_20_plot,_N,                40582,
+sec14_7_tab_hsgrade_pct,tau_cl, 1.427575341176705592, 1.335694348454379288
+sec14_7_tab_hsgrade_pct,tau_bc, 1.520069102893430113, 1.412436078377564463
+sec14_7_tab_hsgrade_pct,h_l, .3030386721508258607,0
+sec14_7_tab_hsgrade_pct,h_r, .3030386721508258607,0
+sec14_7_tab_hsgrade_pct,b_l, .8095360144196582786,0
+sec14_7_tab_hsgrade_pct,b_r, .8095360144196582786,0
+sec14_7_tab_hsgrade_pct,N_h_l,                 3501,0
+sec14_7_tab_hsgrade_pct,N_h_r,                 2268,0
+sec14_7_tab_hsgrade_pct,_N,                40582,
+sec14_7_tab_totcredits_year1,tau_cl, .1308991718401539828, .0409016693860933672
+sec14_7_tab_totcredits_year1,tau_bc, .1352480586371891391, .0422368766976283019
+sec14_7_tab_totcredits_year1,h_l, .1738396152560172936,0
+sec14_7_tab_totcredits_year1,h_r, .1738396152560172936,0
+sec14_7_tab_totcredits_year1,b_l, .5762686218742387734,0
+sec14_7_tab_totcredits_year1,b_r, .5762686218742387734,0
+sec14_7_tab_totcredits_year1,N_h_l,                 1851,0
+sec14_7_tab_totcredits_year1,N_h_r,                 1425,0
+sec14_7_tab_totcredits_year1,_N,                40582,
+sec14_7_tab_age_at_entry,tau_cl,-.0017182957049826086, .0483637302274814232
+sec14_7_tab_age_at_entry,tau_bc,-.0039139986143794658, .0512169849599149879
+sec14_7_tab_age_at_entry,h_l, .2486329938221909786,0
+sec14_7_tab_age_at_entry,h_r, .2486329938221909786,0
+sec14_7_tab_age_at_entry,b_l, .6506677607205172409,0
+sec14_7_tab_age_at_entry,b_r, .6506677607205172409,0
+sec14_7_tab_age_at_entry,N_h_l,                 2737,0
+sec14_7_tab_age_at_entry,N_h_r,                 1853,0
+sec14_7_tab_age_at_entry,_N,                40582,
+sec14_7_tab_male,tau_cl,-.0187938703615353475, .0283484715659880759
+sec14_7_tab_male,tau_bc,-.0206118756769302358, .0298110377313628196
+sec14_7_tab_male,h_l, .3104058062456189759,0
+sec14_7_tab_male,h_r, .3104058062456189759,0
+sec14_7_tab_male,b_l, .8679141290077019288,0
+sec14_7_tab_male,b_r, .8679141290077019288,0
+sec14_7_tab_male,N_h_l,                 3580,0
+sec14_7_tab_male,N_h_r,                 2305,0
+sec14_7_tab_male,_N,                40582,
+sec14_7_tab_bpl_north_america,tau_cl, .0098402734411286996, .0211775468037651328
+sec14_7_tab_bpl_north_america,tau_bc, .0090277769880706682, .0224404874242074941
+sec14_7_tab_bpl_north_america,h_l, .2584258865551798401,0
+sec14_7_tab_bpl_north_america,h_r, .2584258865551798401,0
+sec14_7_tab_bpl_north_america,b_l, .6736813814721118732,0
+sec14_7_tab_bpl_north_america,b_r, .6736813814721118732,0
+sec14_7_tab_bpl_north_america,N_h_l,                 2928,0
+sec14_7_tab_bpl_north_america,N_h_r,                 1947,0
+sec14_7_tab_bpl_north_america,_N,                40582,
+ex14_20_out,J_l,                  624,0
+ex14_20_out,J_r,                  391,0
+ex14_20_out,coef_l1, 1.829519977960444521,0
+ex14_20_out,coef_l2,-.8283585672947992862,0
+ex14_20_out,coef_l3,-.2631744728314515669,0
+ex14_20_out,coef_l4,-.1570910683258261997,0
+ex14_20_out,coef_l5,-.0220113876779350903,0
+ex14_20_out,coef_r1, 2.099050333295423343,0
+ex14_20_out,coef_r2,-1.172860917207799503,0
+ex14_20_out,coef_r3, 1.668191538307837618,0
+ex14_20_out,coef_r4,-1.888846713981138237,0
+ex14_20_out,coef_r5, .6080231395784494453,0
+ex14_20_out,_N,                40582,
+sec14_11_fig,J_l,                  624,0
+sec14_11_fig,J_r,                  391,0
+sec14_11_fig,coef_l1, 1.829519977960444521,0
+sec14_11_fig,coef_l2,-.8283585672947992862,0
+sec14_11_fig,coef_l3,-.2631744728314515669,0
+sec14_11_fig,coef_l4,-.1570910683258261997,0
+sec14_11_fig,coef_l5,-.0220113876779350903,0
+sec14_11_fig,coef_r1, 2.099050333295423343,0
+sec14_11_fig,coef_r2,-1.172860917207799503,0
+sec14_11_fig,coef_r3, 1.668191538307837618,0
+sec14_11_fig,coef_r4,-1.888846713981138237,0
+sec14_11_fig,coef_r5, .6080231395784494453,0
+sec14_11_fig,_N,                40582,
+ex14_21,tau_cl, .2236885346786432471, .0382228782299094544
+ex14_21,tau_bc, .2150329198760076999, .0454977629880060561
+ex14_21,h_l, .4699195625967876877,0
+ex14_21,h_r, .4699195625967876877,0
+ex14_21,b_l, .7461496755443158824,0
+ex14_21,b_r, .7461496755443158824,0
+ex14_21,N_h_l,                 5612,0
+ex14_21,N_h_r,                 3164,0
+ex14_21,_N,                40582,
+ex14_22,tau_cl, .2236885346786432471, .0382228782299094544
+ex14_22,tau_bc, .2150329198760076999, .0454977629880060561
+ex14_22,h_l, .4699195625967876877,0
+ex14_22,h_r, .4699195625967876877,0
+ex14_22,b_l, .7461496755443158824,0
+ex14_22,b_r, .7461496755443158824,0
+ex14_22,N_h_l,                 5612,0
+ex14_22,N_h_r,                 3164,0
+ex14_22,_N,                40582,
+ex14_23,tau_cl, .2214100557973512906, .0316698205178401609
+ex14_23,tau_bc, .2119070227862920319, .0367416342227535539
+ex14_23,h_l, .4282197676721475887,0
+ex14_23,h_r, .4282197676721475887,0
+ex14_23,b_l, .6955082777343848388,0
+ex14_23,b_r, .6955082777343848388,0
+ex14_23,N_h_l,                 5008,0
+ex14_23,N_h_r,                 3016,0
+ex14_23,_N,                40582,
+ex14_24,tau_cl,  .245559806985121476, .0320985982796701055
+ex14_24,tau_bc, .2411204973750131764, .0384071012239727491
+ex14_24,h_l, .5072109116707455012,0
+ex14_24,h_r, .5072109116707455012,0
+ex14_24,b_l, .8047165277478469658,0
+ex14_24,b_r, .8047165277478469658,0
+ex14_24,N_h_l,                   51,0
+ex14_24,N_h_r,                   50,0
+ex14_24,_N,                  429,
+ex14_24_bin,bin1, 5.54668171710062e-18,0
+ex14_24_bin,n1,                  208,                   67
+ex14_24_bin,w1, .0100000000000000002,0
+ex14_25,_scalar, 5.54668171710062e-18,
+ex14_25_cov,obs_stat, 4.009328358208965604,0
+ex14_25_cov,asy_pval, .1969885102219547102,0
+ex14_25_cov,N_left,                  208,0
+ex14_25_cov,N_right,                   67,0
+ex14_25_cov_rp,_scalar, .1839999999999999969,
+sec14_8_tab_hsgrade_pct,obs_stat, 4.009328358208965604,0
+sec14_8_tab_hsgrade_pct,asy_pval, .1969885102219547102,0
+sec14_8_tab_hsgrade_pct,N_left,                  208,0
+sec14_8_tab_hsgrade_pct,N_right,                   67,0
+sec14_8_tab_hsgrade_pct_rp,_scalar, .1839999999999999969,
+sec14_8_tab_totcredits_year1,obs_stat, .0951851320321474015,0
+sec14_8_tab_totcredits_year1,asy_pval,  .174590494310955302,0
+sec14_8_tab_totcredits_year1,N_left,                  208,0
+sec14_8_tab_totcredits_year1,N_right,                   67,0
+sec14_8_tab_totcredits_year1_rp,_scalar, .1859999999999999987,
+sec14_8_tab_age_at_entry,obs_stat,-.0917766934557984054,0
+sec14_8_tab_age_at_entry,asy_pval, .3504511605645159178,0
+sec14_8_tab_age_at_entry,N_left,                  208,0
+sec14_8_tab_age_at_entry,N_right,                   67,0
+sec14_8_tab_age_at_entry_rp,_scalar, .4359999999999999987,
+sec14_8_tab_male,obs_stat, .0332950631458096003,0
+sec14_8_tab_male,asy_pval,  .631854516181547865,0
+sec14_8_tab_male,N_left,                  208,0
+sec14_8_tab_male,N_right,                   67,0
+sec14_8_tab_male_rp,_scalar, .7780000000000000249,
+sec14_8_tab_bpl_north_america,obs_stat,-.0439867967853043024,0
+sec14_8_tab_bpl_north_america,asy_pval, .3874150955135822194,0
+sec14_8_tab_bpl_north_america,N_left,                  208,0
+sec14_8_tab_bpl_north_america,N_right,                   67,0
+sec14_8_tab_bpl_north_america_rp,_scalar,  .442000000000000004,
+ex14_26,bin1, 5.54668171710062e-18,0
+ex14_26,n1,                  208,                   67
+ex14_26,w1, .0100000000000000002,0
+ex14_26_bal1,_scalar, .1839999999999999969,
+ex14_26,bin2, .0001082504419143336,0
+ex14_26,n2,                  273,                  189
+ex14_26,w2, .0200000000000000004,0
+ex14_26_bal2,_scalar,                    0,
+ex14_26,bin3, 7.02235305867420e-06,0
+ex14_26,n3,                  345,                  236
+ex14_26,w3, .0299999999999999989,0
+ex14_26_bal3,_scalar, .0140000000000000003,
+ex14_26,bin4, 7.09847626380195e-06,0
+ex14_26,n4,                  452,                  326
+ex14_26,w4, .0400000000000000008,0
+ex14_26_bal4,_scalar,                    0,
+ex14_26,bin5, 6.25429869468710e-13,0
+ex14_26,n5,                  587,                  365
+ex14_26,w5, .0500000000000000028,0
+ex14_26_bal5,_scalar, .0700000000000000067,
+ex14_26,bin6, 7.28910480680079e-12,0
+ex14_26,n6,                  656,                  430
+ex14_26,w6, .0599999999999999978,0
+ex14_26_bal6,_scalar, .0359999999999999973,
+ex14_26,bin7, .0000175790683334407,0
+ex14_26,n7,                  740,                  583
+ex14_26,w7, .0700000000000000067,0
+ex14_26_bal7,_scalar, .2859999999999999765,
+ex14_26,bin8, 9.67692997805889e-06,0
+ex14_26,n8,                  807,                  638
+ex14_26,w8, .0800000000000000017,0
+ex14_26_bal8,_scalar, .2760000000000000231,
+ex14_26,bin9, 2.55525807715598e-09,0
+ex14_26,n9,                  964,                  719
+ex14_26,w9, .0899999999999999967,0
+ex14_26_bal9,_scalar, .1719999999999999862,
+ex14_26,bin10, .0000255054788449936,0
+ex14_26,n10,                 1038,                  854
+ex14_26,w10, .1000000000000000056,0
+ex14_26_bal10,_scalar, .0680000000000000049,
+ex14_26_w,_scalar, .0100499999999999999,
+ex14_27,obs_stat,  .233567016910501607,0
+ex14_27,asy_pval, .0508991337183353002,0
+ex14_27,N_left,                  208,0
+ex14_27,N_right,                   67,0
+ex14_27_rp,_scalar, .0580000000000000029,
+ex14_27_plot_hsgrade_pct,J_l,                  562,0
+ex14_27_plot_hsgrade_pct,J_r,                  392,0
+ex14_27_plot_hsgrade_pct,coef_l1,   30.590630242176303,0
+ex14_27_plot_hsgrade_pct,coef_l2,-18.64129379978112411,0
+ex14_27_plot_hsgrade_pct,coef_l3,-5.233295398444170132,0
+ex14_27_plot_hsgrade_pct,coef_l4,-4.989030892465962097,0
+ex14_27_plot_hsgrade_pct,coef_l5,-.7563185294966388028,0
+ex14_27_plot_hsgrade_pct,coef_r1, 32.61070820329450726,0
+ex14_27_plot_hsgrade_pct,coef_r2,-18.42976735465163074,0
+ex14_27_plot_hsgrade_pct,coef_r3, 12.30978579659858951,0
+ex14_27_plot_hsgrade_pct,coef_r4,-1.854295136290602386,0
+ex14_27_plot_hsgrade_pct,coef_r5,-1.403791571707188268,0
+ex14_27_plot_hsgrade_pct,_N,                40582,
+ex14_27_plot_totcredits_year1,J_l,                  416,0
+ex14_27_plot_totcredits_year1,J_r,                  355,0
+ex14_27_plot_totcredits_year1,coef_l1,  4.38827170242802822,0
+ex14_27_plot_totcredits_year1,coef_l2,-.2647441018516474287,0
+ex14_27_plot_totcredits_year1,coef_l3,-.0587905102911463473,0
+ex14_27_plot_totcredits_year1,coef_l4, .0036169895211060066,0
+ex14_27_plot_totcredits_year1,coef_l5, .0065498222143105522,0
+ex14_27_plot_totcredits_year1,coef_r1, 4.398257590458371169,0
+ex14_27_plot_totcredits_year1,coef_r2, .1439558745701106091,0
+ex14_27_plot_totcredits_year1,coef_r3,-1.284860034765188175,0
+ex14_27_plot_totcredits_year1,coef_r4,  1.63688877272670652,0
+ex14_27_plot_totcredits_year1,coef_r5,-.6179142679093274637,0
+ex14_27_plot_totcredits_year1,_N,                40582,
+ex14_27_plot_age_at_entry,J_l,                  361,0
+ex14_27_plot_age_at_entry,J_r,                  346,0
+ex14_27_plot_age_at_entry,coef_l1, 18.70929147330048181,0
+ex14_27_plot_age_at_entry,coef_l2, .0504568642209051177,0
+ex14_27_plot_age_at_entry,coef_l3, .0012015829233860131,0
+ex14_27_plot_age_at_entry,coef_l4,-.0154813165299856337,0
+ex14_27_plot_age_at_entry,coef_l5,-.0099123874633733067,0
+ex14_27_plot_age_at_entry,coef_r1,  18.7422011463789886,0
+ex14_27_plot_age_at_entry,coef_r2,-.1890845329126022989,0
+ex14_27_plot_age_at_entry,coef_r3, .5056173517441493459,0
+ex14_27_plot_age_at_entry,coef_r4,-.2986167623457731679,0
+ex14_27_plot_age_at_entry,coef_r5, .0617934694764699088,0
+ex14_27_plot_age_at_entry,_N,                40582,
+ex14_27_plot_male,J_l,                  358,0
+ex14_27_plot_male,J_r,                  358,0
+ex14_27_plot_male,coef_l1, .3830540890089508821,0
+ex14_27_plot_male,coef_l2, .1050196828481375633,0
+ex14_27_plot_male,coef_l3, .1806934762041692011,0
+ex14_27_plot_male,coef_l4, .1147615753303057318,0
+ex14_27_plot_male,coef_l5, .0256466217181809952,0
+ex14_27_plot_male,coef_r1, .3479945106183954806,0
+ex14_27_plot_male,coef_r2, .2332990424132503904,0
+ex14_27_plot_male,coef_r3,-.6324209979325132736,0
+ex14_27_plot_male,coef_r4, .7724696632918721662,0
+ex14_27_plot_male,coef_r5, -.278786780375867238,0
+ex14_27_plot_male,_N,                40582,
+ex14_27_plot_bpl_north_america,J_l,                  343,0
+ex14_27_plot_bpl_north_america,J_r,                  345,0
+ex14_27_plot_bpl_north_america,coef_l1, .8603796950252444731,0
+ex14_27_plot_bpl_north_america,coef_l2,-.0764380852949670953,0
+ex14_27_plot_bpl_north_america,coef_l3,-.0831948714750296858,0
+ex14_27_plot_bpl_north_america,coef_l4,-.0378071952713980863,0
+ex14_27_plot_bpl_north_america,coef_l5,-.0074667210973444753,0
+ex14_27_plot_bpl_north_america,coef_r1,  .890707117306476448,0
+ex14_27_plot_bpl_north_america,coef_r2,-.2393868364075046884,0
+ex14_27_plot_bpl_north_america,coef_r3, .3397689865146276134,0
+ex14_27_plot_bpl_north_america,coef_r4,-.2311682566696617869,0
+ex14_27_plot_bpl_north_america,coef_r5, .0603009450793479118,0
+ex14_27_plot_bpl_north_america,_N,                40582,

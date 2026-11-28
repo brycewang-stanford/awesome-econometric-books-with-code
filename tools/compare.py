@@ -24,7 +24,16 @@ position after the constant is set aside, so the Python formula and the Stata
 command must list the regressors in the same order.
 
 A script may define ``PARITY_NOTES = {"ex8_4": "why it differs"}``; the notes
-are printed in the report. The report goes to ``parity/PARITY.md``. The exit code is 1 when any example
+are printed in the report. It may also define ``PARITY_MC = {"ex2_3_rp": 1000}``
+for scalars that are Monte Carlo estimates (a permutation p-value from R
+draws): Stata and NumPy draw different random numbers, so these cannot be
+identical; they get 🎲 when the two estimates are within three Monte Carlo
+standard errors of each other (sqrt(2 p (1 - p) / R), at least 1 / R) and
+❌ otherwise. A value ``("grid", step)`` instead of R marks the end point of a
+confidence interval found by inverting such tests over a grid of the given
+step: it gets 🎲 within three grid steps. 🎲 is counted apart from ✅.
+
+The report goes to ``parity/PARITY.md``. The exit code is 1 when any example
 fails.
 """
 
@@ -99,7 +108,7 @@ def run_chapter(script: Path) -> dict:
     finally:
         os.chdir(old)
     examples = {k: v for k, v in ns.items() if EX_ID.match(k)}
-    return examples, ns.get("PARITY_NOTES", {})
+    return examples, ns.get("PARITY_NOTES", {}), ns.get("PARITY_MC", {})
 
 
 def compare_model(eid: str, model, st: pd.DataFrame) -> dict:
@@ -145,6 +154,26 @@ def compare_scalar(eid: str, value: float, st: pd.DataFrame) -> dict:
             "stata": float(s.iloc[0]), "status": status, "note": ""}
 
 
+def compare_mc(eid: str, value: float, reps, st: pd.DataFrame) -> dict:
+    """A Monte Carlo p-value (within 3 Monte Carlo s.e.) or test-inversion CI end point."""
+    s = st.loc[st["term"] == "_scalar", "b"]
+    if not len(s):
+        return {"id": eid, "kind": "scalar", "status": "❌", "note": "no Stata value"}
+    ref = float(s.iloc[0])
+    diff = abs(value - ref)
+    if isinstance(reps, tuple):  # ("grid", step)
+        bound = 3 * reps[1] + 1e-9
+        return {"id": eid, "kind": "Monte Carlo", "terms": 1, "db": diff, "py": value, "stata": ref,
+                "status": "🎲" if diff <= bound else "❌",
+                "note": f"StatsPAI {value:.4g} vs Stata {ref:.4g}; |Δ| {diff:.3g} vs 3 grid steps {3 * reps[1]:.3g}"}
+    p = min(max((ref + value) / 2, 0.0), 1.0)
+    bound = 3 * max(math.sqrt(2 * p * (1 - p) / reps), 1 / reps)
+    status = "🎲" if diff <= bound else "❌"
+    return {"id": eid, "kind": "Monte Carlo", "terms": 1, "db": diff, "py": value, "stata": ref,
+            "status": status,
+            "note": f"StatsPAI {value:.4g} vs Stata {ref:.4g}; |Δ| {diff:.3g} vs 3 MC s.e. {bound:.3g} (R = {reps})"}
+
+
 def _fmt(x) -> str:
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return ""
@@ -168,7 +197,8 @@ def main(book: Path, only: list[str] | None = None) -> int:
         f"⚠️ ≤ {TOL_WARN:g}, ❌ otherwise.",
         "",
     ]
-    total = {"✅": 0, "⚠️": 0, "❌": 0}
+    header_len = len(lines)
+    total = {"✅": 0, "⚠️": 0, "❌": 0, "🎲": 0}
     for script in sorted(book.glob("ch[0-9][0-9]_*.py")):
         chapter = script.name[:4]
         if only and chapter not in only:
@@ -178,7 +208,7 @@ def main(book: Path, only: list[str] | None = None) -> int:
             print(f"[skip] {script.name}: no Stata results ({csv.name})")
             continue
         stata = pd.read_csv(csv)
-        examples, notes = run_chapter(script)
+        examples, notes, mc = run_chapter(script)
         rows = []
         for eid, obj in examples.items():
             st = stata[stata["id"] == eid]
@@ -190,7 +220,9 @@ def main(book: Path, only: list[str] | None = None) -> int:
                 rows.append(compare_model(eid, model, st))
                 continue
             val = _as_scalar(obj)
-            if val is not None:
+            if val is not None and eid in mc:
+                rows.append(compare_mc(eid, val, mc[eid], st))
+            elif val is not None:
                 rows.append(compare_scalar(eid, val, st))
             else:
                 rows.append({"id": eid, "status": "❌", "note": f"cannot read {type(obj).__name__}"})
@@ -214,7 +246,13 @@ def main(book: Path, only: list[str] | None = None) -> int:
         print(f"{script.name}: " + " ".join(f"{r['id']}{r['status']}" for r in rows))
 
     summary = f"**{total['✅']} ✅ · {total['⚠️']} ⚠️ · {total['❌']} ❌**"
-    lines.insert(7, summary + "\n")
+    if total["🎲"]:
+        summary = summary[:-2] + f" · {total['🎲']} 🎲**"
+        lines[header_len - 2] += (" 🎲: a Monte Carlo number within Monte Carlo error of Stata's:"
+                                  " a permutation p-value within three Monte Carlo standard errors,"
+                                  " or the end point of a test-inversion confidence interval within"
+                                  " three grid steps (Δb is then the absolute difference).")
+    lines.insert(header_len, summary + "\n")
     if only:
         print("\n".join(l for l in lines if l.startswith("| `") and "✅" not in l))
     else:

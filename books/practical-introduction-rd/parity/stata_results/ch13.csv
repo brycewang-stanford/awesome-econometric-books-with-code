@@ -1,0 +1,266 @@
+id,term,b,se
+sec13_0_tab,mean_X1,  10.3149486247554858, 18.63450720397923988
+sec13_0_tab,min_X1,-43.48000335693359375,0
+sec13_0_tab,p25_X1,-4.269999847412108807,0
+sec13_0_tab,p50_X1, 8.939999999999997726,0
+sec13_0_tab,p75_X1, 24.93000061035156278,0
+sec13_0_tab,max_X1, 56.23000000000000398,0
+sec13_0_tab,N_X1,                23132,0
+sec13_0_tab,mean_T, .6667387169289296089, .4713892302071920892
+sec13_0_tab,min_T,                    0,0
+sec13_0_tab,p25_T,                    0,0
+sec13_0_tab,p50_T,                    1,0
+sec13_0_tab,p75_T,                    1,0
+sec13_0_tab,max_T,                    1,0
+sec13_0_tab,N_T,                23132,0
+sec13_0_tab,mean_D, .3962043921839875638, .4891184049319974303
+sec13_0_tab,min_D,                    0,0
+sec13_0_tab,p25_D,                    0,0
+sec13_0_tab,p50_D,                    0,0
+sec13_0_tab,p75_D,                    1,0
+sec13_0_tab,max_D,                    1,0
+sec13_0_tab,N_D,                23132,0
+sec13_0_tab,mean_Y, .6666522566142141226, .4714198051524691735
+sec13_0_tab,min_Y,                    0,0
+sec13_0_tab,p25_Y,                    0,0
+sec13_0_tab,p50_Y,                    1,0
+sec13_0_tab,p75_Y,                    1,0
+sec13_0_tab,max_Y,                    1,0
+sec13_0_tab,N_Y,                23132,0
+sec13_0_tab,mean_icfes_female, .4314369704305723863, .4952875081746714314
+sec13_0_tab,min_icfes_female,                    0,0
+sec13_0_tab,p25_icfes_female,                    0,0
+sec13_0_tab,p50_icfes_female,                    0,0
+sec13_0_tab,p75_icfes_female,                    1,0
+sec13_0_tab,max_icfes_female,                    1,0
+sec13_0_tab,N_icfes_female,                23132,0
+sec13_0_tab,mean_icfes_age, 16.61308079056865594, 2.432237758338186673
+sec13_0_tab,min_icfes_age,                    1,0
+sec13_0_tab,p25_icfes_age,                   16,0
+sec13_0_tab,p50_icfes_age,                   16,0
+sec13_0_tab,p75_icfes_age,                   17,0
+sec13_0_tab,max_icfes_age,                   59,0
+sec13_0_tab,N_icfes_age,                23072,0
+sec13_0_tab,mean_icfes_urm, .0673093550060522156, .2505624069761885342
+sec13_0_tab,min_icfes_urm,                    0,0
+sec13_0_tab,p25_icfes_urm,                    0,0
+sec13_0_tab,p50_icfes_urm,                    0,0
+sec13_0_tab,p75_icfes_urm,                    0,0
+sec13_0_tab,max_icfes_urm,                    1,0
+sec13_0_tab,N_icfes_urm,                23132,0
+sec13_0_tab,mean_icfes_stratum, 2.117626663199410508, .8095509865108004854
+sec13_0_tab,min_icfes_stratum,                    1,0
+sec13_0_tab,p25_icfes_stratum,                    2,0
+sec13_0_tab,p50_icfes_stratum,                    2,0
+sec13_0_tab,p75_icfes_stratum,                    3,0
+sec13_0_tab,max_icfes_stratum,                    6,0
+sec13_0_tab,N_icfes_stratum,                23073,0
+sec13_0_tab,mean_icfes_famsize, 4.408919516317774345, 1.467056828134945423
+sec13_0_tab,min_icfes_famsize,                    1,0
+sec13_0_tab,p25_icfes_famsize,                    4,0
+sec13_0_tab,p50_icfes_famsize,                    4,0
+sec13_0_tab,p75_icfes_famsize,                    5,0
+sec13_0_tab,max_icfes_famsize,                   12,0
+sec13_0_tab,N_icfes_famsize,                23073,0
+sec13_8_fig,J_l,                    1,0
+sec13_8_fig,J_r,                  234,0
+sec13_8_fig,coef_l1,                    0,0
+sec13_8_fig,coef_l2,                    0,0
+sec13_8_fig,coef_l3,                    0,0
+sec13_8_fig,coef_l4,                    0,0
+sec13_8_fig,coef_l5,                    0,0
+sec13_8_fig,coef_r1, .6287556471572841588,0
+sec13_8_fig,coef_r2,-.0040672271452919517,0
+sec13_8_fig,coef_r3, .0001612143639424524,0
+sec13_8_fig,coef_r4,-5.47349712363976e-06,0
+sec13_8_fig,coef_r5, 8.34340713936352e-08,0
+sec13_8_fig,_N,                23132,
+ex13_8,tau_cl, .6248297422743969154, .0121103098422300354
+ex13_8,tau_bc, .6235437968564914168, .0144615877075337136
+ex13_8,h_l, 18.50934588905362332,0
+ex13_8,h_r, 18.50934588905362332,0
+ex13_8,b_l, 28.99316661216194646,0
+ex13_8,b_r, 28.99316661216194646,0
+ex13_8,N_h_l,                 6595,0
+ex13_8,N_h_r,                 7462,0
+ex13_8,_N,                23132,
+ex13_9,tau_cl, .2690378237840054254, .0229753098862855026
+ex13_9,tau_bc, .2740620821266188667, .0272743881819084294
+ex13_9,h_l, 9.041656870923803879,0
+ex13_9,h_r, 9.041656870923803879,0
+ex13_9,b_l, 14.40401562028456972,0
+ex13_9,b_r, 14.40401562028456972,0
+ex13_9,N_h_l,                 3877,0
+ex13_9,N_h_r,                 3908,0
+ex13_9,_N,                23132,
+sec13_9_fig,J_l,                  232,0
+sec13_9_fig,J_r,                  238,0
+sec13_9_fig,coef_l1,  .504673790220461882,0
+sec13_9_fig,coef_l2,-.0021029857752756786,0
+sec13_9_fig,coef_l3,-.0001322863652550021,0
+sec13_9_fig,coef_l4,-4.57918704134704e-06,0
+sec13_9_fig,coef_r1, .7696518101266018874,0
+sec13_9_fig,coef_r2, .0001059080582854754,0
+sec13_9_fig,coef_r3,-.0001913203849600031,0
+sec13_9_fig,coef_r4, 4.05358848234137e-06,0
+sec13_9_fig,_N,                23132,
+ex13_10,tau_cl, .4344882197609579721, .0340155115120904031
+ex13_10,tau_bc, .4450795712682689143, .0403644151196451625
+ex13_10,h_l, 9.041656870923803879,0
+ex13_10,h_r, 9.041656870923803879,0
+ex13_10,b_l, 14.40401562028456972,0
+ex13_10,b_r, 14.40401562028456972,0
+ex13_10,N_h_l,                 3877,0
+ex13_10,N_h_r,                 3908,0
+ex13_10,_N,                23132,
+ex13_11,bin1, .7201001318171630361,0
+ex13_11,n1,                   14,                   17
+ex13_11,w1, .0400006103515622019,0
+ex13_11_bal1,_scalar, .2700000000000000178,
+ex13_11,bin2, .4708790136217123057,0
+ex13_11,n2,                   21,                   27
+ex13_11,w2, .0699987792968741057,0
+ex13_11_bal2,_scalar, .1880000000000000004,
+ex13_11,bin3, .5257733601756517938,0
+ex13_11,n3,                   28,                   34
+ex13_11,w3, .0700006103515633943,0
+ex13_11_bal3,_scalar, .4040000000000000258,
+ex13_11,bin4,                    1,0
+ex13_11,n4,                   44,                   43
+ex13_11,w4, .0999987792968752981,0
+ex13_11_bal4,_scalar, .3539999999999999813,
+ex13_11,bin5,                    1,0
+ex13_11,n5,                   52,                   51
+ex13_11,w5, .1199992370605472009,0
+ex13_11_bal5,_scalar, .4540000000000000147,
+ex13_11,bin6, .5824937911572257709,0
+ex13_11,n6,                   63,                   56
+ex13_11,w6, .1300010681152344028,0
+ex13_11_bal6,_scalar, .2240000000000000047,
+ex13_11,bin7, .3859587543410791799,0
+ex13_11,n7,                   72,                   61
+ex13_11,w7, .1400003051757821027,0
+ex13_11_bal7,_scalar, .1620000000000000051,
+ex13_11,bin8, .6299975938841804179,0
+ex13_11,n8,                   81,                   74
+ex13_11,w8, .1799993896484365918,0
+ex13_11_bal8,_scalar, .5620000000000000551,
+ex13_11,bin9, .5543865913391659017,0
+ex13_11,n9,                   96,                   87
+ex13_11,w9, .2100000000000009082,0
+ex13_11_bal9,_scalar, .4500000000000000111,
+ex13_11,bin10,  .259033547217240756,0
+ex13_11,n10,                  109,                   92
+ex13_11,w10,  .239998168945312812,0
+ex13_11_bal10,_scalar, .2660000000000000142,
+ex13_11_w,_scalar,  .239998168945312812,
+ex13_12,obs_stat,  .571428571428572285,0
+ex13_12,asy_pval, 1.09502904557000e-17,0
+ex13_12,N_left,                   63,0
+ex13_12,N_right,                   56,0
+ex13_12_rp,_scalar,                    0,
+ex13_13,obs_stat, .1706349206349206948,0
+ex13_13,asy_pval, .0563752119449634007,0
+ex13_13,N_left,                   63,0
+ex13_13,N_right,                   56,0
+ex13_13_rp,_scalar, .0820000000000000034,
+ex13_14,_scalar, .2986111111111108274,
+ex13_14_asy,_scalar, .0367370849539426017,
+ex13_15,f_l, .0193586583321340988,     .001401742248115
+ex13_15,f_r, .0179199885481046983,    .0011300546112358
+ex13_15,T_q,-.7990261570066596875,0
+ex13_15,pv_q, .4242752451002828051,0
+ex13_15,h_l, 6.208239843702225258,0
+ex13_15,h_r, 8.622299910892722963,0
+ex13_15,N_h_l,                 2729,0
+ex13_15,N_h_r,                 3703,0
+ex13_15_bino,_scalar, .5824937911572257709,
+ex13_16,tau_cl,-.0203994560179667772, .0335735943178059326
+ex13_16,tau_bc,-.0229305021249542884, .0354197754716749774
+ex13_16,h_l, 4.909109278542706178,0
+ex13_16,h_r, 4.909109278542706178,0
+ex13_16,b_l, 13.13511741393108068,0
+ex13_16,b_r, 13.13511741393108068,0
+ex13_16,N_h_l,                 2177,0
+ex13_16,N_h_r,                 2099,0
+ex13_16,_N,                23132,
+ex13_17,obs_stat,-.1309523809523809867,0
+ex13_17,asy_pval, .1520766802980131893,0
+ex13_17,N_left,                   63,0
+ex13_17,N_right,                   56,0
+ex13_17_rp,_scalar, .2139999999999999958,
+sec13_4_tab_icfes_female,tau_cl,-.0203994560179667772, .0335735943178059326
+sec13_4_tab_icfes_female,tau_bc,-.0229305021249542884, .0354197754716749774
+sec13_4_tab_icfes_female,h_l, 4.909109278542706178,0
+sec13_4_tab_icfes_female,h_r, 4.909109278542706178,0
+sec13_4_tab_icfes_female,b_l, 13.13511741393108068,0
+sec13_4_tab_icfes_female,b_r, 13.13511741393108068,0
+sec13_4_tab_icfes_female,N_h_l,                 2177,0
+sec13_4_tab_icfes_female,N_h_r,                 2099,0
+sec13_4_tab_icfes_female,_N,                23132,
+sec13_4_tab_icfes_age,tau_cl, .1429959497184789541, .1489735848385319306
+sec13_4_tab_icfes_age,tau_bc, .1455092037320611098, .1580716305266055555
+sec13_4_tab_icfes_age,h_l,  5.49610194660048279,0
+sec13_4_tab_icfes_age,h_r,  5.49610194660048279,0
+sec13_4_tab_icfes_age,b_l,  14.3311461418093824,0
+sec13_4_tab_icfes_age,b_r,  14.3311461418093824,0
+sec13_4_tab_icfes_age,N_h_l,                 2419,0
+sec13_4_tab_icfes_age,N_h_r,                 2327,0
+sec13_4_tab_icfes_age,_N,                23072,
+sec13_4_tab_icfes_urm,tau_cl,-.0081926649401031088, .0126825575825328194
+sec13_4_tab_icfes_urm,tau_bc,-.0091291457931737124, .0133591593867977716
+sec13_4_tab_icfes_urm,h_l, 6.678428922964632086,0
+sec13_4_tab_icfes_urm,h_r, 6.678428922964632086,0
+sec13_4_tab_icfes_urm,b_l, 18.08583860955518574,0
+sec13_4_tab_icfes_urm,b_r, 18.08583860955518574,0
+sec13_4_tab_icfes_urm,N_h_l,                 2939,0
+sec13_4_tab_icfes_urm,N_h_r,                 2836,0
+sec13_4_tab_icfes_urm,_N,                23132,
+sec13_4_tab_icfes_stratum,tau_cl, .0306743715717470167, .0417359333759358825
+sec13_4_tab_icfes_stratum,tau_bc, .0320396752002096719, .0442891272432273664
+sec13_4_tab_icfes_stratum,h_l,  6.56318346978370748,0
+sec13_4_tab_icfes_stratum,h_r,  6.56318346978370748,0
+sec13_4_tab_icfes_stratum,b_l, 16.98687241810260318,0
+sec13_4_tab_icfes_stratum,b_r, 16.98687241810260318,0
+sec13_4_tab_icfes_stratum,N_h_l,                 2891,0
+sec13_4_tab_icfes_stratum,N_h_r,                 2787,0
+sec13_4_tab_icfes_stratum,_N,                23073,
+sec13_4_tab_icfes_famsize,tau_cl,-.1139488287385752585, .0802072766376847463
+sec13_4_tab_icfes_famsize,tau_bc,-.1199946144834509454, .0844936432014575245
+sec13_4_tab_icfes_famsize,h_l, 5.511154481201105071,0
+sec13_4_tab_icfes_famsize,h_r, 5.511154481201105071,0
+sec13_4_tab_icfes_famsize,b_l, 15.01688283162894244,0
+sec13_4_tab_icfes_famsize,b_r, 15.01688283162894244,0
+sec13_4_tab_icfes_famsize,N_h_l,                 2441,0
+sec13_4_tab_icfes_famsize,N_h_r,                 2342,0
+sec13_4_tab_icfes_famsize,_N,                23073,
+sec13_5_tab_icfes_female_t,_scalar,  1.43042124161306794,
+sec13_5_tab_icfes_female,obs_stat,-.1309523809523809867,0
+sec13_5_tab_icfes_female,asy_pval, .1520766802980131893,0
+sec13_5_tab_icfes_female,N_left,                   63,0
+sec13_5_tab_icfes_female,N_right,                   56,0
+sec13_5_tab_icfes_female_rp,_scalar, .2139999999999999958,
+sec13_5_tab_icfes_age_t,_scalar,-.7104034213736377668,
+sec13_5_tab_icfes_age,obs_stat, .4801587301587301737,0
+sec13_5_tab_icfes_age,asy_pval, .4929747155548528936,0
+sec13_5_tab_icfes_age,N_left,                   63,0
+sec13_5_tab_icfes_age,N_right,                   56,0
+sec13_5_tab_icfes_age_rp,_scalar, .5560000000000000497,
+sec13_5_tab_icfes_urm_t,_scalar,-.0833358065361818057,
+sec13_5_tab_icfes_urm,obs_stat, .0019841269841270001,0
+sec13_5_tab_icfes_urm,asy_pval, .9338153767881669509,0
+sec13_5_tab_icfes_urm,N_left,                   63,0
+sec13_5_tab_icfes_urm,N_right,                   56,0
+sec13_5_tab_icfes_urm_rp,_scalar,                    1,
+sec13_5_tab_icfes_stratum_t,_scalar,  -.56660141591844293,
+sec13_5_tab_icfes_stratum,obs_stat, .0773809523809523975,0
+sec13_5_tab_icfes_stratum,asy_pval, .5699674859382972691,0
+sec13_5_tab_icfes_stratum,N_left,                   63,0
+sec13_5_tab_icfes_stratum,N_right,                   56,0
+sec13_5_tab_icfes_stratum_rp,_scalar, .6660000000000000364,
+sec13_5_tab_icfes_famsize_t,_scalar, .2056972281768033872,
+sec13_5_tab_icfes_famsize,obs_stat,-.0456349206349205977,0
+sec13_5_tab_icfes_famsize,asy_pval, .8364330251421803197,0
+sec13_5_tab_icfes_famsize,N_left,                   63,0
+sec13_5_tab_icfes_famsize,N_right,                   56,0
+sec13_5_tab_icfes_famsize_rp,_scalar, .9000000000000000222,

@@ -34,6 +34,8 @@ print(ex15_1.summary())
 | Wooldridge, *Introductory Econometrics*（第 7 版） | 第 2–18 章，书中全部数据例题 | **369 个中 368 个完全一致** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
 | Cunningham, *Causal Inference: The Mixtape*（2021） | 第 2–10 章，书中 `Do/` 文件夹的全部代码（模拟部分不做比对） | **312 个全部一致** | [books/causal-inference-mixtape](books/causal-inference-mixtape/) |
 | Angrist, Pischke, *Mastering 'Metrics*（2014） | 第 1、3–6 章，作者公开的全部 Stata 代码与数据 | **427 个中 425 个完全一致**，另 2 个是 Stata 自身的精度问题 | [books/mastering-metrics](books/mastering-metrics/) |
+| Angrist, Pischke, *Mostly Harmless Econometrics*（2009） | 第 2–8 章，数据公开的表和图（MIT 两个数据库与作者的 do 文件） | **1,379 个中 1,376 个完全一致**，另 3 个是没有唯一解的分位数回归 | [books/mostly-harmless-econometrics](books/mostly-harmless-econometrics/) |
+| Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD Designs*（2020, 2024） | *Foundations* 第 2–5 节（两个数据集）与 *Extensions* 第 2–5 节，作者复现代码中的全部代码段、表和图 | **365 个中 288 个完全一致**，另有 44 个置换 p 值在蒙特卡洛误差内一致；其余 33 个都查明了原因，其中 5 个是 Stata 18 一方的问题 | [books/practical-introduction-rd](books/practical-introduction-rd/) |
 
 每本书都按章提供一个 Python 脚本（以及已运行的 notebook）、对应的 Stata
 do 文件和一份一致性报告。“完全一致”指系数、标准误、N 和检验统计量的相对
@@ -41,8 +43,10 @@ do 文件和一份一致性报告。“完全一致”指系数、标准误、N 
 目前唯一未解决的是例 17.5（Heckman 两步法）：系数完全相同，但 StatsPAI
 报告的 N 是 428（被选择的样本），Stata 报告的是 753（probit 用的样本）。
 复现过程中发现的 StatsPAI 问题汇总在
-[StatsPAI问题汇总.md](StatsPAI问题汇总.md)（Wooldridge、Mixtape）和
-[StatsPAI问题汇总-mastering-metrics.md](StatsPAI问题汇总-mastering-metrics.md)。
+[StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI问题汇总-Wooldridge-Mixtape.md)、
+[StatsPAI问题汇总-mastering-metrics.md](StatsPAI问题汇总-mastering-metrics.md)、
+[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI问题汇总-mostly-harmless-econometrics.md) 和
+[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI问题汇总-practical-introduction-rd.md)。
 
 ## 下一批：待翻译为 StatsPAI 的教材
 
@@ -52,8 +56,8 @@ do 文件和一份一致性报告。“完全一致”指系数、标准误、N 
 | # | 教材 | 官方代码 | 数据 | 主要方法 |
 |:-:|---|---|---|---|
 | 1 | Angrist, Pischke, *Mastering 'Metrics* (2014) ✅ [已完成](books/mastering-metrics/) | 📊 [每张表一个 do 文件包](https://www.masteringmetrics.com/resources/) | [全部数据](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | 随机试验、回归、IV、RD、DiD |
-| 2 | Angrist, Pischke, *Mostly Harmless Econometrics* (2009) | 📊 [MHE Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive) · 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) | 随代码提供（.dta） | 匹配、2SLS、稳健与聚类标准误、RD、DiD |
-| 3 | Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD* (2020, 2024) | 🐍📘📊 [Foundations](https://github.com/rdpackages-replication/CIT_2020_CUP) · [Extensions](https://github.com/rdpackages-replication/CIT_2024_CUP) | 随代码提供（.dta / .csv） | rdrobust、rddensity、rdplot、局部随机化 |
+| 2 | Angrist, Pischke, *Mostly Harmless Econometrics* (2009) ✅ [已完成](books/mostly-harmless-econometrics/) | 📊 [MHE Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive) · 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) | 随代码提供（.dta） | 匹配、2SLS、稳健与聚类标准误、RD、DiD |
+| 3 | Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD* (2020, 2024) ✅ [已完成](books/practical-introduction-rd/) | 🐍📘📊 [Foundations](https://github.com/rdpackages-replication/CIT_2020_CUP) · [Extensions](https://github.com/rdpackages-replication/CIT_2024_CUP) | 随代码提供（.dta / .csv） | rdrobust、rddensity、rdplot、局部随机化 |
 | 4 | Hill, Griffiths, Lim, *Principles of Econometrics* 5e（Adkins, Hill, *Using Stata for POE5*） | 📊 [全部 do 文件](https://www.stata.com/texts/s4poe5/s4poe5_dofiles.zip) | [全部 Stata 数据](https://www.stata.com/texts/s4poe5/s4poe5_statadata.zip) | OLS、ARCH/GARCH、VAR/VEC、单位根、面板、受限因变量 |
 | 5 | Cameron, Trivedi, *Microeconometrics Using Stata* 2e (2022) | 📊 [mus2.zip](https://www.stata-press.com/data/mus2/mus2.zip)（do 文件与数据） | 随代码提供 | 计数模型、分位数回归、非线性面板、GMM、bootstrap、lasso |
 | 6 | Hernán, Robins, *Causal Inference: What If* (2020) | 📊 [Stata](https://miguelhernan.org/s/stata_part2.zip) · 📘 [R](https://miguelhernan.org/s/Rcode_WhatIf_part2.zip) · 🐍 [Python](https://github.com/jrfiedler/causal_inference_python_code) · 📘📊 [Murray 版](https://remlapmot.github.io/cibookex-r/) | [nhefs.dta](https://miguelhernan.org/s/nhefs.dta) | IPW、g-formula、倾向得分、IV、g-estimation、生存分析 |
@@ -131,10 +135,10 @@ README 列出章节目录和已知差异。脚本是
 | [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [数据](https://github.com/NickCH-K/causaldata) | 🆓 | |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | 🐍 [代码](https://github.com/matheusfacure/python-causality-handbook) | 🆓 | |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | 🐍 [代码](https://github.com/matheusfacure/causal-inference-in-python-code) | | |
-| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | 📊 [官方](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) | | |
+| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | 📊 [官方](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) |  | [✅](books/mostly-harmless-econometrics/) |
 | [*Mastering 'Metrics*](https://www.masteringmetrics.com/) (2014) | Angrist, Pischke | 📊 [do 文件](https://www.masteringmetrics.com/resources/), [数据](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | | [✅](books/mastering-metrics/) |
 | [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | 🐍📘📊 + SAS [代码与数据](https://miguelhernan.org/whatifbook) | 🆓 | |
-| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 代码：[2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 🆓 | |
+| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 代码：[2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 🆓 | [✅](books/practical-introduction-rd/) |
 | [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | 🐍📘 [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 🆓 | |
 | [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | 📘 [代码](https://github.com/r-causal/causal-inference-in-R) | 🆓 | |
 

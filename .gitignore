@@ -6,3 +6,4 @@ __pycache__/
 *.log
 *.smcl
 log-files/
+_temp.dta
