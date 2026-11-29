@@ -157,4 +157,12 @@ xtreg lwage experbar exper2bar tenurebar tenure2bar southbar unionbar $x1list ed
 pex ex15_13_wage_cluster
 testparm *bar
 psc ex15_13_wage_cluster_chi2 r(chi2)
+
+* Example 15.16  The Hausman-Taylor estimator
+use "$poe/nls_panel", clear
+xtset id year
+xthtaylor lwage educ black exper exper2 tenure tenure2 south union, endog(south educ) constant(educ black)
+pex ex15_16
+psc ex15_16_sigma_u e(sigma_u)
+psc ex15_16_sigma_e e(sigma_e)
 parity_close

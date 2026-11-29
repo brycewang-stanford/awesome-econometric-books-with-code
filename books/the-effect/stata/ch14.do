@@ -21,7 +21,7 @@ regress responded leg_black [iweight = cem_weights]
 pex ex14_3_cem_reg
 
 use "$fx/black_politicians.dta", clear
-ebalance leg_black medianhhincom blackpercent leg_democrat, targets(2 2 1) g(wt)
+ebalance leg_black medianhhincom blackpercent leg_democrat, targets(2 2 1) g(wt) tolerance(1e-10)
 summarize wt if !leg_black
 psc ex14_4_eb_max r(max)/r(sum)
 regress responded leg_black [pw = wt]

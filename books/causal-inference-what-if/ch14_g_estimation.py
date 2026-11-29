@@ -16,8 +16,10 @@
 # do-file [`stata/ch14.do`](stata/ch14.do) runs `chapter14.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
-# StatsPAI has no g-estimator: the grid search refits `sp.logit` for each
-# value of ψ, and the closed form is written out.
+# `sp.g_estimation` estimates a one-parameter ψ, but without observation
+# weights, effect modification or the confidence interval by grid search,
+# all of which this chapter uses. So the grid search refits `sp.logit` for
+# each value of ψ, and the closed form is written out.
 
 # %%
 import numpy as np

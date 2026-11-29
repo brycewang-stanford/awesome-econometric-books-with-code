@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**1005 ✅ · 16 ⚠️ · 1 ❌**
+**1022 ✅ · 16 ⚠️ · 1 ❌**
 
 ## ch02_simple_linear_regression
 
@@ -16,7 +16,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_4b_pred20` | Fit | 1 | 2.0e-16 | 8.8e-16 |  | ✅ |  |
 | `ex2_4b_margins` | Fit | 3 | 2.9e-16 | 1.0e-15 |  | ✅ |  |
 | `ex2_4b_elas_mean` | Fit | 1 | 4.8e-09 | 6.7e-09 |  | ✅ |  |
-| `ex2_4b_elas_avg` | Fit | 1 | 3.3e-16 | 5.7e-16 |  | ✅ |  |
+| `ex2_4b_elas_avg` | Fit | 1 | 3.3e-16 | 3.8e-16 |  | ✅ |  |
 | `ex2_4b_elas_avg_sum` | scalar | 1 | 4.7e-09 |  |  | ✅ |  |
 | `ex2_5_var_b1` | scalar | 1 | 6.0e-16 |  |  | ✅ |  |
 | `ex2_5_var_b2` | scalar | 1 | 2.0e-16 |  |  | ✅ |  |
@@ -24,8 +24,8 @@ relative differences over the terms of the example (constant included).
 | `ex2_6_data` | Fit | 14 | 0 | 1.1e-16 |  | ✅ |  |
 | `ex2_6` | EconometricResults | 2 | 2.0e-15 | 1.8e-14 | 1080 | ✅ |  |
 | `ex2_6_slope` | Fit | 3 | 5.2e-12 | 5.2e-12 |  | ✅ |  |
-| `ex2_6_elas` | Fit | 3 | 2.7e-16 | 2.1e-16 |  | ✅ |  |
-| `ex2_6_elas_avg` | Fit | 1 | 0 | 0 |  | ✅ |  |
+| `ex2_6_elas` | Fit | 3 | 5.2e-12 | 5.2e-12 |  | ✅ |  |
+| `ex2_6_elas_avg` | Fit | 1 | 1.5e-13 | 1.2e-13 |  | ✅ |  |
 | `ex2_6_elas2_sum` | scalar | 1 | 7.1e-12 |  |  | ✅ |  |
 | `ex2_7` | EconometricResults | 2 | 1.6e-08 | 8.8e-08 | 1080 | ✅ |  |
 | `ex2_7_pred` | Fit | 2 | 2.5e-08 | 8.3e-08 |  | ✅ |  |
@@ -192,7 +192,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_7_f` | scalar | 1 | 8.7e-15 |  |  | ✅ |  |
 | `ex6_8` | Fit | 1 | 2.3e-14 | 4.0e-11 |  | ✅ |  |
 | `ex6_8_f` | scalar | 1 | 8.0e-11 |  |  | ✅ |  |
-| `ex6_9` | Fit | 5 | 2.4e-06 | 5.6e-07 | 30 | ✅ |  |
+| `ex6_9` | EconometricResults | 5 | 2.4e-06 | 5.6e-07 | 30 | ✅ |  |
 | `ex6_10_full` | EconometricResults | 3 | 8.8e-08 | 1.7e-08 | 428 | ✅ |  |
 | `ex6_10_omit` | EconometricResults | 2 | 4.2e-08 | 1.8e-08 | 428 | ✅ |  |
 | `ex6_10_corr` | scalar | 1 | 1.5e-15 |  |  | ✅ |  |
@@ -253,7 +253,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_17_all_vif_larea` | scalar | 1 | 6.2e-08 |  |  | ✅ |  |
 | `ex6_17_all_vif_llabor` | scalar | 1 | 2.4e-08 |  |  | ✅ |  |
 | `ex6_17_all_vif_lfert` | scalar | 1 | 1.3e-07 |  |  | ✅ |  |
-| `ex6_17_cns` | Fit | 4 | 4.8e-07 | 1.3e-07 | 44 | ✅ |  |
+| `ex6_17_cns` | EconometricResults | 4 | 4.8e-07 | 1.3e-07 | 44 | ✅ |  |
 | `ex6_18` | EconometricResults | 4 | 3.0e-08 | 2.5e-08 | 900 | ✅ |  |
 | `ex6_18_infl` | Fit | 42 | 7.0e-06 | 2.8e-08 |  | ✅ |  |
 | `ex6_19` | _NLSResults | 1 | 1.7e-09 | 6.9e-07 | 20 | ✅ |  |
@@ -989,12 +989,12 @@ relative differences over the terms of the example (constant included).
 | `ex15_7_robust` | EconometricResults | 3 | 4.4e-16 | 1.2e-14 | 600 | ✅ |  |
 | `ex15_7_cluster` | EconometricResults | 3 | 4.4e-16 | 1.7e-14 | 600 | ✅ |  |
 | `ex15_8_cluster` | PanelResults | 2 | 1.2e-15 | 9.4e-14 | 600 | ✅ |  |
-| `ex15_9` | PanelResults | 3 | 1.9e-13 | 3.6e-14 | 600 | ✅ |  |
+| `ex15_9` | PanelResults | 3 | 1.7e-13 | 3.6e-14 | 600 | ✅ |  |
 | `ex15_9_sigma_u` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
 | `ex15_9_theta` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
-| `ex15_9_cluster` | PanelResults | 3 | 1.9e-13 | 4.1e-14 | 600 | ✅ |  |
+| `ex15_9_cluster` | PanelResults | 3 | 1.7e-13 | 4.3e-14 | 600 | ✅ |  |
 | `ex15_10_fe` | PanelResults | 6 | 1.4e-13 | 1.8e-13 | 3580 | ✅ |  |
-| `ex15_10_re` | PanelResults | 9 | 2.4e-12 | 2.0e-13 | 3580 | ✅ |  |
+| `ex15_10_re` | PanelResults | 9 | 2.3e-12 | 2.0e-13 | 3580 | ✅ |  |
 | `ex15_10_be` | PanelResults | 9 | 5.7e-14 | 9.1e-14 | 716 ≠ Stata | ❌ | coefficients and standard errors identical (1e-13); N differs by convention: Stata's xtreg, be reports the number of observations (3,580), sp.panel the number of groups in the between regression (716) |
 | `ex15_10_theta` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_10_theta_hand` | scalar | 1 | 0 |  |  | ✅ |  |
@@ -1003,7 +1003,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_11_lm` | scalar | 1 | 2.1e-09 |  |  | ✅ |  |
 | `ex15_12_t` | scalar | 1 | 2.5e-12 |  |  | ✅ |  |
 | `ex15_12_hausman` | scalar | 1 | 4.7e-12 |  |  | ✅ |  |
-| `ex15_12_wage_hausman` | scalar | 1 | 1.1e-12 |  |  | ✅ |  |
+| `ex15_12_wage_hausman` | scalar | 1 | 1.2e-12 |  |  | ✅ |  |
 | `ex15_13_ols` | EconometricResults | 5 | 8.5e-07 | 5.7e-08 | 3000 | ✅ |  |
 | `ex15_13_ols_f` | scalar | 1 | 3.4e-07 |  |  | ✅ |  |
 | `ex15_13_re` | PanelResults | 5 | 1.1e-07 | 5.6e-09 | 3000 | ✅ |  |
@@ -1014,6 +1014,9 @@ relative differences over the terms of the example (constant included).
 | `ex15_13_wage_chi2` | scalar | 1 | 6.7e-09 |  |  | ✅ |  |
 | `ex15_13_wage_cluster` | PanelResults | 15 | 6.8e-07 | 6.9e-08 | 3580 | ✅ |  |
 | `ex15_13_wage_cluster_chi2` | scalar | 1 | 3.6e-08 |  |  | ✅ |  |
+| `ex15_16` | EconometricResults | 9 | 3.7e-11 | 3.9e-11 | 3580 | ✅ |  |
+| `ex15_16_sigma_u` | scalar | 1 | 2.3e-14 |  |  | ✅ |  |
+| `ex15_16_sigma_e` | scalar | 1 | 0 |  |  | ✅ |  |
 
 ## ch16_qualitative_limited_dv
 
@@ -1067,6 +1070,20 @@ relative differences over the terms of the example (constant included).
 | `ex16_12_p_2p635` | Fit | 3 | 2.6e-08 | 2.1e-08 |  | ✅ |  |
 | `ex16_12_me_2p635` | Fit | 3 | 1.8e-08 | 9.8e-09 |  | ✅ |  |
 | `ex16_12_ame` | Fit | 3 | 1.3e-08 | 2.5e-09 |  | ✅ |  |
+| `ex16_13` | EconometricResults | 3 | 1.2e-09 | 3.7e-10 | 5466 | ✅ |  |
+| `ex16_13_ll` | scalar | 1 | 1.7e-15 |  |  | ✅ |  |
+| `ex16_13_mean_pr_pepsi` | scalar | 1 | 9.7e-11 |  |  | ✅ |  |
+| `ex16_13_mean_mfx_pepsi` | Fit | 3 | 1.4e-09 | 5.7e-10 |  | ✅ |  |
+| `ex16_13_mean_pr_sevenup` | scalar | 1 | 5.3e-11 |  |  | ✅ |  |
+| `ex16_13_mean_mfx_sevenup` | Fit | 3 | 1.4e-09 | 9.8e-10 |  | ✅ |  |
+| `ex16_13_mean_pr_coke` | scalar | 1 | 2.0e-10 |  |  | ✅ |  |
+| `ex16_13_mean_mfx_coke` | Fit | 3 | 1.1e-09 | 1.3e-09 |  | ✅ |  |
+| `ex16_13_at_pr_pepsi` | scalar | 1 | 4.2e-10 |  |  | ✅ |  |
+| `ex16_13_at_mfx_pepsi` | Fit | 3 | 1.4e-09 | 3.1e-09 |  | ✅ |  |
+| `ex16_13_at_pr_sevenup` | scalar | 1 | 6.3e-10 |  |  | ✅ |  |
+| `ex16_13_at_mfx_sevenup` | Fit | 3 | 1.0e-09 | 1.7e-09 |  | ✅ |  |
+| `ex16_13_at_pr_coke` | scalar | 1 | 2.0e-10 |  |  | ✅ |  |
+| `ex16_13_at_mfx_coke` | Fit | 3 | 1.4e-09 | 3.9e-09 |  | ✅ |  |
 | `ex16_14` | Fit | 3 | 1.2e-08 | 2.9e-09 | 1000 | ✅ |  |
 | `ex16_14_me_6p64` | Fit | 3 | 4.8e-08 | 5.2e-08 |  | ✅ |  |
 | `ex16_14_me_2p635` | Fit | 3 | 2.1e-08 | 1.8e-08 |  | ✅ |  |

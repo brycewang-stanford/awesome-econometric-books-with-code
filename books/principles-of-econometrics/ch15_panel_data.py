@@ -19,10 +19,8 @@
 # `sp.panel(data, formula, entity=, time=, method="fe" | "re" | "be")` is
 # `xtreg, fe / re / be`; `cluster=` is `vce(cluster)` (and Stata's
 # `xtreg, fe vce(robust)`, which clusters by panel). The random-effects
-# result does not report theta or the variance components; they are
-# computed below as `xtreg, re` does (Swamy–Arora, from the within and
-# between regressions). StatsPAI has no Hausman–Taylor estimator
-# (`xthtaylor`), so that last example of the chapter is not reproduced.
+# result carries theta, sigma_u and sigma_e in `model_info`. The
+# Hausman–Taylor estimator (`xthtaylor`) is `sp.xthtaylor`.
 
 # %%
 import numpy as np
@@ -37,7 +35,7 @@ def sse(m) -> float:
 
 
 def swamy_arora(data, formula, entity, time):
-    """sigma_e, sigma_u and theta of xtreg, re for a balanced panel."""
+    """sigma_e, sigma_u and theta by hand, as the book computes them (balanced panel)."""
     fe = sp.panel(data, formula, entity=entity, time=time, method="fe")
     be = sp.panel(data, formula, entity=entity, time=time, method="be")
     n, t = data[entity].nunique(), len(data) / data[entity].nunique()
@@ -122,15 +120,15 @@ print(sp.regtable(ex15_7_ols, ex15_7_robust, ex15_7_cluster, model_labels=["usua
 
 # %%
 ex15_9 = sp.panel(chem2, f, entity="firm", time="year", method="re")
-_, ex15_9_sigma_u, ex15_9_theta = swamy_arora(chem2, f, "firm", "year")
+ex15_9_sigma_u, ex15_9_theta = ex15_9.model_info["sigma_u"], ex15_9.model_info["theta"]
 ex15_9_cluster = sp.panel(chem2, f, entity="firm", time="year", method="re", cluster="firm")
 x1 = ["educ", "exper", "exper2", "tenure", "tenure2", "black", "south", "union"]
 fw = "lwage ~ " + " + ".join(x1)
 ex15_10_fe = sp.panel(nls, fw, entity="id", time="year", method="fe")
 ex15_10_re = sp.panel(nls, fw, entity="id", time="year", method="re")
 ex15_10_be = sp.panel(nls, fw, entity="id", time="year", method="be")
-_, _, ex15_10_theta = swamy_arora(nls, fw, "id", "year")
-ex15_10_theta_hand = ex15_10_theta
+ex15_10_theta = ex15_10_re.model_info["theta"]
+_, _, ex15_10_theta_hand = swamy_arora(nls, fw, "id", "year")
 th = ex15_10_theta
 gls = nls.copy()
 gls["one"] = 1.0
@@ -193,6 +191,26 @@ ex15_13_wage_cluster = sp.panel(nls, fwm, entity="id", time="year", method="re",
 ex15_13_wage_cluster_chi2 = sp.test(ex15_13_wage_cluster, " ".join(f"{v}bar" for v in xm))["statistic"]
 print(f"Mundlak tests: chemicals chi2 = {ex15_13_re_chi2:.3f}; wages chi2 = {ex15_13_wage_chi2:.3f}")
 
+# %% [markdown]
+# ## Example 15.16 — The Hausman–Taylor estimator
+#
+# Education is constant over the five years, so fixed effects cannot estimate
+# its return. Hausman–Taylor can, treating `south` and `educ` as correlated
+# with the individual effect and using the other regressors as instruments.
+#
+# ```stata
+# xthtaylor lwage educ black exper exper2 tenure tenure2 south union, ///
+#     endog(south educ) constant(educ black)
+# ```
+
+# %%
+nls_ht = read_data("nls_panel")
+ex15_16 = sp.xthtaylor("lwage ~ educ + black + exper + exper2 + tenure + tenure2 + south + union",
+                       data=nls_ht, id="id", endog=["south", "educ"])
+ex15_16_sigma_u, ex15_16_sigma_e = ex15_16.model_info["sigma_u"], ex15_16.model_info["sigma_e"]
+print(ex15_16.summary())
+
+# %%
 PARITY_NOTES = {
     "ex15_10_be": "coefficients and standard errors identical (1e-13); N differs by convention: "
                   "Stata's xtreg, be reports the number of observations (3,580), sp.panel the "

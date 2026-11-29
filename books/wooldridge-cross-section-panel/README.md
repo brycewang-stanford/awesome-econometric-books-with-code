@@ -70,6 +70,6 @@ command), its graphs, and the examples of chapters without published code.
 | `ivreg y x1 (x2 = z)` | `sp.iv("y ~ x1 + (x2 ~ z)", small=True)` | StatsPAI lists the instrumented variable after the exogenous ones; the do-files repost Stata's `e(b)` in that order (`stata/endoglast.ado`) |
 | `ivreg2 ..., [robust]` | `sp.iv(..., small=False, [robust="hc1"])` | `ivreg2` reports large-sample statistics |
 | `xtreg, be` with period dummies | leave the dummies out | `sp.panel(method="be")` stops with a rank error where Stata omits them |
-| `xtreg, re` sigma_u, sigma_e | computed from the FE and BE fits | `sp.panel` does not report them |
+| `xtreg, re` sigma_u, sigma_e | `r.model_info["sigma_u"]`, `["sigma_e"]` (StatsPAI 1.47.0 or later) | not printed by `summary()` |
 | `sureg` | `sp.sureg`, constant moved last | `params_all` lists each equation's constant first |
 | `streg ..., dist(weibull) nohr` | `sp.survreg` then `sp.nlcom` with −b/σ | StatsPAI reports the accelerated-failure-time form |

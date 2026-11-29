@@ -17,10 +17,11 @@
 # (`chap02.do`); the do-file [`stata/ch02.do`](stata/ch02.do) runs it, and
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
-# `sp.margins` has no `eyex()` and no `expression()`. Elasticities and
-# marginal effects of `exp(xb)` are therefore written out for `sp.nlcom`,
-# which gives the same delta-method standard errors as Stata's `margins`;
-# a sample average becomes one long expression (`poefit.average_expr`).
+# Elasticities (`margins, eyex()`) come from `sp.slopes` and `sp.avg_slopes`
+# with `slope="eyex"`. `sp.margins` has no `expression()`, so marginal effects
+# of `exp(xb)` are written out for `sp.nlcom`, which gives the same
+# delta-method standard errors as Stata's `margins`; a sample average becomes
+# one long expression (`poefit.average_expr`).
 
 # %%
 import matplotlib.pyplot as plt
@@ -28,7 +29,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from poe_data import read_data, mc_csv
-from poefit import Fit, average_expr, lc, mg, nl, summ
+from poefit import Fit, average_expr, lc, mg, nl, sl, summ
 
 food = read_data("food")
 
@@ -68,14 +69,13 @@ plt.show()
 ex2_4b_pred20 = lc(sp.lincom(ex2_4a, "Intercept + 20*income"))
 ex2_4b_margins = mg(sp.margins_at(ex2_4a, food, at={"income": [10, 20, 30]}))
 xbar = food.income.mean()
-ex2_4b_elas_mean = lc(sp.nlcom(ex2_4a, f"income*{float(xbar)!r}/(_cons + income*{float(xbar)!r})"))
-ex2_4b_elas_avg = lc(sp.nlcom(ex2_4a, average_expr(
-    f"income*{float(x)!r}/(_cons + income*{float(x)!r})" for x in food.income)))
+ex2_4b_elas_mean = sl(sp.slopes(ex2_4a, "income", newdata=pd.DataFrame({"income": [xbar]}), slope="eyex"))
+ex2_4b_elas_avg = sl(sp.avg_slopes(ex2_4a, "income", slope="eyex"))
 yhat = ex2_4a.params["Intercept"] + ex2_4a.params["income"] * food.income
 ex2_4b_elas_avg_sum = float((ex2_4a.params["income"] * food.income / yhat).mean())
 print(f"predicted food expenditure at income $2000: {ex2_4b_pred20.params['est']:.4f}")
-print(f"elasticity at the means: {ex2_4b_elas_mean.params['est']:.4f}, "
-      f"average elasticity: {ex2_4b_elas_avg.params['est']:.4f}")
+print(f"elasticity at the means: {ex2_4b_elas_mean.params['m1']:.4f}, "
+      f"average elasticity: {ex2_4b_elas_avg.params['m1']:.4f}")
 
 # %% [markdown]
 # ## Example 2.5 — The variances and covariance of b1 and b2
@@ -110,8 +110,8 @@ b = "_b[I(sqft ** 2)]"
 ex2_6_slope = mg(pd.concat([sp.margins(ex2_6, br, variables=["sqft"], at={"sqft": s})
                             for s in (2000, 4000, 6000)]))
 elas = lambda s2: f"2*{b}*{float(s2)!r}/(_cons + {b}*{float(s2)!r})"
-ex2_6_elas = nl(*(sp.nlcom(ex2_6, elas(float(s) ** 2)) for s in (2000, 4000, 6000)))
-ex2_6_elas_avg = lc(sp.nlcom(ex2_6, average_expr(elas(s) for s in br.sqft ** 2)))
+ex2_6_elas = sl(sp.slopes(ex2_6, "sqft", newdata=pd.DataFrame({"sqft": [2000.0, 4000.0, 6000.0]}), slope="eyex"))
+ex2_6_elas_avg = sl(sp.avg_slopes(ex2_6, "sqft", slope="eyex"))
 price2 = ex2_6.params["Intercept"] + ex2_6.params["I(sqft ** 2)"] * br.sqft ** 2
 ex2_6_elas2_sum = float((2 * ex2_6.params["I(sqft ** 2)"] * br.sqft ** 2 / price2).mean())
 print(pd.DataFrame({"slope": ex2_6_slope.params.values, "elasticity": ex2_6_elas.params.values},

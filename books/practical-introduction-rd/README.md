@@ -118,7 +118,7 @@ ones. Where the book used them, Stata and StatsPAI make the same changes:
 | `rdrobust ..., scaleregul(0)` | `statspai.rd._cct_bandwidth.cct_bandwidth(..., scaleregul=0)`, then `sp.rdrobust(h=, b=)` | `sp.rdrobust` and `sp.rdbwselect` have no `scaleregul` |
 | `e(tau_cl)`, `e(tau_bc)`, `e(se_tau_rb)` | `model_info["conventional"]`, `model_info["robust"]` | The headline `estimate` of an `sp.rdrobust` result is the *bias-corrected* one, while Stata's table shows the conventional estimate |
 | `rdmc`'s `e(b)` | `cutoff_results[j]["estimate_robust"]` | `e(b)` holds the bias-corrected estimates; `e(coefs)` and StatsPAI's `estimate` the conventional ones |
-| `rdms ..., xnorm(x)` (4th column) | `sp.rdrobust(df, y, x="xnorm")` | `sp.rdms` accepts `xnorm` but does not return the pooled estimate |
+| `rdms ..., xnorm(x)` (4th column) | `m.pooled_estimate`, `m.pooled_se`; bandwidth and N from `sp.rdrobust(df, y, x="xnorm")` | `sp.rdms` returns the pooled estimate but not its bandwidth or effective N |
 | `rdwinselect` `r(results)`, window | `window_right - c` | StatsPAI gives the window end on the score's scale; Stata gives its length from the cutoff |
 | `gen aux1 = abs(running_sisben)` | `.astype("float32")` | The authors' helper variables are floats; the perpendicular distance inherits their rounding |
 | `running_saber11^2` | `read_data` returns float64 | The score is stored as `int16`; squaring it in NumPy overflows (Stata computes in double) |

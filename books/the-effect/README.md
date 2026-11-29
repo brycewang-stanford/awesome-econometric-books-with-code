@@ -7,18 +7,17 @@ code (4 and 13–21) is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata: 139 of 142 results identical, 2 within 1e-2, 1 differs.**
+**Parity with Stata: 141 of 142 results identical, 1 differs.**
 Compared: coefficients, standard errors, N, test statistics, `margins`,
 matching and weighting estimators, `rdrobust` and `rddensity` output,
 sensitivity bounds and the summaries of the simulations. Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
 [`StatsPAI问题汇总-the-effect.md`](../../StatsPAI-problems/StatsPAI问题汇总-the-effect.md).
 
-None of the 3 is a wrong number in StatsPAI:
+The difference is not a wrong number in StatsPAI:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
-| Stata's `ebalance` balances the variance with an (n−1) divisor; `sp.ebalance` balances E[x²] exactly. Different second-moment targets | 2 ⚠️ | Chapter 14 |
 | N with `iweight`: Stata truncates the sum of weights to 5,125 for 5,126 rows; coefficients and standard errors agree | 1 ❌ | Chapter 14 |
 
 ## Run it
@@ -45,7 +44,7 @@ once, with fixed seeds, into CSV files that both programs read. The book uses
 |---:|---|---|---|:-:|
 | 4 | [Describing relationships](ch04_describing_relationships.py) | [ipynb](notebooks/ch04_describing_relationships.ipynb) | [do](stata/ch04.do) | 15/15 ✅ |
 | 13 | [Regression](ch13_regression.py) (polynomials, interactions, logit margins, HC3, Newey–West, clusters, weights) | [ipynb](notebooks/ch13_regression.ipynb) | [do](stata/ch13.do) | 14/14 ✅ |
-| 14 | [Matching](ch14_matching.py) (Mahalanobis, CEM, entropy balancing, IPW, IPWRA) | [ipynb](notebooks/ch14_matching.ipynb) | [do](stata/ch14.do) | 9 ✅ · 2 ⚠️ · 1 ❌ |
+| 14 | [Matching](ch14_matching.py) (Mahalanobis, CEM, entropy balancing, IPW, IPWRA) | [ipynb](notebooks/ch14_matching.ipynb) | [do](stata/ch14.do) | 11 ✅ · 1 ❌ |
 | 15 | [Simulation](ch15_simulation.py) (bias, power, a new estimator, bootstrap) | [ipynb](notebooks/ch15_simulation.ipynb) | [do](stata/ch15.do) | 18/18 ✅ |
 | 16 | [Fixed effects](ch16_fixed_effects.py) | [ipynb](notebooks/ch16_fixed_effects.ipynb) | [do](stata/ch16.do) | 5/5 ✅ |
 | 17 | [Event studies](ch17_event_studies.py) | [ipynb](notebooks/ch17_event_studies.ipynb) | [do](stata/ch17.do) | 5/5 ✅ |

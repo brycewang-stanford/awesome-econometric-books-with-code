@@ -81,9 +81,13 @@ print(ex14_3_cem_reg.summary())
 # ebalance leg_black medianhhincom blackpercent leg_democrat, targets(2 2 1) g(wt)
 # reg responded leg_black [pw = wt]
 # ```
+# Stata's `ebalance` matches the (n − 1) sample variance; `dof_adjust=True`
+# does the same (the default matches E[x²]). The do-file tightens Stata's
+# convergence tolerance to 1e-10 so that the two solve the same problem to the
+# same precision.
 
 # %%
-eb = sp.ebalance(d, "responded", "leg_black", X, moments=[2, 2, 1])
+eb = sp.ebalance(d, "responded", "leg_black", X, moments=[2, 2, 1], dof_adjust=True)
 wt = np.asarray(eb.model_info["weights_full"], float)
 treated = (d.leg_black == 1).to_numpy()
 wt = np.where(treated, 1.0, wt * treated.sum() / wt[~treated].sum())
@@ -157,7 +161,4 @@ print(ra.summary())
 PARITY_NOTES = {
     "ex14_3_cem_reg": "N: Stata's iweights give floor(sum of weights) = 5,125 for 5,126 matched rows; "
                       "coefficients and standard errors agree",
-    "ex14_4_eb_max": "entropy balancing targets differ by definition: Stata's ebalance matches the "
-                     "(n-1) sample variance, sp.ebalance the raw second moment E[x^2] (exactly)",
-    "ex14_5_eb_reg": "see ex14_4_eb_max: a different second-moment target, 0.09077 against 0.09070",
 }

@@ -8,7 +8,7 @@ manual has code is re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 1,005 of 1,022 results identical, 16 within 1e-2, 1 differs.** Compared: coefficients, standard errors,
+**Parity with Stata: 1,022 of 1,039 results identical, 16 within 1e-2, 1 differs.** Compared: coefficients, standard errors,
 N, test statistics, `lincom`/`nlcom`/`margins` results, summary statistics,
 unit-root and cointegration statistics, VAR impulse responses and the
 summaries of the Monte Carlo experiments. Full report:
@@ -60,8 +60,8 @@ do-files in [`stata/`](stata/) read the same cache; they need `ivreg2`
 | 12 | [Time-series data: nonstationary variables](ch12_time_series_nonstationary.py) | 12.1–12.10 (ADF, DF-GLS, Phillips–Perron, Engle–Granger, ECM) | [ipynb](notebooks/ch12_time_series_nonstationary.ipynb) | [do](stata/ch12.do) | 42 ✅ · 6 ⚠️ |
 | 13 | [VEC and VAR models](ch13_var_vec.py) | 13.1–13.2 (ECM, VAR, `varlmar`, `varsoc`, IRF, FEVD) | [ipynb](notebooks/ch13_var_vec.ipynb) | [do](stata/ch13.do) | 157/157 ✅ |
 | 14 | [Time-varying volatility and ARCH models](ch14_arch_models.py) | 14.1–14.8 (ARCH, GARCH, T-GARCH, GARCH-in-mean) | [ipynb](notebooks/ch14_arch_models.ipynb) | [do](stata/ch14.do) | 9 ✅ · 6 ⚠️ |
-| 15 | [Panel data models](ch15_panel_data.py) | 15.1–15.13 (FD, FE, LSDV, cluster SEs, RE, LM and Hausman tests, Mundlak) | [ipynb](notebooks/ch15_panel_data.ipynb) | [do](stata/ch15.do) | 39 ✅ · 1 ❌ |
-| 16 | [Qualitative and limited dependent variables](ch16_qualitative_limited_dv.py) | 16.2–16.17 (probit, logit, IV probit, mlogit, oprobit, Poisson, Tobit, Heckit), Appendix 16D | [ipynb](notebooks/ch16_qualitative_limited_dv.ipynb) | [do](stata/ch16.do) | 83 ✅ · 1 ❌ |
+| 15 | [Panel data models](ch15_panel_data.py) | 15.1–15.13, 15.16 (FD, FE, LSDV, cluster SEs, RE, LM and Hausman tests, Mundlak, Hausman–Taylor) | [ipynb](notebooks/ch15_panel_data.ipynb) | [do](stata/ch15.do) | 42 ✅ · 1 ❌ |
+| 16 | [Qualitative and limited dependent variables](ch16_qualitative_limited_dv.py) | 16.2–16.17 (probit, logit, IV probit, mlogit, conditional logit, oprobit, Poisson, Tobit, Heckit), Appendix 16D | [ipynb](notebooks/ch16_qualitative_limited_dv.ipynb) | [do](stata/ch16.do) | 98/98 ✅ |
 
 **Speed.** The Monte Carlo chapters are where StatsPAI stands out. Chapter 11's
 experiment (2SLS, LIML and two Fuller estimators, 1,000 replications) takes
@@ -73,9 +73,7 @@ Stata processes, so their times are only indicative.)
 Not covered:
 
 - **No StatsPAI counterpart:** `hetregress` (the two ML/two-step variants in
-  Examples 8.4–8.5; the feasible GLS the book derives by hand is covered),
-  `xthtaylor` (the Hausman–Taylor estimator at the end of Chapter 15) and
-  `asclogit` (Example 16.13).
+  Examples 8.4–8.5; the feasible GLS the book derives by hand is covered).
 - **Bootstrap (Appendix 5D):** Stata and NumPy resample differently; the
   StatsPAI bootstrap is shown but not compared.
 - **Monte Carlo designs with N = 5,000 (Appendix 8E, columns 4–5):** left
@@ -86,15 +84,17 @@ Not covered:
 
 | Stata | StatsPAI | Why |
 |---|---|---|
-| `margins, eyex(x)`, `margins, expression(exp(xb()))` | `sp.nlcom` with the expression written out; a sample average via `poefit.average_expr` | `sp.margins` has no elasticities and no `expression()`; the delta-method standard errors are the same |
+| `margins, eyex(x)` | `sp.slopes(m, x, slope="eyex")`, `sp.avg_slopes(...)` | same estimates and standard errors |
+| `margins, expression(exp(xb()))` | `sp.nlcom` with the expression written out; a sample average via `poefit.average_expr` | `sp.margins` has no `expression()`; the delta-method standard errors are the same |
 | a sum of a thousand terms in `sp.nlcom` | `poefit.average_expr` nests it as a balanced tree | `sp.nlcom` parses a flat sum recursively and exceeds Python's recursion limit |
-| `cnsreg y x1 x2 x3, c(1)` | OLS on the restriction substituted in, `sp.lincom` for the eliminated coefficient | no `cnsreg`; the estimates and standard errors are exactly those of restricted least squares |
+| `cnsreg y x1 x2 x3, c(1)` | `sp.cnsreg("y ~ x1 + x2 + x3", data, constraints="x1 + x2 + x3 = 1")` | restrictions are written as for `sp.test` |
+| `asclogit y x, case(id) alternatives(alt)` | `sp.clogit("y ~ x + d1 + d2", data, group="id")` | add a dummy for each non-base alternative |
 | `lincom 100*(exper + c.educ#c.exper*16)` | `sp.lincom(m, "100*exper + 1600*_b[educ:exper]")` | `sp.lincom` takes no parentheses around a sum |
 | `ivregress 2sls y x1 (x2 = z)` | `sp.iv("y ~ x1 + (x2 ~ z)")` | StatsPAI lists the instrumented variable after the exogenous ones; the do-files repost Stata's `e(b)` in that order (`stata/endoglast.ado`) |
 | `ivreg2 ..., fuller(1)` | `sp.liml(..., fuller=1)` | `sp.liml` always uses N − K (Stata's `small`) |
 | `reg3 (...) (...), 2sls` | `sp.iv(..., small=True)` for each equation | `reg3, 2sls` is 2SLS equation by equation with N − K (`sp.three_sls` is 3SLS) |
 | `arch r, arch(1) garch(1) tarch(1)` | `sp.garch(r, p=1, q=1, model="gjr", vce="opg")` | GJR form: α = arch + tarch, γ = −tarch; the do-file converts Stata's estimates (`stata/pgjr.ado`), since `sp.garch` results carry no covariance matrix for `sp.lincom` |
-| `xtreg, re` theta, sigma_u, sigma_e | computed from the FE and BE fits (Swamy–Arora) | `sp.panel(method="re")` does not report them |
+| `xtreg, re` theta, sigma_u, sigma_e | `r.model_info["theta"]`, `["sigma_u"]`, `["sigma_e"]` (StatsPAI 1.47.0 or later) | fixed-effects results still do not report sigma_u |
 | `dfgls x, maxlag(4)` | `sp.unitroot(x, test="dfgls", lags=k)` | Stata fits every lag on the common sample of `maxlag`; StatsPAI on each lag's own sample (no option for the common one) |
 | `mlogit y x, baseoutcome(1)` | `sp.mlogit(..., base=0)` | `base` is the position of the base outcome, not its value |
 | `predict yhat` then powers of `yhat` | `.astype("float32")` | Stata's default storage type is float; ill-conditioned regressions (RESET) inherit the rounding |

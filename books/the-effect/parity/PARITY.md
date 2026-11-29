@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**139 ✅ · 2 ⚠️ · 1 ❌**
+**141 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch04_describing_relationships
 
@@ -54,8 +54,8 @@ relative differences over the terms of the example (constant included).
 | `ex14_2_cem_ctrl_n` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex14_2_cem_ctrl_sum` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex14_3_cem_reg` | EconometricResults | 2 | 4.8e-14 | 5.1e-14 | 5126 ≠ Stata | ❌ | N: Stata's iweights give floor(sum of weights) = 5,125 for 5,126 matched rows; coefficients and standard errors agree |
-| `ex14_4_eb_max` | scalar | 1 | 3.5e-03 |  |  | ⚠️ | entropy balancing targets differ by definition: Stata's ebalance matches the (n-1) sample variance, sp.ebalance the raw second moment E[x^2] (exactly) |
-| `ex14_5_eb_reg` | EconometricResults | 2 | 7.2e-04 | 1.9e-03 | 5593 | ⚠️ | see ex14_4_eb_max: a different second-moment target, 0.09077 against 0.09070 |
+| `ex14_4_eb_max` | scalar | 1 | 2.3e-08 |  |  | ✅ |  |
+| `ex14_5_eb_reg` | EconometricResults | 2 | 1.8e-09 | 1.5e-09 | 5593 | ✅ |  |
 | `ex14_6_logit` | EconometricResults | 4 | 2.8e-12 | 4.6e-13 | 5593 | ✅ |  |
 | `ex14_7_ipw_trim` | EconometricResults | 2 | 2.3e-13 | 1.4e-13 | 4624 | ✅ |  |
 | `ex14_8_teffects_ipw` | Fit | 1 | 2.6e-14 | 1.8e-14 | 5593 | ✅ |  |

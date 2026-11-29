@@ -57,9 +57,10 @@ Not covered:
 
 - **Parts I and III** have no official Stata code (Part I works its examples
   by hand; Table 2.2 appears in Program 13.2).
-- **No StatsPAI counterpart:** g-estimation of structural nested mean and
-  accelerated failure time models (Chapter 14, Program 17.5). The book's
-  estimators are written out around `sp.logit`.
+- **Written out around `sp.logit`:** g-estimation of structural nested mean
+  and accelerated failure time models (Chapter 14, Program 17.5).
+  `sp.g_estimation` has no observation weights, effect modification or grid
+  confidence interval, and does not cover the failure-time model.
 - Graphs (the survival and estimating-function curves are drawn, not
   compared).
 

@@ -7,7 +7,8 @@ not models, in the order the book-local Stata helpers write them:
 * ``lc``: one ``sp.lincom`` / ``sp.nlcom`` result, term ``est`` (``plc``);
 * ``nl``: several ``sp.nlcom`` results, terms ``est1, est2, ...`` (``pnl``);
 * ``mg``: an ``sp.margins`` / ``sp.margins_at`` table, terms ``m1, m2, ...``
-  in row order (``pmg``).
+  in row order (``pmg``);
+* ``sl``: an ``sp.slopes`` / ``sp.avg_slopes`` table, in row order (``pmg``).
 """
 
 from __future__ import annotations
@@ -40,6 +41,12 @@ def mg(table: pd.DataFrame) -> Fit:
     idx = [f"m{j}" for j in range(1, len(table) + 1)]
     return Fit(pd.Series(table[col].to_numpy(dtype=float), index=idx),
                pd.Series(table["se"].to_numpy(dtype=float), index=idx))
+
+
+def sl(table: pd.DataFrame) -> Fit:
+    idx = [f"m{j}" for j in range(1, len(table) + 1)]
+    return Fit(pd.Series(table["estimate"].to_numpy(dtype=float), index=idx),
+               pd.Series(table["std_error"].to_numpy(dtype=float), index=idx))
 
 
 def average_expr(terms) -> str:

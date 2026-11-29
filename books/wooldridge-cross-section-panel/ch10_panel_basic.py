@@ -29,10 +29,6 @@ jt = read_data("jtrain1").dropna(subset=["lscrap", "d88", "d89", "union", "grant
 f = "lscrap ~ d88 + d89 + union + grant + grant_1"
 
 
-def sse(m):
-    return float((np.asarray(m.residuals()) ** 2).sum())
-
-
 # %% [markdown]
 # ## Example 10.4 — Random effects
 #
@@ -40,20 +36,14 @@ def sse(m):
 # xtreg lscrap d88 d89 union grant grant_1, re
 # test grant grant_1
 # ```
-# StatsPAI does not report σ_u and σ_e; they are computed from the within and
-# between fits (Swamy–Arora).
+# σ_u and σ_e (Swamy–Arora) are in `model_info` of the random-effects result.
 
 # %%
 ex10_4 = sp.panel(jt, f, entity="fcode", time="year", method="re")
 print(ex10_4.summary())
 ex10_4_chi2 = sp.test(ex10_4, "grant grant_1")["chi2"]
+ex10_4_sigma_u, ex10_4_sigma_e = ex10_4.model_info["sigma_u"], ex10_4.model_info["sigma_e"]
 fe = sp.panel(jt, f, entity="fcode", time="year", method="fe")
-# d88 and d89 are constant in the firm means, so the between fit leaves them out
-be = sp.panel(jt, "lscrap ~ union + grant + grant_1", entity="fcode", time="year", method="be")
-n, T = jt.fcode.nunique(), 3
-s2e = sse(fe) / (len(jt) - n - len(fe.params))
-s2u = sse(be) / (n - len(be.params)) - s2e / T
-ex10_4_sigma_u, ex10_4_sigma_e = float(np.sqrt(max(s2u, 0))), float(np.sqrt(s2e))
 ex10_4_cluster = sp.panel(jt, f, entity="fcode", time="year", method="re", cluster="fcode")
 
 # %% [markdown]

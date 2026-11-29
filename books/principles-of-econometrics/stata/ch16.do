@@ -1,6 +1,6 @@
 * Principles of Econometrics (5th ed.), Chapter 16: qualitative and limited
 * dependent variable models -- Stata reference run of chap16.do (Adkins and
-* Hill). asclogit (Example 16.13) has no StatsPAI counterpart and is left out.
+* Hill).
 clear all
 do poe_setup.do
 parity_open ch16
@@ -116,6 +116,56 @@ foreach g in 6.64 2.635 {
 }
 margins, dydx(grades)
 pmg ex16_12_ame
+
+* Example 16.13  Conditional logit: soft drink choice
+preserve
+use "$poe/cola", clear
+sort id, stable
+by id: gen alt = _n
+label define brandlabel 1 "Pepsi" 2 "SevenUp" 3 "Coke"
+label values alt brandlabel
+asclogit choice price, case(id) alternatives(alt) basealternative(Coke)
+psc ex16_13_ll e(ll)
+matrix bcl = e(b)
+matrix Vcl = e(V)
+local ncl = e(N)
+foreach tag in mean at {
+    if "`tag'" == "mean" estat mfx
+    else estat mfx, at(Coke:price=1.10 Pepsi:price=1 SevenUp:price=1.25)
+    foreach j in Pepsi SevenUp Coke {
+        scalar `tag'pr`j' = r(pr_`j')
+        matrix `tag'm`j' = r(`j')
+    }
+}
+* the probabilities, and dP_j/dprice_k (k = Pepsi, SevenUp, Coke) with their SEs
+local Pepsi pepsi
+local SevenUp sevenup
+local Coke coke
+foreach tag in mean at {
+    foreach j in Pepsi SevenUp Coke {
+        psc ex16_13_`tag'_pr_``j'' `tag'pr`j'
+        matrix bm = (`tag'm`j'[1,1], `tag'm`j'[2,1], `tag'm`j'[3,1])
+        matrix colnames bm = m1 m2 m3
+        matrix Vm = J(3, 3, 0)
+        forvalues k = 1/3 {
+            matrix Vm[`k', `k'] = `tag'm`j'[`k', 2]^2
+        }
+        matrix rownames Vm = m1 m2 m3
+        matrix colnames Vm = m1 m2 m3
+        ereturn post bm Vm, obs(`ncl')
+        pex ex16_13_`tag'_mfx_``j''
+    }
+}
+* the coefficients, in the order price, pepsi, sevenup
+matrix colnames bcl = price pepsi sevenup
+matrix coleq bcl = _ _ _
+matrix colnames Vcl = price pepsi sevenup
+matrix coleq Vcl = _ _ _
+matrix rownames Vcl = price pepsi sevenup
+matrix roweq Vcl = _ _ _
+ereturn post bcl Vcl, obs(`ncl')
+pex ex16_13
+restore
 
 * Example 16.14  Ordered probit
 oprobit psechoice grades

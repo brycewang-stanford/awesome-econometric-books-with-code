@@ -16,11 +16,8 @@
 # The do-file [`stata/ch06.do`](stata/ch06.do) runs Adkins and Hill's
 # `chap06.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
-# StatsPAI has no `cnsreg`. Restricted least squares is done the way the
-# book derives it: substitute the restriction into the model and run OLS on
-# the transformed variables. The estimates and standard errors are exactly
-# those of `cnsreg`; the coefficient eliminated by the restriction comes back
-# with `sp.lincom`.
+# Restricted least squares (`cnsreg`) is `sp.cnsreg`, with the restrictions
+# written as for `sp.test`.
 
 # %%
 import numpy as np
@@ -91,22 +88,11 @@ print(f"F(advert optimal at 1.9) = {ex6_5_f:.4f}; joint F = {ex6_7_f:.4f}; testn
 # constraint 1 lpb + lpl + lpr + li = 0
 # cnsreg lq lpb lpl lpr li, c(1)
 # ```
-# With the restriction beta_i = −(beta_pb + beta_pl + beta_pr) the model
-# becomes ln q on ln(pb/i), ln(pl/i) and ln(pr/i).
-
 # %%
 beer = read_data("beer")
 for v in ("q", "pb", "pl", "pr", "i"):
     beer[f"l{v}"] = np.log(beer[v])
-for v in ("pb", "pl", "pr"):
-    beer[f"r{v}"] = beer[f"l{v}"] - beer.li
-rls = sp.regress("lq ~ rpb + rpl + rpr", data=beer)
-li = sp.lincom(rls, "-rpb - rpl - rpr")
-names = ["lpb", "lpl", "lpr", "li", "Intercept"]
-ex6_9 = Fit(pd.Series([rls.params["rpb"], rls.params["rpl"], rls.params["rpr"], li["estimate"],
-                       rls.params["Intercept"]], index=names),
-            pd.Series([rls.std_errors["rpb"], rls.std_errors["rpl"], rls.std_errors["rpr"], li["se"],
-                       rls.std_errors["Intercept"]], index=names), nobs=int(rls.nobs))
+ex6_9 = sp.cnsreg("lq ~ lpb + lpl + lpr + li", data=beer, constraints="lpb + lpl + lpr + li = 0")
 print(pd.DataFrame({"b": ex6_9.params, "se": ex6_9.std_errors}).round(4))
 
 # %% [markdown]
@@ -230,16 +216,9 @@ for tag, m in (("1994", ex6_17_1994), ("all", ex6_17_all)):
     for v in ("larea", "llabor", "lfert"):
         globals()[f"ex6_17_{tag}_vif_{v}"] = float(vif[v])
     print(tag, "VIF:", {v: round(float(vif[v]), 3) for v in ("larea", "llabor", "lfert")})
-# constant returns to scale: lfert = 1 - larea - llabor
-r94["y_c"] = r94.lprod - r94.lfert
-r94["a_c"], r94["l_c"] = r94.larea - r94.lfert, r94.llabor - r94.lfert
-crs = sp.regress("y_c ~ a_c + l_c", data=r94)
-fert = sp.lincom(crs, "1 - a_c - l_c")
-names = ["larea", "llabor", "lfert", "Intercept"]
-ex6_17_cns = Fit(pd.Series([crs.params["a_c"], crs.params["l_c"], fert["estimate"], crs.params["Intercept"]],
-                           index=names),
-                 pd.Series([crs.std_errors["a_c"], crs.std_errors["l_c"], fert["se"],
-                            crs.std_errors["Intercept"]], index=names), nobs=int(crs.nobs))
+# constant returns to scale
+ex6_17_cns = sp.cnsreg("lprod ~ larea + llabor + lfert", data=r94, constraints="larea + llabor + lfert = 1")
+print(ex6_17_cns.summary())
 
 # %% [markdown]
 # ## Example 6.18 — Influential observations in the house price equation

@@ -129,8 +129,10 @@ ex16_37 = rd(r37)
 # ```stata
 # rdms spadies_any running_sisben running_saber11 tr, cvar(p1 p2) xnorm(xnorm)
 # ```
-# `sp.rdms(..., xnorm=...)` returns the three point estimates but not the
-# pooled one, so that column is taken from `sp.rdrobust` on `xnorm` (`r37`).
+# `sp.rdms(..., xnorm=...)` returns the pooled estimate and its robust
+# standard error (`pooled_estimate`, `pooled_se`, the "Pooled" row of the
+# summary). It does not return the pooled bandwidth or effective sample size,
+# which are read from the same fit on `xnorm` (`r37`).
 
 # %%
 m38 = sp.rdms(ng, y="spadies_any", x1="running_sisben", x2="running_saber11", treat="tr",
@@ -139,11 +141,11 @@ print(m38.summary())
 pool = r37.model_info
 ex16_38 = mc(m38)
 ex16_38.params = pd.concat([ex16_38.params, pd.Series(
-    [pool["conventional"]["estimate"], pool["bandwidth_h"],
+    [m38.pooled_estimate, pool["bandwidth_h"],
      pool["bandwidth_h"], pool["n_effective_left"] + pool["n_effective_right"]],
     index=["coef4", "h_l4", "h_r4", "N_h4"])])
 ex16_38.std_errors = pd.concat([ex16_38.std_errors, pd.Series(
-    [pool["robust"]["se"], 0.0, 0.0, 0.0], index=["coef4", "h_l4", "h_r4", "N_h4"])])
+    [m38.pooled_se, 0.0, 0.0, 0.0], index=["coef4", "h_l4", "h_r4", "N_h4"])])
 
 # %% [markdown]
 # ## The geographic RD — Table 11

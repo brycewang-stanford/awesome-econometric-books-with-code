@@ -16,10 +16,10 @@
 # The do-file [`stata/ch16.do`](stata/ch16.do) runs Adkins and Hill's
 # `chap16.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
-# StatsPAI has no alternative-specific conditional logit (`asclogit`), so
-# Example 16.13 is not reproduced. `sp.mlogit(base=k)` takes the position of
-# the base outcome among the sorted outcomes (Stata's `baseoutcome()` takes
-# its value).
+# The alternative-specific conditional logit (`asclogit`) is `sp.clogit`
+# with a dummy for each non-base alternative. `sp.mlogit(base=k)` takes the
+# position of the base outcome among the sorted outcomes (Stata's
+# `baseoutcome()` takes its value).
 
 # %%
 import numpy as np
@@ -143,6 +143,48 @@ for g in (6.64, 2.635):
     globals()[f"ex16_12_me_{nm}"] = mg(sp.margins(ml, nels, variables=["grades"], at={"grades": g}))
 ex16_12_ame = mg(sp.margins(ml, nels, variables=["grades"]))
 print(ml.summary())
+
+# %% [markdown]
+# ## Example 16.13 — Conditional logit: soft drink choice
+#
+# 1,822 purchases of Pepsi, 7-Up or Coke, one row per brand. Coke is the base.
+#
+# ```stata
+# asclogit choice price, case(id) alternatives(alt) basealternative(Coke)
+# estat mfx
+# estat mfx, at(Coke:price=1.10 Pepsi:price=1 SevenUp:price=1.25)
+# ```
+# The predicted probabilities and the price effects
+# $\partial P_j / \partial price_k = \beta P_j (1[j=k] - P_k)$ are written out
+# for `sp.nlcom`.
+
+# %%
+cola = read_data("cola").sort_values("id", kind="stable")
+cola["alt"] = cola.groupby("id").cumcount() + 1          # 1 Pepsi, 2 SevenUp, 3 Coke
+cola["pepsi"] = (cola.alt == 1).astype(float)
+cola["sevenup"] = (cola.alt == 2).astype(float)
+ex16_13 = sp.clogit("choice ~ price + pepsi + sevenup", data=cola, group="id")
+ex16_13_ll = ex16_13.model_info["log_likelihood"]
+print(ex16_13.summary())
+
+brands, dummy = ["pepsi", "sevenup", "coke"], {"pepsi": " + pepsi", "sevenup": " + sevenup", "coke": ""}
+
+
+def choice_effects(prices, tag):
+    """Probabilities and price effects at the given prices, as ``estat mfx``."""
+    v = {j: f"exp(price*{float(prices[j])!r}{dummy[j]})" for j in brands}
+    total = " + ".join(v.values())
+    prob = {j: f"({v[j]})/({total})" for j in brands}
+    for j in brands:
+        globals()[f"ex16_13_{tag}pr_{j}"] = float(sp.nlcom(ex16_13, prob[j])["estimate"])
+        globals()[f"ex16_13_{tag}mfx_{j}"] = nl(*(
+            sp.nlcom(ex16_13, f"price*({prob[j]})*({int(j == k)} - {prob[k]})") for k in brands))
+    print(pd.Series({j: globals()[f"ex16_13_{tag}pr_{j}"] for j in brands}, name="Pr").round(4))
+
+
+mean_price = cola.groupby("alt").price.mean()
+choice_effects({"pepsi": mean_price[1], "sevenup": mean_price[2], "coke": mean_price[3]}, "mean_")
+choice_effects({"pepsi": 1.00, "sevenup": 1.25, "coke": 1.10}, "at_")
 
 # %% [markdown]
 # ## Example 16.14 — Ordered probit
