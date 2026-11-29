@@ -93,7 +93,7 @@
   ```
 
   有质量点的数据（*Extensions* §3、§5）只改第 1 条还不够。官方 2.1.1 在 `stdvars=False` 时给出 18.50942，与 2.0.0 的 18.51006 和 2.1.1 默认的 18.50905 都不同，可见第 2、3 条也起作用。
-1.47.0 实测：`lpop1994` 和 `D X1`（h = 18.51006375）的数字与 1.46.6 相同；`_FLOOR_EPS` 仍是 1e-8，第一步 pilot 带宽没有乘 `1 + sqrt(eps)`，`stdvars=` 报 `TypeError`。另有一处更正：2026-11-29 用 Stata rdrobust 11.1.1 重跑 `rdrobust D X1`，默认 h = 18.50934589（与 `parity/stata_results/ch13.csv` 一致），`stdvars(off)` 时 h = 18.50942365。上文写的 Stata 18.50905 有误，应为 18.50935，与 StatsPAI 相差约 7e-4；同处引用的 Python 2.1.1 默认值 18.50904865 本次没有重跑。
+1.47.0 实测：`lpop1994` 和 `D X1`（h = 18.51006375）的数字与 1.46.6 相同；`_FLOOR_EPS` 仍是 1e-8，第一步 pilot 带宽没有乘 `1 + sqrt(eps)`，`stdvars=` 报 `TypeError`。另有一处更正：2026-11-29 用 Stata rdrobust 11.1.1 重跑 `rdrobust D X1`，默认 h = 18.50934589（与 `parity/stata_results/ch13.csv` 一致），`stdvars(off)` 时 h = 18.50942365。上文写的 Stata 18.50905 有误，应为 18.50935，与 StatsPAI 相差约 7e-4；同处引用的 Python 2.1.1 默认值 18.50904865 本次没有重跑。在 1.47.0 上重做内存补丁（只做第 1 条），`lpop1994` 得 h = 13.320403488775、b = 21.369012508，仍与 Stata 一致。
 
 - **建议**：
   - 移植 2.1.1 的三处改动。
@@ -114,7 +114,7 @@
 - **验证**：在内存里把 `method="inverted_cdf"` 改成 `method="averaged_inverted_cdf"`（即 2 型），这 9 个例子全部与 Stata 一致。
 - **建议**：改这一行，并更正 docstring。大约四分之一的样本量会触发这个问题，与数据本身无关。
 
-1.47.0 实测：`_cct_bandwidth.py` 仍用 `method="inverted_cdf"`；`demvoteshlag2` 的 h = 16.749265、常规估计 1.000245、右侧有效样本 309，与上表 StatsPAI 一行相同。
+1.47.0 实测：`_cct_bandwidth.py` 仍用 `method="inverted_cdf"`；`demvoteshlag2` 的 h = 16.749265、常规估计 1.000245、右侧有效样本 309，与上表 StatsPAI 一行相同。内存里改成 `averaged_inverted_cdf` 后得 h = 16.754871、右侧 310，与 Stata 一致。
 
 ### A3. `sp.rdwinselect` 在驱动变量有并列值时，构造的窗口和 rdlocrand 不同 · 严重：中 〔1.47.0：仍存在〕
 

@@ -2,11 +2,28 @@
 
 本文件汇总用 StatsPAI 复现《Mostly Harmless Econometrics》（2009），并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序。其他教材的问题见 [StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI问题汇总-Wooldridge-Mixtape.md)和 [StatsPAI问题汇总-mastering-metrics.md](StatsPAI问题汇总-mastering-metrics.md)。
 
-- **StatsPAI 版本**：1.46.6（PyPI）
+- **StatsPAI 版本**：发现于 1.46.6（PyPI）；2026-11-29 在 **1.47.0** 上逐条复测
 - **Stata 版本**：18 MP
 - **比对方法**：`tools/compare.py` 逐项比较系数、标准误、N、检验统计量、均值、计数和蒙特卡洛汇总统计。相对误差不超过 1e-4 记为一致，实际多数在 1e-10 以内。
 - **复现时间**：2026-11-28
 - **代码与数据**：MIT 的 [MHE Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive) 和 [Angrist Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/angrist-data-archive) 中作者的 do 文件与数据，以及 Autor (2003) 的数据和程序。没有官方代码的表，参考社区版 [vikjam/mostly-harmless-replication](https://github.com/vikjam/mostly-harmless-replication)。
+
+## 1.47.0 复测结果
+
+仍存在 7、已修 0、部分修复 1、撤销 0、未复测 0。没有发现算错的数字。D 节是 Stata、作者代码或数据的问题，没有复测。
+
+| 编号 | 问题（一句话） | 状态 | 1.47.0 实测 |
+|---|---|---|---|
+| B1 | `sp.regress` 设计检查随二值回归元个数三次方增长 | 仍存在 | 239 个虚拟变量：411 秒（1.46.6 同时段 371 秒，Stata 2.8 秒）；循环代码未改 |
+| B2 | 大样本多虚拟变量时比 Stata 慢 | 仍存在 | 59 个虚拟变量 OLS 6.0 秒（1.46.6 5.2 秒，Stata 0.47 秒）；其中约八成是 B1 的检查；`sp.iv`/`sp.liml` 慢约 3–4 倍 |
+| C1 | 没有 Moulton 标准误 | 仍存在 | 没有 `sp.moulton`；`vce="moulton"` 报 `MethodIncompatibility: Unknown robust option` |
+| C3 | `sp.regress` 不报告 Root MSE | 仍存在 | `diagnostics`、`model_info`、`glance()`、`summary()` 中都没有 |
+| C4 | `params` 顺序与公式、Stata 不一致 | 仍存在 | `y ~ x + w + C(s)` 返回 Intercept、`C(s)` 虚拟变量、`x`、`w` |
+| C5 | `sp.qreg` 解不唯一时没有提示 | 仍存在 | τ = 0.25 返回 3278（Stata 3298），目标函数值同为 23,366,192.5，无警告 |
+| C6 | 几个小的接口问题 | 仍存在 | `loneway` 无 `.icc`/`.rho`；`groups.loc[1]` 仍 `KeyError`；logit/probit 的 `predict` 签名仍打印协方差矩阵 |
+| C2 | `nlcom` 不接受 `sureg` 结果，没有联合协方差矩阵 | 部分修复 | 已有带 `方程:变量` 标签的 `params`/`std_errors`；仍没有联合协方差，`nlcom` 两方程之比报 `MethodIncompatibility` |
+
+---
 
 ## 总体结果
 
@@ -40,7 +57,7 @@
 
 ## B. 性能
 
-### B1. `sp.regress` 的设计检查对二值回归元做 O(k³) 的两两乘积比较，回归元多时极慢 · 严重：高
+### B1. `sp.regress` 的设计检查对二值回归元做 O(k³) 的两两乘积比较，回归元多时极慢 · 严重：高 〔1.47.0：仍存在〕
 
 - **现象**：表 4.6.2 第 5–6 列的第一阶段回归，educ 对 9 个出生年虚拟变量、50 个出生州虚拟变量和 180 个出生季度交互虚拟变量回归，共 239 个回归元，329,509 个观测。`sp.regress` 用了 **271 秒**，Stata `regress` 只要 **2.9 秒**。同样的列放进 `sp.iv` 只要 14 秒。整个第 4 章 StatsPAI 运行 12 分钟，Stata 44 秒。CI 每次推送都要重跑。
 
@@ -81,45 +98,76 @@ t = time.time(); sp.regress("y ~ " + " + ".join(df.columns[:-1]), data=df); prin
   - 用 `permutations` 枚举有序对是多余的，乘法可交换，用 `combinations` 至少省一半。
   - 设计检查应有开关，例如 `guardrails=False`，大模型可以关掉。
 
-### B2. `sp.regress`/`sp.iv` 在大样本多虚拟变量时比 Stata 慢 3–10 倍 · 严重：中
+1.47.0 实测：问题仍在。1.47.0 改过 `_design_guardrails.py`（加了年份虚拟变量的判断），但两两乘积循环原样保留，`sp.regress` 也没有关闭检查的参数。2026-11-29 两个版本前后脚计时，Stata 同日重新计时（机器上同时有其他任务，负载约 4–8，秒数只作参考；239 个虚拟变量那一行测时负载在 7–14 之间）：
+
+| 模型（329,509 个观测） | 1.47.0 | 1.46.6（同时段） | Stata 18 MP（同日） |
+|---|---:|---:|---:|
+| `sp.regress`，59 个虚拟变量，HC1 | 6.0 秒 | 5.2 秒 | 0.47 秒 |
+| `sp.iv`，59 个虚拟变量 + 30 个工具变量，HC1 | 8.2 秒 | 6.7 秒 | 2.1 秒 |
+| `sp.iv`，59 个虚拟变量 + 180 个工具变量 | 15.9 秒 | 15.9 秒 | 5.8 秒 |
+| `sp.liml`，59 个虚拟变量 + 180 个工具变量 | 8.6 秒 | 16.8 秒（另一次两版本都约 21 秒） | 2.7 秒 |
+| **`sp.regress`，239 个虚拟变量（第一阶段）** | **411.1 秒** | **371.0 秒** | **2.8 秒** |
+| `sp.test`，180 个约束 | 0.11 秒 | 0.09 秒 | 未重测 |
+
+两个版本的系数相同，耗时差别在负载波动范围内。上面的复现代码可直接运行：`sp.regress` 1.47.0 用 75.8 秒、1.46.6 用 81.6 秒，1.47.0 的 cProfile 总计 77.9 秒，其中 `_run` 占 77.7 秒，`np.array_equal` 调用 3,307,800 次（两个版本次数相同）；同样 150 个虚拟变量的 `sp.iv` 只要 1.4 秒。复现代码用随机数据，耗时比正文的普查子样本（13.2 秒）长。
+
+### B2. `sp.regress`/`sp.iv` 在大样本多虚拟变量时比 Stata 慢 3–10 倍 · 严重：中 〔1.47.0：仍存在〕
 
 - 见上表前四行。即使不算 B1，59 个虚拟变量的 OLS 也比 Stata 慢 11 倍（5.6 秒对 0.5 秒）。可能和 B1 同源：59 个出生年和出生州虚拟变量都是二值的，也会进入那个三重循环。修复 B1 后建议复测。
+
+1.47.0 实测：耗时见 B1 的表。对 59 个虚拟变量的 OLS 做 cProfile（总计 9.0 秒），设计检查 `_run` 占 7.2 秒，`np.array_equal` 调用 195,054 次，所以 OLS 这一行主要就是 B1。`sp.iv` 不走这个循环（150 个虚拟变量的模拟例子只要 1.4 秒），它的耗时另有原因，修复 B1 后不会自动解决。
 
 ---
 
 ## C. 易用性与功能缺口
 
-### C1. 没有 Moulton (1986) 标准误修正 · 严重：中
+### C1. 没有 Moulton (1986) 标准误修正 · 严重：中 〔1.47.0：仍存在〕
 
 - **现象**：表 6.2.1（Angrist–Lavy 1999）和表 8.2.1（STAR）用 Moulton 因子修正组内相关：作者的 `mmoulton_post.do` 和 Pischke 的 `moulton.ado`。StatsPAI 有聚类稳健标准误和 CR2，但没有 Moulton 修正。复现时只能用 numpy 手写：本仓库的 `books/mostly-harmless-econometrics/moulton.py`，以及第 8 章的 `pischke_moulton()`。
 - **公式**：每个系数的方差乘以 1 + [V(n_g)/n̄ + n̄ − 1] · ρ_e · ρ_x，其中 ρ_e 是残差的组内相关，ρ_x 是该回归元的组内相关，常数项取 ρ_x = 1。2SLS 时用第一阶段拟合值计算 ρ_x。ρ 有两种算法：`loneway` 的 ANOVA 估计，或 Moulton 原式 Σ_g Σ_{i≠k} e_i e_k /(s² Σ n_g(n_g−1))。
 - **建议**：增加 `sp.regress(..., vce="moulton", cluster=...)` 和 `sp.iv(..., vce="moulton")`，或独立的 `sp.moulton(result, cluster=, icc="anova"|"moulton")`。可用本书数据核对：表 6.2.1 数学成绩 OLS 0.076 (0.036)，2SLS −0.231 (0.092)；表 8.2.1 0.222 / 0.230。
 
-### C2. `sp.nlcom` 不接受 `sp.sureg` 的结果，`SURResult` 也不提供联合协方差矩阵 · 严重：中
+1.47.0 实测：没有 `sp.moulton`/`sp.mmoulton`；`sp.regress` 和 `sp.iv` 传 `vce="moulton"` 或 `robust="moulton"` 都报 `MethodIncompatibility`，允许值中没有 Moulton；`sp.search_functions("moulton")` 只返回 `loneway`。
+
+### C2. `sp.nlcom` 不接受 `sp.sureg` 的结果，`SURResult` 也不提供联合协方差矩阵 · 严重：中 〔1.47.0：部分修复〕
 
 - **现象**：表 4.1.2 的 Wald 估计是两个方程系数之比，Stata 写作 `sureg (educ z) (lwklywge z)` 加 `nlcom [lwklywge]_b[z] / [educ]_b[z]`。`sp.nlcom(sur, ...)` 报错 `'SURResult' object has no attribute 'params'`。`SURResult` 只有 `params_all`、`se_all`（无标签的 numpy 数组）和 `sigma`，没有跨方程的系数协方差矩阵。只能自己按 Σ ⊗ (X'X)⁻¹ 写 delta 方法，而且这只在各方程回归元相同时成立。
 - **建议**：`SURResult` 提供带 `方程:变量` 标签的 `params`、`std_errors` 和完整的 `vcov`，让 `sp.nlcom`、`sp.lincom`、`sp.test` 能直接用，写法如 `"lwklywge:z / educ:z"`。
 
-### C3. `sp.regress` 不报告 Root MSE · 严重：低
+1.47.0 实测（1.46.6 上下列调用全部失败）：
+- 已修的部分：`SURResult` 有 `params`/`std_errors`（标签如 `educ:z`、`lwklywge:z`），`sp.test(sur, "lwklywge:z = 0")`、`sp.regtable(sur)` 和 `sur.tidy()` 可用。
+- 仍缺：没有 `vcov`。`sp.nlcom(sur, "_b[lwklywge:z] / _b[educ:z]")`、跨方程的 `sp.lincom` 和 `sp.test` 报 `MethodIncompatibility`（"needs their full covariance matrix"）；建议的写法 `"lwklywge:z / educ:z"` 报 "not a valid expression"，Stata 写法 `[lwklywge]_b[z]` 报 "Unknown coefficient 'z'"。
+- 新增的小问题：`sur.tidy()` 的 `conf_low`/`conf_high` 全是 `NaN`。
+- 原文漏掉的替代办法（1.46.6 就有）：`j = sp.suest(ak, ["educ ~ z", "lwklywge ~ z"])` 后 `sp.nlcom(j, "_b[lwklywge:z] / _b[educ:z]")` 得 Wald 估计 0.113394、稳健标准误 0.021531。它用三明治协方差，所以与 Stata `sureg` + `nlcom` 的 0.021526（同方差）不同。
+
+### C3. `sp.regress` 不报告 Root MSE · 严重：低 〔1.47.0：仍存在〕
 
 - **现象**：表 7.1.1 要报告 OLS 的 Root MSE（Stata `e(rmse)`）。`sp.regress` 的 `diagnostics`、`model_info` 和 `glance()` 里都没有。用 `pweight` 时还要自己按 Stata 的定义（权重归一到 N 后算 √(Σwe²/(N−k))）计算。
 - **建议**：在 `diagnostics` 和 `glance()` 中加入 `rmse`，并在 docstring 写明加权时的定义。
 
-### C4. 公式中的 `C(...)` 项被排到数值变量前面，系数顺序和公式、和 Stata 都不一致 · 严重：低
+1.47.0 实测：上述几处仍没有 `rmse`（新增的 `result.df_resid` 不是它）。现成的算法是 `np.sqrt(m.data_info["rss"] / m.df_resid)`；用 `weights=` 时 `rss` 按归一到 N 的权重计算，结果与 Stata `pweight` 的定义一致（表 7.1.1 的 1980 年样本得 0.6302119534665975，与 Stata `e(rmse)` 完全相同）。
+
+### C4. 公式中的 `C(...)` 项被排到数值变量前面，系数顺序和公式、和 Stata 都不一致 · 严重：低 〔1.47.0：仍存在〕
 
 - **现象**：`sp.regress("pscore ~ small + regaide + C(schidkn)")` 返回的 `params` 顺序是 Intercept、78 个学校虚拟变量，然后才是 `small`、`regaide`。这是 patsy 的排序规则，但用户按公式顺序读 `params`、`regtable` 时容易出错。本仓库只好把 Stata 命令里的 `i.schidkn` 挪到最前面来对齐。`sp.iv` 也有类似情况：内生变量排在最后，Stata 排在最前。
 - **建议**：`params` 按公式书写顺序输出，或至少在文档里写明排序规则。
 
-### C5. `sp.qreg` 遇到解不唯一时没有提示 · 严重：低
+1.47.0 实测：`y ~ x + w + C(s)` 和 `y ~ x + C(s) + w` 都返回 `[Intercept, C(s)[T.1], C(s)[T.2], C(s)[T.3], x, w]`；`sp.iv("y ~ (x ~ z) + w")` 返回 `[Intercept, w, x]`。
+
+### C5. `sp.qreg` 遇到解不唯一时没有提示 · 严重：低 〔1.47.0：仍存在〕
 
 - **现象**：只有一个二值回归元时，分位数回归等于两组分位数之差。若 τ × 组样本量是整数，相邻两个次序统计量之间的任何值都是最优解。Stata 会提示 "alternate solutions exist"，StatsPAI 不提示，并且和 Stata 取了不同的端点（见 D2）。
 - **建议**：检测到退化解（对偶解在边界上）时给出警告，并在文档说明取哪个顶点。
 
-### C6. 几个小的接口问题 · 严重：低
+1.47.0 实测：JTPA 男性（N = 5102），`earnings ~ training`：τ = 0.25、0.5、0.75 的系数为 3278、5086、4764（Stata 3298、5084、4689），两组系数的目标函数值相同，没有任何警告，`summary()` 和 docstring 也没有说明。
+
+### C6. 几个小的接口问题 · 严重：低 〔1.47.0：仍存在〕
 
 - `sp.loneway()` 的结果中，`statistic` 是 F 统计量，组内相关系数只能从 `to_dict()["estimates"]["icc"]` 取，没有 `.icc` 或 `.rho` 属性，与 Stata 的 `r(rho)` 不对应。
 - `sp.ttest(..., by=)` 的 `groups` 表以字符串 `"1"`、`"2"` 为索引，`groups.loc[1]` 会出 `KeyError`。建议保留分组变量原来的取值和类型。
 - 结果对象 `predict()` 的签名把整个协方差矩阵当作默认参数（`_vcov=array([[...]])`），`help(m.predict)` 或 `inspect.signature` 会打印出整块矩阵。
+
+1.47.0 实测：三条都与 1.46.6 相同。`loneway` 的组内相关仍只能从 `to_dict()["estimates"]["icc"]` 取；`ttest(..., by=)` 的 `groups` 索引是 `['1', '2', 'combined']`。第三条需要限定范围：`sp.logit`、`sp.probit` 结果的 `predict` 签名含 `_vcov=array(...)`，`sp.regress` 和 `sp.iv` 结果的签名是干净的。
 
 ---
 
