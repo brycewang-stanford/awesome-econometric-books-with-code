@@ -119,6 +119,7 @@ README 列出章节目录和已知差异。脚本是
 - [时间序列与预测](#时间序列与预测)
 - [金融计量经济学](#金融计量经济学)
 - [经济学编程及相关教材](#经济学编程及相关教材)
+- [待收录清单](#待收录清单)
 
 ## 入门与综合计量经济学
 
@@ -129,6 +130,7 @@ README 列出章节目录和已知差异。脚本是
 | [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | 📘 | 🆓 | |
 | [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) （Stock & Watson 配套） | Hanck, Arnold, Gerber, Schmelzer | 📘 [代码](https://github.com/mca91/EconometricsWithR) | 🆓 | |
 | [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | 📊 [复现文件与数据](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) | | [✅](books/stock-watson-introduction-to-econometrics/) |
+| [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) （Stock & Watson 配套，2026） | Doğan, Taşpınar | 🐍 [数据](https://github.com/osmdogan/datasets) | 🆓 | |
 | [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 配套资料 | | [✅](books/principles-of-econometrics/) |
 | [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) （对应 POE 第 4 版） | Colonescu | 📘 [数据](https://github.com/ccolonescu/PoEdata) | 🆓 | |
 | [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | 📊 [文件](https://www.stata.com/texts/s4poe5/) | | |
@@ -140,12 +142,13 @@ README 列出章节目录和已知差异。脚本是
 | [*Doing Economics*](https://books.core-econ.org/doing-economics/index.html) (CORE Econ) | Tipoe, Becker | 🐍📘 + Excel | 🆓 | |
 | [*Learning Microeconometrics with R*](https://www.routledge.com/Learning-Microeconometrics-with-R/Adams/p/book/9780367255381) (2021) | Adams | 📘 [网站](https://sites.google.com/view/microeconometricswithr/) | | |
 | [*Quantitative Social Science*](https://github.com/kosukeimai/qss) (2017; Stata 版 2021) | Imai | 📘📊 | | |
+| [*计量经济学及 Stata 应用*](http://www.econometrics-stata.com/) (第 2 版, 2024) | 陈强 | 📊 [数据与程序](http://www.econometrics-stata.com/col.jsp?id=101) | | |
 
 ## 因果推断与政策评估
 
 | 书名 | 作者 | 代码 | | StatsPAI |
 |---|---|---|:-:|:-:|
-| [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 第 2 版 *The Remix* 在线) | Cunningham | 🐍📘📊 [代码](https://github.com/scunning1975/mixtape) | 🆓 | [✅](books/causal-inference-mixtape/) |
+| [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 第 2 版 *The Remix*, 2026) | Cunningham | 🐍📘📊 [代码](https://github.com/scunning1975/mixtape) | 🆓 | [✅](books/causal-inference-mixtape/) |
 | [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [数据](https://github.com/NickCH-K/causaldata) | 🆓 | [✅](books/the-effect/) |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | 🐍 [代码](https://github.com/matheusfacure/python-causality-handbook) | 🆓 | |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | 🐍 [代码](https://github.com/matheusfacure/causal-inference-in-python-code) | | |
@@ -155,6 +158,9 @@ README 列出章节目录和已知差异。脚本是
 | *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 代码：[2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 🆓 | [✅](books/practical-introduction-rd/) |
 | [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | 🐍📘 [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 🆓 | |
 | [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | 📘 [代码](https://github.com/r-causal/causal-inference-in-R) | 🆓 | |
+| [*A First Course in Causal Inference*](https://arxiv.org/abs/2305.18793) (2024) | Ding | 📘 [代码与数据](https://doi.org/10.7910/DVN/ZX3VEV) | 🆓 | |
+| [*Causal Inference with Differences-in-Differences*](https://press.princeton.edu/isbn/9780691264172) (2026 年 12 月出版) | de Chaisemartin, D'Haultfœuille | 📘📊 `ssc install cc_xd_didtextbook` | | |
+| *Machine Learning for Econometrics* (2025) | Gaillac, L'Hour | 🐍📘 [代码](https://github.com/jeremylhour/ml4econometrics) | | |
 
 ## 微观计量与面板数据
 
@@ -167,6 +173,8 @@ README 列出章节目录和已知差异。脚本是
 | [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | 📊 SPost13 | | |
 | [*Multilevel and Longitudinal Modeling Using Stata*](https://www.stata.com/bookstore/multilevel-longitudinal-modeling-stata/) (4e, 2022) | Rabe-Hesketh, Skrondal | 📊 [数据](https://www.stata-press.com/data/mlmus4.html) | | |
 | [*Interpreting and Visualizing Regression Models Using Stata*](https://www.stata.com/bookstore/interpreting-visualizing-regression-models/) (2e, 2021) | Mitchell | 📊 [数据](https://www.stata-press.com/data/ivrm2.html) | | |
+| [*Applied Microeconometrics*](https://www.damianclarke.net/books/microeconometrics/) (2026) | Clarke | 🐍📘📊 [代码与数据](https://www.damianclarke.net/books/microeconometrics/) | | |
+| *Microeconometrics with R* (2025) | Croissant | 📘 [micsr](https://cran.r-project.org/package=micsr), [全书源文件](https://github.com/ycroissant/micsr_book) | | |
 
 ## 时间序列与预测
 
@@ -176,6 +184,7 @@ README 列出章节目录和已知差异。脚本是
 | [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | 📘 [astsa](https://github.com/nickpoison/astsa) | | |
 | [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | 📊 [数据](https://www.stata-press.com/data/itsus1r.html) | | |
 | [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | 📘 | | |
+| [*Macroeconometrics*](https://www.degruyterbrill.com/document/isbn/9783111572802/html) (2026) | Paccagnini | 🐍📘 + MATLAB [代码与数据](https://github.com/AlessiaPaccagnini/Macroeconometrics_book) | | |
 
 ## 金融计量经济学
 
@@ -196,6 +205,23 @@ README 列出章节目录和已知差异。脚本是
 | [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | 🐍📘 [ISLP](https://github.com/intro-stat-learning/ISLP) | 🆓 | |
 | [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | 📘 + Stan | 🆓 | |
 | [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | 🐍 [代码](https://github.com/gdsbook/book) | 🆓 | |
+
+## 待收录清单
+
+以下教材暂未找到公开可下载的代码，找到后移入上面的清单（核对于 2026 年 10 月）。
+如果你知道代码链接，欢迎提 issue 或 PR。
+
+| 书名 | 作者 | 出版 | 现状 |
+|---|---|---|---|
+| 《计量经济学》（第六版） | 李子奈、潘文卿 | 高等教育出版社, 2024 | 未找到公开下载页 |
+| 《基于设计的计量经济学》（第二版） | 赵西亮 | 北京大学出版社, 2026 | 未找到公开下载页 |
+| 《因果推断计量经济学》 | 徐小君、蓝嘉俊 | 清华大学出版社, 2025 | 注明有教学资料，未见代码 |
+| 《计量经济学》（第八版） | 潘省初、周凌瑶 | 中国人民大学出版社, 2025 | 上机用 EViews，未找到公开下载页 |
+| 《计量经济学：使用 Python》 | 朱顺泉、杨炳铎 | 机械工业出版社, 2025 | Python 代码与数据仅向任课教师提供 |
+| 《因果推断导论》（中译本） | Imbens, Rubin | 格致出版社, 2025 | 未找到配套代码 |
+| 《微观计量经济学》 | 金江 | 北京大学出版社, 2024 | 未找到公开下载页 |
+| 《宏观计量经济学》 | 郑挺国 | 北京大学出版社, 2026 | 未找到公开下载页 |
+| 《空间计量经济学：理论与 Stata 应用》 | 姜磊 | 复旦大学出版社, 2026 | 未找到公开下载页 |
 
 ## 如何核对一致性
 

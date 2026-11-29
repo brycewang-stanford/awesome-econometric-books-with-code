@@ -123,6 +123,7 @@ read the executed notebooks in `notebooks/`.
 - [Time series and forecasting](#time-series-and-forecasting)
 - [Financial econometrics](#financial-econometrics)
 - [Programming for economists and related texts](#programming-for-economists-and-related-texts)
+- [Waiting list](#waiting-list)
 
 ## Introductory and general econometrics
 
@@ -133,6 +134,7 @@ read the executed notebooks in `notebooks/`.
 | [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | 📘 | 🆓 | |
 | [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) (companion to Stock & Watson) | Hanck, Arnold, Gerber, Schmelzer | 📘 [code](https://github.com/mca91/EconometricsWithR) | 🆓 | |
 | [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | 📊 [replication files and data](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) | | [✅](books/stock-watson-introduction-to-econometrics/) |
+| [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) (companion to Stock & Watson, 2026) | Doğan, Taşpınar | 🐍 [data](https://github.com/osmdogan/datasets) | 🆓 | |
 | [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 supplements | | [✅](books/principles-of-econometrics/) |
 | [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) (for POE 4e) | Colonescu | 📘 [data](https://github.com/ccolonescu/PoEdata) | 🆓 | |
 | [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | 📊 [files](https://www.stata.com/texts/s4poe5/) | | |
@@ -144,12 +146,13 @@ read the executed notebooks in `notebooks/`.
 | [*Doing Economics*](https://books.core-econ.org/doing-economics/index.html) (CORE Econ) | Tipoe, Becker | 🐍📘 + Excel | 🆓 | |
 | [*Learning Microeconometrics with R*](https://www.routledge.com/Learning-Microeconometrics-with-R/Adams/p/book/9780367255381) (2021) | Adams | 📘 [site](https://sites.google.com/view/microeconometricswithr/) | | |
 | [*Quantitative Social Science*](https://github.com/kosukeimai/qss) (2017; Stata ed. 2021) | Imai | 📘📊 | | |
+| [*计量经济学及 Stata 应用*](http://www.econometrics-stata.com/) (*Econometrics and Stata Applications*, in Chinese, 2e, 2024) | Chen Qiang | 📊 [data and programs](http://www.econometrics-stata.com/col.jsp?id=101) | | |
 
 ## Causal inference and program evaluation
 
 | Book | Authors | Code | | StatsPAI |
 |---|---|---|:-:|:-:|
-| [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 2nd ed. *The Remix* online) | Cunningham | 🐍📘📊 [code](https://github.com/scunning1975/mixtape) | 🆓 | [✅](books/causal-inference-mixtape/) |
+| [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 2nd ed. *The Remix*, 2026) | Cunningham | 🐍📘📊 [code](https://github.com/scunning1975/mixtape) | 🆓 | [✅](books/causal-inference-mixtape/) |
 | [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [data](https://github.com/NickCH-K/causaldata) | 🆓 | [✅](books/the-effect/) |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | 🐍 [code](https://github.com/matheusfacure/python-causality-handbook) | 🆓 | |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | 🐍 [code](https://github.com/matheusfacure/causal-inference-in-python-code) | | |
@@ -159,6 +162,9 @@ read the executed notebooks in `notebooks/`.
 | *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 code: [2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 🆓 | [✅](books/practical-introduction-rd/) |
 | [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | 🐍📘 [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 🆓 | |
 | [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | 📘 [code](https://github.com/r-causal/causal-inference-in-R) | 🆓 | |
+| [*A First Course in Causal Inference*](https://arxiv.org/abs/2305.18793) (2024) | Ding | 📘 [code and data](https://doi.org/10.7910/DVN/ZX3VEV) | 🆓 | |
+| [*Causal Inference with Differences-in-Differences*](https://press.princeton.edu/isbn/9780691264172) (due December 2026) | de Chaisemartin, D'Haultfœuille | 📘📊 `ssc install cc_xd_didtextbook` | | |
+| *Machine Learning for Econometrics* (2025) | Gaillac, L'Hour | 🐍📘 [code](https://github.com/jeremylhour/ml4econometrics) | | |
 
 ## Microeconometrics and panel data
 
@@ -171,6 +177,8 @@ read the executed notebooks in `notebooks/`.
 | [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | 📊 SPost13 | | |
 | [*Multilevel and Longitudinal Modeling Using Stata*](https://www.stata.com/bookstore/multilevel-longitudinal-modeling-stata/) (4e, 2022) | Rabe-Hesketh, Skrondal | 📊 [data](https://www.stata-press.com/data/mlmus4.html) | | |
 | [*Interpreting and Visualizing Regression Models Using Stata*](https://www.stata.com/bookstore/interpreting-visualizing-regression-models/) (2e, 2021) | Mitchell | 📊 [data](https://www.stata-press.com/data/ivrm2.html) | | |
+| [*Applied Microeconometrics*](https://www.damianclarke.net/books/microeconometrics/) (2026) | Clarke | 🐍📘📊 [code and data](https://www.damianclarke.net/books/microeconometrics/) | | |
+| *Microeconometrics with R* (2025) | Croissant | 📘 [micsr](https://cran.r-project.org/package=micsr), [book source](https://github.com/ycroissant/micsr_book) | | |
 
 ## Time series and forecasting
 
@@ -180,6 +188,7 @@ read the executed notebooks in `notebooks/`.
 | [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | 📘 [astsa](https://github.com/nickpoison/astsa) | | |
 | [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | 📊 [data](https://www.stata-press.com/data/itsus1r.html) | | |
 | [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | 📘 | | |
+| [*Macroeconometrics*](https://www.degruyterbrill.com/document/isbn/9783111572802/html) (2026) | Paccagnini | 🐍📘 + MATLAB [code and data](https://github.com/AlessiaPaccagnini/Macroeconometrics_book) | | |
 
 ## Financial econometrics
 
@@ -200,6 +209,24 @@ read the executed notebooks in `notebooks/`.
 | [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | 🐍📘 [ISLP](https://github.com/intro-stat-learning/ISLP) | 🆓 | |
 | [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | 📘 + Stan | 🆓 | |
 | [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | 🐍 [code](https://github.com/gdsbook/book) | 🆓 | |
+
+## Waiting list
+
+No publicly downloadable code has been found for these books yet (checked
+October 2026). They move to the list above once it is. If you know a link,
+please open an issue or a pull request.
+
+| Book (in Chinese) | Authors | Published | Status |
+|---|---|---|---|
+| 《计量经济学》 *Econometrics* (6e) | Li Zinai, Pan Wenqing | Higher Education Press, 2024 | No public download page found |
+| 《基于设计的计量经济学》 *Design-Based Econometrics* (2e) | Zhao Xiliang | Peking University Press, 2026 | No public download page found |
+| 《因果推断计量经济学》 *Causal Inference Econometrics* | Xu Xiaojun, Lan Jiajun | Tsinghua University Press, 2025 | Teaching materials mentioned, no code |
+| 《计量经济学》 *Econometrics* (8e) | Pan Shengchu, Zhou Lingyao | China Renmin University Press, 2025 | Uses EViews; no public download page found |
+| 《计量经济学：使用 Python》 *Econometrics with Python* | Zhu Shunquan, Yang Bingduo | China Machine Press, 2025 | Python code and data for instructors only |
+| 《因果推断导论》 *Causal Inference* (Chinese translation) | Imbens, Rubin | Truth & Wisdom Press, 2025 | No companion code found |
+| 《微观计量经济学》 *Microeconometrics* | Jin Jiang | Peking University Press, 2024 | No public download page found |
+| 《宏观计量经济学》 *Macroeconometrics* | Zheng Tingguo | Peking University Press, 2026 | No public download page found |
+| 《空间计量经济学：理论与 Stata 应用》 *Spatial Econometrics: Theory and Stata Applications* | Jiang Lei | Fudan University Press, 2026 | No public download page found |
 
 ## How parity is checked
 
