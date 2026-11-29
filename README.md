@@ -36,6 +36,13 @@ print(ex15_1.summary())
 | Angrist, Pischke, *Mastering 'Metrics*（2014） | 第 1、3–6 章，作者公开的全部 Stata 代码与数据 | **427 个中 425 个完全一致**，另 2 个是 Stata 自身的精度问题 | [books/mastering-metrics](books/mastering-metrics/) |
 | Angrist, Pischke, *Mostly Harmless Econometrics*（2009） | 第 2–8 章，数据公开的表和图（MIT 两个数据库与作者的 do 文件） | **1,379 个中 1,376 个完全一致**，另 3 个是没有唯一解的分位数回归 | [books/mostly-harmless-econometrics](books/mostly-harmless-econometrics/) |
 | Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD Designs*（2020, 2024） | *Foundations* 第 2–5 节（两个数据集）与 *Extensions* 第 2–5 节，作者复现代码中的全部代码段、表和图 | **365 个中 288 个完全一致**，另有 44 个置换 p 值在蒙特卡洛误差内一致；其余 33 个都查明了原因，其中 5 个是 Stata 18 一方的问题 | [books/practical-introduction-rd](books/practical-introduction-rd/) |
+| Hill, Griffiths, Lim, *Principles of Econometrics* 5e（2018） | 第 2–16 章，Adkins & Hill《Using Stata for POE5》的全部例子（含蒙特卡洛） | **1,022 个中 1,004 个完全一致**，另 16 个相差在 1e-2 以内；18 个差异中没有 StatsPAI 算错的数字（8 个是 Stata 的 `arima`/`arch` 提前停止） | [books/principles-of-econometrics](books/principles-of-econometrics/) |
+| Cameron, Trivedi, *Microeconometrics Using Stata* 2e（2022） | 第 3–15、17–28 章，作者的 do 文件（模拟用两边共用的随机数） | **908 个中 864 个完全一致**，另 13 个相差在 1e-2 以内；30 个差异全部查明了原因，其中有 StatsPAI 的错误（`panel_fgls`、`ivprobit` 标准误、`truncreg`） | [books/microeconometrics-using-stata](books/microeconometrics-using-stata/) |
+| Hernán, Robins, *Causal Inference: What If*（2020） | 第二部分（第 11–17 章），Murray 版 Stata 代码的全部程序（含 bootstrap） | **430 个中 427 个完全一致**，另 2 个相差在 1e-2 以内；3 个差异中没有 StatsPAI 算错的数字 | [books/causal-inference-what-if](books/causal-inference-what-if/) |
+| Stock, Watson, *Introduction to Econometrics* 4e（2019） | 第 2–7、9–13、15 章，作者提供复现程序的全部章节（Stata；第 15 章由 RATS 翻译） | **287 个全部一致** | [books/stock-watson-introduction-to-econometrics](books/stock-watson-introduction-to-econometrics/) |
+| Huntington-Klein, *The Effect* 2e（2025） | 第 4、13–21 章，全部含 Stata 代码的章节（模拟用两边共用的随机数） | **142 个中 139 个完全一致**，另 2 个相差在 1e-2 以内（熵平衡定义不同），剩下 1 个是 Stata `iweight` 的 N | [books/the-effect](books/the-effect/) |
+| Hansen, *Econometrics*（2022） | 第 3、4、8、10–12、14–18、20、23–26 章，即作者提供 Stata 程序的全部章节 | **757 个中 752 个完全一致**，另 4 个相差在 1e-2 以内；5 个差异中没有 StatsPAI 算错的数字 | [books/hansen-econometrics](books/hansen-econometrics/) |
+| Wooldridge, *Econometric Analysis of Cross Section and Panel Data* | 第 4–7、9–11、15–20 章：UCLA OARC Stata 代码中的全部例子（按第 1 版编号） | **122 个中 121 个完全一致**，另 1 个是按构造为零的常数项 | [books/wooldridge-cross-section-panel](books/wooldridge-cross-section-panel/) |
 
 每本书都按章提供一个 Python 脚本（以及已运行的 notebook）、对应的 Stata
 do 文件和一份一致性报告。“完全一致”指系数、标准误、N 和检验统计量的相对
@@ -45,26 +52,33 @@ do 文件和一份一致性报告。“完全一致”指系数、标准误、N 
 复现过程中发现的 StatsPAI 问题汇总在
 [StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI问题汇总-Wooldridge-Mixtape.md)、
 [StatsPAI问题汇总-mastering-metrics.md](StatsPAI问题汇总-mastering-metrics.md)、
-[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI问题汇总-mostly-harmless-econometrics.md) 和
-[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI问题汇总-practical-introduction-rd.md)。
+[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI问题汇总-mostly-harmless-econometrics.md)、
+[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI问题汇总-practical-introduction-rd.md)、
+[StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI问题汇总-principles-of-econometrics.md)、
+[StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI问题汇总-microeconometrics-using-stata.md)、
+[StatsPAI问题汇总-causal-inference-what-if.md](StatsPAI问题汇总-causal-inference-what-if.md)、
+[StatsPAI问题汇总-stock-watson.md](StatsPAI问题汇总-stock-watson.md)、
+[StatsPAI问题汇总-the-effect.md](StatsPAI问题汇总-the-effect.md)、
+[StatsPAI问题汇总-hansen-econometrics.md](StatsPAI问题汇总-hansen-econometrics.md) 和
+[StatsPAI问题汇总-wooldridge-cross-section-panel.md](StatsPAI问题汇总-wooldridge-cross-section-panel.md)。
 
-## 下一批：待翻译为 StatsPAI 的教材
+## 优先清单：已翻译为 StatsPAI 的教材
 
-按优先级排列。每本书都有作者或出版社发布的 Stata / R 代码和数据；StatsPAI
-版会像上面两本一样逐例与 Stata 核对。
+清单上的十本书已全部完成。每本书都有作者或出版社发布的代码和数据；StatsPAI
+版逐例与 Stata 核对。
 
 | # | 教材 | 官方代码 | 数据 | 主要方法 |
 |:-:|---|---|---|---|
 | 1 | Angrist, Pischke, *Mastering 'Metrics* (2014) ✅ [已完成](books/mastering-metrics/) | 📊 [每张表一个 do 文件包](https://www.masteringmetrics.com/resources/) | [全部数据](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | 随机试验、回归、IV、RD、DiD |
 | 2 | Angrist, Pischke, *Mostly Harmless Econometrics* (2009) ✅ [已完成](books/mostly-harmless-econometrics/) | 📊 [MHE Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive) · 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) | 随代码提供（.dta） | 匹配、2SLS、稳健与聚类标准误、RD、DiD |
 | 3 | Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD* (2020, 2024) ✅ [已完成](books/practical-introduction-rd/) | 🐍📘📊 [Foundations](https://github.com/rdpackages-replication/CIT_2020_CUP) · [Extensions](https://github.com/rdpackages-replication/CIT_2024_CUP) | 随代码提供（.dta / .csv） | rdrobust、rddensity、rdplot、局部随机化 |
-| 4 | Hill, Griffiths, Lim, *Principles of Econometrics* 5e（Adkins, Hill, *Using Stata for POE5*） | 📊 [全部 do 文件](https://www.stata.com/texts/s4poe5/s4poe5_dofiles.zip) | [全部 Stata 数据](https://www.stata.com/texts/s4poe5/s4poe5_statadata.zip) | OLS、ARCH/GARCH、VAR/VEC、单位根、面板、受限因变量 |
-| 5 | Cameron, Trivedi, *Microeconometrics Using Stata* 2e (2022) | 📊 [mus2.zip](https://www.stata-press.com/data/mus2/mus2.zip)（do 文件与数据） | 随代码提供 | 计数模型、分位数回归、非线性面板、GMM、bootstrap、lasso |
-| 6 | Hernán, Robins, *Causal Inference: What If* (2020) | 📊 [Stata](https://miguelhernan.org/s/stata_part2.zip) · 📘 [R](https://miguelhernan.org/s/Rcode_WhatIf_part2.zip) · 🐍 [Python](https://github.com/jrfiedler/causal_inference_python_code) · 📘📊 [Murray 版](https://remlapmot.github.io/cibookex-r/) | [nhefs.dta](https://miguelhernan.org/s/nhefs.dta) | IPW、g-formula、倾向得分、IV、g-estimation、生存分析 |
-| 7 | Stock, Watson, *Introduction to Econometrics* 4e (2019) | 📊 [复现文件](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) · 📘 [*Econometrics with R*](https://www.econometrics-with-r.org/) | 同一页面 | HAC 标准误、面板、IV、时间序列 |
-| 8 | Huntington-Klein, *The Effect* 2e (2025) | 🐍📘📊 写在[各章正文](https://theeffectbook.net/)中 | [causaldata](https://github.com/NickCH-K/causaldata) | 匹配、DiD、事件研究、固定效应、合成控制 |
-| 9 | Hansen, *Econometrics* (2022) | 📘📊 + MATLAB [全部程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip) | [全部数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | GMM、bootstrap、非参数、门限模型 |
-| 10 | Wooldridge, *Econometric Analysis of Cross Section and Panel Data* 2e (2010) | 📊 [UCLA OARC 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/)（部分章节） | [Stata 数据](https://www.stata.com/texts/eacsap/) | Wooldridge 初级教材的研究生续篇 |
+| 4 | Hill, Griffiths, Lim, *Principles of Econometrics* 5e（Adkins, Hill, *Using Stata for POE5*） ✅ [已完成](books/principles-of-econometrics/) | 📊 [全部 do 文件](https://www.stata.com/texts/s4poe5/s4poe5_dofiles.zip) | [全部 Stata 数据](https://www.stata.com/texts/s4poe5/s4poe5_statadata.zip) | OLS、ARCH/GARCH、VAR/VEC、单位根、面板、受限因变量 |
+| 5 | Cameron, Trivedi, *Microeconometrics Using Stata* 2e (2022) ✅ [已完成](books/microeconometrics-using-stata/) | 📊 [mus2.zip](https://www.stata-press.com/data/mus2/mus2.zip)（do 文件与数据） | 随代码提供 | 计数模型、分位数回归、非线性面板、GMM、bootstrap、lasso |
+| 6 | Hernán, Robins, *Causal Inference: What If* (2020) ✅ [已完成](books/causal-inference-what-if/) | 📊 [Stata](https://miguelhernan.org/s/stata_part2.zip) · 📘 [R](https://miguelhernan.org/s/Rcode_WhatIf_part2.zip) · 🐍 [Python](https://github.com/jrfiedler/causal_inference_python_code) · 📘📊 [Murray 版](https://remlapmot.github.io/cibookex-r/) | [nhefs.dta](https://miguelhernan.org/s/nhefs.dta) | IPW、g-formula、倾向得分、IV、g-estimation、生存分析 |
+| 7 | Stock, Watson, *Introduction to Econometrics* 4e (2019) ✅ [已完成](books/stock-watson-introduction-to-econometrics/) | 📊 [复现文件](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) · 📘 [*Econometrics with R*](https://www.econometrics-with-r.org/) | 同一页面 | HAC 标准误、面板、IV、时间序列 |
+| 8 | Huntington-Klein, *The Effect* 2e (2025) ✅ [已完成](books/the-effect/) | 🐍📘📊 写在[各章正文](https://theeffectbook.net/)中 | [causaldata](https://github.com/NickCH-K/causaldata) | 匹配、DiD、事件研究、固定效应、合成控制 |
+| 9 | Hansen, *Econometrics* (2022) ✅ [已完成](books/hansen-econometrics/) | 📘📊 + MATLAB [全部程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip) | [全部数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | GMM、bootstrap、非参数、门限模型 |
+| 10 | Wooldridge, *Econometric Analysis of Cross Section and Panel Data* 2e (2010) ✅ [已完成](books/wooldridge-cross-section-panel/) | 📊 [UCLA OARC 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/)（部分章节） | [Stata 数据](https://www.stata.com/texts/eacsap/) | Wooldridge 初级教材的研究生续篇 |
 
 ## Python 版：StatsPAI
 
@@ -114,11 +128,11 @@ README 列出章节目录和已知差异。脚本是
 | [*Using Python for Introductory Econometrics*](http://www.upfie.net/) (2e, 2024) | Heiss, Brunner | 🐍 [代码](https://github.com/danielbr2/U.FIE) | 🆓 | |
 | [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | 📘 | 🆓 | |
 | [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) （Stock & Watson 配套） | Hanck, Arnold, Gerber, Schmelzer | 📘 [代码](https://github.com/mca91/EconometricsWithR) | 🆓 | |
-| [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | 📊 [复现文件与数据](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) | | |
-| [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 配套资料 | | |
+| [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | 📊 [复现文件与数据](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) | | [✅](books/stock-watson-introduction-to-econometrics/) |
+| [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 配套资料 | | [✅](books/principles-of-econometrics/) |
 | [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) （对应 POE 第 4 版） | Colonescu | 📘 [数据](https://github.com/ccolonescu/PoEdata) | 🆓 | |
 | [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | 📊 [文件](https://www.stata.com/texts/s4poe5/) | | |
-| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | 📘📊 + MATLAB [程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip), [数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | | |
+| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | 📘📊 + MATLAB [程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip), [数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | | [✅](books/hansen-econometrics/) |
 | [*Probability and Statistics for Economists*](https://users.ssc.wisc.edu/~behansen/probability/) (2022) | Hansen | 📘 | | |
 | [*Applied Econometrics with R*](https://www.zeileis.org/teaching/AER/) (2008) | Kleiber, Zeileis | 📘 [AER](https://cran.r-project.org/package=AER) | | |
 | [*An Introduction to Modern Econometrics Using Stata*](https://www.stata.com/bookstore/modern-econometrics-stata/) (2e, 2026) | Baum | 📊 [数据](https://www.stata-press.com/data/imeus2.html) | | |
@@ -132,12 +146,12 @@ README 列出章节目录和已知差异。脚本是
 | 书名 | 作者 | 代码 | | StatsPAI |
 |---|---|---|:-:|:-:|
 | [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 第 2 版 *The Remix* 在线) | Cunningham | 🐍📘📊 [代码](https://github.com/scunning1975/mixtape) | 🆓 | [✅](books/causal-inference-mixtape/) |
-| [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [数据](https://github.com/NickCH-K/causaldata) | 🆓 | |
+| [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [数据](https://github.com/NickCH-K/causaldata) | 🆓 | [✅](books/the-effect/) |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | 🐍 [代码](https://github.com/matheusfacure/python-causality-handbook) | 🆓 | |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | 🐍 [代码](https://github.com/matheusfacure/causal-inference-in-python-code) | | |
 | [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | 📊 [官方](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) |  | [✅](books/mostly-harmless-econometrics/) |
 | [*Mastering 'Metrics*](https://www.masteringmetrics.com/) (2014) | Angrist, Pischke | 📊 [do 文件](https://www.masteringmetrics.com/resources/), [数据](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | | [✅](books/mastering-metrics/) |
-| [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | 🐍📘📊 + SAS [代码与数据](https://miguelhernan.org/whatifbook) | 🆓 | |
+| [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | 🐍📘📊 + SAS [代码与数据](https://miguelhernan.org/whatifbook) | 🆓 | [✅](books/causal-inference-what-if/) |
 | *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 代码：[2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 🆓 | [✅](books/practical-introduction-rd/) |
 | [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | 🐍📘 [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 🆓 | |
 | [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | 📘 [代码](https://github.com/r-causal/causal-inference-in-R) | 🆓 | |
@@ -146,8 +160,8 @@ README 列出章节目录和已知差异。脚本是
 
 | 书名 | 作者 | 代码 | | StatsPAI |
 |---|---|---|:-:|:-:|
-| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 共 2 卷) | Cameron, Trivedi | 📊 [do 文件与数据](https://www.stata-press.com/data/mus2.html) | | |
-| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | 📊 [数据](https://www.stata.com/texts/eacsap/), [UCLA 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/) | | |
+| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 共 2 卷) | Cameron, Trivedi | 📊 [do 文件与数据](https://www.stata-press.com/data/mus2.html) | | [✅](books/microeconometrics-using-stata/) |
+| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | 📊 [数据](https://www.stata.com/texts/eacsap/), [UCLA 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/) | | [✅](books/wooldridge-cross-section-panel/) |
 | [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | 📊 [程序](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) | | |
 | [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | 📘 [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) | | |
 | [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | 📊 SPost13 | | |

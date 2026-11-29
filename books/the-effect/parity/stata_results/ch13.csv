@@ -1,0 +1,77 @@
+id,term,b,se
+ex13_1_summ,mean_inspection_score, 93.64346162337184865, 6.256889033647817122
+ex13_1_summ,min_inspection_score,                   66,0
+ex13_1_summ,p25_inspection_score,                   90,0
+ex13_1_summ,p50_inspection_score,                   95,0
+ex13_1_summ,p75_inspection_score,                  100,0
+ex13_1_summ,max_inspection_score,                  100,0
+ex13_1_summ,N_inspection_score,                27178,0
+ex13_1_summ,mean_NumberofLocations, 39.47045404371182542, 46.59944594901493531
+ex13_1_summ,min_NumberofLocations,                    1,0
+ex13_1_summ,p25_NumberofLocations,                   17,0
+ex13_1_summ,p50_NumberofLocations,                   27,0
+ex13_1_summ,p75_NumberofLocations,                   44,0
+ex13_1_summ,max_NumberofLocations,                  349,0
+ex13_1_summ,N_NumberofLocations,                27178,0
+ex13_1_summ,mean_year, 2010.337147692986946, 5.949325804216330837
+ex13_1_summ,min_year,                 2000,0
+ex13_1_summ,p25_year,                 2006,0
+ex13_1_summ,p50_year,                 2009,0
+ex13_1_summ,p75_year,                 2016,0
+ex13_1_summ,max_year,                 2019,0
+ex13_1_summ,N_year,                27178,0
+ex13_1_summ,mean_weekend, .0077268378835823092, .0875637823439607554
+ex13_1_summ,min_weekend,                    0,0
+ex13_1_summ,p25_weekend,                    0,0
+ex13_1_summ,p50_weekend,                    0,0
+ex13_1_summ,p75_weekend,                    0,0
+ex13_1_summ,max_weekend,                    1,0
+ex13_1_summ,N_weekend,                27178,0
+ex13_2_m1,NumberofLocations,-.0367331908792895012,    .0007834156058321
+ex13_2_m1,_cons, 95.09333734585173659, .0478419101758872992
+ex13_2_m1,_N,                27178,
+ex13_3_m2,NumberofLocations,-.0377112143931159979,    .0007852614456937
+ex13_3_m2,year,-.0758553131170879996,    .0061507386716855
+ex13_3_m2,_cons, 247.6266941871728875, 12.36828058740037939
+ex13_3_m2,_N,                27178,
+ex13_4_poly,numberoflocations,-.0843848891496026959,    .0010180596623024
+ex13_4_poly,c.numberoflocations#c.numberoflocations,    .0001235493150796, 1.77298403697000e-06
+ex13_4_poly,year,-.1318788866218074118, .0057663428636453001
+ex13_4_poly,_cons, 362.8342495756721178, 11.60098160492436037
+ex13_4_poly,_N,                27178,
+ex13_5_poly_margins,m1,-.0596750261336798302, .0007061695408396664
+ex13_6_inter,1.weekend, 1.759216191752766889, .4878057118984174267
+ex13_6_inter,numberoflocations,-.0191067892286981012,    .0004366383041383
+ex13_6_inter,1.weekend#c.numberoflocations,-.0098397435309531007, .0075288516661240002
+ex13_6_inter,year,-.0647931956047629043, .0061744217222607003
+ex13_6_inter,_cons, 225.1260349500770133, 12.41473283773290071
+ex13_6_inter,_N,                27178,
+ex13_7_inter_margins,m1,-.0289465327596511099, .0075171211723790319
+ex13_8_logit,year,-.0244246253198285995, .0116956727318420998
+ex13_8_logit,_cons, 44.23604290427716279, 23.50241143865368088
+ex13_8_logit,_N,                27178,
+ex13_9_logit_margins,m1,-.0001872365851138876, .0000905336473978761
+ex13_10_hc3,weekend, 2.057166247197795172,  .352906372462432727
+ex13_10_hc3,year,-.0456403378784051017, .0060437809759832997
+ex13_10_hc3,_cons, 185.3800329034972094, 12.14982206215755944
+ex13_10_hc3,_N,                27178,
+ex13_11_newey,weekend, 42.73142273636847221, 29.75721588816725927
+ex13_11_newey,_cons, 93.77359315087652192, 1.251422396877357013
+ex13_11_newey,_N,                   10,
+ex13_12_cluster,weekend, 2.057166247197795172,    .0014010943096741
+ex13_12_cluster,year,-.0456403378784051017,    .0016237746939168
+ex13_12_cluster,_cons, 185.3800329034972094, 3.264345412693265835
+ex13_12_cluster,_N,                27178,
+ex13_13_aweight,year,-.0421987166001868003, .0186895871891036985
+ex13_13_aweight,_cons, 178.1964918328843055, 37.44826048680310038
+ex13_13_aweight,_N,                 1618,
+ex13_14_postlasso,numberoflocations,  -.90881098986201303, .1419325898804509878
+ex13_14_postlasso,year,-82.33521452250442962,  5.41624930838625307
+ex13_14_postlasso,c.numberoflocations#c.year,    .0004114125516686,    .0000706005252409
+ex13_14_postlasso,weekend,-142.4405389805071991, 119.6663145405367032
+ex13_14_postlasso,c.year#c.weekend, .0709620700237841018, .0595121508178685019
+ex13_14_postlasso,c.numberoflocations#c.year#c.weekend,-1.92676030296000e-06, 3.64607199927000e-06
+ex13_14_postlasso,c.numberoflocations#c.numberoflocations,    .0001191168360822, 1.78678046829000e-06
+ex13_14_postlasso,c.year#c.year,    .0204409526167432,     .001347235141531
+ex13_14_postlasso,_cons, 83007.22318273122073, 5443.650021562830261
+ex13_14_postlasso,_N,                27178,

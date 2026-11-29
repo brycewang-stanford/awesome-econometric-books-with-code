@@ -1,0 +1,221 @@
+# ---
+# jupyter:
+#   jupytext:
+#     formats: py:percent,ipynb
+#   kernelspec:
+#     display_name: Python 3
+#     language: python
+#     name: python3
+# ---
+
+# %% [markdown]
+# # Chapter 14 — Flexible Regression: Finite Mixtures and Splines
+#
+# Cameron and Trivedi, *Microeconometrics Using Stata* (2nd ed.), Chapter 14,
+# re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The
+# do-file [`stata/ch14.do`](stata/ch14.do) runs the authors'
+# `mus214flexreg.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Left out: the simulated densities of 14.2, `npregress`, `fp`, `orthpoly`,
+# `lowess` and `gam` (StatsPAI has none of them), and `contrast`.
+
+# %%
+import numpy as np
+import pandas as pd
+import statspai as sp
+from mus_data import read_data, sim_csv
+from musfit import Fit, mg, summ
+
+mab = read_data("mus214mabelfmm")
+xl = ["logyhrs", "female", "childu5", "expr", "exprsq", "pgradoth", "pracsize"]
+f = "logyearn ~ " + " + ".join(xl)
+sec14_2_summ = summ(mab, ["logyearn"] + xl)
+sec14_2_ols = sp.regress(f, data=mab, robust="hc1")
+mab["uhat"] = np.asarray(sec14_2_ols.residuals())
+sec14_2_uhat = summ(mab, ["uhat"])
+
+# %% [markdown]
+# ## 14.2 — A two-component finite mixture of regressions
+#
+# ```stata
+# fmm 2, vce(robust): regress logyearn $xlist
+# estat lcmean
+# estat lcprob
+# predict postprob*, classposteriorpr
+# ```
+
+# %%
+m2 = sp.fmm(f, data=mab, k=2, vce="robust", seed=10101)
+print(m2.summary())
+
+
+def mixture_fit(m, cons_first):
+    """Coefficients in the order of Stata's e(b): the class-membership terms,
+    then each regressor for class 1 and class 2, the constants and variances."""
+    names = list(cons_first)
+    for v in [t for t in ["logyhrs", "female", "childu5", "expr", "exprsq", "pgradoth", "pracsize"]
+              if f"logyearn:1.Class#{t}" in m.params.index] + ["_cons"]:
+        names += [f"logyearn:1.Class#{v}", f"logyearn:2.Class#{v}"]
+    names += ["/var(e.logyearn)#1.Class", "/var(e.logyearn)#2.Class"]
+    labels = [n.replace("_cons", "constant") for n in names]
+    return names, labels
+
+
+names, labels = mixture_fit(m2, ["2.Class:_cons"])
+sec14_2_fmm2 = Fit(pd.Series(m2.params[names].to_numpy(), index=labels),
+                   pd.Series(m2.std_errors[names].to_numpy(), index=labels), nobs=m2.n_obs)
+sec14_2_ll2 = m2.loglik
+sec14_2_lcmean1, sec14_2_lcmean2 = (float(v) for v in m2.class_means["estimate"])
+sec14_2_lcprob1 = float(m2.class_probs["estimate"].iloc[0])
+sec14_2_lcprob1_se = float(m2.class_probs["std_error"].iloc[0])
+post = np.asarray(m2.posterior)
+r = summ(pd.DataFrame({"postprob1": post[:, 0]}), ["postprob1"])
+sec14_2_post = r
+print(m2.class_probs)
+
+# %% [markdown]
+# Marginal effect of `female` on the mixture mean, and tests that the two
+# classes share slopes.
+
+# %%
+# E[y] = p1*x'b1 + (1-p1)*x'b2, so dE[y]/dfemale = p1*b1 + (1-p1)*b2
+b, V = m2.params, m2.vcov
+idx = list(b.index)
+theta = b.to_numpy()
+cov = np.asarray(V)
+
+
+def ame_female(t):
+    q1 = 1 / (1 + np.exp(t[idx.index("2.Class:_cons")]))
+    return q1 * t[idx.index("logyearn:1.Class#female")] + (1 - q1) * t[idx.index("logyearn:2.Class#female")]
+
+
+grad = np.array([(ame_female(theta + 1e-6 * e) - ame_female(theta - 1e-6 * e)) / 2e-6
+                 for e in np.eye(len(theta))])
+sec14_2_margins_female = mg(pd.DataFrame({"margin": [ame_female(theta)], "se": [np.sqrt(grad @ cov @ grad)]}))
+
+
+def wald(rows):
+    R = np.zeros((len(rows), len(theta)))
+    for i, (a, c) in enumerate(rows):
+        R[i, idx.index(a)], R[i, idx.index(c)] = 1, -1
+    d = R @ theta
+    return float(d @ np.linalg.solve(R @ cov @ R.T, d))
+
+
+sec14_2_test1 = wald([("logyearn:1.Class#logyhrs", "logyearn:2.Class#logyhrs")])
+sec14_2_test2 = wald([("logyearn:1.Class#female", "logyearn:2.Class#female"),
+                      ("logyearn:1.Class#childu5", "logyearn:2.Class#childu5")])
+
+# %%
+m1 = sp.fmm(f, data=mab, k=1)
+sec14_2_fmm1_ll, sec14_2_fmm1_aic, sec14_2_fmm1_bic = m1.loglik, m1.aic, m1.bic
+m3 = sp.fmm(f, data=mab, k=3, vce="robust", seed=10101)
+sec14_2_fmm3_ll, sec14_2_fmm3_bic = m3.loglik, m3.bic
+print(pd.DataFrame({"loglik": [m1.loglik, m2.loglik, m3.loglik], "BIC": [m1.bic, m2.bic, m3.bic]},
+                   index=[1, 2, 3]))
+
+# %% [markdown]
+# ### Female in the class-membership probability
+#
+# Stata's `lcbase(2)` models the probability of class 1 relative to class 2;
+# StatsPAI's base is class 1, so the membership coefficients change sign
+# (their standard errors do not).
+#
+# The book's command stops at a local maximum of the likelihood
+# (−4,014.12). `sp.fmm`, which tries 10 starts, reaches −3,973.46; Stata
+# reaches the same with random starting values, and that fit is the one
+# compared.
+
+# %%
+mc = sp.fmm("logyearn ~ logyhrs + expr + exprsq + pgradoth + pracsize", data=mab, k=2,
+            class_covariates="female", vce="robust", seed=10101)
+slopes = ["logyhrs", "expr", "exprsq", "pgradoth", "pracsize", "_cons"]
+nm = [f"logyearn:{c}.Class#{v}" for v in slopes for c in (1, 2)] + ["/var(e.logyearn)#1.Class",
+                                                                  "/var(e.logyearn)#2.Class"]
+memb = [t for t in mc.params.index if t.startswith("2.Class:")]
+memb = sorted(memb, key=lambda t: t.endswith("_cons"))
+b_l = np.r_[-mc.params[memb].to_numpy(), mc.params[nm].to_numpy()]
+s_l = np.r_[mc.std_errors[memb].to_numpy(), mc.std_errors[nm].to_numpy()]
+lab = [f"t{j}" for j in range(len(b_l))]
+sec14_2_fmm_lcprob = Fit(pd.Series(b_l, index=lab), pd.Series(s_l, index=lab), nobs=mc.n_obs)
+print(mc.summary())
+sec14_2_lcprob_ll = mc.loglik
+
+# %% [markdown]
+# ## 14.3–14.5 — Semiparametric regression with splines
+#
+# y = 1 + x1 + x2 + z + z² + 2e, N = 200 (`mus_data.sim_csv`).
+
+# %%
+d = pd.read_csv(sim_csv("ch14_semi", 200, {"n1": "normal", "n2": "normal", "n3": "normal", "e": "normal"}, 10111))
+d["x1"] = d.n1
+d["x2"] = d.n2 + 0.5 * d.x1
+d["z"] = d.n3 + 0.5 * d.x1
+d["zsq"] = d.z ** 2
+d["y"] = 1 + d.x1 + d.x2 + d.z + d.zsq + 2 * d.e
+sec14_3_summ = summ(d, ["y", "x1", "x2", "z"])
+sec14_3_true = sp.regress("y ~ x1 + x2 + z + zsq", data=d)
+q = sp.regress("y ~ z + I(z**2) + I(z**3) + I(z**4)", data=d, robust="hc1")
+sec14_3_quartic = q
+
+# piecewise-linear splines with knots at -1 and 1
+d["zseg1"] = d.z
+d["zseg2"] = np.where(d.z > -1, d.z + 1, 0)
+d["zseg3"] = np.where(d.z > 1, d.z - 1, 0)
+sec14_4_piecewise = sp.regress("y ~ zseg1 + zseg2 + zseg3", data=d, robust="hc1")
+# mkspline ..., marginal builds the same three regressors
+d["zmk1"], d["zmk2"], d["zmk3"] = d.zseg1, d.zseg2, d.zseg3
+sec14_4_mkspline = sp.regress("y ~ zmk1 + zmk2 + zmk3", data=d, robust="hc1")
+sec14_4_partial = sp.regress("y ~ x1 + x2 + zmk1 + zmk2 + zmk3", data=d, robust="hc1")
+
+# %% [markdown]
+# ### A restricted cubic spline with five knots
+#
+# `mkspline, cubic nknots(5)` places knots at the 5, 27.5, 50, 72.5 and 95
+# percentiles and builds Harrell's basis; StatsPAI has no `mkspline`, so it
+# is written out.
+
+# %%
+knots = np.array([float(np.percentile(d.z, p, method="weibull")) for p in (5, 27.5, 50, 72.5, 95)])
+for j, k in enumerate(knots, start=1):
+    globals()[f"sec14_4_knot{j}"] = k
+
+
+def rcs(z, t):
+    cols = [z]
+    K = len(t)
+    pos = lambda u: np.maximum(u, 0) ** 3
+    for j in range(K - 2):
+        cols.append((pos(z - t[j]) - pos(z - t[K - 2]) * (t[K - 1] - t[j]) / (t[K - 1] - t[K - 2])
+                     + pos(z - t[K - 1]) * (t[K - 2] - t[j]) / (t[K - 1] - t[K - 2])) / (t[K - 1] - t[0]) ** 2)
+    return np.column_stack(cols)
+
+
+basis = rcs(d.z.to_numpy(), knots)
+for j in range(basis.shape[1]):
+    d[f"zspline{j + 1}"] = basis[:, j]
+sec14_4_natural = sp.regress("y ~ zspline1 + zspline2 + zspline3 + zspline4", data=d, robust="hc1")
+d["yhatnatural"] = np.asarray(sec14_4_natural.predict(d))
+sec14_4_yhatnat = summ(d, ["yhatnatural"])
+
+# %% [markdown]
+# ## 14.5 — Local linear regression
+#
+# `lpoly y z, degree(1) kernel(epan2)` with Stata's rule-of-thumb bandwidth
+# 0.473952 (`sp.lpoly`'s own default is Silverman's rule).
+
+# %%
+h = 0.4739524597679566
+sec14_5_bwidth = h
+lp = sp.lpoly(d, y="y", x="z", degree=1, kernel="epanechnikov", bandwidth=h, grid=d.z.to_numpy())
+sec14_5_lpoly = summ(pd.DataFrame({"yhatlpoly": np.asarray(lp.fitted)}), ["yhatlpoly"])
+
+# %%
+PARITY_NOTES = {
+    "sec14_2_uhat": "the mean of OLS residuals is zero; relative difference of two zeros (2.7e-16 vs "
+                    "3.6e-18), other statistics identical",
+    "sec14_2_lcprob_ll_default": "Stata's default start stops at a local maximum: -4014.12; StatsPAI "
+                                 "and Stata with random starts reach -3973.46 (sec14_2_lcprob_ll)",
+}
+sec14_2_lcprob_ll_default = mc.loglik

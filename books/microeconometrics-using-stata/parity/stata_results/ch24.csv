@@ -1,0 +1,107 @@
+id,term,b,se
+sec24_2_power,_scalar, .6968934055333841915,
+sec24_2_n,_scalar,                  172,
+sec24_4_summ,mean_oop, 269.0062209777906901, 733.0820921851893672
+sec24_4_summ,min_oop,                    0,0
+sec24_4_summ,p25_oop,                    0,0
+sec24_4_summ,p50_oop,                    0,0
+sec24_4_summ,p75_oop,                  210,0
+sec24_4_summ,max_oop,                 9400,0
+sec24_4_summ,N_oop,                22679,0
+sec24_4_summ,mean_dowe, .5542801210179747473, .4970559936657727995
+sec24_4_summ,min_dowe,                    0,0
+sec24_4_summ,p25_dowe,                    0,0
+sec24_4_summ,p50_dowe,                    1,0
+sec24_4_summ,p75_dowe,                    1,0
+sec24_4_summ,max_dowe,                    1,0
+sec24_4_summ,N_dowe,                22476,0
+sec24_4_summ,mean_ervisits, .4372415632919834372, .9812417262459937062
+sec24_4_summ,min_ervisits,                    0,0
+sec24_4_summ,p25_ervisits,                    0,0
+sec24_4_summ,p50_ervisits,                    0,0
+sec24_4_summ,p75_ervisits,                    0,0
+sec24_4_summ,max_ervisits,                   10,0
+sec24_4_summ,N_ervisits,                22491,0
+sec24_4_summ,mean_lottery, .4972000529123858925, .5000031838402880791
+sec24_4_summ,min_lottery,                    0,0
+sec24_4_summ,p25_lottery,                    0,0
+sec24_4_summ,p50_lottery,                    0,0
+sec24_4_summ,p75_lottery,                    1,0
+sec24_4_summ,max_lottery,                    1,0
+sec24_4_summ,N_lottery,                22679,0
+sec24_4_summ,mean_medicaid, .2812293310992547979, .4496090611703146278
+sec24_4_summ,min_medicaid,                    0,0
+sec24_4_summ,p25_medicaid,                    0,0
+sec24_4_summ,p50_medicaid,                    0,0
+sec24_4_summ,p75_medicaid,                    1,0
+sec24_4_summ,max_medicaid,                    1,0
+sec24_4_summ,N_medicaid,                22679,0
+sec24_4_summ,mean_dhhsize2, .2963093610829401481,  .456639155128436669
+sec24_4_summ,min_dhhsize2,                    0,0
+sec24_4_summ,p25_dhhsize2,                    0,0
+sec24_4_summ,p50_dhhsize2,                    0,0
+sec24_4_summ,p75_dhhsize2,                    1,0
+sec24_4_summ,max_dhhsize2,                    1,0
+sec24_4_summ,N_dhhsize2,                22679,0
+sec24_4_summ,mean_dhhsize3, .0025133383306142247, .0500712693035014894
+sec24_4_summ,min_dhhsize3,                    0,0
+sec24_4_summ,p25_dhhsize3,                    0,0
+sec24_4_summ,p50_dhhsize3,                    0,0
+sec24_4_summ,p75_dhhsize3,                    0,0
+sec24_4_summ,max_dhhsize3,                    1,0
+sec24_4_summ,N_dhhsize3,                22679,0
+sec24_4_first,dhhsize2, .0651881807026166021, .0088219099724052008
+sec24_4_first,dhhsize3, .2807319205442815879, .0618744791810537029
+sec24_4_first,dlotdraw2,    .0024559770184875, .0168841915345742007
+sec24_4_first,dlotdraw3,    .0006731583268159, .0168639586474140998
+sec24_4_first,dlotdraw4, .0541088748836648995, .0164204772680025986
+sec24_4_first,dlotdraw5, .0747287566021792027, .0167410449509739004
+sec24_4_first,dlotdraw6, .0850831392631841987, .0144081472528917991
+sec24_4_first,dlotdraw7,  .095981515797953304, .0144576437285709007
+sec24_4_first,dlotdraw8, .0855691444068090029, .0165617303968774998
+sec24_4_first,dsurvdraw2,    .0122422827576576, .0188461111469722005
+sec24_4_first,dsurvdraw3, .0205117168892830007, .0188443274712072999
+sec24_4_first,dsurvdraw4,-.1936875543547094958, .0163184287026122005
+sec24_4_first,dsurvdraw5,-.2042628123187339995, .0162951064512675999
+sec24_4_first,dsurvdraw6,-.2686614447152833041, .0149922808267071005
+sec24_4_first,dsurvdraw7,-.3149375150813901736, .0148981509969701009
+sec24_4_first,_cons,  .582088527172487824, .0115870402723295008
+sec24_4_first,_N,                22679,
+sec24_4_ttest,_scalar, 4.590465508967738195,
+sec24_4_diff_rob,lottery,-44.66266739481269354, 9.729441954490235744
+sec24_4_diff_rob,_cons, 291.2125015696998389, 6.997434279013617697
+sec24_4_diff_rob,_N,                22679,
+sec24_4_diff_clu,lottery,-44.66266739481269354, 9.921593942374636654
+sec24_4_diff_clu,_cons, 291.2125015696998389,  7.12092140826179687
+sec24_4_diff_clu,_N,                22679,
+sec24_4_zlist,lottery,-40.92427240376071751, 10.13015106108130148
+sec24_4_zlist,_N,                22679,
+sec24_4_xlist,lottery,-45.74202776367366852, 10.64843928870927847
+sec24_4_xlist,_N,                19393,
+sec24_4_both,lottery,-40.16932993754296177, 10.81692178652843239
+sec24_4_both,_N,                19393,
+sec24_4_testz,_scalar, .9409057641797244909,
+sec24_4_testx,_scalar, 27.42397220259971391,
+sec24_6_ra,ATE,-40.44587743941715985, 10.72539068448770472
+sec24_6_ra,POM0, 292.1393579297210863,  7.52287890116429292
+sec24_6_ra,_N,                19393,
+sec24_6_po0,_scalar, 292.1393579297210863,
+sec24_6_po0_se,_scalar, 7.522878901161526244,
+sec24_6_ra_att,ATE,-35.98450623708857421, 10.86247656403598327
+sec24_6_ra_att,POM0, 288.2787299439444269, 8.061888892230181014
+sec24_6_ra_att,_N,                19393,
+sec24_6_ipw,ATE,-39.56951009314937551, 10.12338326770581709
+sec24_6_ipw,_N,                22679,
+sec24_6_lothat,mean_lothat, .4972000528711182366, .1301477460697078037
+sec24_6_lothat,min_lothat, .2716640851739453577,0
+sec24_6_lothat,p25_lothat, .3872613266792109266,0
+sec24_6_lothat,p50_lothat, .4658033509890310286,0
+sec24_6_lothat,p75_lothat, .6048972942951326148,0
+sec24_6_lothat,max_lothat, .9257977385824120997,0
+sec24_6_lothat,N_lothat,                22679,0
+sec24_6_aipw,ATE,-38.66964387855131235, 10.59774619721207856
+sec24_6_aipw,_N,                19393,
+sec24_6_ipwra,ATE,-39.93112567660919154, 10.71891628819456699
+sec24_6_ipwra,_N,                19393,
+sec24_6_psmatch,ATE,-48.93500036772606165,  14.0806198835354266
+sec24_6_psmatch,_N,                22679,

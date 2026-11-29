@@ -1,0 +1,230 @@
+id,term,b,se
+sec25_3_etreg,totchr, .4550431958640073771, .0108264769838646996
+sec25_3_etreg,age,-.0179834853955044005,    .0024373578059196
+sec25_3_etreg,female,-.0600099604866822026, .0303895902083903997
+sec25_3_etreg,blhisp,-.2479348035107767079, .0397010444685615971
+sec25_3_etreg,linc,  .126794066225020291, .0186248733611237005
+sec25_3_etreg,1.hi_empunion,-1.384198943519636016, .1029985517687228014
+sec25_3_etreg,_cons, 7.240257114424578866, .2033296043104272088
+sec25_3_etreg,_N,                10068,
+sec25_3_etreg_rho,_scalar,  .643401947537457275,
+sec25_3_cte,m1,-1.384198943519635572, .1029985517687227875
+sec25_4_summ,mean_docvis, 3.490717511289513464, 6.104925848480159623
+sec25_4_summ,min_docvis,                    0,0
+sec25_4_summ,p25_docvis,                    0,0
+sec25_4_summ,p50_docvis,                    1,0
+sec25_4_summ,p75_docvis,                    4,0
+sec25_4_summ,max_docvis,                   49,0
+sec25_4_summ,N_docvis,                 1993,0
+sec25_4_summ,mean_private, .8283993978926241786, .3771275617492874099
+sec25_4_summ,min_private,                    0,0
+sec25_4_summ,p25_private,                    1,0
+sec25_4_summ,p50_private,                    1,0
+sec25_4_summ,p75_private,                    1,0
+sec25_4_summ,max_private,                    1,0
+sec25_4_summ,N_private,                 1993,0
+sec25_4_summ,mean_chronic, .3537380832915203444, .4782491134312012449
+sec25_4_summ,min_chronic,                    0,0
+sec25_4_summ,p25_chronic,                    0,0
+sec25_4_summ,p50_chronic,                    0,0
+sec25_4_summ,p75_chronic,                    1,0
+sec25_4_summ,max_chronic,                    1,0
+sec25_4_summ,N_chronic,                 1993,0
+sec25_4_summ,mean_female, .4636226793778223665, .4988000884526862522
+sec25_4_summ,min_female,                    0,0
+sec25_4_summ,p25_female,                    0,0
+sec25_4_summ,p50_female,                    0,0
+sec25_4_summ,p75_female,                    1,0
+sec25_4_summ,max_female,                    1,0
+sec25_4_summ,N_female,                 1993,0
+sec25_4_summ,mean_age, 4.111991973121861044, .9826873376523259651
+sec25_4_summ,min_age,                  2.5,0
+sec25_4_summ,p25_age,  3.29999995231628418,0
+sec25_4_summ,p50_age,                    4,0
+sec25_4_summ,p75_age, 4.900000095367431641,0
+sec25_4_summ,max_age, 6.400000095367431641,0
+sec25_4_summ,N_age,                 1993,0
+sec25_4_summ,mean_income, 32.41214140241136477, 27.31430364437223446
+sec25_4_summ,min_income,-21.43503379821777344,0
+sec25_4_summ,p25_income, 15.65200042724609375,0
+sec25_4_summ,p50_income,                   26,0
+sec25_4_summ,p75_income, 40.46599960327148438,0
+sec25_4_summ,max_income,    226.3280029296875,0
+sec25_4_summ,N_income,                 1993,0
+sec25_4_ols,private, 2.861946153491920164, .2173342508137388884
+sec25_4_ols,_cons, 1.119883040935695018, .1474982711139490865
+sec25_4_ols,_N,                 1993,
+sec25_4_poisson_me,m1, 2.634117512638704639, .2174707775491898087
+sec25_4_etpois,docvis_1.chronic, 1.274046324858071566, .0520627057169968932
+sec25_4_etpois,docvis_1.female, .6549380443428807208, .0501209779417673279
+sec25_4_etpois,docvis_age, .1105956351188722847, .0262587681974424357
+sec25_4_etpois,docvis_1.private, 1.669568191472462937, .1896858234817117572
+sec25_4_etpois,docvis__cons,-2.345792513225205322, .1795472165409432164
+sec25_4_etpois,private_1.chronic, .1751945919034249566, .0762562600465653273
+sec25_4_etpois,private_1.female, .2162626613902252082,  .071124597941955095
+sec25_4_etpois,private_age, .1023526112961605228, .0362289520820966993
+sec25_4_etpois,private_income, .0231514726512187796, .0044527538623853405
+sec25_4_etpois,private__cons,-.2348555168888282474, .1778455845316987416
+sec25_4_etpois,/_athrho,-.2416401926852220217, .0872044322204422184
+sec25_4_etpois,/_lnsigma, .1848553148214459318, .0161440487878135343
+sec25_4_etpois,_N,                 1993,
+sec25_5_intent_x,lottery,-40.92427240376071751, 10.13015106108130148
+sec25_5_intent_x,_N,                22679,
+sec25_5_ols_x,medicaid,-170.3311685275728564, 9.177248119741987509
+sec25_5_ols_x,_N,                22679,
+sec25_5_first_x,lottery, .2985556600559144402, .0061574606426972548
+sec25_5_first_x,_N,                22679,
+sec25_5_iv_x,medicaid,-137.0741803926821376, 33.70348980707657205
+sec25_5_iv_x,_N,                22679,
+sec25_5_intent_none,lottery,-44.66266739481269354, 9.921593942374636654
+sec25_5_intent_none,_N,                22679,
+sec25_5_ols_none,medicaid,-171.9982141701441947, 9.149179916532059309
+sec25_5_ols_none,_N,                22679,
+sec25_5_first_none,lottery, .2957644778790814999, .0060163976210056511
+sec25_5_first_none,_N,                22679,
+sec25_5_iv_none,medicaid, -151.007543958920877, 33.33406866753300335
+sec25_5_iv_none,_N,                22679,
+sec25_6_summ,mean_y,-5.302052402446387092, 129.3299763850204158
+sec25_6_summ,min_y,-323.7372233083856941,0
+sec25_6_summ,p25_y,-111.2012516447196901,0
+sec25_6_summ,p50_y, 19.47693104200269332,0
+sec25_6_summ,p75_y, 94.78249566069740695,0
+sec25_6_summ,max_y, 243.4222636902117358,0
+sec25_6_summ,N_y,                  500,0
+sec25_6_summ,mean_x, .3222074750240200292, 36.68554670297032061
+sec25_6_summ,min_x,-67.31156748624999864,0
+sec25_6_summ,p25_x,-31.46941523317250144,0
+sec25_6_summ,p50_x, .2009685656174999835,0
+sec25_6_summ,p75_x, 32.17665183959249475,0
+sec25_6_summ,max_x, 73.36418984715500358,0
+sec25_6_summ,N_x,                  500,0
+sec25_6_summ,mean_D, .5060000000000000053,  .500464713900709901
+sec25_6_summ,min_D,                    0,0
+sec25_6_summ,p25_D,                    0,0
+sec25_6_summ,p50_D,                    1,0
+sec25_6_summ,p75_D,                    1,0
+sec25_6_summ,max_D,                    1,0
+sec25_6_summ,N_D,                  500,0
+sec25_6_global,D, 66.96672379164449751, 16.12732869022899962
+sec25_6_global,x, 2.118473427856906177, .8560911396969823617
+sec25_6_global,xsq,-.0267844431411162001, .0120148371074836006
+sec25_6_global,Dx, .0697382666476949048, 1.108019752091045973
+sec25_6_global,Dxsq,    .0010993978524896, .0162522948817242011
+sec25_6_global,_cons,-5.755425175973660323, 13.06134666151059065
+sec25_6_global,_N,                  500,
+sec25_6_ll_ate,_scalar, 67.45773871433908653,
+sec25_7_summ,mean_vote, 52.66626790090074195, 18.12219436760674895
+sec25_7_summ,min_vote,                    0,0
+sec25_7_summ,p25_vote, 42.67133331298828125,0
+sec25_7_summ,p50_vote, 50.54752349853515625,0
+sec25_7_summ,p75_vote, 61.34895706176757812,0
+sec25_7_summ,max_vote,                  100,0
+sec25_7_summ,N_vote,                 1297,0
+sec25_7_summ,mean_margin, 7.171158511004001923, 34.32488438750799276
+sec25_7_summ,min_margin,                 -100,0
+sec25_7_summ,p25_margin,-12.20631313323974609,0
+sec25_7_summ,p50_margin, 2.165648460388183594,0
+sec25_7_summ,p75_margin, 22.77305984497070312,0
+sec25_7_summ,max_margin,                  100,0
+sec25_7_summ,N_margin,                 1390,0
+sec25_7_quartic,1.d, 9.407074761913200689, 1.659373851566645408
+sec25_7_quartic,_N,                 1297,
+sec25_7_quartic_cl,1.d, 9.407074761913200689, 1.749498344556919882
+sec25_7_quartic_cl,_N,                 1297,
+sec25_7_default,tau_cl, 7.414130770086842404, 1.458715986757936012
+sec25_7_default,tau_bc, 7.506502377810676307, 1.741258374584053525
+sec25_7_default,h_l, 17.75439826757544637,0
+sec25_7_default,h_r, 17.75439826757544637,0
+sec25_7_default,b_l, 28.02808861516964356,0
+sec25_7_default,b_r, 28.02808861516964356,0
+sec25_7_default,N_h_l,                  360,0
+sec25_7_default,N_h_r,                  323,0
+sec25_7_default,_N,                 1297,
+sec25_7_p1tri,tau_cl, 7.984687533223308264, 1.838064150568605726
+sec25_7_p1tri,tau_bc, 8.263281763193134566, 2.066582781008534653
+sec25_7_p1tri,h_l,                   10,0
+sec25_7_p1tri,h_r,                   10,0
+sec25_7_p1tri,b_l,                   20,0
+sec25_7_p1tri,b_r,                   20,0
+sec25_7_p1tri,N_h_l,                  245,0
+sec25_7_p1tri,N_h_r,                  206,0
+sec25_7_p1tri,_N,                 1297,
+sec25_7_p1hc0,tau_cl, 7.984687533223308264, 1.830879869910012392
+sec25_7_p1hc0,tau_bc, 8.263281763193134566, 2.063574032759205146
+sec25_7_p1hc0,h_l,                   10,0
+sec25_7_p1hc0,h_r,                   10,0
+sec25_7_p1hc0,b_l,                   20,0
+sec25_7_p1hc0,b_r,                   20,0
+sec25_7_p1hc0,N_h_l,                  245,0
+sec25_7_p1hc0,N_h_r,                  206,0
+sec25_7_p1hc0,_N,                 1297,
+sec25_7_p1unif,tau_cl, 6.898794383460597146, 1.721588551782636811
+sec25_7_p1unif,tau_bc, 7.079879830376569316, 1.976175905314873082
+sec25_7_p1unif,h_l,                   10,0
+sec25_7_p1unif,h_r,                   10,0
+sec25_7_p1unif,b_l,                   20,0
+sec25_7_p1unif,b_r,                   20,0
+sec25_7_p1unif,N_h_l,                  245,0
+sec25_7_p1unif,N_h_r,                  206,0
+sec25_7_p1unif,_N,                 1297,
+sec25_7_p2tri,tau_cl, 11.92181973291877739, 2.717792009931869313
+sec25_7_p2tri,tau_bc, 12.23452027149161836, 2.848463017428246591
+sec25_7_p2tri,h_l,                   10,0
+sec25_7_p2tri,h_r,                   10,0
+sec25_7_p2tri,b_l,                   20,0
+sec25_7_p2tri,b_r,                   20,0
+sec25_7_p2tri,N_h_l,                  245,0
+sec25_7_p2tri,N_h_r,                  206,0
+sec25_7_p2tri,_N,                 1297,
+sec25_7_wide,tau_cl, 9.085628222780940177, 2.240671284632555604
+sec25_7_wide,tau_bc, 9.312080513870114373, 2.351495373355882101
+sec25_7_wide,h_l,                   15,0
+sec25_7_wide,h_r,                   15,0
+sec25_7_wide,b_l,                   30,0
+sec25_7_wide,b_r,                   30,0
+sec25_7_wide,N_h_l,                  319,0
+sec25_7_wide,N_h_r,                  288,0
+sec25_7_wide,_N,                 1297,
+sec25_7_narrow,tau_cl, 13.13349093913663523, 3.593711183465547521
+sec25_7_narrow,tau_bc, 13.55377299588775486, 3.766243877951337193
+sec25_7_narrow,h_l,                    5,0
+sec25_7_narrow,h_r,                    5,0
+sec25_7_narrow,b_l,                   10,0
+sec25_7_narrow,b_r,                   10,0
+sec25_7_narrow,N_h_l,                  128,0
+sec25_7_narrow,N_h_r,                  117,0
+sec25_7_narrow,_N,                 1297,
+sec25_7_bw,h_l_mserd, 17.75439826757544992,0
+sec25_7_bw,h_r_mserd, 17.75439826757544992,0
+sec25_7_bw,b_l_mserd, 28.02808861516964001,0
+sec25_7_bw,b_r_mserd, 28.02808861516964001,0
+sec25_7_bw,h_l_msetwo, 16.16981983056394867,0
+sec25_7_bw,h_r_msetwo, 18.12646883061874092,0
+sec25_7_bw,b_l_msetwo, 27.10388969542107063,0
+sec25_7_bw,b_r_msetwo,  29.3435624663198098,0
+sec25_7_bw,h_l_msesum, 18.36545600546800117,0
+sec25_7_bw,h_r_msesum, 18.36545600546800117,0
+sec25_7_bw,b_l_msesum, 31.31851809256244934,0
+sec25_7_bw,b_r_msesum, 31.31851809256244934,0
+sec25_7_bw,h_l_cerrd, 12.40677650569745083,0
+sec25_7_bw,h_r_cerrd, 12.40677650569745083,0
+sec25_7_bw,b_l_cerrd, 28.02808861516964001,0
+sec25_7_bw,b_r_cerrd, 28.02808861516964001,0
+sec25_7_bw,h_l_certwo, 11.29947282649290941,0
+sec25_7_bw,h_r_certwo, 12.66677947794448933,0
+sec25_7_bw,b_l_certwo, 27.10388969542107063,0
+sec25_7_bw,b_r_certwo,  29.3435624663198098,0
+sec25_7_bw,h_l_cersum, 12.83378375606175048,0
+sec25_7_bw,h_r_cersum, 12.83378375606175048,0
+sec25_7_bw,b_l_cersum, 31.31851809256244934,0
+sec25_7_bw,b_r_cersum, 31.31851809256244934,0
+sec25_7_bw,_N,                 1297,
+sec25_7_fuzzy,tau_cl, 12.05315025054148137, 2.912967126460297429
+sec25_7_fuzzy,tau_bc, 11.95405911195050663,  3.17326664797552338
+sec25_7_fuzzy,h_l,  11.4373601568919927,0
+sec25_7_fuzzy,h_r,  11.4373601568919927,0
+sec25_7_fuzzy,b_l, 26.88141671892985585,0
+sec25_7_fuzzy,b_r, 26.88141671892985585,0
+sec25_7_fuzzy,N_h_l,                  266,0
+sec25_7_fuzzy,N_h_r,                  231,0
+sec25_7_fuzzy,_N,                 1297,

@@ -56,7 +56,7 @@ CONST = {"Intercept", "const", "_cons", "(Intercept)"}
 # Auxiliary parameters that StatsPAI reports beside the regressors but that
 # Stata keeps in another equation (or reports on another scale).
 AUX = {"sigma", "lambda (IMR)", "ln_sigma", "lnsigma", "rho", "alpha", "lnalpha"}
-EX_ID = re.compile(r"^(ex|sec)\d+_\d+[A-Za-z0-9_]*$")
+EX_ID = re.compile(r"^(ex|sec)\d+[a-z]?_\d+[A-Za-z0-9_]*$")  # ex2_4a, sec5_3, ex2a_1 (appendix 2A)
 
 TOL_OK = 1e-4  # relative difference regarded as identical (float storage in .dta)
 TOL_WARN = 1e-2

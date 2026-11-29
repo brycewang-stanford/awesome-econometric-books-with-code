@@ -1,0 +1,170 @@
+# ---
+# jupyter:
+#   jupytext:
+#     formats: py:percent,ipynb
+#   kernelspec:
+#     display_name: Python 3
+#     language: python
+#     name: python3
+# ---
+
+# %% [markdown]
+# # Chapter 22 — Nonlinear Panel-Data Models
+#
+# Cameron and Trivedi, *Microeconometrics Using Stata* (2nd ed.), Chapter 22,
+# re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The
+# do-file [`stata/ch22.do`](stata/ch22.do) runs the authors'
+# `mus222pannonlin.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+# Doctor visits in the RAND Health Insurance Experiment panel.
+#
+# Left out: `logitfe` (bias-corrected fixed effects), gamma random-effects
+# Poisson, `xtheckman`, conditional fixed-effects Poisson with default
+# standard errors, and graphs. Where StatsPAI has no robust variance for a
+# random-effects model, both programs use the default one.
+
+# %%
+import numpy as np
+import pandas as pd
+import statspai as sp
+from mus_data import read_data
+from musfit import Fit, mg, summ
+
+rhie = read_data("mus218rhie")
+x = ["lcoins", "ndisease", "female", "age", "lfam", "child"]
+X = " + ".join(x)
+sec22_3_summ = summ(rhie, ["dmdu", "med", "mdu"] + x)
+rhie = rhie.sort_values(["id", "year"]).reset_index(drop=True)
+lag = sp.lag(rhie, "dmdu", 1, id="id", time="year")
+sec22_3_corr1 = float(np.corrcoef(rhie.dmdu[lag.notna()], lag[lag.notna()])[0, 1])
+
+
+def pick(res, names, labels=None, src_se=None):
+    labels = labels or names
+    return Fit(pd.Series(res.params[names].to_numpy(), index=labels),
+               pd.Series(res.std_errors[names].to_numpy(), index=labels), nobs=getattr(res, "nobs", None))
+
+
+# %% [markdown]
+# ## 22.4 — Binary outcome: pooled, population-averaged, random and fixed effects
+#
+# ```stata
+# logit dmdu $x, vce(cluster id)
+# xtlogit dmdu $x, pa corr(exch) vce(robust)
+# xtlogit dmdu $x, re vce(robust)
+# xtlogit dmdu $x, fe
+# ```
+# **By default `sp.panel_logit(method="re")` is inaccurate here.** It uses 12
+# Gauss–Hermite points placed at zero (Stata adapts them), and the
+# coefficients are up to 4% off. `n_quadrature=30` agrees with Stata to 6e-4.
+
+# %%
+sec22_4_logit = sp.logit(f"dmdu ~ {X}", data=rhie, cluster="id")
+pa = sp.gee(f"dmdu ~ {X}", data=rhie, id="id", family="binomial", corstr="exchangeable", dof_correction=False)
+sec22_4_pa = pa
+print(pa.summary())
+
+
+re_m = sp.panel_logit(rhie, "dmdu", x, id="id", time="year", method="re", robust="robust")
+print(re_m.summary())
+names_re = x + ["_cons"]
+sec22_4_re = pick(re_m, x + ["_cons"], names_re)
+sec22_4_fe = pick(sp.panel_logit(rhie, "dmdu", x, id="id", time="year", method="fe"), ["age", "lfam", "child"])
+m = rhie.copy()
+for v in ["age", "lfam", "child"]:
+    m[f"ave{v}"] = m.groupby("id")[v].transform("mean")
+xc = x + ["aveage", "avelfam", "avechild"]
+cre = sp.panel_logit(m, "dmdu", xc, id="id", time="year", method="re", robust="robust")
+sec22_4_cre = pick(cre, xc + ["_cons"], xc + ["_cons"])
+pa0 = sp.gee(f"dmdu ~ {X}", data=rhie, id="id", family="binomial", corstr="exchangeable", dof_correction=False,
+             vce="model")
+sec22_4_me_pa = mg(sp.margins(pa0, rhie, variables=x))
+
+# %% [markdown]
+# ## 22.5 — Random-effects ordered logit for visit categories
+
+# %%
+o = rhie.copy()
+o["cmdu"] = pd.cut(o.mdu, bins=[-1, 0, 2, 4, 6, 8, 12, np.inf], labels=False) + 1
+ol = sp.meologit(o, "cmdu", x, group="id", nAGQ=12)
+print(ol.summary())
+names_o = x + ["/cut1", "/cut2", "/cut3", "/cut4", "/cut5", "/cut6"]
+sec22_5_ologit = Fit(pd.Series(np.r_[ol.params[x].to_numpy(), np.asarray(ol.thresholds)], index=names_o),
+                     pd.Series(np.r_[ol.bse[x].to_numpy(), np.asarray(ol.thresholds_se)], index=names_o),
+                     nobs=len(o))
+sec22_5_sigma2 = float(ol.variance_components["var(_cons)"])
+
+# %% [markdown]
+# ## 22.6 — Random-effects tobit for medical spending
+#
+# **`sp.xttobit` diverges on spending in dollars** (converged = False,
+# coefficients of order 10⁹). The model is therefore fitted for med/1000 and
+# scaled back, which gives Stata's numbers.
+
+# %%
+s = rhie.assign(med1000=rhie.med / 1000)
+tb = sp.xttobit(s, "med1000", x, id="id", ll=0)
+names_t = [f"med_{v}" for v in x] + ["med__cons", "/_sigma_u", "/_sigma_e"]
+src_t = x + ["_cons", "sigma_u", "sigma_e"]
+sec22_6_xttobit_scaled = Fit(pd.Series(1000 * tb.params[src_t].to_numpy(), index=names_t),
+                             pd.Series(1000 * tb.std_errors[src_t].to_numpy(), index=names_t), nobs=len(rhie))
+print(sec22_6_xttobit_scaled.params)
+
+# %% [markdown]
+# ## 22.8 — Counts: doctor visits
+
+# %%
+sec22_8_poisson = sp.poisson(f"mdu ~ {X}", data=rhie, cluster="id")
+sec22_8_pa = sp.gee(f"mdu ~ {X}", data=rhie, id="id", family="poisson", corstr="unstructured", time="year",
+                    dof_correction=False)
+pn = sp.meglm(rhie, "mdu", x, group="id", family="poisson", nAGQ=12)
+print(pn.summary())
+sec22_8_sigma2 = float(pn.variance_components["var(_cons)"])
+names_n = x + ["_cons"]
+sec22_8_re_normal = Fit(pd.Series(pn.params[x + ["_cons"]].to_numpy(), index=names_n),
+                        pd.Series(pn.bse[x + ["_cons"]].to_numpy(), index=names_n), nobs=len(rhie))
+fe = sp.ppmlhdfe("mdu ~ age + lfam + child", data=rhie, absorb="id", cluster="id")
+sec22_8_fe_rob = pick(fe, ["age", "lfam", "child"])
+sec22_8_pa_exch = sp.gee(f"mdu ~ {X}", data=rhie, id="id", family="poisson", corstr="exchangeable",
+                         dof_correction=False)
+sec22_8_nbpa = sp.gee(f"mdu ~ {X}", data=rhie, id="id", family="negative_binomial", link="log",
+                      corstr="exchangeable", dof_correction=False)
+nbre = sp.xtnbreg(data=rhie, y="mdu", x=x, entity="id", model="re")
+print(nbre.summary())
+sec22_8_nbre = pick(nbre, x + ["_cons", "/ln_r", "/ln_s"], [f"mdu_{v}" for v in x] + ["mdu__cons", "/_ln_r", "/_ln_s"])
+
+# %% [markdown]
+# ## 22.9 — Quantile regression on the PSID wage panel
+
+# %%
+psid = read_data("mus208psid")
+xw = ["exp", "exp2", "wks", "ed"]
+
+
+def qfit(r):
+    d = r.detail.set_index("variable")
+    d.index = ["_cons" if i in ("const", "Intercept") else i for i in d.index]
+    return Fit(d.coefficient[xw + ["_cons"]], d.se[xw + ["_cons"]], nobs=int(r.model_info["n_obs"]))
+
+
+fw = "lwage ~ " + " + ".join(xw)
+for q in (25, 75):
+    globals()[f"sec22_9_q{q}_cl"] = qfit(sp.qreg(psid, fw, quantile=q / 100, vce="cluster", cluster="id"))
+    globals()[f"sec22_9_q{q}"] = qfit(sp.qreg(psid, fw, quantile=q / 100, vce="kernel"))
+psid["resid"] = np.asarray(sp.regress(fw, data=psid).residuals())
+psid["alphahat_i"] = psid.groupby("id").resid.transform("mean")
+sec22_9_alphahat = summ(psid, ["alphahat_i"])
+
+# %%
+PARITY_NOTES = {
+    "sec22_4_re": "StatsPAI accuracy problem: the default 12 non-adaptive Gauss-Hermite points are off by up to 4% here (sigma_u = 1.85) with no warning; n_quadrature=30 agrees with Stata to 6e-4",
+    "sec22_4_cre": "the same default-quadrature error as sec22_4_re (up to 8%)",
+    "sec22_4_me_pa": "standard errors 2e-3 apart: margins after xtgee uses Stata's model-based variance",
+    "sec22_8_pa": "unstructured working correlation: sp.gee and xtgee estimate the correlation matrix "
+                  "differently (coefficients 2% apart)",
+    "sec22_8_fe_rob": "conditional fixed-effects Poisson from sp.ppmlhdfe: cluster small-sample factor 1e-4 apart",
+    "sec22_9_alphahat": "the mean of the individual effects is zero by construction (2 zeros compared "
+                        "relatively); other statistics identical",
+    "sec22_6_xttobit_scaled": "fitted on med/1000 and scaled back: sp.xttobit on raw dollars does not "
+                              "converge and returns coefficients of order 1e9, warning only that some "
+                              "standard errors are not finite",
+}
