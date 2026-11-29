@@ -293,10 +293,11 @@ print(f"TWFE = weighted sum of the 2x2s: {baker_bacon['weighted_sum']:.3f}")
 # The book's event study, `areg y i.year dd1-dd23 dd25-dd48, a(id) robust`,
 # puts in every lead and lag but −1. With no never-treated firms, relative
 # time, calendar time and the firm effects are collinear: a linear trend in
-# relative time cannot be separated from the year effects. Stata drops the
-# last six lags; StatsPAI drops the last six year dummies instead. The
-# remaining coefficients then differ completely between the two, and neither
-# set is interpretable on its own.
+# relative time cannot be separated from the year effects. With the year
+# dummies listed first, as `i.year` is in the book, Stata and `sp.panel` both
+# drop the last six lags. Which columns go is only a normalisation: list the
+# year dummies last and they are dropped instead, every remaining coefficient
+# changes, and neither set is interpretable on its own.
 #
 # Callaway and Sant'Anna's estimator, with the not-yet-treated firms as
 # controls, recovers the dynamic effects (it cannot use 2004 onward, when no

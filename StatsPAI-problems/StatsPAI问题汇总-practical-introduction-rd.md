@@ -2,7 +2,7 @@
 
 本文件汇总用 StatsPAI 复现 Cattaneo、Idrobo、Titiunik 的两本 RD 小册子（*Foundations*，2020；*Extensions*，2024），并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序。其他教材的问题见 [StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI问题汇总-Wooldridge-Mixtape.md)、[StatsPAI问题汇总-mastering-metrics.md](StatsPAI问题汇总-mastering-metrics.md) 和 [StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI问题汇总-mostly-harmless-econometrics.md)。
 
-- **StatsPAI 版本**：1.46.6（PyPI）
+- **StatsPAI 版本**：发现于 1.46.6（PyPI）；2026-11-29 在 **1.47.0** 上逐条复测
 - **Stata 版本**：18 MP。作者的包用当前最新版：rdrobust 11.1.1（2026-10-01）、rddensity 3.0（2026-05-27）、lpdensity 3.0.1、rdlocrand 3.0（2026-10-04）、rdmulti。
 - **比对方法**：
   - `tools/compare.py` 逐项比较。每个 `rdrobust` 例子比较 8 个数：常规估计及其标准误、偏差校正估计及稳健标准误、两侧的 `h` 和 `b`、两侧的有效样本数。相对误差不超过 1e-4 记为一致，实际多数在 1e-10 以内。
@@ -10,6 +10,26 @@
 - **交叉核对**：每个不一致都用作者的官方 Python 包核对过，分清是哪一方的问题。用到的版本：rdrobust 2.1.1（与 Stata 11.1.1 同时发布）、rdrobust 2.0.0、rdlocrand 3.0。
 - **复现时间**：2026-11-28
 - **代码与数据**：作者的复现仓库 [CIT_2020_CUP](https://github.com/rdpackages-replication/CIT_2020_CUP) 和 [CIT_2024_CUP](https://github.com/rdpackages-replication/CIT_2024_CUP)。
+
+## 1.47.0 复测结果
+
+仍存在 8、已修 0、部分修复 0、撤销 1、未复测 0。
+
+1.47.0 没有改动 `statspai/rd/` 下的任何文件。A、C 两节的复现在 1.46.6 和 1.47.0 上输出完全相同；RD 全书比对两个版本都是 288 ✅ · 14 ⚠️ · 19 ❌ · 44 🎲。D 节是 Stata、rdlocrand 或作者代码的问题，没有复测。
+
+| 编号 | 问题（一句话） | 状态 | 1.47.0 实测 |
+|---|---|---|---|
+| A2 | 初始带宽的 IQR 用 1 型分位数 | 仍存在 | `demvoteshlag2`：h = 16.749265（Stata 16.754871），常规估计 1.000245（Stata 1.000772）；9 个例子仍不一致 |
+| A3 | `rdwinselect` 有并列值时窗口与 rdlocrand 不同 | 仍存在 | 第 1 个窗口 0.04（11/17），第 6 个 0.13000015（58/55，rdlocrand 是 0.13000107、63/56），推荐窗口 `None` |
+| A1 | 带宽选择没有跟进 rdrobust 11.1.1 / 2.1.1 | 仍存在 | `lpop1994`：h = 13.3200483（Stata 13.3204035），偏差校正估计 0.000371（Stata 0.000380）；8 个例子仍不一致 |
+| A4 | `rdrandinf` 的 TSLS 标准误是 HC1，`vce` 不起作用 | 仍存在 | p = 0.038354（Stata 0.036737）；`vce="hc1"/"hc2"/"hc3"` 结果相同，`"hc0"` 报 `MethodIncompatibility` |
+| C2 | `rdrobust`/`rdbwselect` 缺少 5 个 rdrobust 选项 | 仍存在 | `scaleregul`、`stdvars`、`bwcheck`、`bwrestrict`、`nnmatch` 逐个传入都报 `TypeError` |
+| C4 | `rdrobust` 的主估计是偏差校正估计 | 仍存在 | `.estimate` = 2.983240，常规估计 3.019526 |
+| C5 | `rdmc`/`rdwinselect`/`rdrandinf` 字段与接口易误用 | 仍存在 | `se` = `se_robust` = 0.046747，却与常规 `estimate` 并列；`ci=(alpha, 网格)` 仍报 NumPy 的 "setting an array element with a sequence" |
+| C1 | `rdplot` 没有 `support()` | 仍存在 | `TypeError: rdplot() got unexpected keyword argument(s): 'support'` |
+| C3 | `rdms(xnorm=)` 不返回合并估计 | 撤销 | 原结论有误：合并估计在 `pooled_estimate`/`pooled_se`/`pooled_ci`，`summary()` 有 "Pooled" 行（1.46.6 也是如此） |
+
+---
 
 ## 总体结果
 
@@ -46,7 +66,7 @@
 
 ## A. 结果与 Stata 不一致
 
-### A1. 带宽选择没有跟进 rdrobust 11.1.1 / 2.1.1（2026 年 10 月）的修改 · 严重：中
+### A1. 带宽选择没有跟进 rdrobust 11.1.1 / 2.1.1（2026 年 10 月）的修改 · 严重：中 〔1.47.0：仍存在〕
 
 - **现象**：
   - *Foundations* §5 对 `lpop1994` 的 `rdrobust`（代码段 29、表 4）：
@@ -73,12 +93,14 @@
   ```
 
   有质量点的数据（*Extensions* §3、§5）只改第 1 条还不够。官方 2.1.1 在 `stdvars=False` 时给出 18.50942，与 2.0.0 的 18.51006 和 2.1.1 默认的 18.50905 都不同，可见第 2、3 条也起作用。
+1.47.0 实测：`lpop1994` 和 `D X1`（h = 18.51006375）的数字与 1.46.6 相同；`_FLOOR_EPS` 仍是 1e-8，第一步 pilot 带宽没有乘 `1 + sqrt(eps)`，`stdvars=` 报 `TypeError`。另有一处更正：2026-11-29 用 Stata rdrobust 11.1.1 重跑 `rdrobust D X1`，默认 h = 18.50934589（与 `parity/stata_results/ch13.csv` 一致），`stdvars(off)` 时 h = 18.50942365。上文写的 Stata 18.50905 有误，应为 18.50935，与 StatsPAI 相差约 7e-4；同处引用的 Python 2.1.1 默认值 18.50904865 本次没有重跑。
+
 - **建议**：
   - 移植 2.1.1 的三处改动。
   - 给 `sp.rdrobust` 和 `sp.rdbwselect` 加 `stdvars` 参数，默认 `True`，与 Stata 11 一致。
   - 在文档里写明对标的是 rdrobust 哪个版本。现在 docstring 写的是 "black box: rdrobust 4.0.0"（R）。
 
-### A2. 初始带宽的 IQR 用了 1 型分位数，rdrobust 用 2 型 · 严重：中
+### A2. 初始带宽的 IQR 用了 1 型分位数，rdrobust 用 2 型 · 严重：中 〔1.47.0：仍存在〕
 
 - **现象**：参议院数据上，有 9 个例子的带宽与 Stata 差 1e-4 到 3e-3。例如 `rdrobust demvoteshlag2 X`：
 
@@ -92,7 +114,9 @@
 - **验证**：在内存里把 `method="inverted_cdf"` 改成 `method="averaged_inverted_cdf"`（即 2 型），这 9 个例子全部与 Stata 一致。
 - **建议**：改这一行，并更正 docstring。大约四分之一的样本量会触发这个问题，与数据本身无关。
 
-### A3. `sp.rdwinselect` 在驱动变量有并列值时，构造的窗口和 rdlocrand 不同 · 严重：中
+1.47.0 实测：`_cct_bandwidth.py` 仍用 `method="inverted_cdf"`；`demvoteshlag2` 的 h = 16.749265、常规估计 1.000245、右侧有效样本 309，与上表 StatsPAI 一行相同。
+
+### A3. `sp.rdwinselect` 在驱动变量有并列值时，构造的窗口和 rdlocrand 不同 · 严重：中 〔1.47.0：仍存在〕
 
 - **现象**：*Extensions* §3 代码段 11，`rdwinselect X1 $covariates`：
 
@@ -109,7 +133,9 @@
 - **验证**：官方 Python rdlocrand 3.0 的 `rdwinselect` 输出的窗口和观测数与 Stata 完全相同：14/17、21/27、28/34、44/43……第 6 个窗口是 0.130001，观测数 63/56。
 - **建议**：移植 `findwobs()` 和 `findwobs_sym()` 的分组递进规则（`dups` 计数）。如果要保留现在的定义，可以加一个选项，并在文档里说明它与 rdlocrand 不同。
 
-### A4. `sp.rdrandinf(fuzzy_stat="tsls")` 的 2SLS 标准误是 HC1，Stata 是 HC0；`vce` 参数不起作用 · 严重：低
+1.47.0 实测：前 7 个窗口（左/右观测数）为 0.04（11/17）、0.0500002（16/24）、0.0700006（28/34）、0.0900011（43/41）、0.1199986（52/49）、0.1300002（58/55）、0.14（72/60）。第 6 个窗口的端点接近 0.13，但不是 rdlocrand 的 0.13000107，观测数也不同。注意 `rdwinselect` docstring 的 Notes 写着窗口序列和观测数与 rdlocrand 1.0、3.0 一致到 1e-9（"mass-point windows included"），本例不成立，修代码时应一并更正或补测试。
+
+### A4. `sp.rdrandinf(fuzzy_stat="tsls")` 的 2SLS 标准误是 HC1，Stata 是 HC0；`vce` 参数不起作用 · 严重：低 〔1.47.0：仍存在〕
 
 - **现象**：*Extensions* 代码段 14，`rdrandinf Y X1, wl(-0.13000107) wr(0.13000107) fuzzy(D tsls)`。2SLS 估计 0.298611 两边相同；大样本 p 值 StatsPAI 是 0.038354，Stata 是 0.036737。
 - **原因**：
@@ -119,9 +145,13 @@
 - **验证**：`sp.iv("Y ~ 1 + (D ~ T)", data=窗口内样本, robust="hc0")` 给出 p = 0.0367371，与 Stata 一模一样。
 - **建议**：默认用 HC0，与 Stata 和 Python 的 rdlocrand 一致；或者让 `vce` 在 `p=0` 的 TSLS 中生效。另外在文档里写明这个差异。rdlocrand 3.0 的 CHANGELOG 说三种语言"保留各自原有的方差默认值"，所以 rdlocrand 自己各语言就不一致（D3）。
 
+1.47.0 实测：估计 0.298611，p = 0.038354；`sp.iv(..., robust="hc0")` 在窗口内 119 个观测上给 p = 0.036737。`vce` 的默认值是 `"hc3"`，`"hc0"` 不在允许值中（报 `MethodIncompatibility`）。docstring 写的是 `p = 0` 时忽略 `vce`、标准误为 HC2；但 `fuzzy_stat="tsls"` 实际用 HC1（内部 `_tsls_wald`），文档应写明。
+
 ---
 
 ## B. 性能
+
+1.47.0 实测：结论不变。2026-11-29 交替各跑两次全书 10 章（`tools/compare.py` 带章节参数，含 Python 启动和画图），1.47.0 用 17.3、18.0 秒，1.46.6 用 17.7、18.1 秒，没有差别。当时机器上有其他任务（负载约 6–7），所以比下表的秒数大。
 
 没有发现问题。StatsPAI 在这本书上比 Stata 快得多：
 
@@ -135,29 +165,39 @@
 
 ## C. 易用性与功能缺口
 
-### C1. `sp.rdplot` 没有 `support()` 选项 · 严重：低
+### C1. `sp.rdplot` 没有 `support()` 选项 · 严重：低 〔1.47.0：仍存在〕
 
 *Foundations* 表 2 用 `rdplot Y X, nbins(20 20) genvars support(-100 100)` 把 40 个箱子铺满胜选差距的整个取值范围 [−100, 100]，每箱 5 个百分点。StatsPAI 只能按观测到的范围划分：右侧最大值是 99.05，所以每箱 4.95。左半张表完全一致，相对误差 1e-10；右半张表不同。建议加 `support=(lo, hi)`。
 
-### C2. `sp.rdrobust` 和 `sp.rdbwselect` 不接受 `scaleregul`、`stdvars`、`bwcheck`、`bwrestrict`、`nnmatch` · 严重：中
+1.47.0 实测：签名中没有 `support`，传 `support=(-100, 100)` 报 `TypeError`；分箱仍覆盖 [−100, 99.05101]。
+
+### C2. `sp.rdrobust` 和 `sp.rdbwselect` 不接受 `scaleregul`、`stdvars`、`bwcheck`、`bwrestrict`、`nnmatch` · 严重：中 〔1.47.0：仍存在〕
 
 *Foundations* 代码段 20 用 `scaleregul(0)`，即去掉正则项。StatsPAI 内部的 `cct_bandwidth()` 支持 `scaleregul`，公开接口却没有。复现时只能先调私有函数 `statspai.rd._cct_bandwidth.cct_bandwidth(..., scaleregul=0)` 算带宽，再传给 `sp.rdrobust(h=..., b=...)`，结果与 Stata 一致。建议把这几个 rdrobust 选项都暴露出来。`stdvars` 尤其需要，见 A1。
 
-### C3. `sp.rdms(..., xnorm=...)` 不返回合并估计 · 严重：低
+1.47.0 实测：两个函数的签名都没有这 5 个参数，逐个传入都报 `TypeError`；私有函数 `cct_bandwidth(..., scaleregul=0)` 仍可用（h = 34.98279）。
+
+### C3. `sp.rdms(..., xnorm=...)` 不返回合并估计 · 严重：低 〔1.47.0：撤销〕
 
 Stata 的 `rdms ..., xnorm(xnorm)` 在三个边界点之外还报告第 4 列，即在垂直距离上做的合并 `rdrobust`。StatsPAI 接受 `xnorm` 参数，却只返回三个点的估计，`normalized` 是 `None`。复现时用 `sp.rdrobust(df, y, x="xnorm")` 补上这一列，结果与 Stata 一致。建议放进 `RDMultiResult.normalized`，与 `sp.rdmc` 一致。
 
-### C4. `sp.rdrobust` 结果的主估计是偏差校正估计，Stata 报告的是常规估计 · 严重：低
+1.47.0 实测（撤销原结论，1.46.6 结果相同）：`rdms(..., xnorm=)` 返回合并估计，只是不放在 `normalized` 里，而在 `pooled_estimate`（0.264285，即 `sp.rdrobust` 在 `xnorm` 上的常规估计）、`pooled_se`（稳健标准误）、`pooled_ci`、`pooled_estimate_robust` 中，`summary()` 打印 "Pooled" 行，`xnorm` 的 docstring 也这样写。原复现只看了 `normalized`。仅剩一个小缺口：合并估计的带宽和有效样本数没有保存（Stata 第 4 列会报告），需要时仍要另跑一次 `sp.rdrobust`。
+
+### C4. `sp.rdrobust` 结果的主估计是偏差校正估计，Stata 报告的是常规估计 · 严重：低 〔1.47.0：仍存在〕
 
 `sp.rdrobust(df, y="Y", x="X")` 的摘要第一行是 "RD Effect: 2.98"，`.estimate` 是 2.983，都是偏差校正估计。Stata 和书中报告的点估计是常规估计 3.0195，偏差校正估计只用来构造稳健置信区间。用户照着 `.estimate` 写论文，会与书和 Stata 对不上。建议：
 - 让摘要和 `.estimate` 给出常规点估计配稳健置信区间，与 rdrobust 的输出一致；
 - 或者在摘要里同时列出两者并注明。
 
-### C5. `rdmc` 和 `rdwinselect` 结果中字段含义与 Stata 不同 · 严重：低
+1.47.0 实测：`.estimate` = 2.983240，`.se` = 1.679893（稳健）；常规估计 3.019526。补充：`summary()` 下方的 Inference 表同时列出了 Conventional 和 Robust 两行（1.46.6 也有），问题在于首行 "RD Effect" 和 `.estimate` 取的是偏差校正值。
+
+### C5. `rdmc` 和 `rdwinselect` 结果中字段含义与 Stata 不同 · 严重：低 〔1.47.0：仍存在〕
 
 - `sp.rdmc(...).cutoff_results[j]` 里，`estimate` 是常规估计，`se` 却是稳健标准误，`p_value` 用的是偏差校正估计。三者放在一起容易被误用，比如拿 estimate/se 算 z 值。Stata 的 `e(b)` 是偏差校正估计，`e(coefs)` 是常规估计。*Extensions* 代码段 32 用 `e(b)`，复现时要改用 `estimate_robust`。建议把 `se` 改名为 `se_robust`，或者配上 `estimate_robust`。
 - `sp.rdwinselect` 的 `window_right` 是驱动变量尺度上的窗口端点，Stata 的 `r(results)` 给的是距断点的长度。断点不为 0 时两者不同，比如 *Extensions* §4 的 `cutoff(0.00005)`。Stata 自己也不统一：它的 `r(w_right)` 又是端点。
 - `sp.rdrandinf(ci=...)` 只接受网格，不接受 Stata 式的 `(alpha, 网格)`。传错时报的是 NumPy 的 "setting an array element with a sequence"，看不出原因。
+
+1.47.0 实测：三项都没有变化。`cutoff_results[0]` 中 `estimate` = 0.346432（常规）、`se` = `se_robust` = 0.046747、`estimate_robust` = 0.360231、`se_conventional` = 0.040365，`p_value` 对应 `estimate_robust / se_robust`（`estimate_robust` 和 `se_conventional` 两个键已经存在，问题只是 `se` 的命名和配对）。`rdwinselect` 的 `window_right` 是端点（`c=0.000005` 时第一个窗口为 0.010005），docstring 写明了这一点。`ci=(0.05, 网格)` 仍报 `ValueError: setting an array element with a sequence...`。
 
 ---
 

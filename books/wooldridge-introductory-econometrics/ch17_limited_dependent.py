@@ -25,11 +25,6 @@ import numpy as np
 import statspai as sp
 import wooldridge as woo
 
-PARITY_NOTES = {
-    "ex17_5": "coefficients identical; StatsPAI's two-step N is the 428 selected "
-              "observations, Stata's e(N) the 753 used by the probit",
-}
-
 # %% [markdown]
 # ## Example 17.1 — Married women's labor force participation
 #

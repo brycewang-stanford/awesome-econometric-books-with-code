@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**1004 ✅ · 16 ⚠️ · 2 ❌**
+**1005 ✅ · 16 ⚠️ · 1 ❌**
 
 ## ch02_simple_linear_regression
 
@@ -1088,7 +1088,7 @@ relative differences over the terms of the example (constant included).
 | `ex16_17_ols` | EconometricResults | 3 | 1.8e-08 | 2.8e-09 | 428 | ✅ |  |
 | `ex16_17_probit` | EconometricResults | 5 | 1.5e-08 | 5.6e-10 | 753 | ✅ |  |
 | `ex16_17_imr` | EconometricResults | 4 | 5.2e-08 | 1.7e-08 | 428 | ✅ |  |
-| `ex16_17_heckit` | Fit | 3 | 1.2e-08 | 6.4e-09 | 428 ≠ Stata | ❌ | coefficients and standard errors identical (1e-8); N differs: Stata's heckman, twostep reports all 753 observations, sp.heckman(method='twostep') the 428 selected ones (with method='ml' it reports 753, as Stata) |
+| `ex16_17_heckit` | Fit | 3 | 1.2e-08 | 6.4e-09 | 753 | ✅ |  |
 | `ex16_17_heckit_sel` | Fit | 5 | 2.2e-11 | 5.6e-10 |  | ✅ |  |
 | `ex16_17_heckit_lambda` | scalar | 1 | 1.4e-08 |  |  | ✅ |  |
 | `ex16_17_ml` | Fit | 3 | 1.3e-08 | 2.5e-08 | 753 | ✅ |  |

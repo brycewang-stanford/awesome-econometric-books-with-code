@@ -1,4 +1,4 @@
-statspai>=1.46.6
+statspai>=1.47.0
 wooldridge>=0.4.5
 pyreadr          # Mastering 'Metrics Table 6.2 (twins data from an R package)
 numpy

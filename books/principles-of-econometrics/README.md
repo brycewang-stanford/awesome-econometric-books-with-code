@@ -8,14 +8,14 @@ manual has code is re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 1,004 of 1,022 results identical, 16 within 1e-2, 2 differ.** Compared: coefficients, standard errors,
+**Parity with Stata: 1,005 of 1,022 results identical, 16 within 1e-2, 1 differs.** Compared: coefficients, standard errors,
 N, test statistics, `lincom`/`nlcom`/`margins` results, summary statistics,
 unit-root and cointegration statistics, VAR impulse responses and the
 summaries of the Monte Carlo experiments. Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-principles-of-econometrics.md`](../../StatsPAI问题汇总-principles-of-econometrics.md).
+[`StatsPAI问题汇总-principles-of-econometrics.md`](../../StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics.md).
 
-None of the 18 is a wrong number in StatsPAI:
+None of the 17 is a wrong number in StatsPAI:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
@@ -23,7 +23,7 @@ None of the 18 is a wrong number in StatsPAI:
 | `dfgls, maxlag(4)` fits every lag on a common sample; `sp.unitroot` on each lag's own sample and has no option for the common one | 6 ⚠️ | Example 12.6 |
 | `sp.liml` always uses N − K in the standard errors; Stata's `ivregress liml` without `small` uses N | 1 ⚠️ | Example 11.4 |
 | An ill-conditioned RESET regression (ŷ ≈ 11, so ŷ² and ŷ³ are nearly collinear): the F statistic moves in the 3rd digit with the rounding of ŷ | 1 ⚠️ | Example 6.14 |
-| N reported differently (the estimates are identical to 1e-8): `xtreg, be` and `heckman, twostep` report all observations, StatsPAI the groups or the selected observations | 2 ❌ | Examples 15.10, 16.17 |
+| N reported differently (the estimates are identical to 1e-8): `xtreg, be` reports all observations, StatsPAI the groups | 1 ❌ | Example 15.10 |
 
 ## Run it
 

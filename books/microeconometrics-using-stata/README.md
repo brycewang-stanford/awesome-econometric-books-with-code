@@ -7,7 +7,7 @@ checked against Stata 18, one number at a time.
 
 **Parity with Stata: 864 of 908 results identical, 13 within 1e-2, 30 differ, and 1 Monte Carlo p-value agrees within its error.** Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on
 StatsPAI (in Chinese):
-[`StatsPAI问题汇总-microeconometrics-using-stata.md`](../../StatsPAI问题汇总-microeconometrics-using-stata.md).
+[`StatsPAI问题汇总-microeconometrics-using-stata.md`](../../StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata.md).
 
 **Some StatsPAI results in this book are wrong.** Do not use these without the
 workaround:

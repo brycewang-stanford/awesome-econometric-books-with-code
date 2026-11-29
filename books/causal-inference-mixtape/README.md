@@ -83,4 +83,4 @@ count of RDD papers from a spreadsheet the book does not distribute.
   completely; Chapter 9 uses Callaway–Sant'Anna instead.
 
 StatsPAI issues found here are written up in
-[StatsPAI问题汇总.md](../../StatsPAI问题汇总.md).
+[StatsPAI问题汇总-Wooldridge-Mixtape.md](../../StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape.md).

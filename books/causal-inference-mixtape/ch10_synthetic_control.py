@@ -106,11 +106,10 @@ plt.show()
 # second largest of the 46 states the book uses, so $p = 2/46 \approx 0.043$.
 #
 # The book's loop treats each state in turn and keeps every other state,
-# Texas included, in its donor pool. `sp.synth(..., placebo=True)` follows the
-# more common convention of dropping the treated unit from the placebo pools,
-# so to reproduce the book each state is fitted directly. As for Texas, the
-# ratios use weights rounded to three decimals, the way Stata builds the
-# synthetic series.
+# Texas included, in its donor pool; `sp.synth(..., placebo=True)` does the
+# same. Each state is fitted directly here so that the ratios use the book's
+# list of states and weights rounded to three decimals, the way Stata builds
+# the synthetic series.
 
 # %%
 statelist = [1, 2, 4, 5, 6, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 20, 21, 22, 23, 24, 25, 26,

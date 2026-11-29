@@ -31,12 +31,12 @@ print(ex15_1.summary())
 
 | 教材 | 章节 | 与 Stata 18 的一致性 | 入口 |
 |---|---|---|---|
-| Wooldridge, *Introductory Econometrics*（第 7 版） | 第 2–18 章，书中全部数据例题 | **369 个中 368 个完全一致** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
+| Wooldridge, *Introductory Econometrics*（第 7 版） | 第 2–18 章，书中全部数据例题 | **369 个全部一致** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
 | Cunningham, *Causal Inference: The Mixtape*（2021） | 第 2–10 章，书中 `Do/` 文件夹的全部代码（模拟部分不做比对） | **312 个全部一致** | [books/causal-inference-mixtape](books/causal-inference-mixtape/) |
 | Angrist, Pischke, *Mastering 'Metrics*（2014） | 第 1、3–6 章，作者公开的全部 Stata 代码与数据 | **427 个中 425 个完全一致**，另 2 个是 Stata 自身的精度问题 | [books/mastering-metrics](books/mastering-metrics/) |
 | Angrist, Pischke, *Mostly Harmless Econometrics*（2009） | 第 2–8 章，数据公开的表和图（MIT 两个数据库与作者的 do 文件） | **1,379 个中 1,376 个完全一致**，另 3 个是没有唯一解的分位数回归 | [books/mostly-harmless-econometrics](books/mostly-harmless-econometrics/) |
 | Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD Designs*（2020, 2024） | *Foundations* 第 2–5 节（两个数据集）与 *Extensions* 第 2–5 节，作者复现代码中的全部代码段、表和图 | **365 个中 288 个完全一致**，另有 44 个置换 p 值在蒙特卡洛误差内一致；其余 33 个都查明了原因，其中 5 个是 Stata 18 一方的问题 | [books/practical-introduction-rd](books/practical-introduction-rd/) |
-| Hill, Griffiths, Lim, *Principles of Econometrics* 5e（2018） | 第 2–16 章，Adkins & Hill《Using Stata for POE5》的全部例子（含蒙特卡洛） | **1,022 个中 1,004 个完全一致**，另 16 个相差在 1e-2 以内；18 个差异中没有 StatsPAI 算错的数字（8 个是 Stata 的 `arima`/`arch` 提前停止） | [books/principles-of-econometrics](books/principles-of-econometrics/) |
+| Hill, Griffiths, Lim, *Principles of Econometrics* 5e（2018） | 第 2–16 章，Adkins & Hill《Using Stata for POE5》的全部例子（含蒙特卡洛） | **1,022 个中 1,005 个完全一致**，另 16 个相差在 1e-2 以内；17 个差异中没有 StatsPAI 算错的数字（8 个是 Stata 的 `arima`/`arch` 提前停止） | [books/principles-of-econometrics](books/principles-of-econometrics/) |
 | Cameron, Trivedi, *Microeconometrics Using Stata* 2e（2022） | 第 3–15、17–28 章，作者的 do 文件（模拟用两边共用的随机数） | **908 个中 864 个完全一致**，另 13 个相差在 1e-2 以内；30 个差异全部查明了原因，其中有 StatsPAI 的错误（`panel_fgls`、`ivprobit` 标准误、`truncreg`） | [books/microeconometrics-using-stata](books/microeconometrics-using-stata/) |
 | Hernán, Robins, *Causal Inference: What If*（2020） | 第二部分（第 11–17 章），Murray 版 Stata 代码的全部程序（含 bootstrap） | **430 个中 427 个完全一致**，另 2 个相差在 1e-2 以内；3 个差异中没有 StatsPAI 算错的数字 | [books/causal-inference-what-if](books/causal-inference-what-if/) |
 | Stock, Watson, *Introduction to Econometrics* 4e（2019） | 第 2–7、9–13、15 章，作者提供复现程序的全部章节（Stata；第 15 章由 RATS 翻译） | **287 个全部一致** | [books/stock-watson-introduction-to-econometrics](books/stock-watson-introduction-to-econometrics/) |
@@ -50,17 +50,17 @@ do 文件和一份一致性报告。“完全一致”指系数、标准误、N 
 目前唯一未解决的是例 17.5（Heckman 两步法）：系数完全相同，但 StatsPAI
 报告的 N 是 428（被选择的样本），Stata 报告的是 753（probit 用的样本）。
 复现过程中发现的 StatsPAI 问题汇总在
-[StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI问题汇总-Wooldridge-Mixtape.md)、
-[StatsPAI问题汇总-mastering-metrics.md](StatsPAI问题汇总-mastering-metrics.md)、
-[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI问题汇总-mostly-harmless-econometrics.md)、
-[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI问题汇总-practical-introduction-rd.md)、
-[StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI问题汇总-principles-of-econometrics.md)、
-[StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI问题汇总-microeconometrics-using-stata.md)、
-[StatsPAI问题汇总-causal-inference-what-if.md](StatsPAI问题汇总-causal-inference-what-if.md)、
-[StatsPAI问题汇总-stock-watson.md](StatsPAI问题汇总-stock-watson.md)、
-[StatsPAI问题汇总-the-effect.md](StatsPAI问题汇总-the-effect.md)、
-[StatsPAI问题汇总-hansen-econometrics.md](StatsPAI问题汇总-hansen-econometrics.md) 和
-[StatsPAI问题汇总-wooldridge-cross-section-panel.md](StatsPAI问题汇总-wooldridge-cross-section-panel.md)。
+[StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape.md)、
+[StatsPAI问题汇总-mastering-metrics.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics.md)、
+[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics.md)、
+[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd.md)、
+[StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics.md)、
+[StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata.md)、
+[StatsPAI问题汇总-causal-inference-what-if.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if.md)、
+[StatsPAI问题汇总-stock-watson.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson.md)、
+[StatsPAI问题汇总-the-effect.md](StatsPAI-problems/StatsPAI问题汇总-the-effect.md)、
+[StatsPAI问题汇总-hansen-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics.md) 和
+[StatsPAI问题汇总-wooldridge-cross-section-panel.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel.md)。
 
 ## 优先清单：已翻译为 StatsPAI 的教材
 

@@ -9,9 +9,9 @@ Introductory Econometrics*, the SHAZAM example scripts and a chapter-by-chapter
 Stata replication. Examples that only quote published estimates (7.7, 7.9) or
 are purely algebraic have no data and are not included.
 
-**Parity with Stata: 368 / 369 results identical** (coefficients, standard
+**Parity with Stata: 369 / 369 results identical** (coefficients, standard
 errors, N and test statistics, relative difference ≤ 1e-4, mostly ≤ 1e-10).
-The one exception is listed [below](#known-differences). Full report:
+Needs StatsPAI 1.47.0 or later. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -49,7 +49,7 @@ one Stata's `bcuse` loads.
 | 14 | [Advanced panel methods](ch14_panel_methods.py) | 14.1–14.4: FE, unbalanced panels, RE, Hausman, correlated RE (Mundlak), clustering | [ipynb](notebooks/ch14_panel_methods.ipynb) | [do](stata/ch14.do) | 16/16 ✅ |
 | 15 | [IV and 2SLS](ch15_iv_2sls.py) | 15.1–15.10: first stages, endogeneity and overidentification tests, panel IV | [ipynb](notebooks/ch15_iv_2sls.ipynb) | [do](stata/ch15.do) | 26/26 ✅ |
 | 16 | [Simultaneous equations](ch16_simultaneous_equations.py) | 16.5–16.8: 2SLS, 3SLS, the permanent income hypothesis, serial correlation after 2SLS | [ipynb](notebooks/ch16_simultaneous_equations.ipynb) | [do](stata/ch16.do) | 14/14 ✅ |
-| 17 | [Limited dependent variables](ch17_limited_dependent.py) | 17.1–17.5: logit, probit, APE/PEA, Tobit, Poisson/QMLE, censored regression, Heckit, truncated regression | [ipynb](notebooks/ch17_limited_dependent.ipynb) | [do](stata/ch17.do) | 35/36 ❌ |
+| 17 | [Limited dependent variables](ch17_limited_dependent.py) | 17.1–17.5: logit, probit, APE/PEA, Tobit, Poisson/QMLE, censored regression, Heckit, truncated regression | [ipynb](notebooks/ch17_limited_dependent.ipynb) | [do](stata/ch17.do) | 36/36 ✅ |
 | 18 | [Advanced time series](ch18_advanced_time_series.py) | 18.1–18.10: distributed lags, Dickey–Fuller, Engle–Granger, ECM, one- and two-step forecasts, VAR | [ipynb](notebooks/ch18_advanced_time_series.ipynb) | [do](stata/ch18.do) | 31/31 ✅ |
 
 ## From Stata to StatsPAI
@@ -101,11 +101,7 @@ re-checks every StatsPAI release without Stata.
 python tools/compare.py books/wooldridge-introductory-econometrics   # from the repo root
 ```
 
-## Known differences
-
-| Example | What differs | Why |
-|---|---|---|
-| 17.5 (Heckit, two-step) | N: StatsPAI 428, Stata 753 | Coefficients and SEs identical (≤ 2e-7). StatsPAI's two-step result reports the selected sample; Stata's `e(N)` counts all observations used by the probit (and `method="mle"` in StatsPAI reports 753 too). |
+## Data notes
 
 Two textbook data notes, neither a StatsPAI issue: Stata's `bcuse phillips`
 serves the 1948–1996 file, while the 7th edition (and the `wooldridge`

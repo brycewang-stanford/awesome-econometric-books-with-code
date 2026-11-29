@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**368 ✅ · 0 ⚠️ · 1 ❌**
+**369 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_simple_regression
 
@@ -416,7 +416,7 @@ relative differences over the terms of the example (constant included).
 | `ex17_4` | LimitedDepResult | 11 | 3.8e-07 | 2.7e-07 | 1445 | ✅ |  |
 | `ex17_4_sigma` | scalar | 1 | 4.5e-08 |  |  | ✅ |  |
 | `ex17_5_ols` | EconometricResults | 4 | 2.2e-07 | 1.2e-08 | 428 | ✅ |  |
-| `ex17_5` | LimitedDepResult | 4 | 1.8e-07 | 1.4e-08 | 428 ≠ Stata | ❌ | coefficients identical; StatsPAI's two-step N is the 428 selected observations, Stata's e(N) the 753 used by the probit |
+| `ex17_5` | LimitedDepResult | 4 | 1.8e-07 | 1.4e-08 | 753 | ✅ |  |
 | `ex17_5_lambda` | scalar | 1 | 2.2e-07 |  |  | ✅ |  |
 | `ex17_5_lambda_se` | scalar | 1 | 1.5e-08 |  |  | ✅ |  |
 | `ex17_5_mle_educ` | scalar | 1 | 3.6e-07 |  |  | ✅ |  |

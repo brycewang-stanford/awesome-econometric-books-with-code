@@ -12,7 +12,7 @@ group statistics, predicted probabilities, percentiles, pseudo out-of-sample
 forecast errors, information criteria and the QLR break statistic. Full
 report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
 Chinese):
-[`StatsPAI问题汇总-stock-watson.md`](../../StatsPAI问题汇总-stock-watson.md).
+[`StatsPAI问题汇总-stock-watson.md`](../../StatsPAI-problems/StatsPAI问题汇总-stock-watson.md).
 
 ## Run it
 

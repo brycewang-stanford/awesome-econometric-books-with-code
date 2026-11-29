@@ -257,9 +257,3 @@ sim = pd.DataFrame(rows)
 for v in sim:
     globals()[f"ex16d_1_{v}"] = Fit(pd.Series({"mean": sim[v].mean()}), pd.Series({"mean": sim[v].std(ddof=1)}))
 print(sim.mean().round(4))
-
-PARITY_NOTES = {
-    "ex16_17_heckit": "coefficients and standard errors identical (1e-8); N differs: Stata's heckman, "
-                      "twostep reports all 753 observations, sp.heckman(method='twostep') the 428 "
-                      "selected ones (with method='ml' it reports 753, as Stata)",
-}

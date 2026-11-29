@@ -13,7 +13,7 @@ Compared: coefficients, standard errors, N, test statistics, information
 criteria, unit-root and cointegration statistics, VAR impulse responses and
 variance decompositions, principal components and factor loadings. Full
 report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hansen-econometrics.md`](../../StatsPAI问题汇总-hansen-econometrics.md).
+[`StatsPAI问题汇总-hansen-econometrics.md`](../../StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics.md).
 
 None of the 5 is a wrong number in StatsPAI:
 

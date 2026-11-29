@@ -32,12 +32,12 @@ print(ex15_1.summary())
 
 | Book | Chapters | Parity with Stata 18 | Start here |
 |---|---|---|---|
-| Wooldridge, *Introductory Econometrics* (7e) | 2–18, every data example | **368 / 369 identical** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
+| Wooldridge, *Introductory Econometrics* (7e) | 2–18, every data example | **369 / 369 identical** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
 | Cunningham, *Causal Inference: The Mixtape* (2021) | 2–10, every do-file in the book's `Do/` folder (simulations shown, not compared) | **312 / 312 identical** | [books/causal-inference-mixtape](books/causal-inference-mixtape/) |
 | Angrist, Pischke, *Mastering 'Metrics* (2014) | 1, 3–6, all of the authors' public Stata code and data | **425 / 427 identical**; the other 2 are a Stata precision problem | [books/mastering-metrics](books/mastering-metrics/) |
 | Angrist, Pischke, *Mostly Harmless Econometrics* (2009) | 2–8, the tables and figures with public data (both MIT archives and the authors' do-files) | **1,376 / 1,379 identical**; the other 3 are quantile regressions with no unique solution | [books/mostly-harmless-econometrics](books/mostly-harmless-econometrics/) |
 | Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD Designs* (2020, 2024) | *Foundations* §2–5 (both datasets) and *Extensions* §2–5: every snippet, table and figure of the authors' replication code | **288 / 365 identical**, 44 more permutation p-values within Monte Carlo error; the other 33 are all explained, 5 of them on Stata 18's side | [books/practical-introduction-rd](books/practical-introduction-rd/) |
-| Hill, Griffiths, Lim, *Principles of Econometrics* 5e (2018) | 2–16, every example of Adkins & Hill's *Using Stata for POE5* (Monte Carlo included) | **1,004 / 1,022 identical**, 16 more within 1e-2; none of the 18 differences is a wrong StatsPAI number (8 are Stata's `arima`/`arch` stopping early) | [books/principles-of-econometrics](books/principles-of-econometrics/) |
+| Hill, Griffiths, Lim, *Principles of Econometrics* 5e (2018) | 2–16, every example of Adkins & Hill's *Using Stata for POE5* (Monte Carlo included) | **1,005 / 1,022 identical**, 16 more within 1e-2; none of the 17 differences is a wrong StatsPAI number (8 are Stata's `arima`/`arch` stopping early) | [books/principles-of-econometrics](books/principles-of-econometrics/) |
 | Cameron, Trivedi, *Microeconometrics Using Stata* 2e (2022) | 3–15 and 17–28, the authors' do-files (simulations on shared draws) | **864 / 908 identical**, 13 more within 1e-2; the 30 differences are all explained, some of them StatsPAI bugs (`panel_fgls`, `ivprobit` standard errors, `truncreg`) | [books/microeconometrics-using-stata](books/microeconometrics-using-stata/) |
 | Hernán, Robins, *Causal Inference: What If* (2020) | Part II (Chapters 11–17), every program of Murray's Stata code (bootstraps included) | **427 / 430 identical**; 2 more within 1e-2; none of the 3 differences is a wrong StatsPAI number | [books/causal-inference-what-if](books/causal-inference-what-if/) |
 | Stock, Watson, *Introduction to Econometrics* 4e (2019) | 2–7, 9–13 and 15, every chapter with the authors' replication code (Stata; RATS translated for Chapter 15) | **287 / 287 identical** | [books/stock-watson-introduction-to-econometrics](books/stock-watson-introduction-to-econometrics/) |
@@ -52,17 +52,17 @@ coefficients, standard errors, N and test statistics agree to a relative
 one open case in Wooldridge is Example 17.5 (Heckman two-step): the
 coefficients are identical, but StatsPAI reports N = 428 (the selected sample)
 while Stata reports 753 (the probit sample). StatsPAI issues found along the
-way are collected in [StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI问题汇总-Wooldridge-Mixtape.md),
-[StatsPAI问题汇总-mastering-metrics.md](StatsPAI问题汇总-mastering-metrics.md),
-[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI问题汇总-mostly-harmless-econometrics.md),
-[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI问题汇总-practical-introduction-rd.md),
-[StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI问题汇总-principles-of-econometrics.md),
-[StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI问题汇总-microeconometrics-using-stata.md),
-[StatsPAI问题汇总-causal-inference-what-if.md](StatsPAI问题汇总-causal-inference-what-if.md),
-[StatsPAI问题汇总-stock-watson.md](StatsPAI问题汇总-stock-watson.md),
-[StatsPAI问题汇总-the-effect.md](StatsPAI问题汇总-the-effect.md),
-[StatsPAI问题汇总-hansen-econometrics.md](StatsPAI问题汇总-hansen-econometrics.md) and
-[StatsPAI问题汇总-wooldridge-cross-section-panel.md](StatsPAI问题汇总-wooldridge-cross-section-panel.md) (in Chinese).
+way are collected in [StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape.md),
+[StatsPAI问题汇总-mastering-metrics.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics.md),
+[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics.md),
+[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd.md),
+[StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics.md),
+[StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata.md),
+[StatsPAI问题汇总-causal-inference-what-if.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if.md),
+[StatsPAI问题汇总-stock-watson.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson.md),
+[StatsPAI问题汇总-the-effect.md](StatsPAI-problems/StatsPAI问题汇总-the-effect.md),
+[StatsPAI问题汇总-hansen-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics.md) and
+[StatsPAI问题汇总-wooldridge-cross-section-panel.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel.md) (in Chinese).
 
 ## Priority list: books translated into StatsPAI
 

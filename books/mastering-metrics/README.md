@@ -72,4 +72,4 @@ StatsPAI matches it to 8e-10 (coefficient) and 5e-8 (SE). The ⚠️ stays in th
 report, with this note.
 
 StatsPAI issues found in this book are written up in
-[StatsPAI问题汇总-mastering-metrics.md](../../StatsPAI问题汇总-mastering-metrics.md).
+[StatsPAI问题汇总-mastering-metrics.md](../../StatsPAI-problems/StatsPAI问题汇总-mastering-metrics.md).
