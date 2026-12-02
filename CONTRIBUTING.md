@@ -22,6 +22,7 @@ books/<book-slug>/
 ├── chNN_<topic>.py        one script per chapter (jupytext percent format)
 ├── notebooks/             executed notebooks built from the scripts
 ├── stata/chNN.do          the same examples in Stata (the reference run)
+├── original/              the book's own code, downloaded by tools/fetch_original.py
 └── parity/
     ├── stata_results/     what the do-files export (committed, so CI needs no Stata)
     └── PARITY.md          StatsPAI vs Stata, example by example
@@ -72,6 +73,14 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 # 3. build the notebooks
 .venv/bin/python tools/build_notebooks.py books/<book-slug>
 ```
+
+### The book's own code
+
+Add the book to `BOOKS` in `tools/fetch_original.py` with the sources of its
+original code (a GitHub repository, a zip, a web page) and run
+`.venv/bin/python tools/fetch_original.py books/<book-slug>`. The code lands in
+`original/` with a `README.md` that names the sources and the licence; commit
+the folder. Only code and the authors' read-me files are kept, no data.
 
 A pull request should leave `PARITY.md` with no ❌. If StatsPAI gets a number
 wrong, open an issue at

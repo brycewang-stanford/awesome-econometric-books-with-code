@@ -1,0 +1,463 @@
+# Introduction to Pandas {#sec-chapter7}
+
+## Introduction
+In this chapter, we introduce the [pandas](https://pandas.pydata.org/) module for reading data from various formats, exporting data, and performing data analysis tasks such as cleaning, filtering, transforming, handling missing data, merging, and reshaping. This module provides two data structures, `Series` and `DataFrame`, for storing and manipulating data. 
+
+```{python}
+import numpy as np
+import pandas as pd
+import os
+```
+
+```{python}
+#| echo: false
+from IPython.core.interactiveshell import InteractiveShell
+InteractiveShell.ast_node_interactivity = "all"
+```
+
+## Importing and Exporting Data
+
+All data-reading methods in `pandas` load data into a `DataFrame`. A `DataFrame` is a two-dimensional, size-mutable, potentially heterogeneous tabular data structure with labeled axes (rows and columns). We introduce the `DataFrame` in more detail below. The `pandas` module provides several functions for reading data from various formats, including delimited files, fixed-width formatted files, CSV files, Excel files, and Stata files:
+
+* `read_table`: Reads a general delimited file into a DataFrame.
+* `read_fwf`: Reads a fixed-width formatted file into a DataFrame.
+* `read_csv`: Reads a comma-separated values (CSV) file into a DataFrame.
+* `read_excel`: Reads an Excel file into a DataFrame (supports both .xls and .xlsx formats).
+* `read_stata`: Reads a Stata .dta file into a DataFrame.
+* `read_sql`: Reads data from a SQL database into a DataFrame.
+
+Each function offers a range of arguments to customize data importing. For example, the notable arguments for the `read_csv` function are listed below:
+
+* `delimiter`: The delimiter used to separate values. The default is `,`.
+* `delim_whitespace`: A boolean indicating whether the delimiter is whitespace (space or tab). 
+* `header`: An integer indicating the row number to use for the column names (default is 0).
+* `skiprows`: An integer specifying the number of rows at the top of the file to skip before reading (default is 0).
+* `skip_footer`: An integer specifying the number of rows at the bottom of the file to skip when reading (default is 0).
+* `index_col`: An integer or column name indicating which column to use as the index. If not provided, a numeric index is generated.
+* `names`: A list of column names to use in place of any found in the file. This requires header=0.
+* `nrows`: An integer specifying the maximum number of rows to read. This is useful for reading a subset of the file.
+* `usecols`: A list of integers or column names indicating which columns to retain.
+
+We consider a dataset on the California school districts, provided in the `caschools.csv` file. The dataset is collected in 1999 on n=420 school districts and includes 7560 observations on 18 district-level variables. This dataset can be imported in the following way: 
+
+```{python}
+# Importing the dataset
+CAschool = pd.read_csv('data/caschool.csv')
+type(CAschool)
+```
+
+The type of the `CAschool` object is the `DataFrame`. We can see the first five observations in the dataset by calling the `head` method:
+
+```{python}
+# Displaying the first five observations
+CAschool.head() 
+```
+
+There are several methods corresponding to a variety of formats for exporting/saving a DataFrame. The `to_excel` method exports the DataFrame to an excel file, the `to_csv` method to a CSV file, the `to_stata` method to the Stata file, the `to_sql` method writes the DataFrame to a SQL database table. Each method allows customization through several arguments. For example, notable arguments for the `to_excel` method include the following:
+
+- `sheet_name`: The name of the sheet which will contain DataFrame.
+- `na_rep`: A string representation for missing data (default is an empty string).
+- `float_format`: A string format for floating-point numbers (default is None).
+- `columns`: A list of column names to write to the file. If not provided, all columns are written.
+- `header`: Boolean indicating whether to write out the column names (default is `True`).
+- `index`: Boolean indicating whether to write out row names (default is `True`).
+- `startrow`: Pythonic row index for the starting position to write data (default is 0).
+- `startcol`: Pythonic column index for the starting position to write data (default is 0).
+
+In the following example, we save the `CAschool` DataFrame to the `California_school_data.xlsx` file: 
+```{python}
+#| eval: false
+# Exporting the DataFrame to an Excel file
+CAschool.to_excel('data/California_school_data.xlsx', header = True, index = False)
+```
+
+## Series
+
+A Series is equivalent to a one-dimensional array and can contain various data types, including floats, strings, and integers. In many ways, a Series behaves similarly to a NumPy array and can be considered a column in a DataFrame. We can initialize a Series object using array, list, tuple,  or dictionary objects. In the following example, we create a Series from a NumPy array:
+
+```{python}
+# From a NumPy array
+a = np.array([0.1, 1.2, 2.3, 3.4, 4.5])
+s1 = pd.Series(a)
+type(s1)
+s1
+```
+
+As shown in the above example, the type of `s1` is `Series`. The index of the Series is automatically generated as integers starting from 0.
+
+In the following examples, we create Series from a tuple and a dictionary, respectively. Notice that the index is automatically generated as integers starting from 0 in the first example, while in the second example, the keys of the dictionary are used as indices.
+
+```{python}
+# Creating a series from a tuple
+a = (1, 2, 3, 4, 'abs', np.nan)
+s2 = pd.Series(a)
+s2
+```
+
+```{python}
+# Creating a series from a dictionary
+s3 = pd.Series({'a': 0.1, 'b': 1.2, 'c': 2.3})
+s3
+```
+
+Finally, we can create a Series from a list. The index is automatically generated as integers starting from 0, similar to the first example with a NumPy array:
+```{python}
+# Creating a series from a list
+c = [0.1, 1.2, 2.3, 3.4, 4.5]
+s4 = pd.Series(c)
+s4
+```
+
+The elements of a Series can be selected using the `[]` operator by specifying indices. We can use the index either explicitly or implicitly to slice a Series. Consider the following examples:
+
+```{python}
+s = pd.Series([0.1, 1.2, 2.3, 3.4, 4.5], index=['a', 'b', 'c', 'd', 'e'])
+s
+```
+```{python}
+# Selecting elements by index
+s['a']
+```
+```{python}
+# Selecting elements by multiple indices
+s[['a', 'c']]  
+```
+```{python}
+# Slicing elements by explicit index
+s['a':'c']  
+```
+```{python}
+# Slicing elements by implicit index
+s[:2] 
+```
+
+Logical conditions can also be used to select elements of a Series. For example, we can select elements based on their values or indices. Consider the following examples:
+
+```{python}
+# Selecting elements based on value
+s[s > 2]  # Elements that are greater than 2
+```
+```{python}
+# Selecting elements based on value range
+s[(s >= 1) & (s <= 4)]  # Elements between 1 and 4 (inclusive)
+```
+
+Mathematical operations on Series objects are performed element-wise. When the indices do not match, the result is assigned the value `NaN`. Consider the following examples:
+
+```{python}
+# Element-wise operations on Series
+s1 = pd.Series({'a': 1, 'b': 2, 'c': 3})
+s2 = s1**3
+s2
+```
+
+```{python}
+s1 = pd.Series({'a': 0.1, 'b': 1.2, 'c': 2.3})
+s2 = pd.Series({'c': 10, 'd': 1.2, 'e': 2.3})
+```
+```{python}
+# Element-wise multiplication
+r1 = s1 * s2 
+r1
+```
+```{python}
+# Element-wise addition
+r2 = s1 + s2
+r2
+```
+
+In @tbl-t7.1, we list some useful important methods for the Series objects.
+
+::: {style="font-size: 85%"}
+| Method | Description |
+|:-----------|:------------|
+|`values/index` | Returns series as an array/returns index |
+|`head()/tail()` | Displays the first/last 5 rows of a series |
+|`isnull()/notnull()` | Returns a boolean same-sized object indicating if the values are NA/not NA |
+|`loc[ ]/iloc[ ]` | Allows access using position |
+|`describe()` | Returns a summary of basic statistics |
+|`unique()` | Returns the unique values of the `Series` object |
+|`nunique()` | Returns the number of unique elements in the `Series` object |
+|`drop` | Returns series with specified index labels removed |
+|`dropna` | Return a new series with missing values removed |
+|`fillna()` | Fills all null values in a series with a specified value |
+|`append()` | Appends one series to another |
+|`replace(list,values)` | Replaces a list of values in a series with new values |
+|`update(series)` | Replaces values in a series with those in another series, matching on the index |
+: Some methods for the Series objects {#tbl-t7.1}
+:::
+
+We illustrate some these methods in the following examples:
+
+```{python}
+# Setting the index of a Series
+s1 = pd.Series([1, 3, 5, 6, np.nan, 'cat', 'abc', 10, 12, 5])
+s1.index = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'k'] 
+```
+```{python}
+# Displaying the first five observations
+s1.head()
+```
+```{python}
+# Display not-null values
+s1.notnull()  
+```
+```{python}
+# Display null values
+s1.isnull() 
+```
+```{python}
+# Accessing elements using loc
+s1.loc['e']  # Element with index 'e'
+```
+```{python}
+# Accessing elements using iloc
+s1.iloc[4]  # Element with implicit index 4
+```
+
+```{python}
+# Remove missing values
+s1.dropna() # Remove nan values
+```
+
+```{python}
+# Fill missing values with a specified value
+s1 = pd.Series([1, 3, 5, 6, np.nan, 'cat', 'abc', 10, 12, 5])
+s1.index = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'k'] # Set index
+s1.fillna(-99.0)
+```
+
+```{python}
+# Summary statistics
+s1 = pd.Series(np.arange(10.0, 20.0))
+s1.describe() 
+```
+
+## DataFrames
+
+A DataFrame is a two-dimensional tabular data structure composed of multiple Series. It is organized into rows and columns, similar to a spreadsheet. Each column in a DataFrame is a Series, and each row can be accessed by its index. A DataFrame can be created from various data structures, including lists, dictionaries, NumPy arrays, and Series.
+
+In the following example, we create a DataFrame from a dictionary of Series objects. The keys of the dictionary become the column names, and the values are the Series that form the columns of the DataFrame:
+
+```{python}
+# Creating DataFrame from Series
+s1 = pd.Series(np.arange(0,5.0))
+s2 = pd.Series(np.arange(1.0,6.0))
+s3 = pd.Series(np.arange(0,3.0))
+df = pd.DataFrame({'one': s1, 'two': s2, 'three': s3})
+df
+```
+
+In the following example, we create a DataFrame from an array. The array is converted to a DataFrame, and we can set the column names using the `columns` attribute.    
+```{python}
+# Creating DataFrame from an array
+df = pd.DataFrame(np.array([[1,2],[3,4]]))
+df.columns = ['col1','col2'] # Set column names
+df
+```
+
+```{python}
+# Return column names of CAschool DataFrame
+CAschool.columns 
+```
+
+The student-teacher ratio is denoted by `str` in `CAschool`. This column can be selected via `CAschool.str` or `CAschool['str']`. To select multiple columns, such as `str`, `read_scr`, and `math_scr`, then we can use `CAschool[['str', 'read_scr', 'math_scr']]`. Consider the following examples:
+
+```{python}
+# Selecting multiple columns
+CAschool[['str', 'read_scr', 'math_scr']].head(n=5)
+```
+
+```{python}
+# Selecting multiple columns and displaying summary statistics
+CAschool[['str', 'read_scr', 'math_scr']].describe().T # Summary statistics
+```
+
+We can slice rows using standard numerical slices, as in `CAschool[0:5]`, which returns the first five rows for all columns. However, it is not possible to use standard slicing to select both rows and columns. Instead, we can use `loc[rowselector, coloumnselector]`, as shown in the following example: 
+
+```{python}
+# Selecting specific rows and columns using loc
+CAschool.loc[0:5, ['str', 'read_scr', 'math_scr']]
+```
+
+We can also select rows and columns using the `iloc` method, which allows for integer-location-based indexing. Consider the following example:
+
+```{python}
+# Selecting specific rows and columns using iloc
+CAschool.iloc[0:2,0:5] # Returns the first two rows and the first five columns
+```
+
+Rows can also be selected using logical selection with a Boolean array. In the following example, we select districts with student-teacher ratios less than 15:
+
+```{python}
+# Selecting rows based on a condition
+subset = CAschool['str'] < 15
+CAschool.loc[subset, ['county', 'district', 'str', 'read_scr', 'math_scr']]
+```
+
+We can add columns to a DataFrame using two methods: (i) by assigning a new column name, and (ii) using the `insert` method. Consider the following examples:
+
+```{python}
+# Adding a new column by assignment
+df = CAschool[['str', 'read_scr', 'math_scr']].copy()
+df['logstr'] = np.log(df['str']) # Adding the logstr column
+df.head()
+```
+
+```{python}
+# Adding a new column using the insert method
+df = CAschool[['str', 'read_scr', 'math_scr']].copy()
+df.insert(1, 'logstr', np.log(df['str'])) # Adding the logstr column
+df.head()
+```
+
+In the case of the insert method, the syntax is `insert(location, column_name, series)`, where `location` specifies the column position, `column_name` is the name of the column to be added, and `series` is the data to be inserted.
+
+There are three ways to delete columns from a DataFrame: (i) using the `drop(list of columns/rows,axis=1/0)` method, (ii) the `pop(column)` method, and (iii) the `del` keyword. Consider the following examples:
+
+```{python}
+# Using the drop method to remove a column
+df = CAschool[['str', 'read_scr', 'math_scr']].copy()
+# Drop  the str column
+df.drop('str', axis=1).head()
+```
+
+```{python}
+df = CAschool[['str', 'read_scr', 'math_scr']].copy()
+# Drop  the str column
+del df['str']
+df.head()
+```
+
+Note that the `drop` method creates a new DataFrame unless we specify `inplace=True`, while `del` modifies the DataFrame in place.
+
+Finally, in @tbl-t7.2, we list some useful methods for DataFrame objects.
+
+::: {style="font-size: 85%"}
+| Method | Description |
+|:-----------|:------------|
+|`drop()` | Drops specified labels from rows or columns |
+|`dropna()` | Remove missing values (NaN values) |
+|`drop_duplicates()` | Removes rows which are duplicates or other rows |
+|`values` | Retrieves a `NumPy` array |
+|`index` | Returns the index of the DataFrame.|
+|`fillna` | Fills `NA/NaN` or other null values with other values |
+|`T/transpose` | Both swap rows and columns of a `DataFrame` |
+|`sort_values()` | Sorts by the values along either axis |
+|`sort_index()` | Sorts a `DataFrame` by the values in the index |
+|`count()` | Counts non-NA cells for each column or row |
+|`describe()` | Generates descriptive statistics |
+|`value_counts()` | Returns a series containing counts of unique values |
+: Some useful methods for DataFrame objects {#tbl-t7.2}
+:::
+
+## Reshape and Merge DataFrames
+
+Data are often stored in a *wide* form, i.e., in a wide-form tabulation. For example, consider the following state per capita income dataset that is provided by Bureau of Economic Analysis.  
+
+
+```{python}
+# Importing the state per capita income dataset
+income_wide = pd.read_csv('data/state_income.csv', header = 0)
+income_wide.head()
+```
+
+However, the wide form is not compatible with modules used in econometric analysis. Therefore, we need to change it to the *long* form. To this end, we can use the `wide_to_long` method.
+
+```{python}
+# Reshaping the DataFrame from wide to long format
+income_long = pd.wide_to_long(income_wide, stubnames='pinc', i='state', j='year', sep='.')
+income_long.head()
+```
+
+Notice that DataFrame has one column, named pinc. State and year variables are used to generate a `Multi.Index` for the DataFrame. We can use  the `reset_index` method turn them back to data columns.
+
+```{python}
+# Resetting the index to convert Multi.Index to columns
+income_long = income_long.reset_index()
+income_long.head()
+```
+
+The DataFrame is currently sorted by year and state (year is the slower index). Let us sort it by state and year (with state as the slower index). We can use the `sort_values` method to sort the DataFrame.
+
+```{python}
+# Sorting the DataFrame by state and year
+income_long = income_long.sort_values(by = ["state", "year"])
+income_long.head()
+```
+
+Notice that the index order has changed. We can reset the index again, which will add the current index as a data column. However, we can drop it from the DataFrame if needed.
+
+```{python}
+# Resetting the index and dropping the old index column
+income_long = income_long.reset_index().drop("index", axis = 1)
+income_long.head()
+```
+
+Finally, we will check the data type of each column.
+
+```{python}
+# Checking the data types of the columns
+income_long.dtypes
+```
+
+Next, we will consider the state expenditure data provided by the Bureau of Economic Analysis. The data cover the period from 1993 to 2015, with one CSV file for each year. We will first generate a list of filenames and then sort the list. 
+
+```{python}
+# Generating a list of filenames for the expenditure data
+file_list = os.listdir('data/expenditure/')
+file_list.sort()
+file_list
+```
+
+We can now stack these datasets in a `for` loop, however, we must be aware of non-uniformity of column names across years. Indeed, although the order of columns are uniform across years, the names are not. Hence, we will rename the columns after importing them.
+
+```{python}
+# Importing the expenditure data from multiple CSV files
+tmpnames = ['state','year','tot_revenue','taxes','tot_expnd','education','public_welfare','hospital','health']
+expenditure = pd.read_csv('data/expenditure/' + file_list[0], header=0) # import the initial year
+expenditure.columns = tmpnames
+
+for i in range(1, len(file_list)):
+    tmpframe = pd.read_csv('data/expenditure/' + file_list[i], header=0)
+    tmpframe.columns = tmpnames
+    expenditure = pd.concat([expenditure, tmpframe], axis=0)
+
+expenditure.head()
+```
+
+Expenditure dataset is sorted by year and state (with year as the slower index). Let us sort it by state and year (with state as the slower index).
+
+```{python}
+# Sorting the expenditure DataFrame by state and year
+expenditure = expenditure.sort_values(by = ["state", "year"])
+expenditure = expenditure.reset_index().drop("index", axis = 1)
+expenditure.head()
+```
+
+We must check the data type for all columns to make sure that expenditure variables are numeric.
+
+```{python}
+# Checking the data types of the columns in the expenditure DataFrame
+expenditure.dtypes
+```
+
+Unfortunately, `dtype` is object for all expenditure variables. This is due to `,` in those columns. We need to convert these columns to numeric type by dropping `,` and then resetting `dtype` to numeric. 
+
+```{python}
+# Converting expenditure columns to numeric by removing commas
+columns = ['tot_revenue','taxes','tot_expnd','education','public_welfare','hospital','health']
+expenditure[columns] = expenditure[columns].replace(",", "", regex = True).astype('int')
+expenditure.dtypes
+```
+
+We can now merge *income* and *expenditure* datasets on *state* and *year*. Pandas `merge()` and `join()` methods use a set of rules known as relational algebra to combine data. If the key columns are named the same in the left and right DataFrames, a value for `on` argument can be provided. If the key columns are named differently, we can specify the key columns for merge using `left_on` and `right_on` arguments corresponding to left and right DataFrames. Similarly, if left and right DataFrames have indices set, you can use `left_index` and `right_index` arguments. 
+
+```{python}
+# Merging the income and expenditure DataFrames on state and year
+final_df = pd.merge(income_long, expenditure, on = ["state", "year"])
+final_df.head()
+```
+
+## Further Readings 
+In this section, we introduce commonly used data structures and manipulation tools from the `pandas` module that are useful for econometric analysis. For further reading on pandas data structures and manipulation tools, we refer the reader to @Sheppard2021, @Wes2022, and @Jake2023.

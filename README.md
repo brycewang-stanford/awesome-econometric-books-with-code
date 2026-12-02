@@ -252,6 +252,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python ≥
 
 # 生成 notebook
 .venv/bin/python tools/build_notebooks.py books/wooldridge-introductory-econometrics
+
+# 下载原书自带的代码，放进各书的 original/（不带参数则下载全部）
+.venv/bin/python tools/fetch_original.py books/causal-inference-what-if
 ```
 
 ## 仓库结构
@@ -262,10 +265,12 @@ books/<book>/
 ├── chNN_<topic>.py    每章一个 StatsPAI 脚本（jupytext percent 格式）
 ├── notebooks/         同一批脚本的运行结果
 ├── stata/chNN.do      Stata 参照运行
+├── original/          原书自带的代码（由 fetch_original.py 下载，版权归原作者）
 └── parity/            Stata 导出的数字和 PARITY.md
 tools/
 ├── compare.py         StatsPAI 与 Stata 逐例比较
 ├── build_notebooks.py 脚本 → 已运行的 notebook
+├── fetch_original.py  把原书代码下载到各书的 original/
 └── stata/             pex / psc：把 Stata 估计结果导出为 CSV
 ```
 

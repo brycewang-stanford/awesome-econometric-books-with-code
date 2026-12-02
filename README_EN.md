@@ -260,6 +260,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python ≥
 
 # build the notebooks
 .venv/bin/python tools/build_notebooks.py books/wooldridge-introductory-econometrics
+
+# download a book's own code into its original/ folder (no argument: every book)
+.venv/bin/python tools/fetch_original.py books/causal-inference-what-if
 ```
 
 ## Repository layout
@@ -270,10 +273,12 @@ books/<book>/
 ├── chNN_<topic>.py    one StatsPAI script per chapter (jupytext percent format)
 ├── notebooks/         the same scripts, executed
 ├── stata/chNN.do      the reference run in Stata
+├── original/          the book's own code (downloaded by fetch_original.py; copyright stays with its authors)
 └── parity/            Stata's exported numbers and PARITY.md
 tools/
 ├── compare.py         StatsPAI vs Stata, example by example
 ├── build_notebooks.py scripts → executed notebooks
+├── fetch_original.py  downloads each book's own code into original/
 └── stata/             pex / psc: export Stata estimates to CSV
 ```
 

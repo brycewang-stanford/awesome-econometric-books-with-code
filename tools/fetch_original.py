@@ -7,27 +7,29 @@ Only code is kept (do-files, R, Python, notebooks, MATLAB, SAS, RATS, the
 authors' read-me files); data sets, logs and PDFs are skipped. Each folder
 gets a ``README.md`` that names the sources and their licence.
 
-Most of this code carries no licence, so it is downloaded for reading next to
-the StatsPAI version and is **not committed**: ``.gitignore`` excludes
-``original/`` except its ``README.md``. Books whose code is under an open
-licence (``REDISTRIBUTE`` below) are committed with the licence file.
+The folders are committed, so the code can be read on GitHub next to the
+StatsPAI version. Most of it carries no licence: it is copied unchanged, the
+copyright stays with its authors, and each ``README.md`` says so. Run this
+script again to pick up the authors' updates.
 """
 from __future__ import annotations
 
 import fnmatch
 import html
 import io
+import json
 import re
 import shutil
 import subprocess
 import sys
-import tarfile
 import tempfile
 import time
 import urllib.request
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
@@ -62,7 +64,8 @@ NO_LICENCE = "no licence stated (all rights reserved by the authors)"
 BOOKS: dict[str, tuple[str, list[dict]]] = {
     "causal-inference-mixtape": ("MIT (see original/LICENSE)", [
         {"kind": "github", "repo": "scunning1975/mixtape", "ref": "master",
-         "include": ["Do/*", "R/*", "python/*", "LICENSE", "training_biasadj.do"], "dest": ""},
+         "include": ["Do/*.do", "R/*.R", "python/*.py", "LICENSE", "training_biasadj.do"],
+         "dest": ""},
     ]),
     "causal-inference-what-if": (NO_LICENCE, [
         {"kind": "zip", "url": "https://miguelhernan.org/s/stata_part2.zip", "dest": "stata"},
@@ -150,8 +153,6 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
     ]),
 }
 
-REDISTRIBUTE = {"causal-inference-mixtape"}
-
 NOTE = {
     "wooldridge-introductory-econometrics":
         "The textbook has no official code. These are the Python scripts of Heiss and "
@@ -171,12 +172,21 @@ NOTE = {
 
 
 def download(url: str, tries: int = 4) -> bytes:
-    request = urllib.request.Request(url, headers={"User-Agent": UA})
+    # Dropbox answers a browser with a web page and anything else with the file
+    agent = "Mozilla/5.0" if "dropbox.com" in url else UA
+    request = urllib.request.Request(url, headers={"User-Agent": agent})
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(request, timeout=900) as r:
                 return r.read()
-        except OSError:
+        except OSError as exc:
+            # a server that omits its intermediate certificate: Python's own
+            # bundle cannot build the chain, the system's store (curl) can
+            if "CERTIFICATE_VERIFY_FAILED" in str(exc) and shutil.which("curl"):
+                run = subprocess.run(["curl", "-sfL", "-A", agent, "--max-time", "900", url],
+                                     capture_output=True)
+                if run.returncode == 0:
+                    return run.stdout
             if attempt == tries - 1:
                 raise
             time.sleep(2 ** attempt)
@@ -190,7 +200,8 @@ def wanted(path: str, include: list[str] | None) -> bool:
     if include is not None:
         return any(fnmatch.fnmatch(path, pat) for pat in include)
     low = name.lower()
-    return low.endswith(CODE) or low.startswith(NOTES)
+    return (low.endswith(CODE) or low.startswith(NOTES)
+            or ("readme" in low and low.endswith((".txt", ".md", ".rtf"))))
 
 
 def write(dest: Path, rel: str, data: bytes, flat: bool = False) -> None:
@@ -211,12 +222,17 @@ def unzip(data: bytes, dest: Path, include: list[str] | None, flat: bool) -> Non
 
 
 def fetch_github(src: dict, dest: Path) -> None:
-    data = download(f"https://codeload.github.com/{src['repo']}/tar.gz/{src['ref']}")
-    with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as tar:
-        for member in tar.getmembers():
-            rel = member.name.split("/", 1)[1] if "/" in member.name else ""
-            if member.isfile() and rel and wanted(rel, src["include"]):
-                write(dest, rel, tar.extractfile(member).read())
+    # one API call for the file list, then one raw download per file: some of
+    # these repositories are hundreds of megabytes of data and slides
+    repo, ref = src["repo"], src["ref"]
+    tree = json.loads(download(
+        f"https://api.github.com/repos/{repo}/git/trees/{ref}?recursive=1"))
+    paths = [e["path"] for e in tree["tree"]
+             if e["type"] == "blob" and wanted(e["path"], src["include"])]
+    raw = f"https://raw.githubusercontent.com/{repo}/{ref}/"
+    with ThreadPoolExecutor(8) as pool:
+        for rel, data in zip(paths, pool.map(lambda p: download(raw + quote(p)), paths)):
+            write(dest, rel, data)
 
 
 def fetch_rar(src: dict, dest: Path) -> None:
@@ -295,18 +311,21 @@ def readme(slug: str, licence: str, sources: list[dict], original: Path) -> str:
     lines = ["# Original code", ""]
     if slug in NOTE:
         lines += [NOTE[slug], ""]
-    lines += ["The code this book's StatsPAI version was written against, as published by its "
-              "authors. It is here to be read side by side with the chapter scripts one "
-              "folder up; nothing in this repository imports it.", "",
+    lines += ["The code this book's StatsPAI version was written against, as published at "
+              "the sources below. It is here to be read side by side with the chapter "
+              "scripts one folder up; nothing in this repository imports it.", "",
               "Sources:", ""]
     lines += [f"- <{u}>" for u in urls]
     lines += ["", f"Licence: {licence}.", ""]
-    if slug in REDISTRIBUTE:
-        lines += ["The files are committed to this repository under that licence."]
-    else:
-        lines += ["The files are not committed to this repository, because their licence "
-                  "does not allow redistribution. Download them with:", "",
+    if licence == NO_LICENCE:
+        lines += ["The files are copied unchanged from the sources above so that they can be "
+                  "read next to the StatsPAI version. The copyright stays with their authors; "
+                  "this repository's licence does not cover them. If you hold the rights to "
+                  "any of them and want it removed, please open an issue.", "",
+                  "To refresh them from the sources:", "",
                   "```bash", f"python tools/fetch_original.py books/{slug}", "```"]
+    else:
+        lines += ["The files are copied unchanged from the sources above, under that licence."]
     lines += ["", f"{len(files)} files as of {date.today().isoformat()}.", ""]
     return "\n".join(lines)
 
