@@ -50,17 +50,17 @@ do 文件和一份一致性报告。“完全一致”指系数、标准误、N 
 目前唯一未解决的是例 17.5（Heckman 两步法）：系数完全相同，但 StatsPAI
 报告的 N 是 428（被选择的样本），Stata 报告的是 753（probit 用的样本）。
 复现过程中发现的 StatsPAI 问题汇总在
-[StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape.md)、
+[StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape-done.md)、
 [StatsPAI问题汇总-mastering-metrics.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics.md)、
 [StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics.md)、
 [StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd.md)、
 [StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics.md)、
 [StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata.md)、
-[StatsPAI问题汇总-causal-inference-what-if.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if.md)、
-[StatsPAI问题汇总-stock-watson.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson.md)、
-[StatsPAI问题汇总-the-effect.md](StatsPAI-problems/StatsPAI问题汇总-the-effect.md)、
-[StatsPAI问题汇总-hansen-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics.md) 和
-[StatsPAI问题汇总-wooldridge-cross-section-panel.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel.md)。
+[StatsPAI问题汇总-causal-inference-what-if-done.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if-done.md)、
+[StatsPAI问题汇总-stock-watson-done.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson-done.md)、
+[StatsPAI问题汇总-the-effect-done.md](StatsPAI-problems/StatsPAI问题汇总-the-effect-done.md)、
+[StatsPAI问题汇总-hansen-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics-done.md) 和
+[StatsPAI问题汇总-wooldridge-cross-section-panel-done.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel-done.md)。
 
 ## 优先清单：已翻译为 StatsPAI 的教材
 

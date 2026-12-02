@@ -12,7 +12,7 @@ Compared: coefficients, standard errors, N, test statistics, `margins`,
 matching and weighting estimators, `rdrobust` and `rddensity` output,
 sensitivity bounds and the summaries of the simulations. Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-the-effect.md`](../../StatsPAI-problems/StatsPAI问题汇总-the-effect.md).
+[`StatsPAI问题汇总-the-effect-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-the-effect-done.md).
 
 The difference is not a wrong number in StatsPAI:
 

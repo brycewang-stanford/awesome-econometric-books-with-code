@@ -52,17 +52,17 @@ coefficients, standard errors, N and test statistics agree to a relative
 one open case in Wooldridge is Example 17.5 (Heckman two-step): the
 coefficients are identical, but StatsPAI reports N = 428 (the selected sample)
 while Stata reports 753 (the probit sample). StatsPAI issues found along the
-way are collected in [StatsPAI问题汇总-Wooldridge-Mixtape.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape.md),
+way are collected in [StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape-done.md),
 [StatsPAI问题汇总-mastering-metrics.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics.md),
 [StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics.md),
 [StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd.md),
 [StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics.md),
 [StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata.md),
-[StatsPAI问题汇总-causal-inference-what-if.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if.md),
-[StatsPAI问题汇总-stock-watson.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson.md),
-[StatsPAI问题汇总-the-effect.md](StatsPAI-problems/StatsPAI问题汇总-the-effect.md),
-[StatsPAI问题汇总-hansen-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics.md) and
-[StatsPAI问题汇总-wooldridge-cross-section-panel.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel.md) (in Chinese).
+[StatsPAI问题汇总-causal-inference-what-if-done.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if-done.md),
+[StatsPAI问题汇总-stock-watson-done.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson-done.md),
+[StatsPAI问题汇总-the-effect-done.md](StatsPAI-problems/StatsPAI问题汇总-the-effect-done.md),
+[StatsPAI问题汇总-hansen-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics-done.md) and
+[StatsPAI问题汇总-wooldridge-cross-section-panel-done.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel-done.md) (in Chinese).
 
 ## Priority list: books translated into StatsPAI
 

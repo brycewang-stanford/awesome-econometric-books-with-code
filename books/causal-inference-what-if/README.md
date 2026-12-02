@@ -14,7 +14,7 @@ standardized means, weight distributions, Kaplan–Meier and model-based
 survival curves, the g-estimation grid, and every bootstrap replication's
 summary (mean, standard error, percentile limits). Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-causal-inference-what-if.md`](../../StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if.md).
+[`StatsPAI问题汇总-causal-inference-what-if-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if-done.md).
 
 None of the three is a wrong number in StatsPAI:
 
