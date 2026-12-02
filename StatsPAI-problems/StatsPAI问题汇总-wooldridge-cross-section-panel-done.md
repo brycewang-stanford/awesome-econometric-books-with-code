@@ -21,6 +21,19 @@ C3 里有半句原说法不准确（按方程命名的结果 1.46.6 就有），
 | C3 | `sureg` 结果做不了跨方程检验 | 部分修复 | 新增 `params` / `std_errors`（`方程:变量`）；仍无联合协方差矩阵，跨方程 `sp.test` 报 `MethodIncompatibility`；常数项仍排最前 |
 | C1 | `sp.panel(method="re")` 不报告 σ_u、σ_e、ρ、θ | 已修 | `model_info`：1.3900287、0.4977442、0.8863498、0.7975426，与 Stata 一致（1.46.6 没有这些键） |
 
+## 处理结果（StatsPAI main，2026-12-02）
+
+随 1.47.0 之后的下一个版本发布。测试在 StatsPAI 的 `tests/test_book_problems_dec02.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| B1 | 已修 | `method="be"` 删掉在个体均值上共线的列并告警，记入 `model_info["omitted"]`；`re`、`pooled` 遇到完全共线的列同样处理。系数与手动删列后相同 |
+| C2 | 已修 | `sp.survreg(..., metric="ph")` 给出 `streg, nohr` 的比例风险形式（Weibull、指数），含 `ln_p`，与 Stata 18 一致到 2e-10。没有另设 `stset` / `streg` 入口 |
+| C3 | 已修 | `SURResult.vcov` 是全系统的联合协方差，`sp.test` / `sp.lincom` / `sp.nlcom` 可做跨方程约束（`nlcom [y1]x1/[y2]x1` 与 Stata 一致到 1e-10）。常数项仍在每个方程最前 |
+| D1 | 说明 | 使用说明，已在迁移表 |
+| D2 | 已修（2026-11-29，26c2d19cb） | IV 系数顺序改为 Intercept、内生、外生 |
+| C1 | 已修（1.47.0） | 见原条目 |
+
 ## 总体结果
 
 | 章 | 内容 | ✅ | ❌ |

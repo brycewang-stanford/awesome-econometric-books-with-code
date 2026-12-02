@@ -15,6 +15,16 @@
 | C1 | `sp.sumstats` 只支持固定分位数 | 仍存在 | `stats=["p55"]` 报 `unknown statistic(s) ['p55']`；`sp.stata("_pctile ...")` 可算 |
 | C3 | `sp.panel` 没有 `areg` 式调整 R² | 仍存在 | FE 结果里没有；`sp.feols(...).r2_adj` 有（0.889129） |
 
+## 处理结果（StatsPAI main，2026-12-02）
+
+随 1.47.0 之后的下一个版本发布。测试在 StatsPAI 的 `tests/test_book_problems_dec02.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| C1 | 已修 | `sp.sumstats(stats=["p55", "p2.5"], percentile_method="stata")` 接受任意分位数；420 × 55% 这种整数位置按 Stata 规则取两个值的平均。`sp.stata("_pctile x, p(5(5)95)")` 接受 numlist |
+| C2 | 已修 | `sp.panel(method="fe").model_info["constant"]`：估计值和标准误，与 `xtreg, fe` 一致到 1e-11。`params` 仍只有斜率 |
+| C3 | 已修 | `model_info["r2_lsdv"]`、`["r2_adj_lsdv"]`，即 `areg` 的 `e(r2)`、`e(r2_a)` |
+
 ## A. 算错的数值
 
 本书范围内**没有发现** StatsPAI 算错的数值。

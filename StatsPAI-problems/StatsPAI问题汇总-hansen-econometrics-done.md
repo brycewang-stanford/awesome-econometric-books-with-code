@@ -23,6 +23,19 @@ D 节（D1–D4）不是 StatsPAI 的错误，不列入下表；重跑后这几�
 | C1 | 离散选择模型后没有按备选项的边际效应 | 仍存在 | `clogit` 后 `sp.margins` 报 `MethodIncompatibility`；`mprobit` 后报 `'air' is not in the data` |
 | C2 | 没有 `cmclogit` 的案例变量写法 | 仍存在 | `sp.clogit(case_vars=, alt=, base=)` 为 `TypeError` |
 
+## 处理结果（StatsPAI main，2026-12-02）
+
+随 1.47.0 之后的下一个版本发布。测试在 StatsPAI 的 `tests/test_book_problems_dec02.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| B1 | 已修 | 交互项识别改用一个 Gram 矩阵判断，结论与原来逐个三元组比较完全相同（200 组随机设计逐一核对）。n = 20,000、m = 100：19.5 秒 → 首次 1.2 秒、再次 0.44 秒。二元列超过 400 个时跳过这一步 |
+| B2 | 已修 | 时间变量兼作回归元时 `cluster=` / `robust=` 正常，标准误与换一个同值列名时相同。另外 `fe`、`re`、`be`、`pooled` 不再要求 `time=`（对应 `xtset id`） |
+| C3 | 已修 | `model_info["constant"]` 给出 `xtreg, fe` 的常数项及标准误（经典和按个体聚类两种），`model_info["r2_adj_lsdv"]` 是 `areg` 的调整 R²。与 Stata 18 一致到 1e-11。`params` 仍只有斜率 |
+| C4 | 已修（2026-11-29，26c2d19cb） | `sp.panel` 的因子项现在叫 `C(t)[T.1]`，与 `sp.regress` 相同 |
+| C1 | 未做 | 离散选择模型后按备选项的边际效应是新功能，留到单独一轮 |
+| C2 | 未做 | `cmclogit` 的案例变量写法同上 |
+
 ## 总体结果
 
 | 章 | 内容 | ✅ | ⚠️ | ❌ |

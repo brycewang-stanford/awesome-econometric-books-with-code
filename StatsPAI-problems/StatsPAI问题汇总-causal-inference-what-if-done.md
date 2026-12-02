@@ -22,6 +22,22 @@
 | C3 | 文档没写清 sandwich 标准误与加权回归做法的区别 | 仍存在 | `sp.ipw` 0.487073，加权回归 `cluster` 0.525829；文档只说等于 `teffects ipw` |
 | B5 | `margins_at` / `margins` 只在估计样本上取平均，只能手写 | 撤销 | `sp.avg_predictions(m3, newdata=nhefs, variables={"qsmk": [0, 1]})` = 1.660267 / 5.178841，与书一致（1.46.6 已有） |
 
+## 处理结果（StatsPAI main，2026-12-02）
+
+随 1.47.0 之后的下一个版本发布。测试在 StatsPAI 的 `tests/test_book_problems_dec02.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| C2 | 已修（⚠️ 行为变化） | `survival_table` / `quantiles()` 的 `group` 列是数据里的原值（`0.0`、`1.0`），`table[table.group == 0]` 可用。`median_survival[1]` 与 `["1.0"]` 都能取到。原来按字符串筛选的代码要改，见 MIGRATION.md |
+| B1 | 已修 | `sp.g_estimation(weights="w_cens")` 在 NHEFS 上得 3.4458988（书中 3.445899）；`effect_modifiers=[["smokeintensity"]]` 得 2.859470 + 0.030041 × smokeintensity（书中两参数模型）。系数与 bootstrap 标准误在 `model_info["blip_coefficients"]` / `["blip_se"]`。按检验反推的网格置信区间没有做 |
+| B4 | 已修 | `sp.g_computation(..., covariates=[..., "qsmk:smokeintensity"])`：处理 × 协变量交互项随反事实取值重算；线性模型下与 b_d + b_dx·mean(x) 一致到 1e-9 |
+| B6 | 已修 | 所有收协变量列表的估计量都接受 `I(age**2)`、`age:wt`、`C(edu):age`（分类因子按公式的规则编码）。仍没有 `formula=` 参数 |
+| C1 | 已修 | 行标签有重复的数据框（`df.sample(n, replace=True)`）视为同一设定的重抽样：不再累计设定数，删行提示每个函数和缺失列组合只出一次。重抽样后 `reset_index` 的数据框识别不出来，那种情况用 `sp.silence` |
+| C3 | 已修（文档） | `sp.ipw` 的 docstring 和迁移表写明 sandwich 标准误与"先算权重再加权回归"的区别 |
+| B2 | 未做 | 结构嵌套 AFT 模型的 g-estimation 是一个新估计量，书中的估计方程还是阶梯函数（见 D1），需要单独设计和对照，留到单独一轮 |
+| B3 | 未做 | 生存结局的参数化 g-formula / 标准化生存曲线同样是新功能，留到单独一轮 |
+| B5 | 无需处理 | 已撤销 |
+
 ## A. 数值错误
 
 本书没有发现 StatsPAI 给出错误数值的情况。`sp.regress`（含 `weights=` + `cluster=`）、`sp.logit`

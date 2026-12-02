@@ -20,6 +20,17 @@
 | C6 | Stata `x(#2)` 不分组，迁移易踩坑 | 撤销 | 不是 StatsPAI 的问题，文档已写明 |
 | C7 | `sp.glmnet` 的标准化与 λ 网格与 Stata 不同 | 撤销 | 网格相同；同一 λ 下系数差 < 5e-7 |
 
+## 处理结果（StatsPAI main，2026-12-02）
+
+随 1.47.0 之后的下一个版本发布。测试在 StatsPAI 的 `tests/test_book_problems_dec02.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| C2 | 已修 | `sp.match(method="cem")` 的 `matched_data` 新增 `cem_weights` 列（处理组 1，控制组权重和等于匹配到的控制组数），与 `sp.stata("cem ...")` 给出的列逐行相同。`result.weights` 返回匹配权重，不再报 synthetic-control 的提示 |
+| C5 | 不改默认，补文档 | 改默认值会让现有代码的标准误静默变化。迁移表和 docstring 写明 `teffects ipw` 对应 `se_method="sandwich"` |
+| C1 | 未做 | Mantel–Haenszel 敏感性界（`rmhbounds`）是新功能，留到单独一轮 |
+| B1、C3、C4、C6、C7 | 无需处理 | 已撤销 |
+
 ## A. 数值错误
 
 本书未发现 StatsPAI 给出错误数值的情况。下面的 3 处差异都有明确原因。

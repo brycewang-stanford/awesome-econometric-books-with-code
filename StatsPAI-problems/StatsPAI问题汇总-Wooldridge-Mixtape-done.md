@@ -9,6 +9,24 @@
 
 每条问题下的复现代码都已在本机独立重跑确认。
 
+## 处理结果（StatsPAI main，2026-12-02）
+
+"还要改的" 13 条在 StatsPAI main 上逐条处理完毕，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_problems_dec02.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| C16 | 已修 | `sp.feols` 删掉后面的共线列并告警，`model_info["omitted"] == ["x2"]`；x = 1.0164081685691（SE 0.1127263960878），与 `reghdfe` 一致。`sp.fast.feols` 仍然拒绝（有意的设计） |
+| C13 | 已修 | `sp.panel(..., method="hdfe", robust=True)` 等于 `vce="robust"`（HC1，对应 `areg, robust`）；与 `vce=` 同时传会报错。`method="fe"` 的 `robust="robust"` 仍按个体聚类，区别写进了 docstring 和 `docs/guides/stata_defaults.md` |
+| C15 | 已修 | `sp.ksmirnov(..., exact=True)`：20 对 20、D = 0.45 得 0.0335416594061465，Stata `r(p_exact)` = 0.0335416594061412 |
+| C14 | 已修 | 新增 `b["by_type"]`（与 `b["summary"]` 是同一张表）；`b.summary()` 仍是整份结果的文字版 |
+| C1、C2、C3 | 已修（2026-11-29，commit 26c2d19cb） | 单方程常数项统一为 `Intercept`（旧名带 `DeprecationWarning` 保留到 1.49）；IV 系数顺序为 Intercept、内生、外生；`sp.panel` 用 patsy 的项名 |
+| C12 | 不改默认，补文档 | `residuals()` 默认仍返回数组：改成 Series 会让 `r1.residuals() - r2.residuals()` 这类运算按索引对齐，静默改变现有代码的结果。写回数据用 `r.residuals(as_series=True)`；与 Stata `predict` 的样本差别已写入迁移表 |
+| C11 | 不改 | 同上理由：`residuals` / `fitted_values` 保持方法，`predict()` 保持数组，`sp.test` 的 `df` 保持 `(q, df_r)` |
+| C8 | 暂缓 | 多方程模型的系数标签（heckman、zip、biprobit 等）要一起走弃用流程，单独一轮处理 |
+| C9 | 不改 | 单位根和协整检验是检验结果（`statistic`、`pvalue`、临界值），没有系数向量，加一个 `params` 只会是空的 |
+| B6 | 不改 | 见原条目 |
+| B8 | 无需再改 | 现象二是 Stata 的行为，现象三已撤销 |
+
 ## 总体结果
 
 | 教材 | 范围 | 与 Stata 一致 | 不一致 |
