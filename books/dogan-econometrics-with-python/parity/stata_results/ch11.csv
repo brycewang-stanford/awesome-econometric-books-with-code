@@ -1,0 +1,89 @@
+id,term,b,se
+sec11_1_caschool,mean_testscr, 654.1565480547618563, 19.05334764364945599
+sec11_1_caschool,min_testscr, 605.5500488000000132,0
+sec11_1_caschool,p25_testscr,                  640,0
+sec11_1_caschool,p50_testscr, 654.4499817000000803,0
+sec11_1_caschool,p75_testscr, 666.6749878000000535,0
+sec11_1_caschool,max_testscr,               706.75,0
+sec11_1_caschool,N_testscr,                  420,0
+sec11_1_caschool,mean_str, 19.64042526209523487, 1.891811787342204232
+sec11_1_caschool,min_str,                   14,0
+sec11_1_caschool,p25_str,  18.5817880649999978,0
+sec11_1_caschool,p50_str, 19.72320842499999927,0
+sec11_1_caschool,p75_str, 20.87183379999999744,0
+sec11_1_caschool,max_str, 25.79999923999999822,0
+sec11_1_caschool,N_str,                  420,0
+sec11_1_caschool,mean_expn_stu, 5312.407541038094678, 633.9370531365887018
+sec11_1_caschool,min_expn_stu,  3926.06957999999986,0
+sec11_1_caschool,p25_expn_stu, 4906.130126500000188,0
+sec11_1_caschool,p50_expn_stu, 5214.516601499999524,0
+sec11_1_caschool,p75_expn_stu, 5603.194824000000153,0
+sec11_1_caschool,max_expn_stu, 7711.506835999999566,0
+sec11_1_caschool,N_expn_stu,                  420,0
+sec11_1_caschool,mean_el_pct, 15.76815515869761875, 18.28592746753827925
+sec11_1_caschool,min_el_pct,                    0,0
+sec11_1_caschool,p25_el_pct, 1.939866006499999962,0
+sec11_1_caschool,p50_el_pct, 8.777633666999999917,0
+sec11_1_caschool,p75_el_pct, 23.00052356999999859,0
+sec11_1_caschool,max_el_pct, 85.53971862999999587,0
+sec11_1_caschool,N_el_pct,                  420,0
+sec11_2_tsdata,mean_YGROWTH, 2.986647939849138123, 3.299308982638295085
+sec11_2_tsdata,min_YGROWTH,-8.542507219000000873,0
+sec11_2_tsdata,p25_YGROWTH, 1.377123376500000163,0
+sec11_2_tsdata,p50_YGROWTH, 3.012441821000000353,0
+sec11_2_tsdata,p75_YGROWTH, 4.595529482499999929,0
+sec11_2_tsdata,max_YGROWTH, 15.25744566000000013,0
+sec11_2_tsdata,N_YGROWTH,                  232,0
+sec11_2_tsdata,mean_RSPREAD, 1.548060344823275702, 1.184883756474917949
+sec11_2_tsdata,min_RSPREAD,-1.429999999999999938,0
+sec11_2_tsdata,p25_RSPREAD,  .641666666500000038,0
+sec11_2_tsdata,p50_RSPREAD, 1.595000000000000195,0
+sec11_2_tsdata,p75_RSPREAD, 2.575000000000000178,0
+sec11_2_tsdata,max_RSPREAD, 3.799999999999999822,0
+sec11_2_tsdata,N_RSPREAD,                  232,0
+sec11_2_last,YGROWTH, 2.504579324999999912,0
+sec11_2_last,RSPREAD, 1.163333332999999969,0
+sec11_2_last,recession_quarters,                   38,0
+sec11_2_last,T,                  232,0
+sec11_3_cig,mean_packpc, 109.1824238697687406, 25.87130493016255173
+sec11_3_cig,min_packpc,  49.2721977233887003,0
+sec11_3_cig,p25_packpc, 92.43397140502929688,0
+sec11_3_cig,p50_packpc, 110.1606597900390057,0
+sec11_3_cig,p75_packpc, 123.8375396728515057,0
+sec11_3_cig,max_packpc, 197.9939880371090055,0
+sec11_3_cig,N_packpc,                   96,0
+sec11_3_cig,mean_avgprs, 143.4479383627573554, 43.88744411123565925
+sec11_3_cig,min_avgprs, 84.96799468994140625,0
+sec11_3_cig,p25_avgprs, 102.6348304748535014,0
+sec11_3_cig,p50_avgprs, 137.7203826904300001,0
+sec11_3_cig,p75_avgprs, 176.1547012329099857,0
+sec11_3_cig,max_avgprs, 240.8496704101559942,0
+sec11_3_cig,N_avgprs,                   96,0
+sec11_3_cig,mean_taxs, 48.32614968220391916, 19.33221453524034317
+sec11_3_cig,min_taxs,  21.2679996490479013,0
+sec11_3_cig,p25_taxs, 34.76975059509280186,0
+sec11_3_cig,p50_taxs, 41.04874992370605469,0
+sec11_3_cig,p75_taxs, 59.83604240417480469,0
+sec11_3_cig,max_taxs,  112.633003234862997,0
+sec11_3_cig,N_taxs,                   96,0
+sec11_3_cig_1995,mean_packpc, 96.32810743649798724, 23.78210236062917105
+sec11_3_cig_1995,min_packpc,  49.2721977233887003,0
+sec11_3_cig_1995,p25_packpc, 80.08916854858395595,0
+sec11_3_cig_1995,p50_packpc, 92.83717727661135655,0
+sec11_3_cig_1995,p75_packpc, 109.8615379333494957,0
+sec11_3_cig_1995,max_packpc, 172.6477813720699999,0
+sec11_3_cig_1995,N_packpc,                   48,0
+sec11_3_cig_1995,mean_avgprs, 183.2492396036783759, 24.04968452247542743
+sec11_3_cig_1995,min_avgprs, 145.9796752929690058,0
+sec11_3_cig_1995,p25_avgprs, 166.5794219970699999,0
+sec11_3_cig_1995,p50_avgprs, 176.1547012329099857,0
+sec11_3_cig_1995,p75_avgprs, 198.5418319702145027,0
+sec11_3_cig_1995,max_avgprs, 240.8496704101559942,0
+sec11_3_cig_1995,N_avgprs,                   48,0
+sec11_3_cig_1995,mean_taxs, 61.86729383468627219, 18.47740838310940248
+sec11_3_cig_1995,min_taxs, 34.43625640869139914,0
+sec11_3_cig_1995,p25_taxs,                 48.5,0
+sec11_3_cig_1995,p50_taxs, 59.83604240417480469,0
+sec11_3_cig_1995,p75_taxs, 74.78107833862304688,0
+sec11_3_cig_1995,max_taxs,  112.633003234862997,0
+sec11_3_cig_1995,N_taxs,                   48,0

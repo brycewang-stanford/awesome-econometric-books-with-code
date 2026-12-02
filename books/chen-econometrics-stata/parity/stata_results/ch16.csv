@@ -1,0 +1,193 @@
+id,term,b,se
+sec16_1_summ,mean_year, 1964.630215827338134, 28.05466138008743116
+sec16_1_summ,min_year,                 1914,0
+sec16_1_summ,p25_year,                 1940,0
+sec16_1_summ,p50_year,                 1966,0
+sec16_1_summ,p75_year,                 1988,0
+sec16_1_summ,max_year,                 2010,0
+sec16_1_summ,N_year,                 1390,0
+sec16_1_summ,mean_margin, 7.171158507645324143, 34.32488439918085987
+sec16_1_summ,min_margin,                 -100,0
+sec16_1_summ,p25_margin,-12.20631299999999975,0
+sec16_1_summ,p50_margin, 2.165648449999999947,0
+sec16_1_summ,p75_margin, 22.77306000000000097,0
+sec16_1_summ,max_margin,                  100,0
+sec16_1_summ,N_margin,                 1390,0
+sec16_1_summ,mean_vote, 52.66626790470315456, 18.12219436931167138
+sec16_1_summ,min_vote,                    0,0
+sec16_1_summ,p25_vote, 42.67133299999999707,0
+sec16_1_summ,p50_vote, 50.54752299999999821,0
+sec16_1_summ,p75_vote, 61.34895699999999863,0
+sec16_1_summ,max_vote,                  100,0
+sec16_1_summ,N_vote,                 1297,0
+sec16_1_summ,mean_class, 2.023021582733813162, .8231982569856356458
+sec16_1_summ,min_class,                    1,0
+sec16_1_summ,p25_class,                    1,0
+sec16_1_summ,p50_class,                    2,0
+sec16_1_summ,p75_class,                    3,0
+sec16_1_summ,max_class,                    3,0
+sec16_1_summ,N_class,                 1390,0
+sec16_1_summ,mean_termshouse, 1.436823104693140785,  2.35713328892538021
+sec16_1_summ,min_termshouse,                    0,0
+sec16_1_summ,p25_termshouse,                    0,0
+sec16_1_summ,p50_termshouse,                    0,0
+sec16_1_summ,p75_termshouse,                    2,0
+sec16_1_summ,max_termshouse,                   16,0
+sec16_1_summ,N_termshouse,                 1108,0
+sec16_1_summ,mean_termssenate, 4.555956678700360918, 3.720294046464541093
+sec16_1_summ,min_termssenate,                    1,0
+sec16_1_summ,p25_termssenate,                    1,0
+sec16_1_summ,p50_termssenate,                    4,0
+sec16_1_summ,p75_termssenate,                    7,0
+sec16_1_summ,max_termssenate,                   20,0
+sec16_1_summ,N_termssenate,                 1108,0
+sec16_1_summ,mean_dopen, .2471014492753623171, .4314825999742825102
+sec16_1_summ,min_dopen,                    0,0
+sec16_1_summ,p25_dopen,                    0,0
+sec16_1_summ,p50_dopen,                    0,0
+sec16_1_summ,p75_dopen,                    0,0
+sec16_1_summ,max_dopen,                    1,0
+sec16_1_summ,N_dopen,                 1380,0
+sec16_1_summ,mean_population, 3827918.925899280701, 4436949.824877649546
+sec16_1_summ,min_population,                78000,0
+sec16_1_summ,p25_population,               996408,0
+sec16_1_summ,p50_population,            2554388.5,0
+sec16_1_summ,p75_population,              4665000,0
+sec16_1_summ,max_population,             37253956,0
+sec16_1_summ,N_population,                 1390,0
+sec16_1_summ,mean_presdemvoteshlag1, 46.11974625392934257, 14.31700829806276154
+sec16_1_summ,min_presdemvoteshlag1,                    0,0
+sec16_1_summ,p25_presdemvoteshlag1, 38.74387399999999815,0
+sec16_1_summ,p50_presdemvoteshlag1, 45.48389800000000349,0
+sec16_1_summ,p75_presdemvoteshlag1, 53.09222799999999864,0
+sec16_1_summ,max_presdemvoteshlag1, 97.03408100000000047,0
+sec16_1_summ,N_presdemvoteshlag1,                 1387,0
+sec16_1_summ,mean_demvoteshlag1, 52.69047647383246158, 18.27059925983054711
+sec16_1_summ,min_demvoteshlag1,                    0,0
+sec16_1_summ,p25_demvoteshlag1,  42.7535129999999981,0
+sec16_1_summ,p50_demvoteshlag1, 50.17622800000000183,0
+sec16_1_summ,p75_demvoteshlag1, 60.60939400000000177,0
+sec16_1_summ,max_demvoteshlag1,                  100,0
+sec16_1_summ,N_demvoteshlag1,                 1349,0
+sec16_1_summ,mean_demvoteshlag2, 52.86917626131497627, 18.23913108942787531
+sec16_1_summ,min_demvoteshlag2,                    0,0
+sec16_1_summ,p25_demvoteshlag2, 43.19409199999999771,0
+sec16_1_summ,p50_demvoteshlag2, 50.19157599999999775,0
+sec16_1_summ,p75_demvoteshlag2, 60.56193749999999909,0
+sec16_1_summ,max_demvoteshlag2,                  100,0
+sec16_1_summ,N_demvoteshlag2,                 1308,0
+sec16_1_summ,mean_demvoteshfor1, 52.41856088754661158, 18.36640518868476946
+sec16_1_summ,min_demvoteshfor1,                    0,0
+sec16_1_summ,p25_demvoteshfor1, 42.49594499999999897,0
+sec16_1_summ,p50_demvoteshfor1, 50.20692400000000077,0
+sec16_1_summ,p75_demvoteshfor1, 60.71408499999999719,0
+sec16_1_summ,max_demvoteshfor1,                  100,0
+sec16_1_summ,N_demvoteshfor1,                 1341,0
+sec16_1_summ,mean_demwinprv1, .5441067457375834415, .4982354982759609752
+sec16_1_summ,min_demwinprv1,                    0,0
+sec16_1_summ,p25_demwinprv1,                    0,0
+sec16_1_summ,p50_demwinprv1,                    1,0
+sec16_1_summ,p75_demwinprv1,                    1,0
+sec16_1_summ,max_demwinprv1,                    1,0
+sec16_1_summ,N_demwinprv1,                 1349,0
+sec16_1_summ,mean_demwinprv2, .5435779816513761631, .4982878528258655182
+sec16_1_summ,min_demwinprv2,                    0,0
+sec16_1_summ,p25_demwinprv2,                    0,0
+sec16_1_summ,p50_demwinprv2,                    1,0
+sec16_1_summ,p75_demwinprv2,                    1,0
+sec16_1_summ,max_demwinprv2,                    1,0
+sec16_1_summ,N_demwinprv2,                 1308,0
+sec16_1_summ,mean_dmidterm, .5136690647482013983, .4999930077047321508
+sec16_1_summ,min_dmidterm,                    0,0
+sec16_1_summ,p25_dmidterm,                    0,0
+sec16_1_summ,p50_dmidterm,                    1,0
+sec16_1_summ,p75_dmidterm,                    1,0
+sec16_1_summ,max_dmidterm,                    1,0
+sec16_1_summ,N_dmidterm,                 1390,0
+sec16_1_summ,mean_dpresdem, .3884892086330935523, .4875821743801873054
+sec16_1_summ,min_dpresdem,                    0,0
+sec16_1_summ,p25_dpresdem,                    0,0
+sec16_1_summ,p50_dpresdem,                    0,0
+sec16_1_summ,p75_dpresdem,                    1,0
+sec16_1_summ,max_dpresdem,                    1,0
+sec16_1_summ,N_dpresdem,                 1390,0
+sec16_2_default,tau_cl, 7.414130749110114493, 1.458715988905888716
+sec16_2_default,tau_bc, 7.506502364865852428, 1.741258375323117225
+sec16_2_default,h_l, 17.75439819269359276,0
+sec16_2_default,h_r, 17.75439819269359276,0
+sec16_2_default,b_l, 28.02808858771229339,0
+sec16_2_default,b_r, 28.02808858771229339,0
+sec16_2_default,N_h_l,                  360,0
+sec16_2_default,N_h_r,                  323,0
+sec16_2_default,_N,                 1297,
+sec16_2_all,tau_cl, 7.414130749110114493, 1.458715988905888716
+sec16_2_all,tau_bc, 7.506502364865852428, 1.741258375323117225
+sec16_2_all,h_l, 17.75439819269359276,0
+sec16_2_all,h_r, 17.75439819269359276,0
+sec16_2_all,b_l, 28.02808858771229339,0
+sec16_2_all,b_r, 28.02808858771229339,0
+sec16_2_all,N_h_l,                  360,0
+sec16_2_all,N_h_r,                  323,0
+sec16_2_all,_N,                 1297,
+sec16_3_uniform,tau_cl, 7.202474976215967217, 1.612891457169479903
+sec16_3_uniform,tau_bc, 7.593472899307016633, 1.852108312206994345
+sec16_3_uniform,h_l, 11.59686730438599511,0
+sec16_3_uniform,h_r, 11.59686730438599511,0
+sec16_3_uniform,b_l, 22.94418390335470548,0
+sec16_3_uniform,b_r, 22.94418390335470548,0
+sec16_3_uniform,N_h_l,                  271,0
+sec16_3_uniform,N_h_r,                  235,0
+sec16_3_uniform,_N,                 1297,
+sec16_3_msetwo,tau_cl, 7.453606979424108658, 1.497152331481830023
+sec16_3_msetwo,tau_bc, 7.533526119074593907, 1.759483228869411331
+sec16_3_msetwo,h_l, 16.16981983417069912,0
+sec16_3_msetwo,h_r,   18.126468701984642,0
+sec16_3_msetwo,b_l, 27.10388967470377253,0
+sec16_3_msetwo,b_r, 29.34356217544252488,0
+sec16_3_msetwo,N_h_l,                  336,0
+sec16_3_msetwo,N_h_r,                  326,0
+sec16_3_msetwo,_N,                 1297,
+sec16_3_cerrd,tau_cl, 7.631561831600208734, 1.680061049517856064
+sec16_3_cerrd,tau_bc, 7.681694159769534735, 1.840581943888352612
+sec16_3_cerrd,h_l, 12.40677645337000179,0
+sec16_3_cerrd,h_r, 12.40677645337000179,0
+sec16_3_cerrd,b_l, 28.02808858771229339,0
+sec16_3_cerrd,b_r, 28.02808858771229339,0
+sec16_3_cerrd,N_h_l,                  284,0
+sec16_3_cerrd,N_h_r,                  248,0
+sec16_3_cerrd,_N,                 1297,
+sec16_3_certwo,tau_cl, 8.017538028246747217, 1.718838711722348922
+sec16_3_certwo,tau_bc, 8.066533235737594509, 1.868307509359435237
+sec16_3_certwo,h_l, 11.29947282901330929,0
+sec16_3_certwo,h_r, 12.66677938805495529,0
+sec16_3_certwo,b_l, 27.10388967470377253,0
+sec16_3_certwo,b_r, 29.34356217544252488,0
+sec16_3_certwo,N_h_l,                  266,0
+sec16_3_certwo,N_h_r,                  252,0
+sec16_3_certwo,_N,                 1297,
+sec16_4_covs,tau_cl,  6.84987534209146709, 1.406723638059064641
+sec16_4_covs,tau_bc, 6.988432413388829367, 1.663565553731595204
+sec16_4_covs,h_l,  18.0333645908842044,0
+sec16_4_covs,h_r,  18.0333645908842044,0
+sec16_4_covs,b_l, 28.98823088524364167,0
+sec16_4_covs,b_r, 28.98823088524364167,0
+sec16_4_covs,N_h_l,                  315,0
+sec16_4_covs,N_h_r,                  283,0
+sec16_4_covs,_N,                 1108,
+sec16_5_population,tau_cl, -318527.759679922834, 653593.5673181521706
+sec16_5_population,tau_bc,-371299.4321570917964, 779807.8913440700853
+sec16_5_population,h_l, 20.76305247633237627,0
+sec16_5_population,h_r, 20.76305247633237627,0
+sec16_5_population,b_l,   33.202427155009552,0
+sec16_5_population,b_r,   33.202427155009552,0
+sec16_5_population,N_h_l,                  412,0
+sec16_5_population,N_h_r,                  378,0
+sec16_5_population,_N,                 1390,
+sec16_6_rddensity,f_l, .0216859146533429983, .0032884781342751002
+sec16_6_rddensity,f_r, .0181377072528708001, .0023705365744221001
+sec16_6_rddensity,T_q,-.8752730140883900889,0
+sec16_6_rddensity,pv_q,  .381425373754024688,0
+sec16_6_rddensity,h_l, 19.84110843648533873,0
+sec16_6_rddensity,h_r, 27.11878666390611059,0
+sec16_6_rddensity,N_h_l,                  408,0
+sec16_6_rddensity,N_h_r,                  460,0

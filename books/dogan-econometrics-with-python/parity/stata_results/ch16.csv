@@ -1,0 +1,114 @@
+id,term,b,se
+sec16_1_summ,mean_str, 19.64042526199704142, 1.891811787233675712
+sec16_1_summ,min_str,                   14,0
+sec16_1_summ,p25_str, 18.58178806304931641,0
+sec16_1_summ,p50_str, 19.72320842742919922,0
+sec16_1_summ,p75_str, 20.87183380126953125,0
+sec16_1_summ,max_str, 25.79999923706054688,0
+sec16_1_summ,N_str,                  420,0
+sec16_1_summ,mean_el_pct, 15.76815515863043871, 18.28592746747183284
+sec16_1_summ,min_el_pct,                    0,0
+sec16_1_summ,p25_el_pct, 1.939866006374359131,0
+sec16_1_summ,p50_el_pct,   8.7776336669921875,0
+sec16_1_summ,p75_el_pct, 23.00052356719970703,0
+sec16_1_summ,max_el_pct,  85.5397186279296875,0
+sec16_1_summ,N_el_pct,                  420,0
+sec16_1_summ,mean_testscr, 654.1565480550129905, 19.05334764361878541
+sec16_1_summ,min_testscr,     605.550048828125,0
+sec16_1_summ,p25_testscr,                  640,0
+sec16_1_summ,p50_testscr,  654.449981689453125,0
+sec16_1_summ,p75_testscr,   666.67498779296875,0
+sec16_1_summ,max_testscr,               706.75,0
+sec16_1_summ,N_testscr,                  420,0
+sec16_1_corr,str_el, .1876423678544928142,0
+sec16_1_corr,str_testscr,-.2263627510868653492,0
+sec16_1_corr,el_testscr,-.6441237364147781586,0
+sec16_2_m1,str,-2.279808287023457947, .4798255668807792085
+sec16_2_m1,_cons, 698.9329523279786827, 9.467491444186752148
+sec16_2_m1,_N,                  420,
+sec16_2_m2,str,-1.101295888867612094, .3802783159072706809
+sec16_2_m2,el_pct, -.649776776653133159, .0393425491675217023
+sec16_2_m2,_cons,  686.032248684403271,  7.41131248416844457
+sec16_2_m2,_N,                  420,
+sec16_3_ser,ser1, 18.58096749678702153,0
+sec16_3_ser,ser2, 14.46448495571010362,0
+sec16_3_fit,ser, 14.46448495571010362,0
+sec16_3_fit,rmse, 14.41273350194219738,0
+sec16_3_fit,r2, .4264313614327718271,0
+sec16_3_fit,r2a, .4236804327106268309,0
+sec16_2_fwl,r_str,-1.101295888867610095, .3793696447976608876
+sec16_2_fwl,_N,                  420,
+sec16_4_sim,mean_b0, .5002859868794039544,0
+sec16_4_sim,sd_b0, .2480108748898252891,0
+sec16_4_sim,mean_b1, 1.499156684315205101,0
+sec16_4_sim,sd_b1, .0836794089037811995,0
+sec16_4_sim,mean_b2,   1.0004830991268161,0
+sec16_4_sim,sd_b2, .0828893138545739039,0
+sec16_5_summ,mean_ahe, 25.21372175823229966, 17.28896333416853182
+sec16_5_summ,min_ahe,                    2,0
+sec16_5_summ,p25_ahe, 13.73626327514650036,0
+sec16_5_summ,p50_ahe,   20.192308425903299,0
+sec16_5_summ,p75_ahe,                31.25,0
+sec16_5_summ,max_ahe, 228.3653869628909945,0
+sec16_5_summ,N_ahe,                59668,0
+sec16_5_summ,mean_yrseduc, 14.09438895220218591, 2.598457269295428418
+sec16_5_summ,min_yrseduc,                    6,0
+sec16_5_summ,p25_yrseduc,                   12,0
+sec16_5_summ,p50_yrseduc,                   13,0
+sec16_5_summ,p75_yrseduc,                   16,0
+sec16_5_summ,max_yrseduc,                   20,0
+sec16_5_summ,N_yrseduc,                59668,0
+sec16_5_summ,mean_female, .4385097539719782778, .4962087022563541061
+sec16_5_summ,min_female,                    0,0
+sec16_5_summ,p25_female,                    0,0
+sec16_5_summ,p50_female,                    0,0
+sec16_5_summ,p75_female,                    1,0
+sec16_5_summ,max_female,                    1,0
+sec16_5_summ,N_female,                59668,0
+sec16_5_summ,mean_age, 42.88484614868941236, 12.58398356363055726
+sec16_5_summ,min_age,                   15,0
+sec16_5_summ,p25_age,                   33,0
+sec16_5_summ,p50_age,                   42,0
+sec16_5_summ,p75_age,                   52,0
+sec16_5_summ,max_age,                   85,0
+sec16_5_summ,N_age,                59668,0
+sec16_5_summ,mean_northeast, .1573707850103908401, .3641530494957587738
+sec16_5_summ,min_northeast,                    0,0
+sec16_5_summ,p25_northeast,                    0,0
+sec16_5_summ,p50_northeast,                    0,0
+sec16_5_summ,p75_northeast,                    0,0
+sec16_5_summ,max_northeast,                    1,0
+sec16_5_summ,N_northeast,                59668,0
+sec16_5_summ,mean_midwest, .1950626801635717555, .3962522712401017055
+sec16_5_summ,min_midwest,                    0,0
+sec16_5_summ,p25_midwest,                    0,0
+sec16_5_summ,p50_midwest,                    0,0
+sec16_5_summ,p75_midwest,                    0,0
+sec16_5_summ,max_midwest,                    1,0
+sec16_5_summ,N_midwest,                59668,0
+sec16_5_summ,mean_south, .3698632432794797809, .4827715097601726346
+sec16_5_summ,min_south,                    0,0
+sec16_5_summ,p25_south,                    0,0
+sec16_5_summ,p50_south,                    0,0
+sec16_5_summ,p75_south,                    1,0
+sec16_5_summ,max_south,                    1,0
+sec16_5_summ,N_south,                59668,0
+sec16_5_summ,mean_west, .2777032915465575957, .4478699980328083585
+sec16_5_summ,min_west,                    0,0
+sec16_5_summ,p25_west,                    0,0
+sec16_5_summ,p50_west,                    0,0
+sec16_5_summ,p75_west,                    1,0
+sec16_5_summ,max_west,                    1,0
+sec16_5_summ,N_west,                59668,0
+sec16_5_ols,yrseduc, 2.980744337179296988, .0241097839370457007
+sec16_5_ols,female,-6.367179457664143172, .1259441615657884983
+sec16_5_ols,northeast, 1.105425523004186061,  .197040552897056187
+sec16_5_ols,midwest,-1.381979586289588946, .1840802214620123056
+sec16_5_ols,south,-1.107861835693630947, .1564548301337536085
+sec16_5_ols,_cons,-13.50060966820857011, .3558225229617160146
+sec16_5_ols,_N,                59668,
+sec16_6_trap,yrseduc, 2.980744337179301429,0
+sec16_6_trap,female,-6.367179457664132514,0
+sec16_6_trap,ne_minus_south, 2.213287358697352047,0
+sec16_6_trap,r2, .2256990800984042256,0
+sec16_6_trap,ser, 15.21395187779646818,0

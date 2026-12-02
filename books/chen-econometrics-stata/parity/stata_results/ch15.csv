@@ -1,0 +1,285 @@
+id,term,b,se
+sec15_6_sum_t0,mean_age, 25.05384615384615543, 7.057744768108380029
+sec15_6_sum_t0,min_age,                   17,0
+sec15_6_sum_t0,p25_age,                   19,0
+sec15_6_sum_t0,p50_age,                   24,0
+sec15_6_sum_t0,p75_age,                   28,0
+sec15_6_sum_t0,max_age,                   55,0
+sec15_6_sum_t0,N_age,                  260,0
+sec15_6_sum_t0,mean_education, 10.08846153846153904, 1.614324612970996053
+sec15_6_sum_t0,min_education,                    3,0
+sec15_6_sum_t0,p25_education,                    9,0
+sec15_6_sum_t0,p50_education,                   10,0
+sec15_6_sum_t0,p75_education,                   11,0
+sec15_6_sum_t0,max_education,                   14,0
+sec15_6_sum_t0,N_education,                  260,0
+sec15_6_sum_t0,mean_black, .8269230769230768718,  .379043392864054085
+sec15_6_sum_t0,min_black,                    0,0
+sec15_6_sum_t0,p25_black,                    1,0
+sec15_6_sum_t0,p50_black,                    1,0
+sec15_6_sum_t0,p75_black,                    1,0
+sec15_6_sum_t0,max_black,                    1,0
+sec15_6_sum_t0,N_black,                  260,0
+sec15_6_sum_t0,mean_hispanic, .1076923076923076983, .3105892729404807762
+sec15_6_sum_t0,min_hispanic,                    0,0
+sec15_6_sum_t0,p25_hispanic,                    0,0
+sec15_6_sum_t0,p50_hispanic,                    0,0
+sec15_6_sum_t0,p75_hispanic,                    0,0
+sec15_6_sum_t0,max_hispanic,                    1,0
+sec15_6_sum_t0,N_hispanic,                  260,0
+sec15_6_sum_t0,mean_married, .1538461538461538547,  .361497068701989166
+sec15_6_sum_t0,min_married,                    0,0
+sec15_6_sum_t0,p25_married,                    0,0
+sec15_6_sum_t0,p50_married,                    0,0
+sec15_6_sum_t0,p75_married,                    0,0
+sec15_6_sum_t0,max_married,                    1,0
+sec15_6_sum_t0,N_married,                  260,0
+sec15_6_sum_t0,mean_nodegree, .8346153846153846478, .3722438563166470815
+sec15_6_sum_t0,min_nodegree,                    0,0
+sec15_6_sum_t0,p25_nodegree,                    1,0
+sec15_6_sum_t0,p50_nodegree,                    1,0
+sec15_6_sum_t0,p75_nodegree,                    1,0
+sec15_6_sum_t0,max_nodegree,                    1,0
+sec15_6_sum_t0,N_nodegree,                  260,0
+sec15_6_sum_t0,mean_re74, 2107.026651235727059, 5687.905639387994597
+sec15_6_sum_t0,min_re74,                    0,0
+sec15_6_sum_t0,p25_re74,                    0,0
+sec15_6_sum_t0,p50_re74,                    0,0
+sec15_6_sum_t0,p75_re74,  278.849395751953125,0
+sec15_6_sum_t0,max_re74,        39570.6796875,0
+sec15_6_sum_t0,N_re74,                  260,0
+sec15_6_sum_t0,mean_re75,  1266.90901454045229, 3102.982087965136543
+sec15_6_sum_t0,min_re75,                    0,0
+sec15_6_sum_t0,p25_re75,                    0,0
+sec15_6_sum_t0,p50_re75,                    0,0
+sec15_6_sum_t0,p75_re75,  654.920623779296875,0
+sec15_6_sum_t0,max_re75,       23031.98046875,0
+sec15_6_sum_t0,N_re75,                  260,0
+sec15_6_sum_t0,mean_re78, 4554.801120215195624, 5483.836001448116804
+sec15_6_sum_t0,min_re78,                    0,0
+sec15_6_sum_t0,p25_re78,                    0,0
+sec15_6_sum_t0,p50_re78,   3138.7955322265625,0
+sec15_6_sum_t0,p75_re78,    7292.446044921875,0
+sec15_6_sum_t0,max_re78,          39483.53125,0
+sec15_6_sum_t0,N_re78,                  260,0
+sec15_6_sum_t1,mean_age, 25.81621621621621543, 7.155019274786175387
+sec15_6_sum_t1,min_age,                   17,0
+sec15_6_sum_t1,p25_age,                   20,0
+sec15_6_sum_t1,p50_age,                   25,0
+sec15_6_sum_t1,p75_age,                   29,0
+sec15_6_sum_t1,max_age,                   48,0
+sec15_6_sum_t1,N_age,                  185,0
+sec15_6_sum_t1,mean_education, 10.34594594594594597, 2.010650256405628333
+sec15_6_sum_t1,min_education,                    4,0
+sec15_6_sum_t1,p25_education,                    9,0
+sec15_6_sum_t1,p50_education,                   11,0
+sec15_6_sum_t1,p75_education,                   12,0
+sec15_6_sum_t1,max_education,                   16,0
+sec15_6_sum_t1,N_education,                  185,0
+sec15_6_sum_t1,mean_black, .8432432432432432901, .3645579071767287016
+sec15_6_sum_t1,min_black,                    0,0
+sec15_6_sum_t1,p25_black,                    1,0
+sec15_6_sum_t1,p50_black,                    1,0
+sec15_6_sum_t1,p75_black,                    1,0
+sec15_6_sum_t1,max_black,                    1,0
+sec15_6_sum_t1,N_black,                  185,0
+sec15_6_sum_t1,mean_hispanic, .0594594594594594628, .2371243705263807178
+sec15_6_sum_t1,min_hispanic,                    0,0
+sec15_6_sum_t1,p25_hispanic,                    0,0
+sec15_6_sum_t1,p50_hispanic,                    0,0
+sec15_6_sum_t1,p75_hispanic,                    0,0
+sec15_6_sum_t1,max_hispanic,                    1,0
+sec15_6_sum_t1,N_hispanic,                  185,0
+sec15_6_sum_t1,mean_married, .1891891891891891997, .3927216791492360026
+sec15_6_sum_t1,min_married,                    0,0
+sec15_6_sum_t1,p25_married,                    0,0
+sec15_6_sum_t1,p50_married,                    0,0
+sec15_6_sum_t1,p75_married,                    0,0
+sec15_6_sum_t1,max_married,                    1,0
+sec15_6_sum_t1,N_married,                  185,0
+sec15_6_sum_t1,mean_nodegree, .7081081081081080919, .4558665770543017248
+sec15_6_sum_t1,min_nodegree,                    0,0
+sec15_6_sum_t1,p25_nodegree,                    0,0
+sec15_6_sum_t1,p50_nodegree,                    1,0
+sec15_6_sum_t1,p75_nodegree,                    1,0
+sec15_6_sum_t1,max_nodegree,                    1,0
+sec15_6_sum_t1,N_nodegree,                  185,0
+sec15_6_sum_t1,mean_re74, 2095.573693352776445, 4886.620354485088683
+sec15_6_sum_t1,min_re74,                    0,0
+sec15_6_sum_t1,p25_re74,                    0,0
+sec15_6_sum_t1,p50_re74,                    0,0
+sec15_6_sum_t1,p75_re74,    1291.468017578125,0
+sec15_6_sum_t1,max_re74,        35040.0703125,0
+sec15_6_sum_t1,N_re74,                  185,0
+sec15_6_sum_t1,mean_re75, 1532.055313069111662, 3219.250879129820987
+sec15_6_sum_t1,min_re75,                    0,0
+sec15_6_sum_t1,p25_re75,                    0,0
+sec15_6_sum_t1,p50_re75,                    0,0
+sec15_6_sum_t1,p75_re75,   1817.2840576171875,0
+sec15_6_sum_t1,max_re75,      25142.240234375,0
+sec15_6_sum_t1,N_re75,                  185,0
+sec15_6_sum_t1,mean_re78,  6349.14350206529798, 7867.402182534705389
+sec15_6_sum_t1,min_re78,                    0,0
+sec15_6_sum_t1,p25_re78,   485.22979736328125,0
+sec15_6_sum_t1,p50_re78,     4232.30908203125,0
+sec15_6_sum_t1,p75_re78,      9642.9990234375,0
+sec15_6_sum_t1,max_re78,        60307.9296875,0
+sec15_6_sum_t1,N_re78,                  185,0
+sec15_6_tab_exp1,age, 25.05384615384615543,0
+sec15_6_tab_exp1,education, 10.08846153846153904,0
+sec15_6_tab_exp1,black, .8269230769230768718,0
+sec15_6_tab_exp1,hispanic, .1076923076923076983,0
+sec15_6_tab_exp1,married, .1538461538461538547,0
+sec15_6_tab_exp1,nodegree, .8346153846153846478,0
+sec15_6_tab_exp1,re74, 2107.026651235727059,0
+sec15_6_tab_exp1,re75,  1266.90901454045229,0
+sec15_6_tab_exp2,age, 25.81621621621621543,0
+sec15_6_tab_exp2,education, 10.34594594594594597,0
+sec15_6_tab_exp2,black, .8432432432432432901,0
+sec15_6_tab_exp2,hispanic, .0594594594594594628,0
+sec15_6_tab_exp2,married, .1891891891891891997,0
+sec15_6_tab_exp2,nodegree, .7081081081081080919,0
+sec15_6_tab_exp2,re74, 2095.573693352776445,0
+sec15_6_tab_exp2,re75, 1532.055313069111662,0
+sec15_6_tab_exp_all,age, 25.37078651685393282,0
+sec15_6_tab_exp_all,education, 10.19550561797752763,0
+sec15_6_tab_exp_all,black, .8337078651685393416,0
+sec15_6_tab_exp_all,hispanic, .0876404494382022475,0
+sec15_6_tab_exp_all,married, .1685393258426966245,0
+sec15_6_tab_exp_all,nodegree, .7820224719101123156,0
+sec15_6_tab_exp_all,re74, 2102.265309194500333,0
+sec15_6_tab_exp_all,re75, 1377.138374602928479,0
+sec15_6_tabsd_exp1,age, 7.057744768108380029,0
+sec15_6_tabsd_exp1,education, 1.614324612970996053,0
+sec15_6_tabsd_exp1,black,  .379043392864054085,0
+sec15_6_tabsd_exp1,hispanic, .3105892729404807762,0
+sec15_6_tabsd_exp1,married,  .361497068701989166,0
+sec15_6_tabsd_exp1,nodegree, .3722438563166470815,0
+sec15_6_tabsd_exp1,re74, 5687.905639387994597,0
+sec15_6_tabsd_exp1,re75, 3102.982087965136543,0
+sec15_6_tabsd_exp2,age, 7.155019274786176275,0
+sec15_6_tabsd_exp2,education, 2.010650256405628333,0
+sec15_6_tabsd_exp2,black, .3645579071767287571,0
+sec15_6_tabsd_exp2,hispanic, .2371243705263807455,0
+sec15_6_tabsd_exp2,married, .3927216791492360581,0
+sec15_6_tabsd_exp2,nodegree, .4558665770543017248,0
+sec15_6_tabsd_exp2,re74, 4886.620354485088683,0
+sec15_6_tabsd_exp2,re75, 3219.250879129820987,0
+sec15_6_logit_exp,age, .0046981502068855997, .0138993657838082999
+sec15_6_logit_exp,education,-.0712390203614535061,  .070508920469787198
+sec15_6_logit_exp,black,-.2247005149586742134, .3671883933722542848
+sec15_6_logit_exp,hispanic,-.8527816641759488059, .5095362961399370061
+sec15_6_logit_exp,married,  .163617646817417306, .2824909594563697057
+sec15_6_logit_exp,nodegree,-.9035052936696490455, .3157918819810242028
+sec15_6_logit_exp,re74,     -.00003160952283,    .0000245152437021
+sec15_6_logit_exp,re75,    .0000616120696906,    .0000414775247238
+sec15_6_logit_exp,_cons, 1.177673980112821983, 1.034817187981913023
+sec15_6_logit_exp,_N,                  445,
+sec15_6_ols_exp,treat, 1794.342381850103038, 670.8244907669406984
+sec15_6_ols_exp,_cons, 4554.801120215194715, 340.2037800694196221
+sec15_6_ols_exp,_N,                  445,
+sec15_6_olsx_exp,treat, 1676.342625403086913, 676.7336974786995825
+sec15_6_olsx_exp,age, 55.31667648031090323, 41.28580221823612817
+sec15_6_olsx_exp,education, 395.7343051382642898,  197.343413723529892
+sec15_6_olsx_exp,black,-2159.522157551220971, 1011.813668101659005
+sec15_6_olsx_exp,hispanic, 164.0326975294987051, 1366.908923599720993
+sec15_6_olsx_exp,married,-138.7252864496855125, 873.4507803976306377
+sec15_6_olsx_exp,nodegree,-70.68064290515665959, 1026.724543145279085
+sec15_6_olsx_exp,re74, .0821412053581932061, .1068727419831310976
+sec15_6_olsx_exp,re75, .0527641048229910981, .1241808314666028035
+sec15_6_olsx_exp,_cons, 785.0614233959904595, 3297.291475319806977
+sec15_6_olsx_exp,_N,                  445,
+sec15_6_tab_cps1,age, 33.22523761880940185,0
+sec15_6_tab_cps1,education, 12.02751375687843982,0
+sec15_6_tab_cps1,black, .0735367683841920972,0
+sec15_6_tab_cps1,hispanic, .0720360180090044988,0
+sec15_6_tab_cps1,married, .7117308654327163531,0
+sec15_6_tab_cps1,nodegree,  .295835417708854409,0
+sec15_6_tab_cps1,re74, 14016.80035993157253,0
+sec15_6_tab_cps1,re75, 13650.80352240194043,0
+sec15_6_tab_cps2,age, 25.81621621621621543,0
+sec15_6_tab_cps2,education, 10.34594594594594597,0
+sec15_6_tab_cps2,black, .8432432432432432901,0
+sec15_6_tab_cps2,hispanic, .0594594594594594628,0
+sec15_6_tab_cps2,married, .1891891891891891997,0
+sec15_6_tab_cps2,nodegree, .7081081081081080919,0
+sec15_6_tab_cps2,re74, 2095.573693352776445,0
+sec15_6_tab_cps2,re75, 1532.055313069111662,0
+sec15_6_ols_cps,treat,-8497.516148133938259, 581.9157874465705618
+sec15_6_ols_cps,_cons, 14846.65965019828946, 76.29073194089664867
+sec15_6_ols_cps,_N,                16177,
+sec15_6_olsx_cps,treat, 699.1316775030040844, 616.6538043363016186
+sec15_6_olsx_cps,age,-101.8550734880845994, 5.714843293705773597
+sec15_6_olsx_cps,education, 160.1863552745965933, 28.74707067681791983
+sec15_6_olsx_cps,black,-836.9472930416354757, 196.8361806498240014
+sec15_6_olsx_cps,hispanic,-218.3183876266338928, 218.0536375931174007
+sec15_6_olsx_cps,married, 73.07576131586543511, 144.4095662597358114
+sec15_6_olsx_cps,nodegree, 372.2375824220491154, 174.8347684133231894
+sec15_6_olsx_cps,re74, .2894924169726683094, .0150379331522788005
+sec15_6_olsx_cps,re75, .4707289407243034907, .0153100122494390003
+sec15_6_olsx_cps,_cons, 5735.731232250659559, 443.7580207543678057
+sec15_6_olsx_cps,_N,                16177,
+sec15_6_psm1,att, 1793.965770161913952,0
+sec15_6_psm1,se, 751.8994725719556982,0
+sec15_6_psm1,N,                16177,0
+sec15_6_psm4,att, 1686.293404201342128,0
+sec15_6_psm4,se, 663.3690711357625105,0
+sec15_6_psm4,N,                16177,0
+sec15_6_pscore,mean, .0114359898220733908,0
+sec15_6_pscore,sd, .0540847984072599583,0
+sec15_6_pscore,min, 3.76500543097791e-06,0
+sec15_6_pscore,max, .4883897006511688232,0
+sec15_6_pscore,N,                16177,0
+sec15_6_caliper,_scalar, .0135211996018149896,
+sec15_6_caliper_rc,_scalar,                  459,
+sec15_6_outside,n,                  179,0
+sec15_6_outside_treated,n,                    0,0
+sec15_6_psm4_cal,att, 1488.197738741087278,0
+sec15_6_psm4_cal,se,  702.430460495858938,0
+sec15_6_psm4_cal,N,                15998,0
+sec15_6_tebalance,sd_raw_age,-.7961833136032837599,0
+sec15_6_tebalance,sd_m_age, .1872456436930075574,0
+sec15_6_tebalance,vr_raw_age, .4196364524105702376,0
+sec15_6_tebalance,vr_m_age, .5026331982453343672,0
+sec15_6_tebalance,sd_raw_education,-.6785020937631996985,0
+sec15_6_tebalance,sd_m_education, .0190581139645169401,0
+sec15_6_tebalance,vr_raw_education, .4905162514833380505,0
+sec15_6_tebalance,vr_m_education, .6212854194074868275,0
+sec15_6_tebalance,sd_raw_black, 2.427746815040930706,0
+sec15_6_tebalance,sd_m_black,  .011062731468952286,0
+sec15_6_tebalance,vr_raw_black, 1.950622179985307625,0
+sec15_6_tebalance,vr_m_black, .9794990459952095385,0
+sec15_6_tebalance,sd_raw_hispanic,-.0506973051849916034,0
+sec15_6_tebalance,sd_m_hispanic, .0934570418699877947,0
+sec15_6_tebalance,vr_raw_hispanic, .8410937510722810151,0
+sec15_6_tebalance,vr_m_hispanic, 1.485232067510548593,0
+sec15_6_tebalance,sd_raw_married,-1.232647580051080327,0
+sec15_6_tebalance,sd_m_married, .0738029491028113494,0
+sec15_6_tebalance,vr_raw_married, .7516724790251078092,0
+sec15_6_tebalance,vr_m_married, 1.135144952604995261,0
+sec15_6_tebalance,sd_raw_nodegree, .9038110552302189848,0
+sec15_6_tebalance,sd_m_nodegree, .0544929514568418816,0
+sec15_6_tebalance,vr_raw_nodegree, .9975254895506364683,0
+sec15_6_tebalance,vr_m_nodegree, .9546007973224215348,0
+sec15_6_tebalance,sd_raw_re74,-1.568989606346480992,0
+sec15_6_tebalance,sd_m_re74,  .036149500869094145,0
+sec15_6_tebalance,vr_raw_re74, .2607425104237119373,0
+sec15_6_tebalance,vr_m_re74,  1.89397178786376319,0
+sec15_6_tebalance,sd_raw_re75,-1.746428046670621237,0
+sec15_6_tebalance,sd_m_re75, .0682045919823970337,0
+sec15_6_tebalance,vr_raw_re75,  .120590301115335044,0
+sec15_6_tebalance,vr_m_re75,  1.60391478901277873,0
+sec15_6_tebalance_size,n_raw,                16177,0
+sec15_6_tebalance_size,n_matched,                  370,0
+sec15_6_tebalance_size,t_raw,                  185,0
+sec15_6_tebalance_size,t_matched,                  185,0
+sec15_6_pscore_t,mean, .2705936176771600032,0
+sec15_6_pscore_t,sd, .1681870667732258129,0
+sec15_6_pscore_t,min, .0007016470190137625,0
+sec15_6_pscore_t,max, .4874456822872161865,0
+sec15_6_pscore_t,N,                  185,0
+sec15_6_pscore_match,mean, .2705288722890907271,0
+sec15_6_pscore_match,sd, .1681619008981377339,0
+sec15_6_pscore_match,min, .0007012442220002413,0
+sec15_6_pscore_match,max, .4874456822872161865,0
+sec15_6_pscore_match,N,                  185,0
