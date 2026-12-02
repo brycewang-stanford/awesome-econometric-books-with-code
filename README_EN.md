@@ -44,6 +44,7 @@ print(ex15_1.summary())
 | Huntington-Klein, *The Effect* 2e (2025) | 4 and 13–21, every chapter with Stata code (simulations on shared draws) | **141 / 142 identical**; the other 1 is Stata's N with `iweight` | [books/the-effect](books/the-effect/) |
 | Hansen, *Econometrics* (2022) | 3, 4, 8, 10–12, 14–18, 20, 23–26: every chapter with the author's Stata programs | **752 / 757 identical**, 4 more within 1e-2; none of the 5 differences is a wrong StatsPAI number | [books/hansen-econometrics](books/hansen-econometrics/) |
 | Wooldridge, *Econometric Analysis of Cross Section and Panel Data* | 4–7, 9–11, 15–20: every example in UCLA OARC's Stata code (1st-edition numbering) | **121 / 122 identical**; the other is a constant that is zero by construction | [books/wooldridge-cross-section-panel](books/wooldridge-cross-section-panel/) |
+| Doğan, Taşpınar, *Introduction to Econometrics with Python* (2026) | 11–28 (the website's numbering; Stock & Watson 1–18): all of the book's econometrics code, Monte Carlo and cross-validation included | **356 / 368 identical**, 9 more are Monte Carlo coverage rates within Monte Carlo error, and 3 differ by less than 1e-3; no wrong number from StatsPAI | [books/dogan-econometrics-with-python](books/dogan-econometrics-with-python/) |
 
 Each edition has one Python script per chapter (also as an executed notebook),
 the matching Stata do-file, and a parity report. "Identical" means
@@ -61,8 +62,9 @@ way are collected in [StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI-
 [StatsPAI问题汇总-causal-inference-what-if-done.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if-done.md),
 [StatsPAI问题汇总-stock-watson-done.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson-done.md),
 [StatsPAI问题汇总-the-effect-done.md](StatsPAI-problems/StatsPAI问题汇总-the-effect-done.md),
-[StatsPAI问题汇总-hansen-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics-done.md) and
-[StatsPAI问题汇总-wooldridge-cross-section-panel-done.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel-done.md) (in Chinese).
+[StatsPAI问题汇总-hansen-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics-done.md),
+[StatsPAI问题汇总-wooldridge-cross-section-panel-done.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel-done.md) and
+[StatsPAI问题汇总-dogan-econometrics-with-python.md](StatsPAI-problems/StatsPAI问题汇总-dogan-econometrics-with-python.md) (in Chinese).
 
 ## Priority list: books translated into StatsPAI
 
@@ -134,7 +136,7 @@ read the executed notebooks in `notebooks/`.
 | [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | 📘 | 🆓 | |
 | [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) (companion to Stock & Watson) | Hanck, Arnold, Gerber, Schmelzer | 📘 [code](https://github.com/mca91/EconometricsWithR) | 🆓 | |
 | [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | 📊 [replication files and data](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) | | [✅](books/stock-watson-introduction-to-econometrics/) |
-| [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) (companion to Stock & Watson, 2026) | Doğan, Taşpınar | 🐍 [data](https://github.com/osmdogan/datasets) | 🆓 | |
+| [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) (companion to Stock & Watson, 2026) | Doğan, Taşpınar | 🐍 [data](https://github.com/osmdogan/datasets) | 🆓 | [✅](books/dogan-econometrics-with-python/) |
 | [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 supplements | | [✅](books/principles-of-econometrics/) |
 | [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) (for POE 4e) | Colonescu | 📘 [data](https://github.com/ccolonescu/PoEdata) | 🆓 | |
 | [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | 📊 [files](https://www.stata.com/texts/s4poe5/) | | |

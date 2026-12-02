@@ -43,6 +43,7 @@ print(ex15_1.summary())
 | Huntington-Klein, *The Effect* 2e（2025） | 第 4、13–21 章，全部含 Stata 代码的章节（模拟用两边共用的随机数） | **142 个中 141 个完全一致**，剩下 1 个是 Stata `iweight` 的 N | [books/the-effect](books/the-effect/) |
 | Hansen, *Econometrics*（2022） | 第 3、4、8、10–12、14–18、20、23–26 章，即作者提供 Stata 程序的全部章节 | **757 个中 752 个完全一致**，另 4 个相差在 1e-2 以内；5 个差异中没有 StatsPAI 算错的数字 | [books/hansen-econometrics](books/hansen-econometrics/) |
 | Wooldridge, *Econometric Analysis of Cross Section and Panel Data* | 第 4–7、9–11、15–20 章：UCLA OARC Stata 代码中的全部例子（按第 1 版编号） | **122 个中 121 个完全一致**，另 1 个是按构造为零的常数项 | [books/wooldridge-cross-section-panel](books/wooldridge-cross-section-panel/) |
+| Doğan, Taşpınar, *Introduction to Econometrics with Python*（2026） | 第 11–28 章（网站编号，对应 Stock & Watson 第 1–18 章），书中全部计量代码（含蒙特卡洛与交叉验证） | **368 个中 356 个完全一致**，另 9 个是蒙特卡洛覆盖率（误差内一致）、3 个相差在 1e-3 以内；没有 StatsPAI 算错的数字 | [books/dogan-econometrics-with-python](books/dogan-econometrics-with-python/) |
 
 每本书都按章提供一个 Python 脚本（以及已运行的 notebook）、对应的 Stata
 do 文件和一份一致性报告。“完全一致”指系数、标准误、N 和检验统计量的相对
@@ -59,8 +60,9 @@ do 文件和一份一致性报告。“完全一致”指系数、标准误、N 
 [StatsPAI问题汇总-causal-inference-what-if-done.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if-done.md)、
 [StatsPAI问题汇总-stock-watson-done.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson-done.md)、
 [StatsPAI问题汇总-the-effect-done.md](StatsPAI-problems/StatsPAI问题汇总-the-effect-done.md)、
-[StatsPAI问题汇总-hansen-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics-done.md) 和
-[StatsPAI问题汇总-wooldridge-cross-section-panel-done.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel-done.md)。
+[StatsPAI问题汇总-hansen-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics-done.md)、
+[StatsPAI问题汇总-wooldridge-cross-section-panel-done.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel-done.md) 和
+[StatsPAI问题汇总-dogan-econometrics-with-python.md](StatsPAI-problems/StatsPAI问题汇总-dogan-econometrics-with-python.md)。
 
 ## 优先清单：已翻译为 StatsPAI 的教材
 
@@ -130,7 +132,7 @@ README 列出章节目录和已知差异。脚本是
 | [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | 📘 | 🆓 | |
 | [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) （Stock & Watson 配套） | Hanck, Arnold, Gerber, Schmelzer | 📘 [代码](https://github.com/mca91/EconometricsWithR) | 🆓 | |
 | [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | 📊 [复现文件与数据](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) | | [✅](books/stock-watson-introduction-to-econometrics/) |
-| [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) （Stock & Watson 配套，2026） | Doğan, Taşpınar | 🐍 [数据](https://github.com/osmdogan/datasets) | 🆓 | |
+| [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) （Stock & Watson 配套，2026） | Doğan, Taşpınar | 🐍 [数据](https://github.com/osmdogan/datasets) | 🆓 | [✅](books/dogan-econometrics-with-python/) |
 | [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 配套资料 | | [✅](books/principles-of-econometrics/) |
 | [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) （对应 POE 第 4 版） | Colonescu | 📘 [数据](https://github.com/ccolonescu/PoEdata) | 🆓 | |
 | [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | 📊 [文件](https://www.stata.com/texts/s4poe5/) | | |
