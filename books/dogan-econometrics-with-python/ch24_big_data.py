@@ -65,10 +65,13 @@ def z_in(v: pd.Series) -> pd.Series:
     return (v - v[ins].mean()) / v[ins].std()
 
 
-def path_fit(table: pd.DataFrame, key: str, prefix: str) -> Fit:
-    """The cross-validation table of ``sp.shrinkage`` as one example: RMSPE per candidate."""
-    idx = [f"{prefix}{j}" for j in range(1, len(table) + 1)]
-    return Fit(pd.Series(table["rmspe"].to_numpy(), index=idx), pd.Series(0.0, index=idx))
+def path_fit(table: pd.DataFrame, key: str, prefix: str, rows=None) -> Fit:
+    """The cross-validation table of ``sp.shrinkage`` as one example: RMSPE per
+    candidate (``rows``: the positions to keep, counted from 1)."""
+    rows = list(range(1, len(table) + 1)) if rows is None else list(rows)
+    idx = [f"{prefix}{j}" for j in rows]
+    vals = table["rmspe"].to_numpy()[[j - 1 for j in rows]]
+    return Fit(pd.Series(vals, index=idx), pd.Series(0.0, index=idx))
 
 
 def lasso_grid(train: pd.DataFrame, x) -> np.ndarray:
@@ -368,7 +371,9 @@ print(vl_ridge.summary())
 
 # %%
 vl_lasso = sp.shrinkage(vtrain, "testscore", xv, method="lasso", penalty=lasso_grid(vtrain, xv))
-sec24_8_vlarge_lasso_cv = path_fit(vl_lasso.cv, "penalty", "l")
+# Stata checks the cross-validation path at grid points 50-62 only, around the
+# minimum: the whole path takes hours there.
+sec24_8_vlarge_lasso_cv = path_fit(vl_lasso.cv, "penalty", "l", rows=range(50, 63))
 sec24_8_vlarge_lasso = summary_row(vl_lasso, vtest, penalty=vl_lasso.penalty, nonzero=vl_lasso.n_nonzero)
 print(vl_lasso.summary())
 print(f"in scikit-learn's units: alpha = {vl_lasso.penalty / (2 * N_IN):.3f}")
