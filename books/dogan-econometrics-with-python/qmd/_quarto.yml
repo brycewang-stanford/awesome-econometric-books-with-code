@@ -1,0 +1,43 @@
+project:
+  type: book
+  output-dir: _book
+
+book:
+  title: "Introduction to Econometrics with Python — in StatsPAI"
+  subtitle: "Doğan and Taşpınar, Chapters 11–28, redone with StatsPAI and checked against Stata 18"
+  repo-url: https://github.com/brycewang-stanford/awesome-econometric-books-with-code
+  chapters:
+    - index.qmd
+    - ch11_economic_questions.qmd
+    - ch12_probability.qmd
+    - ch13_statistics.qmd
+    - ch14_linear_regression_one_regressor.qmd
+    - ch15_inference_one_regressor.qmd
+    - ch16_multiple_regression.qmd
+    - ch17_inference_multiple_regression.qmd
+    - ch18_nonlinear_regression.qmd
+    - ch19_assessing_studies.qmd
+    - ch20_panel_data.qmd
+    - ch21_binary_dependent_variable.qmd
+    - ch22_instrumental_variables.qmd
+    - ch23_experiments.qmd
+    - ch24_big_data.qmd
+    - ch25_time_series.qmd
+    - ch26_dynamic_causal_effects.qmd
+    - ch27_additional_time_series.qmd
+    - ch28_regression_theory.qmd
+
+execute:
+  freeze: auto
+  warning: false
+
+jupyter: python3
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    code-copy: true
+    df-print: default

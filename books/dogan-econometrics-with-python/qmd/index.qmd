@@ -1,0 +1,33 @@
+# Preface {.unnumbered}
+
+Osman Doğan and Süleyman Taşpınar,
+[*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/)
+(2026, free online), is the Python companion to Stock and Watson's
+*Introduction to Econometrics*. Its code uses statsmodels, linearmodels,
+scikit-learn, SciPy and NumPy. This book redoes every chapter with
+econometrics in it with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI),
+and every number has been checked against Stata 18: 356 of 368 results are
+identical, 9 more are Monte Carlo coverage rates within Monte Carlo error of
+Stata's, and 3 differ by less than 1e-3. The full comparison is in
+[`parity/PARITY.md`](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/parity/PARITY.md).
+
+Chapters are numbered as on the book's website: its Chapters 1–10 teach
+Python itself, so the econometrics starts at Chapter 11, which is Chapter 1
+of Stock and Watson.
+
+## How this version is made
+
+Each chapter is generated from the chapter script in the folder above
+(`../chNN_*.py`), so the scripts, the notebooks and these pages hold the
+same code. To rebuild:
+
+```bash
+pip install statspai jupytext
+python ../dg_data.py   # downloads the data once (about 45 MB)
+python build.py        # scripts -> .qmd
+quarto render          # or: quarto preview
+```
+
+The data come from the authors' repository
+[github.com/osmdogan/datasets](https://github.com/osmdogan/datasets), at a
+fixed commit, cached in `~/.cache/dogan-data` (or `$DOGAN_CACHE`).
