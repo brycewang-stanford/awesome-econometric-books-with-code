@@ -1,0 +1,50 @@
+* Chapter 10 -- Dichotomous or binary responses (women's labour force, toenail infection)
+* Reference run for ch10_binary_responses.py; after the book's ch10.do.
+do rh_setup
+parity_open ch10
+use "$ml/womenlf", clear
+recode workstat 2=1
+
+* 10.2 Single-level models
+logit workstat husbinc i.chilpres
+pex sec10_2_logit
+pnum sec10_2_logit_ll ll e(ll)
+glm workstat husbinc i.chilpres, link(logit) family(binomial)
+pex sec10_2_glm
+probit workstat husbinc i.chilpres
+pex sec10_2_probit
+
+* 10.5 Population-averaged logit with cluster-robust standard errors
+use "$ml/toenail", clear
+xtset patient visit
+generate trt_month = treatment*month
+logit outcome treatment month trt_month, vce(cluster patient)
+pex sec10_5_logit_cluster
+
+* 10.6 Random-intercept logistic regression
+xtlogit outcome treatment month trt_month, intpoints(30)
+pex sec10_6_xtlogit
+pnum sec10_6_xtlogit_ll ll e(ll)
+melogit outcome treatment month trt_month || patient:, intpoints(30)
+pex sec10_6_melogit
+nlcom (_b[/var(_cons[patient])])
+pmg sec10_6_melogit_var
+pnum sec10_6_melogit_ll ll e(ll)
+* 10.8.1 Intraclass correlation of the latent responses
+estat icc
+pnum sec10_8_icc icc r(icc2) se r(se2)
+* 10.10.2 Laplace approximation
+melogit outcome treatment month trt_month || patient:, intmethod(laplace)
+pex sec10_10_laplace
+nlcom (_b[/var(_cons[patient])])
+pmg sec10_10_laplace_var
+pnum sec10_10_laplace_ll ll e(ll)
+
+* 10.13.1 Conditional logistic regression
+clogit outcome month trt_month, group(patient)
+pex sec10_13_clogit
+* 10.13.2 GEE
+xtgee outcome treatment month trt_month, link(logit) family(binomial) corr(exchangeable) vce(robust) tolerance(1e-12) iterate(1000)
+pex sec10_13_gee
+
+parity_close

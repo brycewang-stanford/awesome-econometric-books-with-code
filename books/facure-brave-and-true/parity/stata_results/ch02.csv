@@ -1,0 +1,29 @@
+id,term,b,se
+ex2_1,gender_blended, .5504587155963303058,0
+ex2_1,asian_blended, .2179487179487180071,0
+ex2_1,black_blended, .1025641025641026022,0
+ex2_1,hawaiian_blended, .0256410256410255985,0
+ex2_1,hispanic_blended, .0128205128205127993,0
+ex2_1,unknown_blended, .0128205128205127993,0
+ex2_1,white_blended, .6282051282051281937,0
+ex2_1,falsexam_blended, 77.09373137614679194,0
+ex2_1,gender_face_to_face, .6333333333333333037,0
+ex2_1,asian_face_to_face, .2020202020202019888,0
+ex2_1,black_face_to_face, .0707070707070707044,0
+ex2_1,hawaiian_face_to_face,                    0,0
+ex2_1,hispanic_face_to_face, .0101010101010101001,0
+ex2_1,unknown_face_to_face,                    0,0
+ex2_1,white_face_to_face, .7171717171717171269,0
+ex2_1,falsexam_face_to_face, 78.54748458333332906,0
+ex2_1,gender_online, .5425531914893616525,0
+ex2_1,asian_online,  .228571428571428592,0
+ex2_1,black_online, .0285714285714285983,0
+ex2_1,hawaiian_online, .0142857142857142992,0
+ex2_1,hispanic_online, .0285714285714285983,0
+ex2_1,unknown_online,                    0,0
+ex2_1,white_online, .6999999999999999556,0
+ex2_1,falsexam_online, 73.63526308510637364,0
+ex2_2,format_ol,-4.912221498226948313, 1.587524120196825095
+ex2_2,format_blended,-1.453753207186543106, 1.525042212159199106
+ex2_2,_cons, 78.54748458333332906, 1.052149304966391918
+ex2_2,_N,                  323,

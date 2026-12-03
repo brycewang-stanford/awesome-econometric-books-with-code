@@ -1,0 +1,14 @@
+id,term,b,se
+sec12_2_poi,sum,                50225,0
+sec12_2_poi,mean, 8.220130932896889675,0
+sec12_2_poi,max,                   67,0
+sec12_2_poi,zero,                 1507,0
+sec12_3_band,links,               452250,0
+sec12_3_band,max,                  329,0
+sec12_3_band,islands,                   75,0
+sec12_3_band,ring_links,               738560,0
+sec12_3_avg,mean_500, 1.557023161395688415,0
+sec12_3_avg,mean_500_1k, 1.572434536456045695,0
+sec12_3_avg,l0, 1.348837209302325535,0
+sec12_3_avg,l1, 2.048648648648648596,0
+sec12_3_avg,l2, 1.309090909090909083,0

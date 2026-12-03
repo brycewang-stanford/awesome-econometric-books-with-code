@@ -1,0 +1,15 @@
+id,term,b,se
+sec13_2_posterior,mean,                    8,0
+sec13_2_posterior,var, 1.199999999999999956,0
+sec13_2_curve_likelihood,sum, 9.998226189177826129,0
+sec13_2_curve_likelihood,max, .2820947917738780841,0
+sec13_2_curve_likelihood,at50, .0005445710575881778,0
+sec13_2_curve_likelihood,at80, .1037768743551486933,0
+sec13_2_curve_prior,sum, 9.978702802505544867,0
+sec13_2_curve_prior,max,  .230329432980890314,0
+sec13_2_curve_prior,at50,  .230329432980890314,0
+sec13_2_curve_prior,at80, .0513934432679230835,0
+sec13_2_curve_posterior,sum, 9.999999999392651162,0
+sec13_2_curve_posterior,max, .3641828101973597076,0
+sec13_2_curve_posterior,at50, .0085647587753487076,0
+sec13_2_curve_posterior,at80, .3641828101973597076,0

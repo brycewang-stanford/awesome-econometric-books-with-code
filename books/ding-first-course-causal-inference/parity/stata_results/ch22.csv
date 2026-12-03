@@ -1,0 +1,21 @@
+id,term,b,se
+sec22_4_investigators,pi_c, .4430581703308975605,0
+sec22_4_investigators,pi_n, .4247104247104246944,0
+sec22_4_investigators,pi_a, .1322314049586776896,0
+sec22_4_investigators,mu_c1, .7086064097947424312,0
+sec22_4_investigators,mu_c0, .6292041771696075259,0
+sec22_4_investigators,mu_n1, .6181818181818181657,0
+sec22_4_investigators,mu_n0, .6181818181818181657,0
+sec22_4_investigators,mu_a1,                  .75,0
+sec22_4_investigators,mu_a0,                  .75,0
+sec22_4_investigators,tau_c, .0794022326251349053,0
+sec22_4_flu,pi_c,  .118399712805584284,0
+sec22_4_flu,pi_n, .6922554347826086474,0
+sec22_4_flu,pi_a, .1893448524118070686,0
+sec22_4_flu,mu_c1,-.0045480644908109163,0
+sec22_4_flu,mu_c0, .1200094183351853444,0
+sec22_4_flu,mu_n1, .0824337585868498562,0
+sec22_4_flu,mu_n0, .0824337585868498562,0
+sec22_4_flu,mu_a1,  .114068441064638787,0
+sec22_4_flu,mu_a0,  .114068441064638787,0
+sec22_4_flu,tau_c,-.1245574828259962546,0

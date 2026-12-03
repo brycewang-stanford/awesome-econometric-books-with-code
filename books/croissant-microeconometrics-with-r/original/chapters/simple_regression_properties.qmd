@@ -1,0 +1,2228 @@
+# Statistical properties of the simple linear estimator {#sec-stat_prop_slm}
+
+```{r }
+#| include: false
+#| label: setup_simple_regression_properties
+source("../_commonR.R")
+prtime <- price_time %>%
+    set_names(c("town", "qr", "qa", "pr", "pa", "tr", "ta"))
+prtime <- mutate(prtime, sr = qr / (qr + qa))
+prtime <- mutate(prtime,  h = (pa - pr) / ( (tr - ta) / 60) )
+prtime <- filter(prtime, sr < 0.75)
+pxt <- lm(sr ~ h, prtime)
+```
+
+<!-- see the sentence of Davidson McKinnon for inconsistency -->
+
+<!-- The second term is the ratio of covariance and variance, not exactly -->
+
+
+To analyze the statistical properties of the OLS estimator, we use @eq-ols_lin_comb_errors that indicates that the difference between the estimated slope and the true value is a linear
+combination of the errors:
+
+$$
+\hat{\beta}=\beta + \sum_{n=1}^N c_n \epsilon_n, \mbox{ with } c_n = (x_n - \bar{x}) / S_{xx}
+$$ {#eq-linest}
+
+The properties of $\hat{\beta}$ are therefore directly deduced from
+those of $\epsilon$. We'll consider two sets of properties:
+
+- **exact** properties that apply whatever the size of the sample is (@sec-exact_prop_ols),
+- **asymptotic** properties that indicate approximate results, the approximation being better and better as the sample size grows (@sec-asymp_prop_ols).
+
+@sec-confint_test_slm explains how these properties can be used to construct confidence intervals and tests.
+
+## Exact properties of the OLS estimator {#sec-exact_prop_ols}
+
+The OLS estimator is a random variable, for which we observe one value,
+obtained with a given sample. The exact properties of the OLS estimator
+concern:
+
+-   its expected value: if the true value is $\beta_o$, what is the
+    expected value of $\hat{\beta}$, $\beta_o$ or another value?
+-   its variance (or standard deviation): is the variance small (the
+    estimation is precise) or large?
+
+The computation of the expected value indicates the presence or
+absence of a **bias**. Therefore, we check here whether there is a
+systematic error (called the bias) while performing the estimation. The
+variance indicates the **efficiency** (or the precision) of the
+estimator. It measures the amount of the **sampling error**, i.e.,  the
+average distance between the value of the estimator and its expected
+value.\index[general]{bias}\index[general]{efficiency}\index[general]{sampling error}
+
+To analyze the properties of the OLS estimator, we'll make different
+hypotheses and we'll see that if these hypotheses are satisfied, the OLS
+is the best (most efficient) linear unbiased estimator. To illustrate
+the results of this chapter, we'll use the price-time model, with the
+same GDP as previously: $\alpha = -0.2$, $\beta = 0.032$ and
+$\sigma_\epsilon = 0.08$ and we'll consider different departures from
+this reference case.
+
+### Errors have 0 expected value
+
+The reference model being $y_n = \alpha + \beta x_n + \epsilon_n$ with
+$\mbox{E}(\epsilon_n) = 0$, consider the alternative model:
+$y_n = \gamma + \beta x_n + \eta_n$, for which the slope is the same and
+the error term is $\eta_n$, with $\mbox{E}(\eta) = \mu_\eta \neq 0$. We
+have therefore: $y_n = \alpha + \beta x_n + (\eta_n + \gamma - \alpha)$
+or: $\eta_n = \epsilon_n + \alpha - \gamma$ and finally:
+$\mbox{E}(\eta) = \mu_\eta = \mbox{E}(\epsilon) + \alpha - \gamma = \alpha - \gamma$.
+
+Therefore, the alternative model is:
+$y_n = \gamma + \mu_\gamma + \beta x_n + \epsilon$, which is the same
+model as the initial model with $\alpha$ replaced by
+$\gamma + \mu_\gamma$. Therefore, it is impossible to discriminate
+between the initial and the alternative model, as what can be estimated
+is the sum of the intercept and the expected value of the errors
+($\gamma + \mu_\gamma$) and the two elements of this sum can't be
+estimated separately. This is an illustration of a very important
+problem in econometrics called **identification**\index[general]{identification} that we'll encounter
+in subsequent chapters. We can say here that $\gamma$ and $\mu_\gamma$
+are not identified, but that their sum is. Therefore, we can set one of
+the two parameters to any value. For example, we can simply set
+$\mu_\gamma=0$, i.e., suppose that the expected value of the errors is 0
+and the other parameter $\gamma$ became identified, i.e., it can be
+estimated using the data.
+
+@fig-everrors illustrates the "reference" model (plain line and
+$\epsilon_n$ represented by plain vectors) and the alternative model
+(dashed line and $\eta_n$ represented by dashed vectors).
+
+```{r }
+#| label: fig-everrors
+#| fig-cap: "Intercept and the expected value of the error"
+#| echo: false
+library("latex2exp")
+alpha <- - 0.2
+beta <- 0.032
+gamma <- 0.1
+prtime <- prtime %>%
+    mutate(Eyx = alpha + beta * h,
+           Eyx2 = gamma + beta * h)
+dx <- 0.2
+ticks <- 0.5
+myarrow <- arrow(length = unit(0.015, "npc"), angle = 15, type = "open")
+myarrow2 <- arrow(length = unit(0.015, "npc"), angle = 15, type = "closed")
+subdata <- filter(prtime, town %in% c("Toulouse", "Strasbourg", "Brest"))
+
+prtime %>% ggplot(aes(h, sr)) +
+    geom_point() +
+#    geom_label(aes(label = town)) + 
+    geom_abline(slope = 0.032, intercept = alpha) +
+    geom_abline(slope = 0.032, intercept = gamma, linetype = "dashed") +
+    geom_segment(data = subdata, aes(x = h + dx, xend = h + dx, yend = sr, y = Eyx), arrow = myarrow) +
+    geom_segment(data = subdata, aes(x = h - dx, xend = h - dx, yend = sr, y = Eyx2), linetype = "dashed", arrow = myarrow2) +
+    geom_vline(xintercept = 0) +
+    geom_text(aes(x = - 2, y = alpha, label = TeX("$\\alpha = \\gamma + \\mu_\\gamma$", output = "character")), parse = TRUE) + 
+    geom_text(aes(x = - 2, y = gamma, label = TeX("$\\gamma$", output = "character")), parse = TRUE) +
+    geom_segment(data = data.frame(y = c(alpha, gamma)), aes(x = - ticks, xend = + ticks, y = y, yend = y)) + 
+    coord_cartesian(xlim = c(- 3, 30), ylim = c(- 0.3, 0.7))
+```
+
+### Conditional expectation of the errors is 0
+
+As we have seen, the hypothesis that $\mbox{E}(\epsilon)=0$ can always
+be stated if the model contains an intercept. On the contrary, the
+hypothesis that the expected value of $\epsilon$ conditional on $x$ is 0
+($\mbox{E}(\epsilon |x)=0$) is much more problematic and the violation
+of this hypothesis has dramatic consequences for the OLS estimator. It
+is important to understand that this condition actually implies that
+there is no correlation between the error and the covariate. Starting
+with the expression of the covariance between the error and the
+covariate:\index[general]{conditional expectation}
+$\mbox{cov}(x, \epsilon) = \mbox{E}\left((x - \mu_x)(\epsilon-\mu_\epsilon)\right)$,
+with $\mu_x$ and $\mu_\epsilon$ the expected values of $x$ and
+$\epsilon$, we can rewrite this covariance using conditional
+expectation, using the rule of repeated expectations:
+
+$$
+\begin{array}{rcl}
+\mbox{cov}(x, \epsilon) &=& \mbox{E}_x\left[\mbox{E}\left((x - \mu_x)(\epsilon-\mu_\epsilon)| x\right)\right]\\
+&=&\mbox{E}_x\left[(x - \mu_x)\left(\mbox{E}(\epsilon-\mu_\epsilon)| x\right)\right]\\
+&=&\mbox{E}_x\left[(x - \mu_x)\mbox{E}(\epsilon| x)\right]
+\end{array}
+$$
+
+The covariance between $x$ and $\epsilon$ is therefore equal to the
+covariance between $x$ and the conditional expectation of $\epsilon$. If
+$\mbox{E}(\epsilon|x)$ is a constant (equal to $\mu_\epsilon$, the
+unconditional expectation), the covariance is:
+
+$$
+\mbox{cov}(x, \epsilon)=\mbox{E}\left[(x - \mu_x)\mu_\epsilon\right] = \mu_\epsilon\mbox{E}\left[x - \mu_x\right]=0
+$$
+
+Therefore, a constant conditional expectation of $\epsilon$ (not
+necessarily 0 but we have seen previously than we can safely suppose that
+it is 0) implies that the covariance between the errors and the
+covariate is 0 or, stated differently, that the errors are uncorrelated
+with the covariate. From @eq-linest, the conditional expectation of the
+estimator is:
+\index[general]{unbiasedness!simple linear regression model}
+
+$$
+\mbox{E}(\hat{\beta}\mid x) = \beta + \sum_{n = 1} ^ N
+\mbox{E}(c_{n}\epsilon_{n} \mid x_n)=
+\beta + \sum_{n = 1} ^ N
+c_{n}\mbox{E}(\epsilon_{n} \mid x_n)
+$$ {#eq-condexp}
+
+If the conditional expectation of the errors is constant
+($\mbox{E}(\epsilon_n \mid x_n) = \mu_\epsilon$),
+$\sum_{n=1}^N c_n\mbox{E}(\epsilon_n | x) = \mu_\epsilon\sum_{n=1}^N c_n = 0$
+as $\sum_n c_n = 0$, so that $\mbox{E}(\hat{\beta} | x) = \beta$, which
+means that the expected value of the estimator is the true value. In
+this case, the estimator is **unbiased**. Therefore, the hypothesis of
+constant conditional expectation of the errors is crucial.
+
+It is very important to understand why, in practice, this hypothesis may
+be violated. As an illustration, consider the wage / education model. It
+is well documented in a lot of countries that, for a given value of
+education, women earn less than men on average. This means that the
+conditional expectation of wage is lower for women or, graphically, that
+in a scatterplot, points for women will be in general below the line
+which indicates the conditional expectation of wages and that points for men will be above this line. To see whether this can induce a bias in the
+OLS estimator, rewrite @eq-condexp as:
+
+$$
+\mbox{E}(\hat{\beta}\mid x) = \beta  + \frac{\sum_{n=1} ^ N (x_n - \bar{x})\mbox{E}(\epsilon_n | x_n)}
+{\sum_{n=1} ^ N (x_n - \bar{x}) ^ 2}
+$$ 
+
+The second term is the ratio of the covariance between $\epsilon$ and
+$x$ and the variance of $x$. If not zero, this ratio is the bias of the
+OLS estimator. In our example, the key question is whether being a male
+is correlated with education:
+
+-   with no correlation, the OLS estimator is unbiased,
+-   with a negative correlation, the OLS estimator is downward biased,
+-   with a positive correlation, the OLS estimator is upward biased.
+
+These three situations are depicted in @fig-sex_educ. The common feature of the three rows of the figure is that women (depicted by circles) are in general below the expected value line (plain line) and men (depicted
+by triangles) are above. For row 1 of the figure, considering the
+horizontal position of the points, women and men are approximately
+uniformly disposed, which indicates the absence of correlation between
+education and being a male. The regression (dashed) line is then very close to
+the expected value line, the OLS estimator is unbiased. For row 2 of the
+figure, males have in general a lower level of education than females.
+There is therefore a negative correlation between education and being a
+man and the consequence is that the OLS estimator is downward biased.
+Finally, for row 3 of the figure, the correlation is positive and the OLS
+estimator is upward biased.
+
+
+```{r}
+#| label: fig-sex_educ
+#| fig-cap: "Education, sex and wage"
+#| echo: false
+#| fig-asp: 1.5
+#| out-width: 45%
+library(tidyverse)
+set.seed(1L)
+N <- 20
+R <- 3
+alpha <- 10
+beta <- 1.2
+x <- sample(0:8, N, replace = TRUE)
+eps <- rnorm(N * R)
+sex <- c(rbinom(N, 1, 0.5),
+         rbinom(N, 1, 1 - x / 8),
+         rbinom(N, 1, x / 8))
+x <- rep(x, 3)
+delta <- 2
+z <- tibble(x, y = alpha + beta * x + delta * (2 * sex - 1) + eps, sex,
+            smpl = rep(1:R, each = N))
+z %>% ggplot(aes(x, y)) + geom_point(shape = factor(sex)) +
+    geom_abline(intercept = 10, slope = 1.2) + 
+    geom_smooth(method = "lm", se = FALSE, color = "black", linetype =  "dashed") +
+    facet_wrap(~ smpl, ncol = 1)
+```
+
+Consider the latter case in details. Women have a lower wage than men
+for two reasons: they are less educated and, for a given value of
+education, they receive a lower wage than males. Increasing the
+education level from, say, 4 to 5 years will have two effects on the
+expected wage:
+
+-  direct positive effect of education on wage,
+-  indirect positive effect: as being a man is positively correlated with education, considering a higher level of education, we'll get a subpopulation with a higher
+    share of males, and therefore a higher wage.
+
+The OLS estimator estimates the sum of these two effects and is therefore in this case upward biased.
+\index[general]{bias}
+
+### Estimator for the variance of the OLS estimator
+
+Consider now the conditional variance of the OLS estimator:
+
+$$
+\begin{array}{rcl}
+\mbox{V}(\hat{\beta}\mid x )& =
+&\mbox{E}\left(\left(\hat{\beta}-\beta\right)^ 2 \mid x\right)\\
+& = &\mbox{E}\left(\left(\sum_{n = 1} ^ N c_{n}\epsilon_{n}\right)^
+2 \mid x \right)\\
+& = & \frac{1}{S_{xx}^2}\mbox{E}\left(\left(\sum_{n = 1} ^ N (x_n - \bar{x})\epsilon_{n}\right)^
+2  \mid x\right)
+\end{array}
+$$
+
+To compute the variance, we therefore have to take the expected value of
+$N ^ 2$ terms, $N$ of them being of the form:
+$(x_n - \bar{x}) ^ 2 \epsilon_n ^ 2$ and the $N ^ 2 - N$ other of the
+form: $(x_n - \bar{x})(x_m - \bar{x})\epsilon_n\epsilon_m$. This is best
+understood by arranging the $N^2$ terms in a square matrix of dimension $N$. With $N=4$, we have[^simple_regression_properties-1]:
+
+[^simple_regression_properties-1]: We don't explicitly indicate that
+    the expected values are conditional on $x$ to save space.
+
+```{r }
+#| echo: false
+#| results: asis
+#| label: general_variance_terms
+cat("$$\n\\scriptsize{\\left(\\begin{array}{cccc}\n")
+strgr <- c()
+for (i in 1:4){
+    for (j in 1:4){
+        if (i == j){
+            strgr <- c(strgr, paste("(x_", i, "-\\bar{x})^2 \\mbox{E}(\\epsilon_", i, "^2)", sep = ""))
+        }
+        else
+            strgr <- c(strgr, paste("(x_", i, "-\\bar{x}) (x_", j, "-\\bar{x}) \\mbox{E}(\\epsilon_", i, "\\epsilon_", j, ")",sep = ""))
+        strgr <- c(strgr, ifelse(j == 4, " \\\\ \n", " & \n"))
+    }
+}
+strgr <- paste(strgr, collapse = "")
+cat(strgr)
+cat("\\end{array}\n\\right)\n}\n$$")
+```
+
+#### Uncorrelation and homoskedasticity
+
+\index[general]{uncorrelation|(}\index[general]{homoskedasticity|(}
+$\mbox{V}(\hat{\beta}\mid x)$ is obtained by taking the sum of these
+$N ^ 2$ terms, $N$ terms depending on conditional variances
+($\mbox{E}(\epsilon_n ^ 2 \mid x_n) = \mbox{V}(\epsilon_n \mid x_n)$)
+and $N\times(N -1)$ on conditional covariances
+($\mbox{E}(\epsilon_n\epsilon_m\mid x_n, x_m) = \mbox{cov}(\epsilon_n, \epsilon_m\mid x_n, x_m)$).
+The resulting estimator has a very simple form if two hypothesis are
+made:
+
+-   the errors are **homoskedastic**, which means that their variances
+    don't depend on $x$, the $N$ terms that contain the conditional
+    variances are then equal to $(x_n - \bar{x})^2\sigma_\epsilon ^ 2$,
+-   the errors are **uncorrelated**, the $N\times(N-1)$ terms that
+    involve the covariance are then equal to 0.
+
+With these two hypotheses in hand, only the diagonal terms are not zero
+and their sum is
+$\sigma_\epsilon ^ 2 \sum_{n=1}^N (x_n - \bar{x}) ^ 2 = \sigma_\epsilon ^ 2 S_{xx}$,
+which finally leads to the simplified formula of the variance of
+$\hat{\beta}$:
+
+$$
+\mbox{V}(\hat{\beta}\mid x) = \sigma_{\hat{\beta}} ^ 2 =  \frac{\sigma_\epsilon ^ 2S_{xx}}{S_{xx} ^ 2}=
+\frac{\sigma_\epsilon ^ 2}{S_{xx}}
+= \frac{\sigma_\epsilon ^ 2}{N\hat{\sigma}_x^2}
+$$ {#eq-var_hbeta}
+
+Note that this is the "true" variance of $\hat{\beta}$ if the two
+hypotheses are satisfied, and that it can't be computed as it depends on
+the unknown parameter $\sigma_\epsilon$. The square root of @eq-var_hbeta
+is the standard deviation of $\beta$, is measured in the same unit as
+$\beta$ and is commonly called the **standard error** of $\hat{\beta}$. It is therefore a convenient indicator of the precision of the estimator:
+
+$$
+\sigma_{\hat{\beta}} = \frac{\sigma_\epsilon}{\sqrt{N}\hat{\sigma}_x}
+$$ {#eq-stder_hat_beta}
+
+It is clear from @eq-stder_hat_beta that the precision of the estimator depends on three components
+which will be described in details in the next subsection.
+\index[general]{uncorrelation|)}\index[general]{homoskedasticity|)}
+
+#### Determinants of the precision of the OLS estimator
+
+First consider the "size" of the error, measured by its standard
+deviation $\sigma_\epsilon$. @fig-sigmaeps presents a scatterplot for six
+samples which use the same DGP, except that samples on the second line
+are generated with a smaller value of $\sigma_\epsilon$. The "true
+model" ($\alpha + \beta x$) is represented by a plain line and the regression line is dashed. Obviously, the estimation is much more precise on the second line of @fig-sigmaeps, because of small-sized errors.
+
+```{r }
+#| label: fig-sigmaeps
+#| fig-cap: "Size of the error and the precision of the slope estimator"
+#| echo: FALSE
+set.seed(2)
+alpha <- 1
+beta <- 1
+R <- 6
+N <- 10
+s1 <- 0.5
+s2 <- 0.2
+eps <- rnorm(N * R, sd = c(rep(c(s1, s2), each = N * (R / 2))))
+.xref <- runif(N, 0, 2)
+tibble(x = rep(.xref, R) , y = alpha + beta * rep(.xref, R) + eps,
+       sd = rep(c("high", "low"), each = N * (R / 2)),
+       smpl = rep(rep(1:3, each = N), 2))%>%
+    ggplot(aes(x, y)) + geom_point() + 
+  geom_smooth(method = "lm", se = FALSE, linetype = "dashed", color = "black") +
+    geom_abline(intercept = alpha, slope = beta) + 
+    facet_grid(sd ~ smpl)
+```
+
+Next consider the sample size. In @fig-smplsize, we take the same value
+of $\sigma_\epsilon$ as in row 1 of @fig-sigmaeps, but we
+increase the sample size to 40 for the samples of the second line.
+In large samples (second line in @fig-smplsize) the slope is very
+precisely estimated, which means that the value of $\hat{\beta}$ is
+almost the same from a sample to another. On the contrary, with a small
+sample size (first line in @fig-smplsize), the slopes of the regression
+lines are very different for the three samples, which indicates that the
+standard error of $\hat{\beta}$ is high (or that the estimator is
+imprecise).
+
+```{r }
+#| label: fig-smplsize
+#| fig-cap: "Sample size and precision of the estimator"
+#| echo: FALSE
+set.seed(2)
+alpha <- 1
+beta <- 1
+R <- 6
+N <- 10
+N2 <- 40
+s1 <- 0.5
+eps <- rnorm((N + N2) * R / 2 , sd = s1)
+.x2 <- runif(N2, 0, 2)
+x <- c(rep(.xref, R/2), rep(.x2, R/2))
+tibble(x = x , y = alpha + beta * x + eps,
+       sd = factor(c(rep("small", N * R / 2), rep("large", N2 * R / 2)),
+                   levels = c("small", "large")),
+       smpl = c(rep(1:3, each = N), rep(1:3, each = N2))) %>% 
+  ggplot(aes(x, y)) + geom_point() + 
+  geom_abline(intercept = alpha, slope = beta) + 
+  geom_smooth(method = "lm", se = FALSE, fullrange = TRUE, linetype = "dashed", color = "black") +
+    facet_grid(sd ~ smpl)
+```
+
+Finally, in @fig-varx, we consider a variation of the variance of $x$. For
+samples on the second line, the variance of $x$ is much smaller than for
+samples on the first line. The larger the variance of $x$ is, the more
+precise is the estimator of the slope. Obviously, it is difficult to
+estimate the effect of education on wage if all the individuals in the
+sample have almost the same level of education. Consider the extreme
+case of no variation of $x$ in a sample; in this case it is impossible to estimate the effect of $x$, as all the observations are characterized by the same
+value of $x$.
+
+```{r }
+#| label: fig-varx
+#| fig-cap: "Variance of $x$ and precision of the estimator"
+#| echo: false
+set.seed(2)
+alpha <- 1
+beta <- 1
+R <- 6
+N <- 10
+s1 <- 0.5
+eps <- rnorm(N * R, sd = s1)
+.x1 <- runif(N, 0, 2)
+.x2 <- runif(N, 0.7, 1.3)
+.x <- c(rep(.xref, R / 2), rep(.x2, R / 2))
+tibble(x = .x , y = alpha + beta * .x + eps,
+       sd = factor(rep(c("large", "small"), each = N * (R / 2)), 
+                   levels = c("large", "small")),
+       smpl = rep(rep(1:3, each = N), 2))%>%
+    ggplot(aes(x, y)) + geom_point() +
+    geom_abline(intercept = alpha, slope = beta) + 
+    geom_smooth(method = "lm", se = FALSE, fullrange = TRUE, color = "black", linetype = "dashed") +
+    facet_grid(sd ~ smpl)
+```
+
+```{r}
+#| echo: false
+#| label: sample_sd_x
+x <- pull(prtime, h)
+hsx <- sqrt(mean((x - mean(x)) ^ 2))
+```
+
+\index[general]{simulations!variance of the OLS estimator|(}
+All these results can be illustrated by simulations, using the `price_time` data set. For convenience, we replicate in the following code the operations we performed on this data set in @sec-simple_ols:
+
+```{r}
+prtime <- price_time %>%
+  set_names(c("town", "qr", "qa", "pr", "pa", "tr", "ta")) %>% 
+  mutate( sr = qr / (qr + qa),
+         h = (pa - pr) / ( (tr - ta) / 60)) %>% 
+  filter(sr < 0.75)
+```
+
+We start with our reference case ($\sigma_\epsilon = 0.08$, $N = 9$ and $x$ is the vector of the threshold value of time for the nine selected cities of the
+`prtime` data set, with a sample standard deviation
+$\hat{\sigma}_x = `r round(hsx, 3)`$).
+
+```{r }
+alpha <- - 0.2 ; beta <- 0.032
+seps <- 0.08
+x <- pull(prtime, h)
+N <- length(x)
+```
+
+We generate $R = 100$ samples using each time the same vector of covariate ($x$) and drawing the errors in a normal
+distribution:
+
+```{r }
+#| label: data_reference
+R <- 100
+dataref <- tibble(smpls = rep(1:R, each = N),
+                  x     = rep(x, R),
+                  eps   = rnorm(R * N, sd = seps),
+                  y     = alpha + beta * x + eps)
+```
+
+To illustrate the influence of $\sigma_\epsilon$ on the precision of the
+estimator, we take a value of $\sigma_\epsilon =0.04$, i.e., we divide
+$\sigma_\epsilon$ by 2 compared to the reference case:
+
+```{r }
+#| label: data_low_sd_epsilon
+dataseps <- tibble(smpls = rep(1:R, each = N),
+                   x     = rep(x, R),
+                   eps   = rnorm(R * N, sd = seps / 2),
+                   y     = alpha + beta * x + eps)
+```
+
+Next, we increase the sample size to $N = 36$, i.e., we multiply the sample size by 4. More specifically, for every sample each value of $x$ is
+repeated four times:
+
+```{r }
+#| label: data_sample_size
+N <- length(x) * 4
+xN <- rep(x, 4)
+datasN <- tibble(smpls = rep(1:R, each = N),
+                   x     = rep(xN, R),
+                   eps   = rnorm(R * N, sd = seps),
+                   y     = alpha + beta * x + eps)
+```
+
+Finally, we increase the variation of $x$, simply by multiplying all the
+values by 2. In this case, the standard deviation of $x$ is also
+multiplied by 2.
+
+```{r }
+#| label: data_increased_sd_x
+N <- length(x)
+xv <- x * 2
+datasvx <- tibble(smpls = rep(1:R, each = N),
+                   x     = rep(xv, R),
+                   eps   = rnorm(R * N, sd= seps),
+                   y     = alpha + beta * x + eps)
+```
+
+The standard deviation for the reference case is:
+
+$$
+\hat{\sigma}_{\hat{\beta}} = \frac{\sigma_\epsilon}{\sqrt{N} \hat{\sigma}_x}=
+\frac{`r round(seps, 3)`}{\sqrt{`r round(N, 0)`} \times
+     `r round(hsx, 3)`}
+= `r round(seps / sqrt(N) / hsx, 5)`
+$$ 
+
+which is very close to the standard deviation of $\hat{\beta}$
+for our $R = 100$ samples:
+
+```{r }
+#| label: results_reference
+dataref %>% group_by(smpls) %>%
+  summarise(slope = sum( (x - mean(x)) * (y - mean(y)) ) / 
+              sum( (x - mean(x)) ^ 2)) %>% 
+    summarise(mean = mean(slope), sd = sd(slope))
+```
+
+Note that we used twice the `summarise`\idxfun{summarise}{dplyr} function. The first time, it is used with `group_by`\idxfun{group\_by}{dplyr} so that a tibble with `R` lines is returned, containing the values of the estimator `slope`. The second time, a one-line tibble is returned containing the mean and the standard
+deviation of the `R` values of the estimator.
+
+When $\sigma_\epsilon$ is divided by 2 (from 0.08 to 0.04), the standard
+deviation of $\hat{\beta}$ should also be divided by 2 (from $0.00438$
+to $0.00219$), which is approximately the value of the standard
+deviation of the values of $\hat{\beta}$ for our $R = 100$ samples:
+
+```{r }
+#| label: results_small_sd_epsilon
+dataseps %>% group_by(smpls) %>% 
+  summarise(hbeta = sum( (x - mean(x)) * (y - mean(y)) ) / 
+              sum( (x - mean(x)) ^ 2)) %>% 
+  summarise(mean = mean(hbeta), sd = sd(hbeta))
+```
+
+When the sample size is multiplied by 4, $\hat{\sigma}_\beta$ should 
+also be divided by 2:
+
+```{r }
+#| label: results_sample_size
+datasN %>% group_by(smpls) %>% 
+  summarise(hbeta = sum( (x - mean(x)) * (y - mean(y)) ) / 
+              sum( (x - mean(x)) ^ 2)) %>% 
+  summarise(mean = mean(hbeta), sd = sd(hbeta))
+```
+
+Finally, when every value of $x$ is multiplied by 2, $x$'s standard
+deviation is also multiplied by 2 and $\hat{\sigma}_\beta$ should be
+divided by 2:
+
+```{r }
+#| label: results_increased_sd_x
+datasvx %>% group_by(smpls) %>% 
+  summarise(hbeta = sum( (x - mean(x)) * (y - mean(y)) ) / 
+              sum( (x - mean(x)) ^ 2)) %>% 
+  summarise(mean = mean(hbeta), sd = sd(hbeta))
+```
+
+\index[general]{simulations!variance of the OLS estimator|)}
+
+#### Variance of $\hat{\alpha}$ and covariance between $\hat{\alpha}$ and $\hat{\beta}$
+
+To get the variance of the estimator of the intercept, consider the
+"true" and the fitted model for one observation:
+
+$$
+\left\{
+\begin{array}{rcl}
+y_n &=& \alpha +\beta x_n + \epsilon_n\\
+y_n &=& \hat{\alpha} + \hat{\beta} x_n+ \hat{\epsilon}_n\\
+\end{array}
+\right.
+$$ {#eq-true_estimated_model}
+
+Equating the two expressions in @eq-true_estimated_model, we get:
+
+$$
+(\hat{\alpha} - \alpha) + (\hat{\beta} - \beta) x_n + (\hat{\epsilon}_n - \epsilon_n) = 0
+$$ {#eq-diff_true_estimated_model}
+
+Summing @eq-diff_true_estimated_model for the whole sample and dividing
+by $N$:^[Note that the mean of the residuals is 0.]
+
+$$
+(\hat{\alpha} - \alpha) + (\hat{\beta} - \beta) \bar{x} - \bar{\epsilon} = 0
+$$ {#eq-diff_true_estimated_mean}
+
+Finally, subtracting @eq-diff_true_estimated_mean from @eq-diff_true_estimated_model:
+
+$$
+(\hat{\beta} - \beta)(x_n - \bar{x}) + \hat{\epsilon}_n - (\epsilon_n - \bar{\epsilon}) = 0
+$$ {#eq-diff_true_estimated_dev}
+
+From @eq-diff_true_estimated_mean, the variance of $\hat{\alpha}$ is the expected value of the square of:
+
+$$
+\begin{array}{rcl}
+(\hat{\alpha} - \alpha) &=&  - (\hat{\beta} - \beta) \bar{x} +
+\bar{\epsilon}\\
+&=& -\sum_n c_n \epsilon_n \bar{x} + \bar{\epsilon} \\
+&=& -\sum_n \left(\bar{x} c_n - \frac{1}{N}\right)\epsilon_n
+\end{array}
+$$
+\index[general]{homoskedasticity}\index[general]{uncorrelation}
+With the hypothesis of homoskedastic and uncorrelated errors, the variance simplifies to:
+
+$$
+\sigma_{\hat{\alpha}} ^ 2 = \sigma_\epsilon^2 
+\sum_n \left(\bar{x} ^ 2 c_n ^ 2 + \frac{1}{N ^ 2} -
+\frac{2\bar{x}}{N} c_n\right)
+$$
+
+As $\sum_n c_n = 0$ and $\sum_n c_n ^ 2 = \frac{1}{N \hat{\sigma}_x ^ 2}$, we finally get:
+
+$$
+\sigma_{\hat{\alpha}} ^ 2 = \frac{\sigma_\epsilon ^ 2}{N \hat{\sigma}_x ^
+2}(\hat{\sigma}_x ^ 2 + \bar{x} ^ 2)
+$$
+
+Finally, to get the covariance between the slope and the intercept, we
+take the product of the two estimators in deviation from their expected
+values.
+
+$$
+(\hat{\alpha} - \alpha)(\hat{\beta} - \beta) = 
+-\left[\sum_n \left(\bar{x} c_n - \frac{1}{N}\right)\epsilon_n\right]
+\left[\sum_n c_n \epsilon_n\right]
+$$
+
+Taking the expected value, we get:
+
+$$
+\hat{\sigma}_{\hat{\alpha}\hat{\beta}} = - \sigma_\epsilon ^ 2 \sum_n
+\left(\bar{x} c_n ^ 2  - \frac{1}{N} c_n\right) = -
+\bar{x}\frac{\sigma_\epsilon ^ 2}{N \hat{\sigma}_x ^ 2}
+$$
+
+We can then compactly write the variances and the covariance of the OLS
+estimator in matrix form:
+
+$$
+\left(
+\begin{array}{cc}
+\sigma_{\hat{\alpha}} ^ 2 & \sigma_{\hat{\alpha}\hat{\beta}} \\
+\sigma_{\hat{\alpha}\hat{\beta}} & \sigma_{\hat{\beta}} ^ 2
+\end{array}
+\right)
+=
+\frac{\sigma_\epsilon ^ 2}{N\hat{\sigma}_x ^ 2}
+\left(
+\begin{array}{cc}
+\bar{x} ^ 2 + \hat{\sigma}_x ^ 2 & - \bar{x} \\
+-\bar{x} & 1
+\end{array}
+\right)
+$$ {#eq-covariance_gamma}
+
+#### Estimation of the variance of the errors
+
+The standard deviation of the OLS estimator can't be computed because it
+depends on an unknown parameter $\sigma_\epsilon$. To get an estimation
+of $\sigma_{\hat{\beta}}$, we therefore need to estimate first
+$\sigma_\epsilon$. If the error were observed, a natural estimator would
+be obtained by computing the empirical variance of the errors in the
+sample: $\frac{1}{N}\sum_{n=1} ^ N (\epsilon_n -\bar{\epsilon}) ^ 2$. As
+the errors are not observed, this estimator cannot be computed, but a
+feasible estimator is obtained by replacing the unobserved errors by the
+residuals:
+
+$$
+\hat{\sigma}_\epsilon ^ 2 = \frac{\sum_{n=1} ^ N \hat{\epsilon}_n ^ 2}{N}
+$$
+
+To analyze the properties of this estimator, we first compute the
+variance of one residual. From @eq-diff_true_estimated_dev, a residual can be written as:
+
+$$
+\hat{\epsilon}_n = \epsilon_n - \bar{\epsilon}- (\hat{\beta} - \beta)(x_n - \bar{x})=
+\epsilon_n - \frac{1}{N}\sum_n \epsilon_n - (x_n - \bar{x})\sum_n c_n\epsilon_n
+$$
+
+Taking the expected value of the square of this expression and noting
+that
+$\mbox{E}\left(\bar{\epsilon} (\hat{\beta} - \beta) (x_n - \bar{x})\right) = \frac{1}{N}(x_n - \bar{x})\sigma_\epsilon ^ 2\sum_n c_n = 0$,
+we get the following variance:
+
+$$
+\mbox{V}(\hat{\epsilon}_n) = \sigma_\epsilon ^ 2 +
+\frac{1}{N}\sigma_\epsilon ^ 2 + \frac{(x_n - \bar{x}) ^ 2}{S_{xx}}
+\sigma_\epsilon ^ 2 -
+2  \frac{1}{N}\sigma_\epsilon ^ 2 - 2  \frac{(x_n - \bar{x}) ^
+2}{S_{xx}}\sigma_\epsilon ^ 2
+$$
+
+Re-arranging terms:
+
+$$
+\sigma_{\hat{\epsilon}_n}^2= \sigma_\epsilon ^ 2 \left(1 -
+\frac{1}{N} - 
+\frac{(x_n- \bar{x}) ^
+2}{S_{xx}}\right)
+$$
+
+Note that $\sigma_{\hat{\epsilon}_n} < \sigma_\epsilon$, which means
+that residuals are on average "smaller" than errors; this is a direct
+consequence of the fact that we minimize the sum of the squares of the
+residuals (see @sec-geometry_ols). Summing for all the observations, we
+get the expected value of the sum of squares residuals:
+
+$$
+\mbox{E}\left(\sum_{n=1} ^ N \hat{\epsilon}_n ^ 2\right) =
+\sigma_{\epsilon} ^ 2 (N - 2)
+$$
+
+Therefore, the previously computed estimator of the variance of the
+errors $\hat{\sigma}_\epsilon ^ 2$ is biased:
+
+$$
+\mbox{E}(\hat{\sigma}_\epsilon ^ 2) =
+\frac{\mbox{E}\left(\sum_{n=1} ^ N \hat{\epsilon}_n ^ 2\right)}{N} = \sigma_\epsilon ^ 2 \frac{N-2}{N}
+$$ More precisely, $\hat{\sigma}_\epsilon$ is downward biased, by a
+factor of $\sqrt{\frac{N-2}{N}}$. For example, for $N=10, 20, 100$, we
+get
+$\sqrt{\frac{N-2}{N}} = `r round(sqrt(8/10), 2)`, `r round(sqrt(18/20), 2)`, `r round(sqrt(98/100), 2)`$,
+which means a `r round(100 * (1 - sqrt(8/10)), 0)`,
+`r round(100 * (1 - sqrt(18/20)), 0)`,
+`r round(100 * (1 - sqrt(98/100)), 0)`% downward bias for the estimated
+standard deviation. As the factor $\frac{N-2}{N}$ tends to 1 for
+$N\rightarrow +\infty$, the bias will be negligible for large samples,
+but can be severe in small samples. We'll from now denote
+$\dot{\sigma}_\epsilon$ the unbiased estimator:
+
+$$
+\dot{\sigma}_\epsilon = \sqrt{\frac{N}{N-2}}\hat{\sigma}_\epsilon
+$$
+
+$\dot{\sigma}_\epsilon$ is often called the **residual standard error**.
+\index[general]{residual standard error}
+
+#### Exact distribution of the OLS estimator with normal errors {#sec-exact_ols_distribution}
+
+\index[general]{normal distribution|(}
+If the distribution of the errors is normal, as the OLS estimator is a
+linear combination of the errors, its exact distribution is also normal.
+Therefore:
+
+$$
+\hat{\beta}_N \sim \mathcal{N}\left(\beta, \frac{\sigma_\epsilon}{\sqrt{N}\hat{\sigma}_x}\right)
+$$
+
+Subtracting the mean and dividing by the standard deviation, we get a
+standard normal deviate:
+
+$$
+\frac{\hat{\beta}-\beta}{\sigma_\epsilon / (\sqrt{N}\hat{\sigma}_x)} \sim \mathcal{N}(0, 1)
+$$
+\index[general]{normal distribution|)}\index[general]{Student t distribution|(}
+$\sigma_\epsilon$ is unknown; replacing it by its unbiased
+estimator $\dot{\sigma}_\epsilon$ induces an increase of the uncertainty
+and the distribution changes from a normal to a Student t distribution:
+
+$$
+\frac{\hat{\beta}-\beta}{\dot{\sigma}_\epsilon / (\sqrt{N}\hat{\sigma}_x)} \sim t_{N-2}
+$$ 
+
+The Student distribution is symmetric, has fatter tails than the normal distribution
+and converges in distribution to the normal distribution. Actually, it
+is worth considering the Student and not the normal distribution as an
+approximation only for small-sized samples. For example, for sample
+sizes of 10, 20, 50 and 100, 5% critical values for a Student are
+`r round(qt(0.975, 10 - 2), 2)`, `r round(qt(0.975, 20 - 2), 2)`,
+`r round(qt(0.975, 50 - 2), 2)` and `r round(qt(0.975, 100 - 2), 2)`, as
+the critical value is `r round(qnorm(0.975), 2)` for the normal
+distribution.
+\index[general]{Student t distribution|)}
+
+#### Computation of the variance of the OLS estimator with R
+
+We go back to the price-time model estimated in the previous chapter. Remember that the fitted model (called `pxt`) was obtained with the following code:
+
+```{r}
+#| label: remind_pxt
+prtime <- price_time %>%
+  set_names(c("town", "qr", "qa", "pr", "pa", "tr", "ta")) %>% 
+  mutate( sr = qr / (qr + qa),
+         h = (pa - pr) / ( (tr - ta) / 60)) %>% 
+  filter(sr < 0.75)
+pxt <- lm(sr ~ h, prtime)
+```
+
+We first compute "by hand" the standard error of the OLS estimator
+and we then use the relevant methods for `lm`\idxfun{lm}{stats} objects to do so. We first
+extract the $x$ vector, its length $N$, its mean $\bar{x}$ and its
+sample standard deviation $\hat{\sigma}_x$:\idxfun{pull}{dplyr}\idxfun{length}{base}\idxfun{sd}{stats}
+
+```{r }
+#| label: sample_sd_x2
+x <- pull(prtime, h)
+N <- length(x)
+bx <- mean(x)
+sx <- sqrt(mean((x - bx) ^ 2))
+```
+
+We then get the sum of square residuals, and the residual standard
+error:\idxfun{resid}{stats}
+
+```{r }
+#| collapse: true
+heps <- resid(pxt)
+SSR <- sum(heps ^ 2)
+seps <- sqrt(SSR / (N - 2))
+seps
+```
+
+which finally leads to the estimators of the standard deviation of the
+OLS coefficients:
+
+```{r }
+#| label: sd_coefficients_by_hand
+#| collapse: true
+sbeta <- seps / (sqrt(N) * sx)
+salpha <- sqrt(bx ^ 2 + sx ^ 2) * seps / (sqrt(N) * sx)
+c(salpha, sbeta)
+```
+
+All this information can be retrieved easily with **R** using specific
+functions. To get the sample size and the number of degrees of freedom
+(which is, in the simple linear model, $N-2$), we have:\idxfun{nobs}{stats}\idxfun{df.residual}{stats}
+
+```{r }
+#| collapse: true
+#| label: lm_methods
+nobs(pxt)
+df.residual(pxt)
+```
+
+$\dot{\sigma}_\epsilon$ is computed using:\idxfun{sigma}{stats}
+
+```{r }
+#| label: sigma_lm
+#| collapse: true
+sigma(pxt)
+```
+
+The matrix of variance-covariance of the estimators is obtained using
+the `vcov` function:\idxfun{vcov}{stats}
+
+```{r }
+#| label: vcov_lm
+#| collapse: true
+vcov(pxt)
+```
+
+To get the standard deviations of the intercept and the slope
+estimators, we first extract the diagonal elements of this matrix and we
+next take the square roots of the values:\idxfun{diag}{base}\idxfun{sqrt}{base}
+
+```{r }
+#| collapse: true
+#| label: vcov_lm_diag_sqrt
+pxt %>% vcov %>% diag %>% sqrt
+```
+
+More simply, the `micsr::stder`\idxfun{stder}{micsr} function can be used:
+
+```{r }
+#| results: false
+#| label: micsr_stder
+pxt %>% stder
+```
+
+
+### OLS estimator is BLUE {#sec-simple_ols_blue}
+
+\index[general]{best linear unbiased estimator!simple linear regression model|(}
+We have seen previously that the OLS estimator is a linear estimator (i.e., it is a linear combination of the $N$ values of $y$ for the sample):
+
+$$
+\hat{\beta} = \sum_{n=1} ^ N \left(\frac{ (x_n - \bar{x})}
+{\sum_{n=1} ^ N  (x_n - \bar{x}) ^ 2} \right) y_n =
+\sum_{n=1} ^ N c_n y_n
+$$ 
+
+Moreover, we have seen that if $\mbox{E}(\epsilon \mid x) = 0$, it is
+unbiased and, with the hypothesis of homoskedastic and uncorrelated
+errors, we have established that its variance is:
+$\sigma_\epsilon ^ 2 / S_{xx}$. We'll show in this subsection that among
+all the linear unbiased estimators, the OLS estimator is the one with
+the smallest variance. For these reasons, the OLS estimator is the
+**best linear unbiased estimator** (**BLUE**).
+
+#### Comparing OLS with other linear unbiased estimators
+
+Consider another linear estimator, with weights $a_n$:
+
+$$
+\tilde{\beta} =  \sum_{n=1} ^ N a_n y_n
+$$
+
+Replacing $y_n$ by $\alpha + \beta x_n + \epsilon_n$, we have:
+
+$$
+\tilde{\beta} = \sum_{n=1} ^ N \ a_n (\alpha + \beta x_n + \epsilon_n)
+= \alpha \sum_{n=1} ^ N  a_n +
+\beta \sum_{n=1} ^ N  a_n x_n +
+\sum_{n=1} ^ N  a_n \epsilon_n
+$$
+
+Therefore, for any unbiased estimator, one must have
+$\sum_{n=1} ^ N a_n= 0$ and $\sum_{n=1} ^ N a_n x_n = 1$.
+
+We then have: $\tilde{\beta} - \beta = \sum_{n=1} ^ N a_n \epsilon_n$
+and the variance of $\tilde{\beta}$ is:
+
+$$
+\sigma_{\tilde{\beta}} ^ 2 = 
+\mbox{E} \left(\left[\sum_{n=1} ^ N a_n
+\epsilon_n\right] ^ 2\right) = 
+\sigma_\epsilon ^ 2 \sum_{n=1} ^ N a_n ^ 2
+$$
+
+defining $d_n = a_n - c_n$, we have:
+
+$$
+\sum_{n=1} ^ N  a_n ^ 2 = 
+\sum_{n=1} ^ N  (c_n + d_n) ^ 2 =
+\sum_{n=1} ^ N c_n ^ 2 + 
+\sum_{n=1} ^ N d_n ^ 2 + 
+2 \sum_{n=1} ^ N d_n c_n
+$$ 
+
+But the last term is 0 because:
+
+$$
+\begin{array}{rcl}
+\sum_{n=1} ^ N d_n c_n 
+&= & \sum_{n=1} ^ N (a_n - c_n) c_n \\
+&=& \frac{1}{S_{xx}}\sum_{n=1} ^ N a_n x_n - 
+\frac{1}{S_{xx}} \bar{x} \sum_{n=1} a_n - \sum_{n=1} ^ N c_n ^ 2 \\
+&=&0
+\end{array}
+$$
+
+so that
+$\sum_{n=1} ^ N a_n ^ 2 = \sum_{n=1}^N c_n ^ 2 + \sum_{n=1}^N d_n ^ 2$
+and:
+
+$$
+\sigma_{\tilde{\beta}}^2 = \sigma_\epsilon ^ 2
+\sum_{n=1} ^ N a_n ^ 2 = 
+\sigma_\epsilon ^ 2 \left( \sum_{n=1}^N c_n ^ 2 + \sum_{n=1}^N d_n ^ 2\right) = 
+\sigma_{\hat{\beta}}^2 + \sigma_\epsilon ^ 2 \sum_{n=1}^N d_n ^ 2 
+$$
+
+Therefore, $\sigma_{\tilde{\beta}}^2 > \sigma_{\hat{\beta}}^2$, which
+means that the OLS estimator is **BLUE**, i.e., it is, among all the
+unbiased linear estimators, the one with the lower variance.
+
+#### Practical example {#sec-remove_intercept}
+
+Consider as an example the price-time model. The model we have
+previously estimated is:\idxfun{lm}{stats}
+
+```{r}
+#| label: reminding_lm_model_price_time
+pxt <- lm(sr ~ h, prtime)
+```
+
+Consider now the same model without intercept ($\alpha = 0$). As
+$\alpha = - a / (b - a)$, $a$ and $b$ being respectively the minimal and
+the maximum time value, $\alpha = 0$ implies that the minimal time value
+is 0. To fit the model that imposes this hypothesis, we need to fit the
+same model without intercept. In **R**, this is performed using either
+`- 1` or `+ 0` in the formula :\idxfun{lm}{stats}
+
+```{r }
+#| label: model_without_intercept
+pxt2 <- lm(sr ~ h - 1, prtime)
+pxt2 <- lm(sr ~ h + 0, prtime)
+```
+
+The same model can also be estimated by updating the previous fitted
+model `pxt`, using the `update` function which takes as first argument
+the model we wish to update:\idxfun{update}{stats}
+
+```{r }
+#| label: update_lm_model
+pxt2 <- update(pxt, . ~ . + 0)
+pxt2 <- update(pxt, . ~ . - 1)
+```
+
+The formula is updated using `.`, which means the same thing as in the
+initial model. Therefore, `. ~ .` means the initial formula and we
+remove the intercept by either "adding" `0` or "subtracting" `1`.
+
+The fitted model is presented in @fig-nointercept.
+
+```{r }
+#| label: fig-nointercept
+#| echo: false
+#| fig-cap: "OLS estimator without intercept"
+prtime %>% ggplot(aes(h, sr)) + geom_point() +
+    scale_x_continuous(limits = c(0, 28)) + scale_y_continuous(limits = c(0, 0.70)) +
+    geom_smooth(formula = y ~ x - 1, method = "lm", se = FALSE, fullrange = TRUE, color = "black")
+```
+
+For this model without intercept, the formula for the slope is:
+
+$$
+\hat{\beta} = \frac{\sum_{n=1}^N x_n y_n}{\sum_{n=1}^N x_n ^ 2}
+$$
+
+Or, replacing $y_n$ by $\beta x_n + \epsilon_n$ :
+
+$$
+\hat{\beta} = \beta + \frac{\sum_{n=1}^N x_n \epsilon_n}{\sum_{n=1}^N x_n ^ 2}
+$$
+
+for which the variance is:
+
+$$
+\sigma_{\hat{\beta}} ^ 2 = \frac{\sigma_\epsilon ^ 2}{\sum_{n=1}^N x_n ^ 2} =
+\frac{\sigma_\epsilon ^ 2}{N A_{x ^ 2}}
+$$
+
+where $A_{x ^ 2}$ is the arithmetic mean of the squares of $x$.
+
+An alternative estimation method consists of drawing lines from every
+point to the origin, as illustrated in @fig-indslopes, and to estimate
+$\beta$ by the arithmetic mean of the $N$ slopes, which are $y_n / x_n$. Formally,
+we have:
+
+```{r }
+#| label: fig-indslopes
+#| echo: false
+#| fig-cap: "Individual slopes"
+slope <- summarise(prtime, slope = mean(sr / h)) %>% pull(slope)
+prtime %>% ggplot(aes(h, sr)) + geom_point() +
+    geom_segment(aes(x = 0, y = 0, xend = h, yend = sr)) +
+    geom_abline(intercept = 0, slope = slope,
+                lwd = 1, linetype = "dashed")
+```
+
+$$
+\tilde{\beta}=\frac{1}{N}\sum_{n = 1} ^ N \frac{y_n}{x_n}
+$$
+
+This is a linear estimator, with weights
+$a_n = \frac{1}{N}\frac{1}{x_n}$. Replacing $y_n$ by
+$\beta x_n + \epsilon_n$, we get :
+
+$$
+\tilde{\beta}= \beta + \frac{1}{N}\sum_{n = 1} ^ N \frac{\epsilon_n}{x_n}
+$$
+
+This linear estimator is therefore unbiased. Its variance is:
+
+$$
+\sigma_{\tilde{\beta}} = \frac{\sigma_\epsilon ^ 2}{N ^ 2}\sum_{n =
+1}^N \frac{1}{x_n ^ 2} = \frac{\sigma_\epsilon ^ 2}{N H_{x ^ 2}}
+$$
+
+where $H_{x ^ 2} = \frac{N}{\sum_{n=1}^N\frac{1}{x_n ^ 2}}$ is the
+harmonic mean of $x ^ 2$. As the harmonic mean is always lower than the
+arithmetic mean, $\sigma_{\tilde{\beta}} > \sigma_{\hat{\beta}}$ and
+therefore $\tilde{\beta}$ is less precise than $\hat{\beta}$. The value
+of this alternative estimator can be computed as follow:\idxfun{transmute}{dplyr}\idxfun{pull}{dplyr}\idxfun{summarise}{dplyr}
+
+```{r }
+#| label: individual_slopes
+#| collapse: true
+slope <- prtime %>% transmute(slope = sr / h) %>%
+    summarise(slope = mean(slope)) %>% pull(slope)
+slope
+```
+
+Once the estimator is computed, we can calculate $\hat{\sigma}_\epsilon$
+and $\hat{\sigma}_{\tilde{\beta}}$ and, as intermediate results, the
+arithmetic and the harmonic means of $x ^ 2$:\idxfun{mutate}{dplyr}\idxfun{summarise}{dplyr}\idxfun{sqrt}{base}
+
+```{r}
+#| label: arithmetic_harmonic_means
+#| collapse: true
+reg2 <- prtime %>% 
+  mutate(resid = sr - slope * h) %>%
+  summarise(seps = sqrt(sum(resid ^  2) / 8), 
+            H = 9 / sum( 1 / h ^ 2), 
+            A = sum(h ^ 2) / 9, 
+            sdtilde = seps / sqrt(N) / sqrt(H))
+reg2
+```
+
+We check that the harmonic mean (`r round(reg2$H)`) is lower than the
+arithmetic mean (`r round(reg2$A)`). Comparing with the OLS results:
+
+```{r }
+#| label: summary_ptx2
+#| collapse: true
+pxt2 %>% stder
+```
+
+we confirm that the OLS estimator has a lower standard error than
+the alternative estimator.
+
+\index[general]{best linear unbiased estimator!simple linear regression model|)}
+
+## Asymptotic properties of the estimator {#sec-asymp_prop_ols}
+
+<!-- !!! consist on mal dit -->
+\index[general]{consistency|(}
+\index[general]{asymptotic properties|(}
+
+Asymptotic properties of an estimator deal with the behavior of this
+estimator when the sample size increases without bound. Compared to
+exact properties which are true and hold whatever the sample size is,
+asymptotic properties are approximations, the better the larger the
+sample size is. Two notions of convergence, that rely on two
+fundamental theorems are used:
+
+-   the convergence in probability, based on the **law of large
+    numbers**,
+-   the convergence in distribution, based on the **central-limit**
+    theorem.
+
+\index[general]{convergence!in probability|(}
+\index[general]{law of large numbers|(}
+
+### Convergence in probability
+
+We consider an estimator as a sequence of random numbers, indexed by the
+size of the sample on which it has been estimated: $\left\{\hat{\beta}_N\right\}$.
+This sequence converges in probability to a constant $\theta$ if:
+
+$$
+\lim_{N\rightarrow \infty} \mbox{P}(\mid \hat{\beta}_N - \theta\mid >
+\nu) = 0 \;\forall \nu
+$$
+
+This is denoted by:
+$\hat{\beta}_N \xrightarrow{p} \theta \;\mbox{ or } \;\mbox{plim}\,\hat{\beta} = \theta$.
+Convergence in probability implies convergence in mean square, which is
+defined by:
+\index[general]{convergence!in mean square|(}
+
+$$
+\lim_{N\rightarrow + \infty} \mbox{E}\left( (\hat{\beta}_N - \theta) ^
+2\right) = 0
+$$
+
+and means that:
+
+$$
+\left\{
+\begin{array}{l}
+\lim_{N\rightarrow  + \infty} \mbox{E}(\hat{\beta}_N) = \theta \\
+\lim_{N\rightarrow  + \infty} V(\hat{\beta}_N) = 0 \\
+\end{array}
+\right.
+$$
+
+If an estimator converges in mean square to its true value $\beta$,
+we'll write $\hat{\beta}_N \xrightarrow{\mbox{m.s.}} \beta$ and we'll
+also use $\mbox{plim} \, \hat{\beta}_N = \beta$, as convergence in mean
+squares implies convergence in probability.^[See for example @AMEM:85, pages 89-90.]\index[author]{Amemiya} We'll also say in this case
+that the estimator is consistent. Note that, on the opposite, an
+estimator may be inconsistent for two reasons:
+
+-   the estimator doesn't converge in probability to any value,
+-   the estimator converges in probability to $\theta \neq \beta$.
+
+\index[general]{convergence!in mean square|)}
+The consistency of an estimator shouldn't be confused with the property
+of unbiasedness, even if we often encounter estimators which are
+unbiased *and* consistent:
+
+-   unbiasedness is an exact property (true or false whatever the sample
+    size), and it refers only to the expected value of the estimator and
+    doesn't say anything about its variance,\index[general]{unbiasedness}
+-   consistency is an asymptotic property, which implies a limit for the
+    expected value ($\beta$) and for the variance (0) of the estimator.
+
+Therefore, an unbiased estimator can be inconsistent and, conversely, a consistent estimator can be biased. Consider for example
+that we have a random sample of N observations of a variable $x$ which
+has a mean and a variance equal respectively to $\mu$ and $\sigma^2$. A
+natural estimator of $\mu$ is the arithmetic mean:
+$\bar{x}_N = \frac{1}{N} \sum_{n=1}^N x_n$, with expected value and
+variance:
+
+$$
+\left\{
+\begin{array}{rcl}
+\mbox{E}(\bar{x}_N) &=& \mbox{E}\left(\frac{1}{N} \sum_{n=1}^N x_n\right) = 
+\frac{1}{N}\sum_{n=1}^N \mbox{E}(x_n)=\frac{1}{N}\sum_{n=1}^N \mu =
+\mu \\
+\mbox{V}(\bar{x}_N) &=& \mbox{V}\left(\frac{1}{N} \sum_{n=1}^N x_n\right) = 
+\frac{1}{N ^ 2}\sum_{n=1}^N \mbox{V}(x_n)=\frac{1}{N^2}\sum_{n=1}^N \sigma^2 =
+\frac{\sigma ^ 2}{N}
+\end{array}
+\right.
+$$
+
+This estimator is unbiased and consistent (the variance tends to 0 and
+the expected value is equal to the population mean $\mu$). Consider now
+two alternative estimators.[^simple_regression_properties-2] The first
+one is:
+
+[^simple_regression_properties-2]: These two estimators are inspired by
+    @DAVI:MACK:04, page 97, and @DAVI:MACK:93, pages 123-124.\index[author]{Davidson}\index[author]{McKinnon}
+
+$$
+\dot{x}_N = \frac{1}{N - 1} \sum_{n=1}^N x_n
+$$
+
+Its first two moments can easily be obtained by writing $\dot{x}_N$ as a
+function of $\bar{x}_N$: $\dot{x}_N = \frac{N}{N-1} \bar{x}_N$, so that
+$\mbox{E}(\dot{x}_N) = \frac{N}{N-1} \mu$ and
+$\mbox{V}(\dot{x}_N) = \left(\frac{N}{N-1}\right) ^ 2 \frac{\sigma^ 2}{N}$.
+The estimator is upward biased, by a multiplicative factor of
+$\frac{N}{N-1}$. The bias is severe in small samples (for example 25% if
+$N$ is equal to 5), but becomes negligible as $N$ grows. As the variance
+tends to 0 and the expected value to $\mu$, $\dot{x}_N$ is consistent.
+
+The second estimator is:
+
+$$
+\tilde{x}_N = \frac{1}{2} x_1 + \frac{1}{2} \frac{1}{N - 1} \sum_{n=2}^N x_n
+$$
+
+It consists of first taking the mean for the whole sample except the
+first observation and then taking the simple average between it and the
+first observation:
+$\tilde{x}_N = \frac{1}{2} x_1 + \frac{1}{2} \bar{x}_{N-1}$. It is
+unbiased, as:
+
+$$\mbox{E}(\tilde{x}_N) = \frac{1}{2}
+\mbox{E}(x_1) + \frac{1}{2} \mbox{E}(\bar{x}_{N-1})=\frac{1}{2}\mu +
+\frac{1}{2}\mu = \mu
+$$
+
+and the variance is: $$\mbox{V}(\tilde{x}_N) = \frac{1}{4}
+\mbox{V}(x_1) + \frac{1}{4} \mbox{V}(\bar{x}_{N-1})=
+\frac{1}{4}\sigma^2 + \frac{1}{4}\frac{\sigma^2}{N - 1}
+$$
+
+which tends to $\frac{1}{4}\sigma^2$ as $N \rightarrow +\infty$.
+Therefore, this unbiased estimator is not consistent. The problem is
+that the weight of the first observation is constant and, therefore, the
+value obtained for $x_1$ influences the estimator, whatever the size of
+the sample.
+
+The OLS estimator writes:
+
+$$
+\hat{\beta}_N = \beta + \frac{\sum_{n=1} ^ N (x_n - \bar{x})
+\epsilon_n}{N \hat{\sigma}_x ^ 2} = \beta +
+\frac{\hat{\sigma}_{x\epsilon}}{\hat{\sigma}_x ^ 2}
+$$ {#eq-beta_N}
+
+where $\bar{x}$, $\hat{\sigma}_x ^ 2$ and $\hat{\sigma}_{x\epsilon}$ are
+the sample estimates of the population mean and variance of $x$ and of
+the covariance between $x$ and $\epsilon$.^[Note that the numerator of @eq-beta_N is not exactly the sample covariance, which is $\sum_n  (x_n - \bar{x})(\epsilon_n - \bar{\epsilon})/N$.] As the sample size increases,
+these three estimators converge to their population counterpart, namely
+$\mu_x = \mbox{E}(x)$, $\sigma_x^2 = \mbox{V}(x)$ and
+$\sigma_{x\epsilon}=\mbox{cov}(x, \epsilon)$. We therefore have:
+
+$$
+\mbox{plim}\,\hat{\beta}_N = \beta +
+\frac{\sigma_{x\epsilon}}{\sigma_x ^2} = \theta
+$$
+
+$\theta$ equals $\beta$, in which case the estimator is consistent, if
+$x$ is uncorrelated in the population with $\epsilon$
+($\sigma_{x\epsilon}=0$).
+\index[general]{convergence!in probability|)}
+\index[general]{law of large numbers|)}
+
+### Convergence in distribution: central-limit theorem {#sec-clt}
+\index[general]{convergence!in distribution|(}
+\index[general]{central-limit theorem|(}
+
+When $N\rightarrow +\infty$, $\hat{\beta}_N$ has a degenerate
+distribution, as it converges to a constant (which is $\beta$ if the
+estimator is consistent) as its variance tends to 0. In this subsection,
+we seek to analyze the shape of the distribution of $\hat{\beta}$ as the
+sample size grows. We therefore need to consider a transformation of
+$\hat{\beta}_N$ which has a constant variance, and we'll see that it is
+$\sqrt{N}(\hat{\beta} - \beta)$. Starting again with the equation that
+relates $\hat{\beta}_N$ to the errors and defining
+$w_n = \frac{x_n - \bar{x}}{\sqrt{N}\hat{\sigma}_x}$, we have:
+
+$$
+\hat{\beta}_N = \beta + \sum_{n=1}^N c_n \epsilon_n = \beta + \frac{\sum_{n=1}^N w_n \epsilon_n}{\sqrt{N}\hat{\sigma}_x}
+$$
+
+Note that $w_n$ sums to 0 (as $c_n$), but that
+$\sum_{n=1}^ Nw_n ^ 2=1$. Subtracting $\beta$ and multiplying by
+$\sqrt{N}$, we get:
+
+$$
+z = \sqrt{N}(\hat{\beta}_N - \beta) = \sum_{n=1}^N w_n \frac{\epsilon_n}{\hat{\sigma}_x}
+$$
+
+The distribution of $\sqrt{N}(\hat{\beta}_N - \beta)$ is the
+distribution of a linear combination of $N$ random deviates
+$\epsilon_n / \hat{\sigma}_x$, with an unknown distribution, a 0
+expected value and a standard deviation equal to
+$\sigma_\epsilon / \hat{\sigma}_x$. The first two moments of
+$z = \sqrt{N}(\hat{\beta}_N - \beta)$ don't depend on $N$
+($\mbox{E}(z)=0$ and
+$\mbox{V}(z) = \sum_n \omega_n ^ 2 \sigma_\epsilon ^ 2/ \hat{\sigma}_x ^ 2 = \sigma_\epsilon ^ 2/ \hat{\sigma}_x ^ 2$).
+As $N$ tends to infinity, the distribution of
+$\sqrt{N}(\hat{\beta}_N - \beta)$ still has a 0 expected value and a
+standard deviation equals to $\sigma_\epsilon/\hat{\sigma}_x$. The
+central-limit theorem states that the distribution of
+$\sqrt{N}(\hat{\beta}_N - \beta)$ **converges in distribution** to a
+normal distribution as $N$ tends to infinity, whatever the distribution
+of $\epsilon$. This is denoted by:
+
+$$
+\sqrt{N}(\hat{\beta}_N - \beta) \xrightarrow{d} \mathcal{N}\left(0, \frac{\sigma_\epsilon}{\hat{\sigma}_x}\right)
+$$
+\index[general]{asymptotic distribution}
+
+Stated differently, the **asymptotic distribution** of $\hat{\beta}$ is
+a normal distribution with an expected value equal to $\beta$ and a standard deviation equal to
+$\frac{\sigma_{\epsilon}}{\sqrt{N} \hat{\sigma}_x}$:
+
+$$
+\hat{\beta}_N \stackrel{a}{\sim} \mathcal{N}\left(\beta, \frac{\sigma_\epsilon}{\sqrt{N}\hat{\sigma}_x}\right)
+$$
+
+To illustrate the strength of the central-limit theorem, consider the
+simple case of the arithmetic mean of $N$ independent random numbers
+with an expected value equal to 0 and a standard deviation equal to 1:
+$\bar{x}_n = \frac{\sum_{n=1} x_n}{N}$.[^simple_regression_properties-3]
+$\bar{x}_n$ has a 0 expected value and a variance equal to $1/N$. As we
+already now, $\bar{x}_n$ converges in probability to 0 and has therefore
+a degenerate distribution. Consider now:
+
+[^simple_regression_properties-3]: Inspired by @DAVI:MACK:93\index[author]{Davidson}\index[author]{McKinnon}, pages
+    126-127.
+
+$$
+z_N = \sqrt{N} \bar{x}_n = \frac{\sum_{n=1} x_n}{\sqrt{N}}
+$$
+
+The expected value of $z_N$ is still 0, but its standard deviation is
+now 1. Its third moment is:
+
+$$
+E(z_N^3) = \frac{\mbox{E}\left((\sum_{n=1}^N x_n) ^ 3\right)}{N^{3/2}}
+$$
+
+Developing the sum for $N=3$, we have:
+
+$$
+\left(\sum_{n=1}^3 x_n\right) ^ 3 =(x_1 ^ 2 + x_2 ^ 2 + x_3 ^ 2 + 2 x_1 x_2 +
+2x_1 x_3 + 2 x_2 x_3)(x_1 + x_2 + x_3)
+$$
+
+Taking the expected value of this sum, we get terms like:
+
+-   $\mbox{E}(x_n x_m^2) = \mbox{E}(x_n)\mbox{V}(x_m^2)=0 \times 1 = 0$,
+-   $\mbox{E}(x_n, x_m, x_l) = \mbox{E}(x_n)\mbox{E}(x_m)\mbox{E}(x_l)= 0 \times 0 \times 0 = 0$,
+-   $\mbox{E}(x_n^3) = \mu_3$.
+
+Therefore, only the last category of terms remains while taking the
+expected value of the sum. As we have $N$ of them, the third moment of
+$z_N$ is therefore:
+
+$$
+E(z_N^3) = \frac{N \mu_3}{N^{3/2}} = \frac{\mu_3}{\sqrt{N}}
+$$
+
+Therefore, as $N$ tends to infinity, $E(z_N^3)$ tends to 0, whatever the
+value of $\mu_3$.
+
+Consider now the fourth moment:
+
+$$
+\begin{array}{rcl}
+\left(\sum_{n=1}^3 x_n\right) ^ 4 &=& 
+(x_1 ^ 2 + x_2 ^ 2 + x_3 ^ 2 + 2 x_1 x_2 + 2x_1 x_3 + 2 x_2 x_3) \\
+&\times&
+(x_1 ^ 2 + x_2 ^ 2 + x_3 ^ 2 + 2 x_1 x_2 + 2x_1 x_3 + 2 x_2 x_3)
+\end{array}
+$$
+
+-   terms like $x_n x_m ^ 3$, $x_n x_m x_l ^ 2$ and $x_n x_m x_l x_p$
+    have zero expected values,
+-   terms like $x_n ^ 2 x_m ^ 2$ have an expected value of
+    $1 \times 1 = 1$. For $N=3$, there are 18 of them and, more
+    generally, for a given value of $N$, there are $3 N (N - 1)$ of
+    them,
+-   terms like $x_n ^ 4$ have an expected value of $\mu_4$ and there are
+    $N$ of them.
+
+Therefore:
+
+$$
+E(z_N^4) = \frac{3N(N-1) + N \mu_4}{N^2} = 3 \frac{N-1}{N} + \frac{\mu_4}{N}
+$$
+
+which tends to 3, as $N$ tends to infinity.
+
+Therefore, for "large" $N$, the distribution of $z_N$ doesn't depend on
+the shape parameters of $x_n$ ($\mu_3$ and $\mu_4$) and its third and fourth moments tend to 0 and 3, which are the corresponding values for a normal distribution. These reasonings can easily be extended to higher moments, the general conclusion being that, when $N$ tends to infinity, all the moments of $z_N$ tend to those of the normal distribution. The asymptotic distribution of $z_N$ is therefore normal and doesn't depend on the characteristics of the distribution of $x_N$.
+
+\index[general]{convergence!in distribution|)}
+\index[general]{central-limit theorem|)}
+
+
+### Simulations
+
+\index[general]{simulations!convergence of the OLS estimator|(}
+The law of large numbers and the central-limit theorem can be
+interestingly illustrated using simulations. Consider errors that follow
+a standardized chi-square distribution with one degree of freedom.
+Remember that a chi-squared with one degree of freedom is simply the
+square of a standard normal deviate: $x = z ^ 2$. We thus have
+$\mbox{E}(x) = \mbox{E}(z ^ 2) = \mbox{V}(z) = 1$ and:
+
+$$
+\mbox{V}(x) = \mbox{E}\left((x - 1) ^ 2\right)=
+\mbox{E}\left(z ^ 4\right) - 1 = 3 - 1 = 2
+$$
+
+Therefore, $v = \frac{x-1}{\sqrt{2}}$ has a zero expected value and a
+standard deviation equal to 1. One can show that its third and fourth
+centered moments are $2\sqrt{2}$ and $15$. Therefore, the distribution
+is:
+
+-   highly asymmetric, i.e., it has a long tail on the right side of the
+    distribution, and a negative median, which is lower than the mean
+    (equal to zero),
+-   highly leptokurtic, the fourth moment (15) is much larger than the
+    value of 3 of the normal distribution; it has therefore a much
+    higher mode and fatter tails than a normal distribution.
+
+Now, going back to the `prtime` data, we generate a sample using the
+following DGP:
+
+$$
+y_n = \alpha + \beta x_n + \epsilon_n
+$$
+
+with $\alpha = `r round(alpha, 1)`$, $\beta = `r round(beta, 3)`$ and:
+$\epsilon_n = \sigma_\epsilon \frac{z_n ^ 2 - 1}{\sqrt{2}}$, where
+$\sigma_\epsilon = 0.08$ and $z_n$ is a random draw on a standard normal
+distribution.
+
+```{r }
+#| label: a_sample_with_chisq
+#| collapse: true
+set.seed(1)
+x <- prtime %>% pull(h)
+N <- length(x)
+asmpl <- tibble(h = x,
+                eps = seps * (rnorm(N) ^ 2 - 1) / sqrt(2),
+                sr = alpha + beta * h + eps)
+v <- lm(sr ~ h, asmpl)
+v %>% residuals %>% round(2)
+v %>% residuals %>% sum
+```
+
+The sum of the residuals is still equal to zero, but we can see in
+@fig-smpls4hbeta, where a scatterplot is drawn for four random samples that the distribution of the errors (and therefore the distribution of the
+residuals) is highly asymmetric (we have only a couple of positive
+values, some of them being very large).
+
+```{r }
+#| label: fig-smpls4hbeta
+#| echo: false
+#| fig-cap: "Four samples with $\\chi^2$ errors"
+R <- 4
+smpls <- tibble(smpl = rep(1:R, each = N),
+                h = rep(x, R),
+                eps = seps * (rnorm(N * R) ^ 2 - 1) / sqrt(2),
+                sr = alpha + beta * h + eps)
+smpls %>% ggplot(aes(x = h, y = sr)) + geom_point() +
+    facet_wrap(~ smpl) +
+    geom_smooth(se = FALSE, method = "lm", linetype = "dashed", color = "black") +
+    geom_abline(intercept = alpha, slope = beta)
+```
+
+We then generate a large number of samples and for each of them, we
+compute the estimator of the slope and we plot the empirical
+distribution of $\hat{\beta}$ using a histogram. We consider different
+sample sizes; we use the "repeated in fixed sample" hypothesis,^[See @DAVI:MACK:93, pp. 116-117 for details.]\index[author]{Davidson}\index[author]{McKinnon} i.e., we
+increase the size of the sample by duplicating the same values of $x$.
+The histograms are presented in @fig-empdisthbeta, along with the normal
+density curve.
+The distribution of $\hat{\beta}$ is centered on $\beta$, whatever the
+sample size, which illustrates the fact that the estimator is unbiased.
+As the sample size is growing, we can see two changes in the shape of
+the histogram:
+
+-   it is more and more concentrated around the mean value of
+    $\hat{\beta}$, which is due to the fact that the standard deviation
+    of $\hat{\beta}$ is inversely proportional to sample size,
+-   the adjustment by the normal density curve is very bad in small
+    samples; especially, the distribution of the estimator is highly
+    leptokurtic, but the adjustment gets much better for larger samples.
+
+
+```{r }
+#| label: fig-empdisthbeta
+#| echo: false
+#| fig-cap: "Empirical distribution of $\\hat{\\beta}$ for different sample sizes and adjustment by a normal density"
+N <- 9
+x <- prtime %>% pull(h)
+sx <- sqrt(mean((x - mean(x))^2))
+seps <- 0.08
+alpha <- -0.2
+beta <- 0.032
+R <- 1E04
+Ns <- N * c(1, 4, 11, 22)
+smpls <- lapply(Ns, function(N)
+    tibble(smpl = rep(1:R, each = N),
+           x = rep(x, R * N / 9),
+           eps = seps * (rnorm(R * N) ^ 2  - 1) / sqrt(2),
+           y = alpha + beta * x + eps) %>%
+    group_by(smpl) %>%
+    summarise(hbeta = sum( (y - mean(y)) * (x - mean(x))) /
+                  sum( (x - mean(x)) ^ 2),
+              theta = sqrt(N) * (hbeta - beta)) %>%
+    select(hbeta, theta)) %>%
+    Reduce(f = "cbind") %>%
+    set_names(as.character(t(outer(Ns, c("hbeta", "theta"), paste, sep = "_")))) %>%
+    as_tibble %>% mutate(id = 1:R) %>%
+    pivot_longer(1:8, names_to = c("size", "rnd"), names_sep = "_") %>%
+    pivot_wider(1:2, names_from = rnd, values_from = value) %>% # 1:3 remplacé par 1:2 2022/07/12
+    mutate(size = factor(size, levels = Ns))
+xs <- seq(0.02, 0.045, 0.0001)
+datanorm <- tibble(x= rep(xs, 4),
+                   size = rep(Ns, each = length(xs)),
+                   dens = dnorm(x, mean = beta, sd = seps / sx / sqrt(size))) %>%
+    mutate(size = factor(size, levels = Ns))                   
+smpls %>% ggplot(aes(hbeta)) + geom_histogram(color = "black", fill = "white",
+                                              aes(y = after_stat(density)),
+                                              breaks = seq(0.02, 0.045, 0.001)) +
+    geom_line(data = datanorm, aes(x = x, y = dens)) + 
+  labs(x = NULL) + 
+    facet_wrap(~ size)
+```
+
+Next, we plot in @fig-empdisttheta the distribution of
+$\sqrt{N}(\hat{\beta}-\beta)$, which has constant mean and standard
+deviation (respectively 0 and $\sigma_\epsilon/\sigma_x)$. Therefore,
+only the shape of the distribution changes when the sample size
+increases. We can see more precisely on this figure the strength of the
+central-limit theorem, even for errors that follow a distribution very
+different from the normal.
+
+```{r }
+#| label: fig-empdisttheta
+#| echo: false
+#| fig-cap: "Empirical distribution of $\\sqrt{N}(\\hat{\\beta}-\\beta)$ for different sample sizes and adjustment by a normal density"
+smpls %>% ggplot(aes(theta)) + geom_histogram(color = "black", fill = "white",
+                                              aes(y = after_stat(density)),
+                                              breaks = seq(-0.03, 0.03, 0.0025)) +
+  labs(x = NULL) + 
+    facet_wrap(~ size) +
+    stat_function(fun = dnorm, args = list(mean = 0, sd = seps / sx), xlim = c(-0.03, 0.03))
+```
+\index[general]{simulations!convergence of the OLS estimator|)}
+\index[general]{consistency|)}
+\index[general]{asymptotic properties|)}
+
+\newpage
+## Confidence interval and tests {#sec-confint_test_slm}
+
+With the set of hypotheses we have made concerning the errors of the
+model, the distribution of the estimator is completely defined by:
+
+$$
+\hat{\beta}_N \stackrel{a}{\sim} \mathcal{N}\left(\beta, \frac{\sigma_{\epsilon}}{\sqrt{N}\hat{\sigma}_x}\right)
+$$
+
+where $\stackrel{a}{\sim}$ means that the normal distribution is
+asymptotic and is actually a very good approximation if the sample size
+is large enough (which is the case in general in microeconometrics
+studies), whatever the distribution of the errors. Moreover, as
+$\hat{\beta}_N = \beta + \sum_{n=1}^N c_n \epsilon_n$ (the estimator is
+a linear combination of the errors), if the errors are normal, then the
+distribution of $\hat{\beta}$ is **exactly normal** (see
+@sec-exact_ols_distribution). Removing from $\hat{\beta}$ its expected value and dividing
+by its standard deviation, we get a standard normal variable:
+
+$$
+\frac{\hat{\beta}_N-\beta}{\sigma_{\hat{\beta}_N}}=
+\frac{\sqrt{N}\hat{\sigma}_x}{\sigma_\epsilon}(\hat{\beta}_N-\beta)
+\stackrel{a}{\sim}
+\mathcal{N}(0, 1)
+$$
+
+This result enables to perform two tasks:
+
+-   testing hypothesis,
+-   constructing a confidence interval, either for the coefficients or
+    for the predictions of the model.
+
+### Testing hypothesis
+\index[general]{test!simple linear model|(}
+\index[general]{critical value|(}
+
+We want to test the hypothesis that $\mbox{H}_0: \beta = \beta_0$, the
+alternative hypothesis being $\mbox{H}_1: \beta \neq \beta_0$. Denote
+$z_{\alpha/2}$ the critical value of a standard normal distribution at
+the $\alpha$% error level. It is defined by:
+$\mbox{P}(\mid z \mid > z_{\alpha/2}) = \alpha$ or:
+
+$$
+\mbox{P}(\mid z \mid \leq z_{\alpha/2}) = 1 - \alpha
+$$ {#eq-critvalue}
+
+Consider for example $\alpha = 5$%. To obtain the critical value, the
+`qnorm` function can be used, which takes a probability $p$ as argument
+and returns a quantile $q$. By default, it returns the value such that
+$\mbox{P}(z < q) = p$, but the value of $\mbox{P}(z > q) = p$ is
+returned if the `lower.tail` argument is set to `FALSE`:\idxfun{qnorm}{stats}
+
+```{r }
+#| collapse: true
+#| label: qnorm
+qnorm(0.025)
+qnorm(0.975)
+qnorm(0.025, lower.tail = FALSE)
+```
+
+In this case, the critical value is $1.96$, which means that, drawing in
+a standard normal distribution, one gets on average 95% of values lower,
+in absolute values, than 1.96. The preceding command indicates
+respectively that:
+
+-   2.5% of the values of a normal distribution are lower than $-1.96$,
+-   97.5% of the values of a normal distribution are lower than 1.96,
+-   2.5% of the values of a normal distribution are greater than 1.96.
+
+The 5% critical value is presented in @fig-normal.
+If $\mbox{H}_0$ is true,
+$(\hat{\beta}_N-\beta_0)/\sigma_{\hat{\beta}_N}$ is a draw in a
+standard normal distribution and we therefore should have an absolute
+value lower than 1.96, 95% of the time. Obviously, $\hat{\beta}$ will
+almost never be exactly equal to $\beta_0$, even if $\mbox{H}_0$ is true
+because of sampling error. We have therefore the following decision
+rule, say at the 95% confidence level:
+
+-   if the absolute value of the computed statistic
+    $(\hat{\beta}_N-\beta_0)/\sigma_{\hat{\beta}_N}$ is greater
+    than the critical value, we'll say that the difference between
+    $\hat{\beta}$ and $\beta_0$ is too large to be caused by sampling
+    error; we therefore reject the hypothesis,
+-   if the absolute value of the computed statistic
+    $(\hat{\beta}_N-\beta_0)/\sigma_{\hat{\beta}_N}$ is lower than
+    the critical value, we'll say that the difference between
+    $\hat{\beta}$ and $\beta_0$ is small enough to be caused by sampling
+    error; we therefore don't reject the hypothesis.
+
+\index[general]{critical value|)}
+
+```{r }
+#| label: fig-normal
+#| echo: false
+#| fig-cap: "Normal distribution and 5% critical value"
+dd <- tibble(x = seq(-3, 3, 0.01), y = dnorm(x))
+dd %>% ggplot(aes(x, y)) + geom_path() +
+    geom_ribbon(data = filter(dd, x >= 1.96), aes(ymin = 0, ymax = y), fill = "lightgray") +
+    geom_ribbon(data = filter(dd, x <= -1.96), aes(ymin = 0, ymax = y), fill = "lightgray") +
+    geom_text(data = tibble(x = c(-1.96, 0, 1.96), y = - 0.01, text = c("-1.96", "0", "+1.96")), aes(label = text)) +
+    geom_hline(yintercept = 0) + geom_vline(xintercept = 0) + 
+    theme_void()
+```
+
+Consider as an example $\hat{\beta} = 3.46$, $\beta_0 = 4$ and
+$\sigma_\epsilon = 0.3$. The computed statistic is
+$\frac{3.46 - 4}{0.3} = - 1.8$.
+
+```{r }
+#| collapse: TRUE
+#| label: t_stat
+hbeta <- 3.46 ; betao <- 4 ; shbeta <- 0.3
+stat <- (hbeta - betao) / shbeta
+stat
+```
+
+It is lower, in absolute value, than $1.96$; we therefore don't reject
+the null hypothesis at the 5% error level.
+
+\index[general]{probability value|(}
+A more general tool is the **probability value**. It is the probability
+of drawing a value at least as large as the one we obtained (in absolute
+value) if the hypothesis is true. It is given by:
+
+$$
+p = 2 \left[1 -\Phi\left(\left| \frac{\hat{\beta}-\beta_0}{\sigma_{\hat{\beta}}} \right|\right)\right]
+$$
+
+Probability values are computed using the `pnorm` function, which takes
+as argument a value of the variable ($q$) and computes the probability
+for a given value of its argument. The default behavior of `pnorm` is
+to return $p = \mbox{P}(z < q)$, but the upper tail, given by
+$\mbox{P}(z > x)$ is returned by setting the `lower.tail` argument to
+`FALSE`.\idxfun{pnorm}{stats}
+
+```{r }
+#| collapse: true
+#| label: pnorm
+pnorm(stat)
+pnorm(abs(stat))
+1 - pnorm(abs(stat))
+pnorm(abs(stat), lower.tail = FALSE)
+2 * pnorm(abs(stat), lower.tail = FALSE)
+```
+
+The computed statistics can be of both signs, so the last formula is the
+most robust: first take the absolute value of the statistic, then
+compute the upper tail for a normal distribution and finally multiply it
+by 2. The p-value is greater than $5$%; therefore, the hypothesis is not
+rejected at the 5%. The interest of the p-value is that, once it is
+computed, it is very easy to get the decision, whatever the error level
+(and even whatever the distribution). The 5-10% critical values and the
+p-value are represented in @fig-pvalue.
+The absolute value of the statistic is $1.80$, the critical values at
+the 5 and 10% are $1.96$ and $1.64$. Then:
+
+```{r }
+#| label: fig-pvalue
+#| echo: false
+#| fig-cap: "Critical value and p-value"
+dx <- 0.02
+dd <- tibble(x = seq(-3, 3, 0.01), y = dnorm(x))
+dd %>% ggplot(aes(x, y)) + geom_path() +
+    geom_ribbon(data = filter(dd, x >= 1.645), aes(ymin = 0, ymax = y), fill = "grey50") +
+    geom_ribbon(data = filter(dd, x <= -1.645), aes(ymin = 0, ymax = y), fill = "grey50") +
+    geom_ribbon(data = filter(dd, x >= 1.8), aes(ymin = 0, ymax = y), fill = "grey70") +
+    geom_ribbon(data = filter(dd, x <= -1.8), aes(ymin = 0, ymax = y), fill = "grey70") +
+    geom_ribbon(data = filter(dd, x >= 1.96), aes(ymin = 0, ymax = y), fill = "grey90") +
+    geom_ribbon(data = filter(dd, x <= -1.96), aes(ymin = 0, ymax = y), fill = "grey90") +
+    geom_text(data = tibble(x = c(-1.96 - dx, -1.8 + dx, -1.645 + 3 * dx, 1.645 - 3 * dx, 1.8 - dx, 1.96 + dx), y = c(- 0.01, -0.03, -0.01, -0.01, -0.03, -0.01),
+                            text = c("-1.96", "-1.80", "-1.64", "+1.64", "+1.80", "+1.96")),
+              aes(label = text), size = 3) +
+    geom_hline(yintercept = 0) + geom_vline(xintercept = 0) + 
+    theme_void()
+```
+
+-   the absolute value of the statistic being lower than the 5% critical
+    value; the hypothesis is not rejected at the 5% level,
+-   the absolute value of the statistic being greater than the 10%
+    critical value; the hypothesis is rejected at the 10% level.
+
+<!-- Next page -->
+\newpage
+
+The p-value is equal to 7.2%:
+
+-   the p-value is greater than 5%; the hypothesis is not rejected at
+    the 5% level,
+-   the p-value is lower than 10%; the hypothesis is rejected at the 10%
+    level.
+    
+\index[general]{probability value|)}    
+
+\index[general]{test!simple linear model|)}
+
+### Confidence interval {#sec-confint_simple_ols}
+\index[general]{confidence interval!simple linear regression model|(}
+
+Knowing the distribution of the estimator enables one to go beyond the point
+estimation of the unknown parameter and to introduce the uncertainty by
+giving an interval of values which contains the real value of the
+unknown parameter with a given confidence. This is called a **confidence
+interval**. To obtain it, we start with @eq-critvalue:
+
+$$
+\mbox{P}\left(\left|\frac{\hat{\beta} -
+\beta}{\sigma_{\hat{\beta}}}\right|<z_{\alpha/2}\right) = 1 - \alpha
+$$
+
+Developing this expression, we get:
+
+$$
+\mbox{P}\left(\hat{\beta} - \sigma_{\hat{\beta}} z_{\alpha/2} < \beta < \hat{\beta} + \sigma_{\hat{\beta}} z_{\alpha/2}\right) = 1 - \alpha
+$$
+
+which gives, in our example:\idxfun{round}{base}
+
+```{r }
+#| label: confidence_interval
+#| collapse: true
+ic <- round(hbeta + c(-1, 1) * 1.96 * shbeta, 3)
+ic
+```
+
+This confidence interval indicates that there is a probability of 95% that the true value of
+$\beta$ is between `r ic[1]` and `r ic[2]`.
+\index[general]{confidence interval!simple linear regression model|)}
+
+### Exact distribution, the Student distribution
+
+\index[general]{Student t distribution|(}
+In real settings,
+$\sigma_{\hat{\beta}}=\frac{\sigma_\epsilon}{\sqrt{N}\hat{\sigma}_x}$ is
+unknown because $\sigma_\epsilon$ is an unknown parameter. Replacing
+$\sigma_\epsilon$ by the unbiased estimator of $\dot{\sigma}_\epsilon$
+we get $\dot{\sigma}_{\hat{\beta}}$, the standard error of the estimation of the slope:
+
+$$
+\dot{\sigma}_{\hat{\beta}} = \frac{\dot{\sigma}_\epsilon}{\sqrt{N}\hat{\sigma}_x}
+$$
+
+As $\sigma_\epsilon$ is estimated, some more noise is added, so that the
+distribution of $\hat{\beta}$ is no longer a normal, but a Student t
+with $N-2$ degrees of freedom (see @sec-exact_ols_distribution):
+
+$$
+\frac{\hat{\beta}_N-\beta}{\dot{\sigma}_{\hat{\beta}_N}}=
+\frac{\sqrt{N}\hat{\sigma}_x}{\dot{\sigma}_\epsilon}(\hat{\beta}_N-\beta)
+\sim t_{N-2}
+$$
+
+The Student distribution has a 0 expected value and a variance equal to
+$\frac{N - 2}{N -4}$, which tends to 1 for large $N$. Moreover, the
+Student distribution converges in distribution to a normal distribution.
+Therefore, for large $N$, the same inference as the one presented for
+known $\sigma_\epsilon$ can be applied, using the normal distribution as
+a good approximation. For small samples, however, critical values of the
+Student distribution should be used. The relevant 95% critical values
+are computed below for numbers of degrees of freedom equal to 5, 10, 50,
+100 and 1000:
+
+```{r }
+#| label: qt
+qt(0.025, df = c(5, 10, 50, 100, 1000), lower.tail = FALSE) %>% round(3)
+```
+
+Therefore, the normal distribution can be safely used if the
+sample has at least a few hundreds of observations.
+\index[general]{Student t distribution|)}
+
+### Inference with R
+
+**R** has different functions that extract information about the
+statistical properties of the fitted model. To illustrate their use, we
+use once again the price-time model:\idxfun{lm}{stats}
+
+```{r }
+#| label: model_price_time_reestimation
+pxt <- lm(sr ~ h, prtime)
+```
+
+Detailed results of the model are computed using the `summary` method
+for `lm` objects:
+
+```{r }
+#| label: summary_lm
+spxt <- summary(pxt)
+```
+
+which returns an object of class `summary.lm`. Moreover, `summary.lm`
+prints nicely. It is therefore customary to use `summary` without
+storing the result in an object but only to visualize the detailed
+results of the fitted model:
+
+```{r}
+#| label: print_summary_lm
+summary(pxt)
+```
+
+The output first indicates the "call", i.e., the function that has been
+used to estimate the model. Then, the distribution of the residuals is
+summarized using the **five numbers** (the range `min` and `max`, the two
+quartiles and the median).[^simple_regression_properties-4] Note that
+the mean is not indicated, as it is necessarily 0 for a model fitted by
+OLS. Next, the table of coefficients is printed, containing:
+
+[^simple_regression_properties-4]: Any series can be summarized this way
+    using the `fivenum` function.
+
+-   the names of the effects,
+-   the value of the estimates ($\hat{\beta}$),
+-   their standard errors ($\dot{\sigma}_{\hat{\beta}}$),
+-   the Student statistic which is the ratio of the previous two columns
+    and is a special case of the test statistic
+    $(\hat{\beta}-\beta_0) /\dot{\sigma}_{\hat{\beta}}$ where
+    $\beta_0=0$,
+-   the probability value of this statistic.
+
+Thes kinds of tests are often considered as tests of significance of the
+corresponding covariate. If the hypothesis that $\beta_0=0$ is rejected,
+we would say that the coefficient is "significant", which means more
+precisely that it is significantly different from 0. As we have a very
+small sample, it is worth considering the critical value of a Student
+instead of a normal distribution. We get here:
+\idxfun{qt}{stats}\idxfun{df.residual}{stats}
+
+```{r }
+#| label: critical_value_t
+#| collapse: true
+cv <- qt(0.025, df = df.residual(pxt), lower.tail = FALSE)
+cv
+```
+
+-   for the intercept, the t statistic is much lower than the critical
+    value and the probability value is far greater than 5%; therefore,
+    the hypothesis that $\alpha = 0$ is not rejected,
+-   for the slope, the t statistic is much higher than the critical
+    value and the probability value is far lower than 5%; therefore, the
+    hypothesis that $\beta = 0$ is rejected.
+
+\newpage
+<!-- new page -->
+
+This table of coefficients is a matrix that is stored in the
+`summary.lm` object with the `coefficients` name. As such, it can be
+extracted using `spxt$coefficients` or using the `coef` method of
+`summary.lm`: `coef(spxt)`.\idxfun{coef}{stats}
+Finally, the printed output ends with some general indicators (often
+**GOF** for goodness-of-fit indicators) as the residual standard error
+($\dot{\sigma}_\epsilon$, which can be extracted using the `sigma`
+function), two measures of the coefficient of determination, and the $F$
+statistic that is relevant for the multiple regression model.
+\index[general]{goodness-of-fit indicators!R}\index[general]{residual standard error!R}
+
+The `confint` function computes the confidence interval for the
+coefficients:\idxfun{confint}{stats}\index[general]{confidence interval!R}
+
+```{r }
+#| label: confint
+confint(pxt, level = 0.9)
+```
+
+we set here the `level` argument to `0.9` (the default value being
+`0.95`) and the results indicate that there is a 90% probability that
+the true value of the slope is between
+`r round(confint(pxt, level = .9)[2, 1], 3)` and
+`r round(confint(pxt, level = .9)[2, 2], 3)`.\idxfun{confint}{stats}\idxfun{round}{base}
+
+### Delta method
+
+\index[general]{delta method|(}
+
+It's often the case that the parameters of interest are not the fitted
+parameters, but some functions of them. In the price-time model, the
+fitted parameters are $\alpha$ and $\beta$, but the structural
+parameters (the lower and higher values of the travel time) are $a$
+and $b$:
+
+$$
+\left\{
+\begin{array}{rcl}
+a &=& F^a(\alpha, \beta) = -\frac{\alpha}{\beta} \\
+b &=& F^b(\alpha, \beta) = \frac{1 - \alpha}{\beta}
+\end{array}
+\right.
+$$ {#eq-structpar}
+
+The structural parameters are easily retrieved using @eq-structpar. The
+so-called delta method can be used to compute their standard deviations.
+Denoting $f$ the first derivatives of $F$, we write a first-order Taylor
+expansion for $F^a$ and $F^b$:
+
+$$
+\left\{
+\begin{array}{rcl}
+a &=& F^a(\alpha_0, \beta_0) +
+(\alpha - \alpha_0) f^a_\alpha(\alpha_0, \beta_0) +
+(\beta - \beta_0) f^a_\beta(\alpha_0, \beta_0)\\
+b &=& F^b(\alpha_0, \beta_0) +
+(\alpha - \alpha_0) f^b_\alpha(\alpha_0, \beta_0) +
+(\beta - \beta_0) f^b_\beta(\alpha_0, \beta_0)\\
+\end{array}
+\right.
+$$
+
+So that the variances of the fitted structural parameters are approximately:
+
+$$
+\left\{
+\begin{array}{rcl}
+  \hat{\sigma}_{\hat{a}} ^ 2 &=&
+  f^a_\alpha(\alpha_0, \beta_0) ^ 2  \hat{\sigma}_{\hat{\alpha}} ^ 2 +
+  f^a_\beta(\alpha_0, \beta_0) ^ 2  \hat{\sigma}_{\hat{\beta}} ^ 2 +
+  2 f^a_\alpha(\alpha_0, \beta_0)f^a_\beta(\alpha_0, \beta_0)
+  \hat{\sigma}_{\hat{\alpha}\hat{\beta}} \\
+  \hat{\sigma}_{\hat{b}} ^ 2 &= &
+  f^b_\alpha(\alpha_0, \beta_0) ^ 2  \hat{\sigma}_{\hat{\alpha}} ^ 2 +
+  f^b_\beta(\alpha_0, \beta_0) ^ 2  \hat{\sigma}_{\hat{\beta}} ^ 2 +
+  2 f^b_\alpha(\alpha_0, \beta_0)f^b_\beta(\alpha_0, \beta_0)
+  \hat{\sigma}_{\hat{\alpha}\hat{\beta}} \\
+\end{array}
+\right.
+$$
+
+Replacing ($\alpha_0, \beta_0$) by ($\hat{\alpha}, \hat{\beta}$) and
+using the formulas for the variances and covariance of $\hat{\alpha}$
+and $\hat{\beta}$ given in @eq-covariance_gamma, we get:
+
+$$
+\left\{
+  \begin{array}{rcl}
+\hat{\sigma}_{\hat{a}} &=&
+\frac{\dot{\sigma}_\epsilon}{\sqrt{N}\hat{\sigma}_x}\frac{1}{\hat{\beta}}
+  \sqrt{\hat{\sigma}_x ^ 2 + \left(\bar{x} +
+                           \frac{\hat{\alpha}}{\hat{\beta}}\right) ^ 2} \\
+\hat{\sigma}_{\hat{b}} &=&
+\frac{\dot{\sigma}_\epsilon}{\sqrt{N}\hat{\sigma}_x}\frac{1}{\hat{\beta}}
+  \sqrt{\hat{\sigma}_x ^ 2 + \left(\bar{x} -
+                           \frac{1 - \hat{\alpha}}{\hat{\beta}}\right) ^ 2}
+  \end{array}
+\right.
+$$
+
+```{r }
+#| label: delta_method
+#| collapse: true
+bx <- mean(x)
+sx <- sqrt(mean( (x - bx) ^ 2))
+halpha <- coef(pxt)[1] %>% unname
+hbeta <- coef(pxt)[2] %>% unname
+hseps <- sigma(pxt)
+ab <- c(- halpha / hbeta, (1 - halpha) / hbeta)
+sab <- hseps / sx / sqrt(nobs(pxt)) / hbeta *
+    sqrt(c(sx ^ 2 + (bx + halpha / hbeta) ^ 2,
+           sx ^ 2 + (bx - (1 - halpha) / hbeta) ^ 2)
+         )
+ab
+sab
+```
+\idxfun{coef}{stats}\idxfun{sigma}{stats}\idxfun{unname}{base}\idxfun{nobs}{stats}
+which finally leads to the 95% confidence interval:\idxfun{matrix}{base}
+\index[general]{confidence interval}
+
+```{r }
+#| echo: false
+#| label: confint_ab_hide
+maxvt <- (matrix(ab, 2, 2) + matrix(c(- sab, sab), 2) * cv)[2, ]
+```
+
+```{r }
+#| label: confint_ab
+matrix(ab, 2, 2) + matrix(c(- sab, sab), 2) * cv
+```
+
+There is therefore a 95% probability that the maximum value of time is
+between `r round(maxvt[1], 1)` and `r round(maxvt[2], 1)` euros and the hypotheses that the minimum value of time is 0 is not rejected.\index[general]{delta method|)}
+
+### Confidence interval for the prediction
+\index[general]{confidence interval!prediction|(}
+
+Once the model is estimated, a prediction for every observation can be
+computed using the formula of the conditional expectation of $y$ for
+$x = x_n$, which is:
+
+$$
+\mbox{E}(y \mid x = x_n) = \alpha + \beta x_n + \mbox{E}(\epsilon \mid
+x = x_n) = \alpha + \beta x_n
+$$
+
+As $\hat{\alpha}$ and $\hat{\beta}$ are unbiased estimators of $\alpha$
+and $\beta$, $\hat{y}_n = \hat{\alpha} + \hat{\beta} x_n$ is an unbiased
+estimator of $\mbox{E}(y \mid x = x_n)$. Applying the formula for the
+variance of a sum, we have:
+$\mbox{V}(\hat{y}) = \mbox{V}(\hat{\alpha}) + x_n ^ 2 \mbox{V}(\hat{\beta}) + 2 x_n \mbox{cov}(\hat{\alpha}, \hat{\beta})$.
+Using @eq-covariance_gamma, we get:
+
+$$
+\sigma_{\hat{y}_n} ^ 2 =\frac{\sigma_\epsilon ^ 2}{N \sigma_x ^ 2}
+\left( \sigma_x ^ 2 + (x_n - \bar{x}) ^ 2\right)
+$$
+
+which finally leads to the formula of the standard deviation of the
+predictions:
+
+$$
+\sigma_{\hat{y}_n} = \frac{\sigma_\epsilon}{\sqrt{N}}
+\sqrt{1 + \frac{(x_n - \bar{x}) ^ 2}{\hat{\sigma}_x ^ 2}}
+$$
+$\sigma_{\hat{y}_n}$ increases with the deviation of $x_n$ from the sample mean.
+Moreover, $\sigma_{\hat{y}}$ tends to 0 when $N$ tends to infinity,
+which means that $\hat{y}_n$ is a consistent estimator of $\mbox{E}(y \mid x = x_n)$.
+
+Consider now the standard deviation of
+$y_n = \mbox{E}(y \mid x = x_n) + \epsilon_n$. To the variation due to
+the estimation of $\alpha$ and $\beta$, we have to add the one
+associated with $\epsilon_n$. Therefore, the variance of $y_n$ is the
+sum of $\sigma_{\hat{y}_n} ^ 2$ and $\sigma_\epsilon^2$ and therefore its
+standard deviation is:
+
+$$
+\sigma_{y_n} = \sqrt{\sigma_{\hat{y}_n} ^ 2 + \sigma_{\epsilon} ^ 2}=
+\frac{\sigma_{\epsilon}}{\sqrt{N}}
+\sqrt{1 + \frac{(x_n - \bar{x}) ^ 2}{\hat{\sigma}_x ^ 2} + N}
+$$
+
+Note that when $N \rightarrow \infty$, $\sigma_{y_n}$, contrary
+Note that $\sigma_{\hat{y}_n}$ tends to $\sigma_\epsilon$ and not to 0.
+
+\index[general]{confidence interval}\index[general]{prediction interval}
+A **confidence interval** for $\hat{y}_n$ is obtained by adding and
+subtracting to the point estimator the estimated standard deviation
+$\sigma_{\hat{y}_n}$ times the critical value (here a Student $t$ with
+$N-2=7$ degrees of freedom). A **prediction interval** for $y_n$ is
+obtained the same way, but using $\sigma_{y_n}$ instead of
+$\sigma_{\hat{y}_n}$.
+The following code computes the two standard deviations and the relevant
+limits of the confidence / prediction intervals:\idxfun{nobs}{stats}\idxfun{df.residual}{stats}\idxfun{qt}{stats}\idxfun{mutate}{dplyr}\idxfun{fitted}{stats}\idxfun{sigma}{stats}\idxfun{mutate}{dplyr}\idxfun{select}{dplyr}
+
+```{r }
+#| label: confidence_prediction_interval
+mux <- mean(prtime$h)
+N <- nobs(pxt)
+sx2 <- sum( (prtime$h - mux) ^ 2) / N
+tcv <- qt(0.975, df = df.residual(pxt))
+prtime <- prtime %>%
+    mutate(fitted = fitted(pxt),
+           sehy = sigma(pxt) / sqrt(N) *
+             sqrt( 1 + (prtime$h - mux) ^ 2 / sx2),
+           sey = sigma(pxt) / sqrt(N) *
+             sqrt( 1 + (prtime$h - mux) ^ 2 / sx2 + N),
+           lowhy = fitted - tcv * sehy, uphy  = fitted + tcv * sehy,
+           lowy  = fitted - tcv *sey, upy   = fitted + tcv * sey)
+prtime %>% select(fitted, lowhy, uphy, lowy, upy) %>% head(3)
+```
+
+These values can also be obtained with the `predict` function, with the
+`interval` argument set to `"confidence"` or `"prediction"`:\idxfun{predict}{stats}
+
+```{r }
+#| label: confidence_prediction_lm
+#| collapse: true
+#| results: hide
+predict(pxt, interval = "confidence")
+predict(pxt, interval = "prediction")
+```
+
+In @fig-confpredit, the two intervals are represented:
+
+-   for the confidence interval, we use `geom_smooth` with
+    `method = "lm"` and the default `TRUE` value for the `se` argument;
+    in this case, we have a gray zone which figures the confidence
+    interval (by default at the 95% level, but another level can be used by setting the `level` argument to the desired level),
+-   for the confidence interval, we use `geom_errorbar` that draws
+    vertical segments, which represent here the limits of the confidence
+    interval we have computed.\idxfun{ggplot}{ggplot2}\idxfun{geom\_point}{ggplot2}\idxfun{geom\_smooth}{ggplot2}\idxfun{geom\_errorbar}{ggplot2}
+
+```{r }
+#| label: fig-confpredit
+#| fig-cap: "Confidence and prediction intervals"
+#| message: false
+prtime %>% ggplot(aes(h, sr)) + geom_point() +
+  geom_smooth(method = "lm", color = "black") +
+    geom_errorbar(aes(ymin = lowy, ymax = upy))
+```
+
+As an example, consider trips from Bordeaux to Paris. Reported transport
+time is 242 minutes, which is approximately 4 hours. The high speed
+track, opened in 2018 reduces this transport time to a minimum of 2 hours
+and 6 minutes. We consider 3 hours as the mean transport time, and we
+consider the average price to be 75 euros. Assuming that the conditions
+on the air transport market are unchanged, what prediction can we make
+about the change of the modal share of rail? We first construct a tibble
+called `bordeaux` with two lines: the first contains the actual
+features of the Paris-Bordeaux trip, and the second the new features.\idxfun{filter}{dplyr}\idxfun{select}{dplyr}\idxfun{add\_row}{dplyr}\idxfun{mutate}{dplyr}
+
+```{r }
+#| label : initial_bordeaux
+bordeaux <- prtime %>% filter(town == "Bordeaux") %>%
+  select(town, pr, pa, tr, ta) %>% 
+  add_row(town = "BordeauxSim", pr = 75, 
+          pa = 82.6, tr = 180, ta = 165) %>%
+    mutate(h = (pa - pr) / ( (tr - ta) / 60))
+```
+
+The prediction of train's modal share is obtained using the `predict`
+function with the `new` argument which is a data frame containing the
+values of the covariates for which we want to compute predictions (this
+is the `bordeaux` table in our example):\idxfun{predict}{stats}\idxfun{as\_tibble}{tibble}
+
+```{r }
+#| label: predict_bordeaux
+prd <- predict(pxt, new = bordeaux, interval = "confidence") %>% as_tibble
+prd
+```
+
+\newpage
+<!-- new page -->
+
+The model predicts that the train's share increases from
+`r round(pull(prd, fit)[1], 3)` to `r round(pull(prd, fit)[2], 3)`, but
+the confidence intervals are quite large and overlap. Present and
+predicted market shares are represented by a triangle and by a circle in
+@fig-bordeaux, along with the confidence intervals.
+
+```{r }
+#| label: fig-bordeaux
+#| echo: false
+#| fig-cap: "Predictions for train's model share"
+#| message: false
+bordeaux <- bind_cols(bordeaux, prd)
+prtime %>% ggplot(aes(h, sr)) + geom_point() +
+    geom_smooth(se = FALSE, method = "lm", fullrange = TRUE, color = "black") +
+    geom_point(data = bordeaux, shape = c(2, 1), size = 4, aes(y = fit)) +
+    geom_errorbar(data = bordeaux, aes(ymin = lwr, ymax = upr, y = NULL))
+```
+
+\index[general]{confidence interval!prediction|)}

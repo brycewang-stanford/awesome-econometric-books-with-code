@@ -1,0 +1,30 @@
+d ivrm2: Files associated with Interpreting and Visualizing Regression Models using Stata, Second Edition
+d Michael N. Mitchell
+d These are the datasets used to produce the results in the book
+d Interpreting and Visualizing Regression Models using Stata, Second Edition
+f autosubset.dta    
+f gss_ivrm.dta      
+f opt-2by2.dta      
+f opt-2by2by2.dta   
+f opt-2by3-ex1.dta  
+f opt-2by3-ex2.dta  
+f opt-3by2by2.dta   
+f opt-3by3.dta      
+f opt-3by3by4.dta   
+f pain.dta          
+f pain2.dta         
+f school_math.dta   
+f school_read.dta   
+f school_science.dta
+f school_write.dta  
+f sleep_cat3.dta    
+f sleep_cat3conlin.dta
+f sleep_cat3pw.dta  
+f sleep_catcat23.dta
+f sleep_catcat23small.dta
+f sleep_catcat33.dta
+f sleep_conlin.dta  
+f sleep_conpw.dta   
+f showcoding.ado    
+f showcoding.sthlp
+e

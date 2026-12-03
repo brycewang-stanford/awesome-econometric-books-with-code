@@ -1,0 +1,18 @@
+# Causal inference across time {#sec-longitudinal}
+
+{{< include 00-setup.qmd >}}
+
+```{r}
+#| echo: false
+
+# TODO: remove when first edition complete
+status("unstarted")
+```
+
+## Loss to follow-up
+
+```{r}
+rnorm(5)
+```
+
+## Time-varying confounding and exposures

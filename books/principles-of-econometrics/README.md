@@ -13,7 +13,7 @@ N, test statistics, `lincom`/`nlcom`/`margins` results, summary statistics,
 unit-root and cointegration statistics, VAR impulse responses and the
 summaries of the Monte Carlo experiments. Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-principles-of-econometrics.md`](../../StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics.md).
+[`StatsPAI问题汇总-principles-of-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics-done.md).
 
 None of the 17 is a wrong number in StatsPAI:
 

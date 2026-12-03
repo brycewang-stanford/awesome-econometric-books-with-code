@@ -1,0 +1,75 @@
+# 陈强《计量经济学及 Stata 应用》（第 2 版）— in StatsPAI
+
+陈强《计量经济学及Stata应用》, 2nd edition (高等教育出版社). The
+author's do-files, chapter by chapter, are re-run with
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
+against Stata 18, one number at a time.
+
+**Parity with Stata: 299 of 326 results identical, 9 within 1e-2, 18 differ (each one explained; 11 of them are Chapter 18's synthetic control, where Stata's `synth, nested` stops at a worse optimum)** Full report:
+[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
+[`StatsPAI问题汇总-chen-econometrics-stata-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-chen-econometrics-stata-done.md).
+
+## Run it
+
+```bash
+pip install statspai jupytext
+python cq_data.py                         # downloads the author's data once
+python cq_sim.py                          # writes the simulated draws (chapters 4, 6, 14)
+python ch10_instrumental_variables.py     # or open notebooks/ch10_instrumental_variables.ipynb
+```
+
+**Where the data come from.** The author publishes the data sets and
+do-files as one RAR archive on the book's site
+([数据集与程序下载](http://www.econometrics-stata.com/col.jsp?id=101)).
+[`cq_data.py`](cq_data.py) downloads it once into `~/.cache/cq2e-data` (or
+`$CQ2E_CACHE`) and unpacks it with `bsdtar`, `7z` or `unar`, whichever is
+installed. Chapter 16 also uses `rdrobust_senate.dta` from the rdrobust
+package. The do-files in [`stata/`](stata/) read the same cache.
+
+**Simulations.** Stata and NumPy draw different random numbers, so
+[`cq_sim.py`](cq_sim.py) makes every draw of the book's simulations once,
+with fixed seeds, and both programs read the same CSV files. The book's
+sample sizes and numbers of replications are kept.
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 2 | [Getting started with Stata](ch02_stata_basics.py) | [ipynb](notebooks/ch02_stata_basics.ipynb) | [do](stata/ch02.do) | 6/6 ✅ |
+| 3 | [Review of probability and statistics](ch03_probability_statistics.py) | [ipynb](notebooks/ch03_probability_statistics.ipynb) | [do](stata/ch03.do) | 8/8 ✅ |
+| 4 | [Simple regression](ch04_simple_regression.py) | [ipynb](notebooks/ch04_simple_regression.ipynb) | [do](stata/ch04.do) | 5/5 ✅ |
+| 5 | [Multiple regression](ch05_multiple_regression.py) | [ipynb](notebooks/ch05_multiple_regression.ipynb) | [do](stata/ch05.do) | 16/16 ✅ |
+| 6 | [Large-sample theory of OLS](ch06_large_sample_ols.py) | [ipynb](notebooks/ch06_large_sample_ols.ipynb) | [do](stata/ch06.do) | 9/9 ✅ |
+| 7 | [Heteroskedasticity](ch07_heteroskedasticity.py) | [ipynb](notebooks/ch07_heteroskedasticity.ipynb) | [do](stata/ch07.do) | 10/10 ✅ |
+| 8 | [Autocorrelation](ch08_autocorrelation.py) | [ipynb](notebooks/ch08_autocorrelation.ipynb) | [do](stata/ch08.do) | 15/15 ✅ |
+| 9 | [Model specification and data problems](ch09_specification.py) | [ipynb](notebooks/ch09_specification.ipynb) | [do](stata/ch09.do) | 41 ✅ · 1 ❌ |
+| 10 | [Endogeneity and instrumental variables](ch10_instrumental_variables.py) | [ipynb](notebooks/ch10_instrumental_variables.ipynb) | [do](stata/ch10.do) | 11/11 ✅ |
+| 11 | [Binary choice models](ch11_binary_choice.py) | [ipynb](notebooks/ch11_binary_choice.ipynb) | [do](stata/ch11.do) | 19 ✅ · 3 ❌ |
+| 12 | [Panel data](ch12_panel_data.py) | [ipynb](notebooks/ch12_panel_data.ipynb) | [do](stata/ch12.do) | 28 ✅ · 1 ⚠️ · 3 ❌ |
+| 13 | [Stationary time series](ch13_time_series.py) | [ipynb](notebooks/ch13_time_series.ipynb) | [do](stata/ch13.do) | 38/38 ✅ |
+| 14 | [Unit roots and cointegration](ch14_unit_roots_cointegration.py) | [ipynb](notebooks/ch14_unit_roots_cointegration.ipynb) | [do](stata/ch14.do) | 26 ✅ · 5 ⚠️ |
+| 15 | [Matching estimators](ch15_matching.py) | [ipynb](notebooks/ch15_matching.ipynb) | [do](stata/ch15.do) | 24 ✅ · 2 ⚠️ |
+| 16 | [Regression discontinuity design](ch16_regression_discontinuity.py) | [ipynb](notebooks/ch16_regression_discontinuity.ipynb) | [do](stata/ch16.do) | 10/10 ✅ |
+| 17 | [Difference in differences](ch17_difference_in_differences.py) | [ipynb](notebooks/ch17_difference_in_differences.ipynb) | [do](stata/ch17.do) | 21/21 ✅ |
+| 18 | [Synthetic control method](ch18_synthetic_control.py) | [ipynb](notebooks/ch18_synthetic_control.ipynb) | [do](stata/ch18.do) | 1 ✅ · 1 ⚠️ · 11 ❌ |
+| 19 | [Regression control method](ch19_regression_control.py) | [ipynb](notebooks/ch19_regression_control.ipynb) | [do](stata/ch19.do) | 11/11 ✅ |
+
+Not covered: graphs (`twoway`, `rvfplot`, `tsline`, `kdensity`, the
+figures of Chapters 16–18 other than the numbers behind them), `describe`,
+`list` and calculator lines (`display log(2)`) that produce no estimate.
+Chapter 1 has no code.
+
+## Where the StatsPAI code needed care
+
+| Stata | StatsPAI | Why |
+|---|---|---|
+| `logit ... [fweight=freq], r` | `sp.logit(..., weights="freq")`; robust SEs on the expanded data | StatsPAI's robust SEs are wrong with frequency weights, and `nobs` counts rows (24, not 2,201) |
+| `reg ... [fweight=freq], r` | `sp.regress` on the expanded data | `sp.regress` refuses `weights_as="frequency"` |
+| `xtserial ..., output` | `sp.xtserial` | `sp.panel(method="fd")` differences across the missing year 1980 |
+| `hausman FE RE, constant sigmamore` | `sp.hausman(..., constant=True)` | `constant` is ignored for an `sp.panel` FE fit, which has no constant: the result is Stata's test without `constant` |
+| `estat ovtest, rhs` | `sp.estat(fit, "ovtest", rhs=True)` | with `expr` and `expr2` both in the model, Stata rescales them so that `expr`² is `expr2`, and tests a different hypothesis |
+| `dfuller` critical values | `sp.unitroot` | MacKinnon's response surface rather than Fuller's table; the statistics agree |
+| `synth ..., nested` | `sp.synth` | Stata stops at a worse local optimum (pre-1989 RMSPE 1.796 vs 1.756), so the weights differ |
+| `ipolate y1 year, gen(y2)` | `np.interp` | no StatsPAI function |
+| `i.prov#i.year`, `c.prerebel#i.year`, `i.pref#c.year` | `prov^year`, `year[[prerebel]]`, `pref[[year]]` | `sp.feols` formula syntax |
+| `gen` (float storage) | `.astype("float32")` where the do-file stores a float | matters for powers and ratios |

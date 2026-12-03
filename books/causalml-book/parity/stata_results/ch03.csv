@@ -1,0 +1,19 @@
+id,term,b,se
+sec3_1_ols_base,mse, .2341488256355667985,0
+sec3_1_ols_base,se_mse, .0166928552591117003,0
+sec3_1_ols_base,r2, .2852564374049276208,0
+sec3_1_lasso_base,mse, .2573121854242981787,0
+sec3_1_lasso_base,se_mse, .0166923351282254016,0
+sec3_1_lasso_base,r2, .2145498590049267074,0
+sec3_1_postlasso_base,mse, .2387301523853027907,0
+sec3_1_postlasso_base,se_mse, .0171231075856610009,0
+sec3_1_postlasso_base,r2, .2712718539092371928,0
+sec3_1_ols_flex,mse, .2495142539475690979,0
+sec3_1_ols_flex,se_mse, .0169671395460121999,0
+sec3_1_ols_flex,r2, .2383531871207991981,0
+sec3_1_lasso_flex,mse, .2619406055383092236,0
+sec3_1_lasso_flex,se_mse,    .0166784289815382,0
+sec3_1_lasso_flex,r2, .2004215221555087079,0
+sec3_1_postlasso_flex,mse, .2403890076549491939,0
+sec3_1_postlasso_flex,se_mse, .0171024930503477016,0
+sec3_1_postlasso_flex,r2,  .266208167930721773,0

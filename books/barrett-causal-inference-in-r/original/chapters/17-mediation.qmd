@@ -1,0 +1,20 @@
+# Causal mediation analysis {#sec-mediation}
+
+{{< include 00-setup.qmd >}}
+
+```{r}
+#| echo: false
+
+# TODO: remove when first edition complete
+status("unstarted")
+```
+
+## Estimating direct effects
+
+```{r}
+rnorm(5)
+```
+
+## Estimating indirect effects
+
+## Allowing for interactions

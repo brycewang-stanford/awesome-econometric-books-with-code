@@ -1,0 +1,141 @@
+# ---
+# jupyter:
+#   jupytext:
+#     formats: py:percent,ipynb
+#   kernelspec:
+#     display_name: Python 3
+#     language: python
+#     name: python3
+# ---
+
+# %% [markdown]
+# # Chapter 9 — More on specification and data issues
+#
+# Heiss and Brunner, *Using R for Introductory Econometrics* (2nd ed.),
+# Chapter 9, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
+# Stata reference: [`stata/ch09.do`](stata/ch09.do).
+
+# %%
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import scipy.stats as stats
+import statspai as sp
+from hr_data import data, save_draws
+from hrfit import ols_slr, scalars
+
+# %% [markdown]
+# ## 9.1 Functional form misspecification
+#
+# ### `Example-9-2-manual.R` — housing price equation: RESET by hand
+#
+# Add the squared and cubed fitted values and test them jointly.
+#
+# Stata: `regress price lotsize sqrft bdrms`, `predict yhat`, then the
+# regression with `yhat^2`, `yhat^3` and `test`.
+
+# %%
+hprice1 = data("hprice1")
+ex9_2 = sp.regress("price ~ lotsize + sqrft + bdrms", data=hprice1)
+hprice1["fitted_sq"] = ex9_2.fitted_values() ** 2
+hprice1["fitted_cub"] = ex9_2.fitted_values() ** 3
+ex9_2_reset_reg = sp.regress("price ~ lotsize + sqrft + bdrms + fitted_sq + fitted_cub", data=hprice1)
+ex9_2_f_manual = sp.test(ex9_2_reset_reg, ["fitted_sq = 0", "fitted_cub = 0"])
+ex9_2_p_manual = ex9_2_f_manual["pvalue"]
+print(pd.DataFrame({"b": ex9_2_reset_reg.params, "se": ex9_2_reset_reg.std_errors}).round(4))
+print(ex9_2_f_manual)
+
+# %% [markdown]
+# ### `Example-9-2-automatic.R` — RESET with the squares and cubes
+#
+# `sp.estat(model, "reset", powers=3)` is the book's
+# `reset_ramsey(degree=3)`. (Stata's `estat ovtest` adds powers up to 4;
+# the do-file runs the version with powers 2 and 3 by hand.)
+
+# %%
+ex9_2_f_auto = sp.estat(ex9_2, "reset", powers=3, print_results=False)
+ex9_2_p_auto = ex9_2_f_auto["pvalue"]
+print(ex9_2_f_auto["statistic"], ex9_2_p_auto)
+
+# %% [markdown]
+# ### `Nonnested-Test.R` — levels or logs: the encompassing model (`lmtest::encomptest`)
+#
+# Each model is nested in the comprehensive model with both levels and
+# logs; `encomptest(model1, model2)` reports, for each model, the F test of
+# the terms of the comprehensive model that it leaves out.
+#
+# Stata: `regress price lotsize sqrft bdrms llotsize lsqrft`, `test llotsize lsqrft`, `test lotsize sqrft`.
+
+# %%
+sec9_1_nonnested = sp.regress("price ~ lotsize + sqrft + bdrms + np.log(lotsize) + np.log(sqrft)",
+                              data=hprice1)
+sec9_1_anova1 = sp.test(sec9_1_nonnested, ["np.log(lotsize) = 0", "np.log(sqrft) = 0"])
+sec9_1_anova2 = sp.test(sec9_1_nonnested, ["lotsize = 0", "sqrft = 0"])
+print(sec9_1_anova1, sec9_1_anova2, sep="\n")
+
+# %% [markdown]
+# ## 9.3 Missing data and nonrandom samples
+#
+# ### `NA-NaN-Inf.R`
+#
+# NumPy's `nan` and `inf` (Stata's missing values `.` behave differently:
+# `log(-1)` is missing there, and `.` sorts above every number).
+
+# %%
+x = np.array([-1, 0, 1, np.nan, np.inf, -np.inf])
+with np.errstate(divide="ignore", invalid="ignore"):
+    print(pd.DataFrame({"x": x, "logx": np.log(x), "invx": 1 / x, "ncdf": stats.norm.cdf(x),
+                        "isnanx": np.isnan(x)}))
+
+# %% [markdown]
+# ### `Missings.R`, `Missings-Analyses.R` — missing values in `lawsch85`
+#
+# Stata: `misstable summarize`, `count if missing(LSAT)`, `summarize LSAT`,
+# `regress lsalary LSAT cost age`.
+
+# %%
+lawsch85 = data("lawsch85")
+missLSAT = lawsch85["LSAT"].isna()
+print(lawsch85["LSAT"].iloc[119:129].to_frame().assign(missLSAT=missLSAT.iloc[119:129]))
+print(lawsch85.isna().sum(axis=0))
+complete = int((lawsch85.isna().sum(axis=1) == 0).sum())
+sec9_4_missings_reg = sp.regress("np.log(salary) ~ LSAT + cost + age", data=lawsch85)
+sec9_4_missings = scalars(miss_LSAT=missLSAT.sum(), complete_cases=complete,
+                          LSAT_mean=np.nanmean(lawsch85["LSAT"]), nobs=sec9_4_missings_reg.nobs)
+print(sec9_4_missings.params)
+
+# %% [markdown]
+# ## 9.4 Outlying observations
+#
+# ### `Outliers.R` — studentized residuals of the R&D intensity equation
+#
+# Stata: `regress rdintens sales profmarg`, `predict rs, rstudent`.
+
+# %%
+rdchem = data("rdchem")
+sec9_5_outliers_reg = sp.regress("rdintens ~ sales + profmarg", data=rdchem)
+studres = sp.influence_measures(sec9_5_outliers_reg)["rstudent"]
+sec9_5_outliers = scalars(studres_max=studres.max(), studres_min=studres.min())
+print(sec9_5_outliers.params)
+xr = np.linspace(studres.min() - 1, studres.max() + 1)
+plt.hist(studres, color="grey", density=True)
+plt.plot(xr, stats.gaussian_kde(studres)(xr), color="black")
+plt.xlabel("studres")
+plt.show()
+
+# %% [markdown]
+# ## 9.5 Least absolute deviations (LAD) estimation
+#
+# ### `LAD.R` — R&D intensity and firm size
+#
+# `sp.qreg` is Stata's `qreg` (median regression), the book's
+# `quantreg::rq`. The coefficients are the same; the book's table shows
+# `rq`'s own standard errors, `sp.qreg` reports Stata's default ones.
+#
+# Stata: `regress rdintens sales1000 profmarg`, `qreg rdintens sales1000 profmarg`.
+
+# %%
+rdchem["sales1000"] = rdchem["sales"] / 1000
+sec9_6_ols = sp.regress("rdintens ~ sales1000 + profmarg", data=rdchem)
+sec9_6_lad = sp.qreg(rdchem, formula="rdintens ~ sales1000 + profmarg", quantile=0.5)
+print(sp.regtable(sec9_6_ols, sec9_6_lad, model_labels=["OLS", "LAD"]))

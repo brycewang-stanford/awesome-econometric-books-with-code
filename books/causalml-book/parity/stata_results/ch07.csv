@@ -1,0 +1,11 @@
+id,term,b,se
+sec7_1_ols,beauty,   -.0003613605195997, .0009997750281139999
+sec7_1_ols,_cons,    .0006292320767495,    .0010002597658757
+sec7_1_ols,_N,              1000000,
+sec7_1_ols_collider,beauty,-.5005830067393322036,    .0008652135684463
+sec7_1_ols_collider,congeniality, .5000639845588318311,    .0004993630580605
+sec7_1_ols_collider,_cons,   -.0005431667899701,     .000706795038932
+sec7_1_ols_collider,_N,              1000000,
+sec7_1_ols_selected,beauty,-.2705668211845114746, .0013621139267879999
+sec7_1_ols_selected,_cons,  .586365505754800953, .0013612565225508001
+sec7_1_ols_selected,_N,               500225,

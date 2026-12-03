@@ -1,0 +1,36 @@
+id,term,b,se
+ex6_1_ols,educ, .0647205060048819253,  .006211296550119292
+ex6_1_ols,_N,                 1604,
+ex6_1_2sls3,educ, .1155863313805013809,   .03308809016955893
+ex6_1_2sls3,_N,                 1604,
+ex6_1_liml3,educ, .1201770277571085899, .0346283864953909615
+ex6_1_liml3,_N,                 1604,
+ex6_1_fuller3,educ, .1191605427343220974, .0342904865592616182
+ex6_1_fuller3,_N,                 1604,
+ex6_1_2sls66,educ, .0749165488699069515, .0186943429450564351
+ex6_1_2sls66,_N,                 1604,
+ex6_1_liml66,educ, .0832724855840751843, .0246289829759689279
+ex6_1_liml66,_N,                 1604,
+ex6_1_fuller66,educ, .0830925746408054389, .0245156186197162916
+ex6_1_fuller66,_N,                 1604,
+ex6_1_rlassoiv,est, .1017044936043444148, .0312686749361301974
+ex6_2_2sls3,educ, .1147289411730968711, .0211015161014184889
+ex6_2_2sls3,_N,               302855,
+ex6_2_2sls_all,educ, .1311769757500650668, .0015593599166079709
+ex6_2_2sls_all,_N,               302855,
+ex6_3_ols_baseline,price,-.0885014173175139585, .0040250139463065366
+ex6_3_ols_baseline,_N,                 2217,
+ex6_3_2sls_baseline,price,-.1345612507264864199, .0107544155082012673
+ex6_3_2sls_baseline,_N,                 2217,
+ex6_3_rlassoiv_baseline,est, -.185923524582158245, .0136853664147396359
+ex6_3_inelastic_baseline,ols,                 1504,0
+ex6_3_inelastic_baseline,tsls,                  769,0
+ex6_3_inelastic_baseline,rlassoiv,                  135,0
+ex6_3_ols_augmented,price,-.0999535660518787172, .0043182609968608447
+ex6_3_ols_augmented,_N,                 2217,
+ex6_3_2sls_augmented,price, -.126911921431879321, .0070387184125991426
+ex6_3_2sls_augmented,_N,                 2217,
+ex6_3_rlassoiv_augmented,est,-.2192810566653021209, .0155010207851515695
+ex6_3_inelastic_augmented,ols,                 1397,0
+ex6_3_inelastic_augmented,tsls,                  881,0
+ex6_3_inelastic_augmented,rlassoiv,                   15,0

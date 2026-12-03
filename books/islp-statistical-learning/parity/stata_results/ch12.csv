@@ -1,0 +1,33 @@
+id,term,b,se
+sec12_5_1_moments,mean_Murder, 7.787999999999999368,0
+sec12_5_1_moments,mean_Assault, 170.7599999999999909,0
+sec12_5_1_moments,mean_UrbanPop, 65.54000000000000625,0
+sec12_5_1_moments,mean_Rape, 21.23199999999999932,0
+sec12_5_1_moments,var_Murder, 18.97046530612244908,0
+sec12_5_1_moments,var_Assault, 6945.165714285713875,0
+sec12_5_1_moments,var_UrbanPop, 209.5187755102041081,0
+sec12_5_1_moments,var_Rape, 87.72915918367345967,0
+sec12_5_1_loadings,pc1_Murder, .5358994749381549294,0
+sec12_5_1_loadings,pc1_Assault, .5831836349096700678,0
+sec12_5_1_loadings,pc1_UrbanPop, .2781908746194329818,0
+sec12_5_1_loadings,pc1_Rape,   .54343209144568283,0
+sec12_5_1_loadings,pc2_Murder, .4181808654209542842,0
+sec12_5_1_loadings,pc2_Assault, .1879856042319389964,0
+sec12_5_1_loadings,pc2_UrbanPop,-.8728061930604252838,0
+sec12_5_1_loadings,pc2_Rape,-.1673186354017459909,0
+sec12_5_1_loadings,pc3_Murder, .3412327279528287738,0
+sec12_5_1_loadings,pc3_Assault, .2681484278328851167,0
+sec12_5_1_loadings,pc3_UrbanPop, .3780157930869996186,0
+sec12_5_1_loadings,pc3_Rape,-.8177779076261658675,0
+sec12_5_1_loadings,pc4_Murder, .6492278043419441591,0
+sec12_5_1_loadings,pc4_Assault,-.7434074799367095254,0
+sec12_5_1_loadings,pc4_UrbanPop, .1338777308242473929,0
+sec12_5_1_loadings,pc4_Rape, .0890243227036249946,0
+sec12_5_1_variance,var_pc1, 2.530858754234177166,0
+sec12_5_1_variance,var_pc2, 1.009964441367185994,0
+sec12_5_1_variance,var_pc3, .3638399801845200732,0
+sec12_5_1_variance,var_pc4, .1769694772753420131,0
+sec12_5_1_variance,ratio_pc1, .6200603947873732924,0
+sec12_5_1_variance,ratio_pc2, .2474412881349604965,0
+sec12_5_1_variance,ratio_pc3, .0891407951452073966,0
+sec12_5_1_variance,ratio_pc4, .0433575219324588007,0

@@ -1,0 +1,117 @@
+id,term,b,se
+ex8_1_n,N,                  207,0
+ex8_1_n,zero,                    1,0
+ex8_1_level_level,distance,-14.40642042710834936, 2.580028020426913038
+ex8_1_level_level,_cons, 132.0169727017643027, 4.746718321989885858
+ex8_1_level_level,_N,                  207,
+ex8_1_log_level,distance,-.1313026942743258096, .0230967321326669001
+ex8_1_log_level,_cons, 4.841105372826275399, .0385195206729386994
+ex8_1_log_level,_N,                  207,
+ex8_1_level_log,lndistance,-24.76826355445583872, 2.871390682248330162
+ex8_1_level_log,_cons, 112.4170935640143938, 2.492377550708746892
+ex8_1_level_log,_N,                  207,
+ex8_1_log_log,lndistance,-.2157705168617927993, .0212995744786640996
+ex8_1_log_log,_cons, 4.661485703321160301, .0192682158585315011
+ex8_1_log_log,_N,                  207,
+ex8_2_sample,N,                  182,0
+ex8_2_sample,complete,                  182,0
+ex8_2_sample,incomplete,                    0,0
+ex8_2_sample,pop_complete,  40.5073693008622655,0
+ex8_2_tabstat,mean_lifeexp, 72.30765047178164195,0
+ex8_2_tabstat,sd_lifeexp, 7.648016811930185455,0
+ex8_2_tabstat,min_lifeexp, 52.21400070190429688,0
+ex8_2_tabstat,p50_lifeexp, 73.91399765014648438,0
+ex8_2_tabstat,max_lifeexp, 84.68048858642578125,0
+ex8_2_tabstat,N_lifeexp,                  182,0
+ex8_2_tabstat,mean_gdppc, 19.22785955077999276,0
+ex8_2_tabstat,sd_gdppc, 20.38673768655176488,0
+ex8_2_tabstat,min_gdppc, .6707770824432373047,0
+ex8_2_tabstat,p50_gdppc, 12.25398731231689453,0
+ex8_2_tabstat,max_gdppc,  113.262176513671875,0
+ex8_2_tabstat,N_gdppc,                  182,0
+ex8_2_tabstat,mean_gdptotal, 629.8235493013182804,0
+ex8_2_tabstat,sd_gdptotal, 2218.147120929594621,0
+ex8_2_tabstat,min_gdptotal, .2311748540869764668,0
+ex8_2_tabstat,p50_gdptotal,  74.4416743222459445,0
+ex8_2_tabstat,max_gdptotal, 21148.05997080495581,0
+ex8_2_tabstat,N_gdptotal,                  182,0
+ex8_2_tabstat,mean_lngdptot, 4.351423792999959517,0
+ex8_2_tabstat,sd_lngdptot,  2.18613439972683965,0
+ex8_2_tabstat,min_lngdptot,-1.464580910698577876,0
+ex8_2_tabstat,p50_lngdptot,   4.3097679064033656,0
+ex8_2_tabstat,max_lngdptot, 9.959303453118529603,0
+ex8_2_tabstat,N_lngdptot,                  182,0
+ex8_2_tabstat,mean_lngdppc, 2.371420221680417662,0
+ex8_2_tabstat,sd_lngdppc, 1.182574852954505484,0
+ex8_2_tabstat,min_lngdppc, -.399318414131853705,0
+ex8_2_tabstat,p50_lngdppc, 2.505849963354919385,0
+ex8_2_tabstat,max_lngdppc, 4.729705277467922464,0
+ex8_2_tabstat,N_lngdppc,                  182,0
+ex8_2_level,gdppc, .2493245671063830105, .0208928863936513991
+ex8_2_level,_cons, 67.51367271290108363, .5846447985488615329
+ex8_2_level,_N,                  182,
+ex8_2_log,lngdppc, 5.333648257151770267,  .272617189565481588
+ex8_2_log,_cons, 59.65932913944141802, .7220204982639963909
+ex8_2_log,_N,                  182,
+ex8_2_resid,below_m12,                    4,0
+ex8_2_resid,above_7,                    5,0
+ex8_2_resid,usa,-2.442442416100873981,0
+ex8_2_resid,jpn, 4.912959486095573425,0
+ex8_2_total,gdptotal,    .0005332179844428,    .0002539018005914
+ex8_2_total,_cons, 71.97181722826857708, .5839642289334040504
+ex8_2_total,_N,                  182,
+ex8_2_lntotal,lngdptot,  1.30892146702197798, .2418179837376510932
+ex8_2_lntotal,_cons, 66.61197845701379094, 1.176931217002950003
+ex8_2_lntotal,_N,                  182,
+ex8_2_spline,lngdppc_low, 5.554793724314627923, .2946431213672580096
+ex8_2_spline,lngdppc_high,-.1816955965063833112, 2.916318635460843911
+ex8_2_spline,_cons,  59.2839036236712289, .7435969997521927333
+ex8_2_spline,_N,                  182,
+ex8_2_quad,lngdppc, 6.303824566795842799, .9880630905617504567
+ex8_2_quad,lngdppc_sq,-.2199891314547866017, .2153504415752746926
+ex8_2_quad,_cons, 58.90173248231384662, 1.034983417733863931
+ex8_2_quad,_N,                  182,
+ex8_2_sq_only,lngdppc_sq, 1.100624389255695945, .0656363916466290998
+ex8_2_sq_only,_cons, 64.58739424086240888, .5814670555221279624
+ex8_2_sq_only,_N,                  182,
+ex8_2_resid2,spline_below,                    4,0
+ex8_2_resid2,spline_above,                    5,0
+ex8_2_resid2,quad_below,                    4,0
+ex8_2_resid2,quad_above,                    3,0
+ex8_2_weighted,lngdppc, 5.752948996966681605, .3066570601955598274
+ex8_2_weighted,_cons, 58.71792140236171775, .7754985513897892924
+ex8_2_weighted,_N,                  182,
+ex8_3_count,N,                  207,0
+ex8_3_count,mean, 207.3526570048309168,0
+ex8_3_count,sd, 205.9254419703234475,0
+ex8_3_count,p25,                   77,0
+ex8_3_count,p50,                  141,0
+ex8_3_count,p75,                  281,0
+ex8_3_count,max,                 1541,0
+ex8_3_groups,N_rating_count_1,                   77,0
+ex8_3_groups,mean_rating_count_1, 56.61038961038961048,0
+ex8_3_groups,sd_rating_count_1, 26.44117395482591348,0
+ex8_3_groups,N_rating_1,                   77,0
+ex8_3_groups,mean_rating_1, 3.932467532467532667,0
+ex8_3_groups,sd_rating_1, .4244009891480977625,0
+ex8_3_groups,N_rating_count_2,                   58,0
+ex8_3_groups,mean_rating_count_2, 147.2241379310344769,0
+ex8_3_groups,sd_rating_count_2, 28.14376818836259275,0
+ex8_3_groups,N_rating_2,                   58,0
+ex8_3_groups,mean_rating_2, 4.031034482758620641,0
+ex8_3_groups,sd_rating_2, .3885225711123651005,0
+ex8_3_groups,N_rating_count_3,                   72,0
+ex8_3_groups,mean_rating_count_3,                  417,0
+ex8_3_groups,sd_rating_count_3, 222.4472718025428151,0
+ex8_3_groups,N_rating_3,                   72,0
+ex8_3_groups,mean_rating_3, 4.206944444444443931,0
+ex8_3_groups,sd_rating_3, .2639496264835655692,0
+ex8_3_noisy,rating,  .353986299442318908,  .071954148277733096
+ex8_3_noisy,_cons, 3.137493448362167925,  .284579137849284125
+ex8_3_noisy,_N,                   77,
+ex8_3_mid,rating, .4379934832481641171, .1191349503175878066
+ex8_3_mid,_cons,  2.91290467523253982, .4824242712125166865
+ex8_3_mid,_N,                   58,
+ex8_3_precise,rating, .5558130861931324107, .1169059753582862987
+ex8_3_precise,_cons, 2.389500979840705863, .4927705892293133272
+ex8_3_precise,_N,                   72,

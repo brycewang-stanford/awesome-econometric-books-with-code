@@ -1,0 +1,269 @@
+id,term,b,se
+ex14_1_log,age, -.053203708186250899, .0194208914018010014
+ex14_1_log,agesq,-.0011075508815237001,    .0006837294111379
+ex14_1_log,odometer,-.0820692853212074969, .0218961030416145001
+ex14_1_log,odometersq, .0012533552213712001,    .0008033327915713
+ex14_1_log,LE,-.0015718705467858999, .0544542972470472009
+ex14_1_log,cond_excellent, .0954889196498332066, .0500258476514861966
+ex14_1_log,cond_good, .0481766931642442983, .0552125211971309024
+ex14_1_log,dealer, .1540213918496282086, .0537900659876206014
+ex14_1_log,_cons, 9.983967657891319902, .1136181212342024932
+ex14_1_log,_N,                  281,
+ex14_1_level,age,-873.4732250236030495, 75.81394441293819852
+ex14_1_level,agesq, 18.21379881383274935, 2.669096000644706201
+ex14_1_level,odometer,-779.8977152008334315,  85.4765059189295755
+ex14_1_level,odometersq, 18.80836156042710172, 3.135995477510648222
+ex14_1_level,LE, 28.11282676892533061, 212.5749523603435023
+ex14_1_level,cond_excellent,  176.486721605135898, 195.2874744311777135
+ex14_1_level,cond_good, 293.3607331600957764, 215.5348550349897891
+ex14_1_level,dealer, 572.9760878964488029, 209.9819719076114097
+ex14_1_level,_cons, 19431.88785882786033, 443.5346323368818844
+ex14_1_level,_N,                  281,
+ex14_1_pred,lnp, 8.630744265002441296,0
+ex14_1_pred,lnp_sig, .3443815473851072895,0
+ex14_1_pred,lnp_spe, .3500973671907756657,0
+ex14_1_pred,lnp_80lo, 8.182619634998248515,0
+ex14_1_pred,lnp_80hi, 9.078868895006634077,0
+ex14_1_pred,p_log, 5943.441312217972154,0
+ex14_1_pred,p_log_80lo, 3796.819266555216018,0
+ex14_1_pred,p_log_80hi, 9303.707169561574119,0
+ex14_1_pred,p_level, 6072.766520640669114,0
+ex14_1_pred,p_level_spe, 1366.686100353566417,0
+ex14_1_pred,p_level_80lo, 4323.408312188103992,0
+ex14_1_pred,p_level_80hi, 7822.124729093234237,0
+ex14_2_price_all,N,                 4496,0
+ex14_2_price_all,mean, 80.55693950177935392,0
+ex14_2_price_all,sd, 58.91579448234190863,0
+ex14_2_price_all,min,                   10,0
+ex14_2_price_all,max,                  850,0
+ex14_2_price_all,p50,                   65,0
+ex14_2_price_all,p99,                  300,0
+ex14_2_by_acc,g1_N,                  535,0
+ex14_2_by_acc,g1_mean, 40.69906542056074983,0
+ex14_2_by_acc,g1_min,                   10,0
+ex14_2_by_acc,g1_max,                  850,0
+ex14_2_by_acc,g2_N,                 2330,0
+ex14_2_by_acc,g2_mean,   58.558369098712447,0
+ex14_2_by_acc,g2_min,                   11,0
+ex14_2_by_acc,g2_max,                  800,0
+ex14_2_by_acc,g3_N,                  259,0
+ex14_2_by_acc,g3_mean, 87.25482625482625565,0
+ex14_2_by_acc,g3_min,                   25,0
+ex14_2_by_acc,g3_max,                  280,0
+ex14_2_by_acc,g4_N,                  766,0
+ex14_2_by_acc,g4_mean, 110.1736292428198425,0
+ex14_2_by_acc,g4_min,                   20,0
+ex14_2_by_acc,g4_max,                  400,0
+ex14_2_by_acc,g5_N,                  162,0
+ex14_2_by_acc,g5_mean,  125.018518518518519,0
+ex14_2_by_acc,g5_min,                   30,0
+ex14_2_by_acc,g5_max,                  350,0
+ex14_2_by_acc,g6_N,                  289,0
+ex14_2_by_acc,g6_mean, 155.3217993079584858,0
+ex14_2_by_acc,g6_min,                   47,0
+ex14_2_by_acc,g6_max,                  400,0
+ex14_2_by_acc,g7_N,                   52,0
+ex14_2_by_acc,g7_mean, 174.9038461538461604,0
+ex14_2_by_acc,g7_min,                   49,0
+ex14_2_by_acc,g7_max,                  450,0
+ex14_2_acc_quad,n_accommodates, .5316068897546520899,    .0207458467367088
+ex14_2_acc_quad,n_accommodates2,-.0354787110336240996, .0028827490350918999
+ex14_2_acc_quad,_cons, 3.054520160785608951, .0310981642342911986
+ex14_2_acc_quad,_N,                 4393,
+ex14_2_acc_log,ln_accommodates, .8170372672402833603, .0130031137004811993
+ex14_2_acc_log,_cons, 3.450769073579409874, .0130849919136229002
+ex14_2_acc_log,_N,                 4393,
+ex14_2_acc_lin,n_accommodates,  .282336396984691318, .0045671090884275003
+ex14_2_acc_lin,_cons, 3.397544760277277032, .0140278662376381001
+ex14_2_acc_lin,_N,                 4393,
+ex14_2_by_beds,g1_N,                 2948,0
+ex14_2_by_beds,g1_mean, 57.31580732700135883,0
+ex14_2_by_beds,g1_min,                   10,0
+ex14_2_by_beds,g1_max,                  850,0
+ex14_2_by_beds,g2_N,                   12,0
+ex14_2_by_beds,g2_mean,  52.1666666666666643,0
+ex14_2_by_beds,g2_min,                   25,0
+ex14_2_by_beds,g2_max,                  100,0
+ex14_2_by_beds,g3_N,                  931,0
+ex14_2_by_beds,g3_mean, 107.5993555316863564,0
+ex14_2_by_beds,g3_min,                   24,0
+ex14_2_by_beds,g3_max,                  400,0
+ex14_2_by_beds,g4_N,                  324,0
+ex14_2_by_beds,g4_mean, 139.8209876543209873,0
+ex14_2_by_beds,g4_min,                   18,0
+ex14_2_by_beds,g4_max,                  450,0
+ex14_2_by_beds,g5_N,                  131,0
+ex14_2_by_beds,g5_mean,  137.091603053435108,0
+ex14_2_by_beds,g5_min,                   30,0
+ex14_2_by_beds,g5_max,                  400,0
+ex14_2_by_beds,g6_N,                   27,0
+ex14_2_by_beds,g6_mean, 125.3333333333333286,0
+ex14_2_by_beds,g6_min,                   20,0
+ex14_2_by_beds,g6_max,                  200,0
+ex14_2_by_beds,g7_N,                   17,0
+ex14_2_by_beds,g7_mean,  159.529411764705884,0
+ex14_2_by_beds,g7_min,                   90,0
+ex14_2_by_beds,g7_max,                  450,0
+ex14_2_by_beds,g8_N,                    2,0
+ex14_2_by_beds,g8_mean,                  134,0
+ex14_2_by_beds,g8_min,                  108,0
+ex14_2_by_beds,g8_max,                  160,0
+ex14_2_by_beds,g9_N,                    1,0
+ex14_2_by_beds,g9_mean,                   50,0
+ex14_2_by_beds,g9_min,                   50,0
+ex14_2_by_beds,g9_max,                   50,0
+ex14_2_by_bath,g1_N,                   36,0
+ex14_2_by_bath,g1_p50,                   40,0
+ex14_2_by_bath,g1_mean, 49.05555555555555713,0
+ex14_2_by_bath,g2_N,                 3717,0
+ex14_2_by_bath,g2_p50,                   63,0
+ex14_2_by_bath,g2_mean,                   72,0
+ex14_2_by_bath,g3_N,                  640,0
+ex14_2_by_bath,g3_p50,                   90,0
+ex14_2_by_bath,g3_mean, 109.4578125000000028,0
+ex14_2_by_reviews,g1_N,                 1320,0
+ex14_2_by_reviews,g1_p50,                   60,0
+ex14_2_by_reviews,g1_mean, 78.08484848484847873,0
+ex14_2_by_reviews,g2_N,                 2878,0
+ex14_2_by_reviews,g2_p50,                 67.5,0
+ex14_2_by_reviews,g2_mean, 76.32453092425295438,0
+ex14_2_by_reviews,g3_N,                  195,0
+ex14_2_by_reviews,g3_p50,                   75,0
+ex14_2_by_reviews,g3_mean, 85.68717948717949184,0
+ex14_2_reviews_cat,1.f_number_of_reviews, .0205457630609073016, .0196468898947072986
+ex14_2_reviews_cat,2.f_number_of_reviews, .1346722798710630886, .0453426605772897992
+ex14_2_reviews_cat,_cons, 4.145742831053739863, .0162673941291169993
+ex14_2_reviews_cat,_N,                 4393,
+ex14_2_reviews_log,ln_number_of_reviews, .0334588406876051014, .0067745244718778004
+ex14_2_reviews_log,_cons, 4.118086827644055425,     .013043742621124
+ex14_2_reviews_log,_N,                 4393,
+ex14_2_days,ln_days_since,-.1270389976053505898, .0628497549672425021
+ex14_2_days,ln_days_since2, .0155610363410592992,      .00588538856342
+ex14_2_days,_cons, 4.368918123434545997, .1657155487952763073
+ex14_2_days,_N,                 3072,
+ex14_2_rating,n_review_scores_rating, .0065903760927036002,    .0011889239717135
+ex14_2_rating,_cons, 3.549855069726595147, .1113624046660433992
+ex14_2_rating,_N,                 4393,
+ex14_2_rating_log,ln_review_scores_rating, .4317810250772652902, .0840402148116178027
+ex14_2_rating_log,_cons, 2.208340505731571923, .3809759131752943895
+ex14_2_rating_log,_N,                 4393,
+ex14_2_minnights,n_minimum_nights,   -.0000945875338081,    .0014384266916415
+ex14_2_minnights,_cons, 4.165476092470203007, .0099898809446696997
+ex14_2_minnights,_N,                 4393,
+ex14_2_minnights_cat,2.f_minimum_nights, .2338294908279540119, .0220232446874965987
+ex14_2_minnights_cat,3.f_minimum_nights, .2407376875111832959, .0209053289210732012
+ex14_2_minnights_cat,_cons,  4.00830758838660639,    .0150312774104416
+ex14_2_minnights_cat,_N,                 4393,
+ex14_2_by_property_type,g1_N,                 3398,0
+ex14_2_by_property_type,g1_mean, 79.05503237198351485,0
+ex14_2_by_property_type,g2_N,                  995,0
+ex14_2_by_property_type,g2_mean, 71.16984924623115205,0
+ex14_2_by_room_type,g1_N,                 2112,0
+ex14_2_by_room_type,g1_mean, 110.4834280303030312,0
+ex14_2_by_room_type,g2_N,                 2254,0
+ex14_2_by_room_type,g2_mean, 46.48136645962733127,0
+ex14_2_by_room_type,g3_N,                   27,0
+ex14_2_by_room_type,g3_mean, 49.37037037037037379,0
+ex14_2_by_cancellation_policy,g1_N,                 1802,0
+ex14_2_by_cancellation_policy,g1_mean, 66.40122086570477222,0
+ex14_2_by_cancellation_policy,g2_N,                 1114,0
+ex14_2_by_cancellation_policy,g2_mean, 77.46229802513464335,0
+ex14_2_by_cancellation_policy,g3_N,                 1477,0
+ex14_2_by_cancellation_policy,g3_mean, 90.38253215978333799,0
+ex14_2_by_bed_type,g1_N,                   87,0
+ex14_2_by_bed_type,g1_mean, 49.09195402298850297,0
+ex14_2_by_bed_type,g2_N,                 4306,0
+ex14_2_by_bed_type,g2_mean, 77.83836507199256971,0
+ex14_2_split,c20,  .209130069635926702,0
+ex14_2_split,n_holdout,                  878,0
+ex14_2_split,n_workset,                 3515,0
+ex14_2_fit,r2_M1, .4180691871376269741,0
+ex14_2_fit,rmse_M1, 39.53860899737843937,0
+ex14_2_fit,bic_M1, 35840.72870040262205,0
+ex14_2_fit,r2_M2, .4863336771891222932,0
+ex14_2_fit,rmse_M2, 37.17897807229098817,0
+ex14_2_fit,bic_M2, 35451.12390580637293,0
+ex14_2_fit,r2_M3, .5233439075932948548,0
+ex14_2_fit,rmse_M3, 35.85546734374673861,0
+ex14_2_fit,bic_M3, 35253.59539153076184,0
+ex14_2_fit,r2_M4, .5285897062282710612,0
+ex14_2_fit,rmse_M4, 35.67291535996662333,0
+ex14_2_fit,bic_M4, 35239.19129657749727,0
+ex14_2_fit,r2_M5, .5307271115662538508,0
+ex14_2_fit,rmse_M5, 35.61233082551410689,0
+ex14_2_fit,bic_M5, 35255.87699431941292,0
+ex14_2_fit,r2_M6,  .533782073685058589,0
+ex14_2_fit,rmse_M6, 35.51657108955431852,0
+ex14_2_fit,bic_M6, 35265.57874872721004,0
+ex14_2_fit,r2_M7, .5578289611842492945,0
+ex14_2_fit,rmse_M7, 34.81885604685984958,0
+ex14_2_fit,bic_M7, 35455.01754623850866,0
+ex14_2_fit,r2_M8, .5655173075183630438,0
+ex14_2_fit,rmse_M8,  34.9334426078072724,0
+ex14_2_fit,bic_M8, 36062.87529275035195,0
+ex14_2_cv,train_M1, 39.52296618343589074,0
+ex14_2_cv,test_M1, 39.56704447193047969,0
+ex14_2_cv,train_M2, 37.12452570098688653,0
+ex14_2_cv,test_M2, 37.24579870750707755,0
+ex14_2_cv,train_M3, 35.75522201325817662,0
+ex14_2_cv,test_M3, 35.94122528081584989,0
+ex14_2_cv,train_M4,  35.5514249216818996,0
+ex14_2_cv,test_M4, 35.80448908058713897,0
+ex14_2_cv,train_M5, 35.46425780041150233,0
+ex14_2_cv,test_M5, 35.78370697306750259,0
+ex14_2_cv,train_M6, 35.33737563247085944,0
+ex14_2_cv,test_M6, 35.76945203808013218,0
+ex14_2_cv,train_M7, 34.35262269165031768,0
+ex14_2_cv,test_M7, 35.40975786272866088,0
+ex14_2_cv,train_M8,  33.9914076011032833,0
+ex14_2_cv,test_M8, 36.07752252956920103,0
+ex14_2_lasso_cv,mse_l100, 1256.011101130964562,0
+ex14_2_lasso_cv,mse_l95,  1254.67199117277255,0
+ex14_2_lasso_cv,mse_l90,  1253.37526359824983,0
+ex14_2_lasso_cv,mse_l85, 1252.246714428578116,0
+ex14_2_lasso_cv,mse_l80, 1251.302126604834939,0
+ex14_2_lasso_cv,mse_l75, 1250.583182618823002,0
+ex14_2_lasso_cv,mse_l70, 1250.069676532789117,0
+ex14_2_lasso_cv,mse_l65, 1249.643000677247301,0
+ex14_2_lasso_cv,mse_l60, 1249.269588356322856,0
+ex14_2_lasso_cv,mse_l55,  1249.24467944323851,0
+ex14_2_lasso_cv,mse_l50, 1249.386481127977504,0
+ex14_2_lasso_cv,mse_l45, 1249.966495273569308,0
+ex14_2_lasso_cv,mse_l40, 1250.720221648630968,0
+ex14_2_lasso_cv,mse_l35, 1251.492026354271502,0
+ex14_2_lasso_cv,mse_l30, 1252.476785068467962,0
+ex14_2_lasso_cv,mse_l25, 1253.743248635579903,0
+ex14_2_lasso_cv,mse_l20, 1255.848929518778732,0
+ex14_2_lasso_cv,mse_l15, 1258.724592817887697,0
+ex14_2_lasso_cv,mse_l10,  1261.84969622145195,0
+ex14_2_lasso_cv,mse_l5, 1266.704189441148628,0
+ex14_2_lasso,lambda_min, .5500000000000000444,0
+ex14_2_lasso,nzero,                   48,0
+ex14_2_lasso,cv_rmse,  35.3446555994430156,0
+ex14_2_holdout,N_phat,                  878,0
+ex14_2_holdout,mean_phat, 76.66662105462812349,0
+ex14_2_holdout,sd_phat, 40.36319177038389228,0
+ex14_2_holdout,min_phat, 13.73270862627585842,0
+ex14_2_holdout,max_phat, 222.8361519571809026,0
+ex14_2_holdout,rmse, 42.56864772011545739,0
+ex14_2_holdout_phat,g1_mean, 39.90923367698864155,0
+ex14_2_holdout_phat,g2_mean, 57.48378154043793842,0
+ex14_2_holdout_phat,g3_mean, 84.79672749070351756,0
+ex14_2_holdout_phat,g4_mean,  110.891022480878803,0
+ex14_2_holdout_phat,g5_mean,  131.667673658856387,0
+ex14_2_holdout_phat,g6_mean, 154.2409706741791524,0
+ex14_2_holdout_phat,g7_mean, 183.9626703856660868,0
+ex14_2_holdout_lo,g1_mean,-5.129278660360011344,0
+ex14_2_holdout_lo,g2_mean, 12.46104448926110386,0
+ex14_2_holdout_lo,g3_mean, 39.70658543625999926,0
+ex14_2_holdout_lo,g4_mean, 65.78204538728355999,0
+ex14_2_holdout_lo,g5_mean, 86.28936848136093829,0
+ex14_2_holdout_lo,g6_mean, 109.0532983557706643,0
+ex14_2_holdout_lo,g7_mean, 138.8826901539030416,0
+ex14_2_holdout_hi,g1_mean, 84.94774601433728378,0
+ex14_2_holdout_hi,g2_mean, 102.5065185916147783,0
+ex14_2_holdout_hi,g3_mean, 129.8868695451470217,0
+ex14_2_holdout_hi,g4_mean, 155.9999995744740318,0
+ex14_2_holdout_hi,g5_mean,  177.045978836351793,0
+ex14_2_holdout_hi,g6_mean, 199.4286429925876405,0
+ex14_2_holdout_hi,g7_mean, 229.0426506174291603,0

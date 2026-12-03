@@ -1,0 +1,10 @@
+id,term,b,se
+sec10_2_moran,median_house_value, .6466184001197580189,0
+sec10_2_moran,pct_white, .6020788700513355352,0
+sec10_2_moran,pct_rented, .4513717905230372196,0
+sec10_2_moran,pct_hh_female, .2822388844440283373,0
+sec10_2_moran,pct_bachelor, .4330818281589551844,0
+sec10_2_moran,median_no_rooms,  .538996163326018185,0
+sec10_2_moran,income_gini, .2950644150506568364,0
+sec10_2_moran,median_age, .3814404698927499338,0
+sec10_2_moran,tt_work, .1027478799614578164,0

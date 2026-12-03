@@ -1,0 +1,217 @@
+id,term,b,se
+ex7_1_accuracy_gdp_growth,rmse_RW_h1, 2.496905657635529963,0
+ex7_1_accuracy_gdp_growth,mae_RW_h1,  2.04969636921102083,0
+ex7_1_accuracy_gdp_growth,rmse_VAR_h1, 2.234717362260473905,0
+ex7_1_accuracy_gdp_growth,mae_VAR_h1, 1.782706539472663776,0
+ex7_1_accuracy_gdp_growth,rmse_BVAR_h1, 2.032616025903525969,0
+ex7_1_accuracy_gdp_growth,mae_BVAR_h1, 1.637483341711572837,0
+ex7_1_accuracy_gdp_growth,rmse_RW_h2, 2.341029478814847131,0
+ex7_1_accuracy_gdp_growth,mae_RW_h2, 1.886568778975932004,0
+ex7_1_accuracy_gdp_growth,rmse_VAR_h2, 2.312670024455554252,0
+ex7_1_accuracy_gdp_growth,mae_VAR_h2, 1.811585851095782074,0
+ex7_1_accuracy_gdp_growth,rmse_BVAR_h2, 2.075813823094351918,0
+ex7_1_accuracy_gdp_growth,mae_BVAR_h2, 1.670424012148906234,0
+ex7_1_accuracy_gdp_growth,rmse_RW_h3,  2.77479132161341191,0
+ex7_1_accuracy_gdp_growth,mae_RW_h3, 2.266460013369261173,0
+ex7_1_accuracy_gdp_growth,rmse_VAR_h3, 2.546152260890276242,0
+ex7_1_accuracy_gdp_growth,mae_VAR_h3, 2.011607273427868492,0
+ex7_1_accuracy_gdp_growth,rmse_BVAR_h3, 2.141617050664932353,0
+ex7_1_accuracy_gdp_growth,mae_BVAR_h3, 1.642291558564707099,0
+ex7_1_accuracy_gdp_growth,rmse_RW_h4, 2.603183867392819373,0
+ex7_1_accuracy_gdp_growth,mae_RW_h4, 2.052289913830838142,0
+ex7_1_accuracy_gdp_growth,rmse_VAR_h4, 2.462176825854351936,0
+ex7_1_accuracy_gdp_growth,mae_VAR_h4, 1.925565463967250146,0
+ex7_1_accuracy_gdp_growth,rmse_BVAR_h4, 2.148641693793342355,0
+ex7_1_accuracy_gdp_growth,mae_BVAR_h4, 1.660424197788808565,0
+ex7_1_accuracy_inflation,rmse_RW_h1, .6453256902121959904,0
+ex7_1_accuracy_inflation,mae_RW_h1, .4915227812970900945,0
+ex7_1_accuracy_inflation,rmse_VAR_h1, .7258963484622161788,0
+ex7_1_accuracy_inflation,mae_VAR_h1,  .595309224301906581,0
+ex7_1_accuracy_inflation,rmse_BVAR_h1, .6568634705157313514,0
+ex7_1_accuracy_inflation,mae_BVAR_h1, .5363921306596524108,0
+ex7_1_accuracy_inflation,rmse_RW_h2,  .754577510267193885,0
+ex7_1_accuracy_inflation,mae_RW_h2, .6033163576729345667,0
+ex7_1_accuracy_inflation,rmse_VAR_h2, .7899695145165047672,0
+ex7_1_accuracy_inflation,mae_VAR_h2, .6478843068071188371,0
+ex7_1_accuracy_inflation,rmse_BVAR_h2, .7635717668365126221,0
+ex7_1_accuracy_inflation,mae_BVAR_h2, .6323728832956800883,0
+ex7_1_accuracy_inflation,rmse_RW_h3, .7053498016531107861,0
+ex7_1_accuracy_inflation,mae_RW_h3, .5595756053971586708,0
+ex7_1_accuracy_inflation,rmse_VAR_h3, .8123323307294649798,0
+ex7_1_accuracy_inflation,mae_VAR_h3, .6864275986055838885,0
+ex7_1_accuracy_inflation,rmse_BVAR_h3, .8122432830915757851,0
+ex7_1_accuracy_inflation,mae_BVAR_h3,  .690912972974249473,0
+ex7_1_accuracy_inflation,rmse_RW_h4,  .819589635360152835,0
+ex7_1_accuracy_inflation,mae_RW_h4, .6365608804884208549,0
+ex7_1_accuracy_inflation,rmse_VAR_h4, .9373318881209188325,0
+ex7_1_accuracy_inflation,mae_VAR_h4, .7580277085886805155,0
+ex7_1_accuracy_inflation,rmse_BVAR_h4, .9414178202977857568,0
+ex7_1_accuracy_inflation,mae_BVAR_h4, .7593504776513372301,0
+ex7_1_accuracy_fedfunds,rmse_RW_h1, .4750821050470619977,0
+ex7_1_accuracy_fedfunds,mae_RW_h1, .3474509803921567719,0
+ex7_1_accuracy_fedfunds,rmse_VAR_h1, .4369707784523871319,0
+ex7_1_accuracy_fedfunds,mae_VAR_h1, .3673291711311530428,0
+ex7_1_accuracy_fedfunds,rmse_BVAR_h1, .4234908415945560223,0
+ex7_1_accuracy_fedfunds,mae_BVAR_h1, .3390994255980410155,0
+ex7_1_accuracy_fedfunds,rmse_RW_h2, .8732844620362754107,0
+ex7_1_accuracy_fedfunds,mae_RW_h2, .6580000000000000293,0
+ex7_1_accuracy_fedfunds,rmse_VAR_h2, .8056530417131807509,0
+ex7_1_accuracy_fedfunds,mae_VAR_h2, .6615551207286570756,0
+ex7_1_accuracy_fedfunds,rmse_BVAR_h2, .8086246278351232331,0
+ex7_1_accuracy_fedfunds,mae_BVAR_h2, .6438676982955681138,0
+ex7_1_accuracy_fedfunds,rmse_RW_h3, 1.215295493801775706,0
+ex7_1_accuracy_fedfunds,mae_RW_h3, .9464705882352941746,0
+ex7_1_accuracy_fedfunds,rmse_VAR_h3, 1.038573341859652555,0
+ex7_1_accuracy_fedfunds,mae_VAR_h3, .8403043971680688173,0
+ex7_1_accuracy_fedfunds,rmse_BVAR_h3,  1.09220792463625771,0
+ex7_1_accuracy_fedfunds,mae_BVAR_h3, .8635517896302806751,0
+ex7_1_accuracy_fedfunds,rmse_RW_h4, 1.512909070700929393,0
+ex7_1_accuracy_fedfunds,mae_RW_h4, 1.193647058823529505,0
+ex7_1_accuracy_fedfunds,rmse_VAR_h4, 1.288897541114114143,0
+ex7_1_accuracy_fedfunds,mae_VAR_h4, 1.004766544390178762,0
+ex7_1_accuracy_fedfunds,rmse_BVAR_h4, 1.351238359524797872,0
+ex7_1_accuracy_fedfunds,mae_BVAR_h4, 1.047196424530784986,0
+ex7_2_dm_gdp_growth,dm_VAR_RW_h1,-1.314309264946398548,0
+ex7_2_dm_gdp_growth,p_VAR_RW_h1, .1887421506666029092,0
+ex7_2_dm_gdp_growth,dm_BVAR_RW_h1,-3.164770057961697525,0
+ex7_2_dm_gdp_growth,p_BVAR_RW_h1, .0015520555485597338,0
+ex7_2_dm_gdp_growth,dm_BVAR_VAR_h1,-1.829338800813060217,0
+ex7_2_dm_gdp_growth,p_BVAR_VAR_h1, .0673488694565487905,0
+ex7_2_dm_gdp_growth,dm_VAR_RW_h2,-.1238524900664612766,0
+ex7_2_dm_gdp_growth,p_VAR_RW_h2, .9014320706530183358,0
+ex7_2_dm_gdp_growth,dm_BVAR_RW_h2,-1.456747003678131813,0
+ex7_2_dm_gdp_growth,p_BVAR_RW_h2, .1451862297521889777,0
+ex7_2_dm_gdp_growth,dm_BVAR_VAR_h2,-2.255738777677170237,0
+ex7_2_dm_gdp_growth,p_BVAR_VAR_h2,  .024086995514284202,0
+ex7_2_dm_gdp_growth,dm_VAR_RW_h3,-1.010613495686521368,0
+ex7_2_dm_gdp_growth,p_VAR_RW_h3, .3122014539749461415,0
+ex7_2_dm_gdp_growth,dm_BVAR_RW_h3,-3.523193517774485972,0
+ex7_2_dm_gdp_growth,p_BVAR_RW_h3,  .000426379913730761,0
+ex7_2_dm_gdp_growth,dm_BVAR_VAR_h3,-2.629467419132905714,0
+ex7_2_dm_gdp_growth,p_BVAR_VAR_h3, .0085518726092264127,0
+ex7_2_dm_gdp_growth,dm_VAR_RW_h4, -.622241702808207009,0
+ex7_2_dm_gdp_growth,p_VAR_RW_h4, .5337829480991023168,0
+ex7_2_dm_gdp_growth,dm_BVAR_RW_h4,-2.547965246793093996,0
+ex7_2_dm_gdp_growth,p_BVAR_RW_h4, .0108353264717495346,0
+ex7_2_dm_gdp_growth,dm_BVAR_VAR_h4, -2.71602162655229451,0
+ex7_2_dm_gdp_growth,p_BVAR_VAR_h4, .0066071601920957221,0
+ex7_2_dm_inflation,dm_VAR_RW_h1, 1.567095279655450479,0
+ex7_2_dm_inflation,p_VAR_RW_h1, .1170924223869763831,0
+ex7_2_dm_inflation,dm_BVAR_RW_h1, .2805520319105201388,0
+ex7_2_dm_inflation,p_BVAR_RW_h1, .7790540118115055757,0
+ex7_2_dm_inflation,dm_BVAR_VAR_h1,-3.240129513178032106,0
+ex7_2_dm_inflation,p_BVAR_VAR_h1, .0011947541981331721,0
+ex7_2_dm_inflation,dm_VAR_RW_h2,  .658195182595475381,0
+ex7_2_dm_inflation,p_VAR_RW_h2,  .510412719955093519,0
+ex7_2_dm_inflation,dm_BVAR_RW_h2, .2067909579467179237,0
+ex7_2_dm_inflation,p_BVAR_RW_h2, .8361731180412412812,0
+ex7_2_dm_inflation,dm_BVAR_VAR_h2,-1.402457734717571736,0
+ex7_2_dm_inflation,p_BVAR_VAR_h2, .1607786031665020821,0
+ex7_2_dm_inflation,dm_VAR_RW_h3, 1.515277152437642272,0
+ex7_2_dm_inflation,p_VAR_RW_h3, .1297022318006429975,0
+ex7_2_dm_inflation,dm_BVAR_RW_h3, 1.620618074041810353,0
+ex7_2_dm_inflation,p_BVAR_RW_h3, .1050995735507271184,0
+ex7_2_dm_inflation,dm_BVAR_VAR_h3,-.0061838480138431537,0
+ex7_2_dm_inflation,p_BVAR_VAR_h3, .9950660345892098357,0
+ex7_2_dm_inflation,dm_VAR_RW_h4, 1.313247838814081581,0
+ex7_2_dm_inflation,p_VAR_RW_h4, .1890994487248323641,0
+ex7_2_dm_inflation,dm_BVAR_RW_h4, 1.400133130835750306,0
+ex7_2_dm_inflation,p_BVAR_RW_h4, .1614734554973989156,0
+ex7_2_dm_inflation,dm_BVAR_VAR_h4, .3543158850621829781,0
+ex7_2_dm_inflation,p_BVAR_VAR_h4, .7231021643882242778,0
+ex7_2_dm_fedfunds,dm_VAR_RW_h1,-.9630178009019634278,0
+ex7_2_dm_fedfunds,p_VAR_RW_h1, .3355385901574220453,0
+ex7_2_dm_fedfunds,dm_BVAR_RW_h1,-1.762776627735693991,0
+ex7_2_dm_fedfunds,p_BVAR_RW_h1, .0779381708446738875,0
+ex7_2_dm_fedfunds,dm_BVAR_VAR_h1,-.4952130393002702746,0
+ex7_2_dm_fedfunds,p_BVAR_VAR_h1, .6204497473291437082,0
+ex7_2_dm_fedfunds,dm_VAR_RW_h2,-1.015388650765033818,0
+ex7_2_dm_fedfunds,p_VAR_RW_h2, .3099206008841336457,0
+ex7_2_dm_fedfunds,dm_BVAR_RW_h2,-1.286803426217500546,0
+ex7_2_dm_fedfunds,p_BVAR_RW_h2, .1981628124431066562,0
+ex7_2_dm_fedfunds,dm_BVAR_VAR_h2, .0635218622117636883,0
+ex7_2_dm_fedfunds,p_BVAR_VAR_h2,  .949350950869314314,0
+ex7_2_dm_fedfunds,dm_VAR_RW_h3,-2.446324503558819696,0
+ex7_2_dm_fedfunds,p_VAR_RW_h3, .0144321039374037188,0
+ex7_2_dm_fedfunds,dm_BVAR_RW_h3,-2.013894243555000685,0
+ex7_2_dm_fedfunds,p_BVAR_RW_h3, .0440206380505247588,0
+ex7_2_dm_fedfunds,dm_BVAR_VAR_h3, 1.363949220573134058,0
+ex7_2_dm_fedfunds,p_BVAR_VAR_h3, .1725835480448356385,0
+ex7_2_dm_fedfunds,dm_VAR_RW_h4, -2.60168933152259152,0
+ex7_2_dm_fedfunds,p_VAR_RW_h4, .0092765844310528593,0
+ex7_2_dm_fedfunds,dm_BVAR_RW_h4, -1.99361916170537401,0
+ex7_2_dm_fedfunds,p_BVAR_RW_h4, .0461936896861859722,0
+ex7_2_dm_fedfunds,dm_BVAR_VAR_h4, 2.029213416848950402,0
+ex7_2_dm_fedfunds,p_BVAR_VAR_h4, .0424365575944354312,0
+ex7_3_density_gdp_growth,ls_RW_h1,-2.590485322954072078,0
+ex7_3_density_gdp_growth,crps_RW_h1, 1.586202795318140124,0
+ex7_3_density_gdp_growth,ls_VAR_h1,-2.326720401485571799,0
+ex7_3_density_gdp_growth,crps_VAR_h1, 1.310631729303723736,0
+ex7_3_density_gdp_growth,ls_BVAR_h1,-2.320600327687645681,0
+ex7_3_density_gdp_growth,crps_BVAR_h1, 1.248789099997227536,0
+ex7_3_density_gdp_growth,ls_RW_h2,-2.850711908519565352,0
+ex7_3_density_gdp_growth,crps_RW_h2,  1.84464604377766106,0
+ex7_3_density_gdp_growth,ls_VAR_h2,-2.350992635436345068,0
+ex7_3_density_gdp_growth,crps_VAR_h2, 1.347532035053907062,0
+ex7_3_density_gdp_growth,ls_BVAR_h2,-2.374780456993051736,0
+ex7_3_density_gdp_growth,crps_BVAR_h2, 1.295701729136027769,0
+ex7_3_density_gdp_growth,ls_RW_h3,-3.048270695662180341,0
+ex7_3_density_gdp_growth,crps_RW_h3, 2.229447403308900455,0
+ex7_3_density_gdp_growth,ls_VAR_h3,-2.455668924829426114,0
+ex7_3_density_gdp_growth,crps_VAR_h3,  1.49182373570838589,0
+ex7_3_density_gdp_growth,ls_BVAR_h3,-2.491112422525993964,0
+ex7_3_density_gdp_growth,crps_BVAR_h3, 1.399850082753235858,0
+ex7_3_density_gdp_growth,ls_RW_h4,-3.170513795524834588,0
+ex7_3_density_gdp_growth,crps_RW_h4, 2.429766841471464378,0
+ex7_3_density_gdp_growth,ls_VAR_h4,-2.457812614640622062,0
+ex7_3_density_gdp_growth,crps_VAR_h4, 1.460335382967407725,0
+ex7_3_density_gdp_growth,ls_BVAR_h4,-2.521778924172793257,0
+ex7_3_density_gdp_growth,crps_BVAR_h4, 1.430326361989079365,0
+ex7_3_density_inflation,ls_RW_h1,-1.280928631339089074,0
+ex7_3_density_inflation,crps_RW_h1, .4166060124748476867,0
+ex7_3_density_inflation,ls_VAR_h1,-1.226192905309067882,0
+ex7_3_density_inflation,crps_VAR_h1, .4298227317568504846,0
+ex7_3_density_inflation,ls_BVAR_h1,-1.202329377656581766,0
+ex7_3_density_inflation,crps_BVAR_h1, .4037561964905273526,0
+ex7_3_density_inflation,ls_RW_h2,-1.579680523281159488,0
+ex7_3_density_inflation,crps_RW_h2, .5376366824799964084,0
+ex7_3_density_inflation,ls_VAR_h2,-1.401319235827976017,0
+ex7_3_density_inflation,crps_VAR_h2, .4908673999609560745,0
+ex7_3_density_inflation,ls_BVAR_h2,-1.401219117601875341,0
+ex7_3_density_inflation,crps_BVAR_h2, .4838450474009349245,0
+ex7_3_density_inflation,ls_RW_h3,-1.742320313062266646,0
+ex7_3_density_inflation,crps_RW_h3, .5960020740362994562,0
+ex7_3_density_inflation,ls_VAR_h3,-1.490738525883733567,0
+ex7_3_density_inflation,crps_VAR_h3, .5240361903504910934,0
+ex7_3_density_inflation,ls_BVAR_h3,-1.507940733161341473,0
+ex7_3_density_inflation,crps_BVAR_h3, .5298172840521503391,0
+ex7_3_density_inflation,ls_RW_h4,-1.887945240715744433,0
+ex7_3_density_inflation,crps_RW_h4, .6900790617351088008,0
+ex7_3_density_inflation,ls_VAR_h4,-1.591668601161086327,0
+ex7_3_density_inflation,crps_VAR_h4, .5891638800651142205,0
+ex7_3_density_inflation,ls_BVAR_h4,-1.616533923480514723,0
+ex7_3_density_inflation,crps_BVAR_h4, .5985026126594211737,0
+ex7_3_density_fedfunds,ls_RW_h1,-1.224419111095742085,0
+ex7_3_density_fedfunds,crps_RW_h1, .3651478763846537356,0
+ex7_3_density_fedfunds,ls_VAR_h1,-1.121433660101233798,0
+ex7_3_density_fedfunds,crps_VAR_h1, .3323184185917112399,0
+ex7_3_density_fedfunds,ls_BVAR_h1,-1.140214879462539743,0
+ex7_3_density_fedfunds,crps_BVAR_h1, .3345243742096589701,0
+ex7_3_density_fedfunds,ls_RW_h2,-1.620332420970394205,0
+ex7_3_density_fedfunds,crps_RW_h2, .5802429809932128091,0
+ex7_3_density_fedfunds,ls_VAR_h2,-1.577780738372064562,0
+ex7_3_density_fedfunds,crps_VAR_h2, .5499920241002926868,0
+ex7_3_density_fedfunds,ls_BVAR_h2, -1.56280908368894611,0
+ex7_3_density_fedfunds,crps_BVAR_h2, .5445143777602076129,0
+ex7_3_density_fedfunds,ls_RW_h3,-1.859469416956422316,0
+ex7_3_density_fedfunds,crps_RW_h3, .7650975334450357268,0
+ex7_3_density_fedfunds,ls_VAR_h3,-1.783970115680008517,0
+ex7_3_density_fedfunds,crps_VAR_h3, .6869936348571070717,0
+ex7_3_density_fedfunds,ls_BVAR_h3,-1.773776075283018727,0
+ex7_3_density_fedfunds,crps_BVAR_h3, .6953872955479928342,0
+ex7_3_density_fedfunds,ls_RW_h4,-2.030273632475381174,0
+ex7_3_density_fedfunds,crps_RW_h4, .9281159941618829512,0
+ex7_3_density_fedfunds,ls_VAR_h4, -1.94349498820322153,0
+ex7_3_density_fedfunds,crps_VAR_h4, .8222076298101790304,0
+ex7_3_density_fedfunds,ls_BVAR_h4,-1.942390762479071942,0
+ex7_3_density_fedfunds,crps_BVAR_h4, .8380377407659289624,0

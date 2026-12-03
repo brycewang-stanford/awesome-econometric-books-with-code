@@ -1,0 +1,27 @@
+id,term,b,se
+ex3_1,avg_chocolate, 5.400000000000000355,0
+ex3_1,avg_vanilla, 4.599999999999999645,0
+ex3_1,avg_causal_effect, .8000000000000000444,0
+ex3_2,chocolate, 5.428571428571428825,0
+ex3_2,vanilla, 4.333333333333333037,0
+ex3_3,chocolate, 5.285714285714285587,0
+ex3_3,vanilla, 5.666666666666666963,0
+ex3_5,chocolate, 5.400000000000000355,0
+ex3_5,vanilla,                    4,0
+ex3_4,n_f_c,                    0,0
+ex3_4,n_f_v,                    3,0
+ex3_4,n_t_c,                    7,0
+ex3_4,n_t_v,                    0,0
+ex3_6,chocolate,                 2.75,0
+ex3_6,vanilla, 4.666666666666666963,0
+ex3_6,u_chocolate,                  5.5,0
+ex3_6,u_spoiled,                    0,0
+ex3_6,u_vanilla, 4.666666666666666963,0
+ex3_7,chocolate,                 6.25,0
+ex3_7,vanilla, 6.333333333333333037,0
+ex3_7,cc,                  5.5,0
+ex3_7,cv,                    7,0
+ex3_7,vc,                 6.75,0
+ex3_7,vv,                  5.5,0
+ex3_8,chocolate,                  5.5,0
+ex3_8,vanilla,                4.375,0

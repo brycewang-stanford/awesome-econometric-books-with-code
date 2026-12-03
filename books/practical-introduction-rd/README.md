@@ -27,7 +27,7 @@ difference is traced to its cause in the full report,
 
 With the two bandwidth fixes applied in memory (pilot padding and type-2
 IQR), 300 examples are identical. The report on StatsPAI (in Chinese) is
-[`StatsPAI问题汇总-practical-introduction-rd.md`](../../StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd.md).
+[`StatsPAI问题汇总-practical-introduction-rd-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd-done.md).
 
 **🎲 Monte Carlo numbers.** `rdrandinf` and `rdwinselect` compute
 permutation p-values from 1,000 random re-assignments of treatment, and the

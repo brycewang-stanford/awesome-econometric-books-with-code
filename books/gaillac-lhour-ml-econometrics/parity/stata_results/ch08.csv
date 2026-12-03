@@ -1,0 +1,15 @@
+id,term,b,se
+ex8_1_lasso_treated,b0,  5.66102599073682633,0
+ex8_1_lasso_treated,w1, .1731786710434514431,0
+ex8_1_lasso_treated,kept,                    1,0
+ex8_1_lasso_untreated,b0,-.0394575609182217166,0
+ex8_1_lasso_untreated,w1, .8057054118738887771,0
+ex8_1_lasso_untreated,kept,                    1,0
+ex8_2_ols_female,training, 2214.802145906290207, 331.7425832446454024
+ex8_2_ols_female,_N,                 6102,
+ex8_2_iv_female,training, 1779.922319252969828, 542.5323856900624833
+ex8_2_iv_female,_N,                 6102,
+ex8_2_ols_male,training, 3753.648381737167256, 534.5397273931885138
+ex8_2_ols_male,_N,                 5102,
+ex8_2_iv_male,training, 1592.937065874427162, 912.1427456664442843
+ex8_2_iv_male,_N,                 5102,

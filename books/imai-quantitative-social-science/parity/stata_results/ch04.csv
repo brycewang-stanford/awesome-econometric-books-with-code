@@ -1,0 +1,405 @@
+id,term,b,se
+sec4_1_poll_pred,s1,                  -25,0
+sec4_1_poll_pred,s2,                  -19,0
+sec4_1_poll_pred,s3,                 -2.5,0
+sec4_1_poll_pred,s4,                   -7,0
+sec4_1_poll_pred,s5,                   24,0
+sec4_1_poll_pred,s6,                    7,0
+sec4_1_poll_pred,s7,                   25,0
+sec4_1_poll_pred,s8,                   69,0
+sec4_1_poll_pred,s9,                   30,0
+sec4_1_poll_pred,s10,                    2,0
+sec4_1_poll_pred,s11,                   -5,0
+sec4_1_poll_pred,s12,                   41,0
+sec4_1_poll_pred,s13,                  -29,0
+sec4_1_poll_pred,s14,                   22,0
+sec4_1_poll_pred,s15,                   -5,0
+sec4_1_poll_pred,s16,                   17,0
+sec4_1_poll_pred,s17,                  -21,0
+sec4_1_poll_pred,s18,                  -16,0
+sec4_1_poll_pred,s19,                   -3,0
+sec4_1_poll_pred,s20,                   13,0
+sec4_1_poll_pred,s21,                   23,0
+sec4_1_poll_pred,s22,                   17,0
+sec4_1_poll_pred,s23,                   16,0
+sec4_1_poll_pred,s24,                    3,0
+sec4_1_poll_pred,s25,                  -13,0
+sec4_1_poll_pred,s26,                    1,0
+sec4_1_poll_pred,s27,-3.666666666666666519,0
+sec4_1_poll_pred,s28,                  -19,0
+sec4_1_poll_pred,s29,                    8,0
+sec4_1_poll_pred,s30,                    4,0
+sec4_1_poll_pred,s31,                   10,0
+sec4_1_poll_pred,s32,                    7,0
+sec4_1_poll_pred,s33,                   29,0
+sec4_1_poll_pred,s34,                   -1,0
+sec4_1_poll_pred,s35,                   -1,0
+sec4_1_poll_pred,s36,                    6,0
+sec4_1_poll_pred,s37,                  -29,0
+sec4_1_poll_pred,s38,                   12,0
+sec4_1_poll_pred,s39,                    6,0
+sec4_1_poll_pred,s40,                   22,0
+sec4_1_poll_pred,s41,                   -8,0
+sec4_1_poll_pred,s42,                   -9,0
+sec4_1_poll_pred,s43,                  -16,0
+sec4_1_poll_pred,s44,                  -10,0
+sec4_1_poll_pred,s45,                  -25,0
+sec4_1_poll_pred,s46,                   21,0
+sec4_1_poll_pred,s47,                    5,0
+sec4_1_poll_pred,s48,                   12,0
+sec4_1_poll_pred,s49,                  -10,0
+sec4_1_poll_pred,s50,                   16,0
+sec4_1_poll_pred,s51,                  -25,0
+sec4_1_errors,mean,  1.06209150326797408,0
+sec4_1_errors,rmse, 5.908940458495746562,0
+sec4_1_errors,n_wrong,                    3,0
+sec4_1_errors,ev_actual,                  364,0
+sec4_1_errors,ev_pred,                  349,0
+sec4_1_obama_pred,d1,  44.5384615384615401,0
+sec4_1_obama_pred,d2,                   45,0
+sec4_1_obama_pred,d3,  45.2307692307692335,0
+sec4_1_obama_pred,d4,                45.75,0
+sec4_1_obama_pred,d5, 45.88888888888888573,0
+sec4_1_obama_pred,d6,                   46,0
+sec4_1_obama_pred,d7,  45.7142857142857153,0
+sec4_1_obama_pred,d8,               45.625,0
+sec4_1_obama_pred,d9,  45.6666666666666643,0
+sec4_1_obama_pred,d10, 44.88888888888888573,0
+sec4_1_obama_pred,d11,                   45,0
+sec4_1_obama_pred,d12,                   45,0
+sec4_1_obama_pred,d13,                44.75,0
+sec4_1_obama_pred,d14,  44.3076923076923066,0
+sec4_1_obama_pred,d15,  44.5833333333333357,0
+sec4_1_obama_pred,d16, 44.18181818181817988,0
+sec4_1_obama_pred,d17, 44.54545454545454675,0
+sec4_1_obama_pred,d18,                   45,0
+sec4_1_obama_pred,d19, 44.77777777777777857,0
+sec4_1_obama_pred,d20, 44.45454545454545325,0
+sec4_1_obama_pred,d21, 45.55555555555555713,0
+sec4_1_obama_pred,d22,               45.375,0
+sec4_1_obama_pred,d23,                   46,0
+sec4_1_obama_pred,d24,  46.3333333333333357,0
+sec4_1_obama_pred,d25, 46.77777777777777857,0
+sec4_1_obama_pred,d26,                46.75,0
+sec4_1_obama_pred,d27,                 47.5,0
+sec4_1_obama_pred,d28,  46.9230769230769198,0
+sec4_1_obama_pred,d29, 46.93333333333333002,0
+sec4_1_obama_pred,d30,  46.6666666666666643,0
+sec4_1_obama_pred,d31, 46.46666666666666856,0
+sec4_1_obama_pred,d32, 46.06666666666666998,0
+sec4_1_obama_pred,d33, 45.70588235294117396,0
+sec4_1_obama_pred,d34, 45.18181818181817988,0
+sec4_1_obama_pred,d35,  45.3809523809523796,0
+sec4_1_obama_pred,d36,                   45,0
+sec4_1_obama_pred,d37,                   45,0
+sec4_1_obama_pred,d38,  45.2083333333333357,0
+sec4_1_obama_pred,d39,  45.2916666666666643,0
+sec4_1_obama_pred,d40,                 45.5,0
+sec4_1_obama_pred,d41, 46.04545454545454675,0
+sec4_1_obama_pred,d42, 45.89999999999999858,0
+sec4_1_obama_pred,d43,  46.3809523809523796,0
+sec4_1_obama_pred,d44,  46.7619047619047592,0
+sec4_1_obama_pred,d45,                46.75,0
+sec4_1_obama_pred,d46,  46.8571428571428541,0
+sec4_1_obama_pred,d47, 47.54545454545454675,0
+sec4_1_obama_pred,d48,  47.6190476190476204,0
+sec4_1_obama_pred,d49,                 47.5,0
+sec4_1_obama_pred,d50,                 47.5,0
+sec4_1_obama_pred,d51,  47.4761904761904745,0
+sec4_1_obama_pred,d52, 47.59090909090909349,0
+sec4_1_obama_pred,d53,  47.9047619047619051,0
+sec4_1_obama_pred,d54,  47.8095238095238102,0
+sec4_1_obama_pred,d55,  48.0416666666666643,0
+sec4_1_obama_pred,d56, 48.59090909090909349,0
+sec4_1_obama_pred,d57, 48.78947368421052744,0
+sec4_1_obama_pred,d58, 48.77272727272727337,0
+sec4_1_obama_pred,d59, 49.13043478260869534,0
+sec4_1_obama_pred,d60,  49.0833333333333357,0
+sec4_1_obama_pred,d61,                   49,0
+sec4_1_obama_pred,d62, 49.39999999999999858,0
+sec4_1_obama_pred,d63, 49.22222222222222143,0
+sec4_1_obama_pred,d64,               48.875,0
+sec4_1_obama_pred,d65,                49.25,0
+sec4_1_obama_pred,d66, 49.27272727272727337,0
+sec4_1_obama_pred,d67,  49.2916666666666643,0
+sec4_1_obama_pred,d68, 49.88000000000000256,0
+sec4_1_obama_pred,d69, 49.78260869565217206,0
+sec4_1_obama_pred,d70,  49.6538461538461533,0
+sec4_1_obama_pred,d71, 50.27272727272727337,0
+sec4_1_obama_pred,d72,  49.9047619047619051,0
+sec4_1_obama_pred,d73, 49.68181818181817988,0
+sec4_1_obama_pred,d74, 49.78260869565217206,0
+sec4_1_obama_pred,d75,  49.4285714285714306,0
+sec4_1_obama_pred,d76,  49.5769230769230802,0
+sec4_1_obama_pred,d77,                   50,0
+sec4_1_obama_pred,d78,  49.8928571428571459,0
+sec4_1_obama_pred,d79, 50.03333333333333144,0
+sec4_1_obama_pred,d80,             50.15625,0
+sec4_1_obama_pred,d81,  50.3214285714285694,0
+sec4_1_obama_pred,d82, 50.37931034482758719,0
+sec4_1_obama_pred,d83, 50.44444444444444287,0
+sec4_1_obama_pred,d84, 50.15999999999999659,0
+sec4_1_obama_pred,d85,  50.0714285714285694,0
+sec4_1_obama_pred,d86,  50.1153846153846132,0
+sec4_1_obama_pred,d87,               50.375,0
+sec4_1_obama_pred,d88,  50.6153846153846132,0
+sec4_1_obama_pred,d89, 51.03703703703703809,0
+sec4_1_obama_pred,d90, 51.11999999999999744,0
+sec4_1_mccain_pred,d1,  40.6923076923076934,0
+sec4_1_mccain_pred,d2,  40.6923076923076934,0
+sec4_1_mccain_pred,d3,  40.8461538461538467,0
+sec4_1_mccain_pred,d4,                   42,0
+sec4_1_mccain_pred,d5,                   42,0
+sec4_1_mccain_pred,d6,                42.75,0
+sec4_1_mccain_pred,d7,                   43,0
+sec4_1_mccain_pred,d8,               43.625,0
+sec4_1_mccain_pred,d9, 43.77777777777777857,0
+sec4_1_mccain_pred,d10, 43.77777777777777857,0
+sec4_1_mccain_pred,d11, 43.70000000000000284,0
+sec4_1_mccain_pred,d12,  43.6153846153846132,0
+sec4_1_mccain_pred,d13,  43.4166666666666643,0
+sec4_1_mccain_pred,d14,  42.6923076923076934,0
+sec4_1_mccain_pred,d15,  42.9166666666666643,0
+sec4_1_mccain_pred,d16, 42.54545454545454675,0
+sec4_1_mccain_pred,d17, 42.45454545454545325,0
+sec4_1_mccain_pred,d18,  43.0769230769230802,0
+sec4_1_mccain_pred,d19, 43.11111111111111427,0
+sec4_1_mccain_pred,d20, 42.54545454545454675,0
+sec4_1_mccain_pred,d21, 43.77777777777777857,0
+sec4_1_mccain_pred,d22,                 43.5,0
+sec4_1_mccain_pred,d23,               43.625,0
+sec4_1_mccain_pred,d24, 44.11111111111111427,0
+sec4_1_mccain_pred,d25, 43.11111111111111427,0
+sec4_1_mccain_pred,d26,  42.6666666666666643,0
+sec4_1_mccain_pred,d27, 43.20000000000000284,0
+sec4_1_mccain_pred,d28,  42.4615384615384599,0
+sec4_1_mccain_pred,d29, 42.53333333333333144,0
+sec4_1_mccain_pred,d30, 42.46666666666666856,0
+sec4_1_mccain_pred,d31, 42.79999999999999716,0
+sec4_1_mccain_pred,d32,  44.3333333333333357,0
+sec4_1_mccain_pred,d33, 45.47058823529411598,0
+sec4_1_mccain_pred,d34, 45.31818181818182012,0
+sec4_1_mccain_pred,d35,  46.2380952380952408,0
+sec4_1_mccain_pred,d36,  46.2857142857142847,0
+sec4_1_mccain_pred,d37, 46.52173913043478137,0
+sec4_1_mccain_pred,d38,  46.3333333333333357,0
+sec4_1_mccain_pred,d39,  45.7083333333333357,0
+sec4_1_mccain_pred,d40,  45.5416666666666643,0
+sec4_1_mccain_pred,d41, 45.72727272727272663,0
+sec4_1_mccain_pred,d42,                 45.5,0
+sec4_1_mccain_pred,d43,  45.5714285714285694,0
+sec4_1_mccain_pred,d44,  45.4761904761904745,0
+sec4_1_mccain_pred,d45, 45.20000000000000284,0
+sec4_1_mccain_pred,d46,                   45,0
+sec4_1_mccain_pred,d47,                   45,0
+sec4_1_mccain_pred,d48,  44.5238095238095255,0
+sec4_1_mccain_pred,d49,  44.4166666666666643,0
+sec4_1_mccain_pred,d50,  44.4166666666666643,0
+sec4_1_mccain_pred,d51,  44.2857142857142847,0
+sec4_1_mccain_pred,d52, 44.13636363636363313,0
+sec4_1_mccain_pred,d53,  44.1904761904761898,0
+sec4_1_mccain_pred,d54,  43.6190476190476204,0
+sec4_1_mccain_pred,d55,                43.75,0
+sec4_1_mccain_pred,d56, 43.54545454545454675,0
+sec4_1_mccain_pred,d57, 43.36842105263158231,0
+sec4_1_mccain_pred,d58, 43.22727272727272663,0
+sec4_1_mccain_pred,d59, 43.17391304347825809,0
+sec4_1_mccain_pred,d60,  43.0416666666666643,0
+sec4_1_mccain_pred,d61,                   43,0
+sec4_1_mccain_pred,d62, 42.95000000000000284,0
+sec4_1_mccain_pred,d63, 43.05555555555555713,0
+sec4_1_mccain_pred,d64,  42.4583333333333357,0
+sec4_1_mccain_pred,d65,                 42.5,0
+sec4_1_mccain_pred,d66, 42.31818181818182012,0
+sec4_1_mccain_pred,d67,  42.2083333333333357,0
+sec4_1_mccain_pred,d68,                   42,0
+sec4_1_mccain_pred,d69,  41.9130434782608674,0
+sec4_1_mccain_pred,d70,  41.9615384615384599,0
+sec4_1_mccain_pred,d71,                 42.5,0
+sec4_1_mccain_pred,d72,  42.6666666666666643,0
+sec4_1_mccain_pred,d73, 42.81818181818182012,0
+sec4_1_mccain_pred,d74,                   43,0
+sec4_1_mccain_pred,d75,  43.1428571428571459,0
+sec4_1_mccain_pred,d76,  42.9230769230769198,0
+sec4_1_mccain_pred,d77, 42.85185185185185475,0
+sec4_1_mccain_pred,d78,  42.5357142857142847,0
+sec4_1_mccain_pred,d79, 42.53333333333333144,0
+sec4_1_mccain_pred,d80,               42.625,0
+sec4_1_mccain_pred,d81,  42.3928571428571459,0
+sec4_1_mccain_pred,d82, 42.55172413793103203,0
+sec4_1_mccain_pred,d83, 42.81481481481481666,0
+sec4_1_mccain_pred,d84, 43.03999999999999915,0
+sec4_1_mccain_pred,d85,  43.2857142857142847,0
+sec4_1_mccain_pred,d86,  43.3846153846153868,0
+sec4_1_mccain_pred,d87,  43.7083333333333357,0
+sec4_1_mccain_pred,d88,                   44,0
+sec4_1_mccain_pred,d89, 44.18518518518518334,0
+sec4_1_mccain_pred,d90, 44.15999999999999659,0
+sec4_2_cor,cor, .4327743457276102546,0
+sec4_2_fit,dcomp, .6603814567765842192, .1271766149861077999
+sec4_2_fit,_cons,-.3122258752790745273, .0659622741275768948
+sec4_2_fit,_N,                  119,
+sec4_2_rmse,rmse, .2642360764039511922,0
+sec4_2_fit1,slope, .9834418701023001086,0
+sec4_2_fit1,se_slope, .0258891231316225011,0
+sec4_2_fit1_noint,z08, .9834418701023002196, .0256289243354812998
+sec4_2_fit1_noint,_N,                   51,
+sec4_2_towards,bottom, .5714285714285713969,0
+sec4_2_towards,top, .4615384615384615641,0
+sec4_2_fit2,Perot96, .0359150404489385969, .0043400677976180996
+sec4_2_fit2,_cons, 1.345752116033906987, 49.75930643432990053
+sec4_2_fit2,_N,                   67,
+sec4_2_r2,by_hand, .5130333255057090147,0
+sec4_2_r2,r2, .5130333255057091257,0
+sec4_2_fit3,Perot96, .0243521663700618993, .0012728846765088001
+sec4_2_fit3,_cons, 45.84193339706442316, 13.89274640994453947
+sec4_2_fit3,_N,                   66,
+sec4_2_r2_nopb,r2, .8511674585300795792,0
+sec4_3_women,female_res,                    1,0
+sec4_3_women,female_unres, .0747663551401868964,0
+sec4_3_women,water, 9.252422983731390715,0
+sec4_3_women,irrigation, -.369331948771201013,0
+sec4_3_water,reserved, 9.252422983731408479,  3.94774606771564418
+sec4_3_water,_cons, 14.73831775700934088, 2.286299658686449021
+sec4_3_water,_N,                  322,
+sec4_3_irrigation,reserved,-.3693319487712016236, 1.122003117560097962
+sec4_3_irrigation,_cons, 3.387850467289720058, .6497974542235823714
+sec4_3_irrigation,_N,                  322,
+sec4_3_messages,2.msg,-.0178993440848160997,    .0025922746974012
+sec4_3_messages,3.msg, .0078369680435323007, .0033471419829781001
+sec4_3_messages,4.msg, .0634105688356822045,    .0033472077087894
+sec4_3_messages,_cons, .3145376524150623743, .0023665699940616999
+sec4_3_messages,_N,               305866,
+sec4_3_neighbors,est, .0813099129204983284, .0025927553835598926
+sec4_3_predict,m1, .3145376524150624298,0
+sec4_3_predict,m2,  .296638308330246292,0
+sec4_3_predict,m3, .3223746204585946629,0
+sec4_3_predict,m4, .3779482212507446204,0
+sec4_3_noint,1bn.msg, .3145376524150924058, .0023665699940616999
+sec4_3_noint,2.msg, .2966383083302395751,    .0010579388309316
+sec4_3_noint,3.msg, .3223746204585907216, .0023670035735970998
+sec4_3_noint,4.msg,  .377948221250752614, .0023670965145059001
+sec4_3_noint,_N,               305866,
+sec4_3_adjr2,r2, .0032825640198385002,0
+sec4_3_adjr2,adj_r2, .0032727878714188001,0
+sec4_3_ate_groups,voter, .0965252535569326026,0
+sec4_3_ate_groups,nonvoter,  .069296174620084694,0
+sec4_3_ate_groups,diff, .0272290789368479086,0
+sec4_3_fit_int,primary2004, .1486950723751241932, .0021253453553103001
+sec4_3_fit_int,neighbors, .0692961746199223933, .0033102860049994999
+sec4_3_fit_int,p04_n,      .02722907893735, .0051977186101343003
+sec4_3_fit_int,_cons, .2371098961468627864,    .0013447556302581
+sec4_3_fit_int,_N,               229444,
+sec4_3_age_summary,min,                   20,0
+sec4_3_age_summary,q1,                   41,0
+sec4_3_age_summary,med,                   50,0
+sec4_3_age_summary,mean, 49.82010425201792003,0
+sec4_3_age_summary,q3,                   59,0
+sec4_3_age_summary,max,                  106,0
+sec4_3_fit_age,age,    .0039982106562209,    .0000725040075323
+sec4_3_fit_age,neighbors, .0498294320824598028, .0091519218496860996
+sec4_3_fit_age,age_n,    .0006283078848625,    .0001762432911082
+sec4_3_fit_age,_cons,  .097473257422213605, .0037602935402680001
+sec4_3_fit_age,_N,               229444,
+sec4_3_ate_age,a25, .0655371292040212716, .0050750120075804383
+sec4_3_ate_age,a45, .0781032869012704273, .0027036518709216959
+sec4_3_ate_age,a65, .0906694445985195829, .0037031173529499207
+sec4_3_ate_age,a85, .1032356022957687386, .0067056529099579062
+sec4_3_fit_age2,age, .0114270685705015005,    .0003696440383443
+sec4_3_fit_age2,age2,    -.000073886154459, 3.60519615531000e-06
+sec4_3_fit_age2,neighbors,-.0433020223640956034, .0223155886474614013
+sec4_3_fit_age2,age_n, .0046459064149451997,    .0008988513712502
+sec4_3_fit_age2,age2_n,   -.0000396072124257, 8.74430058375000e-06
+sec4_3_fit_age2,_cons,-.0738457568341601978, .0091640612161478993
+sec4_3_fit_age2,_N,               229444,
+sec4_3_ate_age2,a1, .0480911302434852001,0
+sec4_3_ate_age2,a2,  .050717068824720761,0
+sec4_3_ate_age2,a3, .0532637929811049654,0
+sec4_3_ate_age2,a4, .0557313027126378202,0
+sec4_3_ate_age2,a5, .0581195980193193046,0
+sec4_3_ate_age2,a6, .0604286789011494324,0
+sec4_3_ate_age2,a7, .0626585453581282037,0
+sec4_3_ate_age2,a8, .0648091973902556184,0
+sec4_3_ate_age2,a9, .0668806349975316627,0
+sec4_3_ate_age2,a10, .0688728581799563644,0
+sec4_3_ate_age2,a11, .0707858669375296956,0
+sec4_3_ate_age2,a12, .0726196612702516564,0
+sec4_3_ate_age2,a13, .0743742411781222745,0
+sec4_3_ate_age2,a14, .0760496066611415222,0
+sec4_3_ate_age2,a15, .0776457577193094273,0
+sec4_3_ate_age2,a16, .0791626943526259619,0
+sec4_3_ate_age2,a17, .0806004165610911399,0
+sec4_3_ate_age2,a18, .0819589243447049615,0
+sec4_3_ate_age2,a19, .0832382177034674264,0
+sec4_3_ate_age2,a20,  .084438296637378521,0
+sec4_3_ate_age2,a21, .0855591611464382729,0
+sec4_3_ate_age2,a22, .0866008112306466543,0
+sec4_3_ate_age2,a23, .0875632468900036792,0
+sec4_3_ate_age2,a24,  .088446468124509306,0
+sec4_3_ate_age2,a25, .0892504749341636178,0
+sec4_3_ate_age2,a26, .0899752673189665592,0
+sec4_3_ate_age2,a27,  .090620845278918144,0
+sec4_3_ate_age2,a28, .0911872088140183723,0
+sec4_3_ate_age2,a29, .0916743579242672441,0
+sec4_3_ate_age2,a30, .0920822926096647593,0
+sec4_3_ate_age2,a31, .0924110128702109041,0
+sec4_3_ate_age2,a32, .0926605187059057062,0
+sec4_3_ate_age2,a33,  .092830810116749124,0
+sec4_3_ate_age2,a34,  .092921887102741213,0
+sec4_3_ate_age2,a35, .0929337496638819316,0
+sec4_3_ate_age2,a36, .0928663978001712798,0
+sec4_3_ate_age2,a37, .0927198315116092853,0
+sec4_3_ate_age2,a38, .0924940507981959204,0
+sec4_3_ate_age2,a39,  .092189055659931185,0
+sec4_3_ate_age2,a40, .0918048460968150792,0
+sec4_3_ate_age2,a41, .0913414221088476308,0
+sec4_3_ate_age2,a42, .0907987836960288397,0
+sec4_3_ate_age2,a43, .0901769308583586782,0
+sec4_3_ate_age2,a44,  .089475863595837174,0
+sec4_3_ate_age2,a45, .0886955819084642994,0
+sec4_3_ate_age2,a46, .0878360857962400543,0
+sec4_3_ate_age2,a47, .0868973752591644666,0
+sec4_3_ate_age2,a48, .0858794502972375085,0
+sec4_3_ate_age2,a49, .0847823109104591799,0
+sec4_3_ate_age2,a50, .0836059570988295087,0
+sec4_3_ate_age2,a51, .0823503888623484948,0
+sec4_3_ate_age2,a52, .0810156062010160827,0
+sec4_3_ate_age2,a53, .0796016091148323557,0
+sec4_3_ate_age2,a54, .0781083976037972305,0
+sec4_3_ate_age2,a55, .0765359716679107627,0
+sec4_3_ate_age2,a56, .0748843313071729244,0
+sec4_3_ate_age2,a57, .0731534765215837712,0
+sec4_3_ate_age2,a58, .0713434073111431921,0
+sec4_3_ate_age2,a59, .0694541236758512981,0
+sec4_3_ate_age2,a60, .0674856256157080336,0
+sec4_3_ate_age2,a61, .0654379131307133988,0
+sec4_3_labour1,margin, 1.244803344012662905, 1.101957293061410104
+sec4_3_labour1,_cons, 12.30366870917828059, .1389193152144493903
+sec4_3_labour1,_N,                  149,
+sec4_3_labour2,margin, 1.839294578115499013, 2.337381677071761032
+sec4_3_labour2,_cons, 11.93559587746126027, .2569959902728429779
+sec4_3_labour2,_N,                   55,
+sec4_3_tory1,margin, 1.491118714963221903, 1.291413025169269924
+sec4_3_tory1,_cons, 12.53811560662727942,  .214179332832872299
+sec4_3_tory1,_N,                  121,
+sec4_3_tory2,margin,-.7277820431110574306, 1.982367355572830947
+sec4_3_tory2,_cons, 13.18780174706336972,  .191982071584595293
+sec4_3_tory2,_N,                  102,
+sec4_3_rd_ends,y1, 11.78397078311243007,0
+sec4_3_rd_ends,y2, 12.30366870917828059,0
+sec4_3_rd_ends,y3, 11.93559587746126027,0
+sec4_3_rd_ends,y4, 12.61240157790384941,0
+sec4_3_rd_ends,y5, 11.81296672365676947,0
+sec4_3_rd_ends,y6, 12.53811560662727942,0
+sec4_3_rd_ends,y7, 13.18780174706336972,0
+sec4_3_rd_ends,y8, 13.01644660402894083,0
+sec4_3_rd_effect,tory_MP, 533813.4685368621722,0
+sec4_3_rd_effect,tory_nonMP, 278762.5453900391003,0
+sec4_3_rd_effect,effect, 255050.9231468230719,0
+sec4_3_tory3,margin, .8453362516338768229, .0668817904229083993
+sec4_3_tory3,_cons,-.0422291334438283025, .0113980797702225994
+sec4_3_tory3,_N,                  108,
+sec4_3_tory4,margin, 1.592165374949997103, .1831369625981882909
+sec4_3_tory4,_cons,-.0594849091414196979, .0179817513028973988
+sec4_3_tory4,_N,                   68,
+sec4_3_placebo,diff,-.0172557756975913954,0

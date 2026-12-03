@@ -1,0 +1,161 @@
+id,term,b,se
+ex20_1_mean_t,perform10,-.0284501963263050529,0
+ex20_1_mean_t,age, 24.43511450381679495,0
+ex20_1_mean_t,male, .4656488549618320594,0
+ex20_1_mean_t,second_technical, .4580152671755725047,0
+ex20_1_mean_t,high_school, .1755725190839694527,0
+ex20_1_mean_t,tertiary_technical, .3511450381679389054,0
+ex20_1_mean_t,university, .0152671755725190834,0
+ex20_1_mean_t,prior_experience, 18.96183206106870145,0
+ex20_1_mean_t,tenure, 26.13740458015267265,0
+ex20_1_mean_t,married, .2213740458015267254,0
+ex20_1_mean_t,children, .1145038167938931262,0
+ex20_1_mean_t,ageyoungestchild, 4.599999999999999645,0
+ex20_1_mean_t,rental,  .244274809160305334,0
+ex20_1_mean_t,costofcommute, 7.891741839983991369,0
+ex20_1_mean_t,bedroom, .9694656488549617812,0
+ex20_1_mean_t,internet, .9923664122137404453,0
+ex20_1_mean_t,basewage, 1539.864289494871173,0
+ex20_1_mean_t,bonus, 1030.901530375007496,0
+ex20_1_mean_t,grosswage, 2949.729717691436235,0
+ex20_1_mean_t,ordertaker, .5190839694656488312,0
+ex20_1_mean_c,perform10,-.0401316700163849849,0
+ex20_1_mean_c,age, 24.34745762711864359,0
+ex20_1_mean_c,male, .4661016949152542166,0
+ex20_1_mean_c,second_technical, .4745762711864406902,0
+ex20_1_mean_c,high_school, .1355932203389830504,0
+ex20_1_mean_c,tertiary_technical, .3559322033898305038,0
+ex20_1_mean_c,university, .0338983050847457626,0
+ex20_1_mean_c,prior_experience, 16.75329567214189908,0
+ex20_1_mean_c,tenure, 28.25423728813559165,0
+ex20_1_mean_c,married, .3220338983050847204,0
+ex20_1_mean_c,children, .2372881355932203451,0
+ex20_1_mean_c,ageyoungestchild,                    3,0
+ex20_1_mean_c,rental, .2033898305084745894,0
+ex20_1_mean_c,costofcommute, 8.337827427912566591,0
+ex20_1_mean_c,bedroom, .9915254237288135819,0
+ex20_1_mean_c,internet,                    1,0
+ex20_1_mean_c,basewage, 1562.799298819849128,0
+ex20_1_mean_c,bonus, 1092.586541385973987,0
+ex20_1_mean_c,grosswage, 3003.361925028138103,0
+ex20_1_mean_c,ordertaker, .5593220338983050377,0
+ex20_1_sd,perform10, .5813976190090497376,0
+ex20_1_sd,age, 3.545459226179028089,0
+ex20_1_sd,male, .4998380356926829804,0
+ex20_1_sd,second_technical, .4998380356926829804,0
+ex20_1_sd,high_school, .3641802895913723304,0
+ex20_1_sd,tertiary_technical, .4789925516020254181,0
+ex20_1_sd,university, .1536573178131395712,0
+ex20_1_sd,prior_experience, 25.88152807789970922,0
+ex20_1_sd,tenure, 21.92174317603756961,0
+ex20_1_sd,married, .4443729160388538157,0
+ex20_1_sd,children, .3787410021754323841,0
+ex20_1_sd,ageyoungestchild, 3.354473385548342623,0
+ex20_1_sd,rental, .4183571098122789156,0
+ex20_1_sd,costofcommute, 6.958089827475684608,0
+ex20_1_sd,bedroom, .1405576221176931817,0
+ex20_1_sd,internet, .0633724250524477922,0
+ex20_1_sd,basewage,  161.448048395835059,0
+ex20_1_sd,bonus, 625.3335336930415451,0
+ex20_1_sd,grosswage, 789.6269173979783318,0
+ex20_1_sd,ordertaker, .4995463676079884285,0
+ex20_1_bal_perform10,perform10,    .0086507430487919, .0543428477707696006
+ex20_1_bal_perform10,_cons, .5263984217815773636,  .031815904779016399
+ex20_1_bal_perform10,_N,                  249,
+ex20_1_bal_age,age,    .0017455941461404, .0089527838781021003
+ex20_1_bal_age,_cons, .4835231371740699169, .2207337816917226136
+ex20_1_bal_age,_N,                  249,
+ex20_1_bal_male,male,   -.0004537205081669, .0636905094688722945
+ex20_1_bal_male,_cons, .5263157894736841813, .0434703393189121018
+ex20_1_bal_male,_N,                  249,
+ex20_1_bal_second_technical,second_technical, -.016593207155820501,  .063688949189119104
+ex20_1_bal_second_technical,_cons, .5338345864661654394, .0434308925418957978
+ex20_1_bal_second_technical,_N,                  249,
+ex20_1_bal_high_school,high_school,  .075457875457875398, .0863314229939505934
+ex20_1_bal_high_school,_cons,  .514285714285714235, .0346285429600432029
+ex20_1_bal_high_school,_N,                  249,
+ex20_1_bal_tertiary_technical,tertiary_technical,-.0052230378317333999, .0664715872538564068
+ex20_1_bal_tertiary_technical,_cons, .5279503105590062084,    .0395028693014585
+ex20_1_bal_tertiary_technical,_N,                  249,
+ex20_1_bal_university,university,-.1975308641975304091, .1958829170051037127
+ex20_1_bal_university,_cons, .5308641975308642236, .0321431968020371023
+ex20_1_bal_university,_N,                  249,
+ex20_1_bal_prior_experience,prior_experience,    .0008253288115782,     .001171920009219
+ex20_1_bal_prior_experience,_cons, .5113184733911686486, .0382903000737487009
+ex20_1_bal_prior_experience,_N,                  249,
+ex20_1_bal_tenure,tenure,   -.0011026524364678, .0014586294464964001
+ex20_1_bal_tenure,_cons, .5560310247616438994, .0505578957018420969
+ex20_1_bal_tenure,_N,                  249,
+ex20_1_bal_married,married,-.1276037395440380029, .0711210087859771994
+ex20_1_bal_married,_cons, .5604395604395604469, .0369393453364032995
+ex20_1_bal_married,_N,                  249,
+ex20_1_bal_children,children,-.2142695868141795135, .0808038206875370951
+ex20_1_bal_children,_cons, .5631067961165049374, .0346976942436227967
+ex20_1_bal_children,_N,                  249,
+ex20_1_bal_ageyoungestchild,ageyoungestchild, .0330676114555654016,  .022151007710378999
+ex20_1_bal_ageyoungestchild,_cons, .2311780336581044926, .1017260959114412999
+ex20_1_bal_ageyoungestchild,_N,                   43,
+ex20_1_bal_rental,rental, .0584752035529237033, .0755879429382848023
+ex20_1_bal_rental,_cons, .5129533678756477144, .0361240768487230968
+ex20_1_bal_rental,_N,                  249,
+ex20_1_bal_costofcommute,costofcommute,-.0023064306736730999, .0047319217190063996
+ex20_1_bal_costofcommute,_cons, .5447937479263752492, .0491276860621207012
+ex20_1_bal_costofcommute,_N,                  249,
+ex20_1_bal_bedroom,bedroom,-.2795081967213117746, .1824561888739167914
+ex20_1_bal_bedroom,_cons, .8000000000000002665, .1796082105911163129
+ex20_1_bal_bedroom,_N,                  249,
+ex20_1_bal_internet,b,-.4758064516129029697,0
+ex20_1_bal_internet,se, .0318409748320683111,0
+ex20_1_bal_basewage,basewage,   -.0002202599807474,    .0001835344799875
+ex20_1_bal_basewage,_cons, .8676688580190402567, .2872830119830638851
+ex20_1_bal_basewage,_N,                  249,
+ex20_1_bal_bonus,bonus,    -.000039487395054,     .000050224339494
+ex20_1_bal_bonus,_cons, .5679663392328325733, .0620021655449764023
+ex20_1_bal_bonus,_N,                  249,
+ex20_1_bal_grosswage,grosswage,   -.0000215319844573,    .0000399660156365
+ex20_1_bal_grosswage,_cons, .5901652104461896364, .1231098659667829026
+ex20_1_bal_grosswage,_N,                  249,
+ex20_1_bal_ordertaker,ordertaker,-.0403634003893576024, .0636539392381443026
+ex20_1_bal_ordertaker,_cons, .5478260869565217961, .0465989770345378029
+ex20_1_bal_ordertaker,_N,                  249,
+ex20_1_quit,g1_mean, .3474576271186440857,0
+ex20_1_quit,g1_sd, .4781931563399769991,0
+ex20_1_quit,g1_N,                  118,0
+ex20_1_quit,g2_mean, .1603053435114503711,0
+ex20_1_quit,g2_sd, .3682974110297644321,0
+ex20_1_quit,g2_N,                  131,0
+ex20_1_calls,g1_mean,  10.0596969708708599,0
+ex20_1_calls,g1_sd, 6.097323171152644328,0
+ex20_1_calls,g1_N,                   66,0
+ex20_1_calls,g2_mean, 14.09914705930757073,0
+ex20_1_calls,g2_sd, 5.312851656927148447,0
+ex20_1_calls,g2_N,                   68,0
+ex20_1_reg_quit,treatment,-.1871522836071931872, .0545239816165170033
+ex20_1_reg_quit,_cons, .3474576271186438081, .0440114297170310989
+ex20_1_reg_quit,_N,                  249,
+ex20_1_reg_calls,treatment, 4.039450088436708164, .9891159516173955168
+ex20_1_reg_calls,_cons,  10.0596969708708599, .7504424463459671291
+ex20_1_reg_calls,_N,                  134,
+ex20_1_reg_quit_x,treatment,-.1852964543494599881, .0558433203081189974
+ex20_1_reg_quit_x,married,-.1299763789184059937, .0744302118445570038
+ex20_1_reg_quit_x,children, .1106184671002226061, .0973707335027546028
+ex20_1_reg_quit_x,internet, .1777695229394652132,  .035854061995717397
+ex20_1_reg_quit_x,_cons, .1852964543494599048, .0558433203079247015
+ex20_1_reg_quit_x,_N,                  249,
+ex20_1_reg_calls_x,treatment, 4.055976072116224351, .9561634422987201898
+ex20_1_reg_calls_x,married,-5.438891072663167847, 2.169998489937754016
+ex20_1_reg_calls_x,children, 3.872091933307356904, 2.408293234396202021
+ex20_1_reg_calls_x,_cons, 10.65045992274307984, .7588739173911945857
+ex20_1_reg_calls_x,_N,                  134,
+ex20_2_power,planned_N,              1725798,0
+ex20_2_power,actual_rates_N,             32902046,0
+ex20_2_counts,clicks_A,                 3323,0
+ex20_2_counts,clicks_B,                 3128,0
+ex20_2_counts,action_A,                   32,0
+ex20_2_counts,action_B,                   21,0
+ex20_2_clicks,type_b,    -.000194999999994,    .0000801884013886
+ex20_2_clicks,_cons, .0033229999999969998,     .000057549639295
+ex20_2_clicks,_N,              2000000,
+ex20_2_action,type_b,   -.0000109999999997, 7.28001291153000e-06
+ex20_2_action,_cons,    .0000319999999999, 5.65676656734000e-06
+ex20_2_action,_N,              2000000,

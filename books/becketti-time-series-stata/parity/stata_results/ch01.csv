@@ -1,0 +1,168 @@
+id,term,b,se
+sec1_1_summ,mean_price, 6165.256756756756658, 2949.495884768919495
+sec1_1_summ,min_price,                 3291,0
+sec1_1_summ,p25_price,                 4195,0
+sec1_1_summ,p50_price,               5006.5,0
+sec1_1_summ,p75_price,                 6342,0
+sec1_1_summ,max_price,                15906,0
+sec1_1_summ,N_price,                   74,0
+sec1_1_summ,mean_mpg, 21.29729729729729826, 5.785503209735140651
+sec1_1_summ,min_mpg,                   12,0
+sec1_1_summ,p25_mpg,                   18,0
+sec1_1_summ,p50_mpg,                   20,0
+sec1_1_summ,p75_mpg,                   25,0
+sec1_1_summ,max_mpg,                   41,0
+sec1_1_summ,N_mpg,                   74,0
+sec1_1_summ,mean_rep78, 3.405797101449275388,  .989932270109041057
+sec1_1_summ,min_rep78,                    1,0
+sec1_1_summ,p25_rep78,                    3,0
+sec1_1_summ,p50_rep78,                    3,0
+sec1_1_summ,p75_rep78,                    4,0
+sec1_1_summ,max_rep78,                    5,0
+sec1_1_summ,N_rep78,                   69,0
+sec1_1_summ,mean_headroom, 2.993243243243243423, .8459947668287706168
+sec1_1_summ,min_headroom,                  1.5,0
+sec1_1_summ,p25_headroom,                  2.5,0
+sec1_1_summ,p50_headroom,                    3,0
+sec1_1_summ,p75_headroom,                  3.5,0
+sec1_1_summ,max_headroom,                    5,0
+sec1_1_summ,N_headroom,                   74,0
+sec1_1_summ,mean_trunk, 13.75675675675675613, 4.277404189173203086
+sec1_1_summ,min_trunk,                    5,0
+sec1_1_summ,p25_trunk,                   10,0
+sec1_1_summ,p50_trunk,                   14,0
+sec1_1_summ,p75_trunk,                   17,0
+sec1_1_summ,max_trunk,                   23,0
+sec1_1_summ,N_trunk,                   74,0
+sec1_1_summ,mean_weight, 3019.459459459459595, 777.1935671373662444
+sec1_1_summ,min_weight,                 1760,0
+sec1_1_summ,p25_weight,                 2240,0
+sec1_1_summ,p50_weight,                 3190,0
+sec1_1_summ,p75_weight,                 3600,0
+sec1_1_summ,max_weight,                 4840,0
+sec1_1_summ,N_weight,                   74,0
+sec1_1_summ,mean_length, 187.9324324324324209, 22.26633990202158131
+sec1_1_summ,min_length,                  142,0
+sec1_1_summ,p25_length,                  170,0
+sec1_1_summ,p50_length,                192.5,0
+sec1_1_summ,p75_length,                  204,0
+sec1_1_summ,max_length,                  233,0
+sec1_1_summ,N_length,                   74,0
+sec1_1_summ,mean_turn, 39.64864864864864558, 4.399353727233912714
+sec1_1_summ,min_turn,                   31,0
+sec1_1_summ,p25_turn,                   36,0
+sec1_1_summ,p50_turn,                   40,0
+sec1_1_summ,p75_turn,                   43,0
+sec1_1_summ,max_turn,                   51,0
+sec1_1_summ,N_turn,                   74,0
+sec1_1_summ,mean_displacement, 197.2972972972972912, 91.83721896440397359
+sec1_1_summ,min_displacement,                   79,0
+sec1_1_summ,p25_displacement,                  119,0
+sec1_1_summ,p50_displacement,                  196,0
+sec1_1_summ,p75_displacement,                  250,0
+sec1_1_summ,max_displacement,                  425,0
+sec1_1_summ,N_displacement,                   74,0
+sec1_1_summ,mean_gear_ratio, 3.014864866797988263, .4562870967076302908
+sec1_1_summ,min_gear_ratio, 2.190000057220458984,0
+sec1_1_summ,p25_gear_ratio, 2.730000019073486328,0
+sec1_1_summ,p50_gear_ratio, 2.955000042915344238,0
+sec1_1_summ,p75_gear_ratio, 3.369999885559082031,0
+sec1_1_summ,max_gear_ratio, 3.890000104904174805,0
+sec1_1_summ,N_gear_ratio,                   74,0
+sec1_1_summ,mean_foreign, .2972972972972973138, .4601884584090188968
+sec1_1_summ,min_foreign,                    0,0
+sec1_1_summ,p25_foreign,                    0,0
+sec1_1_summ,p50_foreign,                    0,0
+sec1_1_summ,p75_foreign,                    1,0
+sec1_1_summ,max_foreign,                    1,0
+sec1_1_summ,N_foreign,                   74,0
+sec1_1_tab,domestic,                   52,0
+sec1_1_tab,foreign,                   22,0
+sec1_1_table,mean0,  19.8269230769230802,0
+sec1_1_table,mean1, 24.77272727272726982,0
+sec1_1_table,total, 21.29729729729729826,0
+sec1_1_table,sd0, 4.743297247514701276,0
+sec1_1_table,sd1, 6.611186898567624759,0
+sec1_1_table,sdtotal, 5.785503209735140651,0
+sec1_1_ttest,t,-3.630848447731831907,0
+sec1_1_ttest,df,                   72,0
+sec1_1_ttest,diff,-4.945804195804189618,0
+sec1_1_ttest,se, 1.362162113622175985,0
+sec1_1_ttest,p,    .0005254159338342,0
+sec1_1_ttest_unequal,t,-3.179685184668402886,0
+sec1_1_ttest_unequal,df, 30.54627772512106887,0
+sec1_1_ttest_unequal,diff,-4.945804195804189618,0
+sec1_1_ttest_unequal,se, 1.555438324413858098,0
+sec1_1_ttest_unequal,p, .0033700815624651999,0
+sec1_2_egen,avg0, 19.82692337036133168,0
+sec1_2_egen,avg1, 24.77272796630859375,0
+sec1_2_egen,pct5, 75.65470305101923998,0
+sec1_3_year,mean_year,               2000.5,   6.3459279095804213
+sec1_3_year,min_year,                 1990,0
+sec1_3_year,p25_year,                 1995,0
+sec1_3_year,p50_year,               2000.5,0
+sec1_3_year,p75_year,                 2006,0
+sec1_3_year,max_year,                 2011,0
+sec1_3_year,N_year,                 1936,0
+sec1_3_count2011,_scalar,                   88,
+sec1_3_degrees,mean_degmin, 11.28888893251617809, 9.179087702766148382
+sec1_3_degrees,min_degmin,-22.60000038146972656,0
+sec1_3_degrees,p25_degmin,                 5.25,0
+sec1_3_degrees,p50_degmin, 13.44999980926513672,0
+sec1_3_degrees,p75_degmin, 19.34999942779541016,0
+sec1_3_degrees,max_degmin, 22.60000038146972656,0
+sec1_3_degrees,N_degmin,                   72,0
+sec1_3_degrees,mean_degmax, 21.94027775225954002, 9.835372532188019434
+sec1_3_degrees,min_degmax,                 -9.5,0
+sec1_3_degrees,p25_degmax, 14.04999971389770508,0
+sec1_3_degrees,p50_degmax, 25.85000038146972656,0
+sec1_3_degrees,p75_degmax, 29.65000057220458984,0
+sec1_3_degrees,max_degmax,                 34.5,0
+sec1_3_degrees,N_degmax,                   72,0
+sec1_3_degrees_n,_scalar,                   88,
+sec1_3_table,y1990,                   76,0
+sec1_3_table,y1991,                   76,0
+sec1_3_table,y1992,                   78,0
+sec1_3_table,y1993,                   79,0
+sec1_3_table,y1994,                   79,0
+sec1_3_table,y1995,                   81,0
+sec1_3_table,y1996,                   81,0
+sec1_3_table,y1997,                   82,0
+sec1_3_table,y1998,                   82,0
+sec1_3_table,y1999,                   83,0
+sec1_3_table,y2000,                   83,0
+sec1_3_table,y2001,                   83,0
+sec1_3_table,y2002,                   82,0
+sec1_3_table,y2003,                   82,0
+sec1_3_table,y2004,                   83,0
+sec1_3_table,y2005,                   83,0
+sec1_3_table,y2006,                   84,0
+sec1_3_table,y2007,                   84,0
+sec1_3_table,y2008,                   84,0
+sec1_3_table,y2009,                   83,0
+sec1_3_table,y2010,                   76,0
+sec1_3_table,y2011,                    0,0
+sec1_3_gnp2007,mean_gnppcap, 14332.44324977218093, 18068.87407900246762
+sec1_3_gnp2007,min_gnppcap,                  150,0
+sec1_3_gnp2007,p25_gnppcap,                 1480,0
+sec1_3_gnp2007,p50_gnppcap,                 4980,0
+sec1_3_gnp2007,p75_gnppcap,                28435,0
+sec1_3_gnp2007,max_gnppcap,                76190,0
+sec1_3_gnp2007,N_gnppcap,                   84,0
+sec1_3_girls2007,mean_girlstoboys, 96.40254604652348291, 8.689697366176179827
+sec1_3_girls2007,min_girlstoboys, 53.45400000000000063,0
+sec1_3_girls2007,p25_girlstoboys, 95.40699999999999648,0
+sec1_3_girls2007,p50_girlstoboys, 99.07749999999998636,0
+sec1_3_girls2007,p75_girlstoboys, 101.5999999999999943,0
+sec1_3_girls2007,max_girlstoboys, 104.5889999999999986,0
+sec1_3_girls2007,N_girlstoboys,                   74,0
+sec1_5_dates,d1,              -170933,0
+sec1_5_dates,d2,              -170932,0
+sec1_5_dates,d3,              -170931,0
+sec1_5_dates,e1960,                    1,0
+sec1_5_dates,e1959,                   -1,0
+sec1_5_dates,d2009,                17983,0
+sec1_5_dates,dow1,                    5,0
+sec1_5_dates,doy1,                    1,0
+sec1_5_dates,week1,                    1,0
+sec1_5_dates,mofd1,                -5616,0

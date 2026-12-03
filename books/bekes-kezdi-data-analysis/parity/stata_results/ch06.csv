@@ -1,0 +1,96 @@
+id,term,b,se
+ex6_1_prices_all,N_price,                 6442,0
+ex6_1_prices_all,mean_price, 9549.997945048122347,0
+ex6_1_prices_all,sd_price, 747901.9992436586181,0
+ex6_1_prices_all,min_price, .4799999999999999822,0
+ex6_1_prices_all,p50_price, 11.99000000000000021,0
+ex6_1_prices_all,max_price,             60021128,0
+ex6_1_prices_all,N_price_online,                 6442,0
+ex6_1_prices_all,mean_price_online, 28.78133343682086576,0
+ex6_1_prices_all,sd_price_online, 56.96184674149976956,0
+ex6_1_prices_all,min_price_online, .4799999999999999822,0
+ex6_1_prices_all,p50_price_online, 11.99000000000000021,0
+ex6_1_prices_all,max_price_online, 899.9900000000000091,0
+ex6_1_pd,N,                 6439,0
+ex6_1_pd,mean, .0544600093182171507,0
+ex6_1_pd,sd, 9.994451537160534471,0
+ex6_1_pd,min,-380.1299999999999955,0
+ex6_1_pd,p50,                    0,0
+ex6_1_pd,max, 415.2699999999999818,0
+ex6_1_counts,same,                 4112,0
+ex6_1_counts,higher_online,                  708,0
+ex6_1_counts,lower_online,                 1619,0
+ex6_1_counts,within1,                 5591,0
+ex6_1_ttest,mean, .0544600093182171993,0
+ex6_1_ttest,se, .1245517270510193009,0
+ex6_1_ttest,t, .4372481266029262792,0
+ex6_1_ttest,p, .6619460766193050461,0
+ex6_1_ttest_retailer,mean_44, 3.736749999999999794,0
+ex6_1_ttest_retailer,t_44, 2.097096769573512098,0
+ex6_1_ttest_retailer,N_44,                  120,0
+ex6_1_ttest_retailer,mean_45,-1.216630036630037104,0
+ex6_1_ttest_retailer,t_45,-1.227192838856580925,0
+ex6_1_ttest_retailer,N_45,                  546,0
+ex6_1_ttest_retailer,mean_46,-.4290707648320227774,0
+ex6_1_ttest_retailer,t_46,-11.64171653978613996,0
+ex6_1_ttest_retailer,N_46,                 1399,0
+ex6_1_ttest_retailer,mean_47, .0516252390057361024,0
+ex6_1_ttest_retailer,t_47, 1.661385546829045934,0
+ex6_1_ttest_retailer,N_47,                  523,0
+ex6_1_ttest_retailer,mean_48, .4205970149253731027,0
+ex6_1_ttest_retailer,t_48, 2.132197897818740806,0
+ex6_1_ttest_retailer,N_48,                  268,0
+ex6_1_ttest_retailer,mean_49, 2.410042735042734918,0
+ex6_1_ttest_retailer,t_49, 1.279823656879992999,0
+ex6_1_ttest_retailer,N_49,                  234,0
+ex6_1_ttest_retailer,mean_50, .6060116731517509736,0
+ex6_1_ttest_retailer,t_50, 1.640533489525302091,0
+ex6_1_ttest_retailer,N_50,                  514,0
+ex6_1_ttest_retailer,mean_51, .2839432176656150886,0
+ex6_1_ttest_retailer,t_51, 1.875481701808630053,0
+ex6_1_ttest_retailer,N_51,                  317,0
+ex6_1_ttest_retailer,mean_53,-.9704273504273502882,0
+ex6_1_ttest_retailer,t_53,-2.730545929292628848,0
+ex6_1_ttest_retailer,N_53,                  117,0
+ex6_1_ttest_retailer,mean_54,-.0275229357798165014,0
+ex6_1_ttest_retailer,t_54,-.2533620191986578063,0
+ex6_1_ttest_retailer,N_54,                  109,0
+ex6_1_ttest_retailer,mean_56,-.4857142857142858205,0
+ex6_1_ttest_retailer,t_56,-2.652259934210953851,0
+ex6_1_ttest_retailer,N_56,                    7,0
+ex6_1_ttest_retailer,mean_57, .9323955119214586418,0
+ex6_1_ttest_retailer,t_57, 3.911425728405224955,0
+ex6_1_ttest_retailer,N_57,                  713,0
+ex6_1_ttest_retailer,mean_58,-.1689494949494949882,0
+ex6_1_ttest_retailer,t_58,-7.031604745018547931,0
+ex6_1_ttest_retailer,N_58,                  495,0
+ex6_1_ttest_retailer,mean_59,-.5278311965811964823,0
+ex6_1_ttest_retailer,t_59, -3.01924002705717287,0
+ex6_1_ttest_retailer,N_59,                  936,0
+ex6_1_ttest_retailer,mean_60, -.138461538461538497,0
+ex6_1_ttest_retailer,t_60,-.3917210971460757252,0
+ex6_1_ttest_retailer,N_60,                   65,0
+ex6_1_ttest_retailer,mean_62, 1.361315789473684035,0
+ex6_1_ttest_retailer,t_62, 1.557943247971252942,0
+ex6_1_ttest_retailer,N_62,                   76,0
+ex6_2_gap,N,                 2518,0
+ex6_2_gap,mean, .4511517077045273938,0
+ex6_2_gap,sd, .8796222281311170121,0
+ex6_2_gap,p50,                    0,0
+ex6_2_gap,max,                    4,0
+ex6_2_gap3,N,                    3,0
+ex6_2_return,N,                 2518,0
+ex6_2_return,mean, .0291453308818251586,0
+ex6_2_return,sd, 1.315437764541567356,0
+ex6_2_return,min,-9.034979609422746805,0
+ex6_2_return,p1,-3.941366590728049513,0
+ex6_2_return,p50, .0708968896482412014,0
+ex6_2_return,p99, 3.805322604101020634,0
+ex6_2_return,max, 11.58003603122706338,0
+ex6_2_loss,mean, .5160778086542279208,0
+ex6_2_loss,sd,  7.16671712378179393,0
+ex6_2_loss,days,                   13,0
+ex6_2_ttest,mean, .5160778086542279208,0
+ex6_2_ttest,t,-3.388982755834609062,0
+ex6_2_ttest,p,    .0007123225286186,0
+ex6_2_ttest,p_lower,    .0003561612643093,0

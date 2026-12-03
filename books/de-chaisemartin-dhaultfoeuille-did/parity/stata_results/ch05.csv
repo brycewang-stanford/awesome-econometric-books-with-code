@@ -1,0 +1,39 @@
+id,term,b,se
+ex5_1_twfe,numdailies, .0029393335146607079, .0016282788310898397
+ex5_1_twfe,_N,                16872,
+ex5_1_weights,beta, .0029393335146607079,0
+ex5_1_weights,npos,                 6180,0
+ex5_1_weights,spos, 1.474013209342956543,0
+ex5_1_weights,nneg,                 4198,0
+ex5_1_weights,sneg,-.4740131795406341553,0
+ex5_1_weights,sigma_fe, .0009580331564031335,0
+ex5_1_weights,sigma_fe2, .0019414854468777776,0
+ex5_2_twfe_trends,numdailies,-.0012121661849694518, .0010962045289074694
+ex5_2_twfe_trends,_N,                16872,
+ex5_2_weights,beta,-.0012121661849696971,0
+ex5_2_weights,npos,                 6195,0
+ex5_2_weights,spos, 1.533061623573303223,0
+ex5_2_weights,nneg,                 4147,0
+ex5_2_weights,sneg,-.5330615639686584473,0
+ex5_2_weights,sigma_fe,  .000365529874552653,0
+ex5_2_weights,sigma_fe2, .0007298595737665892,0
+ex5_3_fd,changedailies, .0025906788230192195,  .000935060829303267
+ex5_3_fd,_N,                15627,
+ex5_3_weights,beta, .0025906788230196562,0
+ex5_3_weights,npos,                 5371,0
+ex5_3_weights,spos, 2.427083492279052734,0
+ex5_3_weights,nneg,                 4505,0
+ex5_3_weights,sneg,-1.427083373069763184,0
+ex5_3_weights,sigma_fe, .0004336267795728668,0
+ex5_3_weights,sigma_fe2, .0006335210055112839,0
+ex5_3_weights_year,beta,  .002590678823019697,0
+ex5_3_weights_year,npos,                 5371,0
+ex5_3_weights_year,spos, 2.427083492279052734,0
+ex5_3_weights_year,nneg,                 4505,0
+ex5_3_weights_year,sneg,-1.427083373069763184,0
+ex5_3_weights_year,sigma_fe, .0004336267795728736,0
+ex5_3_weights_year,sigma_fe2, .0006335210055112839,0
+ex5_3_weights_year,rw_year_b,-.1674271002616894155,0
+ex5_3_weights_year,rw_year_se, .0510117097303386807,0
+ex5_3_weights_year,rw_year_t,-3.282130733252289101,0
+ex5_3_weights_year,rw_year_corr,-.0631613962821100938,0

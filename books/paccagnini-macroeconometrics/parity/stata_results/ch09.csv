@@ -1,0 +1,21 @@
+id,term,b,se
+ex9_1_ols_gdp_growth,rmse_h1, 7.577357547711678798,0
+ex9_1_ols_gdp_growth,mae_h1, 3.180057824969049207,0
+ex9_1_ols_gdp_growth,cover_h1, .9166666666666666297,0
+ex9_1_ols_gdp_growth,width_h1, 11.67645500396830371,0
+ex9_1_ols_gdp_growth,mean_fc_h1, 2.495439219807055409,0
+ex9_1_ols_gdp_growth,rmse_h4, 6.205328057369109196,0
+ex9_1_ols_gdp_growth,mae_h4,  2.73566447189266837,0
+ex9_1_ols_gdp_growth,cover_h4, .9333333333333333481,0
+ex9_1_ols_gdp_growth,width_h4, 12.35238781782981121,0
+ex9_1_ols_gdp_growth,mean_fc_h4, 2.808921256183473325,0
+ex9_1_ols_inflation,rmse_h1, 1.652051266066706381,0
+ex9_1_ols_inflation,mae_h1, 1.182084715422136334,0
+ex9_1_ols_inflation,cover_h1, .8499999999999999778,0
+ex9_1_ols_inflation,width_h1, 3.416543134876052878,0
+ex9_1_ols_inflation,mean_fc_h1, 2.391324771756877521,0
+ex9_1_ols_inflation,rmse_h4, 2.500167872955278536,0
+ex9_1_ols_inflation,mae_h4, 1.692747218967599609,0
+ex9_1_ols_inflation,cover_h4, .8000000000000000444,0
+ex9_1_ols_inflation,width_h4, 4.476488929376226444,0
+ex9_1_ols_inflation,mean_fc_h4, 2.476495348506697614,0

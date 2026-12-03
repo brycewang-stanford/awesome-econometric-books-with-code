@@ -1,0 +1,60 @@
+* Chapter 14 -- Discrete-time survival (academic promotions, child mortality)
+* Reference run for ch14_discrete_time_survival.py; after the book's ch14.do.
+do rh_setup
+parity_open ch14
+use "$ml/promotion", clear
+
+* 14.2.3 Discrete-time hazard by logistic regression on expanded data
+expand dur
+by id, sort: generate year = _n
+generate y = 0
+replace y = event if year==dur
+logit y i.year
+pex sec14_2_logit_year
+* 14.2.4 Time-constant covariates
+logit y i.year undgrad i.phdmed phdprest
+pex sec14_2_logit_cov
+* 14.2.5 Time-varying covariates
+use "$ml/promotion", clear
+reshape long art cit, i(id) j(year)
+drop if year>dur
+generate y = 0
+replace y = event if year==dur
+generate prestige = prest1
+replace prestige = prest2 if year>=jobtime
+logit y i.year undgrad i.phdmed phdprest art cit prestige
+pex sec14_2_logit_tv
+* 14.2.6 Competing risks
+use "$ml/promotion", clear
+generate event1 = 0
+replace event1 = 1 if dur<jobtime & event==1
+generate event2 = 0
+replace event2 = 1 if dur>= jobtime
+replace dur = jobtime if event2==1
+reshape long art cit, i(id) j(year)
+drop if year>dur
+generate yy = 0
+replace yy = 1 if year==dur & event1==1
+replace yy = 2 if year==dur & event2==1
+mlogit yy ib6.year undgrad i.phdmed phdprest art cit prest1, baseoutcome(0)
+pex sec14_2_mlogit_1, eq(1)
+pex sec14_2_mlogit_2, eq(2)
+
+* 14.6 Complementary log-log models: child mortality in Brazil
+use "$ml/mortality", clear
+egen discrete = cut(time), at(0 1 6 12 24 61) icodes
+replace discrete = discrete + 1
+expand discrete
+by kidid, sort: generate interval = _n
+generate y = 0
+replace y = death if interval == discrete
+cloglog y ibn.interval, noconstant
+pex sec14_6_cloglog_base
+generate mage2 = mage^2
+generate comp12 = 1.nextbirth*4.interval
+generate comp24e = 1.nextbirth*5.interval
+generate comp24l = 2.nextbirth*5.interval
+cloglog y ibn.interval mage mage2 border i.prevbirth i.pdead comp12 comp24e comp24l, noconstant vce(cluster momid)
+pex sec14_6_cloglog_cov
+
+parity_close

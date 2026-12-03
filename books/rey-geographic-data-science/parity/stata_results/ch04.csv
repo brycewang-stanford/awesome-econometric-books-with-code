@@ -1,0 +1,11 @@
+id,term,b,se
+sec4_5_mx_queen,links,                  138,0
+sec4_5_mx_queen,min,                    1,0
+sec4_5_mx_queen,mean,               4.3125,0
+sec4_5_mx_queen,max,                    9,0
+sec4_5_mx_rook,links,                  130,0
+sec4_5_mx_rook,min,                    1,0
+sec4_5_mx_rook,mean,               4.0625,0
+sec4_5_mx_rook,max,                    8,0
+sec4_5_mx_moran,I, .1102372390478127684,0
+sec4_5_mx_moran,z, 1.216006227168830556,0

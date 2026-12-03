@@ -52,11 +52,11 @@ do 文件和一份一致性报告。“完全一致”指系数、标准误、N 
 报告的 N 是 428（被选择的样本），Stata 报告的是 753（probit 用的样本）。
 复现过程中发现的 StatsPAI 问题汇总在
 [StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape-done.md)、
-[StatsPAI问题汇总-mastering-metrics.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics.md)、
-[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics.md)、
-[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd.md)、
-[StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics.md)、
-[StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata.md)、
+[StatsPAI问题汇总-mastering-metrics-done.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics-done.md)、
+[StatsPAI问题汇总-mostly-harmless-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics-done.md)、
+[StatsPAI问题汇总-practical-introduction-rd-done.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd-done.md)、
+[StatsPAI问题汇总-principles-of-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics-done.md)、
+[StatsPAI问题汇总-microeconometrics-using-stata-done.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata-done.md)、
 [StatsPAI问题汇总-causal-inference-what-if-done.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if-done.md)、
 [StatsPAI问题汇总-stock-watson-done.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson-done.md)、
 [StatsPAI问题汇总-the-effect-done.md](StatsPAI-problems/StatsPAI问题汇总-the-effect-done.md)、

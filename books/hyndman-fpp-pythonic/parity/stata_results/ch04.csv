@@ -1,0 +1,111 @@
+id,term,b,se
+sec4_2_acf_features,g1_x_acf1, .0332706975325055415,0
+sec4_2_acf_features,g1_x_acf10, .1306455498105086876,0
+sec4_2_acf_features,g1_diff1_acf1, -.519622388276996694,0
+sec4_2_acf_features,g1_diff1_acf10, .4625366891109222167,0
+sec4_2_acf_features,g1_diff2_acf1,-.6764290648546060769,0
+sec4_2_acf_features,g1_diff2_acf10, .7413571475791849164,0
+sec4_2_acf_features,g1_seas_acf1, .2008754653030997983,0
+sec4_3_pacf_features,g1_x_pacf5, .0479286269955562019,0
+sec4_3_pacf_features,g1_diff1x_pacf5, .5603609170914920501,0
+sec4_3_pacf_features,g1_diff2x_pacf5, 1.130054124529616066,0
+sec4_3_pacf_features,g1_seas_pacf, .1957180918209744103,0
+sec4_2_acf_features,g2_x_acf1, .0455699796716865918,0
+sec4_2_acf_features,g2_x_acf10, .3718980738870262814,0
+sec4_2_acf_features,g2_diff1_acf1, -.342625067981842002,0
+sec4_2_acf_features,g2_diff1_acf10,   .61436488574138437,0
+sec4_2_acf_features,g2_diff2_acf1,-.4868329983901660274,0
+sec4_2_acf_features,g2_diff2_acf10, .5582436136194326437,0
+sec4_2_acf_features,g2_seas_acf1, .3511513463321965234,0
+sec4_3_pacf_features,g2_x_pacf5, .1498523082100280124,0
+sec4_3_pacf_features,g2_diff1x_pacf5, .5379268309294460426,0
+sec4_3_pacf_features,g2_diff2x_pacf5, .6975047489331057671,0
+sec4_3_pacf_features,g2_seas_pacf, .3294474902008839856,0
+sec4_2_acf_features,g3_x_acf1, .5168057344215176707,0
+sec4_2_acf_features,g3_x_acf10, 1.153597546487008962,0
+sec4_2_acf_features,g3_diff1_acf1,-.4086203930905880632,0
+sec4_2_acf_features,g3_diff1_acf10, .3828912860530602202,0
+sec4_2_acf_features,g3_diff2_acf1,-.6751196105008246962,0
+sec4_2_acf_features,g3_diff2_acf10,  .792353289458998078,0
+sec4_2_acf_features,g3_seas_acf1, .3417806510840851741,0
+sec4_3_pacf_features,g3_x_pacf5, .4467312628916713102,0
+sec4_3_pacf_features,g3_diff1x_pacf5, .4758080686591593111,0
+sec4_3_pacf_features,g3_diff2x_pacf5,  .850370699924633433,0
+sec4_3_pacf_features,g3_seas_pacf,  .294633207230310723,0
+sec4_2_acf_features,g4_x_acf1, .0683653639188033097,0
+sec4_2_acf_features,g4_x_acf10, .2942365738431718114,0
+sec4_2_acf_features,g4_diff1_acf1,-.3936543099228860809,0
+sec4_2_acf_features,g4_diff1_acf10, .4522911610166158725,0
+sec4_2_acf_features,g4_diff2_acf1,-.5179591089061666986,0
+sec4_2_acf_features,g4_diff2_acf10, .4472958112527498087,0
+sec4_2_acf_features,g4_seas_acf1, .3449304724246510245,0
+sec4_3_pacf_features,g4_x_pacf5, .1856226934566740094,0
+sec4_3_pacf_features,g4_diff1x_pacf5,  .630689573692917671,0
+sec4_3_pacf_features,g4_diff2x_pacf5, 1.000348424754103904,0
+sec4_3_pacf_features,g4_seas_pacf, .3140100450624800921,0
+sec4_2_acf_features,g5_x_acf1, .0709149821356768462,0
+sec4_2_acf_features,g5_x_acf10, .1344730512915482123,0
+sec4_2_acf_features,g5_diff1_acf1,-.5795036801407303928,0
+sec4_2_acf_features,g5_diff1_acf10, .4145372526505803901,0
+sec4_2_acf_features,g5_diff2_acf1,-.7504035457497828521,0
+sec4_2_acf_features,g5_diff2_acf10, .7460039077315339107,0
+sec4_2_acf_features,g5_seas_acf1,-.0628083735508408042,0
+sec4_3_pacf_features,g5_x_pacf5, .0757092462562364982,0
+sec4_3_pacf_features,g5_diff1x_pacf5, .4084429064059051928,0
+sec4_3_pacf_features,g5_diff2x_pacf5, 1.000412656935476985,0
+sec4_3_pacf_features,g5_seas_pacf,-.1118632516786692011,0
+sec4_2_acf_features,g6_x_acf1, .1313199900928702923,0
+sec4_2_acf_features,g6_x_acf10, .3127098775857279911,0
+sec4_2_acf_features,g6_diff1_acf1,-.5361534880492799804,0
+sec4_2_acf_features,g6_diff1_acf10,  .500211272210341229,0
+sec4_2_acf_features,g6_diff2_acf1,-.7163426182348779925,0
+sec4_2_acf_features,g6_diff2_acf10, .9063143271689728664,0
+sec4_2_acf_features,g6_seas_acf1, .2080420405520161942,0
+sec4_3_pacf_features,g6_x_pacf5,  .085064709874703201,0
+sec4_3_pacf_features,g6_diff1x_pacf5, .5166602362317946895,0
+sec4_3_pacf_features,g6_diff2x_pacf5, .9414520710299751904,0
+sec4_3_pacf_features,g6_seas_pacf,  .180734186166540689,0
+sec4_2_acf_features,g7_x_acf1, .2611425556973012707,0
+sec4_2_acf_features,g7_x_acf10, .3301688078293681938,0
+sec4_2_acf_features,g7_diff1_acf1,-.2532267303874062847,0
+sec4_2_acf_features,g7_diff1_acf10, .3170872633478538094,0
+sec4_2_acf_features,g7_diff2_acf1,-.4574703757697846651,0
+sec4_2_acf_features,g7_diff2_acf10, .3922349820378607799,0
+sec4_2_acf_features,g7_seas_acf1, .0745340895888798038,0
+sec4_3_pacf_features,g7_x_pacf5,  .110749767489610601,0
+sec4_3_pacf_features,g7_diff1x_pacf5, .3273448869172768116,0
+sec4_3_pacf_features,g7_diff2x_pacf5, .5416476083606439618,0
+sec4_3_pacf_features,g7_seas_pacf, .0416748674007555026,0
+sec4_2_acf_features,g8_x_acf1, .1391667389082848483,0
+sec4_2_acf_features,g8_x_acf10, .1167865895772129958,0
+sec4_2_acf_features,g8_diff1_acf1,-.4720058522181129756,0
+sec4_2_acf_features,g8_diff1_acf10, .2386154842223676131,0
+sec4_2_acf_features,g8_diff2_acf1,-.6255751461917746781,0
+sec4_2_acf_features,g8_diff2_acf10, .4077128254358627912,0
+sec4_2_acf_features,g8_seas_acf1, .1697721905203257997,0
+sec4_3_pacf_features,g8_x_pacf5, .0633169028835992021,0
+sec4_3_pacf_features,g8_diff1x_pacf5,  .507765052269204431,0
+sec4_3_pacf_features,g8_diff2x_pacf5, .9525376740379202234,0
+sec4_3_pacf_features,g8_seas_pacf,  .130855883221281305,0
+sec4_2_acf_features,g9_x_acf1,  .217424370469531586,0
+sec4_2_acf_features,g9_x_acf10, .3666343647924786842,0
+sec4_2_acf_features,g9_diff1_acf1,-.4995854667533115578,0
+sec4_2_acf_features,g9_diff1_acf10, .3805574341938510186,0
+sec4_2_acf_features,g9_diff2_acf1,-.6579955770270059512,0
+sec4_2_acf_features,g9_diff2_acf10, .5870383109176110503,0
+sec4_2_acf_features,g9_seas_acf1, .3153135650249391797,0
+sec4_3_pacf_features,g9_x_pacf5, .1578738958382432944,0
+sec4_3_pacf_features,g9_diff1x_pacf5, .5241717144452306965,0
+sec4_3_pacf_features,g9_diff2x_pacf5, .9177544649536741872,0
+sec4_3_pacf_features,g9_seas_pacf, .2449116761969805101,0
+sec4_2_acf_features,g10_x_acf1,-.0066045107221021308,0
+sec4_2_acf_features,g10_x_acf10, 2.113374248897253782,0
+sec4_2_acf_features,g10_diff1_acf1,-.1527904608805513431,0
+sec4_2_acf_features,g10_diff1_acf10, 2.113435786026581109,0
+sec4_2_acf_features,g10_diff2_acf1,-.2742857406835239042,0
+sec4_2_acf_features,g10_diff2_acf10,  1.55073702909867106,0
+sec4_2_acf_features,g10_seas_acf1, .7285888676274706599,0
+sec4_3_pacf_features,g10_x_pacf5, .7377910656582331583,0
+sec4_3_pacf_features,g10_diff1x_pacf5, .9784524332594142226,0
+sec4_3_pacf_features,g10_diff2x_pacf5, 1.213816556991810014,0
+sec4_3_pacf_features,g10_seas_pacf, .4951225684536726956,0

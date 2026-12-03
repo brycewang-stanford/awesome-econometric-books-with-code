@@ -1,0 +1,62 @@
+id,term,b,se
+sec13_6_1_first,_scalar, .9307442168198799548,
+sec13_6_1_table05,reject_H0true,                    5,0
+sec13_6_1_table05,reject_H0false,                   15,0
+sec13_6_1_table05,keep_H0true,                   45,0
+sec13_6_1_table05,keep_H0false,                   35,0
+sec13_6_1_table1,reject_H0true,                    2,0
+sec13_6_1_table1,reject_H0false,                   40,0
+sec13_6_1_table1,keep_H0true,                   48,0
+sec13_6_1_table1,keep_H0false,                   10,0
+sec13_6_2_pvalues,manager1, .0062023554855381996,0
+sec13_6_2_pvalues,manager2, .9182711516514123762,0
+sec13_6_2_pvalues,manager3, .0116009826825004998,0
+sec13_6_2_pvalues,manager4, .6005396008061649749,0
+sec13_6_2_pvalues,manager5, .7557815084668165762,0
+sec13_6_2_bonferroni,manager1,  .031011777427690998,0
+sec13_6_2_bonferroni,manager2,                    1,0
+sec13_6_2_bonferroni,manager3, .0580049134125024957,0
+sec13_6_2_bonferroni,manager4,                    1,0
+sec13_6_2_bonferroni,manager5,                    1,0
+sec13_6_2_holm,manager1,  .031011777427690998,0
+sec13_6_2_holm,manager2,                    1,0
+sec13_6_2_holm,manager3, .0464039307300019993,0
+sec13_6_2_holm,manager4,                    1,0
+sec13_6_2_holm,manager5,                    1,0
+sec13_6_2_paired,t, 2.128014948148981844,0
+sec13_6_2_paired,p, .0383910723680795998,0
+sec13_6_3_qvalues,q1, .0898892099353362228,0
+sec13_6_3_qvalues,q2, .9914909953060672132,0
+sec13_6_3_qvalues,q3, .1221156071842157964,0
+sec13_6_3_qvalues,q4, .9234299679129431837,0
+sec13_6_3_qvalues,q5, .9560358707827867342,0
+sec13_6_3_qvalues,q6, .0751380184817152241,0
+sec13_6_3_qvalues,q7, .0767014989094063071,0
+sec13_6_3_qvalues,q8, .0751380184817152241,0
+sec13_6_3_qvalues,q9, .0751380184817152241,0
+sec13_6_3_qvalues,q10, .0751380184817152241,0
+sec13_6_3_qvalues,n_q_le_0_1,                  146,0
+sec13_6_3_qvalues,n_bonf,                    0,0
+sec13_6_2_tukey_diff,1vs2,-3.099999999999999645,0
+sec13_6_2_tukey_diff,1vs3,-.2000000000000015099,0
+sec13_6_2_tukey_diff,1vs4,-2.500000000000001332,0
+sec13_6_2_tukey_diff,1vs5,-2.699999999999998401,0
+sec13_6_2_tukey_diff,2vs3, 2.899999999999998135,0
+sec13_6_2_tukey_diff,2vs4, .5999999999999983125,0
+sec13_6_2_tukey_diff,2vs5, .4000000000000012434,0
+sec13_6_2_tukey_diff,3vs4,-2.299999999999999822,0
+sec13_6_2_tukey_diff,3vs5,-2.499999999999996891,0
+sec13_6_2_tukey_diff,4vs5, -.199999999999997069,0
+sec13_6_2_tukey_p,1vs2, .1861585404101917529,0
+sec13_6_2_tukey_p,1vs3, .9999094976669820056,0
+sec13_6_2_tukey_p,1vs4, .3948291865438225967,0
+sec13_6_2_tukey_p,1vs5, .3151702013597922347,0
+sec13_6_2_tukey_p,2vs3, .2452610724206490955,0
+sec13_6_2_tukey_p,2vs4, .9932009554759019254,0
+sec13_6_2_tukey_p,2vs5, .9985924308831213292,0
+sec13_6_2_tukey_p,3vs4, .4819994028822544019,0
+sec13_6_2_tukey_p,3vs5, .3948291865438243731,0
+sec13_6_2_tukey_p,4vs5, .9999094976669820056,0
+sec13_6_4_ttest,t, -2.09363314085122898,0
+sec13_6_4_ttest,p, .0411864315799956027,0
+sec13_6_4_permutation_p,_scalar, .0429999999999999966,

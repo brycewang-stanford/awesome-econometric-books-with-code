@@ -54,11 +54,11 @@ one open case in Wooldridge is Example 17.5 (Heckman two-step): the
 coefficients are identical, but StatsPAI reports N = 428 (the selected sample)
 while Stata reports 753 (the probit sample). StatsPAI issues found along the
 way are collected in [StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape-done.md),
-[StatsPAI问题汇总-mastering-metrics.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics.md),
-[StatsPAI问题汇总-mostly-harmless-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics.md),
-[StatsPAI问题汇总-practical-introduction-rd.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd.md),
-[StatsPAI问题汇总-principles-of-econometrics.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics.md),
-[StatsPAI问题汇总-microeconometrics-using-stata.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata.md),
+[StatsPAI问题汇总-mastering-metrics-done.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics-done.md),
+[StatsPAI问题汇总-mostly-harmless-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics-done.md),
+[StatsPAI问题汇总-practical-introduction-rd-done.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd-done.md),
+[StatsPAI问题汇总-principles-of-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics-done.md),
+[StatsPAI问题汇总-microeconometrics-using-stata-done.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata-done.md),
 [StatsPAI问题汇总-causal-inference-what-if-done.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if-done.md),
 [StatsPAI问题汇总-stock-watson-done.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson-done.md),
 [StatsPAI问题汇总-the-effect-done.md](StatsPAI-problems/StatsPAI问题汇总-the-effect-done.md),

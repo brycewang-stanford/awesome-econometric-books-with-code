@@ -88,4 +88,4 @@ identical at both, and the standard errors agree to 1e-15. With the
 covariates, the regressions the book reports, the two programs agree exactly.
 
 StatsPAI issues found in this book are written up in
-[StatsPAI问题汇总-mostly-harmless-econometrics.md](../../StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics.md).
+[StatsPAI问题汇总-mostly-harmless-econometrics-done.md](../../StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics-done.md).

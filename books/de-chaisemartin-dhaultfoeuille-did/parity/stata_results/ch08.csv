@@ -1,0 +1,126 @@
+id,term,b,se
+ex8_1_dl,numdailies,-.0007961570202494208, .0014418613152073069
+ex8_1_dl,lag_numdailies, .0050348312609765017,  .001505214612462511
+ex8_1_dl,_N,                15629,
+ex8_1_weights_current,beta,-.0007961570202494208,0
+ex8_1_weights_current,npos1,                 5754,0
+ex8_1_weights_current,spos1, 1.854116439819335938,0
+ex8_1_weights_current,nneg1,                 4302,0
+ex8_1_weights_current,sneg1,-.8541164398193359375,0
+ex8_1_weights_current,npos2,                 4721,0
+ex8_1_weights_current,spos2, 1.213693380355834961,0
+ex8_1_weights_current,nneg2,                 4618,0
+ex8_1_weights_current,sneg2,-1.213693380355834961,0
+ex8_1_weights_lag,beta, .0050348312609765009,0
+ex8_1_weights_lag,npos1,                 5273,0
+ex8_1_weights_lag,spos1, 1.782010436058044434,0
+ex8_1_weights_lag,nneg1,                 4066,0
+ex8_1_weights_lag,sneg1, -.782010495662689209,0
+ex8_1_weights_lag,npos2,                 4933,0
+ex8_1_weights_lag,spos2, 1.355806589126586914,0
+ex8_1_weights_lag,nneg2,                 5123,0
+ex8_1_weights_lag,sneg2,-1.355806589126586914,0
+ex8_2_dcdh,Effect_1, .0144244343855079778, .0042476518385945296
+ex8_2_dcdh,Effect_2, .0190899417120848382,   .00584288926498675
+ex8_2_dcdh,Effect_3, .0207146717465280621, .0079163611938503093
+ex8_2_dcdh,Effect_4, .0272653448598984237,  .009792356903407632
+ex8_2_dcdh,Placebo_1,-.0005024747702443275, .0051322405480301453
+ex8_2_dcdh,Placebo_2, .0020594064571750293, .0085030744853346191
+ex8_2_dcdh,Placebo_3,-.0015364930550215625, .0116824694226158148
+ex8_2_dcdh,Placebo_4, .0006572647878746855, .0175031685936167143
+ex8_2_dcdh,Av_tot_eff, .0160564992255824122, .0047760609186379352
+ex8_2_tests,p_joint_placebo, .9921979342152589254,0
+ex8_2_tests,p_equal_effects, .4151519664179877944,0
+ex8_2_ytilde,Effect_1, .5659732805768481478,   .00741043377721394
+ex8_2_ytilde,Effect_2, .5745920323038316013, .0082785536205645868
+ex8_2_ytilde,Effect_3, .5807066389905414239, .0096287165723132843
+ex8_2_ytilde,Effect_4, .5824013107025334257, .0117906997712559011
+ex8_2_ytilde,Av_tot_eff, .4610465021757996218, .0067999864293205323
+ex8_3_path_012,Effect_1, .0212045041589268325, .0103034037242361685
+ex8_3_path_012,Effect_2, .0314473143964310448, .0132731639813290451
+ex8_3_path_012,Av_tot_eff, .0175506062486142297, .0074216910806011198
+ex8_3_path_012_n,switchers1,                  131,0
+ex8_3_path_012_n,switchers2,                  131,0
+ex8_4_normalized,Effect_1, .0120185716161799617, .0035391826437254797
+ex8_4_normalized,Effect_2,  .008212570615068096, .0025136347406629397
+ex8_4_normalized,Effect_3, .0057192022341636352, .0021856619878083982
+ex8_4_normalized,Effect_4, .0053872703139323441,  .001934839772620977
+ex8_4_normalized,Placebo_1,-.0004158094067912611, .0042470468651566347
+ex8_4_normalized,Placebo_2, .0008699417935676114, .0035918989390554797
+ex8_4_normalized,Placebo_3,-.0004201185140540662, .0031943012552325162
+ex8_4_normalized,Placebo_4, .0001394198050939237, .0037127933807909932
+ex8_4_normalized,Av_tot_eff, .0160564992255824122, .0047760609186379352
+ex8_4_tests,p_joint_placebo, .9921979345522516924,0
+ex8_4_tests,p_equal_effects, .1652577883854743357,0
+ex8_5_same,Effect_1, .0152500126441279145, .0058955942308677664
+ex8_5_same,Effect_2, .0164091197393035002, .0073633054052211653
+ex8_5_same,Av_tot_eff, .0138306111143340817, .0053280568991279009
+ex8_5_tests,p_equal_effects, .8301666433282328672,0
+ex8_6_stat,AS, .0060609395568590281, .0016265832921979965
+ex8_6_stat,WAS, .0057148225257579966, .0014880430084812089
+ex8_6_stat,PlaceboAS,-.0011279224510874542, .0025055568229200831
+ex8_6_stat,PlaceboWAS,-.0000124588459398672, .0022931123291420738
+ex8_6_tab_first,n0,                  879,0
+ex8_6_tab_first,n1,                   84,0
+ex8_6_tab_first,n2,                  101,0
+ex8_6_tab_first,n3,                   38,0
+ex8_6_tab_first,n4,                   20,0
+ex8_6_tab_first,n5,                   13,0
+ex8_6_tab_first,n6,                    7,0
+ex8_6_tab_first,n7,                    2,0
+ex8_6_tab_first,n9,                    1,0
+ex8_6_tab_first,n11,                    1,0
+ex8_6_tab_first,n12,                    1,0
+ex8_6_tab_first,n16,                    1,0
+ex8_6_tab_first,n33,                    1,0
+ex8_6_tab_changes,n0,                 1058,0
+ex8_6_tab_changes,n1,                  989,0
+ex8_6_tab_changes,n2,                 1004,0
+ex8_6_tab_changes,n3,                  646,0
+ex8_6_tab_changes,n4,                  348,0
+ex8_6_tab_changes,n5,                  179,0
+ex8_6_tab_changes,n6,                   98,0
+ex8_6_tab_changes,n7,                   63,0
+ex8_6_tab_changes,n8,                   35,0
+ex8_6_tab_changes,n9,                   34,0
+ex8_6_tab_changes,n10,                   19,0
+ex8_6_tab_changes,n11,                   11,0
+ex8_6_tab_changes,n12,                   16,0
+ex8_6_tab_changes,n13,                   12,0
+ex8_6_tab_changes,n14,                   13,0
+ex8_6_tab_changes,n15,                   10,0
+ex8_6_tab_changes,n16,                    4,0
+ex8_6_tab_changes,n17,                    5,0
+ex8_6_tab_changes,n18,                    2,0
+ex8_6_tab_changes,n19,                    1,0
+ex8_6_tab_changes,n20,                    1,0
+ex8_6_tab_changes,n21,                    1,0
+ex8_6_tab_changes,n22,                    1,0
+ex8_6_tab_changes,n26,                    1,0
+ex8_6_tab_changes,n32,                    1,0
+ex8_6_tab_changes,n33,                    1,0
+ex8_6_tab_changes,n34,                    1,0
+ex8_6_tab_changes,n35,                    1,0
+ex8_6_tab_changes,n36,                    1,0
+ex8_6_tab_changes,n37,                    1,0
+ex8_6_tab_changes,n38,                    2,0
+ex8_6_tab_changes,n40,                    1,0
+ex8_6_tab_changes,n41,                    1,0
+ex8_6_tab_changes,n42,                    1,0
+ex8_6_tab_changes,n43,                    1,0
+ex8_6_tab_changes,n45,                    1,0
+ex8_7_bin_twfe,bin_stag, .0017508396645081253, .0054958337087549951
+ex8_7_bin_twfe,_N,                16872,
+ex8_7_bin_weights,beta, .0017508396645081253,0
+ex8_7_bin_weights,npos,                 7434,0
+ex8_7_bin_weights,spos, 1.370574831962585449,0
+ex8_7_bin_weights,nneg,                 3654,0
+ex8_7_bin_weights,sneg,-.3705748617649078369,0
+ex8_7_bin_weights,sigma_fe, .0009325615277680057,0
+ex8_7_bin_weights,sigma_fe2, .0019116302719339728,0
+ex8_7_bin_fd,bin_stag_fd, .0053970408780350991, .0039456259045578769
+ex8_7_bin_fd,_N,                15627,
+ex8_7_bin_stat,AS, .0068513122707397857, .0042630570952526788
+ex8_7_bin_stat,WAS, .0068513122707397857, .0042630571034517045
+ex8_7_bin_stat,PlaceboAS,-.0026831477961727418,  .006454929957136468
+ex8_7_bin_stat,PlaceboWAS,-.0026831477961727413, .0064549299737023972

@@ -1,0 +1,5 @@
+id,term,b,se
+sec7_1_fit,x,                    1,                    0
+sec7_1_fit,_N,                    5,
+sec7_2_rmse,in_sample,                    0,0
+sec7_2_rmse,out_of_sample, 2.828427124746190291,0
