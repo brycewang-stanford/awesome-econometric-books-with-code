@@ -20,6 +20,9 @@
 # | `lm(cbind(...) ~ market)` | one `sp.regress` per stock | one `regress` per stock |
 #
 # **Not covered.** The security market line plots.
+#
+# Original code for this chapter: [`capm.R`](original/capm.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

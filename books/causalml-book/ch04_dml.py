@@ -37,6 +37,9 @@
 # The notebooks' cross-validated lasso / logistic regression, random forests,
 # trees, boosting, neural nets and AutoML are run where cheap and shown, not
 # compared: their tuning (CV grids, bootstrap draws) has no Stata twin.
+#
+# Original code for this chapter: [`PM4/`](original/PM4/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

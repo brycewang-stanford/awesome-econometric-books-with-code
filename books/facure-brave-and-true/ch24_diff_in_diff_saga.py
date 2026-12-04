@@ -29,6 +29,10 @@
 # cache, with the date and the cohort as day numbers (days since the first
 # date; the never-treated cohort, 2022-01-01, is day 245 or 231), and the
 # do-file reads them.
+#
+# Original code for this chapter:
+# [`24-The-Diff-in-Diff-Saga.ipynb`](original/causal-inference-for-the-brave-and-true/24-The-Diff-in-Diff-Saga.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

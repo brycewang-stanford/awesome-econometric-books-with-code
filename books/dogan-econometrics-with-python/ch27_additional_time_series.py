@@ -28,6 +28,10 @@
 # | `adfuller(autolag='AIC')` | `sp.unitroot(lags="aic")` | `dfuller` |
 # | `VECM(deterministic='ci')`, `coint_johansen` | `sp.vec(trend="rc")`, `sp.johansen` | `vec, trend(rconstant)`, `vecrank` |
 # | `arch_model(...)` | `sp.garch(vce="robust")` | `arch, arch(1) garch(1) vce(robust)` |
+#
+# Original code for this chapter:
+# [`Chapter17-AdditionalTopicsTimeSeries.qmd`](original/Chapter17-AdditionalTopicsTimeSeries.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

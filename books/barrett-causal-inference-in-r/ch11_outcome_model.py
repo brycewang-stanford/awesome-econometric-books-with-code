@@ -22,6 +22,10 @@
 # propensity model, and cluster-robust variances for matched pairs. Then
 # non-collapsibility: odds ratios that change when a covariate that is not a
 # confounder enters the model.
+#
+# Original code for this chapter:
+# [`11-outcome-model.qmd`](original/chapters/11-outcome-model.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

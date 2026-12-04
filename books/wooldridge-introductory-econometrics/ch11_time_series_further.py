@@ -20,6 +20,10 @@
 # `sp.lag` and `sp.diff` are StatsPAI's versions of Stata's `L.` and `D.`
 # operators: they read the time variable, so the estimation sample is the one
 # Stata uses after `tsset`.
+#
+# Original code for this chapter:
+# [`upfie/Python/11/`](original/upfie/Python/11/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

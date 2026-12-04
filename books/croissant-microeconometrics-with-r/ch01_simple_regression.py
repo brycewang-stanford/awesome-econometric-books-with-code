@@ -24,6 +24,10 @@
 # Not compared: the drawings, the vector-algebra figure, and Section 1.6
 # (simulations with R's random number generator, which illustrate the
 # sampling distribution of the OLS slope; no estimator is involved).
+#
+# Original code for this chapter:
+# [`simple_regression.qmd`](original/chapters/simple_regression.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

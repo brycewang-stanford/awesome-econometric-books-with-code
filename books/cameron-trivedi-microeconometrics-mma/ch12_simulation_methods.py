@@ -21,6 +21,12 @@
 # matches simulated moments to data moments with its own random draws), so
 # the simulated likelihood below is maximized with `scipy.optimize`. All
 # random draws come from `mma_sim.py`, and Stata uses the same ones.
+#
+# Original code for this chapter:
+# [`mma12p1integration.do`](original/mma12p1integration.do),
+# [`mma12p2mslmsm.do`](original/mma12p2mslmsm.do) and
+# [`mma12p3draws.do`](original/mma12p3draws.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

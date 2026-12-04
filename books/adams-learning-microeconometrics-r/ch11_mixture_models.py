@@ -26,6 +26,10 @@
 # (the two-signal simulation, the twins' mis-reported schooling in `lm3`
 # and `lm4`, and the Card–Krueger restaurant types) are therefore not
 # reproduced; the twins regressions that do not depend on it are.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 2503–2724](original/LMMwR.R#L2503-L2724)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

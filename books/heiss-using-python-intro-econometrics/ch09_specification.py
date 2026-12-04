@@ -14,6 +14,9 @@
 # Heiss and Brunner, *Using Python for Introductory Econometrics* (2nd ed.),
 # Chapter 9, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # Stata reference: [`stata/ch09.do`](stata/ch09.do).
+#
+# Original code for this chapter: [`09/`](original/09/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

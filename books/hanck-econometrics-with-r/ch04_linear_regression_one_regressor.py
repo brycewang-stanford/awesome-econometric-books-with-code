@@ -19,6 +19,9 @@
 # `lm()` becomes `sp.regress` (Stata `regress`). The California test score
 # data are AER's `CASchools`; the simulations draw their data once with
 # NumPy and write them to `<cache>/sim/`, where the Stata run reads them.
+#
+# Original code for this chapter: [`04-ch4.Rmd`](original/04-ch4.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

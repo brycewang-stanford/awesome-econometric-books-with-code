@@ -21,6 +21,11 @@
 # `semipar` or single-index (`sls`) estimator, so this chapter compares only
 # the local linear and local constant fits — `sp.lpoly` at the bandwidths
 # Stata uses — and the parametric regressions.
+#
+# Original code for this chapter:
+# [`mus202psid92m.do`](original/mus202psid92m.do) and
+# [`mus227semipar.do`](original/mus227semipar.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

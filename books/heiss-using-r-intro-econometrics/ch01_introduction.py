@@ -27,6 +27,10 @@
 # Probabilities and quantiles of the normal, *t* and binomial distributions
 # are `scipy.stats` (the book: `dbinom`, `pnorm`, `qt`, ...; Stata: `normal()`, `invt()`,
 # `binomialp()`); the statistics of data use StatsPAI.
+#
+# Original code for this chapter:
+# [`URfIE-downloads/01/`](original/URfIE-downloads/01/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import math

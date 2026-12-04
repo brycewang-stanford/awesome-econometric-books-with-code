@@ -32,6 +32,9 @@
 # toeplitz | independent, by())` (6.3.1, 6.3.4–6.3.6, 6.4): `sp.mixed` has
 # no residual covariance structures and no heteroskedastic level-1
 # residuals; and therefore the model comparisons of 6.5.
+#
+# Original code for this chapter: [`ch6.do`](original/ch6.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

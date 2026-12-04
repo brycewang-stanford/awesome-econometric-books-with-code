@@ -21,6 +21,9 @@
 # `prvalue`), `chi2gof`, `estat gof`, `gnbreg`, `tnbreg`, `gsem`, `qcount`
 # (no StatsPAI counterpart), `margins, predict(pr(2))` after `nbreg`, `margins`
 # after `zinb` with factor terms, and the bootstrap.
+#
+# Original code for this chapter: [`mus220count.do`](original/mus220count.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

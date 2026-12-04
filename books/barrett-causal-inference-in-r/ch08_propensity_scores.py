@@ -18,6 +18,10 @@
 # The propensity of an Extra Magic Morning given ticket season, closing time
 # and historic high temperature; its overlap; matching on it (MatchIt) and
 # weighting by it (propensity, WeightIt); trimming and truncation.
+#
+# Original code for this chapter:
+# [`08-propensity-scores.qmd`](original/chapters/08-propensity-scores.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

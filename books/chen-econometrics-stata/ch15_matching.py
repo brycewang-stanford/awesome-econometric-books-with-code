@@ -23,6 +23,9 @@
 # se_method="abadie_imbens_2016")`: nearest-neighbour matching on a logit
 # propensity score, with replacement and all ties kept, and the
 # Abadie–Imbens (2016) standard error that accounts for the estimated score.
+#
+# Original code for this chapter: [`Chapter_15.do`](original/Chapter_15.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

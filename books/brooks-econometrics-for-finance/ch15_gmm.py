@@ -14,6 +14,10 @@
 # correction. Stata's `ivregress gmm, wmatrix(unadjusted) vce(robust)` (Stata's
 # default VCE would follow the weight matrix and be unadjusted) is the same estimator, and so is 2SLS with HC0
 # standard errors.
+#
+# Original code for this chapter:
+# [`GMM.py`](original/src/chapter-15-the-GMM/GMM.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

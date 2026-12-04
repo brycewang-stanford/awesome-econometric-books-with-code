@@ -19,6 +19,9 @@
 # `sp.panel(data, formula, entity=..., time=..., method="fd")`: it
 # differences every variable within an entity between consecutive periods
 # and fits the differenced equation without a constant.
+#
+# Original code for this chapter: [`13/`](original/13/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

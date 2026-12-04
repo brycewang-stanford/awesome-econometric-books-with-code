@@ -20,6 +20,10 @@
 # Lags are built with `sp.lag`, StatsPAI's version of Stata's `L.` operator:
 # it reads the time variable, so a gap in the years gives a missing lag rather
 # than the row above.
+#
+# Original code for this chapter:
+# [`upfie/Python/10/`](original/upfie/Python/10/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

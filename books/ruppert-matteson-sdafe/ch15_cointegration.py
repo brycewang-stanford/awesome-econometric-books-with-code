@@ -26,6 +26,10 @@
 # **Not covered.** `po.test` (Phillips–Ouliaris; neither StatsPAI nor
 # Stata has it), the simulated cointegrated pair (R's random numbers),
 # plots.
+#
+# Original code for this chapter:
+# [`cointegration.R`](original/cointegration.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

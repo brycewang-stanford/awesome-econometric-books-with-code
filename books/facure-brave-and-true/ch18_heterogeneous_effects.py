@@ -25,6 +25,10 @@
 #
 # StatsPAI lists the `C(weekday)` dummies before the numeric terms, as
 # patsy does, so the do-file names `i.weekday` first.
+#
+# Original code for this chapter:
+# [`18-Heterogeneous-Treatment-Effects-and-Personalization.ipynb`](original/causal-inference-for-the-brave-and-true/18-Heterogeneous-Treatment-Effects-and-Personalization.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

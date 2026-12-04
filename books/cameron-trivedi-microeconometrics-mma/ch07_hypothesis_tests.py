@@ -21,6 +21,13 @@
 # NumPy's generators differ, so the draws are made once in `mma_sim.py`
 # (fixed seeds) and both programs use them; the book's sample size (40) and
 # numbers of replications (10,000 and 999) are kept.
+#
+# Original code for this chapter:
+# [`mma07p1mltests.do`](original/mma07p1mltests.do),
+# [`mma07p2power.do`](original/mma07p2power.do),
+# [`mma07p3montecarlo.do`](original/mma07p3montecarlo.do) and
+# [`mma07p4boot.do`](original/mma07p4boot.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -21,6 +21,9 @@
 # `poparms`, the multivalued-treatment (Medicare) examples — StatsPAI's
 # `teffects` estimators take a binary treatment — quantile treatment effects
 # and graphs.
+#
+# Original code for this chapter: [`mus224treat.do`](original/mus224treat.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

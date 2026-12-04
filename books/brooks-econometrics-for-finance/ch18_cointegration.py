@@ -15,6 +15,10 @@
 #
 # StatsPAI counts the lagged differences of a VECM, Stata the lags of the
 # levels: Stata's `lags(2)` is `lags=1`, the guide's `k_ar_diff=1`.
+#
+# Original code for this chapter:
+# [`cointegration.py.py`](original/src/chapter-18-cointegration-tests/cointegration.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

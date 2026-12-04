@@ -25,6 +25,10 @@
 # StatsPAI use MacKinnon's response surface, so only the statistic is
 # compared. `tseries::po.test` (Phillips–Ouliaris) has no StatsPAI or
 # Stata counterpart and is not covered.
+#
+# Original code for this chapter:
+# [`ch12_time-series-nonstationarity.R`](original/ch12_time-series-nonstationarity.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

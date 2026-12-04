@@ -20,6 +20,10 @@
 # distance of the temperature distributions before and after weighting, a
 # more flexible propensity model, balancing weights (optweight, energy) and
 # matching with shrinking calipers.
+#
+# Original code for this chapter:
+# [`09-evaluating-ps.qmd`](original/chapters/09-evaluating-ps.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

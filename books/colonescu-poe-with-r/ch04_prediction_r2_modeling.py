@@ -20,6 +20,10 @@
 # the fitted value, its standard error (of the mean, or of the forecast:
 # Stata `predict, stdp` / `stdf`) and the t-based interval.
 # `tseries::jarque.bera.test()` is `sp.estat(m, "normality")`.
+#
+# Original code for this chapter:
+# [`ch04_prediction-r-squared-and-modeling.R`](original/ch04_prediction-r-squared-and-modeling.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

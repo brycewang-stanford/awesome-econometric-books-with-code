@@ -29,6 +29,10 @@
 # learners reproduces them. The gradient-boosting versions (scikit-learn,
 # the book's depth) are plotted and not compared, as are the simulated
 # discount curve and the monotone model of the last section.
+#
+# Original code for this chapter:
+# [`22-Debiased-Orthogonal-Machine-Learning.ipynb`](original/causal-inference-for-the-brave-and-true/22-Debiased-Orthogonal-Machine-Learning.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

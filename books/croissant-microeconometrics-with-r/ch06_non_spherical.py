@@ -33,6 +33,10 @@
 # residuals, the `educ` coefficient and every test are the same; only
 # the coefficients on the age terms and the intercept are expressed in
 # another basis.
+#
+# Original code for this chapter:
+# [`non_spherical.qmd`](original/chapters/non_spherical.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

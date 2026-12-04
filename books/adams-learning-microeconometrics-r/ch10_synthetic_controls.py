@@ -32,6 +32,10 @@
 # estimators with no StatsPAI or Stata counterpart; their answers depend on
 # where Nelder–Mead stops. The NLSY97 applications (10.6) run the same
 # random-start optimisers on 5 treated people and are not reproduced either.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 2225–2502](original/LMMwR.R#L2225-L2502)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -19,6 +19,9 @@
 # Formulas such as `educ + exper + I(exper**2) + educ:exper` put the single
 # terms before the products (patsy's order); the Stata commands list the
 # regressors in the same order so that the coefficients line up.
+#
+# Original code for this chapter: [`chap05.do`](original/chap05.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

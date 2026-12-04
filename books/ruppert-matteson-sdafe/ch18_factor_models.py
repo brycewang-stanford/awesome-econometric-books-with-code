@@ -28,6 +28,9 @@
 # **Not covered.** The macroeconomic factor model of the Berndt returns
 # (its factors are residuals of `ar()`, a Yule–Walker VAR whose order R
 # picks by AIC), `covRob`, the cross-sectional factor model plots.
+#
+# Original code for this chapter: [`factor.R`](original/factor.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -19,6 +19,9 @@
 # The authors' `gen` statements create float variables; powers of income and
 # of the student–teacher ratio are rounded the same way here, which matters
 # in the ill-conditioned cubic regressions.
+#
+# Original code for this chapter: [`ch9.do`](original/ch09/ch9.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -23,6 +23,9 @@
 # experiments the draws are made once by `mus_data.mc_csv` and read by both
 # programs, so every replication is the same in Stata and Python (1,000
 # replications of N = 150).
+#
+# Original code for this chapter: [`mus205sim.do`](original/mus205sim.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

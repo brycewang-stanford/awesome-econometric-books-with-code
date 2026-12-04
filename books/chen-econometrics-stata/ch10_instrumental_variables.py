@@ -31,6 +31,9 @@
 #
 # `ivregress` without `small` reports large-sample statistics (no `N/(N-K)`
 # factor); `sp.iv` reports the `small` ones unless `small=False`.
+#
+# Original code for this chapter: [`Chapter_10.do`](original/Chapter_10.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

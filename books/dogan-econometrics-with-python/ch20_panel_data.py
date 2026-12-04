@@ -25,6 +25,10 @@
 # with `sp.regress(..., cluster="state")` are `regress ..., vce(cluster state)`.
 # The coefficients are the book's; the clustered standard errors are larger
 # than the book's by the factor √(G/(G − 1) · (N − 1)/(N − K)).
+#
+# Original code for this chapter:
+# [`Chapter10-RegressionPanelData.qmd`](original/Chapter10-RegressionPanelData.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

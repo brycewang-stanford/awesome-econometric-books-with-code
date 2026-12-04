@@ -43,6 +43,10 @@ takes about 3.3 minutes; the two Fisherian confidence intervals of
 Extensions §2 alone take a minute each, against well under a second in
 StatsPAI.
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

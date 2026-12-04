@@ -28,6 +28,9 @@
 # `scipy.optimize.minimize`; StatsPAI has no MIDAS estimator, and the
 # book's own results depend on that optimiser. The mixed-frequency VAR
 # (`empirical_example_mfvar*.py`) is a Bayesian state-space sampler.
+#
+# Original code for this chapter: [`Chapter_11/`](original/Chapter_11/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

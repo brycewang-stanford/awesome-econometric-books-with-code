@@ -19,6 +19,9 @@
 #
 # The authors use Stata's older `ivreg`, whose robust standard errors carry
 # the N/(N − K) correction: `sp.iv(..., small=True, robust="hc1")`.
+#
+# Original code for this chapter: [`ch12.do`](original/ch12/ch12.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

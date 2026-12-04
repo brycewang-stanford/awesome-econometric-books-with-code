@@ -19,6 +19,9 @@
 # `sp.var` is Stata's `var`; its `irf`, `fevd` and `lm_test` are `irf create`
 # (orthogonalized responses, Cholesky order as listed), the FEVD and
 # `varlmar`; `sp.varsoc` is `varsoc`.
+#
+# Original code for this chapter: [`chap13.do`](original/chap13.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

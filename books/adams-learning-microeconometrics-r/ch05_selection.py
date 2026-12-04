@@ -31,6 +31,10 @@
 # college (or only the non-college) rows to `f_heckman`, so no observation
 # is censored and the selection equation is not identified; here the
 # selection equation uses the whole sample, as Heckman's model requires.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 1081–1349](original/LMMwR.R#L1081-L1349)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -21,6 +21,12 @@
 # `mmoulton_post.do`, Angrist Data Archive). The data of Figure 6.1.1 are
 # simulated; `mhe_data.py` draws them once, so both programs fit the same
 # points.
+#
+# Original code for this chapter:
+# [`AngristLavy1999/`](original/AngristLavy1999/),
+# [`public_use.do`](original/Lee2008/public_use.do) and
+# [`mmoulton_post.do`](original/mmoulton_post.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

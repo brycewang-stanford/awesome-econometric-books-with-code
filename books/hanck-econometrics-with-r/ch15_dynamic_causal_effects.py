@@ -33,6 +33,9 @@
 # scores, and the sandwich around it is a few lines of NumPy. These
 # standard errors were also checked against R (sandwich 3.1.3) to
 # $10^{-9}$.
+#
+# Original code for this chapter: [`15-ch15.Rmd`](original/15-ch15.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

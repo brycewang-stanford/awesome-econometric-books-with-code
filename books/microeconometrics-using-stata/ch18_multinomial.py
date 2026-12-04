@@ -20,6 +20,10 @@
 # Left out: `cmmprobit` and `cmmixlogit` (simulated likelihoods: the two
 # programs draw differently), `margins, alternative()` after `cmclogit`,
 # `hetoprobit` and `nlsur` (no StatsPAI counterpart).
+#
+# Original code for this chapter:
+# [`mus218multinomial.do`](original/mus218multinomial.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

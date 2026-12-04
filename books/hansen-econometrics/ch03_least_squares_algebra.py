@@ -16,6 +16,11 @@
 # [`stata/ch03.do`](stata/ch03.do) runs the author's `chapter3.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. The data are the
 # March 2009 Current Population Survey.
+#
+# Original code for this chapter: [`chapter3.do`](original/chapter3.do),
+# [`chapter3.m`](original/chapter3.m), [`chapter3.R`](original/chapter3.R),
+# [`leverage.R`](original/leverage.R) and the figure programs
+# [`figure3_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

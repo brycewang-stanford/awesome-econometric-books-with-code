@@ -39,6 +39,11 @@
 # simulated 15-day VaR (`SimGarcht.R`, Monte Carlo); the Hill estimator,
 # GEV, peaks over threshold and the generalised Pareto distribution
 # (`Hill.R`, `evir`), which StatsPAI does not have. Plots.
+#
+# Original code for this chapter:
+# [`ch7rscripts.txt`](original/ch7rscripts.txt) and
+# [`rmeasure.r`](original/rmeasure.r)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

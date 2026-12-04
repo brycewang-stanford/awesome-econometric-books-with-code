@@ -29,6 +29,10 @@
 # level. The authors note that their program gives different numbers from
 # the printed table (which they think is in error): the slope is attenuated
 # much as in OLS, by about $1/(1 + \text{noise/signal})$.
+#
+# Original code for this chapter:
+# [`mma26p1melogit.do`](original/mma26p1melogit.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

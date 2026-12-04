@@ -17,6 +17,10 @@
 # cross-validated lasso fits, whose fold assignment comes from Stata's
 # random-number generator (StatsPAI's own cross-validated lasso is shown
 # instead, without comparison).
+#
+# Original code for this chapter: [`ch09.do`](original/ch09.do),
+# [`ch09.py`](original/ch09.py) and [`ch09.R`](original/ch09.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

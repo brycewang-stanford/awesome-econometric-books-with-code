@@ -21,6 +21,10 @@
 # `sp.ttest` does the work (Stata `ttest`, `mean`). The book's intervals use
 # the normal critical values (2, 1.96, `norm.ppf`), so they are rebuilt from
 # the estimate and the standard error that `sp.ttest` reports.
+#
+# Original code for this chapter:
+# [`03-Stats-Review-The-Most-Dangerous-Equation.ipynb`](original/causal-inference-for-the-brave-and-true/03-Stats-Review-The-Most-Dangerous-Equation.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

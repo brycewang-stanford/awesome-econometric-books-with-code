@@ -20,6 +20,10 @@
 # Left out: `mlexp` (no user-likelihood command), `vce(opg)` and
 # `vce(unconditional)` (not available), the bootstrap, and the Pearson,
 # deviance and Anscombe residuals (`sp.glm` returns response residuals only).
+#
+# Original code for this chapter:
+# [`mus213nonlin.do`](original/mus213nonlin.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

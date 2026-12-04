@@ -33,6 +33,9 @@
 # models of 8.13: `sp.mixed` fits three-level models with random
 # intercepts only ("three-level models currently support random intercepts
 # only").
+#
+# Original code for this chapter: [`ch8.do`](original/ch8.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

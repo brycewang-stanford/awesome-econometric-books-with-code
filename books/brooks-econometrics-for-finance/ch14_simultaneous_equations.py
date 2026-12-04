@@ -13,6 +13,10 @@
 # linearmodels' `cov_type="unadjusted"` in the guide divides the residual
 # sum of squares by n, as `ivregress` does without `small`; `small=False`
 # asks `sp.iv` for the same.
+#
+# Original code for this chapter:
+# [`sme.py.py`](original/src/chapter-14-simultaneous-equations-modelling/sme.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

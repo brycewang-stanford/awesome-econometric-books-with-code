@@ -32,6 +32,9 @@
 # book approximates it with 999 quantile levels), and the forecasts from the
 # STL decomposition (Section 5.7), which are shown run-only because Stata has
 # no STL.
+#
+# Original code for this chapter: [`05-toolbox.py`](original/05-toolbox.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -19,6 +19,10 @@
 # exponential smoothing model of `sp.ets(model="ANN")` (fitted by maximum
 # likelihood); Stata has no command for that version, so it is shown but
 # not compared.
+#
+# Original code for this chapter:
+# [`ARMA_exponential_smoothing.py.py`](original/src/chapter-13-exponential-smoothing-model/ARMA_exponential_smoothing.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

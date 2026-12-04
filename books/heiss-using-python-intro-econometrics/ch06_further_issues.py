@@ -20,6 +20,9 @@
 # expected value) or `what="prediction"` (for a new observation); both
 # return the prediction, its standard error and the interval. Stata:
 # `predict, xb`, `predict, stdp` and `predict, stdf` on appended rows.
+#
+# Original code for this chapter: [`06/`](original/06/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

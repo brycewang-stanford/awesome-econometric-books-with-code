@@ -37,6 +37,10 @@
 # model for the conditional standard deviation) and the APARCH-in-mean
 # model have no StatsPAI counterpart (`sp.garch` offers GARCH, GJR and
 # EGARCH variances).
+#
+# Original code for this chapter:
+# [`ch14_time-varying-volatility-and-arch-models.R`](original/ch14_time-varying-volatility-and-arch-models.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

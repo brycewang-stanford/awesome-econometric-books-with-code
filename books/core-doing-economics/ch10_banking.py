@@ -20,6 +20,10 @@
 # population-weighted bank accounts, and a winsorised mean. Part 10.2:
 # risk-weighted assets in 2007 and 2014 compared region by region with
 # t-tests.
+#
+# Original code for this chapter:
+# [`empirical_project_10.ipynb`](original/empirical_project_10.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

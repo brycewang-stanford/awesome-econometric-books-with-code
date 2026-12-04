@@ -22,6 +22,10 @@
 # propensity score). The book's bootstrap intervals (200 NumPy resamples)
 # are not compared; StatsPAI and Stata report analytic standard errors
 # instead.
+#
+# Original code for this chapter:
+# [`05-Propensity-Score.ipynb`](original/causal-inference-in-python/05-Propensity-Score.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

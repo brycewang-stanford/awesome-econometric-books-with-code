@@ -23,6 +23,10 @@
 # (Table 13.1): 9 × 5,000 samples of up to 500 draws are too many to share,
 # so Stata draws its own and the two coverage rates are compared within
 # Monte Carlo error (🎲).
+#
+# Original code for this chapter:
+# [`Chapter3-ReviewStatistics.qmd`](original/Chapter3-ReviewStatistics.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

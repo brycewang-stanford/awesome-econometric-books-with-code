@@ -25,6 +25,9 @@
 # programs summarise the same draws (with `sp.sumstats` and `summarize`).
 # R's random numbers cannot be reproduced in NumPy, so the simulated
 # numbers differ from the book's printed ones by sampling error.
+#
+# Original code for this chapter: [`02-ch2.Rmd`](original/02-ch2.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

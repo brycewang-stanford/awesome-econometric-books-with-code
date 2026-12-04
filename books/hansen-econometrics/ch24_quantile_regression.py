@@ -17,6 +17,10 @@
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. The author's
 # cluster bootstrap is run here with `sp.bootstrap` (200 resamples, for
 # speed) but not compared: the two programs resample differently.
+#
+# Original code for this chapter: [`chapter24.do`](original/chapter24.do) and
+# the figure programs [`figure24_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -21,6 +21,10 @@
 # The book fits the model twice, with `smf.ols` (a formula) and `sm.OLS`
 # (a design matrix with a constant column); both give the same numbers, so
 # the second fit is not repeated here.
+#
+# Original code for this chapter:
+# [`Chapter4-LinearRegressionOneRegressor.qmd`](original/Chapter4-LinearRegressionOneRegressor.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

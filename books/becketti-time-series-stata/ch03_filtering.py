@@ -33,6 +33,11 @@
 # `cycle` datasets shipped with it; the TED spread and its 3RSSH smooth are
 # the shipped `ted` dataset. **Not covered:** the compound smoother 3RSSH
 # (repeated medians with splitting), which `bk_smooth` does not implement.
+#
+# Original code for this chapter: [`filter-1.do`](original/filter-1.do),
+# [`filter-2.do`](original/filter-2.do), [`filter-3.do`](original/filter-3.do)
+# and [`filter-4.do`](original/filter-4.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

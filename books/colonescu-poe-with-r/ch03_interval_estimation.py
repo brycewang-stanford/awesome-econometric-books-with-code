@@ -21,6 +21,10 @@
 # error, the t statistic, the degrees of freedom and the two-sided p-value
 # (Stata `lincom`). One-sided p-values are `pt()` / `1 - pt()` of the same
 # t statistic, as in the book.
+#
+# Original code for this chapter:
+# [`ch03_intervalest.R`](original/ch03_intervalest.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

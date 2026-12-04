@@ -19,6 +19,10 @@
 # causalworkshop package: an unadjusted difference, a propensity score model,
 # ATE weights, a weighted outcome model, a bootstrap confidence interval and a
 # sensitivity analysis for an unmeasured confounder.
+#
+# Original code for this chapter:
+# [`02-whole-game.qmd`](original/chapters/02-whole-game.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

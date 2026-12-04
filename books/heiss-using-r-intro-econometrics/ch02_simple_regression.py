@@ -19,6 +19,10 @@
 # formula of the same kind (`np.log(...)` for R's `log(...)`, `I(x**2)` for
 # `I(x^2)`) and returns coefficients, standard errors, fitted values and
 # residuals.
+#
+# Original code for this chapter:
+# [`URfIE-downloads/02/`](original/URfIE-downloads/02/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

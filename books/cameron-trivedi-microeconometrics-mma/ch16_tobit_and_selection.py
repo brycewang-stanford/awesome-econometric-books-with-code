@@ -18,6 +18,12 @@
 # run [`stata/ch16.do`](stata/ch16.do). `mma16p2mills.do` only plots the
 # inverse Mills ratio. The book's CLAD estimates use the user-written
 # `clad` command (bootstrap standard errors) and are not repeated.
+#
+# Original code for this chapter:
+# [`mma16p1tobit.do`](original/mma16p1tobit.do),
+# [`mma16p2mills.do`](original/mma16p2mills.do) and
+# [`mma16p3selection.do`](original/mma16p3selection.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

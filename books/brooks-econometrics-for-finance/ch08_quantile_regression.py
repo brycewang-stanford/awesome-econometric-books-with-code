@@ -11,6 +11,10 @@
 # The guide prints statsmodels' standard errors (a kernel "sandwich");
 # the comparison uses Stata's default `qreg` standard errors, which
 # `sp.qreg` reproduces.
+#
+# Original code for this chapter:
+# [`CAPM_quantreg.py.py`](original/src/chapter-08-quantile-regression/CAPM_quantreg.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

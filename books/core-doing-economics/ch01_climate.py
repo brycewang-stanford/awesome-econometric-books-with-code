@@ -23,6 +23,10 @@
 # the share of 1981–2010 months outside them, the mean and variance of the
 # seasonal anomalies in three 30-year periods; Part 1.3: the correlation of
 # June anomalies with CO2.
+#
+# Original code for this chapter:
+# [`empirical_project_1.ipynb`](original/empirical_project_1.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

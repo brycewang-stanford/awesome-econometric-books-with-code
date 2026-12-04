@@ -15,6 +15,13 @@
 # with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The
 # do-file [`stata/ch11.do`](stata/ch11.do) runs Eleanor Murray's
 # `chapter11.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter:
+# [`chapter11.ipynb`](original/python/chapter11.ipynb),
+# [`chapter11.R`](original/r/chapter11.R),
+# [`chapter11.sas`](original/sas/chapter11.sas) and
+# [`chapter11.do`](original/stata/chapter11.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

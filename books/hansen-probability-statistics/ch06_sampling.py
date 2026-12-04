@@ -17,6 +17,10 @@
 # experience (n = 20). The author's program is `chapter6.R`; the do-file
 # [`stata/ch06.do`](stata/ch06.do) repeats it and
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter: [`chapter6.R`](original/chapter6.R) and the
+# figure programs [`figure6_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

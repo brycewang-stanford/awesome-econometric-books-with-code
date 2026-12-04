@@ -22,6 +22,10 @@
 # use the small-sample degrees-of-freedom correction, as in the textbook and in
 # Stata's `ivregress 2sls ..., small`. StatsPAI lists the exogenous regressors
 # first and the endogenous ones last.
+#
+# Original code for this chapter:
+# [`../heiss-using-python-intro-econometrics/original/15/`](../heiss-using-python-intro-econometrics/original/15/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

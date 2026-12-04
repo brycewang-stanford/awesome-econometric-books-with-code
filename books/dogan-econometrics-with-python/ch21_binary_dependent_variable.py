@@ -22,6 +22,10 @@
 # Predicted probabilities and their differences come from `sp.margins_at`
 # (Stata `margins, at()`), which adds delta-method standard errors that the
 # book does not report.
+#
+# Original code for this chapter:
+# [`Chapter11-BinaryDependentVariable.qmd`](original/Chapter11-BinaryDependentVariable.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

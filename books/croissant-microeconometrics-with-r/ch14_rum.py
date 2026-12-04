@@ -26,6 +26,9 @@
 # (Halton draws in R, different draws in `sp.mixlogit` and `cmmixlogit`,
 # so no exact parity is possible). `sp.nlogit` reports the number of
 # choice situations as its sample size, the Stata side writes `e(N_case)`.
+#
+# Original code for this chapter: [`rum.qmd`](original/chapters/rum.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

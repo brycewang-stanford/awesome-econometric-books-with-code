@@ -22,6 +22,9 @@
 #
 # Stata reference: [`stata/ch01.do`](stata/ch01.do). Run this script first:
 # it writes the random draws and the train/test split that the do-file reads.
+#
+# Original code for this chapter: [`PM1/`](original/PM1/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

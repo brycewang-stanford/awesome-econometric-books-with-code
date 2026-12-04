@@ -15,6 +15,13 @@
 # with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The
 # do-file [`stata/ch15.do`](stata/ch15.do) runs `chapter15.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter:
+# [`chapter15.ipynb`](original/python/chapter15.ipynb),
+# [`chapter15.R`](original/r/chapter15.R),
+# [`chapter15.sas`](original/sas/chapter15.sas) and
+# [`chapter15.do`](original/stata/chapter15.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

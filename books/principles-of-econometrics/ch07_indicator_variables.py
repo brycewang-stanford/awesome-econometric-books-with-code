@@ -19,6 +19,9 @@
 # The indicators are 0/1 columns entered as numbers. For a linear model the
 # derivative `sp.margins` reports for such a column is the same as Stata's
 # discrete change for `i.utown`, so the average marginal effects agree.
+#
+# Original code for this chapter: [`chap07.do`](original/chap07.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

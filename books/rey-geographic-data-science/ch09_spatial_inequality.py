@@ -23,6 +23,10 @@
 # come from the county polygons (`gds_data.contiguity`, in place of
 # `libpysal.weights.Queen`); contiguity does not depend on the projection,
 # so the book's reprojection to EPSG:5070 is not needed.
+#
+# Original code for this chapter:
+# [`09_spatial_inequality.qmd`](original/notebooks/09_spatial_inequality.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

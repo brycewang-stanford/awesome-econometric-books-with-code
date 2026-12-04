@@ -26,6 +26,9 @@
 # StatsPAI nor Stata has it), and the `spreml` models with serially
 # correlated errors (`errors = "semsr"`, Examples 10-14 and 10-17; Stata's
 # `spxtregress` and StatsPAI's `sp.spatial_panel` have no AR(1) error term).
+#
+# Original code for this chapter: [`Ch10.R`](original/Codes/Ch10.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

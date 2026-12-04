@@ -24,6 +24,10 @@
 # adjusts with random forests, boosting and a cross-validated lasso; those
 # are not ported (no StatsPAI/Stata counterpart for the `rdd` bandwidth;
 # the ML adjustments are tuned by randomisation and CV).
+#
+# Original code for this chapter:
+# [`T/T_4_Regression_Discontinuity_on_Progresa_Data.ipynb`](original/T/T_4_Regression_Discontinuity_on_Progresa_Data.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

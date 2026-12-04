@@ -29,6 +29,10 @@
 #
 # **Not covered.** `stepAIC` on the logit models (no AIC search in
 # Stata), the simulated data of the Box–Cox illustration, and plots.
+#
+# Original code for this chapter:
+# [`regression-AdvancedTopics.R`](original/regression-AdvancedTopics.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

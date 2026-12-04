@@ -21,6 +21,9 @@
 # data files, with the world population of 1950–2010 as the running
 # example. The numbers it produces are kept here; the R tutorial lines that
 # only print text or classes (`class(sqrt)`, `"instructor"`) are not.
+#
+# Original code for this chapter: [`INTRO/`](original/INTRO/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

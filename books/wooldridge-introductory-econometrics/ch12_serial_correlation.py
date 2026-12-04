@@ -19,6 +19,10 @@
 #
 # The tests use `sp.estat`, StatsPAI's counterpart of Stata's post-estimation
 # `estat`; feasible GLS uses `sp.prais`, the counterpart of `prais`.
+#
+# Original code for this chapter:
+# [`upfie/Python/12/`](original/upfie/Python/12/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

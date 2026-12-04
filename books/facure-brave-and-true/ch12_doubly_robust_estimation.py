@@ -21,6 +21,10 @@
 # `sp.aipw(..., cross_fit=False, trim=0)`, and Stata's
 # `teffects aipw (y x) (t x, logit)`. `sp.aipw` also reports the
 # influence-function standard error, which the book replaces by a bootstrap.
+#
+# Original code for this chapter:
+# [`12-Doubly-Robust-Estimation.ipynb`](original/causal-inference-for-the-brave-and-true/12-Doubly-Robust-Estimation.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

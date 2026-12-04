@@ -19,6 +19,10 @@
 # Regression diagnostics and influence measures, diagnostic tests,
 # heteroskedasticity- and autocorrelation-robust standard errors, resistant
 # regression and quantile regression.
+#
+# Original code for this chapter:
+# [`Ch-Validation.R`](original/demo/Ch-Validation.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

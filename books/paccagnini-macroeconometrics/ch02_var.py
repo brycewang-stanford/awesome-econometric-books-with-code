@@ -42,6 +42,9 @@
 #   the model it means as "linear trend in the data, constant in the
 #   cointegrating relation", Stata's `trend(constant)`; the restricted-trend
 #   case `trend(rtrend)` is reported as well.
+#
+# Original code for this chapter: [`Chapter2/`](original/Chapter2/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

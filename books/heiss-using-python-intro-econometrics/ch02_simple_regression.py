@@ -18,6 +18,9 @@
 # The book fits every regression with `statsmodels.formula.api.ols`; here
 # `sp.regress` takes the same formula (`np.log(...)` works inside it) and
 # returns coefficients, standard errors, fitted values and residuals.
+#
+# Original code for this chapter: [`02/`](original/02/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -20,6 +20,9 @@
 # with `yfinance`; adjusted prices change whenever Yahoo revises them, so
 # there is no fixed reference to compare with, and the script is not
 # repeated here.
+#
+# Original code for this chapter: [`10/`](original/10/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

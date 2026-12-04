@@ -23,6 +23,10 @@
 # |---|---|---|
 # | `lm(c ~ a, data = x)`, `optim(..., fn = f_ols)` | `sp.regress` | `regress` |
 # | `glm(c > -1500 ~ a, family = binomial(link = probit))` | `sp.probit` | `probit` |
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 2919–3396](original/LMMwR.R#L2919-L3396)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

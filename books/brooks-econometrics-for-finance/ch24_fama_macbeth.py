@@ -14,6 +14,10 @@
 # The guide's t-ratio is √T × mean / standard deviation of the monthly
 # estimates, the Fama–MacBeth t without a correction for autocorrelation:
 # `sp.fama_macbeth` with `lags=0`.
+#
+# Original code for this chapter:
+# [`Fama_macbeth.py.py`](original/src/chapter-24-Fama-MacBeth/Fama_macbeth.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -23,6 +23,10 @@
 # correction (HC0), which is Stata's `ivregress 2sls ..., vce(robust)` and
 # `sp.iv(..., robust="robust", small=False)`. The first-stage regressions use
 # `statsmodels` with `cov_type="HC1"` (Stata `regress ..., robust`).
+#
+# Original code for this chapter:
+# [`Chapter12-IVRegression.qmd`](original/Chapter12-IVRegression.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

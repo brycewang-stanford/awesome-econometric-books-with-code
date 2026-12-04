@@ -24,6 +24,10 @@
 # frailty and Cox models, one per risk. The book's exponential models with
 # inverse-Gaussian frailty are commented out of its program (they did not
 # converge) and are not repeated.
+#
+# Original code for this chapter:
+# [`mma19p1comprisks.do`](original/mma19p1comprisks.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

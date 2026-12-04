@@ -15,6 +15,12 @@
 # transfers and support for the government (Manacorda, Miguel and Vigorito),
 # and Fetter's GI-Bill mortgage study. [`stata/ch20.do`](stata/ch20.do) runs
 # the chapter's Stata code; [`parity/PARITY.md`](parity/PARITY.md) compares.
+#
+# Original code for this chapter:
+# [`RegressionDiscontinuity.do`](original/RegressionDiscontinuity.do),
+# [`RegressionDiscontinuity.py`](original/RegressionDiscontinuity.py) and
+# [`RegressionDiscontinuity.R`](original/RegressionDiscontinuity.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

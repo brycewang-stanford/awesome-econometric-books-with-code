@@ -22,6 +22,10 @@
 # panel structure), the `reshape` examples, and `xtreg, pa corr(ar 2)`
 # (`sp.gee` offers exchangeable, AR(1), unstructured and independence working
 # correlations, not AR(2)).
+#
+# Original code for this chapter:
+# [`mus208panlin.do`](original/mus208panlin.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

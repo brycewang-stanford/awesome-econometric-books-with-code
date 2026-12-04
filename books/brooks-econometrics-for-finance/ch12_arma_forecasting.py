@@ -15,6 +15,10 @@
 # re-fits it on the *whole* sample before predicting, so its "forecasts"
 # use the hold-out months in the estimation. Both versions are here: the
 # guide's (full-sample fit) and the textbook's (estimation-sample fit).
+#
+# Original code for this chapter:
+# [`ARMA_forecast.py.py`](original/src/chapter-12-ARMA-forecasting/ARMA_forecast.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

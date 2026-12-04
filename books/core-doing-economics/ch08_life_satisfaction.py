@@ -23,6 +23,10 @@
 # matrix, the life-satisfaction gaps between the employed and the
 # unemployed or retired and their correlation with work ethic, standard
 # errors of those gaps, and a t-test for Turkey.
+#
+# Original code for this chapter:
+# [`empirical_project_8.ipynb`](original/empirical_project_8.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

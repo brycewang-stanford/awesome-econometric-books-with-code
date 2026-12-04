@@ -15,6 +15,10 @@
 # boosting for prediction, and Stata has no built-in counterpart, so the
 # lab's scikit-learn code is run as it is and **nothing is compared**. The
 # lab's BART comes from the ISLP package and is not ported.
+#
+# Original code for this chapter:
+# [`Ch08-baggboost-lab.ipynb`](original/Ch08-baggboost-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -26,6 +26,10 @@
 # | `lm(y ~ x)` | `sp.regress("y ~ x", data=df)` | `regress y x` |
 # | `solve(t(X)%*%X)%*%t(X)%*%y` | the same in NumPy | `mata: invsym(X'X)*X'y` |
 # | bootstrap loop over `round(runif(N, 1, N))` | the same indices, `sp.regress` per sample | the same indices in Mata |
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 47–269](original/LMMwR.R#L47-L269)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

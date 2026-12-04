@@ -21,6 +21,11 @@
 # Herriges and Kling's recreational fishing data: the choice between fishing
 # from a pier and from a charter boat, explained by the log of the relative
 # price.
+#
+# Original code for this chapter:
+# [`mma14p1binary.do`](original/mma14p1binary.do) and
+# [`mma14p2maxscore.lim`](original/mma14p2maxscore.lim)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

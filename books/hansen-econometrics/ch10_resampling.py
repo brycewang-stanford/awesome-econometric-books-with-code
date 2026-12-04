@@ -19,6 +19,10 @@
 # The jackknife is deterministic and is compared. Stata and NumPy draw
 # different bootstrap resamples, so the bootstrap standard errors are shown
 # with `sp.bootstrap` but not compared.
+#
+# Original code for this chapter: [`chapter10.do`](original/chapter10.do),
+# [`chapter10.m`](original/chapter10.m) and the figure programs
+# [`figure10_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

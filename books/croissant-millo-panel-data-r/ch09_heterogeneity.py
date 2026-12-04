@@ -28,6 +28,9 @@
 # StatsPAI has no Swamy, mean-group or CCE estimator (they are in the
 # problem file); the helpers build them from `sp.regress` fits, and Stata's
 # own commands check them.
+#
+# Original code for this chapter: [`Ch9.R`](original/Codes/Ch9.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

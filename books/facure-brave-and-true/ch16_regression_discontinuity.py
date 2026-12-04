@@ -27,6 +27,10 @@
 # observations whose kernel weight is zero, which only inflates the degrees
 # of freedom; Stata and StatsPAI drop them, so their standard errors are a
 # little larger than the book's. The coefficients are the same.
+#
+# Original code for this chapter:
+# [`16-Regression-Discontinuity-Design.ipynb`](original/causal-inference-for-the-brave-and-true/16-Regression-Discontinuity-Design.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

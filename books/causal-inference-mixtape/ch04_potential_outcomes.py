@@ -15,6 +15,14 @@
 # with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The do-file
 # [`stata/ch04.do`](stata/ch04.do) runs the book's Stata code;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter:
+# [`independence.do`](original/Do/independence.do),
+# [`ks.do`](original/Do/ks.do), [`ri.do`](original/Do/ri.do),
+# [`tea.do`](original/Do/tea.do) and
+# [`thornton_ri.do`](original/Do/thornton_ri.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 import itertools

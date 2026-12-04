@@ -17,6 +17,9 @@
 # 2.4–2.8 (programs `figure2_2.R` … `figure2_8.R`); the do-file
 # [`stata/ch02.do`](stata/ch02.do) computes them in Stata. Each example is
 # named after its figure.
+#
+# Original code for this chapter: the figure programs
+# [`figure2_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import warnings

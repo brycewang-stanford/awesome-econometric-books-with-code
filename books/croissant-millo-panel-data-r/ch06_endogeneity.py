@@ -31,6 +31,9 @@
 # Stata estimates them. The book's random-effects 2SLS uses Nerlove's
 # variance components (`random.method = "nerlove"`); StatsPAI and Stata use
 # Swamy–Arora's, so their EC2SLS numbers are not the book's.
+#
+# Original code for this chapter: [`Ch6.R`](original/Codes/Ch6.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

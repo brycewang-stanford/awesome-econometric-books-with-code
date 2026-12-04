@@ -19,6 +19,10 @@
 # least squares fits `sp.regress`. StatsPAI's `sp.stepwise` has no Cp
 # criterion, so the forward search is a short NumPy loop; StatsPAI has no
 # partial least squares, so PLS keeps the lab's scikit-learn code.
+#
+# Original code for this chapter:
+# [`Ch06-varselect-lab.ipynb`](original/Ch06-varselect-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

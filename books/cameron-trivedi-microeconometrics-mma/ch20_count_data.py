@@ -20,6 +20,10 @@
 # years (20,186 person-years): Poisson and negative binomial (NB2) models
 # with default, robust and cluster-robust (by person, `zper`) standard
 # errors (Table 20.5).
+#
+# Original code for this chapter:
+# [`mma20p1count.do`](original/mma20p1count.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

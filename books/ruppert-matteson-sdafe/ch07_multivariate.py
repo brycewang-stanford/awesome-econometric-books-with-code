@@ -23,6 +23,9 @@
 # `optim` maximum likelihood of `mnormt`): neither StatsPAI nor
 # Stata has a multivariate-t estimator. The bootstrap of the t fit uses R's
 # random numbers.
+#
+# Original code for this chapter: [`multivariate.R`](original/multivariate.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -23,6 +23,12 @@
 # mayoral elections. The score `X` is the Islamic party's margin of victory,
 # the treatment `T` an Islamic mayor, the outcome `Y` the share of women aged
 # 15–20 who completed high school by 2000.
+#
+# Original code for this chapter:
+# [`CIT_2020_CUP_polecon.do`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.do),
+# [`CIT_2020_CUP_polecon.py`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.py)
+# and [`CIT_2020_CUP_polecon.R`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

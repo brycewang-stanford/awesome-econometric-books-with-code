@@ -38,6 +38,10 @@
 # effects use the rounded weights in both programs; the effects
 # `sp.conformal_synth` reports use the exact ones (the average post-1988
 # gap is −18.43 against −18.30 with rounded weights).
+#
+# Original code for this chapter:
+# [`Conformal-Inference-for-Synthetic-Control.ipynb`](original/causal-inference-for-the-brave-and-true/Conformal-Inference-for-Synthetic-Control.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

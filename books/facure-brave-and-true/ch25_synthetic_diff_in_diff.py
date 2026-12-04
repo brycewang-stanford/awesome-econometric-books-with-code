@@ -35,6 +35,10 @@
 #
 # The placebo standard errors are random (placebo states drawn at random)
 # and are printed, not compared.
+#
+# Original code for this chapter:
+# [`25-Synthetic-Diff-in-Diff.ipynb`](original/causal-inference-for-the-brave-and-true/25-Synthetic-Diff-in-Diff.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

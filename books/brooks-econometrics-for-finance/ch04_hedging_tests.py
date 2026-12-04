@@ -7,6 +7,10 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `test futures = 1` | `sp.test(fit, "Futures = 1")` |
+#
+# Original code for this chapter:
+# [`hedging_revisited.py`](original/src/chapter-04-hedging-revisited/hedging_revisited.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

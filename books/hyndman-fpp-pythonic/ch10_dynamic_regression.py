@@ -30,6 +30,10 @@
 # **Left out.** The comparison of the insurance models with 0–3 lags of
 # advertising by AICc (`AutoARIMA` picks a different error model for each
 # lag set); only the chosen model with one lag is checked.
+#
+# Original code for this chapter:
+# [`10-dynamic-regression.py`](original/10-dynamic-regression.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

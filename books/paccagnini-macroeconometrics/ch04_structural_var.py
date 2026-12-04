@@ -26,6 +26,9 @@
 # The book's percentile bootstrap bands (300 and 500 residual-bootstrap
 # draws, 2,000 wild-bootstrap draws for the proxy SVAR) are random and are
 # not reproduced.
+#
+# Original code for this chapter: [`Chapter4/`](original/Chapter4/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

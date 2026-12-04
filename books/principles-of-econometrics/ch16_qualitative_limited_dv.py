@@ -20,6 +20,9 @@
 # with a dummy for each non-base alternative. `sp.mlogit(base=k)` takes the
 # position of the base outcome among the sorted outcomes (Stata's
 # `baseoutcome()` takes its value).
+#
+# Original code for this chapter: [`chap16.do`](original/chap16.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

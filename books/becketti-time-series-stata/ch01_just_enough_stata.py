@@ -21,6 +21,13 @@
 # `juststata-5.do` (`juststata-4.do` is Chapter 2). `describe`, `list`,
 # `input`/`infile` of a toy data set, labels and the graphs produce no
 # estimate and are left out.
+#
+# Original code for this chapter: [`juststata-1.do`](original/juststata-1.do),
+# [`juststata-2.do`](original/juststata-2.do),
+# [`juststata-3.do`](original/juststata-3.do),
+# [`juststata-4.do`](original/juststata-4.do) and
+# [`juststata-5.do`](original/juststata-5.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

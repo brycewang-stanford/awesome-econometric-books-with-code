@@ -19,6 +19,9 @@
 # `sp.unitroot(test="adf" | "dfgls" | "pp")` is `dfuller`, `dfgls` and
 # `pperron`; `trend="c"` is the default constant, `"ct"` Stata's `trend`,
 # `"n"` its `noconstant`.
+#
+# Original code for this chapter: [`chap12.do`](original/chap12.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

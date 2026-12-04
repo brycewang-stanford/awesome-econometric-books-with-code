@@ -25,6 +25,10 @@
 # "clustered")` applies no small-sample factor; Stata's `xtreg, fe
 # vce(cluster)` and `reghdfe` apply G/(G − 1) (and (n − 1)/(n − k)), and so
 # does StatsPAI. The coefficients are the book's.
+#
+# Original code for this chapter:
+# [`14-Panel-Data-and-Fixed-Effects.ipynb`](original/causal-inference-for-the-brave-and-true/14-Panel-Data-and-Fixed-Effects.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

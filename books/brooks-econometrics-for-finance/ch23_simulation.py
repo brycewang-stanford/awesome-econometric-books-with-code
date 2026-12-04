@@ -18,6 +18,10 @@
 # | `regress D.y L.y [t]` in a loop | least squares on the simulated samples (NumPy) |
 # | `arch r, arch(1) garch(1)` | `sp.garch(r, p=1, q=1, vce="opg")` |
 # | `predict v, variance dynamic()` | `.forecast(10)` |
+#
+# Original code for this chapter:
+# [`src/chapter-23-simulation-methods/`](original/src/chapter-23-simulation-methods/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -39,6 +39,9 @@
 # presample="stata", vce="opg")` does here. The estimates are therefore
 # close to the book's but not identical. Everything else follows the book's
 # code.
+#
+# Original code for this chapter: [`Chapter1/`](original/Chapter1/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

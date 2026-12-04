@@ -28,6 +28,9 @@
 # on 1,000 observations each) are too big to share as files: there Stata
 # draws its own random numbers, and the two rejection rates are compared
 # within Monte Carlo error (🎲).
+#
+# Original code for this chapter: [`05-ch5.Rmd`](original/05-ch5.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

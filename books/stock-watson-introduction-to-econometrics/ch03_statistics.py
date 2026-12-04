@@ -19,6 +19,10 @@
 # ```stata
 # ttest ahe15 if year == 2015, by(female) unequal unpaired
 # ```
+#
+# Original code for this chapter:
+# [`ch3_4e_gender_gap_box.do`](original/ch03/ch3_4e_gender_gap_box.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

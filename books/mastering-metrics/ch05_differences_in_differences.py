@@ -20,6 +20,11 @@
 # The DD regressions carry state and year dummies and, in some columns,
 # state-specific trends. The parity check compares the coefficients the book
 # reports: the effect of legal drinking and of the beer tax.
+#
+# Original code for this chapter:
+# [`master_banks.do`](original/Chapter-5-Fig-5-1-5-2-5-3/master_banks.do) and
+# [`analysis.do`](original/Chapter-5-Tables-5-2-5-3/analysis.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

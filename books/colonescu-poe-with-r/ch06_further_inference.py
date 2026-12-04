@@ -24,6 +24,10 @@
 # parameter (`K + 1`), Stata's `estat ic` and StatsPAI do not (`K`), so
 # the book's values are larger by 2 (AIC) and by `log(N)` (BIC). The log
 # likelihood is the same.
+#
+# Original code for this chapter:
+# [`ch06_further-inference-in-multiple-regression.R`](original/ch06_further-inference-in-multiple-regression.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

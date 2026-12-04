@@ -28,6 +28,9 @@
 # model; Stata's `dfuller` (and `sp.unitroot`) would re-estimate the chosen
 # order on every observation it allows, so these tests are run as explicit
 # regressions. `sandwich()` is HC0 (`robust="hc0"`), as in Chapter 14.
+#
+# Original code for this chapter: [`16-ch16.Rmd`](original/16-ch16.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

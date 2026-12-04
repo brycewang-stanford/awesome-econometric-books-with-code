@@ -25,6 +25,10 @@ None of the 17 is a wrong number in StatsPAI:
 | An ill-conditioned RESET regression (ŷ ≈ 11, so ŷ² and ŷ³ are nearly collinear): the F statistic moves in the 3rd digit with the rounding of ŷ | 1 ⚠️ | Example 6.14 |
 | N reported differently (the estimates are identical to 1e-8): `xtreg, be` reports all observations, StatsPAI the groups | 1 ❌ | Example 15.10 |
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

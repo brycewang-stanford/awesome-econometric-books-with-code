@@ -21,6 +21,10 @@
 # and the weights that linear regression implicitly uses (`lmw`). The book
 # draws its simulations with R's generator; here NumPy draws them with the
 # same design and the do-file reads the same rows.
+#
+# Original code for this chapter:
+# [`10-estimands.qmd`](original/chapters/10-estimands.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

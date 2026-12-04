@@ -22,6 +22,10 @@
 # variable after the exogenous ones, and the do-file reposts Stata's
 # estimates in that order. Bootstrap standard errors (Table 12.3) are not
 # compared: the two programs draw different resamples.
+#
+# Original code for this chapter: [`chapter12.do`](original/chapter12.do) and
+# the figure programs [`figure12_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

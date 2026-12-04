@@ -29,6 +29,10 @@
 # effect among the top `k` customers by a score) is
 # `sp.cate_gain_curve(...).curve["cumulative_effect"]`, evaluated at 100
 # equal steps, and `stata/gaincurve.ado` does the same.
+#
+# Original code for this chapter:
+# [`23-Challenges-with-Effect-Heterogeneity-and-Nonlinearity.ipynb`](original/causal-inference-for-the-brave-and-true/23-Challenges-with-Effect-Heterogeneity-and-Nonlinearity.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -21,6 +21,10 @@
 # Left out: the marginal effects with respect to another alternative's cost
 # (`margins, alternative()`, no StatsPAI equivalent) and the mixed logit
 # (simulated likelihood: the two programs use different draws).
+#
+# Original code for this chapter: [`chapter26.do`](original/chapter26.do) and
+# the figure programs [`figure26_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

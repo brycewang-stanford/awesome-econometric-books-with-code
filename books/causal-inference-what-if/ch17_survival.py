@@ -16,6 +16,13 @@
 # do-file [`stata/ch17.do`](stata/ch17.do) runs `chapter17.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. Death between 1983
 # and 1992 among the NHEFS smokers.
+#
+# Original code for this chapter:
+# [`chapter17.ipynb`](original/python/chapter17.ipynb),
+# [`chapter17.R`](original/r/chapter17.R),
+# [`chapter17.sas`](original/sas/chapter17.sas) and
+# [`chapter17.do`](original/stata/chapter17.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

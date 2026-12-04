@@ -28,6 +28,12 @@
 # The randomization p-values (`rdwinselect`, `rdrandinf` without `seed`, so
 # Stata's default seed 666) are Monte Carlo numbers and get 🎲 in the parity
 # report; see the note in [ch12](ch12_local_randomization.py).
+#
+# Original code for this chapter:
+# [`CIT_2024_CUP_fuzzy.do`](original/CIT_2024_CUP/CIT_2024_CUP_fuzzy.do),
+# [`CIT_2024_CUP_fuzzy.py`](original/CIT_2024_CUP/CIT_2024_CUP_fuzzy.py) and
+# [`CIT_2024_CUP_fuzzy.R`](original/CIT_2024_CUP/CIT_2024_CUP_fuzzy.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

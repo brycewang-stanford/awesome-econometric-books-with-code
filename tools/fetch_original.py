@@ -143,8 +143,13 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
             "vec-and-var-models", "time-varying-volatility-and-arch-models",
             "panel-data-models", "qualitative-and-ldv-models"], start=1)
     ]),
-    "croissant-millo-panel-data-r": ("GPL (>= 2) (licence of the R package pder)", [
-        # the book's code is the \examples section of each dataset's help page
+    "croissant-millo-panel-data-r": (
+        "no licence stated for `Codes/` (all rights reserved by the authors); `man/` and "
+        "`DESCRIPTION` are GPL (>= 2), the licence of the R package pder", [
+        # the publisher's companion site: one R file per chapter (Ch1.R ... Ch10.R)
+        {"kind": "zip", "dest": "", "include": ["Codes/*.R"],
+         "url": "https://epdc.wiley.com/pub/docs/fbc5d1fa-b3c0-4d6f-aaa1-59fa3e2d1d51"},
+        # the \examples section of each dataset's help page repeats the book's examples
         {"kind": "github", "repo": "cran/pder", "ref": "1.0-2",
          "include": ["man/*.Rd", "DESCRIPTION"], "dest": ""},
     ]),
@@ -159,6 +164,10 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
         # (the data sets in the same zip are fetched by dd_data.py, not copied here)
         {"kind": "zip", "dest": "", "url": "http://fmwww.bc.edu/repec/bocode/c/cc_xd_didtextbook.zip",
          "include": ["cc_xd_didtextbook/Solutions/*.do", "cc_xd_didtextbook/Solutions/*/*.do"]},
+        # the exercises of Chapters 3-8 solved in Stata, R and Python
+        {"kind": "github", "repo": "Credible-Answers/did_book",
+         "ref": "4c3b8ec2b045fcc57d12ff3cbf2f6581d764c452",
+         "include": ["chapters/ch0[3-8].qmd", "README.md"], "dest": "did_book"},
     ]),
     "ding-first-course-causal-inference": ("CC0 1.0 (licence of the Harvard Dataverse dataset)", [
         # Harvard Dataverse doi:10.7910/DVN/ZX3VEV, version 4.0: file ids never change
@@ -271,6 +280,20 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
         {"kind": "zip", "url": MIT_SITE + "inline-files/njmin.zip", "dest": "njmin"},
         {"kind": "zip", "dest": "",
          "url": "https://www.dropbox.com/s/m6o0704ohzwep4s/outsourcingatwill_table7.zip?dl=1"},
+        # the rest of the archive's code: Tables 3.3.2-3.3.3, Figures 4.6.1-4.6.3,
+        # Figure 5.2.3, the table on p. 13, Tables 8.1.1 and 8.2.1
+        *({"kind": "file", "url": MIT_SITE + f"inline-files/{name}", "dest": name}
+          for name in ["page13.do", "Dehejia-Wahba.do", "mc_2sls.do", "graderep.do",
+                       "mc_robust.do", "krueger.do"]),
+        # Angrist's data archive: the papers behind Tables 4.1.1-4.6.2, 6.2.1, 7.1.1, 7.2.1
+        *({"kind": "file", "url": MIT_SITE + "inline-files/" + quote(f"QOB Table {t}.do"),
+           "dest": f"AK1991/QOB Table {t}.do"} for t in ["IV", "V", "VI"]),
+        *({"kind": "file", "url": MIT_SITE + f"inline-files/AngristLavy_Table{t}.do",
+           "dest": f"AngristLavy1999/AngristLavy_Table{t}.do"} for t in range(2, 6)),
+        {"kind": "zip", "url": MIT_SITE + "publications/angchefer06soft.zip", "dest": "ACF2006"},
+        *({"kind": "file", "url": MIT_SITE + path, "dest": "AAI2002/" + path.split("/")[1]}
+          for path in ["inline-files/qeffectsfinal.m", "inline-files/gregkb.m.txt",
+                       "publications/quantlsf.m"]),
     ]),
     "practical-introduction-rd": (NO_LICENCE, [
         {"kind": "github", "repo": "rdpackages-replication/CIT_2020_CUP", "ref": "main",
@@ -383,7 +406,9 @@ NOTE = {
     "wooldridge-introductory-econometrics":
         "The textbook has no official code. These are the Python scripts of Heiss and "
         "Brunner, *Using Python for Introductory Econometrics*, which works through the "
-        "same examples.",
+        "same examples. The U.FIE copy has no Python for Chapters 7, 8, 15 and 16; the "
+        "same scripts are in "
+        "[`heiss-using-python-intro-econometrics/original/`](../../heiss-using-python-intro-econometrics/original/).",
     "wooldridge-cross-section-panel":
         "The textbook has no official code. These are UCLA OARC's Stata textbook examples "
         "(first-edition numbering), saved as the commands and output shown on each page.",
@@ -393,7 +418,24 @@ NOTE = {
     "dogan-econometrics-with-python":
         "The book is written in Quarto: the Python code is in the chapter sources.",
     "mostly-harmless-econometrics":
-        "The MHE Data Archive publishes data for most tables and code for a few.",
+        "The MHE Data Archive publishes data for most tables and code for a few: the files "
+        "at the top level and in `BRL_Moulton/`, `chapt4/`, `Lee2008/`, `njmin/` and "
+        "`table7/`. `AK1991/`, `AngristLavy1999/`, `ACF2006/` and `AAI2002/` are the "
+        "programs of the papers behind Tables 4.1.1-4.6.2, 6.2.1, 7.1.1 and 7.2.1, from "
+        "Angrist's data archive, which asks for attribution when they are used for "
+        "teaching or research.",
+    "mitchell-interpreting-regression-models":
+        "Stata Press publishes the book's data sets and its `showcoding` command, not "
+        "do-files: the commands are printed in the book. The chapter scripts follow "
+        "those commands.",
+    "croissant-millo-panel-data-r":
+        "`Codes/` is the R code of every example, from the book's page on Wiley's "
+        "companion site; each file runs on its own with the data of the R package pder.",
+    "de-chaisemartin-dhaultfoeuille-did":
+        "`cc_xd_didtextbook/` holds the authors' solution do-files from the SSC package "
+        "of the same name. `did_book/` is a Quarto book from the authors' GitHub "
+        "organisation, Credible-Answers, by Anzony Quispe Rojas and others, that solves "
+        "the exercises of Chapters 3-8 in Stata, R and Python.",
     "brooks-econometrics-for-finance":
         "The code of Tao and Brooks, *Python Guide to Introductory Econometrics for "
         "Finance* (2019), from a public GitHub copy: the publisher's companion site needs "
@@ -548,7 +590,7 @@ def readme(slug: str, licence: str, sources: list[dict], original: Path) -> str:
               "Sources:", ""]
     lines += [f"- <{u}>" for u in urls]
     lines += ["", f"Licence: {licence}.", ""]
-    if licence == NO_LICENCE:
+    if licence.startswith("no licence stated"):
         lines += ["The files are copied unchanged from the sources above so that they can be "
                   "read next to the StatsPAI version. The copyright stays with their authors; "
                   "this repository's licence does not cover them. If you hold the rights to "

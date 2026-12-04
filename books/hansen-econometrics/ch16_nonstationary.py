@@ -20,6 +20,13 @@
 #
 # `sp.unitroot` covers `dfuller` and `kpss`; `sp.vec` / `sp.johansen` count
 # lagged differences, so Stata's `lags(4)` is `lags=3`.
+#
+# Original code for this chapter: [`chapter16.do`](original/chapter16.do),
+# [`chapter16_DF.R`](original/chapter16_DF.R),
+# [`chapter16_EG.R`](original/chapter16_EG.R),
+# [`chapter16_Johansen.R`](original/chapter16_Johansen.R) and the figure
+# programs [`figure16_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

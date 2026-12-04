@@ -24,6 +24,10 @@ from the coordinates. Full report: [`parity/PARITY.md`](parity/PARITY.md);
 notes on StatsPAI (in Chinese):
 [`StatsPAI问题汇总-rey-geographic-data-science.md`](../../StatsPAI-problems/StatsPAI问题汇总-rey-geographic-data-science.md).
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

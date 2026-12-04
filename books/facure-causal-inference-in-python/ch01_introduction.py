@@ -19,6 +19,10 @@
 # on sale sell more, but they are also the stores that are larger. The
 # chapter has two figures of these data and two small tables of potential
 # outcomes; the numbers behind them are below.
+#
+# Original code for this chapter:
+# [`01-Introduction-To-Causal-Inference.ipynb`](original/causal-inference-in-python/01-Introduction-To-Causal-Inference.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

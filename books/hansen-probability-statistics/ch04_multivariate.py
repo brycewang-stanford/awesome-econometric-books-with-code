@@ -18,6 +18,9 @@
 # (`figure4_3.R` …); the do-file [`stata/ch04.do`](stata/ch04.do) computes
 # them in Stata. The figures evaluate the functions on fine grids; the
 # examples compare them on coarser grids of the same functions.
+#
+# Original code for this chapter: the figure programs
+# [`figure4_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import warnings

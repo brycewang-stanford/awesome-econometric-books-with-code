@@ -29,6 +29,10 @@
 # **Left out.** The population and inflation adjustments (plain arithmetic
 # on the data) and the X-11/SEATS decompositions, which the book itself
 # skips in Python. STL has no Stata command and is shown run-only.
+#
+# Original code for this chapter:
+# [`03-decomposition.py`](original/03-decomposition.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

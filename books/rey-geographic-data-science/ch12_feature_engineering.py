@@ -26,6 +26,10 @@
 # areal interpolation onto an H3 grid (`tobler`), k-nearest-neighbour
 # regression and clustering features (scikit-learn, outside the
 # requirements).
+#
+# Original code for this chapter:
+# [`12_feature_engineering.qmd`](original/notebooks/12_feature_engineering.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

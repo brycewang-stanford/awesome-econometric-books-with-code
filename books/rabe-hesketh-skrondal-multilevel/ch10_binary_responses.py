@@ -35,6 +35,10 @@
 # `MEGLMResult`, which has no `std_errors`), the median odds ratio
 # (arithmetic on the variance), empirical Bayes predictions and predicted
 # probabilities (10.11–10.12), and the `gllamm` fits.
+#
+# Original code for this chapter: [`ch10.do`](original/ch10.do) and
+# [`ch10table.do`](original/ch10table.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

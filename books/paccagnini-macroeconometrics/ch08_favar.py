@@ -42,6 +42,9 @@
 # versions differ in them); the factors are compared through quantities
 # that do not depend on the signs: the share of variance each explains and
 # the responses mapped back to the observed series.
+#
+# Original code for this chapter: [`Chapter8/`](original/Chapter8/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

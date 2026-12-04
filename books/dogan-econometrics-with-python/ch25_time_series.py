@@ -32,6 +32,10 @@
 # * the SER and FPE estimates of the RMSFE in the section on breaks come
 #   from the model fitted to 1981:Q1–2017:Q4, although the text says
 #   1981:Q1–2002:Q4, and the FPE uses 2 + 1 instead of 4 + 1 parameters.
+#
+# Original code for this chapter:
+# [`Chapter15-TimeSeriesRegression.qmd`](original/Chapter15-TimeSeriesRegression.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import re

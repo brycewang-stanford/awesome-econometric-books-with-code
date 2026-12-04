@@ -19,6 +19,10 @@
 # Binary choice (probit and logit), count data (Poisson, negative binomial,
 # zero-inflated and hurdle models), censored data (tobit) and multinomial
 # and ordered responses.
+#
+# Original code for this chapter:
+# [`Ch-Microeconometrics.R`](original/demo/Ch-Microeconometrics.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

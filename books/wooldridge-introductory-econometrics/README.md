@@ -14,6 +14,10 @@ errors, N and test statistics, relative difference ≤ 1e-4, mostly ≤ 1e-10).
 Needs StatsPAI 1.47.0 or later. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

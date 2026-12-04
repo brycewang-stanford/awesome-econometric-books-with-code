@@ -14,6 +14,10 @@
 # Heiss and Brunner, *Using R for Introductory Econometrics* (2nd ed.),
 # Chapter 3, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # Stata reference: [`stata/ch03.do`](stata/ch03.do).
+#
+# Original code for this chapter:
+# [`URfIE-downloads/03/`](original/URfIE-downloads/03/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

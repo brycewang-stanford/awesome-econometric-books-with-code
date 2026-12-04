@@ -36,6 +36,10 @@
 # `x_i² x_j²` (i < j), 288 in all, with 98 instruments. The large within
 # 2SLS of the program (its second row) is not run: 289 regressors for 540
 # within-county degrees of freedom, many of them collinear.
+#
+# Original code for this chapter:
+# [`ch07_extensions/`](original/ch07_extensions/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

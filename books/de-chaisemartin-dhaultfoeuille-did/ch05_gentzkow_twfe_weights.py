@@ -24,6 +24,11 @@
 # TWFE with state-specific year effects and the first-difference regressions
 # are each decomposed into weighted sums of county-year effects
 # (`twowayfeweights`), many of them negative.
+#
+# Original code for this chapter:
+# [`gentzkow et al 2011/solution.do`](original/cc_xd_didtextbook/Solutions/gentzkow%20et%20al%202011/solution.do)
+# and [`did_book/chapters/ch05.qmd`](original/did_book/chapters/ch05.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

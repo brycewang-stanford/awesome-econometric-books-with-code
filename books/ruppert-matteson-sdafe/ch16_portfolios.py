@@ -29,6 +29,9 @@
 # constrained quadratic program: neither StatsPAI nor Stata has a QP
 # solver), the bootstrap of the tangency portfolio (R's random numbers),
 # `FourStocks_Daily2013.csv` (not in the data archive), plots.
+#
+# Original code for this chapter: [`portfolios.R`](original/portfolios.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

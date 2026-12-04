@@ -32,6 +32,9 @@
 # spikiness, peaks), the other features of `all_features` (Hurst, entropy,
 # ARCH, Holt–Winters parameters), which have no Stata counterpart and are
 # shown run-only, and the PCA of the feature matrix.
+#
+# Original code for this chapter: [`04-features.py`](original/04-features.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

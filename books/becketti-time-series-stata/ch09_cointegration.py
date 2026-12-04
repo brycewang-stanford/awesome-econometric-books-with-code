@@ -39,6 +39,11 @@
 # constants and trends of a VECM (`test [D_y1]_trend ... [D_y3]_cons`) need
 # results `sp.johansen` and `sp.vec` do not return. Graphs are not
 # reproduced.
+#
+# Original code for this chapter: [`coint-1.do`](original/coint-1.do),
+# [`coint-2.do`](original/coint-2.do), [`coint-3.do`](original/coint-3.do) and
+# [`coint-4.do`](original/coint-4.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

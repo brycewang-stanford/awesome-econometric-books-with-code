@@ -82,6 +82,19 @@ original code (a GitHub repository, a zip, a web page) and run
 `original/` with a `README.md` that names the sources and the licence; commit
 the folder. Only code and the authors' read-me files are kept, no data.
 
+End the first markdown cell of each chapter script with a line that links the
+files of `original/` the chapter follows, for example
+
+```python
+# Original code for this chapter: [`SW_4E_ch4.do`](original/ch04/SW_4E_ch4.do)
+# ([sources and licence](original/README.md)).
+```
+
+Link a folder when the chapter uses all of it, and a line range
+(`original/LMMwR.R#L47-L269`) when the book's code is one long file.
+`tools/build_notebooks.py` rewrites the links for the notebooks, which sit one
+folder down.
+
 A pull request should leave `PARITY.md` with no ❌. If StatsPAI gets a number
 wrong, open an issue at
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI/issues) with a

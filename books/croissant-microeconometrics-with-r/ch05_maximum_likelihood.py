@@ -30,6 +30,10 @@
 # likelihood functions, the Newton–Raphson iteration log, the five-number
 # summary's quartiles (Tukey's hinges; the minimum, median and maximum
 # are compared) and the Vuong-test simulation (§5.3.4).
+#
+# Original code for this chapter:
+# [`maximum_likelihood.qmd`](original/chapters/maximum_likelihood.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

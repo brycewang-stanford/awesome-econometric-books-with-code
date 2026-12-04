@@ -23,6 +23,10 @@
 # each table is also summarised with `sp.sumstats`, the counterpart of Stata's
 # `summarize, detail`, so that the data read by Python can be checked against
 # the data read by Stata.
+#
+# Original code for this chapter:
+# [`Chapter1-EconomicQuestion.qmd`](original/Chapter1-EconomicQuestion.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

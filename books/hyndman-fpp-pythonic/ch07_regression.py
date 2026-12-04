@@ -27,6 +27,10 @@
 # (`PredictionIntervals(n_windows=...)`), which are random-split and not
 # compared; the point forecasts are compared with the usual OLS
 # prediction intervals.
+#
+# Original code for this chapter:
+# [`07-regression.py`](original/07-regression.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import itertools

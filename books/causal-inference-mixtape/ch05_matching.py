@@ -15,6 +15,19 @@
 # with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The do-file
 # [`stata/ch05.do`](stata/ch05.do) runs the book's Stata code;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter: [`cem.do`](original/Do/cem.do),
+# [`dw.do`](original/Do/dw.do), [`ipw.do`](original/Do/ipw.do),
+# [`nsw_experimental.do`](original/Do/nsw_experimental.do),
+# [`nsw_pscore.do`](original/Do/nsw_pscore.do),
+# [`teffects_ipw.do`](original/Do/teffects_ipw.do),
+# [`teffects_nn.do`](original/Do/teffects_nn.do),
+# [`titanic.do`](original/Do/titanic.do),
+# [`titanic_subclassification.do`](original/Do/titanic_subclassification.do),
+# [`training_bias_reduction.do`](original/Do/training_bias_reduction.do) and
+# [`training_example.do`](original/Do/training_example.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 import numpy as np

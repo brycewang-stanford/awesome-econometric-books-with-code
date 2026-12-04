@@ -25,6 +25,10 @@
 # degrees-of-freedom-corrected residual covariance (Stata's `irf create`
 # after `var, dfk`). The bootstrap bands of `vars::irf` are random and are
 # not compared.
+#
+# Original code for this chapter:
+# [`ch13_vec-and-var-models.R`](original/ch13_vec-and-var-models.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

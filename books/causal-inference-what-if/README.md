@@ -24,6 +24,10 @@ None of the three is a wrong number in StatsPAI:
 | A coefficient that is zero by construction (ψ = 2.396 was chosen to make it so): 2.75e-07 in both, agreeing to 3 digits | 1 ⚠️ | Program 16.3 |
 | The g-estimating function of the structural nested AFT model is a step function, minimal for every ψ in [−0.0512, −0.0426]; Stata's optimizer stops at −0.0450 inside that interval. The minimum and both 95% limits agree | 1 ❌ | Program 17.5 |
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

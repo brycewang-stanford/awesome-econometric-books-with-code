@@ -16,6 +16,10 @@
 # [`stata/ch11.do`](stata/ch11.do) runs the author's `chapter11.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. Columns of
 # loadings are signed so that they sum to a positive number.
+#
+# Original code for this chapter: [`chapter11.do`](original/chapter11.do) and
+# [`chapter11.R`](original/chapter11.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

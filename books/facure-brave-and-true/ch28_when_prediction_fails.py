@@ -27,6 +27,10 @@
 # simple policy, computed by the do-file from the simulated data written to
 # the cache. The gradient-boosting policy is scikit-learn and is not
 # compared (`loss="ls"` is `"squared_error"` in current scikit-learn).
+#
+# Original code for this chapter:
+# [`When-Prediction-Fails.ipynb`](original/causal-inference-for-the-brave-and-true/When-Prediction-Fails.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

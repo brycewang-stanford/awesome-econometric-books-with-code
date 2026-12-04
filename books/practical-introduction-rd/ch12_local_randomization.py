@@ -29,6 +29,12 @@
 # Monte Carlo standard errors. Everything else (the observed statistics,
 # the large-sample p-values, the window counts, binomial tests, window
 # selection with `approx`) is deterministic and compared exactly.
+#
+# Original code for this chapter:
+# [`CIT_2024_CUP_locrand.do`](original/CIT_2024_CUP/CIT_2024_CUP_locrand.do),
+# [`CIT_2024_CUP_locrand.py`](original/CIT_2024_CUP/CIT_2024_CUP_locrand.py)
+# and [`CIT_2024_CUP_locrand.R`](original/CIT_2024_CUP/CIT_2024_CUP_locrand.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

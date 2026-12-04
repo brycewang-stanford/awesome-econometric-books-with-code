@@ -22,6 +22,9 @@
 # of `exp(xb)` are written out for `sp.nlcom`, which gives the same
 # delta-method standard errors as Stata's `margins`; a sample average becomes
 # one long expression (`poefit.average_expr`).
+#
+# Original code for this chapter: [`chap02.do`](original/chap02.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -15,6 +15,10 @@
 # men in the March 2009 CPS, logit and probit with average marginal effects.
 # The do-file [`stata/ch25.do`](stata/ch25.do) runs the author's
 # `chapter25.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter: [`chapter25.do`](original/chapter25.do),
+# [`chapter25.R`](original/chapter25.R) and the figure programs
+# [`figure25_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

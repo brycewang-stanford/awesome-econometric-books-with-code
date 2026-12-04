@@ -63,7 +63,9 @@ python ch06_wolfers_staggered.py        # or open notebooks/ch06_wolfers_stagger
 28 April 2026), and unpacks the four `.dta` files into
 `~/.cache/dcdh-did-data`, or `$DCDH_DID_CACHE` if it is set. The do-files in
 [`stata/`](stata/) read the same cache. The authors' solution do-files are in
-[`original/`](original/).
+[`original/`](original/), with the exercise solutions in Stata, R and Python
+of the `did_book` project (Chapters 3–8) from the authors' GitHub
+organisation.
 
 The do-files need `reghdfe`, `ftools`, `twowayfeweights`,
 `did_multiplegt_dyn`, `did_multiplegt_stat`, `did_had`, `csdid`, `drdid`,

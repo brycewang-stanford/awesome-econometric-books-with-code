@@ -18,6 +18,10 @@
 #
 # `reg ..., r` is `robust="hc1"`; `newey ..., lag(5)` is
 # `robust="hac", hac_lags=5, hac_small=True`.
+#
+# Original code for this chapter: [`chapter14.do`](original/chapter14.do) and
+# the figure programs [`figure14_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

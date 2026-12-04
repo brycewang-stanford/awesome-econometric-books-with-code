@@ -18,6 +18,10 @@
 #
 # Billboards in Porto Alegre (POA) in July; Florianópolis is the control
 # city. Deposits are compared before (May) and after (July).
+#
+# Original code for this chapter:
+# [`13-Difference-in-Differences.ipynb`](original/causal-inference-for-the-brave-and-true/13-Difference-in-Differences.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

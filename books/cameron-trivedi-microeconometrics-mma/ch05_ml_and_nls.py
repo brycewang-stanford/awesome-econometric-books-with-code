@@ -20,6 +20,12 @@
 # The data are the book's 10,000 draws (`mma05data.asc`) from an exponential
 # distribution with rate $\lambda = \exp(2 - x)$, $x \sim N(1, 1)$, so that
 # $E[y|x] = \exp(-2 + x)$.
+#
+# Original code for this chapter: [`mma05p1mle.do`](original/mma05p1mle.do),
+# [`mma05p2nls.do`](original/mma05p2nls.do),
+# [`mma05p3nlsbyml.do`](original/mma05p3nlsbyml.do) and
+# [`mma05p4margeffects.do`](original/mma05p4margeffects.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

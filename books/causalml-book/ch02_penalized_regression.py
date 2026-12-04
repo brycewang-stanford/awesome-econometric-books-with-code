@@ -33,6 +33,9 @@
 # `rlasso, robust lassopsi` with `predict, xb lasso`, `post=True` is
 # `rlasso, robust` with `predict, xb ols`. Where the two schemes give
 # different numbers, the book's (hdm) number is printed as well.
+#
+# Original code for this chapter: [`PM2/`](original/PM2/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

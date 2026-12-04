@@ -25,6 +25,13 @@
 # coefficients chosen by Stata's optimiser), which `bk_smooth` does not
 # implement; `forecast-2a.do` only shows the `tsset` error that the
 # duplicated weeks cause.
+#
+# Original code for this chapter: [`forecast-1.do`](original/forecast-1.do),
+# [`forecast-1a.do`](original/forecast-1a.do),
+# [`forecast-2a.do`](original/forecast-2a.do),
+# [`forecast-2b.do`](original/forecast-2b.do), [`gdp-1.do`](original/gdp-1.do)
+# and [`gdp-4.do`](original/gdp-4.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

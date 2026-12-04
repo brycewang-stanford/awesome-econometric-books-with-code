@@ -28,6 +28,10 @@
 # `spmatrix create contiguity` build Stata's own queen and rook matrices from
 # it, independently of the Python code. The raster section (São Paulo,
 # `rioxarray`) and the Texas shapefile on the sphere are not ported.
+#
+# Original code for this chapter:
+# [`04_spatial_weights.qmd`](original/notebooks/04_spatial_weights.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

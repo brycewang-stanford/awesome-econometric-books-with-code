@@ -19,6 +19,9 @@
 # `log(wage)` are determined together. Each equation by 2SLS (`sp.ivreg`,
 # Stata `ivregress 2sls ..., small`), then the system by three stage least
 # squares (`sp.three_sls`, Stata `reg3`).
+#
+# Original code for this chapter: [`16/`](original/16/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

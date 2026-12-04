@@ -10,6 +10,10 @@
 # | `regress ermsoft ... jandum` | `sp.regress("ermsoft ~ ... + JANDUM", data=df)` |
 # | `mswitch dr dhp, varswitch` | `sp.mswitch(dhp, states=2, model="dr", switch_variance=True)` |
 # | `estat transition`, `estat duration` | `.transition_table`, `.durations` |
+#
+# Original code for this chapter:
+# [`src/chapter-20-modelling-seasonality/`](original/src/chapter-20-modelling-seasonality/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

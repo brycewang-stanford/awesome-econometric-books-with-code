@@ -23,6 +23,10 @@
 # dummies; here `sp.logit` fits the maximum-likelihood logit (one dummy
 # dropped per categorical variable, the same fitted probabilities), and
 # `sp.ipw` does the weighting.
+#
+# Original code for this chapter:
+# [`11-Propensity-Score.ipynb`](original/causal-inference-for-the-brave-and-true/11-Propensity-Score.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

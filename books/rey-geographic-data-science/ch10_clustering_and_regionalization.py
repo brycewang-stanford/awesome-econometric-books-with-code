@@ -25,6 +25,10 @@
 # any program. The spatially constrained Ward regionalization
 # (`AgglomerativeClustering(connectivity=w.sparse)`) has no SciPy
 # counterpart and is not ported.
+#
+# Original code for this chapter:
+# [`10_clustering_and_regionalization.qmd`](original/notebooks/10_clustering_and_regionalization.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

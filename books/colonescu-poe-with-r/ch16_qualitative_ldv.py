@@ -38,6 +38,10 @@
 # probit by MCMC (`MCMCpack`), whose draws are random. They are estimated
 # here by maximum likelihood, the estimator their posterior means
 # approximate with flat priors.
+#
+# Original code for this chapter:
+# [`ch16_qualitative-and-ldv-models.R`](original/ch16_qualitative-and-ldv-models.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

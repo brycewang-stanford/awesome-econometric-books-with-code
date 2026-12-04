@@ -20,6 +20,10 @@
 # instruments and the residual variance divided by `T - K`: that is
 # `sp.iv(..., small=True)` equation by equation (Stata `ivregress 2sls,
 # small`).
+#
+# Original code for this chapter:
+# [`ch11_simultaneous-equations-models.R`](original/ch11_simultaneous-equations-models.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

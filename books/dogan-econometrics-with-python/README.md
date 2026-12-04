@@ -22,6 +22,10 @@ Chapters are numbered as on the book's website: Chapters 1–10 teach Python
 itself (NumPy, pandas, graphics, object-oriented programming), so the
 econometrics starts at Chapter 11, which is Chapter 1 of Stock and Watson.
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

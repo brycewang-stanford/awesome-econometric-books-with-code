@@ -25,6 +25,10 @@
 #
 # The causal-graph cells (graphviz) are left out, and the bootstrap of the
 # discontinuity estimate is run but not compared.
+#
+# Original code for this chapter:
+# [`11-Non-Compliance-and-Instruments.ipynb`](original/causal-inference-in-python/11-Non-Compliance-and-Instruments.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

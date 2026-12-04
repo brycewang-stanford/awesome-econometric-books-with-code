@@ -24,6 +24,13 @@
 # areas) and −40.75 (rural areas), on a score that is negative and centred
 # so that lower is poorer. The outcome `spadies_any` is enrolment in any
 # college.
+#
+# Original code for this chapter:
+# [`CIT_2024_CUP_multicutoff.do`](original/CIT_2024_CUP/CIT_2024_CUP_multicutoff.do),
+# [`CIT_2024_CUP_multicutoff.py`](original/CIT_2024_CUP/CIT_2024_CUP_multicutoff.py)
+# and
+# [`CIT_2024_CUP_multicutoff.R`](original/CIT_2024_CUP/CIT_2024_CUP_multicutoff.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

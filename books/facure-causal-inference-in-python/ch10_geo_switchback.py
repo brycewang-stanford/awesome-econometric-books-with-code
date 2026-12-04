@@ -30,6 +30,10 @@
 # Stata's `synth` reports them. The search over 1,000 random draws of
 # treatment geos and the simulations of the switchback designs are left
 # out (Monte Carlo on NumPy draws, with no Stata counterpart).
+#
+# Original code for this chapter:
+# [`10-Geo-and-Switchback-Experiments.ipynb`](original/causal-inference-in-python/10-Geo-and-Switchback-Experiments.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

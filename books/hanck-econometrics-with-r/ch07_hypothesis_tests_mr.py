@@ -22,6 +22,9 @@
 # | `confint(model, level = 0.9)` | `model.conf_int(alpha=0.1)` | `regress ..., level(90)` |
 # | `linearHypothesis(model, c("STR=0", "expenditure=0"))` | `sp.test(model, "STR=0, expenditure=0")` | `test STR expenditure` |
 # | `linearHypothesis(..., white.adjust = "hc1")` | `sp.test` on the `robust="hc1"` fit | `test` after `vce(robust)` |
+#
+# Original code for this chapter: [`07-ch7.Rmd`](original/07-ch7.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

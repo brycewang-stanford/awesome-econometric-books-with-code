@@ -20,6 +20,9 @@
 # `robust="hc3"`. Stata's `vce(hc3)` is HC3; Stata has no HC0 option, so the
 # do-file rescales `vce(robust)` (HC1) by (n − k)/n. Weighted least squares
 # (`smf.wls(weights=...)`) is `sp.regress(..., weights=...)`, Stata's `[aw=]`.
+#
+# Original code for this chapter: [`08/`](original/08/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -18,6 +18,10 @@
 # authors' full file (the full file is 1.3 GB), so the twin estimates
 # differ from those printed in the book; the Stata reference runs on the
 # same 10% sample.
+#
+# Original code for this chapter: [`ch05.do`](original/ch05.do),
+# [`ch05.py`](original/ch05.py) and [`ch05.R`](original/ch05.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

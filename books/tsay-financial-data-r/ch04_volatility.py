@@ -43,6 +43,11 @@
 # `sp.garch` nor Stata has; the GARCH-M of the daily S&P 500 (`sp500.txt` is
 # not among the book's data files); `vold2m` (monthly volatility from daily
 # returns, a calculation without a model). Plots.
+#
+# Original code for this chapter:
+# [`ch4rscripts.txt`](original/ch4rscripts.txt),
+# [`egarch.r`](original/egarch.r) and [`vold2m.r`](original/vold2m.r)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

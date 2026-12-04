@@ -32,6 +32,9 @@
 # The quarterly U.S. macro data (`us_macro_quarterly.xlsx`) and the
 # monthly CRSP stock returns (`Stock_Returns_1931_2002.xlsx`) come from the
 # book's repository; `NYSESW` is AER's.
+#
+# Original code for this chapter: [`14-ch14.Rmd`](original/14-ch14.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

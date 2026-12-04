@@ -34,6 +34,10 @@
 # xi: xtreg lnw age asq ... massage_cl, fe i(id) robust
 # reg demean_lnw demean_age ... demean_massage_cl, robust cluster(id)
 # ```
+#
+# Original code for this chapter: [`sasp.do`](original/Do/sasp.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 from types import SimpleNamespace

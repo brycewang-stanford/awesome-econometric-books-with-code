@@ -26,6 +26,10 @@
 # The simulated sampling distributions at the end are summarised with
 # `sp.sumstats`; their random draws are made here once (with the book's
 # seeds) and written to a CSV file that the Stata run reads.
+#
+# Original code for this chapter:
+# [`Chapter2-ReviewProbability.qmd`](original/Chapter2-ReviewProbability.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -20,6 +20,10 @@
 # (face to face, online or blended). The book compares the means of every
 # variable by format; a regression on the format dummies gives the same
 # comparison with standard errors.
+#
+# Original code for this chapter:
+# [`02-Randomised-Experiments.ipynb`](original/causal-inference-for-the-brave-and-true/02-Randomised-Experiments.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -21,6 +21,10 @@
 # the ML/REML variance), crossed random effects, and tests after `sureg`
 # (`sp.sureg` results carry no joint covariance matrix; the cross-equation
 # test is done with `sp.suest` instead).
+#
+# Original code for this chapter:
+# [`mus206glscluster.do`](original/mus206glscluster.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

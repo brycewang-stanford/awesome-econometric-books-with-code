@@ -35,6 +35,9 @@
 # tf-idf matrix and its k-means topics (Porter stemming, random starts; no
 # StatsPAI or Stata counterpart), the word clouds, and the maps of Section
 # 5.3, which draw but compute nothing.
+#
+# Original code for this chapter: [`DISCOVERY/`](original/DISCOVERY/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import re

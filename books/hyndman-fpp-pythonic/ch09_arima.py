@@ -37,6 +37,9 @@
 # by cross-validation (ETS is not in Stata); the cement comparison with
 # ETS is in Chapter 8's notes. The AR(1) simulation at the end draws
 # unseeded random numbers.
+#
+# Original code for this chapter: [`09-arima.py`](original/09-arima.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

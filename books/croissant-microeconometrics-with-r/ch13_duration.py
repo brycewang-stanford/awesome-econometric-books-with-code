@@ -29,6 +29,10 @@
 # (`recall`) are not in the book's packages, and the Weibull interval
 # regression for `kakadu` (Stata's `stintreg` has no StatsPAI
 # counterpart).
+#
+# Original code for this chapter:
+# [`duration.qmd`](original/chapters/duration.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

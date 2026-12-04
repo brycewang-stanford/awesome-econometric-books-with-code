@@ -23,6 +23,10 @@
 # the graphs (`qplot`, `grqreg`). The intercept-only quantile regressions
 # are also left out: `sp.qreg` stops with an `IndexError` when the formula
 # has no regressor.
+#
+# Original code for this chapter:
+# [`mus215quantile.do`](original/mus215quantile.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

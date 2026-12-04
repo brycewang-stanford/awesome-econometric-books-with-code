@@ -36,6 +36,9 @@
 # Not ported: the repeated-measures ANOVA of 5.4.2, the missing-data
 # simulation of 5.9 (random draws), and `vce(robust)` for `mixed` (both
 # sides use model-based standard errors).
+#
+# Original code for this chapter: [`ch5.do`](original/ch5.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

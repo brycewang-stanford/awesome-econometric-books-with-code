@@ -11,6 +11,10 @@
 # by enumerating all 20 assignments of six units, a randomisation-inference
 # p-value by permutation, and a bootstrap distribution of a treatment
 # effect.
+#
+# Original code for this chapter: [`ch02.do`](original/ch02.do),
+# [`ch02.py`](original/ch02.py) and [`ch02.R`](original/ch02.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

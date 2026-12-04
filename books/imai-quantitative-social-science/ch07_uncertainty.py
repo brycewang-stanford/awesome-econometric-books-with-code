@@ -28,6 +28,9 @@
 # Section 7.1.3 each sample of *n* Bernoulli draws is represented by its
 # number of successes, a Binomial(*n*, 0.6) draw, which is all the sample
 # proportion uses.
+#
+# Original code for this chapter: [`UNCERTAINTY/`](original/UNCERTAINTY/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

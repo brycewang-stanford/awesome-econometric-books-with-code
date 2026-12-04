@@ -19,6 +19,10 @@
 #
 # Data come from the [`wooldridge`](https://pypi.org/project/wooldridge/) package,
 # the same files as Stata's `bcuse`.
+#
+# Original code for this chapter:
+# [`upfie/Python/17/`](original/upfie/Python/17/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

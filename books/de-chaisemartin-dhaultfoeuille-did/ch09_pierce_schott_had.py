@@ -30,6 +30,12 @@
 #
 # The do-file carries no chapter number; this script is numbered 9 because
 # heterogeneous adoption designs come after general designs (Chapter 8).
+#
+# Original code for this chapter:
+# [`Pierce and Schott 2016/solution.do`](original/cc_xd_didtextbook/Solutions/Pierce%20and%20Schott%202016/solution.do)
+# and [`did_book/chapters/ch07.qmd`](original/did_book/chapters/ch07.qmd)
+# ([sources and licence](original/README.md)). `did_book` follows an earlier
+# chapter order, in which this design is Chapter 7.
 
 # %%
 import matplotlib.pyplot as plt

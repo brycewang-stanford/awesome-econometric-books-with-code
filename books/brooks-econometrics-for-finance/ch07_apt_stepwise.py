@@ -10,6 +10,10 @@
 # |---|---|
 # | `regress ermsoft ersandp dprod ...` | `sp.regress("ermsoft ~ ersandp + dprod + ...", data=df)` |
 # | `test dprod dcredit dmoney dspread` | `sp.test(fit, ["dprod = 0", ...])` |
+#
+# Original code for this chapter:
+# [`src/chapter-07-the-APT-and-step-wise-regression/`](original/src/chapter-07-the-APT-and-step-wise-regression/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

@@ -21,6 +21,10 @@
 # binomial and Weibull classes (`sp.fmm` covers Gaussian, logit and Poisson),
 # `sem` / `gsem` structural equation models (`sp.sem` is a spatial error
 # model) and `eprobit`.
+#
+# Original code for this chapter:
+# [`mus223endoghet.do`](original/mus223endoghet.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

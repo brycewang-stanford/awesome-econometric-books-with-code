@@ -35,6 +35,9 @@
 # form), `fitdistr` of the standardized residuals (no t maximum
 # likelihood in StatsPAI), the multivariate GARCH functions of the book's
 # `SDAFE2.R` (DCC, DOC), forecasts and plots.
+#
+# Original code for this chapter: [`garch.R`](original/garch.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

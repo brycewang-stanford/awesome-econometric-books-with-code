@@ -28,6 +28,9 @@
 # | Chow test from three SSRs, `test d yd` | `sp.chow_test(...)`, `sp.test(fit, "d yd")` |
 # | `newey c y d yd, lag(3)` | `sp.regress(..., robust="newey", hac_lags=3)` |
 # | `ipolate y1 year, gen(y2)` | no StatsPAI function: `np.interp` |
+#
+# Original code for this chapter: [`Chapter_09.do`](original/Chapter_09.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

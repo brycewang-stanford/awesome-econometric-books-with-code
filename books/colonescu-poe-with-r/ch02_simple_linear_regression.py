@@ -20,6 +20,10 @@
 # newdata)` is `sp.predictions(mod, newdata)`, which also gives the
 # standard error of the predicted mean (Stata `margins, at()`), and
 # `vcov(mod)` is `mod.vcov()`.
+#
+# Original code for this chapter:
+# [`ch02_simplelm.R`](original/ch02_simplelm.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -20,6 +20,10 @@
 # controls (predictors of the treatment only) inflate them, and controls
 # that are themselves caused by the treatment (mediators, colliders) bias
 # the estimate.
+#
+# Original code for this chapter:
+# [`07-Beyond-Confounders.ipynb`](original/causal-inference-for-the-brave-and-true/07-Beyond-Confounders.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

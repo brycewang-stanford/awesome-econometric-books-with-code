@@ -20,6 +20,10 @@
 # Data come from the [`wooldridge`](https://pypi.org/project/wooldridge/) package,
 # the same files as Stata's `bcuse`. Lags are built with `pandas.shift`, which
 # plays the role of Stata's `L.` operator after `tsset`.
+#
+# Original code for this chapter:
+# [`upfie/Python/18/`](original/upfie/Python/18/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

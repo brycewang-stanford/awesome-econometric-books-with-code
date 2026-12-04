@@ -25,6 +25,10 @@ Chapter 14, Stata's `arch` stops before the maximum. StatsPAI's log
 likelihood is higher, and with `ltolerance(1e-12) nrtolerance(1e-12)` Stata
 arrives at StatsPAI's estimates.
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

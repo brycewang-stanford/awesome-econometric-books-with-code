@@ -20,6 +20,10 @@
 # Left out: graphs, `stdescribe` / `stvary`, Gompertz and inverse-Gaussian
 # frailty (`sp.survreg` has neither), `margins` after `streg`, and the model
 # with a randomly generated time-varying regressor.
+#
+# Original code for this chapter:
+# [`mus221duration.do`](original/mus221duration.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -23,6 +23,9 @@
 # run reads too (Stata's and NumPy's random numbers differ); the book's
 # sample sizes and 10,000 replications are kept. The book shows histograms of
 # the simulated estimates; their summary statistics are compared here.
+#
+# Original code for this chapter: [`Chapter_06.do`](original/Chapter_06.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

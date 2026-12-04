@@ -25,6 +25,10 @@
 # The book's own multinomial-probit simulator (`f_biprobit`, 100 normal
 # draws inside `optim`) has no StatsPAI or Stata counterpart (Stata's
 # `cmmprobit` integrates with GHK draws), so it is not reproduced.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 759–1080](original/LMMwR.R#L759-L1080)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

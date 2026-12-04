@@ -19,6 +19,9 @@
 # `"bgodfrey"`, `"dwatson"`, `"archlm"`. Feasible GLS is `sp.prais`.
 # `Example-ARCH.py` uses Apple's returns from Yahoo Finance, which change
 # whenever Yahoo revises its adjusted prices; it is not repeated here.
+#
+# Original code for this chapter: [`12/`](original/12/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

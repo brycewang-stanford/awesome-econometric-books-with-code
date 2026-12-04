@@ -17,6 +17,10 @@
 # Wooldridge) standard errors by default: Stata's `vce(robust)`. The
 # do-file uses Newton–Raphson with tight tolerances so that Stata stops at
 # the maximum.
+#
+# Original code for this chapter:
+# [`src/chapter-19-volatility-modelling/`](original/src/chapter-19-volatility-modelling/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

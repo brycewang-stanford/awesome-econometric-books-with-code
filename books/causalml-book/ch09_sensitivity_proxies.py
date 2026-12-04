@@ -23,6 +23,9 @@
 #
 # Stata reference: [`stata/ch09.do`](stata/ch09.do); run this script first, it
 # writes the designs, the fold labels and the simulated data to the cache.
+#
+# Original code for this chapter: [`AC1/`](original/AC1/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

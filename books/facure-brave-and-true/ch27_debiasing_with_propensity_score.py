@@ -27,6 +27,10 @@
 # `correlate [aweight=...]`. The book estimates the score with a calibrated
 # random forest (not compared); the deterministic counterpart compared here
 # is a logit, `sp.logit` (Stata `logit`).
+#
+# Original code for this chapter:
+# [`Debiasing-with-Propensity-Score.ipynb`](original/causal-inference-for-the-brave-and-true/Debiasing-with-Propensity-Score.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

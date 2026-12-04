@@ -23,6 +23,10 @@
 # models, so rates and Pr(y = k) are computed by `lffit.Count` from the
 # StatsPAI estimates (delta-method standard errors where the fit stores a
 # covariance matrix: Poisson and NB2).
+#
+# Original code for this chapter:
+# [`rm3ch9-count.do`](original/rm3ch9-count.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

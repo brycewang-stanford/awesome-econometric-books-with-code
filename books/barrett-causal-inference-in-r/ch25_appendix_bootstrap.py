@@ -22,6 +22,10 @@
 # (`int_bca`); then the coverage of t intervals in repeated samples. NumPy
 # draws the data and the resamples once; the do-file refits the same
 # resamples.
+#
+# Original code for this chapter:
+# [`A-bootstrap.qmd`](original/appendices/A-bootstrap.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

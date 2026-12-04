@@ -22,6 +22,12 @@
 # `fig.rdplot_data` (bins, bin means, the global polynomial on each side, and
 # the selected numbers of bins), the same objects as Stata's
 # `rdplot ..., genvars` and `e()`.
+#
+# Original code for this chapter:
+# [`CIT_2020_CUP_polecon.do`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.do),
+# [`CIT_2020_CUP_polecon.py`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.py)
+# and [`CIT_2020_CUP_polecon.R`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

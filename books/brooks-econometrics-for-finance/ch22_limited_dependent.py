@@ -17,6 +17,10 @@
 # `robust="robust"` by n / (n − 1). The guide's standard errors are
 # therefore √((n − 1) / (n − k)) = 1.0111 times those below (n = 500,
 # k = 12).
+#
+# Original code for this chapter:
+# [`limited_dep.py.py`](original/src/chapter-22-limited-dependent-variable/limited_dep.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

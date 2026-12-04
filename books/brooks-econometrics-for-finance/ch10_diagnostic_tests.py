@@ -13,6 +13,10 @@
 # | `estat ovtest` | `sp.estat(fit, "reset", powers=4)` |
 # | Chow test | `sp.chow_test(df, y, x, break_point=..., time=...)` |
 # | `estat sbcusum, ols` | `sp.cusum_test(df, y, x, method="ols")` |
+#
+# Original code for this chapter:
+# [`src/chapter-10-diagnostic-tests/`](original/src/chapter-10-diagnostic-tests/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

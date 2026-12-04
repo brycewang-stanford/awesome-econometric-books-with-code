@@ -25,6 +25,10 @@
 #
 # The book's random train/test split (`random_state=13`) is written to the
 # data cache, so that the do-file uses the same split.
+#
+# Original code for this chapter:
+# [`17-Predictive-Models-101.ipynb`](original/causal-inference-for-the-brave-and-true/17-Predictive-Models-101.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

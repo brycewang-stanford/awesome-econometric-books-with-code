@@ -31,6 +31,9 @@
 # gender-specific random-effect covariance matrices (7.5), which
 # `sp.mixed` cannot specify, and the reading growth curves of 7.7 fitted
 # with `sem` and with `mixed ..., residual(independent, by(grade))`.
+#
+# Original code for this chapter: [`ch7.do`](original/ch7.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

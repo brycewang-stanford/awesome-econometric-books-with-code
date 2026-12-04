@@ -18,6 +18,12 @@
 #
 # Not compared: `rmhbounds` (StatsPAI has no Mantel–Haenszel bounds) and
 # `rbounds`, whose output for a binary outcome the book itself calls garbage.
+#
+# Original code for this chapter:
+# [`PartialIdentification.do`](original/PartialIdentification.do),
+# [`PartialIdentification.py`](original/PartialIdentification.py) and
+# [`PartialIdentification.R`](original/PartialIdentification.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

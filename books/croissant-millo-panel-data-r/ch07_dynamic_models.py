@@ -39,6 +39,9 @@
 # runs the same models, so the comparison is exact; the book's numbers
 # (e.g. 0.505 and −0.090 for the one-step difference GMM) are different
 # models.
+#
+# Original code for this chapter: [`Ch7.R`](original/Codes/Ch7.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

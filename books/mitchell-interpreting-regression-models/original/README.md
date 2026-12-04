@@ -1,5 +1,7 @@
 # Original code
 
+Stata Press publishes the book's data sets and its `showcoding` command, not do-files: the commands are printed in the book. The chapter scripts follow those commands.
+
 The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
@@ -18,4 +20,4 @@ To refresh them from the sources:
 python tools/fetch_original.py books/mitchell-interpreting-regression-models
 ```
 
-3 files as of 2026-12-03.
+3 files as of 2026-12-04.

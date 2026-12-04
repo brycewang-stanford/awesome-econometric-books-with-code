@@ -12,6 +12,10 @@
 # | `varsoc reur rgbp rjpy, maxlag(10)` | `sp.varsoc(df, [...], maxlag=10)` |
 # | `vargranger` | `fit.granger_table()` |
 # | `irf create ...` / `irf table irf` / `irf table fevd` | `sp.irf(fit, 20, orthogonal=False)` / `fit.fevd(20)` |
+#
+# Original code for this chapter:
+# [`VAR_IRFs.py.py`](original/src/chapter-16-VAR-estimation/VAR_IRFs.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

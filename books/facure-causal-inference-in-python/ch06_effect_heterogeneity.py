@@ -30,6 +30,10 @@
 # units by the score, and by decile of the score. The book's own
 # `cumulative_effect_curve` uses `index <= row`, one unit more than the top
 # `row` units at each step; the curves below follow StatsPAI's definition.
+#
+# Original code for this chapter:
+# [`06-Effect-Heterogeneity.ipynb`](original/causal-inference-in-python/06-Effect-Heterogeneity.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

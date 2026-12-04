@@ -27,6 +27,9 @@
 # StatsPAI nor Stata has a two-way random-effects estimator — and Example 3-2,
 # a three-equation random-effects system with cross-equation restrictions
 # (`plm(list(...), restrict.matrix = R)`), which has no counterpart in either.
+#
+# Original code for this chapter: [`Ch3.R`](original/Codes/Ch3.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

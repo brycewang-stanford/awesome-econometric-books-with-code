@@ -15,6 +15,12 @@
 # "active choice" organ-donation question (Kessler and Roth). The do-file
 # [`stata/ch18.do`](stata/ch18.do) runs the chapter's Stata code;
 # [`parity/PARITY.md`](parity/PARITY.md) compares.
+#
+# Original code for this chapter:
+# [`DifferenceinDifference.do`](original/DifferenceinDifference.do),
+# [`DifferenceinDifference.py`](original/DifferenceinDifference.py) and
+# [`DifferenceinDifference.R`](original/DifferenceinDifference.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

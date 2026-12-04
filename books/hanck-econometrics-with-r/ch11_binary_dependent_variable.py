@@ -36,6 +36,9 @@
 #
 # The linear probability model with two regressors uses `vcovHC()`
 # without a `type`, i.e. **HC3** (`robust="hc3"`, Stata `vce(hc3)`).
+#
+# Original code for this chapter: [`11-ch11.Rmd`](original/11-ch11.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

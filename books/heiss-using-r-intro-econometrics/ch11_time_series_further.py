@@ -19,6 +19,10 @@
 # returns downloaded from Yahoo Finance; the adjusted prices change
 # whenever Yahoo revises them, so that script has no fixed reference and is
 # not repeated here.
+#
+# Original code for this chapter:
+# [`URfIE-downloads/11/`](original/URfIE-downloads/11/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

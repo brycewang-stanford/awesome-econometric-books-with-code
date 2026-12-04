@@ -34,6 +34,9 @@
 # grading models of 11.9–11.12 (`gllamm` with `oprobit`/`soprobit` links,
 # grader-specific scale and thresholds), which StatsPAI has no estimator
 # for, and the predicted probabilities of 11.8.
+#
+# Original code for this chapter: [`ch11.do`](original/ch11.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -23,6 +23,11 @@
 # has no lowess or k-nearest-neighbour smoother, so the regressions are
 # compared as local-constant (Nadaraya–Watson) and local-linear `lpoly` fits
 # (`sp.lpoly`), which is what `kernreg` computes.
+#
+# Original code for this chapter: [`mma09p1np.do`](original/mma09p1np.do),
+# [`mma09p2npmore.do`](original/mma09p2npmore.do) and
+# [`mma09p3kernels.do`](original/mma09p3kernels.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

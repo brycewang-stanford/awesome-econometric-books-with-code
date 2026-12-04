@@ -21,6 +21,13 @@
 # over the estimation sample only. In NHEFS the book averages over all 1,629
 # subjects, including the 63 censored ones, so there the copies are written out
 # as `model.predict(data.assign(qsmk=a))`.
+#
+# Original code for this chapter:
+# [`chapter13.ipynb`](original/python/chapter13.ipynb),
+# [`chapter13.R`](original/r/chapter13.R),
+# [`chapter13.sas`](original/sas/chapter13.sas) and
+# [`chapter13.do`](original/stata/chapter13.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

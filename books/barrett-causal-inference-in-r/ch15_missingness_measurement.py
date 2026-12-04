@@ -22,6 +22,10 @@
 # imputation. The simulations are drawn with NumPy (the book's design) and
 # written to the cache for the do-file. The chapter's DAGs are drawn in the
 # book only.
+#
+# Original code for this chapter:
+# [`15-missingness-and-measurement.qmd`](original/chapters/15-missingness-and-measurement.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

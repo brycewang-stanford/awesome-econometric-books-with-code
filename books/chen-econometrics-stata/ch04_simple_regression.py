@@ -16,6 +16,9 @@
 # `summarize` and `regress`, and a regression on simulated data, with
 # [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # Stata reference: [`stata/ch04.do`](stata/ch04.do).
+#
+# Original code for this chapter: [`Chapter_04.do`](original/Chapter_04.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

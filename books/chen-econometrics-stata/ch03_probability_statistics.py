@@ -20,6 +20,9 @@
 # Sections 3.2 and 3.8 are mostly graphs of functions and densities
 # (`twoway function`, `hist`, `kdensity`); they produce no numbers to check
 # and are not reproduced.
+#
+# Original code for this chapter: [`Chapter_03.do`](original/Chapter_03.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

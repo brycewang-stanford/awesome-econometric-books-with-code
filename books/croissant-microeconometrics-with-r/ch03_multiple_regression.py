@@ -27,6 +27,10 @@
 # translog cost function with its two share equations (`apples`). Not
 # compared: the matrix algebra of Sections 3.2–3.3 (`solve`, `crossprod`,
 # QR) that reproduces `lm()`'s coefficients, and the confidence ellipse.
+#
+# Original code for this chapter:
+# [`multiple_regression.qmd`](original/chapters/multiple_regression.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

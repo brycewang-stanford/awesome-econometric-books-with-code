@@ -27,6 +27,10 @@
 # | `c.prerebel#i.year`   | `year[[prerebel]]` (a slope on prerebel for each year) |
 # | `i.prov#i.year`       | `prov^year`           |
 # | `i.pref#c.year`       | `pref[[year]]` (a linear trend for each prefecture) |
+#
+# Original code for this chapter: [`Chapter_17.do`](original/Chapter_17.do)
+# and [`Figure_17.2.do`](original/Figure_17.2.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

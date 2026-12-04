@@ -15,6 +15,11 @@
 # equations 6.11–6.12 and the CPS earnings exercises, with
 # [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). Stata
 # reference: [`stata/ch06.do`](stata/ch06.do).
+#
+# Original code for this chapter:
+# [`ch6_7_ex_1_4.do`](original/ch06/ch6_7_ex_1_4.do) and
+# [`ch6_caschools.do`](original/ch06/ch6_caschools.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

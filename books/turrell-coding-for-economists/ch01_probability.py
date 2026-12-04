@@ -27,6 +27,10 @@
 # | `sec1_2_normal` | `prng.standard_normal`, `prng.normal(0.5, 2)` | `summarize` |
 # | `sec1_3_fair`, `sec1_3_loaded` | die frequencies (`Counter`) | `count if` |
 # | `sec1_4_fit` | `st.norm.fit(data)` | `summarize` (ML standard deviation) |
+#
+# Original code for this chapter:
+# [`econmt-probability-random.ipynb`](original/econmt-probability-random.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

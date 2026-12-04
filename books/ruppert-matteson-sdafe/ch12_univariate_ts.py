@@ -36,6 +36,9 @@
 # `forecast` package's own), `polyroot`, the Box–Pierce test on the
 # ARIMA(1,1,1) residuals (StatsPAI has only Ljung–Box), the simulated
 # forecast paths (R's random numbers), plots.
+#
+# Original code for this chapter: [`univTS.R`](original/univTS.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -21,6 +21,9 @@
 # `xtreg, fe vce(robust)`, which clusters by panel). The random-effects
 # result carries theta, sigma_u and sigma_e in `model_info`. The
 # Hausman–Taylor estimator (`xthtaylor`) is `sp.xthtaylor`.
+#
+# Original code for this chapter: [`chap15.do`](original/chap15.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

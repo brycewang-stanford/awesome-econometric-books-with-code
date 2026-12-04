@@ -20,6 +20,9 @@
 # Left out: `gsem`, marginal effects after `truncreg` (`sp.margins` has no
 # `predict()` for it), `heckmancopula` (community command, not on SSC),
 # `xtbalance` / `xtdescribe` and graphs.
+#
+# Original code for this chapter: [`mus219tobit.do`](original/mus219tobit.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

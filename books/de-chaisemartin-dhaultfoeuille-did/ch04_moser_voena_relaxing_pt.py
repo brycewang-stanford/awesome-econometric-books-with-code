@@ -25,6 +25,11 @@
 # and synthetic DID (`sdid_event`), and the Rambachan–Roth relative-magnitude
 # bounds (`honestdid`). Bootstrap standard errors are not compared; the point
 # estimates are.
+#
+# Original code for this chapter:
+# [`Moser and Voena 2012/solution.do`](original/cc_xd_didtextbook/Solutions/Moser%20and%20Voena%202012/solution.do)
+# and [`did_book/chapters/ch04.qmd`](original/did_book/chapters/ch04.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

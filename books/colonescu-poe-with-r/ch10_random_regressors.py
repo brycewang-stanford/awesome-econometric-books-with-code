@@ -20,6 +20,10 @@
 # correction of `ivreg`). The three diagnostics of `summary(...,
 # diagnostics=TRUE)` are `sp.estat(iv, "firststage")` (weak
 # instruments), `"endogenous"` (Wu–Hausman) and `"overid"` (Sargan).
+#
+# Original code for this chapter:
+# [`ch10_random-regressors.R`](original/ch10_random-regressors.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

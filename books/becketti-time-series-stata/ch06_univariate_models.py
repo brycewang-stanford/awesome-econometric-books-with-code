@@ -37,6 +37,12 @@
 # Stata's `arima` stops its default iterations about 1e-4 (relative) short of
 # the maximum of the likelihood; the do-file uses Newton–Raphson with tight
 # tolerances (and keeps the default OPG standard errors), which reaches it.
+#
+# Original code for this chapter: [`bj-1.do`](original/bj-1.do),
+# [`gdp-1.do`](original/gdp-1.do), [`gdp-2.do`](original/gdp-2.do),
+# [`gdp-3.do`](original/gdp-3.do), [`gdp-4.do`](original/gdp-4.do) and
+# [`qroots.ado`](original/qroots.ado)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

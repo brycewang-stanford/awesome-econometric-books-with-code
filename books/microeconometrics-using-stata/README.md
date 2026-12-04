@@ -20,6 +20,10 @@ workaround:
 | `sp.xttobit` | diverges with a large outcome | 22 | divide y by 1,000 |
 | `sp.panel_logit(method="re")` | default quadrature is up to 4% off when σ_u is large | 22 | `n_quadrature=30` |
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

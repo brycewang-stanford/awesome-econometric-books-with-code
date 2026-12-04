@@ -7,6 +7,10 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `regress spot futures` | `sp.regress("Spot ~ Futures", data=df)` |
+#
+# Original code for this chapter:
+# [`Simple_linear_regression.py`](original/src/chapter-03-simple-linear-regression/Simple_linear_regression.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

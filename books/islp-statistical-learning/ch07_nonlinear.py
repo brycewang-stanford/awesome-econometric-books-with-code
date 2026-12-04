@@ -19,6 +19,10 @@
 # `sp.regress` formula: `bs()` for B-splines and `cr()` (with
 # `constraints='center'`) for natural cubic splines. Formulas have no
 # orthogonal `poly()`, so `islfit.py` builds those columns as ISLP does.
+#
+# Original code for this chapter:
+# [`Ch07-nonlin-lab.ipynb`](original/Ch07-nonlin-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -34,6 +34,10 @@
 # Stata's `arima` and `arch` stop their default iterations short of the
 # maximum of the likelihood; the do-file uses Newton–Raphson with tight
 # tolerances (OPG standard errors, the default of both commands).
+#
+# Original code for this chapter: [`garch-1.do`](original/garch-1.do),
+# [`garch-2.do`](original/garch-2.do) and [`garch-3.do`](original/garch-3.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

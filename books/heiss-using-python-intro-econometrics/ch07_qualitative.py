@@ -21,6 +21,9 @@
 # counterpart; for a model without interactions its F statistic of a term
 # is the joint F test of that term's coefficients, `sp.test` (Stata:
 # `testparm`).
+#
+# Original code for this chapter: [`07/`](original/07/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

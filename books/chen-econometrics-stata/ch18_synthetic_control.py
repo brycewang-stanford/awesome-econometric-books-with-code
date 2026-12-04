@@ -34,6 +34,9 @@
 # Hainmueller (2010, Table 2) publish. So the weights, the synthetic path
 # and everything built on them (placebo fits included) differ, by a few
 # percent, while the data, the predictors and the definitions agree.
+#
+# Original code for this chapter: [`Chapter_18.do`](original/Chapter_18.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -30,6 +30,10 @@
 # | `systemfit(method="SUR")` | `sp.sureg` | `sureg` |
 #
 # `I(exper^2)` and `I(tenure^2)` are the dataset's `exper2` and `tenure2`.
+#
+# Original code for this chapter:
+# [`ch15_panel-data-models.R`](original/ch15_panel-data-models.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

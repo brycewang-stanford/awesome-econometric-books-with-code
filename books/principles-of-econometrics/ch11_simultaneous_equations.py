@@ -21,6 +21,9 @@
 # with every exogenous variable of the system as an instrument, so it is
 # `sp.iv` for each equation; `reg3, 2sls` divides the residual sum of squares
 # by N − K, so `small=True`.
+#
+# Original code for this chapter: [`chap11.do`](original/chap11.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

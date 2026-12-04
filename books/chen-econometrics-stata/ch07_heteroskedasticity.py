@@ -22,6 +22,10 @@
 # `estat hettest, iid` (fitted values, `rhs` or a variable list);
 # `sp.estat(fit, "imtest")` is `estat imtest, white` with Cameron and
 # Trivedi's decomposition; `sp.regress(..., weights=w)` is `[aw=w]`.
+#
+# Original code for this chapter: [`Chapter_07.do`](original/Chapter_07.do)
+# and [`wls_nerlove.do`](original/wls_nerlove.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

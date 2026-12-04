@@ -24,6 +24,9 @@
 # MPs). The book's `lm()` becomes `sp.regress` (Stata `regress`), its
 # `predict(fit, newdata)` `fit.predict(newdata=...)` or `sp.lincom`. The R
 # tutorial on loops and `if` statements prints text only and is left out.
+#
+# Original code for this chapter: [`PREDICTION/`](original/PREDICTION/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -31,6 +31,9 @@
 # Not ported: the random-intercept complementary log-log model of 14.7
 # (`mecloglog`): StatsPAI has no `mecloglog` and `sp.meglm` takes no link
 # argument; and the survival-curve predictions.
+#
+# Original code for this chapter: [`ch14.do`](original/ch14.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

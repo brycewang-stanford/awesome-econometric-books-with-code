@@ -19,6 +19,9 @@
 # Data: the NHIS extract behind the table on p. 13 (`nhis_13.dta`,
 # `page13.do`) and the public Tennessee STAR file (`webstar.dta`) from the
 # [MHE Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive).
+#
+# Original code for this chapter: [`page13.do`](original/page13.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

@@ -25,6 +25,10 @@
 # delta-method standard errors from the fit's covariance matrix (what
 # `margins` does). Factor variables are numeric indicators; `agesq` is
 # rebuilt from `age` whenever age changes (`c.age##c.age`).
+#
+# Original code for this chapter:
+# [`rm3ch7-ordinal.do`](original/rm3ch7-ordinal.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

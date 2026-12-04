@@ -30,6 +30,10 @@
 # success probabilities. `f_gmm_simple` adds two criteria with no weighting
 # matrix (not a GMM estimator in StatsPAI or Stata). The NFL play-by-play
 # data (`NFLQ1.csv`, 7.5) is not in the book's repositories.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 1501–1826](original/LMMwR.R#L1501-L1826)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

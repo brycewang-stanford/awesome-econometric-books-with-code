@@ -20,6 +20,10 @@ The difference is not a wrong number in StatsPAI:
 |---|:-:|---|
 | N with `iweight`: Stata truncates the sum of weights to 5,125 for 5,126 rows; coefficients and standard errors agree | 1 ❌ | Chapter 14 |
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

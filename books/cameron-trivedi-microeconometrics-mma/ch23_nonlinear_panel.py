@@ -34,6 +34,10 @@
 #
 # The panel bootstraps (500 resamples of firms) use the shared draws of
 # `mma_sim.py`; a firm drawn twice enters as two panels.
+#
+# Original code for this chapter:
+# [`mma23p1pannonlin.do`](original/mma23p1pannonlin.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

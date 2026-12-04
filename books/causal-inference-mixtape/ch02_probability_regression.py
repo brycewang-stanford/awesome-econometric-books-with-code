@@ -18,6 +18,17 @@
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two number by number.
 #
 # Data come from the book's repository (`read_data` mirrors the book's R helper).
+#
+# Original code for this chapter: [`cluster.do`](original/Do/cluster.do),
+# [`cluster1.do`](original/Do/cluster1.do),
+# [`cluster2.do`](original/Do/cluster2.do),
+# [`cluster3.do`](original/Do/cluster3.do),
+# [`cluster4.do`](original/Do/cluster4.do),
+# [`cluster4b.do`](original/Do/cluster4b.do), [`ols.do`](original/Do/ols.do),
+# [`ols2.do`](original/Do/ols2.do), [`ols3.do`](original/Do/ols3.do),
+# [`reganat.do`](original/Do/reganat.do) and [`yule.do`](original/Do/yule.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 import matplotlib.pyplot as plt

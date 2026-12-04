@@ -29,6 +29,9 @@
 # the two-sample test only (`by=`), so the one-sample statistics are
 # computed with NumPy. Figures 18.1–18.5 are drawings of formulas and are
 # not ported.
+#
+# Original code for this chapter: the figure programs
+# [`figure18_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import warnings

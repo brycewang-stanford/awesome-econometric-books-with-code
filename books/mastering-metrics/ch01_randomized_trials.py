@@ -19,6 +19,11 @@
 #
 # Tables 1.5 and 1.6 (the Oregon Health Insurance Experiment) are not here:
 # their data sit behind an NBER login, as the book's ReadMe explains.
+#
+# Original code for this chapter:
+# [`table11_v2.do`](original/Chapter-1-Table-1-1/table11_v2.do) and
+# [`Chapter-1-Tables-1-3-1-4/`](original/Chapter-1-Tables-1-3-1-4/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

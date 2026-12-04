@@ -31,6 +31,10 @@
 # **Left out.** The prediction intervals (for multiplicative models they
 # have no closed form), the www-usage cross-validation (90 refits per
 # method), and the daily pedestrian Holt–Winters model (shown run-only).
+#
+# Original code for this chapter:
+# [`08-exponential-smoothing.py`](original/08-exponential-smoothing.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

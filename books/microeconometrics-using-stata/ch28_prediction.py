@@ -22,6 +22,10 @@
 # elastic net and ridge (Stata's penalty grid, folds and plug-in rule differ),
 # neural networks, random forests, boosting, and the `poregress` /
 # `dsregress` / `xporegress` / `poivregress` family.
+#
+# Original code for this chapter:
+# [`mus228prediction.do`](original/mus228prediction.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

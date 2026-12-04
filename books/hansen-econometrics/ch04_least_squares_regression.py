@@ -18,6 +18,11 @@
 #
 # `robust="hc1"`, `"hc2"` and `"hc3"` are Stata's `r`, `vce(hc2)` and
 # `vce(hc3)`.
+#
+# Original code for this chapter: [`chapter4.do`](original/chapter4.do),
+# [`chapter4.m`](original/chapter4.m), [`chapter4.R`](original/chapter4.R) and
+# the figure programs [`figure4_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

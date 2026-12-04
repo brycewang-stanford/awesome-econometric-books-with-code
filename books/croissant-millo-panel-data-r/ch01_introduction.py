@@ -23,6 +23,9 @@
 # | `lht(lm, "a + b = 1")` | `sp.test(fit, "a + b = 1")` | `test a + b = 1` |
 # | `lht(lm, ..., vcov = vcovHC)` (HC3) | `sp.regress(robust="hc3")` + `sp.test` | `regress, vce(hc3)` + `test` |
 # | `lht(plm, ..., vcov = vcovHC)` (Arellano, HC0) | `sp.panel(cluster=)` + `sp.test`, rescaled | `xtreg, fe vce(cluster)` + `test`, rescaled |
+#
+# Original code for this chapter: [`Ch1.R`](original/Codes/Ch1.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -21,6 +21,10 @@
 # `sp.match(method="nnmatch")` is Abadie–Imbens matching as in Stata's
 # `teffects nnmatch`, with the bias adjustment and the Abadie–Imbens
 # standard error.
+#
+# Original code for this chapter:
+# [`10-Matching.ipynb`](original/causal-inference-for-the-brave-and-true/10-Matching.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

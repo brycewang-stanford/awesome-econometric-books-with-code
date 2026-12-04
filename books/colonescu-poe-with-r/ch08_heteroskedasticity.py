@@ -26,6 +26,10 @@
 # StatsPAI has no Goldfeld–Quandt function; the test is the ratio of the
 # error variances of two `sp.regress` fits, as the book computes it by
 # hand (`lmtest::gqtest` does the same after sorting).
+#
+# Original code for this chapter:
+# [`ch08_heteroskedasticity.R`](original/ch08_heteroskedasticity.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

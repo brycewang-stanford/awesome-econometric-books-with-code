@@ -19,6 +19,10 @@
 #
 # Left out: the Hosmer–Lemeshow test, `hetprobit`, `eprobit` and `locreg`
 # (no StatsPAI counterpart), `prvalue` / `prchange` (spost), and graphs.
+#
+# Original code for this chapter:
+# [`mus217binary.do`](original/mus217binary.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

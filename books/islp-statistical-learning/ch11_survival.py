@@ -18,6 +18,10 @@
 # The lab uses `lifelines`; here `sp.kaplan_meier`, `sp.survival.logrank_test`
 # and `sp.cox` (Efron's treatment of ties, lifelines' default). Stata:
 # `sts`, `sts test` and `stcox, efron`.
+#
+# Original code for this chapter:
+# [`Ch11-surv-lab.ipynb`](original/Ch11-surv-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

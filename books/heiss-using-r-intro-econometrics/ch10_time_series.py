@@ -22,6 +22,10 @@
 # Yahoo revises them, so there is no fixed reference to compare with, and the
 # script is not repeated here. `Example-zoo.R` only turns `intdef` into a
 # `zoo` series and plots it.
+#
+# Original code for this chapter:
+# [`URfIE-downloads/10/`](original/URfIE-downloads/10/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

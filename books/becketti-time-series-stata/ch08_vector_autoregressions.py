@@ -42,6 +42,15 @@
 # underlying VAR) has no StatsPAI counterpart; neither has the book's own
 # `varbench` command (`var-3.do`), a forecasting benchmark written in Stata.
 # Graphs are not reproduced.
+#
+# Original code for this chapter: [`fig95.do`](original/fig95.do),
+# [`var-1.do`](original/var-1.do), [`var-2.do`](original/var-2.do),
+# [`var-3.do`](original/var-3.do), [`var-4.do`](original/var-4.do),
+# [`var-5.do`](original/var-5.do), [`var-6.do`](original/var-6.do),
+# [`var-7.do`](original/var-7.do), [`var-8.do`](original/var-8.do),
+# [`var-9.do`](original/var-9.do), [`varbench.ado`](original/varbench.ado) and
+# [`varbench.sthlp`](original/varbench.sthlp)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

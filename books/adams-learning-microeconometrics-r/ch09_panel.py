@@ -26,6 +26,10 @@
 # two-way fixed-effects fits only the treatment coefficient is compared
 # (the book reports only it); the fits with time dummies only are compared
 # in full.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 1993–2224](original/LMMwR.R#L1993-L2224)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

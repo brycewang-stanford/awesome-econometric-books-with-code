@@ -20,6 +20,10 @@
 # `model="random"` (Swamy–Arora, `plm`'s default) is `method="re"`
 # (`xtreg, re`), `model="pooling"` is `method="pooled"` and `model="fd"` is
 # `method="fd", constant=True`. `Between(x)` is the person mean of `x`.
+#
+# Original code for this chapter:
+# [`URfIE-downloads/14/`](original/URfIE-downloads/14/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

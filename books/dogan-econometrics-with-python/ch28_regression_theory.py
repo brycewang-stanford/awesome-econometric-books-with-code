@@ -25,6 +25,10 @@
 # numbers simulation has no seed; here it uses seed 2024. The central limit
 # theorem simulation uses the book's seed, 123, and the same sequence of
 # calls, so its draws are the book's.
+#
+# Original code for this chapter:
+# [`Chapter18-TheoryRegression.qmd`](original/Chapter18-TheoryRegression.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -29,6 +29,10 @@
 # Each estimator's output is compared through its summary: R's
 # `summary()` (min, quartiles, mean, max) for the sealed-bid values, and
 # the estimated distribution at a few grid points for the English auctions.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 1827–1992](original/LMMwR.R#L1827-L1992)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

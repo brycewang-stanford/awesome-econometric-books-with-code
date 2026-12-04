@@ -19,6 +19,10 @@
 # e-mail, a long e-mail or none. The book checks balance, then builds
 # standard errors, confidence intervals and a test of the difference by
 # hand; `sp.ttest` gives the same numbers.
+#
+# Original code for this chapter:
+# [`02-Randomised-Experiments-and-Stats-Review.ipynb`](original/causal-inference-in-python/02-Randomised-Experiments-and-Stats-Review.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

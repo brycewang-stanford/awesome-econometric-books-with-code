@@ -17,6 +17,11 @@
 # summaries, creating and recoding variables. These are data-management
 # steps, done with pandas; the chi-squared test uses scipy. Stata reference
 # run: [`stata/ch02.do`](stata/ch02.do).
+#
+# Original code for this chapter:
+# [`rm3ch2-stata.do`](original/rm3ch2-stata.do) and
+# [`tutorial.do`](original/tutorial.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

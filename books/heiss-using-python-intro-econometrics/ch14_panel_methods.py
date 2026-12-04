@@ -19,6 +19,9 @@
 # `PanelOLS(... + EntityEffects)` is `sp.panel(method="fe")` (Stata
 # `xtreg, fe`), `RandomEffects` is `method="re"` (`xtreg, re`), `PooledOLS`
 # is `method="pooled"` and `FirstDifferenceOLS` is `method="fd"`.
+#
+# Original code for this chapter: [`14/`](original/14/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

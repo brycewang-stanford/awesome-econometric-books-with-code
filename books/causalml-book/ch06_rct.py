@@ -25,6 +25,9 @@
 # Stata reference: [`stata/ch06.do`](stata/ch06.do); run this script first, it
 # writes the random draws, the simulated data and the Penn designs to the data
 # cache.
+#
+# Original code for this chapter: [`CM1/`](original/CM1/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

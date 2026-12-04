@@ -20,6 +20,11 @@
 # $N(5, 3)$ prior, the posterior is normal with variance
 # $\tau_1^2 = (N/\sigma^2 + 1/\tau^2)^{-1}$ and mean
 # $\tau_1^2(N\bar y/\sigma^2 + \mu/\tau^2)$.
+#
+# Original code for this chapter:
+# [`mma13p1bayesthm.do`](original/mma13p1bayesthm.do) and
+# [`mma13p2bayesgibbs.sas`](original/mma13p2bayesgibbs.sas)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

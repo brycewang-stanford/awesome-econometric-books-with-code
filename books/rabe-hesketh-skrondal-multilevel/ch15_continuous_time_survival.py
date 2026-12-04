@@ -38,6 +38,9 @@
 # `mepoisson` versions with orthogonal polynomials of time, the
 # log-normal shared frailty (`streg ..., shared()`) and `mestreg` (no
 # StatsPAI counterpart), and the hazard plots.
+#
+# Original code for this chapter: [`ch15.do`](original/ch15.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

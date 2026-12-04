@@ -39,6 +39,10 @@
 # part; Stata's `arch` and `sp.garch(presample="stata")` share their own
 # start, so their estimates agree with each other and differ slightly
 # from the book's.
+#
+# Original code for this chapter:
+# [`textRcode.md`, Chapter 5](original/textRcode.md#chapter-5)
+# ([sources and licence](original/README.md)).
 
 # %%
 PARITY_NOTES = {

@@ -18,6 +18,10 @@
 # hierarchical clustering, so that part keeps the lab's scikit-learn and
 # SciPy code and is not compared; neither is matrix completion (NumPy's SVD
 # in the lab).
+#
+# Original code for this chapter:
+# [`Ch12-unsup-lab.ipynb`](original/Ch12-unsup-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

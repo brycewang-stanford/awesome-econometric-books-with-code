@@ -15,6 +15,9 @@
 # mortgage lending in the Boston HMDA data (equations 11.1–11.10, Tables
 # 11.1–11.2), with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # Stata reference: [`stata/ch11.do`](stata/ch11.do).
+#
+# Original code for this chapter: [`ch11.do`](original/ch11/ch11.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

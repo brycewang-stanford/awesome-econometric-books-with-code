@@ -15,6 +15,10 @@
 # do-file. The Monte Carlo experiments (5,000 and 500 replications) are run
 # by each program with its own draws, and their rejection rates are
 # compared within Monte Carlo error.
+#
+# Original code for this chapter: [`ch07.do`](original/ch07.do),
+# [`ch07.py`](original/ch07.py) and [`ch07.R`](original/ch07.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -30,6 +30,10 @@
 # DeLong's standard error). The function sits in StatsPAI's epidemiology
 # module and is not exported at the top level (`sp.roc_curve` does not
 # exist in 1.47.0).
+#
+# Original code for this chapter:
+# [`roc_curve.ipynb`](original/ch01_introduction/roc_curve.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 from dataclasses import dataclass

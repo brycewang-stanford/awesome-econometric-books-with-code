@@ -32,6 +32,9 @@
 # likelihoods with up to 10,000 points; `sp.mixlogit` uses its own Halton
 # draws, so its estimates could only be compared approximately), and the
 # predicted probabilities.
+#
+# Original code for this chapter: [`ch12.do`](original/ch12.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

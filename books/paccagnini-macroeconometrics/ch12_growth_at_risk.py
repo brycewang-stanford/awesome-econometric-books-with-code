@@ -28,6 +28,9 @@
 # neither StatsPAI nor Stata computes; `sp.qreg` and `qreg` report Stata's
 # default iid standard errors, so the coefficients match the book and the
 # standard errors do not.
+#
+# Original code for this chapter: [`Chapter_12/`](original/Chapter_12/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

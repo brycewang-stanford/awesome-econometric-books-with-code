@@ -16,6 +16,10 @@
 # Stata's `dfgls` reports every lag 1, ..., 10, all on the sample of the
 # longest lag; `sp.unitroot` runs each lag on all the observations that lag
 # allows, so only the 10-lag statistic is compared.
+#
+# Original code for this chapter:
+# [`unit_root.py.py`](original/src/chapter-17-testing-for-unit-roots/unit_root.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

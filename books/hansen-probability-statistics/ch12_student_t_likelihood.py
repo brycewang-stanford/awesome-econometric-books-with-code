@@ -26,6 +26,9 @@
 # with Stata's `mlexp`; and as the just-identified GMM problem whose moments
 # are the two scores, with `sp.gmm` (robust standard errors), compared with
 # Stata's `gmm` on the same moments.
+#
+# Original code for this chapter: the figure programs
+# [`figure12_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import warnings

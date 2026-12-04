@@ -24,6 +24,10 @@
 # weights themselves come from `sp.knn_weights` and `sp.distance_band`. Each W is written to the
 # data cache, and `stata/ch06.do` reads the same W, so the two programs
 # compute every statistic on identical weights.
+#
+# Original code for this chapter:
+# [`06_spatial_autocorrelation.qmd`](original/notebooks/06_spatial_autocorrelation.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -21,6 +21,10 @@ the same samples. The exception is the coverage of confidence intervals
 so Stata draws its own and the two coverage rates are compared within
 Monte Carlo error (🎲).
 
+Original code for this chapter:
+[`Chapter3-ReviewStatistics.qmd`](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/Chapter3-ReviewStatistics.qmd)
+([sources and licence](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/README.md)).
+
 
 ```{python}
 import matplotlib.pyplot as plt

@@ -18,6 +18,9 @@
 # Unit-root tests are `sp.unitroot` (Stata `dfuller`, `dfgls`, `pperron`,
 # `kpss`); forecasts with prediction intervals are
 # `model.predict(newdata=..., what="prediction")`.
+#
+# Original code for this chapter: [`18/`](original/18/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -20,6 +20,10 @@
 # regression splines, factors and interactions, weighted least squares,
 # dynamic time-series regression, panel models (pooled, fixed and random
 # effects, Arellano–Bond GMM) and seemingly unrelated regressions.
+#
+# Original code for this chapter:
+# [`Ch-LinearRegression.R`](original/demo/Ch-LinearRegression.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

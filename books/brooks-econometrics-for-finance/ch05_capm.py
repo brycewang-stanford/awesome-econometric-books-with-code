@@ -9,6 +9,10 @@
 # |---|---|
 # | `regress erford ersandp` | `sp.regress("erford ~ ersandp", data=df)` |
 # | `test ersandp = 1` | `sp.test(fit, "ersandp = 1")` |
+#
+# Original code for this chapter:
+# [`CAPM.py`](original/src/chapter-05-the-CAPM/CAPM.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -15,6 +15,12 @@
 # Sadoulet's rice-insurance experiment, where a default option instruments the
 # take-up rate among friends' peers. [`stata/ch19.do`](stata/ch19.do) runs the
 # chapter's Stata code; [`parity/PARITY.md`](parity/PARITY.md) compares.
+#
+# Original code for this chapter:
+# [`InstrumentalVariables.do`](original/InstrumentalVariables.do),
+# [`InstrumentalVariables.py`](original/InstrumentalVariables.py) and
+# [`InstrumentalVariables.R`](original/InstrumentalVariables.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

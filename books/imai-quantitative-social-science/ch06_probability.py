@@ -28,6 +28,9 @@
 # do-file reads the same draws, so both programs work on identical numbers.
 # The simulated results are therefore those of these draws, not the book's
 # printed ones (for example 0.52 or so for the birthday simulation).
+#
+# Original code for this chapter: [`PROBABILITY/`](original/PROBABILITY/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

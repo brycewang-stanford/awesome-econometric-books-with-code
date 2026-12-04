@@ -35,6 +35,10 @@
 # | `sec3_14_sw*`, `sec3_15_csw*` | `sw()`, `csw()` | one `regress` each |
 # | `sec3_16_iv` | `... \| year + state \| log(rprice) ~ taxs` | `ivreghdfe, absorb(year state)` |
 # | `sec3_17_cigs_ols` | `... \| year + state` | `reghdfe, absorb(year state)` |
+#
+# Original code for this chapter:
+# [`econmt-regression.ipynb`](original/econmt-regression.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

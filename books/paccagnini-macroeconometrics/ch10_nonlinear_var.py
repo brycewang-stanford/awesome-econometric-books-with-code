@@ -34,6 +34,9 @@
 # grid and optimiser, with no StatsPAI or Stata command for it; the
 # 500-draw bootstrap $p$-value of the sup-LM test and the generalised
 # impulse responses (1,000 simulated histories) are random.
+#
+# Original code for this chapter: [`Chapter_10/`](original/Chapter_10/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

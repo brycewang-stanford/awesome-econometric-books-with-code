@@ -17,7 +17,7 @@
 # discrimination in faculty salaries? The t test, one-way ANOVA, simple and
 # multiple regression, dummies, interactions and a quadratic term on
 # `faculty.dta`. Stata reference run: [`stata/ch01.do`](stata/ch01.do);
-# the book's own do-file is in [`original/`](original/).
+# the book's own do-file is [`original/ch1.do`](original/ch1.do).
 #
 # | Stata | StatsPAI |
 # |---|---|

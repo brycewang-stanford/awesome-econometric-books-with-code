@@ -18,6 +18,12 @@
 # Not compared: the bootstrap standard errors (Stata and NumPy resample
 # differently) and the cross-validated lasso (the folds are random); the
 # regression the book runs after the lasso is compared.
+#
+# Original code for this chapter:
+# [`StatisticalAdjustment.do`](original/StatisticalAdjustment.do),
+# [`StatisticalAdjustment.py`](original/StatisticalAdjustment.py) and
+# [`StatisticalAdjustment.R`](original/StatisticalAdjustment.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

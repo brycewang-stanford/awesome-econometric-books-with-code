@@ -23,6 +23,9 @@
 # by both programs: bootstrap standard errors, the percentile interval, the
 # percentile-t (asymptotic refinement) interval and the symmetric
 # percentile-t critical value for the coefficient of $z$.
+#
+# Original code for this chapter: [`mma11p1boot.do`](original/mma11p1boot.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

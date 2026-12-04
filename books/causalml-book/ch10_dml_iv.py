@@ -25,6 +25,9 @@
 #
 # Stata reference: [`stata/ch10.do`](stata/ch10.do); run this script first, it
 # writes the designs, folds and draws to the data cache.
+#
+# Original code for this chapter: [`AC2/`](original/AC2/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

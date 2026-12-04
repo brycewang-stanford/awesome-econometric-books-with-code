@@ -25,6 +25,10 @@
 #
 # Factor variables are entered as numeric indicators (`a2`, `a3` for
 # `i.agecat`), so that they can be held at their means, as `atmeans` does.
+#
+# Original code for this chapter:
+# [`rm3ch6-binary-interp.do`](original/rm3ch6-binary-interp.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

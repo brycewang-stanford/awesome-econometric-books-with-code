@@ -30,6 +30,10 @@ corrected number next to it:
   from the model fitted to 1981:Q1–2017:Q4, although the text says
   1981:Q1–2002:Q4, and the FPE uses 2 + 1 instead of 4 + 1 parameters.
 
+Original code for this chapter:
+[`Chapter15-TimeSeriesRegression.qmd`](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/Chapter15-TimeSeriesRegression.qmd)
+([sources and licence](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/README.md)).
+
 
 ```{python}
 import re

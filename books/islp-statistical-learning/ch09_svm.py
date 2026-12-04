@@ -15,6 +15,10 @@
 # Stata has no built-in one, so the lab's scikit-learn code is run as it is
 # and **nothing is compared**. The lab's ROC plots and decision-boundary
 # plots (ISLP helpers) are left out.
+#
+# Original code for this chapter:
+# [`Ch09-svm-lab.ipynb`](original/Ch09-svm-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

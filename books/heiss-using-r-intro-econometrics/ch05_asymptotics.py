@@ -14,6 +14,10 @@
 # Heiss and Brunner, *Using R for Introductory Econometrics* (2nd ed.),
 # Chapter 5, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # Stata reference: [`stata/ch05.do`](stata/ch05.do).
+#
+# Original code for this chapter:
+# [`URfIE-downloads/05/`](original/URfIE-downloads/05/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

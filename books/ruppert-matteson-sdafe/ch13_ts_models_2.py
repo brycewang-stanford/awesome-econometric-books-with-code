@@ -37,6 +37,9 @@
 # book's own `mLjungBox`), fractional differencing (`fracdiff`), the
 # simulations (R's random numbers), `IncomeUK`, `FrozenJuice` and
 # `MacroVars.csv` (not in the data archive), plots.
+#
+# Original code for this chapter: [`tsII.R`](original/tsII.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

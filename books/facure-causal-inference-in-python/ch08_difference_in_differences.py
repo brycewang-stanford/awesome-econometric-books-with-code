@@ -25,6 +25,10 @@
 #
 # The block bootstrap is run but not compared (Stata cannot reproduce
 # NumPy's resampling).
+#
+# Original code for this chapter:
+# [`08-Difference-in-Differences.ipynb`](original/causal-inference-in-python/08-Difference-in-Differences.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

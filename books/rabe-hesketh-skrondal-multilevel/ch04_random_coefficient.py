@@ -30,6 +30,9 @@
 # The book uses `vce(robust)`; `sp.mixed` has no sandwich estimator, so
 # the comparison uses model-based standard errors, and the robust Stata fit
 # of 4.9 is kept as a recorded difference.
+#
+# Original code for this chapter: [`ch4.do`](original/ch4.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

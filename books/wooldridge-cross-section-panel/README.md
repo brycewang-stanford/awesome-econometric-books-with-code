@@ -26,6 +26,10 @@ of correctly predicted outcomes. Full report:
 |---|:-:|---|
 | The constant of a regression of residuals on their lag is zero up to rounding (8e-10 in Stata, 4e-17 in StatsPAI), so their relative difference means nothing; slope and standard errors identical | 1 ❌ | Example 10.6, serial-correlation regression |
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

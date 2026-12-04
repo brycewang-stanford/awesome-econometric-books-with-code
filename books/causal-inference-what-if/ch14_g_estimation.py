@@ -20,6 +20,13 @@
 # weights, effect modification or the confidence interval by grid search,
 # all of which this chapter uses. So the grid search refits `sp.logit` for
 # each value of ψ, and the closed form is written out.
+#
+# Original code for this chapter:
+# [`chapter14.ipynb`](original/python/chapter14.ipynb),
+# [`chapter14.R`](original/r/chapter14.R),
+# [`chapter14.sas`](original/sas/chapter14.sas) and
+# [`chapter14.do`](original/stata/chapter14.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

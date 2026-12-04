@@ -23,6 +23,10 @@
 # unmeasured confounder (`tipr`). The book's conditional-independence tests
 # (`dagitty`, loess with 200 bootstrap draws) and equivalence classes are DAG
 # tools without a StatsPAI or Stata counterpart and are not ported.
+#
+# Original code for this chapter:
+# [`16-sensitivity.qmd`](original/chapters/16-sensitivity.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

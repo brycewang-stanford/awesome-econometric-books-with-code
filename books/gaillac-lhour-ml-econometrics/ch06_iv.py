@@ -33,6 +33,9 @@
 # schooling on some 700 dummies for 247,199 men), and the weak-instrument
 # simulation of `SimulationsIV.R`, which draws its data with R's random
 # number generator and runs `rlassoIV` 500 times.
+#
+# Original code for this chapter: [`ch06_iv/`](original/ch06_iv/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

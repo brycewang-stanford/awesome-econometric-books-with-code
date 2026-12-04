@@ -21,6 +21,10 @@ each table is also summarised with `sp.sumstats`, the counterpart of Stata's
 `summarize, detail`, so that the data read by Python can be checked against
 the data read by Stata.
 
+Original code for this chapter:
+[`Chapter1-EconomicQuestion.qmd`](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/Chapter1-EconomicQuestion.qmd)
+([sources and licence](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/README.md)).
+
 
 ```{python}
 import matplotlib.pyplot as plt

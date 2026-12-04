@@ -17,6 +17,13 @@
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
 # `pweight=` with `cluster(seqn)` is `weights=` with `cluster="seqn"`.
+#
+# Original code for this chapter:
+# [`chapter12.ipynb`](original/python/chapter12.ipynb),
+# [`chapter12.R`](original/r/chapter12.R),
+# [`chapter12.sas`](original/sas/chapter12.sas) and
+# [`chapter12.do`](original/stata/chapter12.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

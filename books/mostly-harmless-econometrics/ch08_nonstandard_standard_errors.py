@@ -21,6 +21,12 @@
 # authors use 10,000), so Stata and StatsPAI estimate exactly the same
 # samples. Table 8.2.1 is the authors' `krueger.do` on the public STAR
 # file.
+#
+# Original code for this chapter: [`brl.ado`](original/BRL_Moulton/brl.ado),
+# [`moulton.ado`](original/BRL_Moulton/moulton.ado),
+# [`krueger.do`](original/krueger.do) and
+# [`mc_robust.do`](original/mc_robust.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

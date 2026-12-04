@@ -20,6 +20,12 @@
 # Fishing mode choice (Herriges and Kling): 1 beach, 2 pier, 3 private boat,
 # 4 charter boat, with each alternative's price and catch rate and the
 # angler's income.
+#
+# Original code for this chapter: [`mma15p1mnl.do`](original/mma15p1mnl.do),
+# [`mma15p2gev.do`](original/mma15p2gev.do),
+# [`mma15p3mnl.lim`](original/mma15p3mnl.lim) and
+# [`mma15p4gev.lim`](original/mma15p4gev.lim)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -15,6 +15,12 @@
 # with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The do-file
 # [`stata/ch07.do`](stata/ch07.do) runs the book's Stata code;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter: [`bail.do`](original/Do/bail.do),
+# [`card.do`](original/Do/card.do) and
+# [`judge_fe.do`](original/Do/judge_fe.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 import numpy as np

@@ -33,6 +33,10 @@
 # (`acd.R`): StatsPAI and Stata have neither. Realised volatility
 # (`hfanal.R`, `hf2ts.R`): the January–May 2010 TAQ files it reads are not
 # among the book's data files. Plots.
+#
+# Original code for this chapter:
+# [`ch6rscripts.txt`](original/ch6rscripts.txt) and
+# [`hfanal.r`](original/hfanal.r) ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -22,6 +22,12 @@
 # conventional estimate and its standard error, the bias-corrected estimate
 # and the robust standard error, the bandwidths `h` and `b` on each side and
 # the effective numbers of observations.
+#
+# Original code for this chapter:
+# [`CIT_2020_CUP_polecon.do`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.do),
+# [`CIT_2020_CUP_polecon.py`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.py)
+# and [`CIT_2020_CUP_polecon.R`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

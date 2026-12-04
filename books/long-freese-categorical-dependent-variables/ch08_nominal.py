@@ -28,6 +28,10 @@
 # `mlogit` takes no constraints), the IIA tests `mlogtest, hausman` and
 # `smhsiao` (which the book advises against using), `slogit` and `rologit`
 # (no StatsPAI estimator).
+#
+# Original code for this chapter:
+# [`rm3ch8-nominal.do`](original/rm3ch8-nominal.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

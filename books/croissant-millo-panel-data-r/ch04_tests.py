@@ -30,6 +30,9 @@
 # | `pcdtest(formula, data)` (residuals of unit-by-unit OLS) | `sp.regress` per unit + `cd_stats` | `regress ... if id == i` + `pcd` |
 # | `pcdtest(plm within twoways, test = "cd"/"rho"/"absrho")` | `sp.feols(... \| id + year)` residuals + `cd_stats` | `xtreg ... i.year, fe` residuals + `pcd` |
 # | `pcdtest(series)`, `cortab(series, grouping)` | `cd_stats`, pairwise correlations | `pcd`, `corr` + Mata |
+#
+# Original code for this chapter: [`Ch4.R`](original/Codes/Ch4.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

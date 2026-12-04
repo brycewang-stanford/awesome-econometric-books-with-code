@@ -20,6 +20,10 @@
 # treatments, dummies and saturated models, fixed effects as de-meaning,
 # omitted variable bias, and good and bad controls. Every `smf.ols` of the
 # book is an `sp.regress` here.
+#
+# Original code for this chapter:
+# [`04-The-Unreasonable-Effectiveness-of-Linear-Regression.ipynb`](original/causal-inference-in-python/04-The-Unreasonable-Effectiveness-of-Linear-Regression.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

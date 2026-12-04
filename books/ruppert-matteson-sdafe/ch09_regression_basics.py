@@ -26,6 +26,10 @@
 # `stepAIC`: Stata has no AIC-based search (its `stepwise` uses
 # p-values). The models `stepAIC` selects are fitted directly instead.
 # Component-residual plots.
+#
+# Original code for this chapter:
+# [`regression-basics.R`](original/regression-basics.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

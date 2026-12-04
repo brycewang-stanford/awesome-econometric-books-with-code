@@ -23,6 +23,10 @@
 # (`sp.ci`), a delta-method transformation (`sp.nlcom`), a just-identified
 # GMM problem (`sp.gmm`) — it is used as well and compared with the same
 # Stata command (`mean`, `nlcom`, `gmm`).
+#
+# Original code for this chapter: [`chapter10.R`](original/chapter10.R) and
+# the figure programs [`figure10_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

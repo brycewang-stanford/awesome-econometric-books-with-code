@@ -30,6 +30,10 @@
 # Kolmogorov bounds are not reproduced. The Kolmogorov bounds of the
 # simulated data are drawn (not compared: R's `optimize` searches a step
 # function and its answer depends on the starting bracket).
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 527–758](original/LMMwR.R#L527-L758)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

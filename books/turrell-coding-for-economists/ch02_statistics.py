@@ -40,6 +40,10 @@
 # | `sec2_16_chi2` | `pg.chi2_independence` | `sp.tab` | `tabulate, chi2` |
 # | `sec2_17_shapiro` | `pg.normality` | `sp.swilk` | `swilk` |
 # | `sec2_18_normal` | `pg.normality(method="normaltest")` | `sp.sktest` | `sktest` |
+#
+# Original code for this chapter:
+# [`econmt-statistics.ipynb`](original/econmt-statistics.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

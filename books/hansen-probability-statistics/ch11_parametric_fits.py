@@ -18,6 +18,9 @@
 # distribution and quantile functions of the wages of Chapter 6 (married
 # Black women, 12 years of experience). Programs `figure11_2.R`,
 # `figure11_3.R`; do-file [`stata/ch11.do`](stata/ch11.do).
+#
+# Original code for this chapter: the figure programs
+# [`figure11_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import warnings

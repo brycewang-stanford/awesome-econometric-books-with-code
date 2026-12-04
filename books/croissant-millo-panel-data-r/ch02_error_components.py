@@ -29,6 +29,9 @@
 # Not compared: `summary()` of the regressors (R's quartiles), `pdim`/`index`
 # bookkeeping, and the two-way random-effects models of Example 2-8, which
 # neither StatsPAI nor Stata estimates.
+#
+# Original code for this chapter: [`Ch2.R`](original/Codes/Ch2.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

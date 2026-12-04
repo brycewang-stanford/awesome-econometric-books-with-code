@@ -21,6 +21,10 @@
 # Chapter 8, the book's `IV2SLS` reports HC0 standard errors:
 # `robust="hc0"`, Stata's `vce(robust)` with `ivregress` (and `regress,
 # vce(robust)` without its n/(n − k) factor).
+#
+# Original code for this chapter:
+# [`09-Non-Compliance-and-LATE.ipynb`](original/causal-inference-for-the-brave-and-true/09-Non-Compliance-and-LATE.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

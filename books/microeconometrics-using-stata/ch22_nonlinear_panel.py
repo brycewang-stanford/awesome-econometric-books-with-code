@@ -21,6 +21,10 @@
 # Poisson, `xtheckman`, conditional fixed-effects Poisson with default
 # standard errors, and graphs. Where StatsPAI has no robust variance for a
 # random-effects model, both programs use the default one.
+#
+# Original code for this chapter:
+# [`mus222pannonlin.do`](original/mus222pannonlin.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

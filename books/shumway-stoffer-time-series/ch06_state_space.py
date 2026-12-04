@@ -33,6 +33,10 @@
 # hidden Markov models of 6.17–6.18 (`HmmFit`, Poisson and Gaussian
 # mixtures without regression structure); the switching Kalman filter of
 # 6.22; and the bootstrap and Bayesian (MCMC) examples from 6.24 on.
+#
+# Original code for this chapter:
+# [`textRcode.md`, Chapter 6](original/textRcode.md#chapter-6)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

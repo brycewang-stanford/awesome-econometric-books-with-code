@@ -16,6 +16,13 @@
 # do-file [`stata/ch16.do`](stata/ch16.do) runs `chapter16.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. The instrument is
 # the 1982 price of cigarettes in the state of birth.
+#
+# Original code for this chapter:
+# [`chapter16.ipynb`](original/python/chapter16.ipynb),
+# [`chapter16.R`](original/r/chapter16.R),
+# [`chapter16.sas`](original/sas/chapter16.sas) and
+# [`chapter16.do`](original/stata/chapter16.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

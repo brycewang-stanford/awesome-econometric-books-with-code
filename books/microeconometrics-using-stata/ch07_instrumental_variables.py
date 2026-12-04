@@ -27,6 +27,9 @@
 # compared), the Stock–Yogo and Montiel Olea–Pflueger critical values (tables,
 # not estimates), and `condivreg` / `rivtest`, which are no longer
 # distributed; `weakiv`, which supersedes them, is compared instead.
+#
+# Original code for this chapter: [`mus207iv.do`](original/mus207iv.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

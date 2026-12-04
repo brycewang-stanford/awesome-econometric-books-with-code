@@ -38,6 +38,10 @@
 #   rounded to 8 decimals, in both programs;
 # * days are ordered by the score with a stable sort (`kind="mergesort"`,
 #   Stata `sort, stable`), so tied days keep the order of the data.
+#
+# Original code for this chapter:
+# [`19-Evaluating-Causal-Models.ipynb`](original/causal-inference-for-the-brave-and-true/19-Evaluating-Causal-Models.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -31,6 +31,10 @@
 # solves the normal equations `(X'X + a I) b = X'y` (centred data) in Mata.
 # `sp.ridge` is the other ridge of StatsPAI, in `MASS::lm.ridge`'s
 # parameterisation on scaled covariates; it is run at the end.
+#
+# Original code for this chapter:
+# [`ridge_regression.ipynb`](original/ch02_statistical_tools/ridge_regression.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 from dataclasses import dataclass

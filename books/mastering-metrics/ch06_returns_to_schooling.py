@@ -19,6 +19,12 @@
 #
 # Regressions with dummies for census year, year of birth and state of birth
 # are compared on the coefficients the book reports.
+#
+# Original code for this chapter:
+# [`cm_graphs.do`](original/Chapter-6-Fig-6-3-6-4/cm_graphs.do),
+# [`AA_regs.do`](original/Chapter-6-Table-6-3/AA_regs.do) and
+# [`ak91.do`](original/Chapter-6-Tables-6-4-6-5-Fig-6-1-6-2/ak91.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

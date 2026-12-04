@@ -17,6 +17,12 @@
 # [`stata/ch05.do`](stata/ch05.do) runs the authors' Stata code;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. Data: Meyersson
 # (2014).
+#
+# Original code for this chapter:
+# [`CIT_2020_CUP_polecon.do`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.do),
+# [`CIT_2020_CUP_polecon.py`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.py)
+# and [`CIT_2020_CUP_polecon.R`](original/CIT_2020_CUP/CIT_2020_CUP_polecon.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

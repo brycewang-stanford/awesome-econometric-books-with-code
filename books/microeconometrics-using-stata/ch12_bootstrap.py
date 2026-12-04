@@ -25,6 +25,10 @@
 #
 # Left out: `boottest` after IV and logit, `clusteff`, and the hand-written
 # bootstrap programs (pairs, parametric, residual and wild).
+#
+# Original code for this chapter:
+# [`mus212bootstrap.do`](original/mus212bootstrap.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

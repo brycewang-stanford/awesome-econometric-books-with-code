@@ -19,6 +19,9 @@
 # The author's do-file has no section numbers, so the ids `ex2_1`, `ex2_2`, ...
 # number its commands in order. `describe`, `list`, `sort`, the graphs and the
 # calculator lines (`display log(2)`) produce no estimates and are left out.
+#
+# Original code for this chapter: [`Chapter_02.do`](original/Chapter_02.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

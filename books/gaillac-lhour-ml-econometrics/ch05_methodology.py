@@ -49,6 +49,10 @@
 # written to the data cache and both programs run the three estimators on
 # the same draws: the table is from 20 replications, so it only roughly
 # resembles the book's.
+#
+# Original code for this chapter:
+# [`ch05_methodology/`](original/ch05_methodology/)
+# ([sources and licence](original/README.md)).
 
 # %%
 from dataclasses import dataclass

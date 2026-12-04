@@ -38,6 +38,10 @@
 # from the book's (1413, 0.9 and 51 in the large case); the fits at the
 # book's own choices are shown as well. The book reads its cross-validated
 # models from pickled files; here every model is fitted again.
+#
+# Original code for this chapter:
+# [`Chapter14-BigData.qmd`](original/Chapter14-BigData.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

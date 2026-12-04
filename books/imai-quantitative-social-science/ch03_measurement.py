@@ -22,6 +22,9 @@
 # Histograms, box plots, scatter plots and the Q–Q plot are drawn but not
 # compared; the R tutorial on matrices and lists (`colSums`, `apply`) is
 # left out.
+#
+# Original code for this chapter: [`MEASUREMENT/`](original/MEASUREMENT/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

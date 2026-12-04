@@ -19,6 +19,10 @@
 #
 # The book's code for this chapter covers Table 3.3; the KIPP lottery data of
 # Tables 3.1–3.2 are not public.
+#
+# Original code for this chapter:
+# [`MDVE_Table33.do`](original/Chapter-3-Table-3-3/MDVE_Table33.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

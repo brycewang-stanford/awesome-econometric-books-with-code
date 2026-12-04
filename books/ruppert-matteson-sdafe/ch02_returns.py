@@ -25,6 +25,9 @@
 #
 # **Not covered.** The simulation of a random walk hitting a barrier (R's
 # random numbers) and the plots.
+#
+# Original code for this chapter: [`returns.R`](original/returns.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

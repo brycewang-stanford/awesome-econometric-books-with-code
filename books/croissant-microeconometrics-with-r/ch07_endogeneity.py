@@ -28,6 +28,10 @@
 # Vietnam-draft Wald estimates of §7.3.3 (grouped-data arithmetic with
 # no estimator), and `fixef()` listings. `poly(experience, 2)` is
 # replaced by the raw square (same fit and `educ` coefficient).
+#
+# Original code for this chapter:
+# [`endogeneity.qmd`](original/chapters/endogeneity.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

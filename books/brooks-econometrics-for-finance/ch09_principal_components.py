@@ -13,6 +13,10 @@
 # eigenvalues are those of the correlation matrix times n / (n − 1); the
 # shares of variance are the same. Eigenvectors are compared with the sign
 # that makes their largest element positive (each is defined up to sign).
+#
+# Original code for this chapter:
+# [`PCA.py`](original/src/chapter-09-the-PCA/PCA.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

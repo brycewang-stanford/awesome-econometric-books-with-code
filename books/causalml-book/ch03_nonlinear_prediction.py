@@ -28,6 +28,9 @@
 #
 # Stata reference: [`stata/ch03.do`](stata/ch03.do); run this script first, it
 # writes the split and the designs to the data cache.
+#
+# Original code for this chapter: [`PM3/`](original/PM3/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

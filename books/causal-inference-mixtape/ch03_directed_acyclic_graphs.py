@@ -18,6 +18,12 @@
 # differ, so the draws (and the digits) differ from the book's; what they
 # illustrate does not. There is no parity check for this chapter; the book's
 # code is in [`stata/ch03.do`](stata/ch03.do).
+#
+# Original code for this chapter:
+# [`collider_discrimination.do`](original/Do/collider_discrimination.do) and
+# [`moviestar.do`](original/Do/moviestar.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 import matplotlib.pyplot as plt

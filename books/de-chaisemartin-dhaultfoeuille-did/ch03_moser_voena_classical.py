@@ -24,6 +24,11 @@
 # 6,912 other subclasses, 1900–1939: one treatment date, so a classical
 # design. `twea` is treated × post-1918, `reltimeminusk` and `reltimeplusk`
 # are treated × (year = 1919 − k) and treated × (year = 1918 + k).
+#
+# Original code for this chapter:
+# [`Moser and Voena 2012/solution.do`](original/cc_xd_didtextbook/Solutions/Moser%20and%20Voena%202012/solution.do)
+# and [`did_book/chapters/ch03.qmd`](original/did_book/chapters/ch03.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -25,6 +25,10 @@
 # same draws. R's own draws (`set.seed(123)` with R's generator) cannot be
 # reproduced in Python, so the numbers differ from the book's by simulation
 # noise; StatsPAI and Stata see identical data.
+#
+# Original code for this chapter:
+# [`Ch-Programming.R`](original/demo/Ch-Programming.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

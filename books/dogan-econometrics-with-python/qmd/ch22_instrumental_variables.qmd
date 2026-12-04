@@ -21,6 +21,10 @@ correction (HC0), which is Stata's `ivregress 2sls ..., vce(robust)` and
 `sp.iv(..., robust="robust", small=False)`. The first-stage regressions use
 `statsmodels` with `cov_type="HC1"` (Stata `regress ..., robust`).
 
+Original code for this chapter:
+[`Chapter12-IVRegression.qmd`](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/Chapter12-IVRegression.qmd)
+([sources and licence](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/README.md)).
+
 
 ```{python}
 import matplotlib.pyplot as plt

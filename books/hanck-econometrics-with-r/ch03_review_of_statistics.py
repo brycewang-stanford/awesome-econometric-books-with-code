@@ -23,6 +23,9 @@
 # the same numbers; they are not R's draws, so the simulated results differ
 # from the book's by sampling error. The gender-gap application uses the
 # book's own CPS file and matches the book's table.
+#
+# Original code for this chapter: [`03-ch3.Rmd`](original/03-ch3.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

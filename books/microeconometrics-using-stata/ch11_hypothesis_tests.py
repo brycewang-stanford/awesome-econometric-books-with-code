@@ -20,6 +20,9 @@
 # of known distributions), the graphs, the permutation test, `stepwise`
 # (`sp.stepwise` works on linear regression only), the LM test built from
 # `predict, scores`, `power onemean ..., knownsd` and `ciwidth`.
+#
+# Original code for this chapter: [`mus211tests.do`](original/mus211tests.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -30,6 +30,12 @@
 # (Stata `teffects psmatch`, `sp.match`), and kernel (Gaussian, bandwidth
 # 0.06, as `attk`) and radius matching on the common support
 # (`psmatch2`, `sp.psmatch2`).
+#
+# Original code for this chapter:
+# [`mma25p1treatment.do`](original/mma25p1treatment.do),
+# [`mma25p2matching.do`](original/mma25p2matching.do) and
+# [`mma25p3extra.do`](original/mma25p3extra.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

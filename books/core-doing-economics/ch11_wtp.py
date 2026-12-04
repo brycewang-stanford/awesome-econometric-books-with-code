@@ -24,6 +24,10 @@
 #
 # StatsPAI has no Cronbach's alpha; it is computed here from its formula,
 # k/(k − 1) × (1 − sum of item variances / variance of the sum).
+#
+# Original code for this chapter:
+# [`empirical_project_11.ipynb`](original/empirical_project_11.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

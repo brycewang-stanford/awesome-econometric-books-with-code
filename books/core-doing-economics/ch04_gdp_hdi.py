@@ -22,6 +22,10 @@
 # components (UNDP 2020 Statistical Annex, Table 1), and an alternative
 # index built from World Bank indicators for 2018, with its ranking compared
 # to the HDI's.
+#
+# Original code for this chapter:
+# [`empirical_project_4.ipynb`](original/empirical_project_4.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

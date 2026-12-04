@@ -8,12 +8,16 @@ executed top to bottom so the outputs show on GitHub.
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
 import jupytext
 import nbformat
 from nbconvert.preprocessors import ExecutePreprocessor
+
+# A markdown link to a file of the book: not a web address, an anchor or an absolute path.
+RELATIVE_LINK = re.compile(r"\]\((?!https?:|#|/|mailto:)([^)\s]+)\)")
 
 
 def build(book: Path, only: list[str] | None = None) -> None:
@@ -27,8 +31,7 @@ def build(book: Path, only: list[str] | None = None) -> None:
         # Links in the scripts are relative to the book folder; notebooks sit one level down.
         for cell in nb.cells:
             if cell.cell_type == "markdown":
-                for target in ("stata/", "parity/"):
-                    cell.source = cell.source.replace(f"]({target}", f"](../{target}")
+                cell.source = RELATIVE_LINK.sub(r"](../\1)", cell.source)
         ExecutePreprocessor(timeout=900, kernel_name="python3").preprocess(nb, {"metadata": {"path": str(book)}})
         target = out_dir / f"{script.stem}.ipynb"
         nbformat.write(nb, target)

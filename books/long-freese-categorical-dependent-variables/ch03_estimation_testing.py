@@ -23,6 +23,10 @@
 # are entered as `C(agecat)`; StatsPAI's formula parser lists them before the
 # continuous regressors, so `ordered()` puts the coefficients back in
 # Stata's order for the term-by-term comparison.
+#
+# Original code for this chapter:
+# [`rm3ch3-esttestfit.do`](original/rm3ch3-esttestfit.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

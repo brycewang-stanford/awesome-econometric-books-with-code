@@ -20,6 +20,10 @@
 # estimate with the conventional and the robust bias-corrected standard
 # errors, and the MSE-optimal bandwidths. `rddensity x` is
 # `sp.rddensity(df, x=...)`.
+#
+# Original code for this chapter: [`Chapter_16.do`](original/Chapter_16.do)
+# and [`Figure_16.3.do`](original/Figure_16.3.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

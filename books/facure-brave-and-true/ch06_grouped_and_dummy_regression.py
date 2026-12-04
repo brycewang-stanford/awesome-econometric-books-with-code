@@ -18,6 +18,10 @@
 #
 # `smf.wls(..., weights=count)` is `sp.regress(..., weights="count")`,
 # Stata's `[aweight=count]`: the same coefficients and standard errors.
+#
+# Original code for this chapter:
+# [`06-Grouped-and-Dummy-Regression.ipynb`](original/causal-inference-for-the-brave-and-true/06-Grouped-and-Dummy-Regression.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

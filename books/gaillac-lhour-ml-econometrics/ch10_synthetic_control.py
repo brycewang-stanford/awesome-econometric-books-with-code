@@ -47,6 +47,10 @@
 # * The book's last section ("Chernozhukov et al. (2017)", a conformal
 #   p-value) uses variables it never defines (`u_hat_p`, `post.ind`) and is
 #   not run.
+#
+# Original code for this chapter:
+# [`ch10_synthetic_control/`](original/ch10_synthetic_control/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

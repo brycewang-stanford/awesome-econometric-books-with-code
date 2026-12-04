@@ -28,6 +28,9 @@
 # is OLS of $Y$ on the threshold dummy and the running variable (sharp)
 # or 2SLS with the dummy as instrument (fuzzy); here `sp.regress` and
 # `sp.ivreg`.
+#
+# Original code for this chapter: [`13-ch13.Rmd`](original/13-ch13.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

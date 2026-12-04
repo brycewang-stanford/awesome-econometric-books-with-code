@@ -19,6 +19,10 @@
 # adjustments `sp.adjust_pvalues`. StatsPAI's `sp.oneway` and
 # `sp.pwcompare` offer Bonferroni, Šidák, Scheffé and Holm comparisons but
 # not Tukey's, so the lab's `pairwise_tukeyhsd` (statsmodels) stays.
+#
+# Original code for this chapter:
+# [`Ch13-multiple-lab.ipynb`](original/Ch13-multiple-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

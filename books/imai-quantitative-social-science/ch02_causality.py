@@ -26,6 +26,9 @@
 # by hand as one StatsPAI call: the difference in means with its *t* test
 # (`sp.ttest`) and the difference-in-differences as a regression
 # (`sp.regress`).
+#
+# Original code for this chapter: [`CAUSALITY/`](original/CAUSALITY/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

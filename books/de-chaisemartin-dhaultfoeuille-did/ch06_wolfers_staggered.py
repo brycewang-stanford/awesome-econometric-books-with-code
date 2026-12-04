@@ -28,6 +28,11 @@
 # The do-file carries no chapter number; this script is numbered 6 because
 # binary staggered designs come after the two-period and classical designs
 # (Chapters 3–5) and before general designs (Chapter 8).
+#
+# Original code for this chapter:
+# [`Wolfers 2006/solution.do`](original/cc_xd_didtextbook/Solutions/Wolfers%202006/solution.do)
+# and [`did_book/chapters/ch06.qmd`](original/did_book/chapters/ch06.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

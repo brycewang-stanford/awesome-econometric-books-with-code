@@ -23,6 +23,9 @@
 # estimates and the Box–Cox exploration of the risk-free rate (plots), the
 # McDonald's prices (`MCD_PriceDaily.csv` is not in the book's data
 # archive).
+#
+# Original code for this chapter: [`EDA.R`](original/EDA.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

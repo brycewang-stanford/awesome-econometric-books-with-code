@@ -21,6 +21,10 @@ the workaround:
 | `sp.fepois(vcov="iid")` | the variance is scaled by (n−1)/(n−K) with the fixed effects in K: standard errors 11.8% above `xtpoisson, fe` in Chapter 23 | 23, 24 | Poisson with group dummies (`sp.poisson("y ~ x + C(id)")`) |
 | `CoxResult.baseline_hazard()` | the baseline survival is exp(−H₀), not Stata's Kalbfleisch–Prentice `basesurv()` | 19 | compute Kalbfleisch–Prentice by hand (as `ch19_competing_risks.py` does) |
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

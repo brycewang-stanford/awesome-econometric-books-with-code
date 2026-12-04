@@ -15,6 +15,11 @@
 # Chapter 2, re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # The do-file [`stata/ch02.do`](stata/ch02.do) runs the authors' replication
 # code; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter:
+# [`ch2_4e_cps_earnings_box.do`](original/ch02/ch2_4e_cps_earnings_box.do) and
+# [`ch2_4e_djia_box.do`](original/ch02/ch2_4e_djia_box.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

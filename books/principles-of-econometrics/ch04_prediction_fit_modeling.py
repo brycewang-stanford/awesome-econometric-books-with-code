@@ -15,6 +15,9 @@
 # re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # The do-file [`stata/ch04.do`](stata/ch04.do) runs Adkins and Hill's
 # `chap04.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter: [`chap04.do`](original/chap04.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -27,6 +27,10 @@
 # The book splits the data at random **without a seed**; here the split
 # uses `random_state=123` and is written to the data cache. The random
 # forest residuals of the last section are plotted and not compared.
+#
+# Original code for this chapter:
+# [`Debiasing-with-Orthogonalization.ipynb`](original/causal-inference-for-the-brave-and-true/Debiasing-with-Orthogonalization.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

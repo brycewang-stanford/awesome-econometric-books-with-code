@@ -34,6 +34,10 @@
 # weights, as in the Brave and True port. The covariate example (predictor
 # weights chosen by L-BFGS on the loss) and the two 500-replication
 # simulations are left out.
+#
+# Original code for this chapter:
+# [`09-Synthetic-Control.ipynb`](original/causal-inference-in-python/09-Synthetic-Control.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

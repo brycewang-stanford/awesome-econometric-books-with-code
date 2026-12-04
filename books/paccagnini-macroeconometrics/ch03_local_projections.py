@@ -29,6 +29,9 @@
 # funds rate; that is what is reproduced. statsmodels' HAC covariance has no
 # small-sample factor, `sp.regress(..., robust="hac", hac_small=False)` neither (`robust="newey"` is Stata's `newey`, with it); Stata's
 # `newey` multiplies by $N/(N-K)$, which the do-file undoes.
+#
+# Original code for this chapter: [`Chapter3/`](original/Chapter3/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -19,6 +19,10 @@
 # `smf.ols` becomes `sp.regress`; the book's matrix algebra (the normal
 # equations, the Frisch–Waugh–Lovell residual regression) is kept where it
 # is the point of the section.
+#
+# Original code for this chapter:
+# [`05-The-Unreasonable-Effectiveness-of-Linear-Regression.ipynb`](original/causal-inference-for-the-brave-and-true/05-The-Unreasonable-Effectiveness-of-Linear-Regression.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

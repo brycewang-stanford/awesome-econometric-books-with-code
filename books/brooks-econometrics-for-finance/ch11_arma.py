@@ -15,6 +15,10 @@
 # Stata's `arima` reports σ where `sp.arima` reports σ²; the comparison
 # converts. The do-file tightens `arima`'s convergence tolerances, which
 # by default stop short of the maximum.
+#
+# Original code for this chapter:
+# [`ARMA.py.py`](original/src/chapter-11-ARMA/ARMA.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

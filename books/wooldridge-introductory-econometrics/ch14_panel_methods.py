@@ -24,6 +24,10 @@
 # entity=..., time=..., method=...)`, with `method` one of `"pooled"`, `"fe"`,
 # `"re"`, `"fd"`, `"mundlak"`, ... In Stata the panel is declared once with
 # `xtset id year`.
+#
+# Original code for this chapter:
+# [`upfie/Python/14/`](original/upfie/Python/14/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

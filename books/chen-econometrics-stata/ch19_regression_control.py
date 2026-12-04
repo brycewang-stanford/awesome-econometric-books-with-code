@@ -22,6 +22,9 @@
 # pre-treatment quarters, the controls chosen by best subset and the corrected
 # AIC, and the fitted equation predicts the counterfactual afterwards.
 # `time` is a Stata quarterly date (1993q1 = 132).
+#
+# Original code for this chapter: [`Chapter_19.do`](original/Chapter_19.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

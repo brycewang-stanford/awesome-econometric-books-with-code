@@ -20,6 +20,10 @@
 # `ivregress 2sls ..., small`. StatsPAI lists the instrumented regressors
 # after the exogenous ones and Stata lists them first; `endog_first` only
 # reorders the terms for the comparison.
+#
+# Original code for this chapter:
+# [`URfIE-downloads/15/`](original/URfIE-downloads/15/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

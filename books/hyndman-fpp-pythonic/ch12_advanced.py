@@ -30,6 +30,9 @@
 # (bank calls, electricity), Prophet, the neural network autoregression
 # and bootstrapping/bagging. None has a Stata counterpart, and the
 # bootstraps are random.
+#
+# Original code for this chapter: [`12-advanced.py`](original/12-advanced.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

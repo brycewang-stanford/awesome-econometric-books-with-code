@@ -22,6 +22,18 @@
 # whether a Democrat holds the seat, `demvoteshare` the Democrat's vote share
 # (the running variable, cutoff 0.5) and `lag*` the same variables one election
 # earlier.
+#
+# Original code for this chapter: [`lmb_1.do`](original/Do/lmb_1.do),
+# [`lmb_2.do`](original/Do/lmb_2.do), [`lmb_3.do`](original/Do/lmb_3.do),
+# [`lmb_4.do`](original/Do/lmb_4.do), [`lmb_5.do`](original/Do/lmb_5.do),
+# [`lmb_6.do`](original/Do/lmb_6.do), [`lmb_7.do`](original/Do/lmb_7.do),
+# [`lmb_8.do`](original/Do/lmb_8.do), [`lmb_9.do`](original/Do/lmb_9.do),
+# [`lmb_10.do`](original/Do/lmb_10.do),
+# [`rdd_overtime.do`](original/Do/rdd_overtime.do),
+# [`rdd_simulate1.do`](original/Do/rdd_simulate1.do) and
+# [`rdd_simulate4.do`](original/Do/rdd_simulate4.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 import matplotlib.pyplot as plt

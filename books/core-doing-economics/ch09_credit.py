@@ -20,6 +20,10 @@
 # discouraged from applying; characteristics of successful and denied
 # applicants and t-tests of the differences. Part 9.2: the terms of the
 # loans households got — length, interest rate and lender.
+#
+# Original code for this chapter:
+# [`empirical_project_9.ipynb`](original/empirical_project_9.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

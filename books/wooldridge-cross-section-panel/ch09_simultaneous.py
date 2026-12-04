@@ -16,6 +16,9 @@
 # code is the UCLA OARC example code, which follows the page and example
 # numbers of the first edition; the do-file [`stata/ch09.do`](stata/ch09.do)
 # runs it and [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter: [`ch09.txt`](original/ch09.txt)
+# ([sources and licence](original/README.md)).
 
 
 # %%

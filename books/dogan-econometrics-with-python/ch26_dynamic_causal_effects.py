@@ -22,6 +22,10 @@
 # weights and **no** `N / (N - K)` factor. That is
 # `sp.regress(..., robust="hac", hac_lags=7)`; in Stata, `newey, lag(7)`
 # followed by removing its `N / (N - K)` factor.
+#
+# Original code for this chapter:
+# [`Chapter16-DynamicCausalEffects.qmd`](original/Chapter16-DynamicCausalEffects.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

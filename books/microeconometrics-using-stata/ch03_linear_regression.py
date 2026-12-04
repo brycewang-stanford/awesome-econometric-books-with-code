@@ -25,6 +25,9 @@
 # phylim + actlim), which gives exactly the restricted estimates. It has no
 # `rreg` either (robust regression with Huber and biweights), so that
 # estimator is not reproduced.
+#
+# Original code for this chapter: [`mus203reg.do`](original/mus203reg.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -19,6 +19,9 @@
 # `sp.panel(..., method="fe", cluster="state")` is `xtreg, fe vce(cluster state)`;
 # the "overall" adjusted R² of Table 10.1 comes from the regression with state
 # dummies (`areg`).
+#
+# Original code for this chapter: [`ch10.do`](original/ch10/ch10.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

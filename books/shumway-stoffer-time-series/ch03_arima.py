@@ -42,6 +42,10 @@
 # Example 3.36, the simple exponential smoothing of Example 3.38
 # (`HoltWinters`; StatsPAI has no exponential smoothing) and the
 # polynomial of Example 3.35.
+#
+# Original code for this chapter:
+# [`textRcode.md`, Chapter 3](original/textRcode.md#chapter-3)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

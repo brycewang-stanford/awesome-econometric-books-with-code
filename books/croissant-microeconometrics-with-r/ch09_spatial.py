@@ -27,6 +27,10 @@
 # the regressions that use no geometry are compared: the growth of
 # Louisiana's counties (§9.2), selected from `agglo_growth` by their FIPS
 # code (state 22), and Mankiw, Romer and Weil's Solow model (§9.3).
+#
+# Original code for this chapter:
+# [`spatial.qmd`](original/chapters/spatial.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

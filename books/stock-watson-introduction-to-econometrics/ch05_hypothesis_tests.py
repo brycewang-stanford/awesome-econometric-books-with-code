@@ -22,6 +22,11 @@
 # regress ahe yrseduc, robust
 # predict u5, residual
 # ```
+#
+# Original code for this chapter:
+# [`ch5_4e_economic_value_box.do`](original/ch05/ch5_4e_economic_value_box.do)
+# and [`SW_4E_ch5.do`](original/ch05/SW_4E_ch5.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -16,6 +16,10 @@
 # Each example lists the Stata command it replaces; the do-file
 # [`stata/ch07.do`](stata/ch07.do) runs the same examples, and
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two number by number.
+#
+# Original code for this chapter:
+# [`../heiss-using-python-intro-econometrics/original/07/`](../heiss-using-python-intro-econometrics/original/07/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

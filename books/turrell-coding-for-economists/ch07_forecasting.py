@@ -27,6 +27,10 @@
 # |---|---|---|---|
 # | `sec7_1_fit` | `LinearRegression(fit_intercept=False)` | `sp.regress("... - 1")` | `regress, noconstant` |
 # | `sec7_2_rmse` | `mean_squared_error` | the residuals | `predict` |
+#
+# Original code for this chapter:
+# [`time-fcasts-env.ipynb`](original/time-fcasts-env.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

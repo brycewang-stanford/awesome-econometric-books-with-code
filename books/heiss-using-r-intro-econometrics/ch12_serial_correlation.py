@@ -22,6 +22,10 @@
 # `sp.prais(..., method="corc")`. `Example-ARCH.R` uses share prices from
 # Yahoo Finance, which change whenever Yahoo revises its adjusted prices;
 # it is not repeated here.
+#
+# Original code for this chapter:
+# [`URfIE-downloads/12/`](original/URfIE-downloads/12/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

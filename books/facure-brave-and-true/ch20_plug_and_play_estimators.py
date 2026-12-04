@@ -36,6 +36,10 @@
 #
 # The random train/test splits (`np.random.seed(123)`) are written to the
 # data cache for the do-file.
+#
+# Original code for this chapter:
+# [`20-Plug-and-Play-Estimators.ipynb`](original/causal-inference-for-the-brave-and-true/20-Plug-and-Play-Estimators.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

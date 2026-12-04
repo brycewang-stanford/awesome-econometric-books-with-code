@@ -15,6 +15,12 @@
 # around the Alphabet announcement of 10 August 2015, and a panel event
 # study. [`stata/ch17.do`](stata/ch17.do) runs the chapter's Stata code;
 # [`parity/PARITY.md`](parity/PARITY.md) compares.
+#
+# Original code for this chapter:
+# [`EventStudies.do`](original/EventStudies.do),
+# [`EventStudies.py`](original/EventStudies.py) and
+# [`EventStudies.R`](original/EventStudies.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -35,6 +35,9 @@
 # latter refuses `cluster=`), so both sides use model-based standard errors;
 # the estimates are the same. `dfmethod(kroger)` and `margins` after
 # `xtreg, mle` are not ported.
+#
+# Original code for this chapter: [`ch3.do`](original/ch3.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

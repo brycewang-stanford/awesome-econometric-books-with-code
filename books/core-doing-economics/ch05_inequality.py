@@ -30,6 +30,10 @@
 # the plug-in version. The book's numbers come from `gini_book` (NumPy); the
 # StatsPAI value is shown next to them, and the comparison with Stata
 # (`sec5_1_gini_sp`) records the factor.
+#
+# Original code for this chapter:
+# [`empirical_project_5.ipynb`](original/empirical_project_5.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

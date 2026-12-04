@@ -31,6 +31,10 @@
 # are not compared.
 #
 # Stata reference: [`stata/ch12.do`](stata/ch12.do); run this script first.
+#
+# Original code for this chapter:
+# [`T-3 Diff-in-Diff Minimum Wage Example.ipynb`](original/T/T-3%20Diff-in-Diff%20Minimum%20Wage%20Example.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

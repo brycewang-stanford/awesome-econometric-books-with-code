@@ -36,6 +36,9 @@
 # differ in the second decimal; both are printed, the latter is compared.
 # The book's Amisano–Giacomini test of log scores, which has no StatsPAI
 # counterpart, is printed only.
+#
+# Original code for this chapter: [`Chapter7/`](original/Chapter7/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

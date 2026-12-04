@@ -23,6 +23,9 @@
 # `model.predict(newdata)`. Every table of the book uses HC1 standard
 # errors (`vcovHC(..., type = "HC1")`), i.e. `robust="hc1"`; Stata
 # `vce(robust)`.
+#
+# Original code for this chapter: [`08-ch8.Rmd`](original/08-ch8.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

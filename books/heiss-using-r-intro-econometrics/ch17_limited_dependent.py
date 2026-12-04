@@ -26,6 +26,10 @@
 # | `glm(..., family=poisson)` / `quasipoisson` | `sp.poisson`, `sp.glm(..., scale="x2")` | `poisson`, `glm, scale(x2)` |
 # | `survreg(Surv(..., type="right"))` | `sp.intreg` | `intreg` |
 # | `sampleSelection::selection(..., method="2step")` | `sp.heckman` | `heckman, twostep` |
+#
+# Original code for this chapter:
+# [`URfIE-downloads/17/`](original/URfIE-downloads/17/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

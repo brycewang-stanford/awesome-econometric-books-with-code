@@ -21,6 +21,10 @@
 # estimated by 2SLS. The exogenous variables excluded from that equation, but
 # appearing elsewhere in the system, are its instruments. `sp.three_sls`
 # estimates the whole system at once.
+#
+# Original code for this chapter:
+# [`../heiss-using-python-intro-econometrics/original/16/`](../heiss-using-python-intro-econometrics/original/16/)
+# ([sources and licence](original/README.md)).
 
 # %%
 from types import SimpleNamespace

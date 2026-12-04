@@ -24,6 +24,10 @@
 # The Gini coefficient is the book's (plug-in) formula, as in Project 5,
 # which `sp.inequality_index` does not offer (it returns the bias-corrected
 # value, here 100/99 of the book's).
+#
+# Original code for this chapter:
+# [`empirical_project_12.ipynb`](original/empirical_project_12.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

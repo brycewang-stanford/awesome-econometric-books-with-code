@@ -24,6 +24,10 @@ None of the 5 is a wrong number in StatsPAI:
 | A factor loading close to zero, at the optimizer's tolerance | 1 ⚠️ | Chapter 11 |
 | The regression kink is not differentiable in the kink point; both optimizers stop short of the minimum, StatsPAI closer (sum of squares 3,738.2688 vs Stata's 3,738.2706, minimum 3,738.2673) | 1 ❌ | Chapter 23 |
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

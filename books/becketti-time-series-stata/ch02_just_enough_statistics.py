@@ -28,6 +28,9 @@
 #
 # The do-file's `count if country=="Iceland"A` is a typo that stops Stata
 # (`"Iceland"A` is invalid); it is left out.
+#
+# Original code for this chapter: [`juststata-4.do`](original/juststata-4.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

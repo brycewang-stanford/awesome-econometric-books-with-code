@@ -17,6 +17,10 @@
 # uses `lprobust` (local polynomial point estimates with robust bias
 # correction and their covariance across evaluation points), and the
 # `mtefe` estimates; StatsPAI has neither.
+#
+# Original code for this chapter: [`ch08.do`](original/ch08.do),
+# [`ch08.py`](original/ch08.py) and [`ch08.R`](original/ch08.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

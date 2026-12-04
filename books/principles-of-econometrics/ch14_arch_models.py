@@ -23,6 +23,9 @@
 # (α + γ·1[ε<0]) ε²: Stata's `tarch` term is on positive shocks, so
 # α = arch + tarch and γ = −tarch. The do-file converts Stata's estimates
 # to that form (`stata/pgjr.ado`).
+#
+# Original code for this chapter: [`chap14.do`](original/chap14.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

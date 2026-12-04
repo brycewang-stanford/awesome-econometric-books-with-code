@@ -18,6 +18,10 @@
 # are numbered by position: shock 1 belongs to the first variable.
 #
 # Left out: the graphs and the bootstrap bands of the impulse responses.
+#
+# Original code for this chapter: [`chapter15.do`](original/chapter15.do) and
+# the figure programs [`figure15_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -23,6 +23,10 @@
 # of the empirical application uses `HC3` in the book; we keep it
 # (`vce(hc3)` in Stata). StatsPAI keeps `I(x**2)` and `np.log(x)` terms of
 # the formula; the Stata run generates the same variables.
+#
+# Original code for this chapter:
+# [`Chapter8-NonlinearRegressions.qmd`](original/Chapter8-NonlinearRegressions.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

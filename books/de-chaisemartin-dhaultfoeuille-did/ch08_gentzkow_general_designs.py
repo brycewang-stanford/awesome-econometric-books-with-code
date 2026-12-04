@@ -25,6 +25,11 @@
 # with the same switchers at every horizon. It ends with the estimators that
 # assume lagged treatments do not matter (`did_multiplegt_stat`) and with the
 # "binarize and staggerize" shortcut.
+#
+# Original code for this chapter:
+# [`gentzkow et al 2011/solution.do`](original/cc_xd_didtextbook/Solutions/gentzkow%20et%20al%202011/solution.do)
+# and [`did_book/chapters/ch08.qmd`](original/did_book/chapters/ch08.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

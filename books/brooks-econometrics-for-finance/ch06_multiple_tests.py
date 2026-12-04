@@ -7,6 +7,10 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `test (ersandp = 1) (_cons = 1)` | `sp.test(fit, ["ersandp = 1", "Intercept = 1"])` |
+#
+# Original code for this chapter:
+# [`multi-hypothesis_CAPM.py`](original/src/chapter-06-multiple-hypothesis-tests/multi-hypothesis_CAPM.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

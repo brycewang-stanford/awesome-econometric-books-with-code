@@ -24,6 +24,10 @@
 # case") or interacted with year dummies (72 "stacked" instruments). The
 # two-step GMM estimator with a panel-robust weighting matrix is computed by
 # hand, as in the book's `panelgmm` program.
+#
+# Original code for this chapter:
+# [`mma22p1pangmm.do`](original/mma22p1pangmm.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

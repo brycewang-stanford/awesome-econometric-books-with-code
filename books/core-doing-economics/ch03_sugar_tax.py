@@ -21,6 +21,10 @@
 # store type and period and their changes, and t-tests of the price change
 # in large supermarkets. Part 3.2: average prices in the Berkeley and
 # non-Berkeley point-of-sale data.
+#
+# Original code for this chapter:
+# [`empirical_project_3.ipynb`](original/empirical_project_3.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -19,6 +19,10 @@
 #
 # Left out: the graphs and `mlexp`, which maximizes a likelihood written by the
 # user (StatsPAI has no generic maximum-likelihood command).
+#
+# Original code for this chapter:
+# [`mus210nonlinintro.do`](original/mus210nonlinintro.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

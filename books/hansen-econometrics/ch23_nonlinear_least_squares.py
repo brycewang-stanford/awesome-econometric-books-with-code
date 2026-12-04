@@ -17,6 +17,10 @@
 # [`stata/ch23.do`](stata/ch23.do) runs the author's `chapter23.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. `sp.nls` takes the
 # model as a Python function of the parameters.
+#
+# Original code for this chapter: [`chapter23.do`](original/chapter23.do) and
+# the figure programs [`figure23_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

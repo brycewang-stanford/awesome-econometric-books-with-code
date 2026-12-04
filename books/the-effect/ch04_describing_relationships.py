@@ -16,6 +16,12 @@
 # is the chapter's; the do-file [`stata/ch04.do`](stata/ch04.do) runs it and
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. Working women in
 # the Mroz data.
+#
+# Original code for this chapter:
+# [`DescribingRelationships.do`](original/DescribingRelationships.do),
+# [`DescribingRelationships.py`](original/DescribingRelationships.py) and
+# [`DescribingRelationships.R`](original/DescribingRelationships.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

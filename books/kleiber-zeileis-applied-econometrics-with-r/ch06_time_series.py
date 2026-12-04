@@ -18,6 +18,10 @@
 #
 # Classical decomposition, seasonal ARIMA modelling and forecasting, unit
 # roots and cointegration, structural change, and a GARCH model.
+#
+# Original code for this chapter:
+# [`Ch-TimeSeries.R`](original/demo/Ch-TimeSeries.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

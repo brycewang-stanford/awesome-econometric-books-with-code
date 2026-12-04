@@ -23,6 +23,10 @@
 # (`parks_metadata_raw`), and looks for positivity problems. The chapter is
 # data preparation (dplyr in the book, pandas here); the results are the
 # tables the book prints.
+#
+# Original code for this chapter:
+# [`07-prep-data.qmd`](original/chapters/07-prep-data.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -16,6 +16,10 @@
 # units; the same loops are written here in NumPy (the propensity scores,
 # regressions, t-tests and `teffects` come from StatsPAI). `predict` and
 # `gen` store floats, hence the `f32` round trips.
+#
+# Original code for this chapter: [`ch03.do`](original/ch03.do),
+# [`ch03.py`](original/ch03.py) and [`ch03.R`](original/ch03.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

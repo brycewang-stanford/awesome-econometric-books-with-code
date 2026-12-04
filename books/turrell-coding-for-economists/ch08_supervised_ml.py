@@ -34,6 +34,9 @@
 # The support vector regression, Gaussian process and support vector
 # classifier later in the chapter have no StatsPAI counterpart and are
 # left out.
+#
+# Original code for this chapter: [`ml-sup.ipynb`](original/ml-sup.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

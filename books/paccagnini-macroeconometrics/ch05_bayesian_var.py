@@ -34,6 +34,9 @@
 # $\lambda_2$ is accepted but never used, so there is no extra
 # cross-variable shrinkage; and the constant's dummy row is $\lambda_4 =
 # 10^5$ (rather than $1/\lambda_4$), which pins the constants to zero.
+#
+# Original code for this chapter: [`Chapter5/`](original/Chapter5/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

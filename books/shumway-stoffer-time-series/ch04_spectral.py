@@ -42,6 +42,10 @@
 # spectrum of Example 4.22 (`spec.ic`), and astsa's `LagReg` and
 # `SigExtract` (Examples 4.28–4.29; the regression that ends Example 4.28
 # is here).
+#
+# Original code for this chapter:
+# [`textRcode.md`, Chapter 4](original/textRcode.md#chapter-4)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

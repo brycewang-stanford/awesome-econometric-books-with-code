@@ -21,6 +21,10 @@
 #
 # Stata reference: [`stata/ch07.do`](stata/ch07.do); run this script first,
 # it writes the 1,000,000 draws (seed 123) to the data cache.
+#
+# Original code for this chapter:
+# [`python-colliderbias-hollywood.ipynb`](original/CM2/python-colliderbias-hollywood.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

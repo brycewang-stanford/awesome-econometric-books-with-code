@@ -19,6 +19,11 @@
 # once and both programs read them: every replication is the same data set.
 # The book uses `set seed`, so its own numbers differ from these. Left out:
 # the power loop over samples of 10,000 to 25,000.
+#
+# Original code for this chapter: [`Simulation.do`](original/Simulation.do),
+# [`Simulation.py`](original/Simulation.py) and
+# [`Simulation.R`](original/Simulation.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

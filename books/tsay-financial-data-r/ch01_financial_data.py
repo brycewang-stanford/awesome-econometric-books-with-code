@@ -35,6 +35,10 @@
 # moment with divisor n, so the book's 0.0280 and 4.65 (excess kurtosis)
 # differ from these in the fourth digit. The tests below use the moment
 # (divisor n) definitions on both sides.
+#
+# Original code for this chapter:
+# [`ch1rscripts.txt`](original/ch1rscripts.txt)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

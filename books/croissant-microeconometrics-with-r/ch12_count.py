@@ -30,6 +30,9 @@
 # nine overview models, the rootograms, the log-normal mixing model and
 # the negative-binomial zero part of the hurdle model (no Stata or
 # StatsPAI counterpart), and `escount` (see §12.4).
+#
+# Original code for this chapter: [`count.qmd`](original/chapters/count.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

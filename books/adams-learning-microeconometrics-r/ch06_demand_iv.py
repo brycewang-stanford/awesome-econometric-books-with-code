@@ -28,6 +28,10 @@
 # **Skipped.** The Apple Cinnamon Cheerios study (6.5–6.6) uses
 # `dominicks.csv`, the Kilts Center's Dominick's scanner data prepared by
 # the author; it is not in the book's repositories and is not reproduced.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 1350–1500](original/LMMwR.R#L1350-L1500)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

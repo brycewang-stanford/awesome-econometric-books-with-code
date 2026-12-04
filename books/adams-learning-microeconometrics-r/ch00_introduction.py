@@ -20,6 +20,10 @@
 # |---|---|---|
 # | `lm(Unemployment.Rate ~ Minimum.Wage, data = x)` | `sp.regress("unemp ~ minwage", data=x)` | `regress unemp minwage` |
 # | `summary(lm1)[4]` | `fit.summary()` / `fit.params`, `fit.std_errors` | the coefficient table |
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 1–46](original/LMMwR.R#L1-L46)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -20,6 +20,10 @@
 #
 # `xtreg, fe vce(robust)` clusters on the panel unit:
 # `sp.panel(method="fe", cluster=unit)`.
+#
+# Original code for this chapter: [`chapter18.do`](original/chapter18.do) and
+# the figure programs [`figure18_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -23,6 +23,10 @@
 # its default bandwidth by a rule of thumb StatsPAI does not have:
 # where the book leaves the bandwidth to `lpoly`, StatsPAI's own default is
 # used and the difference is shown.
+#
+# Original code for this chapter: [`ch06.do`](original/ch06.do),
+# [`ch06.py`](original/ch06.py) and [`ch06.R`](original/ch06.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

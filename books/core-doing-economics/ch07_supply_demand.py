@@ -20,6 +20,10 @@
 # plots them; Part 7.2 draws supply and demand curves from Suits's
 # published equations, with no estimation. The numbers to check are the
 # levels themselves, summarised here with `sp.sumstats`.
+#
+# Original code for this chapter:
+# [`empirical_project_7.ipynb`](original/empirical_project_7.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

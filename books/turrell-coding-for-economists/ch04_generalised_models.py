@@ -25,6 +25,10 @@
 # | `sec4_7_ols` | `smf.ols` | `sp.regress` | `regress` |
 # | `sec4_8_rolling_*` | `RollingOLS(window=25)` | `sp.rolling` | `rolling, window(25)` |
 # | `sec4_9_recursive_*` | `sm.RecursiveLS` | `sp.rolling(recursive=True)` | `rolling, recursive` |
+#
+# Original code for this chapter:
+# [`econmt-generalised-models.ipynb`](original/econmt-generalised-models.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

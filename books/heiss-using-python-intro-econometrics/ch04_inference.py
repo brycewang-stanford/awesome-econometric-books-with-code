@@ -18,6 +18,9 @@
 # `sp.test(model, [...])` is Stata's `test`: it takes the same list of
 # restrictions as the book's `results.f_test(...)` and returns the F
 # statistic and its p-value.
+#
+# Original code for this chapter: [`04/`](original/04/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -21,6 +21,10 @@
 # Angrist and Imbens (2002) (`jtpa.raw`), both from the Angrist Data Archive.
 # Tables 4.1.3, 4.4.2–4.4.3 and 4.6.1 (Vietnam draft lottery, Angrist–Evans
 # SAS files) and the Monte Carlo Figures 4.6.1–4.6.3 are not covered.
+#
+# Original code for this chapter: [`AK1991/`](original/AK1991/) and
+# [`mc_2sls.do`](original/mc_2sls.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

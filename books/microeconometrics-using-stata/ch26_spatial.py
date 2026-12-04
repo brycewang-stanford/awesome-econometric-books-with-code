@@ -22,6 +22,10 @@
 # neighbors, and the matrix is divided by its largest eigenvalue (it matches
 # Stata's to 3e-16). Left out: maps, `spdistance`, Conley's `x_ols` and
 # `spivregress`.
+#
+# Original code for this chapter:
+# [`mus226spatial.do`](original/mus226spatial.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

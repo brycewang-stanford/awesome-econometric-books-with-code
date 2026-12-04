@@ -10,6 +10,10 @@
 # |---|---|
 # | `summarize x, detail` | `sp.sumstats(df, stats=[...], output="numeric")` |
 # | `pwcorr x y` | `df.corr()` (pandas) |
+#
+# Original code for this chapter:
+# [`src/chapter-02-data-management/`](original/src/chapter-02-data-management/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -15,6 +15,9 @@
 # (Tables 13.1–13.2), with
 # [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). Stata
 # reference: [`stata/ch13.do`](stata/ch13.do).
+#
+# Original code for this chapter: [`ch13.do`](original/ch13/ch13.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

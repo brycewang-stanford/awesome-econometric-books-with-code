@@ -16,6 +16,10 @@
 # and polynomial effects. The do-file [`stata/ch20.do`](stata/ch20.do) runs
 # the author's `chapter20.do`; [`parity/PARITY.md`](parity/PARITY.md) compares
 # the two.
+#
+# Original code for this chapter: [`chapter20.do`](original/chapter20.do) and
+# the figure programs [`figure20_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

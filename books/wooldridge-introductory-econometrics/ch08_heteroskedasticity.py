@@ -20,6 +20,10 @@
 # Heteroskedasticity-robust standard errors follow Stata's `robust` option,
 # which is HC1 (`robust="hc1"` in StatsPAI). Weights passed to `sp.regress`
 # are analytic weights, the same as Stata's `[aw=]`.
+#
+# Original code for this chapter:
+# [`../heiss-using-python-intro-econometrics/original/08/`](../heiss-using-python-intro-econometrics/original/08/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

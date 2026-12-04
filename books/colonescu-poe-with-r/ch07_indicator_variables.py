@@ -21,6 +21,9 @@
 # south:(educ + black*female)`. `anova(small, big)` for nested models is
 # `sp.test(big, [...])` on the added terms (the same F); the Chow test is
 # that F for all the `south` terms.
+#
+# Original code for this chapter: [`ch07_indvars.R`](original/ch07_indvars.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

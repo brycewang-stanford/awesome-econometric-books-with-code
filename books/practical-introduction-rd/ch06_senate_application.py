@@ -23,6 +23,12 @@
 # The score `X` is the Democratic party's margin of victory in a Senate
 # election at *t*; the outcome `Y` is its vote share in the following
 # election for the same seat (*t* + 6 years).
+#
+# Original code for this chapter:
+# [`CIT_2020_CUP_senate.do`](original/CIT_2020_CUP/CIT_2020_CUP_senate.do),
+# [`CIT_2020_CUP_senate.py`](original/CIT_2020_CUP/CIT_2020_CUP_senate.py) and
+# [`CIT_2020_CUP_senate.R`](original/CIT_2020_CUP/CIT_2020_CUP_senate.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

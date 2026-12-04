@@ -17,6 +17,12 @@
 # `mma08p3diagnostics.do`; the Stata reference run is
 # [`stata/ch08.do`](stata/ch08.do). All three use generated Poisson data
 # (the book's ASCII files).
+#
+# Original code for this chapter:
+# [`mma08p1cmtests.do`](original/mma08p1cmtests.do),
+# [`mma08p2nonnested.do`](original/mma08p2nonnested.do) and
+# [`mma08p3diagnostics.do`](original/mma08p3diagnostics.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

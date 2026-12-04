@@ -21,6 +21,10 @@
 # have data: adjusting for past profits in a toy consultancy example, and a
 # simulation of selection bias when only customers who answer a survey are
 # observed.
+#
+# Original code for this chapter:
+# [`03-Graphical-Models.ipynb`](original/causal-inference-in-python/03-Graphical-Models.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

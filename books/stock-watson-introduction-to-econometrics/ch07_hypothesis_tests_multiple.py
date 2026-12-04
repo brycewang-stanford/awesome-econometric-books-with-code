@@ -21,6 +21,10 @@
 # vce
 # test str expn_stu
 # ```
+#
+# Original code for this chapter:
+# [`ch7_caschools.do`](original/ch07/ch7_caschools.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

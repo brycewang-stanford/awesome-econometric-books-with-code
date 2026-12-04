@@ -29,6 +29,10 @@
 #
 # **Not covered.** The simulated data sets (R's random numbers), `loess`
 # smooths and the plots.
+#
+# Original code for this chapter:
+# [`regression-troubleshooting.R`](original/regression-troubleshooting.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

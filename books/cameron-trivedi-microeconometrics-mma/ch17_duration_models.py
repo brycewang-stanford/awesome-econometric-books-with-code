@@ -23,6 +23,12 @@
 # summarizes those columns with `summarize`. The same columns are built here
 # from `sp.survival.kaplan_meier`'s table, so the two runs compare the whole
 # curves and the values at a few chosen times.
+#
+# Original code for this chapter: [`mma17p1km.do`](original/mma17p1km.do),
+# [`mma17p2kmextra.do`](original/mma17p2kmextra.do),
+# [`mma17p3weib.do`](original/mma17p3weib.do) and
+# [`mma17p4duration.do`](original/mma17p4duration.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

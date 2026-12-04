@@ -22,6 +22,9 @@
 # correlate str testscr
 # regress testscr str, r
 # ```
+#
+# Original code for this chapter: [`SW_4E_ch4.do`](original/ch04/SW_4E_ch4.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -20,6 +20,20 @@
 # them collinear, so the parity check compares the coefficients the book
 # reports: the treatment effect, the event-study leads and lags, and the
 # repeal-by-year interactions.
+#
+# Original code for this chapter:
+# [`abortion_dd.do`](original/Do/abortion_dd.do),
+# [`abortion_dd2.do`](original/Do/abortion_dd2.do),
+# [`abortion_ddd.do`](original/Do/abortion_ddd.do),
+# [`abortion_ddd2.do`](original/Do/abortion_ddd2.do),
+# [`baker.do`](original/Do/baker.do),
+# [`castle_1.do`](original/Do/castle_1.do),
+# [`castle_2.do`](original/Do/castle_2.do),
+# [`castle_3.do`](original/Do/castle_3.do),
+# [`castle_4.do`](original/Do/castle_4.do) and
+# [`castle_5.do`](original/Do/castle_5.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 import matplotlib.pyplot as plt

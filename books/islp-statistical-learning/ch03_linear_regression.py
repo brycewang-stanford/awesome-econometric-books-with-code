@@ -18,6 +18,10 @@
 #
 # The lab builds design matrices with `ISLP.models.ModelSpec` and fits them
 # with statsmodels `OLS`; here the same models are StatsPAI formulas.
+#
+# Original code for this chapter:
+# [`Ch03-linreg-lab.ipynb`](original/Ch03-linreg-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

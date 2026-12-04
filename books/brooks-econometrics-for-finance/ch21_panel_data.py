@@ -15,6 +15,10 @@
 # linearmodels' `PooledOLS` in the guide divides the residual sum of
 # squares by n rather than n − k; the difference in the pooled standard
 # error is a factor √(n / (n − 2)), below 1e-4 here.
+#
+# Original code for this chapter:
+# [`panelex.py.py`](original/src/chapter-21-panel-data/panelex.py.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

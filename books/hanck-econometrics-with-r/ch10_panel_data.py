@@ -31,6 +31,9 @@
 # $\sqrt{\frac{n/(n-k)}{G/(G-1) \cdot (N-1)/(N-K)}}$ (about 1%; for example
 # 0.2888 against Stata's 0.2919 for the beer tax with state effects). The
 # coefficients are identical.
+#
+# Original code for this chapter: [`10-ch10.Rmd`](original/10-ch10.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -19,6 +19,10 @@
 #
 # Critical values and p-values from the normal and t distributions are
 # plain `scipy.stats` arithmetic (Stata's `invnormal`, `normal`, `ttail`).
+#
+# Original code for this chapter:
+# [`Chapter5-LinearRegressionOneRegressorInference.qmd`](original/Chapter5-LinearRegressionOneRegressorInference.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -2,10 +2,11 @@
 
 Yves Croissant and Giovanni Millo,
 [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160)
-(Wiley, 2018). The book's code is published in the `\examples` section of
-the help page of each dataset in the authors' R package
-[pder](https://cran.r-project.org/package=pder) (copied unchanged into
-[`original/man/`](original/man/)). That code uses `plm`, `pglm`, `splm`,
+(Wiley, 2018). The book's R code, one file per chapter from Wiley's
+companion site, is copied unchanged into [`original/Codes/`](original/Codes/);
+the `\examples` section of the help page of each dataset in the authors' R
+package [pder](https://cran.r-project.org/package=pder) repeats it
+([`original/man/`](original/man/)). That code uses `plm`, `pglm`, `splm`,
 `survival`, `lmtest`, `sandwich` and `msm`. Here every example that
 produces an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked

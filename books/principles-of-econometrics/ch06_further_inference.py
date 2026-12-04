@@ -18,6 +18,9 @@
 #
 # Restricted least squares (`cnsreg`) is `sp.cnsreg`, with the restrictions
 # written as for `sp.test`.
+#
+# Original code for this chapter: [`chap06.do`](original/chap06.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

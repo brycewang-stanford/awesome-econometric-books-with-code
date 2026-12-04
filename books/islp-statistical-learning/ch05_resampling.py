@@ -19,6 +19,10 @@
 # samples are drawn as in the lab (scikit-learn's `train_test_split`,
 # `KFold` and `ShuffleSplit`, NumPy's `default_rng`) and saved, so that the
 # Stata run uses the very same rows.
+#
+# Original code for this chapter:
+# [`Ch05-resample-lab.ipynb`](original/Ch05-resample-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

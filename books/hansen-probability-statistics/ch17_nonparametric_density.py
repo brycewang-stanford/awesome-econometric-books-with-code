@@ -19,6 +19,9 @@
 #
 # Figure 17.2 (the kernel functions) and Figure 17.4 (the smoothing bias of a
 # known normal mixture) plot formulas and use no data; they are not ported.
+#
+# Original code for this chapter: the figure programs
+# [`figure17_*.R`](original/) ([sources and licence](original/README.md)).
 
 # %%
 import warnings

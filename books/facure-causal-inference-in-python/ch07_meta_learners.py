@@ -31,6 +31,10 @@
 # does not have) and the toy plots of the X-learner (illustrations of
 # LightGBM fits). Gain curves use `sp.cate_gain_curve(normalize=False)` (see
 # Chapter 6), not fklearn's relative curve.
+#
+# Original code for this chapter:
+# [`07-Meta-Learners.ipynb`](original/causal-inference-in-python/07-Meta-Learners.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

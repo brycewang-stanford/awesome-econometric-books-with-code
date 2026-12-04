@@ -35,6 +35,9 @@
 # random; the book's single-equation "BVAR" is its own closed form and is
 # covered by Chapter 5. The book's training sets also include targets
 # $y_{s+h}$ dated after the forecast origin when $h = 4$; that is kept.
+#
+# Original code for this chapter: [`Chapter9/`](original/Chapter9/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

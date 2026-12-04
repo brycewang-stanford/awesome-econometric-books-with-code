@@ -26,6 +26,10 @@
 # curve (`kuznets`) and marginal effects. Not compared: `poly()`'s
 # orthogonal polynomials (the book shows they give the same fit as the raw
 # polynomial, which is compared) and `datagrid()` displays.
+#
+# Original code for this chapter:
+# [`coefficients.qmd`](original/chapters/coefficients.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

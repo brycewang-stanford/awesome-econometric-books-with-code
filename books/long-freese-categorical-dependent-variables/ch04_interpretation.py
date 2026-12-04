@@ -31,6 +31,10 @@
 # For `atmeans`, factor variables are entered as numeric indicator columns
 # (`a2`, `a3` for `i.agecat`): the mean of an indicator is the share that
 # Stata's `atmeans` uses, and the coefficients are those of `C(agecat)`.
+#
+# Original code for this chapter:
+# [`rm3ch4-interp.do`](original/rm3ch4-interp.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

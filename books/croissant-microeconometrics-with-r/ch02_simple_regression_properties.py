@@ -26,6 +26,10 @@
 # Not compared: the simulations of Section 2.1–2.2 (R's random draws of the
 # sampling distribution of the slope; no estimator beyond the hand formula
 # of Chapter 1), the figures, and `qnorm` / `pnorm` / `qt` lookups.
+#
+# Original code for this chapter:
+# [`simple_regression_properties.qmd`](original/chapters/simple_regression_properties.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

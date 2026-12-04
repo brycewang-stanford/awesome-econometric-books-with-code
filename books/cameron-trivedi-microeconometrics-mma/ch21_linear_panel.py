@@ -25,6 +25,14 @@
 # individual drawn twice enters as two panels (Stata's `idcluster()`), the
 # rule of the reference run; Stata 8's `bootstrap, cluster(id)`, which the
 # book used, kept one panel identifier for both copies.
+#
+# Original code for this chapter:
+# [`mma21p1panbasic.do`](original/mma21p1panbasic.do),
+# [`mma21p1panfeandre.do`](original/mma21p1panfeandre.do),
+# [`mma21p2panmanual.do`](original/mma21p2panmanual.do),
+# [`mma21p3panresiduals.do`](original/mma21p3panresiduals.do) and
+# [`mma21p4pangls.do`](original/mma21p4pangls.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

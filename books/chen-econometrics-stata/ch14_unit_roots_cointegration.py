@@ -22,6 +22,9 @@
 # (Stata's and NumPy's random numbers differ); the book's 1,000 replications
 # of 1,000 steps and its 10,000-step walks are kept. Section 14.7 and the
 # `tsline` / `kdensity` / `vecstable, graph` commands are graphs only.
+#
+# Original code for this chapter: [`Chapter_14.do`](original/Chapter_14.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

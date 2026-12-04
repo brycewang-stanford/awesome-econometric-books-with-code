@@ -19,6 +19,10 @@
 # no discriminant analysis, naive Bayes or nearest-neighbour classifier, so
 # those cells keep the lab's scikit-learn code (scikit-learn is a StatsPAI
 # dependency); Stata's `discrim` checks them.
+#
+# Original code for this chapter:
+# [`Ch04-classification-lab.ipynb`](original/Ch04-classification-lab.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

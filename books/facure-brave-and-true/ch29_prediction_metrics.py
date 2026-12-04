@@ -27,6 +27,10 @@
 # The book splits the data without a seed; here `random_state=123`. The
 # simulated data and the split are written to the data cache for the
 # do-file.
+#
+# Original code for this chapter:
+# [`Prediction-Metrics-For-Causal-Models.ipynb`](original/causal-inference-for-the-brave-and-true/Prediction-Metrics-For-Causal-Models.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

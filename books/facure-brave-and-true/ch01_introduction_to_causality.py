@@ -19,6 +19,10 @@
 # The chapter simulates tablets in schools (`np.random.seed(123)`) and works
 # through a table of potential outcomes. The simulated data are written to
 # the data cache so that the do-file uses the same draws.
+#
+# Original code for this chapter:
+# [`01-Introduction-To-Causality.ipynb`](original/causal-inference-for-the-brave-and-true/01-Introduction-To-Causality.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

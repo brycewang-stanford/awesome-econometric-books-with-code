@@ -28,6 +28,10 @@
 #
 # AIC and BIC follow Stata's convention (see Chapter 6): R's are larger by
 # 2 and by `log(N)`.
+#
+# Original code for this chapter:
+# [`ch09_time-series-stationary-variables.R`](original/ch09_time-series-stationary-variables.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

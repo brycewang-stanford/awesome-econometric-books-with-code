@@ -21,6 +21,9 @@
 # standard errors use N rather than N − K, as Stata's default.
 # `sp.estat(..., "firststage")` and `"overid"` are `estat firststage` and
 # `estat overid`.
+#
+# Original code for this chapter: [`chap10.do`](original/chap10.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

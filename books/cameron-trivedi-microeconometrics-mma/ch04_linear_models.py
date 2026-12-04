@@ -20,6 +20,12 @@
 # The generated data of Sections 4.5 and 4.8 are read from the ASCII files
 # the authors wrote with `outfile` (`mma04p1wls.asc`, `mma04p3iv.asc`), so
 # both programs fit the book's own draws.
+#
+# Original code for this chapter: [`mma04p1wls.do`](original/mma04p1wls.do),
+# [`mma04p2qreg.do`](original/mma04p2qreg.do),
+# [`mma04p3iv.do`](original/mma04p3iv.do) and
+# [`mma04p4ivweak.do`](original/mma04p4ivweak.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -23,6 +23,11 @@
 # cluster). Table 24.3: pharmacy visits (Poisson; Poisson with gamma
 # random effects and with commune fixed effects). The cluster bootstraps
 # (500 and 50 resamples of communes) use the shared draws of `mma_sim.py`.
+#
+# Original code for this chapter:
+# [`mma24p1olscluster.do`](original/mma24p1olscluster.do) and
+# [`mma24p2poiscluster.do`](original/mma24p2poiscluster.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

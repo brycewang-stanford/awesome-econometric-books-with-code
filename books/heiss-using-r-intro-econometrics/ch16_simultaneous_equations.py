@@ -20,6 +20,10 @@
 # `AER::ivreg` and `systemfit(..., method="2SLS")`; here `sp.ivreg`, Stata
 # `ivregress 2sls ..., small`), then the system by three stage least squares
 # (`systemfit(..., method="3SLS")`; `sp.three_sls`, Stata `reg3`).
+#
+# Original code for this chapter:
+# [`URfIE-downloads/16/`](original/URfIE-downloads/16/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

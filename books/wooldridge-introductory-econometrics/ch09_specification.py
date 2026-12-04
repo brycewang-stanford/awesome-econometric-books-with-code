@@ -16,6 +16,10 @@
 # Each example lists the Stata command it replaces; the do-file
 # [`stata/ch09.do`](stata/ch09.do) runs the same examples, and
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two number by number.
+#
+# Original code for this chapter:
+# [`upfie/Python/09/`](original/upfie/Python/09/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

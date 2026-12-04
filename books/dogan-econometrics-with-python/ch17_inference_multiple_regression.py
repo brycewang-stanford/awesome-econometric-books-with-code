@@ -24,6 +24,10 @@
 # with $n-k-1$ degrees of freedom, as Stata's `regress, vce(robust)`. The
 # book's normal-based numbers are computed from the same estimates and
 # standard errors below.
+#
+# Original code for this chapter:
+# [`Chapter7-MultipleRegressionInference.qmd`](original/Chapter7-MultipleRegressionInference.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

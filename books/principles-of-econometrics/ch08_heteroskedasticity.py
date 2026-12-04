@@ -21,6 +21,9 @@
 # (the maximum-likelihood and two-step estimators of the multiplicative
 # heteroskedasticity model); the feasible GLS steps the book derives by hand
 # are below.
+#
+# Original code for this chapter: [`chap08.do`](original/chap08.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

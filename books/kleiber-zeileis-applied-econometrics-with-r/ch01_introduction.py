@@ -18,6 +18,9 @@
 #
 # Two first examples: the demand for economics journals, and a wage
 # equation fitted by least squares and by quantile regression.
+#
+# Original code for this chapter: [`Ch-Intro.R`](original/demo/Ch-Intro.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

@@ -18,6 +18,11 @@
 # programs are in RATS; [`stata/ch15.do`](stata/ch15.do) translates them for
 # the Stata reference run. RATS's robust standard errors have no N/(N−K)
 # correction (`robust="hc0"`), which gives the numbers printed in the book.
+#
+# Original code for this chapter:
+# [`Beat_Market.rpf`](original/ch15/Beat_Market.rpf) and
+# [`ch15_replication_files.rpf`](original/ch15/ch15_replication_files.rpf)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

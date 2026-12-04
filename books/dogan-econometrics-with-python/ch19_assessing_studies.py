@@ -23,6 +23,10 @@
 # `<cache>/sim/`, where the Stata run reads them. The simulations use
 # classical standard errors (`regress`), the Massachusetts models `HC1`
 # (`vce(robust)`).
+#
+# Original code for this chapter:
+# [`Chapter9-AssessingStudies.qmd`](original/Chapter9-AssessingStudies.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

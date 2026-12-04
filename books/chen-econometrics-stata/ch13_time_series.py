@@ -27,6 +27,9 @@
 # `varwle`, `varlmar`, `varstable`, `vargranger` and `fcast compute`;
 # `sp.varsoc` is `varsoc`. Stata's `gen` and `predict` store floats, hence
 # the `f32` round trips.
+#
+# Original code for this chapter: [`Chapter_13.do`](original/Chapter_13.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -20,6 +20,10 @@
 # it differences every variable within an entity between consecutive periods
 # and fits the differenced equation with a constant, as `plm` does (without
 # `constant=True` the differenced equation has none).
+#
+# Original code for this chapter:
+# [`URfIE-downloads/13/`](original/URfIE-downloads/13/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

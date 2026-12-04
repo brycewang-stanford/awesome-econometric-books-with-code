@@ -20,6 +20,10 @@
 # 1930–39 (`asciiqob.txt`, Angrist Data Archive), and the Dehejia–Wahba
 # NSW/CPS files with the authors' `Dehejia-Wahba.do` (MHE Data Archive).
 # Tables 3.2.1 (NLSY) and 3.3.1 (Angrist 1998, SAS-only data) are not covered.
+#
+# Original code for this chapter:
+# [`Dehejia-Wahba.do`](original/Dehejia-Wahba.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

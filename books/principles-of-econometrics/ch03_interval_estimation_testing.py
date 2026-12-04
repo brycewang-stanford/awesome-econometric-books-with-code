@@ -15,6 +15,9 @@
 # re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # The do-file [`stata/ch03.do`](stata/ch03.do) runs Adkins and Hill's
 # `chap03.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+#
+# Original code for this chapter: [`chap03.do`](original/chap03.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

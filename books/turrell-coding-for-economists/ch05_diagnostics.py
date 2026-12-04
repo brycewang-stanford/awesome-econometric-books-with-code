@@ -24,6 +24,10 @@
 # | `sec5_5_*` | `binsreg.binsreg` | `sp.binscatter(method="binsreg")` | `binsreg` |
 # | `sec5_6_boxcox` | `st.boxcox(hp)` | `sp.boxcox("hp ~ 1")` | `boxcox hp, model(lhsonly)` |
 # | `sec5_7_spec_*` | `specification_curve.SpecificationCurve` | `sp.spec_curve` | a `regress` per specification |
+#
+# Original code for this chapter:
+# [`econmt-diagnostics.ipynb`](original/econmt-diagnostics.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 from itertools import combinations

@@ -25,6 +25,10 @@
 # of the formula `educ*exper + I(exper**2)`; R moves interactions to the
 # end, so positions such as `coef(mod4)[[4]]` differ. Coefficients are
 # taken by name here, as in the book's second version of the calculation.
+#
+# Original code for this chapter:
+# [`ch05_multiplereg.R`](original/ch05_multiplereg.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

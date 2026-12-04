@@ -20,6 +20,10 @@
 # Part 2.2: the mean, standard deviation, variance, minimum, maximum and
 # range across cities in each period, and t-tests of the period-1
 # difference between the two treatments.
+#
+# Original code for this chapter:
+# [`empirical_project_2.ipynb`](original/empirical_project_2.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -36,6 +36,10 @@
 #
 # Change-point detection with **ruptures** (on ONS productivity data and
 # a simulated signal) has no StatsPAI or Stata counterpart and is left out.
+#
+# Original code for this chapter:
+# [`time-series.ipynb`](original/time-series.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

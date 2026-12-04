@@ -13,6 +13,10 @@ compared: coefficients, standard errors, N, test statistics, means, counts
 and Monte Carlo summaries; relative difference ≤ 1e-4, mostly ≤ 1e-10. Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
+The original code the chapters follow is in [`original/`](original/), copied
+unchanged; its [`README.md`](original/README.md) names the sources and the
+licence, and each chapter script links the files it follows.
+
 ## Run it
 
 ```bash

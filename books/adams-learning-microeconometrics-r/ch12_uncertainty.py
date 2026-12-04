@@ -27,6 +27,10 @@
 #
 # The figures of the sampling distributions for samples of 10 to 10,000
 # (`sample_means`) are drawn only.
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 2725–2918](original/LMMwR.R#L2725-L2918)
+# ([sources and licence](original/README.md)).
 
 # %%
 from math import lgamma

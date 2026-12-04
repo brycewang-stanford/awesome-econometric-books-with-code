@@ -23,6 +23,15 @@
 # The histograms and density plots are drawn with matplotlib; the numbers
 # behind them (counts, means, medians, standard deviations, skewness) are
 # checked against Stata.
+#
+# Original code for this chapter:
+# [`ch03-city-size-japan/`](original/ch03-city-size-japan/),
+# [`ch03-distributions-height-income/`](original/ch03-distributions-height-income/),
+# [`ch03-football-home-advantage/`](original/ch03-football-home-advantage/),
+# [`ch03-hotels-europe-compare/`](original/ch03-hotels-europe-compare/),
+# [`ch03-hotels-vienna-explore/`](original/ch03-hotels-vienna-explore/) and
+# [`ch03-simulations/`](original/ch03-simulations/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

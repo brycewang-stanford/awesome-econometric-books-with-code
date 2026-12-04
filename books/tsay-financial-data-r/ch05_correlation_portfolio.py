@@ -37,6 +37,10 @@
 # chapter's data files. The skew-t GARCH (`cond.dist="sstd"`) and the GARCH
 # back-test that uses it: neither `sp.garch` nor Stata has a skew-t
 # distribution. Plots.
+#
+# Original code for this chapter: [`backtest.r`](original/backtest.r) and
+# [`ch5rscripts.txt`](original/ch5rscripts.txt)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -25,6 +25,9 @@
 # autocorrelations of Section 2.8 and 2.9. The plots themselves (time plots,
 # seasonal and subseries plots, scatterplots, lag plots) are drawn with
 # matplotlib only where they show one of those numbers.
+#
+# Original code for this chapter: [`02-graphics.py`](original/02-graphics.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

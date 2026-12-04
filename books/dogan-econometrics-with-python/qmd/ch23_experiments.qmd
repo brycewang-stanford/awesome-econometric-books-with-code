@@ -26,6 +26,10 @@ correction; here they are fitted with `sp.feols` and compared with Stata's
 nested in the clusters left out of K. The book's standard errors of those
 models are therefore a little smaller than the ones below.
 
+Original code for this chapter:
+[`Chapter13-Experiments.qmd`](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/Chapter13-Experiments.qmd)
+([sources and licence](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/README.md)).
+
 
 ```{python}
 import os

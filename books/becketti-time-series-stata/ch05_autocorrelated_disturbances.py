@@ -33,6 +33,11 @@
 # sample size and parameters) and written to `<cache>/sim/`; the do-file
 # reads the same draws. The numbers therefore differ from the book's printed
 # ones, but not between StatsPAI and Stata.
+#
+# Original code for this chapter: [`ar1-1.do`](original/ar1-1.do),
+# [`ar1-mdl1.do`](original/ar1-mdl1.do), [`ar1-mdl2.do`](original/ar1-mdl2.do)
+# and [`ar1-mdl3.do`](original/ar1-mdl3.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -15,6 +15,10 @@
 #
 # StatsPAI has no value-at-risk or extreme-value functions; the numbers
 # are computed with NumPy and SciPy, as in the guide.
+#
+# Original code for this chapter:
+# [`VaR_calculation.py`](original/src/chapter-25-VaR-calculation/VaR_calculation.py)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

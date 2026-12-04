@@ -23,6 +23,9 @@
 #
 # `vcovHC(type = "HC1")` scales the sandwich by $n/(n-k)$, which is what
 # Stata's `small` option adds to `vce(robust)`.
+#
+# Original code for this chapter: [`12-ch12.Rmd`](original/12-ch12.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

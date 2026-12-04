@@ -32,6 +32,13 @@
 # SAS's MCMC data augmentation) and written to the data cache, so that
 # Stata's `mi estimate` pools the same ten data sets: the comparison checks
 # Rubin's rules, not the random draws.
+#
+# Original code for this chapter:
+# [`mma27p1milinear.do`](original/mma27p1milinear.do),
+# [`mma27p2milinear.sas`](original/mma27p2milinear.sas),
+# [`mma27p3milogit.do`](original/mma27p3milogit.do) and
+# [`mma27p4milogit.sas`](original/mma27p4milogit.sas)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

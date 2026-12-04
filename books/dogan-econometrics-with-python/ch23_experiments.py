@@ -28,6 +28,10 @@
 # `reghdfe`, which applies G/(G − 1) · (N − 1)/(N − K) with the fixed effects
 # nested in the clusters left out of K. The book's standard errors of those
 # models are therefore a little smaller than the ones below.
+#
+# Original code for this chapter:
+# [`Chapter13-Experiments.qmd`](original/Chapter13-Experiments.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import os

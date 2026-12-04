@@ -15,6 +15,10 @@
 #
 # Long and Freese (2014), `rm3ch5-binary-esttestfit.do`, redone with
 # StatsPAI. Stata reference run: [`stata/ch05.do`](stata/ch05.do).
+#
+# Original code for this chapter:
+# [`rm3ch5-binary-esttestfit.do`](original/rm3ch5-binary-esttestfit.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -22,6 +22,10 @@
 # randomness and the nearest-neighbour distance function G against a
 # simulated Poisson pattern. Nothing is compared with Stata. Not ported:
 # the minimum bounding shapes, the alpha shape and DBSCAN (scikit-learn).
+#
+# Original code for this chapter:
+# [`08_point_pattern_analysis.qmd`](original/notebooks/08_point_pattern_analysis.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

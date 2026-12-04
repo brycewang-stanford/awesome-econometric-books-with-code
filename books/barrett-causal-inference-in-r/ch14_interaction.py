@@ -22,6 +22,10 @@
 # an exposure × season interaction and the ATE, ATT and ATC weights each
 # recover the three estimands. The chapter's DAGs of interaction are
 # diagrams only.
+#
+# Original code for this chapter:
+# [`14-interaction.qmd`](original/chapters/14-interaction.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -28,6 +28,16 @@
 # * **A geographic RD** (Keele and Titiunik 2015): voter turnout in 2008
 #   (`e2008g`) on either side of a New Jersey school-district border, with
 #   the voters' latitude and longitude as the two scores.
+#
+# Original code for this chapter:
+# [`CIT_2024_CUP_multiscore-geo.do`](original/CIT_2024_CUP/CIT_2024_CUP_multiscore-geo.do),
+# [`CIT_2024_CUP_multiscore-geo.py`](original/CIT_2024_CUP/CIT_2024_CUP_multiscore-geo.py),
+# [`CIT_2024_CUP_multiscore-geo.R`](original/CIT_2024_CUP/CIT_2024_CUP_multiscore-geo.R),
+# [`CIT_2024_CUP_multiscore-nongeo.do`](original/CIT_2024_CUP/CIT_2024_CUP_multiscore-nongeo.do),
+# [`CIT_2024_CUP_multiscore-nongeo.py`](original/CIT_2024_CUP/CIT_2024_CUP_multiscore-nongeo.py)
+# and
+# [`CIT_2024_CUP_multiscore-nongeo.R`](original/CIT_2024_CUP/CIT_2024_CUP_multiscore-nongeo.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

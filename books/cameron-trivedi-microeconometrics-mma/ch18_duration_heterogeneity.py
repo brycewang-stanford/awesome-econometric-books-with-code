@@ -29,6 +29,10 @@
 #
 # The book's exponential model with inverse-Gaussian frailty is commented
 # out of its program (it did not converge) and is not repeated.
+#
+# Original code for this chapter:
+# [`mma18p1heterogeneity.do`](original/mma18p1heterogeneity.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

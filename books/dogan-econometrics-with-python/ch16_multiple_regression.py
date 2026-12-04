@@ -18,6 +18,10 @@
 # the OLS estimators and the dummy variable trap, with
 # [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). Stata
 # reference: [`stata/ch16.do`](stata/ch16.do).
+#
+# Original code for this chapter:
+# [`Chapter6-MultipleRegression.qmd`](original/Chapter6-MultipleRegression.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

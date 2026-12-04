@@ -23,6 +23,10 @@
 # | `lm(y ~ x + w)` | `sp.regress("y ~ x + w", data=df)` | `regress y x w` |
 # | `cov(x, w)` | `np.cov(x, w)[0, 1]` | `correlate x w, covariance` |
 # | dual path `beta_tilde_hat - Delta_hat %*% gamma_hat` | NumPy | Mata |
+#
+# Original code for this chapter:
+# [`LMMwR.R`, lines 270–526](original/LMMwR.R#L270-L526)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

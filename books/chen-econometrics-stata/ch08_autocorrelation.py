@@ -27,6 +27,9 @@
 # | `newey y x, lag(3)` | `sp.regress(..., robust="newey", hac_lags=3)` |
 # | `prais y x, corc` / `prais y x` | `sp.prais(..., method="corc")` / `method="prais"` |
 # | `L.temp` | `sp.lag(d, "temp", 1, time="time")` |
+#
+# Original code for this chapter: [`Chapter_08.do`](original/Chapter_08.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

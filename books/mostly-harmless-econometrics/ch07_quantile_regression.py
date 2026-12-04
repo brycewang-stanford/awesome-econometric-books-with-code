@@ -21,6 +21,10 @@
 # Imbens 2002), both from the Angrist Data Archive. The quantile treatment
 # effects of Table 7.2.1 (Abadie's kappa-weighted estimator, Matlab code
 # only) are not covered.
+#
+# Original code for this chapter: [`AAI2002/`](original/AAI2002/) and
+# [`ACF2006/Programs/`](original/ACF2006/Programs/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -39,6 +39,10 @@
 # ATE and standard error that `sp.metalearner` reports come from a
 # cross-fitted AIPW score with random folds; the book does not compute them
 # and they are not compared.
+#
+# Original code for this chapter:
+# [`21-Meta-Learners.ipynb`](original/causal-inference-for-the-brave-and-true/21-Meta-Learners.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

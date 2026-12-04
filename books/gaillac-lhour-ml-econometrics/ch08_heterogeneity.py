@@ -42,6 +42,10 @@
 # book's causal and instrumental forests (R `grf`) are run here with
 # `sp.causal_forest` and `sp.iv_forest` on the book's random half, without
 # comparison.
+#
+# Original code for this chapter:
+# [`ch08_heterogeneity/`](original/ch08_heterogeneity/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

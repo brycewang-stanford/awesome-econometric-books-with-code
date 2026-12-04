@@ -22,6 +22,13 @@
 # Canadian university whose first-year GPA falls below a threshold are put on
 # academic probation. `X` is the GPA minus the threshold (it takes 429
 # distinct values), `T` probation, `nextGPA` the GPA in the next term.
+#
+# Original code for this chapter:
+# [`CIT_2024_CUP_discrete.do`](original/CIT_2024_CUP/CIT_2024_CUP_discrete.do),
+# [`CIT_2024_CUP_discrete.py`](original/CIT_2024_CUP/CIT_2024_CUP_discrete.py)
+# and
+# [`CIT_2024_CUP_discrete.R`](original/CIT_2024_CUP/CIT_2024_CUP_discrete.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

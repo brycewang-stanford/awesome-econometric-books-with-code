@@ -22,6 +22,10 @@
 # generator; here NumPy draws them with the same design (10,000 customers),
 # writes them to the cache, and the do-file reads the same rows, so the
 # numbers differ from the book's by simulation noise only.
+#
+# Original code for this chapter:
+# [`06-stats-models-ci.qmd`](original/chapters/06-stats-models-ci.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

@@ -19,6 +19,9 @@
 # The data are quarterly with consecutive rows. Lags and differences are
 # built with `sp.lag`, StatsPAI's counterpart of Stata's `L.` operator, on a
 # running quarter index `t`.
+#
+# Original code for this chapter: [`chap09.do`](original/chap09.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

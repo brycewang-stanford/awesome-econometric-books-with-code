@@ -21,6 +21,10 @@
 # (`gds_data` replaces geopandas and libpysal). The last section of the
 # book's chapter, local statistics on a population raster of Sao Paulo, needs
 # `rioxarray` and a 39 MB GeoTIFF and is not ported.
+#
+# Original code for this chapter:
+# [`07_local_autocorrelation.qmd`](original/notebooks/07_local_autocorrelation.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

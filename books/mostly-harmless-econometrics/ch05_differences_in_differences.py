@@ -21,6 +21,12 @@
 # `graderep.dta` with `graderep.do`; Autor (2003) `autor-jole-2003.dta` with
 # Autor's Table 7 program. Table 5.2.3 (Besley and Burgess 2004) is not
 # covered: the LSE data links are dead.
+#
+# Original code for this chapter: [`xstate.sas`](original/chapt4/xstate.sas),
+# [`graderep.do`](original/graderep.do),
+# [`check.sas`](original/njmin/check.sas) and
+# [`JOLEcluster-runs_table7.do`](original/table7/JOLEcluster-runs_table7.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

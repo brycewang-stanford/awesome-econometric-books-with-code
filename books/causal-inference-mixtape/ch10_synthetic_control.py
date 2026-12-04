@@ -30,6 +30,14 @@
 #       trunit(48) trperiod(1993) unitnames(state)
 #       mspeperiod(1985(1)1993) resultsperiod(1985(1)2000)
 # ```
+#
+# Original code for this chapter: [`synth_1.do`](original/Do/synth_1.do),
+# [`synth_3.do`](original/Do/synth_3.do),
+# [`synth_6.do`](original/Do/synth_6.do),
+# [`synth_7.do`](original/Do/synth_7.do) and
+# [`texas_synth.do`](original/Do/texas_synth.do)
+# ([sources and licence](original/README.md)). The R and Python versions have
+# the same names in [`R/`](original/R/) and [`python/`](original/python/).
 
 # %%
 import matplotlib.pyplot as plt

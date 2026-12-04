@@ -21,6 +21,9 @@
 # validity study re-estimates the California models on AER's
 # `MASchools`, with HC1 standard errors (`robust="hc1"`) and robust
 # $F$-tests (`sp.test`), as in the book's Table 9.2.
+#
+# Original code for this chapter: [`09-ch9.Rmd`](original/09-ch9.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

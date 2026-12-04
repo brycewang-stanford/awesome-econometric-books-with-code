@@ -23,6 +23,10 @@
 # standard deviation; the intercept-only model gives the numerator of the
 # stabilized weights. Like `broom::augment()`, the standard deviation is the
 # mean of the leave-one-out residual standard deviations (`.sigma`).
+#
+# Original code for this chapter:
+# [`12-other-exposures.qmd`](original/chapters/12-other-exposures.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

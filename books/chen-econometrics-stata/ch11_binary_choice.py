@@ -27,6 +27,9 @@
 #   "this row stands for `freq` identical observations", so for them the
 #   data are expanded to the 2,201 passengers (`expand freq` in Stata),
 #   which gives exactly the `[fweight=]` numbers.
+#
+# Original code for this chapter: [`Chapter_11.do`](original/Chapter_11.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -20,6 +20,10 @@
 # The data are Carpenter and Dobkin's (2009) death rates per 100,000 by age
 # in months around the 21st birthday, the US minimum legal drinking age (MLDA).
 # The book's RD regressions are ordinary least squares on these 48 age cells.
+#
+# Original code for this chapter:
+# [`master_cd_rd.do`](original/Chapter-4-Table-4-1-Fig-4-2-4-4-4-5/master_cd_rd.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

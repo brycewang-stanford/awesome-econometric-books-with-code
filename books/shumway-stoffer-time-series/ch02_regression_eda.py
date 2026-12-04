@@ -32,6 +32,10 @@
 # Examples 2.13–2.16 (moving average, kernel, lowess, smoothing splines),
 # for which StatsPAI has no function (`sp.tsfilter` offers the HP, BK, CF
 # and Butterworth filters); `stl` (Example 2.17) has no Stata counterpart.
+#
+# Original code for this chapter:
+# [`textRcode.md`, Chapter 2](original/textRcode.md#chapter-2)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

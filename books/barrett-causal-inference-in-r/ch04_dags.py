@@ -24,6 +24,10 @@
 # DAG that leaves out mood). `ggdag::simulate_data` draws a linear Gaussian
 # model with path coefficients uniform on (−0.6, 0.6); NumPy does the same
 # here (different draws from the book's) and the do-file reads the data.
+#
+# Original code for this chapter:
+# [`04-dags.qmd`](original/chapters/04-dags.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

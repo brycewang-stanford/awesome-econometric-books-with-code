@@ -32,6 +32,9 @@
 # command). The Panel VAR of Section 13.7.1 (`empirical_example_PanelVAR.py`)
 # simulates its panel inside the script and estimates it with the book's
 # own within-transformation code; StatsPAI has no panel VAR.
+#
+# Original code for this chapter: [`Chapter_13/`](original/Chapter_13/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

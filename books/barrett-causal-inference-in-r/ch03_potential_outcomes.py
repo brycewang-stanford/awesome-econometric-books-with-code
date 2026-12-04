@@ -22,6 +22,10 @@
 # assignments are the book's: they come from R's `rbinom` after the book's
 # `set.seed()` calls and are written out below, so the numbers are the
 # book's.
+#
+# Original code for this chapter:
+# [`03-po-counterfactuals.qmd`](original/chapters/03-po-counterfactuals.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

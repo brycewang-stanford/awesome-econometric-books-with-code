@@ -22,6 +22,10 @@
 # `cdeco` and graphs. Random draws (the simulated RD data, the fuzzy
 # treatment and the 2,000-row subsample) are shared with Stata through
 # `mus_data.py`.
+#
+# Original code for this chapter:
+# [`mus225treatext.do`](original/mus225treatext.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

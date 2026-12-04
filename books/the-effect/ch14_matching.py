@@ -18,6 +18,11 @@
 #
 # Not compared: the bootstrap of the hand-written estimator (random) and the
 # balance graph.
+#
+# Original code for this chapter: [`Matching.do`](original/Matching.do),
+# [`Matching.py`](original/Matching.py) and
+# [`Matching.R`](original/Matching.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

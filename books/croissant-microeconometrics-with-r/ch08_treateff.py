@@ -28,6 +28,10 @@
 # matching is compared) and the synthetic control for the Basque country
 # with `tidysynth` (its optimizer and predictor scaling are specific to
 # that package).
+#
+# Original code for this chapter:
+# [`treateff.qmd`](original/chapters/treateff.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

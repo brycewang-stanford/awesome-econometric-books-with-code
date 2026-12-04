@@ -21,6 +21,10 @@
 # distribution of Chile's scores. Part 6.2: means, standard deviations and
 # 95% error bars for five countries, and the overall score by ownership and
 # firm size in Brazil, Canada and the United States.
+#
+# Original code for this chapter:
+# [`empirical_project_6.ipynb`](original/empirical_project_6.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

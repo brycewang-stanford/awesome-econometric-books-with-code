@@ -29,6 +29,9 @@
 # estimator of the fixed-effects tobit (no StatsPAI or official Stata
 # command). Where a model has many factor dummies, the slopes the book
 # reports are compared.
+#
+# Original code for this chapter: [`Ch8.R`](original/Codes/Ch8.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

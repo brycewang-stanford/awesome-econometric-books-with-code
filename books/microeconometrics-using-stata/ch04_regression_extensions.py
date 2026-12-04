@@ -23,6 +23,10 @@
 # elasticities are written out for `sp.nlcom` and `sp.lincom`. The authors'
 # `rego` (a Shapley decomposition of R²) has no StatsPAI counterpart and is
 # not reproduced.
+#
+# Original code for this chapter:
+# [`mus204regext.do`](original/mus204regext.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

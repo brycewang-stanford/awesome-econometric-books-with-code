@@ -27,6 +27,10 @@
 # | one linear combination | `lincom jc - univ` | `r.lincom("jc - univ")` |
 # | joint (F) test | `test bavg hrunsyr rbisyr` | `sp.test(r, ["bavg = 0", ...])` |
 # | side-by-side table | `esttab` | `sp.regtable(r1, r2, ...)` |
+#
+# Original code for this chapter:
+# [`upfie/Python/04/`](original/upfie/Python/04/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

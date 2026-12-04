@@ -26,6 +26,10 @@
 # lag and error models and the Lagrange multiplier diagnostics of the OLS
 # fit, so that both estimators of each spatial model are compared with
 # Stata's `spregress`.
+#
+# Original code for this chapter:
+# [`11_regression.qmd`](original/notebooks/11_regression.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

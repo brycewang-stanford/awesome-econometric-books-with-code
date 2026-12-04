@@ -44,6 +44,10 @@
 #
 # **Not covered.** `eacf` (package TSA) and the long-memory estimates
 # (`fdGPH`, `fracdiff`): neither StatsPAI nor Stata has them. Plots.
+#
+# Original code for this chapter: [`backtest.r`](original/backtest.r) and
+# [`ch2rscripts.txt`](original/ch2rscripts.txt)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

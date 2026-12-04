@@ -16,6 +16,9 @@
 # with subsamples and linear hypothesis tests, with
 # [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # Stata reference: [`stata/ch05.do`](stata/ch05.do).
+#
+# Original code for this chapter: [`Chapter_05.do`](original/Chapter_05.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

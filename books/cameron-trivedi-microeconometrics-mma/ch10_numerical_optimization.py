@@ -21,6 +21,10 @@
 # (the inverse of minus the expected Hessian). This is arithmetic, not a
 # StatsPAI call; every StatsPAI estimator runs a Newton-type iteration of
 # this kind internally.
+#
+# Original code for this chapter:
+# [`mma10p1gradient.do`](original/mma10p1gradient.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

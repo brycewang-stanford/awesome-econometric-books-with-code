@@ -23,6 +23,10 @@
 # ρ. The densities are closed-form (SciPy's normal cdf and pdf; Stata's
 # `normal()` and `normalden()`). No estimation is involved, so there is no
 # StatsPAI call in this chapter.
+#
+# Original code for this chapter:
+# [`leeb-potscher.ipynb`](original/ch04_variable_selection/leeb-potscher.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

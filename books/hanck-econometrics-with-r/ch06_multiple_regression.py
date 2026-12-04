@@ -20,6 +20,9 @@
 # the others, R reports its coefficient as `NA`; `sp.regress` drops it (with
 # a warning) and Stata's `regress` marks it `o.` (omitted): the remaining
 # estimates are the same.
+#
+# Original code for this chapter: [`06-ch6.Rmd`](original/06-ch6.Rmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

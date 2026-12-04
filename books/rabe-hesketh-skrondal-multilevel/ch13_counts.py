@@ -39,6 +39,9 @@
 # ported: `mepoisson, vce(robust)`, the `gllamm` fits, the simulation
 # of 13.10 and the nonparametric maximum likelihood (`gllamm, ip(f)`) of the
 # lip-cancer data in 13.11.
+#
+# Original code for this chapter: [`ch13.do`](original/ch13.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

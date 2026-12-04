@@ -26,6 +26,9 @@
 # `sp.panel_fgls` (Stata's `xtgls`) allows heteroskedastic, AR(1) and
 # cross-sectionally correlated errors but not an unrestricted serial
 # covariance, and Stata has no such estimator either.
+#
+# Original code for this chapter: [`Ch5.R`](original/Codes/Ch5.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

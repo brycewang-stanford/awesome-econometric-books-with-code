@@ -18,6 +18,10 @@
 # The Datasaurus dozen (same correlation, different pictures) and the causal
 # quartet (same statistics, different causal structures: collider,
 # confounder, mediator, M-bias), from the datasauRus and quartets packages.
+#
+# Original code for this chapter:
+# [`05-not-just-a-stats-problem.qmd`](original/chapters/05-not-just-a-stats-problem.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

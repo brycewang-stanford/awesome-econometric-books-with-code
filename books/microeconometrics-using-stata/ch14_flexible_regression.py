@@ -18,6 +18,10 @@
 #
 # Left out: the simulated densities of 14.2, `npregress`, `fp`, `orthpoly`,
 # `lowess` and `gam` (StatsPAI has none of them), and `contrast`.
+#
+# Original code for this chapter:
+# [`mus214flexreg.do`](original/mus214flexreg.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

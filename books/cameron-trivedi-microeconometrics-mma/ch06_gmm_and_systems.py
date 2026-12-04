@@ -22,6 +22,11 @@
 # here the instrument $z$ is the constant 1. Replacing $x$ by its first-stage
 # fit and squaring it ("wrong" 2SLS) is inconsistent; NL2SLS instruments
 # $x^2$ itself.
+#
+# Original code for this chapter:
+# [`mma06p1nl2sls.lim`](original/mma06p1nl2sls.lim) and
+# [`mma06p2twostage.do`](original/mma06p2twostage.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import statspai as sp

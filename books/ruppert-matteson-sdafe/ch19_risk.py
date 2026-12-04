@@ -28,6 +28,9 @@
 # bootstrap: they need the maximum-likelihood fit of a t distribution
 # (`fitdistr(x, "t")`), which neither StatsPAI nor Stata provides; the
 # multivariate-t portfolio VaR; the Hill estimator plots.
+#
+# Original code for this chapter: [`risk.R`](original/risk.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

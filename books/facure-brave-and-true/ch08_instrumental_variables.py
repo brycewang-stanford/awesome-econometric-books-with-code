@@ -21,6 +21,10 @@
 # heteroskedasticity-robust standard errors without a small-sample factor
 # (HC0) by default; that is `sp.ivreg(..., robust="hc0")` and Stata's
 # `ivregress 2sls ..., vce(robust)`.
+#
+# Original code for this chapter:
+# [`08-Instrumental-Variables.ipynb`](original/causal-inference-for-the-brave-and-true/08-Instrumental-Variables.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

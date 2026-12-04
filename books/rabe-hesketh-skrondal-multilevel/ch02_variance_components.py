@@ -35,6 +35,9 @@
 # (`sp.panel` fails on an intercept-only formula; see the problem
 # report), and the empirical Bayes predictions of 2.11, which are listed,
 # not estimated.
+#
+# Original code for this chapter: [`ch2.do`](original/ch2.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import pandas as pd

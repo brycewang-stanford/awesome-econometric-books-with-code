@@ -20,6 +20,9 @@
 # OLS/probit steps. StatsPAI has the estimators: `sp.logit`, `sp.probit`,
 # `sp.tobit`, `sp.poisson`, `sp.glm`, `sp.intreg` (censored regression, as
 # Stata `intreg`), `sp.truncreg` and `sp.heckman`.
+#
+# Original code for this chapter: [`17/`](original/17/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

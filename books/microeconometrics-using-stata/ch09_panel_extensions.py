@@ -29,6 +29,10 @@
 # Left out: Hausman–Taylor (`xthtaylor`), panel-corrected standard errors
 # (`xtpcse`), `xtregar` and the second `xtabond2` / `xtdpd` specifications
 # (custom instrument sets) — StatsPAI has no counterpart.
+#
+# Original code for this chapter:
+# [`mus209panlinext.do`](original/mus209panlinext.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -14,6 +14,12 @@
 # Huntington-Klein, *The Effect*, Chapter 16, in StatsPAI: life expectancy and
 # GDP per capita (gapminder). [`stata/ch16.do`](stata/ch16.do) runs the
 # chapter's Stata code; [`parity/PARITY.md`](parity/PARITY.md) compares.
+#
+# Original code for this chapter:
+# [`FixedEffects.do`](original/FixedEffects.do),
+# [`FixedEffects.py`](original/FixedEffects.py) and
+# [`FixedEffects.R`](original/FixedEffects.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

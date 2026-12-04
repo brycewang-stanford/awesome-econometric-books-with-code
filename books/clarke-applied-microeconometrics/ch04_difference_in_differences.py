@@ -14,6 +14,10 @@
 # de Chaisemartin and D'Haultfœuille, Callaway and Sant'Anna, and Borusyak,
 # Jaravel and Spiess. Abadie et al. (2010): synthetic control and synthetic
 # difference-in-differences.
+#
+# Original code for this chapter: [`ch04.do`](original/ch04.do),
+# [`ch04.py`](original/ch04.py) and [`ch04.R`](original/ch04.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

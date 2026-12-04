@@ -31,6 +31,9 @@
 # **Sample.** The book reads the spreadsheet from row 6 (1959Q3) but labels
 # that row 1960Q1, so its "1960Q1–2019Q4" sample is in fact 1959Q3–2019Q2
 # (240 quarters); the same rows are used here.
+#
+# Original code for this chapter: [`Chapter6/`](original/Chapter6/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -17,6 +17,10 @@
 # [`stata/ch17.do`](stata/ch17.do) runs the author's `chapter17.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. Year-dummy
 # coefficients are not compared, and the listing of Table 17.1 is left out.
+#
+# Original code for this chapter: [`chapter17.do`](original/chapter17.do) and
+# the figure programs [`figure17_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

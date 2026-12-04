@@ -29,6 +29,9 @@
 # the trimmed (SCLS) estimator and `endogtest()`. For the control-function tobit, the
 # book's standard errors are corrected for the first step; here the
 # second-step tobit is compared with its usual standard errors.
+#
+# Original code for this chapter: [`tobit.qmd`](original/chapters/tobit.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

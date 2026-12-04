@@ -20,6 +20,11 @@
 # `sp.cnsreg` covers both estimators of the chapter: constrained least
 # squares and, with `method="emd"`, efficient minimum distance (which the
 # author computes in Mata).
+#
+# Original code for this chapter: [`chapter8.do`](original/chapter8.do),
+# [`chapter8.m`](original/chapter8.m), [`chapter8.R`](original/chapter8.R) and
+# the figure programs [`figure8_*.R`](original/)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

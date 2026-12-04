@@ -26,6 +26,9 @@
 # `sp.hausman` are `xtsum`, `xtserial`, `xtoverid` and `hausman`; the
 # Breusch–Pagan test `xttest0` is the `bp_lm_test()` method of a
 # random-effects fit.
+#
+# Original code for this chapter: [`Chapter_12.do`](original/Chapter_12.do)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

@@ -26,6 +26,9 @@
 # interpolation), which is `sp.sumstats`' default `percentile_method="linear"`;
 # the Stata run computes the same rule (`summarize, detail` would give its
 # own percentile definition).
+#
+# Original code for this chapter: [`Ch-Basics.R`](original/demo/Ch-Basics.R)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt

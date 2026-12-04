@@ -23,6 +23,10 @@
 # outcome on the difference, ratio and odds-ratio scales; a continuous
 # exposure; and a simulation where g-computation fails if the model is
 # wrong.
+#
+# Original code for this chapter:
+# [`13-g-comp.qmd`](original/chapters/13-g-comp.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import warnings

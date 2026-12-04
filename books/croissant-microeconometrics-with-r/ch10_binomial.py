@@ -35,6 +35,10 @@
 # no RESET form) and `endogtest()`. The ordered models
 # use the derived columns (`dindx`, `rhs1`, `catchup`, `dum_*`, ...) that
 # ship with `fin_reform`.
+#
+# Original code for this chapter:
+# [`binomial.qmd`](original/chapters/binomial.qmd)
+# ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np

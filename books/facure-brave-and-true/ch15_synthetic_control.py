@@ -31,6 +31,10 @@
 # (`e(W_weights)`), so, as in the Mixtape chapter of this repository, the
 # synthetic series compared below are built from the rounded weights; the
 # unrounded ones are printed beside them.
+#
+# Original code for this chapter:
+# [`15-Synthetic-Control.ipynb`](original/causal-inference-for-the-brave-and-true/15-Synthetic-Control.ipynb)
+# ([sources and licence](original/README.md)).
 
 # %%
 import matplotlib.pyplot as plt
