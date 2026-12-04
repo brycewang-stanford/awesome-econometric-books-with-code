@@ -8,6 +8,13 @@ own Stata code, chapter by chapter, re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18.
 
+This page covers the 1st edition. The 2nd edition, *Causal Inference: The
+Remix* (Yale University Press, 2026; [online](https://mixtape.scunning.com/)),
+reorganises the chapters (for example, a new chapter on complex
+difference-in-differences designs) and is not yet replicated here. Its R and
+Stata code is printed in the chapters and reads the same
+[scunning1975/mixtape](https://github.com/scunning1975/mixtape) data.
+
 **Parity with Stata: 312 / 312 results identical.** The comparison covers
 coefficients, standard errors, N, test statistics, synthetic-control weights,
 RMSPEs and placebo p-values. Full report:

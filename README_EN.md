@@ -370,7 +370,8 @@ identical to Stata out of the number compared.
 
 | Book | Authors | Code | Free online | StatsPAI replication (identical / compared) |
 |---|---|---|:-:|:-:|
-| [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 2nd ed. *The Remix*, 2026) | Cunningham | Python, R, Stata: [code](https://github.com/scunning1975/mixtape) | yes | [312 / 312](books/causal-inference-mixtape/) |
+| [*Causal Inference: The Mixtape*](https://mixtape-1ed.netlify.app/) (2021) | Cunningham | Python, R, Stata: [code and data](https://github.com/scunning1975/mixtape) | yes | [312 / 312](books/causal-inference-mixtape/) |
+| [*Causal Inference: The Remix*](https://mixtape.scunning.com/) (2nd ed. of *The Mixtape*, Yale University Press, 2026) | Cunningham | R, Stata: in [each chapter](https://mixtape.scunning.com/); [data](https://github.com/scunning1975/mixtape) (the RD chapter also uses [causal-inference-class](https://github.com/scunning1975/causal-inference-class)) | yes (online edition still being revised) |  |
 | [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | Python, R, Stata: [data](https://github.com/NickCH-K/causaldata) | yes | [141 / 142](books/the-effect/) |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | Python: [code](https://github.com/matheusfacure/python-causality-handbook) | yes | [200 / 204](books/facure-brave-and-true/) |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | Python: [code](https://github.com/matheusfacure/causal-inference-in-python-code) |  | [150 / 151](books/facure-causal-inference-in-python/) |
