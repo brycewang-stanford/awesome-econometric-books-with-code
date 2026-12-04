@@ -7,6 +7,34 @@
 [![StatsPAI](https://img.shields.io/badge/built%20with-StatsPAI-0a7d5a)](https://github.com/brycewang-stanford/StatsPAI)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
+> ## 🔥 力荐 · [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) — Stata 与 R 的 Python 平替，为 AI Agent 而生
+>
+> - 🔁 **Stata / R 平替**：`reghdfe`、`csdid`、`rdrobust`、`synth`、`fixest`、`did` 等常用命令在 Python 中一站式替代，一个 `import statspai as sp` 搞定 DID / RD / IV / SCM / DML / matching
+> - 🤖 **面向 Agent 设计**：结构化结果对象 + 内置 MCP Server，Claude / Codex 等智能体可直接调用、诊断、审计与出表
+> - ⚡ **运行速度更快**：无需启动 Stata / R 会话，免许可证，纯 Python 流水线端到端提速
+> - 🏛️ **同一团队维护**：StatsPAI 与本仓库由同一团队（Stanford REAP）开发和持续维护；本仓库的教材复现直接用来检验 StatsPAI 与 Stata 的一致性
+>
+> **[github.com/brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** · `pip install statspai` · MIT 开源 · 欢迎 ⭐ Star
+
+<div align="center">
+
+  <table>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></a>
+      </td>
+      <td width="72"></td>
+      <td align="center">
+        <img src="images/stanford-reap-logo.png" alt="Stanford REAP - Center on China's Economy & Institutions" width="440" />
+      </td>
+    </tr>
+  </table>
+
+  <strong>Stanford REAP × StatsPAI</strong> · 实证研究 AI 工具的学术工业级产品<br/>
+  <sub>由斯坦福实证研究方法论团队打造，把计量教材的例题逐一用 Python 复现并与 Stata 核对</sub>
+
+</div>
+
 这是一份计量经济学教材清单，收录配有 **Python、R 或 Stata** 代码的教材；
 同时为每本书提供**用 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 编写的 Python 版**，并与 Stata 逐个数字核对。
@@ -287,6 +315,26 @@ tools/
 
 代码采用 [MIT](LICENSE) 许可。各教材版权归其作者和出版社所有；本仓库不复制
 任何教材正文，只包含在公开数据上重跑书中例题的代码。
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></a>
+    </td>
+    <td width="40"></td>
+    <td align="center">
+      <img src="images/stanford-reap-logo.png" alt="Stanford REAP" width="320" />
+    </td>
+  </tr>
+</table>
+
+<sub><strong>Stanford REAP × StatsPAI</strong> · 实证研究 AI 工具的学术工业级产品</sub>
+
+</div>
 
 <!-- BEGIN statspai-ecosystem (generated from brycewang-stanford/ecosystem.json) -->
 

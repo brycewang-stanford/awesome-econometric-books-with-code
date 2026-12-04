@@ -7,6 +7,34 @@
 [![StatsPAI](https://img.shields.io/badge/built%20with-StatsPAI-0a7d5a)](https://github.com/brycewang-stanford/StatsPAI)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
+> ## 🔥 Featured · [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) — the Python drop-in replacement for Stata & R, built for AI agents
+>
+> - 🔁 **Replaces Stata / R**: one `import statspai as sp` covers what you reach for in `reghdfe`, `csdid`, `rdrobust`, `synth`, `fixest`, `did` — DID / RD / IV / SCM / DML / matching
+> - 🤖 **Agent-native by design**: structured result objects plus a built-in MCP server, so Claude, Codex and other agents can call, diagnose, audit and tabulate directly
+> - ⚡ **Faster**: no Stata / R session to spin up, no license — a pure-Python pipeline that runs faster end to end
+> - 🏛️ **Maintained by the same team**: StatsPAI and this repo are built and maintained by the same team (Stanford REAP); the textbook replications here are how StatsPAI is checked against Stata
+>
+> 👉 **[github.com/brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** · `pip install statspai` · MIT licensed · ⭐ Star it
+
+<div align="center">
+
+  <table>
+    <tr>
+      <td align="center">
+        <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></a>
+      </td>
+      <td width="72"></td>
+      <td align="center">
+        <img src="images/stanford-reap-logo.png" alt="Stanford REAP - Center on China's Economy & Institutions" width="440" />
+      </td>
+    </tr>
+  </table>
+
+  <strong>Stanford REAP × StatsPAI</strong> · An academic–industrial AI toolkit for empirical research<br/>
+  <sub>Built by Stanford's empirical-methodology team — textbook examples redone in Python and checked against Stata</sub>
+
+</div>
+
 A curated list of econometrics textbooks whose code is in **Python, R or
 Stata**, plus a **Python version of each book written in
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** and checked
@@ -297,6 +325,26 @@ minimal reproduction.
 Code: [MIT](LICENSE). The books belong to their authors and publishers. This
 repository reproduces no book text, only code that re-runs the published
 examples on the public data.
+
+---
+
+<div align="center">
+
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></a>
+    </td>
+    <td width="40"></td>
+    <td align="center">
+      <img src="images/stanford-reap-logo.png" alt="Stanford REAP" width="320" />
+    </td>
+  </tr>
+</table>
+
+<sub><strong>Stanford REAP × StatsPAI</strong> · An academic–industrial AI toolkit for empirical research</sub>
+
+</div>
 
 <!-- BEGIN statspai-ecosystem (generated from brycewang-stanford/ecosystem.json) -->
 
