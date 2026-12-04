@@ -40,7 +40,8 @@ in the 49 books checked so far,
 13,429 (96.4%) agree with Stata to a relative difference of
 10⁻⁴ or less; counting results within 10⁻² and simulated results that agree
 within Monte Carlo error, the share is 98.6%. The cause of each of
-the remaining 191 differences is documented.
+the remaining 191 differences is documented; the [roadmap](#roadmap) sets out
+how to remove them.
 
 ```python
 import statspai as sp
@@ -58,6 +59,7 @@ print(ex15_1.summary())
 
 - [The books](#the-books)
 - [Replication results](#replication-results)
+- [Roadmap](#roadmap)
 - [StatsPAI](#statspai)
 - [How parity is checked](#how-parity-is-checked)
 - [The list](#the-list)
@@ -215,6 +217,53 @@ collected book by book (in Chinese) in [`StatsPAI-problems/`](StatsPAI-problems/
 Each book folder holds one Python script per chapter, the executed notebooks,
 the matching Stata do-files, the book's own code (`original/`) and the full
 parity report (`parity/PARITY.md`).
+
+## Roadmap
+
+As of December 2026, of the 13,931 results compared, 13,429 (96.4%) agree,
+191 are close, 120 agree within Monte Carlo error and 191 differ. Reading the
+note on each of the 191 differences in the books' `parity/PARITY.md` sorts
+them into five causes:
+
+| Cause | Count | Remedy | Where |
+|---|--:|---|---|
+| A StatsPAI bug or missing feature | 65 | fix it | StatsPAI |
+| A different convention: the same quantity defined or reported differently (16 of them only count N differently) | 41 | add a Stata-compatible option to StatsPAI and use it in the checks | StatsPAI, this repository |
+| Stata's optimizer stops at a local optimum, or a quirk of the Stata command | 35 | rerun the do-files from several starting values with tighter convergence, so both programs reach the same optimum | this repository |
+| No unique solution, or a numerically ill-posed problem (several quantile-regression solutions, synthetic-control weights, near collinearity, perfect separation) | 35 | compare what is identified (the objective value, the fitted values) | this repository |
+| Not yet explained | 15 | investigate one by one | this repository |
+
+The milestones follow these causes; each says how many differences remain
+once it is done.
+
+### Milestone 1: fix StatsPAI (65; at most 126 differences left)
+
+The problem reports, one per book, are in [`StatsPAI-problems/`](StatsPAI-problems/).
+
+- [ ] Spatial econometrics (12): `sp.sar` and `sp.sem` switch silently to an approximate log-determinant when n > 5000 and give no observed-information standard errors; the spatial GMM instruments and moments differ from `spregress`; `sp.getis_ord_g` reports the variance of its permutation draws
+- [ ] Discrete choice and limited dependent variables (11): `sp.clogit` keeps only groups with exactly one positive outcome; `brant_test` is not Brant's test; `sp.ologit` refuses a two-category outcome; `sp.mprobit` uses a simulated likelihood; `sp.ivprobit` standard errors are wrong with badly scaled regressors; `sp.truncreg` does not converge; `sp.nbreg` stores an incomplete covariance matrix; `sp.tobit` log likelihood
+- [ ] GARCH models (8): observed-information standard errors; the optimizer stops at a lower local maximum
+- [ ] Frequency and survey weights (6): N and robust standard errors of logit and probit with frequency weights; `sp.svydesign` refuses zero weights
+- [ ] Panel FGLS and Driscoll–Kraay (6): `panels='correlated'` is ignored; the panel variances under AR(1) errors; no lag option
+- [ ] Mixed models (5): accuracy of the default Gauss–Hermite points; no robust standard errors in `sp.mixed`; `sp.melogit` and `sp.meologit` stop short of the maximum
+- [ ] Missing estimators (3): `did_multiplegt_stat`; the weights of `csdid`
+- [ ] Other (14): collinear B-spline columns, a year dummy missing from system GMM, collinear predictors in synthetic control, first differences and the Hausman test in `sp.panel`, `ph_test` ignoring the robust variance, the unstructured GEE correlation, no support option in `sp.rdplot`, the quantile type of the IQR, `sp.nls` stopping early, a local optimum of `sp.factor`
+
+### Milestone 2: align conventions, rerun Stata (76; about 50 differences left)
+
+- [ ] Add Stata-compatible options to StatsPAI for the convention differences: how N is counted, doubling one-sided p-values, default bandwidths, kernel boundaries, HC0 against HC1, the GARCH stationarity constraint (41)
+- [ ] Rerun from several starting values the examples where Stata stops at a local optimum (`synth, nested`, ARIMA, finite mixtures), and report the objective value of both programs (35)
+
+### Milestone 3: examples without a unique answer (50; only documented exceptions left)
+
+- [ ] Compare what is identified when the solution is not unique or the problem is ill-posed, with a new "same objective" status in `tools/compare.py` (35)
+- [ ] Resolve the 15 open cases: the lasso selection of Clarke's Chapter 9 (8), the unbalanced panel of de Chaisemartin and D'Haultfœuille's Chapter 8 (4), the EM convergence of interactive fixed effects (2), a wild-bootstrap confidence interval (1)
+
+### Milestone 4: keep checking, add books
+
+- [ ] Review the 191 close results and tighten those caused by convergence tolerances to agreement
+- [ ] Rerun all 49 books after each StatsPAI release and update the numbers on this page (CI already runs `tools/compare.py` for every book)
+- [ ] Replicate the books on the [waiting list](#waiting-list)
 
 ## StatsPAI
 
