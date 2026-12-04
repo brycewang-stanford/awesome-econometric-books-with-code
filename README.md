@@ -1,47 +1,42 @@
 <p align="center"><a href="README_EN.md">English</a> · <b>简体中文</b></p>
 
-# Awesome 计量经济学教材 —— 附 StatsPAI 的 Python 版
+# 计量经济学教材及其代码：StatsPAI 复现与 Stata 核对
 
 [![parity](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/actions/workflows/parity.yml/badge.svg)](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/actions/workflows/parity.yml)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue)](requirements.txt)
 [![StatsPAI](https://img.shields.io/badge/built%20with-StatsPAI-0a7d5a)](https://github.com/brycewang-stanford/StatsPAI)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-> ## 🔥 力荐 · [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) — Stata 与 R 的 Python 平替，为 AI Agent 而生
->
-> - 🔁 **Stata / R 平替**：`reghdfe`、`csdid`、`rdrobust`、`synth`、`fixest`、`did` 等常用命令在 Python 中一站式替代，一个 `import statspai as sp` 搞定 DID / RD / IV / SCM / DML / matching
-> - 🤖 **面向 Agent 设计**：结构化结果对象 + 内置 MCP Server，Claude / Codex 等智能体可直接调用、诊断、审计与出表
-> - ⚡ **运行速度更快**：无需启动 Stata / R 会话，免许可证，纯 Python 流水线端到端提速
-> - 🏛️ **同一团队维护**：StatsPAI 与本仓库由同一团队（Stanford REAP）开发和持续维护；本仓库的教材复现直接用来检验 StatsPAI 与 Stata 的一致性
->
-> **[github.com/brycewang-stanford/StatsPAI](https://github.com/brycewang-stanford/StatsPAI)** · `pip install statspai` · MIT 开源 · 欢迎 ⭐ Star
-
 <div align="center">
 
-  <table>
-    <tr>
-      <td align="center">
-        <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="360" /></a>
-      </td>
-      <td width="72"></td>
-      <td align="center">
-        <img src="images/stanford-reap-logo.png" alt="Stanford REAP - Center on China's Economy & Institutions" width="440" />
-      </td>
-    </tr>
-  </table>
+<table>
+  <tr>
+    <td align="center">
+      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="320" /></a>
+    </td>
+    <td width="56"></td>
+    <td align="center">
+      <img src="images/stanford-reap-logo.png" alt="Stanford REAP - Center on China's Economy & Institutions" width="400" />
+    </td>
+  </tr>
+</table>
 
-  <strong>Stanford REAP × StatsPAI</strong> · 实证研究 AI 工具的学术工业级产品<br/>
-  <sub>由斯坦福实证研究方法论团队打造，把计量教材的例题逐一用 Python 复现并与 Stata 核对</sub>
+<sub><strong>Stanford REAP × StatsPAI</strong> · 由 Stanford REAP 团队开发与维护</sub>
 
 </div>
 
-这是一份计量经济学教材清单，收录配有 **Python、R 或 Stata** 代码的教材；
-同时为每本书提供**用 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
-编写的 Python 版**，并与 Stata 逐个数字核对。
+本仓库包含两部分内容。第一部分是一份计量经济学教材清单，收录提供
+**Python、R 或 Stata** 代码的教材。第二部分是其中 49 本教材的
+Python 复现：每本书的例题都用
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 重新计算，并与
+Stata 18 的输出逐个数字比较，比较对象包括系数、标准误、检验统计量和样本量 N。
 
-大多数计量教材用 Stata 或 R 讲授。本仓库要说明的是：用 Python 把同一本书
-从头做到尾，得到的**系数、标准误、检验统计量和样本量 N** 与书中的 Stata
-结果完全一致。
+计量经济学教学以 Stata 和 R 为主。本仓库检验的问题是：用 Python 完整地重做
+一本教材，能否得到与原书相同的数值结果。在已完成核对的 49 本教材的
+13,931 个比较结果中，
+13,429 个（96.4%）与 Stata 的相对误差不超过 10⁻⁴；若计入相对误差
+不超过 10⁻² 的结果和蒙特卡洛误差范围内一致的模拟结果，这一比例为
+98.6%。其余 191 个差异逐一记录了原因。
 
 ```python
 import statspai as sp
@@ -55,68 +50,108 @@ ex15_1 = sp.ivreg("lwage ~ (educ ~ fatheduc)", data=mroz)
 print(ex15_1.summary())
 ```
 
-## 本仓库已完成的 StatsPAI 版
+## 目录
 
-| 教材 | 章节 | 与 Stata 18 的一致性 | 入口 |
-|---|---|---|---|
-| Wooldridge, *Introductory Econometrics*（第 7 版） | 第 2–18 章，书中全部数据例题 | **369 个全部一致** | [books/wooldridge-introductory-econometrics](books/wooldridge-introductory-econometrics/) |
-| Cunningham, *Causal Inference: The Mixtape*（2021） | 第 2–10 章，书中 `Do/` 文件夹的全部代码（模拟部分不做比对） | **312 个全部一致** | [books/causal-inference-mixtape](books/causal-inference-mixtape/) |
-| Angrist, Pischke, *Mastering 'Metrics*（2014） | 第 1、3–6 章，作者公开的全部 Stata 代码与数据 | **427 个中 425 个完全一致**，另 2 个是 Stata 自身的精度问题 | [books/mastering-metrics](books/mastering-metrics/) |
-| Angrist, Pischke, *Mostly Harmless Econometrics*（2009） | 第 2–8 章，数据公开的表和图（MIT 两个数据库与作者的 do 文件） | **1,379 个中 1,376 个完全一致**，另 3 个是没有唯一解的分位数回归 | [books/mostly-harmless-econometrics](books/mostly-harmless-econometrics/) |
-| Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD Designs*（2020, 2024） | *Foundations* 第 2–5 节（两个数据集）与 *Extensions* 第 2–5 节，作者复现代码中的全部代码段、表和图 | **365 个中 288 个完全一致**，另有 44 个置换 p 值在蒙特卡洛误差内一致；其余 33 个都查明了原因，其中 5 个是 Stata 18 一方的问题 | [books/practical-introduction-rd](books/practical-introduction-rd/) |
-| Hill, Griffiths, Lim, *Principles of Econometrics* 5e（2018） | 第 2–16 章，Adkins & Hill《Using Stata for POE5》的全部例子（含蒙特卡洛） | **1,039 个中 1,022 个完全一致**，另 16 个相差在 1e-2 以内；17 个差异中没有 StatsPAI 算错的数字（8 个是 Stata 的 `arima`/`arch` 提前停止） | [books/principles-of-econometrics](books/principles-of-econometrics/) |
-| Cameron, Trivedi, *Microeconometrics Using Stata* 2e（2022） | 第 3–15、17–28 章，作者的 do 文件（模拟用两边共用的随机数） | **908 个中 864 个完全一致**，另 13 个相差在 1e-2 以内；30 个差异全部查明了原因，其中有 StatsPAI 的错误（`panel_fgls`、`ivprobit` 标准误、`truncreg`） | [books/microeconometrics-using-stata](books/microeconometrics-using-stata/) |
-| Hernán, Robins, *Causal Inference: What If*（2020） | 第二部分（第 11–17 章），Murray 版 Stata 代码的全部程序（含 bootstrap） | **430 个中 427 个完全一致**，另 2 个相差在 1e-2 以内；3 个差异中没有 StatsPAI 算错的数字 | [books/causal-inference-what-if](books/causal-inference-what-if/) |
-| Stock, Watson, *Introduction to Econometrics* 4e（2019） | 第 2–7、9–13、15 章，作者提供复现程序的全部章节（Stata；第 15 章由 RATS 翻译） | **287 个全部一致** | [books/stock-watson-introduction-to-econometrics](books/stock-watson-introduction-to-econometrics/) |
-| Huntington-Klein, *The Effect* 2e（2025） | 第 4、13–21 章，全部含 Stata 代码的章节（模拟用两边共用的随机数） | **142 个中 141 个完全一致**，剩下 1 个是 Stata `iweight` 的 N | [books/the-effect](books/the-effect/) |
-| Hansen, *Econometrics*（2022） | 第 3、4、8、10–12、14–18、20、23–26 章，即作者提供 Stata 程序的全部章节 | **757 个中 752 个完全一致**，另 4 个相差在 1e-2 以内；5 个差异中没有 StatsPAI 算错的数字 | [books/hansen-econometrics](books/hansen-econometrics/) |
-| Wooldridge, *Econometric Analysis of Cross Section and Panel Data* | 第 4–7、9–11、15–20 章：UCLA OARC Stata 代码中的全部例子（按第 1 版编号） | **122 个中 121 个完全一致**，另 1 个是按构造为零的常数项 | [books/wooldridge-cross-section-panel](books/wooldridge-cross-section-panel/) |
-| Doğan, Taşpınar, *Introduction to Econometrics with Python*（2026） | 第 11–28 章（网站编号，对应 Stock & Watson 第 1–18 章），书中全部计量代码（含蒙特卡洛与交叉验证） | **368 个中 356 个完全一致**，另 9 个是蒙特卡洛覆盖率（误差内一致）、3 个相差在 1e-3 以内；没有 StatsPAI 算错的数字 | [books/dogan-econometrics-with-python](books/dogan-econometrics-with-python/) |
+- [复现结果](#复现结果)
+- [StatsPAI](#statspai)
+- [一致性的核对方法](#一致性的核对方法)
+- [教材清单](#教材清单)
+- [快速开始](#快速开始)
+- [仓库结构](#仓库结构)
+- [引用](#引用)
 
-每本书都按章提供一个 Python 脚本（以及已运行的 notebook）、对应的 Stata
-do 文件和一份一致性报告。“完全一致”指系数、标准误、N 和检验统计量的相对
-误差不超过 1e-4（大多在 1e-10 以内）；每个例外都写明了原因。Wooldridge
-目前唯一未解决的是例 17.5（Heckman 两步法）：系数完全相同，但 StatsPAI
-报告的 N 是 428（被选择的样本），Stata 报告的是 753（probit 用的样本）。
-复现过程中发现的 StatsPAI 问题汇总在
-[StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI-problems/StatsPAI问题汇总-Wooldridge-Mixtape-done.md)、
-[StatsPAI问题汇总-mastering-metrics-done.md](StatsPAI-problems/StatsPAI问题汇总-mastering-metrics-done.md)、
-[StatsPAI问题汇总-mostly-harmless-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics-done.md)、
-[StatsPAI问题汇总-practical-introduction-rd-done.md](StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd-done.md)、
-[StatsPAI问题汇总-principles-of-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-principles-of-econometrics-done.md)、
-[StatsPAI问题汇总-microeconometrics-using-stata-done.md](StatsPAI-problems/StatsPAI问题汇总-microeconometrics-using-stata-done.md)、
-[StatsPAI问题汇总-causal-inference-what-if-done.md](StatsPAI-problems/StatsPAI问题汇总-causal-inference-what-if-done.md)、
-[StatsPAI问题汇总-stock-watson-done.md](StatsPAI-problems/StatsPAI问题汇总-stock-watson-done.md)、
-[StatsPAI问题汇总-the-effect-done.md](StatsPAI-problems/StatsPAI问题汇总-the-effect-done.md)、
-[StatsPAI问题汇总-hansen-econometrics-done.md](StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics-done.md)、
-[StatsPAI问题汇总-wooldridge-cross-section-panel-done.md](StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel-done.md) 和
-[StatsPAI问题汇总-dogan-econometrics-with-python.md](StatsPAI-problems/StatsPAI问题汇总-dogan-econometrics-with-python.md)。
+## 复现结果
 
-## 优先清单：已翻译为 StatsPAI 的教材
+下表按教材类别列出每本书与 Stata 18 的比较结果。各列的含义如下：
 
-清单上的十本书已全部完成。每本书都有作者或出版社发布的代码和数据；StatsPAI
-版逐例与 Stata 核对。
+- **一致**：最大相对误差不超过 10⁻⁴，即 `.dta` 数据浮点存储的精度（多数结果在 10⁻¹⁰ 以内）；
+- **接近**：最大相对误差不超过 10⁻²；
+- **不同**：最大相对误差大于 10⁻²；
+- **蒙特卡洛**：两边都是模拟结果（例如置换检验的 p 值），二者之差在三倍蒙特卡洛标准误以内。
 
-| # | 教材 | 官方代码 | 数据 | 主要方法 |
-|:-:|---|---|---|---|
-| 1 | Angrist, Pischke, *Mastering 'Metrics* (2014) ✅ [已完成](books/mastering-metrics/) | 📊 [每张表一个 do 文件包](https://www.masteringmetrics.com/resources/) | [全部数据](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | 随机试验、回归、IV、RD、DiD |
-| 2 | Angrist, Pischke, *Mostly Harmless Econometrics* (2009) ✅ [已完成](books/mostly-harmless-econometrics/) | 📊 [MHE Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive) · 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) | 随代码提供（.dta） | 匹配、2SLS、稳健与聚类标准误、RD、DiD |
-| 3 | Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD* (2020, 2024) ✅ [已完成](books/practical-introduction-rd/) | 🐍📘📊 [Foundations](https://github.com/rdpackages-replication/CIT_2020_CUP) · [Extensions](https://github.com/rdpackages-replication/CIT_2024_CUP) | 随代码提供（.dta / .csv） | rdrobust、rddensity、rdplot、局部随机化 |
-| 4 | Hill, Griffiths, Lim, *Principles of Econometrics* 5e（Adkins, Hill, *Using Stata for POE5*） ✅ [已完成](books/principles-of-econometrics/) | 📊 [全部 do 文件](https://www.stata.com/texts/s4poe5/s4poe5_dofiles.zip) | [全部 Stata 数据](https://www.stata.com/texts/s4poe5/s4poe5_statadata.zip) | OLS、ARCH/GARCH、VAR/VEC、单位根、面板、受限因变量 |
-| 5 | Cameron, Trivedi, *Microeconometrics Using Stata* 2e (2022) ✅ [已完成](books/microeconometrics-using-stata/) | 📊 [mus2.zip](https://www.stata-press.com/data/mus2/mus2.zip)（do 文件与数据） | 随代码提供 | 计数模型、分位数回归、非线性面板、GMM、bootstrap、lasso |
-| 6 | Hernán, Robins, *Causal Inference: What If* (2020) ✅ [已完成](books/causal-inference-what-if/) | 📊 [Stata](https://miguelhernan.org/s/stata_part2.zip) · 📘 [R](https://miguelhernan.org/s/Rcode_WhatIf_part2.zip) · 🐍 [Python](https://github.com/jrfiedler/causal_inference_python_code) · 📘📊 [Murray 版](https://remlapmot.github.io/cibookex-r/) | [nhefs.dta](https://miguelhernan.org/s/nhefs.dta) | IPW、g-formula、倾向得分、IV、g-estimation、生存分析 |
-| 7 | Stock, Watson, *Introduction to Econometrics* 4e (2019) ✅ [已完成](books/stock-watson-introduction-to-econometrics/) | 📊 [复现文件](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) · 📘 [*Econometrics with R*](https://www.econometrics-with-r.org/) | 同一页面 | HAC 标准误、面板、IV、时间序列 |
-| 8 | Huntington-Klein, *The Effect* 2e (2025) ✅ [已完成](books/the-effect/) | 🐍📘📊 写在[各章正文](https://theeffectbook.net/)中 | [causaldata](https://github.com/NickCH-K/causaldata) | 匹配、DiD、事件研究、固定效应、合成控制 |
-| 9 | Hansen, *Econometrics* (2022) ✅ [已完成](books/hansen-econometrics/) | 📘📊 + MATLAB [全部程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip) | [全部数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | GMM、bootstrap、非参数、门限模型 |
-| 10 | Wooldridge, *Econometric Analysis of Cross Section and Panel Data* 2e (2010) ✅ [已完成](books/wooldridge-cross-section-panel/) | 📊 [UCLA OARC 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/)（部分章节） | [Stata 数据](https://www.stata.com/texts/eacsap/) | Wooldridge 初级教材的研究生续篇 |
+"不同"并不等于 StatsPAI 算错。常见原因包括：Stata 的优化算法在默认收敛标准下提前停止
+（如 `arima`、`arch`、`synth`），估计量没有唯一解（如分位数回归、合成控制的权重），
+以及 StatsPAI 本身的错误。每一项的原因都写在该书的 `parity/PARITY.md` 中；
+复现过程中发现的 StatsPAI 问题按书汇总在 [`StatsPAI-problems/`](StatsPAI-problems/)。
 
-## Python 版：StatsPAI
+| 教材 | 比较数 | 一致 | 接近 | 不同 | 蒙特卡洛 |
+|---|--:|--:|--:|--:|--:|
+| ***入门与综合计量经济学*** | | | | | |
+| [Wooldridge, *Introductory Econometrics: A Modern Approach*, 7th ed. (2020)](books/wooldridge-introductory-econometrics/) | 369 | 369 | 0 | 0 | – |
+| [Heiss and Brunner, *Using Python for Introductory Econometrics*, 2nd ed. (2024)](books/heiss-using-python-intro-econometrics/) | 285 | 285 | 0 | 0 | – |
+| [Heiss, *Using R for Introductory Econometrics*, 2nd ed. (2020)](books/heiss-using-r-intro-econometrics/) | 270 | 270 | 0 | 0 | – |
+| [Hanck, Arnold, Gerber and Schmelzer, *Introduction to Econometrics with R*](books/hanck-econometrics-with-r/) | 291 | 288 | 1 | 0 | 2 |
+| [Stock and Watson, *Introduction to Econometrics*, 4th ed. (2019)](books/stock-watson-introduction-to-econometrics/) | 287 | 287 | 0 | 0 | – |
+| [Doğan and Taşpınar, *Introduction to Econometrics with Python* (2026)](books/dogan-econometrics-with-python/) | 368 | 356 | 3 | 0 | 9 |
+| [Hill, Griffiths and Lim, *Principles of Econometrics*, 5th ed. (2018)](books/principles-of-econometrics/) | 1,039 | 1,022 | 16 | 1 | – |
+| [Colonescu, *Principles of Econometrics with R*](books/colonescu-poe-with-r/) | 228 | 226 | 2 | 0 | – |
+| [Hansen, *Econometrics* (2022)](books/hansen-econometrics/) | 757 | 752 | 4 | 1 | – |
+| [Hansen, *Probability and Statistics for Economists* (2022)](books/hansen-probability-statistics/) | 58 | 58 | 0 | 0 | – |
+| [Kleiber and Zeileis, *Applied Econometrics with R* (2008)](books/kleiber-zeileis-applied-econometrics-with-r/) | 141 | 139 | 2 | 0 | – |
+| [Baum, *An Introduction to Modern Econometrics Using Stata*, 2nd ed. (2026)](books/baum-modern-econometrics-stata/) | 366 | 357 | 2 | 7 | – |
+| [Békés and Kézdi, *Data Analysis for Business, Economics, and Policy* (2021)](books/bekes-kezdi-data-analysis/) | 393 | 385 | 3 | 5 | – |
+| [CORE Econ, *Doing Economics*](books/core-doing-economics/) | 105 | 104 | 0 | 1 | – |
+| [Adams, *Learning Microeconometrics with R* (2021)](books/adams-learning-microeconometrics-r/) | 138 | 136 | 2 | 0 | – |
+| [Imai, *Quantitative Social Science* (2017)](books/imai-quantitative-social-science/) | 183 | 182 | 1 | 0 | – |
+| [陈强，《计量经济学及 Stata 应用》，第 2 版（2024）](books/chen-econometrics-stata/) | 326 | 299 | 9 | 18 | – |
+| ***因果推断与政策评估*** | | | | | |
+| [Cunningham, *Causal Inference: The Mixtape* (2021)](books/causal-inference-mixtape/) | 312 | 312 | 0 | 0 | – |
+| [Huntington-Klein, *The Effect*, 2nd ed. (2025)](books/the-effect/) | 142 | 141 | 0 | 1 | – |
+| [Facure, *Causal Inference for the Brave and True*](books/facure-brave-and-true/) | 204 | 200 | 4 | 0 | – |
+| [Facure, *Causal Inference in Python* (2023)](books/facure-causal-inference-in-python/) | 151 | 150 | 1 | 0 | – |
+| [Angrist and Pischke, *Mostly Harmless Econometrics* (2009)](books/mostly-harmless-econometrics/) | 1,379 | 1,376 | 2 | 1 | – |
+| [Angrist and Pischke, *Mastering 'Metrics* (2014)](books/mastering-metrics/) | 427 | 425 | 2 | 0 | – |
+| [Hernán and Robins, *Causal Inference: What If* (2020)](books/causal-inference-what-if/) | 430 | 427 | 2 | 1 | – |
+| [Cattaneo, Idrobo and Titiunik, *A Practical Introduction to Regression Discontinuity Designs* (2020, 2024)](books/practical-introduction-rd/) | 365 | 288 | 14 | 19 | 44 |
+| [Chernozhukov, Hansen, Kallus, Spindler and Syrgkanis, *Applied Causal Inference Powered by ML and AI* (2024)](books/causalml-book/) | 121 | 100 | 16 | 5 | – |
+| [Barrett, D'Agostino McGowan and Gerke, *Causal Inference in R*](books/barrett-causal-inference-in-r/) | 146 | 139 | 2 | 5 | – |
+| [Ding, *A First Course in Causal Inference* (2024)](books/ding-first-course-causal-inference/) | 181 | 145 | 3 | 0 | 33 |
+| [de Chaisemartin and D'Haultfœuille, *Causal Inference with Differences-in-Differences* (2026)](books/de-chaisemartin-dhaultfoeuille-did/) | 93 | 75 | 5 | 9 | 4 |
+| [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | 62 | 56 | 1 | 5 | – |
+| ***微观计量与面板数据*** | | | | | |
+| [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 908 | 864 | 13 | 30 | 1 |
+| [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 121 | 0 | 1 | – |
+| [Cameron and Trivedi, *Microeconometrics: Methods and Applications* (2005)](books/cameron-trivedi-microeconometrics-mma/) | 508 | 497 | 9 | 2 | – |
+| [Croissant and Millo, *Panel Data Econometrics with R* (2018)](books/croissant-millo-panel-data-r/) | 129 | 124 | 1 | 4 | – |
+| [Long and Freese, *Regression Models for Categorical Dependent Variables Using Stata*, 3rd ed. (2014)](books/long-freese-categorical-dependent-variables/) | 405 | 388 | 7 | 10 | – |
+| [Rabe-Hesketh and Skrondal, *Multilevel and Longitudinal Modeling Using Stata*, 4th ed. (2022)](books/rabe-hesketh-skrondal-multilevel/) | 194 | 171 | 15 | 8 | – |
+| [Mitchell, *Interpreting and Visualizing Regression Models Using Stata*, 2nd ed. (2021)](books/mitchell-interpreting-regression-models/) | 224 | 219 | 4 | 1 | – |
+| [Clarke, *Applied Microeconometrics* (2026)](books/clarke-applied-microeconometrics/) | 223 | 174 | 5 | 19 | 25 |
+| [Croissant, *Microeconometrics with R* (2025)](books/croissant-microeconometrics-with-r/) | 293 | 285 | 8 | 0 | – |
+| ***时间序列与预测*** | | | | | |
+| [Hyndman et al., *Forecasting: Principles and Practice, the Pythonic Way* (2025)](books/hyndman-fpp-pythonic/) | 119 | 114 | 3 | 2 | – |
+| [Shumway and Stoffer, *Time Series Analysis and Its Applications*, 5th ed. (2025)](books/shumway-stoffer-time-series/) | 84 | 82 | 1 | 1 | – |
+| [Becketti, *Introduction to Time Series Using Stata*, rev. ed. (2020)](books/becketti-time-series-stata/) | 335 | 329 | 4 | 2 | – |
+| [Paccagnini, *Macroeconometrics* (2026)](books/paccagnini-macroeconometrics/) | 183 | 183 | 0 | 0 | – |
+| ***金融计量经济学*** | | | | | |
+| [Brooks, *Introductory Econometrics for Finance*, 4th ed. (2019)](books/brooks-econometrics-for-finance/) | 127 | 120 | 4 | 3 | – |
+| [Ruppert and Matteson, *Statistics and Data Analysis for Financial Engineering*, 2nd ed. (2015)](books/ruppert-matteson-sdafe/) | 122 | 106 | 4 | 12 | – |
+| [Tsay, *An Introduction to Analysis of Financial Data with R* (2012)](books/tsay-financial-data-r/) | 105 | 86 | 11 | 8 | – |
+| ***经济学编程及相关教材*** | | | | | |
+| [Turrell, *Coding for Economists*](books/turrell-coding-for-economists/) | 102 | 99 | 1 | 2 | – |
+| [James, Witten, Hastie, Tibshirani and Taylor, *An Introduction to Statistical Learning with Applications in Python* (2023)](books/islp-statistical-learning/) | 90 | 89 | 0 | 0 | 1 |
+| [Rey, Arribas-Bel and Wolf, *Geographic Data Science with Python*](books/rey-geographic-data-science/) | 41 | 29 | 4 | 7 | 1 |
+| **合计（49 本）** | **13,931** | **13,429** | **191** | **191** | **120** |
 
-本仓库的全部复现都使用
-**[StatsPAI](https://github.com/brycewang-stanford/StatsPAI)**
-（`pip install statspai`，需要 Python ≥ 3.10），一个开源的计量经济学与因果
-推断 Python 工具包。每条 Stata 命令对应一次 Python 调用，不必再用
-`statsmodels`、`linearmodels` 和手写公式拼凑：
+每本书的目录下有逐章的 Python 脚本、已运行的 notebook、对应的 Stata do 文件、
+原书自带的代码（`original/`）和完整的一致性报告（`parity/PARITY.md`）。
+
+## StatsPAI
+
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 是一个开源的
+Python 计量经济学与因果推断工具包（MIT 许可，`pip install statspai`，
+Python ≥ 3.10），由 Stanford REAP 团队开发和维护。它有三个设计目标：
+
+1. **与 Stata、R 的常用命令对应。** `reghdfe`、`ivreg2`、`csdid`、`rdrobust`、
+   `synth`、`fixest`、`did` 等命令的功能由统一的接口（`import statspai as sp`）
+   提供，覆盖线性回归、工具变量、面板数据、双重差分、断点回归、合成控制、
+   双重机器学习和匹配等方法。
+2. **结构化的估计结果。** 每次估计返回一个包含系数、方差矩阵和诊断信息的结果对象；
+   工具包还提供 MCP 服务器，便于其他程序（包括 AI 智能体）调用、诊断和制表。
+3. **不依赖商业软件。** 运行时不需要 Stata 或 R 的许可证与会话。
+
+本仓库是 StatsPAI 的外部检验：用已出版教材的例题检验它的数值结果，发现的差异
+反馈给 StatsPAI 并修正。下表列出常用 Stata 命令与 StatsPAI 调用的对应关系：
 
 | Stata | StatsPAI |
 |---|---|
@@ -132,16 +167,30 @@ do 文件和一份一致性报告。“完全一致”指系数、标准误、N 
 | `synth y …, trunit(48) trperiod(1994)` | `sp.synth(df, outcome="y", unit=..., time=..., treated_unit=48, treatment_time=1994)` |
 | `bacondecomp` | `sp.bacon_decomposition(...)` |
 
-每个章节脚本都在 StatsPAI 调用上方注明它对应的 Stata 命令；每本书的
-README 列出章节目录和已知差异。脚本是
-[jupytext](https://jupytext.readthedocs.io/) percent 格式的普通 Python
-文件：可以直接运行，也可以在 VS Code 或 Jupyter 里当 notebook 打开，或者
-直接看 `notebooks/` 里已运行的版本。
+每个章节脚本都在 StatsPAI 调用上方注明对应的 Stata 命令，并链接原书中相应的代码；
+每本书的 README 列出章节目录和已知差异。脚本是
+[jupytext](https://jupytext.readthedocs.io/) percent 格式的普通 Python 文件，
+可以直接运行，也可以在 VS Code 或 Jupyter 中作为 notebook 打开；
+`notebooks/` 中是已运行的版本。
+
+## 一致性的核对方法
+
+1. `stata/` 中的 do 文件在 Stata 18 中运行每个例题，并用两个辅助程序
+   （[`tools/stata`](tools/stata)）导出每个系数、标准误、N 和检验统计量。
+2. [`tools/compare.py`](tools/compare.py) 运行 Python 脚本，收集所有按例题命名的
+   结果（如 `ex8_4`、`ex15_5_robust`），逐项与 Stata 的导出结果比较，并生成
+   `parity/PARITY.md`。
+3. 按最大相对误差把每个结果归入"一致""接近""不同"或"蒙特卡洛"四类（定义见上节）。
+   每个非一致的结果都写明原因；代码不会为了得到一致的结果而调整。
+
+Stata 的结果已提交到仓库，因此 [CI 工作流](.github/workflows/parity.yml) 无需
+Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新核对所有教材。
+如果 StatsPAI 的新版本改变了任何一个数字，构建就会失败。
 
 ## 教材清单
 
-🐍 Python · 📘 R · 📊 Stata · 🆓 可免费在线阅读 ·
-**StatsPAI** = 本仓库中可运行的 StatsPAI 代码，附与 Stata 的一致性结果
+"代码"一列给出教材配套代码所用的语言和链接；"免费在线"表示全书可免费在线阅读；
+最后一列链接本仓库的复现，并给出与 Stata 一致的结果数和比较的结果总数。
 
 - [入门与综合计量经济学](#入门与综合计量经济学)
 - [因果推断与政策评估](#因果推断与政策评估)
@@ -151,92 +200,109 @@ README 列出章节目录和已知差异。脚本是
 - [经济学编程及相关教材](#经济学编程及相关教材)
 - [待收录清单](#待收录清单)
 
-## 入门与综合计量经济学
+### 入门与综合计量经济学
 
-| 书名 | 作者 | 代码 | | StatsPAI |
+| 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
-| [*Introductory Econometrics: A Modern Approach*](https://www.stata.com/bookstore/introductory-econometrics/) (8e, 2025) | Wooldridge | 数据：[Python](https://pypi.org/project/wooldridge/), [R](https://cran.r-project.org/package=wooldridge) | | [✅ 7e](books/wooldridge-introductory-econometrics/) |
-| [*Using Python for Introductory Econometrics*](http://www.upfie.net/) (2e, 2024) | Heiss, Brunner | 🐍 [代码](https://github.com/danielbr2/U.FIE) | 🆓 | |
-| [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | 📘 | 🆓 | |
-| [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) （Stock & Watson 配套） | Hanck, Arnold, Gerber, Schmelzer | 📘 [代码](https://github.com/mca91/EconometricsWithR) | 🆓 | |
-| [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | 📊 [复现文件与数据](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) | | [✅](books/stock-watson-introduction-to-econometrics/) |
-| [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) （Stock & Watson 配套，2026） | Doğan, Taşpınar | 🐍 [数据](https://github.com/osmdogan/datasets) | 🆓 | [✅](books/dogan-econometrics-with-python/) |
-| [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | 📘📊 配套资料 | | [✅](books/principles-of-econometrics/) |
-| [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) （对应 POE 第 4 版） | Colonescu | 📘 [数据](https://github.com/ccolonescu/PoEdata) | 🆓 | |
-| [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | 📊 [文件](https://www.stata.com/texts/s4poe5/) | | |
-| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | 📘📊 + MATLAB [程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip), [数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | | [✅](books/hansen-econometrics/) |
-| [*Probability and Statistics for Economists*](https://users.ssc.wisc.edu/~behansen/probability/) (2022) | Hansen | 📘 | | |
-| [*Applied Econometrics with R*](https://www.zeileis.org/teaching/AER/) (2008) | Kleiber, Zeileis | 📘 [AER](https://cran.r-project.org/package=AER) | | |
-| [*An Introduction to Modern Econometrics Using Stata*](https://www.stata.com/bookstore/modern-econometrics-stata/) (2e, 2026) | Baum | 📊 [数据](https://www.stata-press.com/data/imeus2.html) | | |
-| [*Data Analysis for Business, Economics, and Policy*](https://gabors-data-analysis.com/) (2021) | Békés, Kézdi | 🐍📘📊 [代码](https://github.com/gabors-data-analysis/da_case_studies) | | |
-| [*Doing Economics*](https://books.core-econ.org/doing-economics/index.html) (CORE Econ) | Tipoe, Becker | 🐍📘 + Excel | 🆓 | |
-| [*Learning Microeconometrics with R*](https://www.routledge.com/Learning-Microeconometrics-with-R/Adams/p/book/9780367255381) (2021) | Adams | 📘 [网站](https://sites.google.com/view/microeconometricswithr/) | | |
-| [*Quantitative Social Science*](https://github.com/kosukeimai/qss) (2017; Stata 版 2021) | Imai | 📘📊 | | |
-| [*计量经济学及 Stata 应用*](http://www.econometrics-stata.com/) (第 2 版, 2024) | 陈强 | 📊 [数据与程序](http://www.econometrics-stata.com/col.jsp?id=101) | | |
+| [*Introductory Econometrics: A Modern Approach*](https://www.stata.com/bookstore/introductory-econometrics/) (8e, 2025) | Wooldridge | 数据：[Python](https://pypi.org/project/wooldridge/), [R](https://cran.r-project.org/package=wooldridge) |  | [第 7 版：369 / 369](books/wooldridge-introductory-econometrics/) |
+| [*Using Python for Introductory Econometrics*](http://www.upfie.net/) (2e, 2024) | Heiss, Brunner | Python: [代码](https://github.com/danielbr2/U.FIE) | 是 | [285 / 285](books/heiss-using-python-intro-econometrics/) |
+| [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | R | 是 | [270 / 270](books/heiss-using-r-intro-econometrics/) |
+| [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) （Stock & Watson 配套） | Hanck, Arnold, Gerber, Schmelzer | R: [代码](https://github.com/mca91/EconometricsWithR) | 是 | [288 / 291](books/hanck-econometrics-with-r/) |
+| [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | Stata: [复现文件与数据](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) |  | [287 / 287](books/stock-watson-introduction-to-econometrics/) |
+| [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) （Stock & Watson 配套，2026） | Doğan, Taşpınar | Python: [数据](https://github.com/osmdogan/datasets) | 是 | [356 / 368](books/dogan-econometrics-with-python/) |
+| [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | R, Stata：配套资料 |  | [1,022 / 1,039](books/principles-of-econometrics/) |
+| [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) （对应 POE 第 4 版） | Colonescu | R: [数据](https://github.com/ccolonescu/PoEdata) | 是 | [226 / 228](books/colonescu-poe-with-r/) |
+| [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | Stata: [文件](https://www.stata.com/texts/s4poe5/) |  | [1,022 / 1,039](books/principles-of-econometrics/) |
+| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | R, Stata, MATLAB: [程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip), [数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) |  | [752 / 757](books/hansen-econometrics/) |
+| [*Probability and Statistics for Economists*](https://users.ssc.wisc.edu/~behansen/probability/) (2022) | Hansen | R |  | [58 / 58](books/hansen-probability-statistics/) |
+| [*Applied Econometrics with R*](https://www.zeileis.org/teaching/AER/) (2008) | Kleiber, Zeileis | R: [AER](https://cran.r-project.org/package=AER) |  | [139 / 141](books/kleiber-zeileis-applied-econometrics-with-r/) |
+| [*An Introduction to Modern Econometrics Using Stata*](https://www.stata.com/bookstore/modern-econometrics-stata/) (2e, 2026) | Baum | Stata: [数据](https://www.stata-press.com/data/imeus2.html) |  | [357 / 366](books/baum-modern-econometrics-stata/) |
+| [*Data Analysis for Business, Economics, and Policy*](https://gabors-data-analysis.com/) (2021) | Békés, Kézdi | Python, R, Stata: [代码](https://github.com/gabors-data-analysis/da_case_studies) |  | [385 / 393](books/bekes-kezdi-data-analysis/) |
+| [*Doing Economics*](https://books.core-econ.org/doing-economics/index.html) (CORE Econ) | Tipoe, Becker | Python, R, Excel | 是 | [104 / 105](books/core-doing-economics/) |
+| [*Learning Microeconometrics with R*](https://www.routledge.com/Learning-Microeconometrics-with-R/Adams/p/book/9780367255381) (2021) | Adams | R: [网站](https://sites.google.com/view/microeconometricswithr/) |  | [136 / 138](books/adams-learning-microeconometrics-r/) |
+| [*Quantitative Social Science*](https://github.com/kosukeimai/qss) (2017; Stata 版 2021) | Imai | R, Stata |  | [182 / 183](books/imai-quantitative-social-science/) |
+| [*计量经济学及 Stata 应用*](http://www.econometrics-stata.com/) (第 2 版, 2024) | 陈强 | Stata: [数据与程序](http://www.econometrics-stata.com/col.jsp?id=101) |  | [299 / 326](books/chen-econometrics-stata/) |
 
-## 因果推断与政策评估
+### 因果推断与政策评估
 
-| 书名 | 作者 | 代码 | | StatsPAI |
+| 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
-| [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 第 2 版 *The Remix*, 2026) | Cunningham | 🐍📘📊 [代码](https://github.com/scunning1975/mixtape) | 🆓 | [✅](books/causal-inference-mixtape/) |
-| [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | 🐍📘📊 [数据](https://github.com/NickCH-K/causaldata) | 🆓 | [✅](books/the-effect/) |
-| [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | 🐍 [代码](https://github.com/matheusfacure/python-causality-handbook) | 🆓 | |
-| [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | 🐍 [代码](https://github.com/matheusfacure/causal-inference-in-python-code) | | |
-| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | 📊 [官方](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), 🐍📘📊 [社区版](https://github.com/vikjam/mostly-harmless-replication) |  | [✅](books/mostly-harmless-econometrics/) |
-| [*Mastering 'Metrics*](https://www.masteringmetrics.com/) (2014) | Angrist, Pischke | 📊 [do 文件](https://www.masteringmetrics.com/resources/), [数据](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | | [✅](books/mastering-metrics/) |
-| [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | 🐍📘📊 + SAS [代码与数据](https://miguelhernan.org/whatifbook) | 🆓 | [✅](books/causal-inference-what-if/) |
-| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | 🐍📘📊 代码：[2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 🆓 | [✅](books/practical-introduction-rd/) |
-| [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | 🐍📘 [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 🆓 | |
-| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | 📘 [代码](https://github.com/r-causal/causal-inference-in-R) | 🆓 | |
-| [*A First Course in Causal Inference*](https://arxiv.org/abs/2305.18793) (2024) | Ding | 📘 [代码与数据](https://doi.org/10.7910/DVN/ZX3VEV) | 🆓 | |
-| [*Causal Inference with Differences-in-Differences*](https://press.princeton.edu/isbn/9780691264172) (2026 年 12 月出版) | de Chaisemartin, D'Haultfœuille | 📘📊 `ssc install cc_xd_didtextbook` | | |
-| *Machine Learning for Econometrics* (2025) | Gaillac, L'Hour | 🐍📘 [代码](https://github.com/jeremylhour/ml4econometrics) | | |
+| [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (2021; 第 2 版 *The Remix*, 2026) | Cunningham | Python, R, Stata: [代码](https://github.com/scunning1975/mixtape) | 是 | [312 / 312](books/causal-inference-mixtape/) |
+| [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | Python, R, Stata: [数据](https://github.com/NickCH-K/causaldata) | 是 | [141 / 142](books/the-effect/) |
+| [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | Python: [代码](https://github.com/matheusfacure/python-causality-handbook) | 是 | [200 / 204](books/facure-brave-and-true/) |
+| [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | Python: [代码](https://github.com/matheusfacure/causal-inference-in-python-code) |  | [150 / 151](books/facure-causal-inference-in-python/) |
+| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | Stata: [官方](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), Python, R, Stata: [社区版](https://github.com/vikjam/mostly-harmless-replication) |  | [1,376 / 1,379](books/mostly-harmless-econometrics/) |
+| [*Mastering 'Metrics*](https://www.masteringmetrics.com/) (2014) | Angrist, Pischke | Stata: [do 文件](https://www.masteringmetrics.com/resources/), [数据](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) |  | [425 / 427](books/mastering-metrics/) |
+| [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | Python, R, Stata, SAS: [代码与数据](https://miguelhernan.org/whatifbook) | 是 | [427 / 430](books/causal-inference-what-if/) |
+| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | Python, R, Stata 代码：[2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 是 | [288 / 365](books/practical-introduction-rd/) |
+| [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | Python, R: [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 是 | [100 / 121](books/causalml-book/) |
+| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | R: [代码](https://github.com/r-causal/causal-inference-in-R) | 是 | [139 / 146](books/barrett-causal-inference-in-r/) |
+| [*A First Course in Causal Inference*](https://arxiv.org/abs/2305.18793) (2024) | Ding | R: [代码与数据](https://doi.org/10.7910/DVN/ZX3VEV) | 是 | [145 / 181](books/ding-first-course-causal-inference/) |
+| [*Causal Inference with Differences-in-Differences*](https://press.princeton.edu/isbn/9780691264172) (2026 年 12 月出版) | de Chaisemartin, D'Haultfœuille | R, Stata：`ssc install cc_xd_didtextbook` |  | [75 / 93](books/de-chaisemartin-dhaultfoeuille-did/) |
+| *Machine Learning for Econometrics* (2025) | Gaillac, L'Hour | Python, R: [代码](https://github.com/jeremylhour/ml4econometrics) |  | [56 / 62](books/gaillac-lhour-ml-econometrics/) |
 
-## 微观计量与面板数据
+### 微观计量与面板数据
 
-| 书名 | 作者 | 代码 | | StatsPAI |
+| 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
-| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 共 2 卷) | Cameron, Trivedi | 📊 [do 文件与数据](https://www.stata-press.com/data/mus2.html) | | [✅](books/microeconometrics-using-stata/) |
-| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | 📊 [数据](https://www.stata.com/texts/eacsap/), [UCLA 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/) | | [✅](books/wooldridge-cross-section-panel/) |
-| [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | 📊 [程序](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) | | |
-| [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | 📘 [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) | | |
-| [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | 📊 SPost13 | | |
-| [*Multilevel and Longitudinal Modeling Using Stata*](https://www.stata.com/bookstore/multilevel-longitudinal-modeling-stata/) (4e, 2022) | Rabe-Hesketh, Skrondal | 📊 [数据](https://www.stata-press.com/data/mlmus4.html) | | |
-| [*Interpreting and Visualizing Regression Models Using Stata*](https://www.stata.com/bookstore/interpreting-visualizing-regression-models/) (2e, 2021) | Mitchell | 📊 [数据](https://www.stata-press.com/data/ivrm2.html) | | |
-| [*Applied Microeconometrics*](https://www.damianclarke.net/books/microeconometrics/) (2026) | Clarke | 🐍📘📊 [代码与数据](https://www.damianclarke.net/books/microeconometrics/) | | |
-| *Microeconometrics with R* (2025) | Croissant | 📘 [micsr](https://cran.r-project.org/package=micsr), [全书源文件](https://github.com/ycroissant/micsr_book) | | |
+| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 共 2 卷) | Cameron, Trivedi | Stata: [do 文件与数据](https://www.stata-press.com/data/mus2.html) |  | [864 / 908](books/microeconometrics-using-stata/) |
+| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | Stata: [数据](https://www.stata.com/texts/eacsap/), [UCLA 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/) |  | [121 / 122](books/wooldridge-cross-section-panel/) |
+| [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | Stata: [程序](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) |  | [497 / 508](books/cameron-trivedi-microeconometrics-mma/) |
+| [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | R: [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) |  | [124 / 129](books/croissant-millo-panel-data-r/) |
+| [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | Stata：SPost13 |  | [388 / 405](books/long-freese-categorical-dependent-variables/) |
+| [*Multilevel and Longitudinal Modeling Using Stata*](https://www.stata.com/bookstore/multilevel-longitudinal-modeling-stata/) (4e, 2022) | Rabe-Hesketh, Skrondal | Stata: [数据](https://www.stata-press.com/data/mlmus4.html) |  | [171 / 194](books/rabe-hesketh-skrondal-multilevel/) |
+| [*Interpreting and Visualizing Regression Models Using Stata*](https://www.stata.com/bookstore/interpreting-visualizing-regression-models/) (2e, 2021) | Mitchell | Stata: [数据](https://www.stata-press.com/data/ivrm2.html) |  | [219 / 224](books/mitchell-interpreting-regression-models/) |
+| [*Applied Microeconometrics*](https://www.damianclarke.net/books/microeconometrics/) (2026) | Clarke | Python, R, Stata: [代码与数据](https://www.damianclarke.net/books/microeconometrics/) |  | [174 / 223](books/clarke-applied-microeconometrics/) |
+| *Microeconometrics with R* (2025) | Croissant | R: [micsr](https://cran.r-project.org/package=micsr), [全书源文件](https://github.com/ycroissant/micsr_book) |  | [285 / 293](books/croissant-microeconometrics-with-r/) |
 
-## 时间序列与预测
+### 时间序列与预测
 
-| 书名 | 作者 | 代码 | | StatsPAI |
+| 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
-| [*Forecasting: Principles and Practice*](https://otexts.com/fpp3/) (3e) · [*the Pythonic Way*](https://otexts.com/fpppy/) (2025) | Hyndman, Athanasopoulos (+ Garza, Challu, Mergenthaler, Olivares) | 📘 [fpp3](https://github.com/robjhyndman/fpp3) · 🐍 | 🆓 | |
-| [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | 📘 [astsa](https://github.com/nickpoison/astsa) | | |
-| [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | 📊 [数据](https://www.stata-press.com/data/itsus1r.html) | | |
-| [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | 📘 | | |
-| [*Macroeconometrics*](https://www.degruyterbrill.com/document/isbn/9783111572802/html) (2026) | Paccagnini | 🐍📘 + MATLAB [代码与数据](https://github.com/AlessiaPaccagnini/Macroeconometrics_book) | | |
+| [*Forecasting: Principles and Practice*](https://otexts.com/fpp3/) (3e) · [*the Pythonic Way*](https://otexts.com/fpppy/) (2025) | Hyndman, Athanasopoulos (+ Garza, Challu, Mergenthaler, Olivares) | R: [fpp3](https://github.com/robjhyndman/fpp3) · Python | 是 | [114 / 119](books/hyndman-fpp-pythonic/) |
+| [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | R: [astsa](https://github.com/nickpoison/astsa) |  | [82 / 84](books/shumway-stoffer-time-series/) |
+| [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | Stata: [数据](https://www.stata-press.com/data/itsus1r.html) |  | [329 / 335](books/becketti-time-series-stata/) |
+| [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | R |  |  |
+| [*Macroeconometrics*](https://www.degruyterbrill.com/document/isbn/9783111572802/html) (2026) | Paccagnini | Python, R, MATLAB: [代码与数据](https://github.com/AlessiaPaccagnini/Macroeconometrics_book) |  | [183 / 183](books/paccagnini-macroeconometrics/) |
 
-## 金融计量经济学
+### 金融计量经济学
 
-| 书名 | 作者 | 代码 | | StatsPAI |
+| 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
-| [*Introductory Econometrics for Finance*](https://www.cambridge.org/features/economics/brooks/) (4e, 2019) | Brooks | 🐍📘📊 + EViews 指南 | | |
-| [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | 🐍📘 [代码](https://github.com/tidy-finance/website) | 🆓 | |
-| [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | 📘 | | |
-| [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | 📘 | | |
+| [*Introductory Econometrics for Finance*](https://www.cambridge.org/features/economics/brooks/) (4e, 2019) | Brooks | Python, R, Stata, EViews 指南 |  | [120 / 127](books/brooks-econometrics-for-finance/) |
+| [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [代码](https://github.com/tidy-finance/website) | 是 |  |
+| [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | R |  | [106 / 122](books/ruppert-matteson-sdafe/) |
+| [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | R |  | [86 / 105](books/tsay-financial-data-r/) |
 
-## 经济学编程及相关教材
+### 经济学编程及相关教材
 
-| 书名 | 作者 | 代码 | | StatsPAI |
+| 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
-| [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | 🐍 [代码](https://github.com/bashtage/python-introduction) | 🆓 | |
-| [*Coding for Economists*](https://aeturrell.github.io/coding-for-economists/) | Turrell | 🐍 | 🆓 | |
-| [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | 🐍 + Julia | 🆓 | |
-| [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | 🐍📘 [ISLP](https://github.com/intro-stat-learning/ISLP) | 🆓 | |
-| [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | 📘 + Stan | 🆓 | |
-| [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | 🐍 [代码](https://github.com/gdsbook/book) | 🆓 | |
+| [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | Python: [代码](https://github.com/bashtage/python-introduction) | 是 |  |
+| [*Coding for Economists*](https://aeturrell.github.io/coding-for-economists/) | Turrell | Python | 是 | [99 / 102](books/turrell-coding-for-economists/) |
+| [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | Python, Julia | 是 |  |
+| [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | Python, R: [ISLP](https://github.com/intro-stat-learning/ISLP) | 是 | [89 / 90](books/islp-statistical-learning/) |
+| [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | R, Stan | 是 |  |
+| [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | Python: [代码](https://github.com/gdsbook/book) | 是 | [29 / 41](books/rey-geographic-data-science/) |
 
-## 待收录清单
+### 首批复现的十本教材：代码与数据来源
+
+本仓库最先复现的十本教材都有作者或出版社发布的代码和数据，来源如下。
+
+| # | 教材 | 官方代码 | 数据 | 主要方法 |
+|:-:|---|---|---|---|
+| 1 | [Angrist, Pischke, *Mastering 'Metrics* (2014)](books/mastering-metrics/) | Stata: [每张表一个 do 文件包](https://www.masteringmetrics.com/resources/) | [全部数据](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) | 随机试验、回归、IV、RD、DiD |
+| 2 | [Angrist, Pischke, *Mostly Harmless Econometrics* (2009)](books/mostly-harmless-econometrics/) | Stata: [MHE Data Archive](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive) · Python, R, Stata: [社区版](https://github.com/vikjam/mostly-harmless-replication) | 随代码提供（.dta） | 匹配、2SLS、稳健与聚类标准误、RD、DiD |
+| 3 | [Cattaneo, Idrobo, Titiunik, *A Practical Introduction to RD* (2020, 2024)](books/practical-introduction-rd/) | Python, R, Stata: [Foundations](https://github.com/rdpackages-replication/CIT_2020_CUP) · [Extensions](https://github.com/rdpackages-replication/CIT_2024_CUP) | 随代码提供（.dta / .csv） | rdrobust、rddensity、rdplot、局部随机化 |
+| 4 | [Hill, Griffiths, Lim, *Principles of Econometrics* 5e（Adkins, Hill, *Using Stata for POE5*）](books/principles-of-econometrics/) | Stata: [全部 do 文件](https://www.stata.com/texts/s4poe5/s4poe5_dofiles.zip) | [全部 Stata 数据](https://www.stata.com/texts/s4poe5/s4poe5_statadata.zip) | OLS、ARCH/GARCH、VAR/VEC、单位根、面板、受限因变量 |
+| 5 | [Cameron, Trivedi, *Microeconometrics Using Stata* 2e (2022)](books/microeconometrics-using-stata/) | Stata: [mus2.zip](https://www.stata-press.com/data/mus2/mus2.zip)（do 文件与数据） | 随代码提供 | 计数模型、分位数回归、非线性面板、GMM、bootstrap、lasso |
+| 6 | [Hernán, Robins, *Causal Inference: What If* (2020)](books/causal-inference-what-if/) | [Stata](https://miguelhernan.org/s/stata_part2.zip) · [R](https://miguelhernan.org/s/Rcode_WhatIf_part2.zip) · [Python](https://github.com/jrfiedler/causal_inference_python_code) · R, Stata: [Murray 版](https://remlapmot.github.io/cibookex-r/) | [nhefs.dta](https://miguelhernan.org/s/nhefs.dta) | IPW、g-formula、倾向得分、IV、g-estimation、生存分析 |
+| 7 | [Stock, Watson, *Introduction to Econometrics* 4e (2019)](books/stock-watson-introduction-to-econometrics/) | Stata: [复现文件](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) · R: [*Econometrics with R*](https://www.econometrics-with-r.org/) | 同一页面 | HAC 标准误、面板、IV、时间序列 |
+| 8 | [Huntington-Klein, *The Effect* 2e (2025)](books/the-effect/) | Python, R, Stata：写在[各章正文](https://theeffectbook.net/)中 | [causaldata](https://github.com/NickCH-K/causaldata) | 匹配、DiD、事件研究、固定效应、合成控制 |
+| 9 | [Hansen, *Econometrics* (2022)](books/hansen-econometrics/) | R, Stata, MATLAB: [全部程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip) | [全部数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) | GMM、bootstrap、非参数、门限模型 |
+| 10 | [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* 2e (2010)](books/wooldridge-cross-section-panel/) | Stata: [UCLA OARC 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/)（部分章节） | [Stata 数据](https://www.stata.com/texts/eacsap/) | Wooldridge 初级教材的研究生续篇 |
+
+### 待收录清单
 
 以下教材暂未找到公开可下载的代码，找到后移入上面的清单（核对于 2026 年 10 月）。
 如果你知道代码链接，欢迎提 issue 或 PR。
@@ -252,20 +318,6 @@ README 列出章节目录和已知差异。脚本是
 | 《微观计量经济学》 | 金江 | 北京大学出版社, 2024 | 未找到公开下载页 |
 | 《宏观计量经济学》 | 郑挺国 | 北京大学出版社, 2026 | 未找到公开下载页 |
 | 《空间计量经济学：理论与 Stata 应用》 | 姜磊 | 复旦大学出版社, 2026 | 未找到公开下载页 |
-
-## 如何核对一致性
-
-1. `stata/` 中的 do 文件在 Stata 18 中运行每个例题，并用两个小工具
-   （[`tools/stata`](tools/stata)）导出每个系数、标准误、N 和检验统计量。
-2. [`tools/compare.py`](tools/compare.py) 运行 Python 脚本，收集所有按例题
-   命名的结果（`ex8_4`、`ex15_5_robust` 等），逐项与 Stata 导出结果比较。
-3. ✅ 表示最大相对误差 ≤ 1e-4（`.dta` 数据浮点存储的精度上限），⚠️ 表示
-   ≤ 1e-2，❌ 表示更大。每个 ⚠️ 或 ❌ 都写明原因；绝不为了凑出一致而调整
-   代码。
-
-Stata 结果已提交到仓库，因此 [CI 工作流](.github/workflows/parity.yml)
-不需要 Stata，就能在每次推送和每周定时用最新版 StatsPAI 重跑所有教材。
-如果某个 StatsPAI 新版本改变了任何一个数字，构建就会失败。
 
 ## 快速开始
 
@@ -311,6 +363,23 @@ tools/
 请到 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI/issues)
 提交 issue，并附上最小复现示例。
 
+## 引用
+
+如果本仓库对你的研究或教学有帮助，请按如下格式引用：
+
+```bibtex
+@misc{wang2026econbooks,
+  author       = {Wang, Bryce},
+  title        = {Econometrics Textbooks with Code: Replications in {StatsPAI} Checked against {Stata}},
+  year         = {2026},
+  howpublished = {\url{https://github.com/brycewang-stanford/awesome-econometric-books-with-code}},
+  note         = {Stanford REAP}
+}
+```
+
+使用 StatsPAI 时，请同时引用 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
+仓库中给出的文献。
+
 ## 许可
 
 代码采用 [MIT](LICENSE) 许可。各教材版权归其作者和出版社所有；本仓库不复制
@@ -323,16 +392,16 @@ tools/
 <table>
   <tr>
     <td align="center">
-      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="260" /></a>
+      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="240" /></a>
     </td>
     <td width="40"></td>
     <td align="center">
-      <img src="images/stanford-reap-logo.png" alt="Stanford REAP" width="320" />
+      <img src="images/stanford-reap-logo.png" alt="Stanford REAP - Center on China's Economy & Institutions" width="300" />
     </td>
   </tr>
 </table>
 
-<sub><strong>Stanford REAP × StatsPAI</strong> · 实证研究 AI 工具的学术工业级产品</sub>
+<sub><strong>Stanford REAP × StatsPAI</strong></sub>
 
 </div>
 
