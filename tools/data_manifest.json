@@ -1,0 +1,105 @@
+{
+ "books": {
+  "causal-inference-mixtape": {
+   "module": "mixtape_data.py",
+   "files": [
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/abortion.dta",
+     "bytes": 3143073,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/auto.dta",
+     "bytes": 12207,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/card.dta",
+     "bytes": 469715,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/castle.dta",
+     "bytes": 505765,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/cps_mixtape.dta",
+     "bytes": 375411,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/hansen_dwi.dta",
+     "bytes": 9451051,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/judge_fe.dta",
+     "bytes": 58460861,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/lmb-data.dta",
+     "bytes": 7213545,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/nsw_mixtape.dta",
+     "bytes": 34295,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/ri.dta",
+     "bytes": 3851,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/sasp_panel.dta",
+     "bytes": 180102,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/texas.dta",
+     "bytes": 105222,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/thornton_hiv.dta",
+     "bytes": 2592256,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/titanic.dta",
+     "bytes": 13760,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/training_bias_reduction.dta",
+     "bytes": 3147,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/training_example.dta",
+     "bytes": 7365,
+     "sha256": null
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/master/yule.dta",
+     "bytes": 4619,
+     "sha256": null
+    }
+   ]
+  },
+  "causal-inference-what-if": {
+   "module": "whatif_data.py",
+   "files": [
+    {
+     "url": "https://miguelhernan.org/s/nhefs.dta",
+     "bytes": 844532,
+     "sha256": null
+    }
+   ]
+  }
+ },
+ "recorded": "2026-12-04"
+}
