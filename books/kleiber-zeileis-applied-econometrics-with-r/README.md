@@ -1,5 +1,7 @@
 # Kleiber and Zeileis, *Applied Econometrics with R* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Applied Econometrics with R" width="180" align="right">
+
 Christian Kleiber and Achim Zeileis,
 [*Applied Econometrics with R*](https://link.springer.com/book/10.1007/978-0-387-77318-6)
 (Springer, 2008). The book's R code ships with the R package

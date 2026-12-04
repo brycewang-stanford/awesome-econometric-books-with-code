@@ -1,5 +1,7 @@
 # Rey, Arribas-Bel and Wolf, *Geographic Data Science with Python* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Geographic Data Science with Python" width="180" align="right">
+
 Sergio J. Rey, Dani Arribas-Bel and Levi John Wolf,
 [*Geographic Data Science with Python*](https://geographicdata.science/book/)
 (CRC Press, 2023; free online). The book's code uses geopandas, libpysal,

@@ -1,5 +1,7 @@
 # Hill, Griffiths and Lim, *Principles of Econometrics* (5th ed.) — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Principles of Econometrics" width="180" align="right">
+
 R. Carter Hill, William E. Griffiths and Guay C. Lim, *Principles of
 Econometrics*, 5th edition (Wiley, 2018), with the Stata code of Lee C.
 Adkins and R. Carter Hill, *Using Stata for Principles of Econometrics*

@@ -1,5 +1,7 @@
 # Paccagnini, *Macroeconometrics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Macroeconometrics" width="180" align="right">
+
 Alessia Paccagnini, *Macroeconometrics* (De Gruyter, 2026). The author's
 Python companion code, chapter by chapter, is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked

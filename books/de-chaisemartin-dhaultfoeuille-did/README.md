@@ -1,5 +1,7 @@
 # de Chaisemartin & D'Haultfœuille, *Causal Inference with Differences-in-Differences* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Causal Inference with Differences-in-Differences" width="180" align="right">
+
 Clément de Chaisemartin and Xavier D'Haultfœuille,
 *Causal Inference with Differences-in-Differences*
 (Princeton University Press, 2026). The authors distribute the data and

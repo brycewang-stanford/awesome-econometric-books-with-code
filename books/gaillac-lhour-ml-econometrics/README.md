@@ -1,5 +1,7 @@
 # Gaillac and L'Hour, *Machine Learning for Econometrics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Machine Learning for Econometrics" width="180" align="right">
+
 Christophe Gaillac and Jérémy L'Hour,
 *Machine Learning for Econometrics* (Oxford University Press, 2025). The
 authors' code

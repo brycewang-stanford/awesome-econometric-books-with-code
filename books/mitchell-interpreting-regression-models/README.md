@@ -1,5 +1,7 @@
 # Mitchell, *Interpreting and Visualizing Regression Models Using Stata* (2nd edition) — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Interpreting and Visualizing Regression Models Using Stata" width="180" align="right">
+
 Michael N. Mitchell, *Interpreting and Visualizing Regression Models Using
 Stata*, 2nd edition (Stata Press, 2021). The book explains regression
 coefficients with `margins`, `contrast`, `pwcompare` and `marginsplot`:

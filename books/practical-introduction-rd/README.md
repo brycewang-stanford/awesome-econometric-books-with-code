@@ -1,5 +1,8 @@
 # Cattaneo, Idrobo and Titiunik, *A Practical Introduction to Regression Discontinuity Designs* — in StatsPAI
 
+<img src="cover-extensions.jpg" alt="Cover of A Practical Introduction to Regression Discontinuity Designs, Extensions" width="140" align="right">
+<img src="cover.jpg" alt="Cover of A Practical Introduction to Regression Discontinuity Designs: Foundations" width="140" align="right">
+
 Matias D. Cattaneo, Nicolás Idrobo and Rocío Titiunik, *A Practical
 Introduction to Regression Discontinuity Designs*, Cambridge Elements:
 [*Foundations*](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf)

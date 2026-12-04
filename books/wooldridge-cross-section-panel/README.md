@@ -1,5 +1,7 @@
 # Wooldridge, *Econometric Analysis of Cross Section and Panel Data* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Econometric Analysis of Cross Section and Panel Data" width="180" align="right">
+
 Jeffrey M. Wooldridge, *Econometric Analysis of Cross Section and Panel Data*
 (MIT Press; 2nd ed. 2010). The worked examples are re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked

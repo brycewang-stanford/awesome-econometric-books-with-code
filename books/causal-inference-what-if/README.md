@@ -1,5 +1,7 @@
 # Hernán and Robins, *Causal Inference: What If* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Causal Inference: What If" width="180" align="right">
+
 Miguel A. Hernán and James M. Robins,
 [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (Chapman &
 Hall/CRC), with the Stata code of Eleanor Murray. Every program of Part II

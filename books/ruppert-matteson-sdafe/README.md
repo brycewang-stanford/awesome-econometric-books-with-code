@@ -1,5 +1,7 @@
 # Ruppert & Matteson, *Statistics and Data Analysis for Financial Engineering* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Statistics and Data Analysis for Financial Engineering" width="180" align="right">
+
 David Ruppert and David S. Matteson, *Statistics and Data Analysis for
 Financial Engineering, with R Examples* (2nd ed., Springer, 2015). The
 authors' R scripts, chapter by chapter, are re-run with

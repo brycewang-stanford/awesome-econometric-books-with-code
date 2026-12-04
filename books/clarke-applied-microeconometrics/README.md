@@ -1,5 +1,7 @@
 # Clarke, *Applied Microeconometrics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Applied Microeconometrics" width="180" align="right">
+
 Damian Clarke,
 [*Applied Microeconometrics*](https://www.damianclarke.net/books/microeconometrics/)
 (MIT Press, 2026). The book's website gives the code of every chapter in

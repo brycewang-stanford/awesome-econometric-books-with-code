@@ -1,5 +1,7 @@
 # Croissant & Millo, *Panel Data Econometrics with R* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Panel Data Econometrics with R" width="180" align="right">
+
 Yves Croissant and Giovanni Millo,
 [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160)
 (Wiley, 2018). The book's R code, one file per chapter from Wiley's

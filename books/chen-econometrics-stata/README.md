@@ -1,5 +1,7 @@
 # 陈强《计量经济学及 Stata 应用》（第 2 版）— in StatsPAI
 
+<img src="cover.jpg" alt="Cover of 计量经济学及 Stata 应用" width="180" align="right">
+
 陈强《计量经济学及Stata应用》, 2nd edition (高等教育出版社). The
 author's do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked

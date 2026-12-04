@@ -1,5 +1,8 @@
 # Cameron and Trivedi, *Microeconometrics Using Stata* (2nd ed.) — in StatsPAI
 
+<img src="cover-vol2.jpg" alt="Cover of Microeconometrics Using Stata, Volume II" width="140" align="right">
+<img src="cover.jpg" alt="Cover of Microeconometrics Using Stata, Volume I" width="140" align="right">
+
 A. Colin Cameron and Pravin K. Trivedi, *Microeconometrics Using Stata*,
 2nd edition (Stata Press, 2022). The authors' do-files for Chapters 3–28 are
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and

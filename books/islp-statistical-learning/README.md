@@ -1,5 +1,7 @@
 # ISLP: *An Introduction to Statistical Learning with Applications in Python* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of An Introduction to Statistical Learning with Applications in Python" width="180" align="right">
+
 Gareth James, Daniela Witten, Trevor Hastie, Robert Tibshirani and Jonathan
 Taylor,
 [*An Introduction to Statistical Learning with Applications in Python*](https://www.statlearning.com/)

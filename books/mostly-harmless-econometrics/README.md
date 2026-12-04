@@ -1,5 +1,7 @@
 # Angrist and Pischke, *Mostly Harmless Econometrics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Mostly Harmless Econometrics" width="180" align="right">
+
 Joshua D. Angrist and Jörn-Steffen Pischke, *Mostly Harmless Econometrics:
 An Empiricist's Companion* (Princeton University Press, 2009). The tables
 and figures for which the data are public are re-estimated with

@@ -1,5 +1,7 @@
 # Facure, *Causal Inference in Python* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Causal Inference in Python" width="180" align="right">
+
 Matheus Facure,
 [*Causal Inference in Python: Applying Causal Inference in the Tech Industry*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/)
 (O'Reilly, 2023; code and data under the MIT licence in

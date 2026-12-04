@@ -1,5 +1,7 @@
 # Ding, *A First Course in Causal Inference* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of A First Course in Causal Inference" width="180" align="right">
+
 Peng Ding,
 [*A First Course in Causal Inference*](https://arxiv.org/abs/2305.18793)
 (CRC Press, 2024; free on arXiv). The book's R code and data are on

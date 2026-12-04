@@ -1,5 +1,7 @@
 # Facure, *Causal Inference for the Brave and True* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Causal Inference for the Brave and True" width="180" align="right">
+
 Matheus Facure Alves,
 [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/)
 (free online, MIT licence). The book's code uses statsmodels, linearmodels,

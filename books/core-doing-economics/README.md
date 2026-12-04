@@ -1,5 +1,7 @@
 # CORE Econ, *Doing Economics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Doing Economics" width="180" align="right">
+
 CORE Econ, *Doing Economics: Empirical Projects* (Eileen Tipoe and Ralf
 Becker; online at
 [books.core-econ.org/doing-economics](https://books.core-econ.org/doing-economics/index.html),

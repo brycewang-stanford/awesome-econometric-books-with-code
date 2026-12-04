@@ -1,5 +1,7 @@
 # Tsay, *An Introduction to Analysis of Financial Data with R* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of An Introduction to Analysis of Financial Data with R" width="180" align="right">
+
 Ruey S. Tsay, *An Introduction to Analysis of Financial Data with R*
 (Wiley, 2012). The author's R scripts, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked

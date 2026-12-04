@@ -1,5 +1,7 @@
 # Cameron and Trivedi, *Microeconometrics: Methods and Applications* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Microeconometrics: Methods and Applications" width="180" align="right">
+
 A. Colin Cameron and Pravin K. Trivedi, *Microeconometrics: Methods and
 Applications* (Cambridge University Press, 2005). The authors' Stata
 programs for Chapters 4–27 are re-run with

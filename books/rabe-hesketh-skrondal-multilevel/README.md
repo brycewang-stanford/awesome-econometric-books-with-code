@@ -1,5 +1,8 @@
 # Rabe-Hesketh & Skrondal, *Multilevel and Longitudinal Modeling Using Stata* (4th edition) — in StatsPAI
 
+<img src="cover-vol2.jpg" alt="Cover of Multilevel and Longitudinal Modeling Using Stata, Volume II" width="140" align="right">
+<img src="cover.jpg" alt="Cover of Multilevel and Longitudinal Modeling Using Stata, Volume I" width="140" align="right">
+
 Sophia Rabe-Hesketh and Anders Skrondal, *Multilevel and Longitudinal
 Modeling Using Stata*, 4th edition, two volumes (Stata Press, 2022).
 

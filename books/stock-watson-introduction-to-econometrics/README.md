@@ -1,5 +1,7 @@
 # Stock and Watson, *Introduction to Econometrics* (4th ed.) — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Introduction to Econometrics" width="180" align="right">
+
 James H. Stock and Mark W. Watson, *Introduction to Econometrics*, 4th
 edition (Pearson, 2019). The authors' replication programs (Stata do-files;
 RATS for Chapter 15) and data are re-run with

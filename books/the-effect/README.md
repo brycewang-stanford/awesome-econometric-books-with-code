@@ -1,5 +1,7 @@
 # Huntington-Klein, *The Effect* (2nd ed.) — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of The Effect" width="180" align="right">
+
 Nick Huntington-Klein, *The Effect: An Introduction to Research Design and
 Causality*, 2nd edition (Chapman & Hall, 2025),
 [free online](https://theeffectbook.net/). Every chapter that prints Stata

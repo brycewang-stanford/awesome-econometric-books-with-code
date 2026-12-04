@@ -1,5 +1,7 @@
 # Wooldridge, *Introductory Econometrics: A Modern Approach* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Introductory Econometrics: A Modern Approach" width="180" align="right">
+
 Jeffrey M. Wooldridge, *Introductory Econometrics: A Modern Approach*, 7th ed.
 (Cengage, 2020). Every data example in Chapters 2–18 is re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against

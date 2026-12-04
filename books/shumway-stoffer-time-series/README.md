@@ -1,5 +1,7 @@
 # Shumway & Stoffer, *Time Series Analysis and Its Applications: With R Examples* (5th ed.) — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Time Series Analysis and Its Applications" width="180" align="right">
+
 Robert H. Shumway and David S. Stoffer, *Time Series Analysis and Its
 Applications: With R Examples*, 5th edition (Springer, 2025). The authors'
 R code ([`textRcode.md`](original/textRcode.md), from

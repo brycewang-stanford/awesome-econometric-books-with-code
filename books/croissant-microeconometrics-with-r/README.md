@@ -1,7 +1,9 @@
 # Croissant, *Microeconometrics with R* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Microeconometrics with R" width="180" align="right">
+
 Yves Croissant,
-[*Microeconometrics with R*](https://www.routledge.com/Microeconometrics-with-R/Croissant/p/book/9781032258966)
+[*Microeconometrics with R*](https://www.routledge.com/Microeconometrics-with-R/Croissant/p/book/9780367569921)
 (Chapman & Hall/CRC, 2025). The book is written in Quarto. Its chapter
 sources come from the author's repository
 [`ycroissant/micsr_book`](https://github.com/ycroissant/micsr_book), pinned

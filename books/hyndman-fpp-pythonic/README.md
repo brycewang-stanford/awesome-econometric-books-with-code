@@ -1,5 +1,7 @@
 # Hyndman, Athanasopoulos, Garza, Challu, Mergenthaler & Olivares, *Forecasting: Principles and Practice, the Pythonic Way* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Forecasting: Principles and Practice, the Pythonic Way" width="180" align="right">
+
 Rob J Hyndman, George Athanasopoulos, Azul Garza, Cristian Challu, Max
 Mergenthaler and Kin G. Olivares, *Forecasting: Principles and Practice,
 the Pythonic Way* (OTexts, 2025; <https://otexts.com/fpppy/>). This is the

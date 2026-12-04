@@ -1,5 +1,7 @@
 # Heiss, *Using R for Introductory Econometrics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Using R for Introductory Econometrics" width="180" align="right">
+
 Florian Heiss,
 [*Using R for Introductory Econometrics*](http://www.urfie.net/)
 (2nd edition, 2020, free online). It is the R companion to Wooldridge's

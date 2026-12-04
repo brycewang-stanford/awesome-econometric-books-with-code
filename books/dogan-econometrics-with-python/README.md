@@ -1,5 +1,7 @@
 # Doğan and Taşpınar, *Introduction to Econometrics with Python* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Introduction to Econometrics with Python" width="180" align="right">
+
 Osman Doğan and Süleyman Taşpınar,
 [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/)
 (2026, free online), the Python companion to Stock and Watson's

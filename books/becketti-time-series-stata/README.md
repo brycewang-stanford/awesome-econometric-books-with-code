@@ -1,5 +1,7 @@
 # Becketti, *Introduction to Time Series Using Stata* (revised edition) — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Introduction to Time Series Using Stata" width="180" align="right">
+
 Sean Becketti, *Introduction to Time Series Using Stata*, revised edition
 (Stata Press, 2020). The author's do-files, chapter by chapter, are re-run
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked

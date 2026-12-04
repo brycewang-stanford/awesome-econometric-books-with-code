@@ -1,5 +1,7 @@
 # Long & Freese, *Regression Models for Categorical Dependent Variables Using Stata* (3rd edition) — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Regression Models for Categorical Dependent Variables Using Stata" width="180" align="right">
+
 J. Scott Long and Jeremy Freese, *Regression Models for Categorical
 Dependent Variables Using Stata*, 3rd edition (Stata Press, 2014). The
 authors' do-files (`spost13_do`) are re-run with

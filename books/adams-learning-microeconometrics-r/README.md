@@ -1,5 +1,7 @@
 # Adams, *Learning Microeconometrics with R* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Learning Microeconometrics with R" width="180" align="right">
+
 Christopher P. Adams,
 [*Learning Microeconometrics with R*](https://www.routledge.com/Learning-Microeconometrics-with-R/Adams/p/book/9780367255381)
 (Chapman & Hall/CRC, 2021; the author's online version and code are at

@@ -1,5 +1,7 @@
 # Heiss and Brunner, *Using Python for Introductory Econometrics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Using Python for Introductory Econometrics" width="180" align="right">
+
 Florian Heiss and Daniel Brunner,
 [*Using Python for Introductory Econometrics*](http://www.upfie.net/)
 (2nd edition, 2024, free online). It is the Python companion to Wooldridge's

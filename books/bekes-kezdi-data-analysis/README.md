@@ -1,5 +1,7 @@
 # Békés & Kézdi, *Data Analysis for Business, Economics, and Policy* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Data Analysis for Business, Economics, and Policy" width="180" align="right">
+
 Gábor Békés and Gábor Kézdi, *Data Analysis for Business, Economics, and
 Policy* (Cambridge University Press, 2021). The case studies of the book are
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and

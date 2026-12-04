@@ -1,5 +1,7 @@
 # Angrist and Pischke, *Mastering 'Metrics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Mastering 'Metrics" width="180" align="right">
+
 Joshua D. Angrist and Jörn-Steffen Pischke, *Mastering 'Metrics: The Path from
 Cause to Effect* (Princeton University Press, 2014). Every table and figure
 for which the authors publish data and Stata code

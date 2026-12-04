@@ -1,5 +1,7 @@
 # Imai, *Quantitative Social Science: An Introduction* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Quantitative Social Science" width="180" align="right">
+
 Kosuke Imai, *Quantitative Social Science: An Introduction* (Princeton
 University Press, 2017; a Stata edition with Lori D. Bougher, 2021). The
 book's R code and data are in the author's repository

@@ -1,5 +1,7 @@
 # Brooks, *Introductory Econometrics for Finance* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Introductory Econometrics for Finance" width="180" align="right">
+
 Chris Brooks, *Introductory Econometrics for Finance* (4th ed., Cambridge
 University Press, 2019), as worked in its companion *Python Guide to
 Introductory Econometrics for Finance* (Ran Tao and Chris Brooks, 2019).

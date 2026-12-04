@@ -1,5 +1,7 @@
 # Arthur Turrell, *Coding for Economists* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Coding for Economists" width="180" align="right">
+
 Arthur Turrell, *Coding for Economists* (online at
 [aeturrell.github.io/coding-for-economists](https://aeturrell.github.io/coding-for-economists/);
 source [github.com/aeturrell/coding-for-economists](https://github.com/aeturrell/coding-for-economists),

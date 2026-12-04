@@ -1,5 +1,7 @@
 # Hanck, Arnold, Gerber and Schmelzer, *Introduction to Econometrics with R* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Introduction to Econometrics with R" width="180" align="right">
+
 Christoph Hanck, Martin Arnold, Alexander Gerber and Martin Schmelzer,
 [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/)
 (free online; source at

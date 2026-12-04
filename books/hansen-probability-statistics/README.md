@@ -1,5 +1,7 @@
 # Hansen, *Probability and Statistics for Economists* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Probability and Statistics for Economists" width="180" align="right">
+
 Bruce E. Hansen, *Probability and Statistics for Economists* (Princeton
 University Press, 2022;
 [free draft and materials](https://users.ssc.wisc.edu/~behansen/probability/)).

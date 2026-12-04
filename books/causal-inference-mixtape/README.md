@@ -1,5 +1,7 @@
 # Cunningham, *Causal Inference: The Mixtape* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Causal Inference: The Mixtape" width="180" align="right">
+
 Scott Cunningham, *Causal Inference: The Mixtape* (Yale University Press,
 2021; [1st edition online](https://mixtape-1ed.netlify.app/)). The book's
 own Stata code, chapter by chapter, re-run with

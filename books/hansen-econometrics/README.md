@@ -1,5 +1,7 @@
 # Hansen, *Econometrics* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Econometrics" width="180" align="right">
+
 Bruce E. Hansen, *Econometrics* (Princeton University Press, 2022;
 [free draft and materials](https://users.ssc.wisc.edu/~behansen/econometrics/)).
 Every chapter with a Stata program in the author's

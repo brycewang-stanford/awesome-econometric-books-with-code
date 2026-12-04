@@ -1,5 +1,7 @@
 # Chernozhukov, Hansen, Kallus, Spindler and Syrgkanis, *Applied Causal Inference Powered by ML and AI* — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of Applied Causal Inference Powered by ML and AI" width="180" align="right">
+
 Victor Chernozhukov, Christian Hansen, Nathan Kallus, Martin Spindler and
 Vasilis Syrgkanis,
 [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/)

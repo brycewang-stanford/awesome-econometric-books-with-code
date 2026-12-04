@@ -1,5 +1,7 @@
 # Baum, *An Introduction to Modern Econometrics Using Stata* (2nd edition) — in StatsPAI
 
+<img src="cover.jpg" alt="Cover of An Introduction to Modern Econometrics Using Stata" width="180" align="right">
+
 Christopher F. Baum, *An Introduction to Modern Econometrics Using Stata*,
 2nd edition (Stata Press). The author's do-files, chapter by chapter, are
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
