@@ -1,5 +1,7 @@
 # Barrett, D'Agostino McGowan & Gerke, *Causal Inference in R* — in StatsPAI
 
+<img src="cover.jpg" alt="Title card for Causal Inference in R" width="180" align="right">
+
 Malcolm Barrett, Lucy D'Agostino McGowan and Travis Gerke,
 [*Causal Inference in R*](https://www.r-causal.org/) (online, CRC Press
 forthcoming). The book's R code is in its Quarto source,

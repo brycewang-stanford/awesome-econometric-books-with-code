@@ -1,5 +1,7 @@
 # Colonescu, *Principles of Econometrics with R* — in StatsPAI
 
+<img src="cover.jpg" alt="Title card for Principles of Econometrics with R" width="180" align="right">
+
 Constantin Colonescu,
 [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/)
 (2016, free online), the R companion to Hill, Griffiths and Lim,

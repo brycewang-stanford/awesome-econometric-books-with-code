@@ -1,0 +1,110 @@
+"""Build images/covers-wall.jpg, one image with the cover of every book.
+
+The books are taken in the order of the results table in README.md. A book
+with no printed cover (the free online books) gets a plain title card,
+written to books/<book>/cover.jpg once and kept from then on.
+
+    python tools/cover_wall.py
+"""
+
+from __future__ import annotations
+
+import re
+import textwrap
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "images" / "covers-wall.jpg"
+FONT = "/System/Library/Fonts/Avenir Next.ttc"
+
+# Title cards for books with no printed cover: (title, authors, background).
+TITLE_CARDS = {
+    "colonescu-poe-with-r": (
+        "Principles of Econometrics with R",
+        "Constantin Colonescu",
+        (31, 58, 96),
+    ),
+    "barrett-causal-inference-in-r": (
+        "Causal Inference in R",
+        "Malcolm Barrett, Lucy D'Agostino McGowan, Travis Gerke",
+        (122, 45, 52),
+    ),
+}
+
+COLS, CELL_W, CELL_H, GAP, PAD = 7, 210, 280, 14, 28
+
+
+def font(size: int, index: int) -> ImageFont.FreeTypeFont:
+    # Avenir Next.ttc: 0 Bold, 7 Regular.
+    return ImageFont.truetype(FONT, size, index=index)
+
+
+def title_card(path: Path, title: str, authors: str, bg: tuple[int, int, int]) -> None:
+    w, h = 400, 500
+    img = Image.new("RGB", (w, h), bg)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, w, 14], fill=(240, 130, 40))
+    y = 70
+    for line in textwrap.wrap(title, 16):
+        d.text((36, y), line, font=font(40, 0), fill="white")
+        y += 50
+    y += 24
+    for line in textwrap.wrap(authors, 28):
+        d.text((36, y), line, font=font(21, 7), fill=(225, 230, 238))
+        y += 30
+    d.text((36, h - 60), "Free online book", font=font(19, 7), fill=(200, 208, 220))
+    img.save(path, quality=90)
+
+
+def book_order() -> list[str]:
+    text = (ROOT / "README.md").read_text(encoding="utf-8")
+    table = text.split("## 复现结果", 1)[1].split("\n## ", 1)[0]
+    return list(dict.fromkeys(re.findall(r"books/([a-z0-9-]+)/", table)))
+
+
+def fit(img: Image.Image) -> Image.Image:
+    """Scale and centre-crop to the cell, as CSS object-fit: cover does."""
+    scale = max(CELL_W / img.width, CELL_H / img.height)
+    img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
+    left, top = (img.width - CELL_W) // 2, (img.height - CELL_H) // 2
+    return img.crop((left, top, left + CELL_W, top + CELL_H))
+
+
+def main() -> None:
+    books = book_order()
+    for book, (title, authors, bg) in TITLE_CARDS.items():
+        path = ROOT / "books" / book / "cover.jpg"
+        if not path.exists():
+            title_card(path, title, authors, bg)
+
+    rows = -(-len(books) // COLS)
+    W = 2 * PAD + COLS * CELL_W + (COLS - 1) * GAP
+    H = 2 * PAD + rows * CELL_H + (rows - 1) * GAP
+    wall = Image.new("RGB", (W, H), (246, 246, 243))
+    shadow = Image.new("L", (W, H), 0)
+    mask = Image.new("L", (CELL_W, CELL_H), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, CELL_W - 1, CELL_H - 1], 8, fill=255)
+
+    spots = []
+    for i, book in enumerate(books):
+        x = PAD + (i % COLS) * (CELL_W + GAP)
+        y = PAD + (i // COLS) * (CELL_H + GAP)
+        ImageDraw.Draw(shadow).rounded_rectangle(
+            [x, y + 4, x + CELL_W, y + CELL_H + 4], 8, fill=90
+        )
+        spots.append((book, x, y))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(6))
+    wall.paste((40, 44, 52), mask=shadow)
+
+    for book, x, y in spots:
+        cover = Image.open(ROOT / "books" / book / "cover.jpg").convert("RGB")
+        wall.paste(fit(cover), (x, y), mask)
+
+    wall.save(OUT, quality=85, optimize=True, progressive=True)
+    print(f"{len(books)} covers -> {OUT.relative_to(ROOT)} ({W}x{H})")
+
+
+if __name__ == "__main__":
+    main()

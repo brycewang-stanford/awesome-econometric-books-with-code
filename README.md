@@ -31,6 +31,9 @@ Python 复现：每本书的例题都用
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 重新计算，并与
 Stata 18 的输出逐个数字比较，比较对象包括系数、标准误、检验统计量和样本量 N。
 
+<p align="center"><a href="#教材封面"><img src="images/covers-wall.jpg" alt="本仓库复现的 49 本教材的封面" width="760"></a></p>
+<p align="center"><sub>本仓库复现的 49 本教材。点击图片查看带链接的封面列表。</sub></p>
+
 计量经济学教学以 Stata 和 R 为主。本仓库检验的问题是：用 Python 完整地重做
 一本教材，能否得到与原书相同的数值结果。在已完成核对的 49 本教材的
 13,931 个比较结果中，
@@ -64,8 +67,9 @@ print(ex15_1.summary())
 
 ## 教材封面
 
-本仓库复现的教材，点击封面进入该书的复现。两本在线教材没有封面，未列出：Colonescu 的
-*Principles of Econometrics with R* 和 Barrett 等的 *Causal Inference in R*。
+本仓库复现的全部 49 本教材，顺序与[复现结果](#复现结果)一致，点击封面进入该书的复现。
+两本在线教材没有印刷封面，用书名卡代替：Colonescu 的 *Principles of Econometrics
+with R* 和 Barrett 等的 *Causal Inference in R*。
 
 <table>
   <tr>
@@ -75,56 +79,56 @@ print(ex15_1.summary())
     <td align="center"><a href="books/hanck-econometrics-with-r/"><img src="books/hanck-econometrics-with-r/cover.jpg" alt="Introduction to Econometrics with R" title="Introduction to Econometrics with R" height="120"></a></td>
     <td align="center"><a href="books/stock-watson-introduction-to-econometrics/"><img src="books/stock-watson-introduction-to-econometrics/cover.jpg" alt="Introduction to Econometrics" title="Introduction to Econometrics" height="120"></a></td>
     <td align="center"><a href="books/dogan-econometrics-with-python/"><img src="books/dogan-econometrics-with-python/cover.jpg" alt="Introduction to Econometrics with Python" title="Introduction to Econometrics with Python" height="120"></a></td>
+    <td align="center"><a href="books/principles-of-econometrics/"><img src="books/principles-of-econometrics/cover.jpg" alt="Principles of Econometrics" title="Principles of Econometrics" height="120"></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="books/principles-of-econometrics/"><img src="books/principles-of-econometrics/cover.jpg" alt="Principles of Econometrics" title="Principles of Econometrics" height="120"></a></td>
+    <td align="center"><a href="books/colonescu-poe-with-r/"><img src="books/colonescu-poe-with-r/cover.jpg" alt="Principles of Econometrics with R" title="Principles of Econometrics with R" height="120"></a></td>
     <td align="center"><a href="books/hansen-econometrics/"><img src="books/hansen-econometrics/cover.jpg" alt="Econometrics" title="Econometrics" height="120"></a></td>
     <td align="center"><a href="books/hansen-probability-statistics/"><img src="books/hansen-probability-statistics/cover.jpg" alt="Probability and Statistics for Economists" title="Probability and Statistics for Economists" height="120"></a></td>
     <td align="center"><a href="books/kleiber-zeileis-applied-econometrics-with-r/"><img src="books/kleiber-zeileis-applied-econometrics-with-r/cover.jpg" alt="Applied Econometrics with R" title="Applied Econometrics with R" height="120"></a></td>
     <td align="center"><a href="books/baum-modern-econometrics-stata/"><img src="books/baum-modern-econometrics-stata/cover.jpg" alt="An Introduction to Modern Econometrics Using Stata" title="An Introduction to Modern Econometrics Using Stata" height="120"></a></td>
     <td align="center"><a href="books/bekes-kezdi-data-analysis/"><img src="books/bekes-kezdi-data-analysis/cover.jpg" alt="Data Analysis for Business, Economics, and Policy" title="Data Analysis for Business, Economics, and Policy" height="120"></a></td>
+    <td align="center"><a href="books/core-doing-economics/"><img src="books/core-doing-economics/cover.jpg" alt="Doing Economics" title="Doing Economics" height="120"></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="books/core-doing-economics/"><img src="books/core-doing-economics/cover.jpg" alt="Doing Economics" title="Doing Economics" height="120"></a></td>
     <td align="center"><a href="books/adams-learning-microeconometrics-r/"><img src="books/adams-learning-microeconometrics-r/cover.jpg" alt="Learning Microeconometrics with R" title="Learning Microeconometrics with R" height="120"></a></td>
     <td align="center"><a href="books/imai-quantitative-social-science/"><img src="books/imai-quantitative-social-science/cover.jpg" alt="Quantitative Social Science" title="Quantitative Social Science" height="120"></a></td>
     <td align="center"><a href="books/chen-econometrics-stata/"><img src="books/chen-econometrics-stata/cover.jpg" alt="计量经济学及 Stata 应用" title="计量经济学及 Stata 应用" height="120"></a></td>
     <td align="center"><a href="books/causal-inference-mixtape/"><img src="books/causal-inference-mixtape/cover.jpg" alt="Causal Inference: The Mixtape" title="Causal Inference: The Mixtape" height="120"></a></td>
     <td align="center"><a href="books/the-effect/"><img src="books/the-effect/cover.jpg" alt="The Effect" title="The Effect" height="120"></a></td>
-  </tr>
-  <tr>
     <td align="center"><a href="books/facure-brave-and-true/"><img src="books/facure-brave-and-true/cover.jpg" alt="Causal Inference for the Brave and True" title="Causal Inference for the Brave and True" height="120"></a></td>
     <td align="center"><a href="books/facure-causal-inference-in-python/"><img src="books/facure-causal-inference-in-python/cover.jpg" alt="Causal Inference in Python" title="Causal Inference in Python" height="120"></a></td>
+  </tr>
+  <tr>
     <td align="center"><a href="books/mostly-harmless-econometrics/"><img src="books/mostly-harmless-econometrics/cover.jpg" alt="Mostly Harmless Econometrics" title="Mostly Harmless Econometrics" height="120"></a></td>
     <td align="center"><a href="books/mastering-metrics/"><img src="books/mastering-metrics/cover.jpg" alt="Mastering 'Metrics" title="Mastering 'Metrics" height="120"></a></td>
     <td align="center"><a href="books/causal-inference-what-if/"><img src="books/causal-inference-what-if/cover.jpg" alt="Causal Inference: What If" title="Causal Inference: What If" height="120"></a></td>
     <td align="center"><a href="books/practical-introduction-rd/"><img src="books/practical-introduction-rd/cover.jpg" alt="A Practical Introduction to Regression Discontinuity Designs" title="A Practical Introduction to Regression Discontinuity Designs" height="120"></a></td>
+    <td align="center"><a href="books/causalml-book/"><img src="books/causalml-book/cover.jpg" alt="Applied Causal Inference Powered by ML and AI" title="Applied Causal Inference Powered by ML and AI" height="120"></a></td>
+    <td align="center"><a href="books/barrett-causal-inference-in-r/"><img src="books/barrett-causal-inference-in-r/cover.jpg" alt="Causal Inference in R" title="Causal Inference in R" height="120"></a></td>
+    <td align="center"><a href="books/ding-first-course-causal-inference/"><img src="books/ding-first-course-causal-inference/cover.jpg" alt="A First Course in Causal Inference" title="A First Course in Causal Inference" height="120"></a></td>
   </tr>
   <tr>
-    <td align="center"><a href="books/causalml-book/"><img src="books/causalml-book/cover.jpg" alt="Applied Causal Inference Powered by ML and AI" title="Applied Causal Inference Powered by ML and AI" height="120"></a></td>
-    <td align="center"><a href="books/ding-first-course-causal-inference/"><img src="books/ding-first-course-causal-inference/cover.jpg" alt="A First Course in Causal Inference" title="A First Course in Causal Inference" height="120"></a></td>
     <td align="center"><a href="books/de-chaisemartin-dhaultfoeuille-did/"><img src="books/de-chaisemartin-dhaultfoeuille-did/cover.jpg" alt="Causal Inference with Differences-in-Differences" title="Causal Inference with Differences-in-Differences" height="120"></a></td>
     <td align="center"><a href="books/gaillac-lhour-ml-econometrics/"><img src="books/gaillac-lhour-ml-econometrics/cover.jpg" alt="Machine Learning for Econometrics" title="Machine Learning for Econometrics" height="120"></a></td>
     <td align="center"><a href="books/microeconometrics-using-stata/"><img src="books/microeconometrics-using-stata/cover.jpg" alt="Microeconometrics Using Stata" title="Microeconometrics Using Stata" height="120"></a></td>
     <td align="center"><a href="books/wooldridge-cross-section-panel/"><img src="books/wooldridge-cross-section-panel/cover.jpg" alt="Econometric Analysis of Cross Section and Panel Data" title="Econometric Analysis of Cross Section and Panel Data" height="120"></a></td>
-  </tr>
-  <tr>
     <td align="center"><a href="books/cameron-trivedi-microeconometrics-mma/"><img src="books/cameron-trivedi-microeconometrics-mma/cover.jpg" alt="Microeconometrics: Methods and Applications" title="Microeconometrics: Methods and Applications" height="120"></a></td>
     <td align="center"><a href="books/croissant-millo-panel-data-r/"><img src="books/croissant-millo-panel-data-r/cover.jpg" alt="Panel Data Econometrics with R" title="Panel Data Econometrics with R" height="120"></a></td>
     <td align="center"><a href="books/long-freese-categorical-dependent-variables/"><img src="books/long-freese-categorical-dependent-variables/cover.jpg" alt="Regression Models for Categorical Dependent Variables Using Stata" title="Regression Models for Categorical Dependent Variables Using Stata" height="120"></a></td>
+  </tr>
+  <tr>
     <td align="center"><a href="books/rabe-hesketh-skrondal-multilevel/"><img src="books/rabe-hesketh-skrondal-multilevel/cover.jpg" alt="Multilevel and Longitudinal Modeling Using Stata" title="Multilevel and Longitudinal Modeling Using Stata" height="120"></a></td>
     <td align="center"><a href="books/mitchell-interpreting-regression-models/"><img src="books/mitchell-interpreting-regression-models/cover.jpg" alt="Interpreting and Visualizing Regression Models Using Stata" title="Interpreting and Visualizing Regression Models Using Stata" height="120"></a></td>
     <td align="center"><a href="books/clarke-applied-microeconometrics/"><img src="books/clarke-applied-microeconometrics/cover.jpg" alt="Applied Microeconometrics" title="Applied Microeconometrics" height="120"></a></td>
-  </tr>
-  <tr>
     <td align="center"><a href="books/croissant-microeconometrics-with-r/"><img src="books/croissant-microeconometrics-with-r/cover.jpg" alt="Microeconometrics with R" title="Microeconometrics with R" height="120"></a></td>
     <td align="center"><a href="books/hyndman-fpp-pythonic/"><img src="books/hyndman-fpp-pythonic/cover.jpg" alt="Forecasting: Principles and Practice, the Pythonic Way" title="Forecasting: Principles and Practice, the Pythonic Way" height="120"></a></td>
     <td align="center"><a href="books/shumway-stoffer-time-series/"><img src="books/shumway-stoffer-time-series/cover.jpg" alt="Time Series Analysis and Its Applications" title="Time Series Analysis and Its Applications" height="120"></a></td>
     <td align="center"><a href="books/becketti-time-series-stata/"><img src="books/becketti-time-series-stata/cover.jpg" alt="Introduction to Time Series Using Stata" title="Introduction to Time Series Using Stata" height="120"></a></td>
-    <td align="center"><a href="books/paccagnini-macroeconometrics/"><img src="books/paccagnini-macroeconometrics/cover.jpg" alt="Macroeconometrics" title="Macroeconometrics" height="120"></a></td>
-    <td align="center"><a href="books/brooks-econometrics-for-finance/"><img src="books/brooks-econometrics-for-finance/cover.jpg" alt="Introductory Econometrics for Finance" title="Introductory Econometrics for Finance" height="120"></a></td>
   </tr>
   <tr>
+    <td align="center"><a href="books/paccagnini-macroeconometrics/"><img src="books/paccagnini-macroeconometrics/cover.jpg" alt="Macroeconometrics" title="Macroeconometrics" height="120"></a></td>
+    <td align="center"><a href="books/brooks-econometrics-for-finance/"><img src="books/brooks-econometrics-for-finance/cover.jpg" alt="Introductory Econometrics for Finance" title="Introductory Econometrics for Finance" height="120"></a></td>
     <td align="center"><a href="books/ruppert-matteson-sdafe/"><img src="books/ruppert-matteson-sdafe/cover.jpg" alt="Statistics and Data Analysis for Financial Engineering" title="Statistics and Data Analysis for Financial Engineering" height="120"></a></td>
     <td align="center"><a href="books/tsay-financial-data-r/"><img src="books/tsay-financial-data-r/cover.jpg" alt="An Introduction to Analysis of Financial Data with R" title="An Introduction to Analysis of Financial Data with R" height="120"></a></td>
     <td align="center"><a href="books/turrell-coding-for-economists/"><img src="books/turrell-coding-for-economists/cover.jpg" alt="Coding for Economists" title="Coding for Economists" height="120"></a></td>
