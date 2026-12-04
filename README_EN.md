@@ -2,7 +2,7 @@
 
 # Awesome Econometrics Books — with a Python version in StatsPAI
 
-[![parity](https://github.com/brycewang-stanford/awesome-econometric-books-in-Python/actions/workflows/parity.yml/badge.svg)](https://github.com/brycewang-stanford/awesome-econometric-books-in-Python/actions/workflows/parity.yml)
+[![parity](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/actions/workflows/parity.yml/badge.svg)](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/actions/workflows/parity.yml)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue)](requirements.txt)
 [![StatsPAI](https://img.shields.io/badge/built%20with-StatsPAI-0a7d5a)](https://github.com/brycewang-stanford/StatsPAI)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
@@ -278,8 +278,8 @@ the build.
 ## Quick start
 
 ```bash
-git clone https://github.com/brycewang-stanford/awesome-econometric-books-in-Python.git
-cd awesome-econometric-books-in-Python
+git clone https://github.com/brycewang-stanford/awesome-econometric-books-with-code.git
+cd awesome-econometric-books-with-code
 python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python ≥ 3.10
 
 # run one chapter

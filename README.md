@@ -2,7 +2,7 @@
 
 # Awesome 计量经济学教材 —— 附 StatsPAI 的 Python 版
 
-[![parity](https://github.com/brycewang-stanford/awesome-econometric-books-in-Python/actions/workflows/parity.yml/badge.svg)](https://github.com/brycewang-stanford/awesome-econometric-books-in-Python/actions/workflows/parity.yml)
+[![parity](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/actions/workflows/parity.yml/badge.svg)](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/actions/workflows/parity.yml)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue)](requirements.txt)
 [![StatsPAI](https://img.shields.io/badge/built%20with-StatsPAI-0a7d5a)](https://github.com/brycewang-stanford/StatsPAI)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
@@ -270,8 +270,8 @@ Stata 结果已提交到仓库，因此 [CI 工作流](.github/workflows/parity.
 ## 快速开始
 
 ```bash
-git clone https://github.com/brycewang-stanford/awesome-econometric-books-in-Python.git
-cd awesome-econometric-books-in-Python
+git clone https://github.com/brycewang-stanford/awesome-econometric-books-with-code.git
+cd awesome-econometric-books-with-code
 python -m venv .venv && .venv/bin/pip install -r requirements.txt   # Python ≥ 3.10
 
 # 运行一章
