@@ -33,6 +33,11 @@ TITLE_CARDS = {
         "Malcolm Barrett, Lucy D'Agostino McGowan, Travis Gerke",
         (122, 45, 52),
     ),
+    "facure-brave-and-true": (
+        "Causal Inference for the Brave and True",
+        "Matheus Facure",
+        (40, 36, 34),
+    ),
     "turrell-coding-for-economists": (
         "Coding for Economists",
         "Arthur Turrell",
@@ -53,21 +58,21 @@ def title_card(path: Path, title: str, authors: str, bg: tuple[int, int, int]) -
     img = Image.new("RGB", (w, h), bg)
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, w, 14], fill=(240, 130, 40))
-    y = 70
+    y, size = 70, 40
     banner = path.with_name("banner.jpg")
     if banner.exists():
         b = Image.open(banner).convert("RGB")
         b = b.resize((w, round(b.height * w / b.width)), Image.LANCZOS)
         img.paste(b, (0, 14))
-        y = 14 + b.height + 36
-    for line in textwrap.wrap(title, 16):
-        d.text((36, y), line, font=font(40, 0), fill="white")
-        y += 50
-    y += 24
+        y, size = 14 + b.height + 28, 34
+    for line in textwrap.wrap(title, 16 if size == 40 else 19):
+        d.text((36, y), line, font=font(size, 0), fill="white")
+        y += size + 10
+    y += 20
     for line in textwrap.wrap(authors, 28):
         d.text((36, y), line, font=font(21, 7), fill=(225, 230, 238))
         y += 30
-    d.text((36, h - 60), "Free online book", font=font(19, 7), fill=(200, 208, 220))
+    d.text((36, max(h - 60, y + 6)), "Free online book", font=font(19, 7), fill=(200, 208, 220))
     img.save(path, quality=90)
 
 
