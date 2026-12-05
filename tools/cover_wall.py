@@ -2,7 +2,9 @@
 
 The books are taken in the order of the results table in README.md. A book
 with no printed cover (the free online books) gets a plain title card,
-written to books/<book>/cover.jpg once and kept from then on.
+written to books/<book>/cover.jpg once and kept from then on. A book whose
+only image is a landscape banner (books/<book>/banner.jpg) gets the banner at
+the top of its title card.
 
     python tools/cover_wall.py
 """
@@ -31,6 +33,11 @@ TITLE_CARDS = {
         "Malcolm Barrett, Lucy D'Agostino McGowan, Travis Gerke",
         (122, 45, 52),
     ),
+    "turrell-coding-for-economists": (
+        "Coding for Economists",
+        "Arthur Turrell",
+        (38, 44, 58),
+    ),
 }
 
 COLS, CELL_W, CELL_H, GAP, PAD = 7, 210, 280, 14, 28
@@ -47,6 +54,12 @@ def title_card(path: Path, title: str, authors: str, bg: tuple[int, int, int]) -
     d = ImageDraw.Draw(img)
     d.rectangle([0, 0, w, 14], fill=(240, 130, 40))
     y = 70
+    banner = path.with_name("banner.jpg")
+    if banner.exists():
+        b = Image.open(banner).convert("RGB")
+        b = b.resize((w, round(b.height * w / b.width)), Image.LANCZOS)
+        img.paste(b, (0, 14))
+        y = 14 + b.height + 36
     for line in textwrap.wrap(title, 16):
         d.text((36, y), line, font=font(40, 0), fill="white")
         y += 50

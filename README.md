@@ -68,8 +68,9 @@ print(ex15_1.summary())
 ## 教材封面
 
 本仓库复现的全部 49 本教材，顺序与[复现结果](#复现结果)一致，点击封面进入该书的复现。
-两本在线教材没有印刷封面，用书名卡代替：Colonescu 的 *Principles of Econometrics
-with R* 和 Barrett 等的 *Causal Inference in R*。
+三本在线教材没有印刷封面，用书名卡代替：Colonescu 的 *Principles of Econometrics
+with R*、Barrett 等的 *Causal Inference in R*，以及 Turrell 的 *Coding for
+Economists*（书名卡上方是该书网站的横幅图）。
 
 <table>
   <tr>

@@ -74,9 +74,10 @@ print(ex15_1.summary())
 
 All 49 books replicated here, in the order of the
 [replication results](#replication-results); click a cover to open the book's
-replication. Two online books have no printed cover and are shown with a title
-card: Colonescu's *Principles of Econometrics with R* and Barrett et al.'s
-*Causal Inference in R*.
+replication. Three online books have no printed cover and are shown with a
+title card: Colonescu's *Principles of Econometrics with R*, Barrett et al.'s
+*Causal Inference in R* and Turrell's *Coding for Economists* (its card carries
+the banner from the book's website).
 
 <table>
   <tr>
