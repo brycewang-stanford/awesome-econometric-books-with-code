@@ -19,9 +19,10 @@ collected:
   or a plain number is compared as one scalar.
 
 The Stata numbers come from ``parity/stata_results/chNN.csv``, written by the
-do-files in ``stata/`` through ``tools/parity.do``. Terms are matched by
-position after the constant is set aside, so the Python formula and the Stata
-command must list the regressors in the same order.
+do-files in ``stata/`` through ``tools/parity.do``. Terms are matched by name
+when StatsPAI and Stata use the same names; otherwise by position after the
+constant is set aside, so the Python formula and the Stata command must list
+the regressors in the same order.
 
 A script may define ``PARITY_NOTES = {"ex8_4": "why it differs"}``; the notes
 are printed in the report. It may also define ``PARITY_MC = {"ex2_3_rp": 1000}``
@@ -127,7 +128,12 @@ def compare_model(eid: str, model, st: pd.DataFrame) -> dict:
         out.update(status="❌", note=f"{len(p_terms)} StatsPAI terms vs {len(s_terms)} Stata terms")
         return out
 
-    pairs = list(zip(p_terms, s_terms))
+    # Pair by name when both sides use the same names (so a change in the
+    # order StatsPAI lists the terms in does not matter), else by position.
+    if set(p_terms) == set(s_terms):
+        pairs = [(t, t) for t in s_terms]
+    else:
+        pairs = list(zip(p_terms, s_terms))
     if p_const is not None and "_cons" in s_b:
         pairs.append((p_const, "_cons"))
     db = max(_rel(p_b[p], s_b[s]) for p, s in pairs)

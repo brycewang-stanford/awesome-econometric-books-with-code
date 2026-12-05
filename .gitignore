@@ -7,3 +7,4 @@ __pycache__/
 *.smcl
 log-files/
 _temp.dta
+Rplots.pdf
