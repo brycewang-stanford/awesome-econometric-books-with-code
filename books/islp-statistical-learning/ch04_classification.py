@@ -242,7 +242,7 @@ for var, levels in (("mnth", list(Bike.mnth.cat.categories)), ("hr", list(Bike.h
         sum_cols.append(name)
 f2 = "bikers ~ " + " + ".join(sum_cols) + " + workingday + temp + weathersit"
 sec4_7_7_lm_sum = sp.regress(f2, data=B2)
-b = sec4_7_7_lm_sum.params
+b = pd.Series(sec4_7_7_lm_sum.params)
 sec4_7_7_lm_sum_last = scalars(mnth_Dec=-b.filter(like="mnth_").sum(), hr_23=-b.filter(like="hr_").sum())
 print(b.head(), sec4_7_7_lm_sum_last.params, sep="\n")
 print("same fitted values:", np.allclose(sec4_7_7_lm.fitted_values(), sec4_7_7_lm_sum.fitted_values()))
@@ -253,7 +253,7 @@ print("same fitted values:", np.allclose(sec4_7_7_lm.fitted_values(), sec4_7_7_l
 
 # %%
 sec4_7_7_poisson = sp.poisson(f2, data=B2)
-b = sec4_7_7_poisson.params
+b = pd.Series(sec4_7_7_poisson.params)
 sec4_7_7_poisson_last = scalars(mnth_Dec=-b.filter(like="mnth_").sum(), hr_23=-b.filter(like="hr_").sum())
 print(sec4_7_7_poisson.summary())
 

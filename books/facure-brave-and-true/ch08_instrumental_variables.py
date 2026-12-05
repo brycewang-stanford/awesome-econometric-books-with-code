@@ -107,10 +107,19 @@ def parse(model, exog="years_of_schooling"):
     print(f"P-value: {model.pvalues[exog]}")
 
 
-ex8_5 = sp.ivreg(f"log_wage ~ {fe} + (years_of_schooling ~ q4)", data=factor_data, robust="hc0")
-parse(ex8_5)
-ex8_6 = sp.ivreg(f"log_wage ~ {fe} + (years_of_schooling ~ q1 + q2 + q3)", data=factor_data, robust="hc0")
-parse(ex8_6)
+def endog_last(r, endog="years_of_schooling"):
+    """The coefficients with the instrumented regressor last, as Stata lists
+    them here (StatsPAI after 1.47.0 puts it right after the constant)."""
+    idx = [t for t in r.params.index if t != endog] + [endog]
+    return Fit(pd.Series(r.params)[idx], pd.Series(r.std_errors)[idx], int(r.nobs))
+
+
+iv_q4 = sp.ivreg(f"log_wage ~ {fe} + (years_of_schooling ~ q4)", data=factor_data, robust="hc0")
+parse(iv_q4)
+ex8_5 = endog_last(iv_q4)
+iv_q123 = sp.ivreg(f"log_wage ~ {fe} + (years_of_schooling ~ q1 + q2 + q3)", data=factor_data, robust="hc0")
+parse(iv_q123)
+ex8_6 = endog_last(iv_q123)
 
 # %% [markdown]
 # OLS for comparison, with the same HC0 standard errors (`IV2SLS` without

@@ -197,12 +197,13 @@ def tobit_vcov(res, data, y, xs):
         gs = np.where(cen, r * xb / s, -1 + e**2 / s**2)
         return np.r_[gb.sum(0), gs.sum()]
 
-    t = np.r_[res.params[["const"] + xs].to_numpy(), np.log(res.params["sigma"])]
+    c = "Intercept" if "Intercept" in res.params.index else "const"  # const up to StatsPAI 1.47.0
+    t = np.r_[res.params[[c] + xs].to_numpy(), np.log(res.params["sigma"])]
     h = 1e-6 * np.maximum(np.abs(t), 1e-3)
     H = np.column_stack([(score(t + np.eye(len(t))[k] * h[k]) - score(t - np.eye(len(t))[k] * h[k])) / (2 * h[k])
                          for k in range(len(t))])
     V = np.linalg.inv(-(H + H.T) / 2)[:-1, :-1]
-    return pd.DataFrame(V, index=["const"] + xs, columns=["const"] + xs)
+    return pd.DataFrame(V, index=[c] + xs, columns=[c] + xs)
 
 
 def wald(res, V, R, q):

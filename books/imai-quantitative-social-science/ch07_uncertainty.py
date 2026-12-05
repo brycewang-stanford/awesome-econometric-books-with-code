@@ -151,6 +151,7 @@ s12 = star[star.classtype.isin([1, 2])]
 g = sp.sumstats(s12, vars=["g4reading"], by="classtype", stats=["n", "mean", "sd"], output="numeric").loc["g4reading"]
 est, se_, nn = {}, {}, {}
 for c, lab in (("1.0", "small"), ("2.0", "regular")):
+    c = c if (c, "N") in g.index else float(c)  # a number after StatsPAI 1.47.0
     nn[lab], est[lab] = g[(c, "N")], g[(c, "Mean")]
     se_[lab] = g[(c, "Std. Dev.")] / np.sqrt(nn[lab])
 ate = est["small"] - est["regular"]

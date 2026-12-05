@@ -283,7 +283,8 @@ taus = np.round(np.arange(0.05, 0.951, 0.05), 2)
 big = {t: sp.qreg(CPS1988, formula=cps_f, quantile=float(t)) for t in taus}
 coefs = pd.DataFrame({t: r.params for t, r in big.items()}).T
 # Stata order of e(b): the slopes, then the constant
-cols = ["experience", "exper2", "education", "const"]
+# the constant is const up to StatsPAI 1.47.0, Intercept after it
+cols = ["experience", "exper2", "education", "Intercept" if "Intercept" in coefs.columns else "const"]
 sec4_5_rqbig = scalars(**{f"{v.replace('const', 'Intercept')}_q{int(round(t * 100))}": coefs.loc[t, v] for t in taus for v in cols})
 fig, axes = plt.subplots(2, 2, figsize=(8, 6))
 for ax, v in zip(axes.flat, coefs.columns):

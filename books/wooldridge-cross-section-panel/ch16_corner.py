@@ -53,7 +53,7 @@ ex16_3_ols_r2 = ex16_3_ols.r2
 
 def tfit(t, xs):
     d = t.detail.set_index("variable")
-    src, names = xs + ["const"], xs + ["_cons"]
+    src, names = xs + ["Intercept" if "Intercept" in d.index else "const"], xs + ["_cons"]  # const up to 1.47.0
     return Fit(pd.Series(d.coefficient[src].to_numpy(), index=names), pd.Series(d.se[src].to_numpy(), index=names),
                nobs=int(t.model_info.get("n_censored", 0) + t.model_info.get("n_uncensored", 0)))
 

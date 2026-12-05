@@ -50,7 +50,7 @@ def coef(res, terms=xl, prefix="", nobs=None):
 
 def tcoef(res, terms=xl):
     d = res.detail.set_index("variable")
-    src = list(terms) + ["const"]
+    src = list(terms) + ["Intercept" if "Intercept" in d.index else "const"]  # const up to 1.47.0
     names = list(terms) + ["_cons"]
     return Fit(pd.Series(d.coefficient[src].to_numpy(), index=names), pd.Series(d.se[src].to_numpy(), index=names),
                nobs=int(len(amb)))
