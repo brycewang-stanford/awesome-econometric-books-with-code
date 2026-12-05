@@ -1,4 +1,6 @@
-"""Build images/covers-wall.jpg, one image with the cover of every book.
+"""Build images/covers-wall.jpg, one image with the cover of every book, and
+images/covers/<book>.jpg, a 3:4 thumbnail of each cover for the READMEs'
+cover gallery, so that every cover there has the same size.
 
 The books are taken in the order of the results table in README.md. A book
 with no printed cover (the free online books) gets a plain title card,
@@ -19,6 +21,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "images" / "covers-wall.jpg"
+THUMBS = ROOT / "images" / "covers"
+THUMB_W, THUMB_H = 180, 240
 FONT = "/System/Library/Fonts/Avenir Next.ttc"
 
 # Title cards for books with no printed cover: (title, authors, background).
@@ -82,12 +86,12 @@ def book_order() -> list[str]:
     return list(dict.fromkeys(re.findall(r"books/([a-z0-9-]+)/", table)))
 
 
-def fit(img: Image.Image) -> Image.Image:
-    """Scale and centre-crop to the cell, as CSS object-fit: cover does."""
-    scale = max(CELL_W / img.width, CELL_H / img.height)
+def fit(img: Image.Image, w: int = CELL_W, h: int = CELL_H) -> Image.Image:
+    """Scale and centre-crop to w x h, as CSS object-fit: cover does."""
+    scale = max(w / img.width, h / img.height)
     img = img.resize((round(img.width * scale), round(img.height * scale)), Image.LANCZOS)
-    left, top = (img.width - CELL_W) // 2, (img.height - CELL_H) // 2
-    return img.crop((left, top, left + CELL_W, top + CELL_H))
+    left, top = (img.width - w) // 2, (img.height - h) // 2
+    return img.crop((left, top, left + w, top + h))
 
 
 def main() -> None:
@@ -116,12 +120,16 @@ def main() -> None:
     shadow = shadow.filter(ImageFilter.GaussianBlur(6))
     wall.paste((40, 44, 52), mask=shadow)
 
+    THUMBS.mkdir(exist_ok=True)
+    for old in set(THUMBS.glob("*.jpg")) - {THUMBS / f"{b}.jpg" for b in books}:
+        old.unlink()
     for book, x, y in spots:
         cover = Image.open(ROOT / "books" / book / "cover.jpg").convert("RGB")
         wall.paste(fit(cover), (x, y), mask)
+        fit(cover, THUMB_W, THUMB_H).save(THUMBS / f"{book}.jpg", quality=85, optimize=True)
 
     wall.save(OUT, quality=85, optimize=True, progressive=True)
-    print(f"{len(books)} covers -> {OUT.relative_to(ROOT)} ({W}x{H})")
+    print(f"{len(books)} covers -> {OUT.relative_to(ROOT)} ({W}x{H}) and {THUMBS.relative_to(ROOT)}/")
 
 
 if __name__ == "__main__":
