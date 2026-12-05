@@ -44,6 +44,8 @@
 # ([sources and licence](original/README.md)).
 
 # %%
+import inspect
+
 import numpy as np
 import pandas as pd
 import statspai as sp
@@ -137,7 +139,12 @@ print(ex7_10_diff2_tests.params)
 # do-file states StatsPAI's set explicitly.
 
 # %%
-sys2 = sp.xtabond(di[["cid", "t", "democracy", "income"]], method="system", twostep=True, **KW)
+# StatsPAI after 1.47.0 keeps the first level-period dummy by default, as
+# xtabond2 does; time_dummy_rule="xtdpd" keeps the set the do-file states.
+XTDPD = ({"time_dummy_rule": "xtdpd"}
+         if "time_dummy_rule" in inspect.signature(sp.xtabond).parameters else {})
+sys2 = sp.xtabond(di[["cid", "t", "democracy", "income"]], method="system", twostep=True,
+                  **KW, **XTDPD)
 ex7_7_sys2 = gmm(sys2, n=sys2.model_info["n_obs_level"])
 ex7_9_sys2_tests = tests(sys2)
 print(ex7_7_sys2.params, ex7_9_sys2_tests.params, sep="\n")
