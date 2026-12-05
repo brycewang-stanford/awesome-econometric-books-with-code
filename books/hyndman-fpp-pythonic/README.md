@@ -13,7 +13,7 @@ and checked against Stata 18, one number at a time.
 
 **Parity with Stata: 119 results compared — 114 identical, 3 within 1e-2, 2 differ (a local maximum of Stata's `arima`, explained below).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hyndman-fpp-pythonic.md`](../../StatsPAI-problems/StatsPAI问题汇总-hyndman-fpp-pythonic.md).
+[`StatsPAI问题汇总-hyndman-fpp-pythonic-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hyndman-fpp-pythonic-done.md).
 
 ## Run it
 

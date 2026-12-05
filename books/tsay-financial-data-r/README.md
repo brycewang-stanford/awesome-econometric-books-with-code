@@ -11,7 +11,7 @@ against Stata 18, one number at a time.
 (each one explained; 4 of the 8 are StatsPAI GARCH problems, 3 are only the
 observation count of a differenced ARIMA).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-tsay-financial-data-r.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-financial-data-r.md).
+[`StatsPAI问题汇总-tsay-financial-data-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-financial-data-r-done.md).
 
 ## Run it
 

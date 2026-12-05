@@ -20,7 +20,7 @@ bandwidths, Nadaraya–Watson regressions, method-of-moments and GMM
 estimates with robust standard errors, the Student t MLE, and
 Kolmogorov–Smirnov statistics. Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hansen-probability-statistics.md`](../../StatsPAI-problems/StatsPAI问题汇总-hansen-probability-statistics.md).
+[`StatsPAI问题汇总-hansen-probability-statistics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hansen-probability-statistics-done.md).
 The author's R programs are in [`original/`](original/).
 
 ## Run it

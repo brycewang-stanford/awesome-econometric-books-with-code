@@ -25,7 +25,7 @@ Compared:
 - 2SLS and the fuzzy RD as IV.
 
 Full report: [`parity/PARITY.md`](parity/PARITY.md). Notes on StatsPAI, in Chinese:
-[`StatsPAI问题汇总-facure-causal-inference-in-python.md`](../../StatsPAI-problems/StatsPAI问题汇总-facure-causal-inference-in-python.md).
+[`StatsPAI问题汇总-facure-causal-inference-in-python-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-facure-causal-inference-in-python-done.md).
 
 The one difference is not a wrong number in StatsPAI:
 

@@ -19,7 +19,7 @@ polynomial fits point by point; quantile treatment effects; marginal
 treatment effects with delta-method standard errors; lasso selections.
 Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
 Chinese):
-[`StatsPAI问题汇总-clarke-applied-microeconometrics.md`](../../StatsPAI-problems/StatsPAI问题汇总-clarke-applied-microeconometrics.md).
+[`StatsPAI问题汇总-clarke-applied-microeconometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-clarke-applied-microeconometrics-done.md).
 The author's code for every chapter, in all three languages, is in
 [`original/`](original/).
 

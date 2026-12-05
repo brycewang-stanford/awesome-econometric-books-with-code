@@ -25,7 +25,7 @@ Figure 8.1; JTPA OLS and IV; Fisher permutation tests on a 61-point grid;
 synthetic-control weights, placebo MSPEs, p-values and confidence intervals
 by test inversion. Full report: [`parity/PARITY.md`](parity/PARITY.md);
 notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-gaillac-lhour-ml-econometrics.md`](../../StatsPAI-problems/StatsPAI问题汇总-gaillac-lhour-ml-econometrics.md).
+[`StatsPAI问题汇总-gaillac-lhour-ml-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gaillac-lhour-ml-econometrics-done.md).
 
 ## Run it
 

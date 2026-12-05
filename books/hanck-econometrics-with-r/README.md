@@ -23,7 +23,7 @@ forecasts and forecast errors, information criteria, ADF, DF-GLS and
 Engle–Granger statistics, QLR break tests, VAR, VECM, ARIMA, Cochrane–Orcutt
 and GARCH estimates. Full report: [`parity/PARITY.md`](parity/PARITY.md);
 notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hanck-econometrics-with-r.md`](../../StatsPAI-problems/StatsPAI问题汇总-hanck-econometrics-with-r.md).
+[`StatsPAI问题汇总-hanck-econometrics-with-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hanck-econometrics-with-r-done.md).
 
 ## Run it
 

@@ -45,7 +45,7 @@ What is compared:
 
 Full report: [`parity/PARITY.md`](parity/PARITY.md). Notes on StatsPAI (in
 Chinese):
-[`StatsPAI问题汇总-turrell-coding-for-economists.md`](../../StatsPAI-problems/StatsPAI问题汇总-turrell-coding-for-economists.md).
+[`StatsPAI问题汇总-turrell-coding-for-economists-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-turrell-coding-for-economists-done.md).
 
 ## Run it
 

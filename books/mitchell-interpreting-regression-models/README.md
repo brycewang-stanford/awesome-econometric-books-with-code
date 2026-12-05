@@ -17,7 +17,7 @@ differs. All five are in the random-slope models of Chapter 15, where the
 likelihood is nearly flat in a school-level variance; one of them is a
 StatsPAI convergence problem.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-mitchell-interpreting-regression-models.md`](../../StatsPAI-problems/StatsPAI问题汇总-mitchell-interpreting-regression-models.md).
+[`StatsPAI问题汇总-mitchell-interpreting-regression-models-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-mitchell-interpreting-regression-models-done.md).
 
 ## Run it
 

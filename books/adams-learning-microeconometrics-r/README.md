@@ -27,7 +27,7 @@ auction estimators, mixed-strategy equilibria, grid Bayesian and
 empirical-Bayes posteriors), their bootstrap distributions and summaries.
 Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
 Chinese):
-[`StatsPAI问题汇总-adams-learning-microeconometrics-r.md`](../../StatsPAI-problems/StatsPAI问题汇总-adams-learning-microeconometrics-r.md).
+[`StatsPAI问题汇总-adams-learning-microeconometrics-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-adams-learning-microeconometrics-r-done.md).
 
 ## Run it
 

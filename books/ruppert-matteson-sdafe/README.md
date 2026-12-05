@@ -15,7 +15,7 @@ information standard errors of `sp.garch` with an AR term or t errors,
 badly scaled STRIPS curve, `sp.factor` stopping at a worse local maximum —
 and 4 are only the observation count of a differenced ARIMA).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-ruppert-matteson-sdafe.md`](../../StatsPAI-problems/StatsPAI问题汇总-ruppert-matteson-sdafe.md).
+[`StatsPAI问题汇总-ruppert-matteson-sdafe-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-ruppert-matteson-sdafe-done.md).
 
 ## Run it
 

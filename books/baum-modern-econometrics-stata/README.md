@@ -9,7 +9,7 @@ checked against Stata 18, one number at a time.
 
 **Parity with Stata: 357 of 366 results identical, 2 within 1e-2, 7 differ (each one explained; 3 of them are StatsPAI bugs, 1 a bug in the user-written `ivhettest`).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-baum-modern-econometrics-stata.md`](../../StatsPAI-problems/StatsPAI问题汇总-baum-modern-econometrics-stata.md).
+[`StatsPAI问题汇总-baum-modern-econometrics-stata-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-baum-modern-econometrics-stata-done.md).
 
 ## Run it
 

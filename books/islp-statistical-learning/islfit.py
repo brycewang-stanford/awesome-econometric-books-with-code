@@ -6,7 +6,7 @@ in that shape (the Stata side writes them with ``pnum``).
 
 The rest are small NumPy/SciPy versions of what the labs take from the
 ISLP package and older scikit-learn, each listed in
-``StatsPAI-problems/StatsPAI问题汇总-islp-statistical-learning.md``:
+``StatsPAI-problems/StatsPAI问题汇总-islp-statistical-learning-done.md``:
 
 * ``OrthoPoly``: the orthogonal polynomials of ``ISLP.models.poly`` (the
   construction of R's ``poly()``: Q·diag(R) of the centred Vandermonde

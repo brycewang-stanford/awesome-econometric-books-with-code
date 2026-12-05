@@ -18,7 +18,7 @@ control weights and gaps, RD fits, DiD and SDID estimates and weights,
 cross-fitted DML, and the cumulative effect and gain curves of the
 heterogeneity chapters. Full report: [`parity/PARITY.md`](parity/PARITY.md);
 notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-facure-brave-and-true.md`](../../StatsPAI-problems/StatsPAI问题汇总-facure-brave-and-true.md).
+[`StatsPAI问题汇总-facure-brave-and-true-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-facure-brave-and-true-done.md).
 
 None of the differences is a wrong number in StatsPAI:
 

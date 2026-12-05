@@ -9,7 +9,7 @@ against Stata 18, one number at a time.
 
 **Parity with Stata: all 183 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-paccagnini-macroeconometrics.md`](../../StatsPAI-problems/StatsPAI问题汇总-paccagnini-macroeconometrics.md).
+[`StatsPAI问题汇总-paccagnini-macroeconometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-paccagnini-macroeconometrics-done.md).
 
 ## Run it
 

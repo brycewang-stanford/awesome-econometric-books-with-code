@@ -27,7 +27,7 @@ Markov-switching estimates, panel, logit and probit models with marginal
 effects, the Monte Carlo and bootstrap studies, Fama–MacBeth estimates,
 and value-at-risk figures. Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-brooks-econometrics-for-finance.md`](../../StatsPAI-problems/StatsPAI问题汇总-brooks-econometrics-for-finance.md).
+[`StatsPAI问题汇总-brooks-econometrics-for-finance-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-brooks-econometrics-for-finance-done.md).
 
 Chapters are numbered as in the *Python Guide*, which follows the
 textbook's order. Results are named after the guide's chapter and section

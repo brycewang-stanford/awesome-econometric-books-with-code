@@ -33,7 +33,7 @@ Compared:
   estimator (`did_had`), with its bias-corrected intervals and QUG test.
 
 Full report: [`parity/PARITY.md`](parity/PARITY.md). Notes on StatsPAI, in Chinese:
-[`StatsPAI问题汇总-de-chaisemartin-dhaultfoeuille-did.md`](../../StatsPAI-problems/StatsPAI问题汇总-de-chaisemartin-dhaultfoeuille-did.md).
+[`StatsPAI问题汇总-de-chaisemartin-dhaultfoeuille-did-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-de-chaisemartin-dhaultfoeuille-did-done.md).
 
 Where the two programs differ, and why:
 

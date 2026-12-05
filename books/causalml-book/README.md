@@ -30,7 +30,7 @@ against Stata 18, one number at a time.
 
 The full report is in [`parity/PARITY.md`](parity/PARITY.md). Notes on
 StatsPAI, in Chinese, are in
-[`StatsPAI问题汇总-causalml-book.md`](../../StatsPAI-problems/StatsPAI问题汇总-causalml-book.md).
+[`StatsPAI问题汇总-causalml-book-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-causalml-book-done.md).
 The book's Python notebooks are in [`original/`](original/).
 
 ## Run it

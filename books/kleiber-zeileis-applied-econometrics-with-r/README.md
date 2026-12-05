@@ -20,7 +20,7 @@ seasonal ARIMA forecasts, unit-root, cointegration and structural-change
 tests, GARCH, a Monte Carlo study, a bootstrap and a hand-written
 likelihood. Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on
 StatsPAI (in Chinese):
-[`StatsPAI问题汇总-kleiber-zeileis-applied-econometrics-with-r.md`](../../StatsPAI-problems/StatsPAI问题汇总-kleiber-zeileis-applied-econometrics-with-r.md).
+[`StatsPAI问题汇总-kleiber-zeileis-applied-econometrics-with-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-kleiber-zeileis-applied-econometrics-with-r-done.md).
 The demos themselves are in [`original/demo/`](original/demo/).
 
 ## Run it

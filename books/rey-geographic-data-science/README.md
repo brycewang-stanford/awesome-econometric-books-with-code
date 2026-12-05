@@ -24,7 +24,7 @@ and error models by GMM and ML; also contiguity matrices that Stata builds
 itself from a shapefile, and distance-based features that Stata recomputes
 from the coordinates. Full report: [`parity/PARITY.md`](parity/PARITY.md);
 notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-rey-geographic-data-science.md`](../../StatsPAI-problems/StatsPAI问题汇总-rey-geographic-data-science.md).
+[`StatsPAI问题汇总-rey-geographic-data-science-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-rey-geographic-data-science-done.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the

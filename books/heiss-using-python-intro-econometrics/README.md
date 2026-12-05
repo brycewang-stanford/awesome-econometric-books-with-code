@@ -27,7 +27,7 @@ The comparisons cover:
 
 The full report is in [`parity/PARITY.md`](parity/PARITY.md). Notes on
 StatsPAI, in Chinese, are in
-[`StatsPAI问题汇总-heiss-using-python-intro-econometrics.md`](../../StatsPAI-problems/StatsPAI问题汇总-heiss-using-python-intro-econometrics.md).
+[`StatsPAI问题汇总-heiss-using-python-intro-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-heiss-using-python-intro-econometrics-done.md).
 The book's own Python scripts are in [`original/`](original/). The R
 edition of the same book is in
 [`../heiss-using-r-intro-econometrics`](../heiss-using-r-intro-econometrics/).

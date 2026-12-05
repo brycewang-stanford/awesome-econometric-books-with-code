@@ -22,7 +22,7 @@ errors (classical and clustered), predictions and their intervals,
 network centralities, and every simulation (on shared draws). Full
 report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
 Chinese):
-[`StatsPAI问题汇总-imai-quantitative-social-science.md`](../../StatsPAI-problems/StatsPAI问题汇总-imai-quantitative-social-science.md).
+[`StatsPAI问题汇总-imai-quantitative-social-science-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-imai-quantitative-social-science-done.md).
 
 ## Run it
 

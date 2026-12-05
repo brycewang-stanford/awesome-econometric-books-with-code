@@ -11,7 +11,7 @@ Stata 18, one number at a time.
 **Parity with Stata: 497 of 508 results identical, 9 within 1e-2, 2 differ.** Every difference is explained in the
 report. Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on
 StatsPAI (in Chinese):
-[`StatsPAI问题汇总-cameron-trivedi-microeconometrics-mma.md`](../../StatsPAI-problems/StatsPAI问题汇总-cameron-trivedi-microeconometrics-mma.md).
+[`StatsPAI问题汇总-cameron-trivedi-microeconometrics-mma-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-cameron-trivedi-microeconometrics-mma-done.md).
 
 **Some StatsPAI results in this book are wrong.** Do not use these without
 the workaround:
