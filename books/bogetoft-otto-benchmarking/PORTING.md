@@ -6,6 +6,8 @@ and stochastic frontier analysis (SFA) with the authors' R package Benchmarking.
 book, can only be documented unless a decision is taken to add an unchecked or Mata-checked DEA
 (see "Decision needed" below).
 
+**Decision (2026-12-08):** port the SFA part only. Every DEA and StoNED example goes under "Not covered" in the chapter scripts and into the StatsPAI problem report as a missing feature; do not implement DEA in this folder.
+
 ## Scope
 
 - Book's code: no book scripts exist. The worked examples are the `\examples` sections of the

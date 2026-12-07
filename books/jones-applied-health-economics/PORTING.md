@@ -5,6 +5,8 @@ self-assessed health, health care costs, multivariate probits, duration models o
 retirement hazards, panel models of wages, dynamic and attrition-corrected panel probits, and
 count models of health care use.
 
+**Decision (2026-12-08):** Chapters 4 (SHARE) and 11 (ECHP) are out of scope: their data are released only to registered users.
+
 ## Scope
 
 - Book's code: `original/AHE_2ed_Ch_2.do` … `AHE_2ed_Ch_11.do` (Chapters 3 and 12 share one

@@ -4,6 +4,8 @@ Status: not started. The port covers the Stata exercises of Part 2 (randomizatio
 score matching, double difference, instrumental variables, regression discontinuity) on the
 Bangladesh microcredit household survey.
 
+**Decision (2026-12-08):** wait until the user has put the three data files in `~/.cache/hie-data`; do not mirror or commit them. The book is in wave 3.
+
 **Read first: the data are not downloadable by script.** The World Bank Microdata Library
 (study 436) asks every user to accept its terms of use before the download, and the files may not
 be redistributed. `hie_data.py` downloads nothing. Before any work, put `hh_91.dta`, `hh_98.dta`

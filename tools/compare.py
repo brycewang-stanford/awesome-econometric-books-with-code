@@ -34,6 +34,14 @@ standard errors of each other (sqrt(2 p (1 - p) / R), at least 1 / R) and
 confidence interval found by inverting such tests over a grid of the given
 step: it gets 🎲 within three grid steps. 🎲 is counted apart from ✅.
 
+MCMC output (posterior means) is listed in ``PARITY_MCMC = {"ex3_2": True}``.
+The example is a fitted Bayesian result: its posterior means (``params``) are
+compared with Stata's (``pmcmc`` in the do-file, after ``bayes:`` or
+``bayesmh``), term by term, within three Monte Carlo standard errors of the
+difference, 3 * sqrt(MCSE_StatsPAI^2 + MCSE_Stata^2). StatsPAI's MCSEs are
+read from ``result.tidy()["mcse"]``; a dict ``{"term": mcse}`` in place of
+``True`` gives them directly. Such results get 🎲 or ❌, never ✅.
+
 The report goes to ``parity/PARITY.md``. The exit code is 1 when any example
 fails.
 """
@@ -109,7 +117,7 @@ def run_chapter(script: Path) -> dict:
     finally:
         os.chdir(old)
     examples = {k: v for k, v in ns.items() if EX_ID.match(k)}
-    return examples, ns.get("PARITY_NOTES", {}), ns.get("PARITY_MC", {})
+    return examples, ns.get("PARITY_NOTES", {}), ns.get("PARITY_MC", {}), ns.get("PARITY_MCMC", {})
 
 
 def compare_model(eid: str, model, st: pd.DataFrame) -> dict:
@@ -180,6 +188,43 @@ def compare_mc(eid: str, value: float, reps, st: pd.DataFrame) -> dict:
             "note": f"StatsPAI {value:.4g} vs Stata {ref:.4g}; |Δ| {diff:.3g} vs 3 MC s.e. {bound:.3g} (R = {reps})"}
 
 
+def compare_mcmc(eid: str, model, mcse, st: pd.DataFrame) -> dict:
+    """Posterior means within three Monte Carlo s.e. of the difference."""
+    rows = st[~st["term"].isin(["_N", "_scalar"])]
+    s_terms = [t for t in rows["term"] if t != "_cons"]
+    s_b = dict(zip(rows["term"], rows["b"]))
+    s_se = dict(zip(rows["term"], rows["se"]))
+    p_b = pd.Series(model.params, dtype=float)
+    if mcse is True:
+        tidy = model.tidy()
+        p_se = pd.Series(tidy["mcse"].to_numpy(dtype=float), index=tidy["term"])
+    else:
+        p_se = pd.Series(mcse, dtype=float)
+    p_terms = [t for t in p_b.index if t not in CONST]
+    p_const = next((t for t in p_b.index if t in CONST), None)
+    out = {"id": eid, "kind": "MCMC", "terms": len(p_terms)}
+    if len(p_terms) != len(s_terms):
+        out.update(status="❌", note=f"{len(p_terms)} StatsPAI terms vs {len(s_terms)} Stata terms")
+        return out
+    pairs = [(t, t) for t in s_terms] if set(p_terms) == set(s_terms) else list(zip(p_terms, s_terms))
+    if p_const is not None and "_cons" in s_b:
+        pairs.append((p_const, "_cons"))
+    missing = [p for p, _ in pairs if p not in p_se.index or not np.isfinite(p_se[p])]
+    if missing:
+        out.update(status="❌", note=f"no StatsPAI MCSE for {', '.join(missing)}")
+        return out
+    diffs = [abs(p_b[p] - s_b[s]) for p, s in pairs]
+    zs = [d / max(math.sqrt(p_se[p] ** 2 + s_se[s] ** 2), 1e-300) for d, (p, s) in zip(diffs, pairs)]
+    n_st = st.loc[st["term"] == "_N", "b"]
+    n_ok = True
+    if len(n_st) and _nobs(model) is not None:
+        n_ok = int(round(n_st.iloc[0])) == _nobs(model)
+    status = "🎲" if max(zs) <= 3 and n_ok else "❌"
+    out.update(terms=len(pairs), db=max(diffs), n=_nobs(model), n_ok=n_ok, status=status,
+               note=f"posterior means: largest |Δ| / MCSE of the difference {max(zs):.2f} (limit 3)")
+    return out
+
+
 def _fmt(x) -> str:
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return ""
@@ -214,7 +259,7 @@ def main(book: Path, only: list[str] | None = None) -> int:
             print(f"[skip] {script.name}: no Stata results ({csv.name})")
             continue
         stata = pd.read_csv(csv)
-        examples, notes, mc = run_chapter(script)
+        examples, notes, mc, mcmc = run_chapter(script)
         rows = []
         for eid, obj in examples.items():
             st = stata[stata["id"] == eid]
@@ -222,6 +267,9 @@ def main(book: Path, only: list[str] | None = None) -> int:
                 rows.append({"id": eid, "status": "❌", "note": "missing in Stata run"})
                 continue
             model = _as_model(obj)
+            if model is not None and eid in mcmc:
+                rows.append(compare_mcmc(eid, model, mcmc[eid], st))
+                continue
             if model is not None:
                 rows.append(compare_model(eid, model, st))
                 continue
@@ -257,7 +305,9 @@ def main(book: Path, only: list[str] | None = None) -> int:
         lines[header_len - 2] += (" 🎲: a Monte Carlo number within Monte Carlo error of Stata's:"
                                   " a permutation p-value within three Monte Carlo standard errors,"
                                   " or the end point of a test-inversion confidence interval within"
-                                  " three grid steps (Δb is then the absolute difference).")
+                                  " three grid steps, or MCMC posterior means within three Monte Carlo"
+                                  " standard errors of the difference (Δb is then the absolute"
+                                  " difference).")
     lines.insert(header_len, summary + "\n")
     if only:
         print("\n".join(l for l in lines if l.startswith("| `") and "✅" not in l))

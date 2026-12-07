@@ -52,7 +52,18 @@ fixed.
   from the book's `stata/` folder (`cd books/<slug>/stata && stata-mp -b do chNN.do`,
   or the stata-code MCP tool). The finished books needed some SSC/net
   packages (rdrobust, ritest, ...): install what the plan lists with
-  `ssc install`, and name each one in the do-file header.
+  `ssc install`, and name each one in the do-file header. On the reference
+  machine these are installed (2026-12-08): `zandrews`, `mvprobit`, `gllamm`,
+  `mtreatreg`, `hplogit`, `eltmle`, `hodgesl`, `imbalance`, `nnmatch`, `mim`,
+  `xtkr`, `nnest` (SSC); `powerlog` (UCLA); `spatdiag` (STB `sg162`);
+  `xttest1` (SJ `sg164_1`); `gpscore`/`doseresponse` (SJ `st0150_4`), next to
+  `rdrobust`, `rbounds`, `ritest`, `synth`, `did_multiplegt` and others. The
+  plans were written before some of these were installed and mark their
+  examples ⛔: treat them as checkable. Not usable on macOS: `qvf`, `simex`
+  and `rcal` (SJ `st0049`, a compiled plugin built only for Windows and
+  Linux) and `boost` (Windows plugin); their examples stay ⛔. Wodtke and
+  Zhou's `cmed` is not installed: load the copy in the book's `original/`
+  with `adopath +`.
 - **Read the book's plan and `original/`.** `original/README.md` names the
   sources and the licence of the book's code. Do not edit `original/`; it is
   rebuilt by `tools/fetch_original.py`.
@@ -142,13 +153,24 @@ proportion (a permutation or bootstrap p-value), mark the result in
 accepts it (🎲) within three Monte Carlo standard errors of a proportion,
 sqrt(2 p (1 − p) / R).
 
-`PARITY_MC` does not fit MCMC posterior means and standard deviations, whose
-Monte Carlo error depends on the chain's autocorrelation. Until `compare.py`
-has a tolerance for them, compare the deterministic parts exactly (closed-form
-posteriors, likelihoods, posterior modes, the MLE the prior shrinks), and for
-MCMC output record the result with a `PARITY_NOTES` entry that gives both
-sides' estimates and MCSEs (Stata: `bayesstats summary`, column MCSE). Do not
-call such a result ✅.
+MCMC output (posterior means from `sp.bayes_*` against Stata's `bayes:` or
+`bayesmh`) has its own rule. In the script, list the example in
+`PARITY_MCMC = {"ex3_2": True}`; in the do-file, write `pmcmc ex3_2` after the
+estimation (it exports each posterior mean with its MCSE from
+`bayesstats summary`). `tools/compare.py` then compares the posterior means
+term by term and gives 🎲 when every difference is within three Monte Carlo
+standard errors of the difference, 3·sqrt(MCSE_StatsPAI² + MCSE_Stata²),
+and ❌ otherwise; never ✅. For this to mean anything:
+
+- set the same priors explicitly on both sides; never rely on either
+  program's default priors;
+- run long enough chains that the MCSEs are small (Stata `mcmcsize()`,
+  StatsPAI `draws`), and fix the seeds (`rseed()`, `random_state`);
+- compare the deterministic parts exactly as ordinary results: closed-form
+  posteriors, likelihood values, posterior modes, the MLE the prior shrinks.
+
+Posterior standard deviations and credible intervals are not compared this
+way; mention them in a `PARITY_NOTES` entry if the book reports them.
 
 ### 5. Compare
 
@@ -228,6 +250,40 @@ report into `books/` start with `../`.
 - Commit messages: one plain sentence saying what changed, a short body if
   needed. Push only when the person running you asks.
 
+## Decisions that apply to all plans
+
+Taken on 2026-12-08; they override a plan where the two disagree.
+
+- **MCMC results** are compared with `PARITY_MCMC` and `pmcmc` (step 4):
+  🎲 within three Monte Carlo standard errors, never ✅.
+- **Methods that neither StatsPAI nor Stata has** (DEA, StoNED, most causal
+  discovery, Rosenbaum's sensitivity family where Stata has no command) are
+  not implemented in the book's folder to fill the gap. List them under
+  "Not covered" in the chapter script and as missing features in the
+  StatsPAI problem report. Where the plan offers a Mata or closed-form check
+  of a StatsPAI function, that is fine: it checks StatsPAI.
+- **Licensed or registration-only data** are out of scope: Jones, Chapters 4
+  (SHARE) and 11 (ECHP). Khandker's data need accepting the World Bank's
+  terms: the book waits until the user puts the three files in
+  `~/.cache/hie-data`; do not mirror them.
+- **Editions:** port the edition whose data are open and say which one in the
+  book's README (Verbeek: the 2nd edition's data for 5th-edition examples
+  where they agree; Rossi: bayesm's data, which follow the 2nd edition).
+
+## Order
+
+Take the books wave by wave; within a wave, any order. Wave 1 has the most
+examples Stata can check and the fewest gaps.
+
+1. **Wave 1:** Gertler, Zivot, Daníelsson, Hamilton, Cameron (*AED*),
+   Murnane–Willett, Gerber–Green, Gould, Cryer–Chan, Shumway–Stoffer
+   (*Time Series: A Data Analysis Approach*), Jones, Train, McNulty.
+2. **Wave 2:** Hardin–Hilbe, Henderson–Parmeter, both Rosenbaum books,
+   Wodtke–Zhou, Molak, Tsay (*Multivariate*), Pfaff (both books), Bivand,
+   Bogetoft–Otto (SFA only), Bauwens, Rossi, Guo–Fraser.
+3. **Wave 3:** Thompson, Ramírez-Hassan, Chan–Koop, Blair–Coppock–Humphreys,
+   tlverse, Imbens–Rubin, Tsay–Chen, and Khandker once its data are in place.
+
 ## Queue
 
 Counts come from the plans and are approximate; a book's plan has the detail. *Checkable* is the number of examples Stata can reproduce; the rest are Monte Carlo (🎲) or have no Stata or StatsPAI counterpart (⛔). Effort: S, M or L. Status: not started, in progress (who, date) or done (counts).
@@ -259,7 +315,7 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 | [Wodtke, Zhou, *Causal Mediation Analysis*](books/wodtke-zhou-causal-mediation/) | [plan](books/wodtke-zhou-causal-mediation/PORTING.md) | 4 | ~87 | ~38 | M | not started |
 | [Rosenbaum, *Design of Observational Studies*](books/rosenbaum-design-observational-studies/) | [plan](books/rosenbaum-design-observational-studies/PORTING.md) | 8 | ~75 | ~30 | M | not started |
 | [Imbens, Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences*](books/imbens-rubin-causal-inference/) | [plan](books/imbens-rubin-causal-inference/PORTING.md) | 6 | ~45 | ~30 | L | not started |
-| [Khandker, Koolwal, Samad, *Handbook on Impact Evaluation*](books/khandker-impact-evaluation-handbook/) | [plan](books/khandker-impact-evaluation-handbook/PORTING.md) | 5 | ~60 | ~50 | S–M | data must be downloaded by hand |
+| [Khandker, Koolwal, Samad, *Handbook on Impact Evaluation*](books/khandker-impact-evaluation-handbook/) | [plan](books/khandker-impact-evaluation-handbook/PORTING.md) | 5 | ~60 | ~50 | S–M | waiting for data (manual download) |
 | [Blair, Coppock, Humphreys, *Research Design in the Social Sciences*](books/blair-coppock-humphreys-research-design/) | [plan](books/blair-coppock-humphreys-research-design/PORTING.md) | 14 | ~140 | ~120 | L | not started |
 | [Molak, *Causal Inference and Discovery in Python*](books/molak-causal-discovery-python/) | [plan](books/molak-causal-discovery-python/PORTING.md) | 12 | ~75 | ~30 | M | not started |
 | [van der Laan et al., *Targeted Learning in R*](books/tlverse-targeted-learning/) | [plan](books/tlverse-targeted-learning/PORTING.md) | 7 | ~45 | ~20 | L | not started |
@@ -269,8 +325,8 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 
 | Book | Plan | Scripts | Examples | Checkable | Effort | Status |
 |---|---|--:|--:|--:|:-:|---|
-| [Bogetoft, Otto, *Benchmarking with DEA, SFA, and R*](books/bogetoft-otto-benchmarking/) | [plan](books/bogetoft-otto-benchmarking/PORTING.md) | 1 | ~25 | 6 | S (L with DEA) | decide first: DEA in or out |
-| [Jones et al., *Applied Health Economics*](books/jones-applied-health-economics/) | [plan](books/jones-applied-health-economics/PORTING.md) | 8 | ~150 | ~110 | M | not started |
+| [Bogetoft, Otto, *Benchmarking with DEA, SFA, and R*](books/bogetoft-otto-benchmarking/) | [plan](books/bogetoft-otto-benchmarking/PORTING.md) | 1 | ~25 | 6 | S | not started (SFA only; DEA not covered) |
+| [Jones et al., *Applied Health Economics*](books/jones-applied-health-economics/) | [plan](books/jones-applied-health-economics/PORTING.md) | 8 | ~150 | ~110 | M | not started (Ch. 4 and 11 out of scope) |
 | [Rossi, Allenby, McCulloch, *Bayesian Statistics and Marketing*](books/rossi-allenby-bayesian-marketing/) | [plan](books/rossi-allenby-bayesian-marketing/PORTING.md) | 5 | 35 | 19 | M–L | not started |
 | [Cameron, Trivedi, *Regression Analysis of Count Data*](books/cameron-trivedi-count-data/) | [plan](books/cameron-trivedi-count-data/PORTING.md) | 12 | – (Ch. 6–13: ~150) | – (Ch. 6–13: ~85) | L | in progress (Ch. 1–5) |
 | [Baltagi, *Econometric Analysis of Panel Data*](books/baltagi-panel-data/) | [plan](books/baltagi-panel-data/PORTING.md) | 9 | ~43 | 34 | M | in progress |

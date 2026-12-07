@@ -14,3 +14,7 @@ parity_close
 
 `pex` exports the columns of one equation (`eq()`, by default the first) and
 skips base levels and omitted terms.
+
+`pmcmc <id>` (after `bayes:` or `bayesmh`) writes each parameter's posterior
+mean and its Monte Carlo standard error from `bayesstats summary`; list the
+example in `PARITY_MCMC` in the chapter script (see `tools/compare.py`).
