@@ -112,11 +112,13 @@ Follow [`CONTRIBUTING.md`](CONTRIBUTING.md#chapter-scripts). In addition:
   varlist order: `C(year)` first in Python when Stata has `i.year` first.
 - Book-wide helpers go in a module next to the scripts (`tsfit.py`,
   `dgfit.py`), not in `original/` and not in StatsPAI.
-- Use StatsPAI for every estimate the book makes. Plain pandas/NumPy is fine
-  for data preparation and simple descriptive numbers. When StatsPAI has no
-  function for a method, do not hand-roll an estimator and call it StatsPAI:
-  list the example under "Not covered" or compute it in plain NumPy with a
-  note, and file the gap (step 8).
+- Use StatsPAI for every estimate the book makes, with the functions and
+  options of the latest **released** StatsPAI (a function a plan marks "main
+  only" counts as missing). Plain pandas/NumPy is fine for data preparation
+  and simple descriptive numbers. When StatsPAI has no function or option
+  for a method, do not hand-roll an estimator, here or in StatsPAI: list the
+  example under "Not covered" and record the gap in the report's
+  missing-features section (step 8).
 
 ### 3. Stata do-files
 
@@ -223,12 +225,17 @@ of the finished reports (for example
 - header bullets: StatsPAI version tested and date, which `CHANGELOG`
   `[Unreleased]` entries and main-branch commit you checked, the scope, where
   the data come from;
-- one summary table (编号 / 问题 / 类别 / 章节), most severe first: wrong
-  numbers returned without a warning, then wrong standard errors, then
-  convergence, conventions, missing features, inconveniences;
+- one summary table (编号 / 问题 / 类别 / 章节) of problems in what StatsPAI
+  already has, most severe first: wrong numbers returned without a warning,
+  then wrong standard errors, then convergence, conventions, misleading
+  warnings or documentation;
 - one section per problem: a minimal reproduction, the Stata command, both
   numbers, and the suspected cause;
-- a separate section for cases where Stata, not StatsPAI, is wrong.
+- a separate section for cases where Stata, not StatsPAI, is wrong;
+- a last section, **缺少的功能（暂不开发，仅记录）**, listing the functions
+  and options the book needs and StatsPAI lacks, one line each with the
+  chapters affected. These are a record only: no new StatsPAI API is being
+  added for now (see [Decisions](#decisions-that-apply-to-all-plans)).
 
 Do not edit StatsPAI itself; the user fixes it from the report. Links from the
 report into `books/` start with `../`.
@@ -254,6 +261,15 @@ report into `books/` start with `../`.
 
 Taken on 2026-12-08; they override a plan where the two disagree.
 
+- **No new StatsPAI API for now.** Port with the functions and options
+  StatsPAI already has. Do not add functions, arguments or modules to
+  StatsPAI, do not write them in the book's folder as a stand-in, and do not
+  propose them as fixes. Problems in existing functions (wrong numbers,
+  standard errors, convergence, conventions) are reported as before; what
+  is missing goes only in the report's "缺少的功能（暂不开发，仅记录）"
+  section, and the example is "Not covered". Where a plan says a missing
+  feature should be filed or added, read it this way. Many plans list
+  "StatsPAI gaps": they are a record, not a to-do list.
 - **MCMC results** are compared with `PARITY_MCMC` and `pmcmc` (step 4):
   🎲 within three Monte Carlo standard errors, never ✅.
 - **Methods that neither StatsPAI nor Stata has** (DEA, StoNED, most causal
