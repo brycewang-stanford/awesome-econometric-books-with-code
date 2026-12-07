@@ -1,0 +1,8 @@
+project:
+  type: book
+
+execute:
+  warning: false
+  message: false
+
+editor: source

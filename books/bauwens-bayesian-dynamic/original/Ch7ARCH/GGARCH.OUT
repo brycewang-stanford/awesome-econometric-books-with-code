@@ -1,0 +1,64 @@
+11/15/01 at 13:03:02
+mean and variance of dyt  -0.006319 0.003109   kurtosis :    19.45 
+dyt and yt were scaled by :  0.05576 
+   nt =    377.0 
+
+number of observations   377.0 
+
+===============================================================================
+ MAXLIK Version 4.0.15                                      11/15/01   1:03 pm
+===============================================================================
+
+return code =    0
+normal convergence
+
+Mean log-likelihood       -0.359319
+Number of cases     377
+
+Covariance matrix of the parameters computed by the following method:
+Inverse of computed Hessian
+
+Parameters    Estimates     Std. err.  Est./s.e.  Prob.    Gradient
+------------------------------------------------------------------
+P01             -0.6343        0.0409  -15.519   0.0000     -0.0000
+P02              0.8241        0.0827    9.970   0.0000      0.0000
+P03             -0.0013        0.0007   -1.923   0.0272     -0.0000
+P04              0.3029        0.0580    5.225   0.0000     -0.0000
+
+Correlation matrix of the parameters
+   1.000   0.559   0.128  -0.109
+   0.559   1.000   0.186  -0.101
+   0.128   0.186   1.000   0.008
+  -0.109  -0.101   0.008   1.000
+
+Number of iterations    45
+Minutes to convergence     0.00250
+
+MLE of natural parameters:
+b    =   0.4023   0.6792 -0.001271   0.3029 
+St b =  0.05185   0.1362 0.0006606  0.05797 
+
+correlation matrix
+
+   1.000  -0.5589  -0.1278   0.1088 
+ -0.5589    1.000   0.1864  -0.1009 
+ -0.1278   0.1864    1.000 0.008198 
+  0.1088  -0.1009 0.008198    1.000 
+11/15/01 at 13:03:02
+ Elapsed time in seconds :    20.01 
+ Elapsed time in minutes :   0.3335 
+11/15/01 at 13:03:23
+
+Posterior results by Gibbs:
+initial value and integration bounds
+  0.4023   0.2200   0.6500 
+  0.6792   0.2500    1.300 
+-0.001271 -0.004000 0.001000 
+  0.3029  0.05000   0.5500 
+Integration with    33.00  points
+number of draws used for results   500.0 
+posterior means (num, ana) and st. dev.
+  0.4134   0.4113  0.05510  0.05394 
+  0.7022   0.6995   0.1449   0.1422 
+-0.001200 -0.001260 0.0006519 0.0006685 
+  0.2986   0.3017  0.05802  0.05840 

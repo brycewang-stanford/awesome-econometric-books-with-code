@@ -1,0 +1,702 @@
+BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:33     11/ 7/2000
+--------------------------------------------------------------------------------
+
+LOAD            M       
+             MASSE MONETAIRE                         
+
+LOAD            YY      
+             REVENU                                  
+
+LOAD            C       
+             CONSTANT                                
+
+LOAD            P       
+             INDICE DES PRIX                         
+
+LOAD            R       
+             TAUX D'INTERET                          
+
+GENR         LMR = LOG (M/P)                                                                 
+
+         GENERATED VARIABLE : LMR     
+              NUMBER OF ROWS    :   30
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         LY = LOG YY                                                                     
+
+         GENERATED VARIABLE : LY      
+              NUMBER OF ROWS    :   30
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         LR = LOG (1+R/100)                                                              
+
+         GENERATED VARIABLE : LR      
+              NUMBER OF ROWS    :   30
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         LMR1 = LMR LAG -1                                                               
+
+         GENERATED VARIABLE : LMR1    
+              NUMBER OF ROWS    :   29
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         DLMR = LMR - LMR1                                                               
+
+         GENERATED VARIABLE : DLMR    
+              NUMBER OF ROWS    :   29
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         LY1 = LY LAG -1                                                                 
+
+         GENERATED VARIABLE : LY1     
+              NUMBER OF ROWS    :   29
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         DLY = LY - LY1                                                                  
+
+         GENERATED VARIABLE : DLY     
+              NUMBER OF ROWS    :   29
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         LR1 = LR LAG -1                                                                 
+
+         GENERATED VARIABLE : LR1     
+              NUMBER OF ROWS    :   29
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         DLR = LR - LR1                                                                  
+
+         GENERATED VARIABLE : DLR     
+              NUMBER OF ROWS    :   29
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         DLMR1 = DLMR LAG -1                                                             
+
+         GENERATED VARIABLE : DLMR1   
+              NUMBER OF ROWS    :   28
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         DLY1 = DLY LAG -1                                                               
+
+         GENERATED VARIABLE : DLY1    
+              NUMBER OF ROWS    :   28
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         DLR1 = DLR LAG -1                                                               
+
+         GENERATED VARIABLE : DLR1    
+              NUMBER OF ROWS    :   28
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         ZT = LMR1,LY1,LR1                                                               
+
+         GENERATED VARIABLE : ZT      
+              NUMBER OF ROWS    :   29
+              NUMBER OF COLUMNS :    3
+              NON SYMMETRICAL VARIABLE
+
+
+SELECT              Z        FROM ZT      
+                                                     
+
+GENR         YT = DLMR,DLY,DLR                                                               
+
+         GENERATED VARIABLE : YT      
+              NUMBER OF ROWS    :   29
+              NUMBER OF COLUMNS :    3
+              NON SYMMETRICAL VARIABLE
+
+
+SELECT              Y        FROM YT      
+                                                     
+
+GENR         X = DLMR1,DLY1,DLR1,C                                                           
+
+         GENERATED VARIABLE : X       
+              NUMBER OF ROWS    :   28
+              NUMBER OF COLUMNS :    4
+              NON SYMMETRICAL VARIABLE
+
+
+PRINT          Y        Z        X        
+                                                
+
+            Y         28 *  3
+
+ 0.44987452E-01 0.46096521E-01 0.77421003E-03
+ 0.12479546E-01 0.27453259E-01 0.10770166E-02
+-0.16168409E-01 0.21815030E-01 0.23458358E-02
+ 0.15749584E-01 0.20546816E-01 0.61414673E-02
+ 0.29345656E-01 0.93222143E-02-0.11025040E-01
+ 0.17535450E-01 0.59688497E-01 0.19200341E-01
+ 0.40401577E-01 0.35814473E-01 0.45035389E-02
+ 0.50266211E-01 0.47756928E-01-0.12368390E-01
+ 0.78524492E-01 0.43822313E-01 0.23349896E-02
+ 0.15554526E-01 0.57048469E-01 0.10512327E-01
+ 0.35381669E-01 0.56523621E-01 0.18369519E-02
+ 0.22927371E-01 0.17124373E-01 0.60704143E-02
+ 0.10178755E-01 0.32459906E-01-0.82691371E-03
+ 0.82178575E-01 0.40627728E-01-0.10716454E-01
+-0.34575030E-01 0.53595162E-01 0.28967216E-01
+ 0.15632610E-01 0.63390489E-01 0.65515422E-02
+ 0.53719147E-01 0.49337011E-01-0.26353423E-01
+ 0.59252902E-01 0.67949553E-01-0.11253130E-01
+ 0.57691355E-01 0.62292456E-01 0.23397667E-01
+-0.36788421E-01 0.31365343E-01 0.37024678E-01
+-0.95672970E-02-0.60908631E-02-0.32247188E-01
+ 0.10944464E-01 0.63823330E-01 0.28577593E-01
+-0.35077994E-01-0.12202564E-02-0.26164685E-01
+ 0.31132426E-01 0.23053341E-01 0.10923096E-02
+-0.37074262E-02 0.18793769E-01 0.35221622E-01
+-0.60024993E-01 0.21775241E-01 0.27243879E-01
+-0.34938896E-01-0.14905696E-02 0.12015637E-01
+-0.43761435E-01-0.10380716E-01-0.12778557E-01
+
+            Z         28 *  3
+
+ 0.56622204      5.8075417     0.19802627E-01
+ 0.61120949      5.8536382     0.20576837E-01
+ 0.62368904      5.8810915     0.21653854E-01
+ 0.60752063      5.9029065     0.23999690E-01
+ 0.62327021      5.9234533     0.30141157E-01
+ 0.65261587      5.9327756     0.19116117E-01
+ 0.67015132      5.9924640     0.38316458E-01
+ 0.71055290      6.0282785     0.42819997E-01
+ 0.76081911      6.0760354     0.30451607E-01
+ 0.83934360      6.1198578     0.32786597E-01
+ 0.85489812      6.1769062     0.43298924E-01
+ 0.89027979      6.2334299     0.45135876E-01
+ 0.91320716      6.2505542     0.51206291E-01
+ 0.92338592      6.2830141     0.50379377E-01
+  1.0055645      6.3236419     0.39662923E-01
+ 0.97098947      6.3772370     0.68630139E-01
+ 0.98662208      6.4406275     0.75181681E-01
+  1.0403412      6.4899645     0.48828259E-01
+  1.0995941      6.5579141     0.37575129E-01
+  1.1572855      6.6202065     0.60972796E-01
+  1.1204971      6.6515719     0.97997475E-01
+  1.1109298      6.6454810     0.65750287E-01
+  1.1218742      6.7093043     0.94327879E-01
+  1.0867962      6.7080841     0.68163194E-01
+  1.1179287      6.7311374     0.69255504E-01
+  1.1142212      6.7499312     0.10447713    
+  1.0541962      6.7717064     0.13172100    
+  1.0192573      6.7702159     0.14373664    
+
+            X         28 *  4
+
+ 0.11877261E-01 0.32058920E-01 0.00000000E+00  1.0000000    
+ 0.44987452E-01 0.46096521E-01 0.77421003E-03  1.0000000    
+ 0.12479546E-01 0.27453259E-01 0.10770166E-02  1.0000000    
+-0.16168409E-01 0.21815030E-01 0.23458358E-02  1.0000000    
+ 0.15749584E-01 0.20546816E-01 0.61414673E-02  1.0000000    
+ 0.29345656E-01 0.93222143E-02-0.11025040E-01  1.0000000    
+ 0.17535450E-01 0.59688497E-01 0.19200341E-01  1.0000000    
+ 0.40401577E-01 0.35814473E-01 0.45035389E-02  1.0000000    
+ 0.50266211E-01 0.47756928E-01-0.12368390E-01  1.0000000    
+ 0.78524492E-01 0.43822313E-01 0.23349896E-02  1.0000000    
+ 0.15554526E-01 0.57048469E-01 0.10512327E-01  1.0000000    
+ 0.35381669E-01 0.56523621E-01 0.18369519E-02  1.0000000    
+ 0.22927371E-01 0.17124373E-01 0.60704143E-02  1.0000000    
+ 0.10178755E-01 0.32459906E-01-0.82691371E-03  1.0000000    
+ 0.82178575E-01 0.40627728E-01-0.10716454E-01  1.0000000    
+-0.34575030E-01 0.53595162E-01 0.28967216E-01  1.0000000    
+ 0.15632610E-01 0.63390489E-01 0.65515422E-02  1.0000000    
+ 0.53719147E-01 0.49337011E-01-0.26353423E-01  1.0000000    
+ 0.59252902E-01 0.67949553E-01-0.11253130E-01  1.0000000    
+ 0.57691355E-01 0.62292456E-01 0.23397667E-01  1.0000000    
+-0.36788421E-01 0.31365343E-01 0.37024678E-01  1.0000000    
+-0.95672970E-02-0.60908631E-02-0.32247188E-01  1.0000000    
+ 0.10944464E-01 0.63823330E-01 0.28577593E-01  1.0000000    
+-0.35077994E-01-0.12202564E-02-0.26164685E-01  1.0000000    
+ 0.31132426E-01 0.23053341E-01 0.10923096E-02  1.0000000    
+-0.37074262E-02 0.18793769E-01 0.35221622E-01  1.0000000    
+-0.60024993E-01 0.21775241E-01 0.27243879E-01  1.0000000    
+-0.34938896E-01-0.14905696E-02 0.12015637E-01  1.0000000    
+
+GENR         T = INV (X'*X)                                                                  
+
+         GENERATED VARIABLE : T       
+              NUMBER OF ROWS  :    4
+              SYMMETRICAL VARIABLE 
+
+
+GENR         W0 = Z'*Z - Z'*X * T * X'*Z                                                     
+
+         GENERATED VARIABLE : W0      
+              NUMBER OF ROWS  :    3
+              SYMMETRICAL VARIABLE 
+
+
+PRINT          W0       
+                                                
+
+            W0         3 *  3
+
+  1.0233051    
+  1.5912698      2.5769253    
+ 0.10346465     0.17799798     0.15544785E-01
+
+PARTITION               W0       INTO W00      W01      A0      
+                                                     
+
+GENR         B0 = (INV A0) * W01                                                             
+
+         GENERATED VARIABLE : B0      
+              NUMBER OF ROWS    :    2
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         S0 = W00 - B0'* A0 * B0                                                         
+
+         GENERATED VARIABLE : S0      
+              NUMBER OF ROWS  :    1
+              SYMMETRICAL VARIABLE 
+
+
+PRINT          S0       B0       A0       
+                                                
+
+            S0         1 *  1
+
+ 0.27881523E-01
+
+            B0         2 *  1
+
+ 0.75460892    
+ -1.9848597    
+
+            A0         2 *  2
+
+  2.5769253    
+ 0.17799798     0.15544785E-01
+
+GENR         YMY = Y'*Y - Y'*X * T * X'*Y                                                    
+
+         GENERATED VARIABLE : YMY     
+              NUMBER OF ROWS  :    3
+              SYMMETRICAL VARIABLE 
+
+
+GENR         YMZ = Y'*Z - Y'*X * T * X'*Z                                                    
+
+         GENERATED VARIABLE : YMZ     
+              NUMBER OF ROWS    :    3
+              NUMBER OF COLUMNS :    3
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         W1 = W0 - YMZ' * INV(YMY) * YMZ                                                 
+
+         GENERATED VARIABLE : W1      
+              NUMBER OF ROWS  :    3
+              SYMMETRICAL VARIABLE 
+
+
+PRINT          W1       
+                                                
+
+            W1         3 *  3
+
+ 0.78183723    
+  1.2007693      1.9233296    
+ 0.78569460E-01 0.13510974     0.11952589E-01
+
+PARTITION               W1       INTO W        W1       A1      
+                                                     
+
+GENR         B1 = (INV A1) * W1                                                              
+
+         GENERATED VARIABLE : B1      
+              NUMBER OF ROWS    :    2
+              NUMBER OF COLUMNS :    1
+              NON SYMMETRICAL VARIABLE
+
+
+GENR         S1 = W - B1'* A1 * B1                                                           
+
+         GENERATED VARIABLE : S1      
+              NUMBER OF ROWS  :    1
+              SYMMETRICAL VARIABLE 
+
+
+PRINT          S1       B1       A1       
+                                                
+
+            S1         1 *  1
+
+ 0.18593266E-01
+
+            B1         2 *  1
+
+ 0.78933304    
+ -2.3490412    
+
+            A1         2 *  2
+
+  1.9233296    
+ 0.13510974     0.11952589E-01
+
+LOAD            S2      
+                                                     
+
+            S2         1 *  1
+
+  1.0000000    
+
+LOAD            B2      
+                                                     
+
+            B2         2 *  1
+
+  1.0000000    
+ -4.0000000    
+
+LOAD            A2      
+                                                     
+
+            A2         2 *  2
+
+  2.5000000    
+ 0.00000000E+00 0.10000000    BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:33     11/ 7/2000
+--------------------------------------------------------------------------------
+PTD 1 - 1  WITH  2 VARIABLES
+                                                     
+
+L0 =    10.00  S0 IS S0       Y0 IS B0       A0 IS A0      
+
+L1 =    11.50  S1 IS S1       Y1 IS B1       A1 IS A1      BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:33     11/ 7/2000
+--------------------------------------------------------------------------------
+
+INTEGRAL =    28785.87        
+
+ 1.VARIABLE...
+
+C = 0.500000     D = 0.250000     E =  1.00000     EPS REL =  0.001000
+
+INTEGRAL =    28750.25                                                  FUNCTION COMPUTED      49 TIMES
+
+ NO MOMENTS
+
+FRACTILES      0.1000      0.2000      0.3000      0.4000      0.5000
+               0.6939      0.7936      0.8409      0.8787      0.9157
+
+               0.6000      0.7000      0.8000      0.9000
+               0.9570      1.0101      1.0928      1.2862
+MARGINAL
+
+VAR.          0.5000      0.5625      0.6250      0.6875      0.7500      0.8125
+DENSITY       0.1102      0.1550      0.2461      0.4664      1.0213      2.0441  
+
+VAR.          0.8750      0.9375      1.0000      1.0625      1.1250      1.1875
+DENSITY       2.7334      2.4149      1.6951      1.1045      0.7221      0.4874  
+
+VAR.          1.2500      1.3125      1.3750      1.4375      1.5000
+DENSITY       0.3425      0.2492      0.1875      0.1453      0.1153  BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:34     11/ 7/2000
+--------------------------------------------------------------------------------
+
+  0.5000      + *                                                
+              I *                                                
+              I  *                                               
+              I   *                                              
+              I    *                                             
+              I     *                                            
+              I        *                                         
+              I            *                                     
+  0.7500      +                  *                               
+              I                          *                       
+              I                                    *             
+              I                                             *    
+              I                                                 *
+              I                                                * 
+              I                                           *      
+              I                                     *            
+   1.000      +                              *                   
+              I                        *                         
+              I                   *                              
+              I               *                                  
+              I            *                                     
+              I          *                                       
+              I        *                                         
+              I      *                                           
+   1.250      +     *                                            
+              I    *                                             
+              I    *                                             
+              I   *                                              
+              I  *                                               
+              I  *                                               
+              I  *                                               
+              I *                                                
+   1.500      +-*-------+---------+---------+---------+---------+
+          0.000E+00 0.547      1.09      1.64      2.19      2.73    
+
+RESULTS TRUNCATED ON THE RANGE OF THE GRAPH:
+INTEGRAL = 0.8835     EXPECTATION = 0.9371     VARIANCE = 0.2850E-01
+
+MODE AT        0.8846 DENSITY AT MODE        2.7469
+
+ 2.VARIABLE...
+
+C =  10.0000     D =  5.00000     E = -3.50000     EPS REL =  0.001000
+
+INTEGRAL =    28746.51                                                  FUNCTION COMPUTED      49 TIMES
+
+ NO MOMENTS
+
+FRACTILES      0.1000      0.2000      0.3000      0.4000      0.5000
+              -7.9518     -5.7255     -4.7549     -4.1290     -3.6285
+
+               0.6000      0.7000      0.8000      0.9000
+              -3.1712     -2.6909     -2.0726     -0.7508
+MARGINAL
+
+VAR.        -12.0000    -11.0000    -10.0000     -9.0000     -8.0000     -7.0000
+DENSITY       0.0064      0.0084      0.0114      0.0162      0.0242      0.0386  
+
+VAR.         -6.0000     -5.0000     -4.0000     -3.0000     -2.0000     -1.0000
+DENSITY       0.0660      0.1176      0.1924      0.2131      0.1217      0.0486  
+
+VAR.          0.0000      1.0000      2.0000      3.0000      4.0000
+DENSITY       0.0220      0.0125      0.0082      0.0060      0.0046  BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:34     11/ 7/2000
+--------------------------------------------------------------------------------
+
+  -12.00      +*                                                 
+              I *                                                
+              I *                                                
+              I *                                                
+              I  *                                               
+              I  *                                               
+              I   *                                              
+              I    *                                             
+  -8.000      +     *                                            
+              I      *                                           
+              I        *                                         
+              I          *                                       
+              I              *                                   
+              I                   *                              
+              I                          *                       
+              I                                  *               
+  -4.000      +                                           *      
+              I                                                 *
+              I                                                * 
+              I                                       *          
+              I                           *                      
+              I                 *                                
+              I          *                                       
+              I      *                                           
+  0.0000E+00  +    *                                             
+              I   *                                              
+              I  *                                               
+              I *                                                
+              I *                                                
+              I *                                                
+              I*                                                 
+              I*                                                 
+   4.000      +*--------+---------+---------+---------+---------+
+          0.000E+00 0.436E-01 0.872E-01 0.131     0.174     0.218    
+
+RESULTS TRUNCATED ON THE RANGE OF THE GRAPH:
+INTEGRAL = 0.9127     EXPECTATION = -3.819     VARIANCE =  5.542    
+
+MODE AT       -3.3156 DENSITY AT MODE        0.2205BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:34     11/ 7/2000
+--------------------------------------------------------------------------------
+PTD 2 - 1  WITH  2 VARIABLES
+                                                     
+
+L0 =    10.00  S0 IS S0       Y0 IS B0       A0 IS A0      
+
+L1 =    11.50  S1 IS S1       Y1 IS B1       A1 IS A1      
+
+L2 =     7.00  S2 IS S2       Y2 IS B2       A2 IS A2      BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:34     11/ 7/2000
+--------------------------------------------------------------------------------
+
+EPS REL REQ 0.001000
+
+INTEGRAL =    9052.622                                                  POLY-T 1-1 COMPUTED   47 TIMES
+
+EPS REL OBT 0.001116 EPS ABS OBT   10.11    
+
+VAR     1           2      
+
+ EXPECTED VALUES    
+
+       0.9417      -3.902    
+
+ VARIANCE-COVARIANCE MATRIX    
+
+  1    0.6845E-02
+  2   -0.3797E-01  0.5923    
+
+ STANDARD DEVIATIONS    
+
+       0.8274E-01  0.7696    
+
+ 1.VARIABLE...
+
+C = 0.827365E-01 D = 0.413683E-01 E = 0.941735     EPS REL =  0.001000
+
+INTEGRAL =    9052.259                                                  FUNCTION COMPUTED      33 TIMES
+                                          POLY-T 1-1 COMPUTED  1249 TIMES
+
+ (FOR COMPARISON: EXP =  0.9418     VAR =  0.6862E-02 ) SKW =  0.4737    
+
+FRACTILES      0.1000      0.2000      0.3000      0.4000      0.5000
+               0.8450      0.8760      0.8983      0.9178      0.9364
+
+               0.6000      0.7000      0.8000      0.9000
+               0.9557      0.9773      1.0042      1.0454
+MARGINAL
+
+VAR.          0.6108      0.6522      0.6935      0.7349      0.7763      0.8176
+DENSITY       0.0065      0.0154      0.0409      0.1268      0.4310      1.3437  
+
+VAR.          0.8590      0.9004      0.9417      0.9831      1.0245      1.0658
+DENSITY       3.1472      4.9646      5.2690      4.0230      2.4215      1.2543  
+
+VAR.          1.1072      1.1486      1.1899      1.2313      1.2727
+DENSITY       0.5999      0.2783      0.1283      0.0598      0.0282  BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:37     11/ 7/2000
+--------------------------------------------------------------------------------
+
+  0.6108      +                                                  
+              *                                                  
+              *                                                  
+              *                                                  
+              *                                                  
+              I*                                                 
+              I*                                                 
+              I *                                                
+  0.7763      +   *                                              
+              I      *                                           
+              I            *                                     
+              I                   *                              
+              I                            *                     
+              I                                      *           
+              I                                             *    
+              I                                                 *
+  0.9417      +                                                * 
+              I                                            *     
+              I                                     *            
+              I                             *                    
+              I                      *                           
+              I                *                                 
+              I           *                                      
+              I       *                                          
+   1.107      +     *                                            
+              I   *                                              
+              I  *                                               
+              I *                                                
+              I*                                                 
+              I*                                                 
+              I*                                                 
+              *                                                  
+   1.273      +---------+---------+---------+---------+---------+
+          0.000E+00  1.07      2.14      3.21      4.29      5.36    
+
+RESULTS TRUNCATED ON THE RANGE OF THE GRAPH:
+INTEGRAL = 0.9980     EXPECTATION = 0.9412     VARIANCE = 0.6543E-02
+
+MODE AT        0.9276 DENSITY AT MODE        5.3795
+
+ 2.VARIABLE...
+
+C = 0.769622     D = 0.384811     E = -3.90207     EPS REL =  0.001000
+
+INTEGRAL =    9050.378                                                  FUNCTION COMPUTED      33 TIMES
+                                          POLY-T 1-1 COMPUTED  1321 TIMES
+
+ (FOR COMPARISON: EXP =  -3.903     VAR =  0.5904     ) SKW = -0.1134    
+
+FRACTILES      0.1000      0.2000      0.3000      0.4000      0.5000
+              -4.8743     -4.5251     -4.2822     -4.0789     -3.8913
+
+               0.6000      0.7000      0.8000      0.9000
+              -3.7049     -3.5061     -3.2726     -2.9441
+MARGINAL
+
+VAR.         -6.9806     -6.5957     -6.2109     -5.8261     -5.4413     -5.0565
+DENSITY       0.0011      0.0031      0.0089      0.0256      0.0667      0.1539  
+
+VAR.         -4.6717     -4.2869     -3.9021     -3.5173     -3.1324     -2.7476
+DENSITY       0.2972      0.4580      0.5407      0.4775      0.3148      0.1584  
+
+VAR.         -2.3628     -1.9780     -1.5932     -1.2084     -0.8236
+DENSITY       0.0629      0.0212      0.0061      0.0019      0.0005  BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:39     11/ 7/2000
+--------------------------------------------------------------------------------
+
+  -6.981      +                                                  
+              *                                                  
+              *                                                  
+              *                                                  
+              I*                                                 
+              I*                                                 
+              I *                                                
+              I   *                                              
+  -5.441      +     *                                            
+              I         *                                        
+              I             *                                    
+              I                   *                              
+              I                          *                       
+              I                                  *               
+              I                                         *        
+              I                                               *  
+  -3.902      +                                                 *
+              I                                                * 
+              I                                           *      
+              I                                    *             
+              I                            *                     
+              I                    *                             
+              I              *                                   
+              I        *                                         
+  -2.363      +     *                                            
+              I  *                                               
+              I *                                                
+              I*                                                 
+              I*                                                 
+              *                                                  
+              *                                                  
+              *                                                  
+ -0.8236      +---------+---------+---------+---------+---------+
+          0.000E+00 0.108     0.216     0.324     0.433     0.541    
+
+RESULTS TRUNCATED ON THE RANGE OF THE GRAPH:
+INTEGRAL = 0.9996     EXPECTATION = -3.902     VARIANCE = 0.5855    
+
+MODE AT       -3.8720 DENSITY AT MODE        0.5412BAYESIAN REGRESSION PROGRAM USING POLY-T DENSITIES  - PC VERSION
+DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA          13: 3:39     11/ 7/2000
+--------------------------------------------------------------------------------
+
+END OF PROGRAM DEMANDE DE MONNAIE AVEC LR,TREND ET 2 LA

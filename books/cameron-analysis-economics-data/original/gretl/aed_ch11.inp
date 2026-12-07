@@ -1,0 +1,148 @@
+# aed_ch11.inp March 2021 For Gretl
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+# Output file that contains both commands and results
+outfile aed_ch11.txt
+
+############# OVERVIEW OF aed11.inp ##############
+
+# Gretl Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analyis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_HOUSE.DTA
+# in your directory
+
+############# 
+
+# This Gretl program does analysis for Chapter 11
+#  11.1 PROPERTIES OF THE LEAST SQUARES ESTIMATOR
+#  11.2 ESTIMATORS OF MODEL PARAMETERS
+#  11.3 CONFIDENCE INTERVALS
+#  11.4 HYPOTHESIS TESTS ON A SINGLE PARAMETER
+#  11.5 JOINT HYPOTHESIS TESTS
+#  11.6 F STATISTIC UNDER ASSUMPTIONS 1-4
+#  11.7 PRESENTATION OF REGRESSION RESULTS
+
+############# DATA DESCRIPTION
+
+# House sale price for 29 houses in Central Davis in 1999
+#     29 observations on 9 variables 
+
+####  11.1 - 11.4 EXAMPLE: HOUSE PRICE AND CHARACTERISTICS
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+open AED_HOUSE.DTA
+
+# Summary statistics
+summary --simple
+
+# Table 11.1 - not produced by statistical package
+
+# Table 11.2
+# Multiple regression
+ols price const size bedrooms bathrooms lotsize age monthsold
+
+# Confidence interval
+# To find scalars and variables saved as e.g. $coeff 
+# See Assessors in Functions in Gretl Command Reference 
+scalar lb = $coeff(size) - critical(t,$df,0.025) * $stderr(size)
+scalar ub = $coeff(size) + critical(t,$df,0.025) * $stderr(size)
+printf "The 95%% confidence interval is (%.4f, %.4f)\n",lb,ub 
+
+# Test that beta_size = 50 against beta_size not = 50
+# To find scalars and variables saved as e.g. $yvar 
+# See Assessors in Functions in Gretl Command Reference 
+# $nobs is N, $ncoeff is k, $df is N-k 
+scalar tstat = ($coeff(size)-50)/$stderr(size)
+scalar critval = critical(t,$nobs,0.025)
+scalar pval = 2*pvalue(t,$nobs-1,abs(tstat))
+printf "The t-statistic, p-value and critical value are \ 
+  (%.4f, %.4f, %.4f)\n",tstat,pval,critval
+
+#####  11.5 JOINT HYPOTHESIS TESTS
+
+# Figure 11.1 - does not entail data analysis
+
+# Table 11.3 - does not entail data analysis 
+
+# Joint signifcance of all coefficients
+# Included in complete OLS output
+# And can do the following 
+# $nobs is N, $ncoeff is k, $df is N-k 
+ols price const size bedrooms bathrooms lotsize age monthsold --quiet
+scalar Fstat = $Fstat
+scalar critval = critical(F,$ncoeff,$df,0.05)
+scalar pval = pvalue(F,$ncoeff,$df,$Fstat)
+printf "The F-statistic, p-value and critical value are \ 
+  (%.4f, %.4f, %.4f)\n",Fstat,pval,critval
+
+# Joint test of zero coeffs for bedrooms bathrooms lotsize age monthsold
+ols price const size bedrooms bathrooms lotsize age monthsold --quiet
+omit bedrooms bathrooms lotsize age monthsold --test-only
+
+#### 11.6 F STATISTIC UNDER ASSUMPTIONS 1-4
+
+# Overall F test using sums of squares
+ols price const size bedrooms bathrooms lotsize age monthsold
+
+# $nobs is N, $ncoeff is k, $df is N-k 
+# Rsquared is saved as $rsq
+# ResSS is saved after OLS as $ess (alternative name error sum of squares)
+# TotSS is not saved after OLS
+# Since Rsq = 1 - (ResSS / TotSS)
+# use TotSS = ResSS / (1 - Rsq)
+# And ExpSS = TotSS - ResSS
+ols price const size bedrooms bathrooms lotsize age monthsold --quiet
+scalar ResSS = $ess
+scalar TotSS = ResSS / (1 - $rsq)
+scalar ExpSS = TotSS - ResSS
+scalar Foverall = (ExpSS/($ncoeff-1)) / (ResSS/$df)
+scalar critval = critical(F,$ncoeff-1,$df,0.05)
+scalar pval = pvalue(F,$ncoeff-1,$df,Foverall)
+printf "The F-statistic, p-value and critical value are \ 
+  (%.4f, %.4f, %.4f)\n",Foverall,pval,critval
+  
+# Subset test where drop bedrooms bathrooms lotsize age monthsold
+# Unrestricted model
+ols price const size bedrooms bathrooms lotsize age monthsold --quiet
+scalar ResSS_u = $ess
+scalar k_u = $ncoeff
+scalar df_u = $df
+# Restricted model
+ols price const size --quiet
+scalar ResSS_r = $ess
+scalar k_r = $ncoeff
+# Test statistic
+scalar q = k_u-k_r
+scalar Fstat = ((ResSS_r-ResSS_u)/q) / (ResSS_u/df_u)
+scalar critval = critical(F,q,df_u,0.05)
+scalar pval = pvalue(F,q,df_u,Fstat)
+printf "The F-statistic, p-value and critical value are \ 
+  (%.4f, %.4f, %.4f)\n",Fstat,pval,critval
+  
+#### 11.7 PRESENTATION OF REGRESSION RESULTS
+
+# The following combines output from two models in a single table
+modeltab free
+ols price const size 
+modeltab add
+ols price const size bedrooms bathrooms lotsize age monthsold
+modeltab add
+# Displays in a Gretl model table window
+modeltab show
+# And write to a text file
+modeltab --output=aed11mytable.txt 
+
+# This gives standard errors in parentheses and 4 decimal digita
+# To change these can do so interactively in the table window
+
+# Close output file
+end outfile
+# Exit Gretl
+quit

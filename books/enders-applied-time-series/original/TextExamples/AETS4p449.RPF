@@ -1,0 +1,64 @@
+*
+* Enders, Applied Econometric Time Series, 4TH edition
+* Example from Section 7.9, pp 449-52
+* STAR models
+*
+* This line (if uncommented) would generated 500 data points starting
+* with 0 as the initial value. You would use the last 250.
+*
+*set(first=0.0) yg 1 500 = 1.0+.9*yg{1}+(-3.0-1.7*yg{1})*%logistic(10.0*(yg{1}-5.0),1.0)+%ran(1.0)
+*
+open data lstar.xls
+data(format=xls,org=columns) 1 250 entry y
+graph(footer="Figure 7.10 The Simulated LSTAR Process")
+# y
+*
+stats y
+@bjident y
+linreg y
+# constant y{1}
+@regcorrs(number=12)
+*
+* This does the RESET test on the most recent regression.
+*
+@regreset(h=4)
+*
+* The STAR test can be done using the @STARTEST procedure. This does the
+* regression described in the text and produces several test statistics.
+* The non-linearity test is an F-test of the three non-linear terms. H12
+* tests the joint significance of the squared and cubic terms and H03
+* tests the signficance of the fourth degree term. If the model were
+* ESTAR rather than LSTAR, the H03 would be expected to be insignificant.
+*
+@startest(p=1,d=1) y
+@startest(p=1,d=2) y
+*
+* Estimate the LSTAR model
+*
+nonlin(parmset=starparms) gamma c
+linreg y
+# constant y{1}
+frml(vector=phi1,lastreg) phi1f
+frml(vector=phi2,lastreg) phi2f
+*
+frml glstar = %logistic(gamma*(y{1}-c),1.0)
+frml star y = g=glstar,phi1f+g*phi2f
+*
+* Use the sample mean and 2/sigma as the guess values for the STAR
+* parameters.
+*
+stats y
+compute c=%mean
+compute gamma=2.0/sqrt(%variance)
+*
+nonlin(parmset=regparms) phi1 phi2
+*
+* First, estimate the model with the STAR parameters left out.
+*
+nlls(frml=star,parmset=regparms) y
+*
+* Now, re-estimate with both the regression parameters and the STAR
+* parameters.
+*
+nlls(frml=star,parmset=regparms+starparms) y
+

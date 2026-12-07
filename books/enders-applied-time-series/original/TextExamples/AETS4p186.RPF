@@ -1,0 +1,34 @@
+all 100
+seed 2007
+set eps = %ran(1)
+set rw = 1.
+set rw 2 * = rw{1} + eps
+set dr = 0. ; set dr 2 * =  .5 + dr{1} + eps
+set trend = t ; set ts = .5*t + eps
+set rwn = rw + %ran(1)
+
+grparm hea 32
+spg(hfi=2,vfi=2,Footer='Figure 4.2: Four Series With Trends')
+	gra(hea='Panel (a): Random Walk',num=1) 1 ; # rw
+	gra(hea='Panel (c): Trend Stationary',num=1) 1  ; # ts
+	gra(hea='Panel (b): Random Walk Plus Drift',num=1) ; # dr
+	gra(hea='Panel (d): Random Walk Plus Noise',num=1) ; # rwn
+spg(done)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

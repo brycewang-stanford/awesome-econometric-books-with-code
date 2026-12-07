@@ -1,0 +1,171 @@
+# aed08.inp March 2021 For R
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+# Output file that contains both commands and results
+outfile aed_ch08.txt 
+
+########## OVERVIEW OF aed08.inp ##########
+    
+# R Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analysis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_HEALTH2009.DTA
+#   AED_CAPM.DTA
+#   AED_GDPUNEMPLOY.DTA
+# in your directory
+
+############
+    
+# This Gretl program covers Chapter 8 of "Analysis of Economics Data"
+#  8.1 HEALTH OUTCOMES ACROSS COUNTRIES
+#  8.2 HEALTH EXPENDITURES ACROSS COUNTRIES
+#  8.3 CAPM MODEL
+#  8.4 OUTPUT AND UMEMPLOYMENT IN THE U.S.
+
+########## DATA DESCRIPTION
+
+# Several datasets used
+
+########## 8.1 HEALTH OUTCOMES ACROSS COUNTRIES
+
+# Read in the Stata data set - Gretl recognizes .DTA as Stata dataset
+open AED_HEALTH2009.DTA
+summary --simple 
+
+# Table 8.1
+summary hlthpc lifeexp infmort --simple
+
+# Key regression
+ols lifeexp const hlthpc
+
+# Figure 8.1 Panel A
+gnuplot hlthpc lifeexp {set title 'Life Expectancy';  \ 
+  set ylabel 'Life Expectancy (in years)'; \
+  set xlabel 'Health Spending per capita (in $)'} --output=display
+# Figure 8.1 saved as a file
+gnuplot hlthpc lifeexp {set xlabel 'Health Spending per capita (in $)';  \ 
+  set ylabel 'Life Expectancy (in years)'; \
+  set title 'Life Expectancy'} --output=aed08fig1graph1.png
+
+## Infant mortality
+
+# Key regression
+ols infmort const hlthpc
+
+# Figure 8.1 Panel B
+gnuplot infmort lifeexp {set title 'Infant Mortality';  \ 
+  set ylabel 'Infant Mortality per 1000 births)'; \
+  set xlabel 'Health Spending per capita (in $)'} --output=display
+  
+# Heteroskedastic-robust standard errors
+ols lifeexp const hlthpc --robust
+ols infmort const hlthpc --robust
+
+############ 8.2 HEALTH EXPENDITURES ACROSS COUNTRIES
+
+# Same data as preceding 
+
+# Table 8.2
+summary gdppc hlthpc --simple
+
+# Key regression
+ols hlthpc const gdppc
+
+# Figure 8.2 Panel A
+gnuplot gdppc hlthpc {set title 'Linear Model';  \ 
+  set ylabel 'Health Spending per capita (in $)'; \
+  set xlabel 'GDP per capita (in $)'} --output=display
+
+# Drop USA and Luxembourg for Figure 8.2
+smpl ((code!="LUX") && (code!="USA")) --restrict
+ols hlthpc const gdppc
+gnuplot gdppc hlthpc {set title 'Drop USA and Luxembourg';  \ 
+  set ylabel 'Health Spending per capita (in $)'; \
+  set xlabel 'GDP per capita (in $)'} --output=display
+
+# Heteroskedastic-robust standard errors
+ols hlthpc const gdppc --robust
+
+#########  8.3 CAPM MODEL 
+
+# Read in the Stata data set - Gretl recognizes .DTA as Stata dataset
+open AED_CAPM.DTA
+summary --simple 
+# Date begins with month 280 in may 1983
+
+# Table 8.3
+summary rm rf rko rtgt rwmt rm_rf rko_rf rtgt_rf rwmt_rf --simple
+
+# Figure 8.3 panel A 
+# for readability use only the last 20% of data in the first panel
+# This begins with observation 285 which is monthly date = 565
+smpl date>=565 --restrict
+gnuplot rko_rf date --with-lines --suppress-fitted \
+  {set title 'Excess returns over time';  \ 
+  set ylabel 'Excess return'; \
+  set xlabel 'Month'} --output=display
+ 
+# Key regression
+ols rko_rf const rm_rf
+
+# Figure 8.3 Panel B
+# Back to full sample
+smpl full
+gnuplot rko_rf rm_rf {set title 'Coca Cola versus Market';  \ 
+  set ylabel 'Coca Cola excess return'; \
+  set xlabel 'Market excess return'} --output=display
+
+# Heteroskedastic-robust standard errors
+ols rko_rf const rm_rf --robust
+
+########## 8.4 OUTPUT AND UMEMPLOYMENT IN THE U.S.
+
+# Read in the Stata data set - Gretl recognizes .DTA as Stata dataset
+open AED_GDPUNEMPLOY.DTA
+summary --simple 
+
+# Table 8.4
+summary rgdpgrowth uratechange --simple
+
+# Figure 8.4 Panel A
+gnuplot rgdpgrowth uratechange {set title 'Scatterplot of data';  \ 
+  set ylabel 'Percentage change in real GDP'; \
+  set xlabel 'Change in unemployment rate'} --output=display
+
+# Key regression
+ols rgdpgrowth const uratechange
+
+# Get predictions
+series pgrowth = $yhat
+summary pgrowth rgdpgrowth --simple
+
+gnuplot rgdpgrowth year --with-lines --suppress-fitted --output=display
+gnuplot pgrowth year --with-lines --suppress-fitted --output=display
+# Does not work with two series
+# gnuplot rgdpgrowth growth year --with-lines --suppress-fitted --output=display
+
+# Figure 8.4 - panel B with axis labels
+string title = "Real GDP Change over Time"
+string xname = "Year"
+string yname = "Percentage change in real GDP"
+list plotmat = rgdpgrowth pgrowth year
+plot plotmat
+    options with-lines fit=none
+    literal set linetype 3 lc rgb "#0000ff"
+    literal set nokey
+    printf "set title \"%s\"", title
+    printf "set xlabel \"%s\"", xname
+    printf "set ylabel \"%s\"", yname
+end plot --output=display  
+
+# Heteroscedastic-robust standard errors
+ols rgdpgrowth const uratechange --robust
+
+########## CLOSE OUTPUT
+
+txtStop()

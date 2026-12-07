@@ -1,0 +1,121 @@
+# aed09.inp March 2021 For Gretl
+
+# Output file that contains both commands and results
+outfile aed_ch09.txt
+ 
+########## OVERVIEW OF aed9.inp ##########
+
+# Gretl Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analyis of Economics Data: An Introduction to Econometrics"
+#by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_EARNINGS.DTA
+#   AED_SP500INDEX
+# in your directory
+
+########## SETUP ##########
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+##########
+
+# This Gretl program does analysis for Chapter 9
+#  9.1 NATURAL LOGARITHM FUNCTION
+#  9.2 SEMI-ELASTICITIS AND ELASTICITIES
+#  9.3 LOG-LINEAR, LOG-LOG AND LINEAR-LOG MODELS
+#  9.4 EXAMPLE: EARNINGS AND EDUCATION
+#  9.5 FURTHER USES OF THE NATURAL LOGARITHM
+#  9.6 EXPONENTIAL FUNCTION 
+
+####  9.1 NATURAL LOGARITHM FUNCTION
+
+# Table 9.1 - does not involve data analysis
+
+####  9.2 SEMI-ELASTICITIS AND ELASTICITIES
+
+####  9.3 LOG-LINEAR, LOG-LOG AND LINEAR-LOG MODELS
+
+####  9.4 EXAMPLE: EARNINGS AND EDUCATION
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+clear
+open AED_EARNINGS.DTA
+
+# Summarize the data set
+summary --simple
+
+# Create variables and add to data frame
+genr lnearn = log(earnings)
+genr lneduc = log(education)
+
+# Table 9.2
+summary earnings lnearn education lneduc --simple
+
+# Table 9.3
+# Linear model
+ols earnings const education
+# Log-linear Model
+ols lnearn const education
+# Log-log Model
+ols lnearn const lneduc
+# Linear-log Model
+ols earnings const lneduc
+
+# Figure 9.1 - first panel
+gnuplot earnings education {set xlabel 'Years of completed schooling';  \ 
+  set ylabel 'Annual earnings in dollars'; set title 'Linear Model';} --output=display 
+
+# Figure 9.1 - second panel
+gnuplot lnearn education {set xlabel 'Years of completed schooling';  \ 
+  set ylabel 'Annual earnings in dollars'; set title 'Log-linear Model';} --output=display 
+
+####  9.5 FURTHER USES OF THE NATURAL LOGARITHM
+
+# Table 9.4 - does not entail data analysis
+
+# Table 9.5 - does not entail data analysis
+
+# Read in the Stata data set
+clear
+open AED_SP500INDEX.DTA
+summary --simple 
+
+# To predict exponential growth in the graph in levels
+ols lnsp500 const year
+series plnsp500 = $yhat
+# Correct for retransformation bias - see chapter 15.6
+# First need rmse^2 the square of the root mean squared error 
+# $nobs is N, $ncoeff is k, $df is N-k 
+series uhatsq = $uhat^2
+scalar MSE = sum(uhatsq)/$df
+scalar RMSE = sqrt(MSE)
+series psp500 = exp(plnsp500)*exp(MSE/2)
+
+## Figure 9.2 - first panel
+string title = "Exponential trend in levels"
+string xname = "Year"
+string yname = "S&P 500 Index"
+list plotmat = sp500 psp500 year
+plot plotmat
+    options with-lines fit=none
+    literal set linetype 3 lc rgb "#0000ff"
+    literal set nokey
+    printf "set title \"%s\"", title
+    printf "set xlabel \"%s\"", xname
+    printf "set ylabel \"%s\"", yname
+end plot --output=display  
+
+# Figure 9.2 - second panel
+gnuplot lnsp500 year {set xlabel 'Year'; set ylabel 'Natural Logarithm of S&P 500'; \ 
+   set title 'Linear trend in natural logarithms';} --output=display 
+  
+####  9.6 EXPONENTIAL FUNCTION
+
+# Close output file
+outfile - close
+# Exit Gretl
+quit 

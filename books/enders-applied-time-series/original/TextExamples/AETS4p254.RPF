@@ -1,0 +1,36 @@
+end(reset)
+cal(q) 1947 1
+open c:\aets4\real.xls
+data(format=xls,org=obs)
+
+tab
+pri / rgdp
+
+set trgdp = rgdp/1000. ; set trcons = rcons/1000. ; set trinv = rinv/1000.
+@hpfilter trgdp / hp_rgdp
+@hpfilter trcons / hp_rcons
+@hpfilter trinv / hp_rinv
+
+spg(hfi=1,vfi=1)
+	gra(footer='Figure 4.12: Real GDP, Consumption and Investment',pat,vla='trllions of 2005 dollars') 6
+	# trgdp / 2 ; # hp_rgdp / 1 ; # trcons / 2 ; # hp_rcons / 1 ; # trinv / 2 ; # hp_rinv
+	Grt(entry = 2003:1,y = 13,size=18) 'RGDP'
+	Grt(entry = 2004:1,y = 6.5,size=18) 'Consumption'
+	Grt(entry = 2004:1,y = 2.8,size=18) 'Investment'
+spg(done)
+gra 1 ; # trgdp
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

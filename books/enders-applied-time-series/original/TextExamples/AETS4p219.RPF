@@ -1,0 +1,23 @@
+* Enders, Applied Econometric Time Series, 4th edition
+* Examples of lag Length and DF Test
+* Page 219
+end(reset)
+all 200
+OPEN DATA "C:\AETS4\Chapter_4\laglength.xls"
+data(format=xls,org=obs)
+tab
+dif y / dy
+do lags = 1,4
+	lin(noprint) dy 6 *
+	# constant time y{1} dy{1 to lags}
+	dis 'lag = ' lags 'gamma = ' %beta(3) 't-stat = ' %tstats(3)
+	@bic
+ exc ;# constant time y{1}
+ exc ;# time y{1}
+end do lags
+
+lin dy / resids
+# constant time y{1} dy{1 to 4 }
+exc ;# constant time y{1}
+exc ;# time y{1}
+

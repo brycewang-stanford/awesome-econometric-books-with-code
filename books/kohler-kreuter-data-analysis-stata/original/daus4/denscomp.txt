@@ -1,0 +1,12 @@
+program denscomp
+version 19.5
+syntax varname(numeric) [if] [in], by(varname) [ at(integer 50) ]
+marksample touse
+summarize `varlist' if `touse', meanonly
+gen xhelp = autocode(`varlist',`at',r(min),r(max))
+kdensity `varlist' if `by' == 1 & `touse', gen(fmen) at(xhelp) nodraw
+kdensity `varlist' if `by' == 2 & `touse', gen(fwomen) at(xhelp) nodraw
+graph twoway connected fmen fwomen xhelp ///
+  , title(Income by Sex) ytitle(Density) xtitle(Log (Income)) ///
+    legend(order(1 "Men" 2 "Women")) sort
+end

@@ -1,0 +1,54 @@
+* Enders, Applied Econometric Time Series, 4th edition
+* GDP Volatility
+* Pages 135-136
+
+end(reset)
+cal(q) 1947 1
+all 2012:4
+open data c:\aets4\real.xls
+data(format=xls,org=obs)
+
+labels rgdp potential rcons rinv
+# 'GDP' 'Potential' 'Consumption' 'Investment'
+
+*Next create the annualized growth rate using:
+log rgdp / ly ; dif ly / dly; set dlya = 400*dly
+gra(footer='Figure 3.2 Annualized Growth Rate of Real GDP',vla='Percent per year') 1 ; # dlya
+
+* To obtain the estimated series and the ACF of the residuals use
+lin dly / resids ; # constant dly{1} 	; * Estimate an AR(1)
+
+** Test for ARCH effects using
+set r2 = resids^2			; * Check for GARCH errors
+lin r2 ; # constant r2{1 to 4}
+set break = %if(t<1984:1,0,1)		; * Create a dummy variable
+
+* Estimate the variance as an ARCH(1) including the break
+garch(regressors,xregressors,q=1,hseries=ht,resids=resids) / dly ; # constant dly{1} ; # break
+* Note that only the intercept and break are significant in the conditional volatility
+gra 1 ; # ht
+
+cor(qstats,span=4) resids
+set std_err = resids/ht^0.5
+cor(qstats,span=4) std_err
+@bjident std_err
+
+set std_err2 = std_err^2
+@bjident std_err2
+* Include the second lag in the mean equation
+garch(regressors,xregressors,q=1,hseries=ht,resids=resids) / dly ; # constant dly{1 2} ;  # break
+gra 1 ; # ht
+cor(qstats,span=4) resids
+set break2 = %if(t<2007:3,0,1)
+garch(regressors,xregressors,q=1,hseries=ht,resids=resids) / dly
+# constant dly{1 2};  # break break2
+
+*garch(regressors,xregressors,q=1,hseries=ht,resids=resids) / dly
+*# constant dly{1 2} breakm ;  # break
+
+@bjident resids
+
+
+
+
+

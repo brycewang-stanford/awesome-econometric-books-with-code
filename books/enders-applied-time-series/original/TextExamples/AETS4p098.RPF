@@ -1,0 +1,67 @@
+* Enders, Applied Econometric Time Series, 4th edition
+* Money Supply Seasonality
+* Pages 98-102
+
+end(reset)
+cal(q) 1960 1
+all 2012:4
+open data c:\aets4\quarterly.xls
+data(format=xls,org=obs)
+
+source(noecho) c:\winrats\bjident.src
+source(noecho) c:\winrats\bic.src
+
+set x = m1nsa
+log x / lx
+dif lx / dlx
+dif(sdiffs=1) lx / slx
+dif(sdiffs=1,dif=1) lx / sdlx
+set growth = 100*dlx
+label growth x
+# 'Rate of Growth' 'M1 in Billions'
+
+gra(foo='Figure 2.7: The Level and Growth Rate of M1',overlay=line, $
+	patterns,key=below,nokbox,ovl='billions of $',vla='rate of growth') 2 ;# growth  ; # x;
+
+spg(hfi=1,vfi=2,hea='Figure 2.8: ACF and PACF')
+cor(number=24,partial=partial,qstats,span=4) dlx / cors
+label cors partial
+# 'Autocorrelations' 'PACF'
+gra(nodates,number=0,sty=5,key=7,nokbox,header='Panel a: M1 Growth',patterns=1) 2 ; # cors * 23 ;# partial * 23 12
+cor(number=24,partial=partial,qstats,span=4) sdlx / cors
+gra(nodates,number=0,sty=5,key=7,nokbox,header='Panel b: Seasonally Differenced M1 Growth',patterns=1) 2 ; # cors * 23 ;# partial * 23 12
+spg(done)
+
+** DOWNLAOD BIC.SRC From TIMESERIES.NET
+** THE PROCEDURE CREATES THE AIC AND SBC
+
+box(ar=1,sma=1,constant) sdlx 1962:3 * resids
+@bic ; cor(number=24,partial=partial,qstats,span=4) resids / cors
+box(ar=1,sar=1,constant) sdlx 1962:3 * resids
+@bic ; cor(number=24,partial=partial,qstats,span=4) resids / cors
+box(ma=1,sma=1,constant) sdlx 1962:3 * resids
+@bic ; cor(number=24,partial=partial,qstats,span=4) resids / cors
+
+box(def=eq1,ar=1,sma=1) sdlx / resids
+dis sdlx(2012:4) resids(2012:1)
+dis %beta(1)*sdlx(2012:4)+%beta(2)*resids(2012:1)
+
+forecast(print) 1 12 2013:1
+# eq1 fores
+
+box(def=eq1,ar=1,sma=1,dif=1,sdiffd=1) lx / resids
+forecast(print) 1 12 2013:1
+# eq1 fores
+exp fores / efores
+pri / fores efores
+label efores
+# 'Forecasts'
+
+gra(hea='Figure 2.9: Forecasts of M1',key=below,nokbo,patterns) 2 ; # x 2000:1 * ; # efores 2013:1 *
+
+source c:\aets3\chapter_4\myhegy.src
+*source c:\winrats\hegyqnew.src
+
+@hegyqnew(signif=0.05,criterion=signlag,nlags=4) lx
+
+

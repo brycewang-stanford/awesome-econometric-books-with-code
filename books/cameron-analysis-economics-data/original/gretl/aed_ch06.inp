@@ -1,0 +1,118 @@
+# aed06.inp March 2021 For Gretl
+
+########## OVERVIEW OF aed06.inp ##########
+    
+# R Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analysis of Economics Data: AN Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_GENERATEDDATA.DTA
+#   AED_GENERATEDREGRESSION.DTA
+#   AED_CENSUSREGRESSIONSDTA
+
+# in your directory
+
+########## SETUP ##########
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+############
+    
+# This Gretl program covers Chapter 6 of "Analysis of Economics Data"
+#  6.1 POPULATION AND SAMPLE
+#  6.2 EXAMPLES OF SAMPLING FROM A POPULATION
+#  6.3 PROPERTIES OF THE LEAST SQUARES ESTIMATOR
+#  6.4 ESTIMATORS OF MODEL PARAMETERS
+
+########## DATA DESCRIPTION
+
+# Two datasets are generated
+# The third comes from analysis of the 1880 U.S. Census
+
+####  6.1 POPULATION AND SAMPLE
+
+# Figure 6.1 for error versus residual - uses no data
+
+####  6.2 EXAMPLES OF SAMPLING FROM A POPULATION
+
+# Read in the Stata data set - Gretl recognizes .DTA as Stata dataset
+open AED_GENERATEDDATA.DTA
+summary --simple 
+ 
+# Table 6.1
+print 
+
+# Figure 6.2: panel A
+# Need to do as need to add line olsEyx to scatterplot
+
+# Figure 6.2: panel B
+gnuplot y x {set title "Regression line"; } --output=display 
+
+# Three regressions from the same model
+set seed 12345
+genr x1 = normal(3,1)
+u1 = normal(0,2)
+y1 = 1 + 2*x1 + u1
+x2 = normal(3,1)
+u2 = normal(0,2)
+y2 = 1 + 2*x2 + u2
+x3 = normal(3,1)
+u3 = normal(0,2)
+y3 = 1 + 2*x3 + u3
+ols y1 const x1
+ols y2 const x2
+ols y3 const x3
+
+# Figure 6.3 - three panels
+gnuplot y1 x1 {set title 'Sample 1';} --output=display 
+gnuplot y2 x2 {set title 'Sample 2';} --output=display 
+gnuplot y3 x3 {set title 'Sample 3';} --output=display 
+
+### Generated data: results of regression on 400 samples of size 30
+
+# Read in the Stata data set - Gretl recognizes .DTA as Stata dataset
+open AED_GENERATEDREGRESSIONS.DTA
+summary --simple 
+
+# Figure 6.4: Panel A This overlays normal curve not kernel density estimate
+freq slope --show-plot --normal
+# Histogram only
+freq slope
+# Kernel density plot only
+matrix d = kdensity(slope,1)
+gnuplot 2 1 --matrix=d --with-lines --suppress-fitted --output=display 
+
+# Figure 6.4: Panel B This overlays normal curve not kernel density estimate
+freq slope --show-plot --normal 
+# Histogram only
+freq intercept
+# Kernel density plot only
+matrix d = kdensity(intercept,1)
+gnuplot 2 1 --matrix=d --with-lines --suppress-fitted --output=display 
+ 
+### Census data: results of regression on 400 samples of size 120
+open AED_CENSUSREGRESSIONS.DTA
+summary --simple 
+
+# Figure 6.5: Panel A This overlays normal curve not kernel density estimate
+freq slope --show-plot --normal
+# Histogram only
+freq slope
+# Kernel density plot only
+matrix d = kdensity(slope,1)
+gnuplot 2 1 --matrix=d --with-lines --suppress-fitted --output=display 
+
+# Figure 6.5: Panel B This overlays normal curve not kernel density estimate
+freq slope --show-plot --normal
+# Histogram only
+freq intercept
+# Kernel density plot only
+matrix d = kdensity(intercept,1)
+gnuplot 2 1 --matrix=d --with-lines --suppress-fitted --output=display 
+
+########## CLOSE OUTPUT
+
+txtStop()

@@ -1,0 +1,124 @@
+# aed_ch07.inp March 2021 For Gretl
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+# Output file that contains both commands and results
+outfile aed_ch07.txt
+
+############# OVERVIEW OF aed07.inp ##############
+
+# Gretl Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analyis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_HOUSE.DTA
+# in your directory
+
+############# OVERVIEW OF aed07.inp ##############
+
+# Gretl Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analyis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# This Gretl code does analysis for Chapter 7
+#   7.1 EXAMPLE: HOUSE PRICE AND SIZE
+#   7.2 THE T STATISTIC
+#   7.3 CONFIDENCE INTERVALS
+#   7.4 TESTS OF STATISTICAL SIGNIFICANCE
+#   7.5 TWO-SIDED HYPOTHESIS TESTS
+#   7.6 ONE-SIDED DIRECTIONAL HYPOTHESIS TESTS
+#   7.7 ROBUST STANDARD ERRORS
+
+# To run you need file
+#   AED_HOUSE.DTA
+# in your directory
+
+########## DATA DESCRIPTION
+
+# House sale price for 29 houses in Central Davis in 1999
+#     29 observations on 9 variables 
+
+####  7.1 EXAMPLE: HOUSE PRICE AND SIZE
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+open AED_HOUSE.DTA
+
+# Summary statistics
+summary --simple
+
+# Table 7.1
+ols price const size 
+
+#### 7.3 CONFIDENCE INTERVALS
+
+# 95% confidence interval for regressor size
+ols price const size -- quiet
+
+# To find scalars and variables saved as e.g. $coeff 
+# See Assessors in Functions in Gretl Command Reference 
+
+scalar lb = $coeff(size) - critical(t,$df,0.025) * $stderr(size)
+scalar ub = $coeff(size) + critical(t,$df,0.025) * $stderr(size)
+printf "The 95%% confidence interval is (%.4f, %.4f)\n",lb,ub
+
+# Example with artifical data
+clear
+nulldata 5
+genr x = index
+ydata = {1,2,2,2,3}
+series y = ydata
+summary x y --simple
+ols y const x
+# 95% confidence interval for regressor size
+scalar lb = $coeff(x) - critical(t,$df,0.025) * $stderr(x)
+scalar ub = $coeff(x) + critical(t,$df,0.025) * $stderr(x)
+printf "The 95%% confidence interval is (%.4f, %.4f)\n",lb,ub
+
+#### 7.4 TESTS OF STATISTICAL SIGNIFICNACE
+
+clear
+open AED_HOUSE.DTA
+ols price const size
+scalar tstat = $coeff(size)/$stderr(size)
+scalar p = 2*pvalue(t,$nobs-1,abs(tstat))
+
+##### 7.5 TWO-SIDED HYPOTHESIS TESTS
+
+# Test H0: beta_size = 90 against Ha: beta_size not = 90
+ols price const size --quiet
+scalar tstat = ($coeff(size)-90)/$stderr(size)
+scalar pval = 2*pvalue(t,$nobs-1,abs(tstat))
+scalar critval = critical(t,N-1,0.025)
+scalar pval = 2*pvalue(t,N-1,abs(tstat))
+printf "The t-statistic, p-value and critical value are \ 
+  (%.4f, %.4f, %.4f)\n",tstat,pval,critval
+
+# Figure 7.1 - generated elsewhere is similar to Figure 4.3 
+
+#### 7.6 ONE-SIDED HYPOTHESIS TESTS
+
+# Halve the two-sided p-value provided  
+# t>0 for an upper one-tailed alternative
+# t<0 for a lower one-tailed alternative
+
+# Here
+scalar p = pvalue(t,$nobs-1,abs(tstat))
+
+####  7.7 ROBUST STANDARD ERRORS
+
+# Heteroskedastic robust
+ols price const size --robust
+
+scalar lb = $coeff(size) - critical(t,$df,0.025) * $stderr(size)
+scalar ub = $coeff(size) + critical(t,$df,0.025) * $stderr(size)
+printf "The 95%% confidence interval is (%.4f, %.4f)\n",lb,ub
+
+# Close output file
+end outfile
+# Exit Gretl
+quit

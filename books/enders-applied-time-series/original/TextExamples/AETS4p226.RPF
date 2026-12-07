@@ -1,0 +1,38 @@
+* Enders, Applied Econometric Time Series, 4th edition
+* Examples of lag Length and DF Test
+* Page 226
+end(reset)
+cal(q) 1960 1
+all 2012:4
+open data c:\aets4\chapter_2\quarterly.xls
+data(format=xls,org=obs)
+* Download the HEGY Programs from ESTIMA
+source c:\winrats\bic.src
+
+set x = m1nsa
+log x / lx
+*@bjident(diffs=1) lx
+dif lx / dlx
+*@bjident dlx
+*source(echo) c:\aets4\chapter_4\hegyqnew.src
+source(echo) c:\aets4\chapter_4\hegy.src
+@hegyqnew(signif=0.05,criterion=lmtest,nlag=8) lx
+@hegyqnew(signif=0.05,criterion=nocrit,nlag=8) lx
+
+sea sea
+set time = t
+set y1 = lx + lx{1} + lx{2} + lx{3}
+set y2 = - (lx - lx{1} + lx{2} - lx{3})
+set y3 = - (lx - lx{2})
+set y4 = lx - lx{4}
+
+lin  y4  ; # constant time y1{1} y2{1} y3{1 2} y4{1 to 10}
+exc ; # y3{1 2}
+@bjident %resids
+lin  y4 ; # constant sea{0 to 2} time y1{1} y2{1} y3{1 2}  y4{1 to 8}
+exc ; # y3{1 2}
+exc ; # sea{0 to 2}
+
+
+
+

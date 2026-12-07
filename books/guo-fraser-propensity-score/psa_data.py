@@ -1,0 +1,119 @@
+"""Load the data of Guo and Fraser, *Propensity Score Analysis* (2nd ed., SAGE, 2015).
+
+The book's support site at the UNC School of Social Work
+(https://ssw.unc.edu/psa/) publishes the Stata data of chapters 3-11 as one
+zip file per chapter. This module downloads them once into
+``~/.cache/psa-data`` (override with ``PSA_CACHE``) and unpacks each into its
+own folder, ``<cache>/ch<N>/``, because some file names recur in several
+chapters with different contents.
+
+A data set is named ``ch<N>/<file stem>``, e.g. ``ch4/chpt4_1``:
+
+    from psa_data import read, names
+    df = read("ch4/chpt4_1")         # Section 4.4.1, the treatment-effect model
+    [n for n in names() if n.startswith("ch5/")]
+
+``.dta`` files are read as Stata reads them. ``.dat`` and ``.raw`` files are
+plain text without names (comma- or blank-separated); their columns are named
+``v1``, ``v2``, ... as Stata's ``infile`` would name them. Most of the files
+of chapters 4 and 8 are the 50 multiple imputations of one data set each
+(``g3ragg1`` ... ``g3ragg50``, ``g4aca1`` ... ``g5scom50``).
+
+The zip archives also hold two Windows plug-ins for Stata's ``boost`` command
+(``boost32.dll``, ``boost64.dll``); they are not data and are not unpacked.
+
+``python psa_data.py`` downloads everything and lists the data sets.
+"""
+
+from __future__ import annotations
+
+import io
+import os
+import re
+import time
+import urllib.request
+import zipfile
+from pathlib import Path
+
+import pandas as pd
+
+BASE = "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/"
+CHAPTERS = range(3, 12)
+CACHE = Path(os.environ.get("PSA_CACHE", Path.home() / ".cache" / "psa-data"))
+DATA = (".dta", ".dat", ".raw")
+
+
+def _download(url: str, tries: int = 4) -> bytes:
+    request = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    for attempt in range(tries):
+        try:
+            with urllib.request.urlopen(request, timeout=900) as r:
+                return r.read()
+        except OSError:
+            if attempt == tries - 1:
+                raise
+            time.sleep(3 ** attempt)
+    raise RuntimeError("unreachable")
+
+
+def _fetch_chapter(n: int) -> None:
+    folder = CACHE / f"ch{n}"
+    if (folder / ".done").exists():
+        return
+    folder.mkdir(parents=True, exist_ok=True)
+    with zipfile.ZipFile(io.BytesIO(_download(f"{BASE}PSA-Chapter{n}-data.zip"))) as z:
+        for info in z.infolist():
+            name = Path(info.filename).name
+            if info.is_dir() or "__MACOSX" in info.filename or not name.lower().endswith(DATA):
+                continue
+            (folder / name).write_bytes(z.read(info))
+    (folder / ".done").touch()
+
+
+def fetch_all() -> None:
+    """Download and unpack every chapter's zip file (once)."""
+    for n in CHAPTERS:
+        _fetch_chapter(n)
+
+
+def names() -> list[str]:
+    fetch_all()
+    out = []
+    for n in CHAPTERS:
+        files = sorted((CACHE / f"ch{n}").iterdir(),
+                       key=lambda p: [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", p.stem)])
+        out += [f"ch{n}/{p.stem}" for p in files if p.suffix.lower() in DATA]
+    return out
+
+
+def path(name: str) -> Path:
+    chapter, _, stem = name.partition("/")
+    if not chapter.startswith("ch") or not chapter[2:].isdigit() or int(chapter[2:]) not in CHAPTERS:
+        raise KeyError(f"unknown data set {name!r}; names look like 'ch4/chpt4_1'")
+    _fetch_chapter(int(chapter[2:]))
+    for ext in DATA:
+        p = CACHE / chapter / f"{stem}{ext}"
+        if p.exists():
+            return p
+    raise KeyError(f"unknown data set {name!r}; see names()")
+
+
+def read(name: str) -> pd.DataFrame:
+    """A data set as a DataFrame (``.dta``: value labels not applied)."""
+    p = path(name)
+    if p.suffix == ".dta":
+        return pd.read_stata(p, convert_categoricals=False)
+    first = p.read_text(errors="replace").splitlines()[0]
+    sep = "," if "," in first else r"\s+"
+    d = pd.read_csv(p, sep=sep, header=None, engine="python")
+    d.columns = [f"v{j + 1}" for j in range(d.shape[1])]
+    return d
+
+
+if __name__ == "__main__":
+    fetch_all()
+    all_names = names()
+    for n in all_names:
+        d = read(n)
+        print(f"{n:24s} {d.shape[0]:>7d} x {d.shape[1]}")
+    print(f"{len(all_names)} data sets in {CACHE}")

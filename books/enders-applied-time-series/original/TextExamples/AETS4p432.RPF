@@ -1,0 +1,50 @@
+end(reset)
+OPEN DATA "C:\AETS3\Chapter_2\y_break.xls"
+ALL 150
+DATA(FORMAT=XLS,ORG=COLUMNS) 1 150 ENTRY y_break
+
+/*
+This generated the data
+all 150
+seed 2009
+set dummy = %if(
+t<101,0,1.5)
+set(first=2) y = 1 + dummy*(1+.1*y{1}) + 0.5*y{1} + %ran(1)
+*/
+set y = y_break
+
+set dummy = %if(t<101,0,1)
+set d2 = dummy*y{1}
+lin y / resids ; # constant y{1}
+sta resids
+lin y ; # constant y{1} dummy
+lin y ; # constant y{1}  d2
+lin y / resids; # constant y{1} dummy d2
+exc ; # dummy d2
+******
+* EXTENSIONS ARE BELOW
+@apbreaktest(nograph) y ; # constant y{1}
+do i = 15,135
+set dummy = %if(t>i,1,0)
+set d2 = dummy*y{1}
+lin(noprint) y ; # constant y{1} dummy d2
+set fit i i = %rss
+end do
+gra 1 ; # fit
+*/
+
+
+source(echo) c:\aets3\chapter_2\threshold.src
+set thresh = t
+
+seed 2008
+@threshtest(thresh=thresh,nreps=5000,trim=.15,graph) y ; # constant y{1}
+
+
+dis 149*(1.15-0.978)/0.978
+
+lin y ; # constant y{1 to 2}
+
+@baiperron(minspan=8,maxbreaks=5,tests) y
+#  y{1} constant
+

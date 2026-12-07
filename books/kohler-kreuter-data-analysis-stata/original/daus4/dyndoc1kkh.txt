@@ -1,0 +1,20 @@
+We use the dataset data1.dta in the following.
+Let us take a look at the dataset first. 
+
+~~~~
+<<dd_do>>
+use data1, clear
+
+describe, short
+<</dd_do>>
+~~~~
+
+And now let us summarize the variable size.
+
+~~~~
+<<dd_do>>
+summarize size
+<</dd_do>>
+~~~~
+
+The variable size has the mean value <<dd_display: `r(mean)'>>.

@@ -1,0 +1,134 @@
+* Enders, Applied Econometric Time Series, 4th edition
+* All Examples Using the Price of OIL
+
+end(reset)
+CAL(w) 1987 5 15
+all 2013:11:1
+open data c:\aets4\chapter_3\oil.xls
+data(org=obs,format=xls)
+tab
+*
+set rate = 100.0*(log(spot)-log(spot{1}))
+*
+sta rate
+
+gra(footer='Figure 3.6: Weekly Changes in the Spot Price of Oil: (May 15, 1987 - Nov 1, 2013)',vla='percent change',patterns) 1 ; # rate 2000:1:2 *
+gra(footer='Figure 3.6: Weekly Values of the Spot Price of Oil: (May 15, 1987 - Nov 1, 2013)',vla='dollars per barrel',patterns) 1 ; # spot 2000:1:2 *
+
+
+*
+* Standardizes the sample data to mean zero, variance one.
+*
+diff(standardize) rate / stdreturn
+density(smooth=1.5) stdreturn / xdensity fdensity
+set normalf = %density(xdensity)
+*
+* This is a t(3) standardized to a variance of 1.0. (The variance of
+* non-standardized t(nu) is nu/(nu-2), which is 3 for nu=3).
+*
+set tf      = %tdensity(xdensity*sqrt(3.0),3.0)*sqrt(3.0)
+scatter(patterns,nokbox,footer="Figure 3.13 Distribution of Oil Price Changes",style=line,$
+  key=below,klabels=||"Actual change","Normal density","t density"||) 3
+# xdensity fdensity
+# xdensity normalf
+# xdensity tf
+*
+@bjident(report,qstats) rate
+@bjautofit(pmax=6,qmax=3) rate
+boxjenk(const,ar=||1,3||) rate
+@bic
+boxjenk(const,ma=||1,3||) rate 1987:06:12 * ; @bic
+boxjenk(const,ar=1,ma=||3||) rate 1987:06:12 * ; @bic
+
+set d1 = %if(t<2008:7:11,0,1)
+set d2 = %if(t.eq.2008:7:11,1,0)
+set d3 = %if(t>2008:7:11.and.t<2008:12:31,1,0)
+
+boxjenk(const,ma=||1,3||,regressors) rate
+# d3
+boxjenk(const,ma=||1,3||) rate / resids ; @bic
+cor(number=8,span=4,qstats) resids
+set ustd = resids^2
+@regcorrs ustd
+cor(number=8,span=4,qstats) ustd
+@archtest(lags=4) %resids
+lin ustd ; # constant ustd{1 to 4}
+exc ; # ustd{1 to 4}
+
+* GARCH with normal distribution
+*
+garch(reg,p=1,q=1,hseries=hh,resids=resids) / rate
+# constant %mvgavge{1}
+cor(number=8,span=4,qstats) resids
+set sr = resids/hh*0.5
+cor(number=8,span=4,qstats) sr
+set sr2 = resids**2/hh
+cor(number=8,span=4,qstats) sr2
+lin sr ;  # constant sr{1 to 4}
+exc; # sr{1 to 4}
+
+* GARCH with t distribution
+*
+garch(reg,p=1,q=1,dist=t) / rate
+# constant %mvgavge{1}
+
+*
+* I-GARCH
+*
+garch(reg,p=1,q=1,i=drift) / rate
+# constant %mvgavge{1}
+*
+* GARCH(1,1)-M
+*
+garch(reg,p=1,q=1) / rate
+# constant %mvgavge{1} %garchv
+*
+* Chosen model (IGARCH(1,1)) with normal
+*
+garch(reg,p=1,q=1,i=drift,hseries=hh) / rate
+# constant %mvgavge{1}
+set stdu = %resids/sqrt(hh)
+@regcorrs(report,qstats,number=15) stdu
+set stdusq = stdu^2
+@regcorrs(report,qstats,number=15) stdusq
+@archtest(lags=5) stdu
+*
+* Test for leverage
+*
+linreg stdusq
+# constant stdu{1 2 3 }
+exclude(title="Test for leverage")
+# stdu{1 2 3}
+*
+* Engle-Ng sign test
+*
+set dsign = stdu<0
+linreg stdusq
+# constant dsign{1}
+*
+set dsignu = dsign*stdu
+set dsignpu = (1-dsign)*stdu
+linreg stdusq
+# constant dsign{1} dsignu{1} dsignpu{1}
+*
+* Asymmetric GARCH
+*
+garch(reg,asymmetric) / rate
+# constant %mvgavge{1}
+*
+* Asymmetrical EGARCH
+*
+garch(reg,exp,asymmetric,hseries=hh) / rate
+# constant %mvgavge{1}
+set stdu = %resids/sqrt(hh)
+@qplot(title="Figure 3.14 Checks for Normality") stdu
+graph(footer="Figure 3.15 Estimated Variance")
+# hh
+
+
+
+
+
+
+
+

@@ -1,0 +1,265 @@
+# aed_ch05.inp March 2021 For Gretl
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+# Output file that contains both commands and results
+outfile aed_ch05.txt
+
+############# OVERVIEW OF aed05.inp ##############
+
+# Gretl Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analyis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_HOUSE.DTA
+# in your directory
+
+##########
+
+# This Gretl program does analysis for Chapter 5
+#  5.1 EXAMPLE: HOUSE PRICE AND SIZE
+#  5.2 TWO-WAY TABULATION
+#  5.3 TWOWAY SCATTER PLOT
+#  5.4 CORRELATION
+#  5.5 REGRESSION LINE
+#  5.6 MEASURES OF MODEL FIT
+#  5.7 COMPUTER OUTPUT FOLLOWING REGRESSION
+#  5.8 PREDICTION AND OUTLYING OBSERVATIONS
+#  5.9 REGRESSION AND CORRELATION
+#  5.10 CAUSATION
+#  5.11 COMPUTATIONS FOR CORRELATION AND REGRESSION 
+#  5.12 NONPARAMETRIC REGRESSION
+
+########## DATA DESCRIPTION
+
+# House sale price for 29 houses in Central Davis in 1999
+#     29 observations on 9 variables 
+
+####  5.1 EXAMPLE: HOUSE PRICE AND SIZE
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+open AED_HOUSE.DTA
+
+# Summary statistics
+summary --simple
+summary price size bedrooms bathrooms lotsize \
+  age monthsold --simple
+
+# Table 5.1
+# Can only sort ascending
+dataset sortby price
+# Gretl seems to only allow listing data for each variable separately
+print price 
+print size
+
+# Table 5.2
+summary price size --simple
+
+##### 5.2 TWO-WAY TABULATION
+
+# Create categorical variables
+series pricerange = (price<250000)*1 + (price>=250000)*2
+series sizerange = (size<1800)*1 + ((size>=1800) && (size <2400))*2 + (size>=2400)*3
+
+# Table 5.3
+xtab pricerange sizerange
+
+# Table 5.4
+# There is no direct option to get the expected frequencies
+# Instead use previous output 
+# Expected frequency in a cell = row sun times column sum divided by number of observations
+
+##### 5.4 TWOWAY SCATTER PLOT
+
+# Figure 5.1 First panel displayed in Gretl graph window
+gnuplot price size --suppress-fitted --output=display
+
+# Figure 5.1 First panel saved as a file
+gnuplot price size --suppress-fitted --output=aed05fig1graph1.png 
+
+##### 5.3 CORRELATION
+
+# Figure 5.1 Second panel
+# Need to know how to add and x line and a y
+
+# Covariance
+cov_pr_si= cov(price, size)
+
+# Figure 5.2 Plot of four cases of correlation
+clear
+nulldata 30
+scalar n = $nobs
+genr x = 3 + normal()
+genr u1 = 0.8^(0.5)*normal()
+genr y1 = 3 + x + u1
+genr u2 = 2^(0.5)*normal()
+genr y2 = 3 + x +u2
+genr y3 = 5 + u2
+genr y4 = 10 - x -u2
+corr x y1 y2 y3 y4 
+gnuplot y1 x --suppress-fitted {set ylabel 'y';} --output=display \
+    {set title 'corr = 0.78';}
+gnuplot y2 x --suppress-fitted {set ylabel 'y';} --output=display \
+  {set title 'corr = 0.54';}
+gnuplot y3 x --suppress-fitted {set ylabel 'y';} --output=display \
+  {set title 'corr = 0.07';}
+gnuplot y4 x --suppress-fitted {set ylabel 'y';} --output=display \
+  {set title 'corr = -0.54';}
+
+# Return to house price data
+clear
+open AED_HOUSE.DTA
+
+# Correlation coefficient
+corr price size
+
+#### 5.5 REGRESSION
+
+# Linear regression
+ols price const size
+
+#Figure 5.3 - drawn in Word
+
+# Figure 5.4 
+gnuplot price size {set xlabel 'House size in square feet';  \ 
+  set ylabel 'House price';} --output=display
+  
+#### 5.6 MEASURES OF GOODNESS OF FIT
+
+clear 
+nulldata 5
+genr x = index
+set seed 123456
+genr epsilon = 2^(0.5)*normal()
+genr y = 1 + 2*x + epsilon
+summary y --simple
+scalar ybar = mean(y)
+genr y_mean = y*0+mean(y)
+genr y2 = ybar + (y - ybar)/3
+genr y3 = ybar + 2*(y - ybar)/3
+ols y const x
+series py = $yhat
+genr py2 = ybar + (py - ybar)/3
+genr py3 = ybar + 2*(py - ybar)/3
+genr ylessybar = y - ybar
+genr pylessybar = py - ybar
+genr resid = y - py
+
+clear
+nulldata 5
+genr x = index
+series y = {4.7, 4.7, 4.5, 7.4, 8.7}
+series yhat = {3.9, 4.9, 6, 7, 8.2}
+series y_mean = 5.968
+summary --simple
+
+# Figure 5.5
+gnuplot y y_mean x --suppress-fitted {set title 'Total sum of squares'; \ 
+    set ylabel 'Dependent variable y'; set xlabel 'Regressor x';}  \ 
+    --with-lines=y_mean --output=display 
+gnuplot yhat y_mean x --suppress-fitted {set title 'Explained sum of squares'; \ 
+    set ylabel 'Fitted value of y'; set xlabel 'Regressor x';}   \
+    --with-lines=y_mean --output=display 
+
+#### 5.7 COMPUTER OUTPUT FOLLOWING REGRESSION
+
+# Return to house price data
+clear
+open AED_HOUSE.DTA
+
+# Table 5.5
+ols price const size
+
+#### 5.8 PREDICTION AND OUTLYING OBSERVATIONS
+
+# predict at size = 2000
+scalar b1 = $coeff(const)
+scalar b2 = $coeff(size)
+scalar y2000 = b1 + b2*2000
+
+# predict all observations in sample
+series fitted = $yhat
+fitted
+summary price fitted --simple
+
+#### 5.9 REGRESSION AND CORRELATION
+
+# Nothing
+
+#### 5.10 CAUSATION
+
+# Reverse regression
+ols size const price
+
+#### 5.11 REGRESSION COMPUTATION
+
+# Create artifical data
+clear
+nulldata 5
+genr x = index
+ydata = {1,2,2,2,3}
+series y = ydata
+summary x y --simple
+
+# Figure 5.6 
+gnuplot y x --output=display
+gnuplot y x --output=display --output=aed05fig6.png
+
+# Hand calculations for b1 and b2
+scalar xbar = mean(x)
+scalar ybar = mean(y)
+genr xminusxbarsq = (x - xbar)^2
+genr xminusxbartimesyminusybar = (x - xbar)*(y - ybar)
+scalar sumxdiffsq = sum(xminusxbarsq)
+scalar sumxdiffydiff = sum(xminusxbartimesyminusybar)
+#Slope coefficient b2
+scalar b2 = sumxdiffydiff/sumxdiffsq
+#Intercept coeff b1
+scalar b1 = ybar - b2*xbar
+
+# Hand calculations for Rsquared
+genr yminusybarsq = (y - ybar)^2
+scalar TSS = sum(yminusybarsq)
+genr yhat = b1 + b2*x
+genr yminusyhatsq = (y - yhat)^2
+scalar ResSS = sum(yminusyhatsq)
+scalar Rsquared = 1 - ResSS/TSS
+
+# Check hand calculations
+ols y const x
+scalar rho = corr(y,x)
+scalar rho_sq = rho^2
+
+****  5.12 NONPARAMETRIC REGRESSION
+
+# Read in data again
+clear
+open AED_HOUSE.DTA
+dataset sortby size
+
+# Figure 5.7: Lowess regression using defaults
+series yloess = loess(price, size)
+gnuplot price yloess size --with-lines=yloess --output=display
+
+# Lowess setting order d=2, bandwidth q=0.75, robust adjustment r=1 
+series yloess = loess(price, size, 2, 0.75, 1)
+gnuplot price yloess size --with-lines=yloess --output=display 
+
+# Figure 5.7: Local constant regression (Nadaraya-Watson)
+# Using default bandwidth
+series ylocconst = nadarwat(price, size)
+gnuplot price ylocconst size --with-lines=ylocconst --output=display
+
+# Set the bandwidth
+scalar h = $nobs^(-0.2)
+series ylocconst = nadarwat(price, size,h)
+gnuplot price ylocconst size --output=display --with-lines=ylocconst
+
+# Close output file
+end outfile
+# Exit Gretl
+quit

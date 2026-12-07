@@ -1,5 +1,495 @@
 {
  "books": {
+  "baltagi-panel-data": {
+   "module": "bal_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Grunfeld.rda",
+     "bytes": 2793,
+     "sha256": "068fb37a083a67d3abb3e99c5b9ad5142508a9de443a4ecfef2dd712a72750e6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Gasoline.rda",
+     "bytes": 9784,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Produc.rda",
+     "bytes": 27579,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Wages.rda",
+     "bytes": 34423,
+     "sha256": "68915cecb9d1fbd85274afb6a0598f059424d61f8261b0c07b985d8b1a8a06ff"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Cigar.rda",
+     "bytes": 20544,
+     "sha256": "4150d21012762a8b0b366f9152bcfc26aa63dc75849c60ba0b59b5b36e8beac1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Hedonic.rda",
+     "bytes": 20700,
+     "sha256": "7a2feaf36cfbd6cf939d9786e4ff66f2b457582cdc529f3c88724d61276c144c"
+    }
+   ]
+  },
+  "bauwens-bayesian-dynamic": {
+   "module": "bld_data.py",
+   "files": [
+    {
+     "url": "https://perso.uclouvain.be/luc.bauwens/Bayes/Ch7CDA.zip",
+     "bytes": 9044,
+     "sha256": "af794ccab84c81c3c3a89794cb41081452fb51f7255400c3abec727e73021afe"
+    },
+    {
+     "url": "https://perso.uclouvain.be/luc.bauwens/Bayes/Ch7ARCH.zip",
+     "bytes": 19200,
+     "sha256": "4075a3eacf51d56ff69516237ed54ccb3c6b3484effb35fdf132c688aff2eaf8"
+    },
+    {
+     "url": "https://perso.uclouvain.be/luc.bauwens/Bayes/Ch8.zip",
+     "bytes": 7141,
+     "sha256": "64c9814221e3fe5d8e5dcba66281b4eb07bf68dcc8cf5782b096fffd4868e25b"
+    },
+    {
+     "url": "https://perso.uclouvain.be/luc.bauwens/Bayes/Ch9Money.ZIP",
+     "bytes": 625928,
+     "sha256": "a1427defda7fc0deef2ad63e7c6df1c6e1b4dece7a817caeac5070dddefa9823"
+    },
+    {
+     "url": "https://perso.uclouvain.be/luc.bauwens/Bayes/Ch9Imports.ZIP",
+     "bytes": 1748118,
+     "sha256": "330262f34740933416d63f315189c7609340e7fa7062b4eed6290d7816f09404"
+    }
+   ]
+  },
+  "bivand-applied-spatial-data-r": {
+   "module": "asdar_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/hello_bundle.zip",
+     "bytes": 3597,
+     "sha256": "3d93b848bc09a3ce7983834a7cb9969ce6a5606d342ba7f7e82171bbc1a513dd"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/cm_bundle.zip",
+     "bytes": 3882503,
+     "sha256": "9a037800ae2983615a8427ef87fefcee540eb802de3a8c27e75a50c0301c8e17"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/vis_bundle.zip",
+     "bytes": 3922,
+     "sha256": "3b2ccc0cfbfbdb2a4b0859e8f55ee41645b921492302c0e51422722428367465"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/die_bundle.zip",
+     "bytes": 3335424,
+     "sha256": "733f1e2681e28b4117480dd281827f850137ddfb3ee7bed2a86437592367db54"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/cm2_bundle.zip",
+     "bytes": 1101155,
+     "sha256": "c8987deccf8aeeccecbd72d814bec4dc232e737346b5a54b77cfc7c7d0bf0e25"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/std_bundle.zip",
+     "bytes": 6118,
+     "sha256": "93b50a2fac833dee8f6fc5c342bf511e1cff75af390d377d7bc93b030bb73870"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/sppa_bundle.zip",
+     "bytes": 43864,
+     "sha256": "da9ad881d1c5605ce44040c938cf28200e426773a5ebd362a927d6f77cf27b12"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/geos_bundle.zip",
+     "bytes": 9348,
+     "sha256": "c6af6657cc363cf1c44eb3c8f6a4c950c7c2d74a93ef9d7195f7fc723fbfa792"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/lat_bundle.zip",
+     "bytes": 295365,
+     "sha256": "13fd345846d3c8a96e35bb0049673c9a5d46a659302ba7edb23d4313734ecb6b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/r-spatial/asdar-book.org/fcbb3cdcf7191c2075b4c31ef459c700c44b9e5a/docs/bundles2ed/dismap_bundle.zip",
+     "bytes": 166365,
+     "sha256": "1819dcfb90a1326ee716522685d9a40e1e7d73a6d36746b4accfc0a30fe771e4"
+    }
+   ]
+  },
+  "blair-coppock-humphreys-research-design": {
+   "module": "rdss_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/rdss/1.0.16/data/bonilla_tillery.rda",
+     "bytes": 4193,
+     "sha256": "7547fbaff655805dcd58dbf25030a63d4a4056374997cfd908ab6c4c2f9f0341"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/rdss/1.0.16/data/clingingsmith_etal.rda",
+     "bytes": 2661,
+     "sha256": "9ab3e5831a9bb771a448a8b3255292590b56ac6452fd1089b3516fe6affd4f3d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/rdss/1.0.16/data/fairfax.rda",
+     "bytes": 1308528,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/rdss/1.0.16/data/foos_etal.rda",
+     "bytes": 40588,
+     "sha256": "2a65022396950cd8cc8c9f214d9466012626acd93894b776d3926dd6dbcbfde7"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/rdss/1.0.16/data/la_voter_file.rda",
+     "bytes": 4726,
+     "sha256": "124f8053e7755d2da80f4b3b2d7964de618d54e13ec1a65782edb1b778a707c7"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/rdss/1.0.16/data/lapop_brazil.rda",
+     "bytes": 105777,
+     "sha256": "25385dd6a50b9ebb11a4b50d11ff9e7614e1161e8fb893ba1817c0c722ed59f8"
+    }
+   ]
+  },
+  "bogetoft-otto-benchmarking": {
+   "module": "dea_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/Benchmarking/0.33/data/charnes1981.csv.gz",
+     "bytes": 1987,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/Benchmarking/0.33/data/milkProd.csv.gz",
+     "bytes": 1516,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/Benchmarking/0.33/data/norWood2004.csv.gz",
+     "bytes": 1919,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/Benchmarking/0.33/data/pigdata.csv.gz",
+     "bytes": 24157,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/Benchmarking/0.33/data/projekt.csv.gz",
+     "bytes": 4352,
+     "sha256": null
+    }
+   ]
+  },
+  "cameron-analysis-economics-data": {
+   "module": "aed_data.py",
+   "files": [
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_HOUSE.DTA",
+     "bytes": 2317,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_EARNINGS.DTA",
+     "bytes": 2622,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_REALGDPPC.DTA",
+     "bytes": 24929,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_HEALTHCATEGORIES.DTA",
+     "bytes": 1393,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_FISHING.DTA",
+     "bytes": 83982,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_MONTHLYHOMESALES.DTA",
+     "bytes": 13790,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_COINTOSSMEANS.DTA",
+     "bytes": 11367,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_CENSUSAGEMEANS.DTA",
+     "bytes": 2797,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_GASPRICE.DTA",
+     "bytes": 1090,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_EARNINGSMALE.DTA",
+     "bytes": 2822,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_GENERATEDDATA.DTA",
+     "bytes": 992,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_GENERATEDREGRESSIONS.DTA",
+     "bytes": 17486,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_CENSUSREGRESSIONS.DTA",
+     "bytes": 10481,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_HEALTH2009.DTA",
+     "bytes": 5063,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_CAPM.DTA",
+     "bytes": 21429,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_GDPUNEMPLOY.DTA",
+     "bytes": 5435,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_SP500INDEX.DTA",
+     "bytes": 2147,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_API99.DTA",
+     "bytes": 26095,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_COBBDOUGLAS.DTA",
+     "bytes": 1989,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_PHILLIPS.DTA",
+     "bytes": 13174,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_AUTOSMPG.DTA",
+     "bytes": 3298514,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_HEALTHINSEXP.DTA",
+     "bytes": 3118257,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_HEALTHACCESS.DTA",
+     "bytes": 147097,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_INCUMBENCY.DTA",
+     "bytes": 47064,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_INSTITUTIONS.DTA",
+     "bytes": 17826,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_psidf3050.dat",
+     "bytes": 126256,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_EARNINGS_COMPLETE.DTA",
+     "bytes": 141312,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_DEMOCRACY.DTA",
+     "bytes": 13911,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_NBA.DTA",
+     "bytes": 51089,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_RETURNSTOSCHOOLING.DTA",
+     "bytes": 1236255,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_INTERESTRATES.DTA",
+     "bytes": 76034,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_PRICEEARNINGSRATIO.DTA",
+     "bytes": 3470,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_AUSREGWEALTH.DTA",
+     "bytes": 36546,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_STOCKINDEX.DTA",
+     "bytes": 14851,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_GDPAUSTRALIA.DTA",
+     "bytes": 6165,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_DIETOSS.DTA",
+     "bytes": 6397,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_ONETWOTHREE.DTA",
+     "bytes": 6397,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_TDIST4.DTA",
+     "bytes": 13597,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_TDIST25.DTA",
+     "bytes": 13597,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_NAEP.DTA",
+     "bytes": 2539,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_KNEEREPLACE.DTA",
+     "bytes": 16841,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_SPOTFORWARD.DTA",
+     "bytes": 13103,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_DOCTORVISITS.DTA",
+     "bytes": 398337,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_HOMEPRICEINDEX.DTA",
+     "bytes": 35441,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_ANSCOMBE.DTA",
+     "bytes": 1928,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_SALARYSAT.DTA",
+     "bytes": 31412,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_GALTON.CSV",
+     "bytes": 10189,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_HOUSE2015.DTA",
+     "bytes": 1950,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_HEALTH2018.DTA",
+     "bytes": 4613,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_ELECTRICITYPRICE.DTA",
+     "bytes": 9930,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_ADVERTISING.DTA",
+     "bytes": 11105,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_COVIDFALL2020.DTA",
+     "bytes": 2062,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_PHARVIS.DTA",
+     "bytes": 1334880,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_SURVEYDATA.DTA",
+     "bytes": 7587,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_API2006.CSV",
+     "bytes": 30184,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_ELECTRICITYPERCAP.DTA",
+     "bytes": 694,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_USMANUFACTURING.DTA",
+     "bytes": 11393,
+     "sha256": null
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/aed/AED_psidf3050.sas",
+     "bytes": 854,
+     "sha256": "881f01eff987664919a640947e4d25b26c028059bbd3f01dc8cd267f15534499"
+    }
+   ]
+  },
+  "cameron-trivedi-count-data": {
+   "module": "racd_data.py",
+   "files": [
+    {
+     "url": "https://cameron.econ.ucdavis.edu/racd2/racd2_june072013.zip",
+     "bytes": 906540,
+     "sha256": "59b9ab1193cb723f5c61f8a004b9ffbdccae5db62f712d2638d75af1aabeb82f"
+    }
+   ]
+  },
   "causal-inference-mixtape": {
    "module": "mixtape_data.py",
    "files": [
@@ -99,7 +589,2836 @@
      "sha256": null
     }
    ]
+  },
+  "chan-koop-bayesian-methods": {
+   "module": "bem_data.py",
+   "files": [
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/coaldata.txt",
+     "bytes": 334,
+     "sha256": "cf14e4b06f284675a654651408620c8fa4cfa1256e62748b624d3b6816dd26d8"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/HPRICE.TXT",
+     "bytes": 17638,
+     "sha256": "27782f18520fdbe491663c23c771ae41711f98d1c7ec06de8f18bc8ec1613071"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/YANKEES.TXT",
+     "bytes": 3707,
+     "sha256": "5eadcb36ed03c13b38d7d2e3503d38b27c1e606bc1ced551fbb95e24b00c4608"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/raw_cigdata.txt",
+     "bytes": 961,
+     "sha256": "dbbd09ec5cd9fe2b892f814823c3b3d70c3f5a38ca1db7acb7d4cff43ead42c7"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter12/lightbulbdata",
+     "bytes": 34000,
+     "sha256": "7ed3db62ea63d8519664c0b02ebe37b899c9ad640d38cdaa81784f84a893064f"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/rats.raw.txt",
+     "bytes": 890,
+     "sha256": "281f5f7d1213bb2dd19406be160184206a223d8e22f03b3631b57018d1932a13"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/AFFDATA2.txt",
+     "bytes": 49282,
+     "sha256": "e7adc0a45298e478299965d3d11b111328e2d71a056d44ceb61058bc1dbf446b"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/healthdata.txt",
+     "bytes": 217668,
+     "sha256": "45d994c8cc30494f1fdac6f0c068e48c15abace6e198db9a5e12704f747ed721"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/tobit_data.txt",
+     "bytes": 279901,
+     "sha256": "cd290d3eadbac90a05d7c8a11627d2c42958cc077ad3e9160a46da3b0bc8f7e0"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/tradedata.txt",
+     "bytes": 30810,
+     "sha256": "402059e715832529589e7b44b7e02015166899d8e47415f5a0bb9cb2785025c3"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/responses.txt",
+     "bytes": 2068,
+     "sha256": "44e16d05b28757cd999f0439073694cf8de271d7538510dda12cbff65a8abaf4"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/wages.raw",
+     "bytes": 17998,
+     "sha256": "64491ef8afa05e4b03a5096e7e732e4025351dd4feb51254c1607e5b00fd936e"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter15/acsdata.raw",
+     "bytes": 19536,
+     "sha256": "5f7825bd921707b27e8a358038219eecce46e8cf9a3874ba62809c4546474b30"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/GROWTH.DAT",
+     "bytes": 43832,
+     "sha256": "26f5db71862cd7d096b99b1d7e8578c7c563a1543936fe8daeded60247468803"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter17/code_for_exercise_1/realgdp.out",
+     "bytes": 7771,
+     "sha256": "725b83aae418331d0b299cf9fd82a4729b74e9678cccf857b62746674254b586"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter18/code_for_exercise_1/USPCE_2015Q4.csv",
+     "bytes": 2544,
+     "sha256": "015bf0df9ff1a927e61598b546aad634a6a6709cbefdec998a744a2f470757a6"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter18/code_for_exercise_2/USGDP_2015Q4.csv",
+     "bytes": 2569,
+     "sha256": "c15a39b01ebd716c47310dba0c7cc195a94f2feefb92661f0b44c752ca420552"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter18/code_for_exercise_4/freddata_Q.csv",
+     "bytes": 512614,
+     "sha256": "f10eebdb733fb8ee823a5e003db763806acdd82e0f4d9b72056d48cefd866748"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter18/code_for_exercise_5/usgdp.txt",
+     "bytes": 2065,
+     "sha256": "168eb1181c71c66dbdf68e54c69e63e689fb4332c479020b570154f65a852846"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter19/code_for_exercise_1/AUDUSD.csv",
+     "bytes": 26815,
+     "sha256": "52bef145e0eae924de58d1d745e8effc71cedf9e4d835c42f9f751959ee4d14f"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter19/code_for_exercise_2/USCPI_2015Q4.csv",
+     "bytes": 2973,
+     "sha256": "1b9cf13a9156427eb62c651662256969176bca331eae89ba7752b21789db0ccd"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter19/code_for_exercise_3/DFF.csv",
+     "bytes": 16334,
+     "sha256": "7b0e8f4cbc1b1e1019153742e3bedd5577eb4761b8db6855f995b1aecaf33568"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter19/code_for_exercise_3/SP500.csv",
+     "bytes": 13835,
+     "sha256": "b45a99e6998551ba0208fc021d39ea7aa65a7af16b990709e5bfba6c3f0bd720"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter19/code_for_exercise_4/nyse.txt",
+     "bytes": 9136,
+     "sha256": "30e9833a16cdf7f86a0029bb6ebf1e30d62d874df1a6c873d84bc10fdc490d3f"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter20/code_for_exercise_1/US_macrodata.csv",
+     "bytes": 6518,
+     "sha256": "214f579e3b4aa46db6acc62cd31ac9490405bad6406341124de6e926df53aaf3"
+    },
+    {
+     "url": "https://web.ics.purdue.edu/~jltobias/second_edition/Chapter20/code_for_exercise_7/US_macrodata1.csv",
+     "bytes": 5981,
+     "sha256": "1a1cc86c242562835343162700c01422e81ca04e6df2d3c15080268666582175"
+    }
+   ]
+  },
+  "cryer-chan-time-series": {
+   "module": "tsa_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/airmiles.rda",
+     "bytes": 593,
+     "sha256": "e4d72cac68c30c2c18e8c04a628bbc374f48daa5ebc67b73eef3bfcdb011bb2a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/airpass.rda",
+     "bytes": 431,
+     "sha256": "ab91b16415aa39df2702acb1a0cfaa2fcfe564bd3a3897183ce35864bb7eada9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/ar1.2.s.rda",
+     "bytes": 617,
+     "sha256": "f0a00c2d6be8841c58a46f1ea0ed6c07382c29e68c7c7e8b1dfaeb6563d40d2e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/ar1.s.rda",
+     "bytes": 605,
+     "sha256": "b12a9feeb147506b05fa1517fecaee3ad0593e521038af8c7705d85c8107c3a1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/ar2.s.rda",
+     "bytes": 1097,
+     "sha256": "065074dc131e4fc1103912805f60cb29d1b814df67a16a2a6a1803fd4a5d69c9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/arma11.s.rda",
+     "bytes": 951,
+     "sha256": "bdb295bc6c284fe62cdd539ce3b9ea5e6a5619d99934b30d76ad9313d2d8fcc1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/beersales.rda",
+     "bytes": 1417,
+     "sha256": "e8108a0238200bcf8600168cfe5853e4deaf4a2a0287a4414608484410136e53"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/bluebird.rda",
+     "bytes": 1294,
+     "sha256": "05d7fa452a34f70991179dfca8f308072a614615c02afb1c3202dbfe4716f52d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/bluebirdlite.rda",
+     "bytes": 1473,
+     "sha256": "95013df9cb3b5917c8099807f1ae9bdba1728f15ce5eb7c646d12f3855dba0a0"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/boardings.rda",
+     "bytes": 1225,
+     "sha256": "e3aca4666cb2227c4b6f0e69d1c1e91af51d815c25db010c69a8f1e7df7bb139"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/co2.rda",
+     "bytes": 599,
+     "sha256": "410b1ab8b559276c5afdd8533be699e2ba4aa370e15dae77d2eeea5f29cc3ca3"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/color.rda",
+     "bytes": 163,
+     "sha256": "253de6f1e08a24ddcfd579d41e9e798e249a7f43080e03391cfd67a3fb67379b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/CREF.rda",
+     "bytes": 3010,
+     "sha256": "a7bdac7d0213764dc8ce41d14c9f0995c6a32181b2fc119babe93236b294f785"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/cref.bond.rda",
+     "bytes": 2872,
+     "sha256": "0eed47b2866a06196259c4d6b826cc62ace8dcc5daf018267c57b9743704537e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/days.rda",
+     "bytes": 272,
+     "sha256": "50653be009ffd11d7e49764411a92058bf76fb20daf2669149b2dfcbae8af9dc"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/deere1.rda",
+     "bytes": 218,
+     "sha256": "f70fe51ab12771d4aa30aeaa7e3cf3ba148a66199018bba6234e4ff93ad72da6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/deere2.rda",
+     "bytes": 295,
+     "sha256": "6fe0336f4bdd7f9dffddb7d01191b1490d916f65813fc142fceee9cc08c1e938"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/deere3.rda",
+     "bytes": 258,
+     "sha256": "fba3744f0811507b017c64148bd4993c8428989bd20b0e76a05134c2b42cbc12"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/eeg.rda",
+     "bytes": 23340,
+     "sha256": "4fc1728af951874e4edbbbb72a59a5783936524687cefabd6ffb21aee86ddb29"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/electricity.rda",
+     "bytes": 1387,
+     "sha256": "1d9c4e85f297e1a8980b0a826da0fc14065f03484fc4827f2f972402b443cf8b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/euph.rda",
+     "bytes": 18296,
+     "sha256": "66578f885722e5ac2e5b810de146f8bb7b0992a93ef9fc6fce993fcfe836f12a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/explode.s.rda",
+     "bytes": 159,
+     "sha256": "79c67a9f7d4ddf5a4c56e75015b2b376c2593e6b13d0011d5a29467e42ece6fe"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/flow.rda",
+     "bytes": 1841,
+     "sha256": "6b8c7d7e7db558182e50d994647a5fba777389bd45dc816563f5dc829027fa5d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/gold.rda",
+     "bytes": 771,
+     "sha256": "59107d70f876923a2420da67edfee0f3f8eaf88b8e1eb05095d45df96e2ecda4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/google.rda",
+     "bytes": 3889,
+     "sha256": "f545fab4920b4e46702e7b7e852e4abb67c9ddefeb35bb3bedcfbc5e22e19772"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/hare.rda",
+     "bytes": 161,
+     "sha256": "26da73596b39485bedcfc14532776e0179cdb1eca3fad60d333ffed4455ac146"
+    },
+    {
+     "url": "https://homepage.stat.uiowa.edu/~kchan/TSA/hkrate.dat",
+     "bytes": 5289,
+     "sha256": "d860a0a81cce2877a7cafe13fa43b68d7d7514fd43577123c7d28983b4b81272"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/hours.rda",
+     "bytes": 251,
+     "sha256": "74d35d846026e5dbaf1128c11868f3d4d18a8a154f10fac7edf10156c6c670b4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/ima22.s.rda",
+     "bytes": 605,
+     "sha256": "83efc2dda68cbdaf78d762d9cb2149975411be31644702dca5be753ef3c30ab9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/JJ.rda",
+     "bytes": 433,
+     "sha256": "a3319e7bdb9bce5d590a9323960a524fea72f7ba3a8e0f8e64fdf420a47adb85"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/larain.rda",
+     "bytes": 559,
+     "sha256": "cf9faa19d73191173020a6c6bbcc34f0248c8fdfef0e8c8b03bba2e3e05a4693"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/ma1.1.s.rda",
+     "bytes": 1093,
+     "sha256": "07e3103ab7a0226504c9d8c39324d001928cb88b824d0cd5da5dc45073d9a3a5"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/ma1.2.s.rda",
+     "bytes": 1091,
+     "sha256": "ba05f634e15a62031ee3f847924222a7c23d0336029d5a5ef70e8eb11d4c1a9c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/ma2.s.rda",
+     "bytes": 1090,
+     "sha256": "94482244b86eb39df87f57bdd4dba4b6e2ffbb87079b2fb827004c1af36dd075"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/milk.rda",
+     "bytes": 431,
+     "sha256": "2a75796f27c4f5891eb86021c7083718153ae77745e7cf6a5a0702841893c129"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/oil.price.rda",
+     "bytes": 928,
+     "sha256": "9cbf0131fb880908e0a415c68f1f3a62322ec514e9dab6b7d16dd8d02a2fc031"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/oilfilters.rda",
+     "bytes": 288,
+     "sha256": "c7f6c19f742a141935a6520b6e80379d88a150d9d8b9c4787cdf0503ef82f6b5"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/prescrip.rda",
+     "bytes": 638,
+     "sha256": "0fbd6c94723d70911d6dca8cd52fef5e2e3f1a204b3308e382f4331c967d075a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/prey.eq.rda",
+     "bytes": 379,
+     "sha256": "8d85a7a1037b436c5595db0e6fd313d7a89b43bdf64904a661d35430b19aa900"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/retail.rda",
+     "bytes": 810,
+     "sha256": "4cf297ee484a6d072a2b098bc38e9ee6d2be225cff201ac3aaaae02b3ec80d88"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/robot.rda",
+     "bytes": 920,
+     "sha256": "81823edac95c055c03f2e09b2991a5d698816fd9457190bde3cbefa49aa42626"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/rwalk.rda",
+     "bytes": 635,
+     "sha256": "c1e983a48033998eebf258ff139d0e7aa9b17ccc7376aea825738351fd7894c6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/SP.rda",
+     "bytes": 666,
+     "sha256": "c7b2d38490283794790cef1e98f0d97c5903b10586cce526dd856e8e79c3d014"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/spots.rda",
+     "bytes": 330,
+     "sha256": "3dc594c8ed4c20b82fdb3e686e1b2cb5c24729b59c27bb63bf8432f4f8a37a6f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/spots1.rda",
+     "bytes": 943,
+     "sha256": "f013711fac74f070bbd03eacbda9f3ba254a0080ea200f0cf722c432f29910c9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/star.rda",
+     "bytes": 473,
+     "sha256": "9ce065063b875b76b1af7fa718d68bacbb96a02921695738751884e9a4b53927"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/tbone.rda",
+     "bytes": 21247,
+     "sha256": "69f1c8c70a1a0adaa772b206fd713fed26018c3e930f8ad8f80b583d890cda34"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/tempdub.rda",
+     "bytes": 519,
+     "sha256": "0e288bb53682db085288abe871d0d197f77f41e55b9318e497529c259c2c1b03"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/tuba.rda",
+     "bytes": 17832,
+     "sha256": "a143b8c1ef46dffd805a1589323bfd140d868ded9f61c585fc2438b660416965"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/units.rda",
+     "bytes": 331,
+     "sha256": "ffdd0b9f531f79bfb664824ea5b515eb5dbc448da48dc817863c6e8b2e008723"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/usd.hkd.rda",
+     "bytes": 10176,
+     "sha256": "d6b9cbbbc0959a8e87347efb78e87a25ad11fcfe8c0418f1ca326801dc52a8b5"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/veilleux.rda",
+     "bytes": 750,
+     "sha256": "4ef2443fc30dc31328f9c15ec05a7ebf9cfeed96ace1e90d72f769f23af0eb78"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/wages.rda",
+     "bytes": 401,
+     "sha256": "a462a2429056a73c14537607125227c7eb1605af84bcb02e25f549498a30768a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/winnebago.rda",
+     "bytes": 307,
+     "sha256": "b006aad22102c65e46fd0fc8a883066483fd61cf37045d4292bc6354b8f1830f"
+    }
+   ]
+  },
+  "danielsson-financial-risk-forecasting": {
+   "module": "frf_data.py",
+   "files": [
+    {
+     "url": "https://www.financialriskforecasting.com/code/index.csv",
+     "bytes": 101551,
+     "sha256": null
+    },
+    {
+     "url": "https://www.financialriskforecasting.com/code/stocks.csv",
+     "bytes": 293327,
+     "sha256": null
+    }
+   ]
+  },
+  "enders-applied-time-series": {
+   "module": "aets_data.py",
+   "files": [
+    {
+     "url": "https://time-series.net/assets/docs/quarterly.7775706.xls",
+     "bytes": 97280,
+     "sha256": "e09bb17293cb83fcd32bd50ab09aa450688cbfacad57e03eb0d7db180adc3b45"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Real.38134309.xls",
+     "bytes": 49152,
+     "sha256": "5befd932b1f6eb97eed93f38490c3209772916cfe378ddcd0dbd76ac0be7504d"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/y_break.38134409.xls",
+     "bytes": 9602,
+     "sha256": "f2231b74e2bc60ccea719e8f9c588c83f2c6d98dd2d864acfe234fad59c905de"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Sim_2.38134535.xls",
+     "bytes": 10635,
+     "sha256": "c361a6f3f1668c9c878ad5eaabb297e29d6b62722678f5118d12e891368bd2c3"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/ExRatesdaily.38134659.xls",
+     "bytes": 323584,
+     "sha256": "f0c9b318f9338fb415a37dcbb9664ab133a1c525b5ca0e5a00f5bf3ba2c0df44"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/NYSEReturns.38135430.xlsx",
+     "bytes": 135865,
+     "sha256": "b1a222338cc1e507897594b0dfad5f952e80216366364bc9fba62e340b6c441a"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/oil.38135455.xls",
+     "bytes": 88576,
+     "sha256": "50a4f1329e6e67eb2fd85e510260f5de2acfd77da162915383bd062f63d49606"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Break.39103507.xls",
+     "bytes": 22528,
+     "sha256": "cd12b5e18bb6f9943bf3e023081ce8e6ae54c69071270bf79e18ca548aa6066f"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Panel.38135732.xls",
+     "bytes": 48128,
+     "sha256": "944b91d3bd938c9576681a4af20ca01ff8ab23138879c0c2b9b283c0d379b8eb"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/rgdp.350347.xls",
+     "bytes": 49152,
+     "sha256": "3c0f3055c0c51fcb8f61d71a5447747d724633e058816ad18c5d7da6796a32be"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/LAGLENGTH.351221.xls",
+     "bytes": 27648,
+     "sha256": "6e193ea529fd32a43f91ede746fef3b87f440be9bc3f281792d6c6cb831af354"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/ERSTEST.119153227.XLS",
+     "bytes": 34816,
+     "sha256": "1bf895f864c166812716a25fa48f7bac7ef67302b4ff3b4c4d5dec9d4c56a288"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/italy.38140052.xls",
+     "bytes": 28160,
+     "sha256": "c583253c4d37e31307b92757c5fd18635a25b06d04a86ae69f7c8230112f0758"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Terrorism.38140308.XLS",
+     "bytes": 34304,
+     "sha256": "b720b063327228a648bcde4fc479ab3c12178cf3ea859372bbdcdf91b1a8b3a6"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Enders_Holt.312103142.xls",
+     "bytes": 69632,
+     "sha256": "4f8b6cb757ce60b9bdfcb1700af013dd2147ff3c54bf4dce2c08c72a016cc139"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/EXRATES.285170119.xls",
+     "bytes": 61440,
+     "sha256": "e25813a5d86728eb422bf1b2286e99a368d77bc4d6edd3287ce4ec0091b0931f"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Coint6.38140536.xls",
+     "bytes": 24576,
+     "sha256": "ef215fa65bbca962a316acb07baf78560e90feab23513b1840fce6321385d806"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Coint_ppp.38141045.xlsx",
+     "bytes": 44047,
+     "sha256": "63f47be6f134d9f8dbea749e4aeba72623451786dd8ca81ff584ad926c30864d"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/lstarBreak.38141158.xls",
+     "bytes": 31744,
+     "sha256": "283e08067e573a29894f4f20a67ca908f47ceda8fb449e92a199a9f03dd12a7e"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Terror_types.38141247.xls",
+     "bytes": 25088,
+     "sha256": "8008c6b07713b13d3e408b5cf56bf23eaae8d78c5cdd44bfd03f5d2d1345e6f2"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Sim_TAR.38141422.xls",
+     "bytes": 33792,
+     "sha256": "2218372963a28eb3511e3362cb62d93d76914587a8d0585570cf3bc9eea0962e"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/Taylor.38141508.xls",
+     "bytes": 23040,
+     "sha256": "ead906d2f40d75c7c15bfa5cb7f890fa39e8e018117368e79848f7a57c8f0e79"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/UNRATE.119153930.xls",
+     "bytes": 69632,
+     "sha256": "fd93d4b5f87407f8c7f99844956647dbc4e7118aa8c9f9fb566a18ca6053cc3f"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/enders_granger.38142202.XLS",
+     "bytes": 35840,
+     "sha256": "14b422d5a0152124512eb7b34639a027793897096b163c6615ad3394a57efc24"
+    },
+    {
+     "url": "https://time-series.net/assets/docs/LSTAR.280141505.xls",
+     "bytes": 14808,
+     "sha256": "c9b3225c55e7558fbf5e032f95aa8ccf5e56284f8b5fa0b28add091135f9526d"
+    }
+   ]
+  },
+  "gerber-green-field-experiments": {
+   "module": "ffe_data.py",
+   "files": [
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42328?format=original",
+     "bytes": 136553,
+     "sha256": "88275a27a6bef60c694d61c87f696fa4eb7699451823f2e85ee4fbdd180c3396"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42260?format=original",
+     "bytes": 278731,
+     "sha256": "e561b083c57dc08fb8aa0a9efdb8093ef09c0c09f408fdce98d64bf635ac5e43"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42362?format=original",
+     "bytes": 49612,
+     "sha256": "424ce45eddf5ceeff6b9fbe80d10cbb8b814d02a3e3ef83fb8569f28c7dd118d"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42369?format=original",
+     "bytes": 4119,
+     "sha256": "119df88f0a9ac79f55975892c318141e5432a138f3200ed664668be86d8a5ed7"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42287?format=original",
+     "bytes": 474,
+     "sha256": "2334b887c95ea58596f8cb70f1fb5859ae1f497f28e3cac224c3a1eb8c4f4a80"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42257?format=original",
+     "bytes": 968,
+     "sha256": "ea1945eea26f29211dbe3c3abf507da177431095f2548c0cbd2577cf0653face"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42373?format=original",
+     "bytes": 1028,
+     "sha256": "45bcce6c7d9afdeb16eba044797804e12ebcf046bad5a60915e511dc980d9d73"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42276?format=original",
+     "bytes": 32066,
+     "sha256": "7f5a5a1624091cb28fdc1ebacb383ff54acc0ebafc08119c572bd33c1abb3eaf"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42278?format=original",
+     "bytes": 10012,
+     "sha256": "ef60d3f9cceedcd758cd46ce6ea88139aea214d0a383c4ab643cc15985c9da66"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42299?format=original",
+     "bytes": 12904,
+     "sha256": "1052b2a05032af700b12e46e58e2d2d0029f435be7bad9ac7c0e6ee0ad47ae83"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42326?format=original",
+     "bytes": 967,
+     "sha256": "aac45737132efccdd77d61b56df8506010e1daefc11e3b3e907aab96ae04adbf"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42348?format=original",
+     "bytes": 735488,
+     "sha256": "f931d7708b52d77e3f507bf156d0e52b4108cf7fab50823c968caa7f34ebc0fd"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42253?format=original",
+     "bytes": 256,
+     "sha256": "e19093b6f9f147e087e9c606db598fd95899fa230891f262a5aa442ecf5f419a"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42327?format=original",
+     "bytes": 1016,
+     "sha256": "984a63c0d3ff24bee6ee023073cbf9377570759c1c7f56f983383d437efab8b7"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42254?format=original",
+     "bytes": 6539505,
+     "sha256": "0f12dc29ca300b844f79933f122d2fbcc09cf5d7133340197fea1c1a91ec0937"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42295?format=original",
+     "bytes": 7525758,
+     "sha256": "ae828789517d76fbea2f10a21d05dd2fa13d2197f78db5e045507154eb3d21c8"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42256?format=original",
+     "bytes": 3763772,
+     "sha256": "8c3e5729fea332176050530d485f0381a1cc0ce28b7e24d178b44d3644d0e7ec"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42334?format=original",
+     "bytes": 1124193,
+     "sha256": "6ad6e8ec16347d2d48a09c82a92720da507b287e46a5933f15aac4b88fcb950a"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42255?format=original",
+     "bytes": 3931,
+     "sha256": "21170dd51beaa4922aa77e35f8c12aef96e2952808aa8fe368ea1cdb6d909a05"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42270?format=original",
+     "bytes": 243,
+     "sha256": "467ab201dac9078da18b5834388425ec21e1527719b1c0fcb386d492b7c2da6d"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42297?format=original",
+     "bytes": 258,
+     "sha256": "b531f46aebc89fc6b1d9631a677a45159172da42bbb699a838338ad40df77b85"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42284?format=original",
+     "bytes": 1224,
+     "sha256": "bebd750fdd93d24a38f21f174a0819443b106986b7fdb1731ac11aaa1750cbff"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42347",
+     "bytes": 162,
+     "sha256": "d0b10424be19a4754dce451f0bd7eb08fa442f1e5a7ae66f537121a2b003c7db"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42324",
+     "bytes": 126,
+     "sha256": "30ddd430a1cec9afd2f0b2e9f12dffc552f88fa33376a986fbb36e799db279d1"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42301",
+     "bytes": 130,
+     "sha256": "37df1fe32c13b75b5d045889e2d61ad9689df82165a6e63f63a09490072c0ad5"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42349?format=original",
+     "bytes": 391,
+     "sha256": "df406c667de7c1146f293400fd662c6bdc37b49ca67f8cba97c7592d98f4df6b"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42375",
+     "bytes": 138,
+     "sha256": "9b0518fba146eaa959f9279de709b6ac707e389e64eddf908c8fdbddd66d585b"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42292",
+     "bytes": 222,
+     "sha256": "6446ed581315011642e701c9d9b44bd62358910b1768d2473986dc3702c43686"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42259?format=original",
+     "bytes": 219,
+     "sha256": "eb013d4ff7e3f53350d91bab80a076656459d0f258e8d8a1fa6bb7833cf25053"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42291?format=original",
+     "bytes": 112,
+     "sha256": "7f8f32df623777b5d64189acef97a060e8ccb97435ede791b414f4c0658d94a8"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42329?format=original",
+     "bytes": 72,
+     "sha256": "ce3714bfcc8b69213cc1b230466ca780310d47f4deee62c473a3e467843f68dc"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42300?format=original",
+     "bytes": 119,
+     "sha256": "cd95d754ac85eec6a1f18956a8a6eb67cfe0b1fbbf97e086661c44164dcc2809"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42281?format=original",
+     "bytes": 77,
+     "sha256": "dbb538942ad96d9ff487b89010dad19ab68237ad95bef841e41cccab68047efb"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42258?format=original",
+     "bytes": 830,
+     "sha256": "68ae708b2ae78cdbab5ac95f3ab78df6108ce579d2c5e5dc1d735a2657ff6027"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42314?format=original",
+     "bytes": 121,
+     "sha256": "3ca4ff310eea572dcb8a2a19c07357a222fc0b013c32347744e89c040a6f7c84"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42381?format=original",
+     "bytes": 311,
+     "sha256": "feedacef01de502117be028792e846d376bb63082956706c3304cc1c0354760c"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42294?format=original",
+     "bytes": 143,
+     "sha256": "59244bf4e60a7e905c739f9c641c00210e49e6404cf10a6c5efacc456b24f44d"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42353?format=original",
+     "bytes": 139,
+     "sha256": "be2ee81f51b65b2be7988ef88add2187377efca60fadf2ba8d5c3bed1c71ee53"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42312?format=original",
+     "bytes": 98,
+     "sha256": "3271e40f18b5706e5c08009810c62dbc4a12435a72640650650e4fc05e67baa9"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42283?format=original",
+     "bytes": 198,
+     "sha256": "5acd8053d7aeb857bc58155aadda2007036396dc25391bc1d502092783f3c0e4"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42370?format=original",
+     "bytes": 219,
+     "sha256": "6f5b45bbcce3f887f54250fe4bc4b90444c80c382c5a13b6738be4517bccf5e5"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42335?format=original",
+     "bytes": 6438,
+     "sha256": "68d1dfa6c4e0f957038f548996ea39e49d1a789954625473af9473233014f6a3"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42310?format=original",
+     "bytes": 700,
+     "sha256": "c16379e390fdf931698ad74232603f3053af7827173cbe2d5bd886765a23aee2"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42332?format=original",
+     "bytes": 1688,
+     "sha256": "25f366c4f89a15163b4ba8fcd9f1f4582981ef3273f7e57a1b74a2d80410785e"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42350?format=original",
+     "bytes": 6003101,
+     "sha256": "6df0be8db30647b82e9ab9e50c920245b7e72e8b6200483fbb55d0db84a9e7e9"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42305?format=original",
+     "bytes": 8404295,
+     "sha256": "0004e50de3ff2dd2228614b4ff33019249afa4d408cce8fdd5906f2a9f628b00"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42376?format=original",
+     "bytes": 8404295,
+     "sha256": "26dd2cc298e2a6f83d701913b73d5bd89219f22730b49ed03116b5bb8c224138"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42368?format=original",
+     "bytes": 689,
+     "sha256": "53a428be2d60e5a0151755e86c3cde7ab433beda699233a99c8814e134c0f234"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42357?format=original",
+     "bytes": 1730,
+     "sha256": "a872e4e11a353ded9d08a2f960f9219b4bfedf54d7a9228f3f49b8a17ba9b328"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42330?format=original",
+     "bytes": 226,
+     "sha256": "9d589a2b3db0ab8704a4b1f9ea2ae77b48a3bafa04200050d2cac105192109db"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42343?format=original",
+     "bytes": 747219,
+     "sha256": "003b14061491fc625617e68afbb5604b153eb5326173f7d597de87167b65413c"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42344?format=original",
+     "bytes": 4001,
+     "sha256": "92b4d696bbcad731fe3a16e095c888cce27378864b03a865bce336d5dc96a6a7"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42280?format=original",
+     "bytes": 331,
+     "sha256": "1bd120a33f6062d24c0ea4b90bc878ed26c547394581927aba780b734cfe832a"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42309?format=original",
+     "bytes": 908,
+     "sha256": "a0d245413aab42480ccf2535c8fa5c90fcf4db6c6aa2ad5dfe7fb53d01a1819b"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42354?format=original",
+     "bytes": 179,
+     "sha256": "72dc71d855317834cf6e4c558737a0dab1a1f719fa59ae5d842c85ea1c8c8f31"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42286?format=original",
+     "bytes": 201,
+     "sha256": "689ea9d0b820297365af16baea64b52089887212de4a08c6ce4eae8b555bbe92"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42265?format=original",
+     "bytes": 110,
+     "sha256": "11b5df15bb9dc125515008c20c83195331b20e105a7f7b067683595fab7cd4bf"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42339?format=original",
+     "bytes": 4232,
+     "sha256": "d7f1b8784043fea29cdedbde470c574aa0b8c2670b358d2adfa1d36ab725719d"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42352?format=original",
+     "bytes": 124,
+     "sha256": "605f1978224ff3b7a0e97c87e672c50b08ce2fdafaa5e1f376edd4d8d599d238"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42380?format=original",
+     "bytes": 64,
+     "sha256": "f82aa494efa1c478dbb2f5d1b6cb70bfe6d9afb0d648a43ee125b46e44672769"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42371?format=original",
+     "bytes": 247,
+     "sha256": "648b9283cefdc6bf4a021cb5cc40deca8bb4b8213e27e08ad1a5465dd13ad049"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42273?format=original",
+     "bytes": 4230,
+     "sha256": "99470828e34940313f2e04382c1c188ad382ee4a90fcc9c4869b8c30a7c1f14d"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42279?format=original",
+     "bytes": 52,
+     "sha256": "f606ebec9fe900fda0f6adc2f18fafce3f0087b896a4c5bfd8aac8a45da24046"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42359?format=original",
+     "bytes": 233,
+     "sha256": "8a1e50f2e9df218cf7f0d9c62ce0853d6ad7bba957d48d9945ab1f3c23400240"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42293?format=original",
+     "bytes": 236,
+     "sha256": "b9655b191fe87372e37a65dcd868841f727a85941e1b09c88792e5d9b24b5926"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42285?format=original",
+     "bytes": 91,
+     "sha256": "a514ff56f8835f7207f5a0fbc817275e7c06e9530c188d9ebcb7ae73696bb417"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42315?format=original",
+     "bytes": 13334,
+     "sha256": "e790ae3e49fd96304c7c84bf448971840099babe0de95273f8c8aa16905581f8"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42290",
+     "bytes": 93,
+     "sha256": "ef5b7fe570c9456eb37feb2925a908f14e30870a8fe2fb8f891c90f24bf80a15"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42308",
+     "bytes": 185,
+     "sha256": "8e44473a47ecfe2e90dd635eb2957b5c756499de865d6d11f5f57ae7b85d4be8"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42342?format=original",
+     "bytes": 31283,
+     "sha256": "ab9925972170f2e8f7195c206fb3c7accfc14393accd3c2ab7e51e10f8afcf60"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42318?format=original",
+     "bytes": 606,
+     "sha256": "3e8c8853b789451f91a10d1d825c0f941c96c7291a4034f51ad4f023d38da2bd"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42311?format=original",
+     "bytes": 1994,
+     "sha256": "a11a60c6753dd7ca087d24052f5f8a99ed300b582f9e1210b706d4c60629aadc"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42361?format=original",
+     "bytes": 15715,
+     "sha256": "6084899807fb326d91f5ad613e0c1b1bed89b66eca7848d54f7d919e75a3b28c"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42346?format=original",
+     "bytes": 38610,
+     "sha256": "2e6d13a1b985607b972e36418eab98b002161ac5258952493cc606f33531fb3f"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42372?format=original",
+     "bytes": 14059,
+     "sha256": "0b314bfbe7659d2354d86ece667e8b1f81f389760c42974e074b032dd0574a8e"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42356?format=original",
+     "bytes": 15090,
+     "sha256": "8465c33e33fd8ef8ec81b43348f8ef2abd8967776270c62194b5ff0256416ab4"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42296?format=original",
+     "bytes": 1345,
+     "sha256": "10bc8093feae0e5033366ecfbb5c0786b57a5b6e75518307279ac6d9aa8998eb"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42320?format=original",
+     "bytes": 1258,
+     "sha256": "b5a6dcad1eb1ba70a651fb26621b17a9f81b44e84610bf1e67c8f06dc1e4a437"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42351?format=original",
+     "bytes": 6022,
+     "sha256": "6217a12097bad2c4be2be82519682d5a2561e9e2d45df1b20c4e2fe9bf688e1e"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42331?format=original",
+     "bytes": 15596,
+     "sha256": "bde56a758d9b7469073c4b792f58b4e7a3650ba87c111e7185d76840d299d819"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42341?format=original",
+     "bytes": 2869,
+     "sha256": "33751732cf88eea232b179fa23d4953992a1f20193ae81adc53651d8c20daf43"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42333?format=original",
+     "bytes": 4936,
+     "sha256": "dca40503dc2d2aa74028437dd8e28dec3f2bef6f023de39fe79781fe1c43cd3c"
+    },
+    {
+     "url": "https://dataverse.yale.edu/api/access/datafile/42262?format=original",
+     "bytes": 2739,
+     "sha256": "e57ca5a91ab28158a5d95dd1977adfd07b96aebb307df7d4b5df5956f3b2356d"
+    }
+   ]
+  },
+  "gertler-impact-evaluation-practice": {
+   "module": "iep_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/lfbeisermcgrath/rimpactevaluation/e6491a1950faa7c128f5da2f3d379f82245321d1/data/evaluation.dta",
+     "bytes": 1667546,
+     "sha256": "473ab8f4b9d74739a2a6a21c7cc75cec60ad1f8f0aeba8526e9fdb557fe24dc4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lfbeisermcgrath/rimpactevaluation/e6491a1950faa7c128f5da2f3d379f82245321d1/data/variable_desc.csv",
+     "bytes": 1326,
+     "sha256": "7e2f4f1866e2018564c5c0c85cdc01131ff9042fba5f39d13e28f96566b72d2b"
+    }
+   ]
+  },
+  "gould-ml-stata": {
+   "module": "ml5_data.py",
+   "files": [
+    {
+     "url": "https://www.stata-press.com/data/ml5/ml5.zip",
+     "bytes": 89052,
+     "sha256": "82a1b5f121315ff7c10c33232e6697c06e7b848a6490486b64f0808510102725"
+    }
+   ]
+  },
+  "greene-econometric-analysis": {
+   "module": "gr_data.py",
+   "files": [
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF1-1.csv",
+     "bytes": 238,
+     "sha256": "2da5e4b3b9a6f81e7e8174d357790bb84082c5332751a7b912c5d04962316c0f"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF2-1.csv",
+     "bytes": 200,
+     "sha256": "2a41cba681730f5b67ed4859828a592098df49c4adad3beb2278b255cf934850"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF2-2.csv",
+     "bytes": 5406,
+     "sha256": "d82b1481a40742c133ed73752302b7004ee1604372a1ab0b1683d6333f05ab19"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF3-1.csv",
+     "bytes": 648,
+     "sha256": "bc85a32aef5aaf6e3bb9946ec2f34f61e14bc14dd07a455327e53aaaadf48597"
+    },
+    {
+     "url": "http://qed.econ.queensu.ca/jae/2004-v19.7/koop-tobias/kt-data.zip",
+     "bytes": 98367,
+     "sha256": "9ad77794a728f2dc77e05eb0834bd463402fd4b6d365a30dfebb7d61b32b5818"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF4-1.csv",
+     "bytes": 16875,
+     "sha256": "bdd74562edbea3a0b4a67e3a6d4452c9cf3c689c474b273324aeace4f5a13c9e"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF4-2.csv",
+     "bytes": 591,
+     "sha256": "cfb78c8a388a9d66d31b117edecef0df94d4af73ec3acf99429bb1256a71c258"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF4-3.csv",
+     "bytes": 4120,
+     "sha256": "98cab2ebc303ea3de4e822796271b318c49ea0c8abdf451ad87c4681828b284b"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF4-4.csv",
+     "bytes": 13977,
+     "sha256": "e8cc4705e89749711018aa5b8e315e3e6346776496c87f4a6e603c42c289cab0"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF4-5.csv",
+     "bytes": 1826,
+     "sha256": "56c28aacd41f432217efbc56a610091a40221d0235f2f4bfcfb7d20595a05be7"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF5-1.csv",
+     "bytes": 60272,
+     "sha256": "67530d9edd00ada741da7a28aa3c24f93b5b80cae8fc60871af325365f357d41"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF5-2.csv",
+     "bytes": 29041,
+     "sha256": "30ac2f09ab941bdf240dfd6f5adc7dfc37c58c444b5d5fde901d9043503241d2"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF5-3.csv",
+     "bytes": 1153,
+     "sha256": "b714ece092d8c805ec90e6a33f213e273b9ced70714083a023bcf0a8c33933cb"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF6-1.csv",
+     "bytes": 3519,
+     "sha256": "d1decd43b00e34102b6862752ff99d6076d5bd1843b72a97c1a24127182ee3b7"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF6-2.csv",
+     "bytes": 12243,
+     "sha256": "50abfddce3b4206bacfb73ce4aedda818e7d5ef6eb3ba7ffc86058b5ef02c519"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF6-3.csv",
+     "bytes": 104852,
+     "sha256": "c3abcde5d549b699959363428dc59a0e54b66c57e1933d087485e55bbbe3ecf2"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF6-4.csv",
+     "bytes": 1476,
+     "sha256": "5b0279ea6b277543f0e48355bc38ef84384288bc203b047f597b17f4df86fc27"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF6-5.csv",
+     "bytes": 20098,
+     "sha256": "a99018cf210a803a058d86ddd28275e448141f703758f26e92926ce4cddc6439"
+    },
+    {
+     "url": "http://qed.econ.queensu.ca/jae/2003-v18.4/riphahn-wambach-million/rwm-data.zip",
+     "bytes": 308044,
+     "sha256": "a7ce0f03df7a9bf887417c903e2761767ba9cc76d3012c4c89572ec9903e7672"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF7-2.csv",
+     "bytes": 1445,
+     "sha256": "6caf8d517cc3f639ad36b7942013b0e27a5108aa79d9e5e937827f46bac8c309"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF7-3.csv",
+     "bytes": 974356,
+     "sha256": "daae67ab698ca478d4dabaa1b05d5533b8786c6035ee002ba46e425299495cce"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF8-1.csv",
+     "bytes": 152817,
+     "sha256": "e0fb6b2315e0c4b259f255fcecc6196b35c06b44edc6e06d3df611c8bf05736d"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF9-1.csv",
+     "bytes": 3086,
+     "sha256": "35820ceb94482f31ca240a201ddb1705885ef40f2fd3f605ee236c515825cdd6"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/baltagi/supp/Gasoline.dat",
+     "bytes": 25339,
+     "sha256": "6ee68f72305f3d223e0046ff39c62df0172718623f1fd30dda8d4a6be519fc68"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/baltagi/supp/PRODUC.prn",
+     "bytes": 116869,
+     "sha256": "10561e1593990e73bb234ae3d07f86532508e8aba88082d8a3a0d44fab8f3806"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF10-2.csv",
+     "bytes": 1932,
+     "sha256": "9b47b96bb2fbfc10335679640270c715bc9d6abc5bff9cafa56acd03360e2959"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF10-3.csv",
+     "bytes": 2085,
+     "sha256": "c0af38631e121297d58f7135b13a6a425ad785369e782fe49a118afccda16c00"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF10-4.csv",
+     "bytes": 8372,
+     "sha256": "0b3d565cf891eaec972ef93eab892f13cc768870280061d97376708a8ce6b387"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF13-1.csv",
+     "bytes": 92372,
+     "sha256": "a994277e3b5ec41609ce0764f4640445df8851b7f4b0907a4b911ea6d7ea3f39"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF14-1.csv",
+     "bytes": 704,
+     "sha256": "aa22bbb923bfa304e13d4850fa50c7234385e86aee42533fbd39abf81c43d63f"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF14-2.csv",
+     "bytes": 299620,
+     "sha256": "b4663fce608a7d25495c806f1b1c107dc6f736cbe58ce5e4da5e93dc9b712f49"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF17-1.csv",
+     "bytes": 5126,
+     "sha256": "03a3490c43ee270b617a29ea5464e905269fdc26b67711370d8886e722f07447"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF17-2.csv",
+     "bytes": 288232,
+     "sha256": "6b8e5809796877cc69c343c383ece75b7e24d00e3e9cd90e868d85dce18aba58"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF18-1.csv",
+     "bytes": 26729,
+     "sha256": "217885c77edce5ec1dcbca2a427568733ea1d6ad85262b8a4fce461ef54e4caa"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF18-2.csv",
+     "bytes": 18622,
+     "sha256": "233e845ed8ea6fef96c75281b2980eed82f881d22d4c017c045c30b470e5fe3f"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF18-3.csv",
+     "bytes": 1369,
+     "sha256": "8c9b77689b7e9eeaa85e6de811fa9eafcdaf3902d229ef1bef67cea053a7db68"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF18-4.csv",
+     "bytes": 723806,
+     "sha256": "aa2c39e813d3e1c0f58a7825762bb7f601207393d99c7f77c51d372a546c8b55"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF19-1.csv",
+     "bytes": 91226,
+     "sha256": "f5cbe81a9a75dced060141e3b6f072b24aac97effad6c22e2bc4546c1389aece"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF19-2.csv",
+     "bytes": 896,
+     "sha256": "24fdcf4fa8a1a5919b6ae3c263e79b39b44adec99b71c5049ada21d03c9b216f"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF19-3.csv",
+     "bytes": 193179,
+     "sha256": "41e63239648882322cc1f4045a303f0a7d459f83ec1dc20f4e453d678f933ddc"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF20-1.csv",
+     "bytes": 27649,
+     "sha256": "818e19dba0364354153e804e295dc7a620a05c6d0b196e316bf18badcc8e6ae7"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableF21-1.csv",
+     "bytes": 6713,
+     "sha256": "2d1504a0db5656cc0f00bd60e984a4af57d29c2f246933b68c9ce9d24f214ca8"
+    },
+    {
+     "url": "https://pages.stern.nyu.edu/~wgreene/Text/Edition7/TableFC-1.csv",
+     "bytes": 360,
+     "sha256": "3f90cdf4ea5dde977dd5019f3b9798a86315508030f32670a7ca4b36a5de5819"
+    }
+   ]
+  },
+  "guo-fraser-propensity-score": {
+   "module": "psa_data.py",
+   "files": [
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter3-data.zip",
+     "bytes": 36424,
+     "sha256": "e56b2b1ce83d475e43699434e0494472d79b8f2feff6a0ffdeac6de1d1acf73c"
+    },
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter4-data.zip",
+     "bytes": 2549142,
+     "sha256": "e9e0922d7390940259cf25ecee080ce13e2e6b133640418ca431f4cbe968e6c3"
+    },
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter5-data.zip",
+     "bytes": 944811,
+     "sha256": "e04c33473749cf5d8141a8aecf7a0ac531551784b03c049b961a90aa359105cb"
+    },
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter6-data.zip",
+     "bytes": 121659,
+     "sha256": "646e3ffa28fc5b0a9564eb8de7fb5521f07113fee7b13600a1206705d73cbe2b"
+    },
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter7-data.zip",
+     "bytes": 106169,
+     "sha256": "2020c86e0e0cda6c0fc2036c0a723b48cff2c10ec390c327f679ec14066a9704"
+    },
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter8-data.zip",
+     "bytes": 24143121,
+     "sha256": "c3c4cebadf84aae131822a9b9b4513409c095db79e391533d2e7cede029c1b6d"
+    },
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter9-data.zip",
+     "bytes": 41198,
+     "sha256": "b2712cd79bf2abc3f1c3c7c2a99e47963eb00fe577b0401b61579fe6595497e6"
+    },
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter10-data.zip",
+     "bytes": 44604,
+     "sha256": "32c312e968eae1a2915ecb78c18f80b94a965e2c565fc6e96353ae53376498ee"
+    },
+    {
+     "url": "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/PSA-Chapter11-data.zip",
+     "bytes": 37519,
+     "sha256": "1cc3a9d2b6ad0a09314220d380a38e1cf3f5f0cb4fe49a5ef13c3254561e6ea3"
+    }
+   ]
+  },
+  "hamilton-time-series": {
+   "module": "ham_data.py",
+   "files": [
+    {
+     "url": "https://web.archive.org/web/20200812184445id_/https://econweb.ucsd.edu/~jhamilto/RcompHam94_0.1.zip",
+     "bytes": 836198,
+     "sha256": "abf46af5c1290b4f1e93b225ad452d636e7d35b842f51f23fb768347ffb91ea5"
+    }
+   ]
+  },
+  "hardin-hilbe-glm": {
+   "module": "glm4_data.py",
+   "files": [
+    {
+     "url": "https://www.stata-press.com/data/hh4/glme4.zip",
+     "bytes": 204365,
+     "sha256": "d0a5e8474af44b3ec48baed985220a8101008d21cf044ce7438a798dd2979ba1"
+    },
+    {
+     "url": "https://www.stata-press.com/data/r18/auto.dta",
+     "bytes": 12766,
+     "sha256": null
+    },
+    {
+     "url": "https://www.stata-press.com/data/r18/cancer.dta",
+     "bytes": 9210,
+     "sha256": null
+    },
+    {
+     "url": "https://www.stata-press.com/data/r18/oxygen.dta",
+     "bytes": 4419,
+     "sha256": null
+    },
+    {
+     "url": "https://www.stata-press.com/data/r18/ships.dta",
+     "bytes": 7348,
+     "sha256": null
+    }
+   ]
+  },
+  "hayashi-econometrics": {
+   "module": "hy_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/nerlove.csv",
+     "bytes": 3579,
+     "sha256": "1758879c4181710b48014bc87cb87366cbe8031d103dca55af37e35aa41a9d46"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/mishkin.csv",
+     "bytes": 23116,
+     "sha256": "864925d60bbbcd14a6e405816d0c700b1bb11fe222413e3a11777ccb21326d0a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/griliches.csv",
+     "bytes": 48594,
+     "sha256": "2e95246f0983d05dc7cf1b79f462319babad9877852f0f338fd00a9d1dbbb18c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/greene.csv",
+     "bytes": 6274,
+     "sha256": "e538580ec3a28dc714dd96a2833fc66ecc30bde7cfe7c0da334ff604228b518f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/pwt.csv",
+     "bytes": 140795,
+     "sha256": "6e0d081e0f3f1469456e0ef952e9d6b93484b763c7a54f5f49504f572eb9e33a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/dm.csv",
+     "bytes": 24046,
+     "sha256": "7aec1f18e37151e53f7d5fc0d79ae23467811a50ea55aab0a077e840a868f000"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/pound.csv",
+     "bytes": 24730,
+     "sha256": "21b3a6aac2eb50a0f618ca11de0f768661adf26f0e66400a98aeaa01fff8eb49"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/yen.csv",
+     "bytes": 23543,
+     "sha256": "d5c5d16a4e67bebf5404c4b7448cee932598a7b54d9398d2de0290592302e472"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/lothiantaylor.csv",
+     "bytes": 4627,
+     "sha256": "a83de8c22f6f20847e25da89ebe626ece350fbe785d235dde9bf9fb28ef6e3f2"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/lachlandeer/hayashir/753b146eaea0686b628df77e0fe98b2f98fb7987/data-raw/moneydemand.csv",
+     "bytes": 4757,
+     "sha256": "51b424b9c3486aa8ced49c0f2ec650a07d14cab41f68e99b1bce385dcd6452c4"
+    },
+    {
+     "url": "https://drive.google.com/uc?export=download&id=1gDPwbpcnGYFoWBwmBDvN3M2KWunSL8Sf",
+     "bytes": 341503,
+     "sha256": "cb7b2280e1f74df9a515e1744671de19f67b5bb2d72179ba8b77073d1d6ad380"
+    }
+   ]
+  },
+  "heiss-using-julia-intro-econometrics": {
+   "module": "hj_data.py",
+   "files": [
+    {
+     "url": "https://urfie.net/downloads/sales.csv",
+     "bytes": 72,
+     "sha256": "cc12b003b1d45de167f938468ab5be3fcfe0307f3a025820c8878b429e3c4cde"
+    },
+    {
+     "url": "https://urfie.net/downloads/sales.txt",
+     "bytes": 105,
+     "sha256": "5d5327bda753d1808e2dd7c9b54be412632dee50ae894f578810a1232775064a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/AER/CPS1985.csv",
+     "bytes": 30478,
+     "sha256": "1b4bf681b94ecb82e534a0f97773c704205e13ccf13d273e439e44eaa9f5435c"
+    }
+   ]
+  },
+  "henderson-parmeter-nonparametric": {
+   "module": "anp_data.py",
+   "files": [
+    {
+     "url": "https://drive.google.com/uc?export=download&id=1-9qSR6d72-eu0g7TB7PAPoOPes4d-Jty",
+     "bytes": 1670,
+     "sha256": "a3320c48fe1a3411bf1e19526fdbd39b2492bb680e10157793be8013450a3c46"
+    },
+    {
+     "url": "https://drive.google.com/uc?export=download&id=1UuvqWKfnRbpch1OctstACMYCEJw04Iut",
+     "bytes": 17605,
+     "sha256": "c2af3e3ae6d2119245779d567a876e5f6df8d1a39282fd681936b9945dcfe7a8"
+    },
+    {
+     "url": "https://drive.google.com/uc?export=download&id=19aReth7lpgRBap6ZdmbXP2FjL9ba2VUd",
+     "bytes": 122382,
+     "sha256": "cf0cc43c1820d84b9a97e39e1e7b36b1105367001c12868a6a2874e06c2964c3"
+    },
+    {
+     "url": "https://drive.google.com/uc?export=download&id=1uz-mbdFUfS-ATvnwWH0X17WyEsZYdfvF",
+     "bytes": 134257,
+     "sha256": "1fd7d733c567ac9dc9a09e11d7e204dd9d7ad5f0246f775c1ccb08f2a9e55d8c"
+    }
+   ]
+  },
+  "imbens-rubin-causal-inference": {
+   "module": "ir_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/MatsuuraKentaro/reproducing_references/98b8b3bef5cdeba432966a7e3ffe962ec9dd613c/Imbens_and_Rubin_2015/chap08/input/nsw_dw.csv",
+     "bytes": 27265,
+     "sha256": "aabb9b0a8c03b96f46d9b2c5592dbbbff7b0aa9b9385b737a20664be3b514133"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/MatsuuraKentaro/reproducing_references/98b8b3bef5cdeba432966a7e3ffe962ec9dd613c/Imbens_and_Rubin_2015/chap09/input/STAR_Imbens_Rubin_Chap9.csv",
+     "bytes": 1030,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/MatsuuraKentaro/reproducing_references/98b8b3bef5cdeba432966a7e3ffe962ec9dd613c/Imbens_and_Rubin_2015/chap10/input/CTW_Imbens_Rubin_Chap10.csv",
+     "bytes": 250,
+     "sha256": "afcfad8bca12d7120ea721abd9356f0ffdd2715c4e343eeb335bacb57bfafb73"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/MatsuuraKentaro/reproducing_references/98b8b3bef5cdeba432966a7e3ffe962ec9dd613c/Imbens_and_Rubin_2015/chap25/input/flu.csv",
+     "bytes": 43444,
+     "sha256": "1e8b518e223539a5d48a34f06f0c6bce765d99b17dfca6ee4e953156c7694397"
+    },
+    {
+     "url": "https://users.nber.org/~rdehejia/data/nsw_dw.dta",
+     "bytes": 28598,
+     "sha256": "d1bd2680a1c6f799f1c6d2455bf29633fdf19be01cb19490621c20a560b4e072"
+    },
+    {
+     "url": "https://users.nber.org/~rdehejia/data/cps_controls.dta",
+     "bytes": 705546,
+     "sha256": "80f0123eaf723870bd060ba9f8569617a7cb519a462dc20badbfb3443cd8374b"
+    },
+    {
+     "url": "https://users.nber.org/~rdehejia/data/psid_controls.dta",
+     "bytes": 111458,
+     "sha256": "7beebae8928035d6abf662b994ce77a4fbea7ae6575037ff94e92fe099b43e14"
+    }
+   ]
+  },
+  "jones-applied-health-economics": {
+   "module": "ahe_data.py",
+   "files": [
+    {
+     "url": "https://www.york.ac.uk/media/economics/documents/herc/2012/AHE_2ed_Ch_2.dta",
+     "bytes": 10690588,
+     "sha256": null
+    },
+    {
+     "url": "https://www.york.ac.uk/media/economics/documents/herc/2012/AHE_2ed_Ch_3.dta",
+     "bytes": 717531,
+     "sha256": null
+    },
+    {
+     "url": "https://www.york.ac.uk/media/economics/documents/herc/2012/AHE_2ed_Ch_5.dta",
+     "bytes": 455165,
+     "sha256": null
+    },
+    {
+     "url": "https://www.york.ac.uk/media/economics/documents/herc/2012/AHE_2ed_Ch_6.dta",
+     "bytes": 418701,
+     "sha256": null
+    },
+    {
+     "url": "https://www.york.ac.uk/media/economics/documents/herc/2012/AHE_2ed_Ch_7.dta",
+     "bytes": 8465457,
+     "sha256": null
+    },
+    {
+     "url": "https://www.york.ac.uk/media/economics/documents/herc/2012/AHE_2ed_Ch_8.dta",
+     "bytes": 3412340,
+     "sha256": null
+    }
+   ]
+  },
+  "khandker-impact-evaluation-handbook": {
+   "module": "hie_data.py",
+   "files": []
+  },
+  "kohler-kreuter-data-analysis-stata": {
+   "module": "daus_data.py",
+   "files": [
+    {
+     "url": "https://www.stata-press.com/data/daus4/daus4.zip",
+     "bytes": 11443232,
+     "sha256": "b262852ee251c321f0d9a1b4239ae898e24ca48ee940ca185c7bc9714710616e"
+    }
+   ]
+  },
+  "mcnulty-people-analytics": {
+   "module": "hrpa_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/Galton.txt",
+     "bytes": 16429,
+     "sha256": "8afe4c33e15a0ae3e2014dab0a9bbc3d2c6824fbd0a476b1577f7a24edca1072"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/salespeople.csv",
+     "bytes": 4497,
+     "sha256": "9bc7c9d837dc06650df1a3d1d05c0f640a1be6bf0691c9d717ebd7cd51ad2133"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/ugtests.csv",
+     "bytes": 13535,
+     "sha256": "0ee8d039003014a5740609714c264b338aba5e91e7614a54ba4b6b9733f6ae55"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/charity_donation.csv",
+     "bytes": 12914,
+     "sha256": "d8ec3bff7f7cab67e82998bec13cf40e8e2c03452c25ce60e0533c7504c51311"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/sociological_data.csv",
+     "bytes": 146974,
+     "sha256": "d5984cd68043386507161b4019ec49a70094ed455427c3491ecdfbc4fd4569ba"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/health_insurance.csv",
+     "bytes": 31945,
+     "sha256": "054a718919d4a941797394d5afde7210db4df3190f2619e6aad0ea13bfbed49f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/managers.csv",
+     "bytes": 37880,
+     "sha256": "80e067eb04d280079f8e00af8cef4bf553f160034c23199e383f0e51452e38b5"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/soccer.csv",
+     "bytes": 76316,
+     "sha256": "0762e0953f1925bd45c5d84b7a7c736e3504d32171a0f6a29dd802cc03541637"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/absenteeism.csv",
+     "bytes": 7908,
+     "sha256": "d9b779efe4d86979741744fea3afea4725caf1c142897479d0e03f6477ebd4cc"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/complaints.csv",
+     "bytes": 10232,
+     "sha256": "778199c4322cd3fe6e9846e5a21c19d91680b6fb231b13c843298402f7d2f5a1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/employee_survey.csv",
+     "bytes": 79430,
+     "sha256": "a74ec3049e1ccc28083fc13112d85576d984f51c1be4e007a424e339ad5c574f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/politics_survey.csv",
+     "bytes": 97135,
+     "sha256": "7adc0100f8256770586d730dfd3decab443e1c902758e248eebbfd6f845d12f2"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/speed_dating.csv",
+     "bytes": 202423,
+     "sha256": "79f2fa1bf9012d91ccdc15b73a2c2a7341633eecb190fc60a4c03702ce760199"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/job_retention.csv",
+     "bytes": 137630,
+     "sha256": "4b5d367e529ec2bafc00cc62edb78cad0e94b675fab1fcc7a6f0fa0bca554394"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/selection.csv",
+     "bytes": 1015,
+     "sha256": "36f30acd75d611d61f82fd2be068b6b4bc99e3dfb82c68bdeda20e29b88db4ad"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/employee_performance.csv",
+     "bytes": 8477,
+     "sha256": "e340d79cebc10c0cb00d592afcbd825d937dd8505c66e96281b85c57af6e16bf"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/graduates.csv",
+     "bytes": 12551,
+     "sha256": "b4f06e336736ffde9019c2cce5781f40f51b4545cfd5228e00e7af7cd559cef7"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/learning.csv",
+     "bytes": 106302,
+     "sha256": "33f596a0dfeba2ac58fd8f662dd407e25a6e94ccd0129cd395cdaecd7e871214"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/promotion.csv",
+     "bytes": 11387,
+     "sha256": "dd488c12974dc1cd59712c6f67c78e1692a2bca030f3e9d90813708db587b68b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/recruiting.csv",
+     "bytes": 23813,
+     "sha256": "7477396d2a1602c458feedf7c541455ba04ab85362a7db0bce1cac2c4bb4c8ef"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/departure_dates.csv",
+     "bytes": 62307,
+     "sha256": "9147514b1e5a2f10a778a3e0918661983d145ce49b614eab4b948b337eda6a5c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/keithmcnulty/regression-handbook-2nd-edition/7c01bc8ee8a11d21feec426750714994cb0de71e/data/survey_responses.csv",
+     "bytes": 221309,
+     "sha256": "5b843198c6a22a14d9dbe46da5453d35f0367de15fdd420a9b9b0665339836c9"
+    }
+   ]
+  },
+  "molak-causal-discovery-python": {
+   "module": "cidp_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/ch_01_drug_data.csv",
+     "bytes": 78,
+     "sha256": "9826de9a2d04cfcdc49406fddd2fe40d720140c7901499b694f231c8133e0c1f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/ml_earnings.csv",
+     "bytes": 3551,
+     "sha256": "1cec7c3f7f7e2a27e938266f39a72373c243dc7792f0841a924eba8cc2bb4209"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/ml_earnings_interaction_train.csv",
+     "bytes": 184404,
+     "sha256": "752e8bed9f857f5f2ae05b68aa4e729b248e3713c80dbd9c7b58429d3786f6cf"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/ml_earnings_interaction_test.csv",
+     "bytes": 3582,
+     "sha256": "390dc0bc33044f4f50451bb36f1f5f6e13925607823be6fbaa5d3a4b341ed70d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/hillstrom_clean.csv",
+     "bytes": 2355675,
+     "sha256": "08172195455cbfdbc5729492a974a8baa62d963eba0fe5b7d7eb8557f6ddb4a6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/hillstrom_original.csv",
+     "bytes": 3900976,
+     "sha256": "27bab8c5d3669f26ec08ebb50a0a78317542f29501156f2e2af6781fab4cd7e2"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/manga.csv",
+     "bytes": 70345,
+     "sha256": "05b49b9f0a61649d3b58228a01ceed872e2edf55fa384e085bcdb01b4f3fd12c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/manga_processed.csv",
+     "bytes": 62285,
+     "sha256": "b1f6e7a6bd9825b838da3e576d3d83b29ebf72c17a8fb3c5cbe100b6b8c16a0b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/gt_social_media_data.csv",
+     "bytes": 4155,
+     "sha256": "8ae9e69f44d70503e249517251d1c20bdfbd685e2f580de07e0f471535c353ac"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/data_11_no_interaction_train.csv",
+     "bytes": 611464,
+     "sha256": "fdacb236caae5514142e6dc1128805d0a855a367c729b7bee0cf9a81f51b2e30"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/data_11_no_interaction_test.csv",
+     "bytes": 68067,
+     "sha256": "4fda033a698b263fcb4a887020b2e3e3cf1393a5dfce9bad344b4119f598965b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/data_11_with_interaction_train.csv",
+     "bytes": 610870,
+     "sha256": "69afd3e8dadb5bfa8e9c7f124dc6f4ba96462fb98de01d2362ec21262fcbd52f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/data_11_with_interaction_test.csv",
+     "bytes": 68105,
+     "sha256": "1f9c3f944d614966440b13be7b304ecc7a0f1bd27b238986d81833e4725663f4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/hillstrom_clean_label_mapping.json",
+     "bytes": 50,
+     "sha256": "36bee6a3170bfa35f3f11690affcde4309ff15b1ca1c93cca787b3a0588e4e8e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/69558086033808502c449f1dc72d7af9cae4746f/data/shpitser_thesis1.grapl",
+     "bytes": 117,
+     "sha256": "010c770d329b6e60df8d58944a9541c3b7444b6bfde0bd4b9365810d39637e76"
+    }
+   ]
+  },
+  "murnane-willett-methods-matter": {
+   "module": "mwm_data.py",
+   "files": [
+    {
+     "url": "https://web.archive.org/web/20240727190927id_/https://stats.oarc.ucla.edu/wp-content/uploads/2016/02/stata_data.zip",
+     "bytes": 211623,
+     "sha256": "5dc2ca2502ba6f7d68e8af17c1c843bcfdb1f0fb58898b4e91704731a41d624a"
+    }
+   ]
+  },
+  "pfaff-cointegrated-time-series": {
+   "module": "urca_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/Raotbl1.rda",
+     "bytes": 5583,
+     "sha256": "04e9b7e310409d05c2cfb771d488061da9a6d54a74592582c0ca6f2bccaef1b2"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/Raotbl2.rda",
+     "bytes": 4578,
+     "sha256": "76f04cef9308c36b011cbc6f86f0355b8c7e70468a5e323042e5e758b6065d41"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/Raotbl3.rda",
+     "bytes": 2356,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/Raotbl4.rda",
+     "bytes": 4141,
+     "sha256": "b82bb044742e8f08c2f15a84fd6809dfb4369053bb1da42c79bc02d2038f3a49"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/Raotbl5.rda",
+     "bytes": 3738,
+     "sha256": "3565760a1934528e0b7b3956920fa92badd53b62b0b0ec45251ecd410be31d4c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/Raotbl6.rda",
+     "bytes": 2958,
+     "sha256": "14dac0cfd5bb4bfcc8d3a2778182e9d95e09b7eebbaff352c5f581a4ee54c29e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/Raotbl7.rda",
+     "bytes": 3249,
+     "sha256": "733cdc268da1190178eb22698ec8ad1dbaaac50451c8c627d4f0701f859aa69b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/UKconinc.rda",
+     "bytes": 2181,
+     "sha256": "cc100774e8980b21f28b3b29d2c9b1aa24027a2722d6d4906898702a11b46a89"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/UKconsumption.rda",
+     "bytes": 811,
+     "sha256": "3faf0886df3cd627c8cb91f6bee07a677cf5aa8ace30ec479a1d2b9aca6765ad"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/UKpppuip.rda",
+     "bytes": 3090,
+     "sha256": "03e4a62411bb81bf7869ccdeb531789d86e51d80ffd95420951899f96a77700d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/denmark.rda",
+     "bytes": 2660,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/ecb.rda",
+     "bytes": 810,
+     "sha256": "4bfa6db2cef5c05c49348bfa1c59649012618e2f59cacda61e3340eaab814f26"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/finland.rda",
+     "bytes": 3446,
+     "sha256": "8519a8b5e73031dd61dd4d526250189b6a4ad3896320bb9983ff2bbd022b83a3"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/npext.rda",
+     "bytes": 10158,
+     "sha256": "2f3e3f5e33123646a9d1337ec2d06a578887028023cbeb755ab59e14b626e13d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/urca/1.3-4/data/nporg.rda",
+     "bytes": 4108,
+     "sha256": "692e9d36c4feacc71ffe54340ef6cf87d3e3731d70b561db4db45f15454f0e71"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/vars/1.6-1/data/Canada.RData",
+     "bytes": 2410,
+     "sha256": null
+    }
+   ]
+  },
+  "pfaff-financial-risk-modelling": {
+   "module": "frapo_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/ESCBFX.rda",
+     "bytes": 45008,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/EuroStoxx50.rda",
+     "bytes": 22916,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/FTSE100.rda",
+     "bytes": 37340,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/INDTRACK1.rda",
+     "bytes": 21568,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/INDTRACK2.rda",
+     "bytes": 82356,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/INDTRACK3.rda",
+     "bytes": 68208,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/INDTRACK4.rda",
+     "bytes": 55392,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/INDTRACK5.rda",
+     "bytes": 94138,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/INDTRACK6.rda",
+     "bytes": 182771,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/MIBTEL.rda",
+     "bytes": 57662,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/MultiAsset.rda",
+     "bytes": 3779,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/NASDAQ.rda",
+     "bytes": 709784,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/SP500.rda",
+     "bytes": 178597,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/StockIndex.rda",
+     "bytes": 6411,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/StockIndexAdj.rda",
+     "bytes": 6413,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/FRAPO/0.4-2/data/StockIndexAdjD.rda",
+     "bytes": 71088,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/QRM/0.4-35/data/DJ.df.RData",
+     "bytes": 167544,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/fBasics/4052.98/data/DowJones30.csv.gz",
+     "bytes": 158272,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/fBasics/4052.98/data/nyse.csv.gz",
+     "bytes": 45620,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/fPortfolio/4023.84/data/SPISECTOR.rda",
+     "bytes": 75148,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/AER/1.2-17/data/NYSESW.rda",
+     "bytes": 12152,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/evir/1.7-4/data/bmw.rda",
+     "bytes": 63202,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/evir/1.7-4/data/siemens.rda",
+     "bytes": 64574,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/wch/r-source/68010eaf4fe1fb85e374f83de1b6c06e4d92f97d/src/library/datasets/data/EuStockMarkets.R",
+     "bytes": 67701,
+     "sha256": null
+    }
+   ]
+  },
+  "ramirez-hassan-bayesian-econometrics": {
+   "module": "bst_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/10ExportDiversificationHHI.csv",
+     "bytes": 22101,
+     "sha256": "0dee44f9daaa1bce08c1ccd562f4e9bf71950577aa0561f59de0ed0d5774c9f0"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/11ExportDiversificationHHI.csv",
+     "bytes": 18224,
+     "sha256": "8aa718f18e8790c8bad615cdd65fb22ee6cd78649492b991b4f8fa6e2ab310c7"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/12ExportDiversificationHHIInstr.csv",
+     "bytes": 4199,
+     "sha256": "aecff9a3f9c7a0395030ced8170d70c093428a9da89986ea8df8fc8e8eb9b943"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/13InternetMed.csv",
+     "bytes": 266594,
+     "sha256": "47d0970888d8881cfedaf1a42831104fcbb9ca5ae523ff8a65d0f809a418a7c9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/14ValueFootballPlayers.csv",
+     "bytes": 35692,
+     "sha256": "92c30a6324e5eceda6cb2bb2e0d3f330e221bbc8d964a9aad55e5fbca3d44d66"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/15Fertil2.csv",
+     "bytes": 83945,
+     "sha256": "794d4b1129d00e98e561313f8003dd50a048f220eebbe2a76d5615e314b5bad9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/16INTDEF.csv",
+     "bytes": 1035,
+     "sha256": "ea22d78141698088951ee1b1d6761e545d535fce90e220fca66c5226c421e34d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/17ExcRate.csv",
+     "bytes": 24927,
+     "sha256": "e630162f647498a246d74370af4a3cc8476ca49bc542a2f3ce977b0483a6ec30"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/18USAfiscal.csv",
+     "bytes": 14012,
+     "sha256": "d15f599c87cce3572cc3349eb51af569df43d9ca1284ee449d65950d16af09b2"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/19ExchangeRateCOPUSD.csv",
+     "bytes": 25176,
+     "sha256": "9ee0a692f0e5606f70a5e4160d448387c572ed762639efea0389231b5e9225dd"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/1ValueFootballPlayers.csv",
+     "bytes": 24834,
+     "sha256": "7c25c4aaa4561e9ecd166c4c47b1a735f64550e3d8686aa98171642d6a6c6cee"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/2HealthMed.csv",
+     "bytes": 689335,
+     "sha256": "9eb7482a70a88aa7390d6e14fc893e993f8fafe14f8c4f48f9e058b6664c901d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/3Fishing.csv",
+     "bytes": 80521,
+     "sha256": "a9cfd8494b1a8d160f125b60052b16db6b66cc65f2f3d61dbf17e2f3f952aa62"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/401k.csv",
+     "bytes": 1367117,
+     "sha256": "fa8b473aab2e457134f46e0dfaa0ddb344919ffe1aedb6898caa105297948b81"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/4Institutions.csv",
+     "bytes": 2256,
+     "sha256": "bfcf9e705846a58132eed175696519345f0906a4645383bc0ad53c70cfd8048e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/5Institutions.csv",
+     "bytes": 2960,
+     "sha256": "745f1a4f7e79f3cb0ba0e51ca0445e8aed83887c883672d5255badf7f0c5848e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/6Institutions.csv",
+     "bytes": 2119,
+     "sha256": "5eb8ad2cb63a8ff80db42d730481c8a69dbb88c3e3cf9e71d7af2a3732d6bb91"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/7HealthMed.csv",
+     "bytes": 633066,
+     "sha256": "09cc13f3702734337b3f19b4c740355afa12219eb33a37f787aef3dc42c5c906"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/8PublicCap.csv",
+     "bytes": 42479,
+     "sha256": "fa9f212f3b94f51e01e6e8ea094867f1464487d314d0f3c05f6d71c8ddef2f09"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/9VisitDoc.csv",
+     "bytes": 1787647,
+     "sha256": "f7198cb1161395ec18eb9626547ca8cc85e026329a91f4e3dca8fce7432c2225"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/Conflict.csv",
+     "bytes": 11827,
+     "sha256": "1b57a8bab2042df9f1315e06e5313cb47449c0c6ef66488a67a9b725e1dc47b0"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/DataOddsLIVvsMAN.csv",
+     "bytes": 567,
+     "sha256": "52d6af2f7ccbd930ee17e65ae22e96d5a4438e0e5510b9ad45d520a63595d0e1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/ExchangeRate.csv",
+     "bytes": 24894,
+     "sha256": "19baac4fa5de5d9b2bb78081fded37e287fa7cd12e69b6398e9177dc405b840a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/MarijuanaColombia.csv",
+     "bytes": 73892,
+     "sha256": "f237d5dbb6c75d90a66e4776ec1b1e11708dfbdc828e4f4268503ad9ebf16f7f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/MiningDataCarlin.csv",
+     "bytes": 795,
+     "sha256": "211f4dcae29797251050463163dcf203807f5404e8608cf0eefd1e831d080391"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/Utilities.csv",
+     "bytes": 159004,
+     "sha256": "4f7c5e3772cd9a42a93289a6ce2f1ab0d7d8a35ee1d96b35577e8c9af0bac5d4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/UtilitiesSURapp.csv",
+     "bytes": 288242,
+     "sha256": "42d24e6001128706d3c66f2729848e8b039b20c448e2dc05fae2b84f35172f5e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/110SimBootstrapmodel.csv",
+     "bytes": 71014,
+     "sha256": "f5cfac2c4a09c1774e59283390048aca88e10fb519bd73da768bc9537e165693"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/11SimNormalmodel.csv",
+     "bytes": 72015,
+     "sha256": "61fc5373e1224c9bc11b2ca71df6560f6e8e55a681b5ba33a56076ffb514b2a8"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/12SimLogitmodel.csv",
+     "bytes": 39312,
+     "sha256": "99909fcd044fe5d6aa8af8041ae7b7cb534136f1551821d5c4339bc6d3679ee7"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/13SimProbitmodel.csv",
+     "bytes": 39312,
+     "sha256": "e0097ac35c598cd63403e74bdede407efdfe7c8b2cd7c0a8206c8f61246007ba"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/14SimMultProbmodel.csv",
+     "bytes": 37199,
+     "sha256": "5bbca62450bedfc619bdc9b9c3a9d39b3a83d18d5009c0e083f3cff859bf4424"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/15SimMultLogitmodel.csv",
+     "bytes": 184166,
+     "sha256": "2cbc07545cc5ac4265bb2a897f372fcc22051de0967b2a3267cd01b538d2a3ca"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/16SimOrderedProbitmodel.csv",
+     "bytes": 57515,
+     "sha256": "946d7833ff4265c54fef9de4a991d80baa760c8ead4f86fd89beadc365c34f6b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/17SimNegBinmodel.csv",
+     "bytes": 37546,
+     "sha256": "abd593a077cff47e24347c62eb57ea76d685da88b3d06b99680369973e75bed1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/18SimTobitmodel.csv",
+     "bytes": 68867,
+     "sha256": "a97dee3d38d63e45d98853223b794c681f093562bc2d8b756ae0f87142fe0357"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/19SimQuantilemodel.csv",
+     "bytes": 72015,
+     "sha256": "61fc5373e1224c9bc11b2ca71df6560f6e8e55a681b5ba33a56076ffb514b2a8"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/21SimMultivariate.csv",
+     "bytes": 50686,
+     "sha256": "15012ff3f0202b444015ae3784b008f243ce9223884f7fa99b093b769362adc6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/22SimSUR.csv",
+     "bytes": 65161,
+     "sha256": "1c3b8775d5c3eb2d5da30346f0454490826afa049d88dacb387d6d02a657f886"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/23SimIV.csv",
+     "bytes": 36728,
+     "sha256": "c5c719703bdf74aec9fea8a1e19da6188b6306e32fab52f6dd80a9ca44392b1f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/24SimMultProbit.csv",
+     "bytes": 469666,
+     "sha256": "4b3be8a5b242db46bca2d1525c830966c6383c1bc8112c6ee267a3cf90db50ab"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/31SimDynamicLinearModel.csv",
+     "bytes": 7378,
+     "sha256": "3bc437a78d9f41eb66e6ed10363344681f38574d16df62e50ba3205cb2283e4c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/32SimARMAmodels.csv",
+     "bytes": 11886,
+     "sha256": "f60b294d747f19ebaa80d7cb1b082eb2e45314b1603151e42a48f2715fa3f053"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/33SimStochasticVolatility.csv",
+     "bytes": 46483,
+     "sha256": "2afb003b3605127611f66d19efbb518aae7e6f1798eb2a4a389bcbd8edb1bfd7"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/34SimVARmodels.csv",
+     "bytes": 10750,
+     "sha256": "b2c42e5afae6547905b92c3c811b0c82367e8d42d6e6c8ae5a021493faca9918"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/41SimLogitudinalNormal.csv",
+     "bytes": 38399,
+     "sha256": "214b22b044e727b56cc2064dfdabe40786b3b777959d12178fb55dd613289a50"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/42SimLogitudinalLogit.csv",
+     "bytes": 29285,
+     "sha256": "20e6c0ec7d89bc03f2f51fb4ac6e3d7ee6334a26a8cf5db45bd70333c1a174b6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/43SimLogitudinalPoisson.csv",
+     "bytes": 29276,
+     "sha256": "2f4d81470e7c1941bbf300ce32ec52e87ab6c498675897421345f43f16cb0aa5"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/511SimNormalBMA.csv",
+     "bytes": 370760,
+     "sha256": "02223cfdc026f0893d57c4c04802c84a1ea5e63f2d1ed58ae9c22971922100d0"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/512SimNormalBMA.csv",
+     "bytes": 37185,
+     "sha256": "2863cd0e91d79c6953708277f60b7403514a10450f59927c017c8611b5d2c20b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/513SimNormalBMAivYXW.csv",
+     "bytes": 274834,
+     "sha256": "fa92772c3428fe557b356ea49514d98275d6afe3f8ee4cdcc2c4333190fe9a8d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/513SimNormalBMAivZ.csv",
+     "bytes": 36674,
+     "sha256": "e6132ed53fbd0544e4f27fb3ee7faaa9f4e409d3861271bba898d77f48394695"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/514SimDynamicBMA.csv",
+     "bytes": 24292,
+     "sha256": "9628899348cf61cd6d881205c2cdf87dc3c82491c175bfaeb2cda8ab71da72b9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/514SimModels.csv",
+     "bytes": 63,
+     "sha256": "a87162c2590a589471a530b5be78b77af8d10a71c06f9440e22bad211dafc7bb"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/52SimLogitBMA.csv",
+     "bytes": 337594,
+     "sha256": "a5b9844bc19a2b3a3941a86db5e7e870bc2c8ed2d61695d5bb6f86e8be399805"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/53SimGammaBMA.csv",
+     "bytes": 347606,
+     "sha256": "dcd5f110aca3f89ff59c723d54cde852d5e7ecafd846dc38aa2bad4536a76fca"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataSim/54SimPoissonBMA.csv",
+     "bytes": 337714,
+     "sha256": "41bbcdabc08c676dc8dffaa48856cb0a19976f432fd4a6bfc0757b1d992c63de"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/Antioquia/antioquia.dbf",
+     "bytes": 85806,
+     "sha256": "a4b7b4ab334b082b4164a1da61562050c3697654b38d555e1120b80fad75e907"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/Antioquia/antioquia.shp",
+     "bytes": 755396,
+     "sha256": "370da0fbed70ec8d5e4984fd719e516bb22c701fa6314619172628ed5c4b4b2f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/Antioquia/antioquia.shx",
+     "bytes": 1092,
+     "sha256": "542764477bb40f0772caf778d7f6fda940536951a35425f3b27cefc5facbd4a6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/BEsmarter-consultancy/BSTApp/349106c1dbb2209372320fe14adfdac7ef3fcb04/DataApp/Antioquia/antioquia.xls",
+     "bytes": 167936,
+     "sha256": "7a86326f9df8509d44b26e8883bbc7ff57b2c55827c25c30dba6be104a244730"
+    }
+   ]
+  },
+  "rosenbaum-design-observational-studies": {
+   "module": "dos_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/NSW.rda",
+     "bytes": 4405,
+     "sha256": "73600ffaa4b55dd5cc6bc0246bc70796a6c7f27c2810846f0ebdb59e2ef51d54"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/angristlavy.rda",
+     "bytes": 4405,
+     "sha256": "149ec980793807f3609f58b5f4a7074a0c2f09c1a25932d0f1c759ff1f9d393d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/antineoplastic.rda",
+     "bytes": 1029,
+     "sha256": "65c21ed38f3ad827be7bc39d72466e7d989fdf269169e551939958c05f125fd1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/costa.rda",
+     "bytes": 763,
+     "sha256": "87030188cbc5119eda4fc16849ad3da5fd74213dfd5397c1608ab4ce595b215c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/dynarski.rda",
+     "bytes": 40190,
+     "sha256": "d44109f1928257ae8cd66a8c7056c23524aaa1e2b252ac8221e23d5716a075d5"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/frontseat.rda",
+     "bytes": 69580,
+     "sha256": "7128c5f6c616425a8a541181e2fd591557336d375fae54986034f26ad06b680e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/hcyst.rda",
+     "bytes": 44492,
+     "sha256": "232e2c10f4d790f85e1182454cb340fab4648d4e9816461e4205ff3f1156856a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/lead.rda",
+     "bytes": 449,
+     "sha256": "f9f245fe166a6425d983f8b32a6d800419a14ae7f5ae5cad56a3f0abced080a5"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/periodontal.rda",
+     "bytes": 14712,
+     "sha256": "70160870ec273ea7763cda60d898a3f687cbe9f4e42ebce9618eea661e3595ba"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/pinto.rda",
+     "bytes": 724,
+     "sha256": "1a965e2501740a6eaaa5e7019170f17b2774dc4e265b7e7a8537324efc5f8183"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/schoket.rda",
+     "bytes": 753,
+     "sha256": "03d20f6457596167157d563a59d6350b55e6ce0d3e20a44df9fdebd4d9ef7bc1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/tannery.rda",
+     "bytes": 572,
+     "sha256": "221287ca1ec4628813594b9cb5d9eb1c9c46a8e88c6d7b372d3a69dc6eb5b3b6"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/teeth.rda",
+     "bytes": 3254,
+     "sha256": "f2eaae1e80e3494e50a9ad99130438bd867180cf690e2312dcb349b542395a5f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/DOS2/0.5.2/data/werfel.rda",
+     "bytes": 934,
+     "sha256": "7ea1061b689ed5d01911a3031d191bdb1646a02fd79a5ad5a11f5b3356d73845"
+    }
+   ]
+  },
+  "rosenbaum-observational-studies-theory": {
+   "module": "itos_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/iTOS/1.0.3/data/aHDL.rda",
+     "bytes": 13696,
+     "sha256": "6d9e3161425a7052e42d1cbbe31308ce43b127f46353f27d162358e0ec1a615d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/iTOS/1.0.3/data/binge.rda",
+     "bytes": 126841,
+     "sha256": "6ecc715b54d8c874fb00c0bd2c6e1891673196f3cd29500cce435076096a7ea1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/iTOS/1.0.3/data/bingeM.rda",
+     "bytes": 22695,
+     "sha256": "37a29a9d69e40141825b24015fd790ef0c0d5a862841c3ad7633de1157c9cbe0"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/weightedRank/0.7.2/data/aBP.rda",
+     "bytes": 13340,
+     "sha256": "d8b2587a05ff9160e8fd2887fcb77f4feacb4fd52397c79bb72633542647905d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/weightedRank/0.7.2/data/aHDLe.rda",
+     "bytes": 33442,
+     "sha256": "115b9d0e232d5c11d74088fc3989d443306fb3368a201268da0ee35e80397248"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/weightedRank/0.7.2/data/Peri24and15.rda",
+     "bytes": 104261,
+     "sha256": "70e82ba05766c706ee4bfdec10d2271e90ad36c0e6d1d94ee5ea598db16df8ca"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/weightedRank/0.7.2/data/PeriND.rda",
+     "bytes": 115553,
+     "sha256": "03dd6716e1760f917ccdc4cbd1fe043ad6a5ad086e96d203d80357443ef97132"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/tightenBlock/0.1.8/data/aHDLt.rda",
+     "bytes": 18601,
+     "sha256": "529e87f84bc41b4e83521aa86fbd78dd6be8502e99a4c7c9d16f0870c45ad9c3"
+    }
+   ]
+  },
+  "rossi-allenby-bayesian-marketing": {
+   "module": "bsm_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/Scotch.rda",
+     "bytes": 5888,
+     "sha256": "384631292d1f441e7add688ffab82d63fc16a03408361e0bb96858ee9a04106f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/bank.rda",
+     "bytes": 19556,
+     "sha256": "e842ed65b0ba83f93f29a6df20d37262f404c01b1966ce456246ebf72da95fd1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/camera.RData",
+     "bytes": 24812,
+     "sha256": "fbf94ec19e1246d372550b1f1cfd43d76970c7a849aa19ac70836bd58a7188dc"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/cheese.rda",
+     "bytes": 63908,
+     "sha256": "8e24f962b47a00845510735f7427d4c97f7f34388caa9724efc517beecb57e00"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/customerSat.rda",
+     "bytes": 9000,
+     "sha256": "4728746019b0ec89499453a1cf2dc50e55c25394f5e435b24e21c5e437a5d125"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/detailing.rda",
+     "bytes": 31632,
+     "sha256": "80eb433e8b472763dedbd383aae966e0dcf2ff01929b400ed552e7fcbb994115"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/margarine.rda",
+     "bytes": 23588,
+     "sha256": "7222a5e94519dbdb7dfe8e0903f564c6b33eed9ceac284fe35637dd4face2aa4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/orangeJuice.rda",
+     "bytes": 599328,
+     "sha256": "f1de7b212ee2503f719c54868eeecaa0bde477b7984cfaeeccf831c7dc96d4d3"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/bayesm/3.1-7/data/tuna.rda",
+     "bytes": 40024,
+     "sha256": "b7f9257474b1ad73ca76112081818d68f816b92ce383a78408548b07a7e99052"
+    }
+   ]
+  },
+  "shumway-stoffer-time-series-data-analysis": {
+   "module": "tsda_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/nickpoison/astsa/8be6b78b2532ee98fe994cf583650c4ea010f630/astsa_2.5.11.tar.gz",
+     "bytes": 923457,
+     "sha256": "f454a4f4ae5ee18a301437e5d988c5a47e68ab0aec4117812c338e4fe48bb19c"
+    }
+   ]
+  },
+  "thompson-bayesian-stata": {
+   "module": "bas_data.py",
+   "files": [
+    {
+     "url": "https://www.stata-press.com/data/bas/bas.zip",
+     "bytes": 820699,
+     "sha256": "f8155833c79b6768e509b2ac2892a9194fb79ad5344ea992cabdba853fb5e223"
+    }
+   ]
+  },
+  "tlverse-targeted-learning": {
+   "module": "tlv_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/tlverse/tlverse-data/32a132e434a44c3f173bc18b65b7ec9efdf10c34/wash-benefits/washb_data.csv",
+     "bytes": 576632,
+     "sha256": "0edda6d756e75e97daccde8653c08efc39057ab2f1b110ba41f98ab5ec855f37"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/vincentarelbundock/Rdatasets/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/datasets/AirPassengers.csv",
+     "bytes": 3032,
+     "sha256": "bdb98adbd418a6de6842a742e0602f363c3b841c26677e7e61a1e055e9509bd8"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/benkeser/sllecture/3b18844d0864440e3ee775a41e240e5ae2edd721/chspred.csv",
+     "bytes": 1393119,
+     "sha256": "11e15358fb4e2b0727586fe0f629c77dd7f744d1a7387f6af7ca580e251344aa"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/tlverse/sl3/de445c210eefa5aa9dd4c0d1fab8126f0d7c5eeb/data/cpp.rda",
+     "bytes": 36680,
+     "sha256": "2cff3e90d8d95629bd52a5c1037ac8f8ee5492f1356454e7404364063d8d5c32"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/tlverse/tmle3mopttx/c8c675f051bc5ee6d51fa535fe6dc80791d4d1b7/data/data_bin.rda",
+     "bytes": 24479,
+     "sha256": "6a37b2bdeaa86e94adca761b3bdb96b4dde67bd11480e4c629a9b6ccf953f84c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/tlverse/tmle3mopttx/c8c675f051bc5ee6d51fa535fe6dc80791d4d1b7/data/data_cat_realistic.rda",
+     "bytes": 32417,
+     "sha256": "e7a13f9d5a6a16c0ea857320afb96462a7cf63e635151057c0cb31422426ae87"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/tlverse/deming2019-workshop/9a16f5afa9afb09aad6142ab1ff51fcae4bdd255/data/veteran.csv",
+     "bytes": 4631,
+     "sha256": "3597f8b2cfb0c53c553d4a8173ba96c0ffe1c4ced12f50665340939bc9a29a72"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/tlverse/tlverse-handbook/29316935ae82a7c4a8516bf662a67ab605c369e4/data/NHEFS.csv",
+     "bytes": 366166,
+     "sha256": "72ffc2fce292c8415a51a19bcb130f9d5cbef65cde7116cdd799c05e06ae82b7"
+    }
+   ]
+  },
+  "train-discrete-choice": {
+   "module": "dcm_data.py",
+   "files": [
+    {
+     "url": "https://eml.berkeley.edu/Software/source_code/train_mxlmsl_06.zip",
+     "bytes": 65277,
+     "sha256": "925a4260a21cbafa15432491b30f6f10810d0a7c8dbaf66c56c4539ab9bd5fb0"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/mlogit/2.0-0/data/Heating.rda",
+     "bytes": 55296,
+     "sha256": "d8ee9baad85fc1e87dcca9954ddee490752a193e938498e84f5c0def96b6893e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/mlogit/2.0-0/data/HC.rda",
+     "bytes": 6173,
+     "sha256": "b324c4751217406cf564e2e318244c3ab1bb47741a51145e755e549006c7b36d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/mlogit/2.0-0/data/Electricity.rda",
+     "bytes": 11810,
+     "sha256": "100ef289e7ba045457e29727091c45e5bc8b75cbbf61b833676a4b3faf59178d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/mlogit/2.0-0/data/Mode.rda",
+     "bytes": 27627,
+     "sha256": "ebc4ed1ba8673bfb0746147ade75626b46ac0b67b3a0b336bcf5bdc2c392ec8a"
+    },
+    {
+     "url": "https://eml.berkeley.edu/Software/source_code/train_mxlhb_06.zip",
+     "bytes": 63157,
+     "sha256": "3a33f529e57685750aa067459a6780f9fe018aa5f57c77416924f7533f893502"
+    }
+   ]
+  },
+  "tsay-chen-nonlinear-time-series": {
+   "module": "nts_data.py",
+   "files": [
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/data-ch1.zip",
+     "bytes": 42611,
+     "sha256": "a3850a8fbbe7f8a1f2dabfa40c244f3d8933bcbdef44d9756e44e7d055f6cdf5"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/data-ch2.zip",
+     "bytes": 53522,
+     "sha256": "271cace3256ae15617898771082d09db2cf7afadb3378e5cfe7f76d8174cdb93"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/data-ch3.zip",
+     "bytes": 23121,
+     "sha256": "219003cd76ef0023622856b424ab89b5c616b4e3cc8eb4920b87d3fd1462efdc"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/data-ch4.zip",
+     "bytes": 243784,
+     "sha256": "9ce573416b7aac07550883d617a5f48a97a1ab744f24dd29fd21776122f7b523"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/data-ch5.zip",
+     "bytes": 37235,
+     "sha256": "2b00d0c5483e2225d6ab5a60f902e6685080fc20373dfa3e218c5d360bb1fb9a"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/data-ch6.zip",
+     "bytes": 23241166,
+     "sha256": "3c3d8126726a39dbfe1cb81fa67196bee1ce7920a9ae0554f0bff91f1ad967f3"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/data-ch7.zip",
+     "bytes": 15035,
+     "sha256": "52b20c9faaf6eae3c2967cf91e679d253e5b6037382b824d92ac7a0dca6249fc"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/data-ch8.zip",
+     "bytes": 25594,
+     "sha256": "61f3826c4e955273b1c9f5a9a549234ddc4ec674a1542c5ab20d6a0961ddf357"
+    }
+   ]
+  },
+  "tsay-multivariate-time-series": {
+   "module": "mts_data.py",
+   "files": [
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/data-ch1.zip",
+     "bytes": 39371,
+     "sha256": "e5a80fdf3bff53d949a5a2f5cb4723b71adbc357728209e4ce1e5281440e5025"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/data-ch2.zip",
+     "bytes": 28480,
+     "sha256": "d1b7b6508bcc76f66121d5fdaa0ccc7f696269fde439626d437c6670bfcfd336"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/data-ch3.zip",
+     "bytes": 47784,
+     "sha256": "a3162717dc647257b6eb63aa47ad8c8d8db7e589cfdccd44c7ef00f391c64f99"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/data-ch4.zip",
+     "bytes": 9652,
+     "sha256": "81e56935a34178be78702e532edcacc7daa7f494a1fd41b04c9b8afb97367630"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/data-ch5.zip",
+     "bytes": 105365,
+     "sha256": "6d9c2fa1d2f63e19a4c7d1ff4ffcb91e9fac705bfda5e3ac1059ff68ccdea79d"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/data-ch6.zip",
+     "bytes": 73335,
+     "sha256": "464cf59b53e64198da40cd3f8c62b0b191e1f4b9c776a33a6430884c88891a2b"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/data-ch7.zip",
+     "bytes": 89411,
+     "sha256": "88a6b2a637e25f5f1f110159590527b13a23d1ca1d9fcb85ff55ff185bfb76b9"
+    }
+   ]
+  },
+  "verbeek-modern-econometrics": {
+   "module": "vb_data.py",
+   "files": [
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/cahpter_2/wages_in_the_USA.zip",
+     "bytes": 64462,
+     "sha256": "040528b203a878137985b8333551804b6032c0cbd9b927c53f5729d0316a6d0b"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/cahpter_2/CAPM-industry_returns.zip",
+     "bytes": 20405,
+     "sha256": "c3b466bd8f7f8278d7eb896125927413f2ff4da034513e3ff40494c3cd8ab46f"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/cahpter_2/asset_pricing.zip",
+     "bytes": 54395,
+     "sha256": "b5e38b187edabd0269680cfc73e6000ae6f218a6045ed252cb1e015d51336501"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_3/house_prices_in_Canada.zip",
+     "bytes": 19006,
+     "sha256": "ce6243cfe1c911b922f1624010ec4074810b46fb9acda24c7f94fff6e2ef50e8"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_3/wages_in_Belgium.zip",
+     "bytes": 49785,
+     "sha256": "92b21154b299913b7ba34623638fbb4266a82cb2bc964fbe231c94aa01e424cf"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_3/fashion_stores.zip",
+     "bytes": 30591,
+     "sha256": "a60bc94864d481eff3bd1668b9f1590a36bd3a3e0e127f5e0a22f82b68e90b37"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_4/labour_demand.zip",
+     "bytes": 39255,
+     "sha256": "49553d6c450685aa85431ed4ffbf048b4dae80331ad52e6bdea3a7db67426c21"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_4/icecream_consumption.zip",
+     "bytes": 2737,
+     "sha256": "f34df8c17f1edd186ef53d392848452ff569acad69534ff1cdeff3f0269a9add"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_4/foreign_exchange_markets.zip",
+     "bytes": 42256,
+     "sha256": "f32d50988eb0f7f5cc8e99e13471701ad37ae24b94eebc0ee6c1ceb39bed317a"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_4/air_quality.zip",
+     "bytes": 3474,
+     "sha256": "83dfccb663cd2b451a7d2de6033a1c8017617dcdcdfc0ee8b5a7a0042bfb4ebf"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_5/returns_to_schooling.zip",
+     "bytes": 190334,
+     "sha256": "fcc9526c022d30a1125146233664eeb27a5b4d2b3b8377e2e5c159a4469b19e6"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_5/intertemporal_asset_pricing.zip",
+     "bytes": 69656,
+     "sha256": "f097049d7290f898021d22793212f7e1f5379bd09d242fb8d2dfed5b7a14f0de"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_7/unemployment_benefits.zip",
+     "bytes": 300649,
+     "sha256": "775ab4bcaca9b361718c7940cb2af371cde88cc91411c348cb0e6ede4fb28640"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_7/willingness_to_pay.zip",
+     "bytes": 5867,
+     "sha256": "cbdf4e0ef83dcd23103dbfaefa34334023ddf1dc8b07b4f41cd1075ffe5ba600"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_7/patents_and_R_and_D_expenditures.zip",
+     "bytes": 9296,
+     "sha256": "7559d69ff2a92486ffba6833ae12e930ce8a284e5e23f421f4ab7841d058404b"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_7/expenditures_on_alcohol_and_tobacco.zip",
+     "bytes": 277754,
+     "sha256": "a17405fe156d505f89c8f92a3512aca2e53adeccd843d6bc6a2de7eebd52021e"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_8/price-earnings_ratio.zip",
+     "bytes": 10308,
+     "sha256": "a8905ed87180d5c3493a236c948e2caa1b478146de70188a4b48a7420e636ae9"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_8/purchasing_power_parity.zip",
+     "bytes": 21537,
+     "sha256": "640e256de55735c5e30df395f29bb2980b56648a9356f0cc46edac0805e9454b"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_8/term_structure_of_interest_rates.zip",
+     "bytes": 47091,
+     "sha256": "004ee855fa5ef27d35f340b93fa9ba8f11f4f4387ecf55f16051f0f696b931de"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_8/daily_exchange_rates.zip",
+     "bytes": 148030,
+     "sha256": "d31404a6acf173440a6a64af3d7a45d4f0bbc2066edf4aa14af2254e1265d197"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_8/daily_returns.zip",
+     "bytes": 42345,
+     "sha256": "77125a89674869cfaaa6169bd627af98c5a013c64657651f990bf52f7134d7bc"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_8/quarterly_income.zip",
+     "bytes": 2591,
+     "sha256": "2da40eaa6d14d193f289267f6713e46a8eb196001f5258b31e334bd343e6c29f"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_9/spurious_regression_data.zip",
+     "bytes": 10975,
+     "sha256": "887b1bf5983a3e34a8237533fe602d2d80f2a18262b0719fbebd9ea9445d8288"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_9/money_demand_and_inflation.zip",
+     "bytes": 18952,
+     "sha256": "a44d4fe1f178ec08556e7a6a3cba155b658f6312cbb5184caca7682191367578"
+    },
+    {
+     "url": "https://www.wiley.com/legacy/wileychi/verbeek2ed/supp/chapter_10/NLS_individual_male_wages.zip",
+     "bytes": 146710,
+     "sha256": "b7a47b0c0bba7de57be0dc164d7aa003d30bf958e7d2efd103770fcb855b4729"
+    }
+   ]
+  },
+  "wodtke-zhou-causal-mediation": {
+   "module": "cma_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/causalMedAnalysis/repFiles/5bbdcc0987d33e315a2b1b4e03e2d547bea80002/data/Brader_et_al2008/Brader_et_al2008.dta",
+     "bytes": 35034,
+     "sha256": "ddcf9bcff88062ec2a71342302b71f2ccabc92cc2555d88be5f2e20caca1cd48"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/causalMedAnalysis/repFiles/5bbdcc0987d33e315a2b1b4e03e2d547bea80002/data/JOBSII/Jobs-NoMiss-Binary.dta",
+     "bytes": 40215,
+     "sha256": "a1a3e0965a090de1d96086e6d67d01d9e1ef08e9e7ba2a0996d2eb37cb0f59cd"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/causalMedAnalysis/repFiles/5bbdcc0987d33e315a2b1b4e03e2d547bea80002/data/NLSY79/nlsy79BK_ed2.dta",
+     "bytes": 1681265,
+     "sha256": "c0c034f21ba1200cca018419e60b4d326309f8dcde892e465d5a4fcd47bed231"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/causalMedAnalysis/repFiles/5bbdcc0987d33e315a2b1b4e03e2d547bea80002/data/Tatar/tatar.dta",
+     "bytes": 78832,
+     "sha256": "9fbd28d7859e6875e63f9f8eb0fdefe6b2549df75c9a176066d6b29ff69855af"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/causalMedAnalysis/repFiles/5bbdcc0987d33e315a2b1b4e03e2d547bea80002/data/plowUse/plowUse.dta",
+     "bytes": 96208,
+     "sha256": "64151097ab34542d59d0fe263e998c9753c32a110dfc7b0fbb7bfda301ef1dd8"
+    }
+   ]
+  },
+  "zivot-computational-finance": {
+   "module": "zcf_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/amznDailyPrices.rda",
+     "bytes": 16948,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/baDailyPrices.rda",
+     "bytes": 20700,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/costDailyPrices.rda",
+     "bytes": 20464,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/jwnDailyPrices.rda",
+     "bytes": 19496,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/msftDailyPrices.rda",
+     "bytes": 19248,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/sbuxDailyPrices.rda",
+     "bytes": 20204,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/sp500DailyPrices.rda",
+     "bytes": 22824,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/VanguardPrices.rda",
+     "bytes": 4023,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/amznDailyPrices2020.rda",
+     "bytes": 24040,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/baDailyPrices2020.rda",
+     "bytes": 46948,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/costDailyPrices2020.rda",
+     "bytes": 43476,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/jwnDailyPrices2020.rda",
+     "bytes": 49164,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/msftDailyPrices2020.rda",
+     "bytes": 47784,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/sbuxDailyPrices2020.rda",
+     "bytes": 45020,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/sp500DailyPrices2020.rda",
+     "bytes": 29236,
+     "sha256": null
+    },
+    {
+     "url": "https://raw.githubusercontent.com/ezivot/introcompfinr/b5bf61015a55928f8dd7c9a3e15f70e29348bdf2/data/VanguardPrices2020.rda",
+     "bytes": 12817,
+     "sha256": null
+    }
+   ]
   }
  },
- "recorded": "2026-12-04"
+ "recorded": "2026-12-07"
 }

@@ -1,0 +1,93 @@
+* Enders, Applied Econometric Time Series, 4th edition
+* GARCH Model of the Spread
+* Pages 136-141
+end(reset)
+cal 1960 1 4
+all 2012:4
+open data c:\aets4\chapter_2\quarterly.xls
+data(format=xls,org=obs)
+
+lab tbill r5 ; # 'T-bill' '5-year'
+gra(Footer='Figure 3.4 Short- and Long-Term Interest Rates',patterns, $
+vla='percent per year',key=below,nokbo) 2 ; # tbill ; # r5
+
+set y =  r5 - tbill
+box(constant,ar=2,ma=||1,7||,define=arma) y  / resids ; com rss = %rss
+cor(qstats,number=24,span=4) resids
+set r2 = resids**2
+cor(qstats,span=4) r2
+
+@bjident(print) r2
+lin r2 ; # constant r2{1 to 7}
+exc ; # r2{1 to 7}
+cdf chisqr %TRSQUARED 7
+lin(nopri) r2 ; # constant r2{1 to 7}
+exc ; # r2{1 to 7}
+
+
+garch(regressors,q=1,p=1,hseries=ht,resids=resids,piters=20,pmethod=simplex,method=bfgs) / y ; # constant y{1 2} %mvgavge{1 7}
+cor(qstats,span=4) resids
+
+set std_errs = resids/ht^.5
+cor(qstats,span=4) std_errs
+set std_errs2 = resids^2/ht
+cor(qstats,span=4) std_errs2
+cor(qstats,span=4,dfc=3) std_errs2
+@bjident std_errs2
+lin std_errs2 ; # constant std_errs2{1 to 2}
+exc ; # std_errs2{1 to 2}
+cdf chisqr %TRSQUARED 2
+
+garch(regressors,q=2,hseries=ht,resids=resids,piters=200,pmethod=simplex,method=bfgs) / y ; # constant y{1 2} %mvgavge{1 7}
+set std_errs = resids/ht^.5
+cor(qstats,span=4) std_errs
+set std_errs2 = resids^2/ht
+cor(qstats,span=4) std_errs2
+lin std_errs2 ; # constant std_errs2{1 to 4}
+exc ; # std_errs2{1 to 4}
+cdf chisqr %TRSQUARED 2
+
+garch(regressors,q=3,hseries=ht,resids=resids,piters=200,pmethod=simplex,method=bfgs) / y ; # constant y{1 2} %mvgavge{1 7}
+set std_errs = resids/ht^.5
+cor(qstats,span=4) std_errs
+set std_errs2 = resids^2/ht
+cor(qstats,span=4) std_errs2
+lin std_errs2 ; # constant std_errs2{1 to 4}
+exc ; # std_errs2{1 to 4}
+cdf chisqr %TRSQUARED 4
+dis "aic =" -2*%logl+2*%nreg
+dis "bic =" -2*%logl+%nreg*log(%nobs)
+
+garch(regressors,q=2,p=1,hseries=ht,resids=resids,piters=200,pmethod=simplex,method=bfgs) / y ; # constant y{1 2} %mvgavge{1 7}
+@bjident resids
+*nlpar(criterion=value,CVCRIT=.001)
+garch(regressors,q=1,p=2,hseries=ht,resids=resids,piters=200,pmethod=simplex,method=bfgs) / y ; # constant y{1 2} %mvgavge{1 7}
+
+set std_errs = resids/ht^.5
+cor(qstats,span=2) std_errs
+
+set std_errs2 = resids^2/ht
+cor(qstats,span=2) std_errs2
+
+garch(regressors,q=3,hseries=ht,resids=resids,piters=200,pmethod=simplex,method=bfgs) / y ; # constant y{1 2} %mvgavge{1 7}
+box(constant,ar=2,ma=||1,7||,define=arma) y  / resids
+do i= 1962:1,2012:4
+ forecast(model=arma,from=i,to=i,results=fores,nostatic)
+end do
+
+set low =  fores(1) - 2*ht{-1}^.5
+set high = fores(1) + 2*ht{-1}^.5
+
+label fores(1) low high; # 'Forecast' '... -2std. devs' '... +2std. devs'
+
+gra(patterns) 3 ; # fores(1) 1964:1 * ; # low 1964:1 * 2 ; # high 1964:1 * 2
+*gra(patterns,hea='Figure 3.8: Forecasts of the Spread',key=below,nokbo) 3 ; # y 1962:1 * ; # low / 2 ; # high / 2
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,32 @@
+end(reset)
+all 25
+com reps = 100
+set responses = 0.
+
+spg(hfi=2,vfi=1,foo='Figure 7.12 Impulse Responses from a TAR Model')
+do figs = 1,2
+   set eps = 1.
+   if figs == 2 ; set eps = 4
+
+   set y = eps  ; set z = 0.
+   do i = 1,reps
+      set eps 2 25 = %ran(1)
+      set(first=eps(1)) y = %if(y{1}<0,0.1*y{1},0.9*y{1}) + eps
+      set(first=0) z = %if(z{1}<0,0.1*z{1},0.9*z{1}) + eps
+      do j = 1,25
+         com responses(j) = responses(j) + y(j) - z(j)
+      end do j
+   end do i
+
+   set responses = responses/reps
+
+   set geo = 0.9^(t-1)
+   if figs == 2 ; set geo = 4*0.9^(t-1)
+   labels responses geo ; # 'Responses' 'Geometric'
+   com hea = 'Panel a: Responses to a 1-unit Shock'
+   if figs==2; com hea = 'Panel b: Responses to a 4-unit Shock'
+   gra(patterns,key=below,nokbo,hea=hea) 2 ; # responses ; # geo
+
+end do figs
+spg(done)
+

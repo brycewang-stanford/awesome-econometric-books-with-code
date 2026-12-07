@@ -1,0 +1,15 @@
+end(reset)
+OPEN DATA "C:\AETS4\Chapter_2\y_break.xls"
+ALL 150
+DATA(FORMAT=XLS,ORG=COLUMNS) 1 150 ENTRY y_break
+
+set y = y_break
+source c:\threshold.src
+set thresh = t
+
+seed 2008
+@threshtest(thresh=thresh,nreps=5000,trim=.15,graph) y ; # constant y{1}
+
+@baiperron(minspan=8,maxbreaks=5,tests) y
+#  y{1} constant
+

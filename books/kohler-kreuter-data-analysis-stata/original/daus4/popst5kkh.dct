@@ -1,0 +1,8 @@
+dictionary using popst5.raw { 
+  str22 state
+  area
+  pop_total
+  pop_male
+  pop_female
+  pop_dens
+ }

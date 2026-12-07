@@ -1,0 +1,55 @@
+
+* Enders, Applied Econometric Time Series, 4th edition
+* Panel Unit Root Tests
+* Page 219
+cal 1980 1 4
+all 2008:1
+open data c:\aets3\chapter_4\panel.xls
+data(format=xls,org=obs)
+tab
+sou c:\winrats\uradf.src
+* Determines the various lag lengths
+dofor i = australia canada france germany japan netherlands uk us
+	log i / lx
+	sou c:\uradf.src
+	@uradf(criterion=reduction,maxlag=8) lx
+end dofor
+com lags = ||5,6,3,1,3,1,1,3||
+*dis lags(1,2)
+
+dofor i = australia canada france germany japan netherlands uk us
+log [series]i / lx ; dif lx / dlx
+lin(noprint) dlx ; # lx{1} dlx{1 to lags(1,i)} constant
+    dis %LABEL([series]i) lags(1,i) %beta(1) %tstats(1)
+end dofor
+*********
+
+* Correlations
+log france / lx ; dif lx / dlx
+lin(noprint) dlx / resids_f ; # dlx{1 to 3} lx{1} constant
+
+log Germany / lx ; dif lx / dlx
+lin(noprint) dlx / resids_g ; # dlx{1 } lx{1} constant
+cross resids_f resids_g
+
+
+set aver = (log(australia)+log(canada)+log(france)+log(germany)+log(japan)+log(netherlands)+log(UK)+log(US))/8
+
+dofor i = australia canada france germany japan netherlands uk us
+set lx = log([series]i) - aver ; dif lx / dlx
+lin(noprint) dlx ; # lx{1} dlx{1 to lags(1,i)} constant
+    dis %LABEL([series]i) lags(1,i) %beta(1) %tstats(1)
+end dofor
+
+*********
+sou(echo) c:\winrats\urauto.src
+dofor i = australia canada france germany japan netherlands uk us
+log [series]i / lx ; dif lx / dlx
+
+  dis %LABEL([series]i) lags(1,i)
+
+  @urauto(lags=lags(1,i)) lx
+
+end dofor
+
+

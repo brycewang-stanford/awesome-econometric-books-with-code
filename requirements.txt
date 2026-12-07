@@ -1,6 +1,9 @@
 statspai>=1.47.0
 wooldridge>=0.4.5
 pyreadr          # Mastering 'Metrics Table 6.2 (twins data from an R package)
+rdata            # R time series (ts) from CRAN packages, with their dates
+xlrd             # Enders' data: old Excel .xls files
+certifi          # Chan–Koop data: a server whose root certificate macOS Python lacks
 numpy
 pandas
 matplotlib

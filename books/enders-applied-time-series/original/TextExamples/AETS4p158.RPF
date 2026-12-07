@@ -1,0 +1,143 @@
+
+* Enders, Applied Econometric Time Series, 4th edition
+* NYSE
+* Pages 158-165
+end(reset)
+CAL(daily) 2000 1 3
+all 2012:7:16
+open data c:\aets4\chapter_3\nyse(returns).xlsx
+data(org=obs,format=xlsx)
+source(echo) c:\aets4\chapter_3\myqplot.src
+
+
+/*
+This was used to fill in the raw data
+open data c:\aets4\chapter_3\nyse(100).xlsx
+data(org=obs,format=xlsx)
+*tab
+*set x = %if(%valid(return),return,return{1})
+*set rate = 100*(log(x)-log(x{1}))
+*set rate = %if(%valid(rate),rate,0.)
+*pri / return rate
+
+*/
+
+*grparm header 20 subheader 15 footer 5
+
+GRPARM(FONT='Times New Roman')  HEADER * HLABEL *  vla * footer 20 AXISLABELING  *
+open styles c:\aets4\chapter_3\figures\thinlines.txt
+grparm(import=styles)
+
+gra(footer='Figure 3.3: Percentage Change in the NYSE US 100: (Jan 4, 2000 - July 16, 2012)',vla='percentage change',patterns) 1
+# rate
+
+source c:\aets4\chapter_3\myhistogram.src
+stat(noprint) rate ; set standard = (rate-%mean)/%variance**.5
+*@histogram(distri=normal,maxgrid=35,stats,count) standard
+@histogram(distri=normal,maxgrid=50) standard
+
+cor(qstats,number=25,span=5) rate
+   @bjident rate
+
+box(constant,ma=1,noprint) rate 2000:1:6 * resids; @bic
+box(constant,ma=2,noprint) rate 2000:1:6 * resids; @bic
+box(constant,ar=1,noprint) rate 2000:1:6 * resids; @bic
+box(constant,ar=2,noprint) rate 2000:1:6 * resids; @bic
+dis 'aic = ' -2*%logl+2*%nreg 'bic = ' -2*%logl+%nreg*log(%nobs)
+
+box(constant,ar=2) rate / resids  ; @bic
+@bjident resids
+cor(qstats,number=25,span=5) resids
+set r2 = resids**2
+@bjident(print) r2
+cor(qstats,number=25,span=5) r2
+lin r2 ; # constant r2{1 to 5}
+exc ; # r2{1 to 5}
+lin r2 ; # constant r2{1 to 1}
+exc ; # r2{1 to 1}
+
+* Normality
+garch(regressors,q=1,p=1,resids=resids,hseries=ht) / rate ; # constant rate{1 2}
+dis 'aic = ' -2*%logl+2*(%nreg) 'bic = ' -2*%logl+(%nreg)*log(%nobs)
+set std_err = resids/ht^.5
+set std_2 = std_err^2
+dis 3268*1.000435876
+
+* T-distribition
+garch(regressors,q=1,p=1,distrib=t,resids=resids,hseries=ht) / rate ; # constant rate{1 2}
+dis 'aic = ' -2*%logl+2*(%nreg) 'bic = ' -2*%logl+(%nreg)*log(%nobs)
+set std_err2 = resids/ht^.5
+set std_22 = std_err2^2
+tab / std_err std_2 std_err2 std_22
+dis 3268*0.987005241
+
+*** THE IGARCH
+garch(distrib=t,regressors,i=drift,p=1,q=1,piters=200) / rate ; # constant rate{1 2}
+dis 'aic = ' -2*%logl+2*(%nreg-1) 'bic = ' -2*%logl+(%nreg-1)*log(%nobs)
+
+* Others
+garch(regressors,i=drift,p=1,q=2,piters=200,dist=t) / rate ; # constant rate{1 2}
+garch(regressors,i=drift,p=2,q=1,dist=t) / rate ; # constant rate{1 2}
+garch(regressors,i=drift,p=1,q=1,dist=t) / rate ; # constant rate{1 2} %garchv
+garch(q=12,hseries=ht,resids=resids,regressors) / rate ; # constant  rate{1 2}
+
+ * Return to IGARCH
+garch(distrib=t,regressors,i=drift,p=1,q=1,piters=200,resids=resids,hseries=ht) / rate ; # constant rate{1 2}
+set std_err = resids/ht^.5
+cor(number=15,qstats,span=5,dfc=2) std_err
+set std_err2 = resids^2/ht
+cor(number=15,qstats,span=5) std_err2
+@bjident std_err2
+lin std_err2 ; # constant std_err2{1 to 2}
+exc ; # std_err2{1 to 2}
+TEST
+# 1 2 3
+# 1 0 0
+
+* Leverage Effects
+lin std_err2 ; # constant std_err{1 2}
+exc ; # std_err{1 2}
+
+set d1 = %if(resids{1}<0,1,0)
+lin std_err2 ; # constant d1{1 2 3}
+exc ; # d1{1 2 3}
+
+set d1_plus = (1-d1)*resids{1}
+set d1_minus = d1*resids{1}
+lin std_err2; # constant d1 d1_minus d1_plus
+
+*TARCH
+garch(dist=t,q=1,p=1,hseries=ht,resids=resids,reg,asymmetric) / rate ; # constant rate{1 2}
+* EGARCH
+garch(dist=t,p=1,q=1,exp,asymmetric,hseries=ht,resids=resids,regressors,piters=200) / rate ; # constant rate{1 2}
+RESTRICT 1
+# 5 7
+# 1 1 0
+
+com aic = -2*%logl + 2*(%nreg) ; dis 'aic = ' aic
+com sbc = -2*%logl + (%nreg)*log(%nobs) ; dis 'sbc = ' sbc
+set std_err2 = resids^2/ht
+lin std_err2 ; # constant std_err2{1}
+exc ; # std_err2{1}
+
+
+@qplot(title="Figure 3.14 Checks for Normality") std_err
+gra(footer='Figure 3.15: The Estimated Variance') 1 ; # ht
+
+cor(number=15,qstats,span=5) stdu
+set std_err2 = resids^2/ht
+cor(number=15,qstats,span=5) std_err2
+@histogram(distri=normal,maxgrid=50,stats) std_err
+
+
+
+
+
+
+
+
+
+
+
+
+

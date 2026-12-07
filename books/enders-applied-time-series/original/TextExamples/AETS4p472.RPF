@@ -1,0 +1,94 @@
+*  LSTAR Break
+end(reset)
+all 250
+open c:\aets4\chapter_7\lstarbreak.xls
+data(format=xls,org=obs)
+
+/*
+seed 2003
+set eps = %ran(1)
+set theta = 1/(1+exp(-.075*(t-100.)))
+set(first=2.) y = 1 + 3*theta + 0.5*y{1} + eps
+pri / y
+*/
+
+*gra(foo='Figure 7.11 A Simulated LSTAR Break',noaxis) 1 ; # y
+@baiperron(minspan=8,maxbreaks=4,tests,nfix=1) y
+#  y{1} constant
+set d1 = %if(t.le.52,0,1)
+set d2 = %if(t.le.91,0,1)
+set d3 = %if(t.le.103,0,1)
+set d4 = %if(t.le.142,0,1)
+lin y ; # constant d1 d2 d3 d4
+prj fitted
+gra(foo='Figure 7.14 A Simulated LSTAR Break',noaxis,pattens) 2 ; # fitted ; # y
+
+lin y / resids; # constant y{1}
+set time = t ; set t2 = time^2 ; set t3 = time^3
+lin resids ; # constant y{1} time t2 t3
+exclude(form=chisquated) ; # time t2 t3
+* Which is that same as
+*lin(noprint) y ; # constant y{1} time t2 t3
+*exclude(form=chisquated) ; # time t2 t3
+
+lin(noprint) y / resids; # constant y{1}
+com a0 = b0 = %beta(1), a1 = %beta(2)
+nonlin a0 a1 b0 gamma c
+frml lstar y = a0 + a1*y{1} + b0/(1+exp(-gamma*(t-c)))
+com c = 75., gamma = 1.
+nlls(frml=lstar,iterations=200) y / resids
+set fitted_2 = (a0 + b0/(1+exp(-gamma*(t-c))))/(1-a1)
+
+Grparm keylab 20
+labels y fitted fitted_2 ; # 'Series' 'Bai-Perron' 'Logistic'
+spg(hfi=2,vfi=1,hea='Figure 7.14 A Simulated LSTAR Break')
+   gra(noaxis,patterns,key=below,nokbo,hea='Panel a: Bai-Perron Breaks') 2
+   # fitted ; # y / 2
+   gra(noaxis,patterns,key=below,nokbo,hea='Panel b: Logistic Break') 2
+   # fitted_2 ; # y / 2
+spg(done)
+
+
+lin(noprint) y ; # constant y{1}
+com a0 = b0 = %beta(1), a1 = %beta(2), gamma = 1
+
+com rss_min = %rss
+set rss = 0.
+
+do ic = 33,162
+  nonlin a0 a1 b0 gamma
+  frml lstar y = a0 + a1*y{1} + b0/(1+exp(-gamma*(t-ic)))
+  nlls(frml=lstar,iterations=200,noprint) y
+  if %converged==1.and.%rss<rss_min
+      com c_min = ic , g_min = gamma, rss_min = %rss
+  dis ic %rss %converged rss_min
+  com rss(ic) = %rss
+end do
+
+
+gra 1; # rss 34 143
+nonlin a0 a1 b0 gamma
+frml lstar y = a0 + a1*y{1} + b0/(1+exp(-gamma*(t-c_min)))
+com gamma = g_min
+nlls(frml=lstar,iterations=200) y
+
+set theta = 1 - exp(-.005*(t-100.)^2)
+set(first=8.) y = 1 + 5*theta + 0.5*y{1} + eps
+gra(hea='A Simulated ESTAR Break') 1 ; # y
+
+lin(noprint) y ; # constant y{1}
+com a0 = b0 = %beta(1), a1 = %beta(2)
+com c = 50., gamma = 1.
+
+nonlin a0 a1 b0 gamma c c.ge.20
+frml lstar y = a0 + a1*y{1} + b0*(1-exp(-gamma*(t-c)^2))
+nlls(frml=lstar,iterations=5,method=simplex) y
+nlls(frml=lstar,iterations=200) y
+
+nonlin a0 a1 b0 gamma c
+frml lstar y = a0 + a1*y{1} + b0*(1-exp(-gamma*(t-c)^2))
+com c = 90., gamma = .01 , a1 = .6 , a0 = 1.5, b0 = 2.5
+nlls(frml=lstar,iterations=200) y
+
+*********
+end(reset)

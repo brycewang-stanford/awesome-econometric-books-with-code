@@ -1,0 +1,254 @@
+# aed_ch02.inp March 2021 For Gretl
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+# Output file that contains both commands and results
+outfile aed_ch02.txt
+
+############# OVERVIEW OF aed_ch02.do ##############
+
+# Gretl Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analyis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_EARNINGS.DTA
+#   AED_REALGDPPC.DTA  
+#   AED_HEALTHCATEGORIES.DTA
+#   AED_FISHING.DTA
+#   AED_MONTHLYHOMESALES.DTA
+# in your directory
+
+###########
+
+# This STATA does analysis for Chapter 2
+#   2.1 SUMMARY STATISTICS FOR NUMERICAL DATA 
+#   2.2 CHARTS FOR NUMERICAL DATA
+#   2.3 CHARTS FOR NUMERICAL DATA BY CATEGORY
+#   2.4 SUMMARY AND CHARTS FOR CATEGORICAL DATA
+#   2.5 DATA TRANSFORMATION
+#   2.6 DATA TRANSFORMATION FOR TIME SERIES DATA
+ 
+########### DATA DESCRIPTION
+
+# (1) Annual Earnings for 191 women aged 30 years in 2010 Full-time workers
+#     191 observations on 4 variables
+# (2) U.S. quarterly GDP and related data from 1959Q1 to 2020Q1
+#     245 Observations on 11 variables
+# (3) U.S. Health Expenditures in 2018
+#     11 Observations on 2 variables
+# (4) Fishing site data 
+#     1182 observations on 17 variables
+# (5) Monthly existing home sales in the U.S. 1999 - 2015 
+#     193 observations on several variables
+
+
+##### 2.1 SUMMARY STATISTICS FOR NUMERICAL DATA 
+
+# Read in data
+# Gretl treats a file ending with .DTA as being in Stata dataset format 
+open AED_EARNINGS.DTA
+summary --simple
+
+# Table 2.1 - detailed summary
+summary earnings
+
+# Figure 2.1 - skip as lengthy code
+
+# Figure 2.2
+boxplot earnings --output=display
+# Save plot as a png graphics file 
+boxplot earnings --output=aed02fig2.png 
+
+# Figure 2.3 - skip as lengthy code
+
+##### 2.2 CHARTS FOR NUMERICAL DATA 
+
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+open AED_EARNINGS.DTA
+summary --simple
+
+# Table 2.2
+series earningsrange = int(earnings/15000)
+discrete earningsrange
+freq earningsrange 
+
+# Histogram
+# Note that only relative frequencies are given - there is no frequency option
+
+# To see plot interactively in separate Gretl graph window
+freq earnings --show-plot
+# To save plot to file
+freq earnings --plot=aed02fig2graph1.png 
+
+# Figure 2.4 - histogram
+freq earnings --show-plot --min=0 --binwidth=15000 
+freq earnings --show-plot --min=0 --binwidth=7500  
+
+# Figure 2.5 - kernel density
+matrix d = kdensity(earnings,1)
+gnuplot 2 1 --matrix=d --with-lines --suppress-fitted --output=display 
+# Save as file
+gnuplot 2 1 --matrix=d --with-lines --suppress-fitted --output=aed02fig5.png 
+
+#### TIme Series Plot
+ 
+# Read in data for Figure 2.6
+open AED_REALGDPPC.DTA
+summary --simple
+
+# Figure 2.6 - without good titles
+gnuplot realgdppc quarter --with-lines --suppress-fitted --output=display
+
+# Figure 2.6 - with good titles
+gnuplot realgdppc quarter --with-lines --suppress-fitted \
+  {set title "Example of line plot"; \
+  set xlabel 'Quarter'; set ylabel 'Real GDP per capita in 2012 $';} \
+   --output=display
+  
+# Lengthier with headers etcetera if more than one series plotted
+# This is the template where here I use variables realgdppc quarter
+string title = "My title"
+string xname = "My x-variable"
+string yname = "My y-variable"
+list plotmat = realgdppc quarter
+plot plotmat
+    options with-lines fit=none
+    literal set linetype 3 lc rgb "#0000ff"
+    literal set nokey
+    printf "set title \"%s\"", title
+    printf "set xlabel \"%s\"", xname
+    printf "set ylabel \"%s\"", yname
+end plot --output=display
+
+# Figure 2.6 with axis labels
+string title = "Example of line plot"
+string xname = "quarter"
+string yname = "Real GDP per capita in 2012 $"
+list plotmat = realgdppc quarter
+plot plotmat
+    options with-lines fit=none
+    literal set linetype 3 lc rgb "#0000ff"
+    literal set nokey
+    printf "set title \"%s\"", title
+    printf "set xlabel \"%s\"", xname
+    printf "set ylabel \"%s\"", yname
+end plot --output=display    
+
+#### 2.3 CHARTS FOR NUMERICAL DATA BY CATEGORY
+
+# Read in data for Figure 2.7
+open AED_HEALTHCATEGORIES.DTA
+summary --simple
+
+# Table 2.3 - lists data
+# But Gretl does not print side by side
+print category 
+print expenditures
+
+# Figure 2.7 - not yet done
+# set terminal pngcairo font "arial,10" size 500,500
+# set output 'barchart.png'
+# set boxwidth 0.75
+# set style fill solid
+# set title "Population of Australian cities (millions), as of June 2012"
+# plot "population.dat" using 2:xtic(1) with boxes
+    
+# For pie charts and column charts use gnuplot
+# plot "population.dat" using 2:xtic(1) with boxes
+# graph bar expenditures, over(category)  // default is hard to read
+# graph bar expenditures, over(category, label(angle(45)) sort(expenditures) descending) ///
+   ytitle("Expenditures (in $ billions)") 
+
+# Figure 2.8 - more complicated as uses Stata spatial data commands
+
+#### 2.4 SUMMARY AND CHARTS FOR CATEGORICAL DATA
+
+# Read in data for Figure 2.9
+# Read in data for Figure 2.7
+open AED_FISHING.DTA
+summary --simple
+
+# Table 2.4
+freq mode
+
+# Figure 2.9
+# Pie charts not available
+
+#### 2.5 DATA TRANSFORMATION
+
+# Read in data for Figure 2.10
+clear
+open AED_EARNINGS.DTA
+genr lnearns = ln(earnings)
+summary earnings lnearns --simple
+
+freq earnings
+
+## Figure 2.10
+# More complicated requires min and bandwidth
+freq earnings --min=0 --binwidth=10000 --show-plot
+freq lnearns --show-plot 
+
+#### 2.6 DATA TRANSFORMATIONS FOR TIME SERIES DATA 
+
+# Read in data for Figure 2.11
+open AED_MONTHLYHOMESALES.DTA
+summary --simple
+# keep if year >= 2005
+
+## Figure 2.11 - panel A simple
+gnuplot exsales exsales_ma11 month --with-lines --suppress-fitted --output=display
+
+# Figure 2.11 - panel A with axis labels
+string title = "Example of moving average"
+string xname = "Month"
+string yname = "Monthly home sales"
+list plotmat = exsales exsales_ma11 month
+plot plotmat
+    options with-lines fit=none
+    literal set linetype 3 lc rgb "#0000ff"
+    literal set nokey
+    printf "set title \"%s\"", title
+    printf "set xlabel \"%s\"", xname
+    printf "set ylabel \"%s\"", yname
+end plot --output=display   
+
+## Figure 2.11 - panel B simple
+gnuplot exsales exsales_sa month --with-lines --suppress-fitted --output=display
+
+# Figure 2.11 - panel B with axis labels
+string title = "Example of seasonal adjustment"
+string xname = "Month"
+string yname = "Monthly home sales"
+list plotmat = exsales exsales_sa month
+plot plotmat
+    options with-lines fit=none
+    literal set linetype 3 lc rgb "#0000ff"
+    literal set nokey
+    printf "set title \"%s\"", title
+    printf "set xlabel \"%s\"", xname
+    printf "set ylabel \"%s\"", yname
+end plot --output=display 
+
+# Read in data for Figure 2.12
+open AED_REALGDPPC.DTA
+summary --simple
+
+## Table 2.5 data 
+# list gdp realgdp gdppc realgdppc gdpdef pop year in 1, clean
+# list gdp realgdp gdppc realgdppc gdpdef pop year in l, clean
+
+## Figure 2.12 - panel A simple
+gnuplot gdp realgdp quarter --with-lines --suppress-fitted --output=display
+
+## Figure 2.12 - panel B simple
+gnuplot gdppc realgdppc quarter --with-lines --suppress-fitted --output=display
+
+# Close output file
+outfile - close
+# Exit Gretl
+quit
+

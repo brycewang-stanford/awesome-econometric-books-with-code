@@ -1,0 +1,20 @@
+end(reset)
+cal(q) 1970:1
+OPEN DATA "C:\AETS4\Chapter_5\figures\TERRORISM.xls"
+DATA(FORMAT=XLSx,ORG=COLUMNS)
+
+*tab
+spg(hfi=1,vfi=2,footer='Figure 5.1 Domestic and Transnational Terrorism')
+	gra(Hea='Panel (a): Domestic Incidents',vla='incidents per quarter') 1 ; # Domestic
+	gra(Hea='Panel (b): Transnational Incidents',vla='incidents per quarter') 1 ; # transnational
+spg(done)
+
+lin transnational ; # constant transnational{1 to 2}
+
+@baiperron(minspan=8,maxbreaks=5,tests) transnational
+# constant transnational{1 2}
+
+@baiperron(minspan=8,maxbreaks=5,tests,nfix=2) transnational
+#  transnational{1 2} constant
+@baiperron(minspan=8,maxbreaks=4,tests,nfix=2) transnational
+#  transnational{1 2} constant

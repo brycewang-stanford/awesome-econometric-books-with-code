@@ -1,0 +1,22 @@
+mean and variance of dyt -0.006319 0.003109  kurtosis :    19.45 
+dyt and yt were scaled by : 0.05576 
+        Integration by Simpson in    33.00   points
+ integration limits inf and sup for alpha :   0.3000    1.300 
+ integration limits inf and sup for omega :   0.2000   0.6500 
+ number of lags on u^2                 :    3.000 
+
+
+Elapsed time in seconds:   0.2800 
+E(bl|y)   = -0.001571   0.3403 
+EC(bl|y)  = 0.0007044  0.06925 
+t-stat   =   -2.230    4.914 
+E(sig2|y)      =   0.9814 
+Schwarz        =    5.945 
+E(alpha|y)         =   0.6919 
+Sd(alpha|y)        =   0.1340 
+E(omega|y)         =   0.4146 
+Sd(omega|y)        =  0.05233 
+Cov(alpha,omega|y) = -0.003627   Corr(alpha,omega|y) =  -0.5173 
+Kurtosis (truncated) =    4.509 
+ 
+Graphs (return = no)

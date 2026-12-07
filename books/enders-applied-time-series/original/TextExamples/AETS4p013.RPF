@@ -1,0 +1,42 @@
+all 30
+seed 2011
+set eps = %ran(.1)
+set y = 1 ; set z = 1
+grparm header 20 subheader 15
+
+spg(hfi=2,vfi=3,hea='Figure 1.2 Convergent and Nonconvergent Sequences')
+grparm    header 30
+
+	set y 2 * = 0.9*y{1}+eps
+	set z 2 * = 0.9*z{1}
+	gra(patterns,hea='Panel (a)   y(t) = 0.9y(t-1)') 2 ; # y  ; # z
+
+	set y 2 * = -0.5*y{1}+eps
+	set z 2 * = -0.5*z{1}
+	gra(patterns,hea='Panel (c)   y(t) = -0.5y(t-1)') 2 ; # y  ; # z
+
+	set y 2 * = 1.2*y{1}+eps
+	set z 2 * = 1.2*z{1}
+	gra(patterns,hea='Panel (e)   y(t) = 1.2y(t-1)') 2 ; # y  ; # z
+
+	set y 2 * = 0.5*y{1}+eps
+	set z 2 * = 0.5*z{1}
+	gra(patterns,hea='Panel (b)   y(t) = 0.5y(t-1)') 2 ; # y  ; # z
+
+	set y 2 * = y{1}+eps
+	gra(patterns,hea='Panel (d)   y(t) = y(t-1)') 1 ; # y
+
+
+	set y 2 * = -1.2*y{1}+eps
+	set z 2 * = -1.2*z{1}
+	gra(patterns,hea='Panel (f)   y(t) = -1.2y(t-1)') 1 ; # y
+spg(done)
+
+
+
+
+
+
+
+
+

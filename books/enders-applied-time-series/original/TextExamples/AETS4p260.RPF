@@ -1,0 +1,12 @@
+end(reset)
+cal(q) 1970:1
+OPEN DATA "C:\AETS4\Chapter_5\figures\Terrorism.xls"
+DATA(FORMAT=XLS,ORG=COLUMNS)
+
+*tab
+spg(hfi=1,vfi=2,footer='Figure 5.1 Domestic and Transnational Terrorism')
+	gra(Hea='Panel (a): Domestic Incidents',vla='incidents per quarter') 1 ; # Domestic
+	gra(Hea='Panel (b): Transnational Incidents',vla='incidents per quarter') 1 ; # transnational
+spg(done)
+
+lin transnational ; # constant transnational{1 to 2}

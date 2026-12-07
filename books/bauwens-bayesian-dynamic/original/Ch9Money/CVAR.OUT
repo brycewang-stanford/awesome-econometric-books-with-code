@@ -1,0 +1,73 @@
+ 7/12/96 at 17:16:05
+CVAR (BELGIUM MONEY DEMAND)
+
+number of observations       28.000000 
+
+w0
+       1.0233051        1.5912698       0.10346465 
+       1.5912698        2.5769253       0.17799798 
+      0.10346465       0.17799798      0.015544785 
+
+w1
+      0.78183723        1.2007693      0.078569460 
+       1.2007693        1.9233296       0.13510974 
+     0.078569460       0.13510974      0.011952589 
+
+l0 l1       10.000000        11.500000 
+
+beta
+      -1.0000000 
+       1.0000000 
+      -3.0000000 
+
+teta_i       1.0000000       -3.0000000 
+
+===============================================================================
+ MAXLIK Version 4.0.15                                       7/12/96   5:16 pm
+===============================================================================
+
+return code =    0
+normal convergence
+
+Mean log-likelihood        0.387730
+Number of cases     28
+
+Covariance matrix of the parameters computed by the following method:
+Inverse of computed Hessian
+
+Parameters    Estimates     Std. err.  Est./s.e.  Prob.    Gradient
+------------------------------------------------------------------
+P01              0.8757        0.0848   10.324   0.0000      0.0000
+P02             -3.2279        1.0660   -3.028   0.0012      0.0000
+
+Correlation matrix of the parameters
+   1.000  -0.886
+  -0.886   1.000
+
+Number of iterations    6
+Minutes to convergence     0.00650
+teta_c
+      0.87569767 
+      -3.2279433 
+n=       10050.000 
+ 7/12/96 at 17:16:06
+
+js-th save done       1.0000000 
+ 7/12/96 at 17:17:46
+last draw
+      0.76957422 
+      -2.3171405 
+
+Posterior results by Gibbs:
+initial value and integration bounds
+      0.87569767       0.50000000        1.5000000 
+      -3.2279433       -12.000000        4.0000000 
+Trapezoidal rule with        33.000000  points
+number of draws used for results       10000.000 
+posterior means and st. dev.
+      0.94066087       0.16971136       0.94003053       0.16890646 
+      -3.8678854        2.1677799       -3.8641014        2.1553012 
+posterior correlation matrix
+       1.0000000      -0.78922159 
+     -0.78922159        1.0000000 
+hit ENTER

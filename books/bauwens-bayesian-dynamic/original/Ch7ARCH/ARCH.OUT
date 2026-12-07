@@ -1,0 +1,18 @@
+graphe de ys ?
+   nt =    378.0 
+mean and variance of yt   -0.1142    1.008   kurtosis :    19.29 
+yt was scaled by :  0.05576 
+        Integration by Simpson using    33.00   points
+ integration bounds inf and sup for alpha :   0.1500   0.7500 
+ int‚gration bounds inf and sup for omega :   0.1500   0.6500 
+ numbrer of lags on y^2                 :    3.000 
+
+
+E(alpha|y)         =   0.4179 
+Sd(alpha|y)        =  0.07873 
+E(omega|y)         =   0.3844 
+Sd(omega|y)        =  0.05415 
+Cov(alpha,omega|y) = -0.002434   Corr(alpha,omega|y) =  -0.5710 
+Kurtosis (truncated) =    6.298 
+ 
+Graphs (return = no)

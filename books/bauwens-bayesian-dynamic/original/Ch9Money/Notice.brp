@@ -1,0 +1,42 @@
+
+                  NOTICE ABOUT THE PC VERSION OF BRP.                 
+
+1. Contents of the diskette.
+
+     The diskette is for use on an AT computer. It contains:
+-the executable module BRP.EXE, taking roughly 550K of central memory. 
+You need an AT with 640K memory and an 80287 math coprocessor  to  run 
+the program.
+-a batch file X.BAT for running the program. You have to prepare  your 
+BRP command file and give it a name with any  prefix  and  the  suffix 
+.DAT . Then you run the program by entering the command:
+X prefix 
+where prefix is the prefix of your command file. The results  will  be 
+stored in a file prefix.OUT, and other  files  if  required.  All  the 
+files (including BRP.EXE) are supposed to be in the current directory, 
+but you  can  easily  change  X.BAT  if  you  want  to  organise  this 
+differently.
+-one BRP command file,  W.DAT,  and  the  corresponding  output  file, 
+W.OUT, as an example and to check the program on your PC. Execution of 
+this example takes a few minutes.
+-the source files (with the extension .FOR) and the  file  BRPLINK.BAT 
+which was used for linking the program, in case you  want  to  compile 
+and produce a new version of BRP.EXE.
+
+2. User's manual and contents of the program.
+
+     The user's manual is the same as for the  mainframe  version,  ie 
+Bayesian Regression Program (BRP) User's Manual, CORE Computing Report 
+81-A-01, January 1981, available upon request.
+However, the PC version does  not  include  all  the  options  of  the 
+mainframe version. We had to  reduce  the  size  of  the  program  for 
+running on a PC. We have excluded the  following  model  commands:  BH 
+(but you can use PS as well), EV, IV, FI and SU. We have also excluded 
+the possibility to compute 3-1  or  3-0  poly-t  distributions,  which 
+affects PS and TU among the remaining model commands,  ie  it  is  not 
+possible to use them with a Student prior.
+We are sorry for these limitations, but we could not use overlays with 
+our present version of Fortran.
+
+                              Luc Bauwens.
+

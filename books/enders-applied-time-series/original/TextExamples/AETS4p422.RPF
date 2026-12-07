@@ -1,0 +1,33 @@
+all 200
+seed 2001
+set eps = %ran(1)
+set ar = eps
+set ar 2 * = .7*ar{1} + eps
+set gar = eps
+set gar 2 * = .7*gar{1} - .06*gar{1}**2 + eps
+set bl = eps
+set bl 2 * = (.7-.3*eps{1})*bl{1} + eps
+set tar = eps
+set tar 2 * = %if(tar{1}>0,.3*tar{1}+eps,.7*tar{1}+eps)
+com ax = 5
+spg(hfi=2,vfi=2,foo='Figure 7.2: Comparison of Linear and Nonlinear Processes')
+gra(hea='Panel a: AR',max=3,min=-ax,noaxis) 1 ; # ar
+gra(hea='Panel c: Bilinear',max=3,min=-ax,noaxis) 1 ; # bl
+gra(hea='Panel b: GAR',max=3,min=-ax,noaxis) 1 ; # gar
+gra(hea='Panel d: TAR',max=3,min=-ax,noaxis) 1 ; # tar
+spg(done)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

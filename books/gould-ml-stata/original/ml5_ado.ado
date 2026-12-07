@@ -1,0 +1,97 @@
+program ml5_ado
+	version 9.1
+	MyCopy make_lmybipoisson_mlib.do
+	MyCopy make_mynormal_lf_m.do
+	MyCopy mlbook5.hlp
+	MyCopy mybipoisson.ado
+	MyCopy mybipoisson_p.ado
+	MyCopy mycox1_d0.ado
+	MyCopy mycox2_d0.ado
+	MyCopy mycox.ado
+	MyCopy mycox.hlp
+	MyCopy mylogit.ado
+	MyCopy mylogit_d2.ado
+	MyCopy mylogit.hlp
+	MyCopy mylogit_lf2.ado
+	MyCopy mylogit_lf.ado
+	MyCopy mynonlin_lf.ado
+	MyCopy mynormal0.ado
+	MyCopy mynormal10.ado
+	MyCopy mynormal11.ado
+	MyCopy mynormal12.ado
+	MyCopy mynormal13.ado
+	MyCopy mynormal14.ado
+	MyCopy mynormal1.ado
+	MyCopy mynormal1_gf0.ado
+	MyCopy mynormal1_lf.ado
+	MyCopy mynormal2.ado
+	MyCopy mynormal2_lf.ado
+	MyCopy mynormal3.ado
+	MyCopy mynormal4.ado
+	MyCopy mynormal5.ado
+	MyCopy mynormal6.ado
+	MyCopy mynormal7.ado
+	MyCopy mynormal8.ado
+	MyCopy mynormal9.ado
+	MyCopy mynormal.ado
+	MyCopy mynormal_d0.ado
+	MyCopy mynormal_d1.ado
+	MyCopy mynormal_d2.ado
+	MyCopy mynormal.hlp
+	MyCopy mynormal_lf1.ado
+	MyCopy mynormal_lf2.ado
+	MyCopy mynormal_lf.ado
+	MyCopy mynormal_m.ado
+	MyCopy mynormal_nohet_d2.ado
+	MyCopy mynormal_nohet_lf2.ado
+	MyCopy mynormal_p.ado
+	MyCopy mynormal_rdu0.ado
+	MyCopy myprobit2_lf.ado
+	MyCopy myprobit.ado
+	MyCopy myprobit_bad_d0.ado
+	MyCopy myprobit_bad_d2.ado
+	MyCopy myprobit_bad_lf.ado
+	MyCopy myprobit_d0.ado
+	MyCopy myprobit_d1.ado
+	MyCopy myprobit_d2.ado
+	MyCopy myprobit_gf0.ado
+	MyCopy myprobit_gf0_good.ado
+	MyCopy myprobit.hlp
+	MyCopy myprobit_lf0.ado
+	MyCopy myprobit_lf1.ado
+	MyCopy myprobit_lf2.ado
+	MyCopy myprobit_lf.ado
+	MyCopy myrereg2_d2.ado
+	MyCopy myrereg.ado
+	MyCopy myrereg_d0.ado
+	MyCopy myrereg_d1.ado
+	MyCopy myrereg_d2.ado
+	MyCopy myrereghet_d0.ado
+	MyCopy myrereg.hlp
+	MyCopy mysureg.ado
+	MyCopy mysuregc_d2.ado
+	MyCopy mysureg_d1.ado
+	MyCopy mysureg.hlp
+	MyCopy mysureg_lf0.ado
+	MyCopy myweibull.ado
+	MyCopy myweibull_bad_d1.ado
+	MyCopy myweibull_bad_lf1.ado
+	MyCopy myweibull_bad_lf.ado
+	MyCopy myweibullb_d1.ado
+	MyCopy myweibull_d0.ado
+	MyCopy myweibull_d1.ado
+	MyCopy myweibull_d2.ado
+	MyCopy myweibull.hlp
+	MyCopy myweibull_lf1.ado
+	MyCopy myweibull_lf2.ado
+	MyCopy myweibull_lf.ado
+end
+
+program MyCopy
+	args filename
+	local from "http://www.stata-press.com/data/ml5"
+	di as txt "copying `filename\'"
+	copy "`from\'/`filename\'" "`filename\'", text
+end
+
+exit

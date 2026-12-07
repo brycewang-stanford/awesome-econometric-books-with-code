@@ -1,0 +1,37 @@
+all 100
+set y = 0.5
+set y 3 * = 1 - 1.4*(y{1}**2) + .3*y{2}
+nnlearn(hidden=2,save=memvec,trace,cvcrit=.01)
+# y{1} y{2}
+# y
+nntest / memvec
+# y{1} y{2}
+# output
+*spg(vfi=2,hfi=1,Header='Two ANN Models')
+************
+Labels y output
+# 'Actual' 'Fitted'
+graph(patterns,Hea="Figure 7.9: The ANN Fitted to Chaos",key=below,nokbo) 2
+# output
+# y
+
+***********
+seed 2002
+set y 2 * = y{1} + %ran(1)
+set input = y{1}
+nnlearn(hidden=2,save=memvec,trace,cvcrit=.01)
+# input
+# y
+nntest / memvec
+# input
+# output
+graph(key=below,kbox=0,hea='The ANN and a Random Walk Process') 2
+# output
+# y
+spg(done)
+
+
+
+
+
+

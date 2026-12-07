@@ -1,0 +1,59 @@
+end(reset)
+cal(q) 1970:4
+all 2010:4
+OPEN DATA "C:\AETS4\Chapter_5\figures\TERRORISM.xls"
+DATA(FORMAT=XLS,ORG=COLUMNS)
+
+table
+Series             Obs       Mean        Std Error      Minimum       Maximum
+ENTRY                161  82.902868357   0.485652184  82.084027778  83.750694444
+DOMESTIC             161 135.490683230  86.994620381   2.000000000 397.000000000
+TRANSNATIONAL        161  24.652173913  13.511227216   4.000000000  64.000000000
+
+set dom = domestic
+set trans = transnational
+dif dom / ddom
+dif trans / dtrans
+
+@lagselect(maxlag=4,crit=all) dom   1979:4 *
+@lagselect(maxlag=4,crit=all) trans 1979:4 *
+
+lin ddom 1979:4 * ; # constant dom{1} ddom{1 to 2}
+lin dtrans 1979:4 * ; # constant trans{1} dtrans{1 to 1}
+
+*  sou(echo) C:\Work\Cameron\erstest.src
+
+@ERSTEST(LAGS=2) dom  1979:4 *
+@ERSTEST(LAGS=1) trans  1979:4 *
+
+@varlagselect(lags=4,crit=gtos,signif=0.05) 1979:4 *
+# dom trans
+@varlagselect(lags=4,crit=bic)  1979:4 *
+# dom trans
+
+
+   SYSTEM(MODEL=VAR)
+   VARIABLES dom trans
+   LAGS 1 TO 3
+   DET constant ; * no dummy with adjusted data
+   END(SYSTEM)
+   estimate(resids=resids,sigma) 1979:4 *
+
+   errors(results=ferrors,steps=12,model=VAR)
+*  reponses to Dom shocks
+
+   dofor j = 1 4 8 12 ; dis  ####.# 100*ferrors(1,1)(j) 100*ferrors(1,2)(j) 100*ferrors(2,1)(j) 100*ferrors(2,2)(j) ; end do j
+
+   com a$ = 'Figure 5.8 Impulse Responses of Terrorism'
+   com b$= 'Responses to'
+   com c$ = ||"Domestic","Transnational"||
+   @MCVARDoDraws(model=VAR,draws=2000,steps=18)
+
+sou C:\AETS4\Chapter_5\mymcgraphirf.src
+
+   @mcgraphirf(model=VAR,shocks=c$,varlabels=c$, $
+   foot=a$,hea=b$,center=median,percent=||.025,.975||)
+
+
+
+

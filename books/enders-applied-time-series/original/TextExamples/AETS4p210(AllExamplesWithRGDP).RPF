@@ -1,0 +1,82 @@
+
+* Enders, Applied Econometric Time Series, 4th edition
+* Examples with Real GDP
+* Page 210
+end(reset)
+
+all 200
+open data c:\aets4\rgdp.xls
+data(format=xls,org=obs)
+*tab
+
+set trend * 2012:4+24 = t ; set t2 * 2012:4+24 = t^2 ; set t3 * 2012:4+24 = t^3
+lin(define=cubic) rgdp / resids; # constant trend t2 t3
+fore 1 24 2013:1
+# cubic fores
+pri / fores
+prj fitted
+com l$ = ||'Actual','Fitted','Forecasts'||
+gra(patterns,key=below,kla=l$,nokbo,footer='Figure 4.1: A Deterministic Trend in Real GDP?',vla='billions of 2005 dollars') 3
+# rgdp ; # fitted ; # fores / 1
+
+grparm footer 22 keylabel 22
+spg(hfi=1,vfi=2,footer='Figure 4.4 ACF and PACF')
+  cor(number=24,partial=partial,qstats,span=4) resids / cors
+  label cors partial
+  # 'Autocorrelations' 'PACF'
+  gra(nodates,number=0,sty=5,nokbox,header='Panel (a): Detrended RGDP',patterns=1) 2 ;# cors * 13 ;# partial * 13 11
+
+  log rgdp / ly  ; dif ly / dly
+  cor(number=24,partial=partial,qstats,span=4) dly / cors
+  gra(min=-.5,nodates,number=0,sty=5,key=7,nokbox,header='Panel (b): Logarithmic Change in RGDP',patterns=1) 2 ;# cors * 13 ;# partial * 13 11
+spg(done)
+
+@bjident dly
+
+lin dly / resids ; # constant dly{1}
+cor(qstats,span=4) resids
+
+
+lin dly ; # constant trend ly{1} dly{1}
+exc ; # ly{1} trend
+exc ; # ly{1} trend constant
+
+com lags = 5, signif = 0.10
+while signif > 0.05 {
+	com lags = lags - 1
+	lin(noprint) dly ; # constant trend ly{1} dly{1 to lags}
+	exclude(noprint) ; # dly{lags}
+	com signif = %signif
+	if lags==1; com signif = 0.01
+     }
+end while
+lin dly ; # constant trend ly{1} dly{1 to lags}
+
+* Download URAUTO and ERSTEST from STIMA
+@uradf(det=trend,criterion=reduction,maxlag=4) ly
+
+sou(echo) c:\rats8\urauto.src
+@urauto(lag=1,trace) ly
+
+sou(echo) c:\aets3\chapter_4\erstest.src
+@erstest(det=trend,lags=1,cbar=13.5) ly
+
+compute alpha=1-13.5/258
+set z0 = ly-alpha*ly{1}
+set z1  = 1-alpha
+set z2 = alpha + (1-alpha)*t
+
+set z0 1 1 = ly
+set z1 1 1 = 1
+set z2 1 1 = 1
+pri / z0 z1 z2
+linreg z0 ; # z1 z2
+set yf = ly - %beta(1) - %beta(2)*t
+dif yf / dyf
+lin dyf ; # yf{1} dyf{1}
+
+
+
+
+
+

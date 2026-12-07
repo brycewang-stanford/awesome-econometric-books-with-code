@@ -1,0 +1,182 @@
+# aed14.inp February 2021 For Gretl
+
+# Output file that contains both commands and results
+outfile aed_ch14.txt  
+
+########## OVERVIEW OF aed14.R ##########
+    
+# R Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analysis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_EARNINGS_COMPLETE.DTA
+# in your directory
+
+########## SETUP ##########
+    
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+############
+    
+# This Gretl program covers Chapter 14 of "Analysis of Economics Data"
+# This STATA does analysis for Chapter 14
+#  14.1 EXAMPLE: EARNINGS, GENDER, EDUCATION and TYPE OF WORKER
+#  14.2 REGRESSION ON JUST A SINGLE INDICATOR VARIABLE
+#  14.3 REGRESSION ON A SINGLE INDICATOR VARIABLE AND ADDITIONAL REGERESSORS
+#  14.4 REGRESSION ON SETS OF INDICATOR VARIABLES
+
+############ DATA DESCRIPTION
+
+# Annual Earnings for 842 male and female full-time workers
+# aged 25-65 years old in 2010
+
+####  14.1 EXAMPLE: EARNINGS, GENDER, EDUCATION and TYPE OF WORKER
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+clear
+open AED_EARNINGS_COMPLETE.DTA --quiet
+summary --simple 
+
+# Table 14.1
+summary earnings gender education genderbyeduc age genderbyage hours \
+   genderbyhours dself dprivate dgovt --simple
+
+####  14.2 REGRESSION ON JUST A SINGLE INDICATOR VARIABLE
+
+# Figure 14.1 code not included as for illustration
+
+# Table 14.2 Summary statistics by gender
+# Female earnings
+smpl gender==1 --restrict 
+summary earnings
+smpl full
+# Male earnings
+smpl gender==0 --restrict 
+summary earnings
+smpl full
+
+# OLS for difference in means - heteroskedastic-robust standard errors
+ols earnings const gender --robust
+# Gretl has no command for difference in means with different variances
+
+# Aside: with equal variances regress and anova give exactly same results
+ols earnings const gender
+anova earnings gender 
+
+#### 14.3 REGRESSION ON A SINGLE INDICATOR VARIABLE AND ADDITIONAL REGERESSORS
+
+# Gender indicator only
+ols earnings gender --robust
+
+# Add education
+ols earnings gender education --robust 
+
+# Interact education and gender  
+ols earnings gender education genderbyeduc --robust 
+omit gender genderbyeduc --test-only
+ 
+# Add additional controls age and hours   
+ols earnings gender education genderbyeduc age hours --robust 
+omit gender genderbyeduc --test-only
+
+# Fully interact
+ols earnings gender education genderbyeduc age hours \
+    genderbyage genderbyhours --robust 
+omit gender genderbyeduc genderbyage genderbyhours --test-only
+
+# Table 14.3
+modeltab free
+Indicator <- ols earnings const gender --robust --quiet
+modeltab add
+Addreg <- ols earnings const gender education --robust --quiet
+modeltab add
+Interact <- ols earnings const gender education genderbyeduc --robust --quiet 
+modeltab add
+Controls <- ols earnings const gender education genderbyeduc age hours --robust --quiet
+modeltab add
+FullInter <- ols earnings const gender education genderbyeduc age hours \
+  genderbyage genderbyhours --robust 
+modeltab add 
+# Displays in a Gretl model table window
+modeltab show
+# And write to a text file
+# modeltab --output=aed14mytable.txt 
+
+# This gives standard errors in parentheses and 4 decimal digita
+# To change these can do so interactively in the table window
+
+####  14.4 REGRESSION ON SETS OF INDICATOR VARIABLES
+
+# Regress on indicators with no intercept
+ols earnings dself dprivate dgovt --robust
+
+# Compare to means for each category
+smpl dself==1 --restrict 
+summary earnings
+smpl full
+smpl dprivate==1 --restrict 
+summary earnings
+smpl full
+smpl dgovt==1 --restrict 
+summary earnings
+smpl full
+
+# Base with no indicator variables
+ols earnings const age education --robust
+
+# Reference group is self-employed
+ols earnings const age education dprivate dgovt --robust 
+omit dprivate dgovt --test-only
+
+# Reference group is private
+ols earnings const age education dself dgovt --robust 
+omit dself dgovt --test-only
+
+# Reference group is government
+ols earnings const age education dself dprivate --robust 
+omit dself dprivate --test-only
+
+# No intercept
+ols earnings const age education dself dprivate --robust 
+# Joint hypothesis test difficult in Gretl
+
+# Table 14.4
+modeltab free
+NoIndic <- ols earnings const age education --robust --quiet
+modeltab add
+Noself <- ols earnings const age education dprivate dgovt --robust --quiet
+modeltab add
+Nopriv <- ols earnings const age education dself dgovt --robust --quiet 
+modeltab add
+Nogovt <- ols earnings const age education dself dprivate --robust --quiet 
+modeltab add
+NoInt <- ols earnings const age education dself dprivate --robust --quiet 
+modeltab add 
+# Displays in a Gretl model table window
+modeltab show
+# And write to a text file
+# modeltab --output=aed14mytable.txt 
+
+# This gives standard errors in parentheses and 4 decimal digita
+# To change these can do so interactively in the table window
+
+#### Difference in several means 
+
+# ANOVA gives the same F statistic as with default standard errors
+# Create variable that defines the groups
+genr typeworker = 1*dself + 2*dprivate + 3*dgovt
+anova earnings typeworker
+
+# OLS on indicators with default standard errors gives same result
+ols earnings const dprivate dgovt --quiet
+omit dprivate dgovt --test-only
+
+########## CLOSE OUTPUT
+
+end outfile 
+outfile end
+

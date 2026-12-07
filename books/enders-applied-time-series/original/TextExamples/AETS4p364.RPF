@@ -1,0 +1,54 @@
+*
+* Enders, Applied Econometric Time Series, 4th edition
+* Example from Section 6.5, pp 364-368
+* Engle-Granger tests
+*
+open data coint6.xls
+data(format=xls,org=columns) 1 100 y z w
+*
+set dy = y-y{1}
+set dz = z-z{1}
+set dw = w-w{1}
+*
+* Dickey-Fuller tests
+*
+dofor lags = 0 4
+   dofor s = y z w
+      @dfunit(lags=lags,det=constant) s
+   end dofor s
+end dofor lags
+*
+linreg y / ey
+# constant z w
+linreg z / ez
+# constant y w
+linreg w / ew
+# constant y z
+*
+* Engle-Granger tests
+*
+source egtestresids.src
+dofor lags = 0 4
+   dofor s = ey ez ew
+      @egtestresids(lags=lags,det=constant,nvar=3) s
+   end dofor s
+end dofor lags
+*
+* VECM
+*
+linreg(define=eweq) w
+# constant y z
+*
+* The signs on the error correction terms will be reversed from those on
+* page 380 since the error correction term based upon the regression
+* with W as the dependent variable will have the form x beta - w.
+*
+system(model=vecm)
+variables y z w
+lags 1 2
+det constant
+ect eweq
+end(system)
+*
+estimate
+

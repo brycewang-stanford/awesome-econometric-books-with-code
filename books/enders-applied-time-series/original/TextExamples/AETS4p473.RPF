@@ -1,0 +1,135 @@
+end(reset)
+cal 1968 1 4
+all 2000:4
+open data c:\AETS4\chapter_7\terror_types.xls
+data(format=xls,org=obs)
+
+set x = casualities  ; dis %label(casualities)
+gra 1 ; # x
+
+*******************
+dis 'Linear Model'
+   lin x 1968:4 * resids  ; # constant x{ 1 to 3 }
+   compute aic = %nobs*log(%rss) + 2*(%nreg)
+   compute sbc = %nobs*log(%rss) + (%nreg)*log(%nobs)
+   display  'aic = ' aic 'bic = ' sbc
+   com ssr_lin = %rss
+***********************
+
+***********************
+******************
+set thresh = x{1}
+@threshtest(thresh=thresh,nreps=10000,trim=.15) x ; # constant x{1 to 3}
+
+   set flag = %if(x{1}<38,0,1)
+   set plus_1 = flag*x{1}
+   set plus_2 = flag*x{2}
+   set plus_3 = flag*x{3}
+
+   set minus_0 = 1 - flag
+   set minus_1 = (1-flag)*x{1}
+   set minus_2 = (1-flag)*x{2}
+   set minus_3 = (1-flag)*x{3}
+
+   linreg x / resids
+   # flag plus_1  plus_2 plus_3  minus_0  minus_1 minus_2 minus_3
+   compute aic = %nobs*log(%rss) + 2*(%nreg+1)
+   compute sbc = %nobs*log(%rss) + (%nreg+1)*log(%nobs)
+   display  'aic = ' aic 'bic = ' sbc
+
+   cor(qstats,span=4) resids
+
+
+dis %beta(1)/(1-%beta(2)-%beta(3)-%beta(4))
+
+   linreg x / resids
+   #  plus_1      minus_1 minus_2 minus_3
+
+   compute aic = %nobs*log(%rss) + 2*(%nreg+1)
+   compute sbc = %nobs*log(%rss) + (%nreg+1)*log(%nobs)
+   display  'aic = ' aic 'bic = ' sbc
+    cor(qstats,span=4) resids
+  @bjident(print) resids
+
+* The Bootstrap
+
+
+com low = fix(.15*%nobs) , high = fix(0.85*%nobs)
+set f 1 1000 = 0.
+do k = 1, 1000
+   set y = %ran(1)
+   lin(noprint) y / resids; # constant x{1 to 3}
+   com ssr_lin = %rss
+
+   compute rss_test = 1000000.0
+   set thresh_test = x
+   order thresh_test
+   com rss = 0.
+   compute threshn = thresh_test(low)
+
+   do i = low,high
+   	if thresh_test(i) == thresh_test(i-1); branch skip
+   	set flag = %if(x{1}<thresh_test(i),0,1)
+	set plus_1 = flag*x{1}
+	set plus_2 = flag*x{2}
+	set plus_3 = flag*x{3}
+	set minus_0 = 1 - flag
+	set minus_1 = (1-flag)*x{1}
+	set minus_2 = (1-flag)*x{2}
+	set minus_3 = (1-flag)*x{3}
+
+	linreg(noprint) y
+	# flag plus_1 plus_2 plus_3 minus_0 minus_1 minus_2 minus_3
+
+	if %rss < rss_test {
+	   compute rss_test = %rss
+	   compute threshn = thresh_test(i)
+	   }
+:skip
+   end do i
+
+   set flag = %if(x{1}<threshn,0,1)
+   set plus_1 = flag*x{1}
+   set plus_2 = flag*x{2}
+   set plus_3 = flag*x{3}
+   set minus_0 = 1 - flag
+   set minus_1 = (1-flag)*x{1}
+   set minus_2 = (1-flag)*x{2}
+   set minus_3 = (1-flag)*x{3}
+
+   linreg(noprint) y ; # flag plus_1  plus_2 plus_3  minus_0  minus_1 minus_2 minus_3
+   com ssr_tar = %rss
+   com f(k) = %nobs*(ssr_lin/ssr_tar - 1)
+*dis k f(k)
+end do k
+
+sta(fractiles) f
+/* Statistics on Series F
+Quarterly Data From 1968:01 To 2217:04
+Observations   1000
+Sample Mean     9.5626496563            Variance              13.200998
+Standard Error  3.6333177533            SE of Sample Mean      0.114896
+t-Statistic       83.22904              Signif Level (Mean=0) 0.00000000
+Skewness           0.88105              Signif Level (Sk=0)   0.00000000
+Kurtosis           1.05173              Signif Level (Ku=0)   0.00000000
+Jarque-Bera      175.46474              Signif Level (JB=0)   0.00000000
+
+Minimum      2.5757539284               Maximum     25.3659622971
+01-%ile      3.4658521923               99-%ile     20.4163792499
+05-%ile      4.6091826509               95-%ile     16.4098816616
+10-%ile      5.4449478507               90-%ile     14.3486807299
+25-%ile      6.9405824668               75-%ile     11.6207822511
+Median       9.1316779513
+
+*/
+order f
+dis f(900) f(925) f(950) f(975) f(990) f(995)
+
+
+
+
+
+
+
+
+

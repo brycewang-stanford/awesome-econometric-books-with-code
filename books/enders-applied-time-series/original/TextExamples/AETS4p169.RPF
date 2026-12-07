@@ -1,0 +1,102 @@
+
+* Enders, Applied Econometric Time Series, 4th edition
+* Exchange Rates
+* Pages 169-171
+end(reset)
+OPEN DATA "C:\AETS4\Chapter_3\exrates(daily).xls"
+CALENDAR(D) 2000:1:3
+ALL 2013:04:26
+DATA(FORMAT=XLS,ORG=COLUMNS)
+tab
+
+set euro = %if(%valid(euro),euro,euro{1})
+set pound = %if(%valid(pound),pound,pound{1})
+set sw1 = %if(%valid(sw),sw,sw{1})
+set sw = 1/sw1
+log euro / leu   ; dif leu / dleu
+log pound / luk  ; dif luk / dluk
+log sw / lsw     ; dif lsw / dlsw
+
+
+labels pound sw euro;# 'Pound' 'Swiss Fr' 'Euro'
+SPGRAPH
+   gra(footer='Figure 3.5: Daily Exchange Rates (Jan 3, 2000 - April 4, 2013)', $
+   vla='currency per dollar',patterns) 3
+   # euro / 1 ; # pound / 2; # sw / 12
+   GRTEXT(ENTRY=2000:6:1,Y=1.75,size=18) 'Pound'
+   GRTEXT(ENTRY=2000:6:1,Y=1.05,size=18) 'Euro'
+   GRTEXT(ENTRY=2000:6:1,Y=0.70,size=18) 'Sw. Franc'
+SPGRAPH(DONE)
+
+ pri 1 10 euro pound sw
+*gra(key=below,patterns) 3; # leu ; # luk ; # lsw
+
+lin dleu ; # constant
+@bjident %resids
+cor(qstats,number=12,span=4) %resids
+set eu2 = %resids^2
+lin eu2 ; # constant eu2{1 to 5}
+exc ; # eu2{1 to 5}
+garch(q=1,p=1) / dleu
+
+lin dluk; # constant
+cor(qstats,number=12,span=4) %resids
+set uk2 = %resids^2
+lin uk2 ; # constant uk2{1 to 5}
+exc ; # uk2{1 to 5}
+garch(q=1,p=1) / dluk
+
+lin dlsw; # constant
+cor(qstats,number=12,span=4) %resids
+set sw2 = %resids^2
+lin sw2 ; # constant sw2{1 to 5}
+exc ; # sw2{1 to 5}
+garch(p=1,q=1) / dlsw
+
+garch(p=1,q=1,mvhseries=ht,piters=200,pmethod=simplex,mv=cc) / dleu dluk dlsw
+
+garch(p=1,q=1,mvhseries=ht,piters=200,pmethod=simplex) / dleu dluk dlsw
+set r23 = ht(2,3)/(ht(2,2)*ht(3,3))^.5
+gra(footer='Figure 3.16: Pound/Franc Correlation from the Diagonal vech',noaxis) 1 ; # r23
+set r12 = ht(1,2)/(ht(1,1)*ht(2,2))^.5
+gra(hea='Figure 3.16: Euro/Pound Correlation from the Standard GARCH') 1 ; # r12
+
+
+garch(p=1,q=1,mvhseries=ht,iters=200,mv=bek) / dleu dluk dlsw
+set r23_bek = ht(2,3)/(ht(2,2)*ht(3,3))^.5
+gra 1 ; # r23_bek
+gra(patterns) 2 ; # r23_bek ; # r23_dvech
+set r12_bek = ht(1,2)/(ht(1,1)*ht(2,2))^.5
+gra(foo='Figure 3.16: Euro/Pound Correlation from the BEK') 1 ; # r12_bek
+
+*garch(p=1,q=1,mvhseries=ht,iters=200,mv=vech,pmethod=simplex) / dleu dluk dlsw
+
+garch(p=1,q=1,mv=cc,mvhseries=ht) / dleu dluk dlsw
+
+garch(p=1,q=1,mv=dcc,mvhseries=ht) / dleu dluk dlsw
+*pri / ht(1,1) ht(1,2) ht(1,3) ht(2,2) ht(2,3) ht(3,3)
+set r12 = ht(1,2)/(ht(1,1)*ht(2,2))^.5
+set r13 = ht(1,3)/(ht(1,1)*ht(3,3))^.5
+
+set r23 = ht(2,3)/(ht(2,2)*ht(3,3))^.5
+gra 3 ; # r13 ;# r12; # r23
+
+gra(patterns) 3 ; # r23_bek ; # r23_dvech  ; # r23
+gra(patterns) 2   ; # r23;  # r23_dvech
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

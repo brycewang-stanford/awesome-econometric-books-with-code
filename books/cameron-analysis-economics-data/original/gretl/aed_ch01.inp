@@ -1,0 +1,49 @@
+# aed_ch01.inp March 2021 For Gretl
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+# Output file that contains both commands and results
+outfile aed_ch01.txt
+
+############# OVERVIEW OF aed01.inp ##############
+
+# Gretl Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analyis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_HOUSE.DTA
+# in your directory
+
+##########
+
+# This Gretl program does analysis for Chapter 1
+#  1.3 REGRESSION ANALYSIS
+
+########## DATA DESCRIPTION
+
+# House sale price for 29 houses in Central Davis in 1999
+#     29 observations on 9 variables 
+
+####  1.3 REGRESSION ANALYSIS
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+open AED_HOUSE.DTA
+summary --simple
+
+# Figure 1.1
+# Linear regression
+gnuplot price size {set xlabel 'House size in square feet';  \ 
+  set ylabel 'House price';} --output=display
+
+# Figure 1.1 saved as a file
+gnuplot price size {set xlabel 'House size in square feet';  \ 
+  set ylabel 'House price';} --output=aed01fig1.png
+  
+# Close output file
+end outfile
+# Exit Gretl
+quit

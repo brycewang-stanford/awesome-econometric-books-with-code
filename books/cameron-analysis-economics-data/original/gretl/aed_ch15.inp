@@ -1,0 +1,233 @@
+# aed15.inp February 2021 For R
+
+########## OVERVIEW OF aed15.inp ##########
+    
+# R Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analysis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_EARNINGS_COMPLETE.DTA
+# in your directory
+
+########## SETUP ##########
+    
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+# This program uses Gretl package margeff_el.gfn to compute average marginal effects
+# To once-only install in Gretl in interactive use at main Gretl window
+# choose File > Function Packages > On server 
+# to open the list of available packages. 
+# To install margeff_el.gfn click on the diskette icon on the menu bar
+# or right-click and choose install. 
+# This program also uses Gretl package sols for standardized regression coefficients
+
+############
+    
+# This Gretl program covers Chapter 15 of "Analysis of Economics Data"
+#  15.1 EXAMPLE: EARNINGS, GENDER, EDUCATION and TYPE OF WORKER
+#  15.2 MARGINAL EFFECTS FOR NONLINEAR MODELS
+#  15.3 QUADRATIC MODEL AND POLYNOMIAL MODELS
+#  15.4 INTERACTED REGRESSORS
+#  15.5 LOG-LINEAR AND LOG-LOG MODELS
+#  15.6 PREDICTION FROM LOG-LINEAR AND LOG-LOG MODELS
+#  15.7 MODELS WITH A MIX OF REGRESSOR TYPES 
+
+############ DATA DESCRIPTION
+
+# Annual Earnings for 842 male and female full-time workers
+# aged 25-65 years old in 2010
+
+####  15.1 EXAMPLE: EARNINGS, GENDER, EDUCATION and TYPE OF WORKER
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+clear
+open AED_EARNINGS_COMPLETE.DTA --quiet
+summary --simple 
+
+# Table 15.1
+summary earnings lnearnings age agesq education agebyeduc lnage gender \
+    dself dprivate dgovt hours lnhours --simple
+
+####  15.2 MARGINAL EFFECTS FOR NONLINEAR MODELS
+
+## Figure 15.1 - created using generated data
+
+####  15.3 QUADRATIC AND POLYNOMIAL MODELS
+
+## Figure 15.2 - generated data
+
+## Quadratic Model for Earnings on Age with Education as a regressor as well
+
+# Linear Model
+ols earnings const age education --robust
+
+# Quadratic model
+ols earnings const age agesq education --robust
+
+# Turning point
+scalar bage = $coeff(age)
+scalar bagesq = $coeff(agesq)
+scalar turning_point = -bage/(2*bagesq)
+
+# Marginal effects
+series mequad = bage + 2*bagesq*age
+summary mequad --simple
+scalar AME_age = mean(mequad)
+scalar MEM_age = bage + 2*bagesq*mean(age)
+scalar MER_age25 = bage + 2*bagesq*25
+
+# Joint hypothesis test 
+ols earnings const age agesq education --robust --quiet
+omit age agesq --test-only
+
+## MEs in quadratic model with confidence interval
+
+# Uses Gretl package margeff_el.gfn 
+# To once-only install in Gretl see SETUP at top of this program
+# Then use the include command each time you use margeff_el.gfn 
+include margeff_el.gfn
+# Define x to be the list of the underlying variables
+list x = const age education
+# Provide an expression for ols that only involves these underlying variables
+# Here define age^2 as square(age)
+ols earnings const age square(age) education --robust
+# The following gives the AMEs
+string fla = make_formula(varname($xlist))
+fla
+bundle ames = margeff(fla, "", meanc({x-const}), $coeff, $vcv)
+print_margeff(&ames)
+
+####  15.4 INTERACTED REGRESSORS
+
+# Regression with interactions
+ols earnings const age education agebyeduc --robust
+
+# Joint test for statistical significance of age
+omit age agebyeduc --test-only
+omit education agebyeduc --test-only
+
+# The regressors are highly correlated
+corr age education agebyeduc
+
+# Marginal effects manually
+scalar beducation = $coeff(education)
+scalar bagebyeduc = $coeff(agebyeduc)
+series meinteract = beducation + bagebyeduc*age
+scalar AME_educ = mean(meinteract)
+scalar MEM_educ = beducation + bagebyeduc*mean(age)
+scalar MER_educ_25 = beducation + bagebyeduc*25
+     
+## MEs in model with interaction term with confidence interval
+
+# Uses Gretl package margeff_el.gfn 
+# To once-only install in Gretl see SETUP at top of this program
+# Then use the include command each time you use margeff_el.gfn 
+include margeff_el.gfn
+# Define x to be the list of the underlying variables
+list x = const age education
+# Provide an expression for ols that only involves these underlying variables
+# Here make a variable age_education = age*education
+# By default margeff_el.gfn will recognize _ as mean ing product
+# Note that none of the underlying variables can include _ in their names
+series age_education = age*education
+ols earnings const age education age_education --robust
+# The following gives the AMEs
+string fla = make_formula(varname($xlist))
+fla
+bundle ames = margeff(fla, "", meanc({x-const}), $coeff, $vcv)
+print_margeff(&ames)
+
+# Combine models
+modeltab free
+ols earnings const age education --robust
+modeltab add
+ols earnings const age agesq education --robust
+modeltab add
+ols earnings const age education agebyeduc --robust
+modeltab add
+modeltab show
+
+####  15.5 LOG-LINEAR AND LOG-LOG MODELS
+
+# Levels model
+ols earnings const age education --robust
+
+# Log-linear model
+ols lnearnings const age education --robust
+
+# Log-log model
+ols lnearnings const lnage education --robust
+
+# Combine models - must have same dependent variable
+modeltab free
+ols lnearnings const age education --robust
+modeltab add
+ols lnearnings const lnage education --robust
+modeltab add
+modeltab show
+
+####  15.6 PREDICTION FROM LOG-LINEAR AND LOG-LOG MODELS
+
+# Levels model
+ols earnings const age education --robust
+series linear_predict = $yhat 
+
+# Retransformation bias in log-linear model
+ols lnearnings const age education --robust
+series pearnings = $yhat 
+series predict_log = $yhat
+series biased_predict = exp(predict_log)
+scalar resSS = $ess
+scalar df = $df
+scalar rmse = sqrt(resSS/df)
+scalar multiplier = exp(rmse^2/2)
+series adjusted_predict = exp(rmse^2/2)*biased_predict
+summary earnings linear_predict biased_predict adjusted_predict --simple
+corr earnings linear_predict biased_predict adjusted_predict 
+
+# Retransformation bias in log-log model
+ols lnearnings const lnage education --robust
+series pearnings = $yhat 
+series predict_log = $yhat
+series biased_predict = exp(predict_log)
+scalar resSS = $ess
+scalar df = $df
+scalar rmse = sqrt(resSS/df)
+scalar multiplier = exp(rmse^2/2)
+series adjusted_predict = exp(rmse^2/2)*biased_predict
+summary earnings linear_predict biased_predict adjusted_predict --simple
+corr earnings linear_predict biased_predict adjusted_predict 
+
+####  15.7 MODELS WITH A MIX OF REGRESSOR TYPES 
+
+# Linear dependent variable
+ols earnings const gender age agesq education dself dgovt lnhours --robust
+series linear_predict = $yhat 
+
+# Log-transformed dependent variable
+ols lnearnings const gender age agesq education dself dgovt lnhours --robust
+series predict_log = $yhat
+series biased_predict = exp(predict_log)
+scalar resSS = $ess
+scalar df = $df
+scalar rmse = sqrt(resSS/df)
+scalar multiplier = exp(rmse^2/2)
+series adjusted_predict = exp(rmse^2/2)*biased_predict
+summary earnings linear_predict biased_predict adjusted_predict --simple
+corr earnings linear_predict biased_predict adjusted_predict 
+
+# Levels dependent variable and standardized coefficients
+# Uses Gretl package sols 
+# To once-only install in Gretl see SETUP at top of this program
+# Then use the include command each time you use sols 
+include sols
+list xlist = const gender age agesq education dself dgovt lnhours
+matrix b = sols(earnings, xlist)
+
+########## CLOSE OUTPUT
+
+txtStop()

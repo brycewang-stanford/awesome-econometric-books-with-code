@@ -1,0 +1,99 @@
+
+* Enders, Applied Econometric Time Series, 4th edition
+* Volitilty Impulse Responses
+* Pages 173-174
+
+end(reset)
+OPEN DATA "C:\AETS4\Chapter_3\exrates(daily).xls"
+CALENDAR(D) 2000:1:3
+ALL 2013:04:26
+DATA(FORMAT=XLS,ORG=COLUMNS)
+*tab
+
+set euro = %if(%valid(euro),euro,euro{1})
+set pound = %if(%valid(pound),pound,pound{1})
+set sw1 = %if(%valid(sw),sw,sw{1})
+set sw = 1/sw1
+log euro / leu   ; dif leu / dleu
+log pound / luk  ; dif luk / dluk
+log sw / lsw     ; dif lsw / dlsw
+
+labels pound sw euro;# 'Pound' 'Swiss Fr' 'Euro'
+gra(footer='Figure 3.5: Daily Exchange Rates (Jan 3, 2000 - April 4, 2013)', $
+vla='currency per dollar',patterns,key=below,nokbo) 3
+# euro / 1 ; # pound / 5; # sw / 7
+
+garch(mv=bekk,rvectors=rd,mvhseries=ht,$
+  pmethod=simplex,piters=20,iters=500,noprint) / dleu dluk
+garch(mv=BEKK,rvectors=rd,hmatrices=hh,$
+  pmethod=simplex,piters=20,iters=500) / dleu dluk
+* Transform the BEKK model to its equivalent VECH representation
+*
+@MVGARCHtoVECH(mv=BEKK)
+eigen(cvalues=cv) %%vech_a+%%vech_b
+disp "Eigenvalues from BEKK-t" *.### cv
+*
+* VIRF with historical incidents
+* Financial Crisis shocks. These are computed using a baseline of the
+* estimated volatility state, so they are excess over the predicted
+* covariance.
+*
+* This generates responses for the 3 elements of the covariance matrix,
+* which will be (in order) the (1,1),(1,2) and (2,2).
+*
+dec vect[series] fincrisisvirf(3)
+compute nstep=400
+do i=1,3
+   set fincrisisvirf(i) 1 nstep = 0.0
+end do i
+
+compute fincrisis=2008:10:29
+compute eps0=rd(fincrisis)
+compute sigma0=hh(fincrisis)
+compute shock=%vec(%outerxx(eps0)-sigma0)
+do step=1,nstep
+   if step==1
+      compute hvec=%%vech_a*shock
+   else
+      compute hvec=(%%vech_a+%%vech_b)*hvec
+      compute %pt(fincrisisvirf,step,hvec)
+end do step
+
+set f1 = 0. ; set f1 2008:11:1 2008:11:1+t = fincrisisvirf(1)(t-2008:11:1)/ht(1,1)(2008:10:29)
+set f2 = 0. ; set f2 2008:11:1 2008:11:1+t = fincrisisvirf(2)(t-2008:11:1)/ht(2,1)(2008:10:29)
+set f3 = 0. ; set f3 2008:11:1 2008:11:1+t = fincrisisvirf(3)(t-2008:11:1)/ht(2,2)(2008:10:29)
+
+spgraph(vfields=3,hfields=1,footer="Figure 3.17 Variance Impulse Responses from Oct. 29, 2008")
+  graph(vticks=5,hea='Panel a: Volatility Response of the Euro',noaxis,max=0.4,min=0.) ; # f1 2008:11:3 2008:11:3+200
+  graph(vticks=5,hea='Panel b: Response of the Covariance') ; # f2 2008:11:3 2008:11:3+200
+  graph(vticks=5,hea='Panel c: Volatility Response of the Pound') ; # f3 2008:11:3 2008:11:3+200
+spgraph(done)
+
+
+
+/* Now shock only one variable
+   com eps0(1) = 0.
+   compute sigma0=hh(fincrisis)
+   compute shock=%vec(%outerxx(eps0)-sigma0)
+   do step=1,nstep
+      if step==1
+         compute hvec=%%vech_a*shock
+      else
+         compute hvec=(%%vech_a+%%vech_b)*hvec
+      compute %pt(fincrisisvirf,step,hvec)
+   end do step
+
+   set f1 = 0. ; set f1 2008:11:1 2008:11:1+t = fincrisisvirf(1)(t-2008:11:1)/ht(1,1)(2008:10:29)
+   set f2 = 0. ; set f2 2008:11:1 2008:11:1+t = fincrisisvirf(2)(t-2008:11:1)/ht(2,1)(2008:10:29)
+   set f3 = 0. ; set f3 2008:11:1 2008:11:1+t = fincrisisvirf(3)(t-2008:11:1)/ht(2,2)(2008:10:29)
+
+  graph(vticks=5,hea='Panel d: Response of Euro',noaxis) ; # f1 2008:11:3 2008:11:3+200
+  graph(vticks=5,hea='Panel e: Response of Covariance') ; # f2 2008:11:3 2008:11:3+200
+  graph(vticks=5,hea='Panel f: Response of Pound') ; # f3 2008:11:3 2008:11:3+200
+
+*/ spgraph(done)
+
+
+
+
+

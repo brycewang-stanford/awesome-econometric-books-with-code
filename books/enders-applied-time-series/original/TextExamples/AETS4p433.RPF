@@ -1,0 +1,137 @@
+end(reset)
+calendar(m) 1960:1
+open DATA  c:\aets4\chapter_7\unrate.xls
+data(format=xls,org=columns) 1960:01 2013:6
+* tab
+graph(footer="Figure 7.6 The U.S. Unemployment Rate",vla='Percent')
+# unrate
+
+set dur = unrate-unrate{1}
+@bjident dur
+
+linreg dur / resids
+# constant dur{1 to 4 12}
+@bic
+@bjident resids
+
+cor(qstats,span=4,number=12,picture='##.##') resids
+prj fitted
+set f2 = fitted**2; set f3 = fitted**3 ;set f4 = fitted**4
+lin resids ; # constant dur{1 to 4 12 }  f2 f3 f4
+exc ; # f2 f3 f4
+@reset(h=4) dur
+# constant dur{1 to 4 12}
+
+@regcorrs(number=12,print)
+@regreset(h=4)
+
+@mcleodli(number=2) resids
+*
+set res2 = resids^2
+
+linreg res2
+# constant res2{1 2}
+exc ; # res2{1 2}
+
+linreg resids
+# constant res2{1}
+
+*******************
+seed 2013
+set thresh = dur{1}
+@threshtest(thresh=thresh,nreps=10000,trim=.1) dur ; # constant dur{1 to 4 12}
+SEED 2013
+set dulagged2 = dur{2}
+@threshtest(thresh=dulagged2,nreps=10000,trim=.1) dur ; # constant dur{1 to 4 12}
+SEED 2013
+set dulagged3 = dur{3}
+@threshtest(thresh=dulagged3,nreps=10000,trim=.1) dur ; # constant dur{1 to 4 12}
+
+set flag = %if(dur{1}>0.07,1,0)
+
+   set plus1 = flag*dur{1}
+   set plus2 = flag*dur{2}
+   set plus3 = flag*dur{3}
+   set plus4 = flag*dur{4}
+   set plus12 = flag*dur{12}
+
+   set minus = 1 - flag
+   set minus1 = (1-flag)*dur{1}
+   set minus2 = (1-flag)*dur{2}
+   set minus3 = (1-flag)*dur{3}
+   set minus4 = (1-flag)*dur{4}
+   set minus12 = (1-flag)*dur{12}
+
+linreg dur
+# flag plus1 plus2 plus3 plus4 plus12 minus minus1 minus2 minus3 minus4 minus12
+@bic
+dis  ((14.883-14.296)/6)/(14.296/(629-12))
+
+linreg dur
+# flag plus1 plus2 plus3   minus2 minus3 dur{12}
+@bic
+
+***************
+com low = 63+1961:2 , high = 2013:06-63
+compute rss_test = 1000000.0
+set thresh_test = dur{1}
+order thresh_test
+set rss = 0.
+compute thresh1 = thresh_test(low)
+do i = low,high
+
+   set flag = %if(dur{1}>thresh_test(i),1,0)
+
+   set plus1 = flag*dur{1}
+   set plus2 = flag*dur{2}
+   set plus3 = flag*dur{3}
+   set plus4 = flag*dur{4}
+   set plus12 = flag*dur{12}
+
+   set minus = 1 - flag
+   set minus1 = (1-flag)*dur{1}
+   set minus2 = (1-flag)*dur{2}
+   set minus3 = (1-flag)*dur{3}
+   set minus4 = (1-flag)*dur{4}
+   set minus12 = (1-flag)*dur{12}
+
+linreg(noprint) dur
+# flag plus1 plus2 plus3 plus4 plus12 minus minus1 minus2 minus3 minus4 minus12
+
+   com rss(i) = %rss
+   if %rss < rss_test {
+   compute rss_test = %rss
+   compute thresh1 = thresh_test(i)
+   }
+dis i thresh_test(i) %rss rss_test thresh1
+end do i
+*gra(nodates) 1 ; # rss low high
+dis 'We have found the attractor'
+dis ' Threshold = ' thresh1
+*set tt = thresh1 ; gra 2 ; # thresh_test ; # tt
+tab 63+1961:2 2013:06-63 rss
+sca(hmax=.21,sty=line,htics=10,axis=none,footer='Figure 7.7: SSR and the Potential Thresholds',vla='SSR',hla='Potential Thresholds') 1 ; # thresh_test rss 63+1961:2 2013:06-63
+
+
+****************
+* Estimate the two branches of the model.
+*
+linreg(smpl=dulagged>%%breakvalue) dur
+# constant dur{1 to 4 12}
+linreg(smpl=dulagged<=%%breakvalue) dur
+# constant dur{1 to 4 12}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

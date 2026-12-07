@@ -1,0 +1,97 @@
+end(reset)
+open data quarterly.xls
+calendar(q) 1960:1
+open data c:\aets4\quarterly.xls
+data(format=xls,org=columns) 1960:01 2012:04
+*pri 1 4
+* Engle-Granger tests
+*
+linreg r10 / resids
+# constant tbill
+dif resids / dresids
+lin dresids / rr ; # resids{1} dresids{1 to 1}
+*@bjident rr
+cor rr
+
+linreg r10
+# constant tbill
+*sou(echo) egtestresids.src
+@egtestresids(maxlags=4,method=bic,det=constant,nvar=2) %resids
+*
+* Reverse order
+*
+linreg tbill / resids
+# constant r10
+
+dif resids / dresids
+lin dresids / rr ; # resids{1} dresids{1 to 1}
+*@bjident rr
+linreg tbill
+# constant r10
+@egtestresids(maxlags=8,method=bic,det=constant,nvar=2) %resids
+*
+* Johansen test
+*
+@varlagselect(lags=8,crit=gtos)
+# r10 tbill
+
+@johmle(lags=1,det=rc,cv=cv,vectors=civectors)
+# r10 tbill
+dis -208*log(1-.106) -208*log(1-.009)  -208*log(1-.106)-208*log(1-.009)
+
+disp civectors
+disp "Normalized CV" cv/cv(1)
+
+
+*sou(echo) c:\cats\cats.src
+*@cats(lags=1,detrend=cimean)
+*# r10 tbill
+
+
+
+*return
+* ARDL
+*
+set dlong = r10-r10{1}
+set dshort = tbill-tbill{1}
+*
+
+cmom
+# constant r10{1} tbill{1} dlong{0 to 6} dshort{0 to 6}
+report(action=define,title="Bivariate Lag Length Selection")
+report(atrow=1,atcol=1,span) "Bivariate Lag Length Selection"
+report(atrow=2,atcol=2,tocol=7,span,align=center) "Lags on Change in Long Rate"
+report(atrow=3,atcol=2,fillby=rows) %seq(1,6)
+report(atrow=4,atcol=1,fillby=cols) %seq(1,6)
+do slag=1,6
+   do llag=1,6
+      linreg(noprint,cmom) dlong
+      # constant r10{1} tbill{1} dshort dlong{1 to llag} dshort{1 to slag}
+      report(atrow=slag+3,atcol=llag+1) %nobs*log(%sigmasq)+2*%nreg
+   end do llag
+end do slag
+report(action=format,atrow=2,atcol=2,width=8,align=decimal,tag=minimum,special=one)
+report(action=show)
+*
+compute llag=6,slag=6
+*
+linreg dlong
+# constant r10{1} tbill{1} dshort dlong{1 to llag} dshort{1 to slag}
+dis %beta(3)+1.96*%stderrs(3)  %beta(3)-1.96*%stderrs(3)
+
+* Test that cointegrating vector has shape proportional to (1,-1).
+*
+restrict(create) 1
+# 2 3
+# 1 1 0
+
+summarize(title="Test that spread is cointegrating relation") %beta(2)+%beta(3)
+
+
+
+
+
+
+
+
+

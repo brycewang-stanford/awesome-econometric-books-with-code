@@ -1,0 +1,67 @@
+end(reset)
+CALENDAR(M) 1974:1
+all 2011:12
+open data c:\aets4\chapter_5\enders_holt.xls
+data(org=cols,format=xls)
+table
+
+sou c:\rats8\varlagselect.src
+@varlagselect(lags=12,crit=aic)
+# pe ex r pg ; dis %%autop
+
+* 4 VARIABLE SYSTEM
+system(model=model1)
+var pe ex r pg
+lags 1 to 4
+det  constant
+end(system)
+estimate(residuals=resids1,cvout=v,ftests,sigma,noprint)
+com L_unrestricted = %logl
+
+nonlin g11  g22   g33  g41 g42 g43  g44
+dec frml[rect] g_form
+frml g_form = || g11, 0 , 0. ,0.| 0, g22 , 0, 0 | 0,0 ,g33, 0 | g41, g42 , g43 , g44 ||
+com g11 = v(1,1), g12 = v(1,2), g13 = v(1,3), g21 = v(2,1), g22 = v(2,2), g23 = v(2,3)
+com g31 = v(3,1), g32 = v(3,2), g33 = v(3,3),g41 =v(4,1),g42 = v(4,2), g43 = v(4,3), g44 = v(4,4)
+cvmodel(factor=g) v g_form
+
+  com teststat = -2*(%funcval - L_unrestricted)
+  cdf chisq teststat 3
+
+nonlin g11  g22 g23  g33  g41 g42 g43  g44
+dec frml[rect] g_form
+frml g_form = || g11, 0 , 0. ,0.| 0, g22 , g23, 0 | 0,0 ,g33, 0 | g41, g42 , g43 , g44 ||
+* The same is true in the 3-variable VAR. we need g23
+com g11 = v(1,1), g12 = v(1,2), g13 = v(1,3), g21 = v(2,1), g22 = v(2,2), g23 = v(2,3)
+com g31 = v(3,1), g32 = v(3,2), g33 = v(3,3),g41 =v(4,1),g42 = v(4,2), g43 = v(4,3), g44 = v(4,4)
+cvmodel(factor=g) v g_form
+
+  com teststat = -2*(%funcval - L_unrestricted)
+  cdf chisq teststat 2
+
+errors(model=model1,steps=24,decomp=g)
+impulse(model=model1,decomp=g,result=impulses) * 24 *
+
+history(model=model1,from=1986:1,to=2011:12,add,results=history,cv=g)
+
+
+set e_renergy = history(2,4) - history(1,4)
+set e_rexrate = history(3,4) - history(1,4)
+set e_r = history(4,4) - history(1,4)
+set e_rgrain = history(5,4) - history(1,4)
+
+
+com hea$ = ||'Energy','Ex Rate','Tbill'||
+
+set i1 = impulses(4,1)/impulses(4,4)(1)
+set i2 = impulses(4,2)/impulses(4,4)(1)
+set i3 = impulses(4,3)/impulses(4,4)(1)
+set i4 = impulses(4,4)/impulses(4,4)(1)
+GRAPH(foo='Figure 5.9 Responses of Grain to the Three Shocks',KEY=below,nokbo,NUMBER=0,patterns,klab=hea$,vla='standard deviations') 3
+# i1 * 13 ; # i2 * 13 ; # i3 * 13
+
+
+
+
+
+

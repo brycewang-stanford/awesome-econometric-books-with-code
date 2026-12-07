@@ -1,0 +1,137 @@
+# aed_ch10.inp March 2021 For Gretl
+
+# Set working directory 
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+# Output file that contains both commands and results
+outfile aed_ch10.txt
+
+############# OVERVIEW OF aed10.inp ##############
+
+# Gretl Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analyis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_HOUSE.DTA
+# in your directory
+
+#############
+
+# This Gretl program does analysis for Chapter 10
+#  10.1 EXAMPLE: HOUSE PRICE AND CHARACTERISTICS
+#  10.2 TWO-WAY SCATTERPLOTS
+#  10.3 CORRELATION
+#  10.4 REGRESSION LINE
+#  10.5 ESTIMATED PARTIAL EFFECTS 
+#  10.6 MODEL FIT
+#  10.7 COMPUTER OUTPUT FOLLOWING MULTIPLE REGRESSION
+#  10.8 INESTIMABLE MODELS
+
+############# DATA DESCRIPTION
+
+# House sale price for 29 houses in Central Davis in 1999
+#     29 observations on 9 variables 
+
+####  10.1 EXAMPLE: HOUSE PRICE AND CHARACTERISTICS
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+open AED_HOUSE.DTA
+
+# Summary statistics
+summary --simple
+
+# Table 10.1
+summary price size bedrooms bathrooms lotsize \
+  age monthsold --simple
+
+# Table 10.2 
+# Can only sort ascending
+dataset sortby price
+# Gretl seems to only allow listing data for each variable separately
+print price 
+print size
+
+# Regression with and without control
+ols price const bedrooms
+ols price const bedrooms size
+
+####  10.2 TWO-WAY SCATTERPLOTS
+
+# Figure 10.1
+# Does not seem to be a way to do a matrix scatterplot
+
+####  10.3 CORRELATION
+
+# Table 10.3
+corr price size bedrooms bathrooms lotsize age monthsold
+
+####  10.4 REGRESSION LINE
+
+# Multivariate regression
+ols price const size bedrooms bathrooms lotsize age monthsold
+
+# Demonstrate that can get from bivariate regression on a residual
+ols size const bedrooms bathrooms lotsize age monthsold
+series res_size = $uhat
+# series res_size = price - uhat
+ols price const res_size
+
+####  10.5 ESTIMATED PARTIAL EFFECTS 
+
+####  10.6 MODEL FIT
+
+# To find scalars and variables saved as e.g. $yvar 
+# See Assessors in Functions in Gretl Command Reference 
+
+# R-squared is squared correlation between yhat and y
+ols price const size bedrooms bathrooms lotsize age monthsold
+scalar r2 = $rsq
+series yhat = $yhat
+scalar corryyhat = corr(price,yhat)
+
+# Compute adjusted R-squared
+# $nobs is N, $ncoeff is k, $df is N-k 
+# Adjusted R-squared 
+scalar k = $ncoeff
+scalar df = $df
+scalar r2adj = r2 - ((k-1)/df)*(1-r2)
+
+# Information criteria
+ols price const size bedrooms bathrooms lotsize age monthsold
+ols price const size bedrooms bathrooms lotsize age monthsold --quiet
+scalar aic = $aic
+scalar bic = $bic
+
+# Information criteria manually
+# $ess is the residual sum of squares
+# AIC
+scalar resSS = $ess
+scalar N = $nobs
+scalar aic = N*ln(resSS/N) + N*(1+ln(2*3.1415927)) + 2*k
+scalar bic = N*ln(resSS/N) + N*(1+ln(2*3.1415927)) + k*ln(N)
+
+*****  10.7 COMPUTER OUTPUT FOLLOWING REGRESSION
+
+# The following combines output from two models in a single table
+modeltab free
+ols price const size 
+modeltab add
+ols price const size bedrooms bathrooms lotsize age monthsold
+modeltab add
+# Displays in a Gretl model table window
+modeltab show
+# And write to a text file
+modeltab --output=aed10mytable.txt
+
+# This gives standard errors in parentheses and 4 decimal digita
+# To change these can do so interactively in the table window
+
+####  10.8 INESTIMABLE MODELS
+
+# Close output file
+end outfile
+# Exit Gretl
+quit

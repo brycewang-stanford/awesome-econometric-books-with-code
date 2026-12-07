@@ -1,0 +1,255 @@
+# aed16.inp February 2021 For Gretl
+
+########## OVERVIEW OF aed15.inp ##########
+    
+# R Program 
+# copyright C 2021 by A. Colin Cameron
+# Used for "Analysis of Economics Data: An Introduction to Econometrics"
+# by A. Colin Cameron (2021) 
+
+# To run you need file
+#   AED_EARNINGS_COMPLETE.DTA
+#   AED_DEMOCRACY.DTA
+# in your directory
+
+########## SETUP ##########
+    
+# Set working directory
+
+set workdir C:\Users\ccameron\Dropbox\Desktop\aecondatabook\aed7\aed7Gretlcode
+
+############
+
+# To run you need file
+#   AED_EARNINGS_COMPLETE.DTA
+#   AED_DEMOCRACY.DTA
+# in your directory
+
+############
+
+# This Gretl program does analysis for Chapter 16
+#  16.1 MULTICOLLINEAR DATA
+#  16.2 FAILURE OF MODEL ASSUMPTIONS
+#  16.3 INCORRECT POPULATION MDOEL
+#  16.4 REGRESSORS CORRELATED WITH ERRORS
+#  16.5 HETEROSKEDASTIC ERRORS
+#  16.6 CORRELATED ERRORS
+#  16.7 EXAMPLE: DEMOCRACY AND GROWTH 
+#  16.8 DIAGNOSTICS
+
+############ DATA DESCRIPTION
+
+# Annual Earnings for 842 male and female full-time workers
+# aged 25-65 years old in 2010
+
+##### 16.1 MULTICOLLINEARITY
+
+# Read in data 
+# Gretl treats a file ending with .DTA as being in Stata dataset format
+clear
+open AED_EARNINGS_COMPLETE.DTA --quiet
+summary --simple 
+
+# Regression
+ols earnings const age education --robust
+
+# Add interaction variable
+ols earnings const age education agebyeduc --robust
+
+# Joint hypothesis tests
+omit age agebyeduc --test-only
+omit education agebyeduc --test-only
+
+# The regressors are highly correlated
+corr age education agebyeduc
+ols agebyeduc const age education
+
+#### 16.2 MODEL ASSUMPTIONS REVISITED
+
+# No computations done
+
+#### 16.3 INCORRECT POPULATION MDOEL
+
+# No computations done
+
+#### 16.4 REGRESSOTS CORRELATED WITH ERRORS
+
+# No computations done
+
+#### 16.5 HETEROSKEDASTIC ERRORS
+
+# No computations done
+
+#### 16.6 CORRELATED ERRORS
+
+## Time series generated data
+# Generate data
+clear
+nulldata 10000
+set seed 10101
+# gen t= _n              # time period 
+series e = normal(0,1)   # e_t is underlying N(0,1) error
+# Autocorrelated Errors u_t = 0.8*u_t-1 + e_t 
+series u = 0
+series u = 0.8*u(-1) + e
+# Autocorrelated Regresso x_t = 0.8*x_t-1 + v_t where v_t ~ N(0,1)
+series v = normal(0,1)
+series x = 0
+series x = 0.8*x(-1) + v
+# y_1t with serially correlated error
+series y1 = 1 + 2*x + u    
+# y_2t is serially correlated but with i.i.d. error
+# For this d.g.p. E[y2] = 1/(1-0.6) = 2.5 so initialize y2 = 2.5
+series y2 = 2.5
+series y2 = 1 + 0.6*y2(-1) + 2*x + e
+# y_3t is serially correlated and the error is serially correlated
+# For this d.g.p. E[y3] = 1/(1-0.6) = 2.5 so initialize y3 = 2.5
+series y3 = 2.5
+series y3 = 1 + 0.6*y3(-1) + 2*x + u
+# If e.g. need to drop first observation give comamnd smpl 2 1000
+summary --simple
+# Declare data as time series data
+setobs 1 1 --time-series
+# Correlograms
+corrgm e 10 --quiet
+corrgm u 10 --quiet 
+corrgm y1 10 --quiet
+corrgm y2 10 --quiet
+corrgm y3 10 --quiet
+# Regressions with heteroskedstic-robust standard errors
+# y_1t with serially correlated error
+ols y1 const x --robust
+series u1hat = $uhat
+corrgm u1hat 10 --quiet
+modeltab free
+ols y1 const x      # Default standard error
+modeltab add
+set force_hc on
+ols y1 const x --robust  # Heteroskedastic-robust
+modeltab add
+set hac_lag 10
+set force_hc off
+set hac_kernel bartlett
+ols y1 const x --robust  # HAC-robust
+modeltab add
+modeltab show
+# y_2t is serially correlated but with i.i.d. error
+ols y2 const x --robust
+series u2hat = $uhat
+corrgm u2hat 10 --quiet
+modeltab free
+set force_hc on
+ols y2 const y2(-1) x --robust  # Heteroskedastic-robust
+modeltab add
+set hac_lag 10
+set force_hc off
+set hac_kernel bartlett
+ols y2 const y2(-1) x --robust  # HAC-robust
+modeltab add
+modeltab show
+# y_3t is serially correlated and the error is serially correlated
+ols y3 const x --robust
+series u3hat = $uhat
+corrgm u3hat 10 --quiet
+modeltab free
+set force_hc on
+ols y3 const y3(-1) x --robust  # Heteroskedastic-robust
+modeltab add
+set hac_lag 10
+set force_hc off
+set hac_kernel bartlett
+ols y3 const y3(-1) x --robust  # HAC-robust
+modeltab add
+modeltab show
+
+#### 16.7 EXAMPLE: DEMOCRACY AND GROWTH 
+
+clear
+open AED_DEMOCRACY.DTA --quiet
+summary --simple 
+
+# Table 16.1
+summary democracy growth constraint indcent catholic muslim protestant other
+corr democracy growth constraint indcent catholic muslim protestant other
+
+# Figure 16.1 
+gnuplot democracy growth {set xlabel 'Change in Democracy'; \
+  set ylabel 'Change in Log GDP per capita'; \
+  set title 'Democracy and Growth, 1500-2000';} --output=display 
+  
+# Bivariate regression
+ols democracy const growth
+
+# Multiple regression
+ols democracy const growth constraint indcent catholic muslim \
+    protestant --robust
+
+#### 16.8 DIAGNOSTICS
+
+series yhat = $yhat
+series uhat = $uhat
+summary democracy yhat uhat --simple
+
+# Figure 16.2 - Manually
+# Figure 16.2 - Panel A   Actual vs. Fitted
+dataset sortby yhat
+gnuplot democracy yhat --output=display 
+# Figure 16.2 - Panel B  Residual vs. Fitted
+gnuplot uhat yhat --output=display 
+  
+# Figure 16.3 done manually for a single regressor growth
+# Figure 16.3 - Panel A  Residual versus Regressor
+gnuplot uhat growth {set xlabel 'Growth regressor'; \
+  set ylabel 'Democracy Residual'; set title 'Residual versus Regressor';} \
+  --output=display   
+# Figure 16.3 - Panel B  Component plus residual plot
+bgrowth=$coeff(growth)
+series prgrowth = bgrowth*growth + uhat
+gnuplot prgrowth growth {set xlabel 'Growth regressor'; \
+  set ylabel 'Dem Res + .049*Growth'; set title 'Component plus Residual';} \
+  --output=display   
+# Figure 16.3 - Panel C  Added variable plot done manually
+# Drop growth from regression model
+ols democracy const constraint indcent catholic muslim protestant
+series uhat1democ = $uhat
+# Growth is dependent variable
+ols growth const constraint indcent catholic muslim protestant
+series uhat1growth = $uhat
+ols uhat1democ uhat1growth
+gnuplot uhat1democ uhat1growth {set xlabel 'Growth regressor'; \
+  set ylabel 'Democracy Partial Residual'; set title 'Added Variable';} \
+  --output=display
+
+## Influential Observations
+
+# DFFITS
+ols democracy const growth constraint indcent catholic muslim protestant
+# Plot leverage and influence
+leverage --plot=display --quiet
+# Save leverage, influence and dfits
+leverage --save --quiet
+# Summarize leverage, influence and dfits
+summary lever influ dffits --simple
+# Plot
+
+# Compute threshold
+# $nobs is N, $ncoeff is k, $df is N-k 
+scalar threshold = 2*sqrt(($ncoeff)/$nobs)
+smpl abs(dffits)>threshold --restrict 
+summary dffits --simple
+print dffits country democracy growth
+smpl full 
+
+# Results dropping outliers
+smpl abs(dffits)<threshold --restrict 
+ols democracy const growth constraint indcent catholic muslim \
+    protestant --robust
+smpl full 
+
+# DFBETAS - Not provided in Gretl
+# Chapter 4.5 Influential Observations of lee C. Adkins (2018), 
+# "Using gretl for Pronciples of Econometrics, 5th Edition" provides code
+
+########## CLOSE OUTPUT
+
+outfile end 

@@ -1,0 +1,272 @@
+proc means data = colvoucher;
+   var finish8th use_fin_aid won_lottry base_age male;
+run; 
+
+                                       The MEANS Procedure
+
+Variable     Label                                     N          Mean       Std Dev       Minimum
+
+finish8th    finish8th                              1171     0.6814688     0.4661058             0
+use_fin_aid  use_fin_aid                            1171     0.5815542     0.4935148             0
+won_lottry   student won voucher                    1171     0.5055508     0.5001828             0
+base_age     base_age                               1171    12.0042699     1.3470381     7.0000000
+male         gender: equals 1 if applicant is male  1171     0.5046968     0.5001916             0
+
+
+                 Variable     Label                                       Maximum
+                 
+                 finish8th    finish8th                                 1.0000000
+                 use_fin_aid  use_fin_aid                               1.0000000
+                 won_lottry   student won voucher                       1.0000000
+                 base_age     base_age                                 17.0000000
+                 male         gender: equals 1 if applicant is male     1.0000000
+                 
+
+proc means data = colvoucher;
+   class won_lottry;
+   var finish8th use_fin_aid base_age male;
+run; 
+
+
+                                       The MEANS Procedure
+
+    student won     N
+        voucher   Obs  Variable     Label                                     N           Mean
+   
+              0   579  finish8th    finish8th                               579      0.6252159
+                       use_fin_aid  use_fin_aid                             579      0.2400691
+                       base_age     base_age                                579     12.0362694
+                       male         gender: equals 1 if applicant is male   579      0.5043178
+
+              1   592  finish8th    finish8th                               592      0.7364865
+                       use_fin_aid  use_fin_aid                             592      0.9155405
+                       base_age     base_age                                592     11.9729730
+                       male         gender: equals 1 if applicant is male   592      0.5050676
+   
+
+ student won     N
+     voucher   Obs  Variable     Label                                       Std Dev       Minimum
+
+           0   579  finish8th    finish8th                                 0.4844857             0
+                    use_fin_aid  use_fin_aid                               0.4274945             0
+                    base_age     base_age                                  1.3518143     7.0000000
+                    male         gender: equals 1 if applicant is male     0.5004137             0
+
+           1   592  finish8th    finish8th                                 0.4409110             0
+                    use_fin_aid  use_fin_aid                               0.2783108             0
+                    base_age     base_age                                  1.3427549     9.0000000
+                    male         gender: equals 1 if applicant is male     0.5003971             0
+
+
+        student won     N
+            voucher   Obs  Variable     Label                                       Maximum
+       
+                  0   579  finish8th    finish8th                                 1.0000000
+                           use_fin_aid  use_fin_aid                               1.0000000
+                           base_age     base_age                                 16.0000000
+                           male         gender: equals 1 if applicant is male     1.0000000
+
+                  1   592  finish8th    finish8th                                 1.0000000
+                           use_fin_aid  use_fin_aid                               1.0000000
+                           base_age     base_age                                 17.0000000
+                           male         gender: equals 1 if applicant is male     1.0000000
+        	
+
+proc glm data = colvoucher;
+   model finish8th = won_lottry;
+run;
+
+                                         The GLM Procedure
+
+                             Number of Observations Read        1171
+                             Number of Observations Used        1171
+
+
+                                        The GLM Procedure
+ 
+Dependent Variable: finish8th   finish8th
+
+                                               Sum of
+       Source                      DF         Squares     Mean Square    F Value    Pr > F
+
+       Model                        1       3.6241337       3.6241337      16.91     F
+
+       won_lottry                   1      3.62413371      3.62413371      16.91     F
+
+       won_lottry                   1      3.62413371      3.62413371      16.91     |t|
+
+                Intercept      0.6252158895      0.01924033      32.50      proc glm data = colvoucher;
+   model use_fin_aid = won_lottry;
+run;
+
+
+                                        The GLM Procedure
+
+                             Number of Observations Read        1171
+                             Number of Observations Used        1171
+
+                                        The GLM Procedure
+ 
+Dependent Variable: use_fin_aid   use_fin_aid
+
+                                               Sum of
+       Source                      DF         Squares     Mean Square    F Value    Pr > F
+
+       Model                        1     133.5541470     133.5541470    1031.16     F
+
+       won_lottry                   1     133.5541470     133.5541470    1031.16     F
+
+       won_lottry                   1     133.5541470     133.5541470    1031.16     |t|
+
+                Intercept      0.2400690846      0.01495640      16.05      proc glm data = colvoucher;
+   model base_age = won_lottry;
+run;
+
+
+                                        The GLM Procedure
+
+                             Number of Observations Read        1171
+                             Number of Observations Used        1171
+
+
+                                        The GLM Procedure
+ 
+Dependent Variable: base_age   base_age
+
+                                               Sum of
+       Source                      DF         Squares     Mean Square    F Value    Pr > F
+
+       Model                        1        1.172741        1.172741       0.65    0.4217
+
+       Error                     1169     2121.805910        1.815061                     
+
+       Corrected Total           1170     2122.978651                                     
+
+
+                      R-Square     Coeff Var      Root MSE    base_age Mean
+
+                      0.000552      11.22302      1.347242         12.00427
+
+
+       Source                      DF       Type I SS     Mean Square    F Value    Pr > F
+
+       won_lottry                   1      1.17274119      1.17274119       0.65    0.4217
+
+
+       Source                      DF     Type III SS     Mean Square    F Value    Pr > F
+
+       won_lottry                   1      1.17274119      1.17274119       0.65    0.4217
+
+
+                                                   Standard
+                Parameter          Estimate           Error    t Value    Pr > |t|
+
+                Intercept       12.03626943      0.05598946     214.97      proc glm data = colvoucher;
+   model male = won_lottry;
+run;
+
+
+                                        The GLM Procedure
+
+                             Number of Observations Read        1171
+                             Number of Observations Used        1171
+
+                                        The GLM Procedure
+ 
+Dependent Variable: male   gender: equals 1 if applicant is male
+
+                                               Sum of
+       Source                      DF         Squares     Mean Square    F Value    Pr > F
+
+       Model                        1       0.0001646       0.0001646       0.00    0.9796
+
+       Error                     1169     292.7240028       0.2504055                     
+
+       Corrected Total           1170     292.7241674                                     
+
+
+                        R-Square     Coeff Var      Root MSE     male Mean
+
+                        0.000001      99.14968      0.500405      0.504697
+
+
+       Source                      DF       Type I SS     Mean Square    F Value    Pr > F
+
+       won_lottry                   1      0.00016455      0.00016455       0.00    0.9796
+
+
+       Source                      DF     Type III SS     Mean Square    F Value    Pr > F
+
+       won_lottry                   1      0.00016455      0.00016455       0.00    0.9796
+
+
+                                                   Standard
+                Parameter          Estimate           Error    t Value    Pr > |t|
+
+                Intercept      0.5043177893      0.02079614      24.25      <.0001
+                won_lottry     0.0007497783      0.02924827       0.03      0.9796
+	
+
+proc glm data = colvoucher;
+   model finish8th = use_fin_aid base_Age male;
+run;
+
+                                       The GLM Procedure
+
+                             Number of Observations Read        1171
+                             Number of Observations Used        1171
+                                                                13:58 Monday, January 10, 2011 424
+
+                                        The GLM Procedure
+ 
+Dependent Variable: finish8th   finish8th
+
+                                               Sum of
+       Source                      DF         Squares     Mean Square    F Value    Pr > F
+
+       Model                        3      16.2307260       5.4102420      26.53     F
+
+       use_fin_aid                  1      5.04596346      5.04596346      24.75     F
+
+       use_fin_aid                  1      4.14983764      4.14983764      20.35     |t|
+
+               Intercept        1.410282818      0.12060311      11.69      <.0001
+               use_fin_aid      0.120908429      0.02680125       4.51      <.0001
+               base_age        -0.062960958      0.00984556      -6.39      <.0001
+               male            -0.085850473      0.02647542      -3.24      0.0012
+	
+
+proc syslin data = colvoucher 2sls first;
+   endogenous use_fin_aid;
+   instruments won_lottry base_age male;
+   model finish8th = use_fin_aid base_age male;
+run;
+
+                                       The SYSLIN Procedure
+                                First Stage Regression Statistics
+
+                                Model                    First St
+                                Dependent Variable    use_fin_aid
+                                Label                 use_fin_aid
+
+
+                                       Analysis of Variance
+ 
+                                             Sum of        Mean
+              Source                 DF     Squares      Square    F Value    Pr > F
+
+              Model                   3    134.1991    44.73303     346.26     |t|    Label
+
+  Intercept           1     0.432760    0.095159       4.55       F
+
+              Model                   3    15.44596    5.148654      25.17     |t|    Label
+
+  Intercept           1     1.446936    0.119748      12.08       F
+
+              Model                   3    15.44596    5.148654      25.21     |t|    Label
+
+  Intercept           1     1.378128    0.123090      11.20      <.0001    Intercept           
+  use_fin_aid         1     0.159000    0.039173       4.06      <.0001    use_fin_aid         
+  base_age            1     -0.06216    0.009872      -6.30      <.0001    base_age            
+  male                1     -0.08514    0.026504      -3.21      0.0014    gender: equals 1 if 
+                                                                           applicant is male   

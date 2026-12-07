@@ -1,0 +1,119 @@
+*
+* Enders, Applied Econometric Time Series, 4th edition
+* Example from Section 5.3
+* Transfer function applied to Italian terrorist attacks.
+* Pages 290-294
+*
+open data tourism_italy.xls
+calendar(q) 1971:1
+data(format=xls,org=columns) 1971:01 1988:04 entry slitaly attkit
+*
+@bjident(number=8) attkit
+@crosscorr slitaly attkit
+*
+* Transfer function models are specified using the INPUTS option on
+* BOXJENK. For each input (in all cases here, there is just one), there
+* is a 4 item supplementary card with (in order)
+*
+*   1. the exogenous series
+*   2. the numerator lags
+*   3. the denominator lags
+*   4. the delay
+*
+* Don't count the leading term in the numerator as a "lag" for this. For
+* instance, a model with just a lag one term (such as models 1 and 2) is
+* 0 numerator lags with a delay of 1.
+*
+* Model 1
+*
+boxjenk(inputs=1,const) slitaly 1971:3 *
+# attkit 0 2 1
+@regcrits(title="Model 1: (0,2,1) Transfer function with constant")
+*
+* Model 2
+*
+boxjenk(inputs=1,noconst) slitaly 1971:3 *
+# attkit 0 2 1
+@regcrits(title="Model 2: (0,2,1) Transfer function")
+*
+* Model 3
+*
+boxjenk(inputs=1,noconst) slitaly 1971:3 *
+# attkit 0 2 0
+@regcrits(title="Model 3: (0,2,0) Transfer function")
+*
+* Model 4
+*
+boxjenk(inputs=1,noconst) slitaly 1971:3 *
+# attkit 1 0 1
+@regcrits(title="Model 4: (1,0,1) Transfer function")
+*
+* Model 5
+*
+boxjenk(inputs=1,noconst) slitaly 1971:3 *
+# attkit 1 1 1
+@regcrits(title="Model 5: (1,1,1) Transfer function")
+*
+*
+
+boxjenk(regressors,ar=2) slitaly
+# constant attkit{1}
+boxjenk(iterations=100,inputs=1) slitaly / resids
+# attkit 0 2 1
+*
+* Model 2
+*
+linreg slitaly
+# slitaly{1 2} attkit{1}
+*
+* Model 3
+*
+linreg slitaly
+# slitaly{1 2} attkit{0}
+*
+* Model 4
+*
+linreg slitaly
+# attkit{1 2}
+*
+* Model 5
+*
+linreg slitaly
+# slitaly{1} attkit{1 2}
+*
+* Do further work with model 2. The partial autocorrelations of the
+* residuals suggest an AR(2). The diagnostics on that model show that
+* addings an MA on lag 4 to the AR(2) might be appropriate.
+*
+boxjenk(inputs=1,noconst) slitaly
+# attkit 0 2 1
+set e = %resids
+@bjident(number=8) e
+boxjenk(ar=2) e 1972:1 *
+@regcorrs
+boxjenk(ar=2,ma=||4||) e 1972:1 *
+@regcorrs
+*
+* Re-estimate the combined model
+*
+boxjenk(ar=2,ma=||4||,inputs=1,noconst,define=transfer) slitaly
+# attkit 0 2 1
+@regcorrs(report,qstats)
+*
+equation(empty) dummy attkit
+*
+impulse(shocks=||0.0,1.0||,steps=25) 2
+# transfer respshare
+# dummy
+*
+graph(footer="Figure 5.5 Italy's Share of Tourism",number=0)
+# respshare
+*
+group combined transfer dummy
+associate(resids=attkit,nocoeffs) dummy
+history(model=combined,from=1974:1,to=%regend(),results=history,cv=%identity(2))
+*
+graph(overlay=bargraph,footer="Cumulated Effect on Share of Terrorist Attacks") 2
+# history(3,1)
+# attkit
+

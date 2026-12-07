@@ -1,0 +1,30 @@
+{smcl}
+{cmd:help mlbook5}{...}
+{right:Example estimation commands from the ML book, 5th ed.}
+{hline}
+
+{pstd}
+The following list points to the help files for the example estimation
+commands developed in 
+{it:{browse "http://www.stata.com/bookstore/ml5.html":Maximum Likelihood Estimation with Stata, 5th Edition}}
+(Gould, Pitblado, and Poi 2024).
+
+	{helpb mycox}
+	{helpb mylogit}
+	{helpb mynormal}
+	{helpb myprobit}
+	{helpb myrereg}
+	{helpb mysureg}
+	{helpb myweibull}
+
+
+{title:Also see}
+
+{psee}
+Manual:
+{bf:[R] ml}
+
+{psee}
+Online:  
+{helpb ml}
+{p_end}
