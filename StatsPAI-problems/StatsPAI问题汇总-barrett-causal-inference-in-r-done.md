@@ -10,7 +10,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 7 条逐条处理完毕：3 条已修，1 条部分修复，3 条未做；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_postest.py` 和 `tests/test_book_dec05_matching.py`。
+本报告的 7 条逐条处理完毕：6 条已修，1 条部分修复；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_postest.py` 和 `tests/test_book_dec05_matching.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -18,9 +18,9 @@
 | B1 | 已修 | 新增可选的 `sp.match(ratio_order="rounds")`，按 MatchIt `ratio=k` 的轮次规则配对，7 种设定下与 MatchIt 4.7.2 逐对一致。默认规则不变，它本身是合法的贪心算法 |
 | B2 | 已修 | `sp.avg_comparisons` 新增 `comparison="lnor"` 和 `"lnoravg"`。`lnoravg` 为 0.88886491742（se 0.249119），与 R 一致 |
 | C1 | 部分修复 | 无放回近邻匹配的 `matched_data` 新增 `_subclass` 列，与 MatchIt 的 `subclass` 一致。同分规则没有加选项：MatchIt 的取法来自其内部排序，不是一条干净的规则，docstring 已写明 |
-| C2 | 未做 | 留待后续，还没有 `optweight` 式的最小方差平衡权重 |
-| C3 | 未做 | 留待后续，`sp.weightit(method="energy")` 与 WeightIt 的小差异还没有查明来源 |
-| C4 | 未做 | 留待后续，还没有加权 AUC 和加权 KS 的平衡诊断 |
+| C2 | 已修 | 新增 `sp.weightit(method="optweight", tols=...)`。与 R optweight 2.0.1 在 7 种情形下（ATE、ATT、ATC、多分类 ATE / ATT、带因子且 min.w=0、精确平衡）权重差不超过 1.2e-14。书中数据（因子写法，tols .01，min.w 0）的 ESS 为 341.2656612069，与 R 相同 |
+| C3 | 已修 | ⚠️ correctness fix。原因是书中把 `park_ticket_season` 作为因子传入，WeightIt 对每个水平都编码，包括基准水平，我们原来丢掉了基准水平。现在 `sp.weightit(method="energy")` 补上基准水平，结果不再随基准水平的选择而变。书中数据 ESS 146.9397648，WeightIt 1.7.0 为 146.9401270；剩下的差是 OSQP 提前停止，两边的目标函数值只差 1.8e-15 |
+| C4 | 已修 | 加权 KS 原来就有，即 `balance_diagnostics` 的 `ks_stat_weighted`（书中 0.148015）和 `bal_tab` 的 `ks_adj`。新增 `summary_stats["ps_auc_raw"]` 和 `summary_stats["ps_auc_weighted"]`，书中数据为 0.6540816326530612 和 0.4989166366176167，等于 R 精确成对计算的 0.498916636617634。halfmoon 报 0.498973，是它的 `compute_auc` 只按 fpr 重排、打乱了并列点 |
 | D | 无需改动 | 均为 R 包或 Stata 一侧的约定，StatsPAI 的做法没有错 |
 
 ## 一览

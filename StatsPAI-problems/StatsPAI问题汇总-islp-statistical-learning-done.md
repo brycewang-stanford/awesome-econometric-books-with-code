@@ -8,18 +8,18 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 8 条逐条处理完毕：3 条已修，5 条未做；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_formula.py`、`tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_postest.py` 和 `tests/test_book_dec05_stats.py`。
+本报告的 8 条逐条处理完毕：7 条已修，1 条不改；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_formula.py`、`tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_postest.py` 和 `tests/test_book_dec05_stats.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | 1 | 已修 | 公式里可以写 `poly(x, degree, raw=False)` 和 `ns(x, df=...)`，都是有状态变换，`predict(newdata)` 沿用拟合时的基。系数、SE 和样本外预测与 R `lm` 一致到 1e-9。列名从 0 开始：R 的 `poly(x, 3)1` 在这里是 `poly(x, 3)[0]` |
 | 2 | 已修 | `sp.stepwise` 新增 `criterion="cp"`（Mallows Cp）和 `path=True`（返回整条前向路径），`history` 增加 `rss` 和 `variables` 列。Cp 与 RSS 与 R `leaps::regsubsets(method="forward")` 一致到 1e-10，Hitters 上选出书中的 10 个变量 |
-| 3 | 未做 | 留待后续，还没有 LDA、QDA、朴素贝叶斯和 k 近邻分类 |
+| 3 | 已修 | 新增 `sp.discrim`，`method=` 取 lda、qda、naive_bayes、knn。LDA 与 Stata `discrim lda` 一致（e(Ev) 1.25115998050121），后验概率与 `MASS::lda`、`lda(CV=TRUE)`、`MASS::qda` 一致到 1e-15（第 1 行 LDA 后验 0.630567898629303）。朴素贝叶斯与 `e1071::naiveBayes` 一致到 1e-15，k 近邻的后验与 Stata `discrim knn` 完全一致 |
 | 4 | 已修 | `sp.pwcompare(adjust="tukey")`（Tukey-Kramer，联合区间）与 Stata `pwcompare, mcompare(tukey)` 一致；`sp.oneway(compare="tukey")` 在组大小不等时与 R `TukeyHSD` 的 p 值一致到 5e-13 |
-| 5 | 未做 | 留待后续，还没有偏最小二乘回归 |
-| 6 | 未做 | 留待后续，还没有普通回归的 LOOCV / k 折交叉验证工具 |
-| 7 | 未做 | 留待后续，还没有 k-means 和层次聚类 |
-| 8 | 未做 | 留待后续，CART、boosting、SVM 不在当前范围内 |
+| 5 | 已修 | 新增 `sp.pls`（PLS1）。截距、`explvar`、`R2` 和 1 到 4 个成分的 CV RMSEP（首个 1.17983954023033）与 R `pls::plsr` 一致。系数按原始尺度给出，即 scikit-learn 的 `coef_`；R 的 `coef()` 是标准化预测变量的系数 |
+| 6 | 已修 | 新增 `sp.cv_error`（LOOCV 与 k 折），与 `boot::cv.glm` 的 delta 一致。`y ~ x` 的 LOOCV 为 12.5116087535963 / 12.508408935961；用 R `set.seed(7)` 的折号做 5 折为 7.11783274384355 / 7.07349384552029 |
+| 7 | 已修 | 新增 `sp.kmeans` 和 `sp.hclust`。kmeans 与 R `kmeans(algorithm="Lloyd")` 分组相同（tot.withinss 110.617838938957），与 Stata `cluster kmeans` 逐组一致。hclust 在 8 种连接方法和 manhattan、maximum 距离下的高度与 R `hclust` 一致到 1e-12，`merge` 和 `cutree` 完全相同 |
+| 8 | 不改 | boosting 和 SVM 与 scikit-learn 重复，没有计量上的增量。与 `rpart` 一致的 CART 需要它的 cp 剪枝和用 R 随机数抽折的 10 折交叉验证，Stata 也没有 CART 可对照；树回归已有 `sp.ctree` 和 `sp.regression_forest` |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## 总览（按严重程度）

@@ -19,7 +19,7 @@
 | A1 | 此前已修 | `sp.tobit` 的标准误现已与 Stata 的 OIM 一致，se(x3) 0.00128839 |
 | A2 | 无需改动 | StatsPAI 停在精确的最小值处（独立的最小二乘精修只移动 < 4e-8），差异来自 Stata 默认的 Gauss-Newton 容差提前停止 |
 | B1 | 已修 | `sp.tobit` 和 `sp.intreg` 存下 (b, sigma) 的协方差，`vcov()`、`sp.test`、`sp.nlcom` 都能用。模拟数据上 `test x1 x2` 为 97.4117086，与 Stata 一致 |
-| B2 | 部分修复 | CR0 聚类方差已有：`sp.regress(vce="cr0")`，与 R `vcovCL(type="HC0", cadjust=FALSE)` 一致。异方差 tobit、通用 ML、异方差 logit、Weibull 区间回归、`endogtest` 和 `cmtest(test="reset")` 还没有 |
+| B2 | 部分修复 | 此前已有 `sp.regress(vce="cr0")`。新增 `sp.intreg(het=)`（异方差 tobit / 区间回归），系数和 SE 与 Stata `intreg, het()` 一致到 1e-6；新增 `sp.mle`（通用 ML，与 Stata `mlexp` 一致到 1e-6），Weibull 区间回归可以用它写似然。书中的异方差 logit 是 `mlogit(heterosc=TRUE)`（HMNL），是另一种模型，本轮不做。`endogtest` 和 `cmtest(test="reset")` 本轮没有做 |
 | C1 | 无需改动 | Stata 按默认容差提前停止，StatsPAI 在极大值处 |
 | C2 | 已修 | `sp.nlogit` 和 `sp.clogit` 的 `model_info` 都新增 `n_cases`（选择情形数）和 `n_rows`（行数，对应 Stata `e(N)`）。`nobs` 的含义不变 |
 | C3 | 无需改动 | Stata 提前停止，StatsPAI 在极大值处（λ = 0.461881） |

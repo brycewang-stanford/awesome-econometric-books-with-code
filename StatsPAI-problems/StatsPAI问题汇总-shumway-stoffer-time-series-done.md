@@ -25,7 +25,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 11 条逐条处理完毕：7 条已修，4 条未做；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_garch.py`、`tests/test_book_dec05_var.py`、`tests/test_book_dec05_tsmisc.py`、`tests/test_book_dec05_arima.py` 和 `tests/reference_parity/test_book_dec05_arma_utils_parity.py`。
+本报告的 11 条逐条处理完毕：11 条已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_garch.py`、`tests/test_book_dec05_var.py`、`tests/test_book_dec05_tsmisc.py`、`tests/test_book_dec05_arima.py` 和 `tests/reference_parity/test_book_dec05_arma_utils_parity.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -33,13 +33,13 @@
 | B1 | 已修 | 只改文档，数值不变。docstring 写明 `_cons(sp) = _cons(vars) + lags·_trend`，与 R vars 的恒等式成立到 1e-12 |
 | B2 | 已修 | `sp.periodogram` 新增 `frequency=`，按 R `spec.pgram` 的口径换算频率、谱和带宽，与 R `spec.pgram`、`spec.ar` 一致到 1e-10 |
 | C1 | 已修 | `VARResult.forecast(..., exog=)` 接受未来期的外生变量。点预测与 Stata `fcast compute` 一致，区间与 R `vars::predict(dumvar=)` 一致 |
-| C2 | 未做 | 留待后续，还没有 ARFIMA、Whittle 估计和 GPH 回归 |
-| C3 | 未做 | 留待后续，`sp.arima` 还没有条件平方和估计 |
-| C4 | 未做 | 留待后续，`sp.periodogram` 还没有普通 Daniell 核、交叉谱和相干 |
+| C2 | 已修 | 新增 `sp.arfima`（精确 ML 与 Whittle）和 `sp.gph`。对 Stata 18 `arfima` 参数差约 1e-7、SE 差约 1e-6，`arfima y, ar(1)` 的 ll −717.556325658833，d .152675169402503。`sp.gph` 与 `fracdiff::fdGPH` 完全一致（d 0.102640623677251）。Whittle 与 `longmemo::WhittleEst` 差在 1e-4 以内，剩下的差来自 longmemo 的优化器停得早 |
+| C3 | 已修 | `sp.arima(method="css")` 对应 R `method="CSS"`，`method="condition"` 对应 Stata `arima, condition`。R `arima(x, c(1,0,1), method="CSS")` 的系数 .407375871658 / .452445249631、ll −214.458659861 一致；Stata 一侧 ll −213.962933723654 一致。季节项、子集滞后、外生变量和预测都对过。原来 `method="css"` 会报错，现在真的做 CSS 估计 |
+| C4 | 已修 | `sp.periodogram` 新增 `kernel=`（`"daniell"` 或 `"modified.daniell"`），新增 `sp.cross_spectrum`（交叉谱、平方相干、相位）。三套设置与 R `spec.pgram` 差约 1e-13，例如 `kernel("daniell",4)` 的 df 15.4524680073126，第 57 行相干 0.75199695176513 |
 | C5 | 已修 | 新增 `sp.arma_to_ma`、`sp.arma_to_ar`、`sp.arma_acf`（含 PACF）和 `sp.arma_roots`，与 R `ARMAtoMA`、`ARMAacf`、`polyroot` 一致到 1e-12 |
 | C6 | 已修 | 新增 `sp.tssmooth`，含按最小二乘估计参数的 exponential、hwinters、shwinters。与 R `HoltWinters` 的起始值差别写在 Notes 里 |
 | C7 | 已修 | 新增 `VARResult.portmanteau(lags, adjusted)`。PT.asymptotic 19.55502133284、PT.adjusted 21.38628567548，与 R `serial.test` 一致 |
-| C8 | 未做 | 留待后续，还没有 APARCH、门限 AR 和 Keenan / Tsay 非线性检验 |
+| C8 | 已修 | `sp.garch(model="aparch")` 与 rugarch apARCH 一致（−1476.752662127518）。新增 `sp.tsay_test`，等于 `TSA::Tsay.test`（22.25，p 5.269e-13）；新增 `sp.keenan_test`，`constant=False` 时等于 `TSA::Keenan.test`（70.85221922769288）。`keenan_test` 默认 `constant=True`，是 Keenan 原文的形式，与 TSA 的差别是有文档的口径差异。门限 AR 不用新函数，`sp.threshold` 用滞后列已与 `tsDyn::setar` 和 `NTS::uTAR(p1=2, p2=2)` 一致到 1e-12（门限 0.28512682315916）；两个区制 AR 阶数不同的情形还不支持 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录在案 |
 
 ## A. 算错的数值

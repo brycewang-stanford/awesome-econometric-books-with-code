@@ -31,7 +31,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 13 条逐条处理完毕：6 条已修，2 条部分修复，3 条未做，2 条无需改动；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_count.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_ols.py` 和 `tests/test_book_dec05_tsmisc.py`。
+本报告的 13 条逐条处理完毕：10 条已修，1 条部分修复，2 条无需改动；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_count.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_ols.py` 和 `tests/test_book_dec05_tsmisc.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -42,12 +42,12 @@
 | C1 | 已修 | `sp.tobit` 存下 (b, sigma) 的协方差，`vcov()`、`sp.test`、`sp.nlcom` 都能用，`test x1 x2` 与 Stata 一致 |
 | C2 | 已修 | `sp.sureg` 新增 `dfk=` 和 `small=`。`sureg, dfk` 的 y1:x1 0.640766944093138（SE 0.1476657955123），与 R systemfit 默认一致 |
 | C3 | 已修 | `sp.poisson` 和 `sp.nbreg` 新增 `vce="opg"`。Poisson SE(quality) 0.007072277，与 Stata `vce(opg)` 一致 |
-| C4 | 部分修复 | `sp.hurdle` 的零部分可以有自己的解释变量（`"y ~ x | z"` 或 `zero=[...]`），与 `pscl::hurdle` 一致到 1e-6，对数似然 −1556.22924536 相同。零截断负二项（`tnbreg`）还没有 |
-| C5 | 未做 | 留待后续，RE 还只有 Swamy–Arora 方差分量 |
+| C4 | 已修 | `sp.hurdle` 的零部分可以有自己的解释变量（`"y ~ x | z"` 或 `zero=[...]`），与 `pscl::hurdle` 一致到 1e-6，对数似然 −1556.22924536 相同。新增 `sp.tnbreg`（零截断负二项），系数、SE 和 lnalpha 与 Stata `tnbreg` 一致到 1e-6 |
+| C5 | 已修 | `sp.panel(method="re")` 新增 `random_method=`（Amemiya、Wallace–Hussain、Nerlove）和 `effect="twoways"`，与 plm 一致到 1e-12。书中三家公司的 Grunfeld 用 Wallace–Hussain 拟合，θ = 0.837383，系数 −109.977 / 0.10428 / 0.34478，与书中 0.8374 一致 |
 | C6 | 已修 | `sp.regress(robust="hac")` 新增预白化、二次谱核和自动带宽（Andrews、Newey–West 1994），与 R `kernHAC` / `NeweyWest` 一致到 1e-9 |
-| C7 | 未做 | 留待后续，Durbin–Watson 检验还没有精确 p 值（需要 Imhof / Pan 算法） |
-| C8 | 未做 | 留待后续，还没有通用的最大似然接口 |
-| C9 | 部分修复 | Holt–Winters 现在可用 `sp.tssmooth(method="hwinters")`，起始值与 R `HoltWinters` 的区别写在 Notes 里。LTS、Yule–Walker `ar()`、Phillips–Ouliaris、`StructTS`、RE 波动检验和分位数间的联合检验还没有 |
+| C7 | 已修 | 新增 `sp.dwtest`（Imhof 精确法和精确矩正态近似），`estat dwatson` 也给出 p 值。n = 40 时为 0.36281642682982，R `lmtest::dwtest` 为 0.362816426829731。n = 150 的精确值 0.000174197470548 等于 `CompQuadForm::imhof`，R 默认的 Pan 算法（15 次迭代）在这里给 0.273，是错的 |
+| C8 | 已修 | 新增 `sp.mle`，即通用的极大似然接口（类似 Stata `mlexp`）。方差可取 oim、opg、robust、cluster，与 `mlexp` 一致到 1e-6 |
+| C9 | 部分修复 | 此前已加 Holt–Winters。新增 `sp.ar_yw`，与 R `ar.yw` 一致（ar 0.516977668052114 / −0.219159559813625，var.pred 1.10173916313361，预测和 AIC 也相同）；新增 `sp.phillips_ouliaris`，Pu 与 `urca::ca.po` 一致到 1e-10。`StructTS` 的 BSM 可用 `sp.ucm(model="lltrend", seasonal=s)`。LTS 不做，`MASS::lqs` 靠随机子抽样，没有确定的参考值。RE 波动检验和分位数间的联合检验本轮没有做 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## A. 数值 / 收敛

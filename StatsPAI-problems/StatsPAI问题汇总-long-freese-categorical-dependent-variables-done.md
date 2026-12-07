@@ -37,7 +37,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 13 条逐条处理完毕：10 条已修，2 条未做，1 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_postest.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_count.py` 和 `tests/test_book_dec05_multilevel.py`。
+本报告的 13 条逐条处理完毕：11 条已修，1 条部分修复，1 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_postest.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_count.py` 和 `tests/test_book_dec05_multilevel.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -52,8 +52,8 @@
 | B5 | 已修 | `sp.ologit` / `sp.oprobit` / `sp.mlogit` 可以拟合两类别结果，与 logit / probit 一致到 1e-8（`/cut1 = -_cons`） |
 | B6 | 已修 | `sp.avg_comparisons` 接受 `np.float32` 等数值类型，`{"z": np.float32(5)}` 给出 0.0850795718949，与 R 一致 |
 | B7 | 已修 | ologit、oprobit、mlogit 的结果记录 `sample_index` |
-| C1 | 未做 | 留待后续，ologit / mlogit 之后的 `sp.predictions` 等和计数模型的 `pr(k)` 边际还没有 |
-| C2 | 未做 | 留待后续，`tnbreg`、`slogit`、`rologit`、`asclogit`、mlogit 约束、IIA 检验和 `fitstat` 等还没有 |
+| C1 | 已修 | `sp.predictions` / `avg_predictions` / `comparisons` / `avg_comparisons` 现在接到受限因变量的引擎（ologit、mlogit、tobit、计数模型），用 `type='pr(0)'` 这类写法指定预测量；`sp.margins` / `margins_at` 接到计数模型的引擎。与 Stata 18 一致，ologit `margins, predict(outcome(2))` .28007516614355（SE .0224268），mlogit outcome 3 .28500001，poisson `pr(0)` .37752646（SE .0177512），nbreg `pr(0)` .46131296 |
+| C2 | 部分修复 | 新增 `sp.tnbreg`（系数、SE 和 lnalpha 与 Stata 一致到 1e-6，chibar2 16.277612）和 `sp.fitstat`（logit、ologit、mlogit、poisson、nbreg 五个模型的全部 r() 量与 SPost `fitstat` 一致到 1e-7）。Hausman–McFadden IIA 检验原来就有（`mlogit(...).iia_test`）。Small–Hsiao 不做，它依赖随机切分样本，无法与 Stata 逐数对齐。`slogit`、`rologit`、`asclogit`、mlogit 约束（`lrcombine`）、`listcoef`、`mchange` 工作量超出本轮，还没有 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## A. 算错的数值

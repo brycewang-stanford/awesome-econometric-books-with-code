@@ -11,14 +11,14 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 6 条逐条处理完毕：3 条已修，1 条部分修复，1 条未做，1 条无需改动（已撤销）；C 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_panel.py` 和 `tests/test_book_dec05_stats.py`。
+本报告的 6 条逐条处理完毕：4 条已修，1 条部分修复，1 条无需改动（已撤销）；C 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_panel.py` 和 `tests/test_book_dec05_stats.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | B1 | 已修 | `sp.gmm` 把带标签的协方差存进结果，`vcov()` 和 `sp.nlcom` 都能用。恰好识别时 nlcom(shape·scale) 的标准误等于 sqrt(mean((y−ȳ)²)/n)，一致到 1e-8 |
 | B2 | 无需改动 | 报告已撤销，`sp.kdensity` 早已存在 |
 | B3 | 已修 | `sp.ksmirnov` 新增单样本检验，如 `cdf="normal", cdf_params=[1.5, 1]`，D 统计量 .080401483784302 / −.148086539864706 与 Stata 一致。p 值差约 1e-6：Stata 把级数截断在 5 项，我们求和到收敛，docstring 已写明 |
-| B4 | 未做 | 留待后续，还没有通用的极大似然接口 |
+| B4 | 已修 | 新增 `sp.mle`。用户给出逐观测的对数似然，用复步法求导，方差可取 oim、opg、robust、cluster，与 Stata `mlexp` 一致到 1e-6 |
 | B5 | 部分修复 | 新增 `sp.ecdf`，与 R `ecdf` 和 Stata `cumul, equal` 一致；`sp.pwcorr(covariance=True)` 与 Stata `correlate, covariance` 一致；未知的 `output=` 现在报错。直方图密度函数还没有 |
 | B6 | 已修 | `output="numeric"` 时分组键保留原类型（`1`、`2`），展示用的 `output="dataframe"` 仍是文本。标准差列名沿用 Stata 的 "Std. Dev." |
 | C | 无需改动 | 记录备查 |

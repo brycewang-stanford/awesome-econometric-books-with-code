@@ -11,7 +11,7 @@ StatsPAI 版本：1.47.0（2026-12-03 核对过 `CHANGELOG.md` 的 [Unreleased]�
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 6 条（第 3 条含随机性一事，单列为 3b）逐条处理完毕：3 条已修，1 条未做，1 条此前已修，2 条无需改动；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_causal.py`。
+本报告的 6 条（第 3 条含随机性一事，单列为 3b）逐条处理完毕：3 条已修，1 条部分修复，1 条此前已修，2 条无需改动；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_causal.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -19,7 +19,7 @@ StatsPAI 版本：1.47.0（2026-12-03 核对过 `CHANGELOG.md` 的 [Unreleased]�
 | 2 | 已修 | 新增可选的 `sp.callaway_santanna(weights_period="base")`，按 csdid 的做法用基期行的权重。每个 ATT(g,t)、标准误和 `estat simple` / `event` / `group` 与 Stata `csdid [iw=w]` 一致到 1e-8（simple 1.221308824，SE 0.219361165）。默认不变 |
 | 3 | 此前已修 | `sp.fect(method="ife")` 达到 `max_iter` 未收敛时已发 `ConvergenceWarning` |
 | 3b | 已修 | `sp.fect(cv=True)` 在 `random_state` 为 None 时用 `seed` 决定交叉验证折，同一 `seed` 每次运行结果相同 |
-| 4 | 未做 | 留待后续，还没有 `did_multiplegt_stat`（AS / WAS） |
+| 4 | 部分修复 | 新增 `sp.did_multiplegt_stat`，即 AS / WAS 的 `exact_match` 版本，带 `placebo=` 和 `switchers=`。模拟面板上点估计和 SE 与 Stata 绝对差不超过 1.6e-7，switcher / stayer 计数完全一致。书中 bin_stag 数据 AS = WAS 0.00685131284820，Stata 0.00685131227074。numdailies 数据 AS 0.0061187，Stata 0.0060609，原因是 Stata 用回归求格均值，基期水平多时精度下降；Stata 自己精确算出的格均值 .0139209 等于我们的值，did_multiplegt_stat 给的是 .0136048。DR 估计量（Stata 不加 `exact_match` 时的默认）没有做，现在会报 `MethodIncompatibility`，是否实现待负责人决定 |
 | 5 | 无需改动 | 自由度已经返回，只是不在报告查看的位置：在 `data_info["df_by_coefficient"]`（ntrgap 36.4071）和 `diagnostics["satterthwaite_dof"]` |
 | 6 | 已修 | `sp.did_imputation` 的 `pretrend_test` 新增 `f_statistic`、`df_num`、`df_denom`（G−1）和 `f_pvalue`。Wolfers 数据上 2.0815450、p 0.0333110，与 Stata `e(pre_F)` / `e(pre_p)` 一致 |
 | 不是 StatsPAI 的问题 | 无需改动 | Stata 命令版本、书中写法与模拟误差的问题 |

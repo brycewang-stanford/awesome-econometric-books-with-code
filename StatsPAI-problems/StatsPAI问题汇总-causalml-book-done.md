@@ -20,7 +20,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 7 条逐条处理完毕：4 条已修，1 条未做，1 条此前已修，1 条无需改动；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_systems.py` 和 `tests/test_book_dec05_causal.py`。
+本报告的 7 条逐条处理完毕：4 条已修，1 条待定，1 条此前已修，1 条无需改动；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_systems.py` 和 `tests/test_book_dec05_causal.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -30,7 +30,7 @@
 | B2 | 已修 | ⚠️ 选择结果会变。`sp.rlasso` 在 lassopack 迭代下新增 `control["tolzero"]`（默认 1e-4），fold 1 选出 22 个变量，与 Stata `rlasso, robust` 完全相同。传 `control={"tolzero": None}` 可回到旧结果 |
 | C1 | 已修 | `sp.dml(fold_indices=...)` 在 `n_folds` 保持默认时从标签读出折数，3 折标签直接可用；显式给了冲突的值仍报错 |
 | C2 | 无需改动 | 有意的设计：p = n 时没有残差方差，报错信息已指向 `coef_only=True` |
-| C3 | 未做 | 留待后续，各结果对象上 `residuals` / `vcov` 的取法还没有统一。`sp.regress` 结果的方法被当数据用时，现在会报清楚的 `TypeError` |
+| C3 | 待定 | 统一各结果对象上 `residuals` / `vcov` 的取法要走弃用流程，需要负责人决定，本轮没有分派。`sp.regress` 结果的方法被当数据用时，现在会报清楚的 `TypeError` |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## A. 静默错误与报错

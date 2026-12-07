@@ -33,8 +33,8 @@ D 节（D1–D4）不是 StatsPAI 的错误，不列入下表；重跑后这几�
 | B2 | 已修 | 时间变量兼作回归元时 `cluster=` / `robust=` 正常，标准误与换一个同值列名时相同。另外 `fe`、`re`、`be`、`pooled` 不再要求 `time=`（对应 `xtset id`） |
 | C3 | 已修 | `model_info["constant"]` 给出 `xtreg, fe` 的常数项及标准误（经典和按个体聚类两种），`model_info["r2_adj_lsdv"]` 是 `areg` 的调整 R²。与 Stata 18 一致到 1e-11。`params` 仍只有斜率 |
 | C4 | 已修（2026-11-29，26c2d19cb） | `sp.panel` 的因子项现在叫 `C(t)[T.1]`，与 `sp.regress` 相同 |
-| C1 | 未做 | 离散选择模型后按备选项的边际效应是新功能，留到单独一轮 |
-| C2 | 未做 | `cmclogit` 的案例变量写法同上 |
+| C1 | 已修 | `sp.margins` 现在能接 `sp.clogit(alt=)` 的结果，给出各备选项选择概率的边际效应。与 Stata 18 `margins` 一致，预测边际 .18 / .56 / .26（SE .0207881 / .0259420 / .0234542），`dydx(cost)` 的 9 格全部一致，例如 bus#bus −.035795227（SE .00473073） |
+| C2 | 已修 | `sp.clogit` 新增 `alt=`、`case_vars=`、`base=` 和 `alt_constants=`，对应 `cmclogit` 的个案变量写法。与 Stata 一致，cost −.27610513（SE .0356823），car:income .56666354 |
 
 ## 总体结果
 

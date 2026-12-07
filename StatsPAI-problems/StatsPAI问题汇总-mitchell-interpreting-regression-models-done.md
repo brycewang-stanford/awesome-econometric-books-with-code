@@ -29,7 +29,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 12 条逐条处理完毕：6 条已修，3 条未做，3 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_multilevel.py`、`tests/test_book_dec05_postest.py` 和 `tests/test_book_dec05_panel.py`。
+本报告的 12 条逐条处理完毕：9 条已修，3 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_multilevel.py`、`tests/test_book_dec05_postest.py` 和 `tests/test_book_dec05_panel.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -42,9 +42,9 @@
 | B5 | 此前已修 | 已有 `base_value=`，docstring 写明 `base` 是位置下标，并与 Stata `baseoutcome()` 对照 |
 | B6 | 已修 | `sp.margins(at=)` 接受取值列表，多个列表取笛卡尔积。`dydx(age) at(age=(20 30 60))` 给出 0.3376446656 / 0.2571958815 / 0.0158495292，与 Stata 一致 |
 | B7 | 已修 | `sp.nlcom` 可以直接写 `I(age ** 2)` 这类名字。`-age/(2*I(age ** 2))` 得 61.97013906734（se 1.128381936），与 Stata 一致 |
-| C1 | 未做 | 留待后续，`sp.contrast` 还没有 `g.` `a.` `h.` `j.` `p.` `q.` 算子、自定义权重和 `A@B` / `A#B` |
-| C2 | 未做 | 留待后续，还没有 `anova`、`mkspline` 和分数多项式 |
-| C3 | 未做 | 留待后续，`sp.mixed` 还没有残差协方差结构 |
+| C1 | 已修 | `sp.contrast` 新增 `g.` `a.` `h.` `j.` `p.` `q.` 算子和加权的 `gw.` `hw.` `jw.`、自定义权重矩阵、`@` 简单效应和 `#` 交互对比，以及联合 Wald 检验，与 Stata `contrast` 一致到 1e-10。原有 r / ar / gw 路径的输出不变 |
+| C2 | 已修 | 新增 `sp.anova`（type I / II / III，type III 对 Stata `anova` 的偏平方和，type II 对 R `car::Anova`）、`sp.mkspline`（线性、pctile、3 / 5 / 7 个节点的三次样条和指定节点，均对 Stata）和 `sp.fracpoly`（FP1、FP2、scale、center、powers()，对 Stata `fp`） |
+| C3 | 已修 | `sp.mixed` 新增 `residuals=`（independent、exchangeable、ar1、unstructured）、`residuals_time=` 和 `residuals_by=`（一层异方差）。wagepan 前 150 个面板上 EX、AR、RIAR、RCHET、UN 五种结构的 ll 与 Stata 相对差小于 1e-10，例如 UN −557.8414579268 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## A. 算错的数值

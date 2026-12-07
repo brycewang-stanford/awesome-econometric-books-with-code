@@ -9,7 +9,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 9 条逐条处理完毕：5 条已修，2 条未做，2 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_spatialfx.py` 和 `tests/test_book_dec05_stats.py`。
+本报告的 9 条逐条处理完毕：7 条已修，2 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_spatialfx.py` 和 `tests/test_book_dec05_stats.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -20,8 +20,8 @@
 | 5 | 已修 | `sp.getis_ord_local` 新增 `G`（比值本身）、`EG` 和 `VG` 键，Gi 的值与 spdep `localG(return_internals=TRUE)` 一致。`Gs` 仍是 z 值，现有测试依赖它，docstring 已写明；是否改成 esda 的命名待定 |
 | 6 | 已修 | `sp.inequality_index(index="gini")` 新增 `gini="population"`（plug-in），默认 `"corrected"` 不变，docstring 写明 n/(n−1) 的关系；两者都与 R `ineq::Gini` 一致 |
 | 7 | 已修 | `sp.queen_weights` / `sp.rook_weights` 除 GeoDataFrame / GeoSeries 外，还接受逐单位的 shapely 多边形、坐标环数组或嵌套列表，不需要 geopandas。3×3 网格中心单位有 8 个 queen 邻居、4 个 rook 邻居 |
-| 8 | 未做 | 留待后续，还没有空间 Gini |
-| 9 | 未做 | 留待后续，还没有点模式分析函数 |
+| 8 | 已修 | 新增 `sp.spatial_gini`，确定性部分与 PySAL `Gini_Spatial` 一致到约 1e-15。6×6 rook 格点上 g 0.09987318502918942，wcg 9637.530999999988，polarization 2.7127402143084582；非对称 kNN 权重下也一致 |
+| 9 | 已修 | 新增 `sp.centrography`（平均中心、Manhattan 与欧氏中位数、标准距离、标准差椭圆）、`sp.quadrat_test` 和 `sp.ripley`（G / F / K / L 加 CSR 包络），与 pointpats 2.6.0 一致到约 1e-11，例如标准距离 404.67516823551426，3×3 样方 chi2 55.6。欧氏中位数的总距离比 pointpats 的 BFGS 解还小约 2e-7。书中没用到的 MBR、凸包、最小外接圆、alpha shape、DBSCAN 没有移植 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## 总览（按严重程度）

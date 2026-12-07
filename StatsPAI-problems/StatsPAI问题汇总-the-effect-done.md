@@ -28,7 +28,7 @@
 |---|---|---|
 | C2 | 已修 | `sp.match(method="cem")` 的 `matched_data` 新增 `cem_weights` 列（处理组 1，控制组权重和等于匹配到的控制组数），与 `sp.stata("cem ...")` 给出的列逐行相同。`result.weights` 返回匹配权重，不再报 synthetic-control 的提示 |
 | C5 | 不改默认，补文档 | 改默认值会让现有代码的标准误静默变化。迁移表和 docstring 写明 `teffects ipw` 对应 `se_method="sandwich"` |
-| C1 | 未做 | Mantel–Haenszel 敏感性界（`rmhbounds`）是新功能，留到单独一轮 |
+| C1 | 已修 | 新增 `sp.mhbounds`（二元结果的 Mantel–Haenszel 敏感性界），6 种选项组合与 Stata `rmhbounds` 差约 1e-14。书中 ccdrug 例子 Γ = 1 时 Q = 4.421408941242730，Stata 4.42140894112802。Γ > 1 时 Stata 溢出成缺失，我们给出有限值 |
 | B1、C3、C4、C6、C7 | 无需处理 | 已撤销 |
 
 ## A. 数值错误

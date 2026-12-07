@@ -30,7 +30,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 16 条逐条处理完毕：10 条已修，2 条部分修复，3 条未做，1 条此前已修；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_postest.py`、`tests/test_book_dec05_count.py` 和 `tests/test_book_dec05_stats.py`。
+本报告的 16 条逐条处理完毕：13 条已修，1 条部分修复，1 条待定，1 条此前已修；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_postest.py`、`tests/test_book_dec05_count.py` 和 `tests/test_book_dec05_stats.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -39,16 +39,16 @@
 | A3 | 此前已修 | `sp.tobit` 的 `model_info["log_likelihood"]` 现为 −3349.96849，与 Stata `e(ll)` 一致 |
 | A4 | 已修 | ⚠️ correctness fix。`sp.sureg` 的 Breusch–Pagan 统计量改用加权所用的残差相关（两步法为逐方程 OLS 残差）。klem 数据上 25.6469 变为 12.0566，与 Stata `sureg, corr` 一致 |
 | B1 | 已修 | 展开后没有列的项（单一水平的文本列、常数的 `C(t)`）发 `AssumptionWarning` 并点名，拟合照常。没调用的方法等非数据对象放进公式时直接报错 |
-| B2 | 部分修复 | `sp.panel(method="be")` 新增 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计，是否改成 Stata `e(N)` 的口径待定 |
+| B2 | 待定 | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定 |
 | B3 | 已修 | `sp.xtsum` 的变量表含面板变量时不再报错，`id` 的 sd_b 8.80340843、sd_w 0，与 Stata 一致 |
 | C1 | 已修 | `sp.margins` 新增 `slope="eyex"` / `"eydx"` / `"dyex"`，ame 与 mem 都支持。logit 后 eyex ame 0.6328862988（se 0.1257822548），与 Stata 一致 |
-| C2 | 未做 | 留待后续，`sp.margins` 还没有 `vce(unconditional)` |
+| C2 | 已修 | `sp.margins` 新增 `vce="unconditional"`。logit、probit、poisson（robust 或聚类）和 regress robust 之后与 Stata 18 `margins, vce(unconditional)` 一致到约 1e-10，nbreg 约 1e-6（ML 停止规则）。非稳健的拟合会报错，与 Stata 的 r(322) 一致 |
 | C3 | 部分修复 | `sp.iv(method="gmm")` 新增 `wmatrix="hac"`、`hac_lags=`、`hac_kernel=`，与 Stata `ivregress gmm, wmatrix(hac ...)` 一致到 1e-15。C 统计量、Pagan–Hall、Cumby–Huizinga 和冗余检验还没有 |
-| C4 | 未做 | 留待后续。`sp.sureg` 新增了 `dfk=` 和 `small=`，但约束、跨方程检验和联合协方差矩阵还没有 |
+| C4 | 已修 | `sp.sureg` 新增 `constraints=`（如 `"[y1]x1 = [y2]x1"`），`sp.test` / `sp.lincom` 接受 `[eq]var` 写法，联合协方差矩阵与 Stata `e(V)` 一致。`sureg, c(1 2)` 和 `c(1 2 3) dfk small` 与 Stata 一致到约 1e-10，跨方程检验 chi2(2) 10.8473617219043。另外，sureg 和 three_sls 之后不加 `small=True` 的 `sp.test` / `sp.lincom` 改用 z / chi2，与 Stata 相同（p 从 0.004789 变为 0.004411），系数和 SE 不变 |
 | C5 | 已修 | 新增 `fixef(type="level"|"dmean")`，`"dmean"` 与 Stata `predict u` 一致。`sigma_u`、`sigma_e`、`rho` 原来就有 |
 | C6 | 已修 | `sp.glm` 的 `cbind()` 结果可与 `weights=`（频数权重）同用，b −0.05164651（se 0.06390351），与 Stata `glm [fw=]` 一致 |
 | C7 | 已修 | `sp.fracreg` 新增 `formula=`，`sp.margins` 能重建平方项与因子。`margins, dydx(x)` 0.0903882447（se 0.0052333），与 Stata 一致 |
-| C8 | 未做 | 留待后续，`nnest`、`levpredict`、样条基、`cfregress` 都还没有，`sp.cnsreg` 在 `dir(sp)` 里仍看不到 |
+| C8 | 已修 | 新增 `sp.nnest`（与 Stata `nnest` 及 R `lmtest::jtest` / `coxtest` 一致）、`sp.levpredict`（normal 与 duan，对 Stata `levpredict`）、`sp.mkspline` 和 `sp.cfregress`。`cfregress` 是 Stata 19 命令，手头没有 Stata 19，只与 Stata 18 `gmm` 在同一组矩条件上对过，到 1e-10。`statspai/__init__.py` 新增模块级 `__dir__`，`sp.cnsreg` 等懒加载函数在首次调用前就出现在 `dir(sp)` 和 Tab 补全里 |
 | C9 | 已修 | `sp.test` 在原有 `df` 元组之外新增 `df1` / `df2` 键；`sp.estat` 的平行趋势、过度识别和第一阶段结果也补上了 `df1` / `df2`（卡方检验时 `df2` 为 None）。旧键保留 |
 | D | 无需改动 | 用户命令、不可识别模型、Stata 排序和 Stata 19 命令的问题，与 StatsPAI 无关 |
 

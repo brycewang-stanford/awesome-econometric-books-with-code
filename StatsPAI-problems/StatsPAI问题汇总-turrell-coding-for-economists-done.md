@@ -12,7 +12,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 11 条逐条处理完毕：5 条已修，1 条部分修复，1 条未做，1 条不改，3 条无需改动（其中两条已撤销）；C 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_spatialfx.py`、`tests/test_book_dec05_stats.py`、`tests/test_book_dec05_tsmisc.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_mlsel.py`。
+本报告的 11 条逐条处理完毕：7 条已修，1 条不改，3 条无需改动（其中两条已撤销）；C 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_spatialfx.py`、`tests/test_book_dec05_stats.py`、`tests/test_book_dec05_tsmisc.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_mlsel.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -21,10 +21,10 @@
 | B1 | 已修 | 没有 pyfixest（或 `backend="native"`）时，`sp.feols` 自己计算整项的 `np.<f>()`、`numpy.<f>()` 和 `I()`，沿用 pyfixest 的项名。其他仍需 pyfixest 的部分报 `MissingDependencyError` 并说明原因，HC2 / HC3 指向 `sp.regress(..., robust="hc2")`。`reghdfe lmpg lhp, absorb(st)` 的 b −0.208854221850498 一致 |
 | B2、B3 | 无需改动 | 报告已撤销 |
 | B4 | 已修 | `sp.unitroot(test="kpss", lags="hobijn")` 用 Hobijn–Franses–Ooms 规则，与 statsmodels `nlags="auto"` 相同（8 阶，统计量 1.3235954264538323）。Stata 社区命令 `kpss, auto` 选 9 阶，差别来自其 ado 的缩放写法，Notes 已说明；没有加复刻它的选项 |
-| B5 | 未做 | 留待后续，还没有 `ucm` 包装 |
+| B5 | 已修 | 新增 `sp.ucm`（惰性导入 statsmodels），模型名与 Stata `ucm` 相同。与 Stata 18 `ucm` 的 ll 差约 1e-10、参数差约 1e-5，例如 `ucm y, model(strend) seasonal(4)` 的 ll −225.949945867035。cycle 选项去掉了，在 Stata 的估计值处 statsmodels 的似然与 Stata 对不上（−159.42 对 −159.84），已写进 Notes |
 | B6 | 已修 | `sp.ancova` 在 3 组及以上、未给 `group_value` 时返回联合 F 检验。F .045259531770945（2, 20），与 Stata `anova w i.g c.c` 一致；稳健版本与 `regress, vce(robust)` 加 `testparm` 一致 |
 | B7 | 已修 | `sp.granger_causality` 新增 `se_df=`，默认不变（与 Stata `vargranger` 一致）。`se_df="r"` 时 F 6.2373789894003355、df2 53，与 Stata `var, small dfk` 和 statsmodels `ssr_ftest` 一致 |
-| B8 | 部分修复 | `ShrinkageResult` 新增 `params_original` 和 `intercept_original`，与 scikit-learn 一致；`sp.spec_curve` 的控制变量接受 `C(col)`，与 Stata `regress y x i.g` 一致。`sp.tab` / `sp.pwcorr` 把检验结果放在 `attrs` 里的做法还没有改，文档也还没补 |
+| B8 | 已修 | `ShrinkageResult` 新增 `params_original` 和 `intercept_original`，与 scikit-learn 一致；`sp.spec_curve` 的控制变量接受 `C(col)`，与 Stata `regress y x i.g` 一致；`sp.pwcorr` 的 docstring 已写明 `attrs["pvalues"]` 和 `attrs["nobs"]`。`sp.tab` 的 Returns 段已写明 `output='dataframe'` 时检验结果在 `df.attrs["test"]`，并列出全部键（`chi2`、`pvalue`、`chi2_lr`、`cramers_v`、`gamma`、`taub`、`fisher_pvalue` 等） |
 | B9 | 无需改动 | 有意沿用 R glmnet 的约定。`sp.glmnet` 的 Notes 现在给出换算到 scikit-learn `ElasticNet` / `Ridge` 的写法，测试做了数值核对 |
 | C | 无需改动 | 记录备查 |
 

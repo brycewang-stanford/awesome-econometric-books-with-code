@@ -12,22 +12,22 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 18 条逐条处理完毕：9 条已修，2 条部分修复，4 条未做，3 条无需改动；D、E 两节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_stats.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_count.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_mlsel.py` 和 `tests/test_book_dec05_spatialfx.py`。
+本报告的 18 条逐条处理完毕：14 条已修，1 条待定，3 条无需改动；D、E 两节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_stats.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_count.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_mlsel.py` 和 `tests/test_book_dec05_spatialfx.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | A1 | 已修 | `sp.probit` / `sp.logit` / `sp.cloglog` 确认完全或准完全分离时，`model_info["converged"]` 为 `False`，并新增 `model_info["separation"]` 记录判定，Monte Carlo 循环不必再捕获告警。默认仍是告警，不报错 |
 | A2 | 已修 | `sp.lpoly` 和 `sp.kdensity` 的 uniform 核改用 \|u\| < 1，与 Stata 的 rectangle 核一致：lpoly 1.145 / .394 / 2.506666666666667，kdensity .125 / .1041666 / .0625 |
 | A3 | 已修 | 新增 `CoxResult.baseline_hazard(survival="kp")`，等于 Stata `stcox, breslow` 后 `predict, basesurv`，t = 4 时 .739080121966124，一致到 1e-6。默认仍是 exp(−H0) |
-| B1 | 未做 | 留待后续，`sp.survreg` 还没有 inverse-Gaussian frailty |
-| B2 | 未做 | 留待后续，还没有 gamma 随机效应 Poisson（`xtpoisson, re`） |
-| B3 | 未做 | 留待后续，`sp.survreg` 还没有 Gompertz 分布和 PH 参数化 |
+| B1 | 已修 | `sp.survreg(frailty="invgaussian")` 适用于各分布，AFT 和 PH 口径都可以。书中数据（ema1996，41 个回归元，`streg ... d(weibull) frailty(invgauss) robust`）的 ll 为 −2616.321601542143，与 Stata 相同；ln_p .5611666806、ln_the 1.8526957859 及其 SE 与 Stata 一致到约 1e-10。拟合会从两个起点出发取较好的一个，避开报告里提到的局部极大值。这个拟合约需 35 秒 |
+| B2 | 已修 | 新增 `sp.xtpoisson`（gamma 随机效应 Poisson）。不加和加 `exposure()` 两种设定下，系数、SE、ll、alpha 和 chibar2 检验统计量与 Stata `xtpoisson, re` 相对差都小于 1e-7 |
+| B3 | 已修 | `sp.survreg` 新增 `dist="gompertz"`（只有 PH 口径）和 `metric="ph"`。书中 `streg $xlist, nohr robust dist(gompertz)` 的 ll −2700.6049751544、gamma .00265803454（SE .00677591396）与 Stata 一致到 1e-10。PH 口径也能加脆弱项，Weibull PH 加 gamma 脆弱项的 ln_p .38398893334 与 Stata 相同 |
 | B4 | 已修 | `kaplan_meier` 的表新增 `cumhaz` 和 `cumhaz_se`（Aalen 方差），等于 Stata `sts generate na` / `se(na)`，t = 4 时 .361270692926781 和 .105202242501065 |
-| B5 | 部分修复 | `sp.nls` 新增 `weights=` 和 `weights_as=`，权重按 Stata `[aw=]` 缩放到均值 1，e(rss) 和 e(r2) 与 Stata 一致到 1e-9。通用的用户自定义似然还没有 |
-| B6 | 未做 | 留待后续，还没有 lowess 和 k 近邻滑动平均 |
+| B5 | 已修 | 此前已加 `sp.nls(weights=)`。新增 `sp.mle`，用户给出逐观测的对数似然，方差可取 oim、opg、robust、cluster，与 Stata `mlexp` 一致到 1e-6；Weibull 例子与 `streg, dist(weibull) nohr` 一致 |
+| B6 | 已修 | 新增 `sp.lowess`。Stata 口径与 Stata `lowess` 一致到 1e-14，含 bwidth、mean、noweight、adjust、logit 和 x 有并列的情形；R 口径与 R `lowess` 一致到 2e-15。k 近邻滑动平均用 `mean=True, noweight=True`，与书中做法相同 |
 | C0 | 已修 | 只改文档。`sp.fepois(ssc={"k_adj": False})` 即 Stata `xtpoisson, fe` 的口径，se(x1) .060388551322663 一致到 1e-9（需 `iwls_tol=1e-12`）。`sp.feols` / `sp.fepois` 的 docstring 现在列出 `ssc=` 的各个键和与 Stata 命令的对应关系 |
 | C7 | 已修 | `sp.gee` 新增可选的 `ssc="stata"`，把稳健协方差乘以 G/(G−1)，se(black) 0.048798273508 与 Stata `xtgee, vce(robust)` 一致。默认仍按 geepack，docstring 不再称默认是 Stata 的 |
-| C8 | 部分修复 | 同 Baum 文件 B2：`sp.panel(method="be")` 新增 `model_info["n_rows"]` 和 `model_info["n_groups"]`，`nobs` 仍是个体数，是否改口径待定 |
+| C8 | 待定 | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定 |
 | C1 | 无需改动 | 有文档的选项：`variables="fitted", version="normal"` 即 Stata 默认，输出抬头写明所用版本 |
 | C2 | 无需改动 | 有文档的约定，与 R `coxph` 一致；`ssc="stata"` 与 `stcox, vce(robust)` 一致 |
 | C3 | 已修 | 只改文档。S(t) = 0 处 log-log 置信限没有定义，结果为 NaN，docstring 已写明 |

@@ -8,7 +8,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 9 条逐条处理完毕：5 条已修，1 条部分修复，2 条此前已修，1 条无法复现；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_matching.py`、`tests/test_book_dec05_causal.py` 和 `tests/test_book_dec05_spatialfx.py`。
+本报告的 9 条逐条处理完毕：6 条已修，2 条此前已修，1 条无法复现；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_matching.py`、`tests/test_book_dec05_causal.py` 和 `tests/test_book_dec05_spatialfx.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -18,7 +18,7 @@
 | B3 | 已修 | 只改文档。`sp.dml` 的 Notes 写明 PLR 最后一步不含截距、用 HC0，`ddml` 含截距、用 HC1，并给出用保留的残差复现 `ddml` 的写法：1.2229769031877 / 0.0711848048316375，与 Stata `ddml estimate, robust` 一致到 1e-10 |
 | B4 | 已修 | `sp.cate_gain_curve` 对常数结果中心化后求斜率，结果恰为 0 |
 | C1 | 已修 | `sp.dml(store_oof=True)` 支持 `model="plr"` 和 `"pliv"`，`get_residuals()` 返回每折的预测与残差。`model="iivm"` 仍不支持 |
-| C2 | 部分修复 | IV 系数顺序此前已改为 Intercept、内生、外生，并在 `MIGRATION.md` 登记。`C()` 因子项排在数值项之前是 patsy 的规则，迁移文档里的说明还没有补 |
+| C2 | 已修 | IV 系数顺序此前已改为 Intercept、内生、外生，并在 `MIGRATION.md` 登记。`C()` 因子项排在数值项之前是 patsy 的规则，`sp.feols` 和 Stata 都保持书写顺序。给 `MIGRATION.md` 的说明句已拟好（例如 `sales ~ price + temp + C(weekday) + cost` 给出 Intercept、weekday 哑变量、price、temp、cost，应按名字而不是位置比较系数），已写入 `MIGRATION.md` |
 | C3 | 无法复现 | 33 万行、61 个虚拟变量的模拟数据上，`sp.regress` 每次 1.3 秒、`sp.ivreg` 4.3 秒，50 次模拟约 2.5 分钟与此相符，没有发现异常的慢 |
 | C4 | 已修 | `sp.feols` / `sp.fepois` 接受 `vcov="twoway"`，即按前两个吸收的固定效应双向聚类，与 R fixest 0.14.0 一致到 1e-6；固定效应不足两个时报错并提示 `{"CRV1": "a + b"}` |
 | D | 无需改动 | 记录备查 |

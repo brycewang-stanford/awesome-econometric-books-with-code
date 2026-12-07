@@ -10,23 +10,23 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 13 条逐条处理完毕：5 条已修，2 条部分修复，5 条未做，1 条此前已修；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_panel.py` 和 `tests/test_book_dec05_count.py`。
+本报告的 13 条逐条处理完毕：9 条已修，1 条部分修复，1 条不改，1 条待定，1 条此前已修；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_panel.py` 和 `tests/test_book_dec05_count.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | A1 | 已修 | `sp.clogit` 对有多个 1 的组改用精确的条件似然。length 1.017714（SE 0.276671）、N = 543，与 Stata 一致。全 1 或全 0 的组仍剔除，现在会告警并在 `model_info` 里计数 |
 | A2 | 已修 | `sp.iv` 公式里有 `- 1` / `0` 时第一个因子保留全部水平。Lddem 0.4686593、Ldinc −0.1035793，与 Stata `ivregress` 一致 |
 | A3 | 已修 | 同 Baum 文件 A2：`sp.xtabond(method="system", time_dummies=True)` 保留水平方程第一期的虚拟变量，与 xtabond2 一致到 1e-8 |
-| B1 | 未做 | 留待后续，还没有 Swamy 随机系数、均值组、CCE 和 CIPS |
-| B2 | 未做 | 留待后续，还没有 `pcdtest` 和 `cortab` |
-| B3 | 未做 | 留待后续，还没有 Amemiya、Nerlove 方差分量和双向随机效应 |
-| B4 | 未做 | 留待后续，`sp.xtabond` 的 IV 式工具、分开的估计样本和矩条件多于组数时的两步估计都还没有 |
-| C1 | 部分修复 | 只改文档。`convention="plm"` 等于 `purtest(p.approx="MacKinnon1994")`，差别全部来自一个单位：统计量超出近似范围时我们把 p 截为 1，plm 继续外推。plm 默认的 MacKinnon1996 近似还没有实现 |
-| C2 | 部分修复 | 新增 `fixef(type="level"|"dmean")`，`"level"` 即 plm `fixef` 的默认口径。`method="be"` 的 `nobs` 仍是组数，新增 `model_info["n_rows"]` 和 `model_info["n_groups"]`，是否改口径待定 |
+| B1 | 已修 | 新增 `sp.xtrc`（Swamy 随机系数）、`sp.xtmg`（均值组与 CCE）和 `sp.cips`，与 plm 2.6.7 或 Stata 18 一致。HousePricesUS 上 `xtrc` 为 0.288922668158（SE 0.096606969768），chi2(96) 2439.829；均值组 0.3018117（0.0933256）；CCE 均值组 1.1354048（0.1954567）。log price 的 CIPS 为 −2.034152181，与 plm 和 Stata `pescadf` 相同 |
+| B2 | 已修 | 新增 `sp.pcdtest`（CD、LM、scaled / bias-corrected LM、rho、absrho 和局部 CD）和 `sp.cortab`，与 plm 逐项一致。RDSpillovers 单位回归的 CD 为 28.6116774，房价局部 CD（`usaw49`）为 37.2884355。非平衡面板按每对的共同时期计算，与 plm 相同 |
+| B3 | 已修 | `sp.panel(method="re")` 新增 `random_method=`（swar、amemiya、walhus、nerlove）和 `effect="twoways"`。平衡与非平衡的单向模型、平衡的双向模型，系数、SE、方差分量和 theta 与 plm 一致到 1e-12，例如 Grunfeld 非平衡 Amemiya 的截距 −40.7533611983。非平衡的双向随机效应会明确报错，plm 在这种情形的 SE 不可信（0.61，单向为 28.7）。不传 `random_method` 时仍是 Stata `xtreg, re` 的方差分量 |
+| B4 | 已修 | `sp.xtabond` 新增 `iv_instruments=`、`instrumented=`、`sample=`、`iv_missing=` 和 `singular_weight=`。书中一步差分 GMM 与 pgmm `diff1` 完全相同（L.democracy .5049944614，robust SE .0904905），两步与 `diff2` 相同。例 7-6（35 个矩条件，25 个国家）用 `singular_weight="invsym"` 等于 `xtabond2`（.3605901194561，Hansen 23.41134），用 `"pinv"` 等于 pgmm（.4066085207，Sargan 18.27909199） |
+| C1 | 不改 | `convention="plm"` 等于 `purtest(p.approx="MacKinnon1994")`，已写进文档。plm 默认的 MacKinnon (1996) p 值要用 MacKinnon 的响应面表，手头只有 plm 的 GPL 源码里有，按规定不能读也不能移植。剩下的差别只在一个单位，统计量超出近似范围时我们把 p 截为 1，plm 继续外推，这是取舍而不是错误 |
+| C2 | 待定 | `fixef(type="level")` 和 `"dmean"` 已有，`"level"` 即 plm `fixef` 的默认口径。剩下的只有 `method="be"` 的 `nobs`。`model_info["n_rows"]` 和 `model_info["n_groups"]` 都已有，`nobs` 报行数还是组数需要负责人决定 |
 | C3 | 已修 | `sp.xtnbreg` 的公式和 `x=` 列表都接受 `C()`。x 0.37635484、1.g 0.50681717，与 Stata `xtnbreg, fe` 一致到 1e-6 |
 | C4 | 已修 | `sp.xthtaylor(method="am")` 是 `"amacurdy"` 的别名，与 Stata `xthtaylor, amacurdy` 一致。R plm 的 `inst.method="am"` 工具集不同（0.4616），docstring 已写明 |
 | C5 | 此前已修 | `sp.sem(..., vce="oim")` 已可用，se(prec) 0.153455 |
-| C6 | 未做 | 留待后续，`pggls`、随机效应方程组、EC2SLS 分组工具、EC3SLS、Honoré 固定效应 tobit、`spreml`、`rwtest` 都还没有 |
+| C6 | 部分修复 | 新增 `sp.pggls`（pooling、within、fd），平衡面板上与 plm 一致到 1e-10（within 0.756285455997，SE 0.0506492758595）。非平衡面板会拒绝，因为在 RDSpillovers 上对不上 plm；单位数少于时期数时也拒绝，Ω 奇异，plm 的结果取决于怎么求逆。其余不做。EC2SLS 分组工具、EC3SLS 和随机效应方程组只有 plm 有，工作量大，分组工具的语义只能从 plm 输出猜；Honoré 固定效应 tobit 是半参数截尾估计量，这一轮放不下；`spreml` 属于空间模块；`rwtest` 只给置换 p 值，没有统计量可对 |
 | D | 无需改动 | Stata 与 R 包一侧的问题 |
 
 ## 一览

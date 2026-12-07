@@ -28,7 +28,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 13 条逐条处理完毕：5 条已修，2 条部分修复，3 条未做，2 条此前已修，1 条无需改动；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_var.py`、`tests/test_book_dec05_tsmisc.py` 和 `tests/test_book_dec05_systems.py`。
+本报告的 13 条逐条处理完毕：9 条已修，1 条部分修复，2 条此前已修，1 条无需改动；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_var.py`、`tests/test_book_dec05_tsmisc.py` 和 `tests/test_book_dec05_systems.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -36,12 +36,12 @@
 | B1 | 已修 | ⚠️ correctness fix。`sp.var(exog=...)` 只把 exog 缺失的行排除在估计之外，这一行仍为后面的行提供滞后。样本从 47 变为 48，系数与 Stata `var ..., exog(z)` 一致到 1e-9 |
 | B2 | 此前已修 | `sp.xcorr` 的 docstring 已写明符号约定：Stata `xcorr x y` 的滞后 h 对应 `sp.xcorr(y, x)` 的 −h |
 | B3 | 已修 | 文档改为 `trend="n"` 适用于 ADF 和 PP，PP 不带常数项时与 Stata `pperron, noconstant` 一致（Zt −2.05815168781403379） |
-| C1 | 未做 | 留待后续，`sp.garch` 的均值方程还没有 MA / ARMA 项 |
-| C2 | 未做 | 留待后续，`sp.svar` 还不能约束简化式 VAR 的系数 |
-| C3 | 部分修复 | `VECResult` 新增 `params`、`std_errors`、`vcov`（等于 Stata `e(V)`）、`alpha_se`、`beta_vcov`（等于 `e(V_beta)`）和 `normality_test()`（等于 `vecnorm`）。α、β 约束和 `sp.johansen` 各秩的对数似然与信息准则还没有 |
+| C1 | 已修 | `sp.garch` 新增 `ma=`，可以是阶数或滞后列表（如 Stata `ma(1 4)`），能与 `ar=`、各种模型、`in_mean=` 和各种分布同用。`arch y, ar(1) ma(1) arch(1) garch(1)` 在 Stata 估计值处的对数似然为 −1106.3144576071527，Stata −1106.314457607153。`ma(1 2) arch(1)`、ARMA-EGARCH 和 ARMA-GJR 也与 Stata 一致 |
+| C2 | 已修 | `sp.var` 新增 `constraints=`（Stata 写法，如 `[y1]L.y2 = 0`）和 `isure=`，再接 `sp.svar`，对应 `var, constraints()` 再 `svar, varconst()`。书中 varexample 数据的约束 VAR 为 .564408805925025，LL −612.405753515209，与 Stata 一致。书中只给 `aeq()`、B = I 的 svar 例子 Stata 停在局部极大值（LL −1262.67），我们找到更高的 LL −1201.59 |
+| C3 | 已修 | 此前已加 `params`、`vcov`、`normality_test()` 等。`sp.vec` 新增 `alpha_constraints=` 和 `beta_constraints=`，书中 conwages 数据 LL −1276.79049963005、β vawage −.86157811060663（SE .0139801）、约束的 LR 3.92026777，与 Stata 一致。各秩的 LL 与信息准则（`vecrank, ic`）已经实现，五种 trend 下与 Stata 一致，现在作为 `sp.johansen(...).ic_table` 返回（`attrs["selected"]` 给出各准则选中的秩），与私有实现逐行相等 |
 | C4 | 已修 | 新增 `sp.tssmooth`，方法有 ma、nl、exponential、dexponential、hwinters、shwinters，起始值规则与 Stata 相同，系数一致到约 1e-10。Stata 的 `split`、nl 偶数跨度、shwinters 的 `s0` 等少数选项未实现 |
-| C5 | 未做 | 留待后续，`sp.arima` / `sp.var` / `sp.vec` 还没有样本内动态预测与 `structural`、`t0()` 等选项 |
-| C6 | 部分修复 | `sp.unitroot(trend="drift")` 对应 `dfuller, drift`（Zt −3.05342513546112304，p .0015779948239407）。DF-GLS 的 `lag_table` 新增 `sic`、`maic`、`rmse` 等列，与 Stata `dfgls` 的 `r(results)` 一致到 1e-9；MAIC 还不能作为 `lags=` 的选择规则 |
+| C5 | 部分修复 | `sp.arima` 的结果新增 `predict(dynamic=, t0=, structural=)`，与 Stata `predict, dynamic()` / `t0()` / `structural` 和 `mse` 一致到约 1e-7。差分模型的 `mse` 是水平值的 MSE，Stata 给的是差分序列的，docstring 已写明。`sp.var` / `sp.vec` 的样本内动态预测和 `stdp` 本轮没有做 |
+| C6 | 已修 | 此前已加 `trend="drift"` 和 DF-GLS 的 `lag_table`。现在 `sp.unitroot(test="dfgls")` 的 `lags=` 可取 `"maic"`、`"sic"`、`"seqt"`，按 Stata `dfgls` 的规则选阶。`dfgls y, maxlag(8)` 的 maiclag 4、siclag 1、optlag 1，第 4 阶统计量 −1.72625546030764，与 Stata 一致。没有任何阶数通过时 Stata 返回 optlag = −1，我们回落到 0 阶 |
 | C7 | 已修 | 新增 `sp.runtest`，5 种设定与 Stata `runtest` 一致到 1e-12 |
 | C8 | 已修 | `sp.iv(method="gmm")` 新增 `wmatrix="hac"`、`hac_lags=`、`hac_kernel=`，与 Stata `ivregress gmm, wmatrix(hac bartlett 2)` 一致到 1e-15；`hac_bandwidth = lags + 1` 已写进文档 |
 | C9 | 此前已修 | `sp.liml(..., small=False)` 已可用，标准误等于 `sp.iv(method="liml", small=False)` |

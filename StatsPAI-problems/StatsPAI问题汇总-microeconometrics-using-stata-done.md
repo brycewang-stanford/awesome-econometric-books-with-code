@@ -88,7 +88,7 @@
 | B5、B9、B10、B11、C7、C8 | 不改，补文档 | 都是有意的口径差异。各自的 docstring 写明 Stata 的对应写法：`wild_cluster_ci_inv`、`small_sample=True` / `ssc="stata"`、`estimand="ATE"`、AIC 的离散参数、`cov_type="diagonal"` 与 Laplace、`nlogit` 的 N |
 | D4 | 已修 | FE 的 `model_info["constant"]` 给出 `xtreg, fe` 的 `_cons`（估计、标准误、与斜率的协方差），`model_info` 另有 `sigma_u`、`sigma_e`、`rho`。常数项不进 `params`，因为组内估计量本身没有常数 |
 | D11 | 部分 | `sureg` 有联合协方差，`nlcom` 可跨方程。`oaxaca` 组均值的标准误、`suest` 的子样本没有做 |
-| D1–D3、D5–D10 | 未做 | 都是新功能（`rreg`、`xtpcse`、`hetprobit`、Gompertz、`npregress`、`mlexp` 等），不在这一轮 |
+| D1–D3、D5–D10 | 部分修复 | 这一行范围很大，本轮做了一部分。新增 `sp.rreg`（系数和权重与 Stata `rreg` 一致到 1e-9，SE 差 4e-4 到 1e-3，docstring 已写明）、logit / probit / cloglog 的 `robust="opg"`、`sp.margins(vce="unconditional")`、truncreg 之后的 `predict` 与 margins、计数模型的 `pr(k)`、clogit 之后按备选项的 margins、`sp.clogit(alt=, case_vars=)`、`sp.xtpoisson`、`sp.hetprobit`、`sp.tnbreg` / `sp.tpoisson`、`sp.survreg` 的 Gompertz、逆高斯脆弱项和 PH 口径、`sp.lowess`、`sp.fracpoly`、`sp.mkspline`、`sp.mle`（对应 `mlexp`），均对 Stata 18。`xtpcse` 原来就有（`sp.xtpcse`）。`npregress` 不做，单回归元可用 `sp.lpoly`。还没有的是非线性 `stepwise`、`test, mtest()`、`xtregar`、`xthtaylor`、`xtheckman`、多层模型的稳健方差（D5）、`eprobit`、`gnbreg`、计数模型的 `estat gof`、`qcount`、`streg` 之后的 margins、Nelson–Aalen、`semipar`、`sls`、`orthpoly`、`eregress` 和 D10 的两项，不在本轮分工里 |
 | D1b、D2b、D3b、D9b、D11b | 无需处理 | 已撤销 |
 
 ## 总体结果

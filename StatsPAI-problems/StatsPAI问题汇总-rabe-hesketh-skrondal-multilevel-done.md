@@ -21,7 +21,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 27 条（第一、二节 13 条，第三节表格 14 行）逐条处理完毕：11 条已修，1 条部分修复，11 条未做，3 条此前已修，1 条无需改动；第四节记为无需改动。第三节的行按表格顺序引用书中命令。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_multilevel.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_count.py`、`tests/test_book_dec05_panel.py` 和 `tests/test_book_dec05_spatialfx.py`。
+本报告的 27 条（第一、二节 13 条，第三节表格 14 行）逐条处理完毕：19 条已修，2 条部分修复，1 条不改，1 条待定，3 条此前已修，1 条无需改动；第四节记为无需改动。第三节的行按表格顺序引用书中命令。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_multilevel.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_count.py`、`tests/test_book_dec05_panel.py` 和 `tests/test_book_dec05_spatialfx.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -31,7 +31,7 @@
 | 2 | 此前已修 | `bp_lm_test()` 已给出减半的 `pvalue_one_sided` |
 | 3 | 已修 | `sp.mixed` 检查停止点（牛顿减量和 Hessian 正定），不通过时用中心差分梯度从该点重启，仍不通过就发 `ConvergenceWarning`。`asian` 3×3 非结构协方差对数似然 −241.01653666706，Stata −241.016536667117 |
 | 3b | 已修 | 只改文档。`sp.fepois(ssc={"k_adj": False})` 即 Stata `xtpoisson, fe` 的口径；`sp.feols` / `sp.fepois` 的 docstring 现在列出 `ssc=` 的各个键（`k_adj`、`k_fixef`、`G_adj`、`G_df`）和与 Stata 命令的对应关系 |
-| 4 | 部分修复 | 同 Baum 文件 B2：`sp.panel(method="be")` 新增 `model_info["n_rows"]` 和 `model_info["n_groups"]`，`nobs` 仍是组数，是否改口径待定 |
+| 4 | 待定 | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定 |
 | 5 | 已修 | `sp.xtivreg(method="re")` 在平衡面板加年份虚拟变量时不再报错，组间步骤去掉与均值共线的列。b_w .606254483678219、sigma_u .859105906128857，与 Stata `xtivreg, re` 一致到 1e-9 |
 | 6 | 已修 | 只有截距的公式 fe 和 re 都能跑。re 的 `_cons` 1.22156913643741（se .309749131302217）；fe 的常数放在 `model_info["constant"]`，1.13745701621622，均与 Stata 一致 |
 | 7 | 此前已修 | `sp.panel(cluster=...)` 在时间列同时作回归元时已能拟合 |
@@ -39,18 +39,18 @@
 | 9 | 已修 | `sp.lrtest` 接受 OLS 对 `sp.mixed` 的比较。ML 下 chi2 46.269290792544，chibar2(01) p 5.1533e-12，与 Stata `mixed` 的 `e(chi2_c)` / `e(p_c)` 一致；顺序给反或固定效应不同时给出清楚的报错 |
 | 10 | 此前已修 | `sp.mlogit` 已有 `base_value=` |
 | 三、`mixed ..., vce(robust)` | 已修 | `sp.mixed` 新增 `vce="robust"` / `"cluster"` 和 `cluster=`（仅 ML，与 Stata 相同）。`asian` 的 `vce(robust)` e(V) 一致到 1e-7 |
-| 三、`xtreg ..., mle vce(robust)` | 未做 | 留待后续，`sp.panel(method="mle")` 仍拒绝 `robust=` / `cluster=`，可改用 `sp.mixed(vce="robust")` |
-| 三、`dfmethod(kroger)` | 未做 | 留待后续，还没有 Kenward–Roger 自由度 |
-| 三、`residuals(...)` | 未做 | 留待后续，`sp.mixed` 还没有残差协方差结构和一层异方差 |
-| 三、三层模型的随机斜率 | 未做 | 留待后续，三层模型仍只支持随机截距 |
+| 三、`xtreg ..., mle vce(robust)` | 已修 | Stata 18 接受 `xtreg, mle vce(robust)`（按面板聚类），原来的拒绝没有依据。`sp.panel(method="mle")` 现在接受 `robust="robust"` 和 `cluster=`（个体内不变的列），用面板得分的三明治并乘 G/(G−1)。x1 的 SE 为 0.093027113713701（Stata 0.093027113717395），`vce(cluster region)` 为 0.029757068118880（Stata 0.029757068129675），sigma_u / sigma_e 的 SE 也一致。Stata 一侧要收紧容差，默认收敛下它的三明治在第五位有效数字上会动 |
+| 三、`dfmethod(kroger)` | 已修 | `sp.mixed` 新增 `dfmethod="kroger"`，结果新增 `.df`，`wald_test` 给出 KR 的 F 检验。Grunfeld 交叉随机效应 REML 的 df 10.7626308 / 104.995121 / 89.900009，R pbkrtest 为 10.76263079923 / 104.9951200654 / 89.90000763011；KR 联合 F 296.21205、分母 df 97.652601，与 KRmodcomp 一致；ll 与 Stata 相对差小于 1e-10 |
+| 三、`residuals(...)` | 已修 | `sp.mixed` 新增 `residuals=`（independent、exchangeable、ar1、unstructured）、`residuals_time=` 和 `residuals_by=`。wagepan 前 150 个面板（ML）上 EX、AR、RIAR、RCHET（按 ethnic 异方差）、UN 五种结构的 ll 与 Stata 相对差小于 1e-10，例如 UN −557.8414579268 |
+| 三、三层模型的随机斜率 | 已修 | `sp.mixed` 的 `x_random` 和 `cov_type` 可以是按层的 dict。模拟数据上 child 层带 t 的随机斜率、cov(un) 的三层模型，REML ll −438.9681126035 等于 Stata；KR 下 trt 的 df 为 10.0215113，Stata 10.0215112851；SE 与方差分量与 lme4 相对差小于 1e-6 |
 | 三、三层方差分量与 ICC 的标准误 | 已修 | 三层 `sp.mixed` 加了牛顿精修和方差分量的标准误，`sp.icc` 给出标准误与置信区间。school .0898485（se .0622339）等，与 Stata `estat icc` 一致 |
-| 三、交叉随机效应 | 未做 | 留待后续 |
-| 三、多层 GLMM | 未做 | 留待后续，`sp.meglm` 仍只接受一个分组变量 |
-| 三、多个随机效应的自适应求积 | 未做 | 留待后续 |
-| 三、`mecloglog` / `link=` | 未做 | 留待后续 |
-| 三、`meoprobit` 与异方差有序 probit | 未做 | 留待后续 |
-| 三、`cmxtmixlogit` | 未做 | 留待后续，抽样方式不同，没有可比的实现 |
-| 三、`streg, shared()`、`mestreg`、`stintreg` | 未做 | 留待后续 |
+| 三、交叉随机效应 | 已修 | `sp.mixed(crossed=True)`。Grunfeld 交叉随机效应 REML 的 ll 与 Stata −1097.8951392431 相对差小于 1e-10，KR 自由度与 pbkrtest 一致 |
+| 三、多层 GLMM | 已修 | `sp.meglm` 的 `group` 可以是嵌套列表（外层在前），嵌套模型用 Laplace 近似。模拟 40×3×4 数据上 melogit ll −294.2913028647（Stata −294.2913028643），meprobit −293.0403028763（Stata −293.0403028765）；系数、SE 和方差分量与 glmmTMB 一致到约 1e-7。Stata 的 Laplace SE 与 glmmTMB 差约 1%，来自 Stata 的 Hessian 口径，SE 以 glmmTMB 为准 |
+| 三、多个随机效应的自适应求积 | 已修 | 有随机斜率时也可用 `nAGQ > 1`（上限 `nAGQ**q ≤ 20000`），求积规则与 Stata 相同。在 Stata 的估计值处，q = 2 / q = 3 的 melogit 和有序 logit 斜率模型的 ll 与 Stata e(ll) 一致到 2.5e-10。点数少时估计值与 Stata 不同，schiz 斜率模型 K = 5 时我们的 ll 高 0.0037，K = 12 时只差 2.4e-8。Stata 在每个 Newton 步内固定自适应节点，收敛到的不是似然的最大值点，我们取真正的最大值点，已写进 meglm 的 Notes |
+| 三、`mecloglog` / `link=` | 已修 | 新增 `sp.mecloglog`，`sp.meglm` 新增 `link=`（binomial 族可取 logit、probit、cloglog）。toenail 数据的 ll 等于 glmmTMB 的 −615.002607857，系数和 SE 与 Stata 相对差小于 1e-6 |
+| 三、`meoprobit` 与异方差有序 probit | 部分修复 | 新增 `sp.meoprobit`，`sp.meologit` 新增 `link="probit"`。Laplace 的 ll −1700.86585494 与 R clmm 一致；AGHQ10 的 ll −1699.7365716239 等于 R，SE 与 Stata 相对差小于 5e-6。gllamm 的异方差有序 probit 本轮没有做 |
+| 三、`cmxtmixlogit` | 不改 | 面板混合 logit 依赖模拟抽样，`sp.mixlogit` 与 Stata 的抽样方式不同，没有确定性的对照可比 |
+| 三、`streg, shared()`、`mestreg`、`stintreg` | 部分修复 | `sp.survreg` 新增 `shared=`（gamma 或逆高斯脆弱项）。书中 15.10.1 节 `streg i.occ treat, d(lognormal) shared(subj) frailty(gamma)` 的系数、SE 和 ll −73.7912880572093 与 Stata 一致到 1e-9（treat 0.199280830392084，SE 0.0575946761776735）；指数分布的共享脆弱模型与 `streg` 完全相同。Weibull 共享脆弱模型的估计值和 ll 与 `streg` 相同，SE 高约 1.4%（x1 0.0322669，`streg` 0.0318263）。Stata 自己的 `ml model d0`、R parfm 2.7.8 和有限差分 Hessian 都给出我们的值，负责人已决定按精确的观测信息矩阵，记为有文档的口径差异。`mestreg` 和 `stintreg` 本轮没有做 |
 | 三、`sp.hausman` 接受 `sp.mixed` | 已修 | `MixedResult.vcov()` 补上后 `sp.hausman` 可用。`asian` 上 0.8760922，Stata `hausman fe ., equations(1:1)` 为 .876091217 |
 | 四 | 无需改动 | 记录备查 |
 

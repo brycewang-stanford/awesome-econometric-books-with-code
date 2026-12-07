@@ -21,7 +21,7 @@
 | C5 | 已修 | `sp.regress(robust="hac")` 新增核函数、自动带宽（截距的 score 权重为 0，与 sandwich 相同）和预白化，与 R `vcovHAC`、`kernHAC`、`NeweyWest` 一致到 1e-9 |
 | C6 | 已修 | 新增 `sp.gqtest`，也可用 `sp.estat(m, "gqtest", variables="x")`，4 种设定与 R `lmtest::gqtest` 一致：按 x 排序时 GQ 12.9510873533181，F(20, 19) |
 | C7 | 已修 | 新增 `sp.dispersiontest`，olympics 数据上 z 5.489265022、离散度 13.5792352，与 R 一致；`trafo=1`、`2`、`1.5` 也一致 |
-| C8 | 部分修复 | 最小二乘 Holt–Winters 现在可用 `sp.tssmooth(method="hwinters")`。Phillips–Ouliaris、Zakoian TGARCH / APARCH(-M) 和嵌套模型 `anova()` 还没有 |
+| C8 | 部分修复 | 此前已加 Holt–Winters。Zakoian TGARCH 现在是 `sp.garch(model="tgarch")`；APARCH-M 用 `model="aparch", in_mean="sd", presample="rugarch"`，ll −1476.2392097，rugarch −1476.239209779872。新增 `sp.phillips_ouliaris`，Pu 与 `urca::ca.po` 一致到 1e-10，Zalpha 与 `tseries::po.test` 一致（−104.9421241269352）。Pz 先对序列去趋势，`trend="c"` / `"ct"` 时与 urca 不同，这是有文档的口径差异。嵌套模型的 `anova()` 比较本轮没有做，仍可用 `sp.test` |
 | C9 | 此前已修 | `MIGRATION.md` 已登记 IV 系数顺序的变化（Intercept、内生、外生） |
 | D | 无需改动 | 记录备查 |
 

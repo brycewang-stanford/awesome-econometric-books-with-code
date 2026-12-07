@@ -40,10 +40,10 @@
 | A2 | 已修 | 初始带宽的 IQR 改用 2 型分位数。parity 样本上的输出逐位不变，每侧样本量是 4 的倍数的数据会变。`demvoteshlag2` 现在 h = 16.754871、常规估计 1.000772，与 Stata 相同 |
 | A1 | 加选项，默认不变 | `rdrobust_version="4.1.1"`（别名 `"11.1.1"`、`"2.1.1"`）启用新版的三处约定。默认仍是 `"4.0.0"`：Track A 的 golden 锚在 R 4.0.0 / Stata 10.0.0 上，带宽差 5.5e-8，过不了 1e-9 的复现门槛。是否整体换锚留给作者决定 |
 | C2 | 已修 | `sp.rdrobust`、`sp.rdbwselect` 接受 `nnmatch`、`scaleregul`、`bwcheck`、`bwrestrict`、`stdvars`（`stdvars` 默认 `False`，与 4.0.0 一致） |
-| A3 | 部分修复 | 窗口按并列段整段进入。第 1 个窗口、全部 `wasymmetric` 序列、只有一侧有并列的对称序列与 Stata rdlocrand 3.0 完全一致；书上例子的默认 10 个窗口全部一致（0.0400006 含 14/17，第 6 个 0.130001068 含 63/56）。两侧都有并列的对称序列用的是按 Stata 输出拟合的经验规则，并列密集的合成数据上后面的窗口仍可能不同，docstring 已写明 |
+| A3 | 部分修复 | 书上例子的默认 10 个窗口此前已全部一致。⚠️ 停止规则改为与 rdlocrand 3.0 相同，某一侧当前位置之外只剩不超过 wobs 个观测时就停，原来在恰好剩 wobs 个时多给一个窗口。无并列的数据现在与 Stata 一致（4 个窗口，最后一个 2.9484121，25/25），160 个有并列的合成序列里 113 个一致。其余 47 个差在内部的推进规则，试过的 6 种规则都对不上，局部特征相同的数据在 Stata 里会走出不同的推进，说明它还依赖 Stata 的内部状态。负责人已决定按此在 docstring 记录，不再追 |
 | A4 | 已修，默认不变 | `vce="hc0"/"hc1"/"hc2"/"hc3"` 在 fuzzy TSLS 中生效，`vce="hc0"` 是 Stata 的口径。书上的例子 `vce="hc0"` 给 p = 0.036737，与 Stata 相同。默认仍是 HC1（R rdlocrand，p = 0.038354），因为 R 与 Stata 的 rdlocrand 在这里本来就不一致（D3） |
 | C1 | 已修 | `sp.rdplot(support=(lo, hi))` |
-| C5 | 部分修复 | `rdmc` 的行新增 `ci_robust`、`estimate_conventional`、`inference` 等字段，已有字段的值不变；`rdrandinf(ci=)` 格式不对时报带提示的错误；`rdwinselect` 文档写明 `window_left`/`window_right` 是端点。把 `se` 改成与 `estimate` 同口径要走弃用流程，没有做 |
+| C5 | 部分修复 | 此前 `rdmc` 的行已新增 `ci_robust`、`estimate_conventional`、`inference` 等字段。现在走了弃用的第一步，读取 rdmc / rdms 稳健行的 `row["se"]` 会发 `DeprecationWarning`，数值不变；rdms 的行新增 `se_conventional` 和 `ci_conventional`；`summary()` 和 DataFrame 输出不触发警告。把 `se` 改成与 `estimate` 同口径要等下一个小版本，并在 MIGRATION.md 登记 |
 | C4 | 不改，补文档 | `.estimate` 是偏差校正估计，Returns 写明常规估计在 `model_info["conventional"]` |
 | C3 | 无需处理 | 已撤销 |
 

@@ -18,7 +18,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 6 条逐条处理完毕：4 条已修，1 条未做，1 条此前已修；E 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_causal.py`、`tests/test_book_dec05_arima.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_spatialfx.py`。
+本报告的 6 条逐条处理完毕：4 条已修，1 条部分修复，1 条此前已修；E 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_causal.py`、`tests/test_book_dec05_arima.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_spatialfx.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -26,7 +26,7 @@
 | B1 | 已修 | 只改文档。选项此前已有：`sp.feols(..., ssc={"k_fixef": "full"})` 即 `areg` 的口径。`sp.feols` / `sp.fepois` 的 docstring 现在列出 `ssc=` 的各个键和取值，以及与 areg、reghdfe、xtreg、xtpoisson 的对应关系 |
 | B2 | 已修 | ⚠️ 数值变化。`sp.arima` 默认路径下把尺度不合适的回归元先标准化再搜索，对数似然从 −257.4738317182 升到 −257.4738316937，Stata 为 −257.4738316910 |
 | C1 | 已修 | `VARResult.forecast(..., exog=)` 接受未来期的外生变量，点预测与 Stata `fcast compute` 一致 |
-| C2 | 未做 | 留待后续，还没有 lowess 和 CART 回归树 |
+| C2 | 部分修复 | 新增 `sp.lowess`。Stata 口径与 Stata `lowess` 一致到 1e-14，R 口径与 R `lowess` 一致到 2e-15。CART 回归树不做，与 `rpart` 一致需要它的 cp 剪枝和用 R 随机数抽折的 10 折交叉验证，Stata 也没有 CART 可对照；树回归可用 `sp.ctree` 和 `sp.regression_forest` |
 | D1 | 此前已修 | `sp.regress` 的设计检查已不再是三次方复杂度，150 个 0/1 回归元只需约 0.1 秒 |
 | E | 无需改动 | Stata 局部最优、分离处理与随机数的问题，记录备查 |
 

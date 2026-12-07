@@ -25,16 +25,16 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 8 条逐条处理完毕：6 条已修，1 条部分修复，1 条未做；末尾两节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_ols.py`、`tests/test_book_dec05_systems.py` 和 `tests/test_book_dec05_tsmisc.py`。
+本报告的 8 条逐条处理完毕：8 条已修；末尾两节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_ols.py`、`tests/test_book_dec05_systems.py` 和 `tests/test_book_dec05_tsmisc.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | B1 | 已修 | 同 Python 版 B1：`sp.intreg` 把下界 `-inf`、上界 `+inf` 当作开区间，与 Stata `intreg` 一致 |
 | B2 | 已修 | `sp.panel(ssc=...)` 的报错信息列出 `"stata"`、`"fixest"`、`"linearmodels"`、`"none"` 四个取值，并说明不传时的行为 |
-| C1 | 部分修复 | 新增 `ssc="none"`：聚类为 CR0，`robust` 为 HC0。fe / fd / pooled 的标准误与 plm `vcovHC` 一致到 1e-9（fe 聚类 0.127310609480194）。RE 不一致，因为 plm 的 RE 系数本来就与 Stata 和我们不同 |
+| C1 | 已修 | 此前已加 `ssc="none"`，fe / fd / pooled 与 plm 一致。RE 的差别来自 plm 与 Stata 在非平衡面板上的 Swamy–Arora 不同。现在用 `random_method="swar", cluster="entity", ssc="none"`，RE 的 SE 等于 plm `vcovHC`（0.195167122714987、0.123235808256075、0.140296059847995），p 值也一致；`robust="robust"` 等于 `vcovHC(method="white1")` |
 | C2 | 已修 | `sp.regress(robust="hac")` 新增 `hac_kernel=`（含二次谱核）、`hac_bandwidth=`（含 Andrews 自动带宽）和 `hac_prewhite=`。例 12-7 的 SE 0.0460683602 / 0.1034900940 / 0.3108939752 / 0.0054300793，与 R `vcovHAC` 一致 |
 | C3 | 已修 | `sp.three_sls` 和 `sp.sureg` 新增 `dfk=`、`small=`，默认数字不变。`reg3, dfk` 的 p:q 0.147724440028107（SE 0.410599765123643），与 R systemfit 默认逐位一致 |
-| C4 | 未做 | 留待后续，还没有 type II ANOVA 表 |
+| C4 | 已修 | 新增 `sp.anova(model, typ=...)`，typ 取 1、2、3。type II 与 R `car::Anova(type=2)` 一致，type III 与 Stata `anova` 的偏平方和一致，type I 与 Stata 的序贯平方和及 R `anova()` 一致。加权时 F 统计量与 car 一致 |
 | C5 | 已修 | `sp.probit` / `sp.logit` / `sp.cloglog` 的 `predict` 接受 `newdata=`。`residuals()` 默认返回数组是有意的设计，`as_series=True` 返回带索引的 Series |
 | C6 | 已修 | `sp.unitroot` 结果新增 `.regression`，`summary()` 会打印，系数与 Stata 一致 |
 | 不是 StatsPAI 的问题、已在 [Unreleased] 修好 | 无需改动 | R 默认口径差异与此前已修的项，记录备查 |

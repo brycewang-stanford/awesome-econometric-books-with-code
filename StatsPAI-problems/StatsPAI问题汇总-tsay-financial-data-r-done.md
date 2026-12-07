@@ -28,7 +28,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 12 条逐条处理完毕：8 条已修，3 条未做，1 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_garch.py` 和 `tests/test_book_dec05_arima.py`。
+本报告的 12 条逐条处理完毕：11 条已修，1 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_garch.py` 和 `tests/test_book_dec05_arima.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -40,9 +40,9 @@
 | B3 | 已修 | 优化器报失败时先检查中心差分梯度，梯度已足够小就不再发 `ConvergenceWarning`；真正不收敛仍会告警 |
 | C1 | 已修 | `sp.arima(order=([1, 3], 0, [1, 3, 9]))` 可以拟合子集 ARMA。对数似然 −425.8958432801，Stata `ar(1 3) ma(1 3 9)` 为 −425.8958435889，系数一致到 1e-4 |
 | C2 | 此前已修 | `GARCHResult.vcov` 已存在 |
-| C3 | 未做 | 留待后续，还没有 IGARCH、APARCH、NGARCH、参数约束和偏 t 分布 |
-| C4 | 未做 | 留待后续，还没有 Hill、GEV、GPD / POT 和极值指数 |
-| C5 | 未做 | 留待后续，还没有 ACD 模型 |
+| C3 | 已修 | `sp.garch` 新增 `model=` 取 igarch、aparch、tgarch、ngarch，`dist="skewt"` 和 `fixed=`。IGARCH 与 Stata `arch` 加约束一致（ll −1498.994629973358），无均值时与 Tsay 的 `Igarch` 一致（−1507.74032442982）；RiskMetrics 用 `model="igarch", mean=False, fixed={"omega": 0}`，复现 Tsay 的 `RMfit`（λ .9099778）。APARCH、TGARCH、NGARCH 与 rugarch / fGarch 一致；偏 t 密度与 fGarch `dsstd` 一致到 1e-12，sGARCH-sstd 的 ll −1909.223267 与 rugarch 相同 |
+| C4 | 已修 | 新增 `sp.hill`、`sp.gev_fit`（含 `.return_level` 和 Tsay `evtVaR` 的 `.value_at_risk`）、`sp.gpd_fit` 和 `sp.extremal_index`。Hill 在 IBM 数据上复现 Tsay 的 `Hill.R`（0.3800632，SE 0.0362376），`convention="evir"` 与 `evir::hill` 一致；GPD 与 Stata `mlexp` 一致（xi .0943871038，ll 287.852763054）；极值指数与 `evd::exi` 一致（0.72、0.8947368、0.9633109）。evir 的 GEV / GPD 停得早，sigma 的 SE 差 18%，所以 GEV 对照的是推到紧最优点的 R 结果 |
+| C5 | 已修 | 新增 `sp.acd`，新息可取指数、Weibull 和广义 gamma。与 Tsay 的 `acd.r` 一致，指数 −1614.64271709784、Weibull −1559.464704734085、广义 gamma −1559.069383656228，SE 差 0.1% 以内。`presample="acdm"` 与 R `ACDm::acdFit` 一致（−1615.571108） |
 | C6 | 已修 | `value_at_risk()` 新增 `horizon=`，新增 `expected_shortfall()`（正态与标准化 t）。t 分布 0.99 下 VaR .0195487930、ES .0254204455，与 R `RMeasure` 一致到 1e-10。默认调用结果不变 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 

@@ -276,9 +276,10 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 
 | 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
-| [*Causal Inference: The Mixtape*](https://mixtape-1ed.netlify.app/) (2021) | Cunningham | Python, R, Stata: [代码与数据](https://github.com/scunning1975/mixtape) | 是 | [312 / 312](books/causal-inference-mixtape/) |
+| [*Causal Inference: The Mixtape*](https://mixtape-1ed.netlify.app/) (第 1 版，2021) | Cunningham | Python, R, Stata: [代码与数据](https://github.com/scunning1975/mixtape) | 是 | [312 / 312](books/causal-inference-mixtape/) |
 | [*Causal Inference: The Remix*](https://mixtape.scunning.com/) （*The Mixtape* 第 2 版，Yale University Press, 2026） | Cunningham | R, Stata：写在[各章正文](https://mixtape.scunning.com/)中；[数据](https://github.com/scunning1975/mixtape)（RD 一章另用 [causal-inference-class](https://github.com/scunning1975/causal-inference-class)） | 是（在线版仍在修订） |  |
-| [*The Effect*](https://theeffectbook.net/) (2e, 2025) | Huntington-Klein | Python, R, Stata: [数据](https://github.com/NickCH-K/causaldata) | 是 | [141 / 142](books/the-effect/) |
+| [*The Effect: An Introduction to Research Design and Causality*](https://doi.org/10.1201/9781003226055) (第 1 版，2021) | Nick Huntington-Klein | Python, R, Stata: [数据](https://github.com/NickCH-K/causaldata) |  |  |
+| [*The Effect: An Introduction to Research Design and Causality*](https://theeffectbook.net/) (第 2 版，2025) | Nick Huntington-Klein | Python, R, Stata: [章节代码](https://theeffectbook.net/ch-PartialIdentification.html)、[数据](https://github.com/NickCH-K/causaldata) | 是 | [141 / 142](books/the-effect/) |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | Python: [代码](https://github.com/matheusfacure/python-causality-handbook) | 是 | [200 / 204](books/facure-brave-and-true/) |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | Python: [代码](https://github.com/matheusfacure/causal-inference-in-python-code) |  | [150 / 151](books/facure-causal-inference-in-python/) |
 | [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | Stata: [官方](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), Python, R, Stata: [社区版](https://github.com/vikjam/mostly-harmless-replication) |  | [1,376 / 1,379](books/mostly-harmless-econometrics/) |

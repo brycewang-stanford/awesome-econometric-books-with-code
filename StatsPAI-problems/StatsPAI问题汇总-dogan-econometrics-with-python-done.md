@@ -8,7 +8,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 20 条逐条处理完毕：13 条已修，3 条部分修复，1 条未做，1 条此前已修，2 条无需改动；“不是 StatsPAI 的问题”各节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_garch.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_ols.py`、`tests/test_book_dec05_stats.py`、`tests/test_book_dec05_tsmisc.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_matching.py`。
+本报告的 20 条逐条处理完毕：14 条已修，2 条部分修复，1 条不改，1 条此前已修，2 条无需改动；“不是 StatsPAI 的问题”各节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_garch.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_ols.py`、`tests/test_book_dec05_stats.py`、`tests/test_book_dec05_tsmisc.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_matching.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -30,8 +30,8 @@
 | 16 | 部分修复 | 新增 `GARCHResult.normality_test()`（标准化残差的 Jarque–Bera），与 R `tseries::jarque.bera.test` 一致（23.4451348923）。单变量的 `sp.jarque_bera` 还没有 |
 | 17 | 已修 | `sp.bal_tab` 新增 `binary="std_sample"`，用 n−1 方差，合并分母时即 Imbens–Rubin normalized difference（0.733333333333333）。默认不变 |
 | 18 | 已修 | `sp.pwcorr(covariance=True)` 与 Stata `correlate, covariance` 一致；未知的 `output=` 现在报错。另新增 `sp.ecdf` |
-| 19 | 未做 | 留待后续，概率分布函数用 scipy 即可，优先级低 |
-| 20 | 部分修复 | 只做了提速：lasso 在 5000 个预测变量以内保留 Gram 矩阵，单折从 27.2 秒降到 1.8 秒，书中 75 点网格的 10 折 CV 约 94.5 秒。strong rule 筛选还没有做 |
+| 19 | 不改 | `scipy.stats` 已经提供这些分布函数。唯一与 Stata 有关的需求是在 `sp.stata` 里写 `display normal(2)`，属于翻译模块，本轮没有做 |
+| 20 | 已修 | 此前已保留 Gram 矩阵提速。`sp.shrinkage` 的 lasso 网格搜索现在用 strong rule 筛选预测变量，并对筛掉的变量检查 KKT 条件。目标函数相对差在 1e-13 以内，选出的惩罚不变；路径计算的 CPU 时间降到 1/1.6 到 1/4，整次 CV 快 1.7 倍。CV 表的 RMSPE 最多变动 8.7e-9（相对）。最终报告的拟合不做筛选 |
 | 不是 StatsPAI 的问题 | 无需改动 | Stata 一侧和原书的问题，详见各章 |
 
 ## 总览（按严重程度）

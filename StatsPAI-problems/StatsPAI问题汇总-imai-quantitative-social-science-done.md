@@ -10,7 +10,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 8 条逐条处理完毕：6 条已修，1 条部分修复，1 条未做；C 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_stats.py` 和 `tests/test_book_dec05_ols.py`。
+本报告的 8 条逐条处理完毕：7 条已修，1 条部分修复；C 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_stats.py` 和 `tests/test_book_dec05_ols.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -18,7 +18,7 @@
 | B1 | 已修 | `sp.closeness_centrality` 新增 `mode="out"` / `"in"` / `"all"`，与 igraph 的 Wasserman–Faust 接近中心度一致到 1e-11，含加权图 |
 | B2 | 已修 | `sp.prtest` 新增 `correct=True`，与 R `prop.test(37, 80, p=.4)` 一致：chi2 1.0546875、p .304429978122832。默认不变 |
 | B3 | 已修 | 新增 `sp.fisher_test` 和 `sp.tab(..., exact=True)`，与 Stata `tabi, exact` 一致到 1e-10：2×2 表 p .0005367241191434，3×4 表 .0362547933573625；2×2 的优势比与置信区间与 R `fisher.test` 一致。`sp.fisher_exact` 的文档指向它 |
-| B4 | 未做 | 留待后续，还没有 k-means |
+| B4 | 已修 | 新增 `sp.kmeans`（Lloyd 算法，按 Stata 的并列规则），与 R `kmeans(algorithm="Lloyd")` 分组相同，tot.withinss 110.617838938957；`start=` 取 firstk、lastk、everykth、segments 时与 Stata `cluster kmeans` 逐组一致。另有 `sp.hclust` |
 | B5 | 已修 | `output="numeric"` 时分组键保留原类型，展示用的 `output="dataframe"` 仍是文本 |
 | B6 | 已修 | 单向表的 Percent 和 Cum. 是数值，Total 行只在 `margins=True` 时出现 |
 | B7 | 已修 | 接口不变。把没调用的 `residuals` / `fitted_values` 当数据用（`np.asarray`、迭代、赋给列等）时立即报 `TypeError`，提示写成 `result.residuals()` |

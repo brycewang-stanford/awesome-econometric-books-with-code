@@ -48,12 +48,12 @@
 | C8 | 已修 | `sp.liml(small=)` |
 | C9 | 已修 | `sp.unitroot(..., common_sample=True)`，另有 `lag_table`；`sp.stata("dfgls ...")` 可翻译 |
 | C6 | 已修 | FE 的 `model_info` 有 `sigma_u`、`sigma_e`、`rho`，与 `xtreg, fe` 一致（0.95243227、0.91376175、0.52071270） |
-| C3e | 部分修复 | `sp.stata` 里 `xtreg, re` 之后的 `xttest0` 可用，`bp_lm_test()` 增加单侧 p 值 `pvalue_one_sided`（Stata 的 chibar2）。没有加 `sp.xttest0` 这个名字 |
+| C3e | 已修 | 此前 `sp.stata` 里的 `xttest0` 已可用。新增 `sp.xttest0`，非平衡面板上 lm 6.644300422900445，p .0049736765016987，与 Stata `xttest0` 一致到 1e-12 |
 | C10 | 不改 | `method="be"` 的 `nobs` 是组数（组间回归的观测就是组），行数在 `model_info["n_rows"]`，文档已写明 |
-| C1b | 未做 | `sp.margins(expression=)`，工作量中等，留到单独一轮 |
-| C3b | 未做 | `hetregress` 是新估计器 |
-| C3f | 未做 | `reg3, 2sls` 的系统入口；逐方程 `sp.iv(small=True)` 可替代 |
-| C11 | 未做 | 统一列名要走弃用流程 |
+| C1b | 已修 | `sp.margins` 新增 `expression=`（`xb()` / `predict()` 与 exp、ln、normal、invlogit 等函数的组合，或一个函数）。at()、dydx、eydx、atmeans 及与 unconditional 组合时，与 Stata `margins, expression()` 一致到 1e-10。logit 之后 `predict()*(1-predict())` 的点估计与 Stata 相对差 9e-5，来自 Stata 的数值导数，我们的值等于解析值 |
+| C3b | 已修 | 新增 `sp.hetregress`（ML 与两步法）。ML 与 robust 与 Stata `hetregress` 一致到 1e-6，twostep 到 1e-8，LR 为 43.57 |
+| C3f | 已修 | `sp.three_sls(method="2sls")` 对应 `reg3, 2sls`，dfk / small 默认和 nodfk / nosmall 两种设定都与 Stata 一致到 1e-10。与 Stata 一样，跨方程协方差为 0 |
+| C11 | 待定 | 统一列名要走弃用流程，需要负责人决定，本轮没有分派 |
 | C1a、C3a、C3c、C3d | 无需处理 | 已撤销 |
 
 ## 总体结果

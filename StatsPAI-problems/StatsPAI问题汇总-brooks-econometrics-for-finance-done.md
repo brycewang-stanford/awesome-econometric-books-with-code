@@ -15,7 +15,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 9 条逐条处理完毕：7 条已修，2 条未做；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_arima.py`、`tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_garch.py`、`tests/test_book_dec05_ols.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_tsmisc.py`。
+本报告的 9 条逐条处理完毕：8 条已修，1 条不改；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_arima.py`、`tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_garch.py`、`tests/test_book_dec05_ols.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_tsmisc.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -26,8 +26,8 @@
 | 5 | 已修 | 只改文档，数值不变。lag 1–3 与 Stata `varsoc, noconstant` 一致；docstring 写明某个准则在 lag 0 最小时这里会选 0，Stata 不会 |
 | 6 | 已修 | `sp.arima` 不再输出 statsmodels 的起始参数警告 |
 | 7 | 已修 | 新增 `sp.tssmooth(method="exponential")`，起始值与 Stata 相同，α 按一步预测误差平方和最小化。书中数据拿不到，α = 0.23836 没有复现 |
-| 8 | 未做 | 留待后续，还没有正态与历史 VaR 函数、Hill 估计量和 GPD 拟合。`sp.garch` 结果新增的 `value_at_risk(horizon=)` 和 `expected_shortfall()` 只覆盖 GARCH 模型 |
-| 9 | 未做 | 留待后续，还没有 IRR 等金融小函数 |
+| 8 | 已修 | 新增 `sp.value_at_risk`（历史、正态和参数分布法，同时给 ES）、`sp.hill` 和 `sp.gpd_fit`（POT）。书中 sp500 数据上与 Stata 参考一致。正态 VaR 90 / 95 / 99（`ddof=0`）为 −.0120671563683990 / −.0155723521823207 / −.0221475165864502，历史 VaR 为 −.00988653970557138 / −.0144381242916621 / −.025965714775369，GPD 的 ξ .3880711934（Stata `mlexp` .38807125），ll 689.82244126 相同。书中两个数没有复现，都是有意的。所谓 Hill ξ = 1.9026 不是标准的 Hill 统计量；GPD VaR 公式里的指数应为 −ξ，按标准公式（即 evir `riskmeasures`）是 −0.026027，书中为 −0.0259755 |
+| 9 | 不改 | IRR、NPV 在本包里没有计量用途，`numpy_financial.irr` / `npv`（MIT 许可）已经提供 |
 | 不是 StatsPAI 的问题 | 无需改动 | 均为 Stata 或数据一侧的原因 |
 
 ## 总览（按严重程度）
