@@ -25,8 +25,9 @@
 
 </div>
 
-This repository has two parts. The first is a curated list of
-econometrics textbooks that come with code in **Python, R, Stata and other languages**. The
+This repository has two parts. The first is a curated list of 97
+econometrics textbooks that come with code in **Python, R, Stata and other languages**;
+92 of them have a folder in this repository. The
 second is a Python replication of 49 of these books: the examples of
 each book are recomputed with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and compared with
