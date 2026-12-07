@@ -8,6 +8,8 @@ Society Monograph 53, Cambridge University Press, 2013).
 
 **Status: groundwork only.** The book's data and the authors' code are in place; the StatsPAI version of its examples and the check against Stata 18 are not written yet.
 
+**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+
 ## Data
 
 ```bash

@@ -15,6 +15,8 @@ Econometrics* chapter by chapter, like its Python and R siblings
 [`heiss-using-r-intro-econometrics`](../heiss-using-r-intro-econometrics/)),
 which already have StatsPAI versions.
 
+**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+
 ## Data
 
 ```bash

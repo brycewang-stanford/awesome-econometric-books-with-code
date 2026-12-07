@@ -9,6 +9,8 @@ University Press, 2026). Book site: <https://causalmedanalysis.github.io/>
 place; the StatsPAI version of its examples and the check against Stata 18
 are not written yet.
 
+**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+
 ## Data
 
 ```bash

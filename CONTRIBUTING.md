@@ -14,6 +14,10 @@ and link the official code repository.
 
 ## Add StatsPAI code for a book
 
+For the 43 books whose data and original code are already in place, start
+with [`PORTING.md`](PORTING.md): step-by-step instructions, the queue of
+books, and a plan for each book in `books/<slug>/PORTING.md`.
+
 Each book lives in `books/<book-slug>/` and follows the same layout:
 
 ```text

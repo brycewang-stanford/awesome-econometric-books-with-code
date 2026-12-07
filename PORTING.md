@@ -1,0 +1,306 @@
+# Porting a book to StatsPAI: instructions for agents
+
+This guide is for an agent (or a person) who takes one of the books whose data
+and original code are in place and writes its StatsPAI version, checked against
+Stata 18 one number at a time. It adds to [`CONTRIBUTING.md`](CONTRIBUTING.md),
+which describes the folder layout, the chapter scripts, the do-files and the
+parity tools; read that first. The finished books are the working examples:
+[`books/tsay-financial-data-r/`](books/tsay-financial-data-r/) (R book, time
+series), [`books/microeconometrics-using-stata/`](books/microeconometrics-using-stata/)
+(Stata book), [`books/the-effect/`](books/the-effect/) (causal inference, Monte
+Carlo).
+
+Every book in the [queue](#queue) has its own plan,
+`books/<slug>/PORTING.md`: the chapters to write, each example with its
+original code, data, StatsPAI function, Stata command and whether it can be
+checked, plus the book's pitfalls. Follow the plan; where it turns out wrong,
+correct it in the same commit.
+
+## What "done" means
+
+A book is done when:
+
+1. every example in the plan's scope has a StatsPAI version in a chapter
+   script `chNN_<topic>.py`, or is listed under "Not covered" with the reason;
+2. every example that Stata can compute has a Stata reference in
+   `stata/chNN.do`, exported to `parity/stata_results/chNN.csv`;
+3. `python tools/compare.py books/<slug>` has written `parity/PARITY.md`, and
+   every result that is not ✅ has a written reason (a `PARITY_NOTES` entry);
+4. the notebooks are built (`notebooks/`);
+5. the StatsPAI problems found are written up, in Chinese, in
+   `StatsPAI-problems/StatsPAI问题汇总-<slug>.md`;
+6. the book's `README.md` and both top-level READMEs show the parity counts.
+
+Never tune code to force a match, and never report a match that was not
+computed. A ❌ with a clear reason is a good result: it is how StatsPAI gets
+fixed.
+
+## Before you start
+
+- **Claim the book.** Several agents work in this repository at the same time.
+  Set the book's row in the [queue](#queue) to "in progress" in your first
+  commit, and touch only your book's files plus the shared files named in step
+  9 below.
+- **Use the latest StatsPAI.** `pip index versions statspai` gives the latest
+  release; install it in `.venv` (`.venv/bin/python -m pip install -U statspai`
+  or `uv pip install --python .venv/bin/python -U statspai`). The user
+  maintains StatsPAI and releases fixes quickly: before you call something a
+  StatsPAI problem, read the `[Unreleased]` section of `CHANGELOG.md` in
+  <https://github.com/brycewang-stanford/StatsPAI> (or a local clone) and
+  re-run the case on the latest release.
+- **Stata.** Stata 18 MP is needed only for the reference run. Run do-files
+  from the book's `stata/` folder (`cd books/<slug>/stata && stata-mp -b do chNN.do`,
+  or the stata-code MCP tool). The finished books needed some SSC/net
+  packages (rdrobust, ritest, ...): install what the plan lists with
+  `ssc install`, and name each one in the do-file header.
+- **Read the book's plan and `original/`.** `original/README.md` names the
+  sources and the licence of the book's code. Do not edit `original/`; it is
+  rebuilt by `tools/fetch_original.py`.
+
+## Steps
+
+### 1. Data
+
+- Chapter scripts read data only through the book's data module:
+  `from <p>_data import read`. If a chapter needs a file the module does not
+  fetch, add it to the module (pinned URL, `urllib.request.urlopen`), then
+  record it: `python tools/data_sources.py record books/<slug> --reuse-cache`.
+- Stata must read exactly the numbers Python reads. For `.dta` sources, the
+  do-file can `use` the cached file. For text, Excel or R data, add a
+  `write_csv()` to the data module that writes `<cache>/csv/<name>.csv` with
+  `float_format="%.17g"` and run it from `python <p>_data.py` (see
+  [`books/tsay-financial-data-r/ts_data.py`](books/tsay-financial-data-r/ts_data.py)).
+  Import in Stata with `import delimited ..., clear asdouble`.
+- CI has no Stata and an empty cache. A chapter script must never read a file
+  that only Stata writes. Check each script once with an empty cache:
+  `<P>_CACHE=$(mktemp -d) .venv/bin/python books/<slug>/chNN_<topic>.py`.
+
+### 2. Chapter scripts
+
+Follow [`CONTRIBUTING.md`](CONTRIBUTING.md#chapter-scripts). In addition:
+
+- The first markdown cell has, in this order: the chapter title; the book
+  reference and the Stata reference file; a table mapping the book's commands
+  (R, Stata, MATLAB, ...) to StatsPAI and Stata; how the book's own numbers
+  compare with these (different defaults, presample, SE type); **Not
+  covered** with reasons; and the line linking the files of `original/` the
+  chapter follows. [`books/tsay-financial-data-r/ch04_volatility.py`](books/tsay-financial-data-r/ch04_volatility.py)
+  shows all of these.
+- One `# %% [markdown]` cell per example, then the code. Store each result in
+  a variable named after the example (`ex4_2`, `sec5_3_probit`); the plan
+  gives the ids. An id must match `^(ex|sec)\d+[a-z]?_\d+[A-Za-z0-9_]*$`:
+  `tools/compare.py` skips any other name **without a warning**. Some plans
+  use placeholders (`sec2_x_probit`, `ex3_1_share_<alt>`) or ids with no
+  number after the first underscore (`ex5_caliper`, `sec10_bma`): turn them
+  into valid ids from the book's numbering (`sec2_4_probit`,
+  `ex3_1_share_bus`, `ex5_3_caliper`) and fix the plan. After a chapter
+  runs, check that the number of results in `PARITY.md` equals the number of
+  examples you wrote.
+- Write regressors in the same order as the Stata command. With collinear
+  terms, StatsPAI drops the later column in formula order, as Stata does in
+  varlist order: `C(year)` first in Python when Stata has `i.year` first.
+- Book-wide helpers go in a module next to the scripts (`tsfit.py`,
+  `dgfit.py`), not in `original/` and not in StatsPAI.
+- Use StatsPAI for every estimate the book makes. Plain pandas/NumPy is fine
+  for data preparation and simple descriptive numbers. When StatsPAI has no
+  function for a method, do not hand-roll an estimator and call it StatsPAI:
+  list the example under "Not covered" or compute it in plain NumPy with a
+  note, and file the gap (step 8).
+
+### 3. Stata do-files
+
+Follow [`CONTRIBUTING.md`](CONTRIBUTING.md#stata-do-files): `version 18`,
+`adopath + "../../../tools/stata"`, `parity_open chNN`, then `pex <id>` after
+each estimation and `psc <id> <scalar>` for single numbers, and `parity_close`.
+
+- Book-local helper programs go in `stata/*.ado` (copy and adapt from the
+  finished books: `pnum`, `parima`, `parch` in
+  `books/tsay-financial-data-r/stata/`; `mcrun.ado` in
+  `books/the-effect/stata/`).
+- Stata `arima`/`arch`: use
+  `technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(100)`
+  (`nrtolerance(1e-12)` cannot be met and stalls). `technique(nr)` gives OIM
+  standard errors: compare with `vce="oim"` in StatsPAI. EGARCH from default
+  starts needs `technique(bhhh 20 nr 200) difficult`.
+- `stata_run` (the MCP tool) stops after 10 minutes, even in the background;
+  pass `timeout_ms` for long do-files. A killed run leaves a half-written CSV:
+  re-run it.
+- Several agents run Stata at once. To stop a run, kill it by PID after
+  checking its working directory; never `pkill -f "stata-mp -b do chNN"`,
+  which hits other books' runs.
+- Stata syntax traps: `-x^2` is `-(x^2)`; square a negative local as
+  `` (`e')^2 ``.
+
+### 4. Simulation and random numbers
+
+Stata and NumPy draw different random numbers. For a Monte Carlo study, a
+bootstrap or a random subsample: draw once in Python with a fixed seed, write
+the draws to CSV in the cache, and let Stata read them (loop over replications
+with `mcrun.ado`; `statsby` is too slow). When both sides must simulate a
+proportion (a permutation or bootstrap p-value), mark the result in
+`PARITY_MC = {"ex3_4_p": R}` with the number of draws: `tools/compare.py`
+accepts it (🎲) within three Monte Carlo standard errors of a proportion,
+sqrt(2 p (1 − p) / R).
+
+`PARITY_MC` does not fit MCMC posterior means and standard deviations, whose
+Monte Carlo error depends on the chain's autocorrelation. Until `compare.py`
+has a tolerance for them, compare the deterministic parts exactly (closed-form
+posteriors, likelihoods, posterior modes, the MLE the prior shrinks), and for
+MCMC output record the result with a `PARITY_NOTES` entry that gives both
+sides' estimates and MCSEs (Stata: `bayesstats summary`, column MCSE). Do not
+call such a result ✅.
+
+### 5. Compare
+
+```bash
+.venv/bin/python tools/compare.py books/<slug> ch04      # one chapter, prints only
+.venv/bin/python tools/compare.py books/<slug>           # all chapters, writes parity/PARITY.md
+```
+
+✅ largest relative difference ≤ 1e-4, ⚠️ ≤ 1e-2, ❌ otherwise, 🎲 Monte
+Carlo within tolerance. `compare.py` exits 1 on any ❌, so the parity CI
+workflow fails until the ❌ is fixed in StatsPAI; that is expected, leave it.
+
+When a number differs, check in this order before blaming either side:
+
+1. same data (same file, same edition, value labels off) and the same N;
+2. same sample (missing values, `if` conditions, lags dropping rows);
+3. same terms in the same order (collinear omissions);
+4. same standard errors (OIM/OPG/robust/cluster, small-sample and df
+   corrections);
+5. both optimizers converged (Stata's default tolerances stop early in
+   `arima`, `arch`, `synth`; compare log likelihoods).
+
+Then decide: a StatsPAI error goes in the problem report (step 8) and stays
+❌ with a note; a convention difference gets a `PARITY_NOTES` entry; a Stata
+error goes in the report's "not a StatsPAI problem" section.
+
+### 6. Notebooks
+
+```bash
+.venv/bin/python tools/build_notebooks.py books/<slug>
+```
+
+The executed notebooks keep warning output, which can contain local paths
+(`/Users/...`). Remove such paths before you commit.
+
+### 7. The book's README
+
+Replace the "Status: groundwork only" paragraph with the parity summary, a
+"Run it" section and a chapter table (Ch., topic, notebook, Stata, parity),
+then "What the differences are" for every ⚠️ and ❌. Copy the format of
+[`books/tsay-financial-data-r/README.md`](books/tsay-financial-data-r/README.md).
+Keep the data and gaps sections.
+
+### 8. StatsPAI problem report (in Chinese)
+
+Write `StatsPAI-problems/StatsPAI问题汇总-<slug>.md` in Chinese, in the format
+of the finished reports (for example
+[`StatsPAI问题汇总-tsay-financial-data-r-done.md`](StatsPAI-problems/StatsPAI问题汇总-tsay-financial-data-r-done.md)):
+
+- header bullets: StatsPAI version tested and date, which `CHANGELOG`
+  `[Unreleased]` entries and main-branch commit you checked, the scope, where
+  the data come from;
+- one summary table (编号 / 问题 / 类别 / 章节), most severe first: wrong
+  numbers returned without a warning, then wrong standard errors, then
+  convergence, conventions, missing features, inconveniences;
+- one section per problem: a minimal reproduction, the Stata command, both
+  numbers, and the suspected cause;
+- a separate section for cases where Stata, not StatsPAI, is wrong.
+
+Do not edit StatsPAI itself; the user fixes it from the report. Links from the
+report into `books/` start with `../`.
+
+### 9. Top-level READMEs and commit
+
+- In both `README.md` (Chinese) and `README_EN.md` (English): add the book's
+  row to the **Replication results** table (Compared, Identical, Close,
+  Differ, Monte Carlo), and in the book list replace the "data and original
+  code" link with the counts (`[118 / 120](books/<slug>/)`). Update the book
+  counts in the text (49 replicated books, 43 with data and original code).
+  Then run `python tools/cover_wall.py` so that the book's cover moves to the
+  replicated wall.
+- Set the book's row in the [queue](#queue) to "done".
+- Stage only your own files. Other agents commit in parallel: before you
+  commit, rebase on the current `main` and, for the shared files (READMEs,
+  `PORTING.md`, `tools/data_manifest.json`), re-apply your lines to the
+  current version rather than overwriting it.
+- Commit messages: one plain sentence saying what changed, a short body if
+  needed. Push only when the person running you asks.
+
+## Queue
+
+Counts come from the plans and are approximate; a book's plan has the detail. *Checkable* is the number of examples Stata can reproduce; the rest are Monte Carlo (🎲) or have no Stata or StatsPAI counterpart (⛔). Effort: S, M or L. Status: not started, in progress (who, date) or done (counts).
+
+### Introductory and general econometrics
+
+| Book | Plan | Scripts | Examples | Checkable | Effort | Status |
+|---|---|--:|--:|--:|:-:|---|
+| [Heiss, Brunner, *Using Julia for Introductory Econometrics*](books/heiss-using-julia-intro-econometrics/) | [plan](books/heiss-using-julia-intro-econometrics/PORTING.md) | 18 | 258 | 258 | S | in progress (258 ✅ so far) |
+| [Gould, Pitblado, Poi, *Maximum Likelihood Estimation with Stata*](books/gould-ml-stata/) | [plan](books/gould-ml-stata/PORTING.md) | 5 | ~35 | ~30 | M | not started |
+| [Hardin, Hilbe, *Generalized Linear Models and Extensions*](books/hardin-hilbe-glm/) | [plan](books/hardin-hilbe-glm/PORTING.md) | 17 | ~210 | ~150 | L | not started |
+| [Ramírez-Hassan, *Introduction to Bayesian Econometrics*](books/ramirez-hassan-bayesian-econometrics/) | [plan](books/ramirez-hassan-bayesian-econometrics/PORTING.md) | 13 | 83 | 42 | L | not started |
+| [Henderson, Parmeter, *Applied Nonparametric Econometrics*](books/henderson-parmeter-nonparametric/) | [plan](books/henderson-parmeter-nonparametric/PORTING.md) | 9 | ~46 | 17 | M | not started |
+| [Thompson, *Bayesian Analysis with Stata*](books/thompson-bayesian-stata/) | [plan](books/thompson-bayesian-stata/PORTING.md) | 11 | ~70 | ~25 | L | not started |
+| [Cameron, *Analysis of Economics Data*](books/cameron-analysis-economics-data/) | [plan](books/cameron-analysis-economics-data/PORTING.md) | 16 | ~230 | ~220 | M | not started |
+| [Greene, *Econometric Analysis*](books/greene-econometric-analysis/) | [plan](books/greene-econometric-analysis/PORTING.md) | 20 | ~110–130 | 87 | L | in progress |
+| [Verbeek, *A Guide to Modern Econometrics*](books/verbeek-modern-econometrics/) | [plan](books/verbeek-modern-econometrics/PORTING.md) | 9 | – | – | M | in progress (121 ✅ · 1 ⚠️ · 1 ❌ so far) |
+| [Hayashi, *Econometrics*](books/hayashi-econometrics/) | [plan](books/hayashi-econometrics/PORTING.md) | 8 | – | – | M | in progress (105 ✅ · 2 ❌ so far) |
+| [Chan, Koop, Poirier, Tobias, *Bayesian Econometric Methods*](books/chan-koop-bayesian-methods/) | [plan](books/chan-koop-bayesian-methods/PORTING.md) | 10 | 73 | 24 | L | not started |
+
+### Causal inference and program evaluation
+
+| Book | Plan | Scripts | Examples | Checkable | Effort | Status |
+|---|---|--:|--:|--:|:-:|---|
+| [Murnane, Willett, *Methods Matter*](books/murnane-willett-methods-matter/) | [plan](books/murnane-willett-methods-matter/PORTING.md) | 7 | ~105 | ~90 | M | not started |
+| [Gerber, Green, *Field Experiments*](books/gerber-green-field-experiments/) | [plan](books/gerber-green-field-experiments/PORTING.md) | 11 | ~80 | ~73 | M | not started |
+| [Rosenbaum, *An Introduction to the Theory of Observational Studies*](books/rosenbaum-observational-studies-theory/) | [plan](books/rosenbaum-observational-studies-theory/PORTING.md) | 7 | ~60 | ~17 | M | not started |
+| [Guo, Fraser, *Propensity Score Analysis*](books/guo-fraser-propensity-score/) | [plan](books/guo-fraser-propensity-score/PORTING.md) | 9 | ~183 | ~130 | L | not started |
+| [Wodtke, Zhou, *Causal Mediation Analysis*](books/wodtke-zhou-causal-mediation/) | [plan](books/wodtke-zhou-causal-mediation/PORTING.md) | 4 | ~87 | ~38 | M | not started |
+| [Rosenbaum, *Design of Observational Studies*](books/rosenbaum-design-observational-studies/) | [plan](books/rosenbaum-design-observational-studies/PORTING.md) | 8 | ~75 | ~30 | M | not started |
+| [Imbens, Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences*](books/imbens-rubin-causal-inference/) | [plan](books/imbens-rubin-causal-inference/PORTING.md) | 6 | ~45 | ~30 | L | not started |
+| [Khandker, Koolwal, Samad, *Handbook on Impact Evaluation*](books/khandker-impact-evaluation-handbook/) | [plan](books/khandker-impact-evaluation-handbook/PORTING.md) | 5 | ~60 | ~50 | S–M | data must be downloaded by hand |
+| [Blair, Coppock, Humphreys, *Research Design in the Social Sciences*](books/blair-coppock-humphreys-research-design/) | [plan](books/blair-coppock-humphreys-research-design/PORTING.md) | 14 | ~140 | ~120 | L | not started |
+| [Molak, *Causal Inference and Discovery in Python*](books/molak-causal-discovery-python/) | [plan](books/molak-causal-discovery-python/PORTING.md) | 12 | ~75 | ~30 | M | not started |
+| [van der Laan et al., *Targeted Learning in R*](books/tlverse-targeted-learning/) | [plan](books/tlverse-targeted-learning/PORTING.md) | 7 | ~45 | ~20 | L | not started |
+| [Gertler et al., *Impact Evaluation in Practice*](books/gertler-impact-evaluation-practice/) | [plan](books/gertler-impact-evaluation-practice/PORTING.md) | 7 | ~55 | ~47 | S–M | not started |
+
+### Microeconometrics and panel data
+
+| Book | Plan | Scripts | Examples | Checkable | Effort | Status |
+|---|---|--:|--:|--:|:-:|---|
+| [Bogetoft, Otto, *Benchmarking with DEA, SFA, and R*](books/bogetoft-otto-benchmarking/) | [plan](books/bogetoft-otto-benchmarking/PORTING.md) | 1 | ~25 | 6 | S (L with DEA) | decide first: DEA in or out |
+| [Jones et al., *Applied Health Economics*](books/jones-applied-health-economics/) | [plan](books/jones-applied-health-economics/PORTING.md) | 8 | ~150 | ~110 | M | not started |
+| [Rossi, Allenby, McCulloch, *Bayesian Statistics and Marketing*](books/rossi-allenby-bayesian-marketing/) | [plan](books/rossi-allenby-bayesian-marketing/PORTING.md) | 5 | 35 | 19 | M–L | not started |
+| [Cameron, Trivedi, *Regression Analysis of Count Data*](books/cameron-trivedi-count-data/) | [plan](books/cameron-trivedi-count-data/PORTING.md) | 12 | – (Ch. 6–13: ~150) | – (Ch. 6–13: ~85) | L | in progress (Ch. 1–5) |
+| [Baltagi, *Econometric Analysis of Panel Data*](books/baltagi-panel-data/) | [plan](books/baltagi-panel-data/PORTING.md) | 9 | ~43 | 34 | M | in progress |
+| [Train, *Discrete Choice Methods with Simulation*](books/train-discrete-choice/) | [plan](books/train-discrete-choice/PORTING.md) | 6 | 38 | 29 | M | not started |
+
+### Time series and forecasting
+
+| Book | Plan | Scripts | Examples | Checkable | Effort | Status |
+|---|---|--:|--:|--:|:-:|---|
+| [Shumway, Stoffer, *Time Series: A Data Analysis Approach Using R*](books/shumway-stoffer-time-series-data-analysis/) | [plan](books/shumway-stoffer-time-series-data-analysis/PORTING.md) | 7 | 73 | 52 | M | not started |
+| [Tsay, *Multivariate Time Series Analysis with R*](books/tsay-multivariate-time-series/) | [plan](books/tsay-multivariate-time-series/PORTING.md) | 6 | 61 | 33 | M | not started |
+| [Bauwens, Lubrano, Richard, *Bayesian Inference in Dynamic Econometric Models*](books/bauwens-bayesian-dynamic/) | [plan](books/bauwens-bayesian-dynamic/PORTING.md) | 4 | 29 | 21 | M | not started |
+| [Pfaff, *Analysis of Integrated and Cointegrated Time Series with R*](books/pfaff-cointegrated-time-series/) | [plan](books/pfaff-cointegrated-time-series/PORTING.md) | 8 | 66 | 30 | M | not started |
+| [Tsay, Chen, *Nonlinear Time Series Analysis*](books/tsay-chen-nonlinear-time-series/) | [plan](books/tsay-chen-nonlinear-time-series/PORTING.md) | 7 | 55 | 30 | L | not started |
+| [Cryer, Chan, *Time Series Analysis with Applications in R*](books/cryer-chan-time-series/) | [plan](books/cryer-chan-time-series/PORTING.md) | 12 | 74 | 50 | M | not started |
+| [Hamilton, *Time Series Analysis*](books/hamilton-time-series/) | [plan](books/hamilton-time-series/PORTING.md) | 11 | 43 | 38 | M | not started |
+| [Enders, *Applied Econometric Time Series*](books/enders-applied-time-series/) | [plan](books/enders-applied-time-series/PORTING.md) | 7 | 105 | 83 | L | in progress |
+
+### Financial econometrics
+
+| Book | Plan | Scripts | Examples | Checkable | Effort | Status |
+|---|---|--:|--:|--:|:-:|---|
+| [Pfaff, *Financial Risk Modelling and Portfolio Optimisation with R*](books/pfaff-financial-risk-modelling/) | [plan](books/pfaff-financial-risk-modelling/PORTING.md) | 7 | 55 | 37 | M | not started |
+| [Zivot, *Introduction to Computational Finance and Financial Econometrics with R*](books/zivot-computational-finance/) | [plan](books/zivot-computational-finance/PORTING.md) | 8 | ~57 | ~57 | S–M | not started |
+| [Daníelsson, *Financial Risk Forecasting*](books/danielsson-financial-risk-forecasting/) | [plan](books/danielsson-financial-risk-forecasting/PORTING.md) | 9 | ~51 | 47 | S–M | not started |
+
+### Programming and related texts
+
+| Book | Plan | Scripts | Examples | Checkable | Effort | Status |
+|---|---|--:|--:|--:|:-:|---|
+| [Kohler, Kreuter, Haensch, *Data Analysis Using Stata*](books/kohler-kreuter-data-analysis-stata/) | [plan](books/kohler-kreuter-data-analysis-stata/PORTING.md) | 11 | – | – | M | in progress (156 ✅ so far) |
+| [McNulty, *Handbook of Regression Modeling in People Analytics*](books/mcnulty-people-analytics/) | [plan](books/mcnulty-people-analytics/PORTING.md) | 13 | ~90 | ~65 | M | not started |
+| [Bivand, Pebesma, Gómez-Rubio, *Applied Spatial Data Analysis with R*](books/bivand-applied-spatial-data-r/) | [plan](books/bivand-applied-spatial-data-r/PORTING.md) | 4 | ~45 | ~30 | M | not started |
