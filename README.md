@@ -26,7 +26,7 @@
 </div>
 
 本仓库包含两部分内容。第一部分是一份计量经济学教材清单，收录提供
-**Python、R 或 Stata** 代码的教材。第二部分是其中 49 本教材的
+**Python、R、Stata 等语言** 代码的教材。第二部分是其中 49 本教材的
 Python 复现：每本书的例题都用
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 重新计算，并与
 Stata 18 的输出逐个数字比较，比较对象包括系数、标准误、检验统计量和样本量 N。
@@ -254,6 +254,7 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
 | [*Introductory Econometrics: A Modern Approach*](https://www.stata.com/bookstore/introductory-econometrics/) (8e, 2025) | Wooldridge | 数据：[Python](https://pypi.org/project/wooldridge/), [R](https://cran.r-project.org/package=wooldridge) |  | [第 7 版：369 / 369](books/wooldridge-introductory-econometrics/) |
+| [*Using Julia for Introductory Econometrics*](https://urfie.net/downloads/PDF/UJfIE_web.pdf) (2023) | Heiss, Brunner | [作者的 Julia 脚本，使用 WooldridgeDatasets 数据包](https://github.com/danielbr2/U.FIE/tree/main/Julia) | 是 |  |
 | [*Using Python for Introductory Econometrics*](http://www.upfie.net/) (2e, 2024) | Heiss, Brunner | Python: [代码](https://github.com/danielbr2/U.FIE) | 是 | [285 / 285](books/heiss-using-python-intro-econometrics/) |
 | [*Using R for Introductory Econometrics*](http://www.urfie.net/) (2e, 2020) | Heiss | R | 是 | [270 / 270](books/heiss-using-r-intro-econometrics/) |
 | [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) （Stock & Watson 配套） | Hanck, Arnold, Gerber, Schmelzer | R: [代码](https://github.com/mca91/EconometricsWithR) | 是 | [288 / 291](books/hanck-econometrics-with-r/) |
@@ -264,6 +265,16 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | Stata: [文件](https://www.stata.com/texts/s4poe5/) |  | [1,022 / 1,039](books/principles-of-econometrics/) |
 | [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | R, Stata, MATLAB: [程序](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip), [数据](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) |  | [752 / 757](books/hansen-econometrics/) |
 | [*Probability and Statistics for Economists*](https://users.ssc.wisc.edu/~behansen/probability/) (2022) | Hansen | R |  | [58 / 58](books/hansen-probability-statistics/) |
+| [*Maximum Likelihood Estimation with Stata*](https://www.stata-press.com/data/ml5.html) (5e) | Gould, Pitblado, Poi | [出版社的 Stata 程序与数据（ZIP）](https://www.stata-press.com/data/ml5/ml5.zip) |  |  |
+| [*Generalized Linear Models and Extensions*](https://www.stata-press.com/data/glmext4.html) (4e) | Hardin, Hilbe | [出版社的 Stata 程序与数据（ZIP）](https://www.stata-press.com/data/hh4/glme4.zip) |  |  |
+| [*Introduction to Bayesian Econometrics: A GUIded Toolkit using R*](https://andresramirezhassan-introduction-bayesian-econometrics-gui.share.connect.posit.cloud/) | Ramírez-Hassan | [配套 R 程序、模拟数据（DataSim）和实证数据（DataApp）](https://github.com/besmarter/BSTApp) | 是 |  |
+| [*Applied Nonparametric Econometrics*](https://www.the-smooth-operators.com/replication) (2015) | Henderson, Parmeter | [作者的分章 R 脚本与应用数据，含房价案例](https://www.the-smooth-operators.com/replication) |  |  |
+| [*Bayesian Analysis with Stata*](https://www.stata-press.com/data/bas.html) | Thompson | [出版社的 Stata 程序与数据（ZIP）](https://www.stata-press.com/data/bas/bas.zip) |  |  |
+| [*Analysis of Economics Data: An Introduction to Econometrics*](https://cameron.econ.ucdavis.edu/aed/aeddata.html) (2022) | A. Colin Cameron | [作者数据](https://cameron.econ.ucdavis.edu/aed/aeddata.html), [R 脚本](https://cameron.econ.ucdavis.edu/aed/aedRprograms.html), [Stata 与 Gretl 程序](https://cameron.econ.ucdavis.edu/aed/aedprograms.html) |  |  |
+| [*Econometric Analysis*](https://pages.stern.nyu.edu/~wgreene/Text/Frame1.htm) (8e, 2018) | Greene | [作者按表整理的数据](https://pages.stern.nyu.edu/~wgreene/Text/Edition7/tablelist8new.htm) · [Negash 的部分 R 复现](https://solomonegash.com/econometrics/greene8/) |  |  |
+| [*A Guide to Modern Econometrics*](https://www.wiley.com/en-us/a-guide-to-modern-econometrics-5th-edition-p-9781119401155) (5e, 2017) | Verbeek | [Wiley 分章数据（需教师账号）](https://bcs.wiley.com/he-bcs/Books?action=resource&bcsId=10946&itemId=1119148650&resourceId=43281) · [Negash 的 R 与 Stata 复现](https://solomonegash.com/econometrics/verbeek5/) |  |  |
+| [*Econometrics*](https://sites.google.com/view/fumio-hayashis-hp/hayashi-econometrics) (2000) | Hayashi | [作者的习题数据](https://sites.google.com/view/fumio-hayashis-hp/hayashi-econometrics) · [Lachlan Deer 的 hayashir：R 复现与数据](https://github.com/lachlandeer/hayashir) |  |  |
+| [*Bayesian Econometric Methods*](https://web.ics.purdue.edu/~jltobias/bayesmethods.html) (2e, 2019) | Chan, Koop, Poirier, Tobias | [作者的 MATLAB 习题程序、数据与依赖函数](https://web.ics.purdue.edu/~jltobias/bayesmethods.html) |  |  |
 | [*Applied Econometrics with R*](https://www.zeileis.org/teaching/AER/) (2008) | Kleiber, Zeileis | R: [AER](https://cran.r-project.org/package=AER) |  | [139 / 141](books/kleiber-zeileis-applied-econometrics-with-r/) |
 | [*An Introduction to Modern Econometrics Using Stata*](https://www.stata.com/bookstore/modern-econometrics-stata/) (2e, 2026) | Baum | Stata: [数据](https://www.stata-press.com/data/imeus2.html) |  | [357 / 366](books/baum-modern-econometrics-stata/) |
 | [*Data Analysis for Business, Economics, and Policy*](https://gabors-data-analysis.com/) (2021) | Békés, Kézdi | Python, R, Stata: [代码](https://github.com/gabors-data-analysis/da_case_studies) |  | [385 / 393](books/bekes-kezdi-data-analysis/) |
@@ -276,6 +287,18 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 
 | 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
+| [*Methods Matter: Improving Causal Inference in Educational and Social Science Research*](https://stats.oarc.ucla.edu/other/examples/methods-matter/) | Murnane, Willett | [UCLA 分章索引：Stata 与 SAS 示例，以及经作者授权分发的数据](https://stats.oarc.ucla.edu/other/examples/methods-matter/) |  |  |
+| [*Field Experiments: Design, Analysis, and Interpretation*](https://isps.yale.edu/field-experiments-design-analysis-and-interpretation) (2012) | Gerber, Green | [耶鲁 Dataverse：按书中例题整理的 R 脚本与数据](https://doi.org/10.60600/YU/VUH8KD) |  |  |
+| [*An Introduction to the Theory of Observational Studies*](https://link.springer.com/book/10.1007/978-3-031-90494-3) (2025) | Rosenbaum | [iTOS：两项观测研究的数据与 R 分析代码](https://cran.r-project.org/package=iTOS) |  |  |
+| [*Propensity Score Analysis: Statistical Methods and Applications*](https://www.stata.com/bookstore/propensity-score-analysis/) (2e) | Guo, Fraser | [第 3–11 章 Stata 示例与数据，另附 R 代码和数据](https://ssw.unc.edu/psa/) |  |  |
+| [*Causal Mediation Analysis*](https://causalmedanalysis.github.io/) (2026) | Wodtke, Zhou | [作者的 R、Stata 复现程序及配套数据](https://github.com/causalMedAnalysis/repFiles) |  |  |
+| [*Design of Observational Studies*](https://link.springer.com/book/10.1007/978-3-030-46405-9) (2e, 2020) | Rosenbaum | [作者的 DOS2 包：R 代码、数据与例题](https://cran.r-project.org/package=DOS2) |  |  |
+| [*Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction*](https://doi.org/10.1017/CBO9781139025751) (2015) | Imbens, Rubin | [Matsuura 对第 10.7 节的 R/Stan 复现与 CSV 数据](https://github.com/MatsuuraKentaro/reproducing_references/tree/main/Imbens_and_Rubin_2015/chap10) |  |  |
+| [*Handbook on Impact Evaluation: Quantitative Methods and Practices*](https://doi.org/10.1596/978-0-8213-8028-4) (2010) | Khandker, Koolwal, Samad | [世界银行的 Stata 习题程序与孟加拉国小额信贷数据](https://microdata.worldbank.org/index.php/catalog/436) | 是 |  |
+| [*Research Design in the Social Sciences: Declaration, Diagnosis, and Redesign*](https://book.declaredesign.org/) (2023) | Blair, Coppock, Humphreys | [作者的 rdss 包：R 辅助函数与配套数据](https://declaredesign.org/r/rdss/) | 是 |  |
+| [*Causal Inference and Discovery in Python*](https://github.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python) (2023) | Molak | [出版社章节笔记本使用的数据目录](https://github.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/tree/main/data) |  |  |
+| [*Targeted Learning in R*](https://tlverse.org/tlverse-handbook/) (在线草稿) | van der Laan, Coyle, Hejazi, Malenica, Phillips, Hubbard | [作者的 R 源码](https://github.com/tlverse/tlverse-handbook) · [案例数据](https://tlverse.org/tlverse-handbook/example-datasets.html) | 是 |  |
+| [*Impact Evaluation in Practice*](https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice) (2e, 2016) | Gertler, Martinez, Premand, Rawlings, Vermeersch | [世界银行 HISP 案例（Stata 与数据）](https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice) · [Beiser-McGrath 的 R 改写](https://lfbeisermcgrath.github.io/rimpactevaluation/) · [HISP 案例数据](https://raw.githubusercontent.com/lfbeisermcgrath/rimpactevaluation/master/data/evaluation.dta) | 是 |  |
 | [*Causal Inference: The Mixtape*](https://mixtape-1ed.netlify.app/) (第 1 版，2021) | Cunningham | Python, R, Stata: [代码与数据](https://github.com/scunning1975/mixtape) | 是 | [312 / 312](books/causal-inference-mixtape/) |
 | [*Causal Inference: The Remix*](https://mixtape.scunning.com/) （*The Mixtape* 第 2 版，Yale University Press, 2026） | Cunningham | R, Stata：写在[各章正文](https://mixtape.scunning.com/)中；[数据](https://github.com/scunning1975/mixtape)（RD 一章另用 [causal-inference-class](https://github.com/scunning1975/causal-inference-class)） | 是（在线版仍在修订） |  |
 | [*The Effect: An Introduction to Research Design and Causality*](https://doi.org/10.1201/9781003226055) (第 1 版，2021) | Nick Huntington-Klein | Python, R, Stata: [数据](https://github.com/NickCH-K/causaldata) |  |  |
@@ -296,6 +319,12 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 
 | 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
+| [*Benchmarking with DEA, SFA, and R*](https://link.springer.com/book/10.1007/978-1-4419-7961-2) (2011) | Bogetoft, Otto | [作者的 R 包，含效率分析例题与 milkProd 等数据](https://cran.r-project.org/package=Benchmarking) |  |  |
+| [*Applied Health Economics*](https://www.stata.com/bookstore/applied-health-economics/) (2e, 2012) | Jones, Rice, Bago d’Uva, Balia | [作者的分章 Stata 程序与数据，含 BHPS、HALS 调查子样本](https://www.york.ac.uk/economics/hedg/software/) |  |  |
+| [*Bayesian Statistics and Marketing*](https://onlinelibrary.wiley.com/book/10.1002/0470863692) (1e, 2005) | Rossi, Allenby, McCulloch | [作者的 bayesm 包：R 模型代码与消费者数据集](https://cran.r-project.org/package=bayesm) |  |  |
+| [*Regression Analysis of Count Data*](https://cameron.econ.ucdavis.edu/racd/count.html) (2e, 2013) | Cameron, Trivedi | [作者的分章数据与 Stata 程序，另含部分 R 示例](https://cameron.econ.ucdavis.edu/racd2/RACD2programs.html) |  |  |
+| [*Econometric Analysis of Panel Data*](https://link.springer.com/book/10.1007/978-3-030-53953-5) (6e, 2021) | Baltagi | [Springer 配套数据（ZIP）](https://extras.springer.com/downloads/sgw-extras/2021/978-3-030-53953-5) · [Negash 的 Stata 复现](https://solomonegash.com/econometrics/baltagi/baltagi_panel_data_stata_code.html) |  |  |
+| [*Discrete Choice Methods with Simulation*](https://eml.berkeley.edu/books/choice2.html) (2e, 2009) | Train | [作者的混合 Logit 示例：MATLAB 程序、数据与输出](https://eml.berkeley.edu/Software/abstracts/train1006mxlmsl.html) | 是 |  |
 | [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 共 2 卷) | Cameron, Trivedi | Stata: [do 文件与数据](https://www.stata-press.com/data/mus2.html) |  | [864 / 908](books/microeconometrics-using-stata/) |
 | [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | Stata: [数据](https://www.stata.com/texts/eacsap/), [UCLA 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/) |  | [121 / 122](books/wooldridge-cross-section-panel/) |
 | [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | Stata: [程序](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) |  | [497 / 508](books/cameron-trivedi-microeconometrics-mma/) |
@@ -314,6 +343,14 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | R: [astsa](https://github.com/nickpoison/astsa) |  | [82 / 84](books/shumway-stoffer-time-series/) |
 | [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | Stata: [数据](https://www.stata-press.com/data/itsus1r.html) |  | [329 / 335](books/becketti-time-series-stata/) |
 | [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | R |  |  |
+| [*Time Series: A Data Analysis Approach Using R*](https://www.routledge.com/Time-Series-A-Data-Analysis-Approach-Using-R/Shumway-Stoffer/p/book/9781041031642) (2e, 2026) | Shumway, Stoffer | [作者的 astsa 包：R 脚本与数据集](https://cran.r-project.org/package=astsa) |  |  |
+| [*Multivariate Time Series Analysis with R and Financial Applications*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/multivariate-time-series-analysis-with-r-and-financial-applications) (2014) | Tsay | [MTS 包；作者书页另提供分章数据与部分 R 命令](https://cran.r-project.org/package=MTS) |  |  |
+| [*Bayesian Inference in Dynamic Econometric Models*](https://academic.oup.com/book/6350) | Bauwens, Lubrano, Richard | [作者提供的部分 ARCH、货币需求与进口需求例题程序和数据](https://perso.uclouvain.be/luc.bauwens/Bayes/bayesian.htm) |  |  |
+| [*Analysis of Integrated and Cointegrated Time Series with R*](https://link.springer.com/book/10.1007/978-0-387-75967-8) (2e, 2008) | Pfaff | [作者的 urca 包：单位根与协整检验的 R 示例和数据](https://cran.r-project.org/package=urca) |  |  |
+| [*Nonlinear Time Series Analysis*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/nonlinear-time-series-analysis) | Tsay, Chen | [NTS 包；作者书页提供教材数据与部分 R 命令](https://cran.r-project.org/package=NTS) |  |  |
+| [*Time Series Analysis with Applications in R*](https://homepage.stat.uiowa.edu/~kchan/TSA.htm) (2e, 2008) | Cryer, Chan | [TSA 数据与函数；作者书页另附逐章 R 脚本](https://cran.r-project.org/package=TSA) |  |  |
+| [*Time Series Analysis*](https://econweb.ucsd.edu/~jhamilto/software.htm#book) (1994) | Hamilton | [Bell 与 Stigler 的部分 R 复现与数据（ZIP）](https://econweb.ucsd.edu/~jhamilto/RcompHam94_0.1.zip) |  |  |
+| [*Applied Econometric Time Series*](https://time-series.net/home) (4e) | Enders | [RATS 程序与手册](https://www.time-series.net/manuals__code) · [分章数据](https://time-series.net/data_sets) |  |  |
 | [*Macroeconometrics*](https://www.degruyterbrill.com/document/isbn/9783111572802/html) (2026) | Paccagnini | Python, R, MATLAB: [代码与数据](https://github.com/AlessiaPaccagnini/Macroeconometrics_book) |  | [183 / 183](books/paccagnini-macroeconometrics/) |
 
 ### 金融计量经济学
@@ -321,6 +358,9 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
 | [*Introductory Econometrics for Finance*](https://www.cambridge.org/features/economics/brooks/) (4e, 2019) | Brooks | Python, R, Stata, EViews 指南 |  | [120 / 127](books/brooks-econometrics-for-finance/) |
+| [*Financial Risk Modelling and Portfolio Optimisation with R*](https://bpfaff.r-universe.dev/FRAPO) (2e) | Pfaff | [作者的 FRAPO 包：R 示例与金融数据集](https://cran.r-project.org/package=FRAPO) |  |  |
+| [*Introduction to Computational Finance and Financial Econometrics with R*](https://bookdown.org/compfinezbook/introFinRbook/) | Zivot | [在线草稿，含 R 示例与股票收益率案例数据](https://bookdown.org/compfinezbook/introFinRbook/Return-Calculations.html) | 是 |  |
+| [*Financial Risk Forecasting*](https://www.financialriskforecasting.com/) (2011) | Daníelsson | [官方 R、MATLAB、Python、Julia 代码与配套数据](https://www.financialriskforecasting.com/book-code/) |  |  |
 | [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [代码](https://github.com/tidy-finance/website) | 是 |  |
 | [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | R |  | [106 / 122](books/ruppert-matteson-sdafe/) |
 | [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | R |  | [86 / 105](books/tsay-financial-data-r/) |
@@ -330,10 +370,13 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
 | [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | Python: [代码](https://github.com/bashtage/python-introduction) | 是 |  |
+| [*Data Analysis Using Stata*](https://www.stata-press.com/data/daus4.html) (4e) | Kohler, Kreuter, Haensch | [出版社的 Stata 程序与数据（ZIP）](https://www.stata-press.com/data/daus4/daus4.zip) |  |  |
+| [*Handbook of Regression Modeling in People Analytics*](https://peopleanalytics-regression-book.org/) (2e) | McNulty | [章节含 R 与 Python 示例；配套数据包](https://cran.r-project.org/package=peopleanalyticsdata) | 是 |  |
 | [*Coding for Economists*](https://aeturrell.github.io/coding-for-economists/) | Turrell | Python | 是 | [99 / 102](books/turrell-coding-for-economists/) |
 | [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | Python, Julia | 是 |  |
 | [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | Python, R: [ISLP](https://github.com/intro-stat-learning/ISLP) | 是 | [89 / 90](books/islp-statistical-learning/) |
 | [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | R, Stan | 是 |  |
+| [*Applied Spatial Data Analysis with R*](https://link.springer.com/book/10.1007/978-1-4614-7618-4) (2e, 2013) | Bivand, Pebesma, Gómez-Rubio | [作者按章提供的第 2 版数据包和 R 脚本](https://asdar-book.org/) |  |  |
 | [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | Python: [代码](https://github.com/gdsbook/book) | 是 | [29 / 41](books/rey-geographic-data-science/) |
 
 ### 首批复现的十本教材：代码与数据来源
@@ -365,7 +408,7 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | 《因果推断计量经济学》 | 徐小君、蓝嘉俊 | 清华大学出版社, 2025 | 注明有教学资料，未见代码 |
 | 《计量经济学》（第八版） | 潘省初、周凌瑶 | 中国人民大学出版社, 2025 | 上机用 EViews，未找到公开下载页 |
 | 《计量经济学：使用 Python》 | 朱顺泉、杨炳铎 | 机械工业出版社, 2025 | Python 代码与数据仅向任课教师提供 |
-| 《因果推断导论》（中译本） | Imbens, Rubin | 格致出版社, 2025 | 未找到配套代码 |
+| 《因果推断导论》（中译本） | Imbens, Rubin | 格致出版社, 2025 | 中译本配套代码待核实；英文原版第 10.7 节复现见上方书单 |
 | 《微观计量经济学》 | 金江 | 北京大学出版社, 2024 | 未找到公开下载页 |
 | 《宏观计量经济学》 | 郑挺国 | 北京大学出版社, 2026 | 未找到公开下载页 |
 | 《空间计量经济学：理论与 Stata 应用》 | 姜磊 | 复旦大学出版社, 2026 | 未找到公开下载页 |
