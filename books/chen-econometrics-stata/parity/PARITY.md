@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**299 ✅ · 9 ⚠️ · 18 ❌**
+**302 ✅ · 8 ⚠️ · 16 ❌**
 
 ## ch02_stata_basics
 
@@ -223,7 +223,7 @@ relative differences over the terms of the example (constant included).
 | `sec12_13_lsdv` | Fit | 10 | 2.4e-13 | 2.6e-13 | 476 | ✅ |  |
 | `sec12_13_xtserial` | Fit | 2 | 1.4e-09 | 0 |  | ✅ |  |
 | `sec12_13_fd` | Fit | 9 | 1.4e-07 | 2.6e-09 | 420 | ✅ |  |
-| `sec12_13_fd_panel` | PanelResults | 9 | 4.1e+00 | 2.2e-01 | 448 ≠ Stata | ❌ | StatsPAI problem: sp.panel(method='fd') drops the rows with a missing hrs (1980) and then differences 1981 against 1979; Stata's D. operator (and sp.xtserial) leaves D.x missing in 1981: 448 vs 420 observations, ltlan 1.0556 vs 0.9807 |
+| `sec12_13_fd_panel` | PanelResults | 9 | 1.4e-07 | 2.6e-09 | 420 | ✅ | StatsPAI problem: sp.panel(method='fd') drops the rows with a missing hrs (1980) and then differences 1981 against 1979; Stata's D. operator (and sp.xtserial) leaves D.x missing in 1981: 448 vs 420 observations, ltlan 1.0556 vs 0.9807 |
 | `sec12_13_fe_trend` | PanelResults | 10 | 2.4e-13 | 1.6e-13 | 476 | ✅ |  |
 | `sec12_13_fe_tw` | PanelResults | 23 | 8.3e-12 | 5.4e-13 | 476 | ✅ |  |
 | `sec12_13_fe_tw_test` | Fit | 2 | 1.4e-11 | 0 |  | ✅ |  |
@@ -234,7 +234,7 @@ relative differences over the terms of the example (constant included).
 | `sec12_13_xttest0` | scalar | 1 | 2.6e-14 |  |  | ✅ |  |
 | `sec12_13_mle` | PanelResults | 8 | 7.0e-07 | 2.6e-06 | 476 | ✅ |  |
 | `sec12_13_mle_stats` | Fit | 5 | 2.1e-06 | 0 |  | ✅ |  |
-| `sec12_13_hausman` | Fit | 2 | 1.2e-01 | 0 |  | ❌ | StatsPAI problem: constant=True is silently ignored for an sp.panel FE fit, which carries no constant: chi2(7) = 38.82 is Stata's hausman without constant; with constant Stata reports chi2(8) = 38.56 |
+| `sec12_13_hausman` | Fit | 2 | 8.8e-12 | 0 |  | ✅ | StatsPAI problem: constant=True is silently ignored for an sp.panel FE fit, which carries no constant: chi2(7) = 38.82 is Stata's hausman without constant; with constant Stata reports chi2(8) = 38.56 |
 | `sec12_13_xtoverid` | Fit | 2 | 2.5e-12 | 0 |  | ✅ |  |
 | `sec12_13_be` | PanelResults | 8 | 2.0e-14 | 8.5e-14 | 28 ≠ Stata | ❌ | N reported differently: xtreg, be reports the 476 observations, sp.panel the 28 provinces; coefficients and standard errors are identical |
 
@@ -346,7 +346,7 @@ relative differences over the terms of the example (constant included).
 | `sec15_6_tebalance` | Fit | 32 | 5.5e-04 | 0 |  | ⚠️ | matched-sample columns: sp.balance_diagnostics uses reliability-weight variances (sum w - sum w^2/sum w), tebalance frequency-weight ones (sum w - 1) |
 | `sec15_6_tebalance_size` | Fit | 4 | 1.5e-16 | 0 |  | ✅ |  |
 | `sec15_6_pscore_t` | Fit | 5 | 4.1e-07 | 0 |  | ✅ |  |
-| `sec15_6_pscore_match` | Fit | 5 | 1.9e-04 | 0 |  | ⚠️ | StatsPAI issue: for the 19 treated units with tied 4th matches (more than four matches), matched_data lists only four of them, _n1.._n4, not in order of distance, so _n1 is not always the nearest match (Stata's match1); the matched sets and the ATT agree |
+| `sec15_6_pscore_match` | Fit | 5 | 5.0e-07 | 0 |  | ✅ | StatsPAI issue: for the 19 treated units with tied 4th matches (more than four matches), matched_data lists only four of them, _n1.._n4, not in order of distance, so _n1 is not always the nearest match (Stata's match1); the matched sets and the ATT agree |
 
 ## ch16_regression_discontinuity
 
@@ -359,7 +359,7 @@ relative differences over the terms of the example (constant included).
 | `sec16_3_msetwo` | Fit | 8 | 3.7e-07 | 3.7e-08 | 1297 | ✅ |  |
 | `sec16_3_cerrd` | Fit | 8 | 5.5e-08 | 2.2e-08 | 1297 | ✅ |  |
 | `sec16_3_certwo` | Fit | 8 | 3.7e-07 | 4.0e-08 | 1297 | ✅ |  |
-| `sec16_4_covs` | Fit | 8 | 4.6e-06 | 1.8e-06 | 1108 | ✅ |  |
+| `sec16_4_covs` | Fit | 8 | 7.6e-08 | 2.6e-08 | 1108 | ✅ |  |
 | `sec16_5_population` | Fit | 8 | 2.1e-07 | 8.3e-08 | 1390 | ✅ |  |
 | `sec16_6_rddensity` | Fit | 8 | 4.3e-11 | 2.7e-11 |  | ✅ |  |
 

@@ -92,11 +92,11 @@ relative differences over the terms of the example (constant included).
 | `sec5_2_lm1` | EconometricResults | 2 | 2.1e-16 | 6.2e-16 | 500 | ✅ |  |
 | `sec5_2_lm2` | EconometricResults | 2 | 4.9e-16 | 1.4e-16 | 290 | ✅ |  |
 | `sec5_2_probit` | EconometricResults | 2 | 1.5e-10 | 8.3e-11 | 500 | ✅ |  |
-| `sec5_2_tobit` | LimitedDepResult | 2 | 1.1e-11 | 2.0e-11 | 500 | ✅ |  |
+| `sec5_2_tobit` | LimitedDepResult | 2 | 1.1e-11 | 2.2e-11 | 500 | ✅ |  |
 | `sec5_2_tobit_sigma` | Fit | 1 | 1.7e-11 | 0 |  | ✅ |  |
 | `sec5_3_lm1` | EconometricResults | 6 | 4.4e-12 | 4.9e-13 | 4282 | ✅ |  |
 | `sec5_3_probit` | EconometricResults | 6 | 3.2e-07 | 2.4e-08 | 4282 | ✅ |  |
-| `sec5_3_tobit` | LimitedDepResult | 6 | 1.6e-11 | 9.2e-10 | 4282 | ✅ |  |
+| `sec5_3_tobit` | LimitedDepResult | 6 | 1.6e-11 | 8.3e-12 | 4282 | ✅ |  |
 | `sec5_3_tobit_sigma` | Fit | 1 | 8.0e-12 | 0 |  | ✅ |  |
 | `sec5_4_lm1` | EconometricResults | 2 | 1.8e-16 | 4.3e-16 | 100 | ✅ |  |
 | `sec5_4_lm2` | EconometricResults | 2 | 2.1e-16 | 2.0e-16 | 58 | ✅ |  |
@@ -110,8 +110,8 @@ relative differences over the terms of the example (constant included).
 | `sec5_5_glm1` | EconometricResults | 2 | 9.1e-15 | 2.5e-15 | 1555 | ✅ |  |
 | `sec5_5_glm2` | EconometricResults | 3 | 1.1e-14 | 3.6e-15 | 1555 | ✅ |  |
 | `sec5_5_glm3` | EconometricResults | 5 | 1.4e-14 | 7.4e-15 | 1555 | ✅ |  |
-| `sec5_5_heckman` | Fit | 7 | 7.9e-06 | 3.7e-05 |  | ✅ |  |
-| `sec5_5_heckman_select` | Fit | 5 | 3.2e-06 | 3.8e-07 |  | ✅ |  |
+| `sec5_5_heckman` | Fit | 7 | 7.9e-06 | 3.2e-05 |  | ✅ |  |
+| `sec5_5_heckman_select` | Fit | 5 | 3.2e-06 | 3.6e-07 |  | ✅ |  |
 | `sec5_5_heckman_aux` | Fit | 2 | 1.9e-04 | 0 |  | ⚠️ | Stata stops early: rho is flat here (se 0.39) and heckman's default convergence tolerance leaves rho at 0.0707539; with nrtol(1e-12) ltol(1e-14) Stata gives 0.0707677, StatsPAI's value (gradient norm 4e-10) |
 | `sec5_6_lm1c` | EconometricResults | 6 | 3.5e-14 | 5.3e-15 | 1521 | ✅ |  |
 | `sec5_6_lm1nc` | EconometricResults | 6 | 1.4e-13 | 6.1e-14 | 1489 | ✅ |  |

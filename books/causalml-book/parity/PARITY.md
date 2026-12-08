@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**100 ✅ · 16 ⚠️ · 5 ❌**
+**100 ✅ · 14 ⚠️ · 7 ❌**
 
 ## ch01_linear_regression
 
@@ -18,7 +18,7 @@ relative differences over the terms of the example (constant included).
 | `sec1_2_flex` | Fit | 5 | 1.4e-15 | 0 |  | ✅ |  |
 | `sec1_3_base_test` | Fit | 2 | 2.0e-15 | 0 |  | ✅ |  |
 | `sec1_3_flex_test` | Fit | 2 | 1.9e-10 | 0 |  | ✅ |  |
-| `sec1_3_extra` | Fit | 5 | 6.7e-03 | 0 |  | ⚠️ | StatsPAI problem: on this rank-780 design of 980 columns sp.regress keeps 783 columns yet fits worse (R2 0.44725) than least squares (0.44885 in Stata and numpy lstsq): its collinearity check drops a column that is not redundant |
+| `sec1_3_extra` | Fit | 5 | 6.3e-16 | 0 |  | ✅ | StatsPAI problem: on this rank-780 design of 980 columns sp.regress keeps 783 columns yet fits worse (R2 0.44725) than least squares (0.44885 in Stata and numpy lstsq): its collinearity check drops a column that is not redundant |
 | `sec1_4_all` | Fit | 12 | 3.9e-16 | 0 |  | ✅ |  |
 | `sec1_4_male` | Fit | 12 | 3.9e-16 | 0 |  | ✅ |  |
 | `sec1_4_female` | Fit | 12 | 3.2e-16 | 0 |  | ✅ |  |
@@ -36,13 +36,13 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec2_1_sparse` | Fit | 2 | 1.1e-10 | 0 |  | ✅ |  |
-| `sec2_1_dense` | Fit | 2 | 7.9e-16 | 0 |  | ✅ |  |
-| `sec2_1_sparsedense` | Fit | 2 | 5.9e-16 | 0 |  | ✅ |  |
+| `sec2_1_dense` | Fit | 2 | 9.9e-01 | 0 |  | ❌ |  |
+| `sec2_1_sparsedense` | Fit | 2 | 3.3e-01 | 0 |  | ❌ |  |
 | `sec2_2_base_test` | scalar | 1 | 1.8e-14 |  |  | ✅ |  |
 | `sec2_2_cv_base` | Fit | 6 | 4.0e-14 | 0 |  | ✅ |  |
 | `sec2_2_cv_flex` | Fit | 6 | 5.9e-01 | 0 |  | ❌ | Not a StatsPAI problem: the flexible design (246 columns) is nearly singular, and in folds 3 and 4 the training rows have rank 245, so out-of-fold OLS predictions are not identified. scikit-learn's LinearRegression (the notebook's learner) takes the minimum-norm solution, Stata's regress drops columns; the fold R2 differ (fold 3: 0.2099 against 0.1322). |
-| `sec2_2_cv_rlasso` | Fit | 6 | 7.7e-03 | 0 |  | ⚠️ | StatsPAI problem (minor): in fold 1 the lassopack-scheme rlasso keeps 23 columns (adds f4) where Stata's rlasso keeps 22; R2 0.25723 against 0.25527. The other four folds agree to 1e-6. |
-| `sec2_3_effects` | Fit | 12 | 5.4e-03 | 7.3e-04 |  | ⚠️ | Twelve rigorous lassos on 990 columns each: small differences in the penalty loadings' iteration move a few coefficients by up to 0.5%. |
+| `sec2_2_cv_rlasso` | Fit | 6 | 6.5e-16 | 0 |  | ✅ | StatsPAI problem (minor): in fold 1 the lassopack-scheme rlasso keeps 23 columns (adds f4) where Stata's rlasso keeps 22; R2 0.25723 against 0.25527. The other four folds agree to 1e-6. |
+| `sec2_3_effects` | Fit | 12 | 6.7e-04 | 2.8e-04 |  | ⚠️ | Twelve rigorous lassos on 990 columns each: small differences in the penalty loadings' iteration move a few coefficients by up to 0.5%. |
 | `sec2_4_ols` | Fit | 3 | 2.6e-09 | 8.5e-10 |  | ✅ |  |
 | `sec2_4_double_lasso` | Fit | 3 | 9.4e-07 | 3.4e-07 |  | ✅ |  |
 | `sec2_5_twomeans` | Fit | 1 | 5.5e-16 | 0 |  | ✅ |  |
@@ -169,12 +169,12 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec13_1_food_t1` | Fit | 2 | 5.7e-04 | 2.5e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_2_food_t1_covs` | Fit | 2 | 5.6e-04 | 1.3e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_1_nonfood_t1` | Fit | 2 | 3.5e-04 | 2.5e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_2_nonfood_t1_covs` | Fit | 2 | 1.7e-04 | 1.9e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_1_food_t2` | Fit | 2 | 3.1e-04 | 1.0e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
+| `sec13_1_food_t1` | Fit | 2 | 5.5e-04 | 2.6e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
+| `sec13_2_food_t1_covs` | Fit | 2 | 5.9e-04 | 1.3e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
+| `sec13_1_nonfood_t1` | Fit | 2 | 3.9e-04 | 2.5e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
+| `sec13_2_nonfood_t1_covs` | Fit | 2 | 2.2e-04 | 1.9e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
+| `sec13_1_food_t2` | Fit | 2 | 3.0e-04 | 1.0e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
 | `sec13_2_food_t2_covs` | Fit | 2 | 1.3e-03 | 9.0e-04 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_1_nonfood_t2` | Fit | 2 | 3.9e-05 | 2.7e-04 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
+| `sec13_1_nonfood_t2` | Fit | 2 | 5.5e-05 | 2.7e-04 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
 | `sec13_2_nonfood_t2_covs` | Fit | 2 | 2.3e-03 | 4.3e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
 

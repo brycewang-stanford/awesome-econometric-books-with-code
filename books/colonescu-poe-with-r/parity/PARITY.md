@@ -169,7 +169,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_4_vcovhac` | Fit | 2 | 0 | 9.1e-16 | 90 | ✅ |  |
 | `sec9_4_neweywest` | Fit | 2 | 0 | 8.4e-16 | 90 | ✅ |  |
 | `sec9_4_kernhac` | Fit | 2 | 0 | 6.6e-16 | 90 | ✅ |  |
-| `sec9_4_nls` | _NLSResults | 3 | 1.0e-06 | 4.0e-10 | 89 | ✅ |  |
+| `sec9_4_nls` | _NLSResults | 3 | 3.8e-08 | 4.6e-07 | 89 | ✅ |  |
 | `sec9_4_gen` | EconometricResults | 4 | 4.0e-15 | 6.7e-16 | 89 | ✅ |  |
 | `sec9_4_nlwald` | scalar | 1 | 1.4e-12 |  |  | ✅ |  |
 | `sec9_7_ar2` | EconometricResults | 3 | 2.9e-16 | 4.0e-16 | 96 | ✅ |  |
@@ -216,8 +216,8 @@ relative differences over the terms of the example (constant included).
 | `sec12_3_ndiffs` | Fit | 9 | 3.3e-15 | 0 |  | ✅ |  |
 | `sec12_4_fb` | EconometricResults | 2 | 2.4e-16 | 1.6e-15 | 104 | ✅ |  |
 | `sec12_4_adf` | EconometricResults | 2 | 4.4e-16 | 4.4e-16 | 102 | ✅ |  |
-| `sec12_5_ecm` | _NLSResults | 5 | 4.7e-10 | 3.5e-10 | 102 | ✅ |  |
-| `sec12_5_adf` | EconometricResults | 2 | 3.0e-10 | 2.0e-10 | 101 | ✅ |  |
+| `sec12_5_ecm` | _NLSResults | 5 | 5.1e-10 | 3.4e-10 | 102 | ✅ |  |
+| `sec12_5_adf` | EconometricResults | 2 | 3.3e-10 | 2.2e-10 | 101 | ✅ |  |
 
 ## ch13_var_vec
 
@@ -293,7 +293,7 @@ relative differences over the terms of the example (constant included).
 | `sec16_5_mlogit` | Fit | 4 | 2.1e-08 | 6.5e-09 |  | ✅ |  |
 | `sec16_5_pr1` | Fit | 2 | 3.3e-08 | 2.5e-08 |  | ✅ |  |
 | `sec16_5_pr2` | Fit | 2 | 1.6e-09 | 1.5e-09 |  | ✅ |  |
-| `sec16_5_pr3` | Fit | 2 | 2.3e-09 | 1.3e-09 |  | ✅ |  |
+| `sec16_5_pr3` | Fit | 2 | 2.3e-09 | 1.4e-09 |  | ✅ |  |
 | `sec16_6_clogit` | EconometricResults | 3 | 1.2e-09 | 3.7e-10 | 5466 | ✅ |  |
 | `sec16_6_probs` | Fit | 3 | 6.3e-10 | 3.9e-10 |  | ✅ |  |
 | `sec16_7_oprobit` | EconometricResults | 3 | 1.2e-08 | 2.9e-09 | 1000 | ✅ |  |
@@ -301,12 +301,12 @@ relative differences over the terms of the example (constant included).
 | `sec16_7_pr2` | Fit | 2 | 2.7e-08 | 1.4e-08 |  | ✅ |  |
 | `sec16_7_pr3` | Fit | 2 | 3.3e-09 | 1.9e-08 |  | ✅ |  |
 | `sec16_7_me1` | Fit | 2 | 2.7e-08 | 1.1e-08 |  | ✅ |  |
-| `sec16_7_me2` | Fit | 2 | 1.8e-08 | 1.2e-08 |  | ✅ |  |
-| `sec16_7_me3` | Fit | 2 | 1.1e-08 | 2.6e-08 |  | ✅ |  |
+| `sec16_7_me2` | Fit | 2 | 1.8e-08 | 1.1e-08 |  | ✅ |  |
+| `sec16_7_me3` | Fit | 2 | 1.1e-08 | 2.4e-08 |  | ✅ |  |
 | `sec16_8_poisson` | EconometricResults | 3 | 7.7e-12 | 1.5e-12 | 1254 | ✅ |  |
 | `sec16_8_disp` | Fit | 3 | 1.0e-11 | 0 |  | ✅ |  |
 | `sec16_9_tobit` | Fit | 5 | 2.4e-06 | 2.6e-06 | 753 | ✅ |  |
 | `sec16_9_scale` | Fit | 2 | 2.2e-06 | 0 |  | ✅ |  |
-| `sec16_10_heckit` | Fit | 10 | 1.9e-06 | 7.3e-07 |  | ✅ |  |
+| `sec16_10_heckit` | Fit | 10 | 1.9e-06 | 5.7e-07 |  | ✅ |  |
 | `sec16_10_rho_sigma` | Fit | 2 | 2.4e-07 | 0 |  | ✅ |  |
 

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**200 ✅ · 4 ⚠️ · 0 ❌**
+**201 ✅ · 3 ⚠️ · 0 ❌**
 
 ## ch01_introduction_to_causality
 
@@ -83,8 +83,8 @@ relative differences over the terms of the example (constant included).
 | `ex8_2` | EconometricResults | 61 | 2.7e-09 | 1.0e-12 | 329509 | ✅ |  |
 | `ex8_3` | Fit | 1 | 1.6e-12 | 0 |  | ✅ |  |
 | `ex8_4` | EconometricResults | 61 | 1.4e-06 | 2.7e-07 | 329509 | ✅ |  |
-| `ex8_5` | EconometricResults | 61 | 3.0e-10 | 3.8e-10 | 329509 | ✅ |  |
-| `ex8_6` | EconometricResults | 61 | 3.8e-10 | 1.5e-10 | 329509 | ✅ |  |
+| `ex8_5` | Fit | 61 | 3.0e-10 | 3.8e-10 | 329509 | ✅ |  |
+| `ex8_6` | Fit | 61 | 3.8e-10 | 1.5e-10 | 329509 | ✅ |  |
 | `ex8_7` | EconometricResults | 64 | 3.0e-10 | 2.7e-12 | 329509 | ✅ |  |
 | `ex8_8` | Fit | 50 | 4.1e-14 | 3.7e-12 |  | ✅ |  |
 | `ex8_8_corr` | Fit | 50 | 8.0e-15 | 0 |  | ✅ |  |
@@ -215,15 +215,15 @@ relative differences over the terms of the example (constant included).
 | `ex20_1` | Fit | 3 | 2.7e-14 | 0 |  | ✅ |  |
 | `ex20_2` | EconometricResults | 5 | 3.9e-12 | 1.9e-12 | 9000 | ✅ |  |
 | `ex20_3` | Fit | 100 | 9.0e-14 | 0 |  | ✅ |  |
-| `ex20_3_q` | Fit | 10 | 5.1e-15 | 0 |  | ✅ |  |
+| `ex20_3_q` | Fit | 10 | 5.0e-15 | 0 |  | ✅ |  |
 | `ex20_4` | Fit | 100 | 1.3e-13 | 0 |  | ✅ |  |
-| `ex20_4_q` | Fit | 10 | 5.0e-14 | 0 |  | ✅ |  |
+| `ex20_4_q` | Fit | 10 | 6.2e-14 | 0 |  | ✅ |  |
 | `ex20_5` | Fit | 1 | 1.3e-16 | 0 |  | ✅ |  |
 | `ex20_6` | EconometricResults | 4 | 1.4e-14 | 6.2e-15 | 3500 | ✅ |  |
-| `ex20_7` | Fit | 100 | 1.7e-14 | 0 |  | ✅ |  |
-| `ex20_7_q` | Fit | 10 | 1.2e-13 | 0 |  | ✅ |  |
-| `ex20_8` | Fit | 100 | 2.4e-14 | 0 |  | ✅ |  |
-| `ex20_8_q` | Fit | 10 | 9.6e-14 | 0 |  | ✅ |  |
+| `ex20_7` | Fit | 100 | 7.8e-15 | 0 |  | ✅ |  |
+| `ex20_7_q` | Fit | 10 | 4.3e-15 | 0 |  | ✅ |  |
+| `ex20_8` | Fit | 100 | 1.6e-14 | 0 |  | ✅ |  |
+| `ex20_8_q` | Fit | 10 | 8.3e-16 | 0 |  | ✅ |  |
 
 ## ch21_meta_learners
 
@@ -249,8 +249,8 @@ relative differences over the terms of the example (constant included).
 | `ex22_5` | Fit | 1 | 3.7e-08 | 1.1e-04 |  | ⚠️ | same estimate; sp.dml regresses residual on residual without an intercept and reports the HC0 standard error, ddml estimate, robust keeps an intercept and applies the HC1 factor n/(n-2): 1.1e-4 relative |
 | `ex22_6` | EconometricResults | 2 | 3.3e-13 | 1.7e-16 | 10000 | ✅ |  |
 | `ex22_7` | EconometricResults | 18 | 7.2e-12 | 5.5e-14 | 10000 | ✅ |  |
-| `ex22_8` | Fit | 100 | 2.2e-11 | 0 |  | ✅ |  |
-| `ex22_8_q` | Fit | 10 | 5.3e-14 | 0 |  | ✅ |  |
+| `ex22_8` | Fit | 100 | 4.0e-13 | 0 |  | ✅ |  |
+| `ex22_8_q` | Fit | 10 | 2.1e-15 | 0 |  | ✅ |  |
 
 ## ch23_effect_heterogeneity_nonlinearity
 
@@ -273,9 +273,9 @@ relative differences over the terms of the example (constant included).
 | `ex23_7_inc` | Fit | 100 | 1.1e-12 | 0 |  | ✅ |  |
 | `ex23_7_inc_q` | Fit | 10 | 1.1e-13 | 0 |  | ✅ |  |
 | `ex23_8_age` | Fit | 100 | 1.4e-12 | 0 |  | ✅ |  |
-| `ex23_8_age_q` | Fit | 10 | 9.1e-14 | 0 |  | ✅ |  |
-| `ex23_8_inc` | Fit | 100 | 2.0e-04 | 0 |  | ⚠️ | the 1,000-5,000 richest customers all convert, so the effect among them is 0: Stata's regress gives 0 exactly, sp.cate_gain_curve's closed-form slope about -1e-16; the other 95 steps agree to 1e-11 |
-| `ex23_8_inc_q` | Fit | 10 | 2.0e-13 | 0 |  | ✅ |  |
+| `ex23_8_age_q` | Fit | 10 | 8.9e-14 | 0 |  | ✅ |  |
+| `ex23_8_inc` | Fit | 100 | 1.2e-12 | 0 |  | ✅ | the 1,000-5,000 richest customers all convert, so the effect among them is 0: Stata's regress gives 0 exactly, sp.cate_gain_curve's closed-form slope about -1e-16; the other 95 steps agree to 1e-11 |
+| `ex23_8_inc_q` | Fit | 10 | 1.4e-13 | 0 |  | ✅ |  |
 
 ## ch24_diff_in_diff_saga
 
@@ -343,10 +343,10 @@ relative differences over the terms of the example (constant included).
 | `ex29_1` | EconometricResults | 42 | 4.1e-09 | 7.0e-13 | 100000 | ✅ |  |
 | `ex29_2` | EconometricResults | 22 | 7.9e-12 | 5.4e-13 | 100000 | ✅ |  |
 | `ex29_3` | Fit | 2 | 3.1e-15 | 0 |  | ✅ |  |
-| `ex29_4` | Fit | 100 | 3.6e-14 | 0 |  | ✅ |  |
-| `ex29_4_q` | Fit | 10 | 5.9e-13 | 0 |  | ✅ |  |
+| `ex29_4` | Fit | 100 | 1.3e-14 | 0 |  | ✅ |  |
+| `ex29_4_q` | Fit | 10 | 3.3e-14 | 0 |  | ✅ |  |
 | `ex29_5` | Fit | 100 | 1.7e-14 | 0 |  | ✅ |  |
-| `ex29_5_q` | Fit | 10 | 6.2e-15 | 0 |  | ✅ |  |
+| `ex29_5_q` | Fit | 10 | 2.9e-15 | 0 |  | ✅ |  |
 | `ex29_6` | EconometricResults | 31 | 1.0e-14 | 6.5e-15 | 50000 | ✅ |  |
 | `ex29_7` | Fit | 2 | 9.2e-15 | 0 |  | ✅ |  |
 

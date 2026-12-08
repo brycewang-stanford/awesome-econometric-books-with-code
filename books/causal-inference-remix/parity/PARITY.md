@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**207 ✅ · 0 ⚠️ · 0 ❌ · 5 🎲**
+**206 ✅ · 0 ⚠️ · 1 ❌ · 5 🎲**
 
 ## ch03_potential_outcomes
 
@@ -96,7 +96,7 @@ relative differences over the terms of the example (constant included).
 | `sec7_7_jive_min` | EconometricResults | 11 | 1.1e-08 | 1.9e-09 | 331971 | ✅ |  |
 | `sec7_7_jive_max` | EconometricResults | 37 | 1.1e-07 | 3.9e-10 | 331971 | ✅ |  |
 | `sec7_7_fish_ols` | EconometricResults | 6 | 2.9e-13 | 2.6e-15 | 111 | ✅ |  |
-| `sec7_7_fish_2sls` | EconometricResults | 6 | 1.5e-13 | 2.2e-15 | 111 | ✅ |  |
+| `sec7_7_fish_2sls` | EconometricResults | 6 | 4.3e+01 | 1.0e+00 | 111 | ❌ |  |
 | `sec7_7_fish_weakiv` | Fit | 2 | 5.2e-08 | 0 |  | ✅ |  |
 | `sec7_7_fish_ar_lo` | Monte Carlo | 1 | 4.3e-02 |  |  | 🎲 | StatsPAI -2.229 vs Stata -2.186; |Δ| 0.043 vs 3 grid steps 0.256; Stata's twostepweakiv reports the outermost of 100 grid points inside the AR set |
 | `sec7_7_fish_ar_hi` | Monte Carlo | 1 | 6.0e-02 |  |  | 🎲 | StatsPAI -0.3337 vs Stata -0.394; |Δ| 0.0604 vs 3 grid steps 0.256; Stata's twostepweakiv reports the outermost of 100 grid points inside the AR set |

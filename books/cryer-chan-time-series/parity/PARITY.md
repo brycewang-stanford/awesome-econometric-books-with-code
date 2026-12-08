@@ -127,16 +127,16 @@ relative differences over the terms of the example (constant included).
 | `ex12_17_sim_sq` | Fit | 52 | 3.8e-15 | 0 |  | ✅ |  |
 | `ex12_22_abs_arma11` | Fit | 4 | 7.8e-07 | 1.6e-05 | 500 | ✅ |  |
 | `ex12_24_g11` | Fit | 3 | 1.4e-05 | 6.1e-06 | 500 | ✅ |  |
-| `ex12_23_g22` | Fit | 5 | 1.9e+00 | 7.7e+10 | 500 | ❌ | GARCH(2,2) of a simulated GARCH(1,1): not identified. sp.garch stops with beta2 = 0 on the boundary (log likelihood -475.696, boundary warning); Stata's arch is not concave and stops after 100 iterations at -475.809 (beta1 .286, beta2 .469); started from StatsPAI's point it moves to beta2 = -0.020 (-475.685), again without convergence |
+| `ex12_23_g22` | Fit | 5 | 1.9e+00 | 1.0e+00 | 500 | ❌ | GARCH(2,2) of a simulated GARCH(1,1): not identified. sp.garch stops with beta2 = 0 on the boundary (log likelihood -475.696, boundary warning); Stata's arch is not concave and stops after 100 iterations at -475.809 (beta1 .286, beta2 .469); started from StatsPAI's point it moves to beta2 = -0.020 (-475.685), again without convergence |
 | `ex12_25_m1` | Fit | 3 | 1.1e-05 | 6.1e-06 | 500 | ✅ |  |
 | `ex12_25_m1_ll` | scalar | 1 | 3.1e-13 |  |  | ✅ |  |
-| `ex12_30_m2` | Fit | 4 | 1.0e+00 | 9.9e-01 | 500 | ❌ | StatsPAI difference: sp.garch keeps the ARCH and GARCH coefficients non-negative; its GARCH(1,2) stops with alpha1 = 3e-14 on that boundary (log likelihood -481.8297, with a boundary warning), while Stata's unconstrained maximum has alpha1 = -0.0045 (-481.8246) |
+| `ex12_30_m2` | Fit | 4 | 1.0e+00 | 3.3e-02 | 500 | ❌ | StatsPAI difference: sp.garch keeps the ARCH and GARCH coefficients non-negative; its GARCH(1,2) stops with alpha1 = 3e-14 on that boundary (log likelihood -481.8297, with a boundary warning), while Stata's unconstrained maximum has alpha1 = -0.0045 (-481.8246) |
 | `ex12_30_m2_ll` | scalar | 1 | 1.1e-05 |  |  | ✅ |  |
 | `ex12_28_gbox_sq` | Fit | 8 | 1.8e-06 | 0 |  | ✅ |  |
 | `ex12_31_gbox_abs` | Fit | 8 | 5.5e-06 | 0 |  | ✅ |  |
 | `ex12_31_normality` | Fit | 4 | 1.2e-05 | 0 |  | ✅ |  |
-| `ex12_34_hk` | Fit | 4 | 1.0e-05 | 1.4e-07 | 431 | ✅ |  |
-| `ex12_34_mcleodli` | Fit | 52 | 2.8e-06 | 0 |  | ✅ |  |
+| `ex12_34_hk` | Fit | 4 | 8.2e-07 | 1.4e-07 | 431 | ✅ |  |
+| `ex12_34_mcleodli` | Fit | 52 | 9.6e-07 | 0 |  | ✅ |  |
 
 ## ch13_spectral
 

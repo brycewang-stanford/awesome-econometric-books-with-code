@@ -157,7 +157,7 @@ relative differences over the terms of the example (constant included).
 | `ex11_13` | EconometricResults | 2 | 8.4e-08 | 1.2e-08 | 10000 | ✅ |  |
 | `ex11_14` | EconometricResults | 3 | 1.0e-08 | 5.2e-09 | 10000 | ✅ |  |
 | `ex11_15` | EconometricResults | 2 | 1.1e-13 | 1.9e-14 | 10000 | ✅ |  |
-| `ex11_16` | EconometricResults | 2 | 7.1e-11 | 1.8e-11 | 354 | ✅ |  |
+| `ex11_16` | GLMResults | 2 | 7.1e-11 | 1.8e-11 | 354 | ✅ |  |
 | `ex11_17` | EconometricResults | 2 | 7.5e-11 | 2.2e-11 | 354 | ✅ |  |
 
 ## ch12_other_exposures

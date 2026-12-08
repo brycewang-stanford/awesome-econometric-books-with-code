@@ -37,8 +37,8 @@ relative differences over the terms of the example (constant included).
 | `sec2_1_table` | Fit | 82 | 5.7e-16 | 0 |  | ✅ |  |
 | `sec2_2_ols1` | EconometricResults | 2 | 2.2e-13 | 1.6e-12 | 83 | ✅ |  |
 | `sec2_2_ols2` | EconometricResults | 3 | 1.2e-13 | 7.2e-13 | 78 | ✅ |  |
-| `sec2_2_nl1` | _NLSResults | 3 | 8.4e-09 | 5.7e-10 | 78 | ✅ |  |
-| `sec2_2_nl2` | _NLSResults | 2 | 9.6e-12 | 6.3e-11 | 78 | ✅ |  |
+| `sec2_2_nl1` | _NLSResults | 3 | 1.7e-11 | 5.7e-10 | 78 | ✅ |  |
+| `sec2_2_nl2` | _NLSResults | 2 | 1.3e-11 | 3.4e-11 | 78 | ✅ |  |
 | `sec2_2_test_k` | Fit | 4 | 6.2e-15 | 0 |  | ✅ |  |
 | `sec2_2_test_acc` | Fit | 4 | 5.6e-16 | 0 |  | ✅ |  |
 | `sec2_2_test_val` | Fit | 4 | 8.4e-15 | 0 |  | ✅ |  |
@@ -109,7 +109,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_1_newey` | EconometricResults | 2 | 1.5e-15 | 1.8e-14 | 292 | ✅ |  |
 | `sec5_1_transform` | EconometricResults | 4 | 6.2e-13 | 7.7e-14 | 291 | ✅ |  |
 | `sec5_1_transform_durbinalt` | Fit | 2 | 1.3e-12 | 0 |  | ✅ |  |
-| `sec5_1_nl` | Fit | 3 | 9.5e-06 | 2.2e-05 | 291 | ✅ |  |
+| `sec5_1_nl` | Fit | 3 | 4.0e-06 | 1.4e-05 | 291 | ✅ |  |
 | `sec5_1_prais` | EconometricResults | 2 | 2.9e-14 | 1.7e-14 | 292 | ✅ |  |
 | `sec5_2_ols` | EconometricResults | 2 | 2.9e-16 | 1.6e-16 | 120 | ✅ |  |
 | `sec5_2_ols_durbinalt` | Fit | 2 | 5.9e-16 | 0 |  | ✅ |  |
@@ -120,7 +120,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_2_nlcom_b0` | Fit | 1 | 4.1e-16 | 2.2e-12 |  | ✅ |  |
 | `sec5_2_nlcom_rho` | Fit | 2 | 5.0e-16 | 3.2e-11 |  | ✅ |  |
 | `sec5_2_test_rho` | scalar | 1 | 1.4e-10 |  |  | ✅ |  |
-| `sec5_2_nl` | Fit | 3 | 8.5e-08 | 6.9e-06 | 119 | ✅ |  |
+| `sec5_2_nl` | Fit | 3 | 1.4e-08 | 6.4e-06 | 119 | ✅ |  |
 | `sec5_2_prais` | EconometricResults | 2 | 1.6e-15 | 3.2e-15 | 120 | ✅ |  |
 | `sec5_2_corc` | Fit | 2 | 5.2e-09 | 1.8e-06 | 119 | ✅ |  |
 | `sec5_3_ols` | EconometricResults | 3 | 3.7e-15 | 2.4e-15 | 119 | ✅ |  |
@@ -129,15 +129,15 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_newey_durbinalt` | Fit | 2 | 1.2e-13 | 0 |  | ✅ |  |
 | `sec5_3_transform` | EconometricResults | 5 | 1.6e-12 | 3.5e-14 | 118 | ✅ |  |
 | `sec5_3_transform_durbinalt` | Fit | 2 | 2.9e-12 | 0 |  | ✅ |  |
-| `sec5_3_nl` | Fit | 4 | 2.2e-06 | 1.7e-08 | 118 | ✅ |  |
+| `sec5_3_nl` | Fit | 4 | 6.7e-07 | 6.3e-08 | 118 | ✅ |  |
 | `sec5_4_ols` | EconometricResults | 3 | 4.4e-16 | 4.3e-15 | 119 | ✅ |  |
 | `sec5_4_ols_durbinalt` | Fit | 2 | 6.0e-16 | 0 |  | ✅ |  |
 | `sec5_4_newey` | EconometricResults | 3 | 4.4e-16 | 5.7e-15 | 119 | ✅ |  |
 | `sec5_4_newey_durbinalt` | Fit | 2 | 6.0e-16 | 0 |  | ✅ |  |
 | `sec5_4_transform` | EconometricResults | 5 | 1.8e-12 | 8.2e-15 | 118 | ✅ |  |
 | `sec5_4_transform_durbinalt` | Fit | 2 | 3.7e-13 | 0 |  | ✅ |  |
-| `sec5_4_nl` | Fit | 4 | 4.9e-06 | 1.5e-08 | 118 | ✅ |  |
-| `sec5_4_liml` | Fit | 3 | 4.3e-12 | 1.7e-12 | 119 | ✅ |  |
+| `sec5_4_nl` | Fit | 4 | 2.4e-06 | 3.8e-06 | 118 | ✅ |  |
+| `sec5_4_liml` | Fit | 3 | 2.6e-12 | 9.2e-13 | 119 | ✅ |  |
 | `sec5_4_gmm_hac` | EconometricResults | 3 | 1.9e-13 | 5.1e-10 | 119 | ✅ |  |
 
 ## ch06_univariate_models
@@ -177,7 +177,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_5_ma2` | Fit | 4 | 1.2e-07 | 3.1e-07 | 220 | ✅ |  |
 | `sec6_5_ardg` | Fit | 40 | 3.3e-07 | 0 |  | ✅ |  |
 | `sec6_5_madg` | Fit | 40 | 1.3e-08 | 0 |  | ✅ |  |
-| `sec6_5_levels` | Fit | 6 | 1.3e-06 | 3.8e-06 | 261 | ✅ |  |
+| `sec6_5_levels` | Fit | 6 | 1.7e-07 | 5.1e-06 | 261 | ✅ |  |
 | `sec6_5_armax` | Fit | 4 | 1.9e-06 | 3.0e-07 | 220 | ✅ |  |
 | `sec6_5_armax_dyn` | Fit | 39 | 8.1e-05 | 0 |  | ✅ |  |
 
@@ -193,9 +193,9 @@ relative differences over the terms of the example (constant included).
 | `sec7_2_ols` | EconometricResults | 2 | 4.5e-16 | 8.4e-16 | 259 | ✅ |  |
 | `sec7_2_mean` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec7_2_archlm` | Fit | 8 | 1.0e-13 | 0 |  | ✅ |  |
-| `sec7_2_arch1` | Fit | 4 | 2.5e-06 | 7.7e-07 | 260 | ✅ |  |
-| `sec7_2_arch2` | Fit | 5 | 1.8e-06 | 9.2e-07 | 260 | ✅ |  |
-| `sec7_2_arch3` | Fit | 6 | 1.5e-05 | 1.1e-06 | 260 | ✅ |  |
+| `sec7_2_arch1` | Fit | 4 | 2.6e-06 | 7.9e-07 | 260 | ✅ |  |
+| `sec7_2_arch2` | Fit | 5 | 2.8e-06 | 9.0e-07 | 260 | ✅ |  |
+| `sec7_2_arch3` | Fit | 6 | 1.4e-05 | 1.2e-06 | 260 | ✅ |  |
 | `sec7_2_arima_ma2` | Fit | 4 | 2.1e-07 | 5.0e-07 | 260 | ✅ |  |
 | `sec7_2_variance` | Fit | 5 | 1.3e-05 | 0 |  | ✅ |  |
 | `sec7_3_ols` | EconometricResults | 9 | 3.1e-13 | 1.7e-13 | 618 | ✅ |  |

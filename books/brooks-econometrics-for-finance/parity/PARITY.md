@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**120 ✅ · 4 ⚠️ · 3 ❌**
+**120 ✅ · 3 ⚠️ · 4 ❌**
 
 ## ch02_data_management
 
@@ -104,7 +104,7 @@ relative differences over the terms of the example (constant included).
 | `sec11_3_ar0` | Fit | 12 | 5.5e-12 | 0 |  | ✅ |  |
 | `sec11_3_ar1` | Fit | 12 | 3.4e-03 | 0 |  | ⚠️ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one (checked by evaluating Stata's likelihood at the StatsPAI estimates) except in ARMA(5,4) |
 | `sec11_3_ar2` | Fit | 12 | 3.7e-12 | 0 |  | ✅ |  |
-| `sec11_3_ar3` | Fit | 12 | 5.6e-03 | 0 |  | ⚠️ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one (checked by evaluating Stata's likelihood at the StatsPAI estimates) except in ARMA(5,4) |
+| `sec11_3_ar3` | Fit | 12 | 3.8e-02 | 0 |  | ❌ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one (checked by evaluating Stata's likelihood at the StatsPAI estimates) except in ARMA(5,4) |
 | `sec11_3_ar4` | Fit | 12 | 4.4e-02 | 0 |  | ❌ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one (checked by evaluating Stata's likelihood at the StatsPAI estimates) except in ARMA(5,4) |
 | `sec11_3_ar5` | Fit | 12 | 3.9e-02 | 0 |  | ❌ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one (checked by evaluating Stata's likelihood at the StatsPAI estimates) except in ARMA(5,4) |
 
@@ -204,8 +204,8 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec20_1_jandum` | EconometricResults | 11 | 1.3e-14 | 2.7e-15 | 383 | ✅ |  |
-| `sec20_2_mswitch` | Fit | 6 | 1.3e-06 | 2.0e-06 | 326 | ✅ |  |
-| `sec20_2_mswitch_ll` | scalar | 1 | 7.0e-15 |  |  | ✅ |  |
+| `sec20_2_mswitch` | Fit | 6 | 1.4e-06 | 2.0e-06 | 326 | ✅ |  |
+| `sec20_2_mswitch_ll` | scalar | 1 | 8.2e-15 |  |  | ✅ |  |
 | `sec20_2_duration` | Fit | 2 | 3.2e-06 | 0 |  | ✅ |  |
 
 ## ch21_panel_data

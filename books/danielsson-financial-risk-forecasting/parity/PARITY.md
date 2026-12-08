@@ -27,7 +27,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_1_garch_ll` | scalar | 1 | 3.1e-14 |  |  | ✅ |  |
 | `ex2_1_arch` | Fit | 2 | 3.7e-07 | 3.0e-07 | 5676 | ✅ |  |
 | `ex2_1_arch_ll` | scalar | 1 | 3.3e-15 |  |  | ✅ |  |
-| `ex2_1_garch_t` | Fit | 4 | 1.1e-05 | 2.0e-05 | 5676 | ✅ |  |
+| `ex2_1_garch_t` | Fit | 4 | 1.1e-05 | 1.9e-05 | 5676 | ✅ |  |
 | `ex2_1_garch_t_ll` | scalar | 1 | 4.8e-13 |  |  | ✅ |  |
 | `ex2_3_gjr` | Fit | 4 | 6.2e-06 | 1.8e-05 | 5676 | ✅ |  |
 | `ex2_3_aparch_d2` | Fit | 3 | 4.8e-06 | 0 |  | ✅ |  |

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**88 ✅ · 3 ⚠️ · 2 ❌**
+**89 ✅ · 2 ⚠️ · 2 ❌**
 
 ## ch04_forecasting
 
@@ -41,7 +41,7 @@ relative differences over the terms of the example (constant included).
 | `ex14_410_ml` | Fit | 1 | 6.6e-07 | 1.0e-03 | 500 | ⚠️ | same estimate; Stata's vce(robust) after mlexp multiplies the sandwich by n/(n-1) = 500/499, sp.gmm does not, so the standard error differs by 1e-3 (relative) |
 | `ex14_410_mom` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex14_410_gmm` | Fit | 1 | 3.2e-08 | 1.7e-07 | 500 | ✅ |  |
-| `ex14_410_gmm_J` | scalar | 1 | 9.7e-14 |  |  | ✅ |  |
+| `ex14_410_gmm_J` | scalar | 1 | 9.6e-14 |  |  | ✅ |  |
 | `ex14_410_gamma` | Fit | 1 | 3.4e-10 | 1.4e-08 | 500 | ✅ |  |
 
 ## ch17_unit_roots
@@ -129,10 +129,10 @@ relative differences over the terms of the example (constant included).
 | `ex21_660_F34` | scalar | 1 | 9.7e-15 |  |  | ✅ |  |
 | `ex21_660_F234` | scalar | 1 | 8.2e-15 |  |  | ✅ |  |
 | `ex21_660_TR2` | scalar | 1 | 5.9e-15 |  |  | ✅ |  |
-| `ex21_660_arch2` | Fit | 5 | 4.5e-01 | 1.0e+00 | 552 | ❌ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
-| `ex21_660_arch2_robust` | Fit | 5 | 4.5e-01 | 1.0e+00 | 552 | ❌ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
+| `ex21_660_arch2` | Fit | 5 | 4.5e-01 | 6.5e-01 | 552 | ❌ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
+| `ex21_660_arch2_robust` | Fit | 5 | 4.5e-01 | 7.7e-01 | 552 | ❌ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
 | `ex21_660_arch2_ll` | scalar | 1 | 4.1e-03 |  |  | ⚠️ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
-| `ex21_660_arch2_boundary` | Fit | 6 | 6.7e-04 | 0 |  | ⚠️ | StatsPAI difference: on the boundary alpha1 + alpha2 = 1 sp.garch stops just short of the constrained maximum (log likelihood -207.352959 vs Stata's -207.352935 with the constraint imposed; alpha2 0.25829 vs 0.25846), so the two likelihoods are the same function. StatsPAI main ([Unreleased]) reaches the constrained maximum (-207.352935, alpha2 0.258461) and warns that it stopped on the boundary |
+| `ex21_660_arch2_boundary` | Fit | 6 | 2.4e-07 | 0 |  | ✅ | StatsPAI difference: on the boundary alpha1 + alpha2 = 1 sp.garch stops just short of the constrained maximum (log likelihood -207.352959 vs Stata's -207.352935 with the constraint imposed; alpha2 0.25829 vs 0.25846), so the two likelihoods are the same function. StatsPAI main ([Unreleased]) reaches the constrained maximum (-207.352935, alpha2 0.258461) and warns that it stopped on the boundary |
 | `ex21_660_gmm` | Fit | 5 | 6.9e-16 | 2.2e-10 | 549 | ✅ |  |
 
 ## ch22_markov_switching

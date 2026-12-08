@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**261 ✅ · 6 ⚠️ · 5 ❌**
+**265 ✅ · 6 ⚠️ · 1 ❌**
 
 ## ch02_stationary_models
 
@@ -59,7 +59,7 @@ relative differences over the terms of the example (constant included).
 | `sec2_98_ar1_sar1_q` | Fit | 6 | 7.7e-07 | 0 |  | ✅ |  |
 | `sec2_98_ma1_sma1` | Fit | 5 | 8.8e-07 | 5.9e-07 | 202 | ✅ |  |
 | `sec2_98_ma1_sma1_q` | Fit | 6 | 7.1e-06 | 0 |  | ✅ |  |
-| `sec2_98_lx` | Fit | 4 | 1.3e-07 | 1.1e-07 | 212 ≠ Stata | ❌ | estimates, standard errors and log likelihood match; sp.arima's n counts the 212 undifferenced observations, Stata's e(N) the 207 left after the regular and the seasonal difference |
+| `sec2_98_lx` | Fit | 4 | 1.3e-07 | 1.1e-07 | 207 | ✅ | estimates, standard errors and log likelihood match; sp.arima's n counts the 212 undifferenced observations, Stata's e(N) the 207 left after the regular and the seasonal difference |
 | `sec2_98_lx_forecast` | Fit | 12 | 1.5e-07 | 0 |  | ✅ |  |
 | `sec2_106_ar1` | EconometricResults | 2 | 4.0e-15 | 7.2e-16 | 149 | ✅ |  |
 | `sec2_106_cusum` | scalar | 1 | 9.5e-16 |  |  | ✅ |  |
@@ -100,22 +100,22 @@ relative differences over the terms of the example (constant included).
 | `sec3_158_archlm1_reg` | EconometricResults | 2 | 1.9e-08 | 2.4e-08 | 3269 | ✅ |  |
 | `sec3_158_archlm1` | Fit | 2 | 3.9e-08 | 0 |  | ✅ |  |
 | `sec3_158_garch` | Fit | 7 | 3.9e-06 | 1.5e-05 | 3270 | ✅ |  |
-| `sec3_158_garch_t` | Fit | 8 | 2.6e-06 | 9.6e-06 | 3270 | ✅ |  |
-| `sec3_158_tarch_t` | Fit | 9 | 1.0e+00 | 1.0e+00 | 3270 | ❌ | StatsPAI difference: sp.garch(model='gjr') keeps alpha >= 0 and stops on the boundary (alpha 0, log likelihood -4528.10, with a boundary warning); Stata's unconstrained maximum has alpha = arch + tarch = -0.022 and log likelihood -4524.62 |
-| `sec3_158_egarch_t` | Fit | 9 | 1.4e-05 | 3.7e-03 | 3270 | ⚠️ | estimates and log likelihood match; standard errors from two numerical Hessians differ by up to 4e-3 (relative) |
-| `sec3_158_arch12` | Fit | 17 | 7.0e-04 | 7.3e-06 | 3270 | ⚠️ | log likelihoods equal to 1e-12; the largest relative difference (7e-4) is in alpha1 = 0.00026, near zero, which the likelihood hardly pins down |
+| `sec3_158_garch_t` | Fit | 8 | 2.5e-06 | 9.3e-06 | 3270 | ✅ |  |
+| `sec3_158_tarch_t` | Fit | 9 | 1.0e+00 | 5.9e-01 | 3270 | ❌ | StatsPAI difference: sp.garch(model='gjr') keeps alpha >= 0 and stops on the boundary (alpha 0, log likelihood -4528.10, with a boundary warning); Stata's unconstrained maximum has alpha = arch + tarch = -0.022 and log likelihood -4524.62 |
+| `sec3_158_egarch_t` | Fit | 9 | 1.6e-05 | 3.7e-03 | 3270 | ⚠️ | estimates and log likelihood match; standard errors from two numerical Hessians differ by up to 4e-3 (relative) |
+| `sec3_158_arch12` | Fit | 17 | 7.2e-04 | 7.2e-06 | 3270 | ⚠️ | log likelihoods equal to 1e-12; the largest relative difference (7e-4) is in alpha1 = 0.00026, near zero, which the likelihood hardly pins down |
 | `sec3_169_euro_q` | Fit | 6 | 2.3e-15 | 0 |  | ✅ |  |
 | `sec3_169_euro_archlm_reg` | EconometricResults | 6 | 1.3e-12 | 1.5e-12 | 3344 | ✅ |  |
 | `sec3_169_euro_archlm` | Fit | 2 | 2.2e-15 | 0 |  | ✅ |  |
-| `sec3_169_euro_garch` | Fit | 5 | 7.0e-05 | 1.5e-01 | 3349 | ❌ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 15% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
+| `sec3_169_euro_garch` | Fit | 5 | 7.0e-05 | 3.6e-05 | 3349 | ✅ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 15% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
 | `sec3_169_pound_q` | Fit | 6 | 1.6e-15 | 0 |  | ✅ |  |
 | `sec3_169_pound_archlm_reg` | EconometricResults | 6 | 1.2e-13 | 2.5e-12 | 3344 | ✅ |  |
 | `sec3_169_pound_archlm` | Fit | 2 | 1.7e-16 | 0 |  | ✅ |  |
-| `sec3_169_pound_garch` | Fit | 5 | 6.3e-06 | 1.0e-01 | 3349 | ❌ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 10% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
+| `sec3_169_pound_garch` | Fit | 5 | 6.3e-06 | 9.8e-06 | 3349 | ✅ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 10% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
 | `sec3_169_franc_q` | Fit | 6 | 3.8e-15 | 0 |  | ✅ |  |
 | `sec3_169_franc_archlm_reg` | EconometricResults | 6 | 3.3e-14 | 4.4e-13 | 3344 | ✅ |  |
 | `sec3_169_franc_archlm` | Fit | 2 | 1.4e-14 | 0 |  | ✅ |  |
-| `sec3_169_franc_garch` | Fit | 5 | 4.9e-05 | 5.6e-02 | 3349 | ❌ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 6% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
+| `sec3_169_franc_garch` | Fit | 5 | 4.9e-05 | 2.7e-05 | 3349 | ✅ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 6% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
 
 ## ch04_trends_unit_roots
 
@@ -295,13 +295,13 @@ relative differences over the terms of the example (constant included).
 | `sec7_449_star_d2_f` | Fit | 2 | 3.0e-14 | 0 |  | ✅ |  |
 | `sec7_449_star_d2_h12` | Fit | 2 | 9.1e-15 | 0 |  | ✅ |  |
 | `sec7_449_star_d2_h03` | Fit | 2 | 1.9e-15 | 0 |  | ✅ |  |
-| `sec7_449_lstar_fixed` | _NLSResults | 4 | 2.3e-10 | 4.0e-10 | 249 | ✅ |  |
-| `sec7_449_lstar` | _NLSResults | 6 | 3.1e-06 | 1.7e-06 | 249 | ✅ |  |
+| `sec7_449_lstar_fixed` | _NLSResults | 4 | 7.2e-11 | 4.7e-10 | 249 | ✅ |  |
+| `sec7_449_lstar` | _NLSResults | 6 | 1.8e-07 | 1.7e-06 | 249 | ✅ |  |
 | `sec7_472_dummies` | EconometricResults | 5 | 1.9e-14 | 7.9e-15 | 250 | ✅ |  |
 | `sec7_472_ar1` | EconometricResults | 2 | 3.9e-15 | 8.4e-16 | 249 | ✅ |  |
 | `sec7_472_aux` | EconometricResults | 5 | 1.4e-11 | 7.8e-13 | 249 | ✅ |  |
 | `sec7_472_aux_f` | Fit | 2 | 3.9e-12 | 0 |  | ✅ |  |
-| `sec7_472_lstar` | _NLSResults | 5 | 5.9e-08 | 3.6e-07 | 249 | ✅ |  |
+| `sec7_472_lstar` | _NLSResults | 5 | 4.2e-09 | 2.9e-07 | 249 | ✅ |  |
 | `sec7_473_linear` | EconometricResults | 4 | 1.9e-15 | 9.6e-16 | 129 | ✅ |  |
 | `sec7_473_linear_ic` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `sec7_473_thresh` | Fit | 2 | 2.0e-16 | 0 |  | ✅ |  |

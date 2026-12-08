@@ -5,21 +5,21 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**10 ✅ · 0 ⚠️ · 1 ❌**
+**11 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch07_sfa
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex7_1` | Fit | 5 | 4.5e-05 | 1.4e-05 | 50 | ✅ |  |
-| `ex7_1_sigma` | Fit | 6 | 3.7e-06 | 0 |  | ✅ |  |
-| `ex7_1_te` | Fit | 50 | 6.4e-06 | 0 |  | ✅ |  |
-| `ex7_1_teJ` | Fit | 50 | 6.9e-06 | 0 |  | ✅ |  |
-| `ex7_1_teMode` | Fit | 50 | 7.3e-06 | 0 |  | ✅ | computed with NumPy from StatsPAI's estimates (bofit.mode_efficiency): sp.frontier has no conditional-mode efficiency |
-| `ex7_2_milk` | Fit | 6 | 1.4e-05 | 1.1e-02 | 108 | ❌ | StatsPAI difference: estimates and log likelihood match (67.8255656); the standard errors of the frontier coefficients are up to 1.1% larger than Stata's (lenergy .035916 vs .035522). sp.frontier's Richardson Hessian uses a fixed step of 1e-3, too large for this likelihood: a central-difference Hessian with step 1e-4 at StatsPAI's own estimates gives Stata's standard errors (.035521) |
-| `ex7_2_milk_sigma` | Fit | 6 | 9.7e-07 | 0 |  | ✅ |  |
-| `ex7_2_milk_te` | Fit | 108 | 1.7e-06 | 0 |  | ✅ |  |
-| `ex7_3_pigcost` | Fit | 10 | 7.7e-06 | 2.9e-05 | 248 | ✅ |  |
-| `ex7_3_pigcost_sigma` | Fit | 6 | 5.7e-07 | 0 |  | ✅ |  |
-| `ex7_3_pigcost_te` | Fit | 248 | 3.3e-07 | 0 |  | ✅ | Stata's predict, te after a cost frontier is E[exp(u)|e] >= 1; StatsPAI's efficiency('bc') is E[exp(-u)|e] <= 1. The do-file computes E[exp(-u)|e] from Stata's estimates with the Battese-Coelli formula |
+| `ex7_1` | Fit | 5 | 3.1e-08 | 2.2e-05 | 50 | ✅ |  |
+| `ex7_1_sigma` | Fit | 6 | 2.4e-09 | 0 |  | ✅ |  |
+| `ex7_1_te` | Fit | 50 | 4.5e-09 | 0 |  | ✅ |  |
+| `ex7_1_teJ` | Fit | 50 | 4.8e-09 | 0 |  | ✅ |  |
+| `ex7_1_teMode` | Fit | 50 | 4.9e-09 | 0 |  | ✅ | computed with NumPy from StatsPAI's estimates (bofit.mode_efficiency): sp.frontier has no conditional-mode efficiency |
+| `ex7_2_milk` | Fit | 6 | 3.2e-11 | 5.7e-10 | 108 | ✅ | StatsPAI difference: estimates and log likelihood match (67.8255656); the standard errors of the frontier coefficients are up to 1.1% larger than Stata's (lenergy .035916 vs .035522). sp.frontier's Richardson Hessian uses a fixed step of 1e-3, too large for this likelihood: a central-difference Hessian with step 1e-4 at StatsPAI's own estimates gives Stata's standard errors (.035521) |
+| `ex7_2_milk_sigma` | Fit | 6 | 2.4e-12 | 0 |  | ✅ |  |
+| `ex7_2_milk_te` | Fit | 108 | 4.7e-12 | 0 |  | ✅ |  |
+| `ex7_3_pigcost` | Fit | 10 | 9.1e-10 | 2.0e-09 | 248 | ✅ |  |
+| `ex7_3_pigcost_sigma` | Fit | 6 | 3.6e-11 | 0 |  | ✅ |  |
+| `ex7_3_pigcost_te` | Fit | 248 | 1.4e-11 | 0 |  | ✅ | Stata's predict, te after a cost frontier is E[exp(u)|e] >= 1; StatsPAI's efficiency('bc') is E[exp(-u)|e] <= 1. The do-file computes E[exp(-u)|e] from Stata's estimates with the Battese-Coelli formula |
 

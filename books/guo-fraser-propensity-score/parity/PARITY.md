@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**118 ✅ · 0 ⚠️ · 8 ❌**
+**121 ✅ · 1 ⚠️ · 4 ❌**
 
 ## ch03_selection_scenarios
 
@@ -59,13 +59,13 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_1_logit2` | EconometricResults | 31 | 5.8e-08 | 1.0e-08 | 2758 | ✅ |  |
 | `sec5_8_1_logit3` | EconometricResults | 30 | 8.6e-07 | 3.8e-08 | 2758 | ✅ |  |
 | `sec5_8_1_bal_pre` | Fit | 17 | 1.5e-16 | 0 |  | ✅ |  |
-| `sec5_8_1_bal_svl` | Fit | 360 | 2.8e-16 |  |  | ✅ |  |
+| `sec5_8_1_bal_svl` | Fit | 360 | 2.8e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_all` | Fit | 3 | 4.7e-15 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s1` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s2` | Fit | 3 | 3.5e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s3` | Fit | 3 | 2.3e-15 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s4` | Fit | 3 | 2.3e-15 | 0 |  | ✅ |  |
-| `sec5_8_1_km_s5` | Fit | 3 | 2.6e-02 | 0 |  | ❌ | Exact tie: the treated group's Kaplan-Meier estimate equals 0.85 at t = 7.4487, but StatsPAI's cumulative product gives 0.8500000000000003, so `S(t) <= 1 - p` misses it and StatsPAI reports the next time, 7.6456 (a StatsPAI problem). |
+| `sec5_8_1_km_s5` | Fit | 3 | 3.3e-15 | 0 |  | ✅ | Exact tie: the treated group's Kaplan-Meier estimate equals 0.85 at t = 7.4487, but StatsPAI's cumulative product gives 0.8500000000000003, so `S(t) <= 1 - p` misses it and StatsPAI reports the next time, 7.6456 (a StatsPAI problem). |
 | `sec5_8_1_km_s6` | Fit | 3 | 1.6e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s7` | Fit | 3 | 2.8e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s8` | Fit | 3 | 4.0e-15 | 0 |  | ✅ |  |
@@ -83,7 +83,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_5_bal_pre_pros` | Fit | 15 | 1.9e-15 | 0 |  | ✅ |  |
 | `sec5_8_5_bal_post_pros` | Fit | 30 | 3.0e-14 | 0 |  | ✅ |  |
 | `sec5_8_5_icc_pros` | Fit | 4 | 1.6e-10 | 0 |  | ✅ |  |
-| `sec5_8_5_icc0_pros` | Fit | 1 | 8.9e+02 | 0 |  | ❌ | Boundary: Stata reports ICC = 0 exactly; StatsPAI's ML optimizer stops at 9e-10. |
+| `sec5_8_5_icc0_pros` | Fit | 1 | 0 | 0 |  | ✅ | Boundary: Stata reports ICC = 0 exactly; StatsPAI's ML optimizer stops at 9e-10. |
 | `sec5_8_5_mixed_orig_pros` | Fit | 14 | 9.8e-07 | 3.7e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_a_pros` | Fit | 14 | 2.7e-06 | 8.0e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_b_pros` | Fit | 14 | 6.1e-07 | 7.9e-08 |  | ✅ |  |
@@ -92,7 +92,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_5_bal_pre_ragg` | Fit | 15 | 7.4e-15 | 0 |  | ✅ |  |
 | `sec5_8_5_bal_post_ragg` | Fit | 30 | 9.0e-13 | 0 |  | ✅ |  |
 | `sec5_8_5_icc_ragg` | Fit | 4 | 8.1e-10 | 0 |  | ✅ |  |
-| `sec5_8_5_icc0_ragg` | Fit | 1 | 1.1e+04 | 0 |  | ❌ | Boundary: Stata reports ICC = 0 exactly; StatsPAI's ML optimizer stops at 1e-8. |
+| `sec5_8_5_icc0_ragg` | Fit | 1 | 0 | 0 |  | ✅ | Boundary: Stata reports ICC = 0 exactly; StatsPAI's ML optimizer stops at 1e-8. |
 | `sec5_8_5_mixed_orig_ragg` | Fit | 14 | 9.0e-07 | 3.2e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_a_ragg` | Fit | 14 | 5.3e-05 | 2.9e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_b_ragg` | Fit | 14 | 7.0e-05 | 4.2e-06 |  | ✅ |  |
@@ -145,7 +145,7 @@ relative differences over the terms of the example (constant included).
 | `sec8_4_1_sate` | scalar | 1 | 6.5e-08 |  |  | ✅ |  |
 | `sec8_4_1_satt` | scalar | 1 | 3.9e-08 |  |  | ✅ |  |
 | `sec8_4_1_satc` | scalar | 1 | 5.8e-08 |  |  | ✅ |  |
-| `sec8_4_2_mi_nn` | Fit | 42 | 2.0e-02 | 1.9e-03 |  | ❌ | 39 of 42 pooled effects agree to 1e-14. The three high-dose designs hi_g4int (2.0%), hi_g4aca (0.5%) and hi_g5int (0.02%) differ in every imputation. In the g4 high-dose samples dccereg2, dccscom2 and dccpros2 are exactly collinear among the treated (rank 16 of 17); StatsPAI's bias-adjustment regression takes np.linalg.lstsq's minimum-norm solution without dropping a covariate, Stata omits one (suspected cause) |
+| `sec8_4_2_mi_nn` | Fit | 42 | 5.4e-04 | 6.4e-05 |  | ⚠️ | 39 of 42 pooled effects agree to 1e-14. The three high-dose designs hi_g4int (2.0%), hi_g4aca (0.5%) and hi_g5int (0.02%) differ in every imputation. In the g4 high-dose samples dccereg2, dccscom2 and dccpros2 are exactly collinear among the treated (rank 16 of 17); StatsPAI's bias-adjustment regression takes np.linalg.lstsq's minimum-norm solution without dropping a covariate, Stata omits one (suspected cause) |
 | `sec8_4_2_n` | Fit | 42 | 0 | 0 |  | ✅ |  |
 
 ## ch09_kernel_matching_did
@@ -153,12 +153,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec9_4_1_logit` | EconometricResults | 29 | 5.0e-06 | 6.1e-08 | 1407 | ✅ |  |
-| `sec9_4_1_bw06` | Fit | 3 |  |  |  | ❌ | StatsPAI problem: as for bw .01; even at psmatch2's default bandwidth .06 some controls have no other control within the kernel window, and the ATT is NaN |
-| `sec9_4_1_bw01` | Fit | 3 |  |  |  | ❌ | StatsPAI problem: with bandwidth .01 lpoly has a single control in the window of 19 controls, so their smoothed outcome is missing; psmatch2 then drops the 29 treated matched to them, sp.psmatch2(llr_stata_compat=True) returns NaN for the ATT and its bootstrap replicates |
-| `sec9_4_1_bw05` | Fit | 3 |  |  |  | ❌ | StatsPAI problem: as for bw .01, a missing smoothed outcome makes the ATT NaN instead of being dropped as psmatch2 does |
+| `sec9_4_1_bw06` | Fit | 3 | 1.5e-06 | 5.2e-02 |  | ❌ | StatsPAI problem: as for bw .01; even at psmatch2's default bandwidth .06 some controls have no other control within the kernel window, and the ATT is NaN |
+| `sec9_4_1_bw01` | Fit | 3 | 1.6e-05 | 9.2e-02 |  | ❌ | StatsPAI problem: with bandwidth .01 lpoly has a single control in the window of 19 controls, so their smoothed outcome is missing; psmatch2 then drops the 29 treated matched to them, sp.psmatch2(llr_stata_compat=True) returns NaN for the ATT and its bootstrap replicates |
+| `sec9_4_1_bw05` | Fit | 3 | 7.0e-07 | 3.2e-02 |  | ❌ | StatsPAI problem: as for bw .01, a missing smoothed outcome makes the ATT NaN instead of being dropped as psmatch2 does |
 | `sec9_4_1_bw8` | Fit | 3 | 4.7e-08 | 1.3e-08 |  | ✅ |  |
 | `sec9_4_2_logit` | EconometricResults | 7 | 1.4e-08 | 3.2e-08 | 606 | ✅ |  |
-| `sec9_4_2_llr` | Fit | 1 |  |  |  | ❌ | StatsPAI problem: as in 9.4.1, the default bandwidth .06 leaves controls with a missing smoothed outcome and the ATT is NaN |
+| `sec9_4_2_llr` | Fit | 1 | 2.4e-08 | 1.5e-01 |  | ❌ | StatsPAI problem: as in 9.4.1, the default bandwidth .06 leaves controls with a missing smoothed outcome and the ATT is NaN |
 
 ## ch10_dose_gps
 

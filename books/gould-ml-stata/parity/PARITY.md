@@ -5,18 +5,18 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**21 ✅ · 0 ⚠️ · 0 ❌**
+**20 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch02_introduction_to_ml
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex2_2_ols` | EconometricResults | 3 | 2.1e-14 | 1.7e-15 | 74 | ✅ |  |
-| `ex2_1_normal` | EconometricResults | 3 | 2.4e-08 | 1.2e-08 | 74 | ✅ |  |
+| `ex2_1_normal` | GLMResults | 3 | 2.4e-08 | 1.2e-08 | 74 | ✅ |  |
 | `ex2_1_lnsigma` | scalar | 1 | 8.9e-09 |  |  | ✅ |  |
 | `ex2_1_sigma` | scalar | 1 | 2.3e-08 |  |  | ✅ |  |
 | `ex2_3_probit` | EconometricResults | 3 | 3.8e-09 | 1.1e-09 | 74 | ✅ |  |
-| `ex2_4_weibull` | Fit | 4 | 1.2e-08 | 1.7e-07 | 48 | ✅ |  |
+| `ex2_4_weibull` | Fit | 4 | 1.2e-08 | 2.2e-08 | 48 | ✅ |  |
 | `ex2_4_lngamma` | scalar | 1 | 3.3e-08 |  |  | ✅ |  |
 
 ## ch05_methods
@@ -25,10 +25,10 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex4_1_logit` | EconometricResults | 3 | 1.5e-08 | 9.6e-09 | 74 | ✅ |  |
 | `ex5_1_probit_robust` | EconometricResults | 3 | 1.9e-13 | 1.1e-13 | 74 | ✅ |  |
-| `ex5_2_normal_robust` | EconometricResults | 3 | 2.0e-14 | 2.5e-14 | 74 | ✅ |  |
+| `ex5_2_normal_robust` | GLMResults | 3 | 2.0e-14 | 2.5e-14 | 74 | ✅ |  |
 | `ex5_3_logit_cluster` | EconometricResults | 3 | 1.4e-14 | 3.7e-13 | 69 | ✅ |  |
-| `ex6_1_weibull_robust` | Fit | 4 | 4.1e-16 | 8.6e-07 | 48 | ✅ |  |
-| `ex6_1_lngamma_se` | scalar | 1 | 1.3e-06 |  |  | ✅ |  |
+| `ex6_1_weibull_robust` | Fit | 4 | 2.9e-15 | 6.7e-11 | 48 | ✅ |  |
+| `ex6_1_lngamma_se` | scalar | 1 | 3.8e-13 |  |  | ✅ |  |
 
 ## ch11_mata_evaluators
 
@@ -45,6 +45,6 @@ relative differences over the terms of the example (constant included).
 | `ex15_2_rereg` | PanelResults | 4 | 7.8e-09 | 9.6e-08 | 90 | ✅ |  |
 | `ex15_2_sigma_u` | scalar | 1 | 3.4e-07 |  |  | ✅ |  |
 | `ex15_2_sigma_e` | scalar | 1 | 2.4e-08 |  |  | ✅ |  |
-| `ex15_3_sureg` | Fit | 15 | 2.0e-12 | 2.7e-14 | 20 | ✅ |  |
+| `ex15_3_sureg` | Fit | 15 | 1.6e+03 | 4.2e+03 | 20 | ❌ |  |
 | `ex15_3_sigma` | Fit | 6 | 8.5e-14 | 0 |  | ✅ |  |
 

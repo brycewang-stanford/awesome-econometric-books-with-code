@@ -42,7 +42,7 @@ relative differences over the terms of the example (constant included).
 | `ex14_5_mle` | Est | 3 | 4.0e-11 | 8.5e-12 | 500 | ✅ |  |
 | `ex14_9_mle` | LimitedDepResult | 5 | 5.2e-07 | 4.5e-07 | 2477 | ✅ |  |
 | `ex14_9` | MCMC | 6 | 1.2e+00 |  | 2477 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.96 (limit 3) |
-| `ex14_14_mle` | Est | 5 | 4.0e-10 | 1.8e-08 | 500 | ✅ |  |
+| `ex14_14_mle` | Est | 5 | 8.0e-11 | 7.2e-09 | 500 | ✅ |  |
 | `ex14_15_probit` | EconometricResults | 1 | 9.0e-15 | 2.3e-15 | 3081 | ✅ |  |
 | `ex14_15_ols` | EconometricResults | 1 | 1.9e-16 | 4.0e-16 | 2420 | ✅ |  |
 

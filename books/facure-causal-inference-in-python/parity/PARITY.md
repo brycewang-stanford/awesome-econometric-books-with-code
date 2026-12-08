@@ -112,7 +112,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_5` | Fit | 100 | 1.5e-14 | 0 |  | ✅ |  |
 | `ex6_5_q` | Fit | 10 | 1.3e-15 | 0 |  | ✅ |  |
 | `ex6_6` | Fit | 100 | 4.7e-14 | 0 |  | ✅ |  |
-| `ex6_6_q` | Fit | 7 | 9.3e-14 | 0 |  | ✅ |  |
+| `ex6_6_q` | Fit | 7 | 1.5e-15 | 0 |  | ✅ |  |
 | `ex6_7` | Fit | 100 | 1.6e-14 | 0 |  | ✅ |  |
 | `ex6_7_q` | Fit | 10 | 6.7e-16 | 0 |  | ✅ |  |
 | `ex6_8` | Fit | 3 | 1.5e-14 | 0 |  | ✅ |  |
@@ -133,7 +133,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_9` | Fit | 100 | 7.2e-14 | 0 |  | ✅ |  |
 | `ex7_9_q` | Fit | 10 | 1.1e-14 | 0 |  | ✅ |  |
 | `ex7_10` | Fit | 4 | 1.2e-12 | 0 |  | ✅ |  |
-| `ex7_11` | Fit | 100 | 1.7e-14 | 0 |  | ✅ |  |
+| `ex7_11` | Fit | 100 | 1.8e-14 | 0 |  | ✅ |  |
 | `ex7_11_q` | Fit | 10 | 8.5e-16 | 0 |  | ✅ |  |
 | `ex7_12` | Fit | 1 | 7.9e-16 | 4.7e-16 |  | ✅ |  |
 | `ex7_13` | EconometricResults | 1 | 1.0e-15 | 4.1e-16 | 5117 | ✅ |  |

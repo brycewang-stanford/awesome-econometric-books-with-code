@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**357 ✅ · 2 ⚠️ · 7 ❌**
+**360 ✅ · 1 ⚠️ · 5 ❌**
 
 ## ch02_data_management
 
@@ -233,8 +233,8 @@ relative differences over the terms of the example (constant included).
 | `ex7_30` | Fit | 4 | 3.1e-09 | 4.2e-08 |  | ✅ |  |
 | `ex7_31` | EconometricResults | 5 | 1.3e-13 | 1.6e-14 | 2246 | ✅ |  |
 | `ex7_31_hat` | Fit | 4 | 2.4e-14 | 3.7e-16 |  | ✅ |  |
-| `ex7_32` | EconometricResults | 7 |  |  |  | ❌ | 7 StatsPAI terms vs 6 Stata terms; StatsPAI bug: the seven B-spline columns sum to one; sp.regress keeps them all (no collinearity check fires) and returns coefficients near 4e11. Stata omits _bsp_1_7 |
-| `ex7_32_hat` | Fit | 4 | 4.9e-04 | 5.4e-04 |  | ⚠️ | fitted values of the collinear fit of ex7_32 |
+| `ex7_32` | EconometricResults | 7 | 2.6e-12 | 1.3e-13 | 2246 | ✅ | StatsPAI bug: the seven B-spline columns sum to one; sp.regress keeps them all (no collinearity check fires) and returns coefficients near 4e11. Stata omits _bsp_1_7 |
+| `ex7_32_hat` | Fit | 4 | 2.7e-13 | 3.4e-15 |  | ✅ | fitted values of the collinear fit of ex7_32 |
 | `ex7_32_six` | EconometricResults | 7 | 2.6e-12 | 1.3e-13 | 2246 | ✅ |  |
 | `ex7_32_six_hat` | Fit | 4 | 2.7e-13 | 3.4e-15 |  | ✅ |  |
 | `ex7_33` | EconometricResults | 6 | 2.4e-13 | 1.0e-13 | 222 | ✅ |  |
@@ -307,7 +307,7 @@ relative differences over the terms of the example (constant included).
 | `ex9_9_stats` | Fit | 5 | 2.8e-13 | 0 |  | ✅ |  |
 | `ex9_10` | Fit | 8 | 9.2e-11 | 6.3e-12 | 288 | ✅ |  |
 | `ex9_10_stats` | Fit | 5 | 3.1e-12 | 0 |  | ✅ |  |
-| `ex9_10_td` | Fit | 6 |  |  |  | ❌ | 6 StatsPAI terms vs 7 Stata terms; StatsPAI bug: system GMM with time_dummies=True leaves out the 1983 dummy that the level equation needs; ex9_10 passes the dummies by hand and matches |
+| `ex9_10_td` | Fit | 8 | 8.5e+00 | 2.0e-01 | 288 | ❌ | StatsPAI bug: system GMM with time_dummies=True leaves out the 1983 dummy that the level equation needs; ex9_10 passes the dummies by hand and matches |
 | `ex9_11` | Fit | 28 | 0 | 0 |  | ✅ |  |
 | `ex9_12_pi32d` | Fit | 6 | 1.8e-09 | 1.5e-12 | 38 | ✅ |  |
 | `ex9_12_pi33d` | Fit | 6 | 1.0e-11 | 3.4e-12 | 38 | ✅ |  |
@@ -339,16 +339,16 @@ relative differences over the terms of the example (constant included).
 | `ex10_6` | Fit | 25 | 4.0e-07 | 1.8e-06 |  | ✅ |  |
 | `ex10_7` | Fit | 28 | 0 | 2.0e-16 |  | ✅ |  |
 | `ex10_8` | Fit | 4 | 0 | 0 |  | ✅ |  |
-| `ex10_9` | EconometricResults | 3 | 4.9e-15 | 7.5e-14 | 56 | ✅ |  |
+| `ex10_9` | GLMResults | 3 | 4.9e-15 | 7.5e-14 | 56 | ✅ |  |
 | `ex10_10` | Fit | 3 | 9.5e-15 | 4.1e-13 | 538 | ✅ |  |
 | `ex10_11` | Fit | 8 | 5.0e-10 | 6.0e-10 | 1939 | ✅ |  |
 | `ex10_12` | Fit | 7 | 1.9e-10 | 2.8e-10 |  | ✅ |  |
 | `ex10_13` | Fit | 4 | 1.9e-10 | 2.8e-10 |  | ✅ |  |
 | `ex10_14` | Fit | 24 | 0 | 1.2e-16 |  | ✅ |  |
-| `ex10_15` | EconometricResults | 6 | 1.0e-13 | 9.2e-08 | 4075 | ✅ |  |
+| `ex10_15` | EconometricResults | 6 | 1.0e-13 | 9.5e-11 | 4075 | ✅ |  |
 | `ex10_16` | Fit | 3 | 6.9e-10 | 1.6e-09 |  | ✅ |  |
 | `ex10_17` | Fit | 1 | 1.7e-08 | 4.5e-08 |  | ✅ |  |
-| `ex10_18` | EconometricResults | 6 | 7.0e-09 | 7.6e-08 | 4075 | ✅ |  |
+| `ex10_18` | EconometricResults | 6 | 7.0e-09 | 3.0e-09 | 4075 | ✅ |  |
 | `ex10_19` | Fit | 12 | 0 | 0 |  | ✅ |  |
 | `ex10_20` | Fit | 2 | 2.6e-13 | 6.8e-14 | 98 | ✅ |  |
 | `ex10_20_cuts` | Fit | 4 | 3.5e-13 | 0 |  | ✅ |  |
@@ -363,7 +363,7 @@ relative differences over the terms of the example (constant included).
 | `ex10_26_delta` | Fit | 3 | 7.0e-09 | 2.6e-09 |  | ✅ |  |
 | `ex10_27` | Fit | 20 | 0 | 1.5e-16 |  | ✅ |  |
 | `ex10_28` | Fit | 4 | 1.3e-05 | 5.3e-06 | 3677 | ✅ |  |
-| `ex10_28_inflate` | Fit | 2 | 3.1e+00 | 6.2e+05 | 3677 | ❌ | not identified: phylim = 1 predicts er > 0 perfectly, so the inflation coefficient diverges; Stata stops at -15.5, StatsPAI at -63 |
+| `ex10_28_inflate` | Fit | 2 | 1.2e+00 | 5.0e+00 | 3677 | ❌ | not identified: phylim = 1 predicts er > 0 perfectly, so the inflation coefficient diverges; Stata stops at -15.5, StatsPAI at -63 |
 | `ex10_28_alpha` | Fit | 2 | 1.1e-04 | 0 |  | ⚠️ | lnalpha differs by 3e-5: the two programs stop the diverging inflation coefficient at different points (-15.5 vs -63), which moves the other estimates slightly |
 | `ex10_29` | Fit | 20 | 0 | 1.6e-16 |  | ✅ |  |
 | `ex10_30` | EconometricResults | 5 | 1.3e-15 | 4.5e-16 | 150 | ✅ |  |
@@ -371,22 +371,22 @@ relative differences over the terms of the example (constant included).
 | `ex10_31_sigma` | Fit | 2 | 5.7e-07 | 0 |  | ✅ |  |
 | `ex10_32` | Fit | 20 | 0 | 1.6e-16 |  | ✅ |  |
 | `ex10_33` | EconometricResults | 5 | 3.0e-14 | 3.7e-14 | 2000 | ✅ |  |
-| `ex10_34` | Fit | 5 | 4.7e-12 | 3.1e-10 | 2000 | ✅ |  |
+| `ex10_34` | Fit | 5 | 4.7e-12 | 4.3e-12 | 2000 | ✅ |  |
 | `ex10_34_sigma` | Fit | 1 | 6.1e-12 | 0 |  | ✅ |  |
-| `ex10_34_ll` | Fit | 1 | 8.0e+00 | 0 |  | ❌ | StatsPAI bug: sp.tobit's model_info['log_likelihood'] is -30282.9; the tobit log likelihood at its own (correct) estimates is -3349.97, Stata's e(ll) |
-| `ex10_35` | Fit | 4 | 1.1e-09 | 4.9e-06 |  | ✅ |  |
-| `ex10_36` | Fit | 4 | 2.3e-11 | 4.5e-06 |  | ✅ |  |
-| `ex10_35_delta` | Fit | 4 | 1.1e-09 | 2.4e-09 |  | ✅ |  |
-| `ex10_36_delta` | Fit | 4 | 2.3e-11 | 2.7e-10 |  | ✅ |  |
-| `ex10_37` | Fit | 4 | 5.9e-07 | 1.7e-07 | 2000 | ✅ |  |
-| `ex10_37_select` | Fit | 5 | 3.5e-08 | 2.6e-08 | 2000 | ✅ |  |
+| `ex10_34_ll` | Fit | 1 | 0 | 0 |  | ✅ | StatsPAI bug: sp.tobit's model_info['log_likelihood'] is -30282.9; the tobit log likelihood at its own (correct) estimates is -3349.97, Stata's e(ll) |
+| `ex10_35` | Fit | 4 | 1.1e-09 | 1.8e-06 |  | ✅ |  |
+| `ex10_36` | Fit | 4 | 2.3e-11 | 1.7e-06 |  | ✅ |  |
+| `ex10_35_delta` | Fit | 4 | 1.1e-09 | 4.3e-09 |  | ✅ |  |
+| `ex10_36_delta` | Fit | 4 | 2.3e-11 | 6.6e-09 |  | ✅ |  |
+| `ex10_37` | Fit | 4 | 5.9e-07 | 3.3e-07 | 2000 | ✅ |  |
+| `ex10_37_select` | Fit | 5 | 3.5e-08 | 2.8e-08 | 2000 | ✅ |  |
 | `ex10_37_aux` | Fit | 4 | 7.4e-07 | 0 |  | ✅ |  |
 | `ex10_38` | Fit | 4 | 5.1e-10 | 2.2e-09 | 2000 | ✅ |  |
 | `ex10_38_select` | EconometricResults | 5 | 1.0e-14 | 5.2e-08 | 2000 | ✅ |  |
 | `ex10_38_aux` | Fit | 3 | 5.7e-11 | 0 |  | ✅ |  |
 | `ex10_39` | Fit | 36 | 0 | 0 |  | ✅ |  |
-| `ex10_40` | Fit | 5 | 1.6e-08 | 1.2e-06 | 2380 | ✅ |  |
-| `ex10_40_select` | Fit | 4 | 1.7e-09 | 9.6e-07 | 2380 | ✅ |  |
+| `ex10_40` | Fit | 5 | 1.6e-08 | 4.8e-09 | 2380 | ✅ |  |
+| `ex10_40_select` | Fit | 4 | 1.7e-09 | 1.1e-09 | 2380 | ✅ |  |
 | `ex10_40_aux` | Fit | 2 | 1.7e-08 | 0 |  | ✅ |  |
 | `ex10_41` | Fit | 16 | 2.7e-08 | 2.7e-08 |  | ✅ |  |
 

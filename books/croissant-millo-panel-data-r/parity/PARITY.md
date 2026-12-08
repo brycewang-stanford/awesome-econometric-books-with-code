@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**124 ✅ · 1 ⚠️ · 4 ❌**
+**125 ✅ · 1 ⚠️ · 3 ❌**
 
 ## ch01_introduction
 
@@ -124,11 +124,11 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex8_1_logit` | EconometricResults | 7 | 1.7e-08 | 2.6e-09 | 255 | ✅ |  |
 | `ex8_1_probit` | EconometricResults | 7 | 2.0e-08 | 1.4e-09 | 255 | ✅ |  |
-| `ex8_1_relogit` | EconometricResults | 7 | 9.3e-07 | 2.0e-06 | 255 | ✅ |  |
-| `ex8_1_reprobit` | EconometricResults | 7 | 7.2e-11 | 9.2e-11 | 255 | ✅ |  |
+| `ex8_1_relogit` | EconometricResults | 7 | 9.2e-07 | 2.0e-06 | 255 | ✅ |  |
+| `ex8_1_reprobit` | EconometricResults | 7 | 5.3e-10 | 1.1e-09 | 255 | ✅ |  |
 | `ex8_3_logit` | EconometricResults | 4 | 1.6e-13 | 1.6e-14 | 1026 | ✅ |  |
 | `ex8_3_logit_fe` | Fit | 3 | 2.4e-10 | 6.2e-11 | 1026 | ✅ |  |
-| `ex8_3_clogit` | EconometricResults | 3 | 4.6e+00 | 4.3e+00 | 1026 ≠ Stata | ❌ | sp.clogit keeps only the choice sets with exactly one positive outcome (149 of the 181 informative magazines; 32 changed price twice): length 5.692 vs 1.0177 in Stata and survival::clogit (the book), which use every stratum with a mix of 0s and 1s; a StatsPAI problem (see the problem file) |
+| `ex8_3_clogit` | EconometricResults | 3 | 5.9e-08 | 8.4e-09 | 543 | ✅ | sp.clogit keeps only the choice sets with exactly one positive outcome (149 of the 181 informative magazines; 32 changed price twice): length 5.692 vs 1.0177 in Stata and survival::clogit (the book), which use every stratum with a mix of 0s and 1s; a StatsPAI problem (see the problem file) |
 | `ex8_5_t31` | PanelResults | 3 | 1.4e-14 | 9.4e-16 | 1039 | ✅ |  |
 | `ex8_5_t32` | PanelResults | 5 | 7.5e-14 | 2.3e-15 | 1039 | ✅ |  |
 | `ex8_5_t5a` | Fit | 4 | 1.2e-06 | 1.5e-06 | 1039 | ✅ |  |

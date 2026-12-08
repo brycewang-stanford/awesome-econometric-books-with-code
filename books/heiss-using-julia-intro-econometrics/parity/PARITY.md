@@ -326,12 +326,12 @@ relative differences over the terms of the example (constant included).
 | `sec17_1_sim_probit` | EconometricResults | 2 | 2.0e-13 | 1.5e-13 | 100 | ✅ |  |
 | `ex17_3_lin` | EconometricResults | 10 | 2.3e-13 | 1.3e-13 | 2725 | ✅ |  |
 | `ex17_3_poisson` | EconometricResults | 10 | 1.0e-11 | 1.3e-12 | 2725 | ✅ |  |
-| `ex17_3_qpoisson` | EconometricResults | 10 | 1.6e-12 | 2.0e-13 | 2725 | ✅ |  |
+| `ex17_3_qpoisson` | GLMResults | 10 | 1.6e-12 | 2.0e-13 | 2725 | ✅ |  |
 | `sec17_3_sim_tobit` | Fit | 2 | 2.8e-08 | 7.3e-08 | 100 | ✅ |  |
 | `ex17_2` | Fit | 8 | 3.6e-06 | 2.6e-06 | 753 | ✅ |  |
 | `ex17_2_sigma` | Fit | 1 | 2.3e-06 | 6.6e-06 | 753 | ✅ |  |
-| `ex17_4` | Fit | 11 | 1.3e-13 | 2.3e-07 | 1445 | ✅ |  |
-| `ex17_4_sigma` | Fit | 1 | 1.1e-13 | 1.9e-07 | 1445 | ✅ |  |
+| `ex17_4` | Fit | 11 | 1.2e-13 | 3.0e-13 | 1445 | ✅ |  |
+| `ex17_4_sigma` | Fit | 1 | 1.1e-13 | 1.0e-13 | 1445 | ✅ |  |
 | `sec17_4_sim_truncreg` | Fit | 2 | 4.9e-08 | 1.5e-07 | 49 | ✅ |  |
 | `ex17_5` | EconometricResults | 5 | 3.1e-13 | 1.2e-12 | 428 | ✅ |  |
 | `ex17_5_heckman` | Fit | 4 | 7.2e-11 | 1.5e-11 | 753 | ✅ |  |

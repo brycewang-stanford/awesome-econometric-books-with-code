@@ -340,12 +340,12 @@ relative differences over the terms of the example (constant included).
 | `ex17_1_8` | Fit | 7 | 1.5e-11 | 2.9e-12 | 753 | ✅ |  |
 | `ex17_3_lin` | EconometricResults | 10 | 2.3e-13 | 1.3e-13 | 2725 | ✅ |  |
 | `ex17_3_poisson` | EconometricResults | 10 | 1.0e-11 | 1.3e-12 | 2725 | ✅ |  |
-| `ex17_3_qpoisson` | EconometricResults | 10 | 1.6e-12 | 2.0e-13 | 2725 | ✅ |  |
+| `ex17_3_qpoisson` | GLMResults | 10 | 1.6e-12 | 2.0e-13 | 2725 | ✅ |  |
 | `ex17_2` | Fit | 8 | 3.6e-06 | 2.6e-06 | 753 | ✅ |  |
 | `ex17_2_sigma` | Fit | 1 | 2.3e-06 | 6.6e-06 | 753 | ✅ |  |
-| `ex17_2_margeff` | Fit | 7 | 5.1e-06 | 1.1e-06 | 753 | ✅ |  |
-| `ex17_4` | Fit | 11 | 1.3e-13 | 2.3e-07 | 1445 | ✅ |  |
-| `ex17_4_sigma` | Fit | 1 | 1.1e-13 | 1.9e-07 | 1445 | ✅ |  |
+| `ex17_2_margeff` | Fit | 7 | 5.1e-06 | 1.0e-06 | 753 | ✅ |  |
+| `ex17_4` | Fit | 11 | 1.2e-13 | 1.8e-13 | 1445 | ✅ |  |
+| `ex17_4_sigma` | Fit | 1 | 1.1e-13 | 3.3e-14 | 1445 | ✅ |  |
 | `ex17_5_heckman` | Fit | 4 | 7.2e-11 | 1.5e-11 | 753 | ✅ |  |
 | `ex17_5_heckman_lambda` | Fit | 1 | 7.1e-10 | 6.2e-11 | 753 | ✅ |  |
 
