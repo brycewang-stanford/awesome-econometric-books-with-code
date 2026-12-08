@@ -15,7 +15,7 @@ that is already fixed on StatsPAI main, 1 is the observation count of a
 differenced ARIMA, and 1 is a Heywood case where StatsPAI follows R's
 bound.** Full report: [`parity/PARITY.md`](parity/PARITY.md). Notes on
 StatsPAI, in Chinese:
-[`StatsPAI问题汇总-tsay-analysis-financial-time-series.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-analysis-financial-time-series.md).
+[`StatsPAI问题汇总-tsay-analysis-financial-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-analysis-financial-time-series-done.md).
 
 ## Run it
 

@@ -13,7 +13,7 @@ against Stata 18, one number at a time.
 
 **Parity with Stata: 79 of 84 results identical, 5 MCMC posteriors within Monte Carlo error (🎲), none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-gelman-hill-vehtari-ros.md`](../../StatsPAI-problems/StatsPAI问题汇总-gelman-hill-vehtari-ros.md).
+[`StatsPAI问题汇总-gelman-hill-vehtari-ros-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gelman-hill-vehtari-ros-done.md).
 🎲 marks MCMC output: posterior means of StatsPAI and Stata agree within
 three Monte Carlo standard errors of their difference, with the same data,
 model and prior on both sides.

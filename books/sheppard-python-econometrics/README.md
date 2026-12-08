@@ -8,7 +8,7 @@ checked against Stata 18, one number at a time.
 
 **Parity with Stata: 57 of 59 results identical (✅), 1 ⚠️, 1 ❌.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-sheppard-python-econometrics.md`](../../StatsPAI-problems/StatsPAI问题汇总-sheppard-python-econometrics.md).
+[`StatsPAI问题汇总-sheppard-python-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-sheppard-python-econometrics-done.md).
 
 ## Run it
 

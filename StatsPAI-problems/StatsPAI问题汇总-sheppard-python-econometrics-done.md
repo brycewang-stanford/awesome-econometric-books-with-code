@@ -18,6 +18,17 @@
   `"newey"`）、`sp.pwcorr`、`sp.spearman`、`sp.ktau`、`sp.glm`、`sp.arima`、`sp.nls`、`sp.garch`、
   `sp.gmm`。估计值和标准误在所有比较项上都与 Stata 一致；唯一的 ❌ 是 `sp.arima` 的样本量口径（D1）。
 
+## 处理结果（StatsPAI main，2026-12-08）
+
+本报告 3 条逐条处理完毕：E1 已修，D1、D2 此前已修（已随 1.48.0 发布）；缺少的功能本轮不做。测试在 `tests/test_book_dec08b_gmm.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| E1 | 已修（StatsPAI fec0af85f，未发布） | 原因如报告：Gauss-Newton 在这个小残差、52 个矩的问题上线性收敛，步长停在 1e-10 量级，目标函数已不能再降。现在 Gauss-Newton 下降量低于目标函数的舍入（1e-12 相对）时也判为收敛，迭代路径不变，估计值逐位不变；本例 `converged=True`，J 44.3554 不变。真正未收敛时发 `ConvergenceWarning` |
+| D1 | 此前已修 | `ARIMAResult.n_used` 已随 1.48.0 发布 |
+| D2 | 此前已修 | `sp.gmm` 保存协方差，`vcov()` / `sp.test` / `sp.nlcom` 可用，已随 1.48.0 发布 |
+| 缺少的功能 | 部分已有 | 单样本 `sp.ksmirnov(..., cdf=)` 已随 1.48.0 发布；回归残差的长期方差可用 `sp.lrvar(resid, kernel='bartlett', bandwidth=L)` 计算；分布对象和 gamma 等分布的 ML 拟合本轮不开发 |
+
 | 编号 | 问题（一句话） | 类别 | 章节 |
 |---|---|---|---|
 | E1 | `sp.gmm` 两步估计在非线性、过度识别的矩条件下报告 `converged=False`，没有任何警告，而估计值已经在最小值处（同一权重下目标函数 0.04323138，与收紧容差后的 Stata `gmm` 相同）。**主分支仍然如此** | 收敛标志 | 31 |

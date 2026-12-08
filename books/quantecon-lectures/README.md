@@ -12,7 +12,7 @@ number at a time.
 
 **Parity with Stata: 38 of 38 results identical (✅).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-quantecon-lectures.md`](../../StatsPAI-problems/StatsPAI问题汇总-quantecon-lectures.md).
+[`StatsPAI问题汇总-quantecon-lectures-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-quantecon-lectures-done.md).
 
 ## Run it
 

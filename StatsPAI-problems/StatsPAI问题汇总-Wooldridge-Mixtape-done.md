@@ -27,6 +27,14 @@
 | B6 | 不改 | 见原条目 |
 | B8 | 无需再改 | 现象二是 Stata 的行为，现象三已撤销 |
 
+**后续（2026-12-08）**：C1–C3 已随 1.48.0 发布。C8 在 StatsPAI main 上完成（0b2d0a03c..0ac46a413，随 1.49 发布）：
+- heckman / heckprobit / betareg / frontier 家族的常数项统一为 `Intercept`，选择方程为 `select:Intercept`；
+- zip / zinb / hurdle / biprobit / etregress / ivprobit / ivtobit 统一为 `方程:变量` 写法（如 `inflate:z`、`count:x`、`eq1:x`）；
+- heckman 两步法的 `lambda (IMR)` 改为 Stata 的 `mills:lambda`；
+- 旧名带 `DeprecationWarning` 保留到 1.50，Stata 写法 `[select]_cons` 在 `sp.test` 中照常可用。
+
+heckman MLE 的 `params` 保留 `rho`、`sigma`、`lambda` 三行（与 Stata 输出表一致）。时间序列和多层模型保留 `_cons`：前者的约束语法用 `[y1]_cons`，后者的 `_cons` 也是随机截距的名字。C9 维持不改。本报告无未决项。
+
 ## 总体结果
 
 | 教材 | 范围 | 与 Stata 一致 | 不一致 |

@@ -16,6 +16,18 @@
   `sp.bayes_regress`（normal、logit、poisson，含 offset）的后验均值与 Stata `bayes:` 在三倍 MCSE 内。
   下面只有口径问题和缺功能。
 
+## 处理结果（StatsPAI main，2026-12-08）
+
+本报告 4 条逐条处理完毕：3 条此前已修（已随 1.48.0 发布），1 条记为计划项未做；缺少的功能本轮不做。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| A1 | 未做（计划项） | 原因确认：patsy 把纯分类项排在数值项之前，`sp.feols`（自带解析器）已是公式顺序。改成公式顺序会改变几乎所有公式估计器的系数顺序（数值不变），按位置读系数的代码会受影响，共线时丢哪一列也会变，所以要走 MIGRATION、在一个小版本里集中做并重录 Track A。改法已写进 StatsPAI `docs/dev/modules/formulas_covariates.md` |
+| B1 | 此前已修 | 常数项统一为 `Intercept`，已随 1.48.0 发布 |
+| B2 | 此前已修 | `sp.ivreg` 的顺序为 Intercept、内生、外生，已随 1.48.0 发布 |
+| B3 | 此前已修 | `model_info['ancillary']` 给出 `/lnalpha` 与 `alpha`，已随 1.48.0 发布 |
+| 缺少的功能 | 未做 | PSIS-LOO、robit、贝叶斯 GAM、自定义 Stan 似然、马蹄先验、`arm::matching` 规则、brms 联合 IV：本轮不开发，保留记录 |
+
 | 编号 | 问题（一句话） | 类别 | 章节 |
 |---|---|---|---|
 | A1 | 公式中的分类变量项总被排在数值变量之前（`weight ~ c_height + male + C(ethnicity)` 给出 Intercept, C(ethnicity)…, c_height, male），与 R `lm` 和 Stata 按公式顺序排列不同 | 口径（项的顺序） | 10, 12 |

@@ -16,6 +16,16 @@
 本书没有发现 StatsPAI 算错数值或标准误的情况：所有能与 Stata 对照的结果都一致到 1e-4 以内。
 下面只有两条约定 / 易误用的问题，以及缺少的功能。
 
+## 处理结果（StatsPAI main，2026-12-08）
+
+本报告 2 条问题逐条处理完毕，都已修；缺少的功能本轮不做。测试在 `tests/test_book_dec08b_reports.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| B1 | 已修（StatsPAI fec0af85f，未发布） | `mspe_period=slice(1985, 1993)` 现在是闭区间，和 `special_predictors` 里的 `slice` 同义（Stata `mspeperiod(1985(1)1993)`）。两元素元组仍按两个时期读（改成区间会悄悄改变已有调用的结果），但两端之间还有数据中的时期时发 `UserWarning`，指出只用了两期并给出 `slice` 写法。docstring 已写明。得克萨斯例子用 `slice(1985, 1993)` 得到 6: .408、17: .360、22: .122、12: .109，与 Stata 一致 |
+| B2 | 已修（StatsPAI fec0af85f，未发布） | 默认 p 值保持 `b / m`（与 Stata `permute` 相同）。结果新增 `p_value_plus_one` / `p_one_sided_plus_one` = `(b + 1) / (m + 1)`（Phipson 和 Smyth 2010，已按两个渠道核验并加入 paper.bib）和 `enumerated`；全部枚举时两者相等。Thornton 例子 `n_perm=1000` 时 `p_one_sided_plus_one` 为 1/1001 |
+| 缺少的功能 | 未做 | 偏差校正合成控制、`twostepweakiv` 的 K / LC 检验、`aggte(type='dynamic')` 的 Pre_avg：本轮不开发，保留记录 |
+
 | 编号 | 问题（一句话） | 类别 | 章节 |
 |---|---|---|---|
 | B1 | `sp.synth(mspe_period=(1985, 1993))` 被当作"只有 1985 和 1993 两年"，不是区间；照 Stata `mspeperiod(1985(1)1993)` 的写法传入会静默得到另一组权重（得克萨斯：州 6 的权重 0.514，正确为 0.408） | 易误用，无提示 | 11 |

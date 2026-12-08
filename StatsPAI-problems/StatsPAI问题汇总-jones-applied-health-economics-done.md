@@ -35,7 +35,7 @@
 | A2 | 已修（StatsPAI 495cad4e2，未发布） | ⚠️ correctness fix。`sp.panel(method="re")` 的 Swamy–Arora 改用缩放后的秩判断，组均值恒为 0 的离差列不再计入自由度。辅助 RE 模型 M2 SE .0050642、D2 .0020880，与 Stata 一致（原来 .0051316 / .0020814） |
 | A3 | 此前已修 | 主分支 `sp.clogit` 用精确条件似然，widowed −0.3154142，N 18715，与 Stata 一致 |
 | A4 | 未做 | 原因还没查明，留待后续一轮。age 0.050228、covmem 0.079302 与之前相同 |
-| A5 | 已修（StatsPAI 495cad4e2，未发布） | 速度主分支已解决（48,540 个观测、24 个积分点约 5.8 s，与 Stata 一致）。本轮新增 `sp.panel_probit(formula=)`（支持 `C()` 因子），`sp.margins` 在 `panel_probit` 之后就是 Stata `predict(pu0)` 的尺度：x .216891218820961（SE .0244252891503512）、1.g .126333489458437、2.g .276441817013183，与 Stata `xtprobit` + `margins, dydx(*) predict(pu0)` 一致。负责人决定（2026-12-08）：`sp.margins(predict="pu0")` 也接受，等于默认刻度（StatsPAI 提交待定） |
+| A5 | 已修（StatsPAI 495cad4e2，未发布） | 速度主分支已解决（48,540 个观测、24 个积分点约 5.8 s，与 Stata 一致）。本轮新增 `sp.panel_probit(formula=)`（支持 `C()` 因子），`sp.margins` 在 `panel_probit` 之后就是 Stata `predict(pu0)` 的尺度：x .216891218820961（SE .0244252891503512）、1.g .126333489458437、2.g .276441817013183，与 Stata `xtprobit` + `margins, dydx(*) predict(pu0)` 一致。负责人决定（2026-12-08）：`sp.margins(predict="pu0")` 也接受，等于默认刻度（StatsPAI 63d38f67f，未发布） |
 | B1 | 已修（StatsPAI 495cad4e2，未发布） | 默认初值仍是 1（有文档）。新增标量写法 `start=0`，把所有参数设为 0（Stata `nl` 的默认）；初值处 SSR 溢出时报错改说溢出并建议 `start=0`，不再说“不可识别”。书中数据 `start=0` 时 `_cons` 9.018719 |
 | C1 | 未做 | 新功能（三方程以上的多元 probit），留待后续一轮 |
 | C2 | 未做 | 新功能（广义 gamma、EEE、`sp.fmm` 的 gamma 分量），留待后续一轮 |

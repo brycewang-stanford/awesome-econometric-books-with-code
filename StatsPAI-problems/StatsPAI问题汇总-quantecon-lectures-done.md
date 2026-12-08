@@ -16,6 +16,19 @@
   `sp.kalman_filter`、`sp.esttab`。这些函数在本书所有例子上都与 Stata 一致，**没有发现数值错误**。
   下面是口径和接口上的不便，以及缺少的功能。
 
+## 处理结果（StatsPAI main，2026-12-08）
+
+本报告 5 条逐条处理完毕：3 条已修，2 条此前已修（已随 1.48.0 发布）；缺少的功能本轮不做。测试在 `tests/test_book_dec08b_reports.py` 和 `tests/test_book_dec08b_gmm.py`。
+
+| 编号 | 结果 | 说明 |
+|---|---|---|
+| D1 | 已修（StatsPAI fec0af85f，未发布） | 回归类和受限因变量类结果新增 `.log_likelihood` 属性（Stata `e(ll)`），依次读 `diagnostics['Log-Likelihood']`、`diagnostics['log_likelihood']`、`model_info['ll']`；时间序列结果原来就有。`sp.poisson`、`sp.ologit`、`sp.truncreg`、`sp.tobit` 都能用同一个名字取。不是极大似然估计的结果没有这个属性（`hasattr` 为 False） |
+| D2 | 已修（StatsPAI fec0af85f，未发布） | 默认值不变（`small=True`）。`sp.ivreg` 的 docstring 现在写明 `small` 经 `**kwargs` 传给 `sp.iv`，并说明与 Stata `ivregress 2sls` 默认对照时要写 `small=False` |
+| D3 | 已修（StatsPAI fec0af85f，未发布） | `J_stat` 不变（估计时的权重，= Stata `estat overid`）。新增 `J_stat_reestimated` / `J_p_reestimated`（S 在最终估计处重估）：NLAG=1 时 1.7704，与讲义的约 1.77 一致。更正：报告说 R `gmm::gmm` 的 J 也用重估的 S，实测不是。R 4.5.2、gmm 1.9.1 的 `specTest` 与 `J_stat` 一致到 2e-11（同一初始权重），即 R 和 Stata 都用估计时的权重 |
+| E1 | 此前已修 | 已随 1.48.0 发布 |
+| E2 | 此前已修 | 已随 1.48.0 发布 |
+| 缺少的功能 | 未做 | 离散 Riccati 稳态解、gamma / 对数正态 / Pareto 的 ML 拟合（`sp.fit_distribution` 目前只有 normal / t / 偏 t / GED）、自定义先验的贝叶斯 AR(1)：本轮不开发，保留记录 |
+
 | 编号 | 问题（一句话） | 类别 | 章节 |
 |---|---|---|---|
 | D1 | 对数似然存放的位置不统一：`sp.poisson` 在 `model_info["ll"]`，`sp.ologit` 在 `model_info["log_likelihood"]`（主分支两个键都有），`sp.truncreg` 只在 `diagnostics["log_likelihood"]`；结果对象没有统一的 `.log_likelihood` 属性 | 接口不一致 | 2, 4 |
