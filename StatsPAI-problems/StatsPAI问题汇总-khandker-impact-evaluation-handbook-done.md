@@ -32,7 +32,7 @@
 |---|---|---|
 | B1 | 不是问题 | `attnd` 把倾向得分存成 float，两个距离只差约 1e-8 时可能选中按双精度更远的对照；StatsPAI 按双精度选更近的对照，是对的 |
 | C1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.pscore` 新增 `weights=`（加权 probit）和预先算好的得分输入 `pscore=`。与 Stata `probit d x1 x2 [pw=w]` 一致：x1 系数 .566051453821166（SE .110558082864456），ll −331.502946368943，5 个块的计数全对 |
-| C2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.match(method="nnmatch", weights=)` 移植 SSC `nnmatch.ado` 1.3.1 的 `[pw=]` 规则（按权重累计到 m 并含并列、加权插补、加权 K_m、加权方差与偏差校正）。23 组 Stata 18 运行（ATT / ATE / ATC、m = 1–4、robust 与 iid、sample 与 population、`biasadj`、`metric(maha)`、大量并列）全部一致到约 1e-14，例如 ATT m(1) robust(2) population：b 1.237886002886，se .271686492512072。单位权重时与不加权结果完全相同 |
+| C2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.match(method="nnmatch", weights=)` 移植 SSC `nnmatch.ado` 1.3.1 的 `[pw=]` 规则（按权重累计到 m 并含并列、加权插补、加权 K_m、加权方差与偏差校正）。23 组 Stata 18 运行（ATT / ATE / ATC、m = 1–4、robust 与 iid、sample 与 population、`biasadj`、`metric(maha)`、大量并列）全部一致到约 1e-14，例如 ATT m(1) robust(2) population：b 1.237886002886，se .271686492512072。单位权重时与不加权结果完全相同。负责人决定（2026-12-08）：nnmatch 的 `weights=` 按 ado 当作概率权重，加权方差保留 ado 的 K²+2K−K'，以与 ado 逐位一致 |
 | C3 | 部分修复（StatsPAI 495cad4e2，未发布） | `sp.xtivreg(method="fe")` 计算 Davidson–MacKinnon 检验，存进 `model_info["dmexog"]`，`sp.estat(fit, "endogenous")` 返回它。与 SSC `dmexogxt` 一致到 1e-10：4.536934924644772，F(2,101)，p .01297703572395。xtivreg 的 re / be / fd 之后调用会报 `MethodIncompatibility`，不再返回误导的错误字典。子集形式 `dmexogxt varlist`（IV 扩充回归的卡方）没有做，留待后续 |
 | C4 | 已修（StatsPAI 495cad4e2，未发布） | `sp.psmatch2` 新增抽样权重参数，与 Stata 一致：1.61745222929936（SE .22382685960004） |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |

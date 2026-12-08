@@ -53,7 +53,7 @@
 | C1b | 已修 | `sp.margins` 新增 `expression=`（`xb()` / `predict()` 与 exp、ln、normal、invlogit 等函数的组合，或一个函数）。at()、dydx、eydx、atmeans 及与 unconditional 组合时，与 Stata `margins, expression()` 一致到 1e-10。logit 之后 `predict()*(1-predict())` 的点估计与 Stata 相对差 9e-5，来自 Stata 的数值导数，我们的值等于解析值 |
 | C3b | 已修 | 新增 `sp.hetregress`（ML 与两步法）。ML 与 robust 与 Stata `hetregress` 一致到 1e-6，twostep 到 1e-8，LR 为 43.57 |
 | C3f | 已修 | `sp.three_sls(method="2sls")` 对应 `reg3, 2sls`，dfk / small 默认和 nodfk / nosmall 两种设定都与 Stata 一致到 1e-10。与 Stata 一样，跨方程协方差为 0 |
-| C11 | 待定 | 统一列名要走弃用流程，需要负责人决定，本轮没有分派 |
+| C11 | 不改（2026-12-08 决定） | 统一列名要走弃用流程，需要负责人决定，本轮没有分派。负责人决定（2026-12-08）：不统一列名，避免破坏现有代码 |
 | C1a、C3a、C3c、C3d | 无需处理 | 已撤销 |
 
 ## 总体结果

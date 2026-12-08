@@ -40,7 +40,7 @@
 |---|---|---|
 | A1 | 已修（StatsPAI 495cad4e2，未发布） | ⚠️ correctness fix。`sp.zinb` 另从 NB2 拟合出发再试两组初值（带零膨胀、或零的 logit），取最好的；`sp.zip_model` 同样从 Poisson 拟合出发。书中数据 ll −2811.328781763（Stata −2811.32878179），[inflate]_cons 2.4845（Stata 2.4843，SE 2.43，是平坦方向），lnalpha −0.46968（Stata −0.469686） |
 | A2 | 此前已修 | 主分支 `brant_test` 已是 Brant 检验：总体 χ² 14.161823，df 8，p .0776，与 Stata / R `brant` 一致 |
-| B1 | 已修（StatsPAI 495cad4e2，未发布） | ⚠️ correctness fix。`sp.power_ols` 默认改用精确非中心 F，`test="z"` 保留旧的正态近似。n=100、1 个协变量时 0.600239，等于 Stata `power rsquared` 的 0.600238902390（原来 0.600124） |
+| B1 | 已修（StatsPAI 495cad4e2，未发布） | ⚠️ correctness fix。`sp.power_ols` 默认改用精确非中心 F，`test="z"` 保留旧的正态近似。n=100、1 个协变量时 0.600239，等于 Stata `power rsquared` 的 0.600238902390（原来 0.600124）。负责人决定（2026-12-08）：认可默认改为精确 F |
 | C1 | 此前已修 | 主分支有 `sp.fitstat(result)`，给出 Cox–Snell（r2_ml）、Nagelkerke（r2_cu）、Tjur 等伪 R²（上一轮加入，尚未发布） |
 | C2 | 未做 | 新功能（有序模型的拟合优度检验），留待后续一轮 |
 | C3 | 已修（StatsPAI 495cad4e2，未发布） | 过度离散检验 `sp.dispersiontest` 主分支已有。本轮新增 `sp.check_zeroinflation`：Poisson 与 R performance 0.16.0 一致（观测 106，预测 63），NB2 与 MASS 一致（94.7075844453），NB1 与 Stata `predict pr(0)` 一致（93.6061361） |

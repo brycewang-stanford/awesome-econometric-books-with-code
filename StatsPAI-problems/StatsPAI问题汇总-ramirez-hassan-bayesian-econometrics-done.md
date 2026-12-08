@@ -29,13 +29,13 @@
 
 ## 处理结果（StatsPAI main，2026-12-08）
 
-本报告的 13 条逐条处理完毕：7 条已修，1 条部分修复，5 条未做；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec08_ramirez.py` 和 `tests/reference_parity/test_ramirez_bayes_conjugate_parity.py`。
+本报告的 13 条逐条处理完毕：7 条已修，1 条部分修复，4 条未做，1 条不改（2026-12-08 决定）；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec08_ramirez.py` 和 `tests/reference_parity/test_ramirez_bayes_conjugate_parity.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
-| B1 | 已修（StatsPAI 495cad4e2，未发布） | 不只是约定差异：截距方差漏乘了经斜率传过来的收缩因子 g/(1+g)。修后与 Stata `bmaregress` 的 `e(V_bma)` 一致到 1e-9，书中截距 post_sd 由 0.033854 变为 0.033842。顺带修了 `always=` 列顺序与公式不同时后验均值互换的问题。Stata 对 always 项也加 g-prior，StatsPAI 用平坦先验，已写进 docstring，是否加选项留给负责人决定 |
-| B2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.nbreg(...).model_info["ancillary"]` 给出 `/lnalpha` 与 `alpha`（NB1 为 `/lndelta`、`delta`）的系数、标准误和区间，summary 也打印。NB2：/lnalpha −0.45875538，SE 0.34669335，与 Stata 一致到 1e-6。`params` 不变，是否把 alpha 放进 `params` 留给负责人决定。顺带修了「LR test vs Poisson」：原来用 NB 的均值算 Poisson 似然，现为 24.697284901，等于 Stata `e(chi2_c)` |
-| B3 | 未做 | 参数名 `eq1.` / `eq2.` 改成因变量名会改变现有输出的键，需要走弃用流程，留给负责人决定 |
+| B1 | 已修（StatsPAI 495cad4e2，未发布） | 不只是约定差异：截距方差漏乘了经斜率传过来的收缩因子 g/(1+g)。修后与 Stata `bmaregress` 的 `e(V_bma)` 一致到 1e-9，书中截距 post_sd 由 0.033854 变为 0.033842。顺带修了 `always=` 列顺序与公式不同时后验均值互换的问题。Stata 对 always 项也加 g-prior，StatsPAI 用平坦先验，已写进 docstring，是否加选项留给负责人决定。负责人决定（2026-12-08）：always 项暂不加 g 先验选项，差异已写入文档 |
+| B2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.nbreg(...).model_info["ancillary"]` 给出 `/lnalpha` 与 `alpha`（NB1 为 `/lndelta`、`delta`）的系数、标准误和区间，summary 也打印。NB2：/lnalpha −0.45875538，SE 0.34669335，与 Stata 一致到 1e-6。`params` 不变，是否把 alpha 放进 `params` 留给负责人决定。顺带修了「LR test vs Poisson」：原来用 NB 的均值算 Poisson 似然，现为 24.697284901，等于 Stata `e(chi2_c)`。负责人决定（2026-12-08）：alpha 不放进 `params`，在 `model_info["ancillary"]` |
+| B3 | 不改（2026-12-08 决定） | 参数名 `eq1.` / `eq2.` 改成因变量名会改变现有输出的键，需要走弃用流程，留给负责人决定。负责人决定（2026-12-08）：保持 `eq1.` / `eq2.`，改名会改变现有输出的键（Track A 91 号模块依赖） |
 | C1 | 未做 | 备选项特定变量的贝叶斯多项 logit / probit 是较大的新功能，推迟到以后的轮次 |
 | C2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.bvar(prior="conjugate")` 给出闭式共轭 Normal–Wishart 后验（matrix-t 区间、边际似然），`prior="normal-wishart"` 用 Gibbs 做独立 Normal–Wishart 先验；先验均值用已有的 `prior_mean=`。与 R bvartools 同数据 10 万次抽样相比，后验均值在合成 MCSE 的 4 倍以内（L1.gdp 0.56260 对 0.56216）。Minnesota 默认逐位不变 |
 | C3 | 已修（StatsPAI 495cad4e2，未发布） | `sp.stochvol(covariates=, beta_prior=)`，对应 R `stochvol::svsample(designmatrix=)`。书中 §8.3 的设计（T = 1250）上与 stochvol 3.2.9 的后验均值差 ≤ 0.06 个后验 sd，差距来自 7 分量与 10 分量混合近似的不同 |

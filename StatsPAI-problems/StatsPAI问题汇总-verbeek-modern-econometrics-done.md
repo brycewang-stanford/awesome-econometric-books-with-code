@@ -27,7 +27,7 @@
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
-| B1 | 已补文档（StatsPAI 495cad4e2，未发布） | `nobs` 不变。`method="be"` 的 `summary()` 现在注明 nobs 是个体数、Stata `e(N)` 是观测数，并指向 `model_info["n_rows"]` / `["n_groups"]`，docstring 同样写明。是否改 `nobs` 留给负责人决定 |
+| B1 | 已补文档（StatsPAI 495cad4e2，未发布） | `nobs` 不变。`method="be"` 的 `summary()` 现在注明 nobs 是个体数、Stata `e(N)` 是观测数，并指向 `model_info["n_rows"]` / `["n_groups"]`，docstring 同样写明。是否改 `nobs` 留给负责人决定。负责人决定（2026-12-08）：`nobs` 保持个体数，与 R plm 2.6.7 的 `nobs()` 相同（Grunfeld 给 10 而不是 200）；Stata `e(N)` 的行数在 `model_info["n_rows"]` |
 | C1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.oprobit("y ~ 1")`、`oprobit(y=, x=[])` 和 `sp.ologit("y ~ 1")` 只估计切点。书中 wtp 数据的切点 −.2683089、−.1208042、.8931163，与 Stata 一致 |
 | D1 | 已修（StatsPAI 495cad4e2，未发布） | ologit、oprobit、mlogit、clogit 的 `diagnostics` 改用 `sp.logit` 的键名（`Pseudo R-squared`、`Log-Likelihood`、`Log-Lik. (null)`、`LR chi2`、`Prob > chi2`、`AIC`、`BIC`），`model_info` 加了 `ll`、`ll_null`、`lr_chi2` 等。旧键名仍可读，带 `DeprecationWarning`。与 Stata 一致：`ologit y x1 x2` 的 chi2 47.018894627860，ll_0 −102.8115794209 |
 | D2 | 已补文档（StatsPAI 495cad4e2，未发布） | patsy 把分类项排在数值项之前，是 patsy 的约定，按名称取系数不受影响。说明已写进 `docs/guides/stata_defaults.md`（公式项的顺序一节），建议按名称取系数 |

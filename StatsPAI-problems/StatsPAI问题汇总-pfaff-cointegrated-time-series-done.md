@@ -35,12 +35,12 @@
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | B1 | 已修（StatsPAI 495cad4e2，未发布） | ⚠️ correctness fix。`sp.vec` 的标准误除数改为 T − floor(n_params/K)，即 Stata `_vecu.ado` 的规则。UKpppuip（K=5、r=2、`lags(2)`、trend c）的 `_se[D_p1:L._ce1]` .01359641105333549，Stata .0135964110533338（原来 .013465）；ts_coint 上五种 trend 的 SE 与 Stata `vec` 一致到 1e-10，`beta_se` 也随之改正。二变量、三变量系统不变 |
-| B2 | 部分修复（StatsPAI 495cad4e2，未发布） | ARMA(3,2) 在 npext 上仍返回 −47.163492，与 R `arima(method="ML")` 完全相同。Stata 的 −44.032579 是 MA 根在单位圆上的极大值；新加的“公因子脊”起点能找到它（1e-6），现在记进 `model_info["boundary_maximum"]` 并发 `AssumptionWarning`，不再没有提示。是否采用边界极大值留给负责人决定：模拟中采用会让 40 个内点真值的拟合里 9 个跑到 θ = −1 的退化点 |
+| B2 | 部分修复（StatsPAI 495cad4e2，未发布） | ARMA(3,2) 在 npext 上仍返回 −47.163492，与 R `arima(method="ML")` 完全相同。Stata 的 −44.032579 是 MA 根在单位圆上的极大值；新加的“公因子脊”起点能找到它（1e-6），现在记进 `model_info["boundary_maximum"]` 并发 `AssumptionWarning`，不再没有提示。是否采用边界极大值留给负责人决定：模拟中采用会让 40 个内点真值的拟合里 9 个跑到 θ = −1 的退化点。负责人决定（2026-12-08）：不采用边界极大值，保留与 R 一致的内点解；边界解在 `model_info["boundary_maximum"]`，差距大时发警告 |
 | B3 | 不是问题 | 有意的默认值，docstring 写明 `sigma_df="ml"` 用 T、`sigma_df="unbiased"` 是 Stata 的口径 |
 | C1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.vec`、`sp.johansen` 和 `sp.johansen_lrtest` 新增 `exog=` 和 `season=`。与 urca `ca.jo(season=4, ecdet="const")` 在 denmark 上一致（max-eig 30.08745143783，V[,1] 一致到 1e-9），与 Stata `vec ..., sindicators()`（ll −1535.21982354508）和 `vecrank, sindicators()` 的迹统计量一致 |
 | C2 | 未做 | 新功能（SVEC、`bh6lrtest`、`cajolst`），留待后续一轮 |
 | C3 | 部分修复（StatsPAI 495cad4e2，未发布） | 新增 `VARResult.arch_test`（Canada VAR(2) 538.889684101，等于 vars `arch.test`）、`VARResult.instant_causality`（3.27057660535，等于 `causality()$Instant`）、`VARResult.fluctuation_test`（OLS 波动检验，e 2.41221331014，等于 `stability(type="fluctuation")` + `sctest`）和 `VECResult.arch_test`（denmark 194.958936703）。`VECResult.normality_test` 主分支已有。VEC 的波动检验没有做，留待后续 |
-| C4 | 部分修复（StatsPAI 495cad4e2，未发布） | 新增 `sp.unitroot(test="ers")`（ERS 点最优检验），与 `urca::ur.ers(type="P-test")` 一致（Canada prod 16.903081140688538）；Phillips–Ouliaris 主分支已有。Schmidt–Phillips 没做：urca `ur.sp` 的长期方差权重 (2(l−j)/l)² 看起来有误，又拿不到原文核对，留给负责人决定。HEGY 没做：需要 `uroot` 的响应面 p 值（GPL 源码）或自己做模拟 |
+| C4 | 部分修复（StatsPAI 495cad4e2，未发布） | 新增 `sp.unitroot(test="ers")`（ERS 点最优检验），与 `urca::ur.ers(type="P-test")` 一致（Canada prod 16.903081140688538）；Phillips–Ouliaris 主分支已有。Schmidt–Phillips 没做：urca `ur.sp` 的长期方差权重 (2(l−j)/l)² 看起来有误，又拿不到原文核对，留给负责人决定。HEGY 没做：需要 `uroot` 的响应面 p 值（GPL 源码）或自己做模拟。负责人决定（2026-12-08）：Schmidt-Phillips 与 HEGY 不做，没有可核对的非 GPL 参考 |
 | C5 | 此前已修 | 主分支 `sp.jarque_bera(x)` 对单个序列可用，等于 `scipy.stats.jarque_bera` |
 | C6 | 此前已修 | 主分支有 `sp.arfima`（精确 ML 与 Stata `arfima` 一致；Whittle）和 `sp.gph`（`fdGPH`）。R/S、`fdSperio` 和 ARFIMA 模拟器仍没有，留待后续 |
 | C7 | 已修（StatsPAI 495cad4e2，未发布） | `sp.arima` 新增 `ic="aicc"` / `"aic"` / `"bic"`（默认 aicc），用于 `auto=True` 的选择。在三个准则选出不同模型的种子序列上，与 R forecast 9.0.2 `auto.arima(y, ic=, stepwise=FALSE, approximation=FALSE)` 的阶数、均值项、对数似然和准则值一致到 1e-6 |

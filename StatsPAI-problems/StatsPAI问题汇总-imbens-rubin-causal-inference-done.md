@@ -35,7 +35,7 @@
 | C3 | 已修（StatsPAI 495cad4e2，未发布） | 新增 `sp.ps_select`，实现 Imbens–Rubin 的逐步设定算法（一次项 LR > `C_lin`、二次项 LR > `C_qua`）。与 Stata 18 循环一致：11 个 LR 统计量，loglik −210.227803021253，系数相对差 1e-6 |
 | C4 | 已修（StatsPAI 495cad4e2，未发布） | 新增 `sp.ps_blocks`，实现 Imbens–Rubin 的分层规则。与 Stata 18 一致：各层计数完全相同，score_min 差 1e-6 以内（相对，来自 logit 的收敛容差） |
 | E1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.trimming()` 在返回数据的 `.attrs` 里记下 alpha、gamma、method、n_kept、n_dropped。nsw_dw 上 delta 0.0755585566490443（保留 350 行，处理组 158），与 R PSweight 一致 |
-| E2 | 已补文档（StatsPAI 495cad4e2，未发布） | `sp.principal_strat` 的 docstring 加了 Notes，说明 `n_boot=0` 只给点估计，以及两套份额标签在不依从情形下的含义；`n_boot=0` 时不再发 3 条多余的 bootstrap 警告。键名没有改，要走弃用流程，留给负责人决定 |
+| E2 | 已补文档（StatsPAI 495cad4e2，未发布） | `sp.principal_strat` 的 docstring 加了 Notes，说明 `n_boot=0` 只给点估计，以及两套份额标签在不依从情形下的含义；`n_boot=0` 时不再发 3 条多余的 bootstrap 警告。键名没有改，要走弃用流程，留给负责人决定。负责人决定（2026-12-08）：键名不改 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## C. 缺功能

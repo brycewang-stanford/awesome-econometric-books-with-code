@@ -32,12 +32,12 @@
 |---|---|---|
 | A1 | 已修（StatsPAI 495cad4e2，未发布） | ⚠️ correctness fix。搜索区间两端都检查离差，目标值在区间内没有被穿过时返回 −inf / inf 并发 `UserWarning`（"no finite end"）。pinto 12 对、Γ=3.3 双侧：原来 (−5.84, 10.68)，现在 (−inf, inf)，对应 Stata `rbounds` 的 −99 / 99；Γ=2 的有限区间 (0.325, 4.05) 不变。`sp.weighted_rank(estimates=True)` 的同样问题一并修了 |
 | C1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.rosenbaum_bounds(exact=True)` 用卷积算带符号秩统计量的精确界分布，配合 `estimates=True` 反解区间。werfel 39 对：Γ=1 时 3.1236959330271988e-07，与 R `wilcox.test(exact=TRUE)` 一致到 1e-15；Γ=2 0.000637627439555，Γ=3 0.0110874203663；表 3.3 的位移 0.0935 / 0.0936 处为 0.048590036967826 / 0.050554659057165，与 R 相同 |
-| C2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.weighted_rank(exact=True)` 用精确 U 统计量分数，等于 `DOS2::senU` 的默认精确分数：lead 33 对 (8,5,8) Γ5.8 为 0.049182123159205（R 0.04918212315920556）。默认仍为 `exact=False`，等于 `senU(exact=FALSE)` |
+| C2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.weighted_rank(exact=True)` 用精确 U 统计量分数，等于 `DOS2::senU` 的默认精确分数：lead 33 对 (8,5,8) Γ5.8 为 0.049182123159205（R 0.04918212315920556）。默认仍为 `exact=False`，等于 `senU(exact=FALSE)`。负责人决定（2026-12-08）：默认 `exact=False` 不翻转，R 口径用 `exact=True` |
 | C3 | 未做 | 新功能（Huber M 统计量的敏感性分析 `senm` / `senmCI` / `senmv`），留待后续一轮。位置参数的 Huber M 估计本轮已加（`sp.huber_location`） |
 | C4 | 未做 | 新功能（交叉检验），留待后续一轮 |
 | C5 | 未做 | 新功能（多结局一致性检验和 `planScheffe`），留待后续一轮 |
-| C6 | 部分修复（StatsPAI 495cad4e2，未发布） | 新增公开的 `sp.match_distance`，覆盖 `mahal`（`rank=False`）、`smahal`（默认）、`addcaliper`、`addalmostexact`（`near_exact`）；`sp.full_match` 和 `sp.optimal_match` 接受用户给的距离矩阵。与 DOS2 0.5.2 逐行一致到 1e-13。DOS2 的 `fine` 没有单独做，细平衡可以用 `sp.two_criteria_match(balance=[near_exact])` 实现 |
-| D1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.rosenbaum_stratified(..., align=)` 可选 `mean` / `median` / `huber` / `hl`，默认 `mean` 不变。四种对齐秩与 `senstrat::hodgeslehmann` 逐个相同，`senstrat(method="RK")` 在 Γ=1.5 的 p 值也一致（median 0.00852838772166）。书中 antineoplastic 例子 `align="median"`、Γ=20 得 0.0177326，书为 0.017733 |
+| C6 | 部分修复（StatsPAI 495cad4e2，未发布） | 新增公开的 `sp.match_distance`，覆盖 `mahal`（`rank=False`）、`smahal`（默认）、`addcaliper`、`addalmostexact`（`near_exact`）；`sp.full_match` 和 `sp.optimal_match` 接受用户给的距离矩阵。与 DOS2 0.5.2 逐行一致到 1e-13。DOS2 的 `fine` 没有单独做，细平衡可以用 `sp.two_criteria_match(balance=[near_exact])` 实现。负责人决定（2026-12-08）：`fine` 不实现，细平衡用 `two_criteria_match(balance=[...])` |
+| D1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.rosenbaum_stratified(..., align=)` 可选 `mean` / `median` / `huber` / `hl`，默认 `mean` 不变。四种对齐秩与 `senstrat::hodgeslehmann` 逐个相同，`senstrat(method="RK")` 在 Γ=1.5 的 p 值也一致（median 0.00852838772166）。书中 antineoplastic 例子 `align="median"`、Γ=20 得 0.0177326，书为 0.017733。负责人决定（2026-12-08）：默认 `align="mean"` 不翻转，`senstrat` 口径用 `align="median"` |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## A. 算错的数值

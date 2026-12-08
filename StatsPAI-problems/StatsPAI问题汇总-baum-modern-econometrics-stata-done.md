@@ -30,7 +30,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 16 条逐条处理完毕：14 条已修，1 条待定，1 条此前已修；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_postest.py`、`tests/test_book_dec05_count.py` 和 `tests/test_book_dec05_stats.py`。
+本报告的 16 条逐条处理完毕：14 条已修，1 条不改（2026-12-08 决定），1 条此前已修；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_postest.py`、`tests/test_book_dec05_count.py` 和 `tests/test_book_dec05_stats.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -39,7 +39,7 @@
 | A3 | 此前已修 | `sp.tobit` 的 `model_info["log_likelihood"]` 现为 −3349.96849，与 Stata `e(ll)` 一致 |
 | A4 | 已修 | ⚠️ correctness fix。`sp.sureg` 的 Breusch–Pagan 统计量改用加权所用的残差相关（两步法为逐方程 OLS 残差）。klem 数据上 25.6469 变为 12.0566，与 Stata `sureg, corr` 一致 |
 | B1 | 已修 | 展开后没有列的项（单一水平的文本列、常数的 `C(t)`）发 `AssumptionWarning` 并点名，拟合照常。没调用的方法等非数据对象放进公式时直接报错 |
-| B2 | 待定 | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定 |
+| B2 | 不改（2026-12-08 决定） | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定。负责人决定（2026-12-08）：`nobs` 保持个体数，与 R plm 2.6.7 的 `nobs()` 相同（Grunfeld 给 10 而不是 200）；Stata `e(N)` 的行数在 `model_info["n_rows"]` |
 | B3 | 已修 | `sp.xtsum` 的变量表含面板变量时不再报错，`id` 的 sd_b 8.80340843、sd_w 0，与 Stata 一致 |
 | C1 | 已修 | `sp.margins` 新增 `slope="eyex"` / `"eydx"` / `"dyex"`，ame 与 mem 都支持。logit 后 eyex ame 0.6328862988（se 0.1257822548），与 Stata 一致 |
 | C2 | 已修 | `sp.margins` 新增 `vce="unconditional"`。logit、probit、poisson（robust 或聚类）和 regress robust 之后与 Stata 18 `margins, vce(unconditional)` 一致到约 1e-10，nbreg 约 1e-6（ML 停止规则）。非稳健的拟合会报错，与 Stata 的 r(322) 一致 |

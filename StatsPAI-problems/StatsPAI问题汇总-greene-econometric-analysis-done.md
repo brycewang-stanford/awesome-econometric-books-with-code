@@ -42,7 +42,7 @@
 | B2 | 已补文档（StatsPAI 495cad4e2，未发布） | `sp.iv` 的模块 docstring 和 `_dispatch` 的 docstring 写明了 `small=`、`robust` / `vce`、`cluster` 和 `weights_as`。`small` 进函数签名属代码改动，留待后续 |
 | B3 | 已修（StatsPAI 495cad4e2，未发布） | `rhs=True` 配 hettest 时等于 `variables="rhs"`，与其他 `variables=` 同用或用在 reset / hettest / all 以外的检验时报错。默认不变；Stata 默认写法是 `variables="fitted", version="normal"`，得 1.81247465570246。`estat hettest, rhs` 的 5.19776293159003、`, rhs iid` 的 3.89255838665916 也一致 |
 | B4 | 此前已修 | 主分支有 `base_value=`，按取值指定基准类；`base=` 给了不合适的值时报错并指向 `base_value=` |
-| B5 | 已补文档（StatsPAI 495cad4e2，未发布） | `nobs` 不变。`method="be"` 的 `summary()` 现在注明 nobs 是组数、Stata `e(N)` 是观测数，并指向 `model_info["n_rows"]` / `["n_groups"]`，docstring 同样写明。是否改 `nobs` 留给负责人决定 |
+| B5 | 已补文档（StatsPAI 495cad4e2，未发布） | `nobs` 不变。`method="be"` 的 `summary()` 现在注明 nobs 是组数、Stata `e(N)` 是观测数，并指向 `model_info["n_rows"]` / `["n_groups"]`，docstring 同样写明。是否改 `nobs` 留给负责人决定。负责人决定（2026-12-08）：`nobs` 保持个体数，与 R plm 2.6.7 的 `nobs()` 相同（Grunfeld 给 10 而不是 200）；Stata `e(N)` 的行数在 `model_info["n_rows"]` |
 | B6 | 此前已修 | 主分支 `model_info` 有 `n_cases`（210）和 `n_rows`（840）。`nobs` 保持决策者数，不改 |
 | C1 | 此前已修 | 主分支 `sp.sureg(constraints=["[eq1]x = [eq2]x"])` 可加跨方程约束，Hayashi 份额方程组的 gamma33 .15938749（SE .02318041），与 Stata 一致 |
 | C2 | 未做 | 新功能，留待后续。差分 GMM 带常数项需要额外的水平矩条件，目前 `constant=True` 只能配 `method="system"` |

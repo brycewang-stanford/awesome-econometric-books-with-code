@@ -31,7 +31,7 @@
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
-| C1 | 部分修复（StatsPAI 495cad4e2，未发布） | 有聚类时已修：`vce="cr2", cluster=, dfadjust=True` 接受 `weights=`，与 Stata 18 `regress y z x [aw=w], vce(hc2 cl, dfadjust)` 一致到 1e-10（se_z .262466357159109，BM 自由度 7.07219677812201，p .005643208337194）。不聚类的 `robust="hc2", dfadjust=True` 带权重仍拒绝：SE 与 Stata 相同，但 Stata 加权 HC2 的自由度（z 为 46.535）的口径没能复现（我们得 42.27），宁可拒绝也不给不同的数。estimatr 的加权 CR2 与 Stata 不同，以 Stata 为准 |
+| C1 | 部分修复（StatsPAI 495cad4e2，未发布） | 有聚类时已修：`vce="cr2", cluster=, dfadjust=True` 接受 `weights=`，与 Stata 18 `regress y z x [aw=w], vce(hc2 cl, dfadjust)` 一致到 1e-10（se_z .262466357159109，BM 自由度 7.07219677812201，p .005643208337194）。不聚类的 `robust="hc2", dfadjust=True` 带权重仍拒绝：SE 与 Stata 相同，但 Stata 加权 HC2 的自由度（z 为 46.535）的口径没能复现（我们得 42.27），宁可拒绝也不给不同的数。estimatr 的加权 CR2 与 Stata 不同，以 Stata 为准。负责人决定（2026-12-08）：不聚类的加权 HC2 dfadjust 继续拒绝，Stata 的自由度口径无法复现时不给数 |
 | C2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.lm_lin` 新增 `weights=`，协变量按加权均值中心化，与 estimatr 相同；`blocks=` 路径也接受权重。HC2 下 1.00939171451760（SE .227025542775983，p 4.0952796e-5），与 Stata `regress ... [aw=w], vce(hc2)` 和 R `estimatr::lm_lin(weights=)` 一致 |
 | C3 | 已修（StatsPAI 495cad4e2，未发布） | `sp.randomize` 新增 `block_prob=`（含每臂一行的 `block_prob_each` 形式）、`block_m=` 和 `prob_unit=`；新增 `sp.random_sample`，覆盖 `simple_rs`、`complete_rs`、`strata_rs`、`cluster_rs`、`strata_and_cluster_rs`。计数与 randomizr 2.0.1 一致。块内整群分配（`strata=` + `cluster=`）1.47.0 已有。默认抽样不变 |
 | C4 | 此前已修 | 主分支已有 `sp.mle(loglik, start, data, vce=...)`（上一轮加入，尚未发布），可以移植 19.2 的结构模型。还没有参数上下界 |

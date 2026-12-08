@@ -12,7 +12,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 18 条逐条处理完毕：14 条已修，1 条待定，3 条无需改动；D、E 两节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_stats.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_count.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_mlsel.py` 和 `tests/test_book_dec05_spatialfx.py`。
+本报告的 18 条逐条处理完毕：14 条已修，1 条不改（2026-12-08 决定），3 条无需改动；D、E 两节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_stats.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_count.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_mlsel.py` 和 `tests/test_book_dec05_spatialfx.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -27,7 +27,7 @@
 | B6 | 已修 | 新增 `sp.lowess`。Stata 口径与 Stata `lowess` 一致到 1e-14，含 bwidth、mean、noweight、adjust、logit 和 x 有并列的情形；R 口径与 R `lowess` 一致到 2e-15。k 近邻滑动平均用 `mean=True, noweight=True`，与书中做法相同 |
 | C0 | 已修 | 只改文档。`sp.fepois(ssc={"k_adj": False})` 即 Stata `xtpoisson, fe` 的口径，se(x1) .060388551322663 一致到 1e-9（需 `iwls_tol=1e-12`）。`sp.feols` / `sp.fepois` 的 docstring 现在列出 `ssc=` 的各个键和与 Stata 命令的对应关系 |
 | C7 | 已修 | `sp.gee` 新增可选的 `ssc="stata"`，把稳健协方差乘以 G/(G−1)，se(black) 0.048798273508 与 Stata `xtgee, vce(robust)` 一致。默认仍按 geepack，docstring 不再称默认是 Stata 的 |
-| C8 | 待定 | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定 |
+| C8 | 不改（2026-12-08 决定） | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定。负责人决定（2026-12-08）：`nobs` 保持个体数，与 R plm 2.6.7 的 `nobs()` 相同（Grunfeld 给 10 而不是 200）；Stata `e(N)` 的行数在 `model_info["n_rows"]` |
 | C1 | 无需改动 | 有文档的选项：`variables="fitted", version="normal"` 即 Stata 默认，输出抬头写明所用版本 |
 | C2 | 无需改动 | 有文档的约定，与 R `coxph` 一致；`ssc="stata"` 与 `stcox, vce(robust)` 一致 |
 | C3 | 已修 | 只改文档。S(t) = 0 处 log-log 置信限没有定义，结果为 NaN，docstring 已写明 |

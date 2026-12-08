@@ -54,7 +54,7 @@
 | C5 | 部分修复（StatsPAI 495cad4e2，未发布） | 本轮新增 `sp.glm(family="negative_binomial", nb_alpha=)`（固定 α），与 Stata `family(nbinomial 0.5)` 一致。主分支已有 `sp.xtpoisson`（gamma 随机效应）、`sp.tpoisson` / `sp.tnbreg` 和 Anscombe 残差。GLM hat / 标准化残差、NB1 hurdle、`gee` 的 NB α、`nlsur`、`mtreatreg`、`rcal` / `qvf` / `cme` 是新功能，留待后续 |
 | C6 | 已修（StatsPAI 495cad4e2，未发布） | `sp.oprobit("y ~ 1")`、`oprobit(y=, x=[])` 和 `ologit("y ~ 1")` 只估计切点。测试数据上 `oprobit y` 的切点 −0.797776846125、−0.094137414324、1.213339622489，ll −102.811579420900，与 Stata 一致到 1e-6 |
 | D1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.glm` 接受 `lags=`，也接受 Stata 写法 `vce="hac nwest L"` / `"hac bartlett L"`。Poisson 4 阶与 Stata `vce(hac nwest 4)` 一致：x1 .0936223399341268 |
-| D2 | 部分修复（StatsPAI 495cad4e2，未发布） | `inflate=` 和 `zero=` 接受 `["1"]`、`["Intercept"]`、`"_cons"` 或 `[]` 表示只有常数项，与 Stata `zip y x, inflate(_cons)` 一致（ll −505.421132788）。`MEGLMResult.std_errors` 主分支已有。`const` / `inflate_const` 改名要走弃用流程，留给负责人决定 |
+| D2 | 部分修复（StatsPAI 495cad4e2，未发布） | `inflate=` 和 `zero=` 接受 `["1"]`、`["Intercept"]`、`"_cons"` 或 `[]` 表示只有常数项，与 Stata `zip y x, inflate(_cons)` 一致（ll −505.421132788）。`MEGLMResult.std_errors` 主分支已有。`const` / `inflate_const` 改名要走弃用流程，留给负责人决定。负责人决定（2026-12-08）：`const` / `inflate_const` 不改名，改名要走弃用流程，而 `inflate=["_cons"]` 等写法已可用 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## A. 算错的数值

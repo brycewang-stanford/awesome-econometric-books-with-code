@@ -23,7 +23,7 @@
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | C1 | 此前已修，已复核 | 主分支 `sp.three_sls(..., dfk=True)` 在 mroz 上得到 nwifeinc −0.176983（SE 3.583623）、logwage 1781.933409（SE 439.884241），与 Stata `reg3, dfk` 及书中 linearmodels `debiased=True` 一致。测试在 `tests/test_book_dec05_systems.py::test_three_sls_dfk_and_small_match_reg3`。 |
-| 小建议（`_cons` / `Intercept`） | 已修（`18e3bd677`） | `sp.sureg` / `sp.three_sls` 每个方程的常数项改叫 `eq:Intercept`，与单方程 `sp.regress` / `sp.ivreg` 同名，比较时不用再分别处理。旧名 `eq:_cons`、`equations[eq]["params"]["_cons"]` 到 1.49 为止仍可读，带 `DeprecationWarning`。假设检验中 Stata 写法 `_b[eq:_cons]` / `[eq]_cons` 照常可用，不报警告。数值不变。`sp.suest`、`sp.var` 等其他多方程模型暂时仍用 `eq:_cons`。测试在 `tests/test_book_dec05_systems.py` 末尾三条。 |
+| 小建议（`_cons` / `Intercept`） | 已修（`18e3bd677`） | `sp.sureg` / `sp.three_sls` 每个方程的常数项改叫 `eq:Intercept`，与单方程 `sp.regress` / `sp.ivreg` 同名，比较时不用再分别处理。旧名 `eq:_cons`、`equations[eq]["params"]["_cons"]` 到 1.49 为止仍可读，带 `DeprecationWarning`。假设检验中 Stata 写法 `_b[eq:_cons]` / `[eq]_cons` 照常可用，不报警告。数值不变。随后（`f39dbcd10`）`sp.suest` 与 `sp.sqreg(reps=)` 也改为 `eq:Intercept`，`sp.test` / `sp.lincom` 接受 Stata 的 `[eq]_cons`。`sp.var` 等其他多方程模型暂时仍用 `eq:_cons`。测试在 `tests/test_book_dec05_systems.py`、`tests/reference_parity/test_suest_Stata_parity.py`、`tests/test_qreg_accessors_sqreg_bootstrap.py`。两个 commit 都在 1.48.0 之前推上 main。 |
 
 “不是 StatsPAI 的问题”一节四项维持原判，无需改动。
 

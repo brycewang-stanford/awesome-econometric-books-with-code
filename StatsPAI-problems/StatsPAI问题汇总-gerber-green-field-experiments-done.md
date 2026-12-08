@@ -32,7 +32,7 @@
 | C1 | 已修（StatsPAI 495cad4e2，未发布） | `sp.ri_test` 新增 `alternative=`（含“小于”方向）、`perms=`（预先生成的 n×R 分配矩阵）、`prob=`（处理概率）和 `null_effect=`（常数效应的 sharp null）。随机化分布与 R ri2 差 ≤ 5e-13。默认输出不变 |
 | C2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.ri_test` 新增 `stat="ht"`（Horvitz–Thompson）和 `stat="ipw"`。Arceneaux 数据 HT 为 0.0539539，与书一致 |
 | C3 | 已修（StatsPAI 495cad4e2，未发布） | `sp.ivreg` / `sp.iv` 接受 `weights_as="frequency"`（Stata `[fw=]`）。与 Stata `ivregress 2sls y x1 (d=z) [fw=wt], small` 一致到 1e-9：b_d .656266373439，经典 SE .248482115117，`robust`、`cluster`、`liml` 也对过。不加权的路径不变 |
-| C4 | 部分修复（StatsPAI 495cad4e2，未发布） | 极值界（Horowitz–Manski）主分支已有，即 `sp.attrition_bounds(method="manski")`；本轮新增 `y_lower=` / `y_upper=`，复现书中 −0.21781 / 0.28585。二次抽样的界没有实现，文档已写明，是否做留给负责人决定 |
+| C4 | 部分修复（StatsPAI 495cad4e2，未发布） | 极值界（Horowitz–Manski）主分支已有，即 `sp.attrition_bounds(method="manski")`；本轮新增 `y_lower=` / `y_upper=`，复现书中 −0.21781 / 0.28585。二次抽样的界没有实现，文档已写明，是否做留给负责人决定。负责人决定（2026-12-08）：double-sampling 界不实现，没有可对齐的参考实现 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## A. 崩溃与静默丢行

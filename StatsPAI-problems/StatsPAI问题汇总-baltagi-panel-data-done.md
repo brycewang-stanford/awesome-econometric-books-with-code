@@ -43,7 +43,7 @@
 | B2 | 不是问题 | 有意为之。`sp.xtabond` 的 Sargan 跟 Stata 官方 `xtabond` / `estat sargan` 一样用 N−K，docstring 已写明 `xtabond2` 用 N 以及两者的换算因子 |
 | B3 | 已修（StatsPAI 495cad4e2，未发布） | 原生 `sp.fepois` 现在自己实现 fixest 的 ssc 规则，不装 pyfixest 也能用 `ssc=`，10 种参数组合与 R fixest 0.14 一致。新增预设 `sp.ssc("xtpoisson")`，等于 Stata `xtpoisson, fe` 的口径（测试数据 SE .0524795087823824、.0508600210243088）。默认因子不变 |
 | B4 | 此前已修 | 主分支 `sp.panel_probit(method="re")` 用自适应积分，对数似然 −1288.083439，union_1 .8929075，与 Stata 默认一致 |
-| B5 | 已补文档（StatsPAI 495cad4e2，未发布） | `nobs` 不变。`method="be"` 的 `summary()` 现在注明 nobs 是个体数、Stata `e(N)` 是观测数，并指向 `model_info["n_rows"]` / `["n_groups"]`，docstring 同样写明。是否改 `nobs` 留给负责人决定 |
+| B5 | 已补文档（StatsPAI 495cad4e2，未发布） | `nobs` 不变。`method="be"` 的 `summary()` 现在注明 nobs 是个体数、Stata `e(N)` 是观测数，并指向 `model_info["n_rows"]` / `["n_groups"]`，docstring 同样写明。是否改 `nobs` 留给负责人决定。负责人决定（2026-12-08）：`nobs` 保持个体数，与 R plm 2.6.7 的 `nobs()` 相同（Grunfeld 给 10 而不是 200）；Stata `e(N)` 的行数在 `model_info["n_rows"]` |
 | B6 | 此前已修 | 主分支 FE 结果已有 sigma_u 85.7325、sigma_e 52.7680、rho .72525，平均截距在 `model_info["constant"]`（−58.7439，带 SE） |
 | B7 | 此前已修 | 主分支 `sp.panel(h, fh, entity="townid", method="re")` 不给 `time=` 也能估计，crim −.0076173 |
 | C1 | 部分修复（StatsPAI 495cad4e2，未发布） | 新增 `random_method="sa"`，在非平衡的 Hedonic 数据上与 Stata `xtreg, re sa` 完全一致：crim −.00723384382969819（SE .00103456899074057），sigma_u .129738006924366；平衡面板上等于 swar。Wallace–Hussain、Amemiya、Nerlove 主分支已有（与 plm 一致）。迭代版本没有做，属新功能，留待后续 |

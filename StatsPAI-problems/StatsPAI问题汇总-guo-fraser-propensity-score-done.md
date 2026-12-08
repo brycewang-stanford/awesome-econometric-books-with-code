@@ -32,7 +32,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-08）
 
-本报告的 17 条逐条处理完毕：10 条已修，1 条此前已修，2 条不是问题，4 条未做；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec08_matching_a.py`、`tests/test_book_dec08_matching_b.py`、`tests/test_book_dec08_survival.py`、`tests/test_book_dec08_multilevel_mcmc.py`、`tests/test_book_dec08_infer_misc.py` 和 `tests/test_book_dec08_nls_misc.py`。
+本报告的 17 条逐条处理完毕：10 条已修，1 条此前已修，2 条不是问题，3 条未做，1 条不改（2026-12-08 决定）；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec08_matching_a.py`、`tests/test_book_dec08_matching_b.py`、`tests/test_book_dec08_survival.py`、`tests/test_book_dec08_multilevel_mcmc.py`、`tests/test_book_dec08_infer_misc.py` 和 `tests/test_book_dec08_nls_misc.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -52,7 +52,7 @@
 | C9 | 已修（StatsPAI 495cad4e2，未发布） | 新增 `sp.corr2data`，按 Stata `corr2data` 的 n−1 除数，样本均值、标准差和相关系数精确到 1e-12 |
 | C10 | 未做 | 新功能（`sp.path_analysis` 的抽样权重和多组估计），留待后续一轮 |
 | D1 | 不是问题 | 1.47.0 已有：`sp.tab(..., output="dataframe").attrs["test"]` 含 chi2、pvalue、chi2_lr、cramers_v 等，`tab` 的 Returns 写明了 |
-| D2 | 未做 | 留给负责人决定。`_cons` 来自 `multilevel/_core.py`、`_lmm_spec.py` 和 glmm 系列，整个 me* 家族都用 `_cons`（与 Stata `mixed` / `me*` 一致），Track A 脚本也按 `params["_cons"]` 取值；只改 `sp.mixed` 会让一个结果里出现两套写法，所以这一轮不做破坏性改名 |
+| D2 | 不改（2026-12-08 决定） | 留给负责人决定。`_cons` 来自 `multilevel/_core.py`、`_lmm_spec.py` 和 glmm 系列，整个 me* 家族都用 `_cons`（与 Stata `mixed` / `me*` 一致），Track A 脚本也按 `params["_cons"]` 取值；只改 `sp.mixed` 会让一个结果里出现两套写法，所以这一轮不做破坏性改名。负责人决定（2026-12-08）：保持 `_cons`，与 Stata `mixed` / `me*` 一致 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 
 ## A. 算错的数值

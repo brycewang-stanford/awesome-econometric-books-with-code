@@ -17,7 +17,7 @@
 | 2 | 此前已修 | 新增可选的 `sp.sem_gmm(method="gs2sls", robust="het")`，λ 有标准误；默认 `method="kp"` 的行为已在文档中写明 |
 | 3 | 已修 | `sp.getis_ord_g` 的方差、z 和正态 p 值改用 Getis–Ord 解析的随机化方差，不再依赖种子，`permutations=0` 时也不是 NaN；置换矩移到 `extras`。V 5.085934012441333e-07、z 3.18109582，与 R spdep `globalG.test` 一致到 1e-10 |
 | 4 | 此前已修 | `sp.sar_gmm` 已有 `sig2n_k=`，`sig2n_k=False` 即除以 n。默认仍是 n − k |
-| 5 | 已修 | `sp.getis_ord_local` 新增 `G`（比值本身）、`EG` 和 `VG` 键，Gi 的值与 spdep `localG(return_internals=TRUE)` 一致。`Gs` 仍是 z 值，现有测试依赖它，docstring 已写明；是否改成 esda 的命名待定 |
+| 5 | 已修 | `sp.getis_ord_local` 新增 `G`（比值本身）、`EG` 和 `VG` 键，Gi 的值与 spdep `localG(return_internals=TRUE)` 一致。`Gs` 仍是 z 值，现有测试依赖它，docstring 已写明；负责人决定（2026-12-08）：`Gs` 保持 z 值不改名，esda 的比值在新增的 `G` 键里 |
 | 6 | 已修 | `sp.inequality_index(index="gini")` 新增 `gini="population"`（plug-in），默认 `"corrected"` 不变，docstring 写明 n/(n−1) 的关系；两者都与 R `ineq::Gini` 一致 |
 | 7 | 已修 | `sp.queen_weights` / `sp.rook_weights` 除 GeoDataFrame / GeoSeries 外，还接受逐单位的 shapely 多边形、坐标环数组或嵌套列表，不需要 geopandas。3×3 网格中心单位有 8 个 queen 邻居、4 个 rook 邻居 |
 | 8 | 已修 | 新增 `sp.spatial_gini`，确定性部分与 PySAL `Gini_Spatial` 一致到约 1e-15。6×6 rook 格点上 g 0.09987318502918942，wcg 9637.530999999988，polarization 2.7127402143084582；非对称 kNN 权重下也一致 |

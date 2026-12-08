@@ -32,8 +32,8 @@
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
-| B1 | 部分修复（StatsPAI 495cad4e2，未发布） | `MarkovSwitchingResult` 新增 `std_errors`（与 `theta` 对齐，即 Stata e(b) / e(V) 的尺度）、`coef_table` 和自己的 `tidy()`，给出自然尺度上的系数、sigma 和转移概率。对 Stata 18 `mswitch dr y, states(2)`：SE .0889526289、.1065138055 等，sigma .8549157（.0554152），p11 .8670165（.0360364），差 ≤ 1e-5（相对）。`params` 仍是 DataFrame，改成 Series 会破坏 `fit.params["term"]`，要走弃用流程，留给负责人决定 |
-| B2 | 部分修复（StatsPAI 495cad4e2，未发布） | `dlm(method="mle")` 的 `variances` 新增 OIM 标准误和截断在 0 的 Wald 区间，`DLMResult.tidy()` 给出方差行（Gibbs 用后验 sd 和可信区间）。对 Stata `ucm y, model(llevel)`：uspce 上 var(level) 的 SE .1206007（Stata .1206011），var(y) .6340478（Stata .6340484）。`params` 仍是最后一期的平滑状态，新增别名 `last_coefficients`；是否把 `params` 改成方差要走弃用流程，留给负责人决定 |
+| B1 | 部分修复（StatsPAI 495cad4e2，未发布） | `MarkovSwitchingResult` 新增 `std_errors`（与 `theta` 对齐，即 Stata e(b) / e(V) 的尺度）、`coef_table` 和自己的 `tidy()`，给出自然尺度上的系数、sigma 和转移概率。对 Stata 18 `mswitch dr y, states(2)`：SE .0889526289、.1065138055 等，sigma .8549157（.0554152），p11 .8670165（.0360364），差 ≤ 1e-5（相对）。`params` 仍是 DataFrame，改成 Series 会破坏 `fit.params["term"]`，要走弃用流程，留给负责人决定。负责人决定（2026-12-08）：`params` 保持表格形式，Stata 顺序的向量用 `theta` / `std_errors`，不为此走弃用流程 |
+| B2 | 部分修复（StatsPAI 495cad4e2，未发布） | `dlm(method="mle")` 的 `variances` 新增 OIM 标准误和截断在 0 的 Wald 区间，`DLMResult.tidy()` 给出方差行（Gibbs 用后验 sd 和可信区间）。对 Stata `ucm y, model(llevel)`：uspce 上 var(level) 的 SE .1206007（Stata .1206011），var(y) .6340478（Stata .6340484）。`params` 仍是最后一期的平滑状态，新增别名 `last_coefficients`；是否把 `params` 改成方差要走弃用流程，留给负责人决定。负责人决定（2026-12-08）：`params` 保持最后一期平滑状态，方差在 `variances`，另有 `last_coefficients` |
 | B3 | 已补文档（StatsPAI 495cad4e2，未发布） | `bayes_mixed` 的 `re_prior` 与 `bayes_sur` / `bayes_ivreg` 的 `sigma_prior` 三处 docstring 互相引用，写明各自与 Stata `iwishart(d, df, S)` 的对应关系和换算：`sigma_prior=(df, S)` 等于 `re_prior=(df, S/df)`。数值不变 |
 | C1 | 未做 | 新功能（t 回归的自由度先验），留待后续一轮 |
 | C2 | 未做 | 新功能（异方差、AR / MA 误差、不等式约束、Poisson 变点的贝叶斯回归），留待后续一轮 |

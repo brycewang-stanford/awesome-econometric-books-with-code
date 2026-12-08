@@ -21,7 +21,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 27 条（第一、二节 13 条，第三节表格 14 行）逐条处理完毕：19 条已修，2 条部分修复，1 条不改，1 条待定，3 条此前已修，1 条无需改动；第四节记为无需改动。第三节的行按表格顺序引用书中命令。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_multilevel.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_count.py`、`tests/test_book_dec05_panel.py` 和 `tests/test_book_dec05_spatialfx.py`。
+本报告的 27 条（第一、二节 13 条，第三节表格 14 行）逐条处理完毕：19 条已修，2 条部分修复，2 条不改（其中 1 条 2026-12-08 决定），3 条此前已修，1 条无需改动；第四节记为无需改动。第三节的行按表格顺序引用书中命令。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_multilevel.py`、`tests/test_book_dec05_ldv.py`、`tests/test_book_dec05_count.py`、`tests/test_book_dec05_panel.py` 和 `tests/test_book_dec05_spatialfx.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -31,7 +31,7 @@
 | 2 | 此前已修 | `bp_lm_test()` 已给出减半的 `pvalue_one_sided` |
 | 3 | 已修 | `sp.mixed` 检查停止点（牛顿减量和 Hessian 正定），不通过时用中心差分梯度从该点重启，仍不通过就发 `ConvergenceWarning`。`asian` 3×3 非结构协方差对数似然 −241.01653666706，Stata −241.016536667117 |
 | 3b | 已修 | 只改文档。`sp.fepois(ssc={"k_adj": False})` 即 Stata `xtpoisson, fe` 的口径；`sp.feols` / `sp.fepois` 的 docstring 现在列出 `ssc=` 的各个键（`k_adj`、`k_fixef`、`G_adj`、`G_df`）和与 Stata 命令的对应关系 |
-| 4 | 待定 | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定 |
+| 4 | 不改（2026-12-08 决定） | `sp.panel(method="be")` 已有 `model_info["n_rows"]` 和 `model_info["n_groups"]`。`nobs` 仍是组数，这是模块文档里的既定设计。是否改成 Stata `e(N)` 的口径，需要负责人决定。负责人决定（2026-12-08）：`nobs` 保持个体数，与 R plm 2.6.7 的 `nobs()` 相同（Grunfeld 给 10 而不是 200）；Stata `e(N)` 的行数在 `model_info["n_rows"]` |
 | 5 | 已修 | `sp.xtivreg(method="re")` 在平衡面板加年份虚拟变量时不再报错，组间步骤去掉与均值共线的列。b_w .606254483678219、sigma_u .859105906128857，与 Stata `xtivreg, re` 一致到 1e-9 |
 | 6 | 已修 | 只有截距的公式 fe 和 re 都能跑。re 的 `_cons` 1.22156913643741（se .309749131302217）；fe 的常数放在 `model_info["constant"]`，1.13745701621622，均与 Stata 一致 |
 | 7 | 此前已修 | `sp.panel(cluster=...)` 在时间列同时作回归元时已能拟合 |

@@ -35,7 +35,7 @@
 | C4 | 未做 | 新功能（从数据拟合 SCM 再做干预 / 反事实抽样），留待后续一轮。现有 `sp.SCM` 要用户自己写方程 |
 | C5 | 未做 | 新功能（ANM / HSIC、非线性 NOTEARS、GOLEM、DECI），留待后续一轮 |
 | C6 | 此前已修 | 1.47.0 已有 `sp.tarnet`、`sp.dragonnet`、`sp.cevae`（torch extra）。SNet、CausalBERT 仍没有，报告本身列为低优先级，不做 |
-| D1 | 已修（StatsPAI 495cad4e2，未发布） | `partial_corr_pvalue` 的 docstring 改为实际做法：Fisher z，标准误 1/√(n−\|Z\|−3)，正态 p 值。与 Stata `pcorr` 后 `2*normal(-abs(atanh(r))*sqrt(N-k-3))` 一致到 1e-10（.940126090993003） |
+| D1 | 已修（StatsPAI 495cad4e2，未发布） | `partial_corr_pvalue` 的 docstring 改为实际做法：Fisher z，标准误 1/√(n−\|Z\|−3)，正态 p 值。与 Stata `pcorr` 后 `2*normal(-abs(atanh(r))*sqrt(N-k-3))` 一致到 1e-10（.940126090993003）。负责人决定（2026-12-08）：自由度不足时仍返回 p = 1，与 pcalg 2.7.12 `zStat`（统计量为 NA 时取 0）相同，PC / FCI 依赖这个约定 |
 | D2 | 已修（StatsPAI 495cad4e2，未发布） | `sp.spearman` 的 `estimates` 加入 `rho`，Stata `r(rho)` .964489714245 一致；顺带修了 `.rho` 属性的取值顺序，`estimates` 里有同名键时先取它 |
 | D3 | 不是问题 | 有意的设计，文档 Notes 写明 `.estimate` 是 AIPW 平均效应。各 learner 的平均 CATE 在 `model_info["cate_mean"]`，`summary()` 也会打印（1.47.0 已有） |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
