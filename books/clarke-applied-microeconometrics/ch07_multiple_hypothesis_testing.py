@@ -258,7 +258,11 @@ plt.show()
 # %%
 rng = np.random.default_rng(1213)
 corr = np.full((10, 10), 0.9) + 0.1 * np.eye(10)
-idx = pd.DataFrame(rng.multivariate_normal(np.zeros(10), corr, size=1000), columns=[f"u{k}" for k in range(1, 11)])
+# Correlated normals from the Cholesky factor, not rng.multivariate_normal():
+# that factors the covariance by an SVD whose signs and rounding depend on the
+# platform's LAPACK, so it draws other numbers on Linux than on macOS.
+idx = pd.DataFrame(rng.standard_normal((1000, 10)) @ np.linalg.cholesky(corr).T,
+                   columns=[f"u{k}" for k in range(1, 11)])
 idx["Treat"] = (rng.uniform(size=1000) > 0.5).astype(float)
 idx["e11"] = rng.standard_normal(1000)
 cl_sim.save("ch07_index", idx)

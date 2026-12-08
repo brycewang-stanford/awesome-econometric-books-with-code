@@ -246,7 +246,9 @@ def sur_fit(restrict):
 
 
 b, V = sur_fit(False)
-assert np.allclose(b, sur.params[names].to_numpy())
+# a check of the hand-built FGLS against sp.sureg (they agree to ~3e-6 relative;
+# the default rtol of 1e-5 is too tight across platforms' floating point)
+assert np.allclose(b, sur.params[names].to_numpy(), rtol=1e-4)
 # Stata: test ([pi32d]pe32d = [pi33d]pe33d) ([pi32d]pe32d = [pi34d]pe34d) ([pi32d]pe32d = [pi35d]pe35d)
 w = float((R @ b) @ np.linalg.solve(R @ V @ R.T, R @ b))
 ex9_13 = scalars(stat=w, df=3, p=stats.chi2.sf(w, 3))

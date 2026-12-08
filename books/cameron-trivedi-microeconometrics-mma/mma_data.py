@@ -48,13 +48,28 @@ def _download(url: str, tries: int = 4) -> bytes:
     raise RuntimeError("unreachable")
 
 
+def _cached(filename: str) -> Path | None:
+    """The file in the cache, its name matched without regard to case: the
+    zip's names are not consistently cased (NLDATA.ASC), which macOS ignores
+    but Linux does not."""
+    path = CACHE / filename
+    if path.exists():
+        return path
+    if CACHE.is_dir():
+        for p in CACHE.iterdir():
+            if p.name.lower() == filename.lower():
+                return p
+    return None
+
+
 def fetch(filename: str) -> Path:
     """Path of a file of the authors' zip in the cache, downloading it once."""
-    path = CACHE / filename
-    if not path.exists() and filename in EXTRA:
+    path = _cached(filename)
+    if path is None and filename in EXTRA:
         CACHE.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(_download(BASE + filename))
-    if not path.exists():
+        (CACHE / filename).write_bytes(_download(BASE + filename))
+        path = CACHE / filename
+    if path is None:
         CACHE.mkdir(parents=True, exist_ok=True)
         archive = CACHE / "mma10252005.zip"
         if not archive.exists():
@@ -63,7 +78,8 @@ def fetch(filename: str) -> Path:
             tmp.replace(archive)
         with zipfile.ZipFile(archive) as z:
             z.extractall(CACHE)
-    if not path.exists():
+        path = _cached(filename)
+    if path is None:
         raise FileNotFoundError(filename)
     return path
 

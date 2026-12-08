@@ -196,12 +196,12 @@ relative differences over the terms of the example (constant included).
 | `ex7_3_mean_reject` | Monte Carlo | 1 | 1.1e-03 |  |  | 🎲 | StatsPAI 0.05212 vs Stata 0.0532; |Δ| 0.00108 vs 3 MC s.e. 0.00424 (R = 50000) |
 | `ex7_3_any_reject` | Monte Carlo | 1 | 4.0e-04 |  |  | 🎲 | StatsPAI 0.4188 vs Stata 0.4192; |Δ| 0.0004 vs 3 MC s.e. 0.0296 (R = 5000) |
 | `ex7_3_two_reject` | Monte Carlo | 1 | 7.4e-03 |  |  | 🎲 | StatsPAI 0.0894 vs Stata 0.0968; |Δ| 0.0074 vs 3 MC s.e. 0.0174 (R = 5000) |
-| `ex7_4_anderson` | EconometricResults | 2 | 3.1e-04 | 8.5e-09 | 1000 | ⚠️ | only the constant differs: it is the control-group mean of an index standardised to control-group mean 0, zero in exact arithmetic (Stata 3e-16 / 2e-15, here 3e-17 / 6e-17); the coefficient on treatment and both standard errors agree to 7e-7: swindex builds the index from float intermediates, sp.summary_index in double |
-| `ex7_4_sum` | EconometricResults | 2 | 2.1e-08 | 2.3e-09 | 1000 | ✅ |  |
-| `ex7_4_pc` | EconometricResults | 2 | 9.1e-15 | 1.0e-14 | 1000 | ✅ |  |
-| `ex7_4_anderson2` | EconometricResults | 2 | 2.0e-03 | 1.1e-09 | 1000 | ⚠️ | only the constant differs: it is the control-group mean of an index standardised to control-group mean 0, zero in exact arithmetic (Stata 3e-16 / 2e-15, here 3e-17 / 6e-17); the coefficient on treatment and both standard errors agree to 7e-7: swindex builds the index from float intermediates, sp.summary_index in double |
-| `ex7_4_sum2` | EconometricResults | 2 | 1.5e-08 | 6.1e-09 | 1000 | ✅ |  |
-| `ex7_4_pc2` | EconometricResults | 2 | 9.2e-15 | 4.6e-15 | 1000 | ✅ |  |
+| `ex7_4_anderson` | EconometricResults | 2 | 3.4e-04 | 7.8e-10 | 1000 | ⚠️ | only the constant differs: it is the control-group mean of an index standardised to control-group mean 0, zero in exact arithmetic (Stata 3e-16 / 2e-15, here 3e-17 / 6e-17); the coefficient on treatment and both standard errors agree to 7e-7: swindex builds the index from float intermediates, sp.summary_index in double |
+| `ex7_4_sum` | EconometricResults | 2 | 3.2e-07 | 4.8e-09 | 1000 | ✅ |  |
+| `ex7_4_pc` | EconometricResults | 2 | 1.1e-14 | 9.6e-15 | 1000 | ✅ |  |
+| `ex7_4_anderson2` | EconometricResults | 2 | 1.5e-03 | 8.1e-10 | 1000 | ⚠️ | only the constant differs: it is the control-group mean of an index standardised to control-group mean 0, zero in exact arithmetic (Stata 3e-16 / 2e-15, here 3e-17 / 6e-17); the coefficient on treatment and both standard errors agree to 7e-7: swindex builds the index from float intermediates, sp.summary_index in double |
+| `ex7_4_sum2` | EconometricResults | 2 | 2.1e-07 | 1.8e-09 | 1000 | ✅ |  |
+| `ex7_4_pc2` | EconometricResults | 2 | 8.7e-15 | 4.8e-15 | 1000 | ✅ |  |
 | `ex7_5_reject_AndersonA` | Monte Carlo | 1 | 1.6e-02 |  |  | 🎲 | StatsPAI 0.034 vs Stata 0.05; |Δ| 0.016 vs 3 MC s.e. 0.0381 (R = 500) |
 | `ex7_5_reject_AndersonB` | Monte Carlo | 1 | 6.0e-03 |  |  | 🎲 | StatsPAI 0.038 vs Stata 0.032; |Δ| 0.006 vs 3 MC s.e. 0.0349 (R = 500) |
 | `ex7_5_reject_AndersonC` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 1 vs Stata 1; |Δ| 0 vs 3 MC s.e. 0.006 (R = 500) |

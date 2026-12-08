@@ -48,7 +48,9 @@
 # draws of the book's own random stream (seed 99999, the folds first) are
 # written to the data cache and both programs run the three estimators on
 # the same draws: the table is from 20 replications, so it only roughly
-# resembles the book's.
+# resembles the book's. The covariates come from `gl_data.mvn`, SciPy's
+# `multivariate_normal(...).rvs()` with the signs of its SVD factor fixed, so
+# that the draws are the same on macOS and Linux.
 #
 # Original code for this chapter:
 # [`ch05_methodology/`](original/ch05_methodology/)
@@ -61,7 +63,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statspai as sp
-from scipy.stats import multivariate_normal, norm
+from scipy.stats import norm
 
 import gl_data
 from glfit import Fit, scalars, vec
@@ -94,7 +96,7 @@ class DGP:
         self.even = np.arange(1, p + 1) % 2 == 0
 
     def generate(self):
-        X = multivariate_normal(mean=np.zeros(self.p), cov=self.sigma).rvs(size=self.n)
+        X = gl_data.mvn(self.sigma, self.n)
         X[:, self.even] = np.where(X[:, self.even] > 0, 1, 0)
         d = 1 * np.array(np.random.rand(self.n) < norm.cdf(X @ self.gamma))
         y = self.tau * d + X @ self.beta + np.random.randn(self.n)

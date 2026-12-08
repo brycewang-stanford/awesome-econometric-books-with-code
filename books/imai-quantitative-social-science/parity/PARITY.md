@@ -172,14 +172,14 @@ relative differences over the terms of the example (constant included).
 | `sec6_2_white_preblack` | Fit | 7 | 3.4e-15 | 1.9e-16 |  | ✅ |  |
 | `sec6_3_dist` | Fit | 11 | 2.2e-14 | 0 |  | ✅ |  |
 | `sec6_3_bernoulli` | Fit | 3 | 0 | 0 |  | ✅ |  |
-| `sec6_3_ev_sim` | Fit | 7 | 0 | 0 |  | ✅ |  |
+| `sec6_3_ev_sim` | Fit | 7 | 0 | 2.2e-16 |  | ✅ |  |
 | `sec6_3_ev_var` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `sec6_3_ev_theory` | Fit | 3 | 2.7e-15 | 0 |  | ✅ |  |
 | `sec6_4_lln_binom` | Fit | 100 | 0 | 0 |  | ✅ |  |
 | `sec6_4_lln_unif` | Fit | 100 | 0 | 0 |  | ✅ |  |
 | `sec6_4_clt_binom` | Fit | 1000 | 0 | 0 |  | ✅ |  |
-| `sec6_4_clt_unif` | Fit | 1000 | 3.4e-11 | 0 |  | ✅ |  |
-| `sec6_4_clt` | Fit | 6 | 1.4e-13 | 0 |  | ✅ |  |
+| `sec6_4_clt_unif` | Fit | 1000 | 3.5e-11 | 0 |  | ✅ |  |
+| `sec6_4_clt` | Fit | 6 | 2.3e-13 | 0 |  | ✅ |  |
 
 ## ch07_uncertainty
 

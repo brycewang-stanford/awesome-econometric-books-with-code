@@ -246,6 +246,22 @@ def load(name: str) -> pd.DataFrame:
     raise KeyError(name)
 
 
+def mvn(sigma: np.ndarray, n: int) -> np.ndarray:
+    """n draws of N(0, sigma) from NumPy's global stream, as the book's
+    ``scipy.stats.multivariate_normal(cov=sigma).rvs(size=n)``: the same
+    standard normals times the same SVD factor of sigma, except that the sign
+    of each singular vector, which LAPACK leaves free, is fixed: its inner
+    product with the weights 1, 4, 9, ... is positive. (Not "largest element
+    positive": the singular vectors of a Toeplitz sigma are symmetric or
+    antisymmetric, so their largest elements tie.) SciPy's draws depend on the
+    platform's LAPACK (macOS and Linux give other signs, so other draws);
+    these are the same everywhere."""
+    z = np.random.standard_normal((n, len(sigma)))
+    _, s, v = np.linalg.svd(sigma)
+    v = v * np.sign(v @ np.arange(1, len(v) + 1) ** 2.0)[:, None]
+    return z @ (np.sqrt(s)[:, None] * v)
+
+
 def csv(name: str, df: pd.DataFrame | None = None) -> Path:
     """Write ``df`` (default: ``load(name)``) to ``<cache>/<name>.csv`` for Stata."""
     path = CACHE / f"{name}.csv"

@@ -31,8 +31,10 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Compare StatsPAI with Stata
         # Each job takes every eighth book with Stata results and runs them
-        # two at a time, printing each book's log when it finishes; the step
-        # fails at the end if any of its books has a ❌.
+        # two at a time, printing each book's log when it finishes. The step
+        # fails at the end if a book has a ❌ that its committed PARITY.md does
+        # not already record (a regression), or if a chapter script stops with
+        # an error. Known StatsPAI ≠ Stata differences do not fail it.
         run: |
           mkdir -p parity-logs
           i=0
@@ -43,12 +45,13 @@ jobs:
           done > parity-logs/books.txt
           xargs -P 2 -I{} sh -c '
             log="parity-logs/$(basename {}).log"
-            python tools/compare.py {} > "$log" 2>&1; rc=$?
+            python tools/compare.py {} --new-only > "$log" 2>&1; rc=$?
             { echo "::group::{}"; cat "$log"; echo "::endgroup::"; }
             [ $rc -eq 0 ] || echo {} >> parity-logs/failed.txt
           ' < parity-logs/books.txt
           if [ -s parity-logs/failed.txt ]; then
-            echo "Books with ❌:"
+            echo "Books with a new ❌ or a chapter that stopped with an error:"
             sort parity-logs/failed.txt
+            grep -hE "^(NEW ❌|STOPPED):" parity-logs/*.log || true
             exit 1
           fi

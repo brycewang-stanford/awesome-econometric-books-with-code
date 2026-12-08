@@ -11,8 +11,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec1_1_logit` | EconometricResults | 16 | 9.9e-12 | 3.1e-12 | 10000 | ✅ |  |
-| `sec1_1_auc` | Fit | 1 | 2.6e-09 | 2.5e-16 |  | ✅ |  |
+| `sec1_1_logit` | EconometricResults | 16 | 1.4e-12 | 3.4e-13 | 10000 | ✅ |  |
+| `sec1_1_auc` | Fit | 1 | 3.0e-09 | 2.4e-16 |  | ✅ |  |
 
 ## ch02_statistical_tools
 
@@ -43,10 +43,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec5_4_rep1` | Fit | 3 | 1.7e-15 | 8.5e-16 |  | ✅ |  |
+| `sec5_4_rep1` | Fit | 3 | 1.0e-15 | 3.7e-16 |  | ✅ |  |
 | `sec5_4_rep1_selected` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `sec5_4_estimates` | Fit | 60 | 5.1e-15 | 1.8e-15 |  | ✅ |  |
-| `sec5_4_table` | Fit | 9 | 7.0e-14 | 0 |  | ✅ |  |
+| `sec5_4_estimates` | Fit | 60 | 3.6e-15 | 1.7e-15 |  | ✅ |  |
+| `sec5_4_table` | Fit | 9 | 2.7e-15 | 0 |  | ✅ |  |
 | `sec5_5_experimental` | EconometricResults | 2 | 6.0e-16 | 7.2e-16 | 445 | ✅ |  |
 | `sec5_5_dml` | Fit | 1 | 4.6e-08 | 1.1e-07 | 663 | ✅ |  |
 

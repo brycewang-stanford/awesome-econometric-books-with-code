@@ -43,7 +43,15 @@ read from ``result.tidy()["mcse"]``; a dict ``{"term": mcse}`` in place of
 ``True`` gives them directly. Such results get 🎲 or ❌, never ✅.
 
 The report goes to ``parity/PARITY.md``. The exit code is 1 when any example
-fails.
+fails (❌) or a chapter script stops with an error; a chapter that stops is
+reported and the other chapters still run, but ``PARITY.md`` is then left as it
+was.
+
+``--new-only`` (used by CI): the exit code is 1 only for a ❌ that the
+``PARITY.md`` found on disk before the run does not already record as ❌, and
+for a chapter that stops with an error. Known differences between StatsPAI and
+Stata, recorded in the committed reports, then do not fail the run; examples
+that pass now but are ❌ in the report are listed, to rerun and commit.
 """
 
 from __future__ import annotations
@@ -55,6 +63,7 @@ import contextlib
 import io
 import runpy
 import sys
+import traceback
 import warnings
 from pathlib import Path
 
@@ -245,6 +254,22 @@ def compare_mcmc(eid: str, model, mcse, st: pd.DataFrame) -> dict:
     return out
 
 
+def read_report(path: Path) -> dict:
+    """Status of every example in a PARITY.md: {(chapter stem, id): status}."""
+    status, chapter = {}, None
+    if not path.exists():
+        return status
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            chapter = line[3:].strip()
+        elif line.startswith("| `") and chapter:
+            cells = [c.strip() for c in line.split("|")]
+            # | `id` | Result | Terms | Δb | Δse | N | Status | Note |
+            if len(cells) > 7:
+                status[(chapter, cells[1].strip("`"))] = cells[7]
+    return status
+
+
 def _fmt(x) -> str:
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return ""
@@ -253,8 +278,11 @@ def _fmt(x) -> str:
     return f"{x:.1e}" if x else "0"
 
 
-def main(book: Path, only: list[str] | None = None) -> int:
+def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> int:
     book = book.resolve()
+    report = book / "parity" / "PARITY.md"
+    known = read_report(report)
+    crashed, new_fail, fixed = [], [], []
     sys.path.insert(0, str(book))
     import matplotlib
 
@@ -281,7 +309,15 @@ def main(book: Path, only: list[str] | None = None) -> int:
             print(f"[skip] {script.name}: no Stata results ({csv.name})")
             continue
         stata = pd.read_csv(csv)
-        examples, notes, mc, mcmc = run_chapter(script)
+        try:
+            examples, notes, mc, mcmc = run_chapter(script)
+        except BaseException as exc:  # noqa: BLE001 - report it and go on with the next chapter
+            if isinstance(exc, KeyboardInterrupt):
+                raise
+            traceback.print_exc()
+            print(f"{script.name}: stopped with {type(exc).__name__}: {exc}")
+            crashed.append(script.name)
+            continue
         rows = []
         for eid, obj in examples.items():
             st = stata[stata["id"] == eid]
@@ -312,6 +348,11 @@ def main(book: Path, only: list[str] | None = None) -> int:
             if r["id"] in notes:
                 r["note"] = "; ".join(x for x in (r.get("note"), notes[r["id"]]) if x)
             total[r["status"]] += 1
+            was = known.get((script.stem, r["id"]))
+            if r["status"] == "❌" and was != "❌":
+                new_fail.append(f"{script.stem} {r['id']} (was {was or 'not in PARITY.md'})")
+            elif r["status"] != "❌" and was == "❌":
+                fixed.append(f"{script.stem} {r['id']} (now {r['status']})")
             n = r.get("n")
             n_txt = "" if n is None else (f"{n}" if r.get("n_ok", True) else f"{n} ≠ Stata")
             lines.append(
@@ -333,13 +374,27 @@ def main(book: Path, only: list[str] | None = None) -> int:
     lines.insert(header_len, summary + "\n")
     if only:
         print("\n".join(l for l in lines if l.startswith("| `") and "✅" not in l))
+    elif crashed:
+        print(f"PARITY.md not rewritten: {len(crashed)} chapter(s) stopped with an error")
     else:
-        (book / "parity" / "PARITY.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(summary)
+    for name in crashed:
+        print(f"STOPPED: {name}")
+    for item in new_fail:
+        print(f"NEW ❌: {item}")
+    for item in fixed:
+        print(f"FIXED (was ❌ in PARITY.md): {item}")
+    if crashed:
+        return 1
+    if new_only:
+        return 1 if new_fail else 0
     return 1 if total["❌"] else 0
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
+    new_only = "--new-only" in args
+    args = [a for a in args if a != "--new-only"]
     book_dir = Path(args[0]) if args else Path("books/wooldridge-introductory-econometrics")
-    sys.exit(main(book_dir, args[1:] or None))
+    sys.exit(main(book_dir, args[1:] or None, new_only))

@@ -12,6 +12,7 @@ panel of Chapter 22).
 from __future__ import annotations
 
 import hashlib
+import http.client
 import os
 import sys
 import urllib.request
@@ -68,15 +69,28 @@ def path(name: str) -> Path:
     CACHE.mkdir(parents=True, exist_ok=True)
     tmp = p.with_suffix(p.suffix + ".part")
     url = f"https://osf.io/download/{osf}/"
-    print(f"downloading {name} from {url}", file=sys.stderr)
-    h = hashlib.sha256()
-    with urllib.request.urlopen(url, timeout=600) as r, open(tmp, "wb") as f:
-        while chunk := r.read(1 << 20):
-            h.update(chunk)
-            f.write(chunk)
+    # A dropped connection can end the read early, with or without an error (the panel
+    # file is 860 MB): a short download is tried again, and only a file of the
+    # right size with another checksum means that the file on OSF changed.
+    for attempt in range(3):
+        print(f"downloading {name} from {url}", file=sys.stderr)
+        h, got = hashlib.sha256(), 0
+        try:
+            with urllib.request.urlopen(url, timeout=600) as r, open(tmp, "wb") as f:
+                while chunk := r.read(1 << 20):
+                    h.update(chunk)
+                    f.write(chunk)
+                    got += len(chunk)
+        except (OSError, http.client.HTTPException) as exc:
+            if attempt == 2:
+                raise RuntimeError(f"{name}: download failed at {got} of {size} bytes: {exc}") from exc
+        if got == size:
+            break
+        print(f"{name}: got {got} of {size} bytes, trying again", file=sys.stderr)
     if h.hexdigest() != sha:
         tmp.unlink()
-        raise RuntimeError(f"{name}: SHA-256 mismatch, OSF file changed")
+        what = "OSF file changed" if got == size else f"download stopped at {got} of {size} bytes"
+        raise RuntimeError(f"{name}: SHA-256 mismatch, {what}")
     tmp.replace(p)
     return p
 

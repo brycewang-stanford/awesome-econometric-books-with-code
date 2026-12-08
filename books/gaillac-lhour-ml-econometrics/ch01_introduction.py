@@ -20,8 +20,11 @@
 # Fifteen correlated Gaussian covariates (correlation 0.5^|j-k|), a binary
 # outcome `y = 1{U > Λ(Xβ)}`; a logit is fitted on 10,000 draws and its
 # ROC curve drawn on 1,000 fresh draws. The draws are the book's own: the
-# same seed (99999) and the same calls to NumPy and SciPy. They are written
-# to the data cache, and `stata/ch01.do` reads them.
+# same seed (99999) and the same calls to NumPy, with SciPy's
+# `multivariate_normal(...).rvs()` written out in `gl_data.mvn` so that the
+# signs of the SVD factor, which depend on the platform's LAPACK, are fixed
+# and the draws are the same on macOS and Linux. They are written to the data
+# cache, and `stata/ch01.do` reads them.
 #
 # The book fits scikit-learn's `LogisticRegression(C=1e6)`, a logit with an
 # L2 penalty of 1e-6; here the unpenalised logit `sp.logit` (Stata
@@ -42,7 +45,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statspai as sp
-from scipy.stats import multivariate_normal
 from sklearn.linear_model import LogisticRegression
 
 import gl_data
@@ -67,7 +69,7 @@ class DGP:
 
     def generate(self, n=None):
         n = self.n if n is None else n
-        X = multivariate_normal(mean=np.zeros(self.p), cov=self.sigma).rvs(size=n)
+        X = gl_data.mvn(self.sigma, n)
         eps = np.random.random(size=(n,))
         y = 1 * (eps > 1 / (1 + np.exp(-X @ self.beta)))
         return X, y

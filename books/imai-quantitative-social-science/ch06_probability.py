@@ -28,6 +28,10 @@
 # do-file reads the same draws, so both programs work on identical numbers.
 # The simulated results are therefore those of these draws, not the book's
 # printed ones (for example 0.52 or so for the birthday simulation).
+# Binomial draws are sums of Bernoulli draws (`rbinom` below) rather than
+# NumPy's `binomial()`, whose sampler uses the platform's floating-point
+# functions and so draws other numbers on Linux than on macOS: the draws,
+# and the parity check in CI, are then the same everywhere.
 #
 # Original code for this chapter: [`PROBABILITY/`](original/PROBABILITY/)
 # ([sources and licence](original/README.md)).
@@ -42,6 +46,17 @@ from qss_data import qss, sim_path
 from qssfit import props, rsumm, scalars, series
 
 rng = np.random.default_rng(20170601)
+
+
+def rbinom(n, p, size):
+    """Binomial(n, p) draws as sums of n Bernoulli(p) draws from uniforms,
+    the same on every platform; p may be a vector over the last axis of size."""
+    size = (size,) if np.isscalar(size) else tuple(size)
+    p = np.broadcast_to(np.asarray(p, float), size)
+    out = np.empty(size, dtype=np.int64)
+    for i in np.ndindex(size[:-1]):  # one row at a time, to keep the memory small
+        out[i] = (rng.random((size[-1], n)) < p[i][:, None]).sum(axis=1)
+    return out
 
 # %% [markdown]
 # ## 6.1.2–6.1.5 The birthday problem, combinations
@@ -201,7 +216,7 @@ print(sec6_3_bernoulli.params)
 # %%
 pres08 = qss("PROBABILITY", "pres08.csv")
 p = (pres08.Obama / (pres08.Obama + pres08.McCain)).to_numpy()
-draws = rng.binomial(1000, p, size=(10000, len(p)))
+draws = rbinom(1000, p, size=(10000, len(p)))
 np.savetxt(sim_path("ch06_ev.csv"), draws, fmt="%d", delimiter=",")
 ev = pd.DataFrame({"ev": (draws > 500).astype(float) @ pres08.EV.to_numpy(float)})
 sec6_3_ev_sim = rsumm(ev, ["ev"])
@@ -223,7 +238,7 @@ plt.show()
 # Uniform(0, 1) draws (compared at every tenth sample size).
 
 # %%
-xb = rng.binomial(10, 0.2, size=1000)
+xb = rbinom(10, 0.2, size=1000)
 xu = rng.random(1000)
 pd.DataFrame({"xb": xb, "xu": xu}).to_csv(sim_path("ch06_lln.csv"), index=False, float_format="%.17g")
 mean_b = np.cumsum(xb) / np.arange(1, 1001)
@@ -245,7 +260,7 @@ plt.show()
 # deviation, and the share beyond ±1.96.
 
 # %%
-cb = rng.binomial(10, 0.2, size=(1000, 1000))
+cb = rbinom(10, 0.2, size=(1000, 1000))
 cu = rng.random((1000, 1000))
 np.savetxt(sim_path("ch06_clt_binom.csv"), cb, fmt="%d", delimiter=",")
 np.savetxt(sim_path("ch06_clt_unif.csv"), cu, fmt="%.17g", delimiter=",")
