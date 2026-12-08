@@ -9,15 +9,20 @@ on:
     - cron: "0 6 * * 1"   # weekly, to catch regressions in new StatsPAI releases
   workflow_dispatch:
 
-# A new push makes the run of an older one pointless: cancel it.
+# One run per branch at a time. On main a run is allowed to finish and only
+# the newest push waits; elsewhere a new push cancels the older run.
 concurrency:
   group: parity-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   parity:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]   # the books are split over eight jobs
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,21 +30,23 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Compare StatsPAI with Stata
-        # Every book runs, four at a time (one log per book, printed in order
-        # afterwards); the step fails at the end if any book has a ❌.
+        # Each job takes every eighth book with Stata results and runs them
+        # two at a time, printing each book's log when it finishes; the step
+        # fails at the end if any of its books has a ❌.
         run: |
           mkdir -p parity-logs
+          i=0
           for book in books/*/; do
-            [ -d "$book/parity/stata_results" ] && echo "${book%/}"
+            [ -d "$book/parity/stata_results" ] || continue
+            [ $((i % 8)) -eq ${{ matrix.shard }} ] && echo "${book%/}"
+            i=$((i + 1))
           done > parity-logs/books.txt
-          xargs -P 4 -I{} sh -c \
-            'python tools/compare.py {} > "parity-logs/$(basename {}).log" 2>&1 || echo {} >> parity-logs/failed.txt' \
-            < parity-logs/books.txt
-          while read book; do
-            echo "::group::$book"
-            cat "parity-logs/$(basename "$book").log"
-            echo "::endgroup::"
-          done < parity-logs/books.txt
+          xargs -P 2 -I{} sh -c '
+            log="parity-logs/$(basename {}).log"
+            python tools/compare.py {} > "$log" 2>&1; rc=$?
+            { echo "::group::{}"; cat "$log"; echo "::endgroup::"; }
+            [ $rc -eq 0 ] || echo {} >> parity-logs/failed.txt
+          ' < parity-logs/books.txt
           if [ -s parity-logs/failed.txt ]; then
             echo "Books with ❌:"
             sort parity-logs/failed.txt
