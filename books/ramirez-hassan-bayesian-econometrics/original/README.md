@@ -2,7 +2,7 @@
 
 The book prints its R code in the chapters of the online edition. `chapters/` holds that code, one file per web page of the book, named after the page (`sec61.R` is section 6.1, `sec13_4.R` section 13.4, `sec610.R` section 6.10). `BSTApp/` is the author's BEsmarter GUI (a Shiny app) that the chapters also use, with the scripts in `BSTApp/DataSim/` that simulate its template data sets.
 
-The book's code, as published at the sources below. The StatsPAI version of its examples is not written yet; this code is what it will follow. Nothing in this repository imports it.
+The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
 

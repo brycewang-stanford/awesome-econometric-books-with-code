@@ -145,8 +145,70 @@ def _shape(x) -> str:
     return f"{type(x).__name__} of {len(x)}"
 
 
+CSV = CACHE / "csv"
+
+# Series the chapter scripts use, as the Stata reference runs read them:
+# name of the CSV copy -> (data set, column or None for scan()).
+SERIES = {
+    "unrate": ("q-unrate", None),
+    "copper": ("copper1800t1996", None),
+    "precip": ("m-precipitationLondon", None),
+    "adip": ("m-adip", None),
+    "pm25": ("d-Shanghai-1317", None),
+    "spy": ("SPY0717", "rtn"),
+}
+TABLES = ["GDPC1", "INDPRO", "aa-3rv", "q-unempdur", "SN_y_tot_V2.0", "m-gmsp6708",
+          "m-riskfree3m-6708", "w-gasoil-pc", "ch4/w-coilwti", "taq-wba-cpch-feb06-2017",
+          "FF_example"]
+
+
+def sp500() -> pd.DataFrame:
+    """Chapter 7's monthly S&P 500 returns (``SP500.csv`` in the book's code):
+    the file's first line is a note, so R's ``read.csv(header=T)`` takes it
+    as the header; the third column is the return (360 months, 1987-2016)."""
+    d = pd.read_csv(path("sp500"), header=None, skiprows=1, names=["date", "index", "ret"])
+    return d
+
+
+def simulate_ms(seed: int = 51) -> pd.DataFrame:
+    """The two-regime switching model of Section 2.3 (``rcommands_ch2.txt``,
+    lines 181-210), drawn with NumPy: the book's R draws (``set.seed(51)``)
+    cannot be reproduced in Python, so the numbers differ from the book's."""
+    rng = np.random.default_rng(seed)
+    n = 300
+    st = np.repeat([1, 2, 1, 2, 1, 2, 1, 2, 1], [51, 20, 30, 30, 70, 10, 50, 20, 20])
+    z = rng.uniform(size=n + 1)
+    a = rng.standard_normal(n + 1)
+    x = [a[0]]
+    for i in range(1, n + 1):
+        if st[i] == 1:
+            x.append(2.0 + 0.8 * x[i - 1] + 1.5 * a[i])
+        else:
+            x.append(-2.0 + 0.6 * z[i] - 0.8 * x[i - 1] + a[i])
+    return pd.DataFrame({"xt": np.array(x[1:]), "zt": z[1:], "st": st[1:]})
+
+
+def write_csv() -> None:
+    """CSV copies for the Stata reference runs (``<cache>/csv/``): the
+    series above, the tables (lower-case column names; ``-``, ``.`` and
+    ``/`` in names become ``_``), Chapter 7's S&P 500 returns and the
+    simulated data."""
+    CSV.mkdir(parents=True, exist_ok=True)
+    for out, (name, col) in SERIES.items():
+        x = scan(name) if col is None else read(name)[col].to_numpy(float)
+        pd.DataFrame({out: x}).to_csv(CSV / f"{out}.csv", index=False, float_format="%.17g")
+    for name in TABLES:
+        d = read(name)
+        d.columns = [str(c).lower().replace(".", "_").replace("unnamed: 0", "row") for c in d.columns]
+        safe = name.replace("-", "_").replace(".", "_").replace("/", "_")
+        d.to_csv(CSV / f"{safe}.csv", index=False, float_format="%.17g")
+    sp500().to_csv(CSV / "sp500.csv", index=False, float_format="%.17g")
+    simulate_ms().to_csv(CSV / "ms_sim.csv", index=False, float_format="%.17g")
+
+
 if __name__ == "__main__":
     fetch_all()
+    write_csv()
     failed = []
     for n in names():
         try:

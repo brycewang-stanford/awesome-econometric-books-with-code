@@ -2,7 +2,7 @@
 
 The handbook's R Markdown source, one `.Rmd` per chapter, and `R_code/`, the R code of each chapter extracted from it (`purl`). `11-tmle3survival.Rmd` is a draft chapter that `_bookdown.yml` leaves out of the online book.
 
-The book's code, as published at the sources below. The StatsPAI version of its examples is not written yet; this code is what it will follow. Nothing in this repository imports it.
+The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
 

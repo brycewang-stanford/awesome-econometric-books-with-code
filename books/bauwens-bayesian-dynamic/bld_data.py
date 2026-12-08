@@ -33,7 +33,13 @@ ignored):
                      named as in ``CRES.PRG``
 ==================== =====================================================
 
-``python bld_data.py`` downloads everything and lists the data sets.
+``random_numbers(name)`` returns the uniform, normal and chi-square draws
+that a sampler of the port consumes (NumPy, fixed seed), so that the Stata
+reference reads the same random numbers and reproduces the draws exactly.
+
+``python bld_data.py`` downloads everything, lists the data sets and writes
+CSV copies (``<cache>/csv``, the random numbers as ``rand_<name>.csv``) that
+the Stata do-files in ``stata/`` read.
 """
 
 from __future__ import annotations
@@ -51,7 +57,7 @@ import pandas as pd
 
 BASE = "https://perso.uclouvain.be/luc.bauwens/Bayes/"
 ZIPS = ["Ch7CDA.zip", "Ch7ARCH.zip", "Ch8.zip", "Ch9Money.ZIP", "Ch9Imports.ZIP"]
-CACHE = Path(os.environ.get("BLD_CACHE", Path.home() / ".cache" / "bld-data"))
+CACHE = Path(os.environ.get("BLD_CACHE") or Path.home() / ".cache" / "bld-data")
 FILES = CACHE / "files"
 
 # data files kept from the archives (upper-cased names)
@@ -152,8 +158,46 @@ def read(name: str) -> pd.DataFrame:
     raise KeyError(f"{name!r}: not a data set; see names()")
 
 
+RANDOM = {
+    # CDAH.G: 2000 accepted draws of (beta, gamma); about 36,000 attempts.
+    # u: uniform for gamma (one per accepted draw), c: chi-square(263),
+    # z1..z19: standard normals (one row per attempt).
+    "cda": dict(seed=13579, rows=45000, uniforms=1, df=263, normals=19),
+    # Imports CVAR.PRG: griddy-Gibbs, 10,050 sweeps over 8 parameters,
+    # u1..u8: one uniform per parameter and sweep.
+    "imports": dict(seed=1999, rows=10050, uniforms=8),
+}
+
+
+def random_numbers(name: str) -> pd.DataFrame:
+    """The random numbers of a sampler (see ``RANDOM``), one row per attempt or sweep."""
+    spec = RANDOM[name]
+    rng = np.random.default_rng(spec["seed"])
+    n, nu = spec["rows"], spec["uniforms"]
+    u = rng.uniform(size=n if nu == 1 else (n, nu))
+    out = {"u": u} if nu == 1 else {f"u{j + 1}": u[:, j] for j in range(nu)}
+    if "df" in spec:
+        out["c"] = rng.chisquare(spec["df"], size=n)
+    if "normals" in spec:
+        z = rng.standard_normal((n, spec["normals"]))
+        out.update({f"z{j + 1}": z[:, j] for j in range(spec["normals"])})
+    return pd.DataFrame(out)
+
+
+def write_csv() -> Path:
+    """Write every data set as ``<cache>/csv/<name>.csv`` for the Stata do-files."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for n in names():
+        read(n).to_csv(out / f"{n}.csv", index=False, float_format="%.17g")
+    for n in RANDOM:
+        random_numbers(n).to_csv(out / f"rand_{n}.csv", index=False, float_format="%.17g")
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
     for n in names():
         print(f"{n:20s} {read(n).shape}")
+    print(f"CSV copies for Stata in {write_csv()}")
     print(f"data in {CACHE}")

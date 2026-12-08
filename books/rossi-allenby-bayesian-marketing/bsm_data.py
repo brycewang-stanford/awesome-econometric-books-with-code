@@ -111,8 +111,40 @@ def _shape(obj) -> str:
     return str(getattr(obj, "shape", type(obj).__name__))
 
 
+def _stata_names(d: pd.DataFrame) -> pd.DataFrame:
+    """Column names Stata accepts: dots become underscores (``Fs5.`` -> ``Fs5_``)."""
+    d = d.copy()
+    d.columns = [c.replace(".", "_") for c in d.columns]
+    return d
+
+
+def write_csv() -> Path:
+    """CSV copies of the tables for the Stata reference runs, in ``<cache>/csv``.
+
+    Numbers are written with 17 significant digits, so Stata reads the values
+    Python reads; R factors are written as their labels; dots in column names
+    become underscores.
+    """
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    tables = {}
+    for name in FILES:
+        if name == "camera":
+            continue
+        obj = read(name)
+        if isinstance(obj, dict):
+            for k, v in obj.items():
+                tables[f"{name}_{k}"] = v
+        else:
+            tables[name] = obj
+    for key, d in tables.items():
+        _stata_names(d).to_csv(out / f"{key}.csv", index=False, float_format="%.17g")
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
+    print(f"CSV copies for Stata in {write_csv()}")
     for n in names():
         print(f"{n:12s} {_shape(read(n))}")
     print(f"data in {CACHE}")

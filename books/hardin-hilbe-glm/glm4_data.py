@@ -90,15 +90,24 @@ def path(name: str) -> Path:
 
 
 def read(name: str, labels: bool = False) -> pd.DataFrame:
-    """A data set as a DataFrame; value labels applied only if ``labels``."""
+    """A data set as a DataFrame; value labels applied only if ``labels``.
+
+    Stata's byte and int columns come in as int8/int16; they are widened to
+    int64, since numpy keeps small types small (``np.log`` of an int8 column
+    is float16, good to three digits)."""
     p = path(name)
     if p.suffix == ".txt":
         return pd.read_csv(p, sep="\t")
-    return pd.read_stata(p, convert_categoricals=labels)
+    df = pd.read_stata(p, convert_categoricals=labels)
+    small = [c for c in df.columns if str(df[c].dtype) in ("int8", "int16", "int32")]
+    return df.astype({c: "int64" for c in small})
 
 
 if __name__ == "__main__":
     fetch_all()
     for n in names():
         print(f"{n:16s} {read(n).shape}")
-    print(f"data in {CACHE}")
+    import hhsim  # the simulated data sets, for the Stata reference runs
+
+    hhsim.write_csv()
+    print(f"data in {CACHE}; simulated data sets in {CACHE / 'sim'}")

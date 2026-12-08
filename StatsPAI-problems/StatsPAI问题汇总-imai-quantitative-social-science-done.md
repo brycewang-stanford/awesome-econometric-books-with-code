@@ -10,11 +10,11 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 8 条逐条处理完毕：7 条已修，1 条部分修复；C 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_stats.py` 和 `tests/test_book_dec05_ols.py`。
+本报告的 8 条逐条处理完毕：7 条已修，1 条不改；C 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_stats.py` 和 `tests/test_book_dec05_ols.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
-| A1 | 部分修复 | 新增可选的 `rounding="groups"`，按组向上取整再求和，与 Stata `power twoproportions` 一致：(N, N1, N2) = (1164, 582, 582)，`nratio(2)` 时 (378, 126, 252)。`params` 新增 `n_exact`（1162.1637，即 Stata 的 nfractional）、`n1`、`n2`。默认 `"total"` 仍返回 1163，是否改默认待定 |
+| A1 | 不改 | 新增可选的 `rounding="groups"`，按组向上取整再求和，与 Stata `power twoproportions` 一致：(N, N1, N2) = (1164, 582, 582)，`nratio(2)` 时 (378, 126, 252)。`params` 新增 `n_exact`（1162.1637，即 Stata 的 nfractional）、`n1`、`n2`。默认 `"total"` 仍返回 1163，默认保持 `"total"`（与 R `power.prop.test` 取整一致），Stata 口径用 `rounding="groups"` |
 | B1 | 已修 | `sp.closeness_centrality` 新增 `mode="out"` / `"in"` / `"all"`，与 igraph 的 Wasserman–Faust 接近中心度一致到 1e-11，含加权图 |
 | B2 | 已修 | `sp.prtest` 新增 `correct=True`，与 R `prop.test(37, 80, p=.4)` 一致：chi2 1.0546875、p .304429978122832。默认不变 |
 | B3 | 已修 | 新增 `sp.fisher_test` 和 `sp.tab(..., exact=True)`，与 Stata `tabi, exact` 一致到 1e-10：2×2 表 p .0005367241191434，3×4 表 .0362547933573625；2×2 的优势比与置信区间与 R `fisher.test` 一致。`sp.fisher_exact` 的文档指向它 |

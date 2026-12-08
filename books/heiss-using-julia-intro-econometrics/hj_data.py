@@ -20,7 +20,11 @@ Three files the scripts expect on disk are downloaded once into
 
 ``path(name)`` returns a CSV copy of a data set in the cache (written on
 first use), for programs other than Python. ``python hj_data.py`` writes
-them all and lists the data sets.
+them all, and a ``.dta`` copy of each (numeric columns as doubles) for the
+Stata reference runs in ``stata/``, and lists the data sets.
+
+Simulations write their random draws to ``<cache>/sim`` with
+``save_draws`` while a chapter script runs; the do-files read them.
 """
 
 from __future__ import annotations
@@ -30,6 +34,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 import wooldridge as woo
 
@@ -104,9 +109,34 @@ def path(name: str) -> Path:
     return p
 
 
+def save_draws(name: str, *arrays) -> None:
+    """Write random draws for the Stata run: raw little-endian float64, C order.
+
+    Several arrays are written one after the other into ``<cache>/sim/<name>.bin``.
+    """
+    sim = CACHE / "sim"
+    sim.mkdir(parents=True, exist_ok=True)
+    with open(sim / f"{name}.bin", "wb") as fh:
+        for a in arrays:
+            np.ascontiguousarray(a, dtype="<f8").tofile(fh)
+
+
+def to_stata(name: str) -> Path:
+    """A ``.dta`` copy of data set ``name`` in the cache, numeric columns as doubles."""
+    df = read(name)
+    for c in df.columns:
+        if pd.api.types.is_bool_dtype(df[c]) or pd.api.types.is_numeric_dtype(df[c]):
+            df[c] = df[c].astype("float64")
+    p = CACHE / f"{name}.dta"
+    CACHE.mkdir(parents=True, exist_ok=True)
+    df.to_stata(p, write_index=False, version=118)
+    return p
+
+
 def fetch_all() -> None:
     for name in names():
         path(name)
+        to_stata(name)
 
 
 if __name__ == "__main__":

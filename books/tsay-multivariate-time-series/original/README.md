@@ -2,7 +2,7 @@
 
 Tsay posts the R commands of each chapter as a text file (an R session with its output) and one helper script, mbcluster.r. The book's functions are in his CRAN package MTS (<https://cran.r-project.org/package=MTS>), not copied here.
 
-The book's code, as published at the sources below. The StatsPAI version of its examples is not written yet; this code is what it will follow. Nothing in this repository imports it.
+The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
 
@@ -17,7 +17,7 @@ Sources:
 
 Licence: no licence stated (all rights reserved by the authors).
 
-The files are copied unchanged from the sources above so that they can be read next to the data and, later, the StatsPAI version. The copyright stays with their authors; this repository's licence does not cover them. If you hold the rights to any of them and want it removed, please open an issue.
+The files are copied unchanged from the sources above so that they can be read next to the StatsPAI version. The copyright stays with their authors; this repository's licence does not cover them. If you hold the rights to any of them and want it removed, please open an issue.
 
 To refresh them from the sources:
 

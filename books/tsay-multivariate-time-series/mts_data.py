@@ -14,7 +14,8 @@ This module downloads the seven zip files once into ``~/.cache/mts-data``
 ``ch2/q-fdebt``. The R package MTS, which holds the book's functions, carries
 three of these data sets too (``qgdp``, ``ibmspko``, ``tenstocks``); they are
 the same numbers. ``python mts_data.py`` downloads everything and lists the
-data sets.
+data sets and writes the CSV copies the Stata reference runs read
+(``write_csv``).
 """
 
 from __future__ import annotations
@@ -31,7 +32,7 @@ import pandas as pd
 
 BASE = "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/"
 CHAPTERS = range(1, 8)
-CACHE = Path(os.environ.get("MTS_CACHE", Path.home() / ".cache" / "mts-data"))
+CACHE = Path(os.environ.get("MTS_CACHE") or Path.home() / ".cache" / "mts-data")
 
 
 def _download(url: str, tries: int = 4) -> bytes:
@@ -139,6 +140,23 @@ def scan(name: str) -> np.ndarray:
     return np.array(path(name).read_text(encoding="latin-1").split(), dtype=float)
 
 
+# The data sets the chapter scripts use; ``write_csv`` copies them for Stata.
+STATA_DATA = ["q-gdpunemp", "q-gdp-ukcaus", "m-dec15678-6111", "m-ibmko-0111", "ushog",
+              "m-pce", "m-dspi", "m-hsmort7112", "q-ungdp-4812", "m-bnd", "q-4macro",
+              "m-amdur", "m-gasoil", "m-tenstocks", "m-unempstatesAdj", "m-ibmsp-6111",
+              "m-dec125910-6111", "m-ibmspko-6111"]
+
+
+def write_csv() -> Path:
+    """CSV copies of :data:`STATA_DATA` in ``<cache>/csv/`` (``%.17g``), read by
+    the Stata reference runs in ``stata/`` with ``import delimited ..., asdouble``."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for n in STATA_DATA:
+        read(n).to_csv(out / f"{n}.csv", index=False, float_format="%.17g")
+    return out
+
+
 def _shape(x) -> str:
     if isinstance(x, pd.DataFrame):
         return f"{x.shape[0]} x {x.shape[1]}"
@@ -147,6 +165,7 @@ def _shape(x) -> str:
 
 if __name__ == "__main__":
     fetch_all()
+    write_csv()
     failed = []
     for n in names():
         try:

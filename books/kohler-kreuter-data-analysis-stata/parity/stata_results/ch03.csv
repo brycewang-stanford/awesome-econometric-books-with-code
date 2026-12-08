@@ -1,0 +1,31 @@
+id,term,b,se
+sec3_1_ybirth,mean_ybirth, 1964.454564102564063, 18.51129858234984127
+sec3_1_ybirth,min_ybirth,                 1923,0
+sec3_1_ybirth,max_ybirth,                 2003,0
+sec3_1_ybirth,N_ybirth,                 4875,0
+sec3_1_by,N1,                 2251,0
+sec3_1_by,mean1, 1964.615282096845931,0
+sec3_1_by,sd1, 18.69047094461499015,0
+sec3_1_by,N2,                 2624,0
+sec3_1_by,mean2, 1964.316692073170771,0
+sec3_1_by,sd2, 18.35864824173867049,0
+sec3_1_if,mean_ybirth,  1970.61363636363626, 17.47528082073328193
+sec3_1_if,min_ybirth,                 1923,0
+sec3_1_if,max_ybirth,                 2001,0
+sec3_1_if,N_ybirth,                  616,0
+sec3_2_fw,N,                 4875,0
+sec3_2_fw,sum_w,                 4875,0
+sec3_2_fw,mean, 1964.451897435897536,0
+sec3_2_fw,sd,  18.5128545540657079,0
+sec3_2_unweighted,N,                   81,0
+sec3_2_unweighted,mean,                 1963,0
+sec3_2_unweighted,sd, 23.52658071203718393,0
+sec3_3_aw,N,                   14,0
+sec3_3_aw,sum_w,                 4864,0
+sec3_3_aw,mean, 1964.368048115780539,0
+sec3_3_aw,sd,  1.16010864976817496,0
+sec3_4_aw_x,N,                 4864,0
+sec3_4_aw_x,mean, 1964.320360781748832,0
+sec3_4_aw_x,sd, 19.05472466965951739,0
+sec3_4_pw,ybirth, 1964.320360781749059, .4169846248843204761
+sec3_4_pw,_N,                 4864,

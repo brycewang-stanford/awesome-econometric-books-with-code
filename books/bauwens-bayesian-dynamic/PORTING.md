@@ -1,6 +1,27 @@
 # Porting plan: Bauwens, Lubrano & Richard, *Bayesian Inference in Dynamic Econometric Models*
 
-Status: not started. A graduate text (Oxford UP, 1999) on Bayesian inference for regression,
+Status: done (2026-12-08, StatsPAI 1.47.0): 3 chapter scripts, 27 compared, 27 ✅, 0 ⚠️,
+0 ❌, 0 🎲 (see `parity/PARITY.md` and the book's README). Where the port departs from the
+plan below:
+
+- One script for Chapter 7, `ch07_heteroskedasticity_arch.py`, in place of
+  `ch07_heteroskedasticity.py` and `ch07_arch.py`: `tools/compare.py` maps a script to
+  `parity/stata_results/<first four characters>.csv`, so two `ch07_*` scripts would share
+  one Stata file and report each other's examples as missing.
+- The two samplers (`ex7_1_beta`, `ex9_2_post`) are compared exactly, not as 🎲: NumPy draws
+  the random numbers once (`bld_data.random_numbers`), Mata reads them, and both sides make
+  the same draws. The book's sampled values are printed beside them.
+- `ex7_3_mle`, `ex7_5_mle` and `ex7_6_mle` are compared (✅), not ⛔: the GAUSS likelihoods
+  are maximised by `scipy.optimize` (`bldfit.ml_fit`) and by Mata `optimize()`, both
+  conditional on the first observations as the book is. There is no StatsPAI side.
+- `ex7_6_post`, `ex9_1_brp` and `ex9_2_joh_seas` are not compared (listed under "Not
+  covered"); `ex7_1_desc` compares mean, sd, min and max of the 20 columns.
+- `ex9_2_post` samples the intended posterior: the book's `POST` never sets `beta[3,2]`
+  (its γ_f is the prior). The imports program's `log` is base 10, kept.
+- Chapter 8: the GNP column of `FIG5C8.DAT` is 100·Δ₄ log GNP shifted by one quarter;
+  `ex8_2` records both alignments.
+
+A graduate text (Oxford UP, 1999) on Bayesian inference for regression,
 ARCH/GARCH, unit roots and cointegration, with low-dimensional numerical integration and
 griddy-Gibbs sampling. The port covers the GAUSS programs the authors publish (Chapters 7
 and 9) and the Chapter 8 data.

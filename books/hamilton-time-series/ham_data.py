@@ -15,7 +15,8 @@ downloads that zip file (from the Wayback Machine's copy, see ``URL``) once into
 series are indexed by R's time (a float, 1947.25 for 1947 Q2; index name
 ``time``) with the frequency in ``df.attrs["frequency"]``; ``gnp1996`` and
 ``indprod`` are plain data frames with a date column. ``python ham_data.py``
-downloads everything and lists the data sets.
+downloads everything, lists the data sets and writes CSV copies for the
+Stata reference runs (``write_csv``).
 """
 
 from __future__ import annotations
@@ -202,6 +203,35 @@ def read_rda(file: Path) -> dict:
     return out
 
 
+def write_csv() -> Path:
+    """CSV copies of every data set in ``<cache>/csv`` for the Stata reference
+    runs (``%.17g``, so Stata reads exactly the numbers Python reads). Time
+    series get a column ``t`` with R's time and the columns ``year`` and
+    ``period`` (quarter or month); ``gnp1996`` and ``indprod`` get ``year``,
+    ``month`` and ``day`` of their date."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for n in NAMES:
+        df = read(n)
+        if "frequency" in df.attrs:
+            f = df.attrs["frequency"]
+            t = df.index.to_numpy(float)
+            year = np.floor(t + 1e-9)
+            df = df.reset_index(drop=True)
+            df.insert(0, "period", np.round((t - year) * f).astype(int) + 1)
+            df.insert(0, "year", year.astype(int))
+            df.insert(0, "t", t)
+        else:
+            col = df.columns[0]
+            d = pd.to_datetime(df[col].to_numpy(), unit="D")
+            df = df.drop(columns=col)
+            df.insert(0, "day", d.day)
+            df.insert(0, "month", d.month)
+            df.insert(0, "year", d.year)
+        df.to_csv(out / f"{n}.csv", index=False, float_format="%.17g")
+    return out
+
+
 def _shape(x) -> str:
     if isinstance(x, pd.DataFrame):
         return f"{x.shape[0]} x {x.shape[1]}"
@@ -218,3 +248,4 @@ if __name__ == "__main__":
             failed.append(n)
             print(f"{n:28s} cannot be read ({type(exc).__name__}: {exc})")
     print(f"{len(names())} data sets in {CACHE}" + (f"; unreadable: {', '.join(failed)}" if failed else ""))
+    print(f"CSV copies for Stata in {write_csv()}")

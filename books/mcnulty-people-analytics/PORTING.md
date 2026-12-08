@@ -1,6 +1,25 @@
 # Porting plan: McNulty, *Handbook of Regression Modeling in People Analytics* (2nd ed.)
 
-Status: not started. The book teaches standard regression models (OLS,
+Status: done (2026-12-08, StatsPAI 1.47.0): 99 compared, 75 ✅, 5 ⚠️,
+6 ❌, 13 🎲 (see `parity/PARITY.md` and the book's README). Where the port
+departs from the plan below:
+
+- ch12 and ch13 are separate scripts; ch12 compares only the grid
+  posterior (the Bayes-factor tests have no StatsPAI or Stata counterpart).
+- Covered although planned as gaps: CFA/SEM (`sp.path_analysis`, ex9_4–6),
+  the Brant test (`OrderedResult.brant_test`, ex7_5 ❌ in 1.47.0, fixed on
+  main) and the PH test (`CoxResult.ph_test(method="approx")` against
+  `estat phtest`, ex10_4).
+- Bayesian models run on NumPy subsamples (`hrpa_data.DRAWS`) with N(0,
+  10,000) priors on both sides; StatsPAI's other priors are written out in
+  the do-files. ex13_4 is the standardised model; the update model is
+  ex13_5 and the conjugate anchor ex13_6. Bayesian NB (ex14_6) and mixed
+  logit (ex14_7) are compared; the categorical, acat and Cox models are not.
+- ex8_8 (statsmodels GLM NB) and the frailty models (ex10_5–6) are not
+  ported; the correlation and logistic power (ex11_3, ex11_5 of the plan)
+  are gaps, and the plan's ex11_4 is ex11_5 here.
+
+Original plan (kept for reference): the book teaches standard regression models (OLS,
 logit, multinomial, ordinal, count, mixed, CFA/SEM, survival, power,
 Bayesian) on small HR data sets, in R with some Python sections. Almost
 everything outside the Bayesian chapters is a textbook MLE that Stata 18

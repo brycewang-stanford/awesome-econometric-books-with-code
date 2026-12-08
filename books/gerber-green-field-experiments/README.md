@@ -1,16 +1,103 @@
-# Gerber and Green, *Field Experiments* — data and original code
+# Gerber and Green, *Field Experiments* — in StatsPAI
 
 <img src="cover.jpg" alt="Cover of Field Experiments" width="180" align="right">
 
 Alan S. Gerber and Donald P. Green, *Field Experiments: Design, Analysis,
 and Interpretation* (W. W. Norton, 2012). Data and code: Yale ISPS Dataverse,
-<https://doi.org/10.60600/YU/VUH8KD>
+<https://doi.org/10.60600/YU/VUH8KD>. The authors' R scripts and do-files,
+chapter by chapter, are re-run with
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
+against Stata 18, one number at a time.
 
-**Status: groundwork only.** The book's data and the authors' code are in
-place; the StatsPAI version of its examples and the check against Stata 18
-are not written yet.
+**Parity with Stata: 91 results; 80 identical, 1 within 1e-2 (a constant
+that is 0 by construction), none differ, and 10 Monte Carlo
+randomization-inference p-values that agree within Monte Carlo error 🎲
+(StatsPAI and Stata each draw their own assignments).** Full report:
+[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
+[`StatsPAI问题汇总-gerber-green-field-experiments-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gerber-green-field-experiments-done.md).
 
-**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+## Run it
+
+```bash
+pip install statspai jupytext
+python ffe_data.py                     # downloads the book's data once (42 MB, slow server)
+python ch03_sampling_distributions.py  # or open notebooks/ch03_sampling_distributions.ipynb
+```
+
+The Stata reference runs are in [`stata/`](stata/) (`cd stata; stata-mp -b do ch03.do`).
+Several chapters share simulated data or assignments with Stata: run the
+Python script of a chapter before its do-file; the files go to
+`~/.cache/ffe-data/sim` (or `$FFE_CACHE/sim`). Chapter 7's Lee bounds use
+the SSC package `leebounds` (`ssc install leebounds`).
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 2 | [Causal inference and experimentation](ch02_potential_outcomes.py) | [ipynb](notebooks/ch02_potential_outcomes.ipynb) | [do](stata/ch02.do) | 2/2 ✅ |
+| 3 | [Sampling distributions, statistical inference and hypothesis testing](ch03_sampling_distributions.py) | [ipynb](notebooks/ch03_sampling_distributions.ipynb) | [do](stata/ch03.do) | 10 ✅ · 4 🎲 |
+| 4 | [Using covariates in experimental design and analysis](ch04_covariates_blocking.py) | [ipynb](notebooks/ch04_covariates_blocking.ipynb) | [do](stata/ch04.do) | 6 ✅ · 1 🎲 |
+| 5 | [One-sided noncompliance](ch05_one_sided_noncompliance.py) | [ipynb](notebooks/ch05_one_sided_noncompliance.ipynb) | [do](stata/ch05.do) | 5 ✅ · 1 ⚠️ |
+| 6 | [Two-sided noncompliance](ch06_two_sided_noncompliance.py) | [ipynb](notebooks/ch06_two_sided_noncompliance.ipynb) | [do](stata/ch06.do) | 19/19 ✅ |
+| 7 | [Attrition](ch07_attrition.py) | [ipynb](notebooks/ch07_attrition.ipynb) | [do](stata/ch07.do) | 8/8 ✅ |
+| 8 | [Interference between experimental units](ch08_interference.py) | [ipynb](notebooks/ch08_interference.ipynb) | [do](stata/ch08.do) | 6/6 ✅ |
+| 9 | [Heterogeneous treatment effects](ch09_heterogeneity.py) | [ipynb](notebooks/ch09_heterogeneity.ipynb) | [do](stata/ch09.do) | 10 ✅ · 5 🎲 |
+| 10 | [Mediation](ch10_mediation.py) | [ipynb](notebooks/ch10_mediation.ipynb) | [do](stata/ch10.do) | 4/4 ✅ |
+| 11 | [Integration of research findings](ch11_bayesian_dupas.py) | [ipynb](notebooks/ch11_bayesian_dupas.ipynb) | [do](stata/ch11.do) | 6/6 ✅ |
+| 13 | [Writing a proposal, research report and journal article](ch13_reporting.py) | [ipynb](notebooks/ch13_reporting.ipynb) | [do](stata/ch13.do) | 4/4 ✅ |
+
+Chapter 12 (instructive examples of experimental design) has data but no
+code and is not covered; chapter 1 has neither.
+
+What the differences are:
+
+- 🎲 Randomization-inference p-values over a Monte Carlo sample of
+  assignments (chapter 3: the Arceneaux cluster experiment, 100,000 draws;
+  chapter 4: Figure 4.3, 10,000; chapter 9: Figure 9.1 and the Rosen
+  experiment, 20,000): `sp.ri_test` and Stata's Mata each draw their own
+  assignments, and the two p-values differ by less than 3 Monte Carlo
+  standard errors. Where the assignments can be enumerated (Box 3.7's
+  184,756, Exercise 10.3's 924) both sides use all of them and agree
+  exactly.
+- ⚠️ `ex5_2_itt_d`: the constant of the regression of contact on
+  assignment is 0 by construction (no control was contacted) and comes out
+  as −8e-15 on both sides; its relative difference is rounding noise.
+
+**Choices made in this port.**
+
+- **R's random numbers.** Every simulation in the book uses R's generator,
+  which Python cannot reproduce. Simulated data and fixed sets of
+  assignments are drawn once with NumPy and written to files that the
+  Stata run reads (chapters 4, 6, 7, 8, 9, 10); the book's published
+  Monte Carlo numbers are therefore not reproduced digit by digit.
+- **Frequency weights.** `sp.regress` and `sp.ivreg` (StatsPAI 1.47.0)
+  refuse frequency weights, so the rows of the authors' Table 6.5 data are
+  repeated `wt` times; N, degrees of freedom and standard errors are then
+  Stata's `[fw=wt]` ones.
+- **2SLS standard errors** divide by N − K, as R's `ivreg` and
+  `sp.ivreg`; the do-files use `ivregress ..., small`. R's HC3 for an IV
+  fit (sandwich's default) has no Stata counterpart and is printed only.
+- **Attrition bounds.** StatsPAI has no Manski extreme-value bounds for
+  missing outcomes (`sp.manski_bounds` is for non-random treatment and
+  drops missing outcomes); the authors' `manski2()` is written in NumPy and
+  checked against Stata, and `sp.lee_bounds` is compared with `leebounds`.
+- **Interference.** The exposure probabilities of chapter 8 are simulated
+  as in the R code; the same contrasts with exact probabilities come from
+  `sp.network_exposure(design="complete")` and are checked against
+  hypergeometric probabilities computed in Stata.
+- **Figure 9.1's F statistic** is the conventional one (the R code divides
+  by the number of permutations instead of N − K; the p-value is the same).
+- **Chapter 13** uses Z = 1 for a four-year term, as the R code
+  (`dshort_term == "4 years"`, stored as 0).
+
+**Not covered.** The figures (histograms, maps, density and scatter
+plots); Monte Carlo quantiles and the 2.5/97.5% interval of chapter 9's
+three-way interaction (printed); `Chapter9_RI_for_multiple_comparisons.R`
+(a 100 × 100 Monte Carlo of a multiple-comparison correction); the
+re-randomization distributions of chapter 8 and the Table 7.6 simulation
+(rerun in Python with fewer draws and printed); chapter 12; the two largest
+data files (`Gerber_Green_AAAPSS_2005`, `Gerber_et_al_APSR_2008`) and the
+exercise data, which have no code.
 
 ## Data
 

@@ -1,0 +1,158 @@
+# ---
+# jupyter:
+#   jupytext:
+#     formats: py:percent,ipynb
+#   kernelspec:
+#     display_name: Python 3
+#     language: python
+#     name: python3
+# ---
+
+# %% [markdown]
+# # Chapter 12 — Time series models of heteroscedasticity
+#
+# Cryer and Chan (2nd ed.), Chapter 12, with
+# [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). Stata
+# reference: [`stata/ch12.do`](stata/ch12.do).
+#
+# | R (TSA, tseries) | Stata | StatsPAI |
+# |---|---|---|
+# | `McLeod.Li.test(y=r)` | `wntestq r2, lags(k)`, k = 1..K | `sp.ljungbox(r**2, lags=range(1, K+1))` |
+# | `skewness(r)`, `kurtosis(r)`, JB | `summarize r, detail` | moments in NumPy (`moments`, `tsafit.py`) |
+# | `garch(x, order=c(1,1))` (tseries: no mean) | `arch x, noconstant arch(1) garch(1)` | `sp.garch(x, p=1, q=1, mean=False)` |
+# | `garch(x, order=c(1,2))` (GARCH 1, ARCH 2) | `arch x, noconstant arch(1/2) garch(1)` | `sp.garch(x, p=1, q=2, mean=False)` |
+# | `gBox(m1, method="squared")` | `wntestq` of the squared standardized residuals | `sp.ljungbox(m.std_residuals**2, ...)` |
+# | `shapiro.test(z)` | `swilk z` | `sp.swilk` |
+# | `arima(hkrate, order=c(1,0,0), xreg=outlier1)` | `arima hkrate outlier1, ar(1)` | `sp.arima(..., exog=...)` |
+#
+# **GARCH.** tseries' `order=c(p, q)` is (GARCH, ARCH), the order of
+# `sp.garch(p=, q=)`. tseries starts the variance recursion differently and
+# reports outer-product standard errors, so the book's numbers differ from
+# these in the third digit; `sp.garch` (`presample="stata"`, observed
+# information) and Stata's `arch` (`technique(nr)`) start alike. McLeod–Li
+# shows $\lfloor 10 \log_{10} n \rfloor$ lags; `gBox` is compared as the
+# Ljung–Box statistics of the squared and absolute standardized residuals
+# (its degrees-of-freedom adjustment is not reproduced).
+#
+# The GARCH(1,1) series of Exhibits 12.12–12.24 (`garch.sim`, with R's
+# `set.seed(1234567)`) is drawn here with NumPy by the same recursion and
+# written to the cache for Stata, so its numbers differ from the book's.
+#
+# Not covered: the extended ACF (`eacf`), the ARCH(1) simulation of
+# Exhibit 12.11 (a picture), the SAS `proc autoreg` AR(1)–GARCH(3,1) with an
+# outlier in the mean (Exhibit 12.35; `sp.garch` takes no regressors in the
+# mean equation) and the plots.
+#
+# Original code for this chapter: [`chap12.R`](original/chap12.R)
+# ([sources and licence](original/README.md)).
+
+# %%
+import numpy as np
+import pandas as pd
+import statspai as sp
+
+from tsa_data import read, series, sim_path
+from tsafit import acf_fit, arch_fit, arima_fit, join, lb_fit, moments, scalars
+
+r = 100 * np.diff(np.log(series("CREF")))
+
+PARITY_NOTES = {
+    "ex12_30_m2": "StatsPAI difference: sp.garch keeps the ARCH and GARCH coefficients non-negative; its "
+                  "GARCH(1,2) stops with alpha1 = 3e-14 on that boundary (log likelihood -481.8297, with a "
+                  "boundary warning), while Stata's unconstrained maximum has alpha1 = -0.0045 (-481.8246)",
+    "ex12_23_g22": "GARCH(2,2) of a simulated GARCH(1,1): not identified. sp.garch stops with beta2 = 0 on the "
+                  "boundary (log likelihood -475.696, boundary warning); Stata's arch is not concave and stops "
+                  "after 100 iterations at -475.809 (beta1 .286, beta2 .469); started from StatsPAI's point it "
+                  "moves to beta2 = -0.020 (-475.685), again without convergence",
+}
+
+# %% [markdown]
+# ## Exhibits 12.3–12.8 — ACF and PACF of the CREF returns, their absolute values and squares
+#
+# ```r
+# r.cref = diff(log(CREF))*100; acf(r.cref); pacf(r.cref); acf(abs(r.cref)); ...
+# ```
+
+# %%
+ex12_3_r = acf_fit(r, 26, pacf=True)
+ex12_5_abs = acf_fit(np.abs(r), 26, pacf=True)
+ex12_7_sq = acf_fit(r**2, 26, pacf=True)
+
+# %% [markdown]
+# ## Exhibits 12.9–12.10 — McLeod–Li test; skewness, kurtosis and Jarque–Bera
+#
+# ```r
+# McLeod.Li.test(y=r.cref); skewness(r.cref); kurtosis(r.cref); jarque.bera.test(r.cref)
+# ```
+
+# %%
+ex12_9_mcleodli = lb_fit(r**2, range(1, 27))
+ex12_10_moments = moments(r)
+print(ex12_10_moments.params.to_string())
+
+# %% [markdown]
+# ## Exhibits 12.12–12.24 — A simulated GARCH(1,1) process
+#
+# ```r
+# set.seed(1234567); garch11.sim = garch.sim(alpha=c(0.02, 0.05), beta=.9, n=500)
+# acf(garch11.sim); ...; arima(abs(garch11.sim), order=c(1,0,1))
+# g1 = garch(garch11.sim, order=c(2,2)); g2 = garch(garch11.sim, order=c(1,1))
+# ```
+
+# %%
+rng = np.random.default_rng(1234567)
+omega, alpha, beta, ntrans, n = 0.02, 0.05, 0.9, 100, 500
+s2 = omega / (1 - alpha - beta)
+e = rng.standard_normal(n + ntrans)
+x = np.zeros(n + ntrans)
+sig = np.zeros(n + ntrans)
+x[0], sig[0] = rng.normal(0, np.sqrt(s2)), s2
+for i in range(1, n + ntrans):
+    sig[i] = omega + alpha * x[i - 1] ** 2 + beta * sig[i - 1]
+    x[i] = e[i] * np.sqrt(sig[i])
+g11 = x[ntrans:]
+pd.DataFrame({"x": g11}).to_csv(sim_path("garch11"), index=False, float_format="%.17g")
+ex12_13_sim = acf_fit(g11, 26, pacf=True)
+ex12_15_sim_abs = acf_fit(np.abs(g11), 26, pacf=True)
+ex12_17_sim_sq = acf_fit(g11**2, 26, pacf=True)
+ex12_22_abs_arma11 = arima_fit(sp.arima(np.abs(g11), order=(1, 0, 1), vce="oim"))
+ex12_24_g11 = arch_fit(sp.garch(g11, p=1, q=1, mean=False))
+ex12_23_g22 = arch_fit(sp.garch(g11, p=2, q=2, mean=False))
+print(ex12_24_g11.summary(), ex12_23_g22.summary(), sep="\n\n")
+
+# %% [markdown]
+# ## Exhibits 12.25–12.31 — GARCH(1,1) and GARCH(1,2) for the CREF returns
+#
+# ```r
+# m1 = garch(x=r.cref, order=c(1,1)); gBox(m1, method='squared'); gBox(m1, method='absolute')
+# m2 = garch(x=r.cref, order=c(1,2)); AIC(m1); AIC(m2)
+# shapiro.test(na.omit(residuals(m1))); jarque.bera.test(na.omit(residuals(m1)))
+# ```
+
+# %%
+m1 = sp.garch(r, p=1, q=1, mean=False)
+m2 = sp.garch(r, p=1, q=2, mean=False)
+ex12_25_m1 = arch_fit(m1)
+ex12_25_m1_ll = m1.log_likelihood
+ex12_30_m2 = arch_fit(m2)
+ex12_30_m2_ll = m2.log_likelihood
+z = np.asarray(m1.std_residuals, float)
+ex12_28_gbox_sq = lb_fit(z**2, [5, 10, 15, 20])
+ex12_31_gbox_abs = lb_fit(np.abs(z), [5, 10, 15, 20])
+sw = sp.swilk(pd.DataFrame({"z": z}))
+ex12_31_normality = join(scalars(W=sw.loc["z", "W"]), moments(z))
+print(ex12_25_m1.summary(), ex12_25_m1_ll, ex12_30_m2_ll, ex12_31_normality.params.to_string(), sep="\n")
+
+# %% [markdown]
+# ## Exhibit 12.34 — Hong Kong dollar: AR(1) with an outlier, McLeod–Li test
+#
+# ```r
+# McLeod.Li.test(arima(hkrate, order=c(1,0,0), xreg=data.frame(outlier1)))
+# ```
+
+# %%
+hk = read("usd.hkd")
+mh = sp.arima(hk["hkrate"].to_numpy(float), order=(1, 0, 0), exog=hk[["outlier1"]].astype(float), vce="oim")
+ex12_34_hk = arima_fit(mh, exog=["outlier1"])
+ex12_34_mcleodli = lb_fit(np.asarray(mh.residuals, float) ** 2, range(1, 27))
+print(ex12_34_hk.summary())

@@ -1,6 +1,13 @@
 # Porting plan: Train, *Discrete Choice Methods with Simulation*
 
-Status: not started. Kenneth Train's textbook on logit, GEV, probit and mixed logit models
+Status: done (2026-12-08): 40 results, 37 ✅ · 1 ⚠️ · 2 ❌ (see the book's README). Where the
+port departs from this plan: the multinomial probit (ch05) is covered, because `sp.mprobit` exists
+(numerical integration, parameterised as `cmmprobit`); `cmmprobit` does not converge on it, so its
+❌ are Stata's. Exercises 1(c)–(f) use `clogit` with constructed constants and interactions on the
+Stata side (the same model as `cmclogit`). `nlogit` needs tight tolerances (its defaults stop
+early in ex4_3). Ch10: Stata `mixlogit` from its default start ends on the negative-SD branch at
+a lower maximum; the reference is its rerun with the SDs made positive. ex5_2 and ex5_4 (seed 21,
+new-data shares) and ch12 are not covered. Kenneth Train's textbook on logit, GEV, probit and mixed logit models
 (2nd ed., 2009). The port covers Train's four exercises for the book (multinomial logit, nested
 logit, multinomial probit, mixed logit), as written up in R by Train and Croissant, and Train's
 own Matlab code for mixed logit by maximum simulated likelihood and by hierarchical Bayes.

@@ -1,6 +1,27 @@
 # Porting plan: Molak, *Causal Inference and Discovery in Python* (Packt, 2023)
 
-Status: not started. The book is already in Python (NumPy, statsmodels,
+Status: done (2026-12-08). 12 chapter scripts (ch01–03, ch05–11, ch13–14),
+43 Stata-comparable results, all ✅ (see `parity/PARITY.md`). Deviations
+from this plan:
+- The causal-discovery chapters could not be checked against the book's
+  saved outputs: their data come from gCastle's generators, which are not a
+  dependency, so the port simulates from the printed true DAG with its own
+  seed. Stata instead checks the Fisher-z partial-correlation tests and the
+  LiNGAM weights; graphs and metrics are shown only.
+- Chapters 5–8 set no seed; the port seeds its own draws (45). Chapter 2's
+  Spearman outputs (c13–c18) are not reproducible from the notebook code.
+- `sp.refute` exists (placebo treatment, random common cause, data subset),
+  so the refuters are run (shown, not compared); `sp.synth(method="bayesian")`
+  covers the Bayesian synthetic control (shown); the classic simplex fit is
+  the Stata anchor.
+- The meta-learner/DR/DML anchors use the earnings-interaction data
+  (Chapter 9) and each Hillstrom e-mail arm against control (Chapter 10)
+  with `teffects ra` / `teffects aipw`; LightGBM is replaced by
+  scikit-learn's boosting (no new dependency).
+- The Chapter 11 script is `ch11_text_and_synth.py`; TARNet, SNet,
+  CausalBERT and DECI are not covered.
+
+Original plan (kept for reference): The book is already in Python (NumPy, statsmodels,
 DoWhy, EconML, LightGBM, gCastle, causal-learn, Causica, CausalPy). The
 port replaces those libraries with StatsPAI where StatsPAI has the
 method. **Most of the book cannot be checked against Stata:** causal
@@ -265,16 +286,16 @@ c31: `fci(..., 'fisherz')`.
 
 ## StatsPAI gaps found while planning
 
-- No refutation API (placebo treatment, random common cause, data-subset
-  refuters) as in DoWhy.
+- ~~No refutation API~~ — `sp.refute` covers them (checked during the port).
 - No DoWhy-style GCM (fit an SCM, sample interventions/counterfactuals).
 - Causal discovery: no ANM, no GOLEM, no nonlinear NOTEARS, no DECI;
   check `sp.pc_algorithm` (`ci_test` default "fisherz") for stable/parallel
   variants and χ²/G²/Cressie–Read CI tests; check `sp.fci` for the KCI test.
-  (Background knowledge is supported: `required=`, `forbidden=`.)
+  (Background knowledge is supported in `sp.pc_algorithm` only, not in
+  `sp.fci`; both have only the Fisher-z test.)
 - No deep CATE estimators (TARNet, SNet, CausalBert) — low priority.
-- No Bayesian (weighted-sum, PyMC-style) synthetic control — check
-  `sp.synth` methods first.
+- ~~No Bayesian synthetic control~~ — `sp.synth(method="bayesian")`
+  (Dirichlet prior, Metropolis–Hastings).
 - Uplift-by-decile / expected-response helpers for multi-arm uplift
   models — check `sp.cate_gain_curve` first.
 

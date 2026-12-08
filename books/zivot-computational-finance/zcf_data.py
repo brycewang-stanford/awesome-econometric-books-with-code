@@ -175,8 +175,55 @@ def read(name: str) -> pd.DataFrame:
     return _rda_frame(path(name))
 
 
+# --- copies for the Stata reference runs -------------------------------------
+
+#: Bootstrap resamples used by the chapters: name -> (observations, replications, seed).
+BOOT = {"msft172": (172, 1000, 123), "five203": (203, 1000, 123)}
+
+
+def boot_indices(n: int, reps: int, seed: int):
+    """Row positions (0-based) of ``reps`` bootstrap resamples of ``n`` rows.
+
+    They are drawn exactly as ``sp.bootstrap(..., seed=seed)`` draws its
+    resamples (``numpy.random.RandomState(seed).choice(n, n)`` once per
+    replication), so the Stata reference run can compute its statistics on
+    the same resamples.
+    """
+    import numpy as np
+
+    rng = np.random.RandomState(seed)
+    return np.vstack([rng.choice(n, size=n, replace=True) for _ in range(reps)])
+
+
+def sim_returns(n: int = 60, mu: float = 0.05, sigma: float = 0.10, seed: int = 123):
+    """The simulated GWN sample of Chapter 9 (R: ``set.seed(123)``,
+    ``mu + rnorm(60, sd=0.10)``), drawn with NumPy: R's draws cannot be
+    reproduced in Python, so the numbers differ from the book's."""
+    import numpy as np
+
+    return mu + sigma * np.random.RandomState(seed).standard_normal(n)
+
+
+def write_csv() -> Path:
+    """Write the daily prices, the Vanguard prices, the bootstrap resamples
+    and the simulated sample of Chapter 9 as CSV files in ``<cache>/csv`` for the do-files in ``stata/``."""
+    import numpy as np
+
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in STEMS:
+        d = read(name)
+        d.index = d.index.strftime("%Y-%m-%d")
+        d.to_csv(out / f"{name}.csv", float_format="%.17g")
+    for name, (n, reps, seed) in BOOT.items():
+        np.savetxt(out / f"boot_{name}.csv", boot_indices(n, reps, seed) + 1, fmt="%d", delimiter=",")
+    np.savetxt(out / "sim60.csv", sim_returns(), fmt="%.17g", header="ret", comments="")
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
+    print(f"CSV copies for Stata in {write_csv()}")
     for n in names():
         d = read(n)
         print(f"{n:24s} {d.shape[0]:6d} x {d.shape[1]}  {d.index[0]:%Y-%m-%d} .. {d.index[-1]:%Y-%m-%d}")

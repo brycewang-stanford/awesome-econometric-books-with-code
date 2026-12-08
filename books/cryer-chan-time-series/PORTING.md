@@ -1,6 +1,22 @@
 # Porting plan: Cryer and Chan, *Time Series Analysis with Applications in R*
 
-Status: not started. Cryer and Chan (2nd ed., Springer, 2008) teach ARIMA modelling, regression
+Status: **done** (2026-12-08). 11 chapter scripts (ch03, ch06–ch15) and their do-files, 113
+results: 111 ✅, 0 ⚠️, 2 ❌ (`ex12_30_m2`: `sp.garch`'s non-negativity constraint;
+`ex12_23_g22`: a GARCH(2,2) that is not identified), no 🎲. See [`README.md`](README.md) and
+[`parity/PARITY.md`](parity/PARITY.md). Deviations from the plan below:
+
+- Example ids follow the book's exhibit numbers and differ from the planned ids; there are more
+  of them (113 against 74), since each ACF, test and forecast is its own id.
+- No `ch05` script: its only estimate, `BoxCox.ar`, has no StatsPAI counterpart.
+- R's simulated series are redrawn with NumPy and passed to Stata through `<cache>/sim/`.
+- The hare ACF/PACF use 12 lags (Stata's `pac` limit at n = 31); the ADF tests use fixed lags
+  0 and 8; the TAR threshold search uses 20% trimming (Stata refuses 10% and 15%); the 48-step
+  CO₂ forecasts compare point forecasts only.
+- Subset ARMA (`fixed=`), CSS, `eacf`, `armasubsets`, `ARMAacf`/`ARMAspec`, `arimax`,
+  `detectAO`/`detectIO`, `arima.boot`, the flat Daniell kernel, Tsay's test, `tlrt` and TAR
+  with unequal orders are not covered (no StatsPAI function in 1.47.0).
+
+Cryer and Chan (2nd ed., Springer, 2008) teach ARIMA modelling, regression
 with ARMA errors, GARCH, spectral analysis and threshold models with the R package TSA; the port
 covers the numeric results of `chap3.R`–`chap15.R`.
 

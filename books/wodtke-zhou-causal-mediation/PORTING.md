@@ -1,6 +1,11 @@
 # Porting plan: Wodtke and Zhou, *Causal Mediation Analysis*
 
-Status: not started. The book estimates the following, mostly with the authors' Stata module
+Status: done (2026-12-08, StatsPAI 1.47.0): 4 chapter scripts (ch03–ch06), 44 results compared with
+Stata 18, 44 ✅. The IPW, regression-with-residuals, multiply robust and DML estimators are not
+covered (StatsPAI gaps). The scripts, not this plan, are authoritative for ids and specifications;
+results and what is not covered are in [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md).
+
+The book estimates the following, mostly with the authors' Stata module
 `cmed` (and R package `cmedR`), on five data sets (NLSY79, JOBS II, plough use, Brader et al.,
 Crimean Tatars):
 

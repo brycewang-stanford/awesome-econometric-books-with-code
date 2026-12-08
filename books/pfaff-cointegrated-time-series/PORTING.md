@@ -1,6 +1,16 @@
 # Porting plan: Pfaff, *Analysis of Integrated and Cointegrated Time Series with R*
 
-Status: not started. Pfaff (2nd ed., Springer, 2008) covers ARMA, VAR/SVAR, unit-root tests and
+Status: **done** (2026-12-08). 8 chapter scripts, 116 compared results: 109 ✅ · 6 ⚠️ · 1 ❌
+(see [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md)). Deviations from the plan
+below: the simulated examples are exact comparisons on shared NumPy draws, not 🎲 (no Monte Carlo
+error); the UK and Danish Johansen models are fitted without their dummies on both sides; H3.2 and
+H5.2 are checked against a closed-form Mata solution because Stata's `vec, bconstraints()` does not
+converge; the SVAR A-model is started from a grid in Stata; Shapiro–Wilk uses `sp.swilk`, the OLS-CUSUM
+of Chapter 2 `sp.cusum_test(method="ols")`; ERS P-test, Schmidt–Phillips, HEGY, Phillips–Ouliaris,
+SVEC, `bh6lrtest`, `cajolst`, multivariate ARCH/portmanteau, fluctuation and instantaneous-causality
+tests are not covered (no StatsPAI function).
+
+Pfaff (2nd ed., Springer, 2008) covers ARMA, VAR/SVAR, unit-root tests and
 cointegration (Engle–Granger, Johansen, VECM, SVEC) with his packages urca and vars; the port
 covers the 51 listings `Rcode-<chapter>-<n>.R`.
 

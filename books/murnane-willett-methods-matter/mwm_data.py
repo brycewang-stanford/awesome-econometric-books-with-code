@@ -14,7 +14,9 @@ refuses it, the Wayback Machine's copy of the same zip file is used.
     from mwm_data import read
     df = read("ch4_nyvoucher")       # the New York Scholarship Program, chapter 4
 
-``python mwm_data.py`` downloads everything and lists the data sets.
+``python mwm_data.py`` downloads everything, lists the data sets and writes
+the bootstrap draws of Chapter 12 to ``<cache>/csv`` for the Stata reference
+run (``boot_counts``).
 """
 
 from __future__ import annotations
@@ -31,7 +33,7 @@ import pandas as pd
 
 URL = "https://stats.oarc.ucla.edu/wp-content/uploads/2016/02/stata_data.zip"
 WAYBACK = "https://web.archive.org/web/20240727190927id_/" + URL
-CACHE = Path(os.environ.get("MWM_CACHE", Path.home() / ".cache" / "mwm-data"))
+CACHE = Path(os.environ.get("MWM_CACHE") or Path.home() / ".cache" / "mwm-data")
 
 # data set -> what it is (chapter of the book)
 DATASETS = {
@@ -92,6 +94,33 @@ def path(name: str) -> Path:
     return p
 
 
+def boot_counts(reps: int = 50, seed: int = 53156, name: str = "ch12_catholic") -> pd.DataFrame:
+    """Bootstrap resamples of a data set, drawn once with NumPy so that Python and
+    Stata use the same ones: one row per (rep, id) with the number of times
+    the row ``id`` is drawn in replication ``rep`` (rows drawn 0 times left out).
+    ``write_csv`` saves them for the Stata reference run."""
+    import numpy as np
+
+    ids = read(name)["id"].to_numpy()
+    rng = np.random.default_rng(seed)
+    out = []
+    for r in range(1, reps + 1):
+        c = np.bincount(rng.integers(0, len(ids), len(ids)), minlength=len(ids))
+        keep = c > 0
+        out.append(pd.DataFrame({"rep": r, "id": ids[keep], "count": c[keep]}))
+    return pd.concat(out, ignore_index=True)
+
+
+BOOT = {"ch12_boot5": 53156, "ch12_boot10": 7492}  # the seeds of the page's two -atts, bootstrap-
+
+
+def write_csv() -> None:
+    """The bootstrap draws of Chapter 12 as CSV files in ``<cache>/csv`` for Stata."""
+    (CACHE / "csv").mkdir(parents=True, exist_ok=True)
+    for name, seed in BOOT.items():
+        boot_counts(seed=seed).to_csv(CACHE / "csv" / f"{name}.csv", index=False)
+
+
 def read(name: str) -> pd.DataFrame:
     """A data set as Stata's ``use`` reads it (value labels not applied)."""
     return pd.read_stata(path(name), convert_categoricals=False)
@@ -99,6 +128,7 @@ def read(name: str) -> pd.DataFrame:
 
 if __name__ == "__main__":
     fetch_all()
+    write_csv()
     for n in names():
         d = read(n)
         print(f"{n:24s} {d.shape[0]:>7d} x {d.shape[1]:<3d} {DATASETS[n]}")

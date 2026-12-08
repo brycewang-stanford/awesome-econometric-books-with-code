@@ -24,7 +24,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 10 条逐条处理完毕：8 条已修，1 条部分修复，1 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_garch.py`、`tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_stats.py` 和 `tests/test_book_dec05_arima.py`。
+本报告的 10 条逐条处理完毕：8 条已修，1 条不改，1 条此前已修；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_garch.py`、`tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_stats.py` 和 `tests/test_book_dec05_arima.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -32,7 +32,7 @@
 | A2 | 已修 | ⚠️ 数值变化。估计贴近平稳性边界时在边界上求约束最优，发 `RuntimeWarning` 并写入 `result.diagnostics`，标准误按约束模型计算，与 Stata `arch, constraints()` 一致（petro AR(3) 对数似然 −1263.0712，α 的 SE .014995）。平稳性约束本身保留 |
 | A3 | 此前已修 | `sp.nls` 在尺度很差的回归元上已能到达最优，残差平方和 0.5321424，与 Stata `nl` 一致 |
 | A4 | 已修 | `sp.factor(method="ml")` 新增可选的 `n_starts=` / `seed=`，`n_starts=20` 时差异函数 0.00836531052，与 R `factanal(nstart=20)` 一致。默认仍是单起点（与 R 默认相同），遇到 Heywood 情形会发 `ConvergenceWarning` 并提示 `n_starts` |
-| B1 | 部分修复 | docstring 里“与 Stata 一致到 1e-8”的说法已改正。新增 `ties="average"`，复现 Stata 默认 `swilk` 的结果（有结点的数据上 W .974893673700027）；默认 `"order"` 不变，等于 Stata `noties` 和 R。是否改默认待定 |
+| B1 | 不改 | docstring 里“与 Stata 一致到 1e-8”的说法已改正。新增 `ties="average"`，复现 Stata 默认 `swilk` 的结果（有结点的数据上 W .974893673700027）；默认 `"order"` 不变，等于 Stata `noties` 和 R。默认保持 `"order"`（与 R `shapiro.test` 和 Stata `noties` 一致），Stata 默认口径用 `ties="average"` |
 | B2 | 已修 | `result.n` 不变，新增 `n_used`（差分后的观测数，对应 Stata `e(N)`），`summary()` 同时显示两者。AIC / BIC 本来就用 `n_used` |
 | C1 | 已修 | 新增 `sp.fit_distribution(x, dist=...)`，用 ML 拟合 normal、t、std、sstd、ged、sged，给出参数、SE、对数似然、AIC / BIC 和参数 VaR / ES。密度与分位数等于 fGarch 的 `dsstd`、`dsged`、`qsstd`、`qsged`（1e-12）；估计值与推到紧最优点的 R 结果差 2e-6 以内（sstd ll 1495.79496309）；t 的 SE 与 `numDeriv::hessian` 一致到 1e-6。R 自己的 `MASS::fitdistr`、`sstdFit`、`sgedFit` 停得早，所以参照是同一组 R 密度推到最优的结果 |
 | C2 | 已修 | `sp.nls` 新增 `weights=` 和 `weights_as=`，估计与 R `nls(weights=)` 一致到 1e-7，e(rss) 和 e(r2) 与 Stata `nl [aw=]` 一致到 1e-9 |

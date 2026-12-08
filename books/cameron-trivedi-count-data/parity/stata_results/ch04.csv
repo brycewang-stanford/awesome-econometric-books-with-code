@@ -1,0 +1,55 @@
+id,term,b,se
+sec4_8_summ,mean_PAT, 32.10115606936415844, 66.36197312407536231
+sec4_8_summ,min_PAT,                    0,0
+sec4_8_summ,p25_PAT,                    1,0
+sec4_8_summ,p50_PAT,                    5,0
+sec4_8_summ,p75_PAT,                   31,0
+sec4_8_summ,max_PAT,                  515,0
+sec4_8_summ,N_PAT,                  346,0
+sec4_8_summ,mean_LOGRandD,  3.07148882221690922, 1.965797508966458995
+sec4_8_summ,min_LOGRandD,-1.543733492949114661,0
+sec4_8_summ,p25_LOGRandD, 1.741223159410511645,0
+sec4_8_summ,p50_LOGRandD,  2.82122714453776835,0
+sec4_8_summ,p75_LOGRandD, 4.534817846804621411,0
+sec4_8_summ,max_LOGRandD, 8.723914267606135198,0
+sec4_8_summ,N_LOGRandD,                  346,0
+sec4_8_summ,mean_LOGK, 3.921062779941224541, 2.095542408879753182
+sec4_8_summ,min_LOGK,-1.769649982452392578,0
+sec4_8_summ,p25_LOGK, 2.401819944381713867,0
+sec4_8_summ,p50_LOGK,     3.77239990234375,0
+sec4_8_summ,p75_LOGK, 5.483809947967529297,0
+sec4_8_summ,max_LOGK,       9.666259765625,0
+sec4_8_summ,N_LOGK,                  346,0
+sec4_8_summ,mean_SCISECT, .4248554913294797508, .4950369413080330516
+sec4_8_summ,min_SCISECT,                    0,0
+sec4_8_summ,p25_SCISECT,                    0,0
+sec4_8_summ,p50_SCISECT,                    0,0
+sec4_8_summ,p75_SCISECT,                    1,0
+sec4_8_summ,max_SCISECT,                    1,0
+sec4_8_summ,N_SCISECT,                  346,0
+sec4_8_poisson,LOGRandD, .4753631442539363872, .0642980445351949981
+sec4_8_poisson,LOGK, .2708472523234530804, .0552599091069349013
+sec4_8_poisson,SCISECT, .4672292029457087992, .1549080891183362008
+sec4_8_poisson,_cons, -.340280039273293422, .1900476809143819001
+sec4_8_poisson,_N,                  346,
+sec4_8_poisson_ll,_scalar,-3365.830303593696954,
+sec4_8_poisson_aic,_scalar, 6739.660607187393907,
+sec4_8_poisson_bic,_scalar, 6755.046362287625016,
+sec4_8_nb1,PAT_LOGRandD, .4895402284160910722, .0484590705389611118
+sec4_8_nb1,PAT_LOGK, .1727126298083229428, .0434000792185532669
+sec4_8_nb1,PAT_SCISECT, .3958146980348053456, .1096852572054561742
+sec4_8_nb1,PAT__cons, .2449865536752323103, .1689932046151194356
+sec4_8_nb1,/_lndelta, 3.101643196634967126, .1525778524381415646
+sec4_8_nb1,_N,                  346,
+sec4_8_nb1_ll,_scalar,-1147.931598486887196,
+sec4_8_nb1_aic,_scalar, 2305.863196973774393,
+sec4_8_nb1_bic,_scalar, 2325.095390849062824,
+sec4_8_nb2,PAT_LOGRandD, .8159468557965900981, .0827753948997774908
+sec4_8_nb2,PAT_LOGK, .1146359568848439453, .0687744812281227691
+sec4_8_nb2,PAT_SCISECT,-.0897712413441074247, .1381794242598537448
+sec4_8_nb2,PAT__cons,  -.81062951072899736, .1800779868586806776
+sec4_8_nb2,/_lnalpha,-.1224513046340029859, .1134868457417278764
+sec4_8_nb2,_N,                  346,
+sec4_8_nb2_ll,_scalar,-1127.566221797648723,
+sec4_8_nb2_aic,_scalar, 2265.132443595297445,
+sec4_8_nb2_bic,_scalar, 2284.364637470585876,

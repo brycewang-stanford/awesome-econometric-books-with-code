@@ -2,7 +2,7 @@
 
 The book's code is the author's R package DOS2, "Design of Observational Studies, Companion to the Second Edition": `R/` holds its functions and `man/` its help pages, whose `\examples` sections run the book's examples on the package's data.
 
-The book's code, as published at the sources below. The StatsPAI version of its examples is not written yet; this code is what it will follow. Nothing in this repository imports it.
+The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
 

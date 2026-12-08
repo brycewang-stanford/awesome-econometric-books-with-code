@@ -1,13 +1,81 @@
-# Pitblado, Poi and Gould, *Maximum Likelihood Estimation with Stata* — data and original code
+# Pitblado, Poi and Gould, *Maximum Likelihood Estimation with Stata* — in StatsPAI
 
 <img src="cover.jpg" alt="Cover of Maximum Likelihood Estimation with Stata" width="180" align="right">
 
 Jeffrey Pitblado, Brian Poi and William Gould, *Maximum Likelihood Estimation with Stata*
 (5th ed., Stata Press, 2024). <https://www.stata-press.com/books/maximum-likelihood-estimation-stata/>
 
-**Status: groundwork only.** The book's data and the authors' code are in place; the StatsPAI version of its examples and the check against Stata 18 are not written yet.
+The book teaches how to write likelihood evaluators for Stata's `ml`. Its
+evaluators define a set of models (normal regression, probit, logit,
+Weibull, Cox, random-effects regression, SUR, bivariate Poisson); each
+model is refitted here with
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked,
+one number at a time, against the book's own evaluators run in Stata 18
+(and, in the do-files, against Stata's built-in command for the model).
 
-**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+**Parity with Stata: 21 of 21 results identical.** Full report:
+[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
+[`StatsPAI问题汇总-gould-ml-stata-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gould-ml-stata-done.md).
+
+## Run it
+
+```bash
+pip install statspai jupytext
+python ml5_data.py                 # downloads the data once
+python ch15_other_examples.py      # or open notebooks/ch15_other_examples.ipynb
+```
+
+The Stata reference run (`cd stata && stata-mp -b do ch02.do`, ...) adds
+the book's ado-files in [`original/`](original/) to the ado-path and reads
+the same cached `.dta` files.
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 2 | [Introduction to `ml`: normal, probit, Weibull](ch02_introduction_to_ml.py) | [ipynb](notebooks/ch02_introduction_to_ml.ipynb) | [do](stata/ch02.do) | 7/7 ✅ |
+| 4–6 | [Methods lf, lf0–lf2, d0–d2: logit, robust and cluster-robust variances](ch05_methods.py) | [ipynb](notebooks/ch05_methods.ipynb) | [do](stata/ch05.do) | 6/6 ✅ |
+| 11 | [Mata evaluators: bivariate Poisson (initial values)](ch11_mata_evaluators.py) | [ipynb](notebooks/ch11_mata_evaluators.ipynb) | [do](stata/ch11.do) | 2/2 ✅ |
+| 15 | [Other examples: Cox, random-effects regression, SUR](ch15_other_examples.py) | [ipynb](notebooks/ch15_other_examples.ipynb) | [do](stata/ch15.do) | 6/6 ✅ |
+
+The book prints its examples in the text and ships no chapter do-files, so
+the examples are rebuilt from the evaluators and the data the book ships.
+Example ids run in order within each chapter (`ex2_1`, `ex2_2`, ...); they
+are not the book's numbers. The choices this port made where the files do
+not say: the robust and cluster-robust fits of Chapters 4–6 (clusters:
+`rep78`), the regressors of the two `donuts` equations in Chapter 11 (all
+five), and the variables of the last chapter (Greene's airline cost
+function; all five Grunfeld firms).
+
+How the comparisons are set up:
+
+- `ml` reports the ML variance σ̂² = RSS/N; `sp.glm(family="gaussian",
+  scale=RSS/N)` gives the same standard errors, and `sp.regress` the OLS
+  ones (`regress`, also compared).
+- The Weibull evaluator is the accelerated-failure-time form;
+  `sp.survreg(dist="weibull")` reports the same β and log σ = −ln p.
+- The do-files check that every method (lf, lf0–lf2, d0–d2) of each
+  evaluator reaches the same maximum, to 1e-6, and that the Mata evaluator
+  `mynormal_m` gives the normal regression of Chapter 2.
+- `mysureg`'s standard errors are the observed information of the full
+  likelihood and differ from the GLS variance of `sureg, isure` (by up to
+  21%); its coefficients and Σ equal those of `sureg, isure`, which is
+  what `sp.sureg(method="iterative")` is compared with.
+
+Not covered (no StatsPAI counterpart, listed in the notes on StatsPAI):
+a user-written likelihood (`ml`, `mlexp`), which is the book's subject;
+the heteroskedastic normal model (`(lnsigma: price)`, Stata `hetregress`);
+the bivariate Poisson fit of `mybipoisson` (Stata: ξ₀ = 1.3956, log
+likelihood −5369.5553); `vce(opg)`; the robust standard error of
+`/lnsigma`; the heteroskedastic random-effects model (`myrereghet_d0`).
+Also left out: the nonlinear model of `mynonlin_lf` (its data are not
+among the book's files), the chapters on how `ml` works (debugging,
+initial values, interactive maximisation, writing ado-files), the "bad"
+evaluators that exist to show errors, and the survey-data chapter (no
+survey data set among the book's files). Five of the book's d1/d2
+evaluators (`mylogit_d2`, `myprobit_d1`, `mynormal_d1`, `mynormal_d2`,
+`myweibull_d2`) stop with "varlist required" in Stata 18: they declare
+score variables that `ml` does not pass to these methods.
 
 ## Data
 
@@ -23,14 +91,18 @@ df = read("donuts")
 
 Stata Press publishes the book's files as one zip file on the support page,
 <https://www.stata-press.com/data/ml5.html> (`ml5.zip`, the same files as `net get ml5_data`).
-[`ml5_data.py`](ml5_data.py) downloads it and keeps the three data sets. Stata value labels are
-not applied unless `read(name, labels=True)`.
+[`ml5_data.py`](ml5_data.py) downloads it and keeps the three data sets, and adds Stata's
+`auto` and `cancer` from <https://www.stata-press.com/data/r18/> (the `sysuse`/`webuse` data the
+examples use), so that Python and Stata read the same files. Numeric columns are returned as
+float64; Stata value labels are not applied unless `read(name, labels=True)`.
 
 | Data set | Rows × columns |
 |---|---|
 | `donuts` | 1,753 × 7 |
 | `tablef7-1` | 90 × 9 |
 | `tablef13-1wide` | 20 × 16 |
+| `auto` (Stata) | 74 × 12 |
+| `cancer` (Stata) | 48 × 8 |
 
 ## Original code
 
@@ -41,5 +113,5 @@ commands built from them), 8 help files and 2 do-files.
 ## Gaps
 
 Most of the book's examples use the data sets that ship with Stata (`sysuse`, `webuse`), named
-only in the book's text. They are not listed in `ml5_data.py`; they can be downloaded from
-<https://www.stata-press.com/data/r18/> once the examples are written.
+only in the book's text. `ml5_data.py` downloads the two the port uses, `auto` and `cancer`,
+from <https://www.stata-press.com/data/r18/>.

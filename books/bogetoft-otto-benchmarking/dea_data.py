@@ -17,7 +17,12 @@ with ``DEA_CACHE``).
 ``data(milkProd)`` loads it (``read.table(..., header = TRUE, sep = ";")``);
 text columns, which R turns into factors, are pandas categoricals here.
 
-    python dea_data.py        # download everything once and list the data sets
+    python dea_data.py        # download everything once, write the CSV copies
+                              # for the Stata reference runs and list the data sets
+
+``sfa_sim()`` draws the simulated data of the ``sfa`` help page once with NumPy
+(R's ``rnorm`` draws cannot be reproduced); ``write_csv()`` writes it and the
+five data sets to ``<cache>/csv/`` for the do-files in ``stata/``.
 """
 
 from __future__ import annotations
@@ -27,12 +32,14 @@ import time
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 TAG = "0.33"
 BASE = f"https://raw.githubusercontent.com/cran/Benchmarking/{TAG}/data/"
 NAMES = ["charnes1981", "milkProd", "norWood2004", "pigdata", "projekt"]
-CACHE = Path(os.environ.get("DEA_CACHE", Path.home() / ".cache" / "dea-data"))
+CACHE = Path(os.environ.get("DEA_CACHE") or Path.home() / ".cache" / "dea-data")
+SFA_SEED = 20110101  # OLS residuals of this draw are negatively skewed, as SFA needs
 
 
 def _download(url: str, tries: int = 4) -> bytes:
@@ -81,8 +88,36 @@ def read(name: str) -> pd.DataFrame:
     return d
 
 
+def sfa_sim(seed: int = SFA_SEED) -> pd.DataFrame:
+    """The simulated data of the ``sfa`` help page (``sfa.Rd``), drawn with NumPy.
+
+    ``x1 = 1:50 + N(0, 10)``, ``x2 = 100 + N(0, 10)``,
+    ``y = 0.5 + 1.5 x1 + 2 x2 + N(0, 1) - max(0, N(0, 1))``, n = 50, in the
+    order R draws them.
+    """
+    rng = np.random.default_rng(seed)
+    n = 50
+    x1 = np.arange(1, n + 1) + rng.normal(0, 10, n)
+    x2 = 100 + rng.normal(0, 10, n)
+    v = rng.normal(0, 1, n)
+    u = np.maximum(0, rng.normal(0, 1, n))
+    y = 0.5 + 1.5 * x1 + 2 * x2 + v - u
+    return pd.DataFrame({"y": y, "x1": x1, "x2": x2})
+
+
+def write_csv() -> Path:
+    """Write CSV copies (17 significant digits) for the Stata reference runs."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in NAMES:
+        read(name).to_csv(out / f"{name}.csv", index=False, float_format="%.17g")
+    sfa_sim().to_csv(out / "sfa_sim.csv", index=False, float_format="%.17g")
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
+    print(f"CSV copies in {write_csv()}")
     for n in names():
         d = read(n)
         print(f"{n:12s} {d.shape[0]:5d} x {d.shape[1]}")

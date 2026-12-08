@@ -30,7 +30,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 16 条逐条处理完毕：13 条已修，1 条部分修复，1 条待定，1 条此前已修；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_postest.py`、`tests/test_book_dec05_count.py` 和 `tests/test_book_dec05_stats.py`。
+本报告的 16 条逐条处理完毕：14 条已修，1 条待定，1 条此前已修；D 节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_panel.py`、`tests/test_book_dec05_systems.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_postest.py`、`tests/test_book_dec05_count.py` 和 `tests/test_book_dec05_stats.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -43,7 +43,7 @@
 | B3 | 已修 | `sp.xtsum` 的变量表含面板变量时不再报错，`id` 的 sd_b 8.80340843、sd_w 0，与 Stata 一致 |
 | C1 | 已修 | `sp.margins` 新增 `slope="eyex"` / `"eydx"` / `"dyex"`，ame 与 mem 都支持。logit 后 eyex ame 0.6328862988（se 0.1257822548），与 Stata 一致 |
 | C2 | 已修 | `sp.margins` 新增 `vce="unconditional"`。logit、probit、poisson（robust 或聚类）和 regress robust 之后与 Stata 18 `margins, vce(unconditional)` 一致到约 1e-10，nbreg 约 1e-6（ML 停止规则）。非稳健的拟合会报错，与 Stata 的 r(322) 一致 |
-| C3 | 部分修复 | `sp.iv(method="gmm")` 新增 `wmatrix="hac"`、`hac_lags=`、`hac_kernel=`，与 Stata `ivregress gmm, wmatrix(hac ...)` 一致到 1e-15。C 统计量、Pagan–Hall、Cumby–Huizinga 和冗余检验还没有 |
+| C3 | 已修 | `sp.iv(method="gmm")` 新增 `wmatrix="hac"`、`hac_lags=`、`hac_kernel=`，与 Stata `ivregress gmm, wmatrix(hac ...)` 一致到 1e-15。C 统计量 `sp.c_statistic`（`orthog()`）、冗余检验 `sp.iv_redundancy`（`redundant()`）、Pagan–Hall `sp.pagan_hall`（`ivhettest, all`）和 Cumby–Huizinga `sp.cumby_huizinga`（`actest`）均已新增，在 iid / robust / cluster 和两个内生变量下与 Stata 18 ivreg2 4.1.12、ivhettest 1.2.1、actest 2.0.16 一致到 1.4e-13。Cumby–Huizinga 默认按论文用 2SLS 矩阵加权，`d_weight="efficient"` 复现 actest |
 | C4 | 已修 | `sp.sureg` 新增 `constraints=`（如 `"[y1]x1 = [y2]x1"`），`sp.test` / `sp.lincom` 接受 `[eq]var` 写法，联合协方差矩阵与 Stata `e(V)` 一致。`sureg, c(1 2)` 和 `c(1 2 3) dfk small` 与 Stata 一致到约 1e-10，跨方程检验 chi2(2) 10.8473617219043。另外，sureg 和 three_sls 之后不加 `small=True` 的 `sp.test` / `sp.lincom` 改用 z / chi2，与 Stata 相同（p 从 0.004789 变为 0.004411），系数和 SE 不变 |
 | C5 | 已修 | 新增 `fixef(type="level"|"dmean")`，`"dmean"` 与 Stata `predict u` 一致。`sigma_u`、`sigma_e`、`rho` 原来就有 |
 | C6 | 已修 | `sp.glm` 的 `cbind()` 结果可与 `weights=`（频数权重）同用，b −0.05164651（se 0.06390351），与 Stata `glm [fw=]` 一致 |

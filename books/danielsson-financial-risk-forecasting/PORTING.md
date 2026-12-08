@@ -1,7 +1,22 @@
 # Porting plan: Daníelsson, *Financial Risk Forecasting*
 
-Status: not started. Daníelsson (Wiley, 2011) forecasts market risk (volatility, VaR, ES,
-backtests, EVT) with short R/MATLAB listings; the port covers the R listings of Chapters 1–9.
+Status: **done** (2026-12-08): 9 chapter scripts, 54 results compared — 51 ✅ · 2 ⚠️ · 1 ❌
+(all three from `sp.garch`'s stationarity constraint in 13 of 94 rolling windows). Daníelsson
+(Wiley, 2011) forecasts market risk (volatility, VaR, ES, backtests, EVT) with short R/MATLAB
+listings; the port covers the R listings of Chapters 1–9.
+
+Where the port departs from this plan:
+
+- Ids: `ex1_5_acf2` (ACF of y²), `ex2_1_*_ll` (log likelihoods), `ex2_3_gjr` + `ex2_3_aparch_d2`,
+  `ex3_3_ewma_head`/`_tail`, `ex5_25_var`/`_ll`, `ex7_9_bond_sim8`, `ex8_5_garch_var`/`_ll`/`_persist`,
+  `ex8_13_<model>` (one id per model with the four test numbers), `ex8_17_nes` (both models).
+- The GARCH models of Chapters 5 and 8 are fitted to the returns in percent on both sides.
+- The rolling GARCH is fitted on every 50th window (94 fits): `sp.garch` takes 0.35 s per fit, the
+  full 4676-window loop half an hour. The GARCH violation ratio and coverage tests are not computed.
+- Stata fits each window on its own (`keep`), not with `arch ... in t1/t2` (different presample),
+  and keeps the better of an NR and a BHHH→NR fit (NR stops at a lower local maximum in one window).
+- ES by integration: Stata uses Mata `Quadrature()` from −40 instead of −∞.
+- DCC: Stata's `mgarch dcc` finds no feasible start on these data, so there is no reference for it.
 
 ## Scope
 

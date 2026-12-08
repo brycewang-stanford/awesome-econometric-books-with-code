@@ -10,7 +10,9 @@ pandas: ``.xls`` files need the ``xlrd`` package, ``.xlsx`` files
 the column names of the spreadsheet (the RATS programs in ``original/`` read
 the same sheets with ``data(format=xls,org=columns)``). ``names()`` lists the
 data sets; ``CHAPTER`` says which chapter of the book uses each one.
-``python aets_data.py`` downloads everything and lists the data sets.
+``python aets_data.py`` downloads everything, lists the data sets and
+writes a CSV copy of each (numeric columns, lower-case names) into
+``<cache>/csv`` for the Stata reference runs in ``stata/``.
 """
 
 from __future__ import annotations
@@ -98,6 +100,31 @@ def read(name: str) -> pd.DataFrame:
         return pd.read_excel(p, sheet_name=0, engine="xlrd")
 
 
+def frame(name: str) -> pd.DataFrame:
+    """The numeric columns of a data set with lower-case names, the
+    spreadsheet's date columns left out (RATS sets the calendar itself).
+    Text such as ``na`` becomes missing."""
+    d = read(name)
+    out = {}
+    for c in d.columns:
+        col = d[c]
+        if pd.api.types.is_datetime64_any_dtype(col) or pd.api.types.is_timedelta64_dtype(col):
+            continue
+        if c.lower() in ("date", "entry", "observation_date"):
+            continue
+        out[c.lower()] = pd.to_numeric(col, errors="coerce")
+    return pd.DataFrame(out)
+
+
+def write_csv() -> Path:
+    """CSV copies of every data set (``frame``) for the Stata do-files."""
+    target = CACHE / "csv"
+    target.mkdir(parents=True, exist_ok=True)
+    for n in names():
+        frame(n).to_csv(target / f"{n}.csv", index=False, float_format="%.17g")
+    return target
+
+
 def _shape(x) -> str:
     if isinstance(x, pd.DataFrame):
         return f"{x.shape[0]} x {x.shape[1]}"
@@ -114,3 +141,5 @@ if __name__ == "__main__":
             failed.append(n)
             print(f"{n:28s} cannot be read ({type(exc).__name__}: {exc})")
     print(f"{len(names())} data sets in {CACHE}" + (f"; unreadable: {', '.join(failed)}" if failed else ""))
+    if not failed:
+        print(f"CSV copies for Stata in {write_csv()}")

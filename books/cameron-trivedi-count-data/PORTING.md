@@ -1,10 +1,12 @@
 # Porting plan: Cameron and Trivedi, *Regression Analysis of Count Data* (2nd ed., 2013)
 
-Status: **Chapters 1, 3, 4 and 5 are drafted** (`ch01_introduction.py`, `ch03_poisson_negbin.py`,
-`ch04_generalized_models.py`, `ch05_model_evaluation.py`, with `stata/ch01.do` … `ch05.do`, the
-helper ado-files `pacf pall pmeans pmg pnz psum pvm` and `racdfit.py`; not yet committed). This
-plan covers what is left: Chapters 6–13. Read the four drafted scripts first; they set the
-conventions (term names, `racdfit.nbfull` for NB with `/_lnalpha`, the left-out lists).
+Status: **done (2026-12-08).** All twelve chapter scripts (`ch01`, `ch03`–`ch13`) and their
+do-files are written and compared; see [`parity/PARITY.md`](parity/PARITY.md), the book's
+[`README.md`](README.md) and the StatsPAI report
+[`StatsPAI问题汇总-cameron-trivedi-count-data-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-cameron-trivedi-count-data-done.md).
+The plan below is kept as a record; where the scripts differ from it (for example `sp.fepois`
+for `xtpoisson, fe vce(robust)` gives ⚠️, the Chapter 12 chain is compared on shared random
+numbers, `rcal`/`qvf`/`cme`/`mtreatreg` stay not covered) the scripts' headers say why.
 
 ## Scope
 

@@ -1,0 +1,18 @@
+id,term,b,se
+ex2_2,mean_promoted,  .322857142857142787,0
+ex2_2,sd_promoted, .4682380032322199792,0
+ex2_2,min_promoted,                    0,0
+ex2_2,max_promoted,                    1,0
+ex2_2,mean_sales,  527.005714285714248,0
+ex2_2,sd_sales, 185.2244977869663103,0
+ex2_2,min_sales,                  151,0
+ex2_2,max_sales,                  945,0
+ex2_2,mean_customer_rate,  3.60788571428571414,0
+ex2_2,sd_customer_rate, .8920872074832252308,0
+ex2_2,min_customer_rate,                    1,0
+ex2_2,max_customer_rate,                    5,0
+ex2_2,mean_performance,                  2.5,0
+ex2_2,sd_performance, .9538040261730076352,0
+ex2_2,min_performance,                    1,0
+ex2_2,max_performance,                    4,0
+ex2_1,_scalar, 388.6683937823834185,

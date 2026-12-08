@@ -1,0 +1,10 @@
+id,term,b,se
+ex2_1_ate,mean_Y0,                   15,0
+ex2_1_ate,mean_Y1,                   20,0
+ex2_1_ate,ate,                    5,0
+ex2_2_dist,n,                   21,0
+ex2_2_dist,mean,                    5,0
+ex2_2_dist,sd, 4.716990566028301579,0
+ex2_2_dist,min,                   -1,0
+ex2_2_dist,max,                   16,0
+ex2_2_dist,share_pos, .8095238095238095344,0

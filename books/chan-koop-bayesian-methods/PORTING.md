@@ -1,6 +1,10 @@
 # Porting plan: Chan, Koop, Poirier & Tobias, *Bayesian Econometric Methods* (2nd ed.)
 
-Status: not started. A book of exercises with worked solutions (CUP, 2nd ed. 2019). Chapters 11–20
+Status: done (2026-12-08, StatsPAI 1.47.0): 10 chapter scripts (Chapters 11–20), 37 compared,
+29 ✅, 0 ⚠️, 0 ❌, 8 🎲; see the README and `parity/PARITY.md`. Bayesian models without a StatsPAI
+sampler are compared through their ML/OLS anchors and listed as not covered.
+
+A book of exercises with worked solutions (CUP, 2nd ed. 2019). Chapters 11–20
 come with Matlab programs. The port covers the real-data exercises and the simulated exercises
 that have a Stata counterpart. Pure sampler-teaching exercises are documented only.
 

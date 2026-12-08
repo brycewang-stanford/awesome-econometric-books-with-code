@@ -1,6 +1,13 @@
 # Porting plan: Pitblado, Poi and Gould, *Maximum Likelihood Estimation with Stata* (5th ed.)
 
-Status: not started. A book about writing likelihood evaluators for Stata's `ml`; the port
+Status: **done** (2026-12-08): 21 ✅ · 0 ⚠️ · 0 ❌ — see [`README.md`](README.md) and
+[`parity/PARITY.md`](parity/PARITY.md). Departures from this plan: example ids are `exN_k`
+(the compare tool needs a number after the chapter); the nonlinear example and
+`vce(opg)` are not covered; `mysureg`'s OIM standard errors differ from `sureg, isure`, so
+SUR is compared with `sureg, isure`; five d1/d2 evaluators do not run in Stata 18; Chapter
+11's equations and Chapter 4–6's cluster variable are this port's choice.
+
+Original plan: A book about writing likelihood evaluators for Stata's `ml`; the port
 re-fits the models the evaluators define (normal, probit, logit, Weibull, Cox, random-effects
 regression, SUR, bivariate Poisson, a nonlinear normal model) with StatsPAI and checks the
 estimates against the same `ml` evaluators run in Stata 18.

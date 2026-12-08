@@ -2,7 +2,7 @@
 
 The book has no separate code files: its R code uses the authors' CRAN package Benchmarking, whose help pages (`man/*.Rd`, the `\examples` sections) hold the worked examples of each function (`dea`, `sfa`, `dea.boot`, `malmq`, `stoned`, ...) and data set. The files come from the GitHub mirror of CRAN at release 0.33.
 
-The book's code, as published at the sources below. The StatsPAI version of its examples is not written yet; this code is what it will follow. Nothing in this repository imports it.
+The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
 

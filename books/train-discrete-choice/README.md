@@ -1,16 +1,92 @@
-# Train, *Discrete Choice Methods with Simulation* — data and original code
+# Train, *Discrete Choice Methods with Simulation* — in StatsPAI
 
 <img src="cover.jpg" alt="Cover of Discrete Choice Methods with Simulation" width="180" align="right">
 
 Kenneth E. Train, *Discrete Choice Methods with Simulation* (2nd ed.,
 Cambridge University Press, 2009). The chapters are free to read at
-<https://eml.berkeley.edu/books/choice2.html>.
+<https://eml.berkeley.edu/books/choice2.html>. Train's four exercises for
+the book (written up in R by Train and Croissant in the package mlogit)
+and his own Matlab code for mixed logit by maximum simulated likelihood
+are re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
+and checked against Stata 18, one number at a time.
 
-**Status: groundwork only.** The book's data and the author's code are in
-place; the StatsPAI version of its examples and the check against Stata 18
-are not written yet.
+**Parity with Stata: 37 of 40 results identical, 1 within 1e-2, 2 differ
+(both in the multinomial probit, where Stata's simulation-based `cmmprobit`
+does not converge; not a StatsPAI difference).** Full report:
+[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
+[`StatsPAI问题汇总-train-discrete-choice-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-train-discrete-choice-done.md).
+The porting plan is in [`PORTING.md`](PORTING.md).
 
-**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+## Run it
+
+```bash
+pip install statspai jupytext rdata
+python dcm_data.py               # downloads the data once, writes CSV copies for Stata
+python ch04_gev.py               # or open notebooks/ch04_gev.ipynb
+```
+
+The Stata reference runs need the SSC package `mixlogit`
+(`ssc install mixlogit`); run `python dcm_data.py` before the do-files in
+[`stata/`](stata/). [`dcfit.py`](dcfit.py) holds the book's helpers (long
+format, shares, numbers in the shape `tools/compare.py` compares).
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 3 | [Logit: Exercise 1, heating systems](ch03_logit.py) | [ipynb](notebooks/ch03_logit.ipynb) | [do](stata/ch03.do) | 17/17 ✅ |
+| 4 | [GEV: Exercise 2, nested logit for heating and cooling](ch04_gev.py) | [ipynb](notebooks/ch04_gev.ipynb) | [do](stata/ch04.do) | 12/12 ✅ |
+| 5 | [Probit: Exercise 4, multinomial probit for mode choice](ch05_probit.py) | [ipynb](notebooks/ch05_probit.ipynb) | [do](stata/ch05.do) | 1 ✅ · 1 ⚠️ · 2 ❌ |
+| 6 | [Mixed logit: Exercise 3, electricity suppliers](ch06_mixed_logit.py) | [ipynb](notebooks/ch06_mixed_logit.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
+| 10 | [Simulation-assisted estimation: Train's mixed logit by MSL (`mxlmsl`)](ch10_simulation_estimation.py) | [ipynb](notebooks/ch10_simulation_estimation.ipynb) | [do](stata/ch10.do) | 2/2 ✅ |
+
+Chapters 1–2, 7–9, 11, 13 and 14 have no code or data from Train (theory,
+numerical maximisation, drawing from densities, individual-level
+parameters, endogeneity, EM); Chapter 12 is not covered (below).
+
+How the comparison is set up:
+
+- **Logit and nested logit** (Ch. 3, 4): `sp.clogit` and `sp.nlogit`
+  against `clogit` and `nlogit` on the same long data. The alternative
+  constants and income interactions are built as variables on both sides
+  (the same model as `cmclogit ..., basealternative() casevars()`).
+  `nlogit` runs with tight convergence criteria: with its defaults it stops
+  short of the maximum in Exercise 2(c).
+- **Mixed logit** (Ch. 6, 10): `sp.mixlogit(n_draws=100, halton_burn=15,
+  halton_shift=False, robust=False)` uses the Halton draws of Stata's
+  `mixlogit ..., nrep(100) burn(15)`, so both maximise the same simulated
+  likelihood. Neither reproduces the draws of R's mlogit or Train's MLHS
+  draws, so the book's own numbers are matched only up to simulation
+  error. Standard deviations are reported positive on both sides; in
+  Ch. 10, Stata's default start ends on the negative-sign branch of the
+  simulated likelihood at a lower maximum, and the reference is its rerun
+  from its own estimates with the signs made positive (see the chapter).
+- **Multinomial probit** (Ch. 5): `sp.mprobit` integrates the
+  probabilities numerically, Stata's `cmmprobit` simulates them.
+
+What the differences are:
+
+- ❌ `ex5_1`, `ex5_1_cov`; ⚠️ `ex5_3_share`: **not a StatsPAI
+  difference.** `cmmprobit` (2,000 Hammersley points) does not converge on
+  this model: after 25 iterations its simulated likelihood only "backs up"
+  (also from StatsPAI's estimates, also with 3,000 points), and its Hessian
+  is singular where it stops (no standard error for `lnl3_3`). The
+  coefficients agree to 6e-2 (cost, time and the constants to 3e-3), the
+  log likelihoods to 2.5e-5 (`ex5_1_ll` ✅), the shares to 3e-4; Stata's
+  standard errors are not usable (cost 0.0919 against 0.1024).
+
+Not covered:
+
+- **No StatsPAI function:** the uniform mixing distribution, and with it
+  the models `Elec.mxl3`–`Elec.mxl5` of Exercise 3 (uniform `wk`,
+  lognormal `tod`/`seas`, correlated coefficients) and their tests; the
+  score (LM) tests of Exercises 1 and 3; the shares after a change in the
+  data in Exercise 4(d) (`sp.mprobit` has no prediction for new data);
+  hierarchical Bayes mixed logit (Chapter 12, Train's `mxlhb.m`; Stata's
+  `bayes:` does not support `mixlogit` either).
+- **Simulation runs that only show R's simulation error:** Exercise 4(b)
+  (the probit with a second seed).
+- Plots.
 
 ## Data
 

@@ -2,7 +2,7 @@
 
 The author ships the R code of the book's listings in his R package urca, as `inst/book-ex/Rcode-<chapter>-<listing>.R` (the package vars carries identical copies). Taken from the GitHub mirror of CRAN at urca release 1.3-4.
 
-The book's code, as published at the sources below. The StatsPAI version of its examples is not written yet; this code is what it will follow. Nothing in this repository imports it.
+The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
 

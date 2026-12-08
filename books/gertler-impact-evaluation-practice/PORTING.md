@@ -1,6 +1,18 @@
 # Porting plan: Gertler et al., *Impact Evaluation in Practice* (2nd ed.)
 
-Status: not started. The port covers the Health Insurance Subsidy Program (HISP) case that runs
+Status: **done** (2026-12-08). 7 scripts (ch03–ch08, ch15), 60 results compared with Stata 18:
+60 ✅ · 0 ⚠️ · 0 ❌ · 0 🎲 (the bootstrap SE uses the same 50 NumPy resamples on both sides, so it
+is compared exactly). Deviations from this plan: the IV reference is `ivregress 2sls, small` (the
+old `ivreg`'s N − K); the matching reference fits the probit to convergence and passes the score to
+`psmatch2, pscore()` (the do-file's default-tolerance probit gives −9.969 instead of −9.955);
+balance is compared through `result.pstest()` after dropping the household without baseline
+covariates; R's `MatchIt` greedy rule is written in Mata; the IV with CR2 errors is checked against
+R only (not counted); `sampsi` / cluster sizes are solved with SciPy's `brentq` on
+`sp.power_rct` / `sp.power_cluster_rct`; `iclassr` / `sampclus` are replaced by `loneway` /
+`power twomeans, cluster`; no randomization inference (not in the book's code). See the book
+README and `StatsPAI-problems/StatsPAI问题汇总-gertler-impact-evaluation-practice-done.md`.
+
+The port covers the Health Insurance Subsidy Program (HISP) case that runs
 through Part 2 of the book: before–after and enrolled/non-enrolled comparisons, randomized
 assignment, IV with randomized promotion, RDD, DiD, matching, and the power calculations of
 chapter 15. All examples use one simulated data set, so the whole book is a single, small port.

@@ -1,11 +1,27 @@
 # Porting plan: Hayashi, *Econometrics* (Princeton, 2000)
 
-Status: in progress. ch01–ch03 scripts, do-files and parity results are on
-disk, written by another agent. This plan covers the rest: ch04, ch05, ch06,
-ch09 and ch10. Hayashi's applications and empirical exercises run on ten
-data sets. The R package `hayashir` gives data and vignettes for Chapters
-1–4 and 6. The port reproduces them with StatsPAI and checks them against
-Stata 18.
+Status: done (2026-12-08): 108 ✅ · 0 ⚠️ · 2 ❌ over ch01–ch06, ch09, ch10;
+see [`parity/PARITY.md`](parity/PARITY.md) and [`README.md`](README.md).
+The chapter plans below were written before ch04–ch10 existed and are kept
+for the record; where the port differs, it is because:
+
+- ch04: the symmetry-restricted SUR (Table 4.4) *is* compared, through
+  `sp.gmm` with the SUR weight and the restricted-OLS Σ̂ that Stata's
+  `sureg, constraints()` uses (✅); the elasticities use the restricted γ;
+  the exercise is the Griliches two-year system (the data set's
+  `_80` variables): `sp.three_sls` against `reg3`, and two-step
+  multiple-equation GMM through `sp.gmm` against Stata `gmm`. Iterated SUR
+  is `sec4_7_isur`. The systemfit residual covariance divides by n − k
+  (its default), not n.
+- ch05: Hayashi's `FIXED.ASC` (rows of country, year, y_t, y_{t-1}) is
+  laid out for fixed-effects estimation of y_t on y_{t-1}; the port does
+  that (logs, annual) with pooled, FE, two-way FE, RE, FD, Hausman and the
+  non-OPEC, non-communist subsample, rather than the 5-year MRW/Islam
+  guess, which needs savings and population growth that `FIXED.ASC` lacks.
+- ch06: the truncated-kernel (q = 4) standard errors are compared (✅),
+  built from `sp.lrvar(kernel="truncated")` and checked against the same
+  formula in Mata.
+- ch09: no 1974–1990 subsample (17 observations).
 
 ## Scope
 

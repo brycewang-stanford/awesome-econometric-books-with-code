@@ -25,7 +25,10 @@ Files are downloaded once into ``~/.cache/dcm-data`` (override with
 - the mlogit data sets: the data frames of ``data(Heating)`` etc. in R (wide
   format, as the exercises start from), read with the ``rdata`` package.
 
-``python dcm_data.py`` downloads everything and lists the data sets.
+``python dcm_data.py`` downloads everything, lists the data sets and writes
+CSV copies into ``<cache>/csv`` for the Stata reference runs (``write_csv``;
+dots in the mlogit column names become underscores, ``ic.gc`` -> ``ic_gc``,
+and factors are written as their labels).
 """
 
 from __future__ import annotations
@@ -117,8 +120,23 @@ def read(name: str) -> pd.DataFrame:
     return d.reset_index(drop=True)
 
 
+def write_csv() -> Path:
+    """Write every data set as ``<cache>/csv/<name>.csv`` for Stata."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in names():
+        d = read(name).copy()
+        d.columns = [c.replace(".", "_") for c in d.columns]
+        for c in d.columns:
+            if isinstance(d[c].dtype, pd.CategoricalDtype):
+                d[c] = d[c].astype(str)
+        d.to_csv(out / f"{name}.csv", index=False, float_format="%.17g")
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
+    write_csv()
     assert path("vehicle").read_bytes() == path("vehicle_hb").read_bytes()
     for n in names():
         print(f"{n:12s} {read(n).shape}")

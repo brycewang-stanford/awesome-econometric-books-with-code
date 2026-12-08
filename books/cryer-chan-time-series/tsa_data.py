@@ -12,7 +12,8 @@ from Chan's page for the book (https://homepage.stat.uiowa.edu/~kchan/TSA.htm).
 indexed by R's ``time(x)`` (a float, 1960.25 for 1960 Q2; index name
 ``time``) with the frequency in ``df.attrs["frequency"]``; a univariate series
 has one column named after the data set. ``python tsa_data.py`` downloads
-everything and lists the data sets.
+everything, lists the data sets and writes the CSV copies that the Stata
+reference runs read (``write_csv``).
 """
 
 from __future__ import annotations
@@ -29,7 +30,7 @@ import pandas as pd
 MIRROR = "https://raw.githubusercontent.com/cran/TSA/1.3.1/data/"
 HKRATE = "https://homepage.stat.uiowa.edu/~kchan/TSA/hkrate.dat"
 PACKAGE = ["CREF", "JJ", "SP", "airmiles", "airpass", "ar1.2.s", "ar1.s", "ar2.s", "arma11.s", "beersales", "bluebird", "bluebirdlite", "boardings", "co2", "color", "cref.bond", "days", "deere1", "deere2", "deere3", "eeg", "electricity", "euph", "explode.s", "flow", "gold", "google", "hare", "hours", "ima22.s", "larain", "ma1.1.s", "ma1.2.s", "ma2.s", "milk", "oil.price", "oilfilters", "prescrip", "prey.eq", "retail", "robot", "rwalk", "spots", "spots1", "star", "tbone", "tempdub", "tuba", "units", "usd.hkd", "veilleux", "wages", "winnebago"]
-CACHE = Path(os.environ.get("TSA_CACHE", Path.home() / ".cache" / "tsa-data"))
+CACHE = Path(os.environ.get("TSA_CACHE") or Path.home() / ".cache" / "tsa-data")
 
 
 def _download(url: str, tries: int = 4) -> bytes:
@@ -198,6 +199,55 @@ def read_rda(file: Path) -> dict:
     return out
 
 
+# ---- CSV copies for the Stata reference runs ---------------------------------
+
+# the data sets the chapter scripts use; their CSV copies are what Stata reads
+CSV_SETS = ["rwalk", "tempdub", "ma1.1.s", "ma1.2.s", "ma2.s", "ar1.s", "ar1.2.s", "ar2.s",
+            "arma11.s", "oil.price", "larain", "color", "hare", "co2", "milk", "electricity",
+            "bluebird", "boardings", "CREF", "usd.hkd", "star", "robot", "flow", "euph",
+            "tbone", "veilleux", "spots"]
+
+
+def stata_name(name: str) -> str:
+    """A data set's or column's name as Stata reads it from the CSV file."""
+    return name.replace(".", "_").lower()
+
+
+def series(name: str) -> np.ndarray:
+    """A univariate data set as a float array, in time order."""
+    d = read(name)
+    if d.shape[1] != 1:
+        raise ValueError(f"{name} has {d.shape[1]} columns")
+    return d.iloc[:, 0].to_numpy(float)
+
+
+def sim_path(name: str) -> Path:
+    """Where a chapter script writes simulated draws for the Stata run."""
+    p = CACHE / "sim"
+    p.mkdir(parents=True, exist_ok=True)
+    return p / f"{name}.csv"
+
+
+def write_csv() -> Path:
+    """CSV copies of ``CSV_SETS`` in ``<cache>/csv``: ``t`` = 1..n, R's
+    ``time`` when the data set is a time series, and the columns (a
+    univariate series is named after its data set; dots become
+    underscores)."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in CSV_SETS:
+        d = read(name)
+        if d.shape[1] == 1:
+            d = d.set_axis([name], axis=1)
+        f = pd.DataFrame({"t": np.arange(1, len(d) + 1)})
+        if d.index.name == "time":
+            f["time"] = d.index.to_numpy(float)
+        for c in d.columns:
+            f[stata_name(c)] = d[c].to_numpy(float)
+        f.to_csv(out / f"{stata_name(name)}.csv", index=False, float_format="%.17g")
+    return out
+
+
 def _shape(x) -> str:
     if isinstance(x, pd.DataFrame):
         return f"{x.shape[0]} x {x.shape[1]}"
@@ -214,3 +264,4 @@ if __name__ == "__main__":
             failed.append(n)
             print(f"{n:28s} cannot be read ({type(exc).__name__}: {exc})")
     print(f"{len(names())} data sets in {CACHE}" + (f"; unreadable: {', '.join(failed)}" if failed else ""))
+    print(f"CSV copies for Stata in {write_csv()}")

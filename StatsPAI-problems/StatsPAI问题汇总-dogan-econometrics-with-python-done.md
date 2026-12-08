@@ -8,12 +8,12 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 20 条逐条处理完毕：14 条已修，2 条部分修复，1 条不改，1 条此前已修，2 条无需改动；“不是 StatsPAI 的问题”各节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_garch.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_ols.py`、`tests/test_book_dec05_stats.py`、`tests/test_book_dec05_tsmisc.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_matching.py`。
+本报告的 20 条逐条处理完毕：16 条已修，1 条不改，1 条此前已修，2 条无需改动；“不是 StatsPAI 的问题”各节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_mlsel.py`、`tests/test_book_dec05_garch.py`、`tests/test_book_dec05_formula.py`、`tests/test_book_dec05_ols.py`、`tests/test_book_dec05_stats.py`、`tests/test_book_dec05_tsmisc.py`、`tests/test_book_dec05_var.py` 和 `tests/test_book_dec05_matching.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | 1 | 已修 | ⚠️ 数值变化。`sp.shrinkage(method="lasso")` 的 CV 搜索容差改为 1e-6，l3 为 62.86484421022538，Stata `lasso` 为 62.8648442102237。所选惩罚不变 |
-| 2 | 部分修复 | `sp.garch` 的一般路径最后加了牛顿精修。WILL500IND 上我们的对数似然比 Stata 高 8.3e-9，Stata 收紧容差后仍停在 omega .00661619，所以那个期望值不是最优点。剩下的稳健标准误差别（.0020713 对 .0020715）是 Stata 的 N/(N−1) 因子，`vce="robust"` 按 rugarch 不乘，未改 |
+| 2 | 已修 | `sp.garch` 的一般路径最后加了牛顿精修。WILL500IND 上我们的对数似然比 Stata 高 8.3e-9，Stata 收紧容差后仍停在 omega .00661619，所以那个期望值不是最优点。剩下的稳健标准误差别（.0020713 对 .0020715）是 Stata 的 N/(N−1) 因子，`vce="robust"` 默认仍按 rugarch 不乘；新增 `sp.garch(..., ssc="stata")` 乘 N/(N−1)，复现 Stata `arch, vce(robust)` 的 e(V) 因子（Stata 内部核对到 5e-13）|
 | 3 | 已修 | ⚠️ 数值变化。`I(c == 3)` 这类项里的变量按连续变量处理，默认 `sp.margins` 会报出 c 这一行：dy/dx 0.123850477822548（SE 0.0185341834363193），与 Stata 一致 |
 | 4 | 无需改动 | 既定决定：`sp.iv` 默认 `small=True` 不改，`summary()` 会提示 |
 | 5 | 已修 | `predict(newdata)` 用拟合时记录的因子水平重建编码，公式同时有 `C()` 和 `I()` 时也能预测，结果等于手算的 `norm.cdf(xb)` |
@@ -27,7 +27,7 @@
 | 13 | 已修 | `sp.shrinkage` 新增 `foldid=`，Notes 给出复现 scikit-learn 结果的写法。另加 CV 定义开关的建议没有采纳 |
 | 14 | 已修 | `structural_break(method="sup-f")` 新增 `candidates=` 和 `vce="hac"`（`hac_lags=`），文档写明 F 路径、`sup_wald` 和 `sup_break`。F 统计量与 strucchange `Fstats` 一致：19.881603313992503，NeweyWest lag 3 时 13.316894406538655 |
 | 15 | 已修 | 新增 `VARResult.portmanteau(lags, adjusted)`，与 R `serial.test` 一致（PT.asymptotic 19.55502133284） |
-| 16 | 部分修复 | 新增 `GARCHResult.normality_test()`（标准化残差的 Jarque–Bera），与 R `tseries::jarque.bera.test` 一致（23.4451348923）。单变量的 `sp.jarque_bera` 还没有 |
+| 16 | 已修 | 新增 `GARCHResult.normality_test()`（标准化残差的 Jarque–Bera），与 R `tseries::jarque.bera.test` 一致（23.4451348923）。新增单变量 `sp.jarque_bera`，与 R `tseries::jarque.bera.test` 和 statsmodels 一致到 1e-14，与 `normality_test()` 共用实现 |
 | 17 | 已修 | `sp.bal_tab` 新增 `binary="std_sample"`，用 n−1 方差，合并分母时即 Imbens–Rubin normalized difference（0.733333333333333）。默认不变 |
 | 18 | 已修 | `sp.pwcorr(covariance=True)` 与 Stata `correlate, covariance` 一致；未知的 `output=` 现在报错。另新增 `sp.ecdf` |
 | 19 | 不改 | `scipy.stats` 已经提供这些分布函数。唯一与 Stata 有关的需求是在 `sp.stata` 里写 `display normal(2)`，属于翻译模块，本轮没有做 |

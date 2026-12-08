@@ -1,0 +1,7 @@
+id,term,b,se
+ex1_1_diff,mean_lgdp, .0078339210900500653,0
+ex1_1_diff,std_lgdp, .0099734875342348331,0
+ex1_1_diff,N,                  255,0
+ex1_1_diff,mean_rate, .0194771254901960761,0
+ex1_1_diff,std_rate, .3982241066561670872,0
+ex1_1_diff,corr,-.7085789028795670408,0

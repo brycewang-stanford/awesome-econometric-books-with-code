@@ -35,7 +35,7 @@ from pathlib import Path
 import pandas as pd
 
 BASE = "https://www.york.ac.uk/media/economics/documents/herc/2012/"
-CACHE = Path(os.environ.get("AHE_CACHE", Path.home() / ".cache" / "ahe-data"))
+CACHE = Path(os.environ.get("AHE_CACHE") or Path.home() / ".cache" / "ahe-data")
 
 DATASETS = {f"ch{n}": f"AHE_2ed_Ch_{n}.dta" for n in (2, 3, 5, 6, 7, 8)}
 

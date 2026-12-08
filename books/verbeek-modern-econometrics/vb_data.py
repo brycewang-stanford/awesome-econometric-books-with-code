@@ -17,7 +17,9 @@ out of the zip.
     df = read("wages1")        # Chapter 2, wages in the USA
     names()                    # every data set
 
-``python vb_data.py`` downloads everything and lists the data sets.
+``python vb_data.py`` downloads everything, lists the data sets and puts a
+copy of each Stata file in ``~/.cache/verbeek-data/dta`` for the Stata
+reference runs in ``stata/``.
 """
 
 from __future__ import annotations
@@ -96,10 +98,28 @@ def fetch_all() -> None:
         path(name)
 
 
+def stata_copies() -> Path:
+    """Unzip the Stata file of every data set into ``CACHE/dta`` (for the do-files)."""
+    out = CACHE / "dta"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in names():
+        with zipfile.ZipFile(path(name)) as z:
+            (out / f"{name}.dta").write_bytes(z.read(f"{name}.dta"))
+    return out
+
+
 def read(name: str) -> pd.DataFrame:
-    """Data set ``name`` from its Stata file."""
+    """Data set ``name`` from its Stata file.
+
+    Stata ``float`` columns come back as float64 (the same values), so that
+    variables derived from them are computed in double precision, as Stata's
+    ``generate double`` does.
+    """
     with zipfile.ZipFile(path(name)) as z:
-        return pd.read_stata(io.BytesIO(z.read(f"{name}.dta")))
+        d = pd.read_stata(io.BytesIO(z.read(f"{name}.dta")))
+    f32 = d.select_dtypes("float32").columns
+    d[f32] = d[f32].astype("float64")
+    return d
 
 
 if __name__ == "__main__":
@@ -107,4 +127,4 @@ if __name__ == "__main__":
     for name in names():
         d = read(name)
         print(f"ch{DATASETS[name][0]:<3d} {name:10s} {d.shape[0]:6d} x {d.shape[1]:3d}")
-    print(f"data in {CACHE}")
+    print(f"data in {CACHE}; Stata copies in {stata_copies()}")

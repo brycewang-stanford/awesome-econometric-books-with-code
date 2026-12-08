@@ -1,0 +1,170 @@
+* Guo and Fraser, Propensity Score Analysis, Chapter 5 (Section 5.8).
+* The matching runs (psmatch2 after an unseeded random sort, R optmatch, boost) are not
+* rerun: the book's matched samples svl_*, chpt5_2, post1-post4, gbm_pm, boost_pm are used.
+clear all
+do gf_setup.do
+parity_open ch05
+
+* ---- 5.8.1 propensity score models
+use "$psa/ch5/chpt5_1_original", clear
+local x1 married high bahigh poverty2 poverty3 poverty4 poverty5 employ open black hispanic natam ///
+    chdage1 chdage2 chdage3 cgrage1 cgrage2 cgrage3 CRA47A mental arrest PSH17A sexual provide supervis other
+logit aodserv `x1'
+pex sec5_8_1_logit1
+logit aodserv `x1' ra cidi cgneed cwwrep
+pex sec5_8_1_logit2
+logit aodserv `x1' ra cidi cgneed
+pex sec5_8_1_logit3
+
+use "$psa/ch5/chpt5_1", clear
+keep if p1 != .
+pchi2 sec5_8_1_bal_pre aodserv married educ pov employ open race chdage cgage CRA47A mental ///
+    arrest PSH17A maltx ra cidi cgneed cwwrep
+
+* balance and survival on the book's matched survival samples
+forvalues k = 1/12 {
+    use "$psa/ch5/svl_`k'", clear
+    keep if p1 != .
+    pchi2 sec5_8_1_bal_svl aodserv `x1' ra cidi cgneed cwwrep, tag(_s`k')
+}
+foreach s in all 1 2 3 4 5 6 7 8 9 10 11 12 {
+    use "$psa/ch5/svl_`s'", clear
+    local p 15
+    if inlist("`s'", "4", "11", "12") local p 10
+    local id = cond("`s'" == "all", "sec5_8_1_km_all", "sec5_8_1_km_s`s'")
+    quietly stset durm, failure(rrpt==1)
+    forvalues g = 0/1 {
+        quietly stci if aodserv == `g', p(`p')
+        pnum `id' q`g' r(p`p')
+    }
+    quietly sts test aodserv
+    pnum `id' logrank r(chi2)
+}
+
+* ---- 5.8.2 unadjusted comparisons
+use "$psa/ch5/chpt5_2_original", clear
+quietly tab kuse puse, chi2
+pnum sec5_8_2_tab chi2 r(chi2)
+foreach v in mratio96 pcged97 pcg_adc black age97 male {
+    quietly ranksum `v', by(kuse)
+    pnum sec5_8_2_ranksum z_`v' r(z)
+}
+foreach v in mratio96 pcged97 pcg_adc black age97 male lwss97 {
+    pttest sec5_8_2_ttest `v' kuse _`v'
+}
+regress lwss97 male black age97 pcged97 mratio96 pcg_adc kuse, vce(cluster pcg_id)
+pex sec5_8_2_ols
+
+* ---- 5.8.4 difference scores within the optmatch pairs (pm)
+use "$psa/ch5/chpt5_2", clear
+drop if pm == "NA"
+preserve
+keep if kuse == 1
+foreach v in lwss97 male black age97 pcged97 mratio96 {
+    rename `v' `v'1
+}
+keep pm *1
+tempfile k1
+save `k1'
+restore
+keep if kuse == 0
+foreach v in lwss97 male black age97 pcged97 mratio96 {
+    rename `v' `v'0
+}
+keep pm *0 pcg_id
+merge 1:1 pm using `k1', nogenerate
+gen y = lwss971 - lwss970
+foreach v in male black age97 pcged97 mratio96 {
+    gen `v' = `v'1 - `v'0
+}
+regress y male black age97 pcged97 mratio96, vce(cluster pcg_id)
+pex sec5_8_4_diffreg
+
+* ---- 5.8.5 multilevel data
+program define balance585
+    args id tag
+    foreach v in agey pcedu incpovlr AYP05Cs pmin05s {
+        pttest `id' `v' intschb _`v'`tag'
+    }
+    pchi2 `id' intschb female black hisp pcempf fatherr if ps_sgl != ., tag(`tag')
+end
+program define mixed585
+    args id y
+    mixed `y' intschb agey female black hisp pcedu incpovlr pcempf fatherr AYP05Cs pmin05s || schbl:, ml
+    pex `id'
+    pnum `id' var_cons exp(2*_b[lns1_1_1:_cons]) var_e exp(2*_b[lnsig_e:_cons])
+end
+local xs agey female black hisp pcedu incpovlr pcempf fatherr AYP05Cs pmin05s
+foreach y in cccpros57 cccragg24 {
+    if "`y'" == "cccpros57" {
+        local tag pros
+        local pa post1
+        local pb post2
+    }
+    else {
+        local tag ragg
+        local pa post3
+        local pb post4
+    }
+    use "$psa/ch5/`y'", clear
+    logit intschb `xs'
+    pex sec5_8_5_logit_sgl_`tag'
+    balance585 sec5_8_5_bal_pre_`tag' ""
+    quietly xtreg `y', i(schbl) mle
+    pnum sec5_8_5_icc_`tag' orig e(rho)
+    mixed585 sec5_8_5_mixed_orig_`tag' `y'
+    bysort schbl: keep if _n == 1
+    logit intschb AYP05Cs pmin05s
+    pex sec5_8_5_logit_sch_`tag'
+    foreach s in a b {
+        use "$psa/ch5/`p`s''", clear
+        balance585 sec5_8_5_bal_post_`tag' _`s'
+        quietly xtreg `y', i(schbl) mle
+        pnum sec5_8_5_icc_`tag' `s'_schbl e(rho)
+        quietly xtreg `y', i(mset) mle
+        local iid = cond("`tag'`s'" == "prosb" | "`tag'`s'" == "ragga", "icc0", "icc")
+        pnum sec5_8_5_`iid'_`tag' `s'_mset e(rho)
+        mixed585 sec5_8_5_mixed_`s'_`tag' `y'
+    }
+}
+
+* ---- 5.8.6 difference scores within the gbm and boost pairs
+foreach f in gbm_pm boost_pm {
+    import delimited id `f' using "$psa/ch5/`f'.dat", clear stringcols(2)
+    tempfile `f'
+    save ``f''
+}
+use "$psa/ch5/g3aca1_", clear
+merge 1:1 id using `gbm_pm', nogenerate
+merge 1:1 id using `boost_pm', nogenerate
+tempfile g
+save `g'
+local d6 icsacach ageyc fmale blck whit hisp pcedu ipovl pcemft fthr
+foreach f in gbm_pm boost_pm {
+    use `g', clear
+    drop if `f' == "NA" | `f' == ""
+    preserve
+    keep if intbl == 1
+    foreach v of local d6 {
+        rename `v' `v'1
+    }
+    keep `f' *1
+    tempfile y1
+    save `y1'
+    restore
+    keep if intbl == 0
+    foreach v of local d6 {
+        rename `v' `v'0
+    }
+    keep `f' *0 schbl
+    merge 1:1 `f' using `y1', nogenerate
+    gen y = icsacach1 - icsacach0
+    gen age = ageyc1 - ageyc0
+    foreach v in fmale blck whit hisp pcedu ipovl pcemft fthr {
+        gen `v' = `v'1 - `v'0
+    }
+    regress y age fmale blck whit hisp pcedu ipovl pcemft fthr, vce(cluster schbl)
+    local key = subinstr("`f'", "_pm", "", .)
+    pex sec5_8_6_diffreg_`key'
+}
+parity_close

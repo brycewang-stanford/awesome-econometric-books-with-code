@@ -8,9 +8,12 @@ Companion to the Second Edition". This module downloads the package's
 (override with ``DOS_CACHE``).
 
 ``read("NSW")`` returns one data set as a pandas DataFrame (R factors become
-pandas categoricals). ``names()`` lists the data sets.
+pandas categoricals). ``names()`` lists the data sets. ``write_csv()`` writes
+a CSV copy of every data set to ``<cache>/csv/<name>.csv`` for the Stata
+reference runs in ``stata/`` (factors as their labels, numbers with 17
+significant digits).
 
-    python dos_data.py       # downloads everything and lists the data sets
+    python dos_data.py       # downloads everything, writes the CSV copies
 """
 
 from __future__ import annotations
@@ -24,7 +27,7 @@ from pathlib import Path
 import pandas as pd
 
 MIRROR = "https://raw.githubusercontent.com/cran/"
-CACHE = Path(os.environ.get("DOS_CACHE", Path.home() / ".cache" / "dos-data"))
+CACHE = Path(os.environ.get("DOS_CACHE") or Path.home() / ".cache" / "dos-data")
 
 # data set -> (package/version, title of its help page)
 DATASETS = {name: ("DOS2/0.5.2", title) for name, title in [
@@ -89,8 +92,24 @@ def read(name: str) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
+def write_csv() -> Path:
+    """CSV copies of all data sets for Stata: ``<cache>/csv/<name>.csv``."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in names():
+        df = read(name)
+        for c in df.columns:
+            if isinstance(df[c].dtype, pd.CategoricalDtype):
+                df[c] = df[c].astype(str)
+            elif pd.api.types.is_bool_dtype(df[c]):
+                df[c] = df[c].astype(float)
+        df.to_csv(out / f"{name}.csv", index=False, float_format="%.17g")
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
+    print(f"CSV copies in {write_csv()}")
     for name in names():
         print(f"{name:15s} {read(name).shape}")
     print(f"data in {CACHE}")

@@ -2,7 +2,7 @@
 
 The authors publish the R code of every example of the 2nd edition as one Markdown file, `Rcode.md`, chapter by chapter. The functions and data it uses are those of their R package astsa (<https://github.com/nickpoison/astsa>).
 
-The book's code, as published at the sources below. The StatsPAI version of its examples is not written yet; this code is what it will follow. Nothing in this repository imports it.
+The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
 

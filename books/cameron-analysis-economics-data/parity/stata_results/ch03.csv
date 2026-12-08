@@ -1,0 +1,49 @@
+id,term,b,se
+sec3_2_toss,mean_x, .3666666666666666408, .4901325178535609339
+sec3_2_toss,min_x,                    0,0
+sec3_2_toss,max_x,                    1,0
+sec3_2_toss,N_x,                   30,0
+sec3_2_means,mean_xbar, .4994166743010282628, .0863066484559344982
+sec3_2_means,min_xbar, .2666666805744171143,0
+sec3_2_means,max_xbar, .7333333492279052734,0
+sec3_2_means,N_xbar,                  400,0
+sec3_2_means,mean_stdev, .5008261434733867201, .0103603886027474664
+sec3_2_means,min_stdev, .4497764408588409424,0
+sec3_2_means,max_stdev, .5085476040840148926,0
+sec3_2_means,N_stdev,                  400,0
+sec3_2_means,mean_numobs,                   30,                    0
+sec3_2_means,min_numobs,                   30,0
+sec3_2_means,max_numobs,                   30,0
+sec3_2_means,N_numobs,                  400,0
+sec3_4_census,mean_mean, 23.78200002670288171, 3.760693606817032908
+sec3_4_census,min_mean, 14.60000038146972656,0
+sec3_4_census,max_mean, 33.43999862670898438,0
+sec3_4_census,N_mean,                  100,0
+sec3_4_census,mean_stdev, 18.24501968383789219, 2.890753010451535321
+sec3_4_census,min_stdev, 12.36284732818603516,0
+sec3_4_census,max_stdev, 25.30658721923828125,0
+sec3_4_census,N_stdev,                  100,0
+sec3_4_census,mean_numobs,                   25,                    0
+sec3_4_census,min_numobs,                   25,0
+sec3_4_census,max_numobs,                   25,0
+sec3_4_census,N_numobs,                  100,0
+sec3_7_xy,mean_x, 6.289061503891647753, 1.706709692561309888
+sec3_7_xy,min_x, 3.036701408596734098,0
+sec3_7_xy,max_x, 8.987373244090413493,0
+sec3_7_xy,N_x,                  100,0
+sec3_7_xy,mean_y, 5.429121749660342111,  1.58208061882342621
+sec3_7_xy,min_y,  1.16491531026066264,0
+sec3_7_xy,max_y, 9.406719410374012824,0
+sec3_7_xy,N_y,                  100,0
+sec3_7_sim,mean_xbar, .5013333407044410217, .0971231986852568452
+sec3_7_sim,min_xbar, .2666666805744171143,0
+sec3_7_sim,max_xbar, .7666666507720947266,0
+sec3_7_sim,N_xbar,                  400,0
+sec3_7_sim,mean_stdev, .4987275582551956021, .0125003782864079611
+sec3_7_sim,min_stdev, .4301830530166625977,0
+sec3_7_sim,max_stdev, .5085476040840148926,0
+sec3_7_sim,N_stdev,                  400,0
+sec3_7_sim,mean_numobs,                   30,                    0
+sec3_7_sim,min_numobs,                   30,0
+sec3_7_sim,max_numobs,                   30,0
+sec3_7_sim,N_numobs,                  400,0

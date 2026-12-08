@@ -2,7 +2,7 @@
 
 The book's code is in the author's R package iTOS, "Methods and Examples from Introduction to the Theory of Observational Studies"; the book also uses his packages weightedRank and tightenBlock. Each folder holds one package's R functions (`R/`) and help pages (`man/`): the `\examples` sections of the help pages run the book's analyses.
 
-The book's code, as published at the sources below. The StatsPAI version of its examples is not written yet; this code is what it will follow. Nothing in this repository imports it.
+The code this book's StatsPAI version was written against, as published at the sources below. It is here to be read side by side with the chapter scripts one folder up; nothing in this repository imports it.
 
 Sources:
 

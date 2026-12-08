@@ -1,0 +1,31 @@
+id,term,b,se
+sec9_6_summ,N_z,                  200,0
+sec9_6_summ,mean_z, 1.588284679198012528, .1549696336503369465
+sec9_6_summ,min_z, 1.209325611257034527,0
+sec9_6_summ,max_z, 1.966849988072770339,0
+sec9_6_df,stat,-3.473653587776306839,0
+sec9_6_df,lags,                    0,0
+sec9_6_df,b_zlag,-.1131041923145159889,0
+sec9_6_df,se_zlag, .0325605848299112405,0
+sec9_6_df_rho,_scalar,-22.50773427058868137,
+sec9_6_adf_aic,stat,-1.093850604733584087,0
+sec9_6_adf_aic,lags,                   14,0
+sec9_6_adf_aic,b_zlag,-.0415758602175574574,0
+sec9_6_adf_aic,se_zlag,   .03800871895818312,0
+sec9_6_adf_bic,stat,-3.473653587776306839,0
+sec9_6_adf_bic,lags,                    0,0
+sec9_6_adf_bic,b_zlag,-.1131041923145159889,0
+sec9_6_adf_bic,se_zlag, .0325605848299112405,0
+sec9_6_adf_seq,stat,-1.093850604733584087,0
+sec9_6_adf_seq,lags,                   14,0
+sec9_6_adf_seq,b_zlag,-.0415758602175574574,0
+sec9_6_adf_seq,se_zlag,   .03800871895818312,0
+sec9_6_adf_rho,_scalar,-2.646278789993864677,
+sec9_6_adf_trend,stat, -5.03311382198402324,0
+sec9_6_adf_trend,lags,                    1,0
+sec9_6_adf_trend,b_zlag,-.2331113490843763902,0
+sec9_6_adf_trend,se_zlag, .0463155329542071226,0
+sec9_6_pp,zt,-3.620830764929446222,0
+sec9_6_pp,zrho,-24.60751584158357019,0
+sec9_6_pp,lags,                    4,0
+sec9_6_dfgls,_scalar,-2.583083047270954058,

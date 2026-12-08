@@ -1,10 +1,26 @@
 # Porting plan: Rosenbaum, *An Introduction to the Theory of Observational Studies* (2025)
 
-Status: not started. A theory book; its computations are the examples of
-three R packages by the author (iTOS, weightedRank, tightenBlock): building
-matched samples with two distance matrices, checking balance, and
-sensitivity analyses for block designs with weighted rank statistics and
-evidence factors. The port re-runs those examples.
+Status: **done** (2026-12-08). 6 chapter scripts (ch04, ch05, ch06, ch08, ch12, ch13) and their
+do-files, 47 results: 43 ✅, 0 ⚠️, 4 ❌ (`ex8_5_*`: `sp.weighted_rank(conditional=True)` scores
+tied extremes as the author's `gwgtRankC` does, not as `wgtRankC`, the function of the book's
+example), no 🎲. See [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md).
+Deviations from the plan below:
+
+- The Stata reference for the sensitivity analyses is a Mata port of the author's R functions
+  ([`stata/itos_setup.do`](stata/itos_setup.do)), checked against R's output, so the Γ > 1
+  examples planned as ⛔ are compared (✅).
+- Example ids are numeric (`ex6_1_desc`, not `exB_medians`; no `chNN_tighten_blocks`): the
+  balance check is in `ch06`, `noether` and the `gwgtRankC` example in `ch08`, `tighten` in
+  `ch12`. The help pages do not place them in the book; the numbers are this port's choice.
+- Section 4.3's match is not unique and R truncates matching costs to integers
+  (`rcbalance::callrelax`): Table 4.3 is computed on StatsPAI's match; the B–N half of
+  `bingeM` is rebuilt and printed (⛔), the B–P half is not.
+- `tighten` is run and printed (⛔); its counts are set against R's in the script.
+- Not covered: informedSen, `MASS::huber`, the `PeriND` example and the `nbpMatching`
+  rebuilds, `stepSolve`, boxplots. The conditional test with two treated per block and
+  `wgtRankCI` are printed (they equal R), not compared.
+- R references for the notes were computed with the sources in `original/`; `rcbalance`
+  was installed into the user R library for `makematch`/`tighten`.
 
 ## Scope
 

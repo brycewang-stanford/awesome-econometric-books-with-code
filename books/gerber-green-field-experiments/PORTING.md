@@ -1,6 +1,17 @@
 # Porting plan: Gerber and Green, *Field Experiments: Design, Analysis, and Interpretation*
 
-Status: not started. The book teaches randomized experiments through randomization inference (RI),
+Status: **done** (2026-12-08). 11 scripts (ch02–ch11, ch13), 91 compared results: 80 ✅ · 1 ⚠️ ·
+0 ❌ · 10 🎲 — see [`parity/PARITY.md`](parity/PARITY.md) and the book [`README.md`](README.md).
+Deviations from this plan: the RI p-values over Monte Carlo draws are compared as 🎲 (StatsPAI and
+Stata each draw their own) rather than sharing one draw file, except where assignments are
+enumerated (Box 3.7, Exercise 10.3); simulated data and fixed assignment sets are drawn once with
+NumPy and shared with Stata through `~/.cache/ffe-data/sim`; frequency weights are handled by
+repeating rows; Table 7.6 is checked on one simulated data set (its full Monte Carlo is rerun
+with 200 draws per setting and printed); chapter 8 adds the exact-probability version with
+`sp.network_exposure(design="complete")`; Lee bounds (`leebounds`, SSC) are compared in chapter 7.
+StatsPAI problems: [`StatsPAI问题汇总-gerber-green-field-experiments-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gerber-green-field-experiments-done.md).
+
+The book teaches randomized experiments through randomization inference (RI),
 regression with covariates and blocks, noncompliance (ITT, CACE), attrition bounds, spillovers,
 heterogeneity and mediation. The port covers the authors' 23 R scripts and 2 do-files from the
 ISPS Dataverse (chapters 2–11 and 13).

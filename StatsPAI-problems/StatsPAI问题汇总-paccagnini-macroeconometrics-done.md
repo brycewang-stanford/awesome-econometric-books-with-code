@@ -24,7 +24,7 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 8 条逐条处理完毕：4 条已修，2 条部分修复，1 条未做，1 条无需改动（已撤销）；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_tsmisc.py` 和 `tests/test_book_dec05_mlsel.py`。
+本报告的 8 条逐条处理完毕：5 条已修，2 条部分修复，1 条无需改动（已撤销）；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_tsmisc.py` 和 `tests/test_book_dec05_mlsel.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
@@ -34,7 +34,7 @@
 | C2 | 已修 | 新增 `sp.midas`（另有 `sp.midas_lags`），用 NLS 估计 nealmon 和 nbeta 权重，与 R `midasr` 的 nls 一致，nealmon 的 SSR 为 53.9707252865566，SE 对的是 midasr 的 `vcov()`。我们的 SSR 不大于 R 的，R 的 nls 在自己的容差处提前停止 |
 | C3 | 部分修复 | 新增 `sp.tvar` 和 `.linearity_test()`，与 `tsDyn::TVAR` / `TVAR.LRtest` 一致，门限 0.175612932349094，SSR 304.373695660345，LR 47.7746217625736。只支持一个门限（两区制）。平滑转移 VAR 不做，没有能跑的参考实现，tsDyn 只有单变量 LSTAR，书中的版本是书里自定的网格搜索 |
 | C4 | 部分修复 | 新增 `sp.panel_var`（FOD 或 FD 变换后做 GMM，要求平衡面板），与 `panelvar::pvargmm` 一致。onestep 0.282116797669910（SE 0.0916522470252851），twostep 0.2476445599198520（Windmeijer SE 0.112953547573053），Hansen J 76.808096456228。全局 VAR 不做，Stata 没有官方命令，CRAN 上只有贝叶斯的 BGVAR，没有频率学派的参考实现 |
-| C5 | 未做 | 留待后续，`sp.qreg` 还没有 statsmodels 式的核三明治标准误 |
+| C5 | 已修 | 新增 `sp.qreg(vce="statsmodels")`（Epanechnikov 核 + Hall–Sheather 带宽），在相同系数处与 statsmodels `QuantReg` 的 SE 一致到 1e-12；端到端差异来自 statsmodels IRLS 只收敛到约 1e-6，docstring 已写明 |
 | C6 | 已修 | 此前已有 `sp.clark_west` 和 `sp.dm_test(loss_diff=)`。新增 `sp.gw_test`（Giacomini–White 条件检验），与 Stata 算出的 n·R² 一致（lag 工具 7.95278196390877，constant 7.75994257210279）；新增 `sp.fluctuation_test`（Giacomini–Rossi），window = P 时等于 DM 检验，临界值由模拟得到。GW 只支持一步预测 |
 | 不是 StatsPAI 的问题 | 无需改动 | 记录备查 |
 

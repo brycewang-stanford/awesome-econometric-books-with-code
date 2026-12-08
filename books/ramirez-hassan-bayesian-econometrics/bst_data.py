@@ -34,7 +34,7 @@ import pandas as pd
 REPO = "BEsmarter-consultancy/BSTApp"
 COMMIT = "349106c1dbb2209372320fe14adfdac7ef3fcb04"   # master, 2026-04-21
 BASE = f"https://raw.githubusercontent.com/{REPO}/{COMMIT}/"
-CACHE = Path(os.environ.get("BST_CACHE", Path.home() / ".cache" / "bst-data"))
+CACHE = Path(os.environ.get("BST_CACHE") or Path.home() / ".cache" / "bst-data")
 
 # Real data used in the book's applications (Table A.4 of the book)
 DATA_APP = [

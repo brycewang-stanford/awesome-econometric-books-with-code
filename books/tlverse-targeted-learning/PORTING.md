@@ -1,6 +1,27 @@
 # Porting plan: van der Laan, Coyle, Hejazi, Malenica, Phillips and Hubbard, *Targeted Learning in R* (tlverse handbook)
 
-Status: not started. The handbook teaches cross-validation (origami), Super
+Status: **done** (2026-12-08). 8 chapter scripts (ch03, ch05–ch11) and their do-files, 24
+results: 23 ✅, 0 ⚠️, 1 ❌ (`ex5_5_m2`: a seasonal ARIMA whose likelihood has several local
+maxima; on one window `sp.arima` stops short), no 🎲. See [`README.md`](README.md) and
+[`parity/PARITY.md`](parity/PARITY.md). Deviations from the plan below:
+
+- Fewer, larger examples than planned (24 against about 45): each `Fit`/`scalars` id holds
+  several numbers (all summaries of Ch. 3, all folds of an ARIMA, all seven TSMs), and the
+  Super Learner, random-forest and SL-TMLE results are printed in the scripts instead of
+  being listed as 🎲 ids (they use scikit-learn stand-ins and have no Stata counterpart).
+- Ch. 7: the TSMs of all seven arms are compared (`sp.tmle(estimand="EY1")` on each arm's
+  indicator with a binary logit g), not only a two-arm restriction.
+- Ch. 9: compared through `sp.lmtp` with its default logistic learners against a hand-coded
+  Stata version of the same algorithm (`stata/lmtp1.ado`), instead of a parametric normal
+  density (StatsPAI has no density-based shift TMLE). The simulated data are drawn with
+  NumPy in `tlfit.shift_sim`, not compared as an example of their own.
+- Ch. 10: the added example uses `sp.mediation_decompose` (one mediator, `aged`, with the
+  treatment–mediator interaction, delta-method SEs) rather than `sp.mediate` with bootstrap.
+- Ch. 11 is included: Kaplan–Meier curves by arm (`sts list`), not the survival TMLE.
+- Helper module `tlfit.py` (data preparation as tlverse does it, Stata inputs) and
+  book-local `stata/pnum.ado`, `pbse.ado`, `tmle_ate.ado`, `lmtp1.ado`.
+
+The handbook teaches cross-validation (origami), Super
 Learner ensembles (sl3) and targeted maximum likelihood estimation (tmle3
 and its extensions: optimal treatment rules, stochastic shift
 interventions, mediation, survival). The port re-runs each chapter in

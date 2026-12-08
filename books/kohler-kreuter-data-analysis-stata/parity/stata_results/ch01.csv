@@ -1,0 +1,117 @@
+id,term,b,se
+sec1_1_summ,mean_income, 25396.28083623693237, 32387.61475049748697
+sec1_1_summ,min_income,                    0,0
+sec1_1_summ,max_income,               450722,0
+sec1_1_summ,N_income,                 4305,0
+sec1_1_summ_all,mean_ybirth, 1964.454564102564063, 18.51129858234984127
+sec1_1_summ_all,min_ybirth,                 1923,0
+sec1_1_summ_all,max_ybirth,                 2003,0
+sec1_1_summ_all,N_ybirth,                 4875,0
+sec1_1_summ_all,mean_sex, 1.538256410256410245, .4985854383849858129
+sec1_1_summ_all,min_sex,                    1,0
+sec1_1_summ_all,max_sex,                    2,0
+sec1_1_summ_all,N_sex,                 4875,0
+sec1_1_summ_all,mean_mar, 1.799422799422799368, 1.095618112397791499
+sec1_1_summ_all,min_mar,                    1,0
+sec1_1_summ_all,max_mar,                    5,0
+sec1_1_summ_all,N_mar,                 4851,0
+sec1_1_summ_all,mean_edu, 2.486572890025575244,  1.32793430831309256
+sec1_1_summ_all,min_edu,                    1,0
+sec1_1_summ_all,max_edu,                    5,0
+sec1_1_summ_all,N_edu,                 4692,0
+sec1_1_summ_all,mean_yedu, 12.32374136356843763, 2.781276475163717343
+sec1_1_summ_all,min_yedu, 8.800000190734863281,0
+sec1_1_summ_all,max_yedu,                   18,0
+sec1_1_summ_all,N_yedu,                 4608,0
+sec1_1_summ_all,mean_voc, 2.576939203354297714, 2.239500481271017751
+sec1_1_summ_all,min_voc,                    0,0
+sec1_1_summ_all,max_voc,                    7,0
+sec1_1_summ_all,N_voc,                 4770,0
+sec1_1_summ_all,mean_emp, 3.057925554161438519, 1.853274834929552028
+sec1_1_summ_all,min_emp,                    1,0
+sec1_1_summ_all,max_emp,                    5,0
+sec1_1_summ_all,N_emp,                 4782,0
+sec1_1_summ_all,mean_egp, 4.002673002673002856, 2.822906048212347141
+sec1_1_summ_all,min_egp,                    1,0
+sec1_1_summ_all,max_egp,                    9,0
+sec1_1_summ_all,N_egp,                 3367,0
+sec1_1_summ_all,mean_income, 25396.28083623693237, 32387.61475049748697
+sec1_1_summ_all,min_income,                    0,0
+sec1_1_summ_all,max_income,               450722,0
+sec1_1_summ_all,N_income,                 4305,0
+sec1_1_summ_all,mean_hhinc, 46637.79235197368689, 37147.76554382632457
+sec1_1_summ_all,min_hhinc,                   40,0
+sec1_1_summ_all,max_hhinc,               585771,0
+sec1_1_summ_all,N_hhinc,                 4864,0
+sec1_1_summ_all,mean_hhsize, 2.259076923076923205, .9733614269167893962
+sec1_1_summ_all,min_hhsize,                    1,0
+sec1_1_summ_all,max_hhsize,                    4,0
+sec1_1_summ_all,N_hhsize,                 4875,0
+sec1_1_men,mean_income, 32805.68426294820529, 38729.41292311464349
+sec1_1_men,min_income,                    0,0
+sec1_1_men,max_income,               450722,0
+sec1_1_men,N_income,                 2008,0
+sec1_1_women,mean_income, 18919.10100130605133, 23773.69637338147368
+sec1_1_women,min_income,                    0,0
+sec1_1_women,max_income,               304536,0
+sec1_1_women,N_income,                 2297,0
+sec1_2_bysex,N1,                 1440,0
+sec1_2_bysex,mean1, 45745.70416666667006,0
+sec1_2_bysex,sd1, 38725.58217352234351,0
+sec1_2_bysex,min1,                   56,0
+sec1_2_bysex,max1,               450722,0
+sec1_2_bysex,N2,                 1556,0
+sec1_2_bysex,mean2, 27928.77570694087262,0
+sec1_2_bysex,sd2, 24139.70732380409027,0
+sec1_2_bysex,min2,                   43,0
+sec1_2_bysex,max2,               304536,0
+sec1_2_detail,N,                 2996,0
+sec1_2_detail,mean, 36492.31942590120161,0
+sec1_2_detail,sd, 33201.82925870164036,0
+sec1_2_detail,var, 1102361466.123976231,0
+sec1_2_detail,skewness, 3.584259774116025365,0
+sec1_2_detail,kurtosis,  30.2416761449030318,0
+sec1_2_detail,p1,                  849,0
+sec1_2_detail,p5,                 3152,0
+sec1_2_detail,p10,                 5309,0
+sec1_2_detail,p25,              14930.5,0
+sec1_2_detail,p50,              31349.5,0
+sec1_2_detail,p75,              48698.5,0
+sec1_2_detail,p90,                68562,0
+sec1_2_detail,p95,                87653,0
+sec1_2_detail,p99,               158649,0
+sec1_2_detail,sum,            109330989,0
+sec1_2_detail_edu4,N1,                  432,0
+sec1_2_detail_edu4,mean1, 60188.13194444444525,0
+sec1_2_detail_edu4,sd1, 52971.72945449472172,0
+sec1_2_detail_edu4,p25_1,              28923.5,0
+sec1_2_detail_edu4,p50_1,              53798.5,0
+sec1_2_detail_edu4,p75_1,              76270.5,0
+sec1_2_detail_edu4,skew1, 3.006932403419603883,0
+sec1_2_detail_edu4,kurt1, 19.11351795913061835,0
+sec1_2_detail_edu4,N2,                  470,0
+sec1_2_detail_edu4,mean2, 36055.64893617021153,0
+sec1_2_detail_edu4,sd2, 32632.38240030233646,0
+sec1_2_detail_edu4,p25_2,                14325,0
+sec1_2_detail_edu4,p50_2,                31860,0
+sec1_2_detail_edu4,p75_2,                49362,0
+sec1_2_detail_edu4,skew2, 3.440861565116113852,0
+sec1_2_detail_edu4,kurt2, 24.10736142973879126,0
+sec1_3_tab_sex,male,                 2251,0
+sec1_3_tab_sex,female,                 2624,0
+sec1_3_tab_emp_sex,n1_1,                 1107,0
+sec1_3_tab_emp_sex,n1_2,                  658,0
+sec1_3_tab_emp_sex,n2_1,                   98,0
+sec1_3_tab_emp_sex,n2_2,                  567,0
+sec1_3_tab_emp_sex,n4_1,                   78,0
+sec1_3_tab_emp_sex,n4_2,                  154,0
+sec1_3_tab_emp_sex,n5_1,                  914,0
+sec1_3_tab_emp_sex,n5_2,                 1206,0
+sec1_3_tab_emp_sex_chi2,chi2, 481.7957929799902672,0
+sec1_3_tab_emp_sex_chi2,p, 4.2038095606409e-104,0
+sec1_3_tab_emp_sex_chi2,N,                 4782,0
+sec1_4_reg,men, 10996.74310076131951, 1291.729059473811958
+sec1_4_reg,2.emp3, -18987.1235471855216, 1510.829515885641968
+sec1_4_reg,3.emp3,-38531.12979514667677, 2182.892653674054145
+sec1_4_reg,_cons, 42100.36958443954791, 1082.390535270154942
+sec1_4_reg,_N,                 2630,

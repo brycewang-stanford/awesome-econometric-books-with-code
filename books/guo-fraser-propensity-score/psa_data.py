@@ -22,7 +22,8 @@ of chapters 4 and 8 are the 50 multiple imputations of one data set each
 The zip archives also hold two Windows plug-ins for Stata's ``boost`` command
 (``boost32.dll``, ``boost64.dll``); they are not data and are not unpacked.
 
-``python psa_data.py`` downloads everything and lists the data sets.
+``python psa_data.py`` downloads everything, writes the shared bootstrap
+resamples (``boot_counts``) for the Stata reference run and lists the data sets.
 """
 
 from __future__ import annotations
@@ -35,6 +36,7 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 BASE = "https://ssw.unc.edu/wp-content/uploads/sites/509/2020/12/"
@@ -110,8 +112,31 @@ def read(name: str) -> pd.DataFrame:
     return d
 
 
+# Bootstrap resamples shared by the chapter scripts and the Stata reference
+# run: Stata and NumPy draw different random numbers, so the resamples are
+# drawn once here (fixed seed) and Stata reads them from <cache>/boot/.
+BOOT = {"ch9_1": ("ch9/ch9data1", 50, 9041), "ch9_2": ("ch9/cds_pcss97", 50, 9042)}
+
+
+def boot_counts(key: str) -> pd.DataFrame:
+    """How often each row is drawn in each bootstrap resample (rows x reps, columns f1, f2, ...)."""
+    name, reps, seed = BOOT[key]
+    n = len(read(name))
+    rng = np.random.default_rng(seed)
+    counts = rng.multinomial(n, np.full(n, 1 / n), size=reps).T
+    return pd.DataFrame(counts, columns=[f"f{r + 1}" for r in range(reps)])
+
+
+def write_boot() -> None:
+    """Write the bootstrap counts as CSV for the Stata reference run."""
+    (CACHE / "boot").mkdir(parents=True, exist_ok=True)
+    for key in BOOT:
+        boot_counts(key).to_csv(CACHE / "boot" / f"{key}.csv", index=False)
+
+
 if __name__ == "__main__":
     fetch_all()
+    write_boot()
     all_names = names()
     for n in all_names:
         d = read(n)

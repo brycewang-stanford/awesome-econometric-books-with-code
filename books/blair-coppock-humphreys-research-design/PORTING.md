@@ -1,12 +1,13 @@
 # Porting plan: Blair, Coppock and Humphreys, *Research Design in the Social Sciences* (2023)
 
-Status: not started. The book teaches design declaration and diagnosis in
-R's DeclareDesign: each of its 72 numbered "declarations" simulates a model,
-an assignment/sampling procedure and an estimator, and the "diagnosis"
-repeats the simulation to get bias, power, coverage, RMSE. The port
-re-implements the simulations in Python with StatsPAI as the estimation
-step, and checks the estimation step against Stata on identical simulated
-data sets. Only four places use real data.
+Status: done (2026-12-08, StatsPAI 1.47.0): 157 compared, 157 ✅, 0 ⚠️,
+0 ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
+from the plan below: simulations are drawn once with NumPy (`rdss_sim.py`)
+and shared with Stata through CSV, so diagnosands are compared exactly;
+redesign grids use a subset of values; 18.10 compares only the coefficient
+and bias/RMSE (Stata 18 cannot compute CR2 with a dummy per cluster);
+`state.x77`'s two columns are embedded in `rdss_sim.py` (no download);
+not covered: 9.3, 16.1, 18.13, 19.1, 19.2, 17.6b.
 
 ## Scope
 

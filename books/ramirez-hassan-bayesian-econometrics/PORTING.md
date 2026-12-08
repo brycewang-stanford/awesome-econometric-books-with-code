@@ -1,6 +1,16 @@
 # Porting plan: Ramírez-Hassan, *Introduction to Bayesian Econometrics: A GUIded Toolkit using R*
 
-Status: not started. An online textbook (CC BY-NC-SA 4.0) covering:
+Status: done (2026-12-08, StatsPAI 1.47.0): 13 chapter scripts, 74 compared, 59 ✅, 1 ⚠️,
+1 ❌, 13 🎲 (see README and parity/PARITY.md). Deviations from this plan: ex1_2_eb is not
+compared (the empirical-Bayes marginal likelihood has no maximum, and the planned `sp.nbreg`
+fit is the wrong model); §3.2 uses the Dirichlet fitted to the bookmakers' odds; ex6_1_conj
+dropped (§6.1 is the independent prior); ex6_9 and ex8_1_mle not compared (no Stata
+counterpart); ex4_1 compared as the exact change-point posterior; ex6_3, ex7_2, ex9_1 and
+ex13_4 use Mata Gibbs samplers on the Stata side (Stata's adaptive MH does not mix); ex6_6
+stays ❌ (Stata's sampler and cut-point prior); ex9_2 Bayesian not run in Stata; ex10_2_mc3
+and ex10_3 shown only; §11.2 uses its own B-spline basis; ch12 and ch14 are shown only.
+
+An online textbook (CC BY-NC-SA 4.0) covering:
 - conjugate models;
 - MCMC;
 - univariate, multivariate, time-series and panel models;

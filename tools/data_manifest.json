@@ -11,12 +11,12 @@
     {
      "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Gasoline.rda",
      "bytes": 9784,
-     "sha256": null
+     "sha256": "12d4df141de240dfbed2f5edc67a02c5eb09d59fdf2d9219a2eecdf1e482ac39"
     },
     {
      "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Produc.rda",
      "bytes": 27579,
-     "sha256": null
+     "sha256": "4654790990a6803257f4586cf2ba1f38c01bcc7fcef2e61e320a90e0db556f73"
     },
     {
      "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Wages.rda",
@@ -32,6 +32,11 @@
      "url": "https://raw.githubusercontent.com/cran/plm/2.6-7/data/Hedonic.rda",
      "bytes": 20700,
      "sha256": "7a2feaf36cfbd6cf939d9786e4ff66f2b457582cdc529f3c88724d61276c144c"
+    },
+    {
+     "url": "https://cameron.econ.ucdavis.edu/racd2/racd2_june072013.zip",
+     "bytes": 906540,
+     "sha256": "59b9ab1193cb723f5c61f8a004b9ffbdccae5db62f712d2638d75af1aabeb82f"
     }
    ]
   },
@@ -1587,6 +1592,16 @@
      "url": "https://www.stata-press.com/data/ml5/ml5.zip",
      "bytes": 89052,
      "sha256": "82a1b5f121315ff7c10c33232e6697c06e7b848a6490486b64f0808510102725"
+    },
+    {
+     "url": "https://www.stata-press.com/data/r18/auto.dta",
+     "bytes": 12766,
+     "sha256": "9487873bf65ef161421da15e32254d868cc6f09be919998dbfc3ebc2883396cd"
+    },
+    {
+     "url": "https://www.stata-press.com/data/r18/cancer.dta",
+     "bytes": 9210,
+     "sha256": "24d54bf857c161046058ba1997e579bfb1c8d4dde4afaf7a0cbdb224f3a3464e"
     }
    ]
   },
@@ -2002,6 +2017,11 @@
      "url": "https://drive.google.com/uc?export=download&id=1uz-mbdFUfS-ATvnwWH0X17WyEsZYdfvF",
      "bytes": 134257,
      "sha256": "1fd7d733c567ac9dc9a09e11d7e204dd9d7ad5f0246f775c1ccb08f2a9e55d8c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/cran/SemiPar/1.0-4.2/data/age.income.txt.gz",
+     "bytes": 868,
+     "sha256": "fbb1804187d4339b5f3fedd9b50d7baf21850f5485f45ae5c16a72af11a5001d"
     }
    ]
   },
@@ -3420,5 +3440,5 @@
    ]
   }
  },
- "recorded": "2026-12-07"
+ "recorded": "2026-12-08"
 }

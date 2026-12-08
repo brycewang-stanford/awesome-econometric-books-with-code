@@ -224,8 +224,43 @@ def read(name: str) -> pd.DataFrame:
     return _rda_frame(p)
 
 
+# data sets (and columns) the Stata reference runs read, written by write_csv()
+STATA_CSV = {
+    "siemens": None, "EuStockMarkets": None, "DowJones30": ["HWP"], "SP500": ["QCOM"],
+    "NYSESW": None, "DJ.df": ["GM", "UTX"], "StockIndex": None, "SPISECTOR": None,
+    "INDTRACK6": None, "StockIndexAdjD": None, "ESCBFX": None,
+}
+
+
+def write_csv() -> Path:
+    """CSV copies (``%.17g``) of the data sets in ``STATA_CSV`` for the Stata
+    reference runs, in ``<cache>/csv``. Dates become a ``date`` column
+    (YYYY-MM-DD); ``EuStockMarkets`` keeps its time in years as ``time`` and
+    gets a row number ``obs``; the INDTRACK matrices get ``obs``."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name, cols in STATA_CSV.items():
+        d = read(name)
+        if name == "DJ.df":
+            d = d.set_index(d["DATE"].dt.round("D").rename("date"))[cols]
+        elif cols is not None:
+            d = d[cols]
+        d = d.copy()
+        if isinstance(d.index, pd.DatetimeIndex):
+            d.index = d.index.strftime("%Y-%m-%d")
+            d = d.reset_index()
+        elif d.index.name == "time":
+            d = d.reset_index()
+            d.insert(0, "obs", np.arange(1, len(d) + 1))
+        else:
+            d.insert(0, "obs", np.arange(1, len(d) + 1))
+        d.to_csv(out / f"{name.replace('.', '_')}.csv", index=False, float_format="%.17g")
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
+    print("CSV copies for Stata in", write_csv())
     for n in names():
         d = read(n)
         print(f"{n:16s} {d.shape[0]:6d} x {d.shape[1]:<5d}")

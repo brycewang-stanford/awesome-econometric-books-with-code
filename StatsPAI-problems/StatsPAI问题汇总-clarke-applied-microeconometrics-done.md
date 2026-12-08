@@ -22,15 +22,15 @@
 
 ## 处理结果（StatsPAI main，2026-12-05）
 
-本报告的 8 条逐条处理完毕：3 条已修，3 条部分修复，1 条无需改动，1 条无法复现；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_causal.py`、`tests/test_book_dec05_stats.py`、`tests/test_book_dec05_mlsel.py` 和 `tests/test_book_dec05_systems.py`。
+本报告的 8 条逐条处理完毕：4 条已修，1 条部分修复，1 条不改，1 条无需改动，1 条无法复现；末节记为无需改动。修复在 StatsPAI main 上，随 1.47.0 之后的下一个版本发布。测试在 `tests/test_book_dec05_ols.py`、`tests/test_book_dec05_causal.py`、`tests/test_book_dec05_stats.py`、`tests/test_book_dec05_mlsel.py` 和 `tests/test_book_dec05_systems.py`。
 
 | 编号 | 结果 | 说明 |
 |---|---|---|
 | A0 | 已修 | 共线项被省略、又有非有限标准误时，`sp.regress(cluster=...)` 不再抛 `TypeError`，仍发 `ConvergenceWarning`。枪支数据上剔除哪些近共线列仍与 Stata 不同（`logfssl` 0.310175 对 Stata 0.310769），这是共线判断容差的问题，待定 |
-| A1 | 部分修复 | 新增 `sp.qte(trim=0.001, trim_method="drop")`，按 `ivqte` 的规则删除越界观测，删除的行数与 `ivqte` 完全相同（0.001 时 12 行）。分位数仍差约 1%：差别来自 `ivqte` 保存的权重经过平移，用它的权重我们能逐位复现其 `e(b)`；是否照搬待定 |
+| A1 | 不改 | 新增 `sp.qte(trim=0.001, trim_method="drop")`，按 `ivqte` 的规则删除越界观测，删除的行数与 `ivqte` 完全相同（0.001 时 12 行）。分位数仍差约 1%：差别来自 `ivqte` 保存的权重经过平移，用它的权重我们能逐位复现其 `e(b)`；不照搬：`ivqte` 的平移权重是其实现细节而非估计量定义，默认继续用未平移的权重，删除规则已与 `ivqte` 一致 |
 | A2 | 无需改动 | 有文档的接口约定：`dynamic=k-1` 对应 Stata 的 `effects(k)`，docstring 已写明 |
 | A3 | 无法复现 | 6 个非零权重与 Stata 打印的三位小数一致（最大差 0.0004），1.3e-2 是 0.0148 对四舍五入后 0.015 的相对差 |
-| A4 | 部分修复 | 新增 `kernel="epan"`（Stata 的 epan，支撑 ±√5），`sp.lpoly` 和 `sp.kdensity` 与 Stata 一致到 1e-9；文档写明 `"epanechnikov"` 是 Stata 的 epan2。Stata 的经验法则带宽在编译过的 Mata 里，试过的公式都对不上，暂未提供 |
+| A4 | 已修 | 新增 `kernel="epan"`（Stata 的 epan，支撑 ±√5），`sp.lpoly` 和 `sp.kdensity` 与 Stata 一致到 1e-9；文档写明 `"epanechnikov"` 是 Stata 的 epan2。新增 `sp.lpoly(bandwidth="rot")`，与 Stata `r(bwidth)` 在 degree 1 一致到 7e-13（degree 3 为 2.5e-10）。关键是 Stata 的核常数用梯形法数值积分，网格已黑箱测定；`se_method="stata"` 的 `pwidth` 默认取 1.5 倍 ROT，与 `r(pwidth)` 一致到 1e-12。默认带宽不变 |
 | A5 | 已修 | `sp.rlasso` 的 Notes 写明它与官方 `lasso, selection(plugin)` 的区别（官方 x1 0.3441，lassopack 0.3482）。`sp.lasso_select` 改用编译的坐标下降，171 个控制变量下 `method="cv"` 79 秒完成，结果与旧代码一致到 1.4e-8 |
 | B1 | 部分修复 | 新增 `sp.lprobust`（网格求值、自动选带宽、`covgrid`），4 组调用与 Stata nprobust 一致到 1e-12；第 8 章 area==3 的调用 h 为 11.1904465317564，与 Stata 差约 1e-11。新增顶层名字 `sp.mte`、`sp.MTEResult`、`sp.ivmte_bounds`、`sp.IVMTEBounds`。剩下的是速度。选带宽的最近邻方差是 O(n²)，area==3 用时 245 秒，area==1 的 covgrid 情形（n = 172k）预计 30 分钟以上，没有跑完，也没有与 Stata 比 |
 | B2 | 已修 | `regress(...).vcov` 等方法被当数据用时报清楚的 `TypeError`；`pca().scores()` 和 `factor().scores()` 默认用估计样本；`QTEResult` 新增 `detail` 属性 |

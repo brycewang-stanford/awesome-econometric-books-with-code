@@ -1,0 +1,77 @@
+id,term,b,se
+sec6_1_summ,mean_x,                    3, 1.581138830084189761
+sec6_1_summ,min_x,                    1,0
+sec6_1_summ,max_x,                    5,0
+sec6_1_summ,N_x,                    5,0
+sec6_1_summ,mean_Eygivenx,                    7, 3.162277660168379523
+sec6_1_summ,min_Eygivenx,                    3,0
+sec6_1_summ,max_Eygivenx,                   11,0
+sec6_1_summ,N_Eygivenx,                    5,0
+sec6_1_summ,mean_u,-1.031907933950424239, 1.753558812424470759
+sec6_1_summ,min_u,-2.506667375564575195,0
+sec6_1_summ,max_u, 1.689889073371887207,0
+sec6_1_summ,N_u,                    5,0
+sec6_1_summ,mean_y, 5.968092060089110973, 1.897129070162606457
+sec6_1_summ,min_y, 4.493332862854003906,0
+sec6_1_summ,max_y, 8.609235763549804688,0
+sec6_1_summ,N_y,                    5,0
+sec6_1_reg,x, 1.052413034439086958, .3326992077363212785
+sec6_1_reg,_cons, 2.810852956771849875, 1.103438440109884011
+sec6_1_reg,_N,                    5,
+sec6_1_fit,r2, .7693406632137951284,0
+sec6_1_fit,r2_a, .6924542176183934306,0
+sec6_1_fit,rmse, 1.052087272180287858,0
+sec6_1_fit,F, 10.00619364383528875,0
+sec6_2_reg1,x1, 1.667793465428031086, .2543377731728490021
+sec6_2_reg1,_cons, 1.955269111455244957, .8462824984148992202
+sec6_2_reg1,_N,                   30,
+sec6_2_reg2,x2,  2.05670696855081081, .3887596397556469241
+sec6_2_reg2,_cons, 1.182943701401496073, 1.140939951169108069
+sec6_2_reg2,_N,                   30,
+sec6_2_reg3,x3,  1.81071492732053696, .3235591864489024139
+sec6_2_reg3,_cons, 1.755054657960654074, .9597605977211600692
+sec6_2_reg3,_N,                   30,
+sec6_3_generated,mean_slope, 1.988085221648216327, .3779488834229101091
+sec6_3_generated,min_slope, .5945904850959777832,0
+sec6_3_generated,max_slope, 3.171478986740112305,0
+sec6_3_generated,N_slope,                  400,0
+sec6_3_generated,mean_seslope, .3780352438241243451, .0739494081751484456
+sec6_3_generated,min_seslope, .1925817579030990601,0
+sec6_3_generated,max_seslope, .6503775119781494141,0
+sec6_3_generated,N_seslope,                  400,0
+sec6_3_generated,mean_intercept, 1.018384049130836466,  1.19194867285865147
+sec6_3_generated,min_intercept,-2.463926553726196289,0
+sec6_3_generated,max_intercept, 5.666122913360595703,0
+sec6_3_generated,N_intercept,                  400,0
+sec6_3_generated,mean_seintercept, 1.194090145379304913, .2313560174788396595
+sec6_3_generated,min_seintercept, .6346848607063293457,0
+sec6_3_generated,max_seintercept, 2.000805854797363281,0
+sec6_3_generated,N_seintercept,                  400,0
+sec6_3_generated,mean_rsquared, .4982815191894769402, .1234995567624597168
+sec6_3_generated,min_rsquared, .0854526534676551819,0
+sec6_3_generated,max_rsquared, .8198274374008178711,0
+sec6_3_generated,N_rsquared,                  400,0
+sec6_3_generated,mean_numobs,                   30,                    0
+sec6_3_generated,min_numobs,                   30,0
+sec6_3_generated,max_numobs,                   30,0
+sec6_3_generated,N_numobs,                  400,0
+sec6_3_census,mean_slope,-.0103776163738439203, .0071140735982007297
+sec6_3_census,min_slope,-.0305973943322896957,0
+sec6_3_census,max_slope, .0071604796685278416,0
+sec6_3_census,N_slope,                  400,0
+sec6_3_census,mean_seslope,  .006459872722625732,  .000612827344562443
+sec6_3_census,min_seslope, .0047744773328304291,0
+sec6_3_census,max_seslope, .0083247460424900055,0
+sec6_3_census,N_seslope,                  400,0
+sec6_3_census,mean_intercept, 1.560413355901837384, .4503315369618675623
+sec6_3_census,min_intercept, .4471589326858520508,0
+sec6_3_census,max_intercept, 2.803184747695922852,0
+sec6_3_census,N_intercept,                  400,0
+sec6_3_census,mean_seintercept, .4138578964769840107,  .039369548735289174
+sec6_3_census,min_seintercept, .3053622543811798096,0
+sec6_3_census,max_seintercept, .5315654873847961426,0
+sec6_3_census,N_seintercept,                  400,0
+sec6_3_census,mean_numobs,                  200,                    0
+sec6_3_census,min_numobs,                  200,0
+sec6_3_census,max_numobs,                  200,0
+sec6_3_census,N_numobs,                  400,0

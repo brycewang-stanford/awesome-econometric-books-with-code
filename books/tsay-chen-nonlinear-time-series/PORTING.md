@@ -1,9 +1,9 @@
 # Porting plan: Tsay and Chen, *Nonlinear Time Series Analysis*
 
-Status: not started. Tsay and Chen (Wiley, 2018) cover nonlinearity tests, threshold and
-Markov-switching models, nonparametric smoothing, neural networks and trees, non-Gaussian and
-state-space models and sequential Monte Carlo with R (package NTS and others); the port covers the
-parts of `rcommands_ch1.txt`–`rcommands_ch8.txt` that StatsPAI and Stata can estimate.
+Status: done (2026-12-08): 7 chapter scripts (Chapters 1–7) and their do-files, 46 results
+checked against Stata 18: 44 ✅ · 1 ⚠️ · 1 ❌ (see [`parity/PARITY.md`](parity/PARITY.md) and the
+[README](README.md)). Chapter 8 (sequential Monte Carlo) is not covered. Notes on StatsPAI:
+[`StatsPAI问题汇总-tsay-chen-nonlinear-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-chen-nonlinear-time-series-done.md).
 
 ## Scope
 

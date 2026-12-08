@@ -20,8 +20,9 @@ module.)
 - a data frame or matrix keeps R's column names.
 
 R lists (``fmri``, ``sleep1``, ``sleep2``) come back as dicts or lists of
-DataFrames. ``python tsda_data.py`` downloads everything and lists the data
-sets.
+DataFrames. ``series(name)`` gives one column as a Series. ``python tsda_data.py``
+downloads everything, writes CSV copies of the series the Stata reference
+runs read to ``<cache>/csv`` (``write_csv``) and lists the data sets.
 """
 
 from __future__ import annotations
@@ -41,6 +42,8 @@ TARBALL = "astsa_2.5.11.tar.gz"
 URL = f"https://raw.githubusercontent.com/nickpoison/astsa/{COMMIT}/{TARBALL}"
 CACHE = Path(os.environ.get("TSDA_CACHE", Path.home() / ".cache" / "tsda-data"))
 DATA = CACHE / "data"
+CSV = CACHE / "csv"    # copies of the series for the Stata reference runs
+SIM = CACHE / "sim"    # simulated draws, written by the chapter scripts
 
 # Data sets stored in a file of another name.
 FILE = {"GNP": "GNP23", "GDP": "GDP23"}
@@ -92,6 +95,47 @@ def read(name: str):
     """One astsa data set (see the module's docstring for what comes back)."""
     objs = read_rda(path(name))
     return objs[name] if name in objs else next(iter(objs.values()))
+
+
+def series(name: str, column: str | None = None) -> pd.Series:
+    """One column of an astsa data set as a float Series indexed by R's time."""
+    d = read(name)
+    col = column if column is not None else d.columns[0]
+    return pd.Series(d[col].to_numpy(float), index=d.index, name=column or name)
+
+
+def sim_path(name: str) -> Path:
+    """Where a chapter script writes a simulated draw for Stata to read."""
+    SIM.mkdir(parents=True, exist_ok=True)
+    return SIM / f"{name}.csv"
+
+
+def to_csv(name: str, data) -> Path:
+    """Write ``data`` (index = R time) to ``<cache>/csv/<name>.csv``: columns t, time, values."""
+    CSV.mkdir(parents=True, exist_ok=True)
+    d = data.to_frame() if isinstance(data, pd.Series) else data.copy()
+    idx = d.index
+    time_ = np.asarray(idx, float) if not isinstance(idx, pd.DatetimeIndex) else np.arange(1, len(d) + 1.0)
+    out = pd.DataFrame({"t": np.arange(1, len(d) + 1), "time": time_})
+    for c in d.columns:
+        out[str(c)] = d[c].to_numpy(float)
+    path = CSV / f"{name}.csv"
+    out.to_csv(path, index=False, float_format="%.17g")
+    return path
+
+
+def write_csv() -> None:
+    """Write every series the do-files read to ``<cache>/csv/`` (run once before Stata)."""
+    to_csv("soirec", pd.DataFrame({"soi": series("soi"), "rec": series("rec")}))
+    for name in ("salmon", "gtemp_land", "varve", "gnp", "USpop20", "birth", "cardox", "flu"):
+        to_csv(name, series(name))
+    to_csv("econ5", read("econ5"))
+    lap = read("lap")
+    to_csv("mort", pd.DataFrame({"cmort": series("cmort"), "tempr": series("tempr"),
+                                 "part": series("part"), "co": lap["co"].to_numpy(float)}, index=lap.index))
+    to_csv("lynx", pd.DataFrame({"Lynx": series("Lynx"), "Hare": series("Hare")}))
+    to_csv("fmri1", read("fmri1").drop(columns="time"))
+    to_csv("djia", read("djia")[["Close"]].rename(columns={"Close": "close"}))
 
 
 # ---- reading R's .rda files without R (rdata), keeping time indexes ---------
@@ -223,6 +267,7 @@ def _shape(x) -> str:
 
 if __name__ == "__main__":
     fetch_all()
+    write_csv()
     failed = []
     for n in names():
         try:

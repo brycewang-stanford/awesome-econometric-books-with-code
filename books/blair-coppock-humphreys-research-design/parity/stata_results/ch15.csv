@@ -1,0 +1,59 @@
+id,term,b,se
+ex15_1,_cons, 3.669999999999999929, .1025483379492892061
+ex15_1,_N,                  100,
+ex15_1_diag,bias, -.003827619047619061,0
+ex15_1_diag,rmse, .1049285579219198794,0
+ex15_1_diag,power,                    1,0
+ex15_1_diag,coverage, .9499999999999999556,0
+ex15_1_diag,mean_se, .1046432511912850916,0
+ex15_1_diag,mean_est,  3.84521999999999986,0
+ex15_2,_cons, 4.212765957446808152, .1358025795865276941
+ex15_2,_N,                   47,
+ex15_2_diag,bias, .5721148530399025045,0
+ex15_2_diag,rmse, .5845387617460156005,0
+ex15_2_diag,power,                    1,0
+ex15_2_diag,coverage, .0100000000000000002,0
+ex15_2_diag,mean_se, .1249054813279415754,0
+ex15_2_diag,mean_est, 4.421162472087521778,0
+ex15_2_response,_scalar, .4995600000000000041,
+ex15_3,_cons, 4.091999999999999638, .0274813108291758999
+ex15_3,_N,                 5000,
+ex15_3_diag,bias,-.0008039999999996006,0
+ex15_3_diag,rmse, .0189492981400367702,0
+ex15_3_diag,power,                    1,0
+ex15_3_diag,coverage,                    1,0
+ex15_3_diag,mean_se, .0268294109997248148,0
+ex15_3_diag,mean_est, 4.090845999999999982,0
+ex15_4,hs, .2520554380662721194, .0968448734658056976
+ex15_4,_cons,-.0935736387206517056, .1349660820940130068
+ex15_4,_N,                 2000,
+ex15_4_partial,bias, .0026467840308385788,0
+ex15_4_partial,rmse, .1768285371758132052,0
+ex15_5_none,bias, -.001548799918095039,0
+ex15_5_none,rmse, .1271327895775890282,0
+ex15_5_full,bias, .0076942433336488706,0
+ex15_5_full,rmse,  .176471991473048484,0
+ex15_6_y_avg,bias,-.1244075580766390715,0
+ex15_6_y_avg,rmse,  .127785797051171518,0
+ex15_6_y_avg,power, .8860000000000000098,0
+ex15_6_y_avg,coverage, .0800000000000000017,0
+ex15_6_y_avg,mean_se, .0422104828727116813,0
+ex15_6_y_avg,mean_est, .1197328263328609615,0
+ex15_6_y_avg_adjusted,bias, .0001169621091456041,0
+ex15_6_y_avg_adjusted,rmse, .0441111112621602255,0
+ex15_6_y_avg_adjusted,power,                    1,0
+ex15_6_y_avg_adjusted,coverage, .9479999999999999538,0
+ex15_6_y_avg_adjusted,mean_se, .0428841968419844746,0
+ex15_6_y_avg_adjusted,mean_est, .2442573465186456405,0
+ex15_6_y_avg_rescaled,bias,-.0677537518143055129,0
+ex15_6_y_avg_rescaled,rmse,  .075000820995748077,0
+ex15_6_y_avg_rescaled,power, .8860000000000000098,0
+ex15_6_y_avg_rescaled,coverage, .9579999999999999627,0
+ex15_6_y_avg_rescaled,mean_se, .0621973218238349931,0
+ex15_6_y_avg_rescaled,mean_est, .1763866325951945202,0
+ex15_6_y_first_factor,bias, .0040714736319093338,0
+ex15_6_y_first_factor,rmse, .0424328297268581692,0
+ex15_6_y_first_factor,power, .8780000000000000027,0
+ex15_6_y_first_factor,coverage,                    1,0
+ex15_6_y_first_factor,mean_se,  .088249258813712414,0
+ex15_6_y_first_factor,mean_est, .2482118580414093556,0

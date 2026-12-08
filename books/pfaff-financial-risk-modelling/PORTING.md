@@ -1,6 +1,26 @@
 # Porting plan: Pfaff, *Financial Risk Modelling and Portfolio Optimization with R* (2nd ed.)
 
-Status: not started. Pfaff's book covers return distributions, extreme value theory, GARCH, copulas,
+Status: done (2026-12-08, StatsPAI 1.47.0): 68 compared, 61 ✅, 6 ⚠️,
+1 ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
+from the plan below:
+
+- Example ids are split finer than planned (one id per series or per table:
+  `ex3_2_ccf_<pair>[_abs]`, `ex9_1_garch_<index>`, `ex10_5_<index>`,
+  `ex13_11_garch_<currency>`, `ex6_2_var_nor/var_emp/es_nor/es_emp`,
+  `ex11_3_wbeta/wtd/select/equity_*`), hence 68 ids instead of 37.
+- `ex13_1_adf`/`dadf`: `ur.df(selectlags = "AIC")` with the default
+  `lags = 1` always uses one lagged difference, so the port fixes
+  `lags=1` (`dfuller, lags(1)`) instead of selecting by AIC.
+- `ex13_2_*`: compared with `sigma_df="unbiased"` (Stata's divisor T − d);
+  R's `vec2var` uses T, StatsPAI's default.
+- `ex11_5_risk`: the portfolio returns use the intended `RALB @ w`, not
+  the book's recycled `rowSums(RALB * w / 100)`.
+- `ex13_15_arima`: the Stata reference keeps the best of a 3 × 3 grid of
+  starting values per window (R and Stata's default start stop at lower
+  maxima); ❌ with a note, 5 windows are a StatsPAI local-maximum problem.
+- Chapters 7, 12 and 14 got README "Not covered" entries, no script.
+
+Pfaff's book covers return distributions, extreme value theory, GARCH, copulas,
 robust and risk-optimal portfolio optimisation and tactical asset allocation. The port covers the
 listings that estimate something StatsPAI and Stata can both compute: autocorrelations, GARCH-t,
 Kendall's tau, betas, descriptive statistics, unit-root and cointegration tests, VECM and ARIMA

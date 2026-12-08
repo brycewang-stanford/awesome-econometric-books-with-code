@@ -1,0 +1,300 @@
+id,term,b,se
+ex10_1_sum_register,N,                 9227,0
+ex10_1_sum_register,mean, .6708572667172428838,0
+ex10_1_sum_register,sd, .4699273641955734604,0
+ex10_1_sum_register,var, .2208317276197991341,0
+ex10_1_sum_register,skewness,-.7272039852863348974,0
+ex10_1_sum_register,kurtosis, 1.528825636216394113,0
+ex10_1_sum_register,p1,                    0,0
+ex10_1_sum_register,p5,                    0,0
+ex10_1_sum_register,p10,                    0,0
+ex10_1_sum_register,p25,                    0,0
+ex10_1_sum_register,p50,                    1,0
+ex10_1_sum_register,p75,                    1,0
+ex10_1_sum_register,p90,                    1,0
+ex10_1_sum_register,p95,                    1,0
+ex10_1_sum_register,p99,                    1,0
+ex10_1_sum_register,sum,                 6190,0
+ex10_1_sum_register,min,                    0,0
+ex10_1_sum_register,max,                    1,0
+ex10_1_sum_college,N,                 9227,0
+ex10_1_sum_college,mean, .5470900617752249007,0
+ex10_1_sum_college,sd, .4978045631220204825,0
+ex10_1_sum_college,var,  .247809383065105665,0
+ex10_1_sum_college,skewness,-.1892012135886014523,0
+ex10_1_sum_college,kurtosis, 1.035797099223320972,0
+ex10_1_sum_college,p1,                    0,0
+ex10_1_sum_college,p5,                    0,0
+ex10_1_sum_college,p10,                    0,0
+ex10_1_sum_college,p25,                    0,0
+ex10_1_sum_college,p50,                    1,0
+ex10_1_sum_college,p75,                    1,0
+ex10_1_sum_college,p90,                    1,0
+ex10_1_sum_college,p95,                    1,0
+ex10_1_sum_college,p99,                    1,0
+ex10_1_sum_college,sum,                 5048,0
+ex10_1_sum_college,min,                    0,0
+ex10_1_sum_college,max,                    1,0
+ex10_1_ttest_register,diff, .6708572667172428838,0
+ex10_1_ttest_register,se, .0048921579988980002,0
+ex10_1_ttest_register,t,  137.129108844881614,0
+ex10_1_ttest_register,df,                 9226,0
+ex10_1_ttest_college,diff, .5470900617752249007,0
+ex10_1_ttest_college,se, .0051823723428707997,0
+ex10_1_ttest_college,t, 105.5674941087231957,0
+ex10_1_ttest_college,df,                 9226,0
+ex10_2_tab,chi2, 324.1293320559294102,0
+ex10_2_tab,p, 1.82583289494219e-72,0
+ex10_3_corr,r, .1874255987079583852,0
+ex10_3_corr,p, 1.02589685753000e-73,0
+ex10_3_cov,v11,  .220831727619816176,0
+ex10_3_cov,c21, .0438448425765626398,0
+ex10_3_cov,v22, .2478093830651083851,0
+ex10_4_ols,college, .1769297111927478905, .0096543590472823008
+ex10_4_ols,_cons, .5740607800909297564, .0071408984832447998
+ex10_4_ols,_N,                 9227,
+ex10_1_sum_distance,N,                 9227,0
+ex10_1_sum_distance,mean, 9.735992317121155537,0
+ex10_1_sum_distance,sd, 8.702285651953369339,0
+ex10_1_sum_distance,var, 75.72977556819347456,0
+ex10_1_sum_distance,skewness, 1.181081162884310087,0
+ex10_1_sum_distance,kurtosis, 3.599885837473854266,0
+ex10_1_sum_distance,p1,                    0,0
+ex10_1_sum_distance,p5,                    1,0
+ex10_1_sum_distance,p10,                    1,0
+ex10_1_sum_distance,p25,                    3,0
+ex10_1_sum_distance,p50,                    7,0
+ex10_1_sum_distance,p75, 15.00000095367431641,0
+ex10_1_sum_distance,p90,                   25,0
+ex10_1_sum_distance,p95, 30.00000190734863281,0
+ex10_1_sum_distance,p99,                   35,0
+ex10_1_sum_distance,sum,  89834.0011100769043,0
+ex10_1_sum_distance,min,                    0,0
+ex10_1_sum_distance,max,                   35,0
+ex10_1_ttest_distance,diff, 9.735992317121155537,0
+ex10_1_ttest_distance,se, .0905947591151153031,0
+ex10_1_ttest_distance,t, 107.4675004626923993,0
+ex10_1_ttest_distance,df,                 9226,0
+ex10_3_corr3,r21, .1874255987079583852,0
+ex10_3_corr3,r31,-.0334698837913475905,0
+ex10_3_corr3,r32,-.1113730477453721696,0
+ex10_3_corr3,p21, 1.02589685753000e-73,0
+ex10_3_corr3,p31,     .001302215454599,0
+ex10_3_corr3,p32, 7.34867008900000e-27,0
+ex10_3_cov3,v11,  .220831727619816176,0
+ex10_3_cov3,v21, .0438448425765626398,0
+ex10_3_cov3,v22, .2478093830651083851,0
+ex10_3_cov3,v31,-.1368731538298064432,0
+ex10_3_cov3,v32,-.4824722201167460645,0
+ex10_3_cov3,v33, 75.72977556819402878,0
+ex10_5_wald,_scalar, .2836912637098289447,
+ex10_5_first,distance,-.0063709712130637997,    .0005918777603985
+ex10_5_first,_cons, .6091177885582140794, .0077287341420481997
+ex10_5_first,_N,                 9227,
+ex10_5_iv,college, .2836912637098288892, .0872575390114572053
+ex10_5_iv,_cons, .5156525957291409057, .0479822073707514979
+ex10_5_iv,_N,                 9227,
+ex10_6_3sls,register:college, .2836912637083464084, .0872480817372861955
+ex10_6_3sls,register:_cons, .5156525957299645802, .0479770068929978033
+ex10_6_3sls,college:distance,-.0063709712130650999,    .0005918136106383
+ex10_6_3sls,college:_cons,  .609117788558226847, .0077278964750926004
+ex10_6_3sls,_N,                 9227,
+ex10_6_sigma,s1_1, .2158754122514808527,0
+ex10_6_sigma,s2_1,-.0264536471707570858,0
+ex10_6_sigma,s2_2, .2447090425893605481,0
+ex10_6_sigma,corr12,-.1150956627066984511,0
+ex10_7_first,black,-.0576630235497544996, .0159589532632627013
+ex10_7_first,hispanic,-.1162130002415956015, .0132567373431706007
+ex10_7_first,otherrace,  .033707633228089097, .0240104499223391006
+ex10_7_first,distance,   -.0069203027073912,    .0005947480061975
+ex10_7_first,_cons, .6431460368125566651,    .0090534778550005
+ex10_7_first,_N,                 9227,
+ex10_7_iv,college, .2488615506888388063, .0806009251167356944
+ex10_7_iv,black, .0617330421677766972,     .015173557426983
+ex10_7_iv,hispanic, .0282926426964195989, .0148321093710123003
+ex10_7_iv,otherrace,-.1066661055869170954, .0228193215750415006
+ex10_7_iv,_cons, .5265999610955609533, .0463064970179730973
+ex10_7_iv,_N,                 9227,
+ex10_8_first_college,black,-.0650566423315564052, .0227624500646511005
+ex10_8_first_college,hispanic, -.127589959886382609, .0193678652885195014
+ex10_8_first_college,otherrace, .0589544775665093029, .0350741255939803001
+ex10_8_first_college,distance,-.0071118310698958997,    .0007234693221106
+ex10_8_first_college,distxblack, .0008900258957582001,     .002012125297603
+ex10_8_first_college,distxhispanic,    .0012905396249027,    .0015767986908124
+ex10_8_first_college,distxotherrace,-.0029940210004425999, .0029406621990938999
+ex10_8_first_college,_cons, .6451828978975634454, .0100578589071958005
+ex10_8_first_college,_N,                 9227,
+ex10_8_first_collegexblack,black, .5801262555660156028, .0081316784266845001
+ex10_8_first_collegexblack,hispanic,                    0, .0069189938644682002
+ex10_8_first_collegexblack,otherrace,                    0, .0125299126244019995
+ex10_8_first_collegexblack,distance,                    0,    .0002584528406329
+ex10_8_first_collegexblack,distxblack,-.0062218051741378001,     .000718813476925
+ex10_8_first_collegexblack,distxhispanic,                    0, .0005632970027781001
+ex10_8_first_collegexblack,distxotherrace,                    0, .0010505248466935999
+ex10_8_first_collegexblack,_cons,                    0,    .0035930786915286
+ex10_8_first_collegexblack,_N,                 9227,
+ex10_8_first_collegexhispanic,black,                    0, .0102418707063488008
+ex10_8_first_collegexhispanic,hispanic, .5175929380111101707, .0087144912599300996
+ex10_8_first_collegexhispanic,otherrace,                    0, .0157814584305071004
+ex10_8_first_collegexhispanic,distance,                    0,    .0003255220433662
+ex10_8_first_collegexhispanic,distxblack,                    0,    .0009053474948651
+ex10_8_first_collegexhispanic,distxhispanic,-.0058212914449899001,    .0007094740801352
+ex10_8_first_collegexhispanic,distxotherrace,                    0, .0013231388514252001
+ex10_8_first_collegexhispanic,_cons,                    0, .0045254922127283999
+ex10_8_first_collegexhispanic,_N,                 9227,
+ex10_8_first_collegexotherrace,black,                    0, .0049186588028901001
+ex10_8_first_collegexotherrace,hispanic,                    0, .0041851347646669002
+ex10_8_first_collegexotherrace,otherrace, .7041373754641416793, .0075790460216941004
+ex10_8_first_collegexotherrace,distance,                    0,    .0001563319739181
+ex10_8_first_collegexotherrace,distxblack,                    0,    .0004347931694287
+ex10_8_first_collegexotherrace,distxhispanic,                    0,    .0003407249544281
+ex10_8_first_collegexotherrace,distxotherrace,-.0101058520703401992,    .0006354374845773
+ex10_8_first_collegexotherrace,_cons,                    0, .0021733678102134999
+ex10_8_first_collegexotherrace,_N,                 9227,
+ex10_8_iv,college, .3586926809071773747, .0964920515363960063
+ex10_8_iv,collegexblack,-.3985859870352551071, .3020666111747821181
+ex10_8_iv,collegexhispanic,-.2929070918731617734, .2478419761491102991
+ex10_8_iv,collegexotherrace,-.4633531535778728228, .2843963199529602193
+ex10_8_iv,black, .2780237615058849254, .1627012044127701951
+ex10_8_iv,hispanic, .1765484811302668877, .1208189921901249991
+ex10_8_iv,otherrace, .1742172194858964962, .1755996559355330888
+ex10_8_iv,_cons, .4640456218777807007, .0552994989085174998
+ex10_8_iv,_N,                 9227,
+ex10_9_3sls_a,register:college, .3586926809075117739, .0964502121624448983
+ex10_9_3sls_a,register:collegexblack,-.3985859870357661983, .3019356337761969766
+ex10_9_3sls_a,register:collegexhispanic,-.2929070918753541863, .2477345107885547959
+ex10_9_3sls_a,register:collegexotherrace,-.4633531535766011733, .2842730044696549219
+ex10_9_3sls_a,register:black, .2780237615061559864, .1626306564617155115
+ex10_9_3sls_a,register:hispanic, .1765484811313630109, .1207666045487753026
+ex10_9_3sls_a,register:otherrace, .1742172194850996059, .1755235151597202004
+ex10_9_3sls_a,register:_cons, .4640456218775845798, .0552755208048575988
+ex10_9_3sls_a,college:distance,-.0071118310698958997,    .0007231556226607
+ex10_9_3sls_a,college:black,-.0650566423315468018, .0227525801671368995
+ex10_9_3sls_a,college:hispanic,-.1275899598863907136, .0193594672977559987
+ex10_9_3sls_a,college:otherrace, .0589544775664987975, .0350589173003214988
+ex10_9_3sls_a,college:distxblack,     .000890025895757, .0020112528313080001
+ex10_9_3sls_a,college:distxhispanic, .0012905396249029001, .0015761149840308999
+ex10_9_3sls_a,college:distxotherrace,-.0029940210004415001, .0029393871151531998
+ex10_9_3sls_a,college:_cons, .6451828978975658879, .0100534977757570001
+ex10_9_3sls_a,collegexblack:distance,                    0,    .0002583407743553
+ex10_9_3sls_a,collegexblack:black, .5801262555660174902, .0081281524954925008
+ex10_9_3sls_a,collegexblack:hispanic,                    0, .0069159937585866003
+ex10_9_3sls_a,collegexblack:otherrace,                    0,    .0125244795997012
+ex10_9_3sls_a,collegexblack:distxblack,-.0062218051741388001,    .0007185017962699
+ex10_9_3sls_a,collegexblack:distxhispanic,                    0,    .0005630527547437
+ex10_9_3sls_a,collegexblack:distxotherrace,                    0,    .0010500693345434
+ex10_9_3sls_a,collegexblack:_cons,                    0, .0035915207169548002
+ex10_9_3sls_a,collegexhispanic:distance,                    0,    .0003253808955901
+ex10_9_3sls_a,collegexhispanic:black,                    0, .0102374297865911006
+ex10_9_3sls_a,collegexhispanic:hispanic, .5175929380111666811, .0087107126185558999
+ex10_9_3sls_a,collegexhispanic:otherrace,                    0, .0157746155213792996
+ex10_9_3sls_a,collegexhispanic:distxblack,                    0,    .0009049549322471
+ex10_9_3sls_a,collegexhispanic:distxhispanic,-.0058212914449922003,    .0007091664490832
+ex10_9_3sls_a,collegexhispanic:distxotherrace,                    0,     .001322565132655
+ex10_9_3sls_a,collegexhispanic:_cons,                    0, .0045235299395898999
+ex10_9_3sls_a,collegexotherrace:distance,                    0,    .0001562641876932
+ex10_9_3sls_a,collegexotherrace:black,                    0, .0049165260510046997
+ex10_9_3sls_a,collegexotherrace:hispanic,                    0, .0041833200720008002
+ex10_9_3sls_a,collegexotherrace:otherrace, .7041373754640712912,    .0075757597143208
+ex10_9_3sls_a,collegexotherrace:distxblack,                    0,    .0004346046412163
+ex10_9_3sls_a,collegexotherrace:distxhispanic,                    0,    .0003405772146035
+ex10_9_3sls_a,collegexotherrace:distxotherrace,-.0101058520703384003,    .0006351619561157
+ex10_9_3sls_a,collegexotherrace:_cons,                    0, .0021724254284627999
+ex10_9_3sls_a,_N,                 9227,
+ex10_9_sigma_a,s1_1, .2180383044619506328,0
+ex10_9_sigma_a,s2_1,-.0115657719111397234,0
+ex10_9_sigma_a,s2_2, .2423411094849825254,0
+ex10_9_sigma_a,s3_1, .0060105707608766436,0
+ex10_9_sigma_a,s3_2, .0309278315526065328,0
+ex10_9_sigma_a,s3_3, .0309278315526065328,0
+ex10_9_sigma_a,s4_1, .0052259504212249413,0
+ex10_9_sigma_a,s4_2, .0490622722063084535,0
+ex10_9_sigma_a,s4_3,-1.79539167764614e-33,0
+ex10_9_sigma_a,s4_4, .0490622722063084465,0
+ex10_9_sigma_a,s5_1, .0021738088649770585,0
+ex10_9_sigma_a,s5_2, .0113157273508721259,0
+ex10_9_sigma_a,s5_3,-3.09918801498441e-34,0
+ex10_9_sigma_a,s5_4,-1.17822578845528e-33,0
+ex10_9_sigma_a,s5_5, .0113157273508721328,0
+ex10_9_sigma_a,corr12,-.0503146758744039968,0
+ex10_9_3sls_b,register:college, .3586926809075206002, .0959752021560101032
+ex10_9_3sls_b,register:collegexblack,-.3985859870356714962, .3011775896869344216
+ex10_9_3sls_b,register:collegexhispanic,-.2929070918753212127, .2467839166450067068
+ex10_9_3sls_b,register:collegexotherrace,-.4633531535765909037, .2831149605366548028
+ex10_9_3sls_b,register:black, .2780237615060979772, .1622169127499641927
+ex10_9_3sls_b,register:hispanic, .1765484811312842128, .1202945549968219979
+ex10_9_3sls_b,register:otherrace, .1742172194850639122,   .17481131122180249
+ex10_9_3sls_b,register:_cons, .4640456218775872999, .0550057260888959024
+ex10_9_3sls_b,college:distance,-.0071118310698957002,    .0005708965539578
+ex10_9_3sls_b,college:black,-.0650566423315454973,  .019484253416694599
+ex10_9_3sls_b,college:hispanic,-.1275899598863846907, .0171939735545343017
+ex10_9_3sls_b,college:otherrace,  .058954477566493399, .0286355923377884999
+ex10_9_3sls_b,college:distxblack,    .0008900258957569, .0017235351380766001
+ex10_9_3sls_b,college:distxhispanic, .0012905396249023001, .0013947202127810999
+ex10_9_3sls_b,college:distxotherrace,-.0029940210004408001, .0024007819515546001
+ex10_9_3sls_b,college:_cons, .6451828978975636675, .0086459054417329009
+ex10_9_3sls_b,collegexblack:black, .5801262555660179343, .0075498534409321003
+ex10_9_3sls_b,collegexblack:distxblack,-.0062218051741388999,    .0006704512477045
+ex10_9_3sls_b,collegexblack:_cons,                    0,    .0019576631604771
+ex10_9_3sls_b,collegexhispanic:hispanic, .5175929380111683464, .0078772713142194004
+ex10_9_3sls_b,collegexhispanic:distxhispanic,-.0058212914449923001,    .0006301145334702
+ex10_9_3sls_b,collegexhispanic:_cons,                    0, .0025762787405716999
+ex10_9_3sls_b,collegexotherrace:otherrace, .7041373754640709581, .0073459298666018998
+ex10_9_3sls_b,collegexotherrace:distxotherrace,-.0101058520703384003, .0006156396788229999
+ex10_9_3sls_b,collegexotherrace:_cons,                    0,    .0011357740083919
+ex10_9_3sls_b,_N,                 9227,
+ex10_9_sigma_b,s1_1, .2180383044619506328,0
+ex10_9_sigma_b,s2_1,-.0115657719111397234,0
+ex10_9_sigma_b,s2_2, .2423411094849825254,0
+ex10_9_sigma_b,s3_1, .0060105707608766453,0
+ex10_9_sigma_b,s3_2, .0309278315526065328,0
+ex10_9_sigma_b,s3_3,  .030927831552606519,0
+ex10_9_sigma_b,s4_1, .0052259504212249404,0
+ex10_9_sigma_b,s4_2, .0490622722063084535,0
+ex10_9_sigma_b,s4_3,-3.00567803177368e-34,0
+ex10_9_sigma_b,s4_4, .0490622722063084465,0
+ex10_9_sigma_b,s5_1, .0021738088649770589,0
+ex10_9_sigma_b,s5_2, .0113157273508721259,0
+ex10_9_sigma_b,s5_3, 1.50283901588684e-34,0
+ex10_9_sigma_b,s5_4, 2.77858235826189e-34,0
+ex10_9_sigma_b,s5_5, .0113157273508721363,0
+ex10_9_sigma_b,corr12,-.0503146758744039968,0
+ex10_9_3sls_c,register:college, .3618827337159445934, .0957200156035163952
+ex10_9_3sls_c,register:collegexblack,-.4143828453184645877, .2996661289657093774
+ex10_9_3sls_c,register:collegexhispanic, -.315646486745567223, .2454996293404523022
+ex10_9_3sls_c,register:collegexotherrace,-.4230396735757200877, .2809778260671320083
+ex10_9_3sls_c,register:black, .2865526636983519171, .1614040679525791944
+ex10_9_3sls_c,register:hispanic, .1875168121354754136, .1196589933561501978
+ex10_9_3sls_c,register:otherrace, .1491670976483243094, .1735122251768557999
+ex10_9_3sls_c,register:_cons, .4622287267486491769, .0548612933333798014
+ex10_9_3sls_c,college:distance,   -.0069745882275558,    .0004852812705882
+ex10_9_3sls_c,college:black, -.057824023746162502, .0137609071064658996
+ex10_9_3sls_c,college:hispanic,-.1163289615778327069, .0119551908911583998
+ex10_9_3sls_c,college:otherrace, .0335952654588095034, .0196309517062868005
+ex10_9_3sls_c,college:_cons, .6437233511176385647, .0080333172276268999
+ex10_9_3sls_c,collegexblack:black, .5811071969231996759, .0072737967254457997
+ex10_9_3sls_c,collegexblack:distxblack,-.0063497155925376003,    .0006163811393544
+ex10_9_3sls_c,collegexblack:_cons,                    0,    .0019576631604771
+ex10_9_3sls_c,collegexhispanic:hispanic, .5199955189664716704, .0074862483064325998
+ex10_9_3sls_c,collegexhispanic:distxhispanic,-.0061039933363911001,    .0005602401456807
+ex10_9_3sls_c,collegexhispanic:_cons,                    0, .0025762787405716999
+ex10_9_3sls_c,collegexotherrace:otherrace, .7022687578996767988, .0072186812308123001
+ex10_9_3sls_c,collegexotherrace:distxotherrace,-.0098876788640429002,    .0005947667799035
+ex10_9_3sls_c,collegexotherrace:_cons,                    0,    .0011357740083919
+ex10_9_3sls_c,_N,                 9227,
+ex10_9_sigma_c,s1_1, .2180383044619506328,0
+ex10_9_sigma_c,s2_1,-.0115657719111400877,0
+ex10_9_sigma_c,s2_2, .2423956003374936607,0
+ex10_9_sigma_c,s3_1, .0060105707608766453,0
+ex10_9_sigma_c,s3_2,  .030927831552606519,0
+ex10_9_sigma_c,s3_3,  .030927831552606519,0
+ex10_9_sigma_c,s4_1, .0052259504212249404,0
+ex10_9_sigma_c,s4_2, .0490622722063085298,0
+ex10_9_sigma_c,s4_3,-3.00567803177368e-34,0
+ex10_9_sigma_c,s4_4, .0490622722063084465,0
+ex10_9_sigma_c,s5_1, .0021738088649770589,0
+ex10_9_sigma_c,s5_2, .0113157273508721276,0
+ex10_9_sigma_c,s5_3, 1.50283901588684e-34,0
+ex10_9_sigma_c,s5_4, 2.77858235826189e-34,0
+ex10_9_sigma_c,s5_5, .0113157273508721363,0
+ex10_9_sigma_c,corr12,-.0503090201535930232,0

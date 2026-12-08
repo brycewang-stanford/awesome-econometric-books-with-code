@@ -1,6 +1,6 @@
 # Porting plan: Hamilton, *Time Series Analysis*
 
-Status: not started. Hamilton (Princeton, 1994) is the graduate time-series text; the port covers
+Status: done (2026-12-08): 9 chapter scripts, 93 checked results (88 ✅ · 3 ⚠️ · 2 ❌); ch03 and ch15 not written (see README, Not covered). Hamilton (Princeton, 1994) is the graduate time-series text; the port covers
 the 16 RcompHam94 demo scripts (the book's numbered examples that the R companion reproduces).
 
 ## Scope

@@ -12,8 +12,8 @@ nor Stata is needed.
 (``UKconsumption``, ``Canada``) are indexed by R's ``time(x)`` (a float,
 1980.25 for 1980 Q2; index name ``time``) with the frequency in
 ``df.attrs["frequency"]``; the ``Raotbl*`` data frames keep R's row names
-(``"1953.1"`` = 1953 Q1). ``python urca_data.py`` downloads everything and
-lists the data sets.
+(``"1953.1"`` = 1953 Q1). ``python urca_data.py`` downloads everything, lists the data sets and
+writes CSV copies for the Stata reference runs (``write_csv``).
 """
 
 from __future__ import annotations
@@ -201,6 +201,37 @@ def read_rda(file: Path) -> dict:
     return out
 
 
+# ---- CSV copies for the Stata reference runs --------------------------------
+
+CSV_SETS = ["npext", "nporg", "Raotbl3", "UKpppuip", "denmark", "Canada", "UKconinc"]
+
+
+def csv_path(name: str) -> Path:
+    return CACHE / "csv" / f"{name}.csv"
+
+
+def sim_path(name: str) -> Path:
+    """Where a chapter script writes simulated draws that a do-file reads."""
+    p = CACHE / "sim" / f"{name}.csv"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    return p
+
+
+def write_csv() -> Path:
+    """CSV copies (``<cache>/csv/<name>.csv``, 17 significant digits) of the
+    data sets the do-files use. Column names lose their dots (``gnp.r`` ->
+    ``gnp_r``); ``obs`` numbers the rows from 1."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in CSV_SETS:
+        d = read(name).reset_index(drop=True)
+        d = d.drop(columns=[c for c in d.columns if d[c].dtype.name == "category"])
+        d.columns = [c.replace(".", "_") for c in d.columns]
+        d.insert(0, "obs", range(1, len(d) + 1))
+        d.to_csv(csv_path(name), index=False, float_format="%.17g")
+    return out
+
+
 def _shape(x) -> str:
     if isinstance(x, pd.DataFrame):
         return f"{x.shape[0]} x {x.shape[1]}"
@@ -217,3 +248,4 @@ if __name__ == "__main__":
             failed.append(n)
             print(f"{n:28s} cannot be read ({type(exc).__name__}: {exc})")
     print(f"{len(names())} data sets in {CACHE}" + (f"; unreadable: {', '.join(failed)}" if failed else ""))
+    print(f"CSV copies for Stata in {write_csv()}")

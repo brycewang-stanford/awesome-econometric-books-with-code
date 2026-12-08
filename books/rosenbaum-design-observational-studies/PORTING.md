@@ -1,6 +1,6 @@
 # Porting plan: Rosenbaum, *Design of Observational Studies* (2nd ed., 2020)
 
-Status: not started. The book's computations are matched-pair and matched-set
+Status: **done** (2026-12-08, StatsPAI 1.47.0): 8 chapter scripts (Ch. 2, 3, 5, 9/11, 14, 17/19.2, 19.2, 20), 52 compared, 52 ✅; see [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md). Example ids and script names differ from the plan below where the book's numbering required it (`ex3_43_lead`, `ex19_2_*`, `ex20_1_*`/`ex20_2_*`, `ch19_ustat_mstat.py`, `ch20_evidence_factors.py`). The book's computations are matched-pair and matched-set
 randomization tests and their sensitivity analyses (Γ bounds), plus the
 distance matrices used to build matches; the port re-runs the `\examples`
 sections of the DOS2 help pages, which reproduce the book's tables.

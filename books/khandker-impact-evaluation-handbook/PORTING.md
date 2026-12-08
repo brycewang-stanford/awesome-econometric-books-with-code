@@ -1,10 +1,35 @@
 # Porting plan: Khandker, Koolwal and Samad, *Handbook on Impact Evaluation*
 
-Status: not started. The port covers the Stata exercises of Part 2 (randomization, propensity
-score matching, double difference, instrumental variables, regression discontinuity) on the
-Bangladesh microcredit household survey.
+Status (2026-12-08): **code ready, waiting for data.** The port covers the Stata exercises of
+Part 2 (randomization, propensity score matching, double difference, instrumental variables,
+regression discontinuity) on the Bangladesh microcredit household survey. The five chapter
+scripts (`ch12_randomization.py` … `ch16_regression_discontinuity.py`, 86 results) and the
+Stata 18 reference do-files (`stata/ch12.do` … `stata/ch16.do`) are written. They have been run
+end to end on synthetic data with the same variable names, types and ranges, kept outside the
+repository and since deleted. `tools/compare.py` lined up every id and term (84 ✅, 1 ⚠️ from
+`attnd`'s float rounding, 1 ❌ from a flat likelihood direction of `etregress` that only the
+synthetic data have). No `parity/stata_results/` is committed. What is left needs the data: run
+the scripts, the do-files and `tools/compare.py` (exact steps in [`README.md`](README.md)), build
+the notebooks, and update the Chinese problems file with the real numbers.
 
 **Decision (2026-12-08):** wait until the user has put the three data files in `~/.cache/hie-data`; do not mirror or commit them. The book is in wave 3.
+
+Decisions taken in the port:
+- CI: every chapter script calls `hiefit.need(...)` first. Without the data it prints the
+  download steps and raises `SystemExit(0)`. `tools/compare.py` runs the scripts with `runpy`,
+  so for this book it ends with status 0 and writes no report, and committed results cannot
+  turn CI red. A cleaner alternative (a `PARITY_SKIP` convention in `tools/compare.py`) needs
+  a change to the shared tool.
+- Weighted `pscore` (gap 1): the score is the weighted `sp.probit` prediction, which is the
+  book's. `attnd`/`attr`/`attk` and the PSM-DD use only the score and its common support, so
+  they reproduce the book. The blocks and `atts` are compared on the unweighted score, and the
+  Stata reference runs both.
+- `nnmatch` (gap 4) is compared without weights. `dmexogxt` (gap 5) is not run.
+- Bootstrap SEs (`attk` 50 reps, RD 100 reps) use NumPy resamples (seeds 436; 12345, 12345,
+  123) written to `$HIE_CACHE/csv/`. Stata reads the same resamples, so the SEs are compared
+  exactly and none is 🎲.
+- `ivreg` → `ivregress 2sls, small` (the old command's small-sample SEs); `ex15_3_f` keeps the
+  book's male instruments, and `ex15_3_f_fch` uses the female ones.
 
 **Read first: the data are not downloadable by script.** The World Bank Microdata Library
 (study 436) asks every user to accept its terms of use before the download, and the files may not

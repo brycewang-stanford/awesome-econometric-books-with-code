@@ -1,6 +1,27 @@
 # Porting plan: Henderson & Parmeter, *Applied Nonparametric Econometrics* (Cambridge, 2015)
 
-Status: not started. The book teaches kernel density and kernel regression,
+**Status: done (2026-12-08).** 7 scripts (ch01, ch02, ch04, ch05, ch08,
+ch09, ch10), 68 results checked against Stata 18: 66 ✅, 0 ⚠️, 2 ❌ (the
+CES fit, where neither `sp.nls` nor `nl` reaches the minimum), 0 🎲.
+StatsPAI 1.47.0. Where the work differs from the plan below:
+
+- No ch06 or ch11 script: Chapter 6 is tests only, and the authors' Chapter
+  11 code fits no parametric panel model, so neither has a checkable
+  result. Both are listed as not covered in the README.
+- ch09 holds only the linear null models (with and without the trend).
+- `age.income` was added to `anp_data.py` from SemiPar 1.0-4.2.
+- The CV bandwidths are computed in NumPy (`hpfit.py`) with a downhill
+  search from the rule of thumb on a grid, then Brent's method, standing in
+  for the authors' `bobyqa`; a global grid minimum gave degenerate
+  bandwidths.
+- The bootstraps are no longer 🎲: the Mammen multipliers are shared, and
+  the bootstrap standard errors are compared as full vectors (one per
+  observation), with ✅ throughout.
+- No histogram counts (sec2_1_hist): plots only.
+
+The plan as written before the port:
+
+The book teaches kernel density and kernel regression,
 with tests, semiparametric, IV, panel and constrained estimators. Its
 examples run on Penn World Table growth data, written in the authors' own
 R functions. StatsPAI covers the parametric benchmarks and one-dimensional

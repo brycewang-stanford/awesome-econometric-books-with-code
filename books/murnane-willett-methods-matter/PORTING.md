@@ -1,6 +1,12 @@
 # Porting plan: Murnane and Willett, *Methods Matter*
 
-Status: not started. The port covers UCLA OARC's Stata examples for chapters 4 and 7–12:
+Status: **done** (2026-12-08): 185 ✅ · 0 ⚠️ · 3 ❌ of 188 results (the 3 ❌ are two StatsPAI
+1.47.0 problems fixed on StatsPAI main: intercept-only `sp.panel(method="re")` and `sp.lincom` after
+`sp.svyglm`). Departures from this plan: `atts`'s bootstrap standard errors are compared exactly on 50
+resamples drawn by NumPy and shared with Stata (not 🎲); `attnd` is reproduced exactly (its random draw
+only breaks ties between equally good forward and backward matches, and there are none);
+`attk` is not on the page; the per-cell t tests of 12 cells are compared as per-cell regression slopes;
+ex8_5 and the `first##larger` refit are dropped (same numbers). The port covers UCLA OARC's Stata examples for chapters 4 and 7–12:
 randomized experiments (t tests, OLS, random-intercept models), survey-weighted
 difference-in-differences, regression discontinuity by windows, IV and 3SLS, and propensity-score
 stratification, matching and weighting.

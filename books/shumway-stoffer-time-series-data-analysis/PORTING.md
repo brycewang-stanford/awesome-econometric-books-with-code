@@ -1,6 +1,19 @@
 # Porting plan: Shumway and Stoffer, *Time Series: A Data Analysis Approach Using R*
 
-Status: not started. Shumway and Stoffer (2nd ed., CRC, 2026; "tsda2") is the introductory
+Status: **done** (2026-12-08, StatsPAI 1.47.0): 7 chapter scripts (ch02–ch08), 123 results
+compared with Stata 18: 119 ✅, 1 ⚠️, 3 ❌, no 🎲 (every simulation is drawn once in NumPy and read
+by the do-files, so the Monte Carlo and bootstrap examples compare exactly). See
+[`parity/PARITY.md`](parity/PARITY.md) and the [README](README.md). Deviations from the plan
+below: the Stata arima options are `nrtolerance(1e-7)` rather than the sibling port's 1e-12; Example 4.30's
+Stata fit is restarted from StatsPAI's estimates (Stata's default start reaches a lower maximum);
+`ex8_11`'s 208-lag ACF is the ACF only (Stata's `pac`/`corrgram` stop at 100 lags); Example 8.10
+leaves out `ssm`'s random `jitter`; Example 3.19 converts `ksmooth`'s bandwidth to a Gaussian
+sd (0.3706506 b); Example 6.12 is covered by Example 3.18 (same filter); Example 7.11 is
+compared including the AIC/BIC order choice (Levinson–Durbin in Mata); Example 7.13
+(coherence), `arma.spec`, lowess, APARCH, ARFIMA, `ARMAtoMA`/`ARMAacf` are gaps; `stl` and
+`auto.arima` run but are not compared.
+
+Shumway and Stoffer (2nd ed., CRC, 2026; "tsda2") is the introductory
 companion of *Time Series Analysis and Its Applications*; the port covers the numeric examples of
 the authors' `Rcode.md` (Chapters 1–8), reusing the finished port of the larger book.
 

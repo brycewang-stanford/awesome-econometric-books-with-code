@@ -1,6 +1,8 @@
 # Porting plan: Imbens and Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences*
 
-Status: not started. The authors publish no code and no data. The port can cover what open
+Status: **done** (2026-12-08): 45 results, 39 ✅ · 1 ⚠️ · 0 ❌ · 5 🎲 (see the book's README). Departures from this plan: the scripts are ch05_07, ch08, ch09, ch10, ch13_21 and ch23_25; ids are numbered by chapter, not by the book's tables (no copy of the book at hand); ex5_3 is the KS-statistic p-value (the Fisher interval by test inversion is not covered); ch13_21 adds IPW (ATT), AIPW (ATE), the pseudo-outcome test on PSID, and leaves out the ch22 sensitivity analysis; ch23 LATE uses HC0 (Stata `ivregress, vce(robust)`).
+
+The authors publish no code and no data. The port can cover what open
 material allows: the randomization-based and Neyman analyses of the experiments in chapters
 5–10 on the data that exist, the model-based (Bayesian) analyses of chapters 8, 9, 10 and 25
 reproduced by Matsuura, and the observational-study tools of Parts III–IV (propensity score,

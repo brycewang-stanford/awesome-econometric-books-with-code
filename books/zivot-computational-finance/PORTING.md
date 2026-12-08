@@ -1,6 +1,8 @@
 # Porting plan: Zivot, *Introduction to Computational Finance and Financial Econometrics with R*
 
-Status: not started. Zivot's online draft teaches returns, descriptive statistics, the Gaussian
+Status: done (2026-12-08, StatsPAI 1.47.0): 9 chapter scripts (Chapters 1, 2, 5, 7, 8, 9, 12, 14, 16),
+96 results checked against Stata 18, 96 ✅ · 0 ⚠️ · 0 ❌ (see README.md and parity/PARITY.md;
+Chapter 13 not ported: no-short-sales quadratic programs). Zivot's online draft teaches returns, descriptive statistics, the Gaussian
 white noise (GWN) model, the bootstrap, hypothesis tests, portfolio theory and the single index
 model on monthly stock prices; the port covers the chapters that estimate something from data.
 

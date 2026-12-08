@@ -1,6 +1,6 @@
 # Porting plan: Rossi, Allenby & McCulloch, *Bayesian Statistics and Marketing*
 
-Status: not started. A textbook on Bayesian methods for marketing data (hierarchical
+Status: done (2026-12-08, StatsPAI 1.47.0): 5 chapter scripts (Chapters 2, 3, 4, 5, 7), 34 compared, 27 ✅, 0 ⚠️, 0 ❌, 7 🎲. Two hierarchical fits are shown but not compared (Stata's `bayes: melogit` did not mix; `bayes: mixed` with 14 random coefficients did not finish); see the README. A textbook on Bayesian methods for marketing data (hierarchical
 choice models, multivariate probit, scale usage, simultaneity). Its code is the R package
 bayesm. The port re-runs the package's real-data examples, and the examples of the functions
 that the chapters cite, with StatsPAI and Stata.

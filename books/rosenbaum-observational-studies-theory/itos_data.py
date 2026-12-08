@@ -25,7 +25,7 @@ from pathlib import Path
 import pandas as pd
 
 MIRROR = "https://raw.githubusercontent.com/cran/"
-CACHE = Path(os.environ.get("ITOS_CACHE", Path.home() / ".cache" / "itos-data"))
+CACHE = Path(os.environ.get("ITOS_CACHE") or Path.home() / ".cache" / "itos-data")
 
 # data set -> (package/version, title of its help page)
 DATASETS = {
@@ -84,8 +84,36 @@ def read(name: str) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
+def noether_draws(n: int = 1000) -> "np.ndarray":
+    """The simulated pair differences of the ``noether`` example: N(0.5, 1).
+
+    The book draws them with R's ``set.seed(1); rnorm(1000) + .5``; R's
+    random numbers cannot be reproduced in Python, so they are drawn once
+    with NumPy (seed 1) and the Stata reference reads the same numbers.
+    """
+    import numpy as np
+
+    return np.random.default_rng(1).normal(0.5, 1.0, n)
+
+
+def write_csv() -> Path:
+    """CSV copies of every data set (and the simulated draws) for Stata."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in names():
+        df = read(name)
+        for c in df.columns:
+            if isinstance(df[c].dtype, pd.CategoricalDtype) or df[c].dtype == object:
+                df[c] = df[c].astype(str)
+        df.to_csv(out / f"{name}.csv", index=False, float_format="%.17g")
+    pd.DataFrame({"y": noether_draws()}).to_csv(out / "noether.csv", index=False,
+                                                 float_format="%.17g")
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
+    write_csv()
     for name in names():
         print(f"{name:10s} {read(name).shape}")
     print(f"data in {CACHE}")

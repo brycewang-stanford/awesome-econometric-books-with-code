@@ -1,6 +1,18 @@
 # Porting plan: Thompson, *Bayesian Analysis with Stata*
 
-Status: not started. John Thompson's book (Stata Press, 2014) teaches Bayesian computation with
+Status: done (2026-12-08, StatsPAI 1.47.0): 11 chapter scripts (Chapters 2–12), 49 results
+checked against Stata 18: 41 ✅ · 0 ⚠️ · 0 ❌ · 8 🎲 ([`parity/PARITY.md`](parity/PARITY.md)). Where the
+port departs from the plan below: MCMC posterior means are compared with `PARITY_MCMC` (Stata
+`pmcmc`), not as `_pm` scalars; Chapter 5's artificial chains are drawn by NumPy and read by Stata;
+the beta-blocker meta-analysis model (Ch. 5), the Bayesian ordered logit (Ch. 6, printed only),
+the salmonella posterior (Ch. 9: `sp.bayes_mixed` refuses one observation per group), the
+Cook–Gelman–Rubin validation and Chapter 10's OpenBUGS Bayes factors are not compared; Chapter 10
+compares the direct-simulation marginal likelihoods (🎲) and M1's closed form (✅); Chapter 11
+compares Poisson age–period and age–cohort fits of the Polish larynx data; Chapter 12's Bayesian
+lasso is compared with the book's own Mata sampler (Stata 18 here has no `bayesselect`). See the
+book's README for the decisions.
+
+John Thompson's book (Stata Press, 2014) teaches Bayesian computation with
 the author's own Stata/Mata samplers (`mcmcrun`, `mhs*`, `gbs*`) and the WinBUGS/OpenBUGS link
 (`wbs*`). It predates Stata's `bayesmh` (Stata 14). The port fits the book's models with
 StatsPAI's MCMC functions and compares (a) everything that is deterministic exactly and (b)

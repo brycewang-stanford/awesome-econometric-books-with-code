@@ -16,7 +16,8 @@ Wayback Machine's copy of the World Bank's ``Technical-Companion.zip``
     from iep_data import read
     df = read("evaluation")
 
-``python iep_data.py`` downloads everything and lists the data sets.
+``python iep_data.py`` downloads everything, lists the data sets and writes
+the random draws the Stata reference runs read (``write_csv``).
 """
 
 from __future__ import annotations
@@ -26,6 +27,7 @@ import time
 import urllib.request
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 COMMIT = "e6491a1950faa7c128f5da2f3d379f82245321d1"
@@ -79,8 +81,33 @@ def read(name: str) -> pd.DataFrame:
     return pd.read_csv(p)
 
 
+def write_csv() -> None:
+    """Write the random draws of the matching chapter for the Stata runs.
+
+    ``<cache>/csv/match_u.csv``: the random sort order before ``psmatch2``
+    (household, u); ``<cache>/csv/boot.csv``: the bootstrap resamples (rep,
+    position, household drawn), both drawn in NumPy with fixed seeds by
+    ``iepfit``. The chapter scripts draw the same numbers themselves and never
+    read these files.
+    """
+    from iepfit import BOOT_REPS, boot_draws, match_order, wide
+
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    w = match_order(wide())
+    w[["household_identifier", "u"]].astype({"household_identifier": int}).to_csv(out / "match_u.csv", index=False, float_format="%.17g")
+    idx = boot_draws(len(w))
+    hh = w["household_identifier"].to_numpy()[idx]
+    pd.DataFrame({
+        "rep": np.repeat(np.arange(1, BOOT_REPS + 1), len(w)),
+        "pos": np.tile(np.arange(1, len(w) + 1), BOOT_REPS),
+        "household_identifier": hh.ravel().astype(int),
+    }).to_csv(out / "boot.csv", index=False)
+
+
 if __name__ == "__main__":
     fetch_all()
+    write_csv()
     for n in names():
         d = read(n)
         print(f"{n:14s} {d.shape[0]:>7d} x {d.shape[1]:<3d} {DATASETS[n][1]}")

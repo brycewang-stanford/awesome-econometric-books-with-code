@@ -1,6 +1,18 @@
 # Porting plan: Guo and Fraser, *Propensity Score Analysis* (2nd ed.)
 
-Status: not started. The port covers the book's worked examples:
+Status: **done** (2026-12-08, StatsPAI 1.47.0, Stata 18 MP). Nine chapter scripts
+(`ch03`–`ch11`), 126 compared results: 118 ✅ · 0 ⚠️ · 8 ❌ (see `parity/PARITY.md`; StatsPAI
+problems in `StatsPAI-problems/StatsPAI问题汇总-guo-fraser-propensity-score-done.md`). Deviations
+from the plan below: the chapter 5 matching runs (greedy/Mahalanobis `psmatch2`, `optmatch`,
+`boost`), `imbalance`, `hodgesl`, the Gehan test (log-rank reported instead) and the crossed
+random-effects model are not covered, and chapter 5 balance after matching is computed on the
+distributed survival samples `svl_1`–`svl_12` (the `post1`–`post12` files of 5.8.1 are not
+distributed; ch5 `post1`–`post4` belong to 5.8.5); the ICCs on the zero boundary are kept in
+`sec5_8_5_icc0_*`; chapter 8 compares population standard errors (StatsPAI has no sample ones)
+and Section 8.4.2 uses `teffects nnmatch` per imputation; chapter 9 bootstraps on 50 resamples
+drawn in NumPy (`psa_data.boot_counts`) and shared with Stata; `psmatch2 …, llr trim()`, the
+Mplus models (6.5.3, 7.3.3), `gpscore`/`doseresponse` (10.5, 10.6.2) and the Monte Carlo of
+11.2 are not covered. The port covers the book's worked examples:
 
 - chapter 3, simulated selection scenarios;
 - chapter 4, the treatment-effects (Heckit) model;

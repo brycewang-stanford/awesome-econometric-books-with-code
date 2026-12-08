@@ -1,0 +1,350 @@
+id,term,b,se
+sec1_1_house,mean_price, 253910.3448275862029, 37390.71069537751464
+sec1_1_house,min_price,               204000,0
+sec1_1_house,max_price,               375000,0
+sec1_1_house,N_price,                   29,0
+sec1_1_house,mean_size, 1882.758620689655118, 398.2721301511975298
+sec1_1_house,min_size,                 1400,0
+sec1_1_house,max_size,                 3300,0
+sec1_1_house,N_size,                   29,0
+sec1_1_house,mean_bedrooms,   3.7931034482758621, .6750296472233955347
+sec1_1_house,min_bedrooms,                    3,0
+sec1_1_house,max_bedrooms,                    6,0
+sec1_1_house,N_bedrooms,                   29,0
+sec1_1_house,mean_bathrooms,   2.2068965517241379, .3411441196105065576
+sec1_1_house,min_bathrooms,                    2,0
+sec1_1_house,max_bathrooms,                    3,0
+sec1_1_house,N_bathrooms,                   29,0
+sec1_1_house,mean_lotsize, 2.137931034482758452, .6930335969507273042
+sec1_1_house,min_lotsize,                    1,0
+sec1_1_house,max_lotsize,                    3,0
+sec1_1_house,N_lotsize,                   29,0
+sec1_1_house,mean_age, 36.41379310344827758, 7.118974852860840308
+sec1_1_house,min_age,                   23,0
+sec1_1_house,max_age,                   51,0
+sec1_1_house,N_age,                   29,0
+sec1_1_house,mean_monthsold, 5.965517241379310498,  1.67934423044680603
+sec1_1_house,min_monthsold,                    3,0
+sec1_1_house,max_monthsold,                    8,0
+sec1_1_house,N_monthsold,                   29,0
+sec1_1_house,mean_list, 257824.1379310344928, 40860.26409931793023
+sec1_1_house,min_list,               199900,0
+sec1_1_house,max_list,               386000,0
+sec1_1_house,N_list,                   29,0
+sec2_1_summ,mean_earnings,  41412.6900584795294, 25527.05339583790555
+sec2_1_summ,min_earnings,                 1050,0
+sec2_1_summ,max_earnings,               172000,0
+sec2_1_summ,N_earnings,                  171,0
+sec2_1_summ,mean_education, 14.43274853801169577, 2.735363840931817059
+sec2_1_summ,min_education,                    3,0
+sec2_1_summ,max_education,                   20,0
+sec2_1_summ,N_education,                  171,0
+sec2_1_summ,mean_age,                   30,                    0
+sec2_1_summ,min_age,                   30,0
+sec2_1_summ,max_age,                   30,0
+sec2_1_summ,N_age,                  171,0
+sec2_1_summ,mean_gender,                    0,                    0
+sec2_1_summ,min_gender,                    0,0
+sec2_1_summ,max_gender,                    0,0
+sec2_1_summ,N_gender,                  171,0
+sec2_1_detail,N,                  171,0
+sec2_1_detail,mean,  41412.6900584795294,0
+sec2_1_detail,sd, 25527.05339583790192,0
+sec2_1_detail,var, 651630455.0739593506,0
+sec2_1_detail,skewness, 1.712554811205249772,0
+sec2_1_detail,kurtosis, 7.316387942340096373,0
+sec2_1_detail,p1,                 9000,0
+sec2_1_detail,p5,                12000,0
+sec2_1_detail,p10,                17000,0
+sec2_1_detail,p25,                25000,0
+sec2_1_detail,p50,                36000,0
+sec2_1_detail,p75,                50000,0
+sec2_1_detail,p90,                80000,0
+sec2_1_detail,p95,                85000,0
+sec2_1_detail,p99,               140000,0
+sec2_1_detail,sum,              7081570,0
+sec2_1_detail,min,                 1050,0
+sec2_1_detail,max,               172000,0
+sec2_2_tab,v1,                   12,0
+sec2_2_tab,v2,                   53,0
+sec2_2_tab,v3,                   52,0
+sec2_2_tab,v4,                   20,0
+sec2_2_tab,v5,                   11,0
+sec2_2_tab,v6,                   16,0
+sec2_2_tab,v7,                    2,0
+sec2_2_tab,v8,                    3,0
+sec2_2_tab,v9,                    1,0
+sec2_2_tab,v10,                    1,0
+sec2_2_bw,bw, 5964.462966202609095,0
+sec2_2_kdens,d1, 1.49427689980049e-06,0
+sec2_2_kdens5000,d1, 9.01080473964547e-07,0
+sec2_2_kdens,d2, 3.35966063044017e-06,0
+sec2_2_kdens5000,d2, 2.78013541383769e-06,0
+sec2_2_kdens,d3, 5.58035108718697e-06,0
+sec2_2_kdens5000,d3, 5.31563564845775e-06,0
+sec2_2_kdens,d4, 8.35446305911673e-06,0
+sec2_2_kdens5000,d4, 8.28159279620386e-06,0
+sec2_2_kdens,d5, .0000128504321273314,0
+sec2_2_kdens5000,d5,   .00001251082707079,0
+sec2_2_kdens,d6, .0000173459116584833,0
+sec2_2_kdens5000,d6, .0000174048871968403,0
+sec2_2_kdens,d7, .0000205804150733618,0
+sec2_2_kdens5000,d7, .0000214317481191304,0
+sec2_2_kdens,d8,  .000021710499109638,0
+sec2_2_kdens5000,d8, .0000231869052050252,0
+sec2_2_kdens,d9, .0000227035069218085,0
+sec2_2_kdens5000,d9, .0000232701914355772,0
+sec2_2_kdens,d10, .0000227149222923345,0
+sec2_2_kdens5000,d10, .0000228442407337836,0
+sec2_2_kdens,d11, .0000211704824060481,0
+sec2_2_kdens5000,d11, .0000205559453398532,0
+sec2_2_kdens,d12, .0000183992879654088,0
+sec2_2_kdens5000,d12, .0000188290546087073,0
+sec2_2_kdens,d13, .0000157419187581689,0
+sec2_2_kdens5000,d13, .0000164384135679813,0
+sec2_2_kdens,d14, .0000133406982563632,0
+sec2_2_kdens5000,d14, .0000137677661735038,0
+sec2_2_kdens,d15, .0000103867411458983,0
+sec2_2_kdens5000,d15, 9.66167168877911e-06,0
+sec2_2_kdens,d16, 7.11839729833368e-06,0
+sec2_2_kdens5000,d16, 6.47992976418106e-06,0
+sec2_2_kdens,d17, 5.63634647900100e-06,0
+sec2_2_kdens5000,d17, 4.99523456776596e-06,0
+sec2_2_kdens,d18, 4.83061429104976e-06,0
+sec2_2_kdens5000,d18, 4.77995526511143e-06,0
+sec2_2_kdens,d19, 4.72030081089777e-06,0
+sec2_2_kdens5000,d19, 4.52792881896639e-06,0
+sec2_2_kdens,d20, 4.67196839514104e-06,0
+sec2_2_kdens5000,d20, 4.70921173861021e-06,0
+sec2_2_kdens,d21, 4.88298518829199e-06,0
+sec2_2_kdens5000,d21, 4.88078985168219e-06,0
+sec2_2_kdens,d22, 5.50519204817873e-06,0
+sec2_2_kdens5000,d22, 5.28012682950212e-06,0
+sec2_2_kdens,d23, 5.60844667661383e-06,0
+sec2_2_kdens5000,d23, 5.81278978814642e-06,0
+sec2_2_kdens,d24, 5.29544607616960e-06,0
+sec2_2_kdens5000,d24, 5.82855947795438e-06,0
+sec2_2_kdens,d25, 4.68635846505795e-06,0
+sec2_2_kdens5000,d25, 4.99882687680868e-06,0
+sec2_2_kdens,d26, 3.64746799352289e-06,0
+sec2_2_kdens5000,d26, 3.84581385204572e-06,0
+sec2_2_kdens,d27, 2.61253894618134e-06,0
+sec2_2_kdens5000,d27, 2.39440319662792e-06,0
+sec2_2_kdens,d28, 1.58615969689817e-06,0
+sec2_2_kdens5000,d28, 1.03337783443636e-06,0
+sec2_2_kdens,d29, 9.55908847579275e-07,0
+sec2_2_kdens5000,d29, 8.04775195792041e-07,0
+sec2_2_kdens,d30, 1.07974495136199e-06,0
+sec2_2_kdens5000,d30, 1.07985334493057e-06,0
+sec2_2_kdens,d31, 1.10617946669188e-06,0
+sec2_2_kdens5000,d31, 1.21396702190219e-06,0
+sec2_2_kdens,d32, 1.00516237815310e-06,0
+sec2_2_kdens5000,d32, 1.11746712671990e-06,0
+sec2_2_kdens,d33, 8.50446477931078e-07,0
+sec2_2_kdens5000,d33, 9.45802960886109e-07,0
+sec2_2_kdens,d34, 6.14298959056772e-07,0
+sec2_2_kdens5000,d34, 5.44947861247274e-07,0
+sec2_2_kdens,d35, 3.12069916160789e-07,0
+sec2_2_kdens5000,d35, 1.97857794563144e-07,0
+sec2_2_kdens,d36, 1.76144491912882e-08,0
+sec2_2_kdens5000,d36,                    0,0
+sec2_2_kdens,d37,                    0,0
+sec2_2_kdens5000,d37,                    0,0
+sec2_2_kdens,d38, 1.48922638472689e-07,0
+sec2_2_kdens5000,d38, 8.68558947846547e-08,0
+sec2_2_kdens,d39, 2.53684757202930e-07,0
+sec2_2_kdens5000,d39, 2.64687234034671e-07,0
+sec2_2_kdens,d40, 3.13440695881818e-07,0
+sec2_2_kdens5000,d40, 3.66121595349674e-07,0
+sec2_2_kdens,d41, 3.28190454509353e-07,0
+sec2_2_kdens5000,d41, 3.91158978729663e-07,0
+sec2_2_kdens,d42, 2.97934033085535e-07,0
+sec2_2_kdens5000,d42, 3.39799384174639e-07,0
+sec2_2_kdens,d43, 2.22671431610363e-07,0
+sec2_2_kdens5000,d43, 2.12042811684601e-07,0
+sec2_2_kdens,d44, 1.02402650083837e-07,0
+sec2_2_kdens5000,d44, 7.88926125954887e-09,0
+sec2_2_kdens,d45,                    0,0
+sec2_2_kdens5000,d45,                    0,0
+sec2_2_kdens,d46,                    0,0
+sec2_2_kdens5000,d46,                    0,0
+sec2_2_kdens,d47, 1.26330487535576e-07,0
+sec2_2_kdens5000,d47, 4.85062269239802e-08,0
+sec2_2_kdens,d48, 2.38845937663959e-07,0
+sec2_2_kdens5000,d48, 2.39498671761515e-07,0
+sec2_2_kdens,d49, 3.06355207740989e-07,0
+sec2_2_kdens5000,d49, 3.54094138664035e-07,0
+sec2_2_kdens,d50, 3.28858297766666e-07,0
+sec2_2_kdens5000,d50, 3.92292627631542e-07,0
+sec2_2_gdp,mean_gdpc1, 9925.244902040816669, 4814.024614730328722
+sec2_2_gdp,min_gdpc1, 3121.936000000000149,0
+sec2_2_gdp,max_gdpc1, 19221.97000000000116,0
+sec2_2_gdp,N_gdpc1,                  245,0
+sec2_2_gdp,mean_gdp, 7401.455836734693548, 6331.002012589271544
+sec2_2_gdp,min_gdp, 510.3299999999999841,0
+sec2_2_gdp,max_gdp,  21729.1239999999998,0
+sec2_2_gdp,N_gdp,                  245,0
+sec2_2_gdp,mean_gdpdef, 59.71762040816326333, 31.19563014136426915
+sec2_2_gdp,min_gdpdef, 16.34700000000000131,0
+sec2_2_gdp,max_gdpdef, 113.5019999999999953,0
+sec2_2_gdp,N_gdpdef,                  245,0
+sec2_2_gdp,mean_quarter,                  118, 70.86959855960805044
+sec2_2_gdp,min_quarter,                   -4,0
+sec2_2_gdp,max_quarter,                  240,0
+sec2_2_gdp,N_quarter,                  245,0
+sec2_2_gdp,mean_popthm,  253116.881632653065, 45611.78876113093429
+sec2_2_gdp,min_popthm,               176044,0
+sec2_2_gdp,max_popthm,               329527,0
+sec2_2_gdp,N_popthm,                  245,0
+sec2_2_gdp,mean_year, 1989.126530612245006, 17.71785678290666866
+sec2_2_gdp,min_year,                 1959,0
+sec2_2_gdp,max_year,                 2020,0
+sec2_2_gdp,N_year,                  245,0
+sec2_2_gdp,mean_realgdp, 9925.240576171874636, 4814.025676538872176
+sec2_2_gdp,min_realgdp,    3121.857177734375,0
+sec2_2_gdp,max_realgdp,      19221.998046875,0
+sec2_2_gdp,N_realgdp,                  245,0
+sec2_2_gdp,mean_gdppc, 25841.46721639827956, 19184.68728792234106
+sec2_2_gdp,min_gdppc,    2898.855712890625,0
+sec2_2_gdp,max_gdppc,        66008.5859375,0
+sec2_2_gdp,N_gdppc,                  245,0
+sec2_2_gdp,mean_realgdppc, 37050.49642857143044, 12089.68475742160081
+sec2_2_gdp,min_realgdppc,        17733.2578125,0
+sec2_2_gdp,max_realgdppc,         58392.453125,0
+sec2_2_gdp,N_realgdppc,                  245,0
+sec2_2_gdp,mean_growth, 1.990456381789505125, 2.178097492293681103
+sec2_2_gdp,min_growth,-4.772172451019287109,0
+sec2_2_gdp,max_growth, 7.630545139312744141,0
+sec2_2_gdp,N_growth,                  241,0
+sec2_3_health,mean_expenditures,                  281, 332.9712199775430008
+sec2_3_health,min_expenditures,                   48,0
+sec2_3_health,max_expenditures,                 1192,0
+sec2_3_health,N_expenditures,                   13,0
+sec2_3_health,mean_exp_short,                539.5, 520.5801251168418275
+sec2_3_health,min_exp_short,                  104,0
+sec2_3_health,max_exp_short,                 1192,0
+sec2_3_health,N_exp_short,                    4,0
+sec2_4_fishing,mean_mode, 3.005076142131979822, .9936161785120317669
+sec2_4_fishing,min_mode,                    1,0
+sec2_4_fishing,max_mode,                    4,0
+sec2_4_fishing,N_mode,                 1182,0
+sec2_4_fishing,mean_price, 52.08197455680511467, 53.82996964635323422
+sec2_4_fishing,min_price, 1.289999961853027344,0
+sec2_4_fishing,max_price,    666.1099853515625,0
+sec2_4_fishing,N_price,                 1182,0
+sec2_4_fishing,mean_crate, .3893683555960538167, .5605964456498278015
+sec2_4_fishing,min_crate,  .000199999994947575,0
+sec2_4_fishing,max_crate, 2.310100078582763672,0
+sec2_4_fishing,N_crate,                 1182,0
+sec2_4_fishing,mean_dbeach, .1133671742808798621, .3171752956991302774
+sec2_4_fishing,min_dbeach,                    0,0
+sec2_4_fishing,max_dbeach,                    1,0
+sec2_4_fishing,N_dbeach,                 1182,0
+sec2_4_fishing,mean_dpier, .1505922165820642866, .3578023350453747309
+sec2_4_fishing,min_dpier,                    0,0
+sec2_4_fishing,max_dpier,                    1,0
+sec2_4_fishing,N_dpier,                 1182,0
+sec2_4_fishing,mean_dprivate, .3536379018612521019, .4783008284449300485
+sec2_4_fishing,min_dprivate,                    0,0
+sec2_4_fishing,max_dprivate,                    1,0
+sec2_4_fishing,N_dprivate,                 1182,0
+sec2_4_fishing,mean_dcharter, .3824027072758037216, .4861798556955155837
+sec2_4_fishing,min_dcharter,                    0,0
+sec2_4_fishing,max_dcharter,                    1,0
+sec2_4_fishing,N_dcharter,                 1182,0
+sec2_4_fishing,mean_pbeach, 103.4220048915311168, 103.6410414545375858
+sec2_4_fishing,min_pbeach, 1.289999961853027344,0
+sec2_4_fishing,max_pbeach,   843.18597412109375,0
+sec2_4_fishing,N_pbeach,                 1182,0
+sec2_4_fishing,mean_ppier, 103.4220048915311168, 103.6410414545375858
+sec2_4_fishing,min_ppier, 1.289999961853027344,0
+sec2_4_fishing,max_ppier,   843.18597412109375,0
+sec2_4_fishing,N_ppier,                 1182,0
+sec2_4_fishing,mean_pprivate, 55.25657024520706528, 62.71344440620828919
+sec2_4_fishing,min_pprivate, 2.289999961853027344,0
+sec2_4_fishing,max_pprivate,    666.1099853515625,0
+sec2_4_fishing,N_pprivate,                 1182,0
+sec2_4_fishing,mean_pcharter, 84.37924358445376072, 63.54464933711558672
+sec2_4_fishing,min_pcharter, 27.29000091552734375,0
+sec2_4_fishing,max_pcharter,    691.1099853515625,0
+sec2_4_fishing,N_pcharter,                 1182,0
+sec2_4_fishing,mean_qbeach, .2410113295121039667, .1907524495342691473
+sec2_4_fishing,min_qbeach, .0678000003099441528,0
+sec2_4_fishing,max_qbeach, .5332999825477600098,0
+sec2_4_fishing,N_qbeach,                 1182,0
+sec2_4_fishing,mean_qpier, .1622236885024823938, .1603898218052118019
+sec2_4_fishing,min_qpier,   .00139999995008111,0
+sec2_4_fishing,max_qpier, .4521999955177307129,0
+sec2_4_fishing,N_qpier,                 1182,0
+sec2_4_fishing,mean_qprivate, .1712146345976941764, .2097885039795132911
+sec2_4_fishing,min_qprivate,  .000199999994947575,0
+sec2_4_fishing,max_qprivate, .7368999719619750977,0
+sec2_4_fishing,N_qprivate,                 1182,0
+sec2_4_fishing,mean_qcharter, .6293679331907964247,  .706114185254231419
+sec2_4_fishing,min_qcharter,  .002099999925121665,0
+sec2_4_fishing,max_qcharter, 2.310100078582763672,0
+sec2_4_fishing,N_qcharter,                 1182,0
+sec2_4_fishing,mean_income, 4.099337057464215839, 2.461964073306474265
+sec2_4_fishing,min_income, .4166666865348815918,0
+sec2_4_fishing,max_income, 12.49999809265136719,0
+sec2_4_fishing,N_income,                 1182,0
+sec2_4_fishing,mean_one,                    1,                    0
+sec2_4_fishing,min_one,                    1,0
+sec2_4_fishing,max_one,                    1,0
+sec2_4_fishing,N_one,                 1182,0
+sec2_4_mode,v1,                  134,0
+sec2_4_mode,v2,                  178,0
+sec2_4_mode,v3,                  418,0
+sec2_4_mode,v4,                  452,0
+sec2_5_lnearns,mean_lnearns, 10.45763812037650275, .6220618739935867003
+sec2_5_lnearns,min_lnearns, 6.956545443151568975,0
+sec2_5_lnearns,max_lnearns, 12.05524975579558955,0
+sec2_5_lnearns,N_lnearns,                  171,0
+sec2_6_sales,mean_year, 2006.544041450777286, 4.650199171176027768
+sec2_6_sales,min_year,                 1999,0
+sec2_6_sales,max_year,                 2015,0
+sec2_6_sales,N_year,                  193,0
+sec2_6_sales,mean_exsales, 438932.6424870466581, 111148.5990210180753
+sec2_6_sales,min_exsales,               218000,0
+sec2_6_sales,max_exsales,               754000,0
+sec2_6_sales,N_exsales,                  193,0
+sec2_6_sales,mean_exsales_sa, 439542.3136334196897, 77753.32203613783349
+sec2_6_sales,min_exsales_sa,               287500,0
+sec2_6_sales,max_exsales_sa,               605000,0
+sec2_6_sales,N_exsales_sa,                  193,0
+sec2_6_sales,mean_exsales_ma11,  440587.183913934452, 77367.03933747632254
+sec2_6_sales,min_exsales_ma11,          324818.1875,0
+sec2_6_sales,max_exsales_ma11,          608545.4375,0
+sec2_6_sales,N_exsales_ma11,                  183,0
+sec2_6_sales,mean_construct, 77250.02590673575469, 14034.92001537119722
+sec2_6_sales,min_construct,                48746,0
+sec2_6_sales,max_construct,               110434,0
+sec2_6_sales,N_construct,                  193,0
+sec2_6_sales,mean_construct_sa, 77302.05503157383646, 11015.32202644520839
+sec2_6_sales,min_construct_sa,       59068.16796875,0
+sec2_6_sales,max_construct_sa,       101105.8359375,0
+sec2_6_sales,N_construct_sa,                  193,0
+sec2_6_sales05,mean_year, 2009.545454545454504, 2.915475947422650371
+sec2_6_sales05,min_year,                 2005,0
+sec2_6_sales05,max_year,                 2015,0
+sec2_6_sales05,N_year,                  121,0
+sec2_6_sales05,mean_exsales, 416851.2396694215131, 111931.2781097569095
+sec2_6_sales05,min_exsales,               218000,0
+sec2_6_sales05,max_exsales,               754000,0
+sec2_6_sales05,N_exsales,                  121,0
+sec2_6_sales05,mean_exsales_sa,  418071.624483471096, 83326.73628877711599
+sec2_6_sales05,min_exsales_sa,               287500,0
+sec2_6_sales05,max_exsales_sa,               605000,0
+sec2_6_sales05,N_exsales_sa,                  121,0
+sec2_6_sales05,mean_exsales_ma11, 418300.1573275862029, 81757.23564394480491
+sec2_6_sales05,min_exsales_ma11,          324818.1875,0
+sec2_6_sales05,max_exsales_ma11,          608545.4375,0
+sec2_6_sales05,N_exsales_ma11,                  116,0
+sec2_6_sales05,mean_construct, 80917.08264462809893, 14559.10685996155553
+sec2_6_sales05,min_construct,                50590,0
+sec2_6_sales05,max_construct,               110434,0
+sec2_6_sales05,N_construct,                  121,0
+sec2_6_sales05,mean_construct_sa, 81015.48983083677012, 11447.81297864226872
+sec2_6_sales05,min_construct_sa,       62914.16796875,0
+sec2_6_sales05,max_construct_sa,       101105.8359375,0
+sec2_6_sales05,N_construct_sa,                  121,0

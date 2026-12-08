@@ -1,16 +1,93 @@
-# Henderson and Parmeter, *Applied Nonparametric Econometrics* — data and original code
+# Henderson and Parmeter, *Applied Nonparametric Econometrics* — in StatsPAI
 
 <img src="cover.jpg" alt="Cover of Applied Nonparametric Econometrics" width="180" align="right">
 
 Daniel J. Henderson and Christopher F. Parmeter, *Applied Nonparametric
 Econometrics* (Cambridge University Press, 2015).
-Book site: <https://www.the-smooth-operators.com/>
+Book site: <https://www.the-smooth-operators.com/>.
+The authors' R scripts are re-run with
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
+against Stata 18, one number at a time, wherever StatsPAI has the
+estimator: one-dimensional kernel densities and kernel regressions at
+given bandwidths, the parametric benchmark models and their wild
+bootstraps. Most of the book (kernel regression in several variables,
+discrete kernels, bandwidth selectors, nonparametric tests, semiparametric,
+IV and panel estimators) has no StatsPAI function yet and is not covered.
 
-**Status: groundwork only.** The book's data and the authors' code are in
-place; the StatsPAI version of its examples and the check against Stata 18
-are not written yet.
+**Parity with Stata: 66 of 68 results identical, 2 differ (the CES fit and
+its residual sum of squares: neither program reaches the least-squares
+minimum).** Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on
+StatsPAI (in Chinese):
+[`StatsPAI问题汇总-henderson-parmeter-nonparametric-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-henderson-parmeter-nonparametric-done.md).
 
-**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+## Run it
+
+```bash
+pip install statspai jupytext
+python anp_data.py              # downloads the data once, writes CSV copies for Stata
+python ch02_density_univariate.py   # or open notebooks/ch02_density_univariate.ipynb
+```
+
+The do-files in [`stata/`](stata/) read the CSV copies and the numbers the
+Python scripts save in `<cache>/derived` (bandwidths and bootstrap
+multipliers), so run `python anp_data.py` and the chapter's script before
+its do-file (from inside `stata/`).
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 1 | [Introduction](ch01_introduction.py) | [ipynb](notebooks/ch01_introduction.ipynb) | [do](stata/ch01.do) | 6/6 ✅ |
+| 2 | [Univariate density estimation](ch02_density_univariate.py) | [ipynb](notebooks/ch02_density_univariate.ipynb) | [do](stata/ch02.do) | 32/32 ✅ |
+| 4 | [Testing in density estimation](ch04_density_testing.py) (densities of the figures) | [ipynb](notebooks/ch04_density_testing.ipynb) | [do](stata/ch04.do) | 8/8 ✅ |
+| 5 | [Regression](ch05_regression.py) (parametric models) | [ipynb](notebooks/ch05_regression.ipynb) | [do](stata/ch05.do) | 12 ✅ · 2 ❌ |
+| 8 | [Regression with discrete covariates](ch08_mixed_regression.py) (parametric model) | [ipynb](notebooks/ch08_mixed_regression.ipynb) | [do](stata/ch08.do) | 5/5 ✅ |
+| 9 | [Semiparametric regression](ch09_semiparametric.py) (parametric null models) | [ipynb](notebooks/ch09_semiparametric.ipynb) | [do](stata/ch09.do) | 2/2 ✅ |
+| 10 | [Instrumental variables](ch10_iv.py) (parametric IV) | [ipynb](notebooks/ch10_iv.ipynb) | [do](stata/ch10.do) | 1/1 ✅ |
+
+How the results are compared:
+
+- Kernel estimates are compared at every sample point (a density or a fit
+  with n values is one result). The book's Epanechnikov kernel,
+  0.75(1 − u²), is `kernel="epanechnikov"` in StatsPAI and `epan2` in Stata.
+- StatsPAI has no data-driven bandwidth selector, so the authors' criteria
+  (likelihood and least-squares cross-validation, their direct plug-in, the
+  local-linear LSCV) are translated to NumPy in [`hpfit.py`](hpfit.py). Each
+  bandwidth is computed once and handed to both StatsPAI and Stata.
+- The wild bootstraps (Mammen's two-point multipliers, B = 399) are drawn
+  once with NumPy; Stata loops over the same draws, so the bootstrap
+  standard errors match exactly. R's draws cannot be reproduced: the
+  bootstrap numbers differ from the book's by bootstrap noise.
+- The authors' `kdensity()` divides by (n − 1)·h without leaving any
+  observation out, so the book's densities are n/(n − 1) times the usual
+  estimate computed here.
+
+What the differences are:
+
+- ❌ `ex5_2_ces`, `ex5_2_ces_ssr`: **both programs stop short** — the CES
+  least-squares surface is flat along a ridge with δ → 1. The minimum (SSR
+  588.47 at δ = 1 − 2e-8, ρ = 16.19) was found with SciPy. From the book's
+  start values Stata's `nl` stops at a local minimum with ρ = −3.92 (SSR
+  930.64), and `sp.nls` stops on the ridge at ρ = 10.65 (SSR 591.40)
+  **without a warning** (a StatsPAI problem; StatsPAI's main branch gets to
+  589.38, still short).
+
+**Not covered** (no StatsPAI function; details in each script's header and
+in the notes on StatsPAI):
+
+- Chapters 3 (multivariate and conditional densities, R `np`), 6 (tests in
+  regression), 7 (discrete densities), 11 (nonparametric panel estimators)
+  and 12 (constrained regression) entirely.
+- Chapter 4: all the tests (density equality, normality, independence,
+  symmetry, Silverman's multimodality test).
+- Chapters 5 and 8: the local-constant, local-linear and local-quadratic
+  regressions in several regressors (Tables 5.4, 5.5, 5.7, 8.4), with their
+  gradients, shares, returns to scale and bootstraps; the CES shares.
+- Chapter 9: the partially linear, single-index, additive and
+  smooth-coefficient models and the specification tests.
+- Chapter 10: the nonparametric control-function IV.
+- The triweight kernel (neither StatsPAI nor Stata has it), and the
+  figures and histograms themselves.
 
 ## Data
 
@@ -29,7 +106,11 @@ replication page, <https://www.the-smooth-operators.com/replication>.
 [`anp_data.py`](anp_data.py) downloads the four data files into
 `~/.cache/anp-data` (or `$ANP_CACHE`), 276 KB in all, and reads them as the
 scripts' `read.csv(..., header=TRUE)` does. Drive files carry no version,
-so nothing can be pinned.
+so nothing can be pinned. Chapter 1 also loads `age.income` from the R
+package SemiPar (archived on CRAN); it comes from the CRAN mirror on
+GitHub, pinned to SemiPar 1.0-4.2. `python anp_data.py` writes CSV copies
+of all five to `<cache>/csv` for the do-files; the chapter scripts save the
+bandwidths and bootstrap multipliers that Stata needs to `<cache>/derived`.
 
 | Data set | Read by | Contents | Rows × cols |
 |---|---|---|--:|
@@ -37,6 +118,7 @@ so nothing can be pinned.
 | `anglin.gencay.1996` | `chapter1.replicate.R` | Anglin and Gençay (1996), Windsor house prices | 546 × 12 |
 | `hp.data` | Chapters 2–9, 11, 12 | Cross-country output, labour, capital and schooling panel | 1,244 × 12 |
 | `hp.data.chapter10` | `chapter10.replicate.R` | The same panel in another layout, with lagged capital and human capital | 1,127 × 14 |
+| `age.income` | `chapter1.replicate.R` (`data(age.income)`, SemiPar) | Ullah (1985): age and log income of 205 Canadian workers | 205 × 2 |
 
 ## Original code
 

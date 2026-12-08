@@ -28,7 +28,9 @@ on Greene's page describes it. F7.1 adds the two columns Greene's version
 has and the JAE file does not: ``NUMOBS`` (rows per person) and ``NEWHSAT``
 (``HSAT`` with the 40 values between 6 and 7 set to 7).
 
-``python gr_data.py`` downloads everything and lists the tables.
+``python gr_data.py`` downloads everything, lists the tables and writes a
+CSV copy of each (as ``read`` returns it) to ``csv/`` in the cache, named
+``F4_1.csv`` and so on, for the Stata reference runs in ``stata/``.
 """
 
 from __future__ import annotations
@@ -153,9 +155,18 @@ def read(name: str) -> pd.DataFrame:
     raise KeyError(name)
 
 
+def write_csv() -> Path:
+    """Write every table to ``<cache>/csv/<name>.csv`` (``F4.1`` -> ``F4_1.csv``) for Stata."""
+    out = CACHE / "csv"
+    out.mkdir(parents=True, exist_ok=True)
+    for name in names():
+        read(name).to_csv(out / f"{name.replace('.', '_')}.csv", index=False)
+    return out
+
+
 if __name__ == "__main__":
     fetch_all()
     for name in names():
         d = read(name)
         print(f"{name:6s} {d.shape[0]:6d} x {d.shape[1]:3d}")
-    print(f"data in {CACHE}")
+    print(f"data in {CACHE}; CSV copies for Stata in {write_csv()}")

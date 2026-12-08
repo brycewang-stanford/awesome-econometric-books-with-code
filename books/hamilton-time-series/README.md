@@ -1,22 +1,87 @@
-# Hamilton, *Time Series Analysis* — data and original code
+# Hamilton, *Time Series Analysis* — in StatsPAI
 
 <img src="cover.jpg" alt="Cover of Time Series Analysis" width="180" align="right">
 
 James D. Hamilton, *Time Series Analysis* (Princeton University Press, 1994).
 [Author's software page](https://econweb.ucsd.edu/~jhamilto/software.htm#book)
 
-**Status: groundwork only.** The data and code that are published for the
-book are in place; the StatsPAI version of its examples and the check against
-Stata 18 are not written yet.
+The book's examples that RcompHam94, its R companion, reproduces are re-run
+with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
+against Stata 18, one number at a time.
 
-**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+**Parity with Stata: 88 of 93 results identical, 3 within 1e-2, 2 differ
+(both the same StatsPAI GARCH problem: `sp.garch` keeps α₁ + α₂ ≤ 1, and
+the ARCH(2) maximum lies beyond it).** Full report:
+[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
+[`StatsPAI问题汇总-hamilton-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hamilton-time-series-done.md).
 
-## Data
+## Run it
 
 ```bash
-pip install -r ../../requirements.txt
-python ham_data.py      # downloads the data once into ~/.cache/ham-data
+pip install statspai jupytext
+python ham_data.py              # downloads the data once, writes CSV copies for Stata
+python ch17_unit_roots.py       # or open notebooks/ch17_unit_roots.ipynb
 ```
+
+The Stata reference runs are in [`stata/`](stata/): `python ham_data.py`
+first (it writes the CSVs to `~/.cache/ham-data/csv`), and `python
+ch14_gmm.py` before `stata/ch14.do` (it writes the simulated draws).
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 4 | [Forecasting: sample ACF and PACF of GNP growth](ch04_forecasting.py) (p. 112) | [ipynb](notebooks/ch04_forecasting.ipynb) | [do](stata/ch04.do) | 2/2 ✅ |
+| 6 | [Spectral analysis of industrial production](ch06_spectral.py) (p. 167) | [ipynb](notebooks/ch06_spectral.ipynb) | [do](stata/ch06.do) | 4/4 ✅ |
+| 13 | [The Kalman filter: a common-factor model of consumption and income](ch13_kalman.py) (pp. 376, 382) | [ipynb](notebooks/ch13_kalman.ipynb) | [do](stata/ch13.do) | 6/6 ✅ |
+| 14 | [Generalized method of moments](ch14_gmm.py) (p. 410) | [ipynb](notebooks/ch14_gmm.ipynb) | [do](stata/ch14.do) | 4 ✅ · 1 ⚠️ |
+| 17 | [Unit roots: Dickey–Fuller and Phillips–Perron tests](ch17_unit_roots.py) (p. 489) | [ipynb](notebooks/ch17_unit_roots.ipynb) | [do](stata/ch17.do) | 22/22 ✅ |
+| 19 | [Cointegration: PPP, consumption and income, dynamic OLS](ch19_cointegration.py) (p. 582) | [ipynb](notebooks/ch19_cointegration.ipynb) | [do](stata/ch19.do) | 31/31 ✅ |
+| 20 | [Johansen's test and restrictions on the cointegrating vector](ch20_johansen.py) (p. 647) | [ipynb](notebooks/ch20_johansen.ipynb) | [do](stata/ch20.do) | 8/8 ✅ |
+| 21 | [ARCH: the federal funds rate](ch21_arch.py) (p. 660) | [ipynb](notebooks/ch21_arch.ipynb) | [do](stata/ch21.do) | 6 ✅ · 2 ⚠️ · 2 ❌ |
+| 22 | [Markov switching in GNP growth](ch22_markov_switching.py) (p. 697) | [ipynb](notebooks/ch22_markov_switching.ipynb) | [do](stata/ch22.do) | 5/5 ✅ |
+
+What the differences are:
+
+- ❌ `ex21_660_arch2`, `ex21_660_arch2_robust`, ⚠️ `ex21_660_arch2_ll`:
+  **StatsPAI difference** — the maximum of the AR(1)–ARCH(2) likelihood
+  has α₁ + α₂ = 1.49 (Stata, log likelihood −206.512); `sp.garch` keeps
+  α₁ + α₂ ≤ 1 and stops on that boundary (−207.353).
+- ⚠️ `ex21_660_arch2_boundary`: **StatsPAI difference** — against Stata's
+  fit with α₁ + α₂ = 1 imposed, StatsPAI 1.47.0 stops just short of the
+  constrained maximum (log likelihood −207.352959 vs −207.352935). StatsPAI
+  main reaches it and warns.
+- ⚠️ `ex14_410_ml`: the same estimate; Stata's `mlexp, vce(robust)`
+  multiplies the sandwich by n/(n − 1), `sp.gmm` does not (1e-3 relative in
+  the standard error).
+
+Also worth knowing: in Chapter 13 the factor model is fitted to the growth
+rates in percent, because on their own scale (variances of order 1e-5)
+`sp.statespace` reaches the maximum but returns NaN standard errors; the
+estimates are converted back exactly. `sp.johansen`, `sp.vec` and
+`sp.johansen_lrtest` count lagged differences, so Stata's `lags(12)` is
+`lags=11`.
+
+Not covered:
+
+- p. 50 (theoretical autocorrelations of ARMA processes)
+  and pp. 4, 5, 15 (dynamic multipliers of difference equations): StatsPAI
+  1.47.0 has no ARMA autocorrelation or ψ-weight function (`sp.arma_acf`
+  and `sp.arma_to_ma` are on StatsPAI main, not yet released), and Stata
+  has no command for them.
+- p. 55 (simulated AR(1) paths): a plot of R's `rnorm` draws,
+  with no estimation.
+- p. 448 (GPH estimates of the fractional difference d, `fdGPH`): StatsPAI
+  has no long-memory estimator, Stata no built-in GPH.
+- The Bartlett-window spectra of Figures 6.5–6.6: `sp.periodogram` has no
+  lag-window estimator; they are computed in NumPy in `ch06_spectral.py`
+  and not checked.
+- The regression form of the ARCH mean in `p660.R` (y on a constant and
+  y_{t−1}): `sp.garch` takes no regressors, so the AR(1)-disturbance form
+  (Stata `arch y, ar(1)`) is compared instead.
+- p. 51 and all other plots.
+
+## Data
 
 ```python
 from ham_data import read

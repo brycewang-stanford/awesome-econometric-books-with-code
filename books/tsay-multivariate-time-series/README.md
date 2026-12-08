@@ -1,24 +1,94 @@
-# Tsay, *Multivariate Time Series Analysis with R and Financial Applications* — data and original code
+# Tsay, *Multivariate Time Series Analysis with R and Financial Applications* — in StatsPAI
 
 <img src="cover.jpg" alt="Cover of Multivariate Time Series Analysis with R and Financial Applications" width="180" align="right">
 
 Ruey S. Tsay, *Multivariate Time Series Analysis with R and Financial
 Applications* (Wiley, 2014).
 [Author's book page](https://faculty.chicagobooth.edu/ruey-s-tsay/research/multivariate-time-series-analysis-with-r-and-financial-applications)
-· R package [MTS](https://cran.r-project.org/package=MTS)
+· R package [MTS](https://cran.r-project.org/package=MTS). The author's R
+sessions, chapter by chapter, are re-run with
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
+against Stata 18, one number at a time.
 
-**Status: groundwork only.** The book's data and the author's code are in
-place; the StatsPAI version of its examples and the check against Stata 18 are
-not written yet.
+**Parity with Stata: 105 of 106 results identical, 1 differs (the column
+order of an ML factor analysis: the same loadings, ordered as R orders them,
+not as Stata does).** Full report: [`parity/PARITY.md`](parity/PARITY.md);
+notes on StatsPAI (in Chinese):
+[`StatsPAI问题汇总-tsay-multivariate-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-multivariate-time-series-done.md).
 
-**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
-
-## Data
+## Run it
 
 ```bash
-pip install -r ../../requirements.txt
-python mts_data.py      # downloads the data once into ~/.cache/mts-data
+pip install statspai jupytext
+python mts_data.py             # downloads the book's data once and writes the CSV copies Stata reads
+python ch02_var.py             # or open notebooks/ch02_var.ipynb
 ```
+
+The Stata reference runs are in [`stata/`](stata/): run `python mts_data.py`
+first, then `stata-mp -b do ch02.do` from that folder. The data go to
+`~/.cache/mts-data` (or `$MTS_CACHE`).
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 1 | [Multivariate linear time series](ch01_linear_ts.py) | [ipynb](notebooks/ch01_linear_ts.ipynb) | [do](stata/ch01.do) | 1/1 ✅ |
+| 2 | [Stationary vector autoregressive time series](ch02_var.py) | [ipynb](notebooks/ch02_var.ipynb) | [do](stata/ch02.do) | 30/30 ✅ |
+| 3 | [Vector autoregressive moving-average time series](ch03_varma.py) | [ipynb](notebooks/ch03_varma.ipynb) | [do](stata/ch03.do) | 12/12 ✅ |
+| 5 | [Unit-root nonstationary processes](ch05_unit_roots.py) | [ipynb](notebooks/ch05_unit_roots.ipynb) | [do](stata/ch05.do) | 27/27 ✅ |
+| 6 | [Factor models and selected topics](ch06_factor.py) | [ipynb](notebooks/ch06_factor.ipynb) | [do](stata/ch06.do) | 27 ✅ · 1 ❌ |
+| 7 | [Multivariate volatility models](ch07_mvol.py) | [ipynb](notebooks/ch07_mvol.ipynb) | [do](stata/ch07.do) | 8/8 ✅ |
+
+Chapter 4 (structural specification of VARMA models: Kronecker indices and
+scalar component models) has no StatsPAI counterpart and is not covered.
+The book-local Stata helpers that export the results are in `stata/*.ado`,
+the Python helpers that shape StatsPAI's results the same way in
+[`mtsfit.py`](mtsfit.py).
+
+What the difference is:
+
+- ❌ `ex6_6_loadings`: **StatsPAI difference** — `sp.factor(method="ml")`
+  orders the factors by their sums of squared loadings (R's and the book's
+  order), Stata's `factor, ml` by the eigenvalues of
+  Ψ^{-1/2} R Ψ^{-1/2}; for the ten stocks the second and third columns swap.
+  The loadings themselves and the uniquenesses (`ex6_6_factanal` ✅) agree.
+
+How the book's printed numbers compare (each chapter says more):
+
+- MTS `VARorder` computes ln|Σ̃_p| on the common sample but puts the full
+  length into the penalty and drops the likelihood constants; the book's
+  tables are rebuilt exactly from `varsoc`'s log likelihoods (`*_mts`).
+- MTS `VAR` reports coefficient standard errors with the divisor
+  T − (kp + 1) (`sp.var(se_df="r")`, Stata `var, dfk`) and Σ̂ with T.
+- `ECMvar1` pads the first difference with a zero, starts the sample one
+  row early and demeans w_t when there is no constant; the port builds the
+  same data in Python and Stata, so the coefficients are the book's.
+- `VARpred`'s standard errors ignore parameter uncertainty; Stata's
+  `fcast compute` and `forecast(param_uncertainty=True)` include it.
+- The book's impulse responses and variance decompositions are those of
+  the refined (zero-restricted) model `refVAR`; here they are those of the
+  unrestricted VAR(2).
+- `princomp` divides by n, `pca` and `sp.pca` by n − 1 (eigenvalues
+  differ by n/(n − 1); proportions and vectors are the same).
+- Stata's `factor, ml` stops about 1e-4 short of the maximum with its
+  default tolerances; the do-file tightens them.
+- Reproduced to the printed digits: ADF/PP and Johansen statistics of
+  Chapter 5, `factanal` uniquenesses and loadings, `SWfore`'s five MSEs,
+  `MarchTest`'s Q(10) (38.06663, 244.7878), `dccPre`'s GARCH(1,1) estimates.
+
+Not covered (no StatsPAI counterpart, listed in the notes on StatsPAI):
+VMA and VARMA estimation, `Eccm` and seasonal VARMA (Chapters 3 and 6); all
+of Chapter 4; zero-restricted models (`refVAR`, `refVARMA`, `refVARX`,
+`refECMvar1`, `refREGts`) and the `VARchi` test; the multivariate
+portmanteau tests `mq` / `MTSdiag`; `BVAR` with a conjugate prior; the
+theoretical VAR autocovariances (shown in NumPy); `VARXorder`, `REGts`,
+`Vmiss` / `Vpmiss`; `hfactor` and `apca`; the MCMC clustering of
+`mbcluster.r`; the rank-based and Q_k(m) parts of `MarchTest`, `EWMAvol`,
+`BEKK11`, `MCholV`, the DCC models of `dccFit`, `gogarch`, `mtCopula`,
+`comVol` and `MCHdiag` (Chapter 7). Examples on simulated data (`rnorm`)
+and the plots are not reproduced.
+
+## Data
 
 ```python
 from mts_data import read
@@ -31,7 +101,9 @@ seven files (about 0.4 MB) once and unpacks chapter N into
 `~/.cache/mts-data/chN/`. `read(name)` reads a file the way the book's R
 commands do (`read.table(..., header=T)`; a first line of numbers means no
 header, columns `V1`, `V2`, ...); `scan(name)` returns the numbers as R's
-`scan()` does. The site gives no version or date, so nothing can be pinned.
+`scan()` does. `python mts_data.py` also writes CSV copies of the data sets
+the do-files use into `~/.cache/mts-data/csv/`. The site gives no version or
+date, so nothing can be pinned.
 
 50 data sets:
 

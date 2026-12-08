@@ -1,0 +1,43 @@
+id,term,b,se
+ex3_7_ols,z, 70.00000000000001421, 48.35057163858331819
+ex3_7_ols,_cons, 9.999999999999992895,  34.1890170798882167
+ex3_7_ols,_N,                   20,
+ex3_7_ttest_welch,diff,                  -70,0
+ex3_7_ttest_welch,t,-1.447759511991800974,0
+ex3_7_ttest_welch,df, 9.055780155622786154,0
+ex3_7_ttest_welch,p_less, .0907012948663489943,0
+ex3_7_ttest_welch,p_two, .1814025897326979053,0
+ex3_7_ttest_welch,p_greater, .9092987051336509641,0
+ex3_7_ttest_pooled,diff,                  -70,0
+ex3_7_ttest_pooled,t,-1.447759511991800974,0
+ex3_7_ttest_pooled,df,                   18,0
+ex3_7_ttest_pooled,p_less, .0824391673259877028,0
+ex3_7_ttest_pooled,p_two, .1648783346519754056,0
+ex3_7_ttest_pooled,p_greater, .9175608326740123388,0
+ex3_7_ri,observed,                   70,0
+ex3_7_ri,n_perms,               184756,0
+ex3_7_ri,p_greater, .0323128883500400504,0
+ex3_7_ri,p_two, .0646257767000801009,0
+ex3_7_ri,sd, 49.72569720222433176,0
+ex3_1_complete,n,                 1001,0
+ex3_1_complete,mean,-3.857142857142857206,0
+ex3_1_complete,sd, 3.503936561721890719,0
+ex3_1_complete,n_pos,                  141,0
+ex3_1_complete,share_pos, .1408591408591408634,0
+ex3_1_blocked,n,                  420,0
+ex3_1_blocked,mean,-3.857142857142856762,0
+ex3_1_blocked,sd, 1.360570437946488687,0
+ex3_1_blocked,n_pos,                    1,0
+ex3_1_blocked,share_pos, .0023809523809523812,0
+ex3_6_arc_balance_f,_scalar, 1.649235520225434071,
+ex3_6_arc_ols,treatment, .0440186000250179024, .0094075134705378007
+ex3_6_arc_ols,_cons, .2912743251726304106, .0067046493551789002
+ex3_6_arc_ols,_N,                 9712,
+ex3_6_arc_cluster,treatment, .0440186000250179024, .0251628079150357994
+ex3_6_arc_cluster,_cons, .2912743251726304106,  .020784574443037801
+ex3_6_arc_cluster,_N,                 9712,
+ex3_6_arc_ht,_scalar, .0539538714991762772,
+ex3_6_arc_balance_ri,_scalar, .9355299999999999727,
+ex3_6_arc_ri_less,_scalar,  .950629999999999975,
+ex3_6_arc_ri_two,_scalar, .0977100000000000052,
+ex3_6_arc_ht_ri,_scalar, .4037499999999999978,

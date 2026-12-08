@@ -1,0 +1,209 @@
+id,term,b,se
+sec11_1_popst1,mean_area,            22109.875, 18221.58023836937355
+sec11_1_popst1,min_area,                  419,0
+sec11_1_popst1,max_area,                68345,0
+sec11_1_popst1,N_area,                   16,0
+sec11_1_popst1,mean_pop_total, 4670675.666666666977, 4630652.336722820997
+sec11_1_popst1,min_pop_total,               676463,0
+sec11_1_popst1,max_pop_total,             17924591,0
+sec11_1_popst1,N_pop_total,                   15,0
+sec11_1_popst1,mean_pop_male,         2566674.0625, 2443116.597567144781
+sec11_1_popst1,min_pop_male,               334319,0
+sec11_1_popst1,max_pop_male,              8795533,0
+sec11_1_popst1,N_pop_male,                   16,0
+sec11_1_popst1,mean_pop_female,         2635646.1875, 2510373.437695972621
+sec11_1_popst1,min_pop_female,               342144,0
+sec11_1_popst1,max_pop_female,              9129058,0
+sec11_1_popst1,N_pop_female,                   16,0
+sec11_1_popst1,mean_pop_dens,             692.8125, 1120.247902251997175
+sec11_1_popst1,min_pop_dens,                   69,0
+sec11_1_popst1,max_pop_dens,                 4127,0
+sec11_1_popst1,N_pop_dens,                   16,0
+sec11_1_popst2,mean_area,            22109.875, 18221.58023836937355
+sec11_1_popst2,min_area,                  419,0
+sec11_1_popst2,max_area,                68345,0
+sec11_1_popst2,N_area,                   16,0
+sec11_1_popst2,mean_pop_total,           5202320.25, 4953357.151181361638
+sec11_1_popst2,min_pop_total,               676463,0
+sec11_1_popst2,max_pop_total,             17924591,0
+sec11_1_popst2,N_pop_total,                   16,0
+sec11_1_popst2,mean_pop_male,         2566674.0625, 2443116.597567144781
+sec11_1_popst2,min_pop_male,               334319,0
+sec11_1_popst2,max_pop_male,              8795533,0
+sec11_1_popst2,N_pop_male,                   16,0
+sec11_1_popst2,mean_pop_female,         2635646.1875, 2510373.437695972621
+sec11_1_popst2,min_pop_female,               342144,0
+sec11_1_popst2,max_pop_female,              9129058,0
+sec11_1_popst2,N_pop_female,                   16,0
+sec11_1_popst2,mean_pop_dens,             692.8125, 1120.247902251997175
+sec11_1_popst2,min_pop_dens,                   69,0
+sec11_1_popst2,max_pop_dens,                 4127,0
+sec11_1_popst2,N_pop_dens,                   16,0
+sec11_1_popst3,mean_area,            22109.875, 18221.58023836937355
+sec11_1_popst3,min_area,                  419,0
+sec11_1_popst3,max_area,                68345,0
+sec11_1_popst3,N_area,                   16,0
+sec11_1_popst3,mean_pop_total,         5202320.3125, 4953357.322408949956
+sec11_1_popst3,min_pop_total,               676463,0
+sec11_1_popst3,max_pop_total,             17924592,0
+sec11_1_popst3,N_pop_total,                   16,0
+sec11_1_popst3,mean_pop_male,         2566674.0625, 2443116.597567144781
+sec11_1_popst3,min_pop_male,               334319,0
+sec11_1_popst3,max_pop_male,              8795533,0
+sec11_1_popst3,N_pop_male,                   16,0
+sec11_1_popst3,mean_pop_female,         2635646.1875, 2510373.437695972621
+sec11_1_popst3,min_pop_female,               342144,0
+sec11_1_popst3,max_pop_female,              9129058,0
+sec11_1_popst3,N_pop_female,                   16,0
+sec11_1_popst3,mean_pop_dens,             692.8125, 1120.247902251997175
+sec11_1_popst3,min_pop_dens,                   69,0
+sec11_1_popst3,max_pop_dens,                 4127,0
+sec11_1_popst3,N_pop_dens,                   16,0
+sec11_1_popst5,mean_area,            22109.875, 18221.58023836937355
+sec11_1_popst5,min_area,                  419,0
+sec11_1_popst5,max_area,                68345,0
+sec11_1_popst5,N_area,                   16,0
+sec11_1_popst5,mean_pop_total,         5202320.3125, 4953357.322408949956
+sec11_1_popst5,min_pop_total,               676463,0
+sec11_1_popst5,max_pop_total,             17924592,0
+sec11_1_popst5,N_pop_total,                   16,0
+sec11_1_popst5,mean_pop_male,         2566674.0625, 2443116.597567144781
+sec11_1_popst5,min_pop_male,               334319,0
+sec11_1_popst5,max_pop_male,              8795533,0
+sec11_1_popst5,N_pop_male,                   16,0
+sec11_1_popst5,mean_pop_female,         2635646.1875, 2510373.437695972621
+sec11_1_popst5,min_pop_female,               342144,0
+sec11_1_popst5,max_pop_female,              9129058,0
+sec11_1_popst5,N_pop_female,                   16,0
+sec11_1_popst5,mean_pop_dens,             692.8125, 1120.247902251997175
+sec11_1_popst5,min_pop_dens,                   69,0
+sec11_1_popst5,max_pop_dens,                 4127,0
+sec11_1_popst5,N_pop_dens,                   16,0
+sec11_1_popst6,mean_area,            22109.875, 18221.58023836937355
+sec11_1_popst6,min_area,                  419,0
+sec11_1_popst6,max_area,                68345,0
+sec11_1_popst6,N_area,                   16,0
+sec11_1_popst6,mean_pop_total,         5202320.3125, 4953357.322408949956
+sec11_1_popst6,min_pop_total,               676463,0
+sec11_1_popst6,max_pop_total,             17924592,0
+sec11_1_popst6,N_pop_total,                   16,0
+sec11_1_popst6,mean_pop_male,         2566674.0625, 2443116.597567144781
+sec11_1_popst6,min_pop_male,               334319,0
+sec11_1_popst6,max_pop_male,              8795533,0
+sec11_1_popst6,N_pop_male,                   16,0
+sec11_1_popst6,mean_pop_female,         2635646.1875, 2510373.437695972621
+sec11_1_popst6,min_pop_female,               342144,0
+sec11_1_popst6,max_pop_female,              9129058,0
+sec11_1_popst6,N_pop_female,                   16,0
+sec11_1_popst6,mean_pop_dens,             692.8125, 1120.247902251997175
+sec11_1_popst6,min_pop_dens,                   69,0
+sec11_1_popst6,max_pop_dens,                 4127,0
+sec11_1_popst6,N_pop_dens,                   16,0
+sec11_2_merge,both,                 6089,0
+sec11_2_merge,N,                 6089,0
+sec11_2_merge_hh,m1,                    0,0
+sec11_2_merge_hh,m2,                    0,0
+sec11_2_merge_hh,m3,                 6089,0
+sec11_2_merged,mean_ap6801, 7.452294486629250869,  2.11813529510895604
+sec11_2_merged,min_ap6801,                    0,0
+sec11_2_merged,max_ap6801,                   10,0
+sec11_2_merged,N_ap6801,                 6058,0
+sec11_2_merged,mean_i1110184, 24280.58318189327474, 17767.95287236308286
+sec11_2_merged,min_i1110184,                    0,0
+sec11_2_merged,max_i1110184,               112215,0
+sec11_2_merged,N_i1110184,                 6053,0
+sec11_3_collapse,mean_kmsq, 22109.95687499999985, 18221.50333807238712
+sec11_3_collapse,min_kmsq, 419.3700000000000045,0
+sec11_3_collapse,max_kmsq, 68344.99000000001979,0
+sec11_3_collapse,N_kmsq,                   16,0
+sec11_3_collapse,mean_n,           5202320.25, 4953357.151181361638
+sec11_3_collapse,min_n,               676463,0
+sec11_3_collapse,max_n,             17924591,0
+sec11_3_collapse,N_n,                   16,0
+sec11_3_collapse,mean_n_male,         2566674.0625, 2443116.597567144781
+sec11_3_collapse,min_n_male,               334319,0
+sec11_3_collapse,max_n_male,              8795533,0
+sec11_3_collapse,N_n_male,                   16,0
+sec11_3_collapse,mean_n_female,         2635646.1875, 2510373.437695972621
+sec11_3_collapse,min_n_female,               342144,0
+sec11_3_collapse,max_n_female,              9129058,0
+sec11_3_collapse,N_n_female,                   16,0
+sec11_3_collapse,mean_pop_dens, 692.8404827117919922, 1120.233881093440232
+sec11_3_collapse,min_pop_dens,   69.166839599609375,0
+sec11_3_collapse,max_pop_dens,      4126.7978515625,0
+sec11_3_collapse,N_pop_dens,                   16,0
+sec11_4_reshape,N,               409442,0
+sec11_4_agg_lsat,w1984, 7.557138919830322266,0
+sec11_4_agg_hhinc,w1984, 63137.13484995443287,0
+sec11_4_agg_lsat,w1985, 7.332109451293945312,0
+sec11_4_agg_hhinc,w1985, 47413.46967260255769,0
+sec11_4_agg_lsat,w1986, 7.434862613677978516,0
+sec11_4_agg_hhinc,w1986, 47504.25194240787096,0
+sec11_4_agg_lsat,w1987, 7.222070217132568359,0
+sec11_4_agg_hhinc,w1987, 37392.67701107019093,0
+sec11_4_agg_lsat,w1988, 7.134504318237304688,0
+sec11_4_agg_hhinc,w1988, 48268.69235365914938,0
+sec11_4_agg_lsat,w1989, 7.165073871612548828,0
+sec11_4_agg_hhinc,w1989, 40455.31162520193175,0
+sec11_4_agg_lsat,w1990, 7.194140911102294922,0
+sec11_4_agg_hhinc,w1990, 55576.27116567515623,0
+sec11_4_agg_lsat,w1991, 7.177304267883300781,0
+sec11_4_agg_hhinc,w1991, 53128.75472296066437,0
+sec11_4_agg_lsat,w1992, 7.092517375946044922,0
+sec11_4_agg_hhinc,w1992, 47257.90293538326659,0
+sec11_4_agg_lsat,w1993, 7.044375896453857422,0
+sec11_4_agg_hhinc,w1993, 70770.60239098974853,0
+sec11_4_agg_lsat,w1994, 6.927423954010009766,0
+sec11_4_agg_hhinc,w1994, 37658.04827267637302,0
+sec11_4_agg_lsat,w1995, 6.951877117156982422,0
+sec11_4_agg_hhinc,w1995, 37322.76046335198771,0
+sec11_4_agg_lsat,w1996, 6.983260631561279297,0
+sec11_4_agg_hhinc,w1996, 32496.81727650225002,0
+sec11_4_agg_lsat,w1997, 6.846753120422363281,0
+sec11_4_agg_hhinc,w1997, 35994.37881330920209,0
+sec11_4_agg_lsat,w1998, 7.189770698547363281,0
+sec11_4_agg_hhinc,w1998,  78303.4646564535069,0
+sec11_4_agg_lsat,w1999, 7.180719375610351562,0
+sec11_4_agg_hhinc,w1999, 90881.88705468276748,0
+sec11_4_agg_lsat,w2000, 7.210921287536621094,0
+sec11_4_agg_hhinc,w2000, 91690.37189989778562,0
+sec11_4_agg_lsat,w2001, 7.219546318054199219,0
+sec11_4_agg_hhinc,w2001, 93351.85284690458502,0
+sec11_4_agg_lsat,w2002, 7.049668312072753906,0
+sec11_4_agg_hhinc,w2002, 94649.16401541746745,0
+sec11_4_agg_lsat,w2003, 7.019687175750732422,0
+sec11_4_agg_hhinc,w2003, 73071.58419495435373,0
+sec11_4_agg_lsat,w2004, 6.829870223999023438,0
+sec11_4_agg_hhinc,w2004, 57483.41529442383035,0
+sec11_4_agg_lsat,w2005, 6.997457981109619141,0
+sec11_4_agg_hhinc,w2005, 58003.83056214242242,0
+sec11_4_agg_lsat,w2006, 6.870225429534912109,0
+sec11_4_agg_hhinc,w2006,  66903.1473873504292,0
+sec11_4_agg_lsat,w2007, 6.888189792633056641,0
+sec11_4_agg_hhinc,w2007, 79657.56146163771336,0
+sec11_4_agg_lsat,w2008, 6.951205253601074219,0
+sec11_4_agg_hhinc,w2008,   77389.429194789147,0
+sec11_4_agg_lsat,w2009, 6.859278678894042969,0
+sec11_4_agg_hhinc,w2009, 81253.18877891631564,0
+sec11_4_agg_lsat,w2010, 6.965370655059814453,0
+sec11_4_agg_hhinc,w2010, 36313.95557645546069,0
+sec11_4_agg_lsat,w2011, 6.163386821746826172,0
+sec11_4_agg_hhinc,w2011, 36993.53533290890482,0
+sec11_4_agg_lsat,w2012, 6.983605384826660156,0
+sec11_4_agg_hhinc,w2012, 37502.56349462010257,0
+sec11_4_agg_lsat,w2013, 7.098137855529785156,0
+sec11_4_agg_hhinc,w2013, 38370.08177162243373,0
+sec11_4_agg_lsat,w2014, 7.098519802093505859,0
+sec11_4_agg_hhinc,w2014, 38709.19573891803884,0
+sec11_4_agg_lsat,w2015, 7.231076717376708984,0
+sec11_4_agg_hhinc,w2015, 39412.99485650264978,0
+sec11_4_agg_lsat,w2016, 7.157456874847412109,0
+sec11_4_agg_hhinc,w2016,  40818.8875525231997,0
+sec11_4_agg_lsat,w2017, 7.161451339721679688,0
+sec11_4_agg_hhinc,w2017, 41417.01087491920771,0
+sec11_4_agg_lsat,w2018, 7.283658981323242188,0
+sec11_4_agg_hhinc,w2018, 41985.48167625358474,0
+sec11_4_agg_lsat,w2019, 7.345335483551025391,0
+sec11_4_agg_hhinc,w2019, 43575.30412994301878,0
+sec11_4_agg_lsat,w2020, 7.352825164794921875,0
+sec11_4_agg_hhinc,w2020, 44963.19068048403278,0

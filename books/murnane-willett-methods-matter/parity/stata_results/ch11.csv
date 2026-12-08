@@ -1,0 +1,80 @@
+id,term,b,se
+ex11_1_sum,mean_finish8th, .6814688300597779858, .4661057742948731542
+ex11_1_sum,min_finish8th,                    0,0
+ex11_1_sum,max_finish8th,                    1,0
+ex11_1_sum,N_finish8th,                 1171,0
+ex11_1_sum,mean_use_fin_aid, .5815542271562766929, .4935148412688606379
+ex11_1_sum,min_use_fin_aid,                    0,0
+ex11_1_sum,max_use_fin_aid,                    1,0
+ex11_1_sum,N_use_fin_aid,                 1171,0
+ex11_1_sum,mean_won_lottry, .5055508112724167447, .5001828039559865768
+ex11_1_sum,min_won_lottry,                    0,0
+ex11_1_sum,max_won_lottry,                    1,0
+ex11_1_sum,N_won_lottry,                 1171,0
+ex11_1_sum,mean_base_age, 12.00426985482493514, 1.347038109070071155
+ex11_1_sum,min_base_age,                    7,0
+ex11_1_sum,max_base_age,                   17,0
+ex11_1_sum,N_base_age,                 1171,0
+ex11_1_sum,mean_male, .5046968403074295617, .5001915593548504901
+ex11_1_sum,min_male,                    0,0
+ex11_1_sum,max_male,                    1,0
+ex11_1_sum,N_male,                 1171,0
+ex11_1_sum0,mean_finish8th, .6252158894645941656, .4844856867305185055
+ex11_1_sum0,min_finish8th,                    0,0
+ex11_1_sum0,max_finish8th,                    1,0
+ex11_1_sum0,N_finish8th,                  579,0
+ex11_1_sum0,mean_use_fin_aid, .2400690846286701319, .4274945055933262461
+ex11_1_sum0,min_use_fin_aid,                    0,0
+ex11_1_sum0,max_use_fin_aid,                    1,0
+ex11_1_sum0,N_use_fin_aid,                  579,0
+ex11_1_sum0,mean_base_age,  12.0362694300518136, 1.351814327385518322
+ex11_1_sum0,min_base_age,                    7,0
+ex11_1_sum0,max_base_age,                   16,0
+ex11_1_sum0,N_base_age,                  579,0
+ex11_1_sum0,mean_male, .5043177892918825345, .5004136792618044671
+ex11_1_sum0,min_male,                    0,0
+ex11_1_sum0,max_male,                    1,0
+ex11_1_sum0,N_male,                  579,0
+ex11_1_sum1,mean_finish8th, .7364864864864865135, .4409110163647115277
+ex11_1_sum1,min_finish8th,                    0,0
+ex11_1_sum1,max_finish8th,                    1,0
+ex11_1_sum1,N_finish8th,                  592,0
+ex11_1_sum1,mean_use_fin_aid, .9155405405405405705, .2783107948371539297
+ex11_1_sum1,min_use_fin_aid,                    0,0
+ex11_1_sum1,max_use_fin_aid,                    1,0
+ex11_1_sum1,N_use_fin_aid,                  592,0
+ex11_1_sum1,mean_base_age, 11.97297297297297369, 1.342754932244506927
+ex11_1_sum1,min_base_age,                    9,0
+ex11_1_sum1,max_base_age,                   17,0
+ex11_1_sum1,N_base_age,                  592,0
+ex11_1_sum1,mean_male, .5050675675675675436, .5003971304385100849
+ex11_1_sum1,min_male,                    0,0
+ex11_1_sum1,max_male,                    1,0
+ex11_1_sum1,N_male,                  592,0
+ex11_2_finish8th,won_lottry, .1112705970218921953, .0270601480324982983
+ex11_2_finish8th,_cons, .6252158894645942766, .0192403325405239994
+ex11_2_finish8th,_N,                 1171,
+ex11_2_use_fin_aid,won_lottry,  .675471455911870966, .0210351029745437998
+ex11_2_use_fin_aid,_cons, .2400690846286697988, .0149563991951681009
+ex11_2_use_fin_aid,_N,                 1171,
+ex11_2_base_age,won_lottry,-.0632964570788404068, .0787451625910162989
+ex11_2_base_age,_cons, 12.03626943005181005, .0559894614171815019
+ex11_2_base_age,_N,                 1171,
+ex11_2_male,won_lottry,    .0007497782756852, .0292482727723659998
+ex11_2_male,_cons, .5043177892918825345, .0207961351024553015
+ex11_2_male,_N,                 1171,
+ex11_3,use_fin_aid, .1209084290706325948, .0268012453926839006
+ex11_3,base_age, -.062960958239756698, .0098455555184200003
+ex11_3,male,-.0858504730198580979, .0264754159541010989
+ex11_3,_cons, 1.410282817535349897, .1206031053508049983
+ex11_3,_N,                 1171,
+ex11_4_first,base_age,-.0151604077641248006, .0078260287151813001
+ex11_4_first,male,-.0202570852829890014,  .021070027225715899
+ex11_4_first,won_lottry, .6745270441350051938,  .021014106581666199
+ex11_4_first,_cons, .4327598456145396177, .0951593663085550934
+ex11_4_first,_N,                 1171,
+ex11_4,use_fin_aid, .1590001997661852073, .0391732720512322011
+ex11_4,base_age,-.0621573547192982023,    .0098724604803578
+ex11_4,male,-.0851448243378343933, .0265035965910072995
+ex11_4,_cons, 1.378127575091427914, .1230895817653755997
+ex11_4,_N,                 1171,

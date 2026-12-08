@@ -1,6 +1,6 @@
 # Porting plan: Greene, *Econometric Analysis* (8th ed., 2018)
 
-Status: in progress (ch01–ch05 scripts exist on disk; where their ids differ from this plan, the scripts win). A graduate econometrics text whose examples are worked in
+Status: done (2026-12-08). The scripts, not this plan, are authoritative for ids and specifications; results and what is not covered are in [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md). A graduate econometrics text whose examples are worked in
 NLOGIT; the port rebuilds them from Greene's published data tables with
 StatsPAI and checks each against Stata 18.
 

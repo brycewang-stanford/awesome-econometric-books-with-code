@@ -1,6 +1,12 @@
 # Porting plan: Cameron, *Analysis of Economics Data: An Introduction to Econometrics* (2022)
 
-Status: not started. An introductory econometrics text: univariate and bivariate summaries, the
+Status: **done** (2026-12-08): 16 chapter scripts (Chapters 1–17; Chapter 1 sits in `ch02`), 361
+results: 358 ✅, 1 ⚠️ (a constant that is zero up to rounding), 0 ❌, 2 🎲 (MCMC posterior means)
+against Stata 18 — see `README.md` and `parity/PARITY.md`. Deviations from the plan below: Chapter
+13 has no do-file, so `stata/ch13.do` was written from the metricsai notebook; `lowess`, the
+figures and the exercises are not covered. The original plan text follows.
+
+(original) Status: not started. An introductory econometrics text: univariate and bivariate summaries, the
 sample mean and its inference, bivariate and multiple regression, logs, indicators,
 transformations, model checking, and a first look at panel data, time series and causation.
 Every estimate is OLS (with default, heteroskedasticity-robust, cluster-robust or Newey–West

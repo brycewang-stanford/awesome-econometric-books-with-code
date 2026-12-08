@@ -1,0 +1,71 @@
+id,term,b,se
+sec9_3_summ,mean_earnings,  41412.6900584795294, 25527.05339583790555
+sec9_3_summ,min_earnings,                 1050,0
+sec9_3_summ,max_earnings,               172000,0
+sec9_3_summ,N_earnings,                  171,0
+sec9_3_summ,mean_lnearn, 10.45763812037650275, .6220618739935867003
+sec9_3_summ,min_lnearn, 6.956545443151568975,0
+sec9_3_summ,max_lnearn, 12.05524975579558955,0
+sec9_3_summ,N_lnearn,                  171,0
+sec9_3_summ,mean_education, 14.43274853801169577, 2.735363840931817059
+sec9_3_summ,min_education,                    3,0
+sec9_3_summ,max_education,                   20,0
+sec9_3_summ,N_education,                  171,0
+sec9_3_summ,mean_lneduc, 2.647812551836352224, .2249786617621691853
+sec9_3_summ,min_lneduc, 1.098612288668109782,0
+sec9_3_summ,max_lneduc, 2.995732273553990854,0
+sec9_3_summ,N_lneduc,                  171,0
+sec9_3_linlin,education, 5021.122947201938587,  605.101105740642538
+sec9_3_linlin,_cons,-31055.91481692624075, 8887.835161143646474
+sec9_3_linlin,_N,                  171,
+sec9_3_linlin_fit,r2, .2894879833975924077,0
+sec9_3_linlin_fit,r2_a, .2852837702816017895,0
+sec9_3_linlin_fit,rmse, 21580.79845650165225,0
+sec9_3_linlin_fit,F, 68.85663866480389572,0
+sec9_3_linlin_rob,education, 5021.122947201938587, 655.8142193092045318
+sec9_3_linlin_rob,_cons,-31055.91481692624075, 8940.193976865384684
+sec9_3_linlin_rob,_N,                  171,
+sec9_3_loglin,education, .1314236133526708039, .0142764894339282994
+sec9_3_loglin,_cons, 8.560834156900529734, .2096956749289924926
+sec9_3_loglin,_N,                  171,
+sec9_3_loglin_fit,r2, .3339718340111006434,0
+sec9_3_loglin_fit,r2_a, .3300308389460775427,0
+sec9_3_loglin_fit,rmse, .5091678699923555262,0
+sec9_3_loglin_fit,F, 84.74302263789951439,0
+sec9_3_loglog,lneduc, 1.478479076756870958, .1797306203860533913
+sec9_3_loglog,_cons, 6.542902663312239575, .4775977521660740854
+sec9_3_loglog,_N,                  171,
+sec9_3_loglog_fit,r2, .2859208690581731549,0
+sec9_3_loglog_fit,r2_a, .2816955487567421867,0
+sec9_3_loglog_fit,rmse, .5272151276801707587,0
+sec9_3_loglog_fit,F, 67.66844846326667096,0
+sec9_3_linlog,lneduc, 54452.48304106522119, 7657.259211988351126
+sec9_3_linlog,_cons,-102767.2780163090938, 20347.61678084309824
+sec9_3_linlog,_N,                  171,
+sec9_3_linlog_fit,r2, .2303120502928590607,0
+sec9_3_linlog_fit,r2_a,  .225757683726544589,0
+sec9_3_linlog_fit,rmse, 22461.51982593314824,0
+sec9_3_linlog_fit,F, 50.56950224347791334,0
+sec9_5_summ,mean_year,                 1973, 26.99073915253156031
+sec9_5_summ,min_year,                 1927,0
+sec9_5_summ,max_year,                 2019,0
+sec9_5_summ,N_year,                   93,0
+sec9_5_summ,mean_sp500, 473.6643026208365086,  710.751851484680742
+sec9_5_summ,min_sp500, 6.920000076293945312,0
+sec9_5_summ,max_sp500,    3230.780029296875,0
+sec9_5_summ,N_sp500,                   93,0
+sec9_5_summ,mean_lnsp500, 4.817427983847997197, 1.801842376122350098
+sec9_5_summ,min_lnsp500, 1.934415817260742188,0
+sec9_5_summ,max_lnsp500, 8.080478668212890625,0
+sec9_5_summ,N_lnsp500,                   93,0
+sec9_5_growth,year, .0653374401281038991, .0014358932107167001
+sec9_5_growth,_cons,-124.0933413889009955, 2.833279532946027857
+sec9_5_growth,_N,                   93,
+sec9_5_pred,mean_plnsp500, 4.817427983847985651, 1.763505803391799187
+sec9_5_pred,min_plnsp500, 1.811905737955200379,0
+sec9_5_pred,max_plnsp500, 7.822950229740754935,0
+sec9_5_pred,N_plnsp500,                   93,0
+sec9_5_pred,mean_psp500, 453.8765071487158025, 653.5485148988221908
+sec9_5_pred,min_psp500, 6.560050883842019509,0
+sec9_5_pred,max_psp500, 2675.904816765098076,0
+sec9_5_pred,N_psp500,                   93,0

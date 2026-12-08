@@ -1,0 +1,238 @@
+id,term,b,se
+sec14_1_summ,mean_earnings, 56368.69380733944854, 51516.05359425017377
+sec14_1_summ,min_earnings,                 4000,0
+sec14_1_summ,max_earnings,               504000,0
+sec14_1_summ,N_earnings,                  872,0
+sec14_1_summ,mean_gender, .4334862385321101019, .4958405657367617736
+sec14_1_summ,min_gender,                    0,0
+sec14_1_summ,max_gender,                    1,0
+sec14_1_summ,N_gender,                  872,0
+sec14_1_summ,mean_education, 13.85321100917431281, 2.884140689901217414
+sec14_1_summ,min_education,                    0,0
+sec14_1_summ,max_education,                   20,0
+sec14_1_summ,N_education,                  872,0
+sec14_1_summ,mean_genderbyeduc, 6.082568807339449712, 7.172633845867147251
+sec14_1_summ,min_genderbyeduc,                    0,0
+sec14_1_summ,max_genderbyeduc,                   20,0
+sec14_1_summ,N_genderbyeduc,                  872,0
+sec14_1_summ,mean_age, 43.31077981651375808, 10.67604476773009914
+sec14_1_summ,min_age,                   25,0
+sec14_1_summ,max_age,                   65,0
+sec14_1_summ,N_age,                  872,0
+sec14_1_summ,mean_genderbyage, 19.04243119266055118, 22.86975627464906324
+sec14_1_summ,min_genderbyage,                    0,0
+sec14_1_summ,max_genderbyage,                   65,0
+sec14_1_summ,N_genderbyage,                  872,0
+sec14_1_summ,mean_hours, 44.34288990825687904, 8.499103479257474447
+sec14_1_summ,min_hours,                   35,0
+sec14_1_summ,max_hours,                   99,0
+sec14_1_summ,N_hours,                  872,0
+sec14_1_summ,mean_genderbyhours, 18.56422018348623837, 21.75978879369953489
+sec14_1_summ,min_genderbyhours,                    0,0
+sec14_1_summ,max_genderbyhours,                   80,0
+sec14_1_summ,N_genderbyhours,                  872,0
+sec14_1_summ,mean_dself, .0905963302752293559,  .287198931180945527
+sec14_1_summ,min_dself,                    0,0
+sec14_1_summ,max_dself,                    1,0
+sec14_1_summ,N_dself,                  872,0
+sec14_1_summ,mean_dprivate, .7603211009174312141, .4271324701575038296
+sec14_1_summ,min_dprivate,                    0,0
+sec14_1_summ,max_dprivate,                    1,0
+sec14_1_summ,N_dprivate,                  872,0
+sec14_1_summ,mean_dgovt, .1490825688073394439, .3563742438372144439
+sec14_1_summ,min_dgovt,                    0,0
+sec14_1_summ,max_dgovt,                    1,0
+sec14_1_summ,N_dgovt,                  872,0
+sec14_2_female,mean_earnings, 47079.89417989418143, 31596.72393435746562
+sec14_2_female,min_earnings,                 4000,0
+sec14_2_female,max_earnings,               322000,0
+sec14_2_female,N_earnings,                  378,0
+sec14_2_male,mean_earnings, 63476.31781376518484, 61713.21084981495369
+sec14_2_male,min_earnings,                 5000,0
+sec14_2_male,max_earnings,               504000,0
+sec14_2_male,N_earnings,                  494,0
+sec14_2_rob,gender,-16396.42363387115984, 3217.429111683981773
+sec14_2_rob,_cons, 63476.31781376525032, 2776.983309976507826
+sec14_2_rob,_N,                  872,
+sec14_2_ttest_uneq,t, 5.096408741532639119,0
+sec14_2_ttest_uneq,p, 4.35868849579000e-07,0
+sec14_2_ttest_uneq,p_l, .9999997820655751601,0
+sec14_2_ttest_uneq,p_u, 2.17934424790000e-07,0
+sec14_2_ttest_uneq,est, 16396.42363387099977,0
+sec14_2_ttest_uneq,se, 3217.250512159687787,0
+sec14_2_ttest_uneq,df, 770.4073002691395686,0
+sec14_2_ols,gender,-16396.42363387115984, 3478.277555354807191
+sec14_2_ols,_cons, 63476.31781376525032, 2290.086527422642121
+sec14_2_ols,_N,                  872,
+sec14_2_ttest,t,  4.71394918114823458,0
+sec14_2_ttest,p, 2.82823878601000e-06,0
+sec14_2_ttest,p_l, .9999985858806069716,0
+sec14_2_ttest,p_u, 1.41411939300000e-06,0
+sec14_2_ttest,est, 16396.42363387099977,0
+sec14_2_ttest,se, 3478.277555354789001,0
+sec14_2_ttest,df,                  870,0
+sec14_3_d_only,gender,-16396.42363387115984, 3217.429111683981773
+sec14_3_d_only,_cons, 63476.31781376525032, 2776.983309976507826
+sec14_3_d_only,_N,                  872,
+sec14_3_d_only_fit,r2, .0249056108187285519,0
+sec14_3_d_only_fit,r2_a, .0237848126702443485,0
+sec14_3_d_only_fit,rmse, 50899.71683342491451,0
+sec14_3_d_only_fit,F, 25.97049857537395567,0
+sec14_3_d_only_test,stat, 25.97049857537395212,0
+sec14_3_d_only_test,df,                    1,0
+sec14_3_d_only_test,p, 4.25351013564205e-07,0
+sec14_3_d_ed,gender,-18258.08758944751025, 3136.141828831629027
+sec14_3_d_ed,education, 5907.290540930514908, 654.0795709720605373
+sec14_3_d_ed,_cons,-17551.61883673104967, 7993.546895668024263
+sec14_3_d_ed,_N,                  872,
+sec14_3_d_ed_fit,r2, .1339611280494948931,0
+sec14_3_d_ed_fit,r2_a,  .131967943073774463,0
+sec14_3_d_ed_fit,rmse, 47996.59941326142143,0
+sec14_3_d_ed_fit,F,  41.7747332628255208,0
+sec14_3_d_ed_test,stat, 33.89371570975268355,0
+sec14_3_d_ed_test,df,                    1,0
+sec14_3_d_ed_test,p, 8.18619604666205e-09,0
+sec14_3_d_ed_dbyed,gender, 20218.79628499929095, 15355.17932168417974
+sec14_3_d_ed_dbyed,education, 6920.639639687477938, 946.1377624179517625
+sec14_3_d_ed_dbyed,genderbyeduc,-2764.890239207903051, 1168.324522314102069
+sec14_3_d_ed_dbyed,_cons,-31451.32226421531959, 11846.00621443943055
+sec14_3_d_ed_dbyed,_N,                  872,
+sec14_3_d_ed_dbyed_fit,r2, .1395080289510127747,0
+sec14_3_d_ed_dbyed_fit,r2_a, .1365339783598297219,0
+sec14_3_d_ed_dbyed_fit,rmse, 47870.19675060133886,0
+sec14_3_d_ed_dbyed_fit,F, 31.92289675682638972,0
+sec14_3_d_ed_dbyed_test,stat, 17.18405913827967879,0
+sec14_3_d_ed_dbyed_test,df,                    2,0
+sec14_3_d_ed_dbyed_test,p, 4.79751522120331e-08,0
+sec14_3_d_controls,gender, 19021.70845058383929, 14994.35758698119935
+sec14_3_d_controls,education, 6416.799115871455797, 886.1240984361581923
+sec14_3_d_controls,genderbyeduc, -2456.29140677282885, 1123.174341457639912
+sec14_3_d_controls,age, 525.9931394104759192, 145.0064813060388076
+sec14_3_d_controls,hours,  1324.51414199308897, 352.5476635813602115
+sec14_3_d_controls,_cons,-107343.6235287695017, 22224.37786729295112
+sec14_3_d_controls,_N,                  872,
+sec14_3_d_controls_fit,r2, .1978517224865925517,0
+sec14_3_d_controls_fit,r2_a, .1932203813924042723,0
+sec14_3_d_controls_fit,rmse, 46272.18903159992624,0
+sec14_3_d_controls_fit,F, 23.31774546948330595,0
+sec14_3_d_controls_test,stat,  15.2169266924492419,0
+sec14_3_d_controls_test,df,                    2,0
+sec14_3_d_controls_test,p, 3.19775647627419e-07,0
+sec14_3_d_full_int,gender, 57128.99725261856656, 31917.14460300845894
+sec14_3_d_full_int,genderbyeduc,-2123.511318926493914, 1096.424560958454094
+sec14_3_d_full_int,education, 6314.673006875917054, 878.6148494966327007
+sec14_3_d_full_int,age, 549.4749987262738387, 227.6825835776216138
+sec14_3_d_full_int,hours, 1620.814163149896103, 503.8693208560450216
+sec14_3_d_full_int,genderbyage,-49.33261562727720673, 270.2578586230172846
+sec14_3_d_full_int,genderbyhours,-929.5746010914207318, 554.2466755404046808
+sec14_3_d_full_int,_cons,-120431.5684030023986, 28847.14750387557069
+sec14_3_d_full_int,_N,                  872,
+sec14_3_d_full_int_fit,r2, .2027973092526703658,0
+sec14_3_d_full_int_fit,r2_a, .1963384911563378354,0
+sec14_3_d_full_int_fit,rmse, 46182.68414128424047,0
+sec14_3_d_full_int_fit,F, 21.24576737961029238,0
+sec14_3_d_full_int_test,stat, 8.142081448932088961,0
+sec14_3_d_full_int_test,df,                    4,0
+sec14_3_d_full_int_test,p, 1.90737574104948e-06,0
+sec14_3_women,education, 4191.161687949415864, 656.3496084216698137
+sec14_3_women,age, 500.1423830990215151, 145.7055716292744876
+sec14_3_women,hours, 691.2395620585883762, 231.0431234291087037
+sec14_3_women,_cons,-63302.57115038989286, 13667.90437116585053
+sec14_3_women,_N,                  378,
+sec14_3_men,education,  6314.67300687592342, 878.1376588622924828
+sec14_3_men,age, 549.4749987262572404,  227.558925302828186
+sec14_3_men,hours, 1620.814163149839032, 503.5956608774882284
+sec14_3_men,_cons,-120431.5684029989934, 28831.48012854489934
+sec14_3_men,_N,                  494,
+sec14_4_noint_rob,dself, 72306.32911392406095, 9636.853153922758793
+sec14_4_noint_rob,dprivate,  54521.2684766214079, 1897.506764857517965
+sec14_4_noint_rob,dgovt, 56105.38461538461706, 2824.631476060268142
+sec14_4_noint_rob,_N,                  872,
+sec14_4_noint,dself, 72306.32911392406095, 5774.568622434272584
+sec14_4_noint,dprivate,  54521.2684766214079, 1993.316804781600013
+sec14_4_noint,dgovt, 56105.38461538461706, 4501.543136475102983
+sec14_4_noint,_N,                  872,
+sec14_4_means,dself,  72306.3291139240464,0
+sec14_4_means,dprivate, 54521.26847662141518,0
+sec14_4_means,dgovt, 56105.38461538461706,0
+sec14_4_noindic,age, 524.9953112879729815, 151.3874348883516063
+sec14_4_noindic,education, 5811.367336682067616, 641.5329078125855631
+sec14_4_noindic,_cons, -46875.3604914360767, 11306.32996019566963
+sec14_4_noindic,_N,                  872,
+sec14_4_noindic_fit,r2, .1149893916580853048,0
+sec14_4_noindic_fit,r2_a, .1129525433074709539,0
+sec14_4_noindic_fit,rmse, 48519.46616066221759,0
+sec14_4_noindic_fit,F, 42.84871531992774152,0
+sec14_4_noself,age, 487.6022392885482759, 149.6476631205615888
+sec14_4_noself,education, 5865.192297655703442, 652.2167245869455883
+sec14_4_noself,dprivate,-17097.84667627816088, 9341.980442984089677
+sec14_4_noself,dgovt,-19122.92193561735985, 9585.614777866945587
+sec14_4_noself,_cons,-30150.73799184498057, 13139.58043957594964
+sec14_4_noself,_N,                  872,
+sec14_4_noself_fit,r2, .1245533594275625155,0
+sec14_4_noself_fit,r2_a, .1205143899208845903,0
+sec14_4_noself_fit,rmse, 48312.21567285248602,0
+sec14_4_noself_fit,F, 22.11749611694187578,0
+sec14_4_noself_test,stat, 2.006387811454857228,0
+sec14_4_noself_test,df,                    2,0
+sec14_4_noself_test,p, .1350974430576926677,0
+sec14_4_noprivate,age, 487.6022392885482191, 149.6476631205613899
+sec14_4_noprivate,education, 5865.192297655703442, 652.2167245869485441
+sec14_4_noprivate,dself, 17097.84667627817907, 9341.980442984095134
+sec14_4_noprivate,dgovt,-2025.075259339178956, 3098.983423290178052
+sec14_4_noprivate,_cons,-47248.58466812314145, 11377.06829937760085
+sec14_4_noprivate,_N,                  872,
+sec14_4_noprivate_fit,r2, .1245533594275625155,0
+sec14_4_noprivate_fit,r2_a, .1205143899208845903,0
+sec14_4_noprivate_fit,rmse, 48312.21567285248602,0
+sec14_4_noprivate_fit,F, 22.11749611694169815,0
+sec14_4_noprivate_test,stat, 2.006387811454862113,0
+sec14_4_noprivate_test,df,                    2,0
+sec14_4_noprivate_test,p, .1350974430576920571,0
+sec14_4_nogovt,age, 487.6022392885479917, 149.6476631205619867
+sec14_4_nogovt,education, 5865.192297655703442, 652.2167245869489989
+sec14_4_nogovt,dself, 19122.92193561727981, 9585.614777866892837
+sec14_4_nogovt,dprivate, 2025.075259339100057,  3098.98342329014622
+sec14_4_nogovt,_cons,-49273.65992746222764, 12312.08477739764021
+sec14_4_nogovt,_N,                  872,
+sec14_4_nogovt_fit,r2, .1245533594275625155,0
+sec14_4_nogovt_fit,r2_a, .1205143899208845903,0
+sec14_4_nogovt_fit,rmse, 48312.21567285248602,0
+sec14_4_nogovt_fit,F,  22.1174961169414992,0
+sec14_4_nogovt_test,stat, 2.006387811454865666,0
+sec14_4_nogovt_test,df,                    2,0
+sec14_4_nogovt_test,p, .1350974430576915297,0
+sec14_4_noint2,age, 487.6022392885491854,  149.647663120560793
+sec14_4_noint2,education, 5865.192297655720722, 652.2167245869602539
+sec14_4_noint2,dself,-30150.73799184531163, 13139.58043957608061
+sec14_4_noint2,dprivate,-47248.58466812341794, 11377.06829937773909
+sec14_4_noint2,dgovt,-49273.65992746262054, 12312.08477739774025
+sec14_4_noint2,_N,                  872,
+sec14_4_noint2_test1,stat, 2.006387811454857228,0
+sec14_4_noint2_test1,df,                    2,0
+sec14_4_noint2_test1,p, .1350974430576926677,0
+sec14_4_noint2_test2,stat, 2.006387811454851455,0
+sec14_4_noint2_test2,df,                    2,0
+sec14_4_noint2_test2,p, .1350974430576934449,0
+sec14_4_noreg1,dprivate,-17785.06063730267851, 9821.887325405024967
+sec14_4_noreg1,dgovt,-16200.94449853948936, 10042.28468456369046
+sec14_4_noreg1,_cons, 72306.32911392409005, 9636.853153922796992
+sec14_4_noreg1,_N,                  872,
+sec14_4_noreg2,dself, 72306.32911392406095, 9636.853153922758793
+sec14_4_noreg2,dprivate,  54521.2684766214079, 1897.506764857517965
+sec14_4_noreg2,dgovt, 56105.38461538461706, 2824.631476060268142
+sec14_4_noreg2,_N,                  872,
+sec14_4_type1,mean_earnings,  72306.3291139240464, 86053.13108588883188
+sec14_4_type1,min_earnings,                 4000,0
+sec14_4_type1,max_earnings,               504000,0
+sec14_4_type1,N_earnings,                   79,0
+sec14_4_type2,mean_earnings, 54521.26847662141518, 48811.20310421247268
+sec14_4_type2,min_earnings,                 4300,0
+sec14_4_type2,max_earnings,               498000,0
+sec14_4_type2,N_earnings,                  663,0
+sec14_4_type3,mean_earnings, 56105.38461538461706, 32274.67942554142428
+sec14_4_type3,min_earnings,                10500,0
+sec14_4_type3,max_earnings,               180000,0
+sec14_4_type3,N_earnings,                  130,0
+sec14_4_anova,F, 4.239915614363024332,0
+sec14_4_anova,p, .0147080200766833459,0

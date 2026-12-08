@@ -1,6 +1,9 @@
 # Porting plan: Hardin and Hilbe, *Generalized Linear Models and Extensions* (4th ed.)
 
-Status: not started. A Stata Press book on GLMs and their extensions; the port re-fits the
+Status: done (2026-12-08). Chapters 2, 4–7, 9–20 and 22 are ported (171 results: 156 ✅ · 5 ⚠️ ·
+7 ❌ · 3 🎲; see [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md)). The chapter
+numbers below are this plan's provisional ones; the scripts follow the book's table of contents.
+The plan is kept as written. A Stata Press book on GLMs and their extensions; the port re-fits the
 examples of the authors' 18 topic do-files with StatsPAI (`sp.glm` and the count, ordered and
 multinomial models) and checks them against the same do-files run in Stata 18.
 

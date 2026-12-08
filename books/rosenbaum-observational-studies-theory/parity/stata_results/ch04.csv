@@ -1,0 +1,46 @@
+id,term,b,se
+ex4_3_counts,n_B,                  206,0
+ex4_3_counts,n_N,                 3919,0
+ex4_3_counts,n_P,                  502,0
+ex4_3_counts,age1_B,                   29,0
+ex4_3_counts,age1_N,                  459,0
+ex4_3_counts,age1_P,                   19,0
+ex4_3_counts,age2_B,                   61,0
+ex4_3_counts,age2_N,                  802,0
+ex4_3_counts,age2_P,                   74,0
+ex4_3_counts,age3_B,                   67,0
+ex4_3_counts,age3_N,                 1033,0
+ex4_3_counts,age3_P,                  138,0
+ex4_3_counts,age4_B,                   49,0
+ex4_3_counts,age4_N,                 1625,0
+ex4_3_counts,age4_P,                  271,0
+ex4_3_counts,smoke1_B,                   92,0
+ex4_3_counts,smoke1_N,                  364,0
+ex4_3_counts,smoke1_P,                  133,0
+ex4_3_counts,smoke2_B,                   17,0
+ex4_3_counts,smoke2_N,                  102,0
+ex4_3_counts,smoke2_P,                   13,0
+ex4_3_counts,smoke3_B,                   97,0
+ex4_3_counts,smoke3_N,                 3453,0
+ex4_3_counts,smoke3_P,                  356,0
+ex4_3_ps,age,-.0248518648771237985, .0059847103818812001
+ex4_3_ps,female,-.8798297905464178559, .1888766925034724986
+ex4_3_ps,education,-.1242857906590098954, .0682949488883169975
+ex4_3_ps,smokenow,-1.164934183835937054, .0914403046443770934
+ex4_3_ps,smokeQuit, 1.002756127675382913, .2175340706033392912
+ex4_3_ps,bpRX, .1842800295421483936, .1976613231113791003
+ex4_3_ps,bmi,-.0101807321796787993, .0126916792719852997
+ex4_3_ps,vigor, .4501196289367808134, .1609987045311634113
+ex4_3_ps,waisthip, 1.719873562294444103, 1.297014388485119074
+ex4_3_ps,_cons, .1734241950989892089,  1.11410509579732997
+ex4_3_ps,_N,                 4125,
+ex4_3_tab,age, .8249110751258994512,0
+ex4_3_tab,female, .1159412373336478064,0
+ex4_3_tab,education, .4119114109921873101,0
+ex4_3_tab,bmi, .9670944618826788908,0
+ex4_3_tab,waisthip, .1548456985097355076,0
+ex4_3_tab,vigor,   .20113455582361911,0
+ex4_3_tab,smokenow, .7601462710749857798,0
+ex4_3_tab,smokeQuit, .4517503986543018879,0
+ex4_3_tab,bpRX, .6587492701040882359,0
+ex4_3_tab,p, .7525653412464704539,0

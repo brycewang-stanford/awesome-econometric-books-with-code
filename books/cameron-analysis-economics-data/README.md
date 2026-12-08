@@ -1,13 +1,90 @@
-# Cameron, *Analysis of Economics Data* — data and original code
+# Cameron, *Analysis of Economics Data* — in StatsPAI
 
 <img src="cover.jpg" alt="Cover of Analysis of Economics Data" width="180" align="right">
 
 A. Colin Cameron, *Analysis of Economics Data: An Introduction to Econometrics* (2022).
 <https://cameron.econ.ucdavis.edu/aed/>
 
-**Status: groundwork only.** The book's data and the authors' code are in place; the StatsPAI version of its examples and the check against Stata 18 are not written yet.
+The author's Stata do-files, chapter by chapter, are re-run with
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
+against Stata 18, one number at a time. Chapter 13, which has no do-file,
+follows the metricsAI Python notebook that the book's site links to.
 
-**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+**Parity with Stata: 358 of 361 results identical, 1 within 1e-2, and 2
+Bayesian posterior means within Monte Carlo error; none differ.** Full
+report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
+Chinese):
+[`StatsPAI问题汇总-cameron-analysis-economics-data-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-cameron-analysis-economics-data-done.md).
+The porting plan is in [`PORTING.md`](PORTING.md).
+
+## Run it
+
+```bash
+pip install statspai jupytext
+python aed_data.py                 # downloads the book's data once
+python ch08_case_studies_bivariate.py   # or open notebooks/ch08_case_studies_bivariate.ipynb
+```
+
+The Stata reference run reads the same files from the cache
+(`stata/aed_setup.do`). Chapters 3, 6 and 16 simulate data: the scripts
+draw the random numbers once with NumPy and write them to
+`~/.cache/aed-data/csv/`, and the do-files read them, so run those
+scripts before their do-files.
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 1–2 | [Univariate data summary](ch02_univariate_summary.py) | [ipynb](notebooks/ch02_univariate_summary.ipynb) | [do](stata/ch02.do) | 14/14 ✅ |
+| 3 | [The sample mean](ch03_sample_mean.py) | [ipynb](notebooks/ch03_sample_mean.ipynb) | [do](stata/ch03.do) | 5/5 ✅ |
+| 4 | [Statistical inference for the mean](ch04_inference_mean.py) | [ipynb](notebooks/ch04_inference_mean.ipynb) | [do](stata/ch04.do) | 12/12 ✅ |
+| 5 | [Bivariate data summary](ch05_bivariate_summary.py) | [ipynb](notebooks/ch05_bivariate_summary.ipynb) | [do](stata/ch05.do) | 19/19 ✅ |
+| 6 | [The least squares estimator](ch06_least_squares.py) | [ipynb](notebooks/ch06_least_squares.ipynb) | [do](stata/ch06.do) | 8/8 ✅ |
+| 7 | [Inference for bivariate regression](ch07_inference_bivariate.py) | [ipynb](notebooks/ch07_inference_bivariate.ipynb) | [do](stata/ch07.do) | 11/11 ✅ |
+| 8 | [Case studies for bivariate regression](ch08_case_studies_bivariate.py) | [ipynb](notebooks/ch08_case_studies_bivariate.ipynb) | [do](stata/ch08.do) | 29/29 ✅ |
+| 9 | [Models with natural logarithms](ch09_logs.py) | [ipynb](notebooks/ch09_logs.ipynb) | [do](stata/ch09.do) | 13/13 ✅ |
+| 10 | [Data summary for multiple regression](ch10_multiple_summary.py) | [ipynb](notebooks/ch10_multiple_summary.ipynb) | [do](stata/ch10.do) | 12/12 ✅ |
+| 11 | [Inference for multiple regression](ch11_inference_multiple.py) | [ipynb](notebooks/ch11_inference_multiple.ipynb) | [do](stata/ch11.do) | 8/8 ✅ |
+| 12 | [Further topics in multiple regression](ch12_further_topics.py) | [ipynb](notebooks/ch12_further_topics.ipynb) | [do](stata/ch12.do) | 14 ✅ · 2 🎲 |
+| 13 | [Case studies for multiple regression](ch13_case_studies_multiple.py) | [ipynb](notebooks/ch13_case_studies_multiple.ipynb) | [do](stata/ch13.do) | 26/26 ✅ |
+| 14 | [Regression with indicator variables](ch14_indicators.py) | [ipynb](notebooks/ch14_indicators.ipynb) | [do](stata/ch14.do) | 47/47 ✅ |
+| 15 | [Regression with transformed variables](ch15_transformed.py) | [ipynb](notebooks/ch15_transformed.ipynb) | [do](stata/ch15.do) | 32/32 ✅ |
+| 16 | [Checking the model and data](ch16_checking_model.py) | [ipynb](notebooks/ch16_checking_model.ipynb) | [do](stata/ch16.do) | 39 ✅ · 1 ⚠️ |
+| 17 | [Panel data, time series data, causation](ch17_panel_ts_causation.py) | [ipynb](notebooks/ch17_panel_ts_causation.ipynb) | [do](stata/ch17.do) | 69/69 ✅ |
+
+What the differences are:
+
+- 🎲 `sec12_8_bayes_k`, `sec12_8_bayes`: Bayesian regressions
+  (`bayes: regress`) with Stata's default priors; Stata samples by
+  adaptive Metropolis–Hastings and `sp.bayes_regress` by Gibbs sampling,
+  so the posterior means agree within Monte Carlo error, not exactly.
+- ⚠️ `sec16_8_av`: the added-variable regression of residuals on
+  residuals; the slope and the standard errors match to 1e-15, but the
+  constant is zero up to rounding on both sides (2e-16 against −6e-17).
+
+How the port differs from the book:
+
+- **Simulations** (Chapters 3, 6, 16): the book draws in Stata with
+  `set seed`; here the draws come from NumPy and Stata reads them, so the
+  simulated numbers are not the book's. The book's saved simulation
+  results (`cointossmeans`, `generatedregressions`, `censusregressions`)
+  are used as they are.
+- **Chapter 13** has no do-file; [`stata/ch13.do`](stata/ch13.do) was
+  written from the notebook's pyfixest calls (HC1 → `vce(robust)`, NW →
+  `newey`, CRV1 → `vce(cluster)`, IV HC1 → `ivregress 2sls, vce(robust)
+  small`).
+- **Workarounds for StatsPAI 1.47.0** (both fixed on StatsPAI main, not
+  yet released): `sp.panel` refuses a time variable that is also a
+  regressor (`season` in Chapter 17), so a copy of it is passed as
+  `time=`; `sp.xtsum` fails when the panel id is among the variables, so
+  the id is summarized through a copy. Clustered standard errors after
+  `sp.panel` use `ssc="stata"` to get Stata's G/(G − 1) factor.
+
+Not covered: `lowess` (Figure 5.7; StatsPAI has no LOWESS smoother), the
+figures and plots (box plots, histograms, `rvpplot`, `cprplot`, `avplot`;
+the numbers behind the diagnostic plots are compared), the tables of
+critical values and approximations (`invttail`, `invFtail`, ln(1 + x) ≈ x),
+`xtdescribe`, and the exercises' data sets.
 
 ## Data
 
@@ -105,4 +182,5 @@ Main text (Chapters 1–17), in the order of first use, then the exercises:
 
 ## Gaps
 
-None known.
+None known for the main text. The exercises' data sets are downloaded but
+not used.

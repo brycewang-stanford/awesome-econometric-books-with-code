@@ -1,4 +1,4 @@
-# Cryer and Chan, *Time Series Analysis with Applications in R* — data and original code
+# Cryer and Chan, *Time Series Analysis with Applications in R* — in StatsPAI
 
 <img src="cover.jpg" alt="Cover of Time Series Analysis with Applications in R" width="180" align="right">
 
@@ -7,18 +7,100 @@ in R* (2nd ed., Springer, 2008).
 [Authors' book page](https://homepage.stat.uiowa.edu/~kchan/TSA.htm)
 · R package [TSA](https://cran.r-project.org/package=TSA)
 
-**Status: groundwork only.** The book's data and the authors' code are in
-place; the StatsPAI version of its examples and the check against Stata 18 are
-not written yet.
+The authors' R scripts (`chap3.R`, `chap6.R`–`chap15.R`) are re-run with
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 1.47.0 and checked
+against Stata 18, one number at a time.
 
-**Porting plan:** [`PORTING.md`](PORTING.md) lists the chapters to write, each example with its original code, data, StatsPAI function and Stata command, and this book's pitfalls. The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
+**Parity with Stata: 111 of 113 results identical, 0 within 1e-2, 2 differ
+(both GARCH fits, each one explained: one is a StatsPAI constraint, the other
+a model that is not identified).** Full report:
+[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
+[`StatsPAI问题汇总-cryer-chan-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-cryer-chan-time-series-done.md).
 
-## Data
+## Run it
 
 ```bash
 pip install -r ../../requirements.txt
-python tsa_data.py      # downloads the data once into ~/.cache/tsa-data
+python tsa_data.py             # downloads the data once and writes CSV copies for Stata
+python ch06_specification.py   # or open notebooks/ch06_specification.ipynb
 ```
+
+For the Stata reference run, run a chapter's script before its do-file:
+the series the book draws with R's random numbers (Chapters 7, 11–14) are
+drawn here with NumPy and written to `~/.cache/tsa-data/sim/` (or
+`$TSA_CACHE/sim/`), where the do-file reads them. Then, from
+[`stata/`](stata/), `stata-mp -b do ch06.do`, and from the repository root
+`python tools/compare.py books/cryer-chan-time-series`.
+
+## Chapters
+
+| Ch. | Topic | Notebook | Stata | Parity |
+|---:|---|---|---|:-:|
+| 3 | [Trends](ch03_trends.py) | [ipynb](notebooks/ch03_trends.ipynb) | [do](stata/ch03.do) | 6/6 ✅ |
+| 6 | [Model specification](ch06_specification.py) | [ipynb](notebooks/ch06_specification.ipynb) | [do](stata/ch06.do) | 18/18 ✅ |
+| 7 | [Parameter estimation](ch07_estimation.py) | [ipynb](notebooks/ch07_estimation.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
+| 8 | [Model diagnostics](ch08_diagnostics.py) | [ipynb](notebooks/ch08_diagnostics.ipynb) | [do](stata/ch08.do) | 9/9 ✅ |
+| 9 | [Forecasting](ch09_forecasting.py) | [ipynb](notebooks/ch09_forecasting.ipynb) | [do](stata/ch09.do) | 4/4 ✅ |
+| 10 | [Seasonal models](ch10_seasonal.py) | [ipynb](notebooks/ch10_seasonal.ipynb) | [do](stata/ch10.do) | 8/8 ✅ |
+| 11 | [Time series regression models](ch11_regression.py) | [ipynb](notebooks/ch11_regression.ipynb) | [do](stata/ch11.do) | 10/10 ✅ |
+| 12 | [Models of heteroscedasticity (GARCH)](ch12_garch.py) | [ipynb](notebooks/ch12_garch.ipynb) | [do](stata/ch12.do) | 18 ✅ · 2 ❌ |
+| 13 | [Introduction to spectral analysis](ch13_spectral.py) | [ipynb](notebooks/ch13_spectral.ipynb) | [do](stata/ch13.do) | 2/2 ✅ |
+| 14 | [Estimating the spectrum](ch14_spectral_estimation.py) | [ipynb](notebooks/ch14_spectral_estimation.ipynb) | [do](stata/ch14.do) | 16/16 ✅ |
+| 15 | [Threshold models](ch15_threshold.py) | [ipynb](notebooks/ch15_threshold.ipynb) | [do](stata/ch15.do) | 4/4 ✅ |
+
+What the differences are:
+
+- ❌ `ex12_30_m2`: **StatsPAI difference** — `sp.garch` keeps the ARCH and
+  GARCH coefficients non-negative. The GARCH(1,2) of the CREF returns stops
+  on that boundary (α₁ = 3e-14, log likelihood −481.8297, with a warning);
+  Stata's unconstrained maximum has α₁ = −0.0045 (−481.8246).
+- ❌ `ex12_23_g22`: **not identified** — a GARCH(2,2) fitted to a simulated
+  GARCH(1,1). `sp.garch` stops with β₂ = 0 on the boundary; Stata's `arch`
+  reports a non-concave likelihood and does not converge in 100 iterations.
+
+**Choices made in the port** (decided here, not by the book):
+
+- R's random draws cannot be reproduced in Python, so every simulated series
+  is drawn with NumPy (seeds in the scripts) and the same draws go to Stata.
+  Those results agree between StatsPAI and Stata but not with the book's
+  printed numbers.
+- Stata `arima` and `arch` run with Newton–Raphson, tight tolerances and OIM
+  standard errors (`$tight` in [`stata/tsa_setup.do`](stata/tsa_setup.do));
+  the scripts ask `sp.arima` for `vce="oim"`.
+- The hare series has 31 observations, and Stata's `pac` allows at most 12
+  lags there, so its ACF and PACF are compared at 12 lags (R shows 14).
+- The ADF tests use fixed lag orders (0 and 8) instead of the `ar()` choice
+  of the book.
+- The TAR model of Chapter 15 searches the threshold with 20% trimming:
+  Stata's `threshold` refuses the book's 10% (and 15%) here. The minimum lies
+  well inside, and `sp.threshold` finds the same threshold at 10%, 15% and 20%.
+- The 48-step CO₂ forecasts (Chapter 10) compare point forecasts only: after
+  differencing, Stata's `predict, mse` is the variance of the differenced
+  series.
+- The CREF GARCH fits have no mean, like tseries' `garch`; tseries starts the
+  variance recursion differently and reports outer-product standard errors,
+  so the GARCH estimates here differ from the book's.
+
+## Not covered
+
+- **Chapters 1, 2 and 4**: plots and simulated paths, no estimates.
+  **Chapter 5**: its only estimate is `BoxCox.ar` (no StatsPAI function).
+- **No StatsPAI function**: the extended ACF (`eacf`), best subset ARMA
+  (`armasubsets`), `ar()` with AIC order selection, conditional sum of
+  squares (`method="CSS"`), the model-based bootstrap (`arima.boot`),
+  theoretical ACFs and spectra (`ARMAacf`, `ARMAspec`), transfer-function
+  intervention models and outlier detection (`arimax`, `detectAO`,
+  `detectIO`), regressors in the GARCH mean equation, the flat Daniell
+  kernel, Tsay's test and `tlrt`, TAR models with different orders in the
+  two regimes, and TAR skeletons, simulation and forecasts.
+- **Subset ARMA** (`fixed=`; Exhibits 8.5, 11.18–11.19, 11.22): StatsPAI
+  1.47.0 cannot fit them (the next release can).
+- The Bartlett bands of the ACF (`sp.corrgram` does not return them), the
+  Monte Carlo studies of Chapters 11 and 13, and every plot.
+
+Each script lists what it leaves out at the top.
+
+## Data
 
 ```python
 from tsa_data import read
@@ -29,7 +111,9 @@ co2 = read("co2")       # monthly CO2 at Alert, Canada, indexed by R's time (199
 R package TSA. [`tsa_data.py`](tsa_data.py) downloads its 53 `.rda` files
 from the GitHub mirror of CRAN, pinned to release 1.3.1, and reads them with
 the `rdata` package (no R needed); time series keep their dates (index
-`time`, frequency in `df.attrs["frequency"]`). `hkrate` (Chapter 12), which
+`time`, frequency in `df.attrs["frequency"]`). `python tsa_data.py` also
+writes CSV copies of the series the do-files use to `~/.cache/tsa-data/csv/`.
+`hkrate` (Chapter 12), which
 is not in the package, comes from Chan's page. The same data are also posted
 there as `.dat` text files (`Datasets.zip`), without their dates.
 

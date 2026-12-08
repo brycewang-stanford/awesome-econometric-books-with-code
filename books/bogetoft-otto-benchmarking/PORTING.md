@@ -1,6 +1,11 @@
 # Porting plan: Bogetoft and Otto, *Benchmarking with DEA, SFA, and R*
 
-Status: not started. The book teaches efficiency measurement by data envelopment analysis (DEA)
+Status: **done** (2026-12-08): 11 results, 10 ✅ · 1 ❌ (`ex7_2_milk`, StatsPAI Hessian step), see
+[`parity/PARITY.md`](parity/PARITY.md). SFA only, as decided below; ex7_1 also exports the LR test
+and log likelihood (`ex7_1_sigma`); the optional milkProd fit is done; an extra cost frontier on
+`pigdata` (`ex7_3_pigcost`, not from the help pages) was added. Plan as written before the port:
+
+The book teaches efficiency measurement by data envelopment analysis (DEA)
 and stochastic frontier analysis (SFA) with the authors' R package Benchmarking. StatsPAI has SFA
 (`sp.frontier`) but no DEA, so the checkable port is the SFA part; the DEA examples, most of the
 book, can only be documented unless a decision is taken to add an unchecked or Mata-checked DEA
