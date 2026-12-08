@@ -53,13 +53,7 @@ from scipy import stats
 from ts_data import read
 from tsfit import scalars, arch_fit
 
-PARITY_NOTES = {
-    "sec7_3_garch": "same log likelihood (7114.0659) on both sides; the likelihood is flat, so the estimates differ "
-                    "by up to 4e-5 (relative) and the numerical-Hessian standard errors by up to 1e-3",
-    "sec7_3_garch_t": "estimates match to 3e-5 (same log likelihood, 7218.6896); StatsPAI difference in the standard "
-                      "error of omega (1.9e-6): 6e-14 against Stata's 7.7e-7, the Hessian's difference step "
-                      "(1e-7) being larger than omega itself",
-}
+PARITY_NOTES = {}
 
 PROBS = (0.95, 0.99)
 

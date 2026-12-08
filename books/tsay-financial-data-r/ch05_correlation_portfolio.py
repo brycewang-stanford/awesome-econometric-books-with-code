@@ -50,9 +50,9 @@ from ts_data import read
 from tsfit import scalars, arch_fit, arima_fit
 
 PARITY_NOTES = {
-    "sec5_2_csco": "StatsPAI difference: sp.garch stops at a lower local maximum (log likelihood 5867.340, "
-                   "alpha 0.082, beta 0.895); Stata's arch reaches 5868.173 (alpha 0.030, beta 0.962)",
-    "sec5_2_cor": "follows from sec5_2_csco: the CSCO volatility enters the correlation",
+    "sec5_2_cor": "built from the GARCH volatilities of CSCO, CAT, their sum and their difference, each fitted "
+                  "on a flat likelihood with the same log likelihood on both sides; their small differences add up "
+                  "to 1.4e-4 (relative) in the correlations",
     "sec5_4_ar3_garch": "StatsPAI difference: Stata's maximum has alpha + beta = 1.0005, outside the region "
                         "alpha + beta < 1 that sp.garch enforces; sp.garch stops at alpha + beta = 1 with a log "
                         "likelihood of -1270.14 against Stata's -1263.07",

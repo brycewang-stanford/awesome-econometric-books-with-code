@@ -59,12 +59,8 @@ from af_data import read
 from affit import arch_fit, scalars
 
 PARITY_NOTES = {
-    k: "StatsPAI problem, fixed on StatsPAI main but not released (CHANGELOG [Unreleased], 'sp.garch standard "
-       "errors when omega is small'): estimates and log likelihood agree with Stata; with omega about 3e-6 the "
-       "numerical Hessian's step floor (1e-2 times 1e-4) is a third of omega, so the observed-information "
-       "standard errors of omega, alpha and beta are 14-36% too small. On the returns times 100 sp.garch's "
-       "standard errors equal Stata's, and StatsPAI main (6bd6a3677) gives Stata's on these returns too"
-    for k in ("ex7_3_garch", "ex7_3_garch_t")
+    "ex7_3_garch_t": "estimates and observed-information standard errors agree with Stata to 1.3e-4 (relative); "
+                     "StatsPAI 1.48.0 fixed the standard errors when omega is small (about 3e-6 here)",
 }
 
 # %% [markdown]

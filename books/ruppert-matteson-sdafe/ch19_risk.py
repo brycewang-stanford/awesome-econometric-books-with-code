@@ -44,12 +44,7 @@ from sdfit import scalars, arch_fit
 
 warnings.filterwarnings("ignore")
 
-PARITY_NOTES = {
-    "ex19_2_garch_t": "StatsPAI difference: estimates and log likelihood (3215.9126) match Stata; sp.garch's "
-                      "observed-information standard errors of omega, alpha and beta are too small (se(beta) "
-                      "0.01158 against 0.01695); an independent numerical Hessian of the same likelihood gives "
-                      "Stata's 0.01695",
-}
+PARITY_NOTES = {}
 
 # %%
 r = frame("SP500").r500.to_numpy(float)[2783 - 1000:2783]

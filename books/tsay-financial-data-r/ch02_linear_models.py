@@ -62,14 +62,6 @@ from ts_data import read
 from tsfit import Fit, scalars, arima_fit, sm_fit, fcast_fit, lb
 
 PARITY_NOTES = {
-    "sec2_6_dsp5_ar2": "StatsPAI difference: with the time trend 1..14661 as a regressor sp.arima stops before the "
-                       "maximum (trend -7.166e-9 vs -7.204e-9); with the trend divided by 1000 it matches Stata",
-    "sec2_6_vix": "estimates and standard errors match; sp.arima's n counts the 496 undifferenced observations, "
-                  "Stata's e(N) the 495 that enter the likelihood",
-    "sec2_8_ko": "estimates and standard errors match; sp.arima's n counts the 107 undifferenced observations, "
-                 "Stata's e(N) the 102 left after the regular and the seasonal difference",
-    "sec2_8_ko100": "estimates and standard errors match; sp.arima's n is 100, Stata's e(N) the 95 differenced "
-                    "observations",
     "sec2_8_dec_sar": "estimates match; observed-information standard errors from two numerical Hessians "
                       "differ by about 1e-3 (relative)",
     "sec2_8_dec_sar_nomean": "estimates match; observed-information standard errors from two numerical Hessians "

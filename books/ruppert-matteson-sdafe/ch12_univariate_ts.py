@@ -55,10 +55,6 @@ PARITY_NOTES = {
     "ex12_6_rf_grid": "multimodal ARMA likelihoods: for ARMA(1,2) and ARMA(2,2) sp.arima (StatsPAI 1.48.0) "
                       "stops at a higher maximum than Stata's arima (647.689 against 647.663, 649.178 against "
                       "648.557); the other six log likelihoods agree",
-    "ex12_6_rf_ari": "estimates and standard errors match; sp.arima's n counts the 516 undifferenced observations, "
-                     "Stata's e(N) the 515 that enter the likelihood",
-    "ex12_8_arima111": "estimates and standard errors match; sp.arima's n counts the 491 undifferenced observations, "
-                       "Stata's e(N) the 490 that enter the likelihood",
 }
 
 

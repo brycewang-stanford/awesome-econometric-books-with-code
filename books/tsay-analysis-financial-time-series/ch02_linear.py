@@ -49,8 +49,6 @@ from af_data import read
 from affit import Fit, arima_fit, lb, scalars
 
 PARITY_NOTES = {
-    "sec2_8_jnj": "estimates and standard errors match; sp.arima's n counts the 84 undifferenced observations, "
-                  "Stata's e(N) the 79 left after the regular and the seasonal difference",
     "sec2_8_dec_sar": "estimates match to 4e-6; observed-information standard errors from two numerical Hessians "
                       "differ by about 1e-3 (relative)",
     "sec2_8_dec_sar_nomean": "estimates match to 1e-6; observed-information standard errors from two numerical "

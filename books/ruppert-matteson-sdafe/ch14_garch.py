@@ -51,8 +51,8 @@ from sdfit import arima_fit, arch_fit
 warnings.filterwarnings("ignore")
 
 PARITY_NOTES = {
-    k: "StatsPAI difference: estimates and log likelihood match Stata; the observed-information standard errors of the variance parameters (omega, alpha, beta) are smaller in sp.garch. A central-difference Hessian of the same likelihood, written out independently, reproduces Stata's standard errors (BMW AR(1)-GARCH(1,1): se(beta) 0.01573 against sp.garch's 0.01395); sp.garch agrees with Stata only without ar= and with normal errors"
-    for k in ["ex14_1_bmw_norm", "ex14_1_bmw_t", "ex14_5_sp500"]
+    "ex14_5_sp500": "estimates agree with Stata to 8e-5 and the observed-information standard errors to 1.2e-4 "
+                    "(relative; StatsPAI 1.48.0, whose sp.garch standard errors with ar= or t errors are Stata's)",
 }
 PARITY_NOTES.update({
     "ex14_3_tbill": "StatsPAI difference: Stata's maximum (log likelihood -219.846) has alpha + beta = 1.245 and a "

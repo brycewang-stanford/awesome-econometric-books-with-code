@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**94 ✅ · 6 ⚠️ · 5 ❌**
+**97 ✅ · 6 ⚠️ · 2 ❌**
 
 ## ch01_financial_data
 
@@ -45,12 +45,12 @@ relative differences over the terms of the example (constant included).
 | `sec2_6_adf_gdp` | scalar | 1 | 9.0e-14 |  |  | ✅ |  |
 | `sec2_6_adf_sp5_l2` | scalar | 1 | 1.2e-10 |  |  | ✅ |  |
 | `sec2_6_adf_sp5_l15` | scalar | 1 | 3.2e-11 |  |  | ✅ |  |
-| `sec2_6_dsp5_ar2` | Fit | 5 | 3.0e-06 | 1.4e-07 | 14661 | ✅ | StatsPAI difference: with the time trend 1..14661 as a regressor sp.arima stops before the maximum (trend -7.166e-9 vs -7.204e-9); with the trend divided by 1000 it matches Stata |
-| `sec2_6_vix` | Fit | 2 | 7.3e-08 | 6.6e-08 | 496 ≠ Stata | ❌ | estimates and standard errors match; sp.arima's n counts the 496 undifferenced observations, Stata's e(N) the 495 that enter the likelihood |
+| `sec2_6_dsp5_ar2` | Fit | 5 | 3.0e-06 | 1.4e-07 | 14661 | ✅ |  |
+| `sec2_6_vix` | Fit | 2 | 7.3e-08 | 6.6e-08 | 495 | ✅ |  |
 | `sec2_6_vix_lb` | Fit | 2 | 1.8e-09 | 0 |  | ✅ |  |
-| `sec2_8_ko` | Fit | 3 | 2.0e-07 | 5.8e-07 | 107 ≠ Stata | ❌ | estimates and standard errors match; sp.arima's n counts the 107 undifferenced observations, Stata's e(N) the 102 left after the regular and the seasonal difference |
+| `sec2_8_ko` | Fit | 3 | 2.0e-07 | 5.8e-07 | 102 | ✅ |  |
 | `sec2_8_ko_lb` | Fit | 2 | 7.9e-07 | 0 |  | ✅ |  |
-| `sec2_8_ko100` | Fit | 3 | 1.9e-07 | 5.8e-07 | 100 ≠ Stata | ❌ | estimates and standard errors match; sp.arima's n is 100, Stata's e(N) the 95 differenced observations |
+| `sec2_8_ko100` | Fit | 3 | 1.9e-07 | 5.8e-07 | 95 | ✅ |  |
 | `sec2_8_ko_forecast` | Fit | 7 | 1.4e-07 | 9.3e-06 |  | ✅ |  |
 | `sec2_8_ko_earnings` | Fit | 14 | 9.7e-06 | 0 |  | ✅ |  |
 | `sec2_8_jan` | EconometricResults | 2 | 1.7e-14 | 1.5e-14 | 468 | ✅ |  |
@@ -100,11 +100,11 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec5_2_csco` | Fit | 4 | 4.2e-05 | 4.8e-05 | 2515 | ✅ | StatsPAI difference: sp.garch stops at a lower local maximum (log likelihood 5867.340, alpha 0.082, beta 0.895); Stata's arch reaches 5868.173 (alpha 0.030, beta 0.962) |
+| `sec5_2_csco` | Fit | 4 | 4.2e-05 | 4.8e-05 | 2515 | ✅ |  |
 | `sec5_2_cat` | Fit | 4 | 6.6e-06 | 3.1e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
 | `sec5_2_xp` | Fit | 4 | 5.3e-06 | 3.2e-05 | 2515 | ✅ |  |
 | `sec5_2_xm` | Fit | 4 | 1.9e-05 | 1.5e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
-| `sec5_2_cor` | Fit | 5 | 1.4e-04 | 0 |  | ⚠️ | follows from sec5_2_csco: the CSCO volatility enters the correlation |
+| `sec5_2_cor` | Fit | 5 | 1.4e-04 | 0 |  | ⚠️ | built from the GARCH volatilities of CSCO, CAT, their sum and their difference, each fitted on a flat likelihood with the same log likelihood on both sides; their small differences add up to 1.4e-4 (relative) in the correlations |
 | `sec5_3_xp` | Fit | 4 | 4.7e-06 | 2.1e-05 | 2515 | ✅ |  |
 | `sec5_3_xm` | Fit | 4 | 9.3e-06 | 7.9e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
 | `sec5_3_sp5` | Fit | 4 | 2.5e-05 | 8.4e-06 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
@@ -130,11 +130,11 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec7_3_garch` | Fit | 4 | 4.0e-05 | 2.0e-05 | 2515 | ✅ | same log likelihood (7114.0659) on both sides; the likelihood is flat, so the estimates differ by up to 4e-5 (relative) and the numerical-Hessian standard errors by up to 1e-3 |
+| `sec7_3_garch` | Fit | 4 | 4.0e-05 | 2.0e-05 | 2515 | ✅ |  |
 | `sec7_3_forecast` | Fit | 3 | 2.0e-06 | 0 |  | ✅ |  |
 | `sec7_3_risk` | Fit | 4 | 2.2e-06 | 0 |  | ✅ |  |
 | `sec7_3_var_sp` | Fit | 2 | 2.2e-06 | 0 |  | ✅ |  |
-| `sec7_3_garch_t` | Fit | 5 | 3.2e-05 | 9.3e-05 | 2515 | ✅ | estimates match to 3e-5 (same log likelihood, 7218.6896); StatsPAI difference in the standard error of omega (1.9e-6): 6e-14 against Stata's 7.7e-7, the Hessian's difference step (1e-7) being larger than omega itself |
+| `sec7_3_garch_t` | Fit | 5 | 3.2e-05 | 9.3e-05 | 2515 | ✅ |  |
 | `sec7_3_forecast_t` | Fit | 3 | 2.8e-06 | 0 |  | ✅ |  |
 | `sec7_3_risk_t` | Fit | 4 | 3.7e-06 | 0 |  | ✅ |  |
 | `sec7_3_15day` | Fit | 7 | 8.5e-06 | 0 |  | ✅ |  |

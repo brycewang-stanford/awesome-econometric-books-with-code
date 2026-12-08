@@ -49,7 +49,9 @@ def scalars(**values) -> Fit:
 
 
 def arima_fit(r) -> Fit:
-    """An ``sp.arima`` result in ``parima``'s order and names."""
+    """An ``sp.arima`` result in ``parima``'s order and names. N is
+    ``n_used`` (StatsPAI 1.48.0): the observations left after differencing,
+    Stata's ``e(N)``."""
     p, s = r.params, r.std_errors
     exog = [k for k in p.index if k in (r.exog_names or [])]
     groups = [
@@ -70,7 +72,7 @@ def arima_fit(r) -> Fit:
     b.append(sig)
     se.append(float(s["sigma2"]) / (2 * sig))
     names.append("sig")
-    return Fit(pd.Series(b, index=names), pd.Series(se, index=names), nobs=int(r.n))
+    return Fit(pd.Series(b, index=names), pd.Series(se, index=names), nobs=int(getattr(r, "n_used", r.n)))
 
 
 def arch_fit(r) -> Fit:

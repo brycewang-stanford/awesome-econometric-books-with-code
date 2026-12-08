@@ -7,11 +7,10 @@ Ruey S. Tsay, *An Introduction to Analysis of Financial Data with R*
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 86 of 105 results identical, 11 within 1e-2, 8 differ
-(each one explained; 4 of the 8 are StatsPAI GARCH problems, 3 are only the
-observation count of a differenced ARIMA).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-tsay-financial-data-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-financial-data-r-done.md).
+**Parity with Stata (StatsPAI 1.48.0): 97 of 105 results identical, 6
+within 1e-2, 2 differ (both explained: `sp.garch` stops on the α + β = 1
+boundary).** Full report:
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -36,37 +35,32 @@ kept unchanged in [`original/`](original/).
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 1 | [Financial data and their properties](ch01_financial_data.py) | [ipynb](notebooks/ch01_financial_data.ipynb) | [do](stata/ch01.do) | 7/7 ✅ |
-| 2 | [Linear models for financial time series](ch02_linear_models.py) | [ipynb](notebooks/ch02_linear_models.ipynb) | [do](stata/ch02.do) | 35 ✅ · 3 ⚠️ · 3 ❌ |
+| 2 | [Linear models for financial time series](ch02_linear_models.py) | [ipynb](notebooks/ch02_linear_models.ipynb) | [do](stata/ch02.do) | 39 ✅ · 2 ⚠️ |
 | 4 | [Asset volatility and volatility models](ch04_volatility.py) | [ipynb](notebooks/ch04_volatility.ipynb) | [do](stata/ch04.do) | 23 ✅ · 3 ⚠️ |
-| 5 | [Applications of volatility models](ch05_correlation_portfolio.py) | [ipynb](notebooks/ch05_correlation_portfolio.ipynb) | [do](stata/ch05.do) | 8 ✅ · 4 ⚠️ · 4 ❌ |
+| 5 | [Applications of volatility models](ch05_correlation_portfolio.py) | [ipynb](notebooks/ch05_correlation_portfolio.ipynb) | [do](stata/ch05.do) | 13 ✅ · 1 ⚠️ · 2 ❌ |
 | 6 | [High-frequency financial data](ch06_high_frequency.py) | [ipynb](notebooks/ch06_high_frequency.ipynb) | [do](stata/ch06.do) | 4/4 ✅ |
-| 7 | [Value at risk and expected shortfall](ch07_risk.py) | [ipynb](notebooks/ch07_risk.ipynb) | [do](stata/ch07.do) | 9 ✅ · 1 ⚠️ · 1 ❌ |
+| 7 | [Value at risk and expected shortfall](ch07_risk.py) | [ipynb](notebooks/ch07_risk.ipynb) | [do](stata/ch07.do) | 11/11 ✅ |
 
 Chapter 3 (case studies of financial time series) has no script on the
 author's page and is not covered.
 
 What the differences are:
 
-- ❌ `sec5_2_csco`, `sec5_2_cor`: **StatsPAI difference** — `sp.garch` stops
-  at a lower local maximum of the GARCH(1,1) likelihood for CSCO (log
-  likelihood 5867.34 against Stata's 5868.17); the GARCH-based correlation
-  of CSCO and CAT inherits it.
 - ❌ `sec5_4_ar3_garch`, `sec5_4_ar3_garch_t`: **StatsPAI difference** —
   Stata's maximum has α + β = 1.0005; `sp.garch` enforces α + β < 1 and
   stops on the boundary at a point 7 log-likelihood units below the best
   one there.
-- ❌ `sec7_3_garch_t`: **StatsPAI difference** — the estimates match; the
-  standard error of ω (1.9e-6) is 6e-14 against Stata's 7.7e-7, because the
-  numerical Hessian's step is larger than ω.
-- ❌ `sec2_6_vix`, `sec2_8_ko`, `sec2_8_ko100`: estimates and standard
-  errors match; `sp.arima`'s `n` counts the observations before
-  differencing, Stata's `e(N)` those that enter the likelihood.
-- ⚠️ `sec2_6_dsp5_ar2`: **StatsPAI difference** — with a time trend
-  1…14661 as a regressor `sp.arima` stops just short of the maximum (the
-  trend coefficient differs by 0.5%); with the trend rescaled it matches.
-- ⚠️ the other eight: GARCH and seasonal ARIMA fits with the same log
-  likelihood on both sides, where the likelihood is flat; estimates differ
-  by at most 1e-4 and numerical-Hessian standard errors by at most 9e-3.
+- ⚠️ the six others (`sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`,
+  `sec4_7_garchm`, `sec4_8_egarch`, `sec4_9_gjr`, `sec5_2_cor`): GARCH and
+  seasonal ARIMA fits with the same log likelihood on both sides, where the
+  likelihood is flat; estimates differ by at most 1.4e-4 and
+  numerical-Hessian standard errors by at most 1e-3 (relative).
+
+StatsPAI 1.48.0 removed five differences of the 1.47.0 run: the CSCO
+GARCH now reaches Stata's maximum (`sec5_2_csco`), the trend regression
+reaches the maximum (`sec2_6_dsp5_ar2`), the standard error of a small ω is
+right (`sec7_3_garch_t`), and `n_used` gives Stata's `e(N)` for a
+differenced ARIMA (`sec2_6_vix`, `sec2_8_ko`, `sec2_8_ko100`).
 
 Not covered (no StatsPAI counterpart, listed in the notes on StatsPAI):
 IGARCH, APARCH, NGARCH and RiskMetrics; skew-t GARCH (`cond.dist="sstd"`);

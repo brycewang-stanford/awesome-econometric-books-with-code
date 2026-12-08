@@ -9,13 +9,8 @@ against Stata 18, one number at a time. This is not the same book as Tsay's
 *An Introduction to Analysis of Financial Data with R* (2012), which is in
 [`../tsay-financial-data-r/`](../tsay-financial-data-r/).
 
-**Parity with Stata: 86 of 95 results identical, 5 within 1e-2, 4 differ.
-Each difference is explained: 2 are a StatsPAI GARCH standard-error problem
-that is already fixed on StatsPAI main, 1 is the observation count of a
-differenced ARIMA, and 1 is a Heywood case where StatsPAI follows R's
-bound.** Full report: [`parity/PARITY.md`](parity/PARITY.md). Notes on
-StatsPAI, in Chinese:
-[`StatsPAI问题汇总-tsay-analysis-financial-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-analysis-financial-time-series-done.md).
+**Parity with Stata (StatsPAI 1.48.0): 90 of 95 results identical, 4
+within 1e-2, 1 differs: a Heywood case where StatsPAI follows R's bound.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -42,10 +37,10 @@ programs from the same page are kept unchanged in [`original/`](original/).
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 1 | [Financial time series and their characteristics](ch01_returns.py) | [ipynb](notebooks/ch01_returns.ipynb) | [do](stata/ch01.do) | 11/11 ✅ |
-| 2 | [Linear time series analysis and its applications](ch02_linear.py) | [ipynb](notebooks/ch02_linear.ipynb) | [do](stata/ch02.do) | 21 ✅ · 2 ⚠️ · 1 ❌ |
-| 3 | [Conditional heteroscedastic models](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 17 ✅ · 3 ⚠️ |
+| 2 | [Linear time series analysis and its applications](ch02_linear.py) | [ipynb](notebooks/ch02_linear.ipynb) | [do](stata/ch02.do) | 22 ✅ · 2 ⚠️ |
+| 3 | [Conditional heteroscedastic models](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 19 ✅ · 1 ⚠️ |
 | 6 | [Continuous-time models (estimating μ and σ)](ch06_continuous.py) | [ipynb](notebooks/ch06_continuous.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
-| 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 2 ✅ · 2 ❌ |
+| 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 3 ✅ · 1 ⚠️ |
 | 8 | [Multivariate time series analysis](ch08_multivariate.py) | [ipynb](notebooks/ch08_multivariate.ipynb) | [do](stata/ch08.do) | 12/12 ✅ |
 | 9 | [Principal component analysis and factor models](ch09_factor.py) | [ipynb](notebooks/ch09_factor.ipynb) | [do](stata/ch09.do) | 18 ✅ · 1 ❌ |
 | 11 | [State-space models and the Kalman filter](ch11_state_space.py) | [ipynb](notebooks/ch11_state_space.ipynb) | [do](stata/ch11.do) | 3/3 ✅ |
@@ -56,16 +51,6 @@ The reasons are given under "Not covered" below.
 
 What the differences are:
 
-- ❌ `ex7_3_garch`, `ex7_3_garch_t`: **a StatsPAI problem, already fixed on
-  StatsPAI main but not yet released.** On the daily IBM log returns ω is
-  about 3e-6, and the numerical Hessian of `sp.garch` 1.47.0 uses a step
-  floor that is a third of ω. As a result, the standard errors of ω, α and β
-  are 14–36% too small. The estimates and the log likelihood agree with
-  Stata's. StatsPAI main (6bd6a3677) gives Stata's standard errors.
-- ❌ `sec2_8_jnj`: the estimates and standard errors match. The two sides
-  count observations differently: `sp.arima`'s `n` counts the observations
-  before differencing (84), while Stata's `e(N)` counts those left after
-  the regular and seasonal differences (79).
 - ❌ `sec9_5_factor_bonds`: a Heywood case. `sp.factor` bounds the
   uniquenesses below at 0.005, as R's `factanal` does, and the 5-year bond
   sits on that bound. Stata has no such bound and puts that uniqueness at
@@ -75,10 +60,16 @@ What the differences are:
   neutral start in [`stata/ch03.do`](stata/ch03.do) it reaches StatsPAI's
   maximum. The standard error of the mean then differs by 1%, because the
   |z| term of the EGARCH puts a kink in the likelihood near the estimate.
-- ⚠️ the other four (`sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`,
-  `sec3_5_sp_ar3_garch`, `sec3_6_garchm`): the estimates agree to 4e-6 and
-  the log likelihoods are the same. The observed-information standard errors
-  come from two different numerical Hessians and agree to about 1e-3.
+- ⚠️ `sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`: the estimates agree to
+  4e-6 and the log likelihoods are the same. The observed-information
+  standard errors come from two different numerical Hessians and agree to
+  about 1e-3.
+- ⚠️ `ex7_3_garch_t`: estimates and standard errors agree to 1.3e-4
+  (relative).
+
+StatsPAI 1.48.0 removed three differences of the 1.47.0 run: the `sp.garch`
+standard errors when ω is small (`ex7_3_garch`, `ex7_3_garch_t`), and
+`n_used` gives Stata's `e(N)` for a differenced ARIMA (`sec2_8_jnj`).
 
 ## Not covered
 

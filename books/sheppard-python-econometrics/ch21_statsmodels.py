@@ -124,12 +124,8 @@ sec21_2_glm.summary()
 sunspots = read("sunspots")
 sec21_4_sarimax = sp.arima(sunspots["SUNACTIVITY"].to_numpy(), order=(1, 0, 0), seasonal_order=(0, 1, 0, 13))
 sec21_4_sarimax_ll = scalars(ll=sec21_4_sarimax.log_likelihood)
-sec21_4_sarimax_n = scalars(n=sec21_4_sarimax.n)
+sec21_4_sarimax_n = scalars(n=sec21_4_sarimax.n_used)  # Stata's e(N): after differencing
 sec21_4_sarimax.summary()
 
 # %%
-PARITY_NOTES = {
-    "sec21_4_sarimax_n": "N convention: sp.arima counts all 309 years (model_info['n_diffuse'] = 13 of them "
-                         "only start the seasonal difference and add nothing to the likelihood, as statsmodels' "
-                         "nobs); Stata's e(N) counts the 296 seasonal differences. The log likelihood is the same",
-}
+PARITY_NOTES = {}

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**57 ✅ · 1 ⚠️ · 1 ❌**
+**58 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch16_pandas
 
@@ -51,7 +51,7 @@ relative differences over the terms of the example (constant included).
 | `sec21_2_glm_fit` | Fit | 2 | 1.8e-16 | 0 |  | ✅ |  |
 | `sec21_4_sarimax` | ARIMAResult | 2 | 1.0e-07 | 9.7e-08 |  | ✅ |  |
 | `sec21_4_sarimax_ll` | Fit | 1 | 4.7e-16 | 0 |  | ✅ |  |
-| `sec21_4_sarimax_n` | Fit | 1 | 4.4e-02 | 0 |  | ❌ | N convention: sp.arima counts all 309 years (model_info['n_diffuse'] = 13 of them only start the seasonal difference and add nothing to the likelihood, as statsmodels' nobs); Stata's e(N) counts the 296 seasonal differences. The log likelihood is the same |
+| `sec21_4_sarimax_n` | Fit | 1 | 0 | 0 |  | ✅ |  |
 
 ## ch22_optimization
 

@@ -41,15 +41,7 @@ import statspai as sp
 from sd_data import frame
 from sdfit import scalars
 
-PARITY_NOTES = {
-    "ex11_3_quad": "StatsPAI difference: sp.nls stops before the minimum of the sum of squares (4.66855883 against "
-                   "Stata's 4.66855761; the parameters multiply T, T^2 and T^3, of very different scales)",
-    "ex11_3_cubic": "StatsPAI difference: sp.nls stops at a sum of squares of 0.536763, Stata's nl reaches 0.532142 "
-                    "(the parameter of T^4 is -4.3e-6); started from Stata's estimates sp.nls stays there, and a "
-                    "tighter tol= does not move it",
-    "ex11_3_spline": "StatsPAI difference: sp.nls stops before the minimum (sum of squares 0.50273630170 against "
-                     "Stata's 0.50273629963)",
-}
+PARITY_NOTES = {}
 
 # %% [markdown]
 # ## Bond prices: nonlinear least squares for the yield

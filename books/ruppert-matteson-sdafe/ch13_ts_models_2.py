@@ -52,11 +52,6 @@ from sdfit import Fit, scalars, arima_fit, fcast_fit, lb
 
 warnings.filterwarnings("ignore")
 
-PARITY_NOTES = {
-    k: "estimates and standard errors match; sp.arima's n counts the 168 undifferenced observations, Stata's e(N) "
-       "the 163 left after the regular and the seasonal difference"
-    for k in ["ex13_1_s111", "ex13_1_s011"]
-}
 
 
 def arima(y, order, **kw):

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**89 ✅ · 4 ⚠️ · 2 ❌**
+**90 ✅ · 4 ⚠️ · 1 ❌**
 
 ## ch01_returns
 
@@ -43,7 +43,7 @@ relative differences over the terms of the example (constant included).
 | `sec2_7_adf_gdp` | scalar | 1 | 9.0e-14 |  |  | ✅ |  |
 | `sec2_7_adf_sp5_l2` | scalar | 1 | 1.2e-10 |  |  | ✅ |  |
 | `sec2_7_adf_sp5_l15` | scalar | 1 | 3.2e-11 |  |  | ✅ |  |
-| `sec2_8_jnj` | Fit | 3 | 7.3e-08 | 1.3e-06 | 84 ≠ Stata | ❌ | estimates and standard errors match; sp.arima's n counts the 84 undifferenced observations, Stata's e(N) the 79 left after the regular and the seasonal difference |
+| `sec2_8_jnj` | Fit | 3 | 7.3e-08 | 1.3e-06 | 79 | ✅ |  |
 | `sec2_8_jnj_lb` | Fit | 2 | 5.9e-09 | 0 |  | ✅ |  |
 | `sec2_8_jan` | EconometricResults | 2 | 1.7e-14 | 1.5e-14 | 468 | ✅ |  |
 | `sec2_8_dec_sar` | Fit | 5 | 4.1e-06 | 9.8e-04 | 468 | ⚠️ | estimates match to 4e-6; observed-information standard errors from two numerical Hessians differ by about 1e-3 (relative) |
@@ -88,9 +88,9 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex7_3_garch` | Fit | 6 | 4.7e-05 | 6.6e-05 | 9190 | ✅ | StatsPAI problem, fixed on StatsPAI main but not released (CHANGELOG [Unreleased], 'sp.garch standard errors when omega is small'): estimates and log likelihood agree with Stata; with omega about 3e-6 the numerical Hessian's step floor (1e-2 times 1e-4) is a third of omega, so the observed-information standard errors of omega, alpha and beta are 14-36% too small. On the returns times 100 sp.garch's standard errors equal Stata's, and StatsPAI main (6bd6a3677) gives Stata's on these returns too |
+| `ex7_3_garch` | Fit | 6 | 4.7e-05 | 6.6e-05 | 9190 | ✅ |  |
 | `ex7_3_forecast` | Fit | 4 | 2.6e-06 | 0 |  | ✅ |  |
-| `ex7_3_garch_t` | Fit | 7 | 1.3e-04 | 1.3e-04 | 9190 | ⚠️ | StatsPAI problem, fixed on StatsPAI main but not released (CHANGELOG [Unreleased], 'sp.garch standard errors when omega is small'): estimates and log likelihood agree with Stata; with omega about 3e-6 the numerical Hessian's step floor (1e-2 times 1e-4) is a third of omega, so the observed-information standard errors of omega, alpha and beta are 14-36% too small. On the returns times 100 sp.garch's standard errors equal Stata's, and StatsPAI main (6bd6a3677) gives Stata's on these returns too |
+| `ex7_3_garch_t` | Fit | 7 | 1.3e-04 | 1.3e-04 | 9190 | ⚠️ | estimates and observed-information standard errors agree with Stata to 1.3e-4 (relative); StatsPAI 1.48.0 fixed the standard errors when omega is small (about 3e-6 here) |
 | `ex7_3_forecast_t` | Fit | 4 | 3.5e-06 | 0 |  | ✅ |  |
 
 ## ch08_multivariate
