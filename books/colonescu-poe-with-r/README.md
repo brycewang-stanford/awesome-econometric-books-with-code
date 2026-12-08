@@ -19,8 +19,7 @@ errors, HAC standard errors, unit-root, KPSS and cointegration statistics,
 VAR impulse responses and variance decompositions, ARCH/GARCH estimates,
 panel estimators (FE, RE, Hausman–Taylor) and their tests, SUR, and
 discrete-choice, count, Tobit and Heckit models. Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-colonescu-poe-with-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-colonescu-poe-with-r-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 The two ⚠️ are not wrong numbers in StatsPAI. In both GARCH models of
 Chapter 14, Stata's `arch` stops before the maximum. StatsPAI's log

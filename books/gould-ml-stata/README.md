@@ -14,8 +14,7 @@ one number at a time, against the book's own evaluators run in Stata 18
 (and, in the do-files, against Stata's built-in command for the model).
 
 **Parity with Stata: 21 of 21 results identical.** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-gould-ml-stata-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gould-ml-stata-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

@@ -23,9 +23,7 @@ against Stata 18, one number at a time. The scripts cover:
   and time-varying treatments.
 
 **Parity with Stata: 145 of 181 results identical (✅ ≤ 1e-4 relative), 33 Monte Carlo p-values within three simulation standard errors (🎲), 3 close (⚠️, Stata's rdrobust version).**
-The full report is in [`parity/PARITY.md`](parity/PARITY.md). Notes on
-StatsPAI, in Chinese, are in
-[`StatsPAI问题汇总-ding-first-course-causal-inference-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-ding-first-course-causal-inference-done.md).
+The full report is in [`parity/PARITY.md`](parity/PARITY.md).
 The book's own R scripts are in [`original/`](original/) (fetched by
 `python tools/fetch_original.py ding-first-course-causal-inference`).
 

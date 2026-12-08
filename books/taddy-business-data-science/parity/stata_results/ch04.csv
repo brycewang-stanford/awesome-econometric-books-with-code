@@ -1,0 +1,14 @@
+id,term,b,se
+sec4_2_credit_cv,lambda_min, .0160874837222071895,0
+sec4_2_credit_cv,cvm_min, 1.105736262633431499,0
+sec4_2_credit_cv,lambda_1se, .0389337740655331457,0
+sec4_2_credit_cv,oos_r2, .0944874268084155977,0
+sec4_2_credit_rates,mean_p, .3000000000000002109,0
+sec4_2_credit_rates,fpr, .6193029490616621668,0
+sec4_2_credit_rates,fnr, .0629921259842519676,0
+sec4_2_credit_rates,sensitivity, .9466666666666666563,0
+sec4_2_credit_rates,specificity, .3400000000000000244,0
+sec4_2_credit_auc,auc_in, .7534428579549770078,0
+sec4_2_credit_auc,se_in, .0162227072456989988,0
+sec4_2_credit_auc,auc_oos, .7187121877196319675,0
+sec4_2_credit_auc,se_oos, .0243098579688116462,0

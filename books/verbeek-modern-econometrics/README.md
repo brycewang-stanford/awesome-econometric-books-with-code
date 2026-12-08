@@ -17,8 +17,7 @@ against Stata on the same data.
 **Parity with Stata: 123 of 125 results identical, 1 within 1e-2, 1
 differs (the observation count of the between estimator; its coefficients
 and standard errors are identical).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-verbeek-modern-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-verbeek-modern-econometrics-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

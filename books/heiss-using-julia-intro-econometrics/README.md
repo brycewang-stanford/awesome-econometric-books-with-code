@@ -23,9 +23,7 @@ LAD; WLS and FGLS; fixed, random and correlated random effects, and first
 differences; 2SLS and 3SLS; logit, probit and average partial effects;
 Poisson and quasi-Poisson, Tobit, censored, truncated and Heckman
 regressions; the ADF test; and every Monte Carlo study of the book. The
-full report is in [`parity/PARITY.md`](parity/PARITY.md); notes on
-StatsPAI, in Chinese, are in
-[`StatsPAI问题汇总-heiss-using-julia-intro-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-heiss-using-julia-intro-econometrics-done.md).
+full report is in [`parity/PARITY.md`](parity/PARITY.md).
 
 The Python and R editions of the same book are in
 [`../heiss-using-python-intro-econometrics`](../heiss-using-python-intro-econometrics/)

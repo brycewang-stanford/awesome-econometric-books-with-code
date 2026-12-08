@@ -20,9 +20,7 @@ exact test, power and sample size, regression coefficients and standard
 errors (classical and clustered), predictions and their intervals,
 `lincom`, correlations, k-means centers, leave-one-out cross-validation,
 network centralities, and every simulation (on shared draws). Full
-report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-imai-quantitative-social-science-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-imai-quantitative-social-science-done.md).
+report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

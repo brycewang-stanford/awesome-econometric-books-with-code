@@ -1,5 +1,85 @@
 {
  "books": {
+  "arel-bundock-model-to-meaning": {
+   "module": "m2m_data.py",
+   "files": [
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/thornton.csv",
+     "bytes": 148113,
+     "sha256": "10657863bfd255a21a57d19516efbe0d096760025bcd4a7f800c2041d6b4c12a"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/affairs.csv",
+     "bytes": 15799,
+     "sha256": "e62267a7c94a1046b08d52663eed7ae1abffbe7811662d41dfe925d731198f6a"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/lottery.csv",
+     "bytes": 105296,
+     "sha256": "91cbf8b203b6db1dd3f8b28444205d8f37c0f68e1ab156bc704a3ea5e1ee94f4"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/factorial_01.csv",
+     "bytes": 288,
+     "sha256": "aaf6b404d513d374fd99bc166677babb55fd47f0f9e5274fb58d7b41adcc2b7f"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/interaction_01.csv",
+     "bytes": 30006,
+     "sha256": "0b5fa87a5f1d6c9391241bb408f94353a1d968cf3b766957ff8babcf28feb233"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/interaction_02.csv",
+     "bytes": 110825,
+     "sha256": "8c8b7345163eedcdebb475ca1631ab51b5aa3d754732a4ab241c2d8b9c149628"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/interaction_03.csv",
+     "bytes": 191531,
+     "sha256": "bc3dbbddfc0cdc9d68aacfd72b26c0ff55c3908a1eb63782864292f8e777f655"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/interaction_04.csv",
+     "bytes": 40010,
+     "sha256": "5eddddc82d0c97b42d54f0f9f9f92d22da732599fad02ab3cc3f7e354e0af8b7"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/polynomial_01.csv",
+     "bytes": 35399,
+     "sha256": "b4d83f7ecda515e530377ac00d6d75ac400b7d452ff2b8578de7deb100ce1916"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/polynomial_02.csv",
+     "bytes": 37374,
+     "sha256": "dab14dbb1465667df19ba3bb001fc7e8b20996309c92cdefb5ee0eee85e9a55c"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/ces_survey.csv",
+     "bytes": 83898,
+     "sha256": "17e9432e02734e39c91804f3cf14a5bec769e4b2156a6a7a36ad3095485b86a2"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/ces_demographics.csv",
+     "bytes": 253371,
+     "sha256": "7f25d29af3b02491f06ecd2861ceb9e34ce403373f531db5d784385049013258"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/airbnb.csv",
+     "bytes": 6542137,
+     "sha256": "c30048c572d9867832bdb2c9367d4817dddef66f8d70cb437aa72cda052cbc49"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/marginaleffects/raw/9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/military.csv",
+     "bytes": 63103294,
+     "sha256": "a25214e03115b14750934509e61c0983792af80ecbed9cca9ebc6a48e3d1ff6c"
+    },
+    {
+     "url": "https://github.com/vincentarelbundock/Rdatasets/raw/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae/csv/palmerpenguins/penguins.csv",
+     "bytes": 16480,
+     "sha256": "3c4c14fd9d1b3466dff2e046627cc32814ab6226c0e228c55f24e896a93a89b1"
+    }
+   ]
+  },
   "baltagi-panel-data": {
    "module": "bal_data.py",
    "files": [
@@ -2202,6 +2282,66 @@
      "url": "https://raw.githubusercontent.com/cran/SemiPar/1.0-4.2/data/age.income.txt.gz",
      "bytes": 868,
      "sha256": "fbb1804187d4339b5f3fedd9b50d7baf21850f5485f45ae5c16a72af11a5001d"
+    }
+   ]
+  },
+  "huber-causal-analysis": {
+   "module": "hca_data.py",
+   "files": [
+    {
+     "url": "https://cran.r-project.org/src/contrib/causalweight_1.1.6.tar.gz",
+     "bytes": 1914681,
+     "sha256": "972abbc97510392c63e479770a407f3b0261639265918c3cace733046f6fc133"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/Matching_4.10-15.tar.gz",
+     "bytes": 254274,
+     "sha256": "30ed8f5b903c3b1248ca521df709ac2190d3e012401ed48d25fc2c2c8d7cded0"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/COUNT_1.3.5.tar.gz",
+     "bytes": 280605,
+     "sha256": "1f7e8a455030b50a9f22b4d74027546f20c509438627b8a95e1a6ed77bfed598"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/datarium_0.2.0.tar.gz",
+     "bytes": 76991,
+     "sha256": "2007210ef3d06c25bc8ee0bfedb0afd44e78c998c9c8502a0b6ba8f56e64e1d5"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/localIV_0.3.2.tar.gz",
+     "bytes": 275933,
+     "sha256": "d7278476f7f4b8cf45e844f39f22ff4a71fccc4ca3c92d1292506dcc2a2d2189"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/wooldridge_1.4-7.tar.gz",
+     "bytes": 4031291,
+     "sha256": "2f790f58898225e53dd69d690df118d985ce1553dd554cc7a1f634e0f1bba746"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/did_2.5.1.tar.gz",
+     "bytes": 4706044,
+     "sha256": "d8c09312fff542324640835912cc77de000a705a171288d1738c4a8efc9bbc72"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/rdrobust_4.1.2.tar.gz",
+     "bytes": 104276,
+     "sha256": "66f94b297df8facf95be1e1a3f4c4a6f3807efa3b7f428c0250476af168f532c"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/RDHonest_1.0.3.tar.gz",
+     "bytes": 1193794,
+     "sha256": "0a1e370e1300b9d5a2771b71ffd8eed8c17d3bf5e777839a872e96fd36e3d73e"
+    },
+    {
+     "url": "https://cran.r-project.org/src/contrib/bunching_0.8.6.tar.gz",
+     "bytes": 531275,
+     "sha256": "d46dfe44ce4569173fbda34436c8c590a8c5b0de32e2c33549193ffc9aa83a23"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/synth-inference/synthdid/70c1ce3eac58e28c30b67435ca377bb48baa9b8a/data/california_prop99.csv",
+     "bytes": 32687,
+     "sha256": "550d24c2f743507d097692d181bdbbf36c6168a39a0b6fc831cc89d98082f7de"
     }
    ]
   },

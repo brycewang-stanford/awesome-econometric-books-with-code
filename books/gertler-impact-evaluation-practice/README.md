@@ -14,9 +14,7 @@ Lukas F. Beiser-McGrath's R walk-through, which adds the book's tables
 the do-file skips. Every result is checked against Stata 18.
 
 **Parity with Stata: all 60 results identical (60 ✅, 0 ⚠️, 0 ❌).** Full
-report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-gertler-impact-evaluation-practice-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gertler-impact-evaluation-practice-done.md).
+report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

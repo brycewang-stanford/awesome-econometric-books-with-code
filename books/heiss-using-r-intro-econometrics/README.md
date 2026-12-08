@@ -30,9 +30,7 @@ The comparisons cover:
 - the ADF test;
 - every Monte Carlo study of the book.
 
-The full report is in [`parity/PARITY.md`](parity/PARITY.md). Notes on
-StatsPAI, in Chinese, are in
-[`StatsPAI问题汇总-heiss-using-r-intro-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-heiss-using-r-intro-econometrics-done.md).
+The full report is in [`parity/PARITY.md`](parity/PARITY.md).
 The book's own R scripts are in [`original/`](original/).
 
 ## Run it

@@ -1,8 +1,7 @@
 # Porting plan: Guo and Fraser, *Propensity Score Analysis* (2nd ed.)
 
 Status: **done** (2026-12-08, StatsPAI 1.47.0, Stata 18 MP). Nine chapter scripts
-(`ch03`–`ch11`), 126 compared results: 118 ✅ · 0 ⚠️ · 8 ❌ (see `parity/PARITY.md`; StatsPAI
-problems in `StatsPAI-problems/StatsPAI问题汇总-guo-fraser-propensity-score-done.md`). Deviations
+(`ch03`–`ch11`), 126 compared results: 118 ✅ · 0 ⚠️ · 8 ❌ (see `parity/PARITY.md`). Deviations
 from the plan below: the chapter 5 matching runs (greedy/Mahalanobis `psmatch2`, `optmatch`,
 `boost`), `imbalance`, `hodgesl`, the Gehan test (log-rank reported instead) and the crossed
 random-effects model are not covered, and chapter 5 balance after matching is computed on the

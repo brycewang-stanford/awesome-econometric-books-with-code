@@ -12,8 +12,7 @@ time.
 
 **Parity with Stata: 156 of 156 results identical (relative difference
 ≤ 1e-4; most agree to 1e-12).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-kohler-kreuter-data-analysis-stata-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-kohler-kreuter-data-analysis-stata-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

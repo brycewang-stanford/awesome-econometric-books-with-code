@@ -13,8 +13,7 @@ against Stata 18, one number at a time.
 that is 0 by construction), none differ, and 10 Monte Carlo
 randomization-inference p-values that agree within Monte Carlo error 🎲
 (StatsPAI and Stata each draw their own assignments).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-gerber-green-field-experiments-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gerber-green-field-experiments-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

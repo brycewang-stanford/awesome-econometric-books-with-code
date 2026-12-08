@@ -25,8 +25,7 @@ correlation matrices, one-sample, paired, two-sample and Welch t-tests,
 Lorenz curves and Gini coefficients, index numbers (the HDI recomputed,
 an own index and its ranking), weighted and winsorised means, Cronbach's
 alpha, and the empirical-CDF income percentile. Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-core-doing-economics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-core-doing-economics-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

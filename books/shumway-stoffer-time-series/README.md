@@ -11,8 +11,7 @@ and checked against Stata 18, one number at a time.
 
 **Parity with Stata: 82 of 84 results identical, 1 within 1e-2, 1 differs
 (a StatsPAI bug in GARCH standard errors, explained below).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-shumway-stoffer-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-shumway-stoffer-time-series-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

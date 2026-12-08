@@ -1,9 +1,7 @@
 # Porting plan: Cameron and Trivedi, *Regression Analysis of Count Data* (2nd ed., 2013)
 
 Status: **done (2026-12-08).** All twelve chapter scripts (`ch01`, `ch03`–`ch13`) and their
-do-files are written and compared; see [`parity/PARITY.md`](parity/PARITY.md), the book's
-[`README.md`](README.md) and the StatsPAI report
-[`StatsPAI问题汇总-cameron-trivedi-count-data-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-cameron-trivedi-count-data-done.md).
+do-files are written and compared; see [`parity/PARITY.md`](parity/PARITY.md) and the book's [`README.md`](README.md).
 The plan below is kept as a record; where the scripts differ from it (for example `sp.fepois`
 for `xtpoisson, fe vce(robust)` gives ⚠️, the Chapter 12 chain is compared on shared random
 numbers, `rcal`/`qvf`/`cme`/`mtreatreg` stay not covered) the scripts' headers say why.

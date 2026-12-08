@@ -28,7 +28,7 @@ A book is done when:
    every result that is not ✅ has a written reason (a `PARITY_NOTES` entry);
 4. the notebooks are built (`notebooks/`);
 5. the StatsPAI problems found are written up, in Chinese, in
-   `StatsPAI-problems/StatsPAI问题汇总-<slug>.md`;
+   `StatsPAI-problems/StatsPAI问题汇总-<slug>.md` (kept locally: the folder is in `.gitignore`);
 6. the book's `README.md` and both top-level READMEs show the parity counts.
 
 Never tune code to force a match, and never report a match that was not
@@ -220,7 +220,8 @@ Keep the data and gaps sections.
 
 Write `StatsPAI-problems/StatsPAI问题汇总-<slug>.md` in Chinese, in the format
 of the finished reports (for example
-[`StatsPAI问题汇总-tsay-financial-data-r-done.md`](StatsPAI-problems/StatsPAI问题汇总-tsay-financial-data-r-done.md)):
+`StatsPAI问题汇总-tsay-financial-data-r-done.md`). The folder is in `.gitignore`, so the reports
+stay on this machine and are not published:
 
 - header bullets: StatsPAI version tested and date, which `CHANGELOG`
   `[Unreleased]` entries and main-branch commit you checked, the scope, where

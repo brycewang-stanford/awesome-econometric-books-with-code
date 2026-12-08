@@ -13,9 +13,7 @@ against Stata 18, one number at a time.
 **Parity with Stata: 23 of 24 results identical, 0 within 1e-2, 1 differs
 (the cross-validated MSE of an ARIMA(5,1,1)(0,1,1)₁₂ whose likelihood has
 several local maxima; on one of the nine windows `sp.arima` stops short of
-Stata's maximum).** Full report: [`parity/PARITY.md`](parity/PARITY.md);
-notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-tlverse-targeted-learning-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tlverse-targeted-learning-done.md).
+Stata's maximum).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **What is compared.** The book's estimators are Super Learner ensembles and
 TMLE (sl3, tmle3, tmle3mopttx, tmle3shift, tmle3mediate). Their folds and

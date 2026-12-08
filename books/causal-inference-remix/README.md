@@ -13,8 +13,7 @@ sections.
 
 **Parity with Stata: 207 of 212 results identical, none differ; the other 5
 are Monte Carlo or grid results within their error (🎲).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-causal-inference-remix-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-causal-inference-remix-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

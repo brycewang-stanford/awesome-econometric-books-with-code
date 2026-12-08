@@ -11,9 +11,7 @@ Stata 18, one number at a time.
 
 **Parity with Stata: 44 of 46 results identical, 1 within 1e-2, 1 differs
 (the EGARCH standard errors of the mean and the variance constant).** Full
-report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-tsay-chen-nonlinear-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-chen-nonlinear-time-series-done.md).
+report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

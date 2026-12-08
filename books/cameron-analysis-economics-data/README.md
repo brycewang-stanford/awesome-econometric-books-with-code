@@ -12,9 +12,7 @@ follows the metricsAI Python notebook that the book's site links to.
 
 **Parity with Stata: 358 of 361 results identical, 1 within 1e-2, and 2
 Bayesian posterior means within Monte Carlo error; none differ.** Full
-report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-cameron-analysis-economics-data-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-cameron-analysis-economics-data-done.md).
+report: [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is in [`PORTING.md`](PORTING.md).
 
 ## Run it

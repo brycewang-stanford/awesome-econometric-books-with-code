@@ -11,8 +11,7 @@ diagnosed, and checked against Stata 18 on the same simulated data sets.
 
 **Parity with Stata: 157 of 157 results identical** (single estimates and
 diagnoses from 100–500 simulated data sets each; nothing within 1e-2 only, nothing differs). Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-blair-coppock-humphreys-research-design-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-blair-coppock-humphreys-research-design-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

@@ -112,8 +112,7 @@ heaviest-tested mappings are those in the Python edition's
 
 ## StatsPAI gaps found while planning
 
-None new. The Python edition already filed its gaps in
-`StatsPAI-problems/`. File only differences that show up in ch13–ch18.
+None new. File only differences that show up in ch13–ch18.
 
 ## Suggested order
 

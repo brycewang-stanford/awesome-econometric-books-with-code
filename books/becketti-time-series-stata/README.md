@@ -9,8 +9,7 @@ against Stata 18, one number at a time.
 
 **Parity with Stata: 329 of 335 results identical, 4 within 1e-2, 2 differ
 (each one explained; one is a StatsPAI difference).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-becketti-time-series-stata-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-becketti-time-series-stata-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

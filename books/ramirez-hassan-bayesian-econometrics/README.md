@@ -14,9 +14,7 @@ marginal likelihoods, Bayes factors, BMA by enumeration) and the
 maximum-likelihood/OLS anchors are compared exactly; MCMC posterior means
 are compared within Monte Carlo error (🎲: the difference is below three
 Monte Carlo standard errors of the difference) and never counted as
-identical. Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on
-StatsPAI (in Chinese):
-[`StatsPAI问题汇总-ramirez-hassan-bayesian-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-ramirez-hassan-bayesian-econometrics-done.md).
+identical. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

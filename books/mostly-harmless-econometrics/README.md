@@ -92,6 +92,3 @@ exist". At τ = 0.25, 0.5 and 0.75 Stata and StatsPAI take different ends of
 that interval (for example 3,298 against 3,278). The check-function value is
 identical at both, and the standard errors agree to 1e-15. With the
 covariates, the regressions the book reports, the two programs agree exactly.
-
-StatsPAI issues found in this book are written up in
-[StatsPAI问题汇总-mostly-harmless-econometrics-done.md](../../StatsPAI-problems/StatsPAI问题汇总-mostly-harmless-econometrics-done.md).

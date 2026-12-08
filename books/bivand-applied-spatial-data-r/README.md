@@ -17,9 +17,7 @@ them against Stata 18, one number at a time.
 **Parity with Stata: 50 of 57 results identical, 3 within 1e-2, 2 differ
 (both explained: a StatsPAI null-deviance problem and a different GM
 estimator), 2 Monte Carlo p-values within their simulation error.** Full
-report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-bivand-applied-spatial-data-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-bivand-applied-spatial-data-r-done.md).
+report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

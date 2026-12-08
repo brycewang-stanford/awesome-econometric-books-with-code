@@ -21,9 +21,7 @@ three kinds of HAC), N, R² and adjusted R², F, Wald and t tests, J and
 Sargan statistics, predicted probabilities, quantiles, autocorrelations,
 forecasts and forecast errors, information criteria, ADF, DF-GLS and
 Engle–Granger statistics, QLR break tests, VAR, VECM, ARIMA, Cochrane–Orcutt
-and GARCH estimates. Full report: [`parity/PARITY.md`](parity/PARITY.md);
-notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hanck-econometrics-with-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hanck-econometrics-with-r-done.md).
+and GARCH estimates. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

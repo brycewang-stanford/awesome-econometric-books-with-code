@@ -13,8 +13,7 @@ model, and checked against Stata 18, one number at a time.
 
 **Parity with Stata: 27 of 27 results identical (✅, relative difference
 ≤ 1e-4; most agree to 1e-10).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-bauwens-bayesian-dynamic-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-bauwens-bayesian-dynamic-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 StatsPAI has none of the book's Bayesian models (heteroskedasticity of
 unknown form, ARCH posteriors, the cointegration posterior), so most of the

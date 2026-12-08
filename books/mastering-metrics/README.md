@@ -76,6 +76,3 @@ model. The do-file therefore also runs the same 2SLS after partialling out the
 controls (Frisch–Waugh–Lovell), a well-conditioned computation:
 StatsPAI matches it to 8e-10 (coefficient) and 5e-8 (SE). The ⚠️ stays in the
 report, with this note.
-
-StatsPAI issues found in this book are written up in
-[StatsPAI问题汇总-mastering-metrics-done.md](../../StatsPAI-problems/StatsPAI问题汇总-mastering-metrics-done.md).

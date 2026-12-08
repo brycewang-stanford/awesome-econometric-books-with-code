@@ -12,8 +12,7 @@ and checked against Stata 18, one number at a time.
 **Parity with Stata: 108 of 110 results identical, 0 within 1e-2, 2 differ
 (both are numbers StatsPAI 1.47.0 cannot compute after `sp.gmm`; the next
 release computes them and they match).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hayashi-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hayashi-econometrics-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

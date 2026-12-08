@@ -23,8 +23,7 @@ logit/probit/tobit, conditional logit, fixed-effects negative binomial,
 Hausman–Taylor and EC2SLS, difference and system GMM with their AR(2) and
 Hansen tests, Swamy, mean-group and CCE estimators, CD tests, panel unit
 root and CIPS tests, and a pooled spatial-error model. Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-croissant-millo-panel-data-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-croissant-millo-panel-data-r-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 The four ❌:
 

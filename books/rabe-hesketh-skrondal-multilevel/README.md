@@ -14,8 +14,7 @@ Here the book is worked through with
 chapter, and every number is checked against Stata 18.
 
 **Parity with Stata: 171 of 194 results identical, 15 within 1e-2, 8 differ (each one explained in the report).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-rabe-hesketh-skrondal-multilevel-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-rabe-hesketh-skrondal-multilevel-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

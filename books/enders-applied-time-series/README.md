@@ -11,8 +11,7 @@ against Stata 18, one number at a time.
 **Parity with Stata: 261 of 272 results identical, 6 within 1e-2, 5 differ
 (each one explained: 4 are StatsPAI GARCH problems, 1 is only the
 observation count of a differenced ARIMA).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-enders-applied-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-enders-applied-time-series-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

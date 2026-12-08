@@ -1,0 +1,61 @@
+id,term,b,se
+sec9_2_capen_cv,lambda_min, .0021442705046525001,0
+sec9_2_capen_cv,cvm_min,  .109639257186986902,0
+sec9_2_capen_cv,lambda_1se,    .0032591005048705,0
+sec9_2_capen_cv,cvm_sel, .1104167352963000975,0
+sec9_2_capen_cv,nzero_sel,                   19,0
+sec9_2_capen_1se,longitude,-.5580820531769434822,0
+sec9_2_capen_1se,latitude, -.612319039865505621,0
+sec9_2_capen_1se,housingMedianAge, .0379193754703837024,0
+sec9_2_capen_1se,population,-.1886065929525757023,0
+sec9_2_capen_1se,households, .2217090581196629051,0
+sec9_2_capen_1se,medianIncome,  .316495365499617487,0
+sec9_2_capen_1se,AveBedrms,    .0029602690261332,0
+sec9_2_capen_1se,AveRooms,-.0130742050106114997,0
+sec9_2_capen_1se,housingMedianAge_lon,-.1107543843466633066,0
+sec9_2_capen_1se,households_lon,-.0165891541312517994,0
+sec9_2_capen_1se,medianIncome_lon, .0126212102002123995,0
+sec9_2_capen_1se,AveRooms_lon, .0349467273888185021,0
+sec9_2_capen_1se,housingMedianAge_lat,-.1280013334971185079,0
+sec9_2_capen_1se,population_lat,-.0198382151082736012,0
+sec9_2_capen_1se,AveBedrms_lat,-.0258017378354615003,0
+sec9_2_capen_1se,AveRooms_lat, .0712901654207401953,0
+sec9_2_capen_1se,AveOccupancy_lat,    .0032880802010129,0
+sec9_2_capen_1se,medianIncome_lon_lat,-.0134564166676241995,0
+sec9_2_capen_1se,AveBedrms_lon_lat,    .0031378834993664,0
+sec9_2_capen_1se,intercept, 12.06911361434202945,0
+sec9_2_calasso_cv,lambda_min, .0015848091186162999,0
+sec9_2_calasso_cv,cvm_min, .1105717881270450037,0
+sec9_2_calasso_cv,lambda_1se, .0035769454325725999,0
+sec9_2_calasso_cv,cvm_sel, .1118077950395269943,0
+sec9_2_calasso_cv,nzero_sel,                   19,0
+sec9_2_calasso_1se,longitude,-.5484739193937163693,0
+sec9_2_calasso_1se,latitude,-.6015397538071046712,0
+sec9_2_calasso_1se,housingMedianAge, .0384736057410196009,0
+sec9_2_calasso_1se,population,-.1847777128862646001,0
+sec9_2_calasso_1se,households, .2183290530635355886,0
+sec9_2_calasso_1se,medianIncome, .3163475302953414059,0
+sec9_2_calasso_1se,AveRooms,-.0088038479978783998,0
+sec9_2_calasso_1se,housingMedianAge_lon,-.1032406936670351993,0
+sec9_2_calasso_1se,households_lon,-.0125649151926217999,0
+sec9_2_calasso_1se,medianIncome_lon, .0193334833550386012,0
+sec9_2_calasso_1se,AveBedrms_lon,  .019108613590139701,0
+sec9_2_calasso_1se,AveRooms_lon, .0142909040828708995,0
+sec9_2_calasso_1se,housingMedianAge_lat,-.1202524519635772976,0
+sec9_2_calasso_1se,population_lat,-.0154736184681112006,0
+sec9_2_calasso_1se,medianIncome_lat, .0106417679203855992,0
+sec9_2_calasso_1se,AveRooms_lat, .0427299361461839986,0
+sec9_2_calasso_1se,AveOccupancy_lat,    .0017252031737958,0
+sec9_2_calasso_1se,medianIncome_lon_lat,-.0117681325828849995,0
+sec9_2_calasso_1se,AveBedrms_lon_lat, .0050275367972905998,0
+sec9_2_calasso_1se,intercept, 12.07139311238380941,0
+sec9_2_oos,mse1, .1787990276387413924,0
+sec9_2_oos,mse2,    .1132119444240237,0
+sec9_2_oos,mse3, 1.722316900217498947,0
+sec9_2_oos,mse4,  .109245976236848702,0
+sec9_2_oos,mse5, .3242626473351745142,0
+sec9_2_oos,mse6, .1167861112528763012,0
+sec9_2_oos,mse7, .6477558124625076852,0
+sec9_2_oos,mse8, 1.153700250240055958,0
+sec9_2_oos,mse9, .5479120137823313419,0
+sec9_2_oos,mse10, .1996819160622639033,0

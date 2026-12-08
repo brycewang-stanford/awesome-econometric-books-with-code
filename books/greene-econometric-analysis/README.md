@@ -14,8 +14,7 @@ other chapters' specifications are written from the book's examples.
 The ids (`sec4_3`, …) number the examples of this port, not Greene's.
 
 **Parity with Stata: 174 of 182 results identical, 4 within 1e-2, 2 differ (one a StatsPAI standard-error problem, one only the observation count), 2 Bayesian results within Monte Carlo error.** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-greene-econometric-analysis-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-greene-econometric-analysis-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

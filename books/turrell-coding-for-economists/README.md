@@ -43,9 +43,7 @@ What is compared:
   tests;
 - the lasso, ridge and elastic net at the book's penalties.
 
-Full report: [`parity/PARITY.md`](parity/PARITY.md). Notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-turrell-coding-for-economists-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-turrell-coding-for-economists-done.md).
+Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

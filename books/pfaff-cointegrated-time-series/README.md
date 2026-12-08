@@ -15,8 +15,7 @@ against Stata 18, one number at a time.
 differs (all explained; the 6 ⚠️ are one VECM's standard errors, scaled by
 a different small-sample divisor, and the ❌ is one cell of an ARMA AIC
 grid where `sp.arima` keeps the MA part invertible).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-pfaff-cointegrated-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-pfaff-cointegrated-time-series-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

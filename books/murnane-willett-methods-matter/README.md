@@ -11,9 +11,7 @@ against Stata 18, one number at a time.
 
 **Parity with Stata: 185 of 188 results identical, 3 differ — two StatsPAI
 1.47.0 problems that are fixed on StatsPAI's main branch, where all 188
-are identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md);
-notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-murnane-willett-methods-matter-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-murnane-willett-methods-matter-done.md).
+are identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is [`PORTING.md`](PORTING.md).
 
 ## Run it

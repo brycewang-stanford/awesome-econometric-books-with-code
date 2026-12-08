@@ -2,8 +2,7 @@
 
 Status: **done** (2026-12-08). 9 scripts (ch03–ch11), 212 results compared with Stata 18:
 207 ✅ · 0 ⚠️ · 0 ❌ · 5 🎲 (one permutation p-value; four Anderson–Rubin end points that
-`twostepweakiv` finds on a 100-point grid). Tested with StatsPAI 1.47.0. See the book README and
-`StatsPAI-problems/StatsPAI问题汇总-causal-inference-remix-done.md`.
+`twostepweakiv` finds on a 100-point grid). Tested with StatsPAI 1.47.0. See the book README.
 
 ## Scope
 

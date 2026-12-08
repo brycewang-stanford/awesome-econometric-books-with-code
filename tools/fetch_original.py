@@ -68,6 +68,20 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
         {"kind": "code", "url": "https://raw.githubusercontent.com/christopherpadams/learningmicrometrics/"
          "68b2a9d78cf23d6dcf527000c66f1e9d28f1b80e/LMMwR.html", "dest": "", "stem": "LMMwR"},
     ]),
+    "arel-bundock-model-to-meaning": (NO_LICENCE, [
+        {"kind": "zip", "url": "https://github.com/vincentarelbundock/marginaleffects/raw/"
+         "9f1e266e1138014c7c5ea2e66e47b2b1e67a9905/website/data/model_to_meaning_r_scripts.zip",
+         "dest": "r", "flat": True, "include": [f"scripts/chapters/{c}.R" for c in (
+             "who", "challenge", "framework", "hypothesis", "predictions", "comparisons", "slopes",
+             "gcomputation", "experiments", "interactions", "categorical", "mrp", "ml",
+             "uncertainty")]},
+    ] + [
+        # only these chapter pages print Python code
+        {"kind": "code", "url": f"https://marginaleffects.com/chapters/{c}.html", "dest": "",
+         "stem": f"python/{c}"}
+        for c in ("who", "framework", "hypothesis", "predictions", "comparisons", "gcomputation",
+                  "experiments", "interactions", "python")
+    ]),
     "causal-inference-mixtape": ("MIT (see original/LICENSE)", [
         {"kind": "github", "repo": "scunning1975/mixtape", "ref": "master",
          "include": ["Do/*.do", "R/*.R", "python/*.py", "LICENSE", "training_biasadj.do"],
@@ -232,6 +246,12 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
     "heiss-using-r-intro-econometrics": (NO_LICENCE, [
         {"kind": "zip", "dest": "",
          "url": "http://www.upfie.net/downloads/RSource/URfIE-downloads.zip"},
+    ]),
+    "huber-causal-analysis": (NO_LICENCE, [
+        {"kind": "file", "dest": dest, "url": "https://www.unifr.ch/appecon/en/assets/public/uploads/" + quote(src)}
+        for src, dest in [("causal analysis - R examples.txt", "causal_analysis_R_examples.R"),
+                          ("causal analysis - python examples_16.01.2024.txt", "causal_analysis_python_examples.py"),
+                          ("Causal Analysis_slides/Stata Code/stata_code.txt", "causal_analysis_stata_code.do")]
     ]),
     "hyndman-fpp-pythonic": (NO_LICENCE, [
         {"kind": "code", "url": f"https://otexts.com/fpppy/{page}.html", "dest": "",
@@ -887,6 +907,9 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
     "shumway-stoffer-time-series-data-analysis": ('GPL-3 (see original/LICENSE)', [
         {'kind': 'github', 'repo': 'nickpoison/tsda2', 'ref': '908f8c2aa138e7f2fbbf3730ca49e80ddb1e9a4a', 'include': ['Rcode.md', 'LICENSE'], 'dest': ''},
     ]),
+    "taddy-business-data-science": (NO_LICENCE, [
+        {'kind': 'github', 'repo': 'TaddyLab/BDS', 'ref': '1191b354a7b6e5dafd16de863eeb84267d693b9e', 'include': ['examples/*.R', 'notebooks/tidy-examples/*/*.Rmd', 'notebooks/tidy-examples/*/*.R', 'notebooks/tidy-examples/README.md', 'README.md'], 'dest': ''},
+    ]),
     "thompson-bayesian-stata": ('no licence stated (all rights reserved by the authors)', [
         {'kind': 'zip', 'url': 'https://www.stata-press.com/data/bas/bas.zip', 'dest': ''},
     ]),
@@ -1003,6 +1026,12 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
 }
 
 NOTE = {
+    "arel-bundock-model-to-meaning":
+        "`r/` is the book's R code, one script per chapter, from the archive the author "
+        "publishes on <https://marginaleffects.com> (`model_to_meaning_r_scripts.zip` in the "
+        "`vincentarelbundock/marginaleffects` repository, commit `9f1e266`). The book's "
+        "Quarto sources are not public; `python/` is the Python code printed in each "
+        "chapter of the online edition (one file per chapter page, blocks in page order).",
     "wooldridge-introductory-econometrics":
         "The textbook has no official code. These are the Python scripts of Heiss and "
         "Brunner, *Using Python for Introductory Econometrics*, which works through the "
@@ -1078,6 +1107,8 @@ NOTE = {
         "The authors' Julia scripts from the book's site (https://urfie.net/code.html), one folder per chapter (`JlSource/01` ... `JlSource/19`); the same code is on GitHub in danielbr2/U.FIE, `Julia/`. `JlSource/01/Adv-Performance-Py.py` and `-R.R` are the Python and R versions of the speed comparison in Chapter 1; `JlSource/19/jupyter-example.ipynb` is Chapter 19's notebook example."),
     "henderson-parmeter-nonparametric": (
         'The authors\' R code from their replication page (https://www.the-smooth-operators.com/replication), served as Google Drive files. `chapterN.replicate.R` reproduce each chapter\'s examples; they `source()` the estimators in `sourcecode/` (the page\'s "Source Code": `chapterN.code.R`, `bump.r` for the modality tests of Chapter 4, `cons_lib.R` for Chapter 12 and `table.R`) and read the data from a local `data/` folder. The page says: "Feel free to use this code for your own work if you provide an appropriate citation to the book."'),
+    "huber-causal-analysis": (
+        "The author's code from the book's page at the University of Fribourg (https://www.unifr.ch/appecon/en/research/text-book-causal-analysis.html), published there as text files and saved here unchanged under code extensions: `causal_analysis_R_examples.R` (the book's 52 R examples, numbered as in the book and grouped by chapter), `causal_analysis_python_examples.py` (the same examples in Python, version of 16 January 2024) and `causal_analysis_stata_code.do` (the examples in Stata, where the author wrote them; it reads the CSV files of the page's `data.zip`). The MIT Press page of the book has an earlier PDF of the R examples (Causal_Analysis_R_examples.pdf, 53 examples with one repeated); the text files are the author's later version and are used instead. The data come from the R packages the examples load (see `hca_data.py`)."),
     "imbens-rubin-causal-inference": (
         "Imbens and Rubin publish no code for the book. These are Kentaro Matsuura's reproductions of its model-based (Bayesian) analyses of chapters 8, 9, 10 and 25: R drivers (`run-model*.R`), the Stan models (`model/*.stan`) and, for chapter 25, his result summary. They cover only the model-based chapters; the book's other examples (Fisher and Neyman inference, propensity-score methods, the Lalonde analyses) have no published code."),
     "jones-applied-health-economics": (
@@ -1106,6 +1137,8 @@ NOTE = {
         "The book's code is the authors' R package bayesm. `man/` holds its help pages: the `\\examples` section of each one runs the model it documents, and the pages of the data sets (`margarine.Rd`, `Scotch.Rd`, `orangeJuice.Rd`, ...) describe the data and the book's analyses of them. `vignettes/` holds the package's two vignettes. This is bayesm 3.1-7 (2025), the current release, which also serves the book's second edition (2024); the first edition's examples run with it."),
     "shumway-stoffer-time-series-data-analysis": (
         'The authors publish the R code of every example of the 2nd edition as one Markdown file, `Rcode.md`, chapter by chapter. The functions and data it uses are those of their R package astsa (<https://github.com/nickpoison/astsa>).'),
+    "taddy-business-data-science": (
+        "`examples/` holds the author's R scripts for the book's examples (repository TaddyLab/BDS, pinned commit; the data files of the same folder are downloaded by `bds_data.py`). The scripts are not numbered by chapter; the book README maps them to chapters. `notebooks/tidy-examples/` holds three of the examples rewritten in the tidyverse by contributors. The repository's `notebooks/jupyter-examples/` (one R notebook per chapter, saved with its outputs, 2-8 MB each) is not copied: it runs the same code as `examples/`."),
     "tlverse-targeted-learning": (
         "The handbook's R Markdown source, one `.Rmd` per chapter, and `R_code/`, the R code of each chapter extracted from it (`purl`). `11-tmle3survival.Rmd` is a draft chapter that `_bookdown.yml` leaves out of the online book."),
     "train-discrete-choice": (

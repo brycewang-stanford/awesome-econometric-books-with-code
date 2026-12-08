@@ -23,9 +23,7 @@ estimate and a DML ATT on the book's folds; OLS, 2SLS, LIML and Fuller with
 Chernozhukov, Hansen and Spindler; within-county 2SLS; the rigorous lasso of
 Figure 8.1; JTPA OLS and IV; Fisher permutation tests on a 61-point grid;
 synthetic-control weights, placebo MSPEs, p-values and confidence intervals
-by test inversion. Full report: [`parity/PARITY.md`](parity/PARITY.md);
-notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-gaillac-lhour-ml-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gaillac-lhour-ml-econometrics-done.md).
+by test inversion. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

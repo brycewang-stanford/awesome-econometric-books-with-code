@@ -15,8 +15,7 @@ define 86 checked results. They have been run end to end on synthetic data
 with the same variables, and all ids and terms line up. The comparison with
 Stata on the real data has not been run yet, because the World Bank files
 must be downloaded by hand (steps below). Until then the scripts stop at their
-first cell with a message and compute nothing. Notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-khandker-impact-evaluation-handbook-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-khandker-impact-evaluation-handbook-done.md).
+first cell with a message and compute nothing.
 
 **Porting plan:** [`PORTING.md`](PORTING.md). The general instructions are in the repository's [`PORTING.md`](../../PORTING.md).
 

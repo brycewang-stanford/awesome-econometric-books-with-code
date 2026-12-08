@@ -8,8 +8,7 @@ author's do-files, chapter by chapter, are re-run with
 against Stata 18, one number at a time.
 
 **Parity with Stata: 299 of 326 results identical, 9 within 1e-2, 18 differ (each one explained; 11 of them are Chapter 18's synthetic control, where Stata's `synth, nested` stops at a worse optimum)** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-chen-econometrics-stata-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-chen-econometrics-stata-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the

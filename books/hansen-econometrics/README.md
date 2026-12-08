@@ -14,8 +14,7 @@ Stata 18, one number at a time.
 Compared: coefficients, standard errors, N, test statistics, information
 criteria, unit-root and cointegration statistics, VAR impulse responses and
 variance decompositions, principal components and factor loadings. Full
-report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hansen-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hansen-econometrics-done.md).
+report: [`parity/PARITY.md`](parity/PARITY.md).
 
 None of the 5 is a wrong number in StatsPAI:
 

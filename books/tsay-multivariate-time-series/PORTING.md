@@ -3,8 +3,7 @@
 Status: **done (2026-12-08, StatsPAI 1.47.0).** Six chapter scripts (ch01–ch03, ch05–ch07), 106
 results compared with Stata 18: 105 ✅, 0 ⚠️, 1 ❌ (`ex6_6_loadings`: `sp.factor` orders ML factors
 as R does, not as Stata does), no 🎲. Chapter 4 and the VARMA, constrained-model and multivariate
-volatility examples are not covered (see the README). Notes on StatsPAI:
-[`StatsPAI问题汇总-tsay-multivariate-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-multivariate-time-series-done.md).
+volatility examples are not covered (see the README).
 
 Tsay (Wiley, 2014) covers VAR, VARMA, structural VARMA specification,
 cointegration, factor models and multivariate volatility with his R package MTS; the port covers

@@ -21,8 +21,7 @@ GMM, M-estimation and maximum-likelihood chapters) are not covered.
 that is zero by construction). Compared: coefficients, standard errors, N,
 F, χ², LM, Sargan/Hansen and Hausman statistics, log likelihoods and shares
 of correctly predicted outcomes. Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-wooldridge-cross-section-panel-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-wooldridge-cross-section-panel-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|

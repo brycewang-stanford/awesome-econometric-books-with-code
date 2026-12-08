@@ -16,9 +16,7 @@ itself.
 
 **Parity with Stata: 43 of 47 examples identical, 4 differ (all four the
 conditional test `wgtRankC`: in blocks with ties at the extremes
-StatsPAI follows the author's other function, `gwgtRankC`).** Full report: [`parity/PARITY.md`](parity/PARITY.md); notes
-on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-rosenbaum-observational-studies-theory-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-rosenbaum-observational-studies-theory-done.md).
+StatsPAI follows the author's other function, `gwgtRankC`).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

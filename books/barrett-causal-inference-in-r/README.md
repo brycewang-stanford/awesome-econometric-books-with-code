@@ -31,9 +31,7 @@ weighted AUC and Kolmogorov–Smirnov distances, regression-implied weights
 (`lmw`), sandwich, HC3, survey and cluster-robust standard errors,
 M-estimation (`teffects ipw`), g-computation with `margins`, bootstrap-t,
 percentile and BCa intervals on shared resamples, and tipping points. Full
-report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-barrett-causal-inference-in-r-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-barrett-causal-inference-in-r-done.md).
+report: [`parity/PARITY.md`](parity/PARITY.md).
 
 Along the way the port found a wrong number that the parity table does not
 show, because the script avoids it: `sp.avg_comparisons` on `newdata` that

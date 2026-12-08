@@ -10,9 +10,7 @@ number at a time.
 
 **Parity with Stata: 151 of 168 results identical, 6 within 1e-2, 11 differ** (six of them are StatsPAI
 problems, three are a mean prediction error that is zero by construction on both sides, two are
-left uncomputed after a fit that does not converge; each one is explained below).** Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on
-StatsPAI (in Chinese):
-[`StatsPAI问题汇总-jones-applied-health-economics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-jones-applied-health-economics-done.md).
+left uncomputed after a fit that does not converge; each one is explained below).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

@@ -9,8 +9,7 @@ balance is compared through `result.pstest()` after dropping the household witho
 covariates; R's `MatchIt` greedy rule is written in Mata; the IV with CR2 errors is checked against
 R only (not counted); `sampsi` / cluster sizes are solved with SciPy's `brentq` on
 `sp.power_rct` / `sp.power_cluster_rct`; `iclassr` / `sampclus` are replaced by `loneway` /
-`power twomeans, cluster`; no randomization inference (not in the book's code). See the book
-README and `StatsPAI-problems/StatsPAI问题汇总-gertler-impact-evaluation-practice-done.md`.
+`power twomeans, cluster`; no randomization inference (not in the book's code). See the book README.
 
 The port covers the Health Insurance Subsidy Program (HISP) case that runs
 through Part 2 of the book: before–after and enrolled/non-enrolled comparisons, randomized

@@ -14,8 +14,7 @@ posteriors within Monte Carlo error, 6 differ (each one explained: 4 are
 StatsPAI problems — the zero-inflated negative binomial stops at a lower
 local maximum, and 1.47.0's Brant test, fixed on StatsPAI's main branch —
 and 2 are Stata MCMC chains that do not mix).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-mcnulty-people-analytics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-mcnulty-people-analytics-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

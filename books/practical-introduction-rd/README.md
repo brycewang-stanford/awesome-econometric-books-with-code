@@ -29,8 +29,7 @@ difference is traced to its cause in the full report,
 | **Stata's side**: Stata 18's `permute` returns its two-sided p-value as 2·min(one-sided), not rdlocrand's P(\|T\*\| ≥ \|T\|); StatsPAI computes the latter | 5 | Randomization p-values for binary covariates (Extensions Tables 2 and 8) |
 
 With the two bandwidth fixes applied in memory (pilot padding and type-2
-IQR), 300 examples are identical. The report on StatsPAI (in Chinese) is
-[`StatsPAI问题汇总-practical-introduction-rd-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-practical-introduction-rd-done.md).
+IQR), 300 examples are identical.
 
 **🎲 Monte Carlo numbers.** `rdrandinf` and `rdwinselect` compute
 permutation p-values from 1,000 random re-assignments of treatment, and the

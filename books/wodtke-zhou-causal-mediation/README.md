@@ -10,9 +10,7 @@ against Stata 18 (the authors' module `cmed` and Stata's own `mediate`,
 `margins` and `teffects`), one number at a time.
 
 **Parity with Stata: 44 of 44 results identical (to 1e-4, most to 1e-8).**
-Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-wodtke-zhou-causal-mediation-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-wodtke-zhou-causal-mediation-done.md).
+Full report: [`parity/PARITY.md`](parity/PARITY.md).
 Much of the book is **not covered**: its inverse-probability-weighting,
 regression-with-residuals, multiply robust and debiased machine-learning
 mediation estimators have no StatsPAI counterpart (see below).

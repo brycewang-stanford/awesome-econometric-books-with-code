@@ -10,9 +10,7 @@ The authors' Stata programs, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata: 277 of 294 results identical, 15 within 1e-2, 1 differs, 1 within Monte Carlo error (each difference explained; the ❌ and 5 of the ⚠️ are StatsPAI 1.47 problems that StatsPAI main fixes, and 6 more are a robust-variance convention that main can match).** Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-cameron-trivedi-count-data-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-cameron-trivedi-count-data-done.md).
+**Parity with Stata: 277 of 294 results identical, 15 within 1e-2, 1 differs, 1 within Monte Carlo error (each difference explained; the ❌ and 5 of the ⚠️ are StatsPAI 1.47 problems that StatsPAI main fixes, and 6 more are a robust-variance convention that main can match).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

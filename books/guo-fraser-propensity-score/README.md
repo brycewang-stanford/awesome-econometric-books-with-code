@@ -9,8 +9,7 @@ is re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
 **Parity with Stata: 118 of 126 results identical, 8 differ, each one explained: 4 are NaN effects of `sp.psmatch2` local linear matching, 1 a Kaplan–Meier quantile on an exact tie, 1 a table of 42 pooled effects where 3 collinear designs differ, and 2 a variance on the zero boundary.** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-guo-fraser-propensity-score-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-guo-fraser-propensity-score-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 The porting plan with every example of the book is in [`PORTING.md`](PORTING.md).
 
 ## Run it

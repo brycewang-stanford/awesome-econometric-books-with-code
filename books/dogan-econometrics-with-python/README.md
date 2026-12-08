@@ -16,9 +16,7 @@ N, R² and adjusted R², F, Wald and χ² tests, summary statistics,
 probabilities, marginal effects, forecasts and their standard errors,
 information criteria, unit-root, cointegration and break tests, VAR, VECM
 and GARCH estimates, cross-validated penalties, and the Monte Carlo
-studies. Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on
-StatsPAI (in Chinese):
-[`StatsPAI问题汇总-dogan-econometrics-with-python-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-dogan-econometrics-with-python-done.md).
+studies. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 Chapters are numbered as on the book's website: Chapters 1–10 teach Python
 itself (NumPy, pandas, graphics, object-oriented programming), so the

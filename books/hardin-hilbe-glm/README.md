@@ -10,8 +10,7 @@ number at a time.
 
 **Parity with Stata: 156 of 171 results identical, 5 within 1e-2, 7 differ (each one a StatsPAI
 problem, explained below), 3 Bayesian posterior means within Monte Carlo error.** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hardin-hilbe-glm-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hardin-hilbe-glm-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

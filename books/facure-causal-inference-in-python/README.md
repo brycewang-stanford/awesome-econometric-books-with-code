@@ -24,8 +24,7 @@ Compared:
 - geo-experiment designs and switchback IPW;
 - 2SLS and the fuzzy RD as IV.
 
-Full report: [`parity/PARITY.md`](parity/PARITY.md). Notes on StatsPAI, in Chinese:
-[`StatsPAI问题汇总-facure-causal-inference-in-python-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-facure-causal-inference-in-python-done.md).
+Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 The one difference is not a wrong number in StatsPAI:
 

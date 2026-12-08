@@ -94,6 +94,3 @@ count of RDD papers from a spreadsheet the book does not distribute.
   identified when every unit is eventually treated. Stata and StatsPAI drop
   different collinear columns, so the reported leads and lags differ
   completely; Chapter 9 uses Callaway–Sant'Anna instead.
-
-StatsPAI issues found here are written up in
-[StatsPAI问题汇总-causal-inference-mixtape-done.md](../../StatsPAI-problems/StatsPAI问题汇总-causal-inference-mixtape-done.md).

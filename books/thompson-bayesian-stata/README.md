@@ -10,9 +10,7 @@ against Stata 18.
 
 **Parity with Stata: 49 results; the 41 deterministic ones are identical
 (within 1e-4) and the 8 MCMC posterior means agree within Monte Carlo
-error (🎲); none differ.** Full report: [`parity/PARITY.md`](parity/PARITY.md);
-notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-thompson-bayesian-stata-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-thompson-bayesian-stata-done.md).
+error (🎲); none differ.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 The book predates Stata's own `bayes` commands: its examples run the
 author's Mata samplers (`mcmcrun`, `mhs*`, `gbs*`) or WinBUGS/OpenBUGS. The

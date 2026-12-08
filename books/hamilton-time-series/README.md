@@ -12,8 +12,7 @@ against Stata 18, one number at a time.
 **Parity with Stata: 88 of 93 results identical, 3 within 1e-2, 2 differ
 (both the same StatsPAI GARCH problem: `sp.garch` keeps α₁ + α₂ ≤ 1, and
 the ARCH(2) maximum lies beyond it).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-hamilton-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-hamilton-time-series-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

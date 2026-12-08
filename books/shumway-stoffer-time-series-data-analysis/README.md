@@ -13,8 +13,7 @@ against Stata 18, one number at a time.
 **Parity with Stata: 119 of 123 results identical, 1 within 1e-2, 3 differ
 (each one explained; 2 are StatsPAI problems: GARCH standard errors when ω is
 tiny, and ARIMA standard errors at an MA unit root).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-shumway-stoffer-time-series-data-analysis-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-shumway-stoffer-time-series-data-analysis-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 The 5th edition of the authors' larger book is ported in
 [`../shumway-stoffer-time-series/`](../shumway-stoffer-time-series/); many

@@ -9,8 +9,7 @@ authors' do-files (`spost13_do`) are re-run with
 chapter, and checked against Stata 18 with SPost13, one number at a time.
 
 **Parity with Stata: 388 of 405 results identical, 7 within 1e-2, 10 differ (each one explained: 3 are StatsPAI bugs, 6 come from StatsPAI refusing zero survey weights or a two-category `ologit` or not reporting a covariance, 1 is perfect prediction).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-long-freese-categorical-dependent-variables-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-long-freese-categorical-dependent-variables-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

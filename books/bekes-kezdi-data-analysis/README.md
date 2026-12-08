@@ -13,8 +13,7 @@ code (most of Chapters 15–17), the do-file in [`stata/`](stata/) was written
 for this port.
 
 **Parity with Stata: 385 of 393 results identical, 3 within 1e-2, 5 differ (all in Chapter 24's synthetic control: Stata's `synth, nested` stops at a worse optimum, and `sp.synth`'s regression-based V mishandles collinear predictors, problem A1).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-bekes-kezdi-data-analysis-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-bekes-kezdi-data-analysis-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

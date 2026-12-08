@@ -9,7 +9,6 @@ NumPy and shared with Stata through `~/.cache/ffe-data/sim`; frequency weights a
 repeating rows; Table 7.6 is checked on one simulated data set (its full Monte Carlo is rerun
 with 200 draws per setting and printed); chapter 8 adds the exact-probability version with
 `sp.network_exposure(design="complete")`; Lee bounds (`leebounds`, SSC) are compared in chapter 7.
-StatsPAI problems: [`StatsPAI问题汇总-gerber-green-field-experiments-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-gerber-green-field-experiments-done.md).
 
 The book teaches randomized experiments through randomization inference (RI),
 regression with covariates and blocks, noncompliance (ITT, CACE), attrition bounds, spillovers,

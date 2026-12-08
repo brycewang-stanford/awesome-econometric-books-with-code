@@ -20,8 +20,7 @@ compared; each chapter checks the pieces Stata can reproduce instead (the
 regression, matching and weighting estimators, linear versions of DML and the
 meta-learners, the conditional-independence tests behind PC and FCI, the
 LiNGAM weights, the synthetic-control weights). Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-molak-causal-discovery-python-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-molak-causal-discovery-python-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

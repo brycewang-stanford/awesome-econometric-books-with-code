@@ -13,9 +13,7 @@ against Stata 18, one number at a time.
 
 **Parity with Stata: 37 results compared — 29 identical (✅), 8 MCMC or
 Monte Carlo results within Monte Carlo error (🎲), none differ.** Full
-report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-chan-koop-bayesian-methods-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-chan-koop-bayesian-methods-done.md).
+report: [`parity/PARITY.md`](parity/PARITY.md).
 
 Most of the book's exercises are MCMC samplers for Bayesian models that
 StatsPAI does not have (Bayesian ARCH/GARCH, Markov switching, TAR with an

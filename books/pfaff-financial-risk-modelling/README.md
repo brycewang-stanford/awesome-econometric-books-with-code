@@ -17,8 +17,7 @@ listed below as not covered.
 **Parity with Stata: 61 of 68 results identical, 6 within 1e-2, 1 differs
 (the rolling ARIMA forecasts: in 5 of 48 windows `sp.arima` stops at a lower
 local maximum, in 3 Stata's best point has an MA unit root).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-pfaff-financial-risk-modelling-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-pfaff-financial-risk-modelling-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

@@ -15,8 +15,7 @@ that StatsPAI's main branch has already fixed (`sp.panel_fgls`,
 `sp.xtivreg`, the random-effects probit); the other 10 are the refused
 two-step GMM (4), the Sargan divisor (2), the between estimator's N (3) and
 `sp.fepois`'s small-sample factor (1).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-baltagi-panel-data-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-baltagi-panel-data-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

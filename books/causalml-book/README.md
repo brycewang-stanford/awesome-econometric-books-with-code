@@ -28,9 +28,7 @@ against Stata 18, one number at a time.
 - 2SLS, regression discontinuity (`rdrobust`), risk ratios (`csi`);
 - every Monte Carlo study ported, on the same draws in both programs.
 
-The full report is in [`parity/PARITY.md`](parity/PARITY.md). Notes on
-StatsPAI, in Chinese, are in
-[`StatsPAI问题汇总-causalml-book-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-causalml-book-done.md).
+The full report is in [`parity/PARITY.md`](parity/PARITY.md).
 The book's Python notebooks are in [`original/`](original/).
 
 ## Run it

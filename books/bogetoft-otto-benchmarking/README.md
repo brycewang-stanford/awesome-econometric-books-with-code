@@ -9,9 +9,7 @@ package Benchmarking are re-run with
 Stata 18, one number at a time.
 
 **Parity with Stata: 10 of 11 results identical, 1 differs (a StatsPAI standard-error
-problem).** Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI
-(in Chinese):
-[`StatsPAI问题汇总-bogetoft-otto-benchmarking-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-bogetoft-otto-benchmarking-done.md).
+problem).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **Scope: stochastic frontier analysis only.** Most of the book is data envelopment
 analysis (DEA), a linear program per firm. StatsPAI has no DEA function (1.47.0 and

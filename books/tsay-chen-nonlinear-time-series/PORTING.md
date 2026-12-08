@@ -2,8 +2,7 @@
 
 Status: done (2026-12-08): 7 chapter scripts (Chapters 1–7) and their do-files, 46 results
 checked against Stata 18: 44 ✅ · 1 ⚠️ · 1 ❌ (see [`parity/PARITY.md`](parity/PARITY.md) and the
-[README](README.md)). Chapter 8 (sequential Monte Carlo) is not covered. Notes on StatsPAI:
-[`StatsPAI问题汇总-tsay-chen-nonlinear-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-chen-nonlinear-time-series-done.md).
+[README](README.md)). Chapter 8 (sequential Monte Carlo) is not covered.
 
 ## Scope
 

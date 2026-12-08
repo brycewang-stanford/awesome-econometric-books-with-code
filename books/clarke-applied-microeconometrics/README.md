@@ -17,9 +17,7 @@ coefficients of five estimators; synthetic-control weights; RD point
 estimates, bandwidths and effective samples; kernel densities and local
 polynomial fits point by point; quantile treatment effects; marginal
 treatment effects with delta-method standard errors; lasso selections.
-Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
-Chinese):
-[`StatsPAI问题汇总-clarke-applied-microeconometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-clarke-applied-microeconometrics-done.md).
+Full report: [`parity/PARITY.md`](parity/PARITY.md).
 The author's code for every chapter, in all three languages, is in
 [`original/`](original/).
 

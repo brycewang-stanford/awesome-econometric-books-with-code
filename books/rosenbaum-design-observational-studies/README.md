@@ -11,8 +11,7 @@ which reproduce the book's tables) are re-run with
 against Stata 18, one number at a time.
 
 **Parity with Stata: all 52 compared results identical (52 ✅ · 0 ⚠️ · 0 ❌).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-rosenbaum-design-observational-studies-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-rosenbaum-design-observational-studies-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is in [`PORTING.md`](PORTING.md).
 
 Stata has no command for most of Rosenbaum's sensitivity analyses, so the

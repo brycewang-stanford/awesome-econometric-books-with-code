@@ -9,8 +9,7 @@ chapters that compute something from data or from the book's inputs is re-run wi
 number at a time.
 
 **Parity with Stata: 96 of 96 results identical (✅).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-zivot-computational-finance-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-zivot-computational-finance-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 The bootstrap results are ✅ because Python and Stata use the same resamples (see below), not
 the book's R resamples.
 

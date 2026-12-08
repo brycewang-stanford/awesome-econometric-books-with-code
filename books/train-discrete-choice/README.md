@@ -13,8 +13,7 @@ and checked against Stata 18, one number at a time.
 **Parity with Stata: 37 of 40 results identical, 1 within 1e-2, 2 differ
 (both in the multinomial probit, where Stata's simulation-based `cmmprobit`
 does not converge; not a StatsPAI difference).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-train-discrete-choice-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-train-discrete-choice-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is in [`PORTING.md`](PORTING.md).
 
 ## Run it

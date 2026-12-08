@@ -16,9 +16,7 @@ IV and panel estimators) has no StatsPAI function yet and is not covered.
 
 **Parity with Stata: 66 of 68 results identical, 2 differ (the CES fit and
 its residual sum of squares: neither program reaches the least-squares
-minimum).** Full report: [`parity/PARITY.md`](parity/PARITY.md); notes on
-StatsPAI (in Chinese):
-[`StatsPAI问题汇总-henderson-parmeter-nonparametric-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-henderson-parmeter-nonparametric-done.md).
+minimum).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

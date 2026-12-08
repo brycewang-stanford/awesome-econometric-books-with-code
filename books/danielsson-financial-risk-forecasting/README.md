@@ -10,8 +10,7 @@ The R listings of the book, chapter by chapter, are re-run with
 checked against Stata 18, one number at a time.
 
 **Parity with Stata: 51 of 54 results identical, 2 within 1e-2, 1 differs (all three are the same StatsPAI GARCH constraint, in 13 of 94 rolling windows).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-danielsson-financial-risk-forecasting-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-danielsson-financial-risk-forecasting-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 Most numbers in this book are arithmetic on returns (sorting, standard
 deviations, normal quantiles, EWMA recursions, backtest statistics).

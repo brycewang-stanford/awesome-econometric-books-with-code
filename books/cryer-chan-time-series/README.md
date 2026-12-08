@@ -14,8 +14,7 @@ against Stata 18, one number at a time.
 **Parity with Stata: 111 of 113 results identical, 0 within 1e-2, 2 differ
 (both GARCH fits, each one explained: one is a StatsPAI constraint, the other
 a model that is not identified).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-cryer-chan-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-cryer-chan-time-series-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

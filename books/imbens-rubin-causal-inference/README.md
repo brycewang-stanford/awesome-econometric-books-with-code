@@ -16,8 +16,7 @@ against Stata 18, one number at a time.
 
 **Parity with Stata: 39 of 45 results identical, 1 within 1e-2, 5 Monte
 Carlo p-values within Monte Carlo error, none differ.** Full report:
-[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-imbens-rubin-causal-inference-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-imbens-rubin-causal-inference-done.md).
+[`parity/PARITY.md`](parity/PARITY.md).
 
 The example ids (`ex6_1_neyman`, `ex18_1_att_m1`, ...) are this port's,
 numbered by chapter. They are not the book's table numbers, and the book's

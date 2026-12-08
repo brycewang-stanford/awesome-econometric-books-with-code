@@ -30,9 +30,7 @@ The comparisons cover:
 - one-sample, paired and two-sample t-tests, Bonferroni, Holm and
   Benjamini–Hochberg adjustments, Tukey's HSD and a permutation test.
 
-The full report is in [`parity/PARITY.md`](parity/PARITY.md). Notes on
-StatsPAI, in Chinese, are in
-[`StatsPAI问题汇总-islp-statistical-learning-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-islp-statistical-learning-done.md).
+The full report is in [`parity/PARITY.md`](parity/PARITY.md).
 The book's lab notebooks are in [`original/`](original/).
 
 ## Run it

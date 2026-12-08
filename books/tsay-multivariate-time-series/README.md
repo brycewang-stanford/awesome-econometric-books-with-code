@@ -12,9 +12,7 @@ against Stata 18, one number at a time.
 
 **Parity with Stata: 105 of 106 results identical, 1 differs (the column
 order of an ML factor analysis: the same loadings, ordered as R orders them,
-not as Stata does).** Full report: [`parity/PARITY.md`](parity/PARITY.md);
-notes on StatsPAI (in Chinese):
-[`StatsPAI问题汇总-tsay-multivariate-time-series-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-tsay-multivariate-time-series-done.md).
+not as Stata does).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
