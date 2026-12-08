@@ -9,9 +9,15 @@ on:
     - cron: "0 6 * * 1"   # weekly, to catch regressions in new StatsPAI releases
   workflow_dispatch:
 
+# A new push makes the run of an older one pointless: cancel it.
+concurrency:
+  group: parity-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   parity:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -19,17 +25,23 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Compare StatsPAI with Stata
-        # Every book runs; the step fails at the end if any book has a ❌.
+        # Every book runs, four at a time (one log per book, printed in order
+        # afterwards); the step fails at the end if any book has a ❌.
         run: |
-          failed=""
+          mkdir -p parity-logs
           for book in books/*/; do
-            if [ -d "$book/parity/stata_results" ]; then
-              echo "::group::$book"
-              python tools/compare.py "$book" || failed="$failed $book"
-              echo "::endgroup::"
-            fi
-          done
-          if [ -n "$failed" ]; then
-            echo "Books with ❌:$failed"
+            [ -d "$book/parity/stata_results" ] && echo "${book%/}"
+          done > parity-logs/books.txt
+          xargs -P 4 -I{} sh -c \
+            'python tools/compare.py {} > "parity-logs/$(basename {}).log" 2>&1 || echo {} >> parity-logs/failed.txt' \
+            < parity-logs/books.txt
+          while read book; do
+            echo "::group::$book"
+            cat "parity-logs/$(basename "$book").log"
+            echo "::endgroup::"
+          done < parity-logs/books.txt
+          if [ -s parity-logs/failed.txt ]; then
+            echo "Books with ❌:"
+            sort parity-logs/failed.txt
             exit 1
           fi
