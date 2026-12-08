@@ -24,7 +24,7 @@
 # | `mlogit(depvar ~ oc + ic \| income, ...)` | `sp.clogit` with income × alternative dummies | `clogit` with the same terms (= `cmclogit ..., casevars(income)`) |
 # | `lrtest`, `waldtest` | `sp.lrtest`, `sp.test` | `lrtest`, `test` |
 # | `coef(m)["oc"]/coef(m)["ic"]` | `sp.nlcom(m, "oc/ic")` | `nlcom _b[oc]/_b[ic]` |
-# | `fitted(m, outcome = FALSE)`, `predict(m, newdata)` | `m.predicted_probs`; `m.predict(newdata)` gives the index `xb`, turned into probabilities within each household | `predict p, pc1` |
+# | `fitted(m, outcome = FALSE)`, `predict(m, newdata)` | `m.predicted_probs`; `m.predict(newdata)`, the probability within each household (StatsPAI 1.48.0; before, the index `xb`) | `predict p, pc1` |
 #
 # The data are `Heating` (900 households in California choosing among
 # five heating systems: gas central `gc`, gas room `gr`, electric central
@@ -173,13 +173,13 @@ print(ex3_7_share.params)
 # ## Exercise 1(h) — a 10% rebate on the installation cost of heat pumps
 #
 # `predict(mc, newdata = Hn)`: the heat pump's share rises from 5.6% to
-# 6.5%. `ex3_3.predict(newdata)` returns the linear index, which is turned
-# into probabilities within each household.
+# 6.5%. `ex3_3.predict(newdata)` returns the choice probabilities within
+# each household (Stata's `predict, pc1`; StatsPAI 1.47.0 returned the index).
 
 # %%
 Hn = H.copy()
 Hn.loc[Hn["alt"] == "hp", "ic"] *= 0.9
-ex3_8_share = shares(logit_probs(ex3_3.predict(Hn), Hn["idcase"]), Hn["alt"])
+ex3_8_share = shares(ex3_3.predict(Hn), Hn["alt"])
 print(ex3_8_share.params)
 
 # %% [markdown]

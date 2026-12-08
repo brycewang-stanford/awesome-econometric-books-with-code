@@ -285,7 +285,4 @@ PARITY_NOTES = {
     "ex7_1": "mean over(): group means and sd/sqrt(n)",
     "ex7_29": "margins, eydx(): delta method by hand (sp.margins has no elasticities)",
     "ex7_34_sb": "estat sbknown: sp.chow_test with two break dates",
-    "ex7_32": "StatsPAI bug: the seven B-spline columns sum to one; sp.regress keeps them all (no "
-              "collinearity check fires) and returns coefficients near 4e11. Stata omits _bsp_1_7",
-    "ex7_32_hat": "fitted values of the collinear fit of ex7_32",
 }

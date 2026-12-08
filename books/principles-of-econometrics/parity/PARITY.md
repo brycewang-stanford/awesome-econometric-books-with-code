@@ -256,9 +256,9 @@ relative differences over the terms of the example (constant included).
 | `ex6_17_cns` | EconometricResults | 4 | 4.8e-07 | 1.3e-07 | 44 | ✅ |  |
 | `ex6_18` | EconometricResults | 4 | 3.0e-08 | 2.5e-08 | 900 | ✅ |  |
 | `ex6_18_infl` | Fit | 42 | 7.0e-06 | 2.8e-08 |  | ✅ |  |
-| `ex6_19` | _NLSResults | 1 | 1.7e-09 | 6.9e-07 | 20 | ✅ |  |
-| `ex6_20` | Fit | 1 | 4.6e-08 | 2.0e-06 |  | ✅ |  |
-| `ex6_20_nl` | Fit | 3 | 4.0e-08 | 4.5e-06 | 46 | ✅ |  |
+| `ex6_19` | _NLSResults | 1 | 3.1e-08 | 7.0e-07 | 20 | ✅ |  |
+| `ex6_20` | Fit | 1 | 6.9e-08 | 2.0e-06 |  | ✅ |  |
+| `ex6_20_nl` | Fit | 3 | 4.1e-08 | 4.5e-06 | 46 | ✅ |  |
 
 ## ch07_indicator_variables
 
@@ -588,7 +588,7 @@ relative differences over the terms of the example (constant included).
 | `ex9_15_fgls_rho` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_15_ml_mean` | Fit | 2 | 4.6e-05 | 1.0e-04 | 117 | ⚠️ | ML: StatsPAI's maximum is slightly higher than Stata's (log likelihood -89.10748040 against -89.10748114, both evaluated with the exact AR(1) likelihood): Stata's arima stops a little short of the maximum |
 | `ex9_15_ml_ar` | Fit | 1 | 1.0e-04 | 1.2e-04 | 117 | ⚠️ | ML: StatsPAI's maximum is slightly higher than Stata's (log likelihood -89.10748040 against -89.10748114, both evaluated with the exact AR(1) likelihood): Stata's arima stops a little short of the maximum |
-| `ex9_15_nls` | Fit | 3 | 1.2e-06 | 6.5e-08 | 116 | ✅ |  |
+| `ex9_15_nls` | Fit | 3 | 2.6e-07 | 7.2e-07 | 116 | ✅ |  |
 | `ex9_16` | EconometricResults | 3 | 4.2e-16 | 1.6e-15 | 227 | ✅ |  |
 | `ex9_16_bg1` | scalar | 1 | 3.4e-14 |  |  | ✅ |  |
 | `ex9_16_bg2` | scalar | 1 | 5.1e-14 |  |  | ✅ |  |
@@ -778,7 +778,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_8_adf` | EconometricResults | 3 | 1.6e-08 | 3.4e-09 | 746 | ✅ |  |
 | `ex12_8_tau` | scalar | 1 | 2.8e-09 |  |  | ✅ |  |
 | `ex12_9` | Fit | 10 | 1.4e-08 | 1.7e-09 | 744 | ✅ |  |
-| `ex12_9_adf` | EconometricResults | 3 | 1.2e-08 | 1.9e-09 | 745 | ✅ |  |
+| `ex12_9_adf` | EconometricResults | 3 | 1.1e-08 | 1.9e-09 | 745 | ✅ |  |
 | `ex12_10_adf_cons` | EconometricResults | 4 | 6.4e-15 | 5.5e-15 | 125 | ✅ |  |
 | `ex12_10_cons_tau` | scalar | 1 | 5.8e-14 |  |  | ✅ |  |
 | `ex12_10_y_tau` | scalar | 1 | 1.2e-14 |  |  | ✅ |  |
@@ -1062,14 +1062,14 @@ relative differences over the terms of the example (constant included).
 | `ex16_9_first` | EconometricResults | 6 | 4.4e-14 | 2.1e-14 | 753 | ✅ |  |
 | `ex16_9_iv` | EconometricResults | 6 | 8.4e-14 | 4.8e-13 | 753 | ✅ |  |
 | `ex16_9_cf` | EconometricResults | 7 | 5.2e-13 | 2.0e-13 | 753 | ✅ |  |
-| `ex16_9_ivprobit` | Fit | 6 | 5.5e-10 | 3.7e-06 | 753 | ✅ |  |
+| `ex16_9_ivprobit` | Fit | 6 | 5.5e-10 | 2.6e-10 | 753 | ✅ |  |
 | `ex16_12_cc` | Fit | 2 | 2.1e-08 | 5.3e-09 | 1000 | ✅ |  |
 | `ex16_12_coll` | Fit | 2 | 8.4e-09 | 6.5e-09 | 1000 | ✅ |  |
 | `ex16_12_p_6p64` | Fit | 3 | 5.4e-08 | 1.4e-08 |  | ✅ |  |
-| `ex16_12_me_6p64` | Fit | 3 | 4.8e-08 | 7.0e-08 |  | ✅ |  |
+| `ex16_12_me_6p64` | Fit | 3 | 4.8e-08 | 6.9e-08 |  | ✅ |  |
 | `ex16_12_p_2p635` | Fit | 3 | 2.6e-08 | 2.1e-08 |  | ✅ |  |
-| `ex16_12_me_2p635` | Fit | 3 | 1.8e-08 | 9.8e-09 |  | ✅ |  |
-| `ex16_12_ame` | Fit | 3 | 1.3e-08 | 2.5e-09 |  | ✅ |  |
+| `ex16_12_me_2p635` | Fit | 3 | 1.8e-08 | 9.6e-09 |  | ✅ |  |
+| `ex16_12_ame` | Fit | 3 | 1.3e-08 | 3.1e-09 |  | ✅ |  |
 | `ex16_13` | EconometricResults | 3 | 1.2e-09 | 3.7e-10 | 5466 | ✅ |  |
 | `ex16_13_ll` | scalar | 1 | 1.7e-15 |  |  | ✅ |  |
 | `ex16_13_mean_pr_pepsi` | scalar | 1 | 9.7e-11 |  |  | ✅ |  |
@@ -1085,8 +1085,8 @@ relative differences over the terms of the example (constant included).
 | `ex16_13_at_pr_coke` | scalar | 1 | 2.0e-10 |  |  | ✅ |  |
 | `ex16_13_at_mfx_coke` | Fit | 3 | 1.4e-09 | 3.9e-09 |  | ✅ |  |
 | `ex16_14` | Fit | 3 | 1.2e-08 | 2.9e-09 | 1000 | ✅ |  |
-| `ex16_14_me_6p64` | Fit | 3 | 4.8e-08 | 5.2e-08 |  | ✅ |  |
-| `ex16_14_me_2p635` | Fit | 3 | 2.1e-08 | 1.8e-08 |  | ✅ |  |
+| `ex16_14_me_6p64` | Fit | 3 | 4.8e-08 | 5.5e-08 |  | ✅ |  |
+| `ex16_14_me_2p635` | Fit | 3 | 2.1e-08 | 1.7e-08 |  | ✅ |  |
 | `ex16_15` | EconometricResults | 4 | 9.7e-08 | 1.4e-10 | 1200 | ✅ |  |
 | `ex16_15_me_age30` | Fit | 1 | 1.3e-13 | 1.9e-09 |  | ✅ |  |
 | `ex16_15_public30` | Fit | 1 | 3.8e-10 | 9.6e-11 |  | ✅ |  |
@@ -1101,15 +1101,15 @@ relative differences over the terms of the example (constant included).
 | `ex16_16_tobit` | Fit | 5 | 2.4e-06 | 2.6e-06 | 753 | ✅ |  |
 | `ex16_16_sigma` | scalar | 1 | 2.2e-06 |  |  | ✅ |  |
 | `ex16_16_me_ystar` | Fit | 1 | 4.5e-07 | 5.0e-07 |  | ✅ |  |
-| `ex16_16_me_e` | Fit | 1 | 1.2e-06 | 1.2e-06 |  | ✅ |  |
+| `ex16_16_me_e` | Fit | 1 | 1.2e-06 | 1.3e-06 |  | ✅ |  |
 | `ex16_17_ols` | EconometricResults | 3 | 1.8e-08 | 2.8e-09 | 428 | ✅ |  |
 | `ex16_17_probit` | EconometricResults | 5 | 1.5e-08 | 5.6e-10 | 753 | ✅ |  |
 | `ex16_17_imr` | EconometricResults | 4 | 5.2e-08 | 1.7e-08 | 428 | ✅ |  |
 | `ex16_17_heckit` | Fit | 3 | 1.2e-08 | 6.4e-09 | 753 | ✅ |  |
 | `ex16_17_heckit_sel` | Fit | 5 | 2.2e-11 | 5.6e-10 |  | ✅ |  |
 | `ex16_17_heckit_lambda` | scalar | 1 | 1.4e-08 |  |  | ✅ |  |
-| `ex16_17_ml` | Fit | 3 | 1.3e-08 | 2.5e-08 | 753 | ✅ |  |
-| `ex16_17_ml_sel` | Fit | 5 | 1.6e-08 | 1.3e-07 |  | ✅ |  |
+| `ex16_17_ml` | Fit | 3 | 1.3e-08 | 3.1e-09 | 753 | ✅ |  |
+| `ex16_17_ml_sel` | Fit | 5 | 1.6e-08 | 3.2e-09 |  | ✅ |  |
 | `ex16_17_ml_ll` | scalar | 1 | 1.0e-09 |  |  | ✅ |  |
 | `ex16d_1_b1` | Fit | 1 | 1.8e-10 | 7.9e-09 |  | ✅ |  |
 | `ex16d_1_b2` | Fit | 1 | 1.1e-09 | 2.3e-08 |  | ✅ |  |

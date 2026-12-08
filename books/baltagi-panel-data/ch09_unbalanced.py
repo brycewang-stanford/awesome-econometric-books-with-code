@@ -41,8 +41,7 @@ import statspai as sp
 import bal_data as bd
 from bal_fit import scalars, with_aux
 
-PARITY_NOTES = {"ex9_6_var": "the restricted likelihood is flat in the region variance (9 regions): the two "
-                             "restricted log likelihoods agree to 2e-8 and the region variance to 1.3e-4"}
+PARITY_NOTES = {}
 
 # %% [markdown]
 # ## Tables 9.1–9.2 — Hedonic housing equation (Harrison and Rubinfeld)

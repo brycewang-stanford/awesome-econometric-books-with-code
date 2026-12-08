@@ -116,6 +116,8 @@ print(sur.summary())
 
 def stata_name(term: str) -> str:
     firm, var = term.split(":")
+    if var in ("Intercept", "const"):  # StatsPAI 1.48.0 calls the constant Intercept
+        var = "_cons"
     return f"i{firm}_{var}"
 
 

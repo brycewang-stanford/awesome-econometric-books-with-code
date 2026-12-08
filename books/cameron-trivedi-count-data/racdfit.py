@@ -86,6 +86,17 @@ def scaled(m, order, factor) -> Fit:
     return Fit(pd.Series(b, index=order), pd.Series(0.0, index=order))
 
 
+def stata_names(x):
+    """``x`` (a Series or a square DataFrame of a result) with StatsPAI's
+    constant ``Intercept`` (``eq:Intercept``; from StatsPAI 1.48.0) under
+    Stata's name ``_cons`` (``eq:_cons``)."""
+    def one(t):
+        pre, sep, last = str(t).rpartition(":")
+        return f"{pre}{sep}_cons" if last == "Intercept" else t
+    x = x.rename(index=one)
+    return x.rename(columns=one) if isinstance(x, pd.DataFrame) else x
+
+
 def relabel(m, names, src=None) -> Fit:
     """The terms ``src`` (default: all, in order) of a result, renamed ``names``."""
     src = list(m.params.index) if src is None else list(src)
@@ -93,8 +104,8 @@ def relabel(m, names, src=None) -> Fit:
     if nobs is None:
         nobs = getattr(m, "n_obs", None)
     se = getattr(m, "std_errors", None)
-    se = pd.Series(getattr(m, "bse") if se is None else se, dtype=float)
-    params = pd.Series(m.params, dtype=float)
+    se = stata_names(pd.Series(getattr(m, "bse") if se is None else se, dtype=float))
+    params = stata_names(pd.Series(m.params, dtype=float))
     return Fit(pd.Series(params[src].to_numpy(dtype=float), index=names),
                pd.Series(se[src].to_numpy(dtype=float), index=names),
                nobs=None if nobs is None else int(nobs))

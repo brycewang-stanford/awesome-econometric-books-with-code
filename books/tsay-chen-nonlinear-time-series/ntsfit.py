@@ -97,11 +97,13 @@ def arch_fit(r) -> Fit:
                pd.Series([float(o[2]) for o in out], index=names), nobs=int(r.n))
 
 
-def ms_fit(r, terms) -> Fit:
+def ms_fit(r, terms, transition_se: bool = True) -> Fit:
     """An ``sp.mswitch`` result in ``pms``'s order: states sorted by their
     standard deviation (smallest first); per state the switching ``terms``
     (StatsPAI names, written ``cons`` for ``const``); then ``sd_s<k>``,
-    the transition probabilities ``p<i><j>`` for j < K, and ``ll``."""
+    the transition probabilities ``p<i><j>`` for j < K, and ``ll``. With
+    ``transition_se=False`` the standard errors of the transition
+    probabilities are left out (NaN), for a Stata run that reports none."""
     pt = r.params.set_index(["state", "term"])
     tt = r.transition_table.set_index(["from", "to"])
     states = sorted(r.params["state"].unique(), key=lambda s: pt.loc[(s, "sigma"), "estimate"])
@@ -118,7 +120,7 @@ def ms_fit(r, terms) -> Fit:
         for j, sj in enumerate(states[:-1], 1):
             b.append(tt.loc[(si, sj), "estimate"])
             v = tt.loc[(si, sj), "se"]
-            se.append(0.0 if pd.isna(v) else v)
+            se.append(np.nan if not transition_se else 0.0 if pd.isna(v) else v)
             names.append(f"p{i}{j}")
     b.append(r.log_likelihood); se.append(0.0); names.append("ll")
     return Fit(pd.Series(np.asarray(b, float), index=names),

@@ -253,10 +253,6 @@ print(f"mean pscore of the treated {pscore[treated].mean():.4f}, of their first 
 
 # %%
 PARITY_NOTES = {
-    "sec15_6_pscore_match": "StatsPAI issue: for the 19 treated units with tied 4th matches (more than four "
-                            "matches), matched_data lists only four of them, _n1.._n4, not in order of distance, "
-                            "so _n1 is not always the nearest match (Stata's match1); the matched sets and the "
-                            "ATT agree",
     "sec15_6_tebalance": "matched-sample columns: sp.balance_diagnostics uses reliability-weight "
                          "variances (sum w - sum w^2/sum w), tebalance frequency-weight ones (sum w - 1)",
 }

@@ -40,14 +40,7 @@
 import statspai as sp
 import bal_data as bd
 
-xtiv_note = ("StatsPAI 1.47.0 problem: sp.xtivreg(method='re') refuses the model (\"fewer independent "
-             "instruments than regressors (21 < 27)\"): the year dummies d82-d87 have the same panel means "
-             "in every county of the balanced panel, so the between-2SLS step that estimates sigma_mu loses "
-             "them, and StatsPAI stops where Stata drops the collinear columns; fixed on StatsPAI main (unreleased)")
-PARITY_NOTES = {"ex7_2": xtiv_note, "ex7_3": xtiv_note,
-                "ex7_1_be2sls": "StatsPAI 1.47.0 problem: sp.xtivreg(method='be') refuses the model for the same "
-                                "reason: the panel means of d82-d87 are constant, and StatsPAI stops where Stata "
-                                "omits them; fixed on StatsPAI main (unreleased)"}
+PARITY_NOTES = {}
 
 # %% [markdown]
 # ## Tables 7.1–7.3 — Cornwell and Trumbull's crime equation

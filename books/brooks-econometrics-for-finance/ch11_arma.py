@@ -79,17 +79,17 @@ for p in range(6):
 # %% [markdown]
 # The likelihoods of the larger ARMA models have several maxima, and
 # neither program searches for the global one. Where the two disagree
-# (14 of the 36 models: ARMA(1,5) and most of those with p ≥ 3), `sp.arima`
-# reaches the higher maximum in 13: Stata's `arima`, evaluated at the
-# StatsPAI estimates (`from(b, copy) iterate(0)`), gives exactly the
-# StatsPAI log likelihood (ARMA(4,3): −434.1646 against Stata's own
-# −454.49). In ARMA(5,4) Stata's maximum is the higher one, by two
-# log-likelihood units.
+# (14 of the 36 models: ARMA(1,5), ARMA(3,1)-(3,5), ARMA(4,1)-(4,4) and
+# ARMA(5,2)-(5,5)), `sp.arima` (StatsPAI 1.48.0) reaches the higher
+# maximum in every one: its AIC is lower by 1.0 to 40.6. Stata's `arima`,
+# evaluated at the StatsPAI estimates (`from(b, copy) iterate(0)`), gives
+# the StatsPAI log likelihood (ARMA(4,3): −434.1646 against Stata's own
+# −454.49).
 
 # %%
 PARITY_NOTES = {
     f"sec11_3_ar{p}": "multimodal ARMA likelihoods: the programs stop at different local maxima for some "
-                      "large (p, q); sp.arima's is the higher one (checked by evaluating Stata's likelihood "
-                      "at the StatsPAI estimates) except in ARMA(5,4)"
+                      "large (p, q); sp.arima's is the higher one in all 14 models where they differ (lower AIC; "
+                      "Stata's likelihood at the StatsPAI estimates equals StatsPAI's)"
     for p in (1, 3, 4, 5)
 }

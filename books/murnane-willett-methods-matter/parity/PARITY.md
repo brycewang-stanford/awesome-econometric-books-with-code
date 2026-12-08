@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**185 ✅ · 0 ⚠️ · 3 ❌**
+**188 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch04_vouchers
 
@@ -24,8 +24,8 @@ relative differences over the terms of the example (constant included).
 | `ex7_1_sum0` | Fit | 18 | 8.0e-15 | 0 |  | ✅ |  |
 | `ex7_1_sum1` | Fit | 18 | 3.9e-15 | 0 |  | ✅ |  |
 | `ex7_1_schools` | Fit | 205 | 9.3e-16 | 0 |  | ✅ |  |
-| `ex7_2` | scalar |  |  |  |  | ❌ | no Stata value; StatsPAI problem: sp.panel(method='re') fails on an intercept-only formula ('wattack ~ 1') with 'ValueError: No objects to concatenate' in panel_ssc_inference; fixed on StatsPAI main (which gives _cons 477.5356, s.e. 1.447118, sigma_u 8.870527 as Stata) |
-| `ex7_2_var` | scalar |  |  |  |  | ❌ | no Stata value; see ex7_2 |
+| `ex7_2` | PanelResults | 1 | 7.5e-15 | 4.1e-15 | 2334 | ✅ | StatsPAI problem: sp.panel(method='re') fails on an intercept-only formula ('wattack ~ 1') with 'ValueError: No objects to concatenate' in panel_ssc_inference; fixed on StatsPAI main (which gives _cons 477.5356, s.e. 1.447118, sigma_u 8.870527 as Stata) |
+| `ex7_2_var` | Fit | 3 | 6.0e-16 | 0 |  | ✅ | see ex7_2 |
 | `ex7_3` | PanelResults | 2 | 7.5e-13 | 5.4e-15 | 2334 | ✅ |  |
 | `ex7_3_var` | Fit | 3 | 9.9e-16 | 0 |  | ✅ |  |
 | `ex7_4` | PanelResults | 3 | 1.6e-12 | 1.2e-13 | 2334 | ✅ |  |
@@ -44,13 +44,13 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_1` | SurveyResult | 1 | 1.1e-16 | 3.1e-15 |  | ✅ |  |
+| `ex8_1` | SurveyResult | 1 | 1.1e-16 | 3.1e-15 | 3986 | ✅ |  |
 | `ex8_2` | Fit | 4 | 1.2e-16 | 1.7e-15 |  | ✅ |  |
-| `ex8_3_f1` | SurveyResult | 2 | 6.7e-16 | 1.7e-15 |  | ✅ |  |
-| `ex8_3_f0` | SurveyResult | 2 | 8.0e-16 | 2.1e-15 |  | ✅ |  |
-| `ex8_4` | SurveyResult | 4 | 3.6e-15 | 9.5e-15 |  | ✅ |  |
-| `ex8_4_lincom` | scalar |  |  |  |  | ❌ | no Stata value; StatsPAI problem: sp.lincom refuses a survey regression (SurveyResult stores no covariance matrix; MethodIncompatibility); fixed on StatsPAI main, which gives .2082378 (.0932458) as Stata. ex8_4_reparam gets the same number in 1.47.0 |
-| `ex8_4_reparam` | SurveyResult | 4 | 5.4e-15 | 7.8e-15 |  | ✅ |  |
+| `ex8_3_f1` | SurveyResult | 2 | 6.7e-16 | 1.7e-15 | 191 | ✅ |  |
+| `ex8_3_f0` | SurveyResult | 2 | 8.0e-16 | 2.1e-15 | 3795 | ✅ |  |
+| `ex8_4` | SurveyResult | 4 | 3.6e-15 | 9.5e-15 | 3986 | ✅ |  |
+| `ex8_4_lincom` | Fit | 1 | 8.0e-16 | 5.4e-15 |  | ✅ | StatsPAI problem: sp.lincom refuses a survey regression (SurveyResult stores no covariance matrix; MethodIncompatibility); fixed on StatsPAI main, which gives .2082378 (.0932458) as Stata. ex8_4_reparam gets the same number in 1.47.0 |
+| `ex8_4_reparam` | SurveyResult | 4 | 5.4e-15 | 7.8e-15 | 3986 | ✅ |  |
 
 ## ch09_class_size
 

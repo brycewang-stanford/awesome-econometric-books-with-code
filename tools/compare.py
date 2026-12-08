@@ -71,6 +71,13 @@ TOL_OK = 1e-4  # relative difference regarded as identical (float storage in .dt
 TOL_WARN = 1e-2
 
 
+def _eq_cons(term) -> str:
+    """An equation's constant under Stata's name: ``eq:Intercept`` (StatsPAI
+    1.48.0 on), ``eq:const`` -> ``eq:_cons``; other terms unchanged."""
+    pre, sep, last = str(term).rpartition(":")
+    return f"{pre}:_cons" if sep and pre and last in CONST else term
+
+
 def _rel(a: float, b: float) -> float:
     a_nan, b_nan = math.isnan(a), math.isnan(b)
     if a_nan or b_nan:
@@ -133,6 +140,7 @@ def compare_model(eid: str, model, st: pd.DataFrame) -> dict:
 
     p_b = pd.Series(model.params, dtype=float)
     p_se = pd.Series(model.std_errors, dtype=float).reindex(p_b.index)
+    p_b.index = p_se.index = [_eq_cons(t) for t in p_b.index]
     p_terms = [t for t in p_b.index if t not in CONST and t not in AUX]
     p_const = next((t for t in p_b.index if t in CONST), None)
 
@@ -143,8 +151,12 @@ def compare_model(eid: str, model, st: pd.DataFrame) -> dict:
 
     # Pair by name when both sides use the same names (so a change in the
     # order StatsPAI lists the terms in does not matter), else by position.
+    # Stata's 0/1 indicators may be factor terms (`1.Mon` for StatsPAI's `Mon`).
+    s_plain = {t: t[2:] if isinstance(t, str) and t.startswith("1.") else t for t in s_terms}
     if set(p_terms) == set(s_terms):
         pairs = [(t, t) for t in s_terms]
+    elif set(p_terms) == set(s_plain.values()) and len(set(s_plain.values())) == len(s_terms):
+        pairs = [(s_plain[t], t) for t in s_terms]
     else:
         pairs = list(zip(p_terms, s_terms))
     if p_const is not None and "_cons" in s_b:

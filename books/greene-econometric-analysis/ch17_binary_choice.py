@@ -25,7 +25,7 @@
 # |---|---|
 # | `probit y x`, `logit y x` | `sp.probit("y ~ x", data=df)`, `sp.logit(...)` |
 # | `margins, dydx(*)` | `sp.margins(r)` |
-# | `xtprobit y x, re intpoints(12)` | `sp.panel_probit(df, y, x, id=..., method="re", n_quadrature=12)` |
+# | `xtprobit y x, re intmethod(ghermite) intpoints(12)` | `sp.panel_probit(df, y, x, id=..., method="re", n_quadrature=12, intmethod="ghermite")` |
 # | `xtlogit y x, fe` | `sp.panel_logit(df, y, x, id=..., method="fe")` |
 # | `biprobit (y1 = x1) (y2 = x2)` | `sp.biprobit(df, y1, y2, x1, x2)` |
 # | `ivprobit y x (w = z)` | `sp.ivprobit(df, y, x, endog=w, instruments=z)` |
@@ -39,13 +39,7 @@ import statspai as sp
 from gr_data import read
 from grfit import margins_fit, named, table
 
-PARITY_NOTES = {
-    "sec17_3_reprobit": "estimates agree to 3e-6 and standard errors to 1.1e-4 (12-point Gauss-Hermite "
-                        "quadrature on both sides); an earlier run of the same script agreed to 1e-8, so the "
-                        "optimizer's stopping point varies slightly from run to run",
-    "sec17_3_felogit": "estimates match to 2e-10; standard errors to 4e-5 except income (HHNINC, in marks, "
-                       "coefficient -5e-6), whose standard error is 2.9e-4 larger than xtlogit's",
-}
+PARITY_NOTES = {}
 
 # %% [markdown]
 # ## 17.1 — Labour force participation of married women (Mroz, Table F5.1)
@@ -90,7 +84,7 @@ print(sec17_2_probit.params)
 # `xtprobit DOCTOR ..., re intmethod(ghermite) intpoints(12)`, `xtlogit DOCTOR ..., fe`.
 
 # %%
-re = sp.panel_probit(gh, "DOCTOR", xs, id="ID", time="YEAR", method="re", n_quadrature=12)
+re = sp.panel_probit(gh, "DOCTOR", xs, id="ID", time="YEAR", method="re", n_quadrature=12, intmethod="ghermite")
 print(re.params, re.std_errors)
 sec17_3_reprobit = re
 fe = sp.panel_logit(gh, "DOCTOR", xs, id="ID", time="YEAR", method="fe")

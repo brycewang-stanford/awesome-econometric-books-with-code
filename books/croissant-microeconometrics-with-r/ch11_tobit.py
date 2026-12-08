@@ -253,12 +253,4 @@ sec11_4_ml = subset(heck_ml, ["const"] + xo)  # the outcome equation
 print(heck_ml.summary())
 
 # %%
-_tob = ("sp.tobit's standard errors come from a finite-difference Hessian whose step ignores the scale of "
-        "the regressors (x1 and x2 reach 6,500 and their coefficients are about 0.003): they differ from "
-        "Stata's analytic OIM by up to {}. The Hessian computed here with steps scaled to the parameters "
-        "reproduces Stata's standard errors and Wald tests exactly; coefficients agree to 1e-7")
-PARITY_NOTES = {
-    "sec11_3_gh": _tob.format("0.06%"),
-    "sec11_3_short": _tob.format("0.12%"),
-    "sec11_3_full": _tob.format("0.8%"),
-}
+PARITY_NOTES = {}

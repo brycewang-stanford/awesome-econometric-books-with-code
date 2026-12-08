@@ -111,9 +111,19 @@ full.summary()
 # %%
 partial = sp.mlogit("choice ~ hinc + psize", data=tm[(tm["choice"] != 0) & (tm["choice"] != 2)], base=2)
 ex15_1_6_partial = allp(partial, [e.format(f"{k}.0") for k in (1, 3) for e in eq])
-hm = sp.hausman(partial, full, constant=True)
-ex15_1_6_hausman = scalars(chi2=hm["statistic"], df=hm["df"])
-hm["interpretation"]
+# StatsPAI 1.48.0 refuses constant=True here: its check looks for a term named
+# exactly `_cons` and misses the equation constants `[1.0]_cons`, ... (see the
+# 1.48.0 problem file). The test is then left empty and shows as a difference.
+try:
+    hm = sp.hausman(partial, full, constant=True)
+    ex15_1_6_hausman = scalars(chi2=hm["statistic"], df=hm["df"])
+    print(hm["interpretation"])
+except sp.exceptions.MethodIncompatibility as e:
+    print(e)
+    ex15_1_6_hausman = scalars(chi2=np.nan, df=np.nan)
+PARITY_NOTES = {"ex15_1_6_hausman": "StatsPAI 1.48.0 problem: sp.hausman(constant=True) does not recognise the "
+                                    "equation constants [k]_cons of an mlogit fit and raises; 1.47.0 gave Stata's "
+                                    "chi2 .2583050, df 6 (hausman, alleqs constant)"}
 
 # %% [markdown]
 # ## 15.1.8–15.1.9 Medical admissions

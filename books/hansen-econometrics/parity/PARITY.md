@@ -808,8 +808,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec23_6_boxcox` | Fit | 3 | 1.6e-06 | 8.2e-06 | 64 | ✅ |  |
-| `sec23_7_ces` | Fit | 4 | 1.0e-08 | 1.1e-06 | 390 | ✅ |  |
+| `sec23_6_boxcox` | Fit | 3 | 5.4e-07 | 5.8e-06 | 64 | ✅ |  |
+| `sec23_7_ces` | Fit | 4 | 5.7e-07 | 1.0e-06 | 390 | ✅ |  |
 | `sec23_8_kink` | Fit | 5 | 3.1e-03 | 1.4e-02 | 218 | ❌ | the sum of squares is not differentiable in the kink point c, and both optimizers stop short of the minimum (3,738.2673 on a grid): StatsPAI 3,738.2688, Stata 3,738.2706 |
 
 ## ch24_quantile_regression
@@ -837,7 +837,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec26_9_cmclogit` | Fit | 11 | 1.1e-10 | 2.0e-11 |  | ✅ |  |
 | `sec26_9_cmclogit_ll` | scalar | 1 | 6.5e-16 |  |  | ✅ |  |
-| `sec26_9_nlogit` | Fit | 12 | 3.9e-04 | 3.8e-04 |  | ⚠️ | a flat likelihood (log likelihoods equal to 1e-6); estimates agree to 4e-4 |
+| `sec26_9_nlogit` | Fit | 12 | 3.9e-04 | 1.6e-04 |  | ⚠️ | a flat likelihood (log likelihoods equal to 1e-6); estimates agree to 4e-4 |
 | `sec26_9_nlogit_ll` | scalar | 1 | 1.3e-09 |  |  | ✅ |  |
 | `sec26_9_probit_ind` | Fit | 11 | 1.4e-04 | 6.1e-05 |  | ⚠️ | Stata simulates the probabilities (3,000 Hammersley points), StatsPAI uses quadrature; differences 1e-4 |
 | `sec26_9_probit_ind_ll` | scalar | 1 | 3.4e-07 |  |  | ✅ |  |

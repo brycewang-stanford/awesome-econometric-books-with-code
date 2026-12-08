@@ -33,17 +33,17 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex4_1` | EconometricResults | 8 | 1.7e-11 | 8.7e-05 | 250 | ✅ |  |
-| `ex4_1_t` | scalar | 1 | 7.6e-05 |  |  | ✅ |  |
+| `ex4_1` | EconometricResults | 8 | 1.7e-11 | 5.9e-07 | 250 | ✅ |  |
+| `ex4_1_t` | scalar | 1 | 5.6e-07 |  |  | ✅ |  |
 | `ex4_2` | EconometricResults | 7 | 1.4e-06 | 5.9e-07 | 1750 | ✅ |  |
 | `ex4_2_lr` | scalar | 1 | 5.4e-12 |  |  | ✅ |  |
-| `ex4_3` | EconometricResults | 8 | 1.6e-09 | 9.4e-05 | 250 | ✅ |  |
-| `ex4_3_t` | scalar | 1 | 8.4e-05 |  |  | ✅ |  |
+| `ex4_3` | EconometricResults | 8 | 1.6e-09 | 3.3e-06 | 250 | ✅ |  |
+| `ex4_3_t` | scalar | 1 | 3.2e-06 |  |  | ✅ |  |
 | `ex4_3_lr` | scalar | 1 | 4.4e-11 |  |  | ✅ |  |
-| `ex4_4_ll` | Fit | 2 | 3.2e-16 | 0 |  | ✅ |  |
-| `ex4_5` | EconometricResults | 9 | 2.2e-08 | 6.3e-05 | 250 | ✅ |  |
+| `ex4_4_ll` | Fit | 2 | 4.7e-16 | 0 |  | ✅ |  |
+| `ex4_5` | EconometricResults | 9 | 2.2e-08 | 6.2e-07 | 250 | ✅ |  |
 | `ex4_5_lr` | scalar | 1 | 1.8e-13 |  |  | ✅ |  |
-| `ex4_6` | EconometricResults | 8 | 1.8e-13 | 2.5e-05 | 250 | ✅ |  |
+| `ex4_6` | EconometricResults | 8 | 1.9e-13 | 1.7e-07 | 250 | ✅ |  |
 | `ex4_6_ll` | scalar | 1 | 3.2e-16 |  |  | ✅ |  |
 
 ## ch05_probit

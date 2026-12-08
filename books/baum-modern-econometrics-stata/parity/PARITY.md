@@ -233,8 +233,8 @@ relative differences over the terms of the example (constant included).
 | `ex7_30` | Fit | 4 | 3.1e-09 | 4.2e-08 |  | ✅ |  |
 | `ex7_31` | EconometricResults | 5 | 1.3e-13 | 1.6e-14 | 2246 | ✅ |  |
 | `ex7_31_hat` | Fit | 4 | 2.4e-14 | 3.7e-16 |  | ✅ |  |
-| `ex7_32` | EconometricResults | 7 | 2.6e-12 | 1.3e-13 | 2246 | ✅ | StatsPAI bug: the seven B-spline columns sum to one; sp.regress keeps them all (no collinearity check fires) and returns coefficients near 4e11. Stata omits _bsp_1_7 |
-| `ex7_32_hat` | Fit | 4 | 2.7e-13 | 3.4e-15 |  | ✅ | fitted values of the collinear fit of ex7_32 |
+| `ex7_32` | EconometricResults | 7 | 2.6e-12 | 1.3e-13 | 2246 | ✅ |  |
+| `ex7_32_hat` | Fit | 4 | 2.7e-13 | 3.4e-15 |  | ✅ |  |
 | `ex7_32_six` | EconometricResults | 7 | 2.6e-12 | 1.3e-13 | 2246 | ✅ |  |
 | `ex7_32_six_hat` | Fit | 4 | 2.7e-13 | 3.4e-15 |  | ✅ |  |
 | `ex7_33` | EconometricResults | 6 | 2.4e-13 | 1.0e-13 | 222 | ✅ |  |
@@ -373,7 +373,7 @@ relative differences over the terms of the example (constant included).
 | `ex10_33` | EconometricResults | 5 | 3.0e-14 | 3.7e-14 | 2000 | ✅ |  |
 | `ex10_34` | Fit | 5 | 4.7e-12 | 4.3e-12 | 2000 | ✅ |  |
 | `ex10_34_sigma` | Fit | 1 | 6.1e-12 | 0 |  | ✅ |  |
-| `ex10_34_ll` | Fit | 1 | 0 | 0 |  | ✅ | StatsPAI bug: sp.tobit's model_info['log_likelihood'] is -30282.9; the tobit log likelihood at its own (correct) estimates is -3349.97, Stata's e(ll) |
+| `ex10_34_ll` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `ex10_35` | Fit | 4 | 1.1e-09 | 1.8e-06 |  | ✅ |  |
 | `ex10_36` | Fit | 4 | 2.3e-11 | 1.7e-06 |  | ✅ |  |
 | `ex10_35_delta` | Fit | 4 | 1.1e-09 | 4.3e-09 |  | ✅ |  |

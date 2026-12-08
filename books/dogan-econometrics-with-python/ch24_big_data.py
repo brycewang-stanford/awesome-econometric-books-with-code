@@ -300,8 +300,6 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "sec24_5_large_lasso_cv": "sp.shrinkage solves the training folds at tolerance 1e-4 while it "
-    "searches the grid; at 1e-10 point l3 equals Stata's 62.864844; same chosen penalty",
     "sec24_8_vlarge_lasso": "Stata's final lasso fit (2059 predictors, 1966 rows) stops short of the "
     "minimum: scikit-learn's Lasso at the same penalty with duality gap 1e-12 gives StatsPAI's "
     "36.705352 in sample, and lasso fitted values are unique; Stata reports 36.714317",

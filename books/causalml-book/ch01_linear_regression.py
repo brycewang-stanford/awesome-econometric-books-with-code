@@ -281,8 +281,4 @@ sec1_6_extra_lasso_hc0 = est(hc0.params["rd"], hc0.std_errors["rd"])
 sec1_6_extra_lasso_hc0.params
 
 # %%
-PARITY_NOTES = {
-    "sec1_3_extra": "StatsPAI problem: on this rank-780 design of 980 columns sp.regress keeps 783 "
-    "columns yet fits worse (R2 0.44725) than least squares (0.44885 in Stata and numpy lstsq): "
-    "its collinearity check drops a column that is not redundant",
-}
+PARITY_NOTES = {}

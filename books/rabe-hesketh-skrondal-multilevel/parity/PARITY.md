@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**171 ✅ · 15 ⚠️ · 8 ❌**
+**172 ✅ · 15 ⚠️ · 7 ❌**
 
 ## ch01_linear_regression
 
@@ -159,16 +159,16 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec8_6_three` | Fit | 1 | 2.5e-16 | 1.8e-06 | 68 | ✅ |  |
-| `sec8_6_three_vc` | Fit | 3 | 3.7e-06 | 0 |  | ✅ |  |
-| `sec8_6_three_ll` | Fit | 1 | 1.8e-13 | 0 |  | ✅ |  |
-| `sec8_6_icc` | Fit | 2 | 1.1e-07 | 0 |  | ✅ |  |
-| `sec8_8_lrtest` | Fit | 1 | 1.4e-11 | 0 |  | ✅ |  |
-| `sec8_9_method` | Fit | 2 | 2.9e-15 | 1.0e-06 | 68 | ✅ |  |
-| `sec8_9_method_vc` | Fit | 3 | 2.9e-06 | 0 |  | ✅ |  |
+| `sec8_6_three` | Fit | 1 | 2.5e-16 | 4.9e-07 | 68 | ✅ |  |
+| `sec8_6_three_vc` | Fit | 3 | 1.0e-06 | 0 |  | ✅ |  |
+| `sec8_6_three_ll` | Fit | 1 | 1.9e-14 | 0 |  | ✅ |  |
+| `sec8_6_icc` | Fit | 2 | 5.3e-08 | 0 |  | ✅ |  |
+| `sec8_8_lrtest` | Fit | 1 | 2.6e-13 | 0 |  | ✅ |  |
+| `sec8_9_method` | Fit | 2 | 2.9e-15 | 4.8e-07 | 68 | ✅ |  |
+| `sec8_9_method_vc` | Fit | 3 | 9.9e-07 | 0 |  | ✅ |  |
 | `sec8_12_ri` | Fit | 10 | 7.3e-06 | 1.4e-05 | 2593 | ✅ |  |
-| `sec8_12_ri_vc` | Fit | 3 | 5.0e-05 | 0 |  | ✅ |  |
-| `sec8_12_ri_ll` | Fit | 1 | 2.2e-13 | 0 |  | ✅ |  |
+| `sec8_12_ri_vc` | Fit | 3 | 4.9e-05 | 0 |  | ✅ |  |
+| `sec8_12_ri_ll` | Fit | 1 | 2.5e-13 | 0 |  | ✅ |  |
 
 ## ch10_binary_responses
 
@@ -188,7 +188,7 @@ relative differences over the terms of the example (constant included).
 | `sec10_10_laplace` | Fit | 4 | 4.0e-05 | 1.1e-04 | 1908 | ⚠️ | same Laplace log likelihood (-627.8089); estimates differ by 4e-5 (flat likelihood, optimizer stopping points) |
 | `sec10_10_laplace_var` | Fit | 1 | 5.1e-05 | 1.6e-04 |  | ⚠️ | as sec10_10_laplace |
 | `sec10_10_laplace_ll` | Fit | 1 | 1.2e-10 | 0 |  | ✅ |  |
-| `sec10_13_clogit` | Fit | 2 | 1.0e+00 | 7.1e-01 | 1908 ≠ Stata | ❌ | StatsPAI problem: sp.clogit keeps only groups with exactly one positive outcome (a discrete-choice likelihood) and silently drops the other 92 of the 115 informative patients; Stata's clogit uses every group with variation (767 observations) |
+| `sec10_13_clogit` | Fit | 2 | 1.3e-08 | 1.7e-09 | 767 | ✅ | StatsPAI problem: sp.clogit keeps only groups with exactly one positive outcome (a discrete-choice likelihood) and silently drops the other 92 of the 115 informative patients; Stata's clogit uses every group with variation (767 observations) |
 | `sec10_13_gee` | Fit | 4 | 6.3e-13 | 1.7e-03 | 1908 | ⚠️ | coefficients identical; sp.gee's robust SEs lack Stata's G/(G-1) factor (G = 294) |
 
 ## ch11_ordinal_responses
@@ -200,7 +200,7 @@ relative differences over the terms of the example (constant included).
 | `sec11_5_lincom` | Fit | 1 | 3.2e-11 | 3.9e-11 |  | ✅ |  |
 | `sec11_6_meologit` | Fit | 3 | 3.1e-02 | 8.2e-05 | 1603 | ❌ | StatsPAI problem: with nAGQ=7 sp.meologit stops at log likelihood -1701.3871, below Stata's -1701.3811 (7-point mvaghermite), as sp.melogit does in Chapter 10; the near-zero treatment coefficient (-0.058 vs -0.060) shows the largest relative difference |
 | `sec11_6_meologit_cuts` | Fit | 3 | 2.7e-03 | 9.3e-04 |  | ⚠️ | StatsPAI problem: with nAGQ=7 sp.meologit stops at log likelihood -1701.3871, below Stata's -1701.3811 (7-point mvaghermite), as sp.melogit does in Chapter 10; the near-zero treatment coefficient (-0.058 vs -0.060) shows the largest relative difference |
-| `sec11_6_meologit_var` | Fit | 1 | 3.5e-04 |  |  | ⚠️ | var(_cons) 3.7724 vs 3.7737 (see sec11_6_meologit); sp.meologit gives no standard error for it (variance_components_se is empty), so only the estimate is compared |
+| `sec11_6_meologit_var` | Fit | 1 | 3.5e-04 | 4.3e-04 |  | ⚠️ | var(_cons) 3.7724 vs 3.7737 (see sec11_6_meologit); sp.meologit gives no standard error for it (variance_components_se is empty), so only the estimate is compared |
 | `sec11_6_meologit_ll` | Fit | 1 | 3.5e-06 | 0 |  | ✅ |  |
 | `sec11_6_icc` | Fit | 2 | 1.6e-04 | 0 |  | ⚠️ | follows from var(_cons) (see sec11_6_meologit) |
 | `sec11_7_ri_laplace_ll` | Fit | 1 | 4.8e-10 | 0 |  | ✅ |  |
@@ -260,7 +260,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec15_4_cox` | Fit | 6 | 2.2e-10 | 1.3e-14 | 3371 | ✅ |  |
-| `sec15_5_lognormal` | Fit | 7 | 3.6e-11 | 2.4e-11 | 3371 | ✅ |  |
+| `sec15_5_lognormal` | Fit | 7 | 3.6e-11 | 7.3e-12 | 3371 | ✅ |  |
 | `sec15_5_lognormal_ll` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `sec15_4_pwexp_base` | Fit | 6 | 3.5e-09 | 8.9e-09 | 14125 | ✅ |  |
 | `sec15_4_pwexp` | Fit | 12 | 8.4e-09 | 1.9e-08 | 14125 | ✅ |  |

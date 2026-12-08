@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**44 ✅ · 1 ⚠️ · 1 ❌**
+**45 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch01_nonlinearity
 
@@ -30,7 +30,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_7_ms_sim` | Fit | 11 | 2.4e-06 | 1.7e-06 | 299 | ✅ |  |
 | `ex2_8_ms_gdp3` | Fit | 22 | 2.0e-05 | 2.0e-05 | 270 | ✅ | Two transition probabilities are on the boundary (about 1e-7). Stata runs only with their parameters held at StatsPAI's values (constraints) and then reports no standard errors for the transition probabilities, so those are not compared; every other estimate and its standard error is. |
 | `ex2_10_indpro_sarima` | Fit | 10 | 3.6e-06 | 4.9e-05 | 1165 | ✅ |  |
-| `ex2_11_lstar` | _NLSResults | 20 | 1.8e-04 | 9.1e-05 | 1145 | ⚠️ | Both stop at residual SS 147.069 (the book's); the surface is nearly flat in the transition parameters, and the estimates differ by up to 2e-4 relative. |
+| `ex2_11_lstar` | _NLSResults | 20 | 2.8e-07 | 2.6e-07 | 1145 | ✅ | Both stop at residual SS 147.069 (the book's); the surface is nearly flat in the transition parameters, and the estimates differ by up to 2e-4 relative. |
 | `ex2_12_lm1` | EconometricResults | 14 | 6.8e-15 | 4.0e-15 | 1145 | ✅ |  |
 | `ex2_12_lm1_lb` | Fit | 2 | 2.2e-15 | 0 |  | ✅ |  |
 | `ex2_12_lm2` | EconometricResults | 12 | 3.2e-15 | 1.5e-15 | 1145 | ✅ |  |

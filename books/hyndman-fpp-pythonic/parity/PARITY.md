@@ -140,11 +140,11 @@ relative differences over the terms of the example (constant included).
 | `sec10_2_us_change_ic` | Fit | 4 | 1.2e-15 | 0 |  | ✅ |  |
 | `sec10_2_us_change_lb` | Fit | 1 | 7.9e-08 | 0 |  | ✅ |  |
 | `sec10_3_us_change_fc` | Fit | 8 | 1.5e-07 | 3.0e-08 |  | ✅ |  |
-| `sec10_3_vic` | Fit | 10 | 6.6e-05 | 1.6e-05 | 364 | ✅ |  |
-| `sec10_3_vic_lb` | Fit | 1 | 8.3e-06 | 0 |  | ✅ |  |
-| `sec10_3_vic_fc` | Fit | 14 | 4.0e-07 | 7.1e-06 |  | ✅ |  |
-| `sec10_4_air_det` | Fit | 4 | 8.2e-06 | 2.4e-06 | 47 | ✅ |  |
-| `sec10_4_air_det_fc` | Fit | 20 | 4.2e-08 | 2.6e-07 |  | ✅ |  |
+| `sec10_3_vic` | Fit | 10 | 4.1e-05 | 1.5e-05 | 364 | ✅ |  |
+| `sec10_3_vic_lb` | Fit | 1 | 3.0e-06 | 0 |  | ✅ |  |
+| `sec10_3_vic_fc` | Fit | 14 | 5.7e-07 | 7.8e-07 |  | ✅ |  |
+| `sec10_4_air_det` | Fit | 4 | 8.0e-07 | 1.0e-06 | 47 | ✅ |  |
+| `sec10_4_air_det_fc` | Fit | 20 | 5.1e-08 | 2.7e-07 |  | ✅ |  |
 | `sec10_4_air_stoch` | Fit | 3 | 2.4e-06 | 4.4e-07 | 46 | ✅ |  |
 | `sec10_4_air_stoch_fc` | Fit | 20 | 5.5e-09 | 1.2e-07 |  | ✅ |  |
 | `sec10_5_cafe_k1` | Fit | 8 | 1.3e-06 | 8.8e-07 | 179 | ✅ |  |

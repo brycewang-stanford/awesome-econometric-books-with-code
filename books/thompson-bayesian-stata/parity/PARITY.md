@@ -26,7 +26,7 @@ relative differences over the terms of the example (constant included).
 | `sec3_2_conj` | Fit | 4 | 2.8e-14 | 0 |  | ✅ |  |
 | `sec3_3_mle` | EconometricResults | 1 | 1.8e-14 | 1.1e-14 | 1179 | ✅ |  |
 | `sec3_4_bayes` | MCMC | 1 | 6.3e-04 |  | 1179 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.67 (limit 3) |
-| `sec3_8_nbreg` | EconometricResults | 1 | 4.3e-15 | 1.0e-09 | 1179 | ✅ |  |
+| `sec3_8_nbreg` | EconometricResults | 1 | 1.5e-15 | 7.9e-15 | 1179 | ✅ |  |
 
 ## ch04_gibbs_sampling
 
@@ -79,7 +79,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec8_3_nls` | Fit | 6 | 2.8e-05 | 0 |  | ✅ |  |
+| `sec8_3_nls` | Fit | 6 | 2.9e-05 | 0 |  | ✅ |  |
 | `sec8_3_rss` | Fit | 1 | 1.7e-11 | 0 |  | ✅ |  |
 
 ## ch09_model_checking

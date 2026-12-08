@@ -42,11 +42,7 @@ import statspai as sp
 from fb_data import save_sim
 from fbfit import gain, scalars
 
-PARITY_NOTES = {
-    "ex23_8_inc": "the 1,000-5,000 richest customers all convert, so the effect among them is 0: "
-                  "Stata's regress gives 0 exactly, sp.cate_gain_curve's closed-form slope about -1e-16; "
-                  "the other 95 steps agree to 1e-11",
-}
+PARITY_NOTES = {}
 
 # %%
 np.random.seed(123)

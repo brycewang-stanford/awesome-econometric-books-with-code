@@ -19,7 +19,7 @@
 # | Book (R) | StatsPAI | Stata |
 # |---|---|---|
 # | `stan_glm(cbind(y, n-y) ~ x, family=binomial(link="logit"))` (golf putts) | `sp.logit` on the putts expanded to one row each | `logit` on the same expanded data |
-# | the same on the 19 grouped rows | `sp.glm("share ~ x", family="binomial", weights="n", weights_as="frequency")` | `glm y x, family(binomial n)` |
+# | the same on the 19 grouped rows | `sp.glm("cbind(y, n - y) ~ x", family="binomial")` | `glm y x, family(binomial n)` |
 #
 # **How the book's numbers compare.** The grouped binomial likelihood
 # equals the likelihood of the putts one by one, so the maximum likelihood
@@ -53,11 +53,9 @@ sec22_1_golf_logit = sp.logit("made ~ x", data=putts)
 sec22_1_golf_logit.summary()
 
 # %% [markdown]
-# The same model on the 19 grouped rows: the share of putts made, with the
-# number of tries as frequency weights (R's `cbind(y, n - y)`).
+# The same model on the 19 grouped rows: successes and failures in each
+# row, R's `cbind(y, n - y)` (Stata: `glm y x, family(binomial n)`).
 
 # %%
-golf["share"] = golf["y"] / golf["n"]
-sec22_2_golf_grouped = sp.glm("share ~ x", data=golf, family="binomial", weights="n",
-                              weights_as="frequency")
+sec22_2_golf_grouped = sp.glm("cbind(y, n - y) ~ x", data=golf, family="binomial")
 sec22_2_golf_grouped.summary()

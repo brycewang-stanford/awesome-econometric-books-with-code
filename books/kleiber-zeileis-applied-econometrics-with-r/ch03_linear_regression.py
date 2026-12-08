@@ -418,6 +418,8 @@ gr_sur = sp.sureg({"Chrysler": ("invest_chr", ["value_chr", "capital_chr"]),
                    "IBM": ("invest_ibm", ["value_ibm", "capital_ibm"])}, data=w)
 print(gr_sur.summary())
 sur = pd.DataFrame({"b": gr_sur.params, "se": gr_sur.std_errors})
+# StatsPAI 1.48.0 names the constants eq:Intercept (eq:_cons before)
+sur.index = [i.replace(":Intercept", ":_cons") for i in sur.index]
 order = ["Chrysler:value_chr", "Chrysler:capital_chr", "IBM:value_ibm", "IBM:capital_ibm",
          "Chrysler:_cons", "IBM:_cons"]
 sec3_7_sur = Fit(sur.loc[order, "b"], sur.loc[order, "se"])

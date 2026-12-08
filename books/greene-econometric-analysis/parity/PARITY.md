@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**171 ✅ · 0 ⚠️ · 9 ❌ · 2 🎲**
+**179 ✅ · 0 ⚠️ · 1 ❌ · 2 🎲**
 
 ## ch01_econometrics
 
@@ -152,16 +152,16 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec10_1_ols` | Fit | 15 | 1.3e+03 | 4.1e+03 | 20 | ❌ |  |
-| `sec10_1_sur` | Fit | 15 | 1.4e+03 | 4.1e+03 | 20 | ❌ |  |
-| `sec10_1_isur` | Fit | 15 | 1.5e+03 | 4.2e+03 | 20 | ❌ |  |
+| `sec10_1_ols` | Fit | 15 | 3.3e-14 | 7.5e-15 | 20 | ✅ |  |
+| `sec10_1_sur` | Fit | 15 | 1.2e-12 | 1.8e-14 | 20 | ✅ |  |
+| `sec10_1_isur` | Fit | 15 | 6.2e-07 | 6.1e-08 | 20 | ✅ |  |
 | `sec10_2_c_2sls` | EconometricResults | 4 | 1.3e-13 | 1.2e-14 | 21 | ✅ |  |
 | `sec10_2_i_2sls` | EconometricResults | 4 | 1.0e-13 | 1.6e-13 | 21 | ✅ |  |
 | `sec10_2_w_2sls` | EconometricResults | 4 | 7.4e-14 | 7.8e-14 | 21 | ✅ |  |
 | `sec10_2_c_liml` | EconometricResults | 4 | 1.7e-09 | 8.0e-10 | 21 | ✅ |  |
 | `sec10_2_i_liml` | EconometricResults | 4 | 1.3e-11 | 2.9e-12 | 21 | ✅ |  |
 | `sec10_2_w_liml` | EconometricResults | 4 | 8.9e-10 | 1.0e-08 | 21 | ✅ |  |
-| `sec10_3` | Fit | 12 | 2.2e+03 | 4.1e+01 | 21 | ❌ |  |
+| `sec10_3` | Fit | 12 | 4.0e-11 | 1.7e-13 | 21 | ✅ |  |
 
 ## ch11_panel_data
 
@@ -224,8 +224,8 @@ relative differences over the terms of the example (constant included).
 | `sec17_1_ame` | Fit | 5 | 3.3e-09 | 3.7e-10 |  | ✅ |  |
 | `sec17_2_probit` | EconometricResults | 6 | 1.1e-10 | 3.3e-12 | 27326 | ✅ |  |
 | `sec17_2_logit` | EconometricResults | 6 | 1.4e-08 | 7.5e-10 | 27326 | ✅ |  |
-| `sec17_3_reprobit` | EconometricResults | 6 | 1.6e-01 | 8.2e-04 | 27326 | ❌ | estimates agree to 3e-6 and standard errors to 1.1e-4 (12-point Gauss-Hermite quadrature on both sides); an earlier run of the same script agreed to 1e-8, so the optimizer's stopping point varies slightly from run to run |
-| `sec17_3_felogit` | EconometricResults | 5 | 2.1e-10 | 1.7e-12 | 16312 | ✅ | estimates match to 2e-10; standard errors to 4e-5 except income (HHNINC, in marks, coefficient -5e-6), whose standard error is 2.9e-4 larger than xtlogit's |
+| `sec17_3_reprobit` | EconometricResults | 6 | 3.2e-06 | 4.9e-09 | 27326 | ✅ |  |
+| `sec17_3_felogit` | EconometricResults | 5 | 2.1e-10 | 1.7e-12 | 16312 | ✅ |  |
 | `sec17_4` | Fit | 13 | 2.4e-09 | 1.3e-10 | 132 | ✅ |  |
 | `sec17_5` | Fit | 14 | 2.3e-09 | 1.9e-08 | 753 | ✅ |  |
 
@@ -241,19 +241,19 @@ relative differences over the terms of the example (constant included).
 | `sec18_5_poisson` | EconometricResults | 9 | 1.5e-12 | 2.1e-13 | 34 | ✅ |  |
 | `sec18_5_nb` | EconometricResults | 9 | 1.2e-07 | 3.4e-07 | 34 | ✅ |  |
 | `sec18_6_nb2` | EconometricResults | 6 | 6.0e-09 | 8.2e-10 | 27326 | ✅ |  |
-| `sec18_6_zinb` | Fit | 10 | 2.7e-05 | 3.7e-05 | 4483 | ✅ | same log likelihood (-9576.2249); estimates agree to 3e-5 and standard errors to 3e-4, the largest gaps on the income terms (HHNINC in marks, coefficients of order 1e-4); sp.zinb reports model_info['converged'] = False |
+| `sec18_6_zinb` | Fit | 10 | 2.7e-05 | 3.7e-05 | 4483 | ✅ |  |
 | `sec18_6_fe` | Fit | 3 | 6.4e-11 | 3.2e-07 | 23653 | ✅ |  |
 
 ## ch19_limited_dependent
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec19_1` | Fit | 7 | 4.7e+01 | 3.4e+01 | 601 | ❌ |  |
-| `sec19_2_tobit` | Fit | 7 | 8.9e+00 | 4.5e+00 | 753 | ❌ |  |
-| `sec19_2_trunc` | Fit | 7 | 1.4e+01 | 5.0e+00 | 428 | ❌ |  |
+| `sec19_1` | Fit | 7 | 5.7e-11 | 1.1e-10 | 601 | ✅ |  |
+| `sec19_2_tobit` | Fit | 7 | 2.8e-06 | 5.4e-06 | 753 | ✅ |  |
+| `sec19_2_trunc` | Fit | 7 | 1.0e-06 | 2.7e-07 | 428 | ✅ |  |
 | `sec19_3_twostep` | Fit | 6 | 3.8e-09 | 3.5e-10 | 753 | ✅ |  |
-| `sec19_3_ml` | Fit | 13 | 2.1e-07 | 1.3e-07 | 753 | ✅ | estimates and log likelihood match to 1e-7; the standard errors differ by up to 0.2% (LFP_WA2 6.692e-4 vs 6.680e-4). An independent finite-difference Hessian of the same likelihood reproduces Stata's, so sp.heckman(method='mle')'s information matrix is off |
-| `sec19_4` | Fit | 5 | 5.2e-07 | 2.5e-06 | 605 | ✅ | estimates and log likelihood (524.79109) match; the standard errors are 0.73-1.14 times Stata's. An independent finite-difference Hessian of the Pitt-Lee likelihood reproduces Stata's (0.021435 for LNQP), so sp.xtfrontier's Richardson Hessian is off |
+| `sec19_3_ml` | Fit | 13 | 2.1e-07 | 1.3e-07 | 753 | ✅ |  |
+| `sec19_4` | Fit | 5 | 5.2e-07 | 2.5e-06 | 605 | ✅ |  |
 | `sec19_4_sigma` | Fit | 2 | 5.6e-07 | 0 |  | ✅ |  |
 | `sec19_5_weibull` | Fit | 3 | 5.0e-10 | 2.7e-12 | 62 | ✅ |  |
 | `sec19_5_exponential` | Fit | 2 | 7.5e-11 | 1.6e-11 | 62 | ✅ |  |

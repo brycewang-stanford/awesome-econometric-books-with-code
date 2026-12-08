@@ -366,7 +366,11 @@ _, sec6_6_ztp = hurdle_parts(hs, "yH", ["x"], alpha=False)
 
 # %%
 PARITY_NOTES = {
-    "sec6_4_hurdle_ztnb": "Convention: tnbreg, vce(robust) on the 242 positive counts scales the sandwich "
+    "sec6_5_hnb_ztnb": "StatsPAI 1.48.0 problem: with ln(alpha) running off to -infinity, sp.hurdle's NB "
+                       "likelihood loses precision (lgamma cancellation) and stops at ln(alpha) = -17.5; the "
+                       "standard error of the count constant is .019469 against Stata's .017950. StatsPAI 1.47.0 "
+                       "and StatsPAI main (stable NB likelihood, unreleased) give .017949",
+    "sec6_4_hurdle_ztnb":"Convention: tnbreg, vce(robust) on the 242 positive counts scales the sandwich "
                           "by 242/241; sp.hurdle fits both parts on all 659 observations and scales by "
                           "659/658, so its robust standard errors are 0.13% smaller. Coefficients agree "
                           "to 3e-9",

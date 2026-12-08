@@ -139,7 +139,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_2_var1_dec2` | Fit | 4 | 2.1e-14 | 1.1e-14 | 608 | ✅ |  |
 | `ex7_2_var1_dec5` | Fit | 4 | 5.6e-13 | 8.1e-15 | 608 | ✅ |  |
 | `ex7_2_march` | Fit | 2 | 7.2e-15 | 0 |  | ✅ |  |
-| `ex7_6_dccpre_ibm` | Fit | 3 | 2.0e-06 | 3.7e-06 | 612 | ✅ |  |
-| `ex7_6_dccpre_sp` | Fit | 3 | 8.4e-06 | 1.6e-05 | 612 | ✅ |  |
-| `ex7_6_dccpre_ko` | Fit | 3 | 6.6e-06 | 7.6e-06 | 612 | ✅ |  |
+| `ex7_6_dccpre_ibm` | Fit | 3 | 2.0e-06 | 3.9e-06 | 612 | ✅ |  |
+| `ex7_6_dccpre_sp` | Fit | 3 | 8.4e-06 | 1.3e-05 | 612 | ✅ |  |
+| `ex7_6_dccpre_ko` | Fit | 3 | 6.6e-06 | 7.1e-06 | 612 | ✅ |  |
 

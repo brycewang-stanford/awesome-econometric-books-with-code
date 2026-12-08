@@ -54,8 +54,8 @@ X = ["ddefterm", "ddefey", "gdppc", "dev", "nd", "maj"]
 F = "reelect ~ " + " + ".join(X)
 ex8_1_logit = sp.logit(F, data=nar)
 ex8_1_probit = sp.probit(F, data=nar)
-ex8_1_relogit = sp.panel_logit(nar, "reelect", X, id="cid", time="year", method="re", n_quadrature=20)
-ex8_1_reprobit = sp.panel_probit(nar, "reelect", X, id="cid", time="year", method="re", n_quadrature=20)
+ex8_1_relogit = sp.panel_logit(nar, "reelect", X, id="cid", time="year", method="re", n_quadrature=20, intmethod="ghermite")
+ex8_1_reprobit = sp.panel_probit(nar, "reelect", X, id="cid", time="year", method="re", n_quadrature=20, intmethod="ghermite")
 print(pd.DataFrame({"logit": ex8_1_logit.params, "re logit": ex8_1_relogit.params}))
 
 # %% [markdown]
@@ -136,9 +136,4 @@ ex8_6_t3c4 = subset(nb_art, ["window", "post_brc"])
 print(pd.DataFrame({"ols": ex8_6_t3c2.params, "nb pair": ex8_6_t3c3.params}))
 
 # %%
-PARITY_NOTES = {
-    "ex8_3_clogit": "sp.clogit keeps only the choice sets with exactly one positive outcome "
-    "(149 of the 181 informative magazines; 32 changed price twice): length 5.692 vs 1.0177 in "
-    "Stata and survival::clogit (the book), which use every stratum with a mix of 0s and 1s; "
-    "a StatsPAI problem (see the problem file)",
-}
+PARITY_NOTES = {}

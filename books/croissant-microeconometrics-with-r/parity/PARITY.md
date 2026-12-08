@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**288 ✅ · 4 ⚠️ · 1 ❌**
+**289 ✅ · 4 ⚠️ · 0 ❌**
 
 ## ch01_simple_regression
 
@@ -209,7 +209,7 @@ relative differences over the terms of the example (constant included).
 | `sec8_1_paces_first` | EconometricResults | 2 | 2.4e-14 | 8.7e-15 | 1577 | ✅ |  |
 | `sec8_1_paces_reduced` | EconometricResults | 2 | 1.8e-14 | 6.8e-15 | 1577 | ✅ |  |
 | `sec8_1_paces_ols_cov` | EconometricResults | 25 | 6.8e-12 | 2.6e-13 | 1577 | ✅ |  |
-| `sec8_1_paces_iv` | EconometricResults | 25 | 6.7e+01 | 7.5e+00 | 1577 | ❌ |  |
+| `sec8_1_paces_iv` | EconometricResults | 25 | 4.2e-12 | 3.7e-13 | 1577 | ✅ |  |
 | `sec8_2_lin15` | EconometricResults | 4 | 2.1e-12 | 4.3e-13 | 28312 | ✅ |  |
 | `sec8_2_lin05` | EconometricResults | 4 | 2.0e-10 | 1.7e-13 | 9192 | ✅ |  |
 | `sec8_2_quad15` | EconometricResults | 6 | 2.5e-11 | 4.2e-12 | 28312 | ✅ |  |
@@ -259,7 +259,7 @@ relative differences over the terms of the example (constant included).
 | `sec10_4_tests` | Fit | 4 | 5.8e-10 | 0 |  | ✅ |  |
 | `sec10_4_cmtest` | Fit | 2 | 7.8e-10 | 0 |  | ✅ |  |
 | `sec10_5_minchisq` | EconometricResults | 16 | 8.2e-10 | 3.4e-10 | 794 | ✅ |  |
-| `sec10_5_ml` | Fit | 16 | 8.0e-05 | 4.4e-05 | 794 | ✅ | sp.ivprobit(method='mle') stops at a slightly different point of the joint likelihood than Stata's ivprobit: coefficients agree to 8e-5 relative, standard errors to 1.5e-4 (convergence tolerance; the minimum-chi2 and control-function estimators match exactly) |
+| `sec10_5_ml` | Fit | 16 | 8.0e-05 | 4.4e-05 | 794 | ✅ |  |
 | `sec10_5_twosteps` | EconometricResults | 19 | 3.1e-10 | 2.0e-10 | 794 | ✅ |  |
 | `sec10_5_exog` | Fit | 1 | 7.9e-11 | 0 |  | ✅ |  |
 | `sec10_6_mod1` | EconometricResults | 15 | 1.1e-06 | 3.5e-07 | 805 | ✅ |  |
@@ -282,9 +282,9 @@ relative differences over the terms of the example (constant included).
 | `sec11_2_portfolio` | LimitedDepResult | 9 | 1.2e-07 | 2.7e-07 | 9280 | ✅ |  |
 | `sec11_2_portfolio_sigma` | Fit | 1 | 2.6e-07 | 0 |  | ✅ |  |
 | `sec11_2_portfolio_het` | Fit | 15 | 1.0e-06 | 0 |  | ✅ |  |
-| `sec11_3_gh` | LimitedDepResult | 5 | 1.3e-07 | 1.8e-07 | 194 | ✅ | sp.tobit's standard errors come from a finite-difference Hessian whose step ignores the scale of the regressors (x1 and x2 reach 6,500 and their coefficients are about 0.003): they differ from Stata's analytic OIM by up to 0.06%. The Hessian computed here with steps scaled to the parameters reproduces Stata's standard errors and Wald tests exactly; coefficients agree to 1e-7 |
-| `sec11_3_short` | LimitedDepResult | 5 | 3.1e-11 | 2.6e-09 | 194 | ✅ | sp.tobit's standard errors come from a finite-difference Hessian whose step ignores the scale of the regressors (x1 and x2 reach 6,500 and their coefficients are about 0.003): they differ from Stata's analytic OIM by up to 0.12%. The Hessian computed here with steps scaled to the parameters reproduces Stata's standard errors and Wald tests exactly; coefficients agree to 1e-7 |
-| `sec11_3_full` | LimitedDepResult | 7 | 1.8e-09 | 4.9e-09 | 194 | ✅ | sp.tobit's standard errors come from a finite-difference Hessian whose step ignores the scale of the regressors (x1 and x2 reach 6,500 and their coefficients are about 0.003): they differ from Stata's analytic OIM by up to 0.8%. The Hessian computed here with steps scaled to the parameters reproduces Stata's standard errors and Wald tests exactly; coefficients agree to 1e-7 |
+| `sec11_3_gh` | LimitedDepResult | 5 | 1.3e-07 | 1.8e-07 | 194 | ✅ |  |
+| `sec11_3_short` | LimitedDepResult | 5 | 3.1e-11 | 2.6e-09 | 194 | ✅ |  |
+| `sec11_3_full` | LimitedDepResult | 7 | 1.8e-09 | 4.9e-09 | 194 | ✅ |  |
 | `sec11_3_tests` | Fit | 2 | 7.2e-10 | 0 |  | ✅ |  |
 | `sec11_4_probit` | EconometricResults | 17 | 2.9e-10 | 2.5e-11 | 68357 | ✅ |  |
 | `sec11_4_lm` | EconometricResults | 16 | 1.2e-10 | 2.4e-12 | 31674 | ✅ |  |

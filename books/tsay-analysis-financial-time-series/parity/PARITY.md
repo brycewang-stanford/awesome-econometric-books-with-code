@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**86 ✅ · 5 ⚠️ · 4 ❌**
+**89 ✅ · 4 ⚠️ · 2 ❌**
 
 ## ch01_returns
 
@@ -65,17 +65,17 @@ relative differences over the terms of the example (constant included).
 | `sec3_4_arch1` | Fit | 3 | 1.7e-07 | 3.1e-07 | 432 | ✅ |  |
 | `sec3_4_arch1_lb` | Fit | 4 | 1.0e-07 | 0 |  | ✅ |  |
 | `sec3_4_arch1_t` | Fit | 4 | 1.6e-07 | 5.9e-07 | 432 | ✅ |  |
-| `sec3_5_intc_garch` | Fit | 4 | 1.1e-06 | 8.5e-07 | 432 | ✅ |  |
+| `sec3_5_intc_garch` | Fit | 4 | 1.1e-06 | 8.1e-07 | 432 | ✅ |  |
 | `sec3_5_intc_garch_lb` | Fit | 4 | 5.9e-07 | 0 |  | ✅ |  |
-| `sec3_5_intc_garch_t` | Fit | 5 | 5.3e-06 | 1.2e-05 | 432 | ✅ |  |
-| `sec3_5_sp_ar3_garch` | Fit | 7 | 2.7e-06 | 2.6e-04 | 792 | ⚠️ | same log likelihood on both sides; the estimates agree to 3e-6, the observed-information standard errors (two numerical Hessians) to 3e-4 |
-| `sec3_5_sp_garch` | Fit | 4 | 2.3e-06 | 2.4e-06 | 792 | ✅ |  |
+| `sec3_5_intc_garch_t` | Fit | 5 | 5.3e-06 | 7.0e-06 | 432 | ✅ |  |
+| `sec3_5_sp_ar3_garch` | Fit | 7 | 2.7e-06 | 4.9e-05 | 792 | ✅ | same log likelihood on both sides; the estimates agree to 3e-6, the observed-information standard errors (two numerical Hessians) to 3e-4 |
+| `sec3_5_sp_garch` | Fit | 4 | 2.3e-06 | 2.1e-06 | 792 | ✅ |  |
 | `sec3_5_sp_garch_lb` | Fit | 4 | 7.2e-07 | 0 |  | ✅ |  |
-| `sec3_6_garchm` | Fit | 5 | 3.1e-06 | 2.6e-04 | 792 | ⚠️ | same log likelihood on both sides; the estimates agree to 3e-6, the observed-information standard errors (two numerical Hessians) to 3e-4 |
+| `sec3_6_garchm` | Fit | 5 | 3.1e-06 | 4.5e-06 | 792 | ✅ | same log likelihood on both sides; the estimates agree to 3e-6, the observed-information standard errors (two numerical Hessians) to 3e-4 |
 | `sec3_8_egarch` | Fit | 6 | 1.5e-05 | 9.8e-03 | 864 | ⚠️ | Stata from its default starting values stops at a lower local maximum (log likelihood 1131.55); from a neutral start (stata/ch03.do) it reaches StatsPAI's maximum, 1166.03, and the estimates agree to 2e-5. The standard error of the mean differs by 1%: the |z| term puts a kink in the likelihood near the estimate, so the numerical Hessian depends on the step (known, StatsPAI kept its step on purpose; see the Brooks report, A1) |
 | `sec3_8_egarch_lb` | Fit | 4 | 1.0e-05 | 0 |  | ✅ |  |
-| `sec3_9_gjr` | Fit | 5 | 3.1e-05 | 7.1e-05 | 936 | ✅ |  |
-| `sec3_9_gjr_lb` | Fit | 4 | 7.4e-06 | 0 |  | ✅ |  |
+| `sec3_9_gjr` | Fit | 5 | 2.5e-05 | 6.6e-05 | 936 | ✅ |  |
+| `sec3_9_gjr_lb` | Fit | 4 | 5.0e-06 | 0 |  | ✅ |  |
 
 ## ch06_continuous
 
@@ -88,10 +88,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex7_3_garch` | Fit | 6 | 4.7e-05 | 2.9e-01 | 9190 | ❌ | StatsPAI problem, fixed on StatsPAI main but not released (CHANGELOG [Unreleased], 'sp.garch standard errors when omega is small'): estimates and log likelihood agree with Stata; with omega about 3e-6 the numerical Hessian's step floor (1e-2 times 1e-4) is a third of omega, so the observed-information standard errors of omega, alpha and beta are 14-36% too small. On the returns times 100 sp.garch's standard errors equal Stata's, and StatsPAI main (6bd6a3677) gives Stata's on these returns too |
+| `ex7_3_garch` | Fit | 6 | 4.7e-05 | 6.6e-05 | 9190 | ✅ | StatsPAI problem, fixed on StatsPAI main but not released (CHANGELOG [Unreleased], 'sp.garch standard errors when omega is small'): estimates and log likelihood agree with Stata; with omega about 3e-6 the numerical Hessian's step floor (1e-2 times 1e-4) is a third of omega, so the observed-information standard errors of omega, alpha and beta are 14-36% too small. On the returns times 100 sp.garch's standard errors equal Stata's, and StatsPAI main (6bd6a3677) gives Stata's on these returns too |
 | `ex7_3_forecast` | Fit | 4 | 2.6e-06 | 0 |  | ✅ |  |
-| `ex7_3_garch_t` | Fit | 7 | 1.2e-04 | 3.6e-01 | 9190 | ❌ | StatsPAI problem, fixed on StatsPAI main but not released (CHANGELOG [Unreleased], 'sp.garch standard errors when omega is small'): estimates and log likelihood agree with Stata; with omega about 3e-6 the numerical Hessian's step floor (1e-2 times 1e-4) is a third of omega, so the observed-information standard errors of omega, alpha and beta are 14-36% too small. On the returns times 100 sp.garch's standard errors equal Stata's, and StatsPAI main (6bd6a3677) gives Stata's on these returns too |
-| `ex7_3_forecast_t` | Fit | 4 | 2.8e-06 | 0 |  | ✅ |  |
+| `ex7_3_garch_t` | Fit | 7 | 1.3e-04 | 1.3e-04 | 9190 | ⚠️ | StatsPAI problem, fixed on StatsPAI main but not released (CHANGELOG [Unreleased], 'sp.garch standard errors when omega is small'): estimates and log likelihood agree with Stata; with omega about 3e-6 the numerical Hessian's step floor (1e-2 times 1e-4) is a third of omega, so the observed-information standard errors of omega, alpha and beta are 14-36% too small. On the returns times 100 sp.garch's standard errors equal Stata's, and StatsPAI main (6bd6a3677) gives Stata's on these returns too |
+| `ex7_3_forecast_t` | Fit | 4 | 3.5e-06 | 0 |  | ✅ |  |
 
 ## ch08_multivariate
 

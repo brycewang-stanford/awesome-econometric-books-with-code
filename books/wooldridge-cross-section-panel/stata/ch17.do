@@ -24,7 +24,7 @@ pex ex17_7_probit
 predict double xb, xb
 gen double lambda = normalden(xb)/normal(xb)
 ivregress 2sls lwage (educ = nwifeinc motheduc fatheduc huseduc age kidslt6 kidsge6) exper expersq lambda, small
-endoglast
+* StatsPAI 1.48.0 lists the endogenous regressors first, as Stata does: no endoglast
 pex ex17_7_iv
 
 parity_close

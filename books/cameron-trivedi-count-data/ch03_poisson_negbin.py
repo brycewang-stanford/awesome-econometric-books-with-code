@@ -45,7 +45,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from racd_data import read
-from racdfit import Fit, mg, nbfull, relabel, simfile, summ, vec
+from racdfit import Fit, mg, nbfull, relabel, simfile, stata_names, summ, vec
 
 # The .dta file stores the variables as float32. Stata computes in double
 # precision; so must Python: sp.nls 1.47 otherwise does its arithmetic in
@@ -94,9 +94,9 @@ n, k = len(d), len(XC)
 sec3_2_alphanb2 = float((((y - mu) ** 2 - mu) / mu ** 2).sum() / (n - k))
 Z = np.column_stack([d[X].to_numpy(float), np.ones(n)])
 w = mu + sec3_2_alphanb2 * mu ** 2
-Vp = p.vcov().loc[XC, XC].to_numpy()
+Vp = stata_names(p.vcov()).loc[XC, XC].to_numpy()
 V = Vp @ (Z.T * w) @ Z @ Vp
-sec3_2_poisson_nb2se = Fit(p.params[XC], pd.Series(np.sqrt(np.diag(V)), index=XC), nobs=n)
+sec3_2_poisson_nb2se = Fit(stata_names(p.params)[XC], pd.Series(np.sqrt(np.diag(V)), index=XC), nobs=n)
 
 # %% [markdown]
 # ## 3.3 Negative binomial: NB2 and NB1 with default and robust standard errors

@@ -338,7 +338,7 @@ relative differences over the terms of the example (constant included).
 | `sec24_4_large_ridge_cv` | Fit | 16 | 5.4e-16 | 0 |  | ✅ |  |
 | `sec24_4_large_ridge` | Fit | 4 | 8.1e-16 | 0 |  | ✅ |  |
 | `sec24_4_large_ridge_book` | Fit | 2 | 3.7e-16 | 0 |  | ✅ |  |
-| `sec24_5_large_lasso_cv` | Fit | 75 | 8.0e-05 | 0 |  | ✅ | sp.shrinkage solves the training folds at tolerance 1e-4 while it searches the grid; at 1e-10 point l3 equals Stata's 62.864844; same chosen penalty |
+| `sec24_5_large_lasso_cv` | Fit | 75 | 8.0e-05 | 0 |  | ✅ |  |
 | `sec24_5_large_lasso` | Fit | 5 | 4.0e-06 | 0 |  | ✅ |  |
 | `sec24_6_vlarge_pcr_cv` | Fit | 70 | 5.4e-16 | 0 |  | ✅ |  |
 | `sec24_6_vlarge_pcr` | Fit | 4 | 3.6e-16 | 0 |  | ✅ |  |

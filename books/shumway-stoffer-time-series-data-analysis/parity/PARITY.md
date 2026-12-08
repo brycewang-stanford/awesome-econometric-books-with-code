@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**119 ✅ · 1 ⚠️ · 3 ❌**
+**121 ✅ · 0 ⚠️ · 2 ❌**
 
 ## ch02_correlation
 
@@ -51,7 +51,7 @@ relative differences over the terms of the example (constant included).
 | `ex3_13_acf` | Fit | 24 | 4.1e-15 | 0 |  | ✅ |  |
 | `ex3_13` | Fit | 2 | 5.0e-15 | 0 |  | ✅ |  |
 | `ex3_16` | EconometricResults | 2 | 3.1e-15 | 1.8e-16 | 500 | ✅ |  |
-| `ex3_17` | _NLSResults | 3 | 7.1e-06 | 5.4e-05 | 500 | ✅ |  |
+| `ex3_17` | _NLSResults | 3 | 5.3e-08 | 3.0e-07 | 500 | ✅ |  |
 | `ex3_18` | Fit | 441 | 5.9e-08 | 0 |  | ✅ |  |
 | `ex3_19` | Fit | 453 | 2.1e-13 | 0 |  | ✅ |  |
 
@@ -104,7 +104,7 @@ relative differences over the terms of the example (constant included).
 | `ex5_15_fcast` | Fit | 60 | 1.1e-10 | 1.1e-07 |  | ✅ |  |
 | `ex5_16_ols` | EconometricResults | 3 | 2.6e-15 | 1.3e-14 | 90 | ✅ |  |
 | `ex5_16_acf` | Fit | 40 | 2.2e-14 | 0 |  | ✅ |  |
-| `ex5_16` | Fit | 6 | 4.6e-05 | 1.7e-05 | 90 | ✅ |  |
+| `ex5_16` | Fit | 6 | 5.9e-08 | 1.3e-07 | 90 | ✅ |  |
 
 ## ch06_spectral
 
@@ -142,11 +142,11 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex8_1_acf` | Fit | 40 | 1.8e-06 | 0 |  | ✅ |  |
-| `ex8_1` | Fit | 4 | 5.6e-06 | 5.3e-04 | 222 | ⚠️ | StatsPAI difference (small): estimates agree to 6e-6; omega (7.3e-5) is smaller than the numerical-Hessian step, and the standard errors are up to 5e-4 off (relative); with the returns in percent (ex8_1_pct) everything agrees |
+| `ex8_1` | Fit | 4 | 5.6e-06 | 3.7e-06 | 222 | ✅ | StatsPAI difference (small): estimates agree to 6e-6; omega (7.3e-5) is smaller than the numerical-Hessian step, and the standard errors are up to 5e-4 off (relative); with the returns in percent (ex8_1_pct) everything agrees |
 | `ex8_1_pct` | Fit | 4 | 1.6e-06 | 1.3e-06 | 222 | ✅ |  |
 | `ex8_2_acf` | Fit | 122 | 4.3e-14 | 0 |  | ✅ |  |
 | `ex8_2_acf_u2` | Fit | 122 | 5.3e-05 | 0 |  | ✅ |  |
-| `ex8_2` | Fit | 6 | 2.3e-05 | 1.0e+00 | 2517 | ❌ | StatsPAI difference: estimates agree to 2e-5; omega is 1.6e-6, below the numerical-Hessian step of sp.garch 1.47, so its standard error is 6.3e-14 (Stata 4.5e-7) and those of alpha1 and beta1 are 6% and 24% too small; with the returns in percent (ex8_2_pct) they agree. Fixed on StatsPAI main (step scaled to the parameter) |
+| `ex8_2` | Fit | 6 | 2.3e-05 | 9.5e-06 | 2517 | ✅ | StatsPAI difference: estimates agree to 2e-5; omega is 1.6e-6, below the numerical-Hessian step of sp.garch 1.47, so its standard error is 6.3e-14 (Stata 4.5e-7) and those of alpha1 and beta1 are 6% and 24% too small; with the returns in percent (ex8_2_pct) they agree. Fixed on StatsPAI main (step scaled to the parameter) |
 | `ex8_2_pct` | Fit | 6 | 8.6e-06 | 6.6e-06 | 2517 | ✅ |  |
 | `ex8_5_df` | Fit | 1 | 9.4e-14 | 0 |  | ✅ |  |
 | `ex8_5_adf` | Fit | 1 | 1.8e-13 | 0 |  | ✅ |  |

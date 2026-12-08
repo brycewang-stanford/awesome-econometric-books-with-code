@@ -55,11 +55,6 @@ PARITY_NOTES = {
        "(alpha1 0.742, alpha2 0.258, log likelihood -207.353)"
     for k in ("ex21_660_arch2", "ex21_660_arch2_robust", "ex21_660_arch2_ll")
 }
-PARITY_NOTES["ex21_660_arch2_boundary"] = (
-    "StatsPAI difference: on the boundary alpha1 + alpha2 = 1 sp.garch stops just short of the constrained "
-    "maximum (log likelihood -207.352959 vs Stata's -207.352935 with the constraint imposed; alpha2 0.25829 "
-    "vs 0.25846), so the two likelihoods are the same function. StatsPAI main ([Unreleased]) reaches the "
-    "constrained maximum (-207.352935, alpha2 0.258461) and warns that it stopped on the boundary")
 
 s = window(read("fedfunds"), 1955.0, 2000 + 11 / 12)
 y = s.FFED.to_numpy()
@@ -122,12 +117,11 @@ print(g_oim.summary())
 # constraint imposed (`constraint [ARCH]L.arch + [ARCH]L2.arch = 1`) shows
 # whether the two likelihoods are the same function: the estimates and the
 # log likelihood are compared here (the standard errors of a constrained
-# fit are not). StatsPAI 1.47.0 stops just short of the constrained
-# maximum, with standard errors of about 1e-18 and no message; StatsPAI
-# main (CHANGELOG [Unreleased]) reaches it (log likelihood −207.352935),
-# warns, and gives the standard errors of the constrained model (0.053556
-# for both α, as Stata's `arch ..., constraints()`). Neither version
-# reaches the unconstrained maximum that Stata reports.
+# fit are not). StatsPAI (from 1.48.0) reaches the constrained maximum
+# (log likelihood −207.352935, Stata's), warns that it stopped on the
+# boundary, and gives the standard errors of the constrained model (0.053556
+# for both α, as Stata's `arch ..., constraints()`). It does not reach the
+# unconstrained maximum that Stata reports.
 
 # %%
 gp = g_oim.params

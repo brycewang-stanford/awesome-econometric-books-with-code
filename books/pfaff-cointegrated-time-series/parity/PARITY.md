@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**109 ✅ · 6 ⚠️ · 1 ❌**
+**115 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch01_univariate_stationary
 
@@ -124,12 +124,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex8_1_trace_nodum` | Fit | 15 | 2.2e-13 | 0 |  | ✅ |  |
-| `ex8_2_beta` | Fit | 6 | 6.4e-12 | 9.7e-03 | 60 | ⚠️ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
-| `ex8_2_p1` | Fit | 8 | 1.4e-10 | 9.7e-03 | 60 | ⚠️ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
-| `ex8_2_p2` | Fit | 8 | 1.2e-09 | 9.7e-03 | 60 | ⚠️ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
-| `ex8_2_e12` | Fit | 8 | 1.4e-10 | 9.7e-03 | 60 | ⚠️ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
-| `ex8_2_i1` | Fit | 8 | 7.7e-11 | 9.7e-03 | 60 | ⚠️ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
-| `ex8_2_i2` | Fit | 8 | 5.7e-11 | 9.7e-03 | 60 | ⚠️ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
+| `ex8_2_beta` | Fit | 6 | 6.4e-12 | 1.1e-12 | 60 | ✅ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
+| `ex8_2_p1` | Fit | 8 | 1.4e-10 | 4.2e-12 | 60 | ✅ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
+| `ex8_2_p2` | Fit | 8 | 1.2e-09 | 4.2e-12 | 60 | ✅ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
+| `ex8_2_e12` | Fit | 8 | 1.4e-10 | 4.1e-12 | 60 | ✅ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
+| `ex8_2_i1` | Fit | 8 | 7.7e-11 | 4.2e-12 | 60 | ✅ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
+| `ex8_2_i2` | Fit | 8 | 5.7e-11 | 4.2e-12 | 60 | ✅ | StatsPAI difference: estimates match; sp.vec divides the residual covariance by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is sqrt(52/51) = 1.0098 times StatsPAI's |
 | `ex8_2_ll` | scalar | 1 | 1.3e-15 |  |  | ✅ |  |
 | `ex8_3_A1` | Fit | 3 | 1.7e-12 | 0 |  | ✅ |  |
 | `ex8_3_A2` | Fit | 3 | 1.7e-12 | 0 |  | ✅ |  |

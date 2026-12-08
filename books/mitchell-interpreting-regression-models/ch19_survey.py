@@ -72,3 +72,8 @@ design1 = sp.svydesign(d, weights="w1", strata="strata", cluster="psu", nest=Tru
 fit = sp.svyglm("highbp ~ age * C(female)", design1, family="binomial")
 sec19_3_svylogit = order(fit, T)
 fit.tidy()
+
+# %%
+PARITY_NOTES = {"sec19_2_subpop": "StatsPAI 1.48.0 difference: coefficients and standard errors agree, but "
+                                  "sp.svyglm(subpop=) sets nobs to the 5436 rows of the subpopulation, while "
+                                  "Stata's e(N) is the 10351 rows of the design (e(N_sub) holds 5436)"}

@@ -274,7 +274,7 @@ relative differences over the terms of the example (constant included).
 | `ex23_7_inc_q` | Fit | 10 | 1.1e-13 | 0 |  | ✅ |  |
 | `ex23_8_age` | Fit | 100 | 1.4e-12 | 0 |  | ✅ |  |
 | `ex23_8_age_q` | Fit | 10 | 8.9e-14 | 0 |  | ✅ |  |
-| `ex23_8_inc` | Fit | 100 | 1.2e-12 | 0 |  | ✅ | the 1,000-5,000 richest customers all convert, so the effect among them is 0: Stata's regress gives 0 exactly, sp.cate_gain_curve's closed-form slope about -1e-16; the other 95 steps agree to 1e-11 |
+| `ex23_8_inc` | Fit | 100 | 1.2e-12 | 0 |  | ✅ |  |
 | `ex23_8_inc_q` | Fit | 10 | 1.4e-13 | 0 |  | ✅ |  |
 
 ## ch24_diff_in_diff_saga

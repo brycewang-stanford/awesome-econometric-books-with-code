@@ -413,9 +413,6 @@ PARITY_NOTES = {
                       "not identified. scikit-learn's LinearRegression (the notebook's learner) takes the "
                       "minimum-norm solution, Stata's regress drops columns; the fold R2 differ "
                       "(fold 3: 0.2099 against 0.1322).",
-    "sec2_2_cv_rlasso": "StatsPAI problem (minor): in fold 1 the lassopack-scheme rlasso keeps 23 columns "
-                        "(adds f4) where Stata's rlasso keeps 22; R2 0.25723 against 0.25527. The other four "
-                        "folds agree to 1e-6.",
     "sec2_3_effects": "Twelve rigorous lassos on 990 columns each: small differences in the penalty "
                       "loadings' iteration move a few coefficients by up to 0.5%.",
 }

@@ -75,9 +75,6 @@ PARITY_NOTES = {
                          "by up to 4e-3 (relative)",
     "sec3_158_arch12": "log likelihoods equal to 1e-12; the largest relative difference (7e-4) is in alpha1 = "
                        "0.00026, near zero, which the likelihood hardly pins down",
-    "sec3_169_euro_garch": "StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 15% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors",
-    "sec3_169_pound_garch": "StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 10% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors",
-    "sec3_169_franc_garch": "StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 6% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors",
 }
 
 

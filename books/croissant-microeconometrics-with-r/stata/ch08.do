@@ -31,22 +31,6 @@ local cov pilot housvisit i.smpl phone age i.sex i.strata i.month
 regress educyrs privsch `cov'
 pex sec8_1_paces_ols_cov
 ivregress 2sls educyrs `cov' (privsch = voucher), small
-matrix b = e(b)
-matrix V = e(V)
-local nm : colnames b
-local first : word 1 of `nm'
-* put the instrumented regressor last, as in the Python term order
-mata: b = st_matrix("b"); V = st_matrix("V"); k = cols(b); p = (2..k-1, 1, k)
-mata: st_matrix("b2", b[p]); st_matrix("V2", V[p, p])
-local nm2
-forvalues j = 2/`=colsof(b)-1' {
-    local nm2 `nm2' `: word `j' of `nm''
-}
-local nm2 `nm2' privsch _cons
-matrix colnames b2 = `nm2'
-matrix colnames V2 = `nm2'
-matrix rownames V2 = `nm2'
-epost b2 V2 `e(N)'
 pex sec8_1_paces_iv
 
 * 8.2 probation (probation 1 no 2 yes; campus 1 2 3)

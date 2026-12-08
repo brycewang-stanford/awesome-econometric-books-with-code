@@ -81,10 +81,10 @@ relative differences over the terms of the example (constant included).
 | `ex5_2` | EconometricResults | 7 | 1.1e-10 | 6.9e-12 | 3010 | ✅ |  |
 | `ex5_3` | EconometricResults | 7 | 2.0e-12 | 8.5e-12 | 3010 | ✅ |  |
 | `ex5_3_ed` | EconometricResults | 7 | 1.8e-12 | 1.6e-13 | 3010 | ✅ |  |
-| `ex5_7_igmm` | EconometricResults | 2 | 1.1e-09 | 1.7e-07 | 418 | ✅ |  |
-| `ex5_7_igmm_j` | scalar | 1 | 1.6e-10 |  |  | ✅ |  |
-| `ex5_7_cue` | EconometricResults | 2 | 9.5e-05 | 9.7e-06 | 418 | ✅ |  |
-| `ex5_7_cue_j` | scalar | 1 | 4.4e-09 |  |  | ✅ |  |
+| `ex5_7_igmm` | EconometricResults | 2 | 4.8e-10 | 1.7e-07 | 418 | ✅ |  |
+| `ex5_7_igmm_j` | scalar | 1 | 7.3e-10 |  |  | ✅ |  |
+| `ex5_7_cue` | EconometricResults | 2 | 5.9e-05 | 6.0e-06 | 418 | ✅ |  |
+| `ex5_7_cue_j` | scalar | 1 | 1.7e-09 |  |  | ✅ |  |
 
 ## ch06_maximum_likelihood
 
@@ -108,8 +108,8 @@ relative differences over the terms of the example (constant included).
 | `ex7_6_nb1` | EconometricResults | 9 | 3.4e-08 | 7.2e-09 | 181 | ✅ |  |
 | `ex7_6_nb2_lnalpha` | Fit | 1 | 2.8e-10 | 1.9e-11 |  | ✅ |  |
 | `ex7_6_nb1_lndelta` | Fit | 1 | 5.7e-10 | 1.1e-09 |  | ✅ |  |
-| `ex7_9_alc` | LimitedDepResult | 8 | 4.9e-07 | 1.2e-05 | 2724 | ✅ |  |
-| `ex7_9_tob` | LimitedDepResult | 8 | 1.3e-05 | 2.7e-05 | 2724 | ✅ |  |
+| `ex7_9_alc` | LimitedDepResult | 8 | 4.9e-07 | 4.1e-08 | 2724 | ✅ |  |
+| `ex7_9_tob` | LimitedDepResult | 8 | 1.3e-05 | 2.3e-08 | 2724 | ✅ |  |
 | `ex7_10_alc_ols` | EconometricResults | 8 | 7.8e-07 | 3.0e-08 | 2258 | ✅ |  |
 | `ex7_10_tob_ols` | EconometricResults | 8 | 4.1e-07 | 4.7e-08 | 1036 | ✅ |  |
 | `ex7_11_alc_probit` | EconometricResults | 10 | 5.0e-07 | 9.0e-08 | 2724 | ✅ |  |

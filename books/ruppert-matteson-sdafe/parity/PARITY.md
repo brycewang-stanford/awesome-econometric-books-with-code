@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**106 ✅ · 4 ⚠️ · 12 ❌**
+**111 ✅ · 4 ⚠️ · 7 ❌**
 
 ## ch02_returns
 
@@ -64,16 +64,16 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex11_1_bond` | _NLSResults | 1 | 3.4e-09 | 5.9e-07 | 9 | ✅ |  |
 | `ex11_2_bow` | EconometricResults | 2 | 3.4e-16 | 0 | 10 | ✅ |  |
-| `ex11_2_nls` | _NLSResults | 2 | 1.3e-08 | 2.8e-06 | 16 | ✅ |  |
-| `ex11_2_tbs` | _NLSResults | 2 | 1.4e-08 | 1.1e-07 | 16 | ✅ |  |
-| `ex11_3_quad` | _NLSResults | 3 | 1.7e-04 | 9.2e-04 | 117 | ⚠️ | StatsPAI difference: sp.nls stops before the minimum of the sum of squares (4.66855883 against Stata's 4.66855761; the parameters multiply T, T^2 and T^3, of very different scales) |
-| `ex11_3_cubic` | _NLSResults | 4 | 6.4e-02 | 5.7e-01 | 117 | ❌ | StatsPAI difference: sp.nls stops at a sum of squares of 0.536763, Stata's nl reaches 0.532142 (the parameter of T^4 is -4.3e-6); started from Stata's estimates sp.nls stays there, and a tighter tol= does not move it |
-| `ex11_3_spline` | _NLSResults | 4 | 5.0e-05 | 1.2e-03 | 117 | ⚠️ | StatsPAI difference: sp.nls stops before the minimum (sum of squares 0.50273630170 against Stata's 0.50273629963) |
+| `ex11_2_nls` | _NLSResults | 2 | 7.8e-08 | 2.9e-06 | 16 | ✅ |  |
+| `ex11_2_tbs` | _NLSResults | 2 | 1.3e-07 | 2.5e-07 | 16 | ✅ |  |
+| `ex11_3_quad` | _NLSResults | 3 | 9.0e-09 | 1.1e-07 | 117 | ✅ | StatsPAI difference: sp.nls stops before the minimum of the sum of squares (4.66855883 against Stata's 4.66855761; the parameters multiply T, T^2 and T^3, of very different scales) |
+| `ex11_3_cubic` | _NLSResults | 4 | 3.2e-08 | 1.5e-07 | 117 | ✅ | StatsPAI difference: sp.nls stops at a sum of squares of 0.536763, Stata's nl reaches 0.532142 (the parameter of T^4 is -4.3e-6); started from Stata's estimates sp.nls stays there, and a tighter tol= does not move it |
+| `ex11_3_spline` | _NLSResults | 4 | 1.1e-08 | 1.0e-07 | 117 | ✅ | StatsPAI difference: sp.nls stops before the minimum (sum of squares 0.50273630170 against Stata's 0.50273629963) |
 | `ex11_4_logit` | EconometricResults | 8 | 4.9e-07 | 3.6e-06 | 1312 | ✅ |  |
 | `ex11_4_logit_c` | EconometricResults | 5 | 3.9e-07 | 2.5e-06 | 1312 | ✅ |  |
-| `ex11_5_ckls` | _NLSResults | 2 | 8.6e-11 | 1.9e-10 | 530 | ✅ |  |
-| `ex11_5_var` | _NLSResults | 2 | 9.8e-06 | 1.6e-05 | 530 | ✅ |  |
-| `ex11_5_wt` | _NLSResults | 2 | 3.9e-06 | 3.5e-06 | 530 | ✅ |  |
+| `ex11_5_ckls` | _NLSResults | 2 | 8.0e-11 | 1.8e-10 | 530 | ✅ |  |
+| `ex11_5_var` | _NLSResults | 2 | 8.1e-07 | 7.4e-06 | 530 | ✅ |  |
+| `ex11_5_wt` | _NLSResults | 2 | 3.2e-07 | 2.9e-07 | 530 | ✅ |  |
 | `ex11_6_house` | EconometricResults | 12 | 1.8e-14 | 3.4e-15 | 546 | ✅ |  |
 | `ex11_6_lambda` | scalar | 1 | 1.9e-06 |  |  | ✅ |  |
 | `ex11_6_house_sqrt` | EconometricResults | 12 | 1.1e-14 | 1.8e-14 | 546 | ✅ |  |
@@ -97,7 +97,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_5_ma2` | Fit | 4 | 6.9e-05 | 1.2e-05 | 490 | ✅ |  |
 | `ex12_5_ma2_lb` | Fit | 6 | 8.7e-07 | 0 |  | ✅ |  |
 | `ex12_6_rf_ari` | Fit | 3 | 4.0e-07 | 6.4e-08 | 516 ≠ Stata | ❌ | estimates and standard errors match; sp.arima's n counts the 516 undifferenced observations, Stata's e(N) the 515 that enter the likelihood |
-| `ex12_6_rf_grid` | Fit | 8 | 4.0e-05 | 0 |  | ✅ |  |
+| `ex12_6_rf_grid` | Fit | 8 | 9.6e-04 | 0 |  | ⚠️ | multimodal ARMA likelihoods: for ARMA(1,2) and ARMA(2,2) sp.arima (StatsPAI 1.48.0) stops at a higher maximum than Stata's arima (647.689 against 647.663, 649.178 against 648.557); the other six log likelihoods agree |
 | `ex12_6_rf_arma11` | Fit | 4 | 1.5e-06 | 5.2e-06 | 515 | ✅ |  |
 | `ex12_7_cpi_ma2` | Fit | 4 | 8.3e-07 | 1.0e-05 | 130 | ✅ |  |
 | `ex12_7_cpi_lb` | Fit | 2 | 1.4e-07 | 0 |  | ✅ |  |
@@ -124,12 +124,12 @@ relative differences over the terms of the example (constant included).
 | `ex13_4_nw3` | EconometricResults | 3 | 1.3e-13 | 2.2e-14 | 880 | ✅ |  |
 | `ex13_5_ice` | EconometricResults | 4 | 7.5e-15 | 4.1e-14 | 30 | ✅ |  |
 | `ex13_5_dw` | scalar | 1 | 4.3e-16 |  |  | ✅ |  |
-| `ex13_5_ice_ar1` | Fit | 6 | 9.8e-05 | 7.8e-06 | 30 | ✅ |  |
-| `ex13_5_ice_ma1` | Fit | 6 | 2.1e-05 | 2.0e-06 | 30 | ✅ |  |
+| `ex13_5_ice_ar1` | Fit | 6 | 5.2e-06 | 1.6e-06 | 30 | ✅ |  |
+| `ex13_5_ice_ma1` | Fit | 6 | 4.3e-06 | 6.7e-07 | 30 | ✅ |  |
 | `ex13_6_var_cpi` | Fit | 3 | 6.7e-15 | 3.8e-14 | 130 | ✅ |  |
 | `ex13_6_var_ip` | Fit | 3 | 1.4e-14 | 3.8e-14 | 130 | ✅ |  |
 | `ex13_7_tb_nw0` | EconometricResults | 2 | 8.3e-12 | 1.4e-15 | 490 | ✅ |  |
-| `ex13_8_unemp` | Fit | 5 | 6.9e-06 | 3.8e-05 | 204 | ✅ |  |
+| `ex13_8_unemp` | Fit | 5 | 1.7e-05 | 3.3e-05 | 204 | ✅ |  |
 | `ex13_9_var_r` | Fit | 4 | 9.6e-16 | 4.1e-16 | 234 | ✅ |  |
 | `ex13_9_var_y` | Fit | 4 | 4.1e-14 | 7.1e-14 | 234 | ✅ |  |
 | `ex13_9_var_pi` | Fit | 4 | 2.4e-15 | 8.3e-16 | 234 | ✅ |  |
@@ -138,14 +138,14 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex14_1_bmw_norm` | Fit | 5 | 1.7e-05 | 1.3e-01 | 6146 | ❌ | StatsPAI difference: estimates and log likelihood match Stata; the observed-information standard errors of the variance parameters (omega, alpha, beta) are smaller in sp.garch. A central-difference Hessian of the same likelihood, written out independently, reproduces Stata's standard errors (BMW AR(1)-GARCH(1,1): se(beta) 0.01573 against sp.garch's 0.01395); sp.garch agrees with Stata only without ar= and with normal errors |
-| `ex14_1_bmw_t` | Fit | 6 | 4.0e-05 | 1.3e-01 | 6146 | ❌ | StatsPAI difference: estimates and log likelihood match Stata; the observed-information standard errors of the variance parameters (omega, alpha, beta) are smaller in sp.garch. A central-difference Hessian of the same likelihood, written out independently, reproduces Stata's standard errors (BMW AR(1)-GARCH(1,1): se(beta) 0.01573 against sp.garch's 0.01395); sp.garch agrees with Stata only without ar= and with normal errors |
+| `ex14_1_bmw_norm` | Fit | 5 | 1.7e-05 | 1.2e-05 | 6146 | ✅ | StatsPAI difference: estimates and log likelihood match Stata; the observed-information standard errors of the variance parameters (omega, alpha, beta) are smaller in sp.garch. A central-difference Hessian of the same likelihood, written out independently, reproduces Stata's standard errors (BMW AR(1)-GARCH(1,1): se(beta) 0.01573 against sp.garch's 0.01395); sp.garch agrees with Stata only without ar= and with normal errors |
+| `ex14_1_bmw_t` | Fit | 6 | 4.0e-05 | 6.0e-05 | 6146 | ✅ | StatsPAI difference: estimates and log likelihood match Stata; the observed-information standard errors of the variance parameters (omega, alpha, beta) are smaller in sp.garch. A central-difference Hessian of the same likelihood, written out independently, reproduces Stata's standard errors (BMW AR(1)-GARCH(1,1): se(beta) 0.01573 against sp.garch's 0.01395); sp.garch agrees with Stata only without ar= and with normal errors |
 | `ex14_2_np_lm` | EconometricResults | 3 | 3.4e-15 | 5.6e-16 | 61 | ✅ |  |
 | `ex14_2_np_ma1` | Fit | 5 | 2.2e-07 | 3.7e-08 | 61 | ✅ |  |
-| `ex14_3_tbill` | Fit | 5 | 3.7e+02 | 2.0e+01 | 236 | ❌ | StatsPAI difference: Stata's maximum (log likelihood -219.846) has alpha + beta = 1.245 and a negative omega, outside the region alpha + beta < 1 that sp.garch (like rugarch) enforces; sp.garch stops on the boundary alpha + beta = 1 (log likelihood -224.857) with standard errors of alpha and beta of 3e-12, and no warning |
-| `ex14_4_gpro` | Fit | 5 | 1.2e-05 | 2.6e-05 | 148 | ✅ |  |
-| `ex14_5_sp500` | Fit | 6 | 8.4e-05 | 2.9e-01 | 506 | ❌ | StatsPAI difference: estimates and log likelihood match Stata; the observed-information standard errors of the variance parameters (omega, alpha, beta) are smaller in sp.garch. A central-difference Hessian of the same likelihood, written out independently, reproduces Stata's standard errors (BMW AR(1)-GARCH(1,1): se(beta) 0.01573 against sp.garch's 0.01395); sp.garch agrees with Stata only without ar= and with normal errors |
-| `ex14_6_irates` | Fit | 6 | 1.5e+00 | 1.0e+00 | 530 | ❌ | StatsPAI difference: Stata's maximum (log likelihood 630.916) has alpha + beta = 1.065; sp.garch stops on the boundary alpha + beta = 1 (log likelihood 630.599) with standard errors of alpha and beta of 2e-12, and no warning |
+| `ex14_3_tbill` | Fit | 5 | 2.7e+02 | 2.6e+01 | 236 | ❌ | StatsPAI difference: Stata's maximum (log likelihood -219.846) has alpha + beta = 1.245 and a negative omega, outside the region alpha + beta < 1 that sp.garch (like rugarch) enforces; sp.garch stops on the boundary alpha + beta = 1 (log likelihood -224.857) with standard errors of alpha and beta of 3e-12, and no warning |
+| `ex14_4_gpro` | Fit | 5 | 1.2e-05 | 4.2e-05 | 148 | ✅ |  |
+| `ex14_5_sp500` | Fit | 6 | 8.4e-05 | 1.2e-04 | 506 | ⚠️ | StatsPAI difference: estimates and log likelihood match Stata; the observed-information standard errors of the variance parameters (omega, alpha, beta) are smaller in sp.garch. A central-difference Hessian of the same likelihood, written out independently, reproduces Stata's standard errors (BMW AR(1)-GARCH(1,1): se(beta) 0.01573 against sp.garch's 0.01395); sp.garch agrees with Stata only without ar= and with normal errors |
+| `ex14_6_irates` | Fit | 6 | 1.5e+00 | 5.4e-01 | 530 | ❌ | StatsPAI difference: Stata's maximum (log likelihood 630.916) has alpha + beta = 1.065; sp.garch stops on the boundary alpha + beta = 1 (log likelihood 630.599) with standard errors of alpha and beta of 2e-12, and no warning |
 
 ## ch15_cointegration
 
@@ -197,5 +197,5 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex19_1_var` | Fit | 5 | 1.8e-16 | 0 |  | ✅ |  |
-| `ex19_2_garch_t` | Fit | 5 | 3.4e-05 | 4.2e-01 | 1000 | ❌ | StatsPAI difference: estimates and log likelihood (3215.9126) match Stata; sp.garch's observed-information standard errors of omega, alpha and beta are too small (se(beta) 0.01158 against 0.01695); an independent numerical Hessian of the same likelihood gives Stata's 0.01695 |
+| `ex19_2_garch_t` | Fit | 5 | 3.4e-05 | 7.3e-05 | 1000 | ✅ | StatsPAI difference: estimates and log likelihood (3215.9126) match Stata; sp.garch's observed-information standard errors of omega, alpha and beta are too small (se(beta) 0.01158 against 0.01695); an independent numerical Hessian of the same likelihood gives Stata's 0.01695 |
 

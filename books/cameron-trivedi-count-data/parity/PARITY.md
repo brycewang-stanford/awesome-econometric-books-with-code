@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**277 ✅ · 15 ⚠️ · 1 ❌ · 1 🎲**
+**282 ✅ · 10 ⚠️ · 1 ❌ · 1 🎲**
 
 ## ch01_introduction
 
@@ -24,10 +24,10 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec3_2_summ` | Fit | 91 | 0 | 2.3e-16 |  | ✅ |  |
 | `sec3_2_poisson_rob` | EconometricResults | 13 | 4.3e-11 | 6.8e-12 | 5190 | ✅ |  |
-| `sec3_2_glm_rob` | EconometricResults | 13 | 5.6e-12 | 3.0e-12 | 5190 | ✅ |  |
+| `sec3_2_glm_rob` | GLMResults | 13 | 5.6e-12 | 3.0e-12 | 5190 | ✅ |  |
 | `sec3_2_poisson` | EconometricResults | 13 | 4.3e-11 | 3.9e-12 | 5190 | ✅ |  |
-| `sec3_2_glm` | EconometricResults | 13 | 5.6e-12 | 1.4e-12 | 5190 | ✅ |  |
-| `sec3_2_glm_x2` | EconometricResults | 13 | 5.6e-12 | 2.2e-12 | 5190 | ✅ |  |
+| `sec3_2_glm` | GLMResults | 13 | 5.6e-12 | 1.4e-12 | 5190 | ✅ |  |
+| `sec3_2_glm_x2` | GLMResults | 13 | 5.6e-12 | 2.2e-12 | 5190 | ✅ |  |
 | `sec3_2_alphanb2` | scalar | 1 | 2.6e-11 |  |  | ✅ |  |
 | `sec3_2_poisson_nb2se` | Fit | 13 | 4.3e-11 | 6.0e-12 | 5190 | ✅ |  |
 | `sec3_3_nb2` | Fit | 14 | 1.1e-07 | 4.3e-09 | 5190 | ✅ |  |
@@ -67,7 +67,7 @@ relative differences over the terms of the example (constant included).
 | `sec3_7_ols_y` | EconometricResults | 13 | 3.2e-11 | 2.6e-12 | 5190 | ✅ |  |
 | `sec3_7_ols_lny` | EconometricResults | 13 | 3.7e-12 | 6.9e-13 | 5190 | ✅ |  |
 | `sec3_7_ols_sqrty` | EconometricResults | 13 | 1.5e-11 | 3.1e-12 | 5190 | ✅ |  |
-| `sec3_7_nls` | Fit | 13 | 7.7e-04 | 1.6e-06 | 5190 | ⚠️ | StatsPAI difference: sp.nls 1.47 stops just short of the minimum along the nearly flat AGE / AGESQ direction (residual sum of squares 1e-8 above Stata's 2714.3713909; the largest coefficient difference is 7.7e-4 relative). StatsPAI main reaches Stata's minimum. With the float32 columns of the .dta file (no astype(float)) 1.47 stops far earlier: AGE 3.682 against 3.626 |
+| `sec3_7_nls` | Fit | 13 | 3.5e-05 | 8.8e-07 | 5190 | ✅ | StatsPAI difference: sp.nls 1.47 stops just short of the minimum along the nearly flat AGE / AGESQ direction (residual sum of squares 1e-8 above Stata's 2714.3713909; the largest coefficient difference is 7.7e-4 relative). StatsPAI main reaches Stata's minimum. With the float32 columns of the .dta file (no astype(float)) 1.47 stops far earlier: AGE 3.682 against 3.626 |
 
 ## ch04_generalized_models
 
@@ -105,15 +105,15 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_r2_pears` | scalar | 1 | 1.0e-09 |  |  | ✅ |  |
 | `sec5_3_rho2` | scalar | 1 | 9.9e-10 |  |  | ✅ |  |
 | `sec5_3_ols_r2` | scalar | 1 | 9.4e-16 |  |  | ✅ |  |
-| `sec5_3_cgof` | scalar | 1 | 2.1e-02 |  |  | ❌ | StatsPAI difference: the six cell differences sum to zero, so the regressors are collinear; sp.regress 1.47 does not omit one (coefficients of +-3.5e14) and stops at a larger residual sum of squares (78.34 against 77.34), so N R-squared is 47.66 against Stata's 48.66 (StatsPAI main omits the column) |
+| `sec5_3_cgof` | scalar | 1 | 1.5e-09 |  |  | ✅ | StatsPAI difference: the six cell differences sum to zero, so the regressors are collinear; sp.regress 1.47 does not omit one (coefficients of +-3.5e14) and stops at a larger residual sum of squares (78.34 against 77.34), so N R-squared is 47.66 against Stata's 48.66 (StatsPAI main omits the column) |
 | `sec5_4_poisson_aic` | scalar | 1 | 2.9e-16 |  |  | ✅ |  |
 | `sec5_4_poisson_bic` | scalar | 1 | 2.7e-16 |  |  | ✅ |  |
-| `sec5_4_hurdle_logit` | Fit | 10 | 1.8e-05 | 4.6e-06 | 126 | ✅ |  |
-| `sec5_4_hurdle_tpoisson` | Fit | 10 | 8.4e-10 | 3.8e-06 |  | ✅ |  |
-| `sec5_4_hurdle_ll` | scalar | 1 | 6.1e-15 |  |  | ✅ |  |
-| `sec5_4_hurdle_aic` | scalar | 1 | 5.4e-15 |  |  | ✅ |  |
-| `sec5_4_hurdle_bic` | scalar | 1 | 4.6e-15 |  |  | ✅ |  |
-| `sec5_4_zip` | Fit | 10 | 3.9e-05 | 3.7e-06 | 126 | ✅ |  |
+| `sec5_4_hurdle_logit` | Fit | 10 | 1.8e-05 | 4.8e-06 | 126 | ✅ |  |
+| `sec5_4_hurdle_tpoisson` | Fit | 10 | 8.4e-10 | 3.5e-10 |  | ✅ |  |
+| `sec5_4_hurdle_ll` | scalar | 1 | 5.7e-15 |  |  | ✅ |  |
+| `sec5_4_hurdle_aic` | scalar | 1 | 5.1e-15 |  |  | ✅ |  |
+| `sec5_4_hurdle_bic` | scalar | 1 | 4.4e-15 |  |  | ✅ |  |
+| `sec5_4_zip` | Fit | 10 | 3.9e-05 | 2.4e-06 | 126 | ✅ |  |
 | `sec5_4_zip_aic` | scalar | 1 | 6.1e-08 |  |  | ✅ |  |
 | `sec5_4_zip_bic` | scalar | 1 | 5.3e-08 |  |  | ✅ |  |
 | `sec5_4_zip_ll` | scalar | 1 | 6.7e-08 |  |  | ✅ |  |
@@ -152,46 +152,46 @@ relative differences over the terms of the example (constant included).
 | `sec6_4_nb2_quad` | Fit | 15 | 8.7e-07 | 9.9e-08 | 659 | ✅ |  |
 | `sec6_4_fmm` | Fit | 17 | 5.9e-14 | 1.3e-13 | 659 | ✅ |  |
 | `sec6_4_fmm_ll` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
-| `sec6_4_hurdle_logit` | Fit | 7 | 5.3e-11 | 1.6e-05 |  | ✅ |  |
+| `sec6_4_hurdle_logit` | Fit | 7 | 5.3e-11 | 1.5e-05 |  | ✅ |  |
 | `sec6_4_hurdle_ztnb` | Fit | 9 | 3.0e-09 | 1.3e-03 |  | ⚠️ | Convention: tnbreg, vce(robust) on the 242 positive counts scales the sandwich by 242/241; sp.hurdle fits both parts on all 659 observations and scales by 659/658, so its robust standard errors are 0.13% smaller. Coefficients agree to 3e-9 |
 | `sec6_4_zip` | Fit | 15 | 4.0e-05 | 1.3e-05 | 659 | ✅ |  |
 | `sec6_4_zip_ll` | scalar | 1 | 2.2e-12 |  |  | ✅ |  |
-| `sec6_4_zinb_int` | Fit | 9 | 9.6e-12 | 7.2e-08 | 659 | ✅ |  |
-| `sec6_4_zinb` | Fit | 13 | 4.9e-04 | 4.0e-03 | 659 | ⚠️ | Flat likelihood: four inflation coefficients run off to infinity (left out), and the two programs stop at different points along those directions (inflate SO -135 against -38.6), which moves the other estimates by up to 5e-4 relative; the log likelihoods agree (-719.36934 and -719.36934). StatsPAI 1.47's numerical Hessian adds up to 0.4% on the standard errors (StatsPAI main: 0.07%) |
-| `sec6_4_zinb_ll` | scalar | 1 | 2.8e-09 |  |  | ✅ |  |
+| `sec6_4_zinb_int` | Fit | 9 | 9.6e-12 | 1.6e-10 | 659 | ✅ |  |
+| `sec6_4_zinb` | Fit | 13 | 4.9e-04 | 6.8e-04 | 659 | ⚠️ | Flat likelihood: four inflation coefficients run off to infinity (left out), and the two programs stop at different points along those directions (inflate SO -135 against -38.6), which moves the other estimates by up to 5e-4 relative; the log likelihoods agree (-719.36934 and -719.36934). StatsPAI 1.47's numerical Hessian adds up to 0.4% on the standard errors (StatsPAI main: 0.07%) |
+| `sec6_4_zinb_ll` | scalar | 1 | 8.5e-10 |  |  | ✅ |  |
 | `sec6_4_zinb_vuong` | scalar | 1 | 6.3e-05 |  |  | ✅ |  |
 | `sec6_5_swiss_nbfit` | Fit | 13 | 2.8e-11 | 0 |  | ✅ |  |
 | `sec6_5_british_nbfit` | Fit | 13 | 3.8e-11 | 0 |  | ✅ |  |
 | `sec6_5_poisson` | EconometricResults | 1 | 6.7e-16 | 1.1e-14 | 1878 | ✅ |  |
 | `sec6_5_nb` | Fit | 2 | 6.7e-12 | 4.1e-11 | 1878 | ✅ |  |
 | `sec6_5_fmm_ll` | scalar | 1 | 8.8e-14 |  |  | ✅ |  |
-| `sec6_5_hp_logit` | Fit | 1 | 1.6e-16 | 3.5e-12 | 1878 | ✅ |  |
+| `sec6_5_hp_logit` | Fit | 1 | 1.6e-16 | 9.2e-13 | 1878 | ✅ |  |
 | `sec6_5_hp_tpoisson` | Fit | 1 | 2.1e-10 | 6.7e-05 |  | ✅ |  |
 | `sec6_5_hp_ll` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
-| `sec6_5_hnb_logit` | Fit | 1 | 7.4e-11 | 4.9e-11 | 1878 | ✅ |  |
-| `sec6_5_hnb_ztnb` | Fit | 1 | 8.6e-07 | 6.6e-05 |  | ✅ |  |
-| `sec6_5_hnb_ll` | scalar | 1 | 5.5e-07 |  |  | ✅ |  |
-| `sec6_5_zip` | Fit | 2 | 4.0e-16 | 2.3e-10 | 1878 | ✅ |  |
+| `sec6_5_hnb_logit` | Fit | 1 | 0 | 6.0e-13 | 1878 | ✅ |  |
+| `sec6_5_hnb_ztnb` | Fit | 1 | 4.4e-05 | 8.5e-02 |  | ❌ | StatsPAI 1.48.0 problem: with ln(alpha) running off to -infinity, sp.hurdle's NB likelihood loses precision (lgamma cancellation) and stops at ln(alpha) = -17.5; the standard error of the count constant is .019469 against Stata's .017950. StatsPAI 1.47.0 and StatsPAI main (stable NB likelihood, unreleased) give .017949 |
+| `sec6_5_hnb_ll` | scalar | 1 | 4.1e-07 |  |  | ✅ |  |
+| `sec6_5_zip` | Fit | 2 | 2.9e-16 | 8.9e-13 | 1878 | ✅ |  |
 | `sec6_5_zip_ll` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
 | `sec6_5_poisson_x` | EconometricResults | 12 | 3.5e-07 | 6.0e-08 | 1878 | ✅ |  |
-| `sec6_5_zip_x` | Fit | 24 | 3.3e-05 | 9.6e-03 | 1878 | ⚠️ | StatsPAI difference: sp.zip_model 1.47 computes the robust standard errors from a numerical Hessian whose step does not scale with the regressor; with agesq (up to 2,500) in the model the standard errors of age, agesq and the constants are up to 1% off (age 0.020504 against 0.020671). Dividing agesq by 100 gives Stata's numbers, as does StatsPAI main. Coefficients agree to 3e-5 |
+| `sec6_5_zip_x` | Fit | 24 | 3.3e-05 | 2.6e-06 | 1878 | ✅ | StatsPAI difference: sp.zip_model 1.47 computes the robust standard errors from a numerical Hessian whose step does not scale with the regressor; with agesq (up to 2,500) in the model the standard errors of age, agesq and the constants are up to 1% off (age 0.020504 against 0.020671). Dividing agesq by 100 gives Stata's numbers, as does StatsPAI main. Coefficients agree to 3e-5 |
 | `sec6_5_zip_x_ll` | scalar | 1 | 1.8e-14 |  |  | ✅ |  |
 | `sec6_6_poisson` | EconometricResults | 2 | 1.2e-09 | 5.1e-10 | 100000 | ✅ |  |
 | `sec6_6_fmm` | Fit | 5 | 3.4e-07 | 2.6e-07 | 100000 | ✅ |  |
 | `sec6_6_fmm_ll` | scalar | 1 | 2.0e-16 |  |  | ✅ |  |
 | `sec6_6_binary_poisson` | EconometricResults | 2 | 4.1e-13 | 2.0e-13 | 100000 | ✅ |  |
-| `sec6_6_ztp` | Fit | 2 | 6.3e-11 | 1.4e-10 |  | ✅ |  |
+| `sec6_6_ztp` | Fit | 2 | 6.3e-11 | 1.5e-11 |  | ✅ |  |
 
 ## ch07_time_series
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec7_3_summ` | Fit | 14 | 2.1e-16 | 1.3e-16 |  | ✅ |  |
-| `sec7_3_hac0` | EconometricResults | 2 | 1.4e-11 | 3.1e-12 | 108 | ✅ |  |
-| `sec7_3_hac4` | EconometricResults | 2 | 1.4e-11 | 2.7e-09 | 108 | ✅ |  |
-| `sec7_3_hac8` | EconometricResults | 2 | 1.4e-11 | 2.6e-09 | 108 | ✅ |  |
-| `sec7_3_hac12` | EconometricResults | 2 | 1.4e-11 | 4.5e-09 | 108 | ✅ |  |
-| `sec7_3_hac16` | EconometricResults | 2 | 1.4e-11 | 4.6e-09 | 108 | ✅ |  |
+| `sec7_3_hac0` | GLMResults | 2 | 1.4e-11 | 3.1e-12 | 108 | ✅ |  |
+| `sec7_3_hac4` | GLMResults | 2 | 1.4e-11 | 2.7e-09 | 108 | ✅ |  |
+| `sec7_3_hac8` | GLMResults | 2 | 1.4e-11 | 2.6e-09 | 108 | ✅ |  |
+| `sec7_3_hac12` | GLMResults | 2 | 1.4e-11 | 4.5e-09 | 108 | ✅ |  |
+| `sec7_3_hac16` | GLMResults | 2 | 1.4e-11 | 4.6e-09 | 108 | ✅ |  |
 | `sec7_3_r2_dev` | scalar | 1 | 2.3e-14 |  |  | ✅ |  |
 | `sec7_3_r2_pears` | scalar | 1 | 8.2e-11 |  |  | ✅ |  |
 | `sec7_3_rho2` | scalar | 1 | 4.2e-11 |  |  | ✅ |  |
@@ -207,11 +207,11 @@ relative differences over the terms of the example (constant included).
 | `sec7_11_zq2` | EconometricResults | 4 | 1.0e-13 | 4.7e-14 | 106 | ✅ |  |
 | `sec7_11_zq3` | EconometricResults | 5 | 4.5e-14 | 2.2e-14 | 105 | ✅ |  |
 | `sec7_11_zq1c` | EconometricResults | 4 | 2.4e-14 | 1.1e-14 | 107 | ✅ |  |
-| `sec7_11_b0` | Fit | 2 | 3.0e-08 | 3.0e-07 | 108 | ✅ |  |
-| `sec7_11_b1` | Fit | 3 | 7.0e-07 | 2.6e-07 | 107 | ✅ |  |
-| `sec7_11_b2` | Fit | 4 | 9.0e-07 | 6.3e-07 | 106 | ✅ |  |
-| `sec7_11_b3` | Fit | 5 | 1.2e-08 | 2.5e-06 | 105 | ✅ |  |
-| `sec7_11_b1z` | Fit | 4 | 9.0e-06 | 5.4e-07 | 107 | ✅ |  |
+| `sec7_11_b0` | Fit | 2 | 1.3e-07 | 2.9e-07 | 108 | ✅ |  |
+| `sec7_11_b1` | Fit | 3 | 6.4e-08 | 4.3e-07 | 107 | ✅ |  |
+| `sec7_11_b2` | Fit | 4 | 2.5e-08 | 3.2e-07 | 106 | ✅ |  |
+| `sec7_11_b3` | Fit | 5 | 1.2e-07 | 2.5e-06 | 105 | ✅ |  |
+| `sec7_11_b1z` | Fit | 4 | 4.7e-07 | 2.6e-07 | 107 | ✅ |  |
 | `sec7_11_trades_acf` | Fit | 11 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec7_11_intonly` | EconometricResults | 1 | 5.1e-16 | 1.8e-14 | 2925 | ✅ |  |
 | `sec7_11_static` | EconometricResults | 5 | 8.6e-08 | 2.4e-09 | 2925 | ✅ |  |
@@ -220,8 +220,8 @@ relative differences over the terms of the example (constant included).
 | `sec7_11_p2` | EconometricResults | 7 | 5.2e-08 | 1.1e-09 | 2923 | ✅ |  |
 | `sec7_11_p3` | EconometricResults | 8 | 6.5e-08 | 1.0e-09 | 2922 | ✅ |  |
 | `sec7_11_trades_zq1` | EconometricResults | 6 | 3.1e-07 | 6.1e-08 | 2924 | ✅ |  |
-| `sec7_11_trades_b0` | Fit | 5 | 1.0e-05 | 3.7e-07 | 2925 | ✅ |  |
-| `sec7_11_trades_b1` | Fit | 6 | 2.5e-06 | 2.8e-07 | 2924 | ✅ |  |
+| `sec7_11_trades_b0` | Fit | 5 | 3.5e-08 | 3.4e-07 | 2925 | ✅ |  |
+| `sec7_11_trades_b1` | Fit | 6 | 2.6e-08 | 2.7e-07 | 2924 | ✅ |  |
 
 ## ch08_multivariate
 
@@ -238,10 +238,10 @@ relative differences over the terms of the example (constant included).
 | `sec8_9_test12` | scalar | 1 | 2.3e-12 |  |  | ✅ |  |
 | `sec8_9_test21` | scalar | 1 | 4.1e-10 |  |  | ✅ |  |
 | `sec8_9_test22` | scalar | 1 | 1.2e-11 |  |  | ✅ |  |
-| `sec8_9_nls_EMR` | Fit | 17 | 2.5e-03 | 4.6e-05 | 4406 | ⚠️ | StatsPAI difference: sp.nls stops just short of the minimum (residual sum of squares 6e-8 above Stata's 1995.25241641); coefficients differ by up to 2.5e-3 (relative). StatsPAI main matches Stata |
+| `sec8_9_nls_EMR` | Fit | 17 | 3.2e-05 | 9.9e-07 | 4406 | ✅ | StatsPAI difference: sp.nls stops just short of the minimum (residual sum of squares 6e-8 above Stata's 1995.25241641); coefficients differ by up to 2.5e-3 (relative). StatsPAI main matches Stata |
 | `sec8_9_poisson_EMR` | EconometricResults | 17 | 1.2e-11 | 4.8e-13 | 4406 | ✅ |  |
 | `sec8_9_nb2_EMR` | EconometricResults | 17 | 1.0e-11 | 9.4e-13 | 4406 | ✅ |  |
-| `sec8_9_nls_HOSP` | Fit | 17 | 2.3e-04 | 2.5e-05 | 4406 | ⚠️ | StatsPAI difference: sp.nls stops just short of the minimum (residual sum of squares 2e-8 above Stata's 2239.97694170); coefficients differ by up to 2.3e-4 (relative). StatsPAI main matches Stata |
+| `sec8_9_nls_HOSP` | Fit | 17 | 3.6e-06 | 2.4e-06 | 4406 | ✅ | StatsPAI difference: sp.nls stops just short of the minimum (residual sum of squares 2e-8 above Stata's 2239.97694170); coefficients differ by up to 2.3e-4 (relative). StatsPAI main matches Stata |
 | `sec8_9_poisson_HOSP` | EconometricResults | 17 | 9.6e-13 | 7.0e-13 | 4406 | ✅ |  |
 | `sec8_9_nb2_HOSP` | EconometricResults | 17 | 2.1e-10 | 7.1e-13 | 4406 | ✅ |  |
 
@@ -281,9 +281,9 @@ relative differences over the terms of the example (constant included).
 | `sec9_8_dpcs2` | EconometricResults | 15 | 8.6e-09 | 1.4e-10 | 1730 | ✅ |  |
 | `sec9_8_dppa2` | EconometricResults | 15 | 5.0e-07 | 1.4e-03 | 1730 | ⚠️ | Convention: Stata's xtgee, vce(robust) multiplies the cluster sandwich by G/(G-1) (G = 346 firms), so its standard errors are sqrt(346/345) = 1.0014 times sp.gee's; sp.gee 1.47 has no switch for the factor (StatsPAI main adds ssc="stata"). Coefficients agree to 1e-6 (xtpoisson, pa is xtgee) |
 | `sec9_8_gmm` | EconometricResults | 7 | 4.6e-09 | 9.7e-09 | 1384 | ✅ |  |
-| `sec9_8_gmm_oid` | EconometricResults | 7 | 3.7e-06 | 8.7e-07 | 1384 | ✅ |  |
-| `sec9_8_gmm_oid_sum` | Fit | 1 | 1.3e-06 | 5.9e-07 |  | ✅ |  |
-| `sec9_8_gmm_oid_j` | scalar | 1 | 3.8e-07 |  |  | ✅ |  |
+| `sec9_8_gmm_oid` | EconometricResults | 7 | 3.7e-06 | 8.8e-07 | 1384 | ✅ |  |
+| `sec9_8_gmm_oid_sum` | Fit | 1 | 1.3e-06 | 5.8e-07 |  | ✅ |  |
+| `sec9_8_gmm_oid_j` | scalar | 1 | 3.7e-07 |  |  | ✅ |  |
 | `sec9_8_pfe_gmm` | EconometricResults | 10 | 1.2e-10 | 1.6e-09 | 1730 | ✅ |  |
 
 ## ch10_endogeneity
@@ -305,7 +305,7 @@ relative differences over the terms of the example (constant included).
 | `sec10_5_gmm_mult2` | Fit | 8 | 7.7e-09 | 1.2e-05 | 3629 | ✅ |  |
 | `sec10_5_gmm_mult2_j` | scalar | 1 | 9.9e-09 |  |  | ✅ |  |
 | `sec10_5_terza_probit` | EconometricResults | 8 | 9.4e-12 | 2.5e-10 | 3629 | ✅ |  |
-| `sec10_5_terza_nl` | Fit | 8 | 1.6e-03 | 3.0e-03 | 3629 | ⚠️ | StatsPAI difference: sp.nls (Levenberg-Marquardt) stops just short of the minimum along the flat age / age2 / constant direction: residual sum of squares 136191.375505 against Stata's 136191.375495; age 0.28165 against 0.28162, constant -9.6174 against -9.6163. StatsPAI main reaches Stata's minimum |
+| `sec10_5_terza_nl` | Fit | 8 | 5.6e-06 | 7.9e-06 | 3629 | ✅ | StatsPAI difference: sp.nls (Levenberg-Marquardt) stops just short of the minimum along the flat age / age2 / constant direction: residual sum of squares 136191.375505 against Stata's 136191.375495; age 0.28165 against 0.28162, constant -9.6174 against -9.6163. StatsPAI main reaches Stata's minimum |
 | `sec10_5_first_medicaid` | EconometricResults | 8 | 4.1e-11 | 4.7e-11 | 3629 | ✅ |  |
 | `sec10_5_pcf2` | EconometricResults | 10 | 7.4e-08 | 1.9e-08 | 3629 | ✅ |  |
 | `sec10_5_gmm2_add` | Fit | 8 | 9.4e-10 | 7.2e-10 | 3629 | ✅ |  |

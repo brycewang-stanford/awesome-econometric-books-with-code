@@ -230,4 +230,6 @@ _arima = ("ARIMA forecasts (M2-M4) agree to about 1e-4 (relative). The likelihoo
           "3e-8 (-257.47383169 Stata, -257.47383172 sp.arima) while the AR and month "
           "coefficients differ in the fifth digit -- where each optimizer stops, not a "
           "different model. The OLS and VAR forecasts agree to 1e-10.")
-PARITY_NOTES = {"ex18_2_cv": _arima, "ex18_2_holdout": _arima}
+PARITY_NOTES = {
+    "ex18_2_cv": _arima,
+}

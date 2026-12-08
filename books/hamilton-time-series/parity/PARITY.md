@@ -132,7 +132,7 @@ relative differences over the terms of the example (constant included).
 | `ex21_660_arch2` | Fit | 5 | 4.5e-01 | 6.5e-01 | 552 | ❌ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
 | `ex21_660_arch2_robust` | Fit | 5 | 4.5e-01 | 7.7e-01 | 552 | ❌ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
 | `ex21_660_arch2_ll` | scalar | 1 | 4.1e-03 |  |  | ⚠️ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
-| `ex21_660_arch2_boundary` | Fit | 6 | 2.4e-07 | 0 |  | ✅ | StatsPAI difference: on the boundary alpha1 + alpha2 = 1 sp.garch stops just short of the constrained maximum (log likelihood -207.352959 vs Stata's -207.352935 with the constraint imposed; alpha2 0.25829 vs 0.25846), so the two likelihoods are the same function. StatsPAI main ([Unreleased]) reaches the constrained maximum (-207.352935, alpha2 0.258461) and warns that it stopped on the boundary |
+| `ex21_660_arch2_boundary` | Fit | 6 | 2.4e-07 | 0 |  | ✅ |  |
 | `ex21_660_gmm` | Fit | 5 | 6.9e-16 | 2.2e-10 | 549 | ✅ |  |
 
 ## ch22_markov_switching

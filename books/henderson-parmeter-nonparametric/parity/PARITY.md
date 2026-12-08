@@ -72,14 +72,14 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex5_2_cd` | _NLSResults | 3 | 3.5e-06 | 9.1e-07 | 1244 | ✅ |  |
-| `ex5_2_ces` | _NLSResults | 4 | 3.7e+00 | 9.4e-01 | 1244 | ❌ | neither program reaches the least-squares minimum (SSR 588.47 at delta = 1 - 2e-8, rho = 16.19, found with scipy least_squares): from the same start Stata's nl stops at a local minimum with rho = -3.92 (SSR 930.64), sp.nls stops on the flat ridge at rho = 10.65 (SSR 591.40) without a warning |
-| `ex5_2_ces_ssr` | scalar | 1 | 3.6e-01 |  |  | ❌ | neither program reaches the least-squares minimum (SSR 588.47 at delta = 1 - 2e-8, rho = 16.19, found with scipy least_squares): from the same start Stata's nl stops at a local minimum with rho = -3.92 (SSR 930.64), sp.nls stops on the flat ridge at rho = 10.65 (SSR 591.40) without a warning |
+| `ex5_2_cd` | _NLSResults | 3 | 2.0e-07 | 1.0e-06 | 1244 | ✅ |  |
+| `ex5_2_ces` | _NLSResults | 4 | 5.2e+00 | 1.0e+00 | 1244 | ❌ | neither program reaches the least-squares minimum (SSR 588.47 at delta = 1 - 2e-8, rho = 16.19, found with scipy least_squares): from the same start Stata's nl stops at a local minimum with rho = -3.92 (SSR 930.64), sp.nls stops on the flat ridge at rho = 10.65 (SSR 591.40) without a warning |
+| `ex5_2_ces_ssr` | scalar | 1 | 3.7e-01 |  |  | ❌ | neither program reaches the least-squares minimum (SSR 588.47 at delta = 1 - 2e-8, rho = 16.19, found with scipy least_squares): from the same start Stata's nl stops at a local minimum with rho = -3.92 (SSR 930.64), sp.nls stops on the flat ridge at rho = 10.65 (SSR 591.40) without a warning |
 | `ex5_2_gq` | EconometricResults | 6 | 2.8e-13 | 5.6e-14 | 1244 | ✅ |  |
 | `ex5_2_gl` | EconometricResults | 4 | 1.1e-13 | 1.7e-14 | 1244 | ✅ |  |
 | `ex5_2_gq_shares` | Fit | 12 | 3.4e-11 | 0 |  | ✅ |  |
 | `ex5_2_gl_shares` | Fit | 12 | 6.8e-12 | 0 |  | ✅ |  |
-| `ex5_2_cd_boot` | Fit | 3 | 8.8e-07 | 0 |  | ✅ |  |
+| `ex5_2_cd_boot` | Fit | 3 | 8.5e-08 | 0 |  | ✅ |  |
 | `ex5_2_gq_se_k` | Fit | 1244 | 1.2e-08 | 0 |  | ✅ |  |
 | `ex5_2_gq_se_h` | Fit | 1244 | 1.2e-08 | 0 |  | ✅ |  |
 | `ex5_2_gq_se_rts` | Fit | 1244 | 1.2e-08 | 0 |  | ✅ |  |

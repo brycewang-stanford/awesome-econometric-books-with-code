@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**59 ✅ · 1 ⚠️ · 1 ❌ · 13 🎲**
+**60 ✅ · 0 ⚠️ · 1 ❌ · 13 🎲**
 
 ## ch01_basics
 
@@ -55,7 +55,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_7_mle` | EconometricResults | 3 | 4.4e-10 | 6.3e-10 | 2000 | ✅ |  |
 | `ex6_7_alpha` | Fit | 1 | 2.4e-09 | 0 |  | ✅ |  |
 | `ex6_7` | MCMC | 3 | 1.8e-03 |  | 2000 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 0.91 (limit 3) |
-| `ex6_8_mle` | LimitedDepResult | 8 | 9.5e-08 | 8.9e-06 | 335 | ✅ |  |
+| `ex6_8_mle` | LimitedDepResult | 8 | 9.5e-08 | 4.6e-08 | 335 | ✅ |  |
 | `ex6_8_sigma` | Fit | 1 | 4.5e-08 | 0 |  | ✅ |  |
 | `ex6_8` | MCMC | 9 | 2.2e-01 |  | 335 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 2.02 (limit 3) |
 | `ex6_9_q50` | QuantileRegressionResult | 8 | 2.1e-14 | 5.0e-13 | 335 | ✅ |  |
@@ -78,9 +78,9 @@ relative differences over the terms of the example (constant included).
 | `ex7_2` | MCMC | 27 | 1.4e-02 |  | 1574 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 2.29 (limit 3) |
 | `ex7_3_2sls` | EconometricResults | 2 | 2.6e-16 | 6.1e-16 | 100 | ✅ |  |
 | `ex7_3` | MCMC | 2 | 1.5e-02 |  | 100 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 2.37 (limit 3) |
-| `ex7_4_mle_y1` | Fit | 7 | 4.6e-12 | 3.1e-08 | 12975 | ✅ |  |
-| `ex7_4_mle_y2` | Fit | 7 | 1.2e-12 | 2.2e-09 | 12975 | ✅ |  |
-| `ex7_4_rho` | Fit | 1 | 3.8e-11 | 0 |  | ✅ |  |
+| `ex7_4_mle_y1` | Fit | 7 | 4.6e-12 | 1.3e-12 | 12975 | ✅ |  |
+| `ex7_4_mle_y2` | Fit | 7 | 1.3e-12 | 2.9e-12 | 12975 | ✅ |  |
+| `ex7_4_rho` | Fit | 1 | 3.7e-11 | 0 |  | ✅ |  |
 
 ## ch08_time_series
 
@@ -111,7 +111,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex10_2_enum` | Fit | 11 | 6.3e-13 | 3.6e-04 | 1000 | ⚠️ | means, PIPs and slope SDs agree to 1e-11; only the intercept's posterior SD differs (3.6e-4 relative), a degrees-of-freedom convention |
+| `ex10_2_enum` | Fit | 11 | 6.3e-13 | 1.4e-11 | 1000 | ✅ | means, PIPs and slope SDs agree to 1e-11; only the intercept's posterior SD differs (3.6e-4 relative), a degrees-of-freedom convention |
 | `ex10_2_pip` | Fit | 10 | 6.3e-13 | 0 |  | ✅ |  |
 | `ex10_4` | Fit | 4 | 6.8e-14 | 0 |  | ✅ |  |
 
@@ -131,8 +131,8 @@ relative differences over the terms of the example (constant included).
 | `ex13_3` | MCMC | 12 | 1.2e+06 |  | 9915 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.91 (limit 3) |
 | `ex13_4_2sls` | EconometricResults | 11 | 7.5e-13 | 3.5e-13 | 9915 | ✅ |  |
 | `ex13_4` | MCMC | 11 | 8.0e-02 |  | 9915 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.65 (limit 3) |
-| `ex13_7_out` | Fit | 3 | 7.9e-12 | 3.0e-11 | 1000 | ✅ |  |
-| `ex13_7_sel` | Fit | 3 | 1.0e-12 | 1.4e-11 | 1000 | ✅ |  |
-| `ex13_7_aux` | Fit | 2 | 2.3e-11 | 4.9e-11 |  | ✅ |  |
+| `ex13_7_out` | Fit | 3 | 7.9e-12 | 5.2e-12 | 1000 | ✅ |  |
+| `ex13_7_sel` | Fit | 3 | 1.0e-12 | 8.4e-13 | 1000 | ✅ |  |
+| `ex13_7_aux` | Fit | 2 | 2.3e-11 | 1.2e-11 |  | ✅ |  |
 | `ex13_9_qr` | QuantileRegressionResult | 11 | 2.4e-13 | 3.2e-13 | 9915 | ✅ |  |
 

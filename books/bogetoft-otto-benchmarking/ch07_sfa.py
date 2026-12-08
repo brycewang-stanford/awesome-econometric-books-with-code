@@ -150,13 +150,6 @@ ex7_3_pigcost_sigma
 
 # %%
 PARITY_NOTES = {
-    "ex7_2_milk": (
-        "StatsPAI difference: estimates and log likelihood match (67.8255656); the "
-        "standard errors of the frontier coefficients are up to 1.1% larger than Stata's "
-        "(lenergy .035916 vs .035522). sp.frontier's Richardson Hessian uses a fixed step "
-        "of 1e-3, too large for this likelihood: a central-difference Hessian with step "
-        "1e-4 at StatsPAI's own estimates gives Stata's standard errors (.035521)"
-    ),
     "ex7_1_teMode": (
         "computed with NumPy from StatsPAI's estimates (bofit.mode_efficiency): "
         "sp.frontier has no conditional-mode efficiency"

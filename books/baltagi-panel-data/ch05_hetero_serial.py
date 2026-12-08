@@ -22,12 +22,11 @@
 # | `xtgls y x, corr(ar1) panels(het)` | `sp.panel_fgls(d, y=, x=, id=, time=, panels="heteroskedastic", corr=...)` |
 # | `xtserial y x` | `sp.xtserial(d, y=, x=, id=, time=)` |
 #
-# **`sp.panel_fgls` in StatsPAI 1.47.0.** Its `corr="ar1"` estimates one
-# autocorrelation per panel and `corr="psar1"` a common one, the reverse of
-# Stata's names, and it accepts `panels="correlated"` but ignores it. Below
-# each `xtgls` fit is compared with the `sp.panel_fgls` call that asks for
-# the same model by Stata's names, and the differences stay visible (❌).
-# StatsPAI's main branch has fixed this (see the notes on StatsPAI).
+# **`sp.panel_fgls` and Stata's names.** Each `xtgls` fit is compared with
+# the `sp.panel_fgls` call that asks for the same model by Stata's names
+# (`corr="ar1"` a common autocorrelation, `corr="psar1"` one per panel,
+# `panels="correlated"`). StatsPAI 1.47.0 swapped the two `corr` options and
+# ignored `panels="correlated"`; from 1.48.0 the numbers are Stata's.
 #
 # **Not covered.** The joint LM test of Table 5.3 and its robust versions
 # (Negash's `xttest1`): StatsPAI has no LM tests for serial correlation in
@@ -45,9 +44,7 @@ from bal_fit import scalars
 
 grunfeld = bd.grunfeld()
 X = ["value", "cap"]
-fgls_note = ("StatsPAI 1.47.0 problem: sp.panel_fgls swaps Stata's corr(ar1) and corr(psar1), estimates the "
-             "variances differently and ignores panels='correlated'; fixed on StatsPAI main (unreleased)")
-PARITY_NOTES = {k: fgls_note for k in ["ex5_5", "ex5_6", "ex5_7", "ex5_7_corr"]}
+PARITY_NOTES = {}
 
 
 def ar_stats(r):

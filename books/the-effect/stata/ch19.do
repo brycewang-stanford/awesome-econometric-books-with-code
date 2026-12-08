@@ -9,7 +9,7 @@ use "$fx/social_insure.dta", clear
 encode village, g(villid)
 ivregress 2sls takeup_survey (pre_takeup_rate = default) i.villid male age agpop ///
     ricearea_2010 literacy intensive risk_averse disaster_prob, cluster(address) first
-endoglast
+* StatsPAI 1.48.0 lists the endogenous regressors first, as Stata does: no endoglast
 pex ex19_1_iv
 * the first stage shown by the first option
 regress pre_takeup_rate i.villid male age agpop ricearea_2010 literacy intensive ///

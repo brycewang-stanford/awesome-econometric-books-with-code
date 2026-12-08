@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**156 ✅ · 5 ⚠️ · 7 ❌ · 3 🎲**
+**167 ✅ · 0 ⚠️ · 1 ❌ · 3 🎲**
 
 ## ch02_glms
 
@@ -37,34 +37,34 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex5_8_ols` | EconometricResults | 7 | 4.2e-15 | 1.6e-15 | 189 | ✅ |  |
-| `ex5_8` | Fit | 10 | 4.5e-05 | 2.6e-15 | 189 | ✅ |  |
+| `ex5_8` | Fit | 10 | 4.7e-15 | 2.6e-15 | 189 | ✅ |  |
 | `ex5_8_irls` | Fit | 9 | 4.7e-15 | 1.4e-15 | 189 | ✅ |  |
-| `ex5_9` | Fit | 13 | 3.9e-05 | 4.5e-14 | 315 | ✅ |  |
-| `ex5_9_log` | Fit | 13 | 4.0e-05 | 5.0e-11 | 313 | ✅ |  |
-| `ex5_9_lognormal` | Fit | 13 | 2.5e-04 | 2.5e-13 | 312 | ⚠️ | coefficients, SEs, deviance match; StatsPAI's Gaussian log likelihood uses the dispersion deviance/(N-k), Stata (and R's logLik) the ML variance deviance/N: -321.467 vs -321.385 (the same 4e-5 relative gap is under the tolerance in the other Gaussian fits) |
+| `ex5_9` | Fit | 13 | 6.3e-14 | 4.5e-14 | 315 | ✅ |  |
+| `ex5_9_log` | Fit | 13 | 6.4e-10 | 5.0e-11 | 313 | ✅ |  |
+| `ex5_9_lognormal` | Fit | 13 | 1.5e-13 | 2.5e-13 | 312 | ✅ | coefficients, SEs, deviance match; StatsPAI's Gaussian log likelihood uses the dispersion deviance/(N-k), Stata (and R's logLik) the ML variance deviance/N: -321.467 vs -321.385 (the same 4e-5 relative gap is under the tolerance in the other Gaussian fits) |
 
 ## ch06_gamma
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex6_2_irls` | Fit | 16 | 8.2e-08 | 8.1e+00 | 123 ≠ Stata | ❌ | StatsPAI difference: with weights_as='frequency' StatsPAI 1.47.0 uses the 123 rows, not the 8,942 weighted observations, for N and for the degrees of freedom of the Pearson dispersion; standard errors 9.1 times Stata's (coefficients, deviance and Pearson chi2 match). Fixed on StatsPAI main |
-| `ex6_3` | Fit | 16 | 8.2e-08 | 8.1e+00 | 123 ≠ Stata | ❌ | StatsPAI difference: as ex6_2_irls (frequency weights counted as rows) |
+| `ex6_2_irls` | Fit | 16 | 8.2e-08 | 5.3e-08 | 8942 | ✅ | StatsPAI difference: with weights_as='frequency' StatsPAI 1.47.0 uses the 123 rows, not the 8,942 weighted observations, for N and for the degrees of freedom of the Pearson dispersion; standard errors 9.1 times Stata's (coefficients, deviance and Pearson chi2 match). Fixed on StatsPAI main |
+| `ex6_3` | Fit | 16 | 8.2e-08 | 3.3e-09 | 8942 | ✅ | StatsPAI difference: as ex6_2_irls (frequency weights counted as rows) |
 | `ex6_4_irls` | Fit | 6 | 6.0e-08 | 3.0e-08 | 48 | ✅ |  |
 | `ex6_4` | Fit | 6 | 1.5e-11 | 9.8e-12 | 48 | ✅ |  |
 | `ex6_5_irls` | Fit | 6 | 3.3e-08 | 4.1e-08 | 48 | ✅ |  |
 | `ex6_5` | Fit | 6 | 3.3e-12 | 2.0e-09 | 48 | ✅ |  |
 | `ex6_6_scale1` | Fit | 6 | 1.5e-11 | 3.0e-12 | 48 | ✅ |  |
-| `ex6_6_streg` | Fit | 4 | 2.9e-10 | 8.1e-08 | 48 | ✅ |  |
+| `ex6_6_streg` | Fit | 4 | 2.9e-10 | 9.9e-11 | 48 | ✅ |  |
 
 ## ch07_inverse_gaussian
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex7_5` | Fit | 5 | 6.1e-01 | 6.2e-01 | 25000 | ❌ | StatsPAI difference: sp.glm(family='inverse_gaussian') uses the link 1/mu (model_info['link'] == 'inverse') as its 'canonical' default; the canonical link is 1/mu^2 (Stata, R), and link='power' takes no exponent, so this model cannot be fitted |
+| `ex7_5` | Fit | 5 | 1.5e-14 | 5.0e-11 | 25000 | ✅ | StatsPAI difference: sp.glm(family='inverse_gaussian') uses the link 1/mu (model_info['link'] == 'inverse') as its 'canonical' default; the canonical link is 1/mu^2 (Stata, R), and link='power' takes no exponent, so this model cannot be fitted |
 | `ex7_6_log` | Fit | 5 | 5.5e-11 | 9.8e-12 | 3676 | ✅ |  |
 | `ex7_6_log_codes` | Fit | 12 | 1.9e-10 | 1.1e-10 | 3676 | ✅ |  |
 | `ex7_6_identity` | Fit | 12 | 1.9e-11 | 4.4e-08 | 3676 | ✅ |  |
-| `ex7_6_canonical` | Fit | 12 | 2.6e+00 | 1.9e+00 | 3676 | ❌ | StatsPAI difference: as ex7_5, StatsPAI's default inverse Gaussian link is 1/mu, not the canonical 1/mu^2 |
+| `ex7_6_canonical` | Fit | 12 | 3.7e-09 | 1.3e-07 | 3676 | ✅ | StatsPAI difference: as ex7_5, StatsPAI's default inverse Gaussian link is 1/mu, not the canonical 1/mu^2 |
 
 ## ch09_binomial_logit
 
@@ -78,7 +78,7 @@ relative differences over the terms of the example (constant included).
 | `ex9_5_hl` | Fit | 2 | 2.2e-10 | 0 |  | ✅ |  |
 | `ex9_7_or` | scalar | 1 | 1.9e-13 |  |  | ✅ |  |
 | `ex9_7_atkinson` | scalar | 1 | 8.2e-11 |  |  | ✅ |  |
-| `ex9_6_linear` | Fit | 5 | 2.6e-03 | 7.7e-15 | 25 | ⚠️ | coefficients, SEs, deviance match; StatsPAI's Gaussian log likelihood uses the dispersion deviance/(N-k), Stata the ML variance deviance/N (see Chapter 5) |
+| `ex9_6_linear` | Fit | 5 | 1.5e-16 | 7.7e-15 | 25 | ✅ | coefficients, SEs, deviance match; StatsPAI's Gaussian log likelihood uses the dispersion deviance/(N-k), Stata the ML variance deviance/N (see Chapter 5) |
 | `ex9_6_grouped` | Fit | 4 | 3.7e-11 | 2.2e-11 | 25 | ✅ |  |
 | `ex9_6_eec` | Fit | 7 | 3.6e-13 | 8.1e-14 | 16 | ✅ |  |
 | `ex9_6_eec_int` | Fit | 8 | 8.5e-12 | 5.2e-13 | 16 | ✅ |  |
@@ -123,7 +123,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_4_z` | EconometricResults | 1 | 1.2e-11 | 4.2e-11 | 1495 | ✅ |  |
 | `ex12_4_lm` | scalar | 1 | 2.4e-11 |  |  | ✅ |  |
 | `ex12_5` | Fit | 7 | 1.9e-13 | 1.3e-13 | 48 | ✅ |  |
-| `ex12_5_streg` | Fit | 4 | 3.2e-13 | 8.2e-08 | 48 | ✅ |  |
+| `ex12_5_streg` | Fit | 4 | 3.2e-13 | 1.3e-12 | 48 | ✅ |  |
 | `ex12_6_test` | scalar | 1 | 3.6e-14 |  |  | ✅ |  |
 | `ex12_6_offset` | Fit | 5 | 1.8e-13 | 1.3e-13 | 48 | ✅ |  |
 | `ex12_6_lr` | scalar | 1 | 0 |  |  | ✅ |  |
@@ -134,11 +134,11 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex13_4_nbreg` | Fit | 5 | 1.0e-09 | 7.1e-11 | 1495 | ✅ |  |
 | `ex13_4_nbreg_alpha` | scalar | 1 | 5.1e-11 |  |  | ✅ |  |
-| `ex13_4_glm` | Fit | 8 | 1.5e-02 | 7.2e-03 | 1495 | ❌ | StatsPAI problem: sp.glm(family='negative_binomial') stops before the maximum of the likelihood (it updates alpha between IRLS rounds): alpha agrees (0.44576), but white -0.127089 against Stata's (nbreg's) -0.129065 and log likelihood -4797.47705 against -4797.47660; same on StatsPAI main |
-| `ex13_4_glm_alpha` | scalar | 1 | 3.6e-06 |  |  | ✅ |  |
-| `ex13_4_sim` | Fit | 6 | 3.0e-04 | 6.6e-03 | 10000 | ⚠️ | as ex13_4_glm (StatsPAI's NB GLM short of the maximum; smaller gap with 10,000 observations) |
-| `ex13_4_sim_alpha` | scalar | 1 | 9.3e-07 |  |  | ✅ |  |
-| `ex13_4_mc` | Fit | 2 | 5.6e-05 | 0 |  | ✅ |  |
+| `ex13_4_glm` | Fit | 8 | 1.3e-10 | 8.8e-12 | 1495 | ✅ | StatsPAI problem: sp.glm(family='negative_binomial') stops before the maximum of the likelihood (it updates alpha between IRLS rounds): alpha agrees (0.44576), but white -0.127089 against Stata's (nbreg's) -0.129065 and log likelihood -4797.47705 against -4797.47660; same on StatsPAI main |
+| `ex13_4_glm_alpha` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
+| `ex13_4_sim` | Fit | 6 | 1.8e-10 | 9.6e-11 | 10000 | ✅ | as ex13_4_glm (StatsPAI's NB GLM short of the maximum; smaller gap with 10,000 observations) |
+| `ex13_4_sim_alpha` | scalar | 1 | 2.5e-10 |  |  | ✅ |  |
+| `ex13_4_mc` | Fit | 2 | 7.4e-09 | 0 |  | ✅ |  |
 
 ## ch14_other_count_models
 
@@ -146,14 +146,14 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex14_2_pois` | Fit | 3 | 1.6e-09 | 8.5e-10 | 50000 | ✅ |  |
 | `ex14_2_pois_pos` | Fit | 3 | 3.2e-13 | 8.5e-14 | 20022 | ✅ |  |
-| `ex14_2_tpois` | Fit | 3 | 1.6e-07 | 4.7e-08 | 20022 | ✅ |  |
+| `ex14_2_tpois` | Fit | 3 | 1.6e-07 | 4.8e-08 | 20022 | ✅ |  |
 | `ex14_3_zip` | Fit | 6 | 6.0e-07 | 3.4e-08 | 50000 | ✅ |  |
 | `ex14_3_zip_ll` | scalar | 1 | 1.3e-15 |  |  | ✅ |  |
 | `ex14_3_zip_small` | Fit | 6 | 3.4e-08 | 1.3e-08 | 1000 | ✅ |  |
 | `ex14_5_hurdle` | Fit | 6 | 2.3e-08 | 9.1e-09 | 50000 | ✅ |  |
 | `ex14_5_hurdle_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex14_5_logit` | Fit | 3 | 5.7e-07 | 1.2e-07 | 50000 | ✅ |  |
-| `ex14_5_tpois` | Fit | 3 | 2.6e-14 | 1.2e-10 | 22875 | ✅ |  |
+| `ex14_5_tpois` | Fit | 3 | 2.6e-14 | 3.9e-13 | 22875 | ✅ |  |
 | `ex14_5_hurdle2` | Fit | 6 | 3.6e-08 | 9.9e-09 | 50000 | ✅ |  |
 | `ex14_6_nb1` | Fit | 3 | 4.6e-14 | 2.1e-10 | 50000 | ✅ |  |
 | `ex14_6_nb1_delta` | scalar | 1 | 2.4e-13 |  |  | ✅ |  |
@@ -170,9 +170,9 @@ relative differences over the terms of the example (constant included).
 | `ex14_10_ic` | Fit | 3 | 2.0e-16 | 0 |  | ✅ |  |
 | `ex14_13_fmm` | Fit | 14 | 3.2e-05 | 2.1e-06 | 1798 | ✅ |  |
 | `ex14_13_fmm_ll` | scalar | 1 | 6.5e-16 |  |  | ✅ |  |
+| `ex14_13_nbreg` | Fit | 5 | 2.1e-10 | 3.0e-10 | 75000 | ✅ | StatsPAI problem: sp.nbreg stops with 'SVD did not converge' on these counts (mean 57, maximum 52,694); Stata's nbreg converges (alpha 3.686). Same on StatsPAI main |
+| `ex14_13_nbreg_alpha` | scalar | 1 | 1.3e-10 |  |  | ✅ | as ex14_13_nbreg |
 | `ex14_15_poisson` | Fit | 3 | 7.3e-12 | 3.2e-12 | 1000 | ✅ |  |
-| `ex14_13_nbreg` |  |  |  |  |  | ❌ | missing in StatsPAI script; StatsPAI problem: sp.nbreg stops with 'SVD did not converge' on these counts (mean 57, maximum 52,694); Stata's nbreg converges (alpha 3.686). Same on StatsPAI main |
-| `ex14_13_nbreg_alpha` |  |  |  |  |  | ❌ | missing in StatsPAI script; as ex14_13_nbreg |
 
 ## ch15_unordered
 
@@ -184,7 +184,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_1_3_mlogit` | Fit | 9 | 3.6e-09 | 5.2e-10 | 210 | ✅ |  |
 | `ex15_1_4_clogit` | Fit | 6 | 2.0e-10 | 5.9e-11 | 840 | ✅ |  |
 | `ex15_1_6_partial` | Fit | 6 | 4.8e-08 | 2.7e-08 | 147 | ✅ |  |
-| `ex15_1_6_hausman` | Fit | 2 | 1.1e-06 | 0 |  | ✅ |  |
+| `ex15_1_6_hausman` | Fit | 2 | NaN on one side | 0 |  | ❌ | StatsPAI 1.48.0 problem: sp.hausman(constant=True) does not recognise the equation constants [k]_cons of an mlogit fit and raises; 1.47.0 gave Stata's chi2 .2583050, df 6 (hausman, alleqs constant) |
 | `ex15_1_8` | Fit | 4 | 1.2e-12 | 1.8e-13 | 1495 | ✅ |  |
 | `ex15_1_8_base2` | Fit | 4 | 2.9e-12 | 1.8e-13 | 1495 | ✅ |  |
 | `ex15_1_9` | Fit | 6 | 2.9e-11 | 6.2e-12 | 1495 | ✅ |  |
@@ -206,12 +206,12 @@ relative differences over the terms of the example (constant included).
 | `ex16_5_gologit_test` | Fit | 2 | 2.7e-08 | 0 |  | ✅ |  |
 | `ex16_6_ologit` | Fit | 5 | 1.6e-07 | 7.9e-08 | 69 | ✅ |  |
 | `ex16_6_oprobit` | Fit | 5 | 7.1e-11 | 1.3e-11 | 69 | ✅ |  |
-| `ex16_6_gologit` | Fit | 8 | 7.9e-08 | 1.0e-05 | 69 | ✅ |  |
-| `ex16_6_gologit_test` | Fit | 2 | 1.5e-05 | 0 |  | ✅ |  |
-| `ex16_6_goprobit` | Fit | 8 | 5.2e-07 | 3.3e-05 | 69 | ✅ |  |
+| `ex16_6_gologit` | Fit | 8 | 7.9e-08 | 9.4e-08 | 69 | ✅ |  |
+| `ex16_6_gologit_test` | Fit | 2 | 1.6e-07 | 0 |  | ✅ |  |
+| `ex16_6_goprobit` | Fit | 8 | 5.2e-07 | 7.2e-08 | 69 | ✅ |  |
 | `ex16_7_ologit` | Fit | 6 | 2.7e-10 | 3.6e-11 | 74 | ✅ |  |
-| `ex16_7_gologit` | Fit | 10 | 8.7e-07 | 1.8e-03 | 74 | ⚠️ | coefficients match; StatsPAI 1.47.0's standard errors are up to 0.2% off (the Hessian of a model with price, in dollars, among the regressors); an analytic-gradient Hessian gives Stata's values, and so does StatsPAI main |
-| `ex16_7_ppo` | Fit | 10 | 8.1e-08 | 2.9e-04 | 74 | ⚠️ | as ex16_7_gologit (standard errors up to 0.03% off in 1.47.0; StatsPAI main matches Stata) |
+| `ex16_7_gologit` | Fit | 10 | 8.7e-07 | 4.2e-08 | 74 | ✅ | coefficients match; StatsPAI 1.47.0's standard errors are up to 0.2% off (the Hessian of a model with price, in dollars, among the regressors); an analytic-gradient Hessian gives Stata's values, and so does StatsPAI main |
+| `ex16_7_ppo` | Fit | 10 | 8.1e-08 | 6.9e-09 | 74 | ✅ | as ex16_7_gologit (standard errors up to 0.03% off in 1.47.0; StatsPAI main matches Stata) |
 | `ex16_8_ologit` | Fit | 6 | 4.8e-11 | 1.4e-11 | 601 | ✅ |  |
 | `ex16_8_ic` | Fit | 3 | 1.9e-16 | 0 |  | ✅ |  |
 

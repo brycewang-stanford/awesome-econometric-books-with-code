@@ -79,7 +79,7 @@ predict uh if e(sample), residuals
 endoglast
 pex ex16_7
 ivregress 2sls gc L.uh (gy r3 = L.gc L.gy L.r3), small
-endoglast
+* StatsPAI 1.48.0 lists the endogenous regressors first, as Stata does: no endoglast
 pex ex16_7_serial
 
 * Example 16.8: prison population and violent crime

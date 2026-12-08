@@ -221,8 +221,4 @@ for k, xs in ((1, x1), (2, x2), (3, x3)):
 print(sec10_6_mod3.summary())
 
 # %%
-PARITY_NOTES = {
-    "sec10_5_ml": "sp.ivprobit(method='mle') stops at a slightly different point of the joint "
-    "likelihood than Stata's ivprobit: coefficients agree to 8e-5 relative, standard errors to "
-    "1.5e-4 (convergence tolerance; the minimum-chi2 and control-function estimators match exactly)",
-}
+PARITY_NOTES = {}

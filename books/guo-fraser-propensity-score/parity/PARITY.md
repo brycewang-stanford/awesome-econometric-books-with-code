@@ -65,7 +65,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_1_km_s2` | Fit | 3 | 3.5e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s3` | Fit | 3 | 2.3e-15 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s4` | Fit | 3 | 2.3e-15 | 0 |  | ✅ |  |
-| `sec5_8_1_km_s5` | Fit | 3 | 3.3e-15 | 0 |  | ✅ | Exact tie: the treated group's Kaplan-Meier estimate equals 0.85 at t = 7.4487, but StatsPAI's cumulative product gives 0.8500000000000003, so `S(t) <= 1 - p` misses it and StatsPAI reports the next time, 7.6456 (a StatsPAI problem). |
+| `sec5_8_1_km_s5` | Fit | 3 | 3.3e-15 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s6` | Fit | 3 | 1.6e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s7` | Fit | 3 | 2.8e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s8` | Fit | 3 | 4.0e-15 | 0 |  | ✅ |  |
@@ -83,7 +83,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_5_bal_pre_pros` | Fit | 15 | 1.9e-15 | 0 |  | ✅ |  |
 | `sec5_8_5_bal_post_pros` | Fit | 30 | 3.0e-14 | 0 |  | ✅ |  |
 | `sec5_8_5_icc_pros` | Fit | 4 | 1.6e-10 | 0 |  | ✅ |  |
-| `sec5_8_5_icc0_pros` | Fit | 1 | 0 | 0 |  | ✅ | Boundary: Stata reports ICC = 0 exactly; StatsPAI's ML optimizer stops at 9e-10. |
+| `sec5_8_5_icc0_pros` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `sec5_8_5_mixed_orig_pros` | Fit | 14 | 9.8e-07 | 3.7e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_a_pros` | Fit | 14 | 2.7e-06 | 8.0e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_b_pros` | Fit | 14 | 6.1e-07 | 7.9e-08 |  | ✅ |  |
@@ -92,7 +92,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_5_bal_pre_ragg` | Fit | 15 | 7.4e-15 | 0 |  | ✅ |  |
 | `sec5_8_5_bal_post_ragg` | Fit | 30 | 9.0e-13 | 0 |  | ✅ |  |
 | `sec5_8_5_icc_ragg` | Fit | 4 | 8.1e-10 | 0 |  | ✅ |  |
-| `sec5_8_5_icc0_ragg` | Fit | 1 | 0 | 0 |  | ✅ | Boundary: Stata reports ICC = 0 exactly; StatsPAI's ML optimizer stops at 1e-8. |
+| `sec5_8_5_icc0_ragg` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `sec5_8_5_mixed_orig_ragg` | Fit | 14 | 9.0e-07 | 3.2e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_a_ragg` | Fit | 14 | 5.3e-05 | 2.9e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_b_ragg` | Fit | 14 | 7.0e-05 | 4.2e-06 |  | ✅ |  |

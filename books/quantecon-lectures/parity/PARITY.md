@@ -57,12 +57,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec5_1_nlag1` | EconometricResults | 2 | 7.2e-08 | 7.0e-10 | 238 | ✅ |  |
-| `sec5_1_nlag2` | EconometricResults | 2 | 1.4e-08 | 3.1e-10 | 237 | ✅ |  |
-| `sec5_1_nlag4` | EconometricResults | 2 | 1.8e-09 | 2.8e-11 | 235 | ✅ |  |
+| `sec5_1_nlag2` | EconometricResults | 2 | 1.4e-08 | 3.2e-10 | 237 | ✅ |  |
+| `sec5_1_nlag4` | EconometricResults | 2 | 1.8e-09 | 2.6e-11 | 235 | ✅ |  |
 | `sec5_1_nlag6` | EconometricResults | 2 | 2.3e-07 | 4.7e-09 | 233 | ✅ |  |
 | `sec5_1_nlag1_vcerobust` | EconometricResults | 2 | 7.2e-08 | 2.5e-09 | 238 | ✅ |  |
 | `sec5_1_nlag2_vcerobust` | EconometricResults | 2 | 1.4e-08 | 1.9e-09 | 237 | ✅ |  |
-| `sec5_1_nlag4_vcerobust` | EconometricResults | 2 | 1.8e-09 | 3.9e-11 | 235 | ✅ |  |
+| `sec5_1_nlag4_vcerobust` | EconometricResults | 2 | 1.8e-09 | 3.6e-11 | 235 | ✅ |  |
 | `sec5_1_nlag6_vcerobust` | EconometricResults | 2 | 2.3e-07 | 2.4e-09 | 233 | ✅ |  |
 | `sec5_1_j` | Fit | 8 | 4.1e-07 | 0 |  | ✅ |  |
 

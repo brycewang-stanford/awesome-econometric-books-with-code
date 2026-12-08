@@ -47,7 +47,7 @@ relative differences over the terms of the example (constant included).
 | `sec21_1_ols_hc0` | EconometricResults | 5 | 7.0e-15 | 2.0e-13 | 51 | ✅ |  |
 | `sec21_1_formula` | EconometricResults | 3 | 3.3e-15 | 3.4e-15 | 51 | ✅ |  |
 | `sec21_1_formula_hs` | EconometricResults | 4 | 9.1e-15 | 6.0e-16 | 51 | ✅ |  |
-| `sec21_2_glm` | EconometricResults | 7 | 1.3e-14 | 2.3e-15 | 303 | ✅ |  |
+| `sec21_2_glm` | GLMResults | 7 | 1.3e-14 | 2.3e-15 | 303 | ✅ |  |
 | `sec21_2_glm_fit` | Fit | 2 | 1.8e-16 | 0 |  | ✅ |  |
 | `sec21_4_sarimax` | ARIMAResult | 2 | 1.0e-07 | 9.7e-08 |  | ✅ |  |
 | `sec21_4_sarimax_ll` | Fit | 1 | 4.7e-16 | 0 |  | ✅ |  |
@@ -57,7 +57,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec22_6_nlls` | _NLSResults | 3 | 1.5e-10 | 1.2e-06 | 1000 | ✅ |  |
+| `sec22_6_nlls` | _NLSResults | 3 | 3.7e-11 | 1.2e-06 | 1000 | ✅ |  |
 | `sec22_6_nlls_fit` | Fit | 3 | 2.1e-16 | 0 |  | ✅ |  |
 
 ## ch31_examples

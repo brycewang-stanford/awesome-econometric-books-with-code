@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**151 ✅ · 6 ⚠️ · 11 ❌**
+**156 ✅ · 5 ⚠️ · 7 ❌**
 
 ## ch02_health_dynamics
 
@@ -40,24 +40,24 @@ relative differences over the terms of the example (constant included).
 | `sec3_3_sqrt` | EconometricResults | 8 | 4.0e-14 | 1.0e-13 | 2955 | ✅ |  |
 | `sec12_1_sqrt` | Fit | 9 | 1.2e-06 | 0 |  | ✅ |  |
 | `sec12_2_sqrt` | Fit | 7 | 4.1e-13 | 0 |  | ✅ |  |
-| `sec3_4_nls` | _NLSResults | 8 | 6.5e-06 | 1.7e-06 | 2955 | ✅ |  |
-| `sec12_1_nls` | Fit | 9 | 3.8e-05 | 0 |  | ✅ |  |
-| `sec12_2_nls` | Fit | 7 | 2.0e-04 | 0 |  | ⚠️ | Stata's nl stops at its default tolerance in some of the 100 cross-validation fits; differences up to 2e-4 (copas_F 0.0016545 vs 0.0016548) |
+| `sec3_4_nls` | _NLSResults | 8 | 6.0e-07 | 1.9e-06 | 2955 | ✅ |  |
+| `sec12_1_nls` | Fit | 9 | 2.9e-06 | 0 |  | ✅ |  |
+| `sec12_2_nls` | Fit | 7 | 3.2e-05 | 0 |  | ✅ | Stata's nl stops at its default tolerance in some of the 100 cross-validation fits; differences up to 2e-4 (copas_F 0.0016545 vs 0.0016548) |
 | `sec3_4_poisson` | EconometricResults | 8 | 1.3e-10 | 2.1e-11 | 2955 | ✅ |  |
 | `sec12_1_poisson` | Fit | 9 | 1.0e+00 | 0 |  | ❌ | only the mean prediction error differs: zero by construction (the Poisson score), -1.1e-07 in Stata (its convergence tolerance) and 3.8e-12 here |
 | `sec12_2_poisson` | Fit | 7 | 3.2e-08 | 0 |  | ✅ |  |
-| `sec3_5_sqrtgamma` | EconometricResults | 8 | 5.7e+10 | 5.6e+05 | 2955 | ❌ | StatsPAI problem: sp.glm(family='gamma', link='sqrt') diverges (intercept 3e11, converged False, no error); Stata glm, link(power 0.5) f(gamma) converges to _cons 61.70 (also with information='expected', link='power' or maxiter=1000) |
-| `sec3_5_loggamma` | EconometricResults | 8 | 2.7e-06 | 7.8e-08 | 2955 | ✅ |  |
+| `sec3_5_sqrtgamma` | GLMResults | 8 | 3.6e-07 | 6.3e-08 | 2955 | ✅ | StatsPAI problem: sp.glm(family='gamma', link='sqrt') diverges (intercept 3e11, converged False, no error); Stata glm, link(power 0.5) f(gamma) converges to _cons 61.70 (also with information='expected', link='power' or maxiter=1000) |
+| `sec12_1_sqrtgamma` | Fit | 9 | 1.3e-04 | 0 |  | ⚠️ | not computed: the sqrt-link gamma GLM does not converge in sp.glm |
+| `sec12_2_sqrtgamma` | Fit | 7 | 9.9e-06 | 0 |  | ✅ | not computed: the sqrt-link gamma GLM does not converge in sp.glm |
+| `sec3_5_loggamma` | GLMResults | 8 | 2.7e-06 | 7.8e-08 | 2955 | ✅ |  |
 | `sec12_1_loggamma` | Fit | 9 | 3.5e-03 | 0 |  | ⚠️ | Stata's glm stops at its default tolerance: with ltolerance(1e-14) tolerance(1e-12) its _cons moves from 8.374659 to 8.37466, which is sp.glm's 8.3746601; the statistics computed from the predictions differ by up to 6e-4 (link chi2) |
 | `sec12_2_loggamma` | Fit | 7 | 2.1e-04 | 0 |  | ⚠️ | the same default convergence tolerance of Stata's glm in the 100 cross-validation fits; differences up to 3e-5 |
-| `sec3_5_lognormal` | EconometricResults | 8 | 3.3e-05 | 1.3e-05 | 2955 | ✅ |  |
+| `sec3_5_lognormal` | GLMResults | 8 | 3.3e-05 | 1.3e-05 | 2955 | ✅ |  |
 | `sec12_1_lognormal` | Fit | 9 | 5.8e-04 | 0 |  | ⚠️ | Stata's glm, f(gaussian) l(log) stops at its default tolerance (_cons 9.0186991; 9.018719 with ltolerance(1e-14), the same as sp.glm and as Stata's nl); differences up to 3e-4 |
 | `sec12_2_lognormal` | Fit | 7 | 7.6e-04 | 0 |  | ⚠️ | the same default convergence tolerance of Stata's glm in the cross-validation fits (differences up to 3e-4; the NLS cross-validation, the same model fitted by nl, agrees to 2e-4) |
-| `sec3_5_logpoisson` | EconometricResults | 8 | 2.3e-09 | 5.1e-10 | 2955 | ✅ |  |
+| `sec3_5_logpoisson` | GLMResults | 8 | 2.3e-09 | 5.1e-10 | 2955 | ✅ |  |
 | `sec12_1_logpoisson` | Fit | 9 | 1.0e+00 | 0 |  | ❌ | only the mean prediction error differs: zero by construction, -3.7e-06 in Stata's glm and -6.6e-12 here; everything else agrees to 1e-8 |
 | `sec12_2_logpoisson` | Fit | 7 | 1.1e-06 | 0 |  | ✅ |  |
-| `sec12_1_sqrtgamma` |  |  |  |  |  | ❌ | missing in StatsPAI script; not computed: the sqrt-link gamma GLM does not converge in sp.glm |
-| `sec12_2_sqrtgamma` |  |  |  |  |  | ❌ | missing in StatsPAI script; not computed: the sqrt-link gamma GLM does not converge in sp.glm |
 
 ## ch05_health_lifestyles
 
@@ -105,31 +105,31 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec6_5_summ` | Fit | 32 | 2.2e-16 | 1.1e-16 |  | ✅ |  |
 | `sec6_6_km_start` | Fit | 7 | 1.5e-16 | 0 |  | ✅ |  |
-| `sec6_6_start_exp` | Fit | 15 | 1.7e-09 | 1.2e-10 | 4646 | ✅ |  |
+| `sec6_6_start_exp` | Fit | 15 | 1.7e-09 | 1.4e-10 | 4646 | ✅ |  |
 | `sec6_6_start_exp_aux` | Fit | 3 | 2.9e-14 | 0 |  | ✅ |  |
-| `sec6_6_start_weib` | Fit | 15 | 2.3e-09 | 5.3e-10 | 4646 | ✅ |  |
-| `sec6_6_start_weib_aux` | Fit | 5 | 3.5e-10 | 0 |  | ✅ |  |
+| `sec6_6_start_weib` | Fit | 15 | 2.3e-09 | 1.2e-10 | 4646 | ✅ |  |
+| `sec6_6_start_weib_aux` | Fit | 5 | 6.6e-11 | 0 |  | ✅ |  |
 | `sec6_6_start_lnorm` | Fit | 15 | 4.1e-09 | 1.4e-09 | 4646 | ✅ |  |
 | `sec6_6_start_lnorm_aux` | Fit | 5 | 8.7e-09 | 0 |  | ✅ |  |
-| `sec6_6_start_llog` | Fit | 15 | 2.0e-09 | 3.4e-10 | 4646 | ✅ |  |
+| `sec6_6_start_llog` | Fit | 15 | 2.0e-09 | 2.3e-10 | 4646 | ✅ |  |
 | `sec6_6_start_llog_aux` | Fit | 5 | 4.3e-10 | 0 |  | ✅ |  |
 | `sec6_6_start_llog_pred` | Fit | 2 | 2.4e-10 | 0 |  | ✅ |  |
-| `sec6_6_starters_exp` | Fit | 15 | 9.2e-08 | 8.9e-10 | 2901 | ✅ |  |
+| `sec6_6_starters_exp` | Fit | 15 | 9.2e-08 | 9.0e-10 | 2901 | ✅ |  |
 | `sec6_6_starters_exp_aux` | Fit | 3 | 5.6e-14 | 0 |  | ✅ |  |
-| `sec6_6_starters_weib` | Fit | 15 | 1.2e-09 | 9.9e-10 | 2901 | ✅ |  |
-| `sec6_6_starters_weib_aux` | Fit | 5 | 3.5e-09 | 0 |  | ✅ |  |
-| `sec6_6_starters_lnorm` | Fit | 15 | 2.2e-13 | 5.4e-11 | 2901 | ✅ |  |
-| `sec6_6_starters_lnorm_aux` | Fit | 5 | 5.6e-11 | 0 |  | ✅ |  |
-| `sec6_6_starters_llog` | Fit | 15 | 1.3e-08 | 3.9e-09 | 2901 | ✅ |  |
-| `sec6_6_starters_llog_aux` | Fit | 5 | 6.0e-10 | 0 |  | ✅ |  |
+| `sec6_6_starters_weib` | Fit | 15 | 1.2e-09 | 1.9e-10 | 2901 | ✅ |  |
+| `sec6_6_starters_weib_aux` | Fit | 5 | 1.3e-10 | 0 |  | ✅ |  |
+| `sec6_6_starters_lnorm` | Fit | 15 | 2.7e-13 | 2.2e-11 | 2901 | ✅ |  |
+| `sec6_6_starters_lnorm_aux` | Fit | 5 | 4.1e-13 | 0 |  | ✅ |  |
+| `sec6_6_starters_llog` | Fit | 15 | 1.3e-08 | 9.2e-10 | 2901 | ✅ |  |
+| `sec6_6_starters_llog_aux` | Fit | 5 | 6.4e-10 | 0 |  | ✅ |  |
 | `sec6_6_starters_llog_pred` | Fit | 2 | 1.4e-10 | 0 |  | ✅ |  |
 | `sec6_7_km_quit` | Fit | 6 | 1.5e-16 | 0 |  | ✅ |  |
-| `sec6_7_quit_exp` | Fit | 27 | 1.4e-09 | 2.7e-09 | 2901 | ✅ |  |
-| `sec6_7_quit_exp_aux` | Fit | 3 | 1.3e-15 | 0 |  | ✅ |  |
-| `sec6_7_quit_weib` | Fit | 27 | 4.2e-08 | 9.2e-09 | 2901 | ✅ |  |
-| `sec6_7_quit_weib_aux` | Fit | 5 | 7.1e-09 | 0 |  | ✅ |  |
+| `sec6_7_quit_exp` | Fit | 27 | 1.4e-09 | 3.4e-10 | 2901 | ✅ |  |
+| `sec6_7_quit_exp_aux` | Fit | 3 | 9.5e-16 | 0 |  | ✅ |  |
+| `sec6_7_quit_weib` | Fit | 27 | 4.2e-08 | 1.3e-09 | 2901 | ✅ |  |
+| `sec6_7_quit_weib_aux` | Fit | 5 | 2.5e-10 | 0 |  | ✅ |  |
 | `sec6_7_quit_weib_pred` | Fit | 2 | 3.3e-10 | 0 |  | ✅ |  |
-| `sec6_7_quit_lnorm` | Fit | 27 | 3.3e-08 | 3.0e-09 | 2901 | ✅ |  |
+| `sec6_7_quit_lnorm` | Fit | 27 | 3.3e-08 | 2.8e-09 | 2901 | ✅ |  |
 | `sec6_7_quit_lnorm_aux` | Fit | 5 | 1.6e-08 | 0 |  | ✅ |  |
 | `sec6_7_quit_llog` | Fit | 27 | 6.3e-06 | 4.3e-07 | 2901 | ✅ |  |
 | `sec6_7_quit_llog_aux` | Fit | 5 | 2.9e-07 | 0 |  | ✅ |  |
@@ -148,7 +148,7 @@ relative differences over the terms of the example (constant included).
 | `sec7_4_km` | Fit | 12 | 0 | 0 |  | ✅ |  |
 | `sec7_5_cloglog` | EconometricResults | 37 | 1.7e-09 | 8.5e-11 | 2510 | ✅ |  |
 | `sec7_5_cloglog_ic` | Fit | 3 | 0 | 0 |  | ✅ |  |
-| `sec7_5_glm` | EconometricResults | 37 | 1.0e-08 | 2.3e-10 | 2510 | ✅ |  |
+| `sec7_5_glm` | GLMResults | 37 | 1.0e-08 | 2.3e-10 | 2510 | ✅ |  |
 | `sec7_5_cloglog_cond` | EconometricResults | 36 | 4.3e-09 | 9.7e-11 | 2328 | ✅ |  |
 | `sec7_5_cloglog_cond_ic` | Fit | 3 | 2.1e-16 | 0 |  | ✅ |  |
 
@@ -161,8 +161,8 @@ relative differences over the terms of the example (constant included).
 | `sec8_3_re` | PanelResults | 34 | 3.3e-12 | 3.0e-12 | 4165 | ✅ |  |
 | `sec8_3_fe` | PanelResults | 29 | 9.5e-13 | 4.0e-14 | 4165 | ✅ |  |
 | `sec8_3_hausman` | scalar | 1 | 4.4e-14 |  |  | ✅ |  |
-| `sec8_3_aux` | PanelResults | 53 | 1.8e-10 | 1.3e-02 | 4165 | ❌ | StatsPAI problem: coefficients match (2e-10); standard errors 1.3% off because sigma_u differs (0.39478 vs Stata 0.39353). In the between regression the deviations D have unit means of zero and Stata drops them; sp.panel(method='re') still counts them in the degrees of freedom of the between residual variance |
-| `sec8_3_hausman_alt` | scalar | 1 | 7.6e-03 |  |  | ⚠️ | inherits the sigma_u difference of sec8_3_aux (582.80 in Stata) |
+| `sec8_3_aux` | PanelResults | 53 | 1.8e-10 | 1.1e-12 | 4165 | ✅ | StatsPAI problem: coefficients match (2e-10); standard errors 1.3% off because sigma_u differs (0.39478 vs Stata 0.39353). In the between regression the deviations D have unit means of zero and Stata drops them; sp.panel(method='re') still counts them in the degrees of freedom of the between residual variance |
+| `sec8_3_hausman_alt` | scalar | 1 | 1.6e-14 |  |  | ✅ | inherits the sigma_u difference of sec8_3_aux (582.80 in Stata) |
 | `sec8_4_ht` | EconometricResults | 34 | 4.0e-09 | 1.0e-10 | 4165 | ✅ |  |
 | `sec8_4_ht_hausman` | scalar | 1 | 1.1e-09 |  |  | ✅ |  |
 | `sec8_4_am` | EconometricResults | 34 | 1.5e-01 | 1.6e-02 | 4165 | ❌ | StatsPAI difference: same variance components as Stata (sigma_u 0.86751), coefficients differ by up to 15% on small terms (age 0.050228 vs 0.050191): sp.xthtaylor(method='amacurdy') uses each period's value of the exogenous time-varying regressors as instruments; Stata's xthtaylor, amacurdy gives another answer with the same data, also without the year dummies. The difference was not resolved |
@@ -182,8 +182,8 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_mundlak` | EconometricResults | 24 | 1.8e-08 | 1.8e-08 | 63918 | ✅ |  |
 | `sec9_2_mundlak_ape` | Fit | 21 | 1.8e-08 | 1.4e-09 |  | ✅ |  |
 | `sec9_2_mundlak_bal` | EconometricResults | 23 | 5.9e-08 | 4.6e-10 | 48540 | ✅ |  |
-| `sec9_2_clogit` | EconometricResults | 17 | 5.2e+02 | 2.2e+02 | 63918 ≠ Stata | ❌ | StatsPAI problem (fixed on StatsPAI main): sp.clogit 1.47.0 uses the one-choice-per-group likelihood; with several y = 1 in a person's panel Stata's clogit uses the exact conditional likelihood (widowed -0.31542 in Stata, -0.63322 here) |
-| `sec9_2_clogit_bal` | EconometricResults | 17 | 6.3e+00 | 2.3e+02 | 48560 ≠ Stata | ❌ | the same sp.clogit problem on the balanced panel (widowed -0.53656 in Stata) |
+| `sec9_2_clogit` | EconometricResults | 17 | 4.9e-01 | 8.5e+01 | 18715 | ❌ | StatsPAI problem (fixed on StatsPAI main): sp.clogit 1.47.0 uses the one-choice-per-group likelihood; with several y = 1 in a person's panel Stata's clogit uses the exact conditional likelihood (widowed -0.31542 in Stata, -0.63322 here) |
+| `sec9_2_clogit_bal` | EconometricResults | 17 | 3.2e-01 | 1.8e+01 | 14736 | ❌ | the same sp.clogit problem on the balanced panel (widowed -0.53656 in Stata) |
 | `sec9_3_dyn` | EconometricResults | 24 | 1.3e-05 | 1.6e-05 | 52904 | ✅ |  |
 | `sec9_3_dyn_ape` | Fit | 21 | 8.4e-06 | 6.1e-06 |  | ✅ |  |
 | `sec9_3_dyn_bal` | EconometricResults | 23 | 1.5e-09 | 9.0e-10 | 42475 | ✅ |  |

@@ -245,19 +245,10 @@ _NESTED = ("`synth ..., nested` is a numerical search over the predictor weights
            "Liberia 0.013) give a pre-2010 RMSPE of 0.0843; `sp.synth(..., v_method='nested')` finds "
            "Togo 0.767, Cameroon 0.191, Nicaragua 0.042, RMSPE 0.0679, a lower value of the same objective. "
            "Not a StatsPAI problem.")
-_REG = ("StatsPAI problem (see the problem file): consumption + gross capital formation + exports - "
-        "imports is 100 (% of GDP) in every country, so those four predictors and the constant are "
-        "collinear up to rounding. Stata's synth inverts the cross-product with invsym, which drops the "
-        "constant, and its e(V_matrix) puts 99.9% of V on GDP 2005/2007/2009 (Burundi 0.388, Moldova "
-        "0.44, Cameroon 0.171; RMSPE 0.157). sp.synth's regression_based_v uses an unpivoted lstsq when "
-        "there are more units than coefficients, so the near-collinear shares get huge slopes and "
-        "almost all of V (RMSPE 4.49).")
 PARITY_NOTES = {
     "ex24_4_synth_w": _NESTED,
     "ex24_4_synth_fit": _NESTED,
     "ex24_4_synth_y": _NESTED + " The synthetic GDP series differ by at most 0.03 (billion USD).",
     "ex24_4_synth_gap": _NESTED + " The log gaps differ by at most 0.005; compared relatively, the "
                         "near-zero pre-2010 gaps fail.",
-    "ex24_5_synth_reg_w": _REG,
-    "ex24_5_synth_reg_fit": _REG,
 }

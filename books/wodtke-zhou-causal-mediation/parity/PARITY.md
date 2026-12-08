@@ -36,7 +36,7 @@ relative differences over the terms of the example (constant included).
 | `ex4_1_cells` | Fit | 32 | 3.1e-07 | 0 |  | ✅ |  |
 | `ex4_9_lmodel` | EconometricResults | 7 | 4.2e-10 | 1.2e-10 | 129 | ✅ |  |
 | `ex4_9_mmodel` | EconometricResults | 6 | 2.7e-15 | 7.2e-16 | 129 | ✅ |  |
-| `ex4_9_ymodel` | EconometricResults | 9 | 1.8e-07 | 2.9e-09 | 129 | ✅ |  |
+| `ex4_9_ymodel` | GLMResults | 9 | 1.8e-07 | 2.9e-09 | 129 | ✅ |  |
 
 ## ch05_path_specific_effects
 

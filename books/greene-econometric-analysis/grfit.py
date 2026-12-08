@@ -35,6 +35,27 @@ class Fit:
         return self.summary()
 
 
+# StatsPAI has called the constant ``const``, ``_cons`` and (from 1.48.0)
+# ``Intercept``, alone or after an equation name (``I1:Intercept``).
+CONST = ("Intercept", "const", "_cons")
+
+
+def is_const(name: str) -> bool:
+    return str(name).rpartition(":")[2] in CONST
+
+
+def key(index, name: str) -> str:
+    """``name`` in ``index``, or the same constant under another spelling."""
+    if name in index:
+        return name
+    pre, sep, last = name.rpartition(":")
+    if last in CONST:
+        for c in CONST:
+            if pre + sep + c in index:
+                return pre + sep + c
+    raise KeyError(name)
+
+
 def scalars(**values) -> Fit:
     """Several numbers as one example: name -> value (no standard errors)."""
     s = pd.Series({k: float(v) for k, v in values.items()})
@@ -46,8 +67,8 @@ def named(res, mapping: Mapping[str, str], nobs: Optional[int] = None) -> Fit:
     p = pd.Series(res.params, dtype=float)
     s = pd.Series(res.std_errors, dtype=float)
     keys = list(mapping)
-    out_p = pd.Series([float(p[k]) for k in keys], index=[mapping[k] for k in keys])
-    out_s = pd.Series([float(s[k]) for k in keys], index=[mapping[k] for k in keys])
+    out_p = pd.Series([float(p[key(p.index, k)]) for k in keys], index=[mapping[k] for k in keys])
+    out_s = pd.Series([float(s[key(s.index, k)]) for k in keys], index=[mapping[k] for k in keys])
     if nobs is None:
         nobs = getattr(res, "nobs", None) or getattr(res, "n_obs", None)
     return Fit(out_p, out_s, None if nobs is None else int(nobs))
@@ -66,7 +87,8 @@ def system(res, nobs: Optional[int] = None) -> Fit:
     ``pall`` exports it after ``sureg`` / ``reg3`` (``eq_name``)."""
     p = pd.Series(res.params, dtype=float)
     s = pd.Series(res.std_errors, dtype=float).reindex(p.index)
-    idx = [str(k).replace(":", "_", 1) for k in p.index]
+    idx = [(str(k).rpartition(":")[0] + ":_cons" if is_const(k) else str(k)).replace(":", "_", 1)
+           for k in p.index]
     n = nobs if nobs is not None else getattr(res, "n_obs", None)
     return Fit(pd.Series(p.to_numpy(), index=idx), pd.Series(s.to_numpy(), index=idx),
                None if n is None else int(n))
@@ -93,7 +115,7 @@ def frontier_fit(res, depvar: str) -> Fit:
     s = pd.Series(res.std_errors, dtype=float)
     b, se = {}, {}
     for k in p.index:
-        if k == "_cons":
+        if k in CONST:
             name = f"{depvar}__cons"
         elif k in ("ln_sigma_u", "ln_sigma_v"):
             continue

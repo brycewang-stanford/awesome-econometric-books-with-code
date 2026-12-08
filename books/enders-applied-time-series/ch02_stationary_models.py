@@ -69,9 +69,6 @@ PARITY_NOTES = {
                          "at the 1e-6 level; the slope matches to 1e-6",
     "sec2_88_eval_arma_test": "the same 1e-6 differences in the subset-ARMA forecasts (statsmodels) move the "
                               "small F (0.032) by 2e-4 (relative)",
-    "sec2_98_lx": "estimates, standard errors and log likelihood match; sp.arima's n counts the 212 "
-                  "undifferenced observations, Stata's e(N) the 207 left after the regular and the seasonal "
-                  "difference",
 }
 
 

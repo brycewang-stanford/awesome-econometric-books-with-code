@@ -241,13 +241,7 @@ def mixed(s, y):
 # The ICC across matched sets is on the zero boundary in one sample per outcome
 # (the book's comment: "ICC=0"); these two are kept apart (see PARITY_NOTES).
 zero = {"pros": "b", "ragg": "a"}
-PARITY_NOTES = {
-    "sec5_8_1_km_s5": "Exact tie: the treated group's Kaplan-Meier estimate equals 0.85 at t = 7.4487, but "
-                      "StatsPAI's cumulative product gives 0.8500000000000003, so `S(t) <= 1 - p` misses "
-                      "it and StatsPAI reports the next time, 7.6456 (a StatsPAI problem).",
-    "sec5_8_5_icc0_pros": "Boundary: Stata reports ICC = 0 exactly; StatsPAI's ML optimizer stops at 9e-10.",
-    "sec5_8_5_icc0_ragg": "Boundary: Stata reports ICC = 0 exactly; StatsPAI's ML optimizer stops at 1e-8.",
-}
+PARITY_NOTES = {}
 
 for y, tag, posts in (("cccpros57", "pros", ("post1", "post2")), ("cccragg24", "ragg", ("post3", "post4"))):
     o = read(f"ch5/{y}")

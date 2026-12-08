@@ -401,6 +401,5 @@ plt.show()
 # %%
 PARITY_NOTES = {
     "ex10_28_alpha": "lnalpha differs by 3e-5: the two programs stop the diverging inflation coefficient at different points (-15.5 vs -63), which moves the other estimates slightly",
-    "ex10_34_ll": "StatsPAI bug: sp.tobit's model_info['log_likelihood'] is -30282.9; the tobit log likelihood at its own (correct) estimates is -3349.97, Stata's e(ll)",
     "ex10_28_inflate": "not identified: phylim = 1 predicts er > 0 perfectly, so the inflation coefficient diverges; Stata stops at -15.5, StatsPAI at -63",
 }

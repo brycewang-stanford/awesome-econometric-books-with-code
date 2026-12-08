@@ -61,9 +61,9 @@ relative differences over the terms of the example (constant included).
 | `ex7_3_earn` | Fit | 13 | 6.6e-13 | 1.4e-14 | 616 | ✅ |  |
 | `ex7_3_bens` | Fit | 13 | 3.5e-13 | 6.4e-14 | 616 | ✅ |  |
 | `ex7_7_pols` | EconometricResults | 5 | 1.6e-14 | 9.9e-16 | 162 | ✅ |  |
-| `ex7_7_gls` | EconometricResults | 5 | 2.6e-15 | 5.0e-16 | 162 | ✅ |  |
+| `ex7_7_gls` | EconometricResults | 5 | 9.5e-15 | 2.1e-15 | 162 | ✅ |  |
 | `ex7_8_pols` | EconometricResults | 12 | 1.5e-13 | 1.5e-13 | 732 | ✅ |  |
-| `ex7_8_gls` | EconometricResults | 12 | 6.4e-12 | 1.5e-12 | 732 | ✅ |  |
+| `ex7_8_gls` | EconometricResults | 12 | 2.3e-12 | 3.7e-13 | 732 | ✅ |  |
 | `ex7_9` | EconometricResults | 11 | 2.7e-13 | 2.5e-13 | 366 | ✅ |  |
 
 ## ch09_simultaneous
@@ -141,11 +141,11 @@ relative differences over the terms of the example (constant included).
 | `ex16_3_ols_r2` | scalar | 1 | 1.2e-14 |  |  | ✅ |  |
 | `ex16_3_tobit` | Fit | 8 | 3.6e-06 | 2.6e-06 | 753 | ✅ |  |
 | `ex16_3_sigma` | scalar | 1 | 2.3e-06 |  |  | ✅ |  |
-| `ex16_3_ll` | scalar | 1 | 9.6e-11 |  |  | ✅ |  |
+| `ex16_3_ll` | scalar | 1 | 5.5e-13 |  |  | ✅ |  |
 | `ex16_3_fit` | EconometricResults | 2 | 8.0e-06 | 4.7e-07 | 753 | ✅ |  |
 | `ex16_3_tobit_r2` | scalar | 1 | 1.0e-07 |  |  | ✅ |  |
 | `ex16_3_more` | Fit | 10 | 4.7e-06 | 2.7e-06 | 753 | ✅ |  |
-| `ex16_3_more_ll` | scalar | 1 | 1.0e-09 |  |  | ✅ |  |
+| `ex16_3_more_ll` | scalar | 1 | 5.6e-13 |  |  | ✅ |  |
 
 ## ch17_selection
 
@@ -180,17 +180,17 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex19_1_ols` | EconometricResults | 8 | 6.7e-13 | 2.1e-13 | 4358 | ✅ |  |
-| `ex19_1_poisson` | EconometricResults | 8 | 9.0e-09 | 6.2e-09 | 4358 | ✅ |  |
+| `ex19_1_poisson` | GLMResults | 8 | 9.0e-09 | 6.2e-09 | 4358 | ✅ |  |
 | `ex19_1_ll` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
 | `ex19_1_sigma` | scalar | 1 | 2.1e-09 |  |  | ✅ |  |
 | `ex19_2_first` | EconometricResults | 8 | 1.8e-13 | 1.3e-13 | 4358 | ✅ |  |
-| `ex19_2_cf` | EconometricResults | 9 | 9.3e-09 | 5.2e-09 | 4358 | ✅ |  |
+| `ex19_2_cf` | GLMResults | 9 | 9.3e-09 | 5.2e-09 | 4358 | ✅ |  |
 
 ## ch20_duration
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex20_5` | Fit | 11 | 1.3e-09 | 3.1e-06 | 1445 | ✅ |  |
+| `ex20_5` | Fit | 11 | 1.3e-09 | 1.4e-10 | 1445 | ✅ |  |
 | `ex20_5_p` | scalar | 1 | 9.0e-13 |  |  | ✅ |  |
 | `ex20_5_ll` | scalar | 1 | 2.8e-16 |  |  | ✅ |  |
 

@@ -19,7 +19,7 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `xtprobit y x, re` | `sp.panel_probit(d, y=, x=, id=, time=, method="re", n_quadrature=12)` |
-# | `xtprobit y x, re intmethod(ghermite)` | the same (StatsPAI 1.47.0 integrates by plain Gauss–Hermite quadrature) |
+# | `xtprobit y x, re intmethod(ghermite)` | the same with `intmethod="ghermite"` |
 #
 # **Data.** Table 11.3 uses Vella and Verbeek's union panel (545 young men,
 # 1980–1987, Wooldridge's `wagepan`), set up as Wooldridge does for his
@@ -28,13 +28,13 @@
 # individual effect may depend on the initial condition and on the
 # regressors.
 #
-# **Quadrature.** Stata's `xtprobit, re` integrates the random effect by
-# adaptive Gauss–Hermite quadrature (12 points); `sp.panel_probit` in
-# StatsPAI 1.47.0 by plain Gauss–Hermite quadrature. With σ_u ≈ 1.1 twelve
-# plain points are not enough: the fit is 0.6 log-likelihood units off and
-# the larger coefficients differ by up to 2%. Against Stata's plain quadrature
-# (`intmethod(ghermite)`) the numbers are the same. StatsPAI's main branch
-# has adaptive quadrature (see the notes on StatsPAI).
+# **Quadrature.** Stata's `xtprobit, re` and `sp.panel_probit` (from
+# StatsPAI 1.48.0) integrate the random effect by adaptive Gauss–Hermite
+# quadrature (12 points). Plain Gauss–Hermite quadrature (`intmethod(ghermite)`,
+# `intmethod="ghermite"`) is fitted too: with σ_u ≈ 1.1 twelve plain points
+# are not enough, and the fit is 0.6 log-likelihood units off the adaptive
+# one (−1287.475 against −1288.083), with the larger coefficients up to 2%
+# apart. Both programs agree under either method.
 #
 # **Not covered.** Tables 11.1 and 11.2 (conditional logit and random
 # effects probit of female labour force participation): Fernández-Val's
@@ -45,16 +45,11 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-import inspect
-
 import statspai as sp
 import bal_data as bd
 from bal_fit import re_binary
 
-quad_note = ("StatsPAI 1.47.0 integrates by plain Gauss-Hermite quadrature, Stata by adaptive quadrature: "
-             "with 12 plain points the log likelihood is -1287.475 against -1288.083, and the coefficients "
-             "(the larger ones) differ by up to 2%; against Stata's plain quadrature (ex11_3_gh) they are identical")
-PARITY_NOTES = {"ex11_3": quad_note, "ex11_3_ll": quad_note}
+PARITY_NOTES = {}
 
 union = bd.union()
 x = ["married", "union_1", "union80"] + [f"marr{y}" for y in range(81, 88)] + [f"d8{k}" for k in range(1, 7)]
@@ -73,9 +68,7 @@ r = sp.panel_probit(union, y="union", x=x, id="nr", time="year", method="re", n_
 ex11_3, ex11_3_ll = re_binary(r), r.model_info["log_likelihood"]
 print(r.summary())
 
-# plain Gauss-Hermite quadrature: the only kind StatsPAI 1.47.0 has; later
-# releases integrate adaptively by default and take intmethod="ghermite"
-if "intmethod" in inspect.signature(sp.panel_probit).parameters:
-    r = sp.panel_probit(union, y="union", x=x, id="nr", time="year", method="re", n_quadrature=12,
-                        intmethod="ghermite")
+# plain Gauss-Hermite quadrature
+r = sp.panel_probit(union, y="union", x=x, id="nr", time="year", method="re", n_quadrature=12,
+                    intmethod="ghermite")
 ex11_3_gh, ex11_3_gh_ll = re_binary(r), r.model_info["log_likelihood"]

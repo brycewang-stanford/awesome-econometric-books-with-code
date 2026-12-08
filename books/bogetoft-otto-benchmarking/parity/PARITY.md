@@ -16,7 +16,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_1_te` | Fit | 50 | 4.5e-09 | 0 |  | ✅ |  |
 | `ex7_1_teJ` | Fit | 50 | 4.8e-09 | 0 |  | ✅ |  |
 | `ex7_1_teMode` | Fit | 50 | 4.9e-09 | 0 |  | ✅ | computed with NumPy from StatsPAI's estimates (bofit.mode_efficiency): sp.frontier has no conditional-mode efficiency |
-| `ex7_2_milk` | Fit | 6 | 3.2e-11 | 5.7e-10 | 108 | ✅ | StatsPAI difference: estimates and log likelihood match (67.8255656); the standard errors of the frontier coefficients are up to 1.1% larger than Stata's (lenergy .035916 vs .035522). sp.frontier's Richardson Hessian uses a fixed step of 1e-3, too large for this likelihood: a central-difference Hessian with step 1e-4 at StatsPAI's own estimates gives Stata's standard errors (.035521) |
+| `ex7_2_milk` | Fit | 6 | 3.2e-11 | 5.7e-10 | 108 | ✅ |  |
 | `ex7_2_milk_sigma` | Fit | 6 | 2.4e-12 | 0 |  | ✅ |  |
 | `ex7_2_milk_te` | Fit | 108 | 4.7e-12 | 0 |  | ✅ |  |
 | `ex7_3_pigcost` | Fit | 10 | 9.1e-10 | 2.0e-09 | 248 | ✅ |  |

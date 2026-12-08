@@ -77,5 +77,5 @@ relative differences over the terms of the example (constant included).
 | `ex9_27_gmerr` | Fit | 4 | 7.9e-03 | 5.9e-03 | 281 | ⚠️ | different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM, spatialreg::GMerrorsar (the book; StatsPAI equals it to 1e-6: lambda 0.193913); Stata's gs2sls errorlag() is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040) |
 | `ex9_27_gmerr_lambda` | Fit | 1 | 1.2e-01 | 0 |  | ❌ | lambda 0.19391 (StatsPAI = GMerrorsar, the book) vs 0.22004 (Stata gs2sls); see ex9_27_gmerr. sp.sem_gmm 1.47.0 gives no s.e. for lambda (NaN), so none is compared |
 | `ex9_30_pois` | GLMResults | 4 | 8.9e-10 | 1.4e-10 | 281 | ✅ |  |
-| `ex9_30b_dev` | Fit | 2 | 4.0e-16 | 0 |  | ✅ | residual deviance identical (353.3506); null deviance 544.146 (StatsPAI) vs 428.255 (Stata, and R's glm): sp.glm computes the null model as mean(y) and leaves out the offset log(POP8); R and Stata fit an intercept with the offset |
+| `ex9_30b_dev` | Fit | 2 | 4.0e-16 | 0 |  | ✅ |  |
 

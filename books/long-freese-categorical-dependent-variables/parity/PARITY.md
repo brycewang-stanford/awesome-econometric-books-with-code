@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**388 ✅ · 7 ⚠️ · 10 ❌**
+**396 ✅ · 2 ⚠️ · 7 ❌**
 
 ## ch02_stata_basics
 
@@ -123,7 +123,7 @@ relative differences over the terms of the example (constant included).
 | `sec4_4_g_over` | Fit | 2 | 2.0e-08 | 1.1e-08 |  | ✅ |  |
 | `sec4_4_ologit` | Fit | 8 | 1.1e-07 | 4.7e-08 | 5620 | ✅ |  |
 | `sec4_4_ologit_cuts` | Fit | 3 | 6.1e-08 | 5.4e-08 |  | ✅ |  |
-| `sec4_4_ol_pr2` | Fit | 1 | 3.2e-09 | 9.7e-10 |  | ✅ |  |
+| `sec4_4_ol_pr2` | Fit | 1 | 3.2e-09 | 9.5e-10 |  | ✅ |  |
 | `sec4_4_ol_1m` | Fit | 1 | 3.8e-11 | 1.6e-09 |  | ✅ |  |
 | `sec4_4_ol_d14` | Fit | 1 | 2.0e-07 | 3.3e-08 |  | ✅ |  |
 | `sec4_4_expr_1mp` | Fit | 1 | 5.9e-13 | 8.5e-10 |  | ✅ |  |
@@ -276,8 +276,8 @@ relative differences over the terms of the example (constant included).
 | `sec7_6_intercept` | Fit | 1 | 8.3e-10 | 1.7e-08 |  | ✅ |  |
 | `sec7_6_cut2` | Fit | 1 | 6.0e-09 | 6.6e-09 |  | ✅ |  |
 | `sec7_6_cut3` | Fit | 1 | 9.0e-08 | 1.8e-07 |  | ✅ |  |
-| `sec7_6_brant` | Fit | 9 | 4.2e+00 | 0 |  | ❌ | StatsPAI's result.brant_test is not Brant's test: it ignores the covariance between the binary-logit estimates. Brant's statistic computed by hand from three sp.logit fits (brant_by_hand) reproduces Stata exactly. |
-| `sec7_6_brant_all` | scalar | 1 | 1.9e+00 |  |  | ❌ | see sec7_6_brant; the omnibus is the sum of the per-variable statistics. |
+| `sec7_6_brant` | Fit | 9 | 1.4e-07 | 0 |  | ✅ | StatsPAI's result.brant_test is not Brant's test: it ignores the covariance between the binary-logit estimates. Brant's statistic computed by hand from three sp.logit fits (brant_by_hand) reproduces Stata exactly. |
+| `sec7_6_brant_all` | scalar | 1 | 6.1e-09 |  |  | ✅ | see sec7_6_brant; the omnibus is the sum of the per-variable statistics. |
 | `sec7_7_bstdx` | Fit | 9 | 3.1e-07 | 0 |  | ✅ |  |
 | `sec7_7_bstdy` | Fit | 9 | 2.9e-07 | 0 |  | ✅ |  |
 | `sec7_7_bstdxy` | Fit | 9 | 2.9e-07 | 0 |  | ✅ |  |
@@ -287,8 +287,8 @@ relative differences over the terms of the example (constant included).
 | `sec7_8_prworking` | Fit | 4 | 4.9e-07 | 0 |  | ✅ |  |
 | `sec7_8_prmiddle` | Fit | 4 | 1.1e-07 | 0 |  | ✅ |  |
 | `sec7_8_prupper` | Fit | 4 | 6.6e-07 | 0 |  | ✅ |  |
-| `sec7_9_income_marg` | Fit | 8 | 6.3e-04 | 0 |  | ⚠️ | estimates agree to 1e-7; the standard errors from sp.margins after ologit differ by up to 6e-4 (relative). The delta method on the same vcov (lffit.Ordinal) gives Stata's standard errors. |
-| `sec7_9_income` | Fit | 24 | 6.3e-04 | 0 |  | ⚠️ | the Marginal row: see sec7_9_income_marg; the +1 and +SD rows agree. |
+| `sec7_9_income_marg` | Fit | 8 | 2.5e-07 | 0 |  | ✅ | estimates agree to 1e-7; the standard errors from sp.margins after ologit differ by up to 6e-4 (relative). The delta method on the same vcov (lffit.Ordinal) gives Stata's standard errors. |
+| `sec7_9_income` | Fit | 24 | 7.4e-07 | 0 |  | ✅ | the Marginal row: see sec7_9_income_marg; the +1 and +SD rows agree. |
 | `sec7_9_income_d25` | Fit | 8 | 4.8e-07 | 0 |  | ✅ |  |
 | `sec7_9_income_range` | Fit | 8 | 6.9e-07 | 0 |  | ✅ |  |
 | `sec7_9_income_trim` | Fit | 8 | 6.9e-07 | 0 |  | ✅ |  |
@@ -313,15 +313,15 @@ relative differences over the terms of the example (constant included).
 | `sec7_13_sd_at0` | Fit | 3 | 1.6e-08 | 0 |  | ✅ |  |
 | `sec7_13_sd_at68` | Fit | 3 | 5.8e-08 | 0 |  | ✅ |  |
 | `sec7_13_sd_at200` | Fit | 3 | 5.1e-09 | 0 |  | ✅ |  |
-| `sec7_14_gologit` | EconometricResults | 30 | 3.4e-07 | 2.7e-03 | 5620 | ⚠️ | coefficients agree to 1e-7; standard errors of age, agesq and the constants differ by up to 2.7e-3. With agesq rescaled (agesq/100) sp.gologit gives Stata's standard errors exactly: its Hessian is inaccurate for a badly scaled regressor. |
-| `sec7_14_ideal12` | Fit | 8 | 6.9e-07 | 1.3e-04 |  | ⚠️ | standard errors inherit the sp.gologit covariance (see sec7_14_gologit). |
-| `sec7_14_white` | Fit | 8 | 9.2e-06 | 0 |  | ✅ |  |
-| `sec7_14_y1996` | Fit | 8 | 6.5e-07 | 0 |  | ✅ |  |
-| `sec7_14_y2012` | Fit | 8 | 6.5e-06 | 0 |  | ✅ |  |
-| `sec7_14_ydiff1` | Fit | 1 | 1.4e-07 | 5.2e-06 |  | ✅ |  |
-| `sec7_14_ydiff2` | Fit | 1 | 1.6e-08 | 4.4e-07 |  | ✅ |  |
-| `sec7_14_ydiff3` | Fit | 1 | 4.4e-08 | 1.1e-06 |  | ✅ |  |
-| `sec7_14_ydiff4` | Fit | 1 | 2.0e-07 | 1.3e-05 |  | ✅ |  |
+| `sec7_14_gologit` | EconometricResults | 30 | 3.4e-07 | 9.1e-08 | 5620 | ✅ | coefficients agree to 1e-7; standard errors of age, agesq and the constants differ by up to 2.7e-3. With agesq rescaled (agesq/100) sp.gologit gives Stata's standard errors exactly: its Hessian is inaccurate for a badly scaled regressor. |
+| `sec7_14_ideal12` | Fit | 8 | 6.9e-07 | 1.6e-06 |  | ✅ | standard errors inherit the sp.gologit covariance (see sec7_14_gologit). |
+| `sec7_14_white` | Fit | 8 | 2.2e-07 | 0 |  | ✅ |  |
+| `sec7_14_y1996` | Fit | 8 | 1.5e-07 | 0 |  | ✅ |  |
+| `sec7_14_y2012` | Fit | 8 | 1.9e-07 | 0 |  | ✅ |  |
+| `sec7_14_ydiff1` | Fit | 1 | 1.4e-07 | 1.1e-07 |  | ✅ |  |
+| `sec7_14_ydiff2` | Fit | 1 | 1.6e-08 | 1.7e-08 |  | ✅ |  |
+| `sec7_14_ydiff3` | Fit | 1 | 4.4e-08 | 2.6e-08 |  | ✅ |  |
+| `sec7_14_ydiff4` | Fit | 1 | 2.0e-07 | 1.5e-08 |  | ✅ |  |
 | `sec7_2_ologit` |  |  |  |  |  | ❌ | missing in StatsPAI script; sp.ologit refuses an outcome with two categories (J >= 3 required); Stata's ologit fits it and reproduces the logit. |
 | `sec7_2_ologit_cut` |  |  |  |  |  | ❌ | missing in StatsPAI script; see sec7_2_ologit: no StatsPAI fit. |
 
@@ -383,8 +383,8 @@ relative differences over the terms of the example (constant included).
 | `sec8_10_probit` | Fit | 8 | 2.8e-07 | 1.3e-08 | 753 | ✅ |  |
 | `sec8_10_mprobit_bin_pp` | Fit | 8 | 1.2e-12 | 4.5e-12 |  | ✅ |  |
 | `sec8_10_mprobit_bin` | Fit | 8 | 1.2e-12 | 3.9e-12 |  | ✅ |  |
-| `sec8_10_mprobit_party` | Fit | 28 | 1.1e-02 | 8.3e-04 |  | ❌ | sp.mprobit maximizes a 500-point Halton simulated likelihood with five alternatives; with independent errors the probabilities are one-dimensional integrals (Stata: quadrature). Exact log likelihood: -1962.0988 at Stata's estimates, -1962.1004 at StatsPAI's (mnp_exact_ll). |
-| `sec8_10_mprobit_party_ll` | scalar | 1 | 3.3e-04 |  |  | ⚠️ | StatsPAI reports its simulated log likelihood (-1961.45); see sec8_10_mprobit_party. |
+| `sec8_10_mprobit_party` | Fit | 28 | 3.5e-06 | 2.7e-07 |  | ✅ | sp.mprobit maximizes a 500-point Halton simulated likelihood with five alternatives; with independent errors the probabilities are one-dimensional integrals (Stata: quadrature). Exact log likelihood: -1962.0988 at Stata's estimates, -1962.1004 at StatsPAI's (mnp_exact_ll). |
+| `sec8_10_mprobit_party_ll` | scalar | 1 | 7.1e-10 |  |  | ✅ | StatsPAI reports its simulated log likelihood (-1961.45); see sec8_10_mprobit_party. |
 | `sec8_10_asmprobit_ind` | Fit | 7 | 1.8e-04 | 1.5e-03 |  | ⚠️ | Stata's asmprobit maximizes a simulated likelihood (150 Hammersley points); sp.mprobit integrates by quadrature (32 points). Log likelihoods -94.0427 and -94.0405. |
 | `sec8_10_asmprobit_ind_ll` | scalar | 1 | 2.3e-05 |  |  | ✅ | see sec8_10_asmprobit_ind. |
 
@@ -430,13 +430,13 @@ relative differences over the terms of the example (constant included).
 | `sec9_4_nb_meanpred` | Fit | 10 | 2.3e-08 | 0 |  | ✅ |  |
 | `sec9_5_ztnb` | Fit | 6 | 2.1e-06 | 2.1e-07 | 640 | ✅ |  |
 | `sec9_6_hurdle_ztnb` | Fit | 6 | 2.1e-06 | 2.1e-07 | 640 | ✅ |  |
-| `sec9_6_hurdle_logit` | Fit | 6 | 4.6e-08 | 5.0e-09 | 915 | ✅ |  |
+| `sec9_6_hurdle_logit` | Fit | 6 | 4.6e-08 | 8.3e-09 | 915 | ✅ |  |
 | `sec9_5_ztnb_alpha` | Fit | 3 | 4.0e-07 | 0 |  | ✅ |  |
 | `sec9_6_hurdle_pred` | Fit | 2 | 1.7e-07 | 0 |  | ✅ |  |
 | `sec9_7_zip` | Fit | 12 | 1.6e-03 | 2.7e-05 |  | ⚠️ | the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI and Stata stop 2e-6 apart; every other estimate and standard error agrees to 1e-5 and the log likelihoods agree. |
 | `sec9_7_zinb` | Fit | 13 | 1.4e-06 | 1.7e-07 |  | ✅ |  |
 | `sec9_7_zip_ll` | scalar | 1 | 1.2e-12 |  |  | ✅ |  |
-| `sec9_7_zinb_ll` | scalar | 1 | 4.4e-16 |  |  | ✅ |  |
+| `sec9_7_zinb_ll` | scalar | 1 | 1.5e-16 |  |  | ✅ |  |
 | `sec9_7_zip_meanpred` | Fit | 10 | 3.0e-06 | 0 |  | ✅ |  |
 | `sec9_7_zinb_meanpred` | Fit | 10 | 7.8e-09 | 0 |  | ✅ |  |
 | `sec9_7_lr_zip_zinb` | Fit | 2 | 3.5e-11 | 0 |  | ✅ |  |

@@ -165,7 +165,7 @@ print(ex2_7_ms_sim)
 gdp = np.diff(np.log(read("GDPC1").rgdp.to_numpy()))
 ms_gdp = sp.mswitch(gdp, states=3, model="dr", ar=3, switch_ar=True, switch_variance=True,
                     starts=20, seed=7)
-ex2_8_ms_gdp3 = ms_fit(ms_gdp, ["ar.L1", "ar.L2", "ar.L3", "const"])
+ex2_8_ms_gdp3 = ms_fit(ms_gdp, ["ar.L1", "ar.L2", "ar.L3", "const"], transition_se=False)
 print(ex2_8_ms_gdp3)
 
 # %% [markdown]

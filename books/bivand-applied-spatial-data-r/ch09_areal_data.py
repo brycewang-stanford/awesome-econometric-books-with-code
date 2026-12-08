@@ -505,7 +505,4 @@ PARITY_NOTES = {
                     "is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040)",
     "ex9_27_gmerr_lambda": "lambda 0.19391 (StatsPAI = GMerrorsar, the book) vs 0.22004 (Stata gs2sls); see "
                            "ex9_27_gmerr. sp.sem_gmm 1.47.0 gives no s.e. for lambda (NaN), so none is compared",
-    "ex9_30b_dev": "residual deviance identical (353.3506); null deviance 544.146 (StatsPAI) vs 428.255 "
-                   "(Stata, and R's glm): sp.glm computes the null model as mean(y) and leaves out the "
-                   "offset log(POP8); R and Stata fit an intercept with the offset",
 }

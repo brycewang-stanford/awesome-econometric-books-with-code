@@ -137,10 +137,10 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_zinb` | Fit | 12 | 6.0e-05 | 6.4e-04 | 659 | ⚠️ | sp.zinb reports converged=False (also with maxiter=2000, tol=1e-10) and stops on a flat ridge of the inflation equation: log likelihoods agree to 1e-9, inflate_quality is -8.39682 vs Stata's -8.39632 (6e-5), its standard error 4.1057 vs 4.1031 (6e-4) |
 | `sec5_3_zinb_ll` | scalar | 1 | 1.1e-11 |  |  | ✅ |  |
 | `sec5_3_hurdle_zero` | EconometricResults | 3 | 6.9e-07 | 1.5e-07 | 659 | ✅ |  |
-| `sec5_3_hurdle_count` | Fit | 9 | 3.0e-09 | 1.3e-08 | 242 | ✅ |  |
-| `sec5_4_tobit` | LimitedDepResult | 6 | 3.0e-11 | 4.0e-10 | 601 | ✅ |  |
+| `sec5_3_hurdle_count` | Fit | 9 | 3.0e-09 | 1.8e-09 | 242 | ✅ |  |
+| `sec5_4_tobit` | LimitedDepResult | 6 | 3.0e-11 | 3.6e-11 | 601 | ✅ |  |
 | `sec5_4_tobit2` | LimitedDepResult | 6 | 2.2e-07 | 3.8e-07 | 601 | ✅ |  |
-| `sec5_4_tobit_robust` | LimitedDepResult | 6 | 3.0e-11 | 8.3e-10 | 601 | ✅ |  |
+| `sec5_4_tobit_robust` | LimitedDepResult | 6 | 3.0e-11 | 2.8e-11 | 601 | ✅ |  |
 | `sec5_5_mnl` | Fit | 6 | 5.4e-08 | 6.7e-08 | 258 | ✅ |  |
 | `sec5_5_polr` | Fit | 4 | 1.0e-10 | 9.3e-11 | 258 | ✅ |  |
 | `sec5_5_aic` | Fit | 2 | 4.6e-16 | 0 |  | ✅ |  |

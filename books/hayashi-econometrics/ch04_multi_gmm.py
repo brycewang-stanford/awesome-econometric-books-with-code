@@ -139,23 +139,12 @@ sec4_7_sur_r
 # The coefficients of the fuel equation follow from adding up, homogeneity
 # and symmetry, e.g. $\hat\gamma_{33} = \hat\gamma_{11} + 2\hat\gamma_{12} + \hat\gamma_{22}$.
 # Stata: `lincom [labor_share]lpl_pf + 2*[labor_share]lpk_pf + [capital_share]lpk_pf`
-#
-# `sp.lincom` needs the covariance matrix of the estimates. StatsPAI 1.47.0
-# does not store it in an `sp.gmm` result (its `vcov()` raises); the fix is
-# on StatsPAI's main branch, not yet released. Until then the estimate is
-# computed from the parameters and its standard error is missing.
+
 
 # %%
-from statspai.exceptions import MethodIncompatibility
-
-try:
-    sec4_7_gamma33 = sp.lincom(sur_r, "g11 + 2*g12 + g22")
-    sec4_7_gamma33_se = sec4_7_gamma33["se"]
-except MethodIncompatibility as err:  # StatsPAI 1.47.0
-    print("sp.lincom after sp.gmm:", str(err).splitlines()[0])
-    p = sur_r.params
-    sec4_7_gamma33 = {"estimate": p["g11"] + 2 * p["g12"] + p["g22"]}
-sec4_7_gamma33["estimate"]
+lc = sp.lincom(sur_r, "g11 + 2*g12 + g22")
+sec4_7_gamma33, sec4_7_gamma33_se = lc["estimate"], lc["se"]
+lc
 
 # %% [markdown]
 # ## Table 4.5 — substitution elasticities
@@ -245,17 +234,6 @@ W2sls = np.kron(np.eye(2), Szz_inv)
 ex4_1_gmm = sp.gmm(wage_moments, np.zeros(2 * k1), W=W2sls, method="twostep",
                    sandwich_weight="estimation", param_names=gmm_names)
 ex4_1_j = float(ex4_1_gmm.diagnostics["J_stat"])
-try:  # needs the covariance matrix: StatsPAI 1.47.0 has none after sp.gmm (see above)
-    ex4_1_wald = sp.test(ex4_1_gmm, "lw:education = lw80:education_80")
-except MethodIncompatibility as err:
-    print("sp.test after sp.gmm:", str(err).splitlines()[0])
+ex4_1_wald = sp.test(ex4_1_gmm, "lw:education = lw80:education_80")
 print(ex4_1_gmm.summary())
 
-# %%
-PARITY_NOTES = {
-    "sec4_7_gamma33_se": "StatsPAI 1.47.0: an sp.gmm result stores no covariance matrix, so sp.lincom "
-                         "cannot give the standard error; with StatsPAI main (not yet released) it gives "
-                         "0.02318041, Stata 0.02318041",
-    "ex4_1_wald": "StatsPAI 1.47.0: an sp.gmm result stores no covariance matrix, so sp.test cannot "
-                  "run; with StatsPAI main (not yet released) it gives 25.515637, Stata 25.515638",
-}

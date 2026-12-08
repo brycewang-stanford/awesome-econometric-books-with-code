@@ -46,16 +46,9 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from gr_data import read
-from grfit import named, scalars, table
+from grfit import is_const, key, named, scalars, table
 
-PARITY_NOTES = {
-    "sec19_3_ml": "estimates and log likelihood match to 1e-7; the standard errors differ by up to "
-                  "0.2% (LFP_WA2 6.692e-4 vs 6.680e-4). An independent finite-difference Hessian of the "
-                  "same likelihood reproduces Stata's, so sp.heckman(method='mle')'s information matrix is off",
-    "sec19_4": "estimates and log likelihood (524.79109) match; the standard errors are 0.73-1.14 times "
-               "Stata's. An independent finite-difference Hessian of the Pitt-Lee likelihood reproduces "
-               "Stata's (0.021435 for LNQP), so sp.xtfrontier's Richardson Hessian is off",
-}
+PARITY_NOTES = {}
 
 # %% [markdown]
 # ## 19.1 — Fair's extramarital affairs: Tobit (Table F18.1)
@@ -74,8 +67,8 @@ print(tb.params, tb.std_errors)
 def tobit_fit(r, y):
     """sp.tobit as pall exports Stata's tobit: y_x, y__cons and the variance
     /var(e.y) = sigma^2 (standard error 2 sigma se(sigma))."""
-    b = {(f"{y}__cons" if k == "const" else f"{y}_{k}"): v for k, v in r.params.items() if k != "sigma"}
-    se = {(f"{y}__cons" if k == "const" else f"{y}_{k}"): v for k, v in r.std_errors.items() if k != "sigma"}
+    b = {(f"{y}__cons" if is_const(k) else f"{y}_{k}"): v for k, v in r.params.items() if k != "sigma"}
+    se = {(f"{y}__cons" if is_const(k) else f"{y}_{k}"): v for k, v in r.std_errors.items() if k != "sigma"}
     sig, ssig = float(r.params["sigma"]), float(r.std_errors["sigma"])
     b[f"/_var(e.{y})"], se[f"/_var(e.{y})"] = sig ** 2, 2 * sig * ssig
     return table(b, se, int(r.n_obs) if hasattr(r, "n_obs") else None)
@@ -100,8 +93,8 @@ sec19_2_tobit = tobit_fit(tw, "WHRS")
 tr = sp.truncreg(mroz[mroz["WHRS"] > 0], "WHRS", hx, ll=0)
 # Stata's truncreg reports sigma; sp.truncreg ln sigma (sigma's SE by the delta method)
 sig = float(np.exp(tr.params["ln_sigma"]))
-b = {("eq1__cons" if k == "_cons" else f"eq1_{k}"): v for k, v in tr.params.items() if k != "ln_sigma"}
-se = {("eq1__cons" if k == "_cons" else f"eq1_{k}"): v for k, v in tr.std_errors.items() if k != "ln_sigma"}
+b = {("eq1__cons" if is_const(k) else f"eq1_{k}"): v for k, v in tr.params.items() if k != "ln_sigma"}
+se = {("eq1__cons" if is_const(k) else f"eq1_{k}"): v for k, v in tr.std_errors.items() if k != "ln_sigma"}
 b["/_sigma"], se["/_sigma"] = sig, sig * float(tr.std_errors["ln_sigma"])
 sec19_2_trunc = table(b, se, int(tr.nobs))
 print(sec19_2_tobit, sec19_2_trunc, sep="\n\n")
@@ -171,8 +164,8 @@ ln = sp.survreg(data=strk, duration="T", event="d", x=["PROD"], dist="lognormal"
 def streg_fit(r, aux):
     """sp.survreg as pall exports streg, time: _t_PROD, _t__cons and the
     ancillary parameter (ln p = -log sigma for the Weibull, ln sigma for the log-normal)."""
-    b = {"_t_PROD": r.params["PROD"], "_t__cons": r.params["_cons"]}
-    se = {"_t_PROD": r.std_errors["PROD"], "_t__cons": r.std_errors["_cons"]}
+    b = {"_t_PROD": r.params["PROD"], "_t__cons": r.params[key(r.params.index, "_cons")]}
+    se = {"_t_PROD": r.std_errors["PROD"], "_t__cons": r.std_errors[key(r.std_errors.index, "_cons")]}
     if aux == "ln_p":
         b["/_ln_p"], se["/_ln_p"] = -r.params["log(sigma)"], r.std_errors["log(sigma)"]
     elif aux == "lnsigma":

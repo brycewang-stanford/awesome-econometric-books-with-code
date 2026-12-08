@@ -44,11 +44,7 @@ import statspai as sp
 from gr_data import read
 from grfit import named, table
 
-PARITY_NOTES = {
-    "sec18_6_zinb": "same log likelihood (-9576.2249); estimates agree to 3e-5 and standard errors to 3e-4, "
-                    "the largest gaps on the income terms (HHNINC in marks, coefficients of order 1e-4); "
-                    "sp.zinb reports model_info['converged'] = False",
-}
+PARITY_NOTES = {}
 
 # %% [markdown]
 # ## 18.1 — Travel mode choice: conditional logit (Table F18.2)

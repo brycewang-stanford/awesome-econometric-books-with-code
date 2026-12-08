@@ -70,11 +70,11 @@ relative differences over the terms of the example (constant included).
 | `ex5_1_ar` | Fit | 7 | 6.6e-09 | 0 |  | ✅ |  |
 | `ex5_2` | EconometricResults | 3 | 8.7e-08 | 2.0e-08 | 180 | ✅ |  |
 | `ex5_2_ar` | Fit | 7 | 5.2e-09 | 0 |  | ✅ |  |
-| `ex5_5` | EconometricResults | 3 | 4.0e-15 | 3.3e-15 | 200 | ✅ | StatsPAI 1.47.0 problem: sp.panel_fgls swaps Stata's corr(ar1) and corr(psar1), estimates the variances differently and ignores panels='correlated'; fixed on StatsPAI main (unreleased) |
-| `ex5_6` | EconometricResults | 3 | 5.9e-14 | 4.0e-15 | 200 | ✅ | StatsPAI 1.47.0 problem: sp.panel_fgls swaps Stata's corr(ar1) and corr(psar1), estimates the variances differently and ignores panels='correlated'; fixed on StatsPAI main (unreleased) |
-| `ex5_7` | EconometricResults | 3 | 6.2e-14 | 9.5e-15 | 200 | ✅ | StatsPAI 1.47.0 problem: sp.panel_fgls swaps Stata's corr(ar1) and corr(psar1), estimates the variances differently and ignores panels='correlated'; fixed on StatsPAI main (unreleased) |
+| `ex5_5` | EconometricResults | 3 | 4.0e-15 | 3.3e-15 | 200 | ✅ |  |
+| `ex5_6` | EconometricResults | 3 | 5.9e-14 | 4.0e-15 | 200 | ✅ |  |
+| `ex5_7` | EconometricResults | 3 | 6.2e-14 | 9.5e-15 | 200 | ✅ |  |
 | `ex5_5_het` | EconometricResults | 3 | 1.4e-14 | 2.6e-15 | 200 | ✅ |  |
-| `ex5_7_corr` | EconometricResults | 3 | 3.7e-15 | 6.5e-15 | 200 | ✅ | StatsPAI 1.47.0 problem: sp.panel_fgls swaps Stata's corr(ar1) and corr(psar1), estimates the variances differently and ignores panels='correlated'; fixed on StatsPAI main (unreleased) |
+| `ex5_7_corr` | EconometricResults | 3 | 3.7e-15 | 6.5e-15 | 200 | ✅ |  |
 | `ex5_9` | scalar | 1 | 4.5e-15 |  |  | ✅ |  |
 | `ex5_9_rho` | scalar | 1 | 5.9e-16 |  |  | ✅ |  |
 
@@ -83,9 +83,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex7_1_fe2sls` | EconometricResults | 23 | 3.8e-08 | 3.1e-09 | 630 | ✅ |  |
-| `ex7_1_be2sls` | EconometricResults | 21 | 1.4e-10 | 1.4e-11 | 630 | ✅ | StatsPAI 1.47.0 problem: sp.xtivreg(method='be') refuses the model for the same reason: the panel means of d82-d87 are constant, and StatsPAI stops where Stata omits them; fixed on StatsPAI main (unreleased) |
-| `ex7_2` | EconometricResults | 27 | 7.6e-08 | 1.3e-08 | 630 | ✅ | StatsPAI 1.47.0 problem: sp.xtivreg(method='re') refuses the model ("fewer independent instruments than regressors (21 < 27)"): the year dummies d82-d87 have the same panel means in every county of the balanced panel, so the between-2SLS step that estimates sigma_mu loses them, and StatsPAI stops where Stata drops the collinear columns; fixed on StatsPAI main (unreleased) |
-| `ex7_3` | EconometricResults | 27 | 7.9e-09 | 1.7e-09 | 630 | ✅ | StatsPAI 1.47.0 problem: sp.xtivreg(method='re') refuses the model ("fewer independent instruments than regressors (21 < 27)"): the year dummies d82-d87 have the same panel means in every county of the balanced panel, so the between-2SLS step that estimates sigma_mu loses them, and StatsPAI stops where Stata drops the collinear columns; fixed on StatsPAI main (unreleased) |
+| `ex7_1_be2sls` | EconometricResults | 21 | 1.4e-10 | 1.4e-11 | 630 | ✅ |  |
+| `ex7_2` | EconometricResults | 27 | 7.6e-08 | 1.3e-08 | 630 | ✅ |  |
+| `ex7_3` | EconometricResults | 27 | 7.9e-09 | 1.7e-09 | 630 | ✅ |  |
 | `ex7_5_gls` | PanelResults | 13 | 8.0e-12 | 4.5e-13 | 4165 | ✅ |  |
 | `ex7_5_within` | PanelResults | 9 | 1.5e-13 | 7.9e-13 | 4165 | ✅ |  |
 | `ex7_6` | EconometricResults | 13 | 3.4e-12 | 1.9e-12 | 4165 | ✅ |  |
@@ -118,7 +118,7 @@ relative differences over the terms of the example (constant included).
 | `ex9_5_var` | Fit | 3 | 4.6e-06 | 0 |  | ✅ |  |
 | `ex9_5_ll` | scalar | 1 | 1.0e-14 |  |  | ✅ |  |
 | `ex9_6` | MixedResult | 7 | 6.1e-07 | 6.8e-07 | 816 | ✅ |  |
-| `ex9_6_var` | Fit | 3 | 1.2e-05 | 0 |  | ✅ | the restricted likelihood is flat in the region variance (9 regions): the two restricted log likelihoods agree to 2e-8 and the region variance to 1.3e-4 |
+| `ex9_6_var` | Fit | 3 | 1.2e-05 | 0 |  | ✅ |  |
 | `ex9_6_ll` | scalar | 1 | 8.3e-14 |  |  | ✅ |  |
 
 ## ch10_count
@@ -136,8 +136,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex11_3` | Fit | 18 | 3.0e-07 | 2.4e-08 | 3815 | ✅ | StatsPAI 1.47.0 integrates by plain Gauss-Hermite quadrature, Stata by adaptive quadrature: with 12 plain points the log likelihood is -1287.475 against -1288.083, and the coefficients (the larger ones) differ by up to 2%; against Stata's plain quadrature (ex11_3_gh) they are identical |
-| `ex11_3_ll` | scalar | 1 | 7.4e-12 |  |  | ✅ | StatsPAI 1.47.0 integrates by plain Gauss-Hermite quadrature, Stata by adaptive quadrature: with 12 plain points the log likelihood is -1287.475 against -1288.083, and the coefficients (the larger ones) differ by up to 2%; against Stata's plain quadrature (ex11_3_gh) they are identical |
+| `ex11_3` | Fit | 18 | 3.0e-07 | 2.4e-08 | 3815 | ✅ |  |
+| `ex11_3_ll` | scalar | 1 | 7.4e-12 |  |  | ✅ |  |
 | `ex11_3_gh` | Fit | 18 | 1.1e-05 | 3.3e-07 | 3815 | ✅ |  |
 | `ex11_3_gh_ll` | scalar | 1 | 1.3e-14 |  |  | ✅ |  |
 

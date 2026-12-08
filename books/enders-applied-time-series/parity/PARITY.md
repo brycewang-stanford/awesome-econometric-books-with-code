@@ -59,7 +59,7 @@ relative differences over the terms of the example (constant included).
 | `sec2_98_ar1_sar1_q` | Fit | 6 | 7.7e-07 | 0 |  | ✅ |  |
 | `sec2_98_ma1_sma1` | Fit | 5 | 8.8e-07 | 5.9e-07 | 202 | ✅ |  |
 | `sec2_98_ma1_sma1_q` | Fit | 6 | 7.1e-06 | 0 |  | ✅ |  |
-| `sec2_98_lx` | Fit | 4 | 1.3e-07 | 1.1e-07 | 207 | ✅ | estimates, standard errors and log likelihood match; sp.arima's n counts the 212 undifferenced observations, Stata's e(N) the 207 left after the regular and the seasonal difference |
+| `sec2_98_lx` | Fit | 4 | 1.3e-07 | 1.1e-07 | 207 | ✅ |  |
 | `sec2_98_lx_forecast` | Fit | 12 | 1.5e-07 | 0 |  | ✅ |  |
 | `sec2_106_ar1` | EconometricResults | 2 | 4.0e-15 | 7.2e-16 | 149 | ✅ |  |
 | `sec2_106_cusum` | scalar | 1 | 9.5e-16 |  |  | ✅ |  |
@@ -107,15 +107,15 @@ relative differences over the terms of the example (constant included).
 | `sec3_169_euro_q` | Fit | 6 | 2.3e-15 | 0 |  | ✅ |  |
 | `sec3_169_euro_archlm_reg` | EconometricResults | 6 | 1.3e-12 | 1.5e-12 | 3344 | ✅ |  |
 | `sec3_169_euro_archlm` | Fit | 2 | 2.2e-15 | 0 |  | ✅ |  |
-| `sec3_169_euro_garch` | Fit | 5 | 7.0e-05 | 3.6e-05 | 3349 | ✅ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 15% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
+| `sec3_169_euro_garch` | Fit | 5 | 7.0e-05 | 3.6e-05 | 3349 | ✅ |  |
 | `sec3_169_pound_q` | Fit | 6 | 1.6e-15 | 0 |  | ✅ |  |
 | `sec3_169_pound_archlm_reg` | EconometricResults | 6 | 1.2e-13 | 2.5e-12 | 3344 | ✅ |  |
 | `sec3_169_pound_archlm` | Fit | 2 | 1.7e-16 | 0 |  | ✅ |  |
-| `sec3_169_pound_garch` | Fit | 5 | 6.3e-06 | 9.8e-06 | 3349 | ✅ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 10% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
+| `sec3_169_pound_garch` | Fit | 5 | 6.3e-06 | 9.8e-06 | 3349 | ✅ |  |
 | `sec3_169_franc_q` | Fit | 6 | 3.8e-15 | 0 |  | ✅ |  |
 | `sec3_169_franc_archlm_reg` | EconometricResults | 6 | 3.3e-14 | 4.4e-13 | 3344 | ✅ |  |
 | `sec3_169_franc_archlm` | Fit | 2 | 1.4e-14 | 0 |  | ✅ |  |
-| `sec3_169_franc_garch` | Fit | 5 | 4.9e-05 | 2.7e-05 | 3349 | ✅ | StatsPAI difference: estimates and log likelihood match; the observed-information standard errors of omega (about 1e-7 here), alpha and beta differ by up to 6% because sp.garch's numerical-Hessian step is not scaled to omega; on returns multiplied by 100 the same fit gives Stata's standard errors |
+| `sec3_169_franc_garch` | Fit | 5 | 4.9e-05 | 2.7e-05 | 3349 | ✅ |  |
 
 ## ch04_trends_unit_roots
 

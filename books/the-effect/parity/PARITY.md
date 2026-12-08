@@ -121,7 +121,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex19_1_iv` | EconometricResults | 53 | 1.8e-12 | 1.3e-12 | 1378 | ✅ |  |
-| `ex19_2_firststage` | Fit | 10 | 3.5e-13 | 2.0e-13 | 1378 | ✅ |  |
+| `ex19_2_firststage` | Fit | 10 | 3.5e-13 | 1.8e-13 | 1378 | ✅ |  |
 | `ex19_3_fs_F` | scalar | 1 | 3.7e-14 |  |  | ✅ |  |
 
 ## ch20_regression_discontinuity

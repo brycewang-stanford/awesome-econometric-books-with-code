@@ -198,12 +198,6 @@ print(sec12_13_be.summary())
 PARITY_NOTES = {
     "sec12_13_xtsum_giprice": "giprice is a national price, the same in every province: Stata's between sd is "
                               "exactly 0, StatsPAI's 9e-16 (rounding); every other number is identical",
-    "sec12_13_fd_panel": "StatsPAI problem: sp.panel(method='fd') drops the rows with a missing hrs (1980) "
-                         "and then differences 1981 against 1979; Stata's D. operator (and sp.xtserial) "
-                         "leaves D.x missing in 1981: 448 vs 420 observations, ltlan 1.0556 vs 0.9807",
-    "sec12_13_hausman": "StatsPAI problem: constant=True is silently ignored for an sp.panel FE fit, which "
-                        "carries no constant: chi2(7) = 38.82 is Stata's hausman without constant; with "
-                        "constant Stata reports chi2(8) = 38.56",
     "sec12_13_be": "N reported differently: xtreg, be reports the 476 observations, sp.panel the 28 provinces; "
                    "coefficients and standard errors are identical",
 }
