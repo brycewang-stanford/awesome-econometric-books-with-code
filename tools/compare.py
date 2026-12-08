@@ -72,6 +72,11 @@ TOL_WARN = 1e-2
 
 
 def _rel(a: float, b: float) -> float:
+    a_nan, b_nan = math.isnan(a), math.isnan(b)
+    if a_nan or b_nan:
+        # Missing on both sides (an omitted term, an s.e. neither program
+        # reports) is agreement; missing on one side only is a difference.
+        return 0.0 if a_nan and b_nan else math.inf
     if a == b:
         return 0.0
     return abs(a - b) / max(abs(b), 1e-12)
@@ -215,6 +220,9 @@ def compare_mcmc(eid: str, model, mcse, st: pd.DataFrame) -> dict:
         return out
     diffs = [abs(p_b[p] - s_b[s]) for p, s in pairs]
     zs = [d / max(math.sqrt(p_se[p] ** 2 + s_se[s] ** 2), 1e-300) for d, (p, s) in zip(diffs, pairs)]
+    # max() skips a NaN that is not the first item: a NaN mean or MCSE is a difference
+    diffs = [math.inf if math.isnan(d) else d for d in diffs]
+    zs = [math.inf if math.isnan(z) else z for z in zs]
     n_st = st.loc[st["term"] == "_N", "b"]
     n_ok = True
     if len(n_st) and _nobs(model) is not None:
@@ -228,6 +236,8 @@ def compare_mcmc(eid: str, model, mcse, st: pd.DataFrame) -> dict:
 def _fmt(x) -> str:
     if x is None or (isinstance(x, float) and math.isnan(x)):
         return ""
+    if isinstance(x, float) and math.isinf(x):
+        return "NaN on one side"
     return f"{x:.1e}" if x else "0"
 
 

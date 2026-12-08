@@ -1,0 +1,229 @@
+id,term,b,se
+sec1_2_daily_index,N_sp_s,                 9845,0
+sec1_2_daily_index,mean_sp_s, .0288132757745048242,  1.05642033838938576
+sec1_2_daily_index,var_sp_s,  1.11602393136274447,0
+sec1_2_daily_index,skew_sp_s,-.7293547190233230504,0
+sec1_2_daily_index,kurt_sp_s, 25.81828239611411746,0
+sec1_2_daily_index,min_sp_s,-20.46689999999999898,0
+sec1_2_daily_index,max_sp_s, 11.58000000000000007,0
+sec1_2_daily_index,N_sp_l,                 9845,0
+sec1_2_daily_index,mean_sp_l, .0231952540568663608, 1.061722620971820685
+sec1_2_daily_index,var_sp_l,  1.12725492388327253,0
+sec1_2_daily_index,skew_sp_l, -1.17221625288456055,0
+sec1_2_daily_index,kurt_sp_l, 33.20489706745369318,0
+sec1_2_daily_index,min_sp_l,-22.89968987770744491,0
+sec1_2_daily_index,max_sp_l, 10.95716364292908196,0
+sec1_2_daily_index,N_vw_s,                 9845,0
+sec1_2_daily_index,mean_vw_s, .0403084205180294503, 1.003905364151360224
+sec1_2_daily_index,var_vw_s, 1.007825980171875191,0
+sec1_2_daily_index,skew_vw_s,-.6203637540435587017,0
+sec1_2_daily_index,kurt_vw_s, 21.02908995638372502,0
+sec1_2_daily_index,min_vw_s, -17.1349000000000018,0
+sec1_2_daily_index,max_vw_s, 11.51829999999999998,0
+sec1_2_daily_index,N_vw_l,                 9845,0
+sec1_2_daily_index,mean_vw_l, .0352391642170305428, 1.007651368282758142
+sec1_2_daily_index,var_vw_l, 1.015361280002114563,0
+sec1_2_daily_index,skew_vw_l,-.9421380757260764405,0
+sec1_2_daily_index,kurt_vw_l, 24.56963098851218774,0
+sec1_2_daily_index,min_vw_l,-18.79562016311967199,0
+sec1_2_daily_index,max_vw_l, 10.90185170054939334,0
+sec1_2_daily_index,N_ew_s,                 9845,0
+sec1_2_daily_index,mean_ew_s, .0756073946165566196, .8135684427148573983
+sec1_2_daily_index,var_ew_s, .6618936109814782531,0
+sec1_2_daily_index,skew_ew_s,-.7672838879705426995,0
+sec1_2_daily_index,kurt_ew_s, 20.08148414029936291,0
+sec1_2_daily_index,min_ew_s,-10.38969999999999949,0
+sec1_2_daily_index,max_ew_s, 10.73839999999999861,0
+sec1_2_daily_index,N_ew_l,                 9845,0
+sec1_2_daily_index,mean_ew_l, .0722587230066694397,  .815981179521971578
+sec1_2_daily_index,var_ew_l, .6658252853340679289,0
+sec1_2_daily_index,skew_ew_l,-.9952727362610683803,0
+sec1_2_daily_index,kurt_ew_l, 20.76700850462450632,0
+sec1_2_daily_index,min_ew_l,-10.96999172569244863,0
+sec1_2_daily_index,max_ew_l,  10.2000477045173632,0
+sec1_2_daily_index,N_ibm_s,                 9845,0
+sec1_2_daily_index,mean_ibm_s,  .040161259522600308, 1.692544084169571583
+sec1_2_daily_index,var_ibm_s, 2.864705476857413835,0
+sec1_2_daily_index,skew_ibm_s, .0614081334532600234,0
+sec1_2_daily_index,kurt_ibm_s, 12.91898383007645279,0
+sec1_2_daily_index,min_ibm_s,-22.96300000000000097,0
+sec1_2_daily_index,max_ibm_s, 13.16360000000000063,0
+sec1_2_daily_index,N_ibm_l,                 9845,0
+sec1_2_daily_index,mean_ibm_l, .0258245288732055316, 1.693987504233747332
+sec1_2_daily_index,var_ibm_l,  2.86959366450007991,0
+sec1_2_daily_index,skew_ibm_l, -.270554812484818219,0
+sec1_2_daily_index,kurt_ibm_l, 15.17463836029212843,0
+sec1_2_daily_index,min_ibm_l, -26.0884360066403147,0
+sec1_2_daily_index,max_ibm_l,  12.3664373300852759,0
+sec1_2_ttest,mean, .0258245288732055003,0
+sec1_2_ttest,se, .0170727052350431001,0
+sec1_2_ttest,t, 1.512620789598037918,0
+sec1_2_ttest,p, .1304081119173869097,0
+sec1_2_daily_intc,N_intc_s,                 9096,0
+sec1_2_daily_intc,mean_intc_s, .1077113786279683405, 2.891195893673124573
+sec1_2_daily_intc,var_intc_s, 8.359013695592338422,0
+sec1_2_daily_intc,skew_intc_s,-.1528617291470988349,0
+sec1_2_daily_intc,kurt_intc_s, 9.130262576121278784,0
+sec1_2_daily_intc,min_intc_s,-29.57199999999999918,0
+sec1_2_daily_intc,max_intc_s, 26.37800000000000011,0
+sec1_2_daily_intc,N_intc_l,                 9096,0
+sec1_2_daily_intc,mean_intc_l, .0656609168864155796, 2.904967139302455426
+sec1_2_daily_intc,var_intc_l, 8.438834080427092488,0
+sec1_2_daily_intc,skew_intc_l,-.5373557935282908815,0
+sec1_2_daily_intc,kurt_intc_l, 10.81703198646833286,0
+sec1_2_daily_intc,min_intc_l, -35.0579274623893582,0
+sec1_2_daily_intc,max_intc_l, 23.41072299431851889,0
+sec1_2_daily_mmm,N_mmm_s,                 9845,0
+sec1_2_daily_mmm,mean_mmm_s, .0448649060436769956, 1.481859739914497931
+sec1_2_daily_mmm,var_mmm_s, 2.195908288779463202,0
+sec1_2_daily_mmm,skew_mmm_s,-.3594339037077145527,0
+sec1_2_daily_mmm,kurt_mmm_s, 16.34417651090200607,0
+sec1_2_daily_mmm,min_mmm_s,-25.97860000000000014,0
+sec1_2_daily_mmm,max_mmm_s, 11.53850000000000087,0
+sec1_2_daily_mmm,N_mmm_l,                 9845,0
+sec1_2_daily_mmm,mean_mmm_l,  .033824610338431621, 1.487957535797045816
+sec1_2_daily_mmm,var_mmm_l,  2.21401762833521687,0
+sec1_2_daily_mmm,skew_mmm_l,-.7784488200922875523,0
+sec1_2_daily_mmm,kurt_mmm_l, 23.57440314077723542,0
+sec1_2_daily_mmm,min_mmm_l,-30.08159454018661805,0
+sec1_2_daily_mmm,max_mmm_l, 10.91996367925188061,0
+sec1_2_daily_msft,N_msft_s,                 5752,0
+sec1_2_daily_msft,mean_msft_s, .1231768776077886013, 2.359443093989726847
+sec1_2_daily_msft,var_msft_s,   5.5669717137758159,0
+sec1_2_daily_msft,skew_msft_s,-.1320928116285711995,0
+sec1_2_daily_msft,kurt_msft_s, 12.92329107469928573,0
+sec1_2_daily_msft,min_msft_s,-30.11579999999999657,0
+sec1_2_daily_msft,max_msft_s, 19.56520000000000081,0
+sec1_2_daily_msft,N_msft_l,                 5752,0
+sec1_2_daily_msft,mean_msft_l, .0951711858432063018, 2.368780498149097191
+sec1_2_daily_msft,var_msft_l,  5.61112104841148529,0
+sec1_2_daily_msft,skew_msft_l,-.6262371307203798976,0
+sec1_2_daily_msft,kurt_msft_l, 17.23364610025803145,0
+sec1_2_daily_msft,min_msft_l,-35.83305994945784079,0
+sec1_2_daily_msft,max_msft_l, 17.86916432888198258,0
+sec1_2_daily_c,N_c_s,                 5592,0
+sec1_2_daily_c,mean_c_s, .0666210658082975749,  2.60217303295518354
+sec1_2_daily_c,var_c_s, 6.771304493439178174,0
+sec1_2_daily_c,skew_c_s, 1.803093552279626754,0
+sec1_2_daily_c,kurt_c_s, 58.26728256018407848,0
+sec1_2_daily_c,min_c_s,-26.40620000000000189,0
+sec1_2_daily_c,max_c_s, 57.82489999999999952,0
+sec1_2_daily_c,N_c_l,                 5592,0
+sec1_2_daily_c,mean_c_l, .0333291057050992753, 2.574932213531939684
+sec1_2_daily_c,var_c_l, 6.630275904284494537,0
+sec1_2_daily_c,skew_c_l, .2152470859956628624,0
+sec1_2_daily_c,kurt_c_l, 36.20700867710667126,0
+sec1_2_daily_c,min_c_l,-30.66094029320104397,0
+sec1_2_daily_c,max_c_l, 45.63160046522180835,0
+sec1_2_monthly_index,N_sp_s,                  996,0
+sec1_2_monthly_index,mean_sp_s,  .583758935742971885, 5.533026881375199935
+sec1_2_monthly_index,var_sp_s, 30.61438647002057323,0
+sec1_2_monthly_index,skew_sp_s, .3240091183741850567,0
+sec1_2_monthly_index,kurt_sp_s, 12.49182086433125782,0
+sec1_2_monthly_index,min_sp_s,-29.94229999999999947,0
+sec1_2_monthly_index,max_sp_s, 42.22220000000000084,0
+sec1_2_monthly_index,N_sp_l,                  996,0
+sec1_2_monthly_index,mean_sp_l, .4300683187142049779, 5.537354464762831441
+sec1_2_monthly_index,var_sp_l,  30.6622944684288683,0
+sec1_2_monthly_index,skew_sp_l,-.5220731682912473914,0
+sec1_2_monthly_index,kurt_sp_l, 10.94888161376213098,0
+sec1_2_monthly_index,min_sp_l,-35.58509977613452691,0
+sec1_2_monthly_index,max_sp_l, 35.22204373393399379,0
+sec1_2_monthly_index,N_vw_s,                  996,0
+sec1_2_monthly_index,mean_vw_s, .8904389558232932433, 5.432410180079526363
+sec1_2_monthly_index,var_vw_s, 29.51108036463167394,0
+sec1_2_monthly_index,skew_vw_s, .1452724576351980545,0
+sec1_2_monthly_index,kurt_vw_s, 10.71501983872469843,0
+sec1_2_monthly_index,min_vw_s, -29.0069999999999979,0
+sec1_2_monthly_index,max_vw_s, 38.36829999999999785,0
+sec1_2_monthly_index,N_vw_l,                  996,0
+sec1_2_monthly_index,mean_vw_l, .7402956935118076842, 5.434039592677414987
+sec1_2_monthly_index,var_vw_l, 29.52878629478572492,0
+sec1_2_monthly_index,skew_vw_l,-.5773053378806505265,0
+sec1_2_monthly_index,kurt_vw_l, 9.868007784446186648,0
+sec1_2_monthly_index,min_vw_l,-34.25889053565380493,0
+sec1_2_monthly_index,max_vw_l,  32.4748784717606469,0
+sec1_2_monthly_index,N_ew_s,                  996,0
+sec1_2_monthly_index,mean_ew_s, 1.221108433734939602, 7.399959890020942233
+sec1_2_monthly_index,var_ew_s, 54.75940637391875754,0
+sec1_2_monthly_index,skew_ew_s, 1.524174496177892468,0
+sec1_2_monthly_index,kurt_ew_s, 17.97324181524915332,0
+sec1_2_monthly_index,min_ew_s,-31.27530000000000143,0
+sec1_2_monthly_index,max_ew_s, 66.59359999999999502,0
+sec1_2_monthly_index,N_ew_l,                  996,0
+sec1_2_monthly_index,mean_ew_l, .9566788518645347184, 7.138703309402218089
+sec1_2_monthly_index,var_ew_l, 50.96108493967017949,0
+sec1_2_monthly_index,skew_ew_l,  .250801312959649525,0
+sec1_2_monthly_index,kurt_ew_l, 11.57477219146541003,0
+sec1_2_monthly_index,min_ew_l, -37.5061517170027372,0
+sec1_2_monthly_index,max_ew_l, 51.03871276406153612,0
+sec1_2_monthly_index,N_ibm_s,                  996,0
+sec1_2_monthly_index,mean_ibm_s,  1.34506877510040157, 7.147539946838856295
+sec1_2_monthly_index,var_ibm_s, 51.08732729165719633,0
+sec1_2_monthly_index,skew_ibm_s, .4395381440416061269,0
+sec1_2_monthly_index,kurt_ibm_s, 6.443020071523247516,0
+sec1_2_monthly_index,min_ibm_s,-26.19050000000000011,0
+sec1_2_monthly_index,max_ibm_s, 47.05879999999999797,0
+sec1_2_monthly_index,N_ibm_l,                  996,0
+sec1_2_monthly_index,mean_ibm_l, 1.089134821073112436, 7.033329494253909075
+sec1_2_monthly_index,var_ibm_l, 49.46772377474194826,0
+sec1_2_monthly_index,skew_ibm_l, -.067868088934050802,0
+sec1_2_monthly_index,kurt_ibm_l, 5.632962900432709752,0
+sec1_2_monthly_index,min_ibm_l,-30.36827363789193512,0
+sec1_2_monthly_index,max_ibm_l, 38.56623208119718527,0
+sec1_2_monthly_intc,N_intc_s,                  432,0
+sec1_2_monthly_intc,mean_intc_s, 2.213851157407407566, 12.84659240165259497
+sec1_2_monthly_intc,var_intc_s, 165.0349363341981928,0
+sec1_2_monthly_intc,skew_intc_s, .3218651438116926777,0
+sec1_2_monthly_intc,kurt_intc_s, 5.729243521628438529,0
+sec1_2_monthly_intc,min_intc_s,-44.86690000000000111,0
+sec1_2_monthly_intc,max_intc_s,                 62.5,0
+sec1_2_monthly_intc,N_intc_l,                  432,0
+sec1_2_monthly_intc,mean_intc_l, 1.388190002341967988, 12.80030693035749856
+sec1_2_monthly_intc,var_intc_l, 163.8478575113582281,0
+sec1_2_monthly_intc,skew_intc_l,-.5485826700986442539,0
+sec1_2_monthly_intc,kurt_intc_l, 6.091168338224779433,0
+sec1_2_monthly_intc,min_intc_l,-59.54199242400155612,0
+sec1_2_monthly_intc,max_intc_l, 48.55078157817008133,0
+sec1_2_monthly_mmm,N_mmm_s,                  755,0
+sec1_2_monthly_mmm,mean_mmm_s, 1.240057880794702028, 6.450623660332556852
+sec1_2_monthly_mmm,var_mmm_s, 41.61054560724219442,0
+sec1_2_monthly_mmm,skew_mmm_s, .2190709251664809676,0
+sec1_2_monthly_mmm,kurt_mmm_s, 3.995420673764309427,0
+sec1_2_monthly_mmm,min_mmm_s,-27.82870000000000132,0
+sec1_2_monthly_mmm,max_mmm_s, 25.79509999999999792,0
+sec1_2_monthly_mmm,N_mmm_l,                  755,0
+sec1_2_monthly_mmm,mean_mmm_l, 1.029941202444925041, 6.371909841825599052
+sec1_2_monthly_mmm,var_mmm_l, 40.60123503235392661,0
+sec1_2_monthly_mmm,skew_mmm_l,-.0766183808551013784,0
+sec1_2_monthly_mmm,kurt_mmm_l, 4.262199943887035936,0
+sec1_2_monthly_mmm,min_mmm_l, -32.6127726041339514,0
+sec1_2_monthly_mmm,max_mmm_l, 22.94842068042287053,0
+sec1_2_monthly_msft,N_msft_s,                  273,0
+sec1_2_monthly_msft,mean_msft_s, 2.615388278388278476, 11.08290647495092607
+sec1_2_monthly_msft,var_msft_s, 122.8308159325091538,0
+sec1_2_monthly_msft,skew_msft_s, .6615160947138194469,0
+sec1_2_monthly_msft,kurt_msft_s, 4.996165804114505171,0
+sec1_2_monthly_msft,min_msft_s,-34.35289999999999822,0
+sec1_2_monthly_msft,max_msft_s, 51.55440000000000111,0
+sec1_2_monthly_msft,N_msft_l,                  273,0
+sec1_2_monthly_msft,mean_msft_l, 2.012970621515808745, 10.65866012946137431
+sec1_2_monthly_msft,var_msft_l, 113.6070357553695516,0
+sec1_2_monthly_msft,skew_msft_l,  .099579462135190408,0
+sec1_2_monthly_msft,kurt_msft_l, 4.620776386118286005,0
+sec1_2_monthly_msft,min_msft_l,-42.08767598631045104,0
+sec1_2_monthly_msft,max_msft_l, 41.57744504165978583,0
+sec1_2_monthly_c,N_c_s,                  266,0
+sec1_2_monthly_c,mean_c_s, 1.174041729323308303, 9.754900591210708072
+sec1_2_monthly_c,var_c_s, 95.15808554440302203,0
+sec1_2_monthly_c,skew_c_s,-.4772567779692252765,0
+sec1_2_monthly_c,kurt_c_s, 4.801192802964760808,0
+sec1_2_monthly_c,min_c_s,-39.26740000000000208,0
+sec1_2_monthly_c,max_c_s, 26.08200000000000074,0
+sec1_2_monthly_c,N_c_l,                  266,0
+sec1_2_monthly_c,mean_c_l, .6773980488557266311, 10.08825895562350716
+sec1_2_monthly_c,var_c_l, 101.7729687557179119,0
+sec1_2_monthly_c,skew_c_l,-1.097922887917285539,0
+sec1_2_monthly_c,kurt_c_l, 6.810524198941667606,0
+sec1_2_monthly_c,min_c_l,-49.86895645464912974,0
+sec1_2_monthly_c,max_c_l, 23.17623029398249557,0

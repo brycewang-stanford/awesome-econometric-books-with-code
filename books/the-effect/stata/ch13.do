@@ -30,6 +30,9 @@ pmg ex13_9_logit_margins
 
 regress inspection_score weekend year, vce(hc3)
 pex ex13_10_hc3
+* 1st edition (2021) of the book: the same regression with ", robust" (HC1)
+regress inspection_score weekend year, robust
+pex ex13_10_robust1e
 
 preserve
 collapse (mean) weekend inspection_score, by(year)

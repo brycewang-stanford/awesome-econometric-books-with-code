@@ -1,0 +1,10 @@
+id,term,b,se
+sec6_7_ibm_moments,N_rtn,                  252,0
+sec6_7_ibm_moments,mean_rtn, .0024615436507936508, .0191183547376488731
+sec6_7_ibm_moments,var_rtn, .0003655114878745811,0
+sec6_7_ibm_moments,skew_rtn,-.3485991881042612706,0
+sec6_7_ibm_moments,kurt_rtn, 5.135163146386818589,0
+sec6_7_ibm_moments,min_rtn,-.0810810000000000003,0
+sec6_7_ibm_moments,max_rtn, .0612699999999999981,0
+sec6_7_ibm_gbm,vol,  .303494472675194582,0
+sec6_7_ibm_gbm,drift, .6663634474721972234,0

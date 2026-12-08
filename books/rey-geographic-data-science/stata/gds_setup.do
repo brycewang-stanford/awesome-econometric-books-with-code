@@ -78,15 +78,18 @@ real rowvector gds_moran(real colvector y, real matrix W)
 real rowvector gds_moran_resid(real colvector e, real matrix X, real matrix W)
 {
     real scalar n, k, S0, I, EI, VI, t
-    real matrix MW
+    real matrix MW, MWM, XXi
     n = rows(e)
     k = cols(X)
     S0 = sum(W)
-    MW = W - X * (invsym(X' * X) * (X' * W))
+    XXi = invsym(X' * X)
+    MW = W - X * (XXi * (X' * W))
+    MWM = MW - ((MW * X) * XXi) * X'
     t = trace(MW)
     I = n / S0 * (e' * W * e) / (e' * e)
     EI = n / S0 * t / (n - k)
-    VI = (n / S0)^2 * (sum(MW:^2) + sum(MW :* MW') + t^2) / ((n - k) * (n - k + 2)) - EI^2
+    // Cliff and Ord: tr(MWMW') + tr(MWMW) + tr(MW)^2; sum(MWM :* W) = tr(MWMW')
+    VI = (n / S0)^2 * (sum(MWM :* W) + sum(MW :* MW') + t^2) / ((n - k) * (n - k + 2)) - EI^2
     return((I, EI, VI))
 }
 

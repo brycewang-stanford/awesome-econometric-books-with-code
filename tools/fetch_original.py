@@ -73,7 +73,17 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
          "include": ["Do/*.do", "R/*.R", "python/*.py", "LICENSE", "training_biasadj.do"],
          "dest": ""},
     ]),
-    "bekes-kezdi-data-analysis": ("MIT (see original/LICENSE)", [
+    # The Remix prints its R and Stata code in the chapters of the online
+    # edition (no code repository): one .R and one .do file per chapter page.
+    "causal-inference-remix": (NO_LICENCE, [
+        {"kind": "code", "url": f"https://mixtape.scunning.com/{page}.html", "dest": "",
+         "stem": page}
+        for page in ["03-Potential_Outcomes_and_Randomization", "04-Directed_Acyclical_Graphs",
+                     "05-Causal_Cross_Sectional_Designs", "06-Regression_Discontinuity",
+                     "07-Instrumental_Variables", "08-Panel_Data", "09-Difference_in_Differences",
+                     "10-Complex_Diff_in_Diff", "11-Synthetic_Control"]
+    ]),
+    "bekes-kezdi-data-analysis":("MIT (see original/LICENSE)", [
         {"kind": "github", "repo": "gabors-data-analysis/da_case_studies",
          "ref": "124208bbe522f840b0015ccec1471fc2dbdce420",
          "include": ["ch[0-9][0-9]-*/*.do", "ch[0-9][0-9]-*/*.R", "ch[0-9][0-9]-*/*.py", "ch[0-9][0-9]-*/README*", "ch00-tech-prep/da_helper_functions.*",
@@ -888,6 +898,28 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
         {'kind': 'zip', 'url': 'https://eml.berkeley.edu/Software/source_code/train_mxlhb_06.zip', 'dest': 'mxlhb', 'include': ['*.m', 'ReadMe.txt', 'myrunKT.out']},
         {'kind': 'github', 'repo': 'cran/mlogit', 'ref': '2.0-0', 'include': ['vignettes/e[1-4].*.qmd', 'inst/doc/e[1-4].*.R'], 'dest': 'mlogit'},
     ]),
+    "tsay-analysis-financial-time-series": ('no licence stated (all rights reserved by the author)', [
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/star.r', 'dest': 'star.r'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/nnet-ibm.sor', 'dest': 'nnet-ibm.sor'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/eacd.rats', 'dest': 'eacd.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/wacd.rats', 'dest': 'wacd.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/gacd.rats', 'dest': 'gacd.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/tar-wacd.rats', 'dest': 'tar-wacd.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/hfntra.r', 'dest': 'hfntra.r'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/hfrtn.r', 'dest': 'hfrtn.r'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/kou.f', 'dest': 'kou.f'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/example7-3a.rats', 'dest': 'example7-3a.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/example7-3b.rats', 'dest': 'example7-3b.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/sca-ex-ch8.txt', 'dest': 'sca-ex-ch8.txt'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/qstat.f', 'dest': 'qstat.f'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/sca-ex8-6.txt', 'dest': 'sca-ex8-6.txt'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/hkja-c.rats', 'dest': 'hkja-c.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/hkja-c1.rats', 'dest': 'hkja-c1.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/ibmsp-ex102.rats', 'dest': 'ibmsp-ex102.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/ibmsp-ex102q.rats', 'dest': 'ibmsp-ex102q.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/ibmsp-choles.rats', 'dest': 'ibmsp-choles.rats'},
+        {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/cholesky-ex103.rats', 'dest': 'cholesky-ex103.rats'},
+    ]),
     "tsay-chen-nonlinear-time-series": ('no licence stated (all rights reserved by the authors)', [
         {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/rcommands_ch1.txt', 'dest': 'rcommands_ch1.txt'},
         {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/rcommands_ch2.txt', 'dest': 'rcommands_ch2.txt'},
@@ -897,6 +929,11 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
         {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/rcommands_ch6.txt', 'dest': 'rcommands_ch6.txt'},
         {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/rcommands_ch7.txt', 'dest': 'rcommands_ch7.txt'},
         {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/nts/rcommands_ch8.txt', 'dest': 'rcommands_ch8.txt'},
+    ]),
+    "gelman-hill-vehtari-ros": (NO_LICENCE, [
+        {"kind": "github", "repo": "avehtari/ROS-Examples",
+         "ref": "d35682d03d508e19ab60131e5c123643aac32bc9",
+         "include": ["*/*.R", "*/*.Rmd", "*/*.stan", "README.md", "examples.Rmd"], "dest": ""},
     ]),
     "tsay-multivariate-time-series": ('no licence stated (all rights reserved by the authors)', [
         {'kind': 'file', 'url': 'https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/mtsbk/rcommands_ch1.txt', 'dest': 'rcommands_ch1.txt'},
@@ -929,6 +966,13 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
         {'kind': 'github', 'repo': 'causalMedAnalysis/cmed', 'ref': '7d6c4ce4df4aa31b2c62d27570e798e14ff8b69a', 'include': ['*.ado', '*.sthlp', '*.pkg', 'README.md'], 'dest': 'cmed'},
         {'kind': 'github', 'repo': 'causalMedAnalysis/cmedR', 'ref': '44d7a9c5523f049986958aaed8362fce77ffe983', 'include': ['R/*.R', 'DESCRIPTION', 'NAMESPACE', 'LICENSE', 'LICENSE.md', 'README.md'], 'dest': 'cmedR'},
     ]),
+    "sheppard-python-econometrics": ('NCSA for the code (the text of the notes is CC BY-NC-ND 4.0), as stated on kevinsheppard.com', [
+        {'kind': 'zip', 'url': 'https://www.kevinsheppard.com/files/teaching/python/notes/code_from_notes.zip', 'dest': 'code_from_notes', 'include': ['*.py'], 'flat': True},
+        {'kind': 'file', 'url': 'https://www.kevinsheppard.com/files/teaching/python/notes/example-gjr-garch.ipynb', 'dest': 'examples/example-gjr-garch.ipynb'},
+        {'kind': 'file', 'url': 'https://www.kevinsheppard.com/files/teaching/python/notes/example-fama-macbeth.ipynb', 'dest': 'examples/example-fama-macbeth.ipynb'},
+        {'kind': 'file', 'url': 'https://www.kevinsheppard.com/files/teaching/python/notes/example-gmm.ipynb', 'dest': 'examples/example-gmm.ipynb'},
+        {'kind': 'file', 'url': 'https://www.kevinsheppard.com/files/teaching/python/notes/example-latex.ipynb', 'dest': 'examples/example-latex.ipynb'},
+    ]),
     "zivot-computational-finance": ('no licence stated for the book; IntroCompFinR 1.0 is GPL-2 and the current introcompfinr is MIT (see their DESCRIPTION files)', [
         {'kind': 'code', 'url': 'https://bookdown.org/compfinezbook/introFinRbook/Return-Calculations.html', 'dest': '', 'stem': 'ch01-Return-Calculations'},
         {'kind': 'code', 'url': 'https://bookdown.org/compfinezbook/introFinRbook/Review-of-Random-Variables.html', 'dest': '', 'stem': 'ch02-Review-of-Random-Variables'},
@@ -948,6 +992,13 @@ BOOKS: dict[str, tuple[str, list[dict]]] = {
         {'kind': 'code', 'url': 'https://bookdown.org/compfinezbook/introFinRbook/Single-Index-Model.html', 'dest': '', 'stem': 'ch16-Single-Index-Model'},
         {'kind': 'github', 'repo': 'ezivot/IntroFinRbookQuarto', 'ref': '1bf685a0166de0b8991e51bbed4d8548f28998ab', 'include': ['*.qmd', 'README.md'], 'dest': 'quarto'},
         {'kind': 'github', 'repo': 'r-forge/introcompfinr', 'ref': '09ede86b047820965ddce6ef61b326417609adc8', 'include': ['pkg/IntroCompFinR/R/*.R', 'pkg/IntroCompFinR/DESCRIPTION'], 'dest': 'IntroCompFinR'},
+    ]),
+    "quantecon-lectures": ('CC BY-SA 4.0 (Creative Commons Attribution-ShareAlike 4.0 International), the licence of the QuantEcon lectures', [
+        {'kind': 'file', 'url': f'https://raw.githubusercontent.com/QuantEcon/lecture-python-intro/7646400fc9f224e223aca03ff49ad5749d21497d/lectures/{f}.md', 'dest': f'lecture-python-intro/{f}.md'}
+        for f in ('simple_linear_regression', 'mle_intro')
+    ] + [
+        {'kind': 'file', 'url': f'https://raw.githubusercontent.com/QuantEcon/lecture-python.myst/a837f3434b1b0ca6ac8e1934f08579a4d350f1f8/lectures/{f}.md', 'dest': f'lecture-python.myst/{f}.md'}
+        for f in ('ols', 'mle', 'hansen_singleton_1982', 'kalman')
     ]),
 }
 
@@ -1061,12 +1112,16 @@ NOTE = {
         "Train publishes Matlab code for two of the book's estimators: mixed logit by maximum simulated likelihood (Chapters 6 and 10, `mxlmsl/`) and by hierarchical Bayes (Chapter 12, `mxlhb/`). Each folder has the author's `ReadMe.txt` and `myrunKT.out`, the output of his own run, kept as the reference results. `mlogit/` holds Train's four exercises for the book (multinomial logit, nested logit, mixed logit, multinomial probit), worked in R by Train and Yves Croissant in the package mlogit 2.0-0: the Quarto sources in `vignettes/` and the R code extracted from them in `inst/doc/`."),
     "tsay-chen-nonlinear-time-series": (
         "The authors post the R commands of each chapter as a text file. The book's functions are in the CRAN package NTS (<https://cran.r-project.org/package=NTS>), not copied here."),
+    "gelman-hill-vehtari-ros": (
+        "The authors' R code and notebooks for the book's examples (repository avehtari/ROS-Examples, pinned commit): one folder per example, as listed by chapter in `examples.Rmd`. The models are fitted with rstanarm's `stan_glm`; the data, also in that repository, are downloaded by `ros_data.py`."),
     "tsay-multivariate-time-series": (
         "Tsay posts the R commands of each chapter as a text file (an R session with its output) and one helper script, mbcluster.r. The book's functions are in his CRAN package MTS (<https://cran.r-project.org/package=MTS>), not copied here."),
     "verbeek-modern-econometrics": (
         "Verbeek publishes no code. These are Solomon Negash's replications of the 5th edition's examples: `negash-r/` has the R code of Chapters 2-10 (one file per web page, printed output kept as `##` comment lines), and `negash-stata/` has the Stata logs (commands with their output) of Chapters 2, 3, 4, 5 and 10. Both read the 5th-edition data from a local `Data/` folder."),
     "wodtke-zhou-causal-mediation": (
         "`code/` holds the authors' replication programs, an R and a Stata version of each table and figure (repository causalMedAnalysis/repFiles). The programs need the authors' own estimation commands, which are kept as well: `cmed/` is the Stata module, `cmedR/` the R package (its source in `R/`)."),
+    "sheppard-python-econometrics": (
+        "`code_from_notes/` is the author's archive of the code in the notes, one file per chapter (`statsmodels_basic.py` is Chapter 21, `examples_basic.py` Chapter 31, `pandas_basic.py` Chapter 16, `probability_and_statistics_functions_basic.py` Chapter 19, `optimization_basic.py` Chapter 22), from code_from_notes.zip on the notes' page (https://www.kevinsheppard.com/teaching/python/notes/). `examples/` holds the notebooks of Chapter 31's worked examples (GJR-GARCH, Fama-MacBeth, GMM, LaTeX output) from the same page. The data files of the archive are downloaded by `pye_data.py`."),
     "zivot-computational-finance": (
         "The online draft prints its R code in the chapters. `chNN-*.R` hold that code, one file per chapter of <https://bookdown.org/compfinezbook/introFinRbook/>, with a `---- heading` comment before each block. `quarto/` is the Quarto source of the book's next edition (github.com/ezivot/IntroFinRbookQuarto, pinned commit). `IntroCompFinR/` is the author's R package in the version the draft calls (`globalMin.portfolio()`, `tangency.portfolio()`, ...), from the R-Forge mirror."),
 }

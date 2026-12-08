@@ -69,6 +69,18 @@ TITLE_CARDS = {
         (20, 66, 52),
         "Free online draft",
     ),
+    "sheppard-python-econometrics": (
+        "Introduction to Python for Econometrics, Statistics and Data Analysis",
+        "Kevin Sheppard",
+        (30, 52, 92),
+        "Free online notes, 5th ed. 2021",
+    ),
+    "causal-inference-remix": (
+        "Causal Inference: The Remix",
+        "Scott Cunningham",
+        (92, 30, 40),
+        "Yale University Press, 2026",
+    ),
 }
 
 COLS, CELL_W, CELL_H, GAP, PAD = 7, 210, 280, 14, 28
@@ -109,7 +121,7 @@ def title_card(
 
 def book_order() -> list[str]:
     text = (ROOT / "README.md").read_text(encoding="utf-8")
-    table = text.split("## 复现结果", 1)[1].split("\n## ", 1)[0]
+    table = text.split("## 复现结果", 1)[1].split("\n## ", 1)[0].split("\n### ", 1)[0]
     return list(dict.fromkeys(re.findall(r"books/([a-z0-9-]+)/", table)))
 
 

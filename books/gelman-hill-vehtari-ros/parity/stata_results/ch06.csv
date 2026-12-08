@@ -1,0 +1,11 @@
+id,term,b,se
+sec6_1_earn_height,height,  1594.95975396619906,   132.88524282923089
+sec6_1_earn_height,_cons,-85027.31260860124894, 8860.650333690624393
+sec6_1_earn_height,_N,                 1816,
+sec6_2_earnk_height_male,height, .6469598423271780696, .1852285711145841007
+sec6_2_earnk_height_male,male, 10.63266876585208998,  1.46830025609475201
+sec6_2_earnk_height_male,_cons,-25.87218601103545979, 11.96150304701857969
+sec6_2_earnk_height_male,_N,                 1816,
+sec6_3_pearson_lee,mother_height, .5449367663859902011, .0126362657051309005
+sec6_3_pearson_lee,_cons, 29.79840622060129007, .7903368169482040129
+sec6_3_pearson_lee,_N,                 5524,

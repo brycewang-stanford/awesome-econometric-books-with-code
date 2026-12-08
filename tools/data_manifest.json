@@ -585,6 +585,91 @@
     }
    ]
   },
+  "causal-inference-remix": {
+   "module": "rmx_data.py",
+   "files": [
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/Giffen.dta",
+     "bytes": 2969800,
+     "sha256": "40cea10a988c156f6b5593afc3ea45250bb0af950cb7ec6e6c30de4e8ef7495f"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/ri.dta",
+     "bytes": 3851,
+     "sha256": "5f420bc894ab4431a83921aecfc93503b40dc8dfc781a660c47d4c6828bbc120"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/thornton_hiv.dta",
+     "bytes": 2592256,
+     "sha256": "1e05f2cda26106ca979ad70319cae69c237f9fd3369e429d86a4ec5062afb949"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/titanic.dta",
+     "bytes": 13760,
+     "sha256": "968adc9c3062fb560fa51ccef20c5b184d71cbde2b5a8079a290528e8c5ffc17"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/nnmatch_distance.dta",
+     "bytes": 4145,
+     "sha256": "229e8bbe9abe06cbda612d7fada0336765f188b6e3e108455b45e82a64243614"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/nsw_mixtape.dta",
+     "bytes": 34295,
+     "sha256": "fc424cfc9d7861f4b95a6612f27c7e842671fea5a8612edcfe0273ee62e6f0a4"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/cps_mixtape.dta",
+     "bytes": 375411,
+     "sha256": "5cabe0546065d829f930c835526d2fc899df536ad49962eaf280cdf47177683f"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/card.dta",
+     "bytes": 469715,
+     "sha256": "08a70a6c187c28c150defc8e3f9e6f89fd44cdf34b2aa2ed8cf3d084c78d9171"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/judge_fe.dta",
+     "bytes": 58460861,
+     "sha256": "df2d3e8e3add438f770d42534a43642fcf48dc7bf3eab8e7f88ffcea995af2bf"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/Fulton.dta",
+     "bytes": 16423,
+     "sha256": "2b176fddb223ef0c3a59e615c2e25ec4334de3385614b1eec0e1efec96619871"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/sasp_panel.dta",
+     "bytes": 180102,
+     "sha256": "97138bb5f5cefee1eb41afd984f8a1db7607a4145fe232e6fa3262334fcc0d31"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/castle.dta",
+     "bytes": 505765,
+     "sha256": "804633c161827b6c0824f86f239046386d1a8266a866f83bf5ddb2aa762a5f29"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/baker.dta",
+     "bytes": 5293515,
+     "sha256": "0a106f8b052f86ce358bf37874c4941c46ec9a3e4b44810df90db498fc84e68d"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/texas.dta",
+     "bytes": 105222,
+     "sha256": "e188515a4e2dc339ed67cae815c04172c7cf9dafc5e6754aa9dc76198c50cdb8"
+    },
+    {
+     "url": "https://github.com/scunning1975/mixtape/raw/ca4279a87a6f0759f6b6f02841a53bdd68e27d3c/synth_smoking.dta",
+     "bytes": 47045,
+     "sha256": "5e3186f6c2f86ec7d5dca023ebec26bb640eb2c733c97b3b60c7f63245cfd99e"
+    },
+    {
+     "url": "https://github.com/scunning1975/causal-inference-class/raw/20143dee51505d827f572f444ac93ca9ca5e31da/hansen_dwi.dta",
+     "bytes": 9451051,
+     "sha256": "08158875811feeac8b4b92604efc1a90f5f2b8181144c2880c0f4fb60743ecd1"
+    }
+   ]
+  },
   "causal-inference-what-if": {
    "module": "whatif_data.py",
    "files": [
@@ -1147,6 +1232,101 @@
      "url": "https://time-series.net/assets/docs/LSTAR.280141505.xls",
      "bytes": 14808,
      "sha256": "c9b3225c55e7558fbf5e032f95aa8ccf5e56284f8b5fa0b28add091135f9526d"
+    }
+   ]
+  },
+  "gelman-hill-vehtari-ros": {
+   "module": "ros_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/ElectionsEconomy/data/hibbs.dat",
+     "bytes": 617,
+     "sha256": "1854b6df7966188f03ea704c3b72c287f2432006b4ed01bc385915c1270cee42"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Earnings/data/earnings.csv",
+     "bytes": 85963,
+     "sha256": "53c39ea641452a52df365969035d844559236c34f09b6c2b0394d7cbea64ee4d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/PearsonLee/data/Heights.txt",
+     "bytes": 55274,
+     "sha256": "78a116032a4f40b90aa944c533216b5ae35ad719c971f92af2aba2fbe1ba44f7"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/KidIQ/data/kidiq.csv",
+     "bytes": 11855,
+     "sha256": "98d03585ae6fe802bc8de6a3dde42f5a93eb3ba8cf6fdd134d1d72ae4d2c79c8"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Congress/data/congress.csv",
+     "bytes": 42742,
+     "sha256": "70b24165a69eefaced758a394da3d2847f8a37265ba574922ffccdcdfc174ba3"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Beauty/data/beauty.csv",
+     "bytes": 12716,
+     "sha256": "44a5e8e83caa6e879b8ead64b66876dd8a10d229742308a01bd5d91afbf0c6d5"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Introclass/data/gradesW4315.dat",
+     "bytes": 3308,
+     "sha256": "7445a90f7425e786dc407877c2f58138bdd93b7c4f96b366f2f8b11128274a9b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Newcomb/data/newcomb.txt",
+     "bytes": 201,
+     "sha256": "c7126bf01562b95fe7b8ba02f8c94ba00b221c4dc08cd85a9dac9b1eaee56441"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Unemployment/data/unemp.txt",
+     "bytes": 708,
+     "sha256": "7bb402b7290e3596111ebfaf2c2ce73b4f633ceef57e1ee21807f99057d002ed"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Mesquite/data/mesquite.dat",
+     "bytes": 2042,
+     "sha256": "62c5d1a30aeb26aea7288ef97f350eb073da5c6546fa08735a57c70f9e70585f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/NES/data/nes.txt",
+     "bytes": 8102870,
+     "sha256": "25d7adcecd787e7dae2c9a600f8e8594b570411e35a9047b7893f48ba97c1192"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Arsenic/data/wells.csv",
+     "bytes": 148344,
+     "sha256": "8309650e5da27ef921330b3c9bedc5f97074f0c98e02c6185f8ff7e32b2ecab0"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Roaches/data/roaches.csv",
+     "bytes": 5900,
+     "sha256": "8e9f0fca3f97734cc114ef417237c35f606d3f657d2c5b2659205a7ce5f2e3c9"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Storable/data/2playergames.csv",
+     "bytes": 55274,
+     "sha256": "70615cd596fbcf82037a8b94c1c627154b736b8bedac2ba37cb910c81fe2f3b4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Golf/data/golf.txt",
+     "bytes": 268,
+     "sha256": "7501362be074fc131befcde4be7f16803bb56f725a8b6ecee9485c1edca0cb78"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/ElectricCompany/data/electric.csv",
+     "bytes": 4916,
+     "sha256": "a93792404ed760ddafb69053efdfbdf772276677dead5082534b486ca4ba9e34"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/Sesame/data/sesame.csv",
+     "bytes": 19722,
+     "sha256": "5e03508d65d193836af7a792d8a57da6329de6ee3e27b0e6524587d72401317a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/avehtari/ROS-Examples/d35682d03d508e19ab60131e5c123643aac32bc9/ChileSchools/data/chile.csv",
+     "bytes": 293382,
+     "sha256": "b4a048c609a4f0d24fa7a5402b209fa1a668d058cfe5539a6a1f8dda21eb45fa"
     }
    ]
   },
@@ -2529,6 +2709,51 @@
     }
    ]
   },
+  "quantecon-lectures": {
+   "module": "qel_data.py",
+   "files": [
+    {
+     "url": "https://raw.githubusercontent.com/QuantEcon/data-lectures/43f32e0e00c6f1a384ae3210e5836ee0c244ae99/lectures/life-expectancy-vs-gdp-per-capita.csv",
+     "bytes": 2059709,
+     "sha256": "ec5d3235f23aabfba36a000d31903c82aedb7e0d6f9c01566babfd307e5587ec"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/QuantEcon/data-lectures/43f32e0e00c6f1a384ae3210e5836ee0c244ae99/lectures/epl_match_goals.csv",
+     "bytes": 208066,
+     "sha256": "9afc81ff468f923bf4221dc547db7e7d744d6e3a0eaafc61265ef4c4d5265712"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/QuantEcon/data-lectures/43f32e0e00c6f1a384ae3210e5836ee0c244ae99/lectures/us_adult_heights.csv",
+     "bytes": 126044,
+     "sha256": "6240535326bc7e23c1da5540dc3005bda491e47820f31c1f2aa052d9bfb1ae0c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/QuantEcon/data-lectures/43f32e0e00c6f1a384ae3210e5836ee0c244ae99/lectures/maketable1.dta",
+     "bytes": 14466,
+     "sha256": "7a8687cc96c505a46dd24e98ab8b2332b31495003d68d476f9b280fcf002863b"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/QuantEcon/data-lectures/43f32e0e00c6f1a384ae3210e5836ee0c244ae99/lectures/maketable2.dta",
+     "bytes": 11210,
+     "sha256": "7f0dc30d993da4aafbaf25f7705ad6cd5929ccc01ccc5e2f288d53061a60a171"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/QuantEcon/data-lectures/43f32e0e00c6f1a384ae3210e5836ee0c244ae99/lectures/maketable4.dta",
+     "bytes": 12024,
+     "sha256": "2b34cce21b58a3a424a804e97a134106ab7010ef936bb68b3a244d3e271af404"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/QuantEcon/data-lectures/43f32e0e00c6f1a384ae3210e5836ee0c244ae99/lectures/fp.dta",
+     "bytes": 1024085,
+     "sha256": "de99b9c0de6fb08cb732e306971ba87a308c5c4ef8ca3ae23fbbb50eabdecd8d"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/QuantEcon/data-lectures/43f32e0e00c6f1a384ae3210e5836ee0c244ae99/lectures/hansen_singleton_1982_data.csv",
+     "bytes": 11662,
+     "sha256": "3e9d4f37c31dbcab26624418f3eeb630d57cc362bd162fa5501cfd992225609b"
+    }
+   ]
+  },
   "ramirez-hassan-bayesian-econometrics": {
    "module": "bst_data.py",
    "files": [
@@ -3009,6 +3234,41 @@
     }
    ]
   },
+  "sheppard-python-econometrics": {
+   "module": "pye_data.py",
+   "files": [
+    {
+     "url": "https://www.kevinsheppard.com/files/teaching/python/notes/FTSE_1984_2012.zip",
+     "bytes": 120314,
+     "sha256": "6bd720e7385fed81c67d3d2269451459bd5d17b9cd9248bfed3e84675655f6d2"
+    },
+    {
+     "url": "https://www.kevinsheppard.com/files/teaching/python/notes/FamaFrench.zip",
+     "bytes": 61574,
+     "sha256": "726905224353f8a2be4e8095e5f32a124115f230d99941ff2d8ab0a0967236c8"
+    },
+    {
+     "url": "https://www.kevinsheppard.com/files/teaching/python/notes/code_from_notes.zip",
+     "bytes": 7535895,
+     "sha256": "4eecfdd6fb1e5d2f26141eb69191234a24cce671fafca931d136c4e8fafbbff3"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.14.4/statsmodels/datasets/statecrime/statecrime.csv",
+     "bytes": 2369,
+     "sha256": "73c8aaa12272cbd33a09d0ffcda01a835f2f0916a16aaed54732efa312430688"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.14.4/statsmodels/datasets/star98/star98.csv",
+     "bytes": 65277,
+     "sha256": "fd1fbb29b5356c38c422be100b94c13ac3f99f68330f020b493342a86f9b4c49"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/statsmodels/statsmodels/v0.14.4/statsmodels/datasets/sunspots/sunspots.csv",
+     "bytes": 2944,
+     "sha256": "f67889b1d9002cd5227f0e0ef54e35b419cdd85a31279adef6f73fb41e5c0a9b"
+    }
+   ]
+  },
   "shumway-stoffer-time-series-data-analysis": {
    "module": "tsda_data.py",
    "files": [
@@ -3106,6 +3366,186 @@
      "url": "https://eml.berkeley.edu/Software/source_code/train_mxlhb_06.zip",
      "bytes": 63157,
      "sha256": "3a33f529e57685750aa067459a6780f9fe018aa5f57c77416924f7533f893502"
+    }
+   ]
+  },
+  "tsay-analysis-financial-time-series": {
+   "module": "af_data.py",
+   "files": [
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-ibm3dx7008.txt",
+     "bytes": 461042,
+     "sha256": "3c86fad53a40c0686c4d676687ec92d54b4917712bafbb13ca8af7626a861ced"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-intc7208.txt",
+     "bytes": 218319,
+     "sha256": "8056237f2f1f516ef68112848c2fcae28cc1c503daa90d17a92dce82a902b977"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-3m7008.txt",
+     "bytes": 236299,
+     "sha256": "9a2c264e4f89d90da03cee02bb4a75064361a9591236ad4289b45d41ade727ce"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-msft8608.txt",
+     "bytes": 138067,
+     "sha256": "07436b60642d87a49682b9a96a900f8280b2aa1750b9763f5dc7dfbb32084dc3"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-c8608.txt",
+     "bytes": 134228,
+     "sha256": "207428f07f6a4a501611feef970ad296373ec9d5d17ff46f04c07fae7a87179b"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-ibm3dx2608.txt",
+     "bytes": 65804,
+     "sha256": "9abf535eaa6439cf1068b0c5f984d8e00e083a38e281a7c06f7c77a95bb4af34"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-intc7308.txt",
+     "bytes": 10388,
+     "sha256": "0a62716bdbb0b1587b1ac360ee521c97c253163c46c88073ddad6b86106ea7c5"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-3m4608.txt",
+     "bytes": 18140,
+     "sha256": "740a70895c43ffb44e7f378eb83f53f259860bcbc406b1322a962306f59de2b9"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-msft8608.txt",
+     "bytes": 6572,
+     "sha256": "7c4c6a215c4fc520718bcc22e4b4f0292b26fa690436bddb4521e3916bbf0fba"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-c8608.txt",
+     "bytes": 6403,
+     "sha256": "073850e46fcd83cfecff90586090cdc6b0952eef2eea894d40f33215243473b0"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/dgnp82.txt",
+     "bytes": 2112,
+     "sha256": "281d7d30184cf1164fe40e771b834dedcffd0e3d6e2aec5d5ca78873493bf6c4"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/q-gdp4708.txt",
+     "bytes": 4978,
+     "sha256": "35b533b461296d5b07bb240dbee273321b3820495f4f50eb7fb635cac21718a6"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-sp55008.txt",
+     "bytes": 938435,
+     "sha256": "d4c6eb40fd244a3d24e4fbd0e62e9922f7eefe11d5b6a819b99ea44fd82d366e"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/q-jnj.txt",
+     "bytes": 571,
+     "sha256": "b937dd23c9647d48335f79ee4fc909be377f611db57e86d3fc38242d9d5faa5a"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-deciles08.txt",
+     "bytes": 30485,
+     "sha256": "080164540804309c1dab7aa621cbe920a2c4538c402b78f40a71e7fee6d31aef"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/w-gs1yr.txt",
+     "bytes": 44424,
+     "sha256": "2f272b62320fcc0207a2b373d8dcab73a0158e6c25b2b98d5259bfc20fa4f705"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/w-gs3yr.txt",
+     "bytes": 44425,
+     "sha256": "d831be1168f593d88ea5eb997f64979dee8c9068231f628209395a2c49001d03"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/sp500.dat",
+     "bytes": 8712,
+     "sha256": "222d6e5eaa5c83af7ceeb198c995f591ce82c9d0a4871da34c2382b3c65e4d5a"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-ibmvwew2697.txt",
+     "bytes": 44975,
+     "sha256": "5df3d0263ede542d43feb93954154e243612d78a98d994f56c5845a60d604d09"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-ibmvwewsp2603.txt",
+     "bytes": 53405,
+     "sha256": "9276c43021ac68f03bdfc077583b6b405268b0de992201b974a637e87d21d33e"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/q-gnp4791.txt",
+     "bytes": 2112,
+     "sha256": "281d7d30184cf1164fe40e771b834dedcffd0e3d6e2aec5d5ca78873493bf6c4"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-ibmy98.txt",
+     "bytes": 5544,
+     "sha256": "093fc429741d7ad06f0904c3a311e9a29b4de4cf20e6b086a04a0ec085d1562e"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-ibm6298.txt",
+     "bytes": 193016,
+     "sha256": "c13177d38b1d0bdd915e65a79690431a4c58780e85fd0cea2ec390c5caa48227"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-ibmln98wm.txt",
+     "bytes": 165420,
+     "sha256": "404fe4abd139abfb8d7942dde01401c043390431c6d0504bbd8b28ad899b4eb4"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-ibml25x.txt",
+     "bytes": 312460,
+     "sha256": "4ca46af4deec67b3f623acc67bb1874ff05f0ddf353ff69ffe46b86a18e8d577"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-ibmsp2608.txt",
+     "bytes": 37881,
+     "sha256": "15641733cdad42730d29f11af771b4b941337b273b88a53f9fecb9cdada1e396"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-gs1n3-5301.txt",
+     "bytes": 12628,
+     "sha256": "438da622c33380d5833b9f4cfcc068fdcccdc1bd3c2b71fd67e894b4f7acbd22"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/w-tb3n6ms.txt",
+     "bytes": 64368,
+     "sha256": "9c8af4c7837b10dd028e9313c97921d26a8bec5b21d25af7306ed69352b9fe25"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/sp5may.dat",
+     "bytes": 197732,
+     "sha256": "23235986bb91fec5562d0bf34d47001a72fcdc8ef9ab2c91d2e34b1733f04f11"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-bhp0206.txt",
+     "bytes": 43269,
+     "sha256": "e90bf289b0a3bbdbfcc3129a788bf4c9a7178b776baa0d68be33cbe3f358a1fa"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/d-vale0206.txt",
+     "bytes": 43138,
+     "sha256": "717511f82f5023209e54e7660ab735a060f64c7db0c28a893c688722ff10c59b"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-fac9003.txt",
+     "bytes": 16729,
+     "sha256": "8bf781d7fa439b947b2035b2de008dd66e437e2668808609bf6332891bff7139"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-5clog-9008.txt",
+     "bytes": 10781,
+     "sha256": "6e9ab38bfb7f63b7c2bad3469b93ca17ed6ce990b7e1e0bb8a216c246cdc53f2"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/m-bnd.txt",
+     "bytes": 35545,
+     "sha256": "a4dafee0195d7fb254c5250ade8309d3728d109c8b1c146095faf3da64c5656a"
+    },
+    {
+     "url": "https://faculty.chicagobooth.edu/-/media/faculty/ruey-s-tsay/teaching/fts3/aa-3rv.txt",
+     "bytes": 10540,
+     "sha256": "f8295c14e9edd349a5ab7799e88acb68d37f9fef17fcaab2eea9f53c86667912"
     }
    ]
   },

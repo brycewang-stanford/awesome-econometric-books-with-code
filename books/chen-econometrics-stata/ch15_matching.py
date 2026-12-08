@@ -196,8 +196,10 @@ print(f"{outside.sum()} observations outside the caliper (all controls); "
 # `tebalance summarize` reports standardized differences
 # $(\bar x_1 - \bar x_0)/\sqrt{(s_1^2 + s_0^2)/2}$ and variance ratios
 # $s_1^2/s_0^2$ in the raw and in the matched sample. The raw columns are
-# `sp.balance_diagnostics(...).table["smd_raw"]` and
-# `sp.bal_tab(...)`'s `vr_un`. For the matched sample both use the matching
+# `sp.balance_diagnostics(...).table["smd_raw"]` and the variance ratio of
+# `sp.balance_diagnostics` with all weights 1 (`sp.bal_tab`'s `vr_un` follows
+# cobalt and leaves binary covariates out, which `tebalance` does not).
+# For the matched sample both use the matching
 # weights (`_weight`, each control counted as often as it is used, divided
 # by the number of neighbours), but `sp.balance_diagnostics` computes the
 # weighted variances with the reliability-weight denominator
@@ -208,16 +210,17 @@ print(f"{outside.sum()} observations outside the caliper (all controls); "
 # %%
 w = md["_weight"].fillna(0).to_numpy(float)
 bd = sp.balance_diagnostics(md, treatment="treat", covariates=cov, weights=w).table
-bt = sp.bal_tab(md, treat="treat", covariates=cov, weights=w, binary="std").table
+bd1 = sp.balance_diagnostics(md, treatment="treat", covariates=cov, weights=np.ones(len(md))).table
 vals = {}
 for v in cov:
     vals.update({f"sd_raw_{v}": bd.loc[v, "smd_raw"], f"sd_m_{v}": bd.loc[v, "smd_weighted"],
-                 f"vr_raw_{v}": bt.loc[v, "vr_un"], f"vr_m_{v}": bd.loc[v, "variance_ratio_weighted"]})
+                 f"vr_raw_{v}": bd1.loc[v, "variance_ratio_weighted"],
+                 f"vr_m_{v}": bd.loc[v, "variance_ratio_weighted"]})
 sec15_6_tebalance = scalars(**vals)
 sec15_6_tebalance_size = scalars(n_raw=len(md), n_matched=w.sum(), t_raw=treated.sum(),
                                  t_matched=w[treated].sum())
 print(pd.DataFrame({"std diff raw": bd["smd_raw"], "std diff matched": bd["smd_weighted"],
-                    "var ratio raw": bt["vr_un"], "var ratio matched": bd["variance_ratio_weighted"]}
+                    "var ratio raw": bd1["variance_ratio_weighted"], "var ratio matched": bd["variance_ratio_weighted"]}
                    ).round(4))
 
 # %% [markdown]

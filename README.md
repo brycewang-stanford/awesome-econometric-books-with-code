@@ -26,21 +26,21 @@
 </div>
 
 本仓库包含两部分内容。第一部分是一份计量经济学教材清单，收录 97 本提供
-**Python、R、Stata 等语言** 代码的教材，其中 92 本在本仓库有各自的目录。第二部分是其中 91 本教材的
+**Python、R、Stata 等语言** 代码的教材，其中 96 本在本仓库有对应的目录。第二部分是其中 96 本教材的
 Python 复现：每本书的例题都用
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 重新计算，并与
 Stata 18 的输出逐个数字比较，比较对象包括系数、标准误、检验统计量和样本量 N。
 另有 1 本教材（Khandker 等，*Handbook on Impact Evaluation*）的复现代码已写好，数据须在世界银行网站同意使用条款后下载，尚未与 Stata 核对，见[教材清单](#教材清单)。
 
-<p align="center"><a href="#复现结果"><img src="images/covers-wall.jpg" alt="本仓库复现的 91 本教材的封面" width="760"></a></p>
-<p align="center"><sub>本仓库复现的 91 本教材。点击图片查看各书的复现结果。</sub></p>
+<p align="center"><a href="#复现结果"><img src="images/covers-wall.jpg" alt="本仓库复现的 96 本教材的封面" width="760"></a></p>
+<p align="center"><sub>本仓库复现的 96 本教材。点击图片查看各书的复现结果。</sub></p>
 
 计量经济学教学以 Stata 和 R 为主。本仓库检验的问题是：用 Python 完整地重做
-一本教材，能否得到与原书相同的数值结果。在已完成核对的 91 本教材的
-18,326 个比较结果中，
-17,590 个（96.0%）与 Stata 的相对误差不超过 10⁻⁴；若计入相对误差
+一本教材，能否得到与原书相同的数值结果。在已完成核对的 96 本教材的
+18,815 个比较结果中，
+18,058 个（96.0%）与 Stata 的相对误差不超过 10⁻⁴；若计入相对误差
 不超过 10⁻² 的结果和蒙特卡洛误差范围内一致的模拟结果，这一比例为
-98.5%。其余 280 个差异逐一记录了原因，消除这些差异的计划见[路线图](#路线图)。
+98.5%。其余 285 个差异逐一记录了原因，消除这些差异的计划见[路线图](#路线图)。
 
 ```python
 import statspai as sp
@@ -112,7 +112,7 @@ print(ex15_1.summary())
 | [Chan, Koop, Poirier and Tobias, *Bayesian Econometric Methods*, 2nd ed. (2019)](books/chan-koop-bayesian-methods/) | 37 | 29 | 0 | 0 | 8 |
 | ***因果推断与政策评估*** | | | | | |
 | [Cunningham, *Causal Inference: The Mixtape* (2021)](books/causal-inference-mixtape/) | 312 | 312 | 0 | 0 | – |
-| [Huntington-Klein, *The Effect*, 2nd ed. (2025)](books/the-effect/) | 142 | 141 | 0 | 1 | – |
+| [Huntington-Klein, *The Effect*, 2nd ed. (2025)](books/the-effect/) | 143 | 142 | 0 | 1 | – |
 | [Facure, *Causal Inference for the Brave and True*](books/facure-brave-and-true/) | 204 | 200 | 4 | 0 | – |
 | [Facure, *Causal Inference in Python* (2023)](books/facure-causal-inference-in-python/) | 151 | 150 | 1 | 0 | – |
 | [Angrist and Pischke, *Mostly Harmless Econometrics* (2009)](books/mostly-harmless-econometrics/) | 1,379 | 1,376 | 2 | 1 | – |
@@ -135,6 +135,7 @@ print(ex15_1.summary())
 | [Molak, *Causal Inference and Discovery in Python* (2023)](books/molak-causal-discovery-python/) | 43 | 43 | 0 | 0 | – |
 | [van der Laan et al., *Targeted Learning in R*](books/tlverse-targeted-learning/) | 24 | 23 | 0 | 1 | – |
 | [Gertler, Martinez, Premand, Rawlings and Vermeersch, *Impact Evaluation in Practice*, 2nd ed. (2016)](books/gertler-impact-evaluation-practice/) | 60 | 60 | 0 | 0 | – |
+| [Cunningham, *Causal Inference: The Remix* (2026)](books/causal-inference-remix/) | 212 | 207 | 0 | 0 | 5 |
 | ***微观计量与面板数据*** | | | | | |
 | [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 908 | 864 | 13 | 30 | 1 |
 | [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 121 | 0 | 1 | – |
@@ -164,6 +165,7 @@ print(ex15_1.summary())
 | [Cryer and Chan, *Time Series Analysis with Applications in R*, 2nd ed. (2008)](books/cryer-chan-time-series/) | 113 | 111 | 0 | 2 | – |
 | [Hamilton, *Time Series Analysis* (1994)](books/hamilton-time-series/) | 93 | 88 | 3 | 2 | – |
 | [Enders, *Applied Econometric Time Series*, 4th ed.](books/enders-applied-time-series/) | 272 | 261 | 6 | 5 | – |
+| [Tsay, *Analysis of Financial Time Series*, 3rd ed. (2010)](books/tsay-analysis-financial-time-series/) | 95 | 86 | 5 | 4 | – |
 | ***金融计量经济学*** | | | | | |
 | [Brooks, *Introductory Econometrics for Finance*, 4th ed. (2019)](books/brooks-econometrics-for-finance/) | 127 | 120 | 4 | 3 | – |
 | [Ruppert and Matteson, *Statistics and Data Analysis for Financial Engineering*, 2nd ed. (2015)](books/ruppert-matteson-sdafe/) | 122 | 106 | 4 | 12 | – |
@@ -178,16 +180,37 @@ print(ex15_1.summary())
 | [Kohler, Kreuter and Haensch, *Data Analysis Using Stata*, 4th ed.](books/kohler-kreuter-data-analysis-stata/) | 156 | 156 | 0 | 0 | – |
 | [McNulty, *Handbook of Regression Modeling in People Analytics*, 2nd ed.](books/mcnulty-people-analytics/) | 99 | 75 | 5 | 6 | 13 |
 | [Bivand, Pebesma and Gómez-Rubio, *Applied Spatial Data Analysis with R*, 2nd ed. (2013)](books/bivand-applied-spatial-data-r/) | 57 | 50 | 3 | 2 | 2 |
-| **合计（91 本）** | **18,326** | **17,590** | **262** | **280** | **194** |
+| [Sargent and Stachurski, *QuantEcon Lectures*](books/quantecon-lectures/) | 38 | 38 | 0 | 0 | – |
+| [Gelman, Hill and Vehtari, *Regression and Other Stories* (2020)](books/gelman-hill-vehtari-ros/) | 84 | 79 | 0 | 0 | 5 |
+| [Sheppard, *Introduction to Python for Econometrics, Statistics and Data Analysis*, 5th ed. (2021)](books/sheppard-python-econometrics/) | 59 | 57 | 1 | 1 | – |
+| **合计（96 本）** | **18,815** | **18,058** | **268** | **285** | **204** |
 
 每本书的目录下有逐章的 Python 脚本、已运行的 notebook、对应的 Stata do 文件、
 原书自带的代码（`original/`）和完整的一致性报告（`parity/PARITY.md`）。
 
+### 数据须手动获取、暂时跳过的部分
+
+下列教材或章节的数据不能自动下载：有的要注册账号或同意使用条款后手动下载，有的不公开。
+这些部分暂时跳过，不计入上表；标"可手动下载"的，数据放入该书 README 写明的缓存目录后即可补跑。
+
+| 教材 | 跳过的内容 | 数据 | 获取方式 |
+|---|---|---|---|
+| [Khandker, Koolwal and Samad, *Handbook on Impact Evaluation* (2010)](books/khandker-impact-evaluation-handbook/) | 全书（第 12–16 章）；代码和 do 文件已写好 | 世界银行微观数据库 study 436 的孟加拉国小额信贷数据 | 可手动下载：登录并同意使用条款 |
+| [Jones, Rice, Bago d’Uva and Balia, *Applied Health Economics* (2012)](books/jones-applied-health-economics/) | 第 4 章、第 11 章 | SHARE、欧洲共同体住户面板（ECHP） | 可手动下载：须注册为数据用户 |
+| [Baltagi, *Econometric Analysis of Panel Data* (2021)](books/baltagi-panel-data/) | 表 5.8、7.4、8.6–8.7、11.1–11.2 | OECD 失业面板、对外援助数据、民主面板、劳动参与数据 | 表 11.1–11.2 可手动下载（openICPSR 登录）；其余没有公开副本 |
+| [Verbeek, *A Guide to Modern Econometrics* (2017)](books/verbeek-modern-econometrics/) | 只在第 5 版出现的 12 个数据集（`capm5`、`madoff` 等）的例题 | Wiley 第 5 版配套数据 | 可手动下载：须 Wiley 教师账号 |
+| [Angrist and Pischke, *Mastering 'Metrics* (2014)](books/mastering-metrics/) | 第 2 章；表 1.5–1.6、3.1–3.2 | Oregon 医疗保险实验；Dale–Krueger 升学数据；KIPP 抽签数据 | 表 1.5–1.6 可手动下载（NBER 登录）；其余不公开 |
+| [Angrist and Pischke, *Mostly Harmless Econometrics* (2009)](books/mostly-harmless-econometrics/) | 表 3.2.1、3.3.1、4.1.3、4.4.2–4.4.3、4.6.1、5.2.3 | NLSY；只有 SAS 格式的人口普查摘录；失效链接 | 不公开或无法取得 |
+| [Adams, *Learning Microeconometrics with R* (2021)](books/adams-learning-microeconometrics-r/) | 第 3、6、7 章中的部分例题 | Dominick's 扫描数据、NFL 逐场数据、储蓄实验 | 不公开 |
+| [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | 第 6 章 Nevo 谷物需求、第 9 章 JTPA | Nevo 数据、`jtpa2.dta` | 不公开 |
+
+尚未建立目录的 *Tidy Finance* 主要使用 WRDS 的 CRSP 和 Compustat 数据（须订阅），暂不复现。
+
 ## 路线图
 
-截至 2026 年 12 月，91 本教材的 18,326 个比较结果中"一致" 17,590 个（96.0%），"接近" 262 个，
-蒙特卡洛 194 个，"不同" 280 个。下面的分类针对首批 49 本教材的 191 个"不同"；
-2026 年 12 月新增的 42 本教材的 89 个"不同"，原因写在各书的 `parity/PARITY.md` 中，
+截至 2026 年 12 月，96 本教材的 18,815 个比较结果中"一致" 18,058 个（96.0%），"接近" 268 个，
+蒙特卡洛 204 个，"不同" 285 个。下面的分类针对首批 49 本教材的 191 个"不同"；
+2026 年 12 月新增的 47 本教材的 94 个"不同"，原因写在各书的 `parity/PARITY.md` 中，
 发现的 StatsPAI 问题按书汇总在 [`StatsPAI-problems/`](StatsPAI-problems/)，尚未归入下表。
 逐项阅读首批各书 `parity/PARITY.md` 的说明后，191 个"不同"按原因分为五类：
 
@@ -226,10 +249,11 @@ print(ex15_1.summary())
 
 ### 里程碑 4：持续核对与扩展
 
-- [ ] 逐项复查 262 个"接近"，把由收敛标准造成的差异收紧到"一致"
-- [ ] 每次 StatsPAI 发布后重跑全部 91 本，更新本页的数字（CI 已对每本书运行 `tools/compare.py`）
+- [ ] 逐项复查 268 个"接近"，把由收敛标准造成的差异收紧到"一致"
+- [ ] 每次 StatsPAI 发布后重跑全部 96 本，更新本页的数字（CI 已对每本书运行 `tools/compare.py`）
 - [x] 为已整理好数据和原书代码的 43 本教材编写 StatsPAI 复现，并与 Stata 核对（42 本已核对；Khandker 等的代码已写好，待下载世界银行数据后核对）
-- [ ] 把新增 42 本的 89 个"不同"按上表的五类原因归类，并入里程碑 1–3
+- [ ] 把新增 47 本的 94 个"不同"按上表的五类原因归类，并入里程碑 1–3
+- [ ] 手动下载数据后补跑[暂时跳过的部分](#数据须手动获取暂时跳过的部分)（Khandker 全书，Jones、Baltagi、Verbeek、Mastering 'Metrics 的部分章节）
 - [ ] 把[待收录清单](#待收录清单)中的教材加入复现
 
 ## StatsPAI
@@ -287,7 +311,7 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 
 "代码"一列给出教材配套代码所用的语言和链接；"免费在线"表示全书可免费在线阅读；
 最后一列链接本仓库的复现，并给出与 Stata 一致的结果数和比较的结果总数。
-标为“代码已写好，待下载数据”的 Khandker、Koolwal 和 Samad 的 *Handbook on Impact Evaluation*
+标为“⏸ 代码已写好，待手动下载数据”的 Khandker、Koolwal 和 Samad 的 *Handbook on Impact Evaluation*
 已有 StatsPAI 复现和 Stata do 文件，但该书数据须在世界银行微观数据网站同意使用条款后下载，
 因此尚未与 Stata 核对；下载和核对步骤见[该书目录](books/khandker-impact-evaluation-handbook/)的 README。
 
@@ -344,15 +368,15 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | [*Causal Mediation Analysis*](https://causalmedanalysis.github.io/) (2026) | Wodtke, Zhou | [作者的 R、Stata 复现程序及配套数据](https://github.com/causalMedAnalysis/repFiles) |  | [44 / 44](books/wodtke-zhou-causal-mediation/) |
 | [*Design of Observational Studies*](https://link.springer.com/book/10.1007/978-3-030-46405-9) (2e, 2020) | Rosenbaum | [作者的 DOS2 包：R 代码、数据与例题](https://cran.r-project.org/package=DOS2) |  | [52 / 52](books/rosenbaum-design-observational-studies/) |
 | [*Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction*](https://doi.org/10.1017/CBO9781139025751) (2015) | Imbens, Rubin | [Matsuura 对第 10.7 节的 R/Stan 复现与 CSV 数据](https://github.com/MatsuuraKentaro/reproducing_references/tree/main/Imbens_and_Rubin_2015/chap10) |  | [39 / 45](books/imbens-rubin-causal-inference/) |
-| [*Handbook on Impact Evaluation: Quantitative Methods and Practices*](https://doi.org/10.1596/978-0-8213-8028-4) (2010) | Khandker, Koolwal, Samad | [世界银行的 Stata 习题程序与孟加拉国小额信贷数据](https://microdata.worldbank.org/index.php/catalog/436) | 是 | [代码已写好，待下载数据](books/khandker-impact-evaluation-handbook/) |
+| [*Handbook on Impact Evaluation: Quantitative Methods and Practices*](https://doi.org/10.1596/978-0-8213-8028-4) (2010) | Khandker, Koolwal, Samad | [世界银行的 Stata 习题程序与孟加拉国小额信贷数据](https://microdata.worldbank.org/index.php/catalog/436) | 是 | [⏸ 代码已写好，待手动下载数据](books/khandker-impact-evaluation-handbook/) |
 | [*Research Design in the Social Sciences: Declaration, Diagnosis, and Redesign*](https://book.declaredesign.org/) (2023) | Blair, Coppock, Humphreys | [作者的 rdss 包：R 辅助函数与配套数据](https://declaredesign.org/r/rdss/) | 是 | [157 / 157](books/blair-coppock-humphreys-research-design/) |
 | [*Causal Inference and Discovery in Python*](https://github.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python) (2023) | Molak | [出版社章节笔记本使用的数据目录](https://github.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/tree/main/data) |  | [43 / 43](books/molak-causal-discovery-python/) |
 | [*Targeted Learning in R*](https://tlverse.org/tlverse-handbook/) (在线草稿) | van der Laan, Coyle, Hejazi, Malenica, Phillips, Hubbard | [作者的 R 源码](https://github.com/tlverse/tlverse-handbook) · [案例数据](https://tlverse.org/tlverse-handbook/example-datasets.html) | 是 | [23 / 24](books/tlverse-targeted-learning/) |
 | [*Impact Evaluation in Practice*](https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice) (2e, 2016) | Gertler, Martinez, Premand, Rawlings, Vermeersch | [世界银行 HISP 案例（Stata 与数据）](https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice) · [Beiser-McGrath 的 R 改写](https://lfbeisermcgrath.github.io/rimpactevaluation/) · [HISP 案例数据](https://raw.githubusercontent.com/lfbeisermcgrath/rimpactevaluation/master/data/evaluation.dta) | 是 | [60 / 60](books/gertler-impact-evaluation-practice/) |
 | [*Causal Inference: The Mixtape*](https://mixtape-1ed.netlify.app/) (第 1 版，2021) | Cunningham | Python, R, Stata: [代码与数据](https://github.com/scunning1975/mixtape) | 是 | [312 / 312](books/causal-inference-mixtape/) |
-| [*Causal Inference: The Remix*](https://mixtape.scunning.com/) （*The Mixtape* 第 2 版，Yale University Press, 2026） | Cunningham | R, Stata：写在[各章正文](https://mixtape.scunning.com/)中；[数据](https://github.com/scunning1975/mixtape)（RD 一章另用 [causal-inference-class](https://github.com/scunning1975/causal-inference-class)） | 是（在线版仍在修订） |  |
-| [*The Effect: An Introduction to Research Design and Causality*](https://doi.org/10.1201/9781003226055) (第 1 版，2021) | Nick Huntington-Klein | Python, R, Stata: [数据](https://github.com/NickCH-K/causaldata) |  |  |
-| [*The Effect: An Introduction to Research Design and Causality*](https://theeffectbook.net/) (第 2 版，2025) | Nick Huntington-Klein | Python, R, Stata: [章节代码](https://theeffectbook.net/ch-PartialIdentification.html)、[数据](https://github.com/NickCH-K/causaldata) | 是 | [141 / 142](books/the-effect/) |
+| [*Causal Inference: The Remix*](https://mixtape.scunning.com/) （*The Mixtape* 第 2 版，Yale University Press, 2026） | Cunningham | R, Stata：写在[各章正文](https://mixtape.scunning.com/)中；[数据](https://github.com/scunning1975/mixtape)（RD 一章另用 [causal-inference-class](https://github.com/scunning1975/causal-inference-class)） | 是（在线版仍在修订） | [207 / 212](books/causal-inference-remix/) |
+| [*The Effect: An Introduction to Research Design and Causality*](https://doi.org/10.1201/9781003226055) (第 1 版，2021) | Nick Huntington-Klein | Python, R, Stata: [数据](https://github.com/NickCH-K/causaldata) |  | [第 1 版：由第 2 版的复现覆盖](books/the-effect/) |
+| [*The Effect: An Introduction to Research Design and Causality*](https://theeffectbook.net/) (第 2 版，2025) | Nick Huntington-Klein | Python, R, Stata: [章节代码](https://theeffectbook.net/ch-PartialIdentification.html)、[数据](https://github.com/NickCH-K/causaldata) | 是 | [142 / 143](books/the-effect/) |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | Python: [代码](https://github.com/matheusfacure/python-causality-handbook) | 是 | [200 / 204](books/facure-brave-and-true/) |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | Python: [代码](https://github.com/matheusfacure/causal-inference-in-python-code) |  | [150 / 151](books/facure-causal-inference-in-python/) |
 | [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | Stata: [官方](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), Python, R, Stata: [社区版](https://github.com/vikjam/mostly-harmless-replication) |  | [1,376 / 1,379](books/mostly-harmless-econometrics/) |
@@ -392,7 +416,7 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | [*Forecasting: Principles and Practice*](https://otexts.com/fpp3/) (3e) · [*the Pythonic Way*](https://otexts.com/fpppy/) (2025) | Hyndman, Athanasopoulos (+ Garza, Challu, Mergenthaler, Olivares) | R: [fpp3](https://github.com/robjhyndman/fpp3) · Python | 是 | [114 / 119](books/hyndman-fpp-pythonic/) |
 | [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | R: [astsa](https://github.com/nickpoison/astsa) |  | [82 / 84](books/shumway-stoffer-time-series/) |
 | [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | Stata: [数据](https://www.stata-press.com/data/itsus1r.html) |  | [329 / 335](books/becketti-time-series-stata/) |
-| [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | R |  |  |
+| [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | R |  | [86 / 95](books/tsay-analysis-financial-time-series/) |
 | [*Time Series: A Data Analysis Approach Using R*](https://www.routledge.com/Time-Series-A-Data-Analysis-Approach-Using-R/Shumway-Stoffer/p/book/9781041031642) (2e, 2026) | Shumway, Stoffer | [作者的 astsa 包：R 脚本与数据集](https://cran.r-project.org/package=astsa) |  | [119 / 123](books/shumway-stoffer-time-series-data-analysis/) |
 | [*Multivariate Time Series Analysis with R and Financial Applications*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/multivariate-time-series-analysis-with-r-and-financial-applications) (2014) | Tsay | [MTS 包；作者书页另提供分章数据与部分 R 命令](https://cran.r-project.org/package=MTS) |  | [105 / 106](books/tsay-multivariate-time-series/) |
 | [*Bayesian Inference in Dynamic Econometric Models*](https://academic.oup.com/book/6350) | Bauwens, Lubrano, Richard | [作者提供的部分 ARCH、货币需求与进口需求例题程序和数据](https://perso.uclouvain.be/luc.bauwens/Bayes/bayesian.htm) |  | [27 / 27](books/bauwens-bayesian-dynamic/) |
@@ -411,7 +435,7 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | [*Financial Risk Modelling and Portfolio Optimisation with R*](https://bpfaff.r-universe.dev/FRAPO) (2e) | Pfaff | [作者的 FRAPO 包：R 示例与金融数据集](https://cran.r-project.org/package=FRAPO) |  | [61 / 68](books/pfaff-financial-risk-modelling/) |
 | [*Introduction to Computational Finance and Financial Econometrics with R*](https://bookdown.org/compfinezbook/introFinRbook/) | Zivot | [在线草稿，含 R 示例与股票收益率案例数据](https://bookdown.org/compfinezbook/introFinRbook/Return-Calculations.html) | 是 | [96 / 96](books/zivot-computational-finance/) |
 | [*Financial Risk Forecasting*](https://www.financialriskforecasting.com/) (2011) | Daníelsson | [官方 R、MATLAB、Python、Julia 代码与配套数据](https://www.financialriskforecasting.com/book-code/) |  | [51 / 54](books/danielsson-financial-risk-forecasting/) |
-| [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [代码](https://github.com/tidy-finance/website) | 是 |  |
+| [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [代码](https://github.com/tidy-finance/website) | 是 | ⏸ 数据须 WRDS 订阅，暂不复现 |
 | [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | R |  | [106 / 122](books/ruppert-matteson-sdafe/) |
 | [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | R |  | [86 / 105](books/tsay-financial-data-r/) |
 
@@ -419,13 +443,13 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 
 | 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
-| [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | Python: [代码](https://github.com/bashtage/python-introduction) | 是 |  |
+| [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | Python: [代码](https://github.com/bashtage/python-introduction) | 是 | [57 / 59](books/sheppard-python-econometrics/) |
 | [*Data Analysis Using Stata*](https://www.stata-press.com/data/daus4.html) (4e) | Kohler, Kreuter, Haensch | [出版社的 Stata 程序与数据（ZIP）](https://www.stata-press.com/data/daus4/daus4.zip) |  | [156 / 156](books/kohler-kreuter-data-analysis-stata/) |
 | [*Handbook of Regression Modeling in People Analytics*](https://peopleanalytics-regression-book.org/) (2e) | McNulty | [章节含 R 与 Python 示例；配套数据包](https://cran.r-project.org/package=peopleanalyticsdata) | 是 | [75 / 99](books/mcnulty-people-analytics/) |
 | [*Coding for Economists*](https://aeturrell.github.io/coding-for-economists/) | Turrell | Python | 是 | [99 / 102](books/turrell-coding-for-economists/) |
-| [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | Python, Julia | 是 |  |
+| [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | Python, Julia | 是 | [38 / 38](books/quantecon-lectures/) |
 | [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | Python, R: [ISLP](https://github.com/intro-stat-learning/ISLP) | 是 | [89 / 90](books/islp-statistical-learning/) |
-| [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | R, Stan | 是 |  |
+| [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | R, Stan | 是 | [79 / 84](books/gelman-hill-vehtari-ros/) |
 | [*Applied Spatial Data Analysis with R*](https://link.springer.com/book/10.1007/978-1-4614-7618-4) (2e, 2013) | Bivand, Pebesma, Gómez-Rubio | [作者按章提供的第 2 版数据包和 R 脚本](https://asdar-book.org/) |  | [50 / 57](books/bivand-applied-spatial-data-r/) |
 | [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | Python: [代码](https://github.com/gdsbook/book) | 是 | [29 / 41](books/rey-geographic-data-science/) |
 

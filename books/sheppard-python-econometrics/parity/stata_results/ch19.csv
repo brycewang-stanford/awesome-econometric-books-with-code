@@ -1,0 +1,21 @@
+id,term,b,se
+sec19_3_moments,n,                 1000,0
+sec19_3_moments,mean,-.0077070477203781997,0
+sec19_3_moments,median,-.0055615104972037456,0
+sec19_3_moments,variance, .9946878409446187064,0
+sec19_3_moments,skewness,-.0438394002258995011,0
+sec19_3_moments,kurtosis, 3.068593561143917015,0
+sec19_3_linregress,x10, 1.380975414469109097, .3269894996264325893
+sec19_3_linregress,_cons, .0111199602398776992, .3834277954323184745
+sec19_3_linregress,_N,                   10,
+sec19_3_pearson,corr, .8308777884279734405,0
+sec19_3_pearson,p, .0029027278561767002,0
+sec19_3_linregress_fit,r2, .6903578993029608757,0
+sec19_3_linregress_fit,p, .0029027278561767002,0
+sec19_3_spearman,corr, .2121212121212121271,0
+sec19_3_spearman,p, .5563057751029296671,0
+sec19_3_kendall,tau_a, .5999999999999999778,0
+sec19_3_kendall,tau_b, .5999999999999999778,0
+sec19_3_kendall,score,                   27,0
+sec19_3_kendall,se_score, 11.18033988749894903,0
+sec19_3_kendall,p, .0200446686226274373,0

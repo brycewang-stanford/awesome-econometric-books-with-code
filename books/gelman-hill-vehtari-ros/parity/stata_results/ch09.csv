@@ -1,0 +1,11 @@
+id,term,b,se
+sec9_1_hibbs_predict,linpred, 52.36870412557465926,0
+sec9_1_hibbs_predict,se_linpred,  .943524916787248924,0
+sec9_1_hibbs_predict,sd_predict, 3.879764573625297253,0
+sec9_2_sexratio_lm,x,                  1.5, 1.374772708486752038
+sec9_2_sexratio_lm,_cons, 49.39999999999999858, 1.944222209522358025
+sec9_2_sexratio_lm,_N,                    5,
+sec9_3_sexratio_bayes,x, .0352190866599183597, .0017034799430440278
+sec9_3_sexratio_bayes,_cons, 48.84266941701206122, .0043572167929180009
+sec9_3_sexratio_bayes,sigma2, 25.72058035356198147, .4226731712779268624
+sec9_3_sexratio_bayes,_N,                    5,

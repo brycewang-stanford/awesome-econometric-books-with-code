@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**141 ✅ · 0 ⚠️ · 1 ❌**
+**142 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch04_describing_relationships
 
@@ -41,8 +41,9 @@ relative differences over the terms of the example (constant included).
 | `ex13_8_logit` | EconometricResults | 2 | 1.1e-09 | 3.0e-08 | 27178 | ✅ |  |
 | `ex13_9_logit_margins` | Fit | 1 | 3.0e-10 | 3.1e-08 |  | ✅ |  |
 | `ex13_10_hc3` | EconometricResults | 3 | 2.1e-13 | 5.1e-09 | 27178 | ✅ |  |
+| `ex13_10_robust1e` | EconometricResults | 3 | 2.1e-13 | 1.3e-08 | 27178 | ✅ |  |
 | `ex13_11_newey` | EconometricResults | 2 | 1.1e-06 | 6.6e-07 | 10 | ✅ |  |
-| `ex13_12_cluster` | EconometricResults | 3 | 2.1e-13 | 3.6e-10 | 27178 | ✅ |  |
+| `ex13_12_cluster` | EconometricResults | 3 | 2.1e-13 | 3.4e-10 | 27178 | ✅ |  |
 | `ex13_13_aweight` | EconometricResults | 2 | 1.9e-07 | 7.4e-09 | 1618 | ✅ |  |
 | `ex13_14_postlasso` | EconometricResults | 9 | 1.0e-07 | 5.2e-08 | 27178 | ✅ |  |
 

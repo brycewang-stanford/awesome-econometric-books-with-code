@@ -27,8 +27,8 @@
 
 This repository has two parts. The first is a curated list of 97
 econometrics textbooks that come with code in **Python, R, Stata and other languages**;
-92 of them have a folder in this repository. The
-second is a Python replication of 91 of these books: the examples of
+96 of them have a folder in this repository. The
+second is a Python replication of 96 of these books: the examples of
 each book are recomputed with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and compared with
 the output of Stata 18 number by number — coefficients, standard errors, test
@@ -37,17 +37,17 @@ For one more book (Khandker et al., *Handbook on Impact Evaluation*) the
 replication is written, but its data must be downloaded from the World Bank
 after accepting its terms of use, so it is not yet checked against Stata; see [the list](#the-list).
 
-<p align="center"><a href="#replication-results"><img src="images/covers-wall.jpg" alt="Covers of the 91 books replicated here" width="760"></a></p>
-<p align="center"><sub>The 91 books replicated here. Click the image for each book's replication results.</sub></p>
+<p align="center"><a href="#replication-results"><img src="images/covers-wall.jpg" alt="Covers of the 96 books replicated here" width="760"></a></p>
+<p align="center"><sub>The 96 books replicated here. Click the image for each book's replication results.</sub></p>
 
 Econometrics is taught mostly in Stata and R. The question examined here is
 whether a textbook worked through in Python from start to finish yields the
-same numerical results as the original. Of the 18,326 results compared
-in the 91 books checked so far,
-17,590 (96.0%) agree with Stata to a relative difference of
+same numerical results as the original. Of the 18,815 results compared
+in the 96 books checked so far,
+18,058 (96.0%) agree with Stata to a relative difference of
 10⁻⁴ or less; counting results within 10⁻² and simulated results that agree
 within Monte Carlo error, the share is 98.5%. The cause of each of
-the remaining 280 differences is documented; the [roadmap](#roadmap) sets out
+the remaining 285 differences is documented; the [roadmap](#roadmap) sets out
 how to remove them.
 
 ```python
@@ -122,7 +122,7 @@ collected book by book (in Chinese) in [`StatsPAI-problems/`](StatsPAI-problems/
 | [Chan, Koop, Poirier and Tobias, *Bayesian Econometric Methods*, 2nd ed. (2019)](books/chan-koop-bayesian-methods/) | 37 | 29 | 0 | 0 | 8 |
 | ***Causal inference and program evaluation*** | | | | | |
 | [Cunningham, *Causal Inference: The Mixtape* (2021)](books/causal-inference-mixtape/) | 312 | 312 | 0 | 0 | – |
-| [Huntington-Klein, *The Effect*, 2nd ed. (2025)](books/the-effect/) | 142 | 141 | 0 | 1 | – |
+| [Huntington-Klein, *The Effect*, 2nd ed. (2025)](books/the-effect/) | 143 | 142 | 0 | 1 | – |
 | [Facure, *Causal Inference for the Brave and True*](books/facure-brave-and-true/) | 204 | 200 | 4 | 0 | – |
 | [Facure, *Causal Inference in Python* (2023)](books/facure-causal-inference-in-python/) | 151 | 150 | 1 | 0 | – |
 | [Angrist and Pischke, *Mostly Harmless Econometrics* (2009)](books/mostly-harmless-econometrics/) | 1,379 | 1,376 | 2 | 1 | – |
@@ -145,6 +145,7 @@ collected book by book (in Chinese) in [`StatsPAI-problems/`](StatsPAI-problems/
 | [Molak, *Causal Inference and Discovery in Python* (2023)](books/molak-causal-discovery-python/) | 43 | 43 | 0 | 0 | – |
 | [van der Laan et al., *Targeted Learning in R*](books/tlverse-targeted-learning/) | 24 | 23 | 0 | 1 | – |
 | [Gertler, Martinez, Premand, Rawlings and Vermeersch, *Impact Evaluation in Practice*, 2nd ed. (2016)](books/gertler-impact-evaluation-practice/) | 60 | 60 | 0 | 0 | – |
+| [Cunningham, *Causal Inference: The Remix* (2026)](books/causal-inference-remix/) | 212 | 207 | 0 | 0 | 5 |
 | ***Microeconometrics and panel data*** | | | | | |
 | [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 908 | 864 | 13 | 30 | 1 |
 | [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 121 | 0 | 1 | – |
@@ -174,6 +175,7 @@ collected book by book (in Chinese) in [`StatsPAI-problems/`](StatsPAI-problems/
 | [Cryer and Chan, *Time Series Analysis with Applications in R*, 2nd ed. (2008)](books/cryer-chan-time-series/) | 113 | 111 | 0 | 2 | – |
 | [Hamilton, *Time Series Analysis* (1994)](books/hamilton-time-series/) | 93 | 88 | 3 | 2 | – |
 | [Enders, *Applied Econometric Time Series*, 4th ed.](books/enders-applied-time-series/) | 272 | 261 | 6 | 5 | – |
+| [Tsay, *Analysis of Financial Time Series*, 3rd ed. (2010)](books/tsay-analysis-financial-time-series/) | 95 | 86 | 5 | 4 | – |
 | ***Financial econometrics*** | | | | | |
 | [Brooks, *Introductory Econometrics for Finance*, 4th ed. (2019)](books/brooks-econometrics-for-finance/) | 127 | 120 | 4 | 3 | – |
 | [Ruppert and Matteson, *Statistics and Data Analysis for Financial Engineering*, 2nd ed. (2015)](books/ruppert-matteson-sdafe/) | 122 | 106 | 4 | 12 | – |
@@ -188,18 +190,43 @@ collected book by book (in Chinese) in [`StatsPAI-problems/`](StatsPAI-problems/
 | [Kohler, Kreuter and Haensch, *Data Analysis Using Stata*, 4th ed.](books/kohler-kreuter-data-analysis-stata/) | 156 | 156 | 0 | 0 | – |
 | [McNulty, *Handbook of Regression Modeling in People Analytics*, 2nd ed.](books/mcnulty-people-analytics/) | 99 | 75 | 5 | 6 | 13 |
 | [Bivand, Pebesma and Gómez-Rubio, *Applied Spatial Data Analysis with R*, 2nd ed. (2013)](books/bivand-applied-spatial-data-r/) | 57 | 50 | 3 | 2 | 2 |
-| **Total (91 books)** | **18,326** | **17,590** | **262** | **280** | **194** |
+| [Sargent and Stachurski, *QuantEcon Lectures*](books/quantecon-lectures/) | 38 | 38 | 0 | 0 | – |
+| [Gelman, Hill and Vehtari, *Regression and Other Stories* (2020)](books/gelman-hill-vehtari-ros/) | 84 | 79 | 0 | 0 | 5 |
+| [Sheppard, *Introduction to Python for Econometrics, Statistics and Data Analysis*, 5th ed. (2021)](books/sheppard-python-econometrics/) | 59 | 57 | 1 | 1 | – |
+| **Total (96 books)** | **18,815** | **18,058** | **268** | **285** | **204** |
 
 Each book folder holds one Python script per chapter, the executed notebooks,
 the matching Stata do-files, the book's own code (`original/`) and the full
 parity report (`parity/PARITY.md`).
 
+### Data to be obtained by hand: parts skipped for now
+
+The data of the books or chapters below cannot be downloaded automatically:
+some need an account or the acceptance of terms of use and a manual download,
+others are not public. These parts are skipped for now and are not in the
+table above; those marked *manual download* can be run once the files are in
+the cache folder the book's README names.
+
+| Book | Skipped | Data | How to get them |
+|---|---|---|---|
+| [Khandker, Koolwal and Samad, *Handbook on Impact Evaluation* (2010)](books/khandker-impact-evaluation-handbook/) | the whole book (Chapters 12–16); code and do-files are written | Bangladesh microcredit data, World Bank Microdata Library study 436 | manual download: log in and accept the terms of use |
+| [Jones, Rice, Bago d’Uva and Balia, *Applied Health Economics* (2012)](books/jones-applied-health-economics/) | Chapters 4 and 11 | SHARE; European Community Household Panel (ECHP) | manual download: registered data users only |
+| [Baltagi, *Econometric Analysis of Panel Data* (2021)](books/baltagi-panel-data/) | Tables 5.8, 7.4, 8.6–8.7, 11.1–11.2 | OECD unemployment panel, foreign aid data, democracy panel, labour force participation extract | Tables 11.1–11.2: manual download (openICPSR login); the rest have no open copy |
+| [Verbeek, *A Guide to Modern Econometrics* (2017)](books/verbeek-modern-econometrics/) | examples using the 12 data sets only in the 5th edition (`capm5`, `madoff`, …) | Wiley's 5th-edition data | manual download: Wiley instructor login |
+| [Angrist and Pischke, *Mastering 'Metrics* (2014)](books/mastering-metrics/) | Chapter 2; Tables 1.5–1.6, 3.1–3.2 | Oregon Health Insurance Experiment; Dale–Krueger admissions data; KIPP lottery data | Tables 1.5–1.6: manual download (NBER login); the rest are not public |
+| [Angrist and Pischke, *Mostly Harmless Econometrics* (2009)](books/mostly-harmless-econometrics/) | Tables 3.2.1, 3.3.1, 4.1.3, 4.4.2–4.4.3, 4.6.1, 5.2.3 | NLSY; census extracts as SAS files only; dead links | not public or not obtainable |
+| [Adams, *Learning Microeconometrics with R* (2021)](books/adams-learning-microeconometrics-r/) | some examples of Chapters 3, 6 and 7 | Dominick's scanner data, NFL play-by-play, savings experiment | not public |
+| [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | Chapter 6 (Nevo cereal demand), Chapter 9 (JTPA) | Nevo data, `jtpa2.dta` | not public |
+
+*Tidy Finance*, which has no folder yet, uses mainly CRSP and Compustat
+from WRDS (a subscription), so it is not replicated for now.
+
 ## Roadmap
 
-As of December 2026, of the 18,326 results compared in 91 books, 17,590 (96.0%) agree,
-262 are close, 194 agree within Monte Carlo error and 280 differ. The classification
-below covers the 191 differences in the first 49 books; the causes of the 89
-differences in the 42 books added in December 2026 are noted in each book's
+As of December 2026, of the 18,815 results compared in 96 books, 18,058 (96.0%) agree,
+268 are close, 204 agree within Monte Carlo error and 285 differ. The classification
+below covers the 191 differences in the first 49 books; the causes of the 94
+differences in the 47 books added in December 2026 are noted in each book's
 `parity/PARITY.md`, with the StatsPAI problems found collected per book in
 [`StatsPAI-problems/`](StatsPAI-problems/), and are not yet sorted into the table.
 Reading the note on each of the 191 differences in the first 49 books sorts
@@ -241,10 +268,11 @@ The problem reports, one per book, are in [`StatsPAI-problems/`](StatsPAI-proble
 
 ### Milestone 4: keep checking, add books
 
-- [ ] Review the 262 close results and tighten those caused by convergence tolerances to agreement
-- [ ] Rerun all 91 books after each StatsPAI release and update the numbers on this page (CI already runs `tools/compare.py` for every book)
+- [ ] Review the 268 close results and tighten those caused by convergence tolerances to agreement
+- [ ] Rerun all 96 books after each StatsPAI release and update the numbers on this page (CI already runs `tools/compare.py` for every book)
 - [x] Write the StatsPAI version of the 43 books whose data and original code are in place, and check it against Stata (42 checked; the code for Khandker et al. is written and waits for the World Bank data)
-- [ ] Sort the 89 differences in the 42 new books into the five causes above and add them to milestones 1–3
+- [ ] Sort the 94 differences in the 47 new books into the five causes above and add them to milestones 1–3
+- [ ] Once the data are downloaded by hand, run the [parts skipped for now](#data-to-be-obtained-by-hand-parts-skipped-for-now) (all of Khandker; chapters of Jones, Baltagi, Verbeek and *Mastering 'Metrics*)
 - [ ] Replicate the books on the [waiting list](#waiting-list)
 
 ## StatsPAI
@@ -316,7 +344,7 @@ The *Code* column gives the languages of the book's companion code, with
 links; *Free online* marks books that can be read online at no cost; the last
 column links the replication in this repository with the number of results
 identical to Stata out of the number compared.
-The book marked *code ready, data to download*, Khandker, Koolwal and Samad's
+The book marked *⏸ code ready, data to download by hand*, Khandker, Koolwal and Samad's
 *Handbook on Impact Evaluation*, has its StatsPAI version and Stata do-files,
 but its data must be downloaded from the World Bank Microdata Library after
 accepting the terms of use, so it is not yet checked against Stata; the
@@ -375,15 +403,15 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Causal Mediation Analysis*](https://causalmedanalysis.github.io/) (2026) | Wodtke, Zhou | [Authors’ R and Stata replication files and datasets](https://github.com/causalMedAnalysis/repFiles) |  | [44 / 44](books/wodtke-zhou-causal-mediation/) |
 | [*Design of Observational Studies*](https://link.springer.com/book/10.1007/978-3-030-46405-9) (2e, 2020) | Rosenbaum | [Author’s DOS2 R package with datasets and worked examples](https://cran.r-project.org/package=DOS2) |  | [52 / 52](books/rosenbaum-design-observational-studies/) |
 | [*Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction*](https://doi.org/10.1017/CBO9781139025751) (2015) | Imbens, Rubin | [Matsuura’s R/Stan replication and CSV data for §10.7](https://github.com/MatsuuraKentaro/reproducing_references/tree/main/Imbens_and_Rubin_2015/chap10) |  | [39 / 45](books/imbens-rubin-causal-inference/) |
-| [*Handbook on Impact Evaluation: Quantitative Methods and Practices*](https://doi.org/10.1596/978-0-8213-8028-4) (2010) | Khandker, Koolwal, Samad | [World Bank Stata programs and Bangladesh microcredit exercise data](https://microdata.worldbank.org/index.php/catalog/436) | yes | [code ready, data to download](books/khandker-impact-evaluation-handbook/) |
+| [*Handbook on Impact Evaluation: Quantitative Methods and Practices*](https://doi.org/10.1596/978-0-8213-8028-4) (2010) | Khandker, Koolwal, Samad | [World Bank Stata programs and Bangladesh microcredit exercise data](https://microdata.worldbank.org/index.php/catalog/436) | yes | [⏸ code ready, data to download by hand](books/khandker-impact-evaluation-handbook/) |
 | [*Research Design in the Social Sciences: Declaration, Diagnosis, and Redesign*](https://book.declaredesign.org/) (2023) | Blair, Coppock, Humphreys | [Authors’ rdss package with R helper functions and companion data](https://declaredesign.org/r/rdss/) | yes | [157 / 157](books/blair-coppock-humphreys-research-design/) |
 | [*Causal Inference and Discovery in Python*](https://github.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python) (2023) | Molak | [Dataset directory for the publisher’s chapter notebooks](https://github.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/tree/main/data) |  | [43 / 43](books/molak-causal-discovery-python/) |
 | [*Targeted Learning in R*](https://tlverse.org/tlverse-handbook/) (online draft) | van der Laan, Coyle, Hejazi, Malenica, Phillips, Hubbard | [Authors’ R source](https://github.com/tlverse/tlverse-handbook) · [example datasets](https://tlverse.org/tlverse-handbook/example-datasets.html) | yes | [23 / 24](books/tlverse-targeted-learning/) |
 | [*Impact Evaluation in Practice*](https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice) (2e, 2016) | Gertler, Martinez, Premand, Rawlings, Vermeersch | [World Bank HISP case (Stata and data)](https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice) · [R translation by Beiser-McGrath](https://lfbeisermcgrath.github.io/rimpactevaluation/) · [HISP dataset](https://raw.githubusercontent.com/lfbeisermcgrath/rimpactevaluation/master/data/evaluation.dta) | yes | [60 / 60](books/gertler-impact-evaluation-practice/) |
 | [*Causal Inference: The Mixtape*](https://mixtape-1ed.netlify.app/) (1st ed., 2021) | Cunningham | Python, R, Stata: [code and data](https://github.com/scunning1975/mixtape) | yes | [312 / 312](books/causal-inference-mixtape/) |
-| [*Causal Inference: The Remix*](https://mixtape.scunning.com/) (2nd ed. of *The Mixtape*, Yale University Press, 2026) | Cunningham | R, Stata: in [each chapter](https://mixtape.scunning.com/); [data](https://github.com/scunning1975/mixtape) (the RD chapter also uses [causal-inference-class](https://github.com/scunning1975/causal-inference-class)) | yes (online edition still being revised) |  |
-| [*The Effect: An Introduction to Research Design and Causality*](https://doi.org/10.1201/9781003226055) (1st ed., 2021) | Nick Huntington-Klein | Python, R, Stata: [data](https://github.com/NickCH-K/causaldata) |  |  |
-| [*The Effect: An Introduction to Research Design and Causality*](https://theeffectbook.net/) (2nd ed., 2025) | Nick Huntington-Klein | Python, R, Stata: [chapter code](https://theeffectbook.net/ch-PartialIdentification.html), [data](https://github.com/NickCH-K/causaldata) | yes | [141 / 142](books/the-effect/) |
+| [*Causal Inference: The Remix*](https://mixtape.scunning.com/) (2nd ed. of *The Mixtape*, Yale University Press, 2026) | Cunningham | R, Stata: in [each chapter](https://mixtape.scunning.com/); [data](https://github.com/scunning1975/mixtape) (the RD chapter also uses [causal-inference-class](https://github.com/scunning1975/causal-inference-class)) | yes (online edition still being revised) | [207 / 212](books/causal-inference-remix/) |
+| [*The Effect: An Introduction to Research Design and Causality*](https://doi.org/10.1201/9781003226055) (1st ed., 2021) | Nick Huntington-Klein | Python, R, Stata: [data](https://github.com/NickCH-K/causaldata) |  | [1st ed.: covered by the 2nd edition's replication](books/the-effect/) |
+| [*The Effect: An Introduction to Research Design and Causality*](https://theeffectbook.net/) (2nd ed., 2025) | Nick Huntington-Klein | Python, R, Stata: [chapter code](https://theeffectbook.net/ch-PartialIdentification.html), [data](https://github.com/NickCH-K/causaldata) | yes | [142 / 143](books/the-effect/) |
 | [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | Python: [code](https://github.com/matheusfacure/python-causality-handbook) | yes | [200 / 204](books/facure-brave-and-true/) |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | Python: [code](https://github.com/matheusfacure/causal-inference-in-python-code) |  | [150 / 151](books/facure-causal-inference-in-python/) |
 | [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | Stata: [official](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), Python, R, Stata: [community](https://github.com/vikjam/mostly-harmless-replication) |  | [1,376 / 1,379](books/mostly-harmless-econometrics/) |
@@ -423,7 +451,7 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Forecasting: Principles and Practice*](https://otexts.com/fpp3/) (3e) · [*the Pythonic Way*](https://otexts.com/fpppy/) (2025) | Hyndman, Athanasopoulos (+ Garza, Challu, Mergenthaler, Olivares) | R: [fpp3](https://github.com/robjhyndman/fpp3) · Python | yes | [114 / 119](books/hyndman-fpp-pythonic/) |
 | [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | R: [astsa](https://github.com/nickpoison/astsa) |  | [82 / 84](books/shumway-stoffer-time-series/) |
 | [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | Stata: [data](https://www.stata-press.com/data/itsus1r.html) |  | [329 / 335](books/becketti-time-series-stata/) |
-| [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | R |  |  |
+| [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | R |  | [86 / 95](books/tsay-analysis-financial-time-series/) |
 | [*Time Series: A Data Analysis Approach Using R*](https://www.routledge.com/Time-Series-A-Data-Analysis-Approach-Using-R/Shumway-Stoffer/p/book/9781041031642) (2e, 2026) | Shumway, Stoffer | [Authors’ astsa package with R scripts and datasets](https://cran.r-project.org/package=astsa) |  | [119 / 123](books/shumway-stoffer-time-series-data-analysis/) |
 | [*Multivariate Time Series Analysis with R and Financial Applications*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/multivariate-time-series-analysis-with-r-and-financial-applications) (2014) | Tsay | [MTS package; chapter data and selected R commands on the author’s site](https://cran.r-project.org/package=MTS) |  | [105 / 106](books/tsay-multivariate-time-series/) |
 | [*Bayesian Inference in Dynamic Econometric Models*](https://academic.oup.com/book/6350) | Bauwens, Lubrano, Richard | [Authors’ programs and data for selected ARCH, money-demand and import-demand examples](https://perso.uclouvain.be/luc.bauwens/Bayes/bayesian.htm) |  | [27 / 27](books/bauwens-bayesian-dynamic/) |
@@ -442,7 +470,7 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Financial Risk Modelling and Portfolio Optimisation with R*](https://bpfaff.r-universe.dev/FRAPO) (2e) | Pfaff | [Author’s FRAPO package with R examples and financial datasets](https://cran.r-project.org/package=FRAPO) |  | [61 / 68](books/pfaff-financial-risk-modelling/) |
 | [*Introduction to Computational Finance and Financial Econometrics with R*](https://bookdown.org/compfinezbook/introFinRbook/) | Zivot | [Online draft with R examples and stock-return data](https://bookdown.org/compfinezbook/introFinRbook/Return-Calculations.html) | yes | [96 / 96](books/zivot-computational-finance/) |
 | [*Financial Risk Forecasting*](https://www.financialriskforecasting.com/) (2011) | Daníelsson | [Official R, MATLAB, Python and Julia listings with data files](https://www.financialriskforecasting.com/book-code/) |  | [51 / 54](books/danielsson-financial-risk-forecasting/) |
-| [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [code](https://github.com/tidy-finance/website) | yes |  |
+| [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [code](https://github.com/tidy-finance/website) | yes | ⏸ data need a WRDS subscription; skipped for now |
 | [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | R |  | [106 / 122](books/ruppert-matteson-sdafe/) |
 | [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | R |  | [86 / 105](books/tsay-financial-data-r/) |
 
@@ -450,13 +478,13 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 
 | Book | Authors | Code | Free online | StatsPAI replication (identical / compared) |
 |---|---|---|:-:|:-:|
-| [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | Python: [code](https://github.com/bashtage/python-introduction) | yes |  |
+| [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | Python: [code](https://github.com/bashtage/python-introduction) | yes | [57 / 59](books/sheppard-python-econometrics/) |
 | [*Data Analysis Using Stata*](https://www.stata-press.com/data/daus4.html) (4e) | Kohler, Kreuter, Haensch | [Publisher’s Stata programs and datasets (ZIP)](https://www.stata-press.com/data/daus4/daus4.zip) |  | [156 / 156](books/kohler-kreuter-data-analysis-stata/) |
 | [*Handbook of Regression Modeling in People Analytics*](https://peopleanalytics-regression-book.org/) (2e) | McNulty | [R and Python examples in the chapters; companion datasets](https://cran.r-project.org/package=peopleanalyticsdata) | yes | [75 / 99](books/mcnulty-people-analytics/) |
 | [*Coding for Economists*](https://aeturrell.github.io/coding-for-economists/) | Turrell | Python | yes | [99 / 102](books/turrell-coding-for-economists/) |
-| [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | Python, Julia | yes |  |
+| [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | Python, Julia | yes | [38 / 38](books/quantecon-lectures/) |
 | [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | Python, R: [ISLP](https://github.com/intro-stat-learning/ISLP) | yes | [89 / 90](books/islp-statistical-learning/) |
-| [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | R, Stan | yes |  |
+| [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | R, Stan | yes | [79 / 84](books/gelman-hill-vehtari-ros/) |
 | [*Applied Spatial Data Analysis with R*](https://link.springer.com/book/10.1007/978-1-4614-7618-4) (2e, 2013) | Bivand, Pebesma, Gómez-Rubio | [Authors’ chapter data bundles and R scripts for the second edition](https://asdar-book.org/) |  | [50 / 57](books/bivand-applied-spatial-data-r/) |
 | [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | Python: [code](https://github.com/gdsbook/book) | yes | [29 / 41](books/rey-geographic-data-science/) |
 

@@ -170,7 +170,7 @@ print(pan["rating83c"].value_counts().sort_index())
 ol = sp.ologit("rating83c ~ ia83 + dia", data=pan)
 ex10_20 = Fit(ol.params[["ia83", "dia"]], ol.std_errors[["ia83", "dia"]], int(ol.nobs))
 ex10_20_cuts = scalars(cut1=ol.params["/cut1"], cut2=ol.params["/cut2"], cut3=ol.params["/cut3"],
-                       ll=ol.model_info.get("ll", getattr(ol, "llf", np.nan)))
+                       ll=ol.model_info["log_likelihood"])
 # Stata: predict spBA_B_C spBAA spAA_A spAAA
 probs = pd.DataFrame(np.asarray(ol.predict(pan)), index=pan.index,
                      columns=["spBA_B_C", "spBAA", "spAA_A", "spAAA"]).apply(f32)
@@ -274,7 +274,7 @@ ex10_30 = sp.regress("whrs ~ kl6 + k618 + wa + we", data=lab[lab["whrs"] > 0])
 tr = sp.truncreg(lab, y="whrs", x=["kl6", "k618", "wa", "we"], ll=0)
 ex10_31 = tr
 ex10_31_sigma = scalars(sigma_trunc=np.exp(tr.params["ln_sigma"]),
-                        ll=tr.model_info.get("ll", tr.model_info.get("log_likelihood", np.nan)))
+                        ll=tr.diagnostics["log_likelihood"])
 print(sp.esttab(ex10_30, tr, se=True))
 
 # %% [markdown]

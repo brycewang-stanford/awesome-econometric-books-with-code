@@ -9,7 +9,7 @@ code (4 and 13–21) is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata: 141 of 142 results identical, 1 differs.**
+**Parity with Stata: 142 of 143 results identical, 1 differs.**
 Compared: coefficients, standard errors, N, test statistics, `margins`,
 matching and weighting estimators, `rdrobust` and `rddensity` output,
 sensitivity bounds and the summaries of the simulations. Full report:
@@ -49,7 +49,7 @@ once, with fixed seeds, into CSV files that both programs read. The book uses
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 4 | [Describing relationships](ch04_describing_relationships.py) | [ipynb](notebooks/ch04_describing_relationships.ipynb) | [do](stata/ch04.do) | 15/15 ✅ |
-| 13 | [Regression](ch13_regression.py) (polynomials, interactions, logit margins, HC3, Newey–West, clusters, weights) | [ipynb](notebooks/ch13_regression.ipynb) | [do](stata/ch13.do) | 14/14 ✅ |
+| 13 | [Regression](ch13_regression.py) (polynomials, interactions, logit margins, HC3, Newey–West, clusters, weights) | [ipynb](notebooks/ch13_regression.ipynb) | [do](stata/ch13.do) | 15/15 ✅ |
 | 14 | [Matching](ch14_matching.py) (Mahalanobis, CEM, entropy balancing, IPW, IPWRA) | [ipynb](notebooks/ch14_matching.ipynb) | [do](stata/ch14.do) | 11 ✅ · 1 ❌ |
 | 15 | [Simulation](ch15_simulation.py) (bias, power, a new estimator, bootstrap) | [ipynb](notebooks/ch15_simulation.ipynb) | [do](stata/ch15.do) | 18/18 ✅ |
 | 16 | [Fixed effects](ch16_fixed_effects.py) | [ipynb](notebooks/ch16_fixed_effects.ipynb) | [do](stata/ch16.do) | 5/5 ✅ |
@@ -60,6 +60,24 @@ once, with fixed seeds, into CSV files that both programs read. The book uses
 | 21 | [Partial identification](ch21_partial_identification.py) (`sensemakr`, matching) | [ipynb](notebooks/ch21_partial_identification.ipynb) | [do](stata/ch21.do) | 29/29 ✅ |
 
 Chapters 1–3, 5–12, 22 and 23 print no Stata estimation code.
+
+**The 1st edition (2021).** This replication also covers the first edition.
+Its Stata code, read from the book's site as archived in March 2023
+([Wayback Machine](https://web.archive.org/web/20230307/https://theeffectbook.net/)),
+has the same examples on the same causaldata files. It has no Chapter 21
+(partial identification). It differs from the 2nd edition's code in three places:
+
+- Chapter 4 uses the old `table wc, c(mean earn)` syntax for the same means.
+- Chapter 13 reloads the restaurant data from a CSV before the post-lasso
+  regression: the same data and the same model.
+- Chapter 13 prints `reg inspection_score weekend year, robust` (HC1)
+  where the 2nd edition prints `vce(hc3)`. It is compared here as
+  `ex13_10_robust1e` (✅).
+
+Its R and Python code differ in packages and style, not in the models:
+- R: `margins` becomes `marginaleffects`, and the `fixest` interaction syntax changes.
+- Python: the 2nd edition adds `rdrobust` and `rddensity` in Chapter 20, and
+  `seaborn.objects` for the graphs.
 
 Not covered:
 

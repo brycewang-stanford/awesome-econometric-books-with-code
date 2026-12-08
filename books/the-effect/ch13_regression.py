@@ -80,6 +80,7 @@ print(ex13_7_inter_margins.params, ex13_9_logit_margins.params)
 #
 # ```stata
 # reg inspection_score weekend year, vce(hc3)
+# * 1st edition (2021): reg inspection_score weekend year, robust
 # collapse (mean) weekend inspection_score, by(year)
 # newey inspection_score weekend, lag(3)
 # reg inspection_score weekend year, vce(cluster weekend)
@@ -89,6 +90,8 @@ print(ex13_7_inter_margins.params, ex13_9_logit_margins.params)
 # %%
 f = "inspection_score ~ weekend + year"
 ex13_10_hc3 = sp.regress(f, data=ri, robust="hc3")
+# The 1st edition (2021) prints the same regression with `, robust` (HC1)
+ex13_10_robust1e = sp.regress(f, data=ri, robust="hc1")
 ts = sp.collapse(ri, {"weekend": "mean", "inspection_score": "mean"}, by="year")
 ts = ts[ts.year <= 2009].sort_values("year")
 ex13_11_newey = sp.regress("inspection_score ~ weekend", data=ts, robust="hac", hac_lags=3, hac_small=True)
