@@ -246,6 +246,12 @@ PARITY_NOTES = {
                   "extremes; StatsPAI 0.0511 / 57, which is what R's gwgtRankC(ye, 1, gamma=6.65, "
                   "m=8, m1=7, m2=8) gives (p 0.0511478289). wgtRankC scores tied extremes by "
                   "average ranks, gwgtRankC and StatsPAI by 1/0; without ties they agree (ex8_5_notie).",
+    "ex8_5_c624": "R wgtRankC: p 0.048626964, deviate 1.658315; the same difference as ex8_5_c665 "
+                  "(43 blocks with tied extremes, scored by average ranks in wgtRankC, by 1/0 in "
+                  "gwgtRankC and StatsPAI).",
+    "ex8_5_c528": "R wgtRankC: p 0.049351377, deviate 1.651175; the same difference as ex8_5_c665 "
+                  "(43 blocks with tied extremes, scored by average ranks in wgtRankC, by 1/0 in "
+                  "gwgtRankC and StatsPAI).",
     "ex8_5_c49": "R: p 0.499007600, deviate 0.002487580.",
     "ex8_5_notie": "Blocks without ties at the extremes: R gives u878 p 0.05477028 and "
                    "Wilcoxon p 0.9021018, as StatsPAI and the Mata port.",

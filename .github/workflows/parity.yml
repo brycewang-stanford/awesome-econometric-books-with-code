@@ -19,9 +19,17 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       - name: Compare StatsPAI with Stata
+        # Every book runs; the step fails at the end if any book has a ❌.
         run: |
+          failed=""
           for book in books/*/; do
             if [ -d "$book/parity/stata_results" ]; then
-              python tools/compare.py "$book"
+              echo "::group::$book"
+              python tools/compare.py "$book" || failed="$failed $book"
+              echo "::endgroup::"
             fi
           done
+          if [ -n "$failed" ]; then
+            echo "Books with ❌:$failed"
+            exit 1
+          fi

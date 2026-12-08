@@ -107,7 +107,7 @@ print(sec5_8_1_bal_pre)
 POST = X2
 sec5_8_1_bal_svl = merge(*[chi2_fit((s := read(f"ch5/svl_{k}"))[s.p1.notna()], POST, "aodserv", f"_s{k}")
                            for k in range(1, 13)])
-b = sec5_8_1_bal_svl.params
+b = sec5_8_1_bal_svl.params.copy()
 b.index = pd.MultiIndex.from_tuples([tuple(k[5:].rsplit("_s", 1)) for k in b.index])
 print(b.unstack()[[str(k) for k in range(1, 13)]].round(2).to_string())
 
