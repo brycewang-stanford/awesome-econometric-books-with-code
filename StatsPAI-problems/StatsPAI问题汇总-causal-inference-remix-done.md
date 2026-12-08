@@ -9,7 +9,7 @@
 - 范围：在线版第 3–11 章印出的全部 Stata 代码（R 代码只在有补充时参考：`att_gt`、`augsynth`）。脚本在
   [`books/causal-inference-remix/`](../books/causal-inference-remix/)，逐例报告见
   [`parity/PARITY.md`](../books/causal-inference-remix/parity/PARITY.md)（**207 ✅ · 0 ⚠️ · 0 ❌ · 5 🎲**）。
-  第 1 版（*The Mixtape*）的问题见 [`StatsPAI问题汇总-Wooldridge-Mixtape-done.md`](StatsPAI问题汇总-Wooldridge-Mixtape-done.md)，这里不重复。
+  第 1 版（*The Mixtape*）的问题见 [`StatsPAI问题汇总-causal-inference-mixtape-done.md`](StatsPAI问题汇总-causal-inference-mixtape-done.md)，这里不重复。
 - 复现数据：`read(...)` 来自 `books/causal-inference-remix/rmx_data.py`（从 `scunning1975/mixtape`
   固定 commit 下载到 `~/.cache/remix-data`）。
 

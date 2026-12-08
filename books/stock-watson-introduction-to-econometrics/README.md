@@ -14,7 +14,7 @@ group statistics, predicted probabilities, percentiles, pseudo out-of-sample
 forecast errors, information criteria and the QLR break statistic. Full
 report: [`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in
 Chinese):
-[`StatsPAI问题汇总-stock-watson-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-stock-watson-done.md).
+[`StatsPAI问题汇总-stock-watson-introduction-to-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-stock-watson-introduction-to-econometrics-done.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the

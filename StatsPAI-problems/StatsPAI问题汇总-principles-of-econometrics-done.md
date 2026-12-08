@@ -1,6 +1,6 @@
 # StatsPAI 问题汇总：Hill, Griffiths & Lim《Principles of Econometrics》（第 5 版）
 
-本文件汇总用 StatsPAI 复现《Principles of Econometrics》第 5 版（2018），并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序。Stata 代码来自 Adkins & Hill《Using Stata for Principles of Econometrics》第 5 版。其他教材的问题见 [StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI问题汇总-Wooldridge-Mixtape-done.md)、[StatsPAI问题汇总-mastering-metrics-done.md](StatsPAI问题汇总-mastering-metrics-done.md)、[StatsPAI问题汇总-mostly-harmless-econometrics-done.md](StatsPAI问题汇总-mostly-harmless-econometrics-done.md) 和 [StatsPAI问题汇总-practical-introduction-rd-done.md](StatsPAI问题汇总-practical-introduction-rd-done.md)。
+本文件汇总用 StatsPAI 复现《Principles of Econometrics》第 5 版（2018），并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序。Stata 代码来自 Adkins & Hill《Using Stata for Principles of Econometrics》第 5 版。其他教材的问题见 [StatsPAI问题汇总-wooldridge-introductory-econometrics-done.md](StatsPAI问题汇总-wooldridge-introductory-econometrics-done.md)、[StatsPAI问题汇总-causal-inference-mixtape-done.md](StatsPAI问题汇总-causal-inference-mixtape-done.md)、[StatsPAI问题汇总-mastering-metrics-done.md](StatsPAI问题汇总-mastering-metrics-done.md)、[StatsPAI问题汇总-mostly-harmless-econometrics-done.md](StatsPAI问题汇总-mostly-harmless-econometrics-done.md) 和 [StatsPAI问题汇总-practical-introduction-rd-done.md](StatsPAI问题汇总-practical-introduction-rd-done.md)。
 
 - **StatsPAI 版本**：发现于 1.46.6（PyPI）；2026-11-29 在 **1.47.0** 上逐条复测
 - **Stata 版本**：18 MP；第 11 章另用 `ivreg2`（SSC）。

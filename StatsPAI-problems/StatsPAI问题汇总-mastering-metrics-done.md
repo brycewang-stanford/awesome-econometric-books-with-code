@@ -1,6 +1,6 @@
 # StatsPAI 问题汇总：Angrist & Pischke《Mastering 'Metrics》
 
-本文件汇总用 StatsPAI 复现《Mastering 'Metrics》（2014）、并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序。其他教材的问题见 [StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI问题汇总-Wooldridge-Mixtape-done.md)。
+本文件汇总用 StatsPAI 复现《Mastering 'Metrics》（2014）、并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序。其他教材的问题见 [StatsPAI问题汇总-wooldridge-introductory-econometrics-done.md](StatsPAI问题汇总-wooldridge-introductory-econometrics-done.md)、[StatsPAI问题汇总-causal-inference-mixtape-done.md](StatsPAI问题汇总-causal-inference-mixtape-done.md)。
 
 - **StatsPAI 版本**：发现于 1.46.6（PyPI）；2026-11-29 在 **1.47.0** 上逐条复测
 - **Stata 版本**：18 MP

@@ -1,6 +1,6 @@
 # StatsPAI 问题汇总：Cattaneo, Idrobo & Titiunik《A Practical Introduction to Regression Discontinuity Designs》
 
-本文件汇总用 StatsPAI 复现 Cattaneo、Idrobo、Titiunik 的两本 RD 小册子（*Foundations*，2020；*Extensions*，2024），并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序。其他教材的问题见 [StatsPAI问题汇总-Wooldridge-Mixtape-done.md](StatsPAI问题汇总-Wooldridge-Mixtape-done.md)、[StatsPAI问题汇总-mastering-metrics-done.md](StatsPAI问题汇总-mastering-metrics-done.md) 和 [StatsPAI问题汇总-mostly-harmless-econometrics-done.md](StatsPAI问题汇总-mostly-harmless-econometrics-done.md)。
+本文件汇总用 StatsPAI 复现 Cattaneo、Idrobo、Titiunik 的两本 RD 小册子（*Foundations*，2020；*Extensions*，2024），并与 Stata 18 MP 逐个数字比对时发现的问题，按严重程度排序。其他教材的问题见 [StatsPAI问题汇总-wooldridge-introductory-econometrics-done.md](StatsPAI问题汇总-wooldridge-introductory-econometrics-done.md)、[StatsPAI问题汇总-causal-inference-mixtape-done.md](StatsPAI问题汇总-causal-inference-mixtape-done.md)、[StatsPAI问题汇总-mastering-metrics-done.md](StatsPAI问题汇总-mastering-metrics-done.md) 和 [StatsPAI问题汇总-mostly-harmless-econometrics-done.md](StatsPAI问题汇总-mostly-harmless-econometrics-done.md)。
 
 - **StatsPAI 版本**：发现于 1.46.6（PyPI）；2026-11-29 在 **1.47.0** 上逐条复测
 - **Stata 版本**：18 MP。作者的包用当前最新版：rdrobust 11.1.1（2026-10-01）、rddensity 3.0（2026-05-27）、lpdensity 3.0.1、rdlocrand 3.0（2026-10-04）、rdmulti。

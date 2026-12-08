@@ -14,7 +14,8 @@ are purely algebraic have no data and are not included.
 **Parity with Stata: 369 / 369 results identical** (coefficients, standard
 errors, N and test statistics, relative difference ≤ 1e-4, mostly ≤ 1e-10).
 Needs StatsPAI 1.47.0 or later. Full report:
-[`parity/PARITY.md`](parity/PARITY.md).
+[`parity/PARITY.md`](parity/PARITY.md); notes on StatsPAI (in Chinese):
+[`StatsPAI问题汇总-wooldridge-introductory-econometrics-done.md`](../../StatsPAI-problems/StatsPAI问题汇总-wooldridge-introductory-econometrics-done.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
