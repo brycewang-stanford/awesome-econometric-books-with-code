@@ -211,47 +211,49 @@ print(ex15_1.summary())
 ## 路线图
 
 截至 2026 年 12 月（StatsPAI 1.48.0），99 本教材的 19,757 个比较结果中"一致" 19,138 个（96.9%），"接近" 210 个，
-蒙特卡洛 214 个，"不同" 195 个。下面的分类针对首批 49 本教材在较早一次核对中的 191 个"不同"；
-之后新增的 50 本教材的"不同"，原因写在各书的 `parity/PARITY.md` 中，尚未归入下表。
-逐项阅读首批各书 `parity/PARITY.md` 的说明后，191 个"不同"按原因分为五类：
+蒙特卡洛 214 个，"不同" 195 个。逐项阅读各书 `parity/PARITY.md` 的说明后，195 个"不同"按原因分为五类：
 
 | 原因 | 个数 | 办法 | 在哪里改 |
 |---|--:|---|---|
-| StatsPAI 的错误或缺少的功能 | 65 | 修复、补齐 | StatsPAI |
-| 口径不同：同一个量的定义或报告方式不同（其中 16 个只是 N 的计法不同） | 41 | StatsPAI 增加与 Stata 一致的选项，核对时使用 | StatsPAI、本仓库 |
-| Stata 的优化停在局部最优，或 Stata 命令本身的问题 | 35 | do-file 改用多组初值和更严的收敛标准，使两边到达同一最优点 | 本仓库 |
-| 解不唯一或数值病态（分位数回归的多重解、合成控制的权重、近似共线、完全分离） | 35 | 改为比较可识别的量（目标函数值、拟合值） | 本仓库 |
-| 原因尚未查明 | 15 | 逐项排查 | 本仓库 |
+| StatsPAI 的错误或缺少的功能 | 47 | 修复、补齐 | StatsPAI |
+| 口径不同：同一个量的定义或报告方式不同（其中 13 个只是 N 的计法不同） | 43 | StatsPAI 增加与 Stata 一致的选项，核对时使用 | StatsPAI、本仓库 |
+| Stata 的优化停在局部最优，或 Stata 命令本身的问题 | 48 | do-file 改用多组初值和更严的收敛标准，使两边到达同一最优点；Stata 命令本身的问题注明后以原书或 R 的结果为准 | 本仓库 |
+| 解不唯一或数值病态（近似共线、按构造为零的量、不可识别、分位数回归的多重解、合成控制的权重、匹配中的并列） | 46 | 改为比较可识别的量（目标函数值、拟合值）；按构造为零的量改用绝对误差 | 本仓库 |
+| 原因尚未查明 | 11 | 逐项排查 | 本仓库 |
 
 下面的里程碑按这五类排列，每一步都写明完成后"不同"还剩多少。
 
-### 里程碑 1：修复 StatsPAI（65 个，"不同"降到 126 个以内）
+### 里程碑 1：修复 StatsPAI（47 个，"不同"降到 148 个以内）
 
-- [ ] 空间计量（12 个）：`sp.sar`、`sp.sem` 在 n > 5000 时不加提示地改用近似对数行列式，也不给观测信息矩阵标准误；空间 GMM 的工具变量和矩条件与 `spregress` 不同；`sp.getis_ord_g` 报告的是置换抽样的方差
-- [ ] 离散选择与受限因变量（11 个）：`sp.clogit` 只保留恰有一个正结果的组；`brant_test` 不是 Brant 检验；`sp.ologit` 拒绝只有两类的结果；`sp.mprobit` 用模拟似然；`sp.ivprobit` 在变量尺度悬殊时标准误错误；`sp.truncreg` 不收敛；`sp.nbreg` 的协方差矩阵不完整；`sp.tobit` 的对数似然
-- [ ] GARCH 类模型（8 个）：观测信息矩阵标准误；优化停在较低的局部最优
-- [ ] 频率权重与调查权重（6 个）：带频率权重的 logit、probit 的 N 和稳健标准误；`sp.svydesign` 拒绝零权重
-- [ ] 面板 FGLS 与 Driscoll–Kraay（6 个）：`panels='correlated'` 被忽略；AR(1) 情形下面板方差的算法；没有 lag 选项
-- [ ] 混合模型（5 个）：默认 Gauss–Hermite 积分点的精度；`sp.mixed` 没有稳健标准误；`sp.melogit`、`sp.meologit` 未达到最大值
-- [ ] 缺少的估计量（3 个）：`did_multiplegt_stat`；`csdid` 的权重
-- [ ] 其他（14 个）：B 样条列的共线、系统 GMM 漏掉一个年份虚拟变量、合成控制中共线的预测变量、`sp.panel` 的一阶差分和 Hausman 检验、`ph_test` 忽略稳健方差、GEE 的非结构化相关矩阵、`sp.rdplot` 没有 support 选项、IQR 的分位数类型、`sp.nls` 提前停止、`sp.factor` 的局部最优
+- [ ] 动态随机效应 probit（12 个，Jones 第 9、10 章）：`sp.panel_probit` 拟合含滞后因变量的随机效应 probit 时，Newton 迭代 200 次仍不收敛，离最大值很远，标准误为 NaN
+- [ ] 边际效应与预测（8 个）：`sp.comparisons` 的 `'sd'`、`'iqr'`、`'minmax'` 取 newdata 而不是估计样本的统计量，单个因子水平的网格报错；`sp.oprobit` 之后 `sp.avg_comparisons` 忽略变化的幅度；`sp.predictions` 对 `sp.melogit` 返回线性预测而不是概率；`sp.svyglm(family="binomial")` 之后 `sp.margins` 作用于线性指数；`sp.truncreg` 之后 `predict(what='e')` 返回 inf
+- [ ] 倾向得分方法的标准误（7 个）：核窗口里同一个对照被重复抽到时，`sp.psmatch2` 的 bootstrap 与 psmatch2 处理不同（6 个）；分位数处理效应的解析标准误把估计的倾向得分当作已知（1 个）
+- [ ] DID 估计量（5 个）：非平衡面板中，后进入面板的组被多计为 switcher（de Chaisemartin 和 D'Haultfœuille 第 8 章，4 个）；`sp.callaway_santanna(weights_period='base')` 要求平衡面板（1 个）
+- [ ] GARCH、ARIMA 与 ARFIMA（4 个）：`sp.garch` 在 GARCH(2,2) 上停在较低的局部最大；`sp.arima` 在滚动窗口中停在较低的局部最大；`sp.arfima` 的标准误随数据的尺度而变
+- [ ] 混合模型（3 个）：`sp.lrtest(boundary=False)` 多算一个自由度；`sp.mecloglog` 的观测信息矩阵不正定时退回条件信息矩阵
+- [ ] 计数与生存模型（3 个）：`sp.survreg(dist='loglogistic')` 带延迟进入时提前停止却报告已收敛；`sp.hurdle` 的负二项似然在 ln α 趋于负无穷时损失精度（StatsPAI main 已修复，未发布）
+- [ ] 其他（5 个）：`sp.hausman` 不认 mlogit 各方程的常数（StatsPAI main 已修复，未发布）；`sp.rreg` 的方差公式；AR(1) 固定效应回归常数项的标准误；GEE 的非结构化相关矩阵；`sp.factor` 停在较差的 Heywood 局部最优
 
-### 里程碑 2：统一口径，重跑 Stata（76 个，"不同"降到约 50 个）
+### 里程碑 2：统一口径，重跑 Stata（91 个，"不同"降到 57 个以内）
 
-- [ ] 为 N 的计法、单侧 p 值的加倍、默认带宽、核函数的边界、HC0 与 HC1、GARCH 的平稳性约束等口径差异，在 StatsPAI 中增加与 Stata 一致的选项（41 个）
-- [ ] 合成控制（`synth, nested`）、ARIMA、有限混合等 Stata 停在局部最优的例子，在 do-file 中用多组初值重跑，并在报告中同时列出两边的目标函数值（35 个）
+- [ ] 为口径差异在 StatsPAI 中增加与 Stata 一致的选项（43 个）：N 的计法（between 回归、子总体、零权重的行、iweights 取整，13 个）；置换检验 p 值的双侧定义（Stata 18 的 `permute` 报告单侧 p 值较小者的两倍，11 个）；Sargan 统计量中方差的除数（4 个）；GARCH 的平稳性约束与 MA 的可逆约束（3 个）；过度识别 CBPS 的 GMM 目标函数和 `ivqte` 的权重平移（3 个）；其他约定（9 个：CCE 标准误的缩放、`xtpcse` 截断 ρ、年份虚拟变量的基准、空间 GMM 的估计方法、积分规则、Heywood 下界、`did_multiplegt_stat` 的多项式、Spearman 检验的 p 值、分箱散点图的分箱边界）
+- [ ] 合成控制（`synth, nested`）停在较差的局部最优的例子（16 个），在 do-file 中用多组初值重跑，并在报告中同时列出两边的目标函数值
+- [ ] Stata 默认初值停在局部最优的其他例子（16 个：ARIMA 6 个，有限混合与潜类别 4 个，混合模型 3 个，`nl` 2 个，`tssmooth` 1 个），改用多组初值和更严的收敛标准
+- [ ] Stata 的 MCMC 链不收敛或模拟误差（5 个：`bayes:` 3 个，`cmmprobit` 2 个），加长链、改用分块抽样，或与原书的结果比较
+- [ ] 非参数带宽的搜索与 lasso 路径提前停止（4 个）：报告两边的交叉验证准则值
+- [ ] Stata 命令本身的问题（7 个：`veclmar`、`vecnorm` 用到估计样本之前的行，`ivhettest` 处理因子变量的错误，`estat ovtest, rhs` 的重新缩放，`xthtaylor, amacurdy`，`cic` 的均值，`arch` 的数值 Hessian），注明后以原书或 R 的结果为准
 
-### 里程碑 3：处理没有唯一答案的例子（50 个，"不同"只剩逐项说明的个例）
+### 里程碑 3：处理没有唯一答案的例子（57 个，"不同"只剩逐项说明的个例）
 
-- [ ] 解不唯一或数值病态的例子改比可识别的量，`tools/compare.py` 新增"目标函数一致"一类（35 个）
-- [ ] 查清尚未解决的 15 个：Clarke 第 9 章 lasso 的变量选择（8 个）、de Chaisemartin 和 D'Haultfœuille 第 8 章的非平衡面板（4 个）、交互固定效应的 EM 收敛（2 个）、wild bootstrap 置信区间（1 个）
+- [ ] 解不唯一或数值病态的例子（46 个）改比可识别的量，`tools/compare.py` 新增"目标函数一致"一类：近似共线（9 个）、按构造为零的量（7 个，改用绝对误差）、不可识别或完全分离（6 个）、分位数回归的多重解（5 个）、合成控制的权重不唯一（4 个）、匹配中的并列（4 个）、其他（11 个：EGARCH 似然的折点、交互固定效应的 EM 不收敛、阶梯形的目标函数、交叉验证曲线的并列、不可微的门限点、非凹的似然面、单位圆上的 MA 根、不稳定的排序）
+- [ ] 查清尚未解决的 11 个：Clarke 第 9 章 lasso 的变量选择（8 个）、Jones 第 8 章的 Amemiya–MaCurdy 估计量（2 个）、Becketti 第 9 章受限 VECM 的 LM 检验（1 个）
 
 ### 里程碑 4：持续核对与扩展
 
 - [ ] 逐项复查 210 个"接近"，把由收敛标准造成的差异收紧到"一致"
 - [ ] 每次 StatsPAI 发布后重跑全部 99 本，更新本页的数字（CI 已对每本书运行 `tools/compare.py`）
 - [x] 为已整理好数据和原书代码的 43 本教材编写 StatsPAI 复现，并与 Stata 核对（42 本已核对；Khandker 等的代码已写好，待下载世界银行数据后核对）
-- [ ] 把新增 50 本的"不同"按上表的五类原因归类，并入里程碑 1–3
+- [x] 把全部 99 本的"不同"按上表的五类原因归类，并入里程碑 1–3（2026 年 12 月，StatsPAI 1.48.0）
 - [ ] 手动下载数据后补跑[暂时跳过的部分](#数据须手动获取暂时跳过的部分)（Khandker 全书，Jones、Baltagi、Verbeek、Mastering 'Metrics 的部分章节）
 - [ ] 把[待收录清单](#待收录清单)中的教材加入复现
 

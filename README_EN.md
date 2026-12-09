@@ -226,51 +226,51 @@ from WRDS (a subscription), so it is not replicated for now.
 ## Roadmap
 
 As of December 2026 (StatsPAI 1.48.0), of the 19,757 results compared in 99 books, 19,138 (96.9%) agree,
-210 are close, 214 agree within Monte Carlo error and 195 differ. The classification
-below covers the 191 differences found in the first 49 books at an earlier check; the causes of the
-differences in the 50 books added since are noted in each book's
-`parity/PARITY.md`, and are not yet sorted into the table.
-Reading the note on each of the 191 differences in the first 49 books sorts
-them into five causes:
+210 are close, 214 agree within Monte Carlo error and 195 differ. Reading the note on each
+difference in the books' `parity/PARITY.md` sorts the 195 differences into five causes:
 
 | Cause | Count | Remedy | Where |
 |---|--:|---|---|
-| A StatsPAI bug or missing feature | 65 | fix it | StatsPAI |
-| A different convention: the same quantity defined or reported differently (16 of them only count N differently) | 41 | add a Stata-compatible option to StatsPAI and use it in the checks | StatsPAI, this repository |
-| Stata's optimizer stops at a local optimum, or a quirk of the Stata command | 35 | rerun the do-files from several starting values with tighter convergence, so both programs reach the same optimum | this repository |
-| No unique solution, or a numerically ill-posed problem (several quantile-regression solutions, synthetic-control weights, near collinearity, perfect separation) | 35 | compare what is identified (the objective value, the fitted values) | this repository |
-| Not yet explained | 15 | investigate one by one | this repository |
+| A StatsPAI bug or missing feature | 47 | fix it | StatsPAI |
+| A different convention: the same quantity defined or reported differently (13 of them only count N differently) | 43 | add a Stata-compatible option to StatsPAI and use it in the checks | StatsPAI, this repository |
+| Stata's optimizer stops at a local optimum, or a quirk of the Stata command | 48 | rerun the do-files from several starting values with tighter convergence, so both programs reach the same optimum; for a quirk of a Stata command, say so and compare with the book or R | this repository |
+| No unique solution, or a numerically ill-posed problem (near collinearity, quantities that are zero by construction, non-identification, several quantile-regression solutions, synthetic-control weights, ties in matching) | 46 | compare what is identified (the objective value, the fitted values); use an absolute tolerance for quantities that are zero by construction | this repository |
+| Not yet explained | 11 | investigate one by one | this repository |
 
 The milestones follow these causes; each says how many differences remain
 once it is done.
 
-### Milestone 1: fix StatsPAI (65; at most 126 differences left)
+### Milestone 1: fix StatsPAI (47; at most 148 differences left)
 
-- [ ] Spatial econometrics (12): `sp.sar` and `sp.sem` switch silently to an approximate log-determinant when n > 5000 and give no observed-information standard errors; the spatial GMM instruments and moments differ from `spregress`; `sp.getis_ord_g` reports the variance of its permutation draws
-- [ ] Discrete choice and limited dependent variables (11): `sp.clogit` keeps only groups with exactly one positive outcome; `brant_test` is not Brant's test; `sp.ologit` refuses a two-category outcome; `sp.mprobit` uses a simulated likelihood; `sp.ivprobit` standard errors are wrong with badly scaled regressors; `sp.truncreg` does not converge; `sp.nbreg` stores an incomplete covariance matrix; `sp.tobit` log likelihood
-- [ ] GARCH models (8): observed-information standard errors; the optimizer stops at a lower local maximum
-- [ ] Frequency and survey weights (6): N and robust standard errors of logit and probit with frequency weights; `sp.svydesign` refuses zero weights
-- [ ] Panel FGLS and Driscoll–Kraay (6): `panels='correlated'` is ignored; the panel variances under AR(1) errors; no lag option
-- [ ] Mixed models (5): accuracy of the default Gauss–Hermite points; no robust standard errors in `sp.mixed`; `sp.melogit` and `sp.meologit` stop short of the maximum
-- [ ] Missing estimators (3): `did_multiplegt_stat`; the weights of `csdid`
-- [ ] Other (14): collinear B-spline columns, a year dummy missing from system GMM, collinear predictors in synthetic control, first differences and the Hausman test in `sp.panel`, `ph_test` ignoring the robust variance, the unstructured GEE correlation, no support option in `sp.rdplot`, the quantile type of the IQR, `sp.nls` stopping early, a local optimum of `sp.factor`
+- [ ] Dynamic random-effects probit (12, Jones Chapters 9 and 10): `sp.panel_probit` does not fit the random-effects probit with a lagged dependent variable; Newton stops after 200 iterations far from the maximum, with NaN standard errors
+- [ ] Marginal effects and predictions (8): `'sd'`, `'iqr'` and `'minmax'` in `sp.comparisons` take their statistics from newdata, not from the estimation sample, and a grid with one factor level raises an error; after `sp.oprobit`, `sp.avg_comparisons` ignores the size of the change; `sp.predictions` returns the linear predictor, not the probability, after `sp.melogit`; after `sp.svyglm(family="binomial")`, `sp.margins` works on the linear index; after `sp.truncreg`, `predict(what='e')` returns inf
+- [ ] Standard errors of propensity-score methods (7): the `sp.psmatch2` bootstrap treats a control drawn several times into a kernel window differently from psmatch2 (6); the analytic standard errors of quantile treatment effects treat the estimated propensity score as known (1)
+- [ ] DID estimators (5): on an unbalanced panel, groups that enter late are counted as switchers too often (de Chaisemartin and D'Haultfœuille, Chapter 8; 4); `sp.callaway_santanna(weights_period='base')` requires a balanced panel (1)
+- [ ] GARCH, ARIMA and ARFIMA (4): `sp.garch` stops at a lower local maximum of a GARCH(2,2); `sp.arima` stops at lower local maxima in rolling windows; the standard errors of `sp.arfima` change with the scale of the data
+- [ ] Mixed models (3): `sp.lrtest(boundary=False)` counts one degree of freedom too many; `sp.mecloglog` falls back to the conditional information when the observed information is not positive definite
+- [ ] Count and survival models (3): `sp.survreg(dist='loglogistic')` with delayed entry stops short of the maximum and reports convergence; the negative binomial likelihood of `sp.hurdle` loses precision as ln α runs off to minus infinity (fixed on StatsPAI main, unreleased)
+- [ ] Other (5): `sp.hausman` does not recognise the equation constants of mlogit (fixed on StatsPAI main, unreleased); the variance formula of `sp.rreg`; the standard error of the constant in AR(1) fixed-effects regression; the unstructured GEE correlation; `sp.factor` stops at a worse Heywood local optimum
 
-### Milestone 2: align conventions, rerun Stata (76; about 50 differences left)
+### Milestone 2: align conventions, rerun Stata (91; at most 57 differences left)
 
-- [ ] Add Stata-compatible options to StatsPAI for the convention differences: how N is counted, doubling one-sided p-values, default bandwidths, kernel boundaries, HC0 against HC1, the GARCH stationarity constraint (41)
-- [ ] Rerun from several starting values the examples where Stata stops at a local optimum (`synth, nested`, ARIMA, finite mixtures), and report the objective value of both programs (35)
+- [ ] Add Stata-compatible options to StatsPAI for the convention differences (43): how N is counted (between regressions, subpopulations, zero-weight rows, rounded iweights; 13); the two-sided permutation p-value (Stata 18's `permute` reports twice the smaller one-sided p-value; 11); the divisor of the error variance in the Sargan statistic (4); the GARCH stationarity and MA invertibility constraints (3); the GMM objective of over-identified CBPS and the weight shift of `ivqte` (3); other conventions (9: the scaling of CCE standard errors, `xtpcse` bounding ρ, the base year of the year dummies, the spatial GMM estimator, the quadrature rule, the Heywood bound, the polynomial of `did_multiplegt_stat`, the Spearman p-value, the bin edges of binned scatter plots)
+- [ ] Rerun from several starting values the synthetic-control examples where `synth, nested` stops at a worse local optimum (16), and report the objective value of both programs
+- [ ] Rerun from several starting values, with tighter convergence, the other examples where Stata's default start stops at a local optimum (16: ARIMA 6, finite mixtures and latent classes 4, mixed models 3, `nl` 2, `tssmooth` 1)
+- [ ] Stata MCMC chains that do not converge, or simulation error (5: `bayes:` 3, `cmmprobit` 2): longer chains, blocked sampling, or a comparison with the book
+- [ ] Nonparametric bandwidth searches and a lasso path that stops early (4): report the cross-validation criterion of both programs
+- [ ] Quirks of Stata commands (7: `veclmar` and `vecnorm` use rows before the estimation sample, `ivhettest` mishandles factor variables, `estat ovtest, rhs` rescales the regressors, `xthtaylor, amacurdy`, the mean reported by `cic`, the numerical Hessian of `arch`): say so and compare with the book or R
 
-### Milestone 3: examples without a unique answer (50; only documented exceptions left)
+### Milestone 3: examples without a unique answer (57; only documented exceptions left)
 
-- [ ] Compare what is identified when the solution is not unique or the problem is ill-posed, with a new "same objective" status in `tools/compare.py` (35)
-- [ ] Resolve the 15 open cases: the lasso selection of Clarke's Chapter 9 (8), the unbalanced panel of de Chaisemartin and D'Haultfœuille's Chapter 8 (4), the EM convergence of interactive fixed effects (2), a wild-bootstrap confidence interval (1)
+- [ ] Compare what is identified in the examples with no unique solution or an ill-posed problem (46), with a new "same objective" status in `tools/compare.py`: near collinearity (9), quantities that are zero by construction (7; use an absolute tolerance), non-identification or perfect separation (6), several quantile-regression solutions (5), non-unique synthetic-control weights (4), ties in matching (4), other (11: kinks in the EGARCH likelihood, the EM of interactive fixed effects that does not converge, step-shaped objectives, a tie in a cross-validation curve, a non-differentiable threshold, a non-concave likelihood, an MA root on the unit circle, an unstable sort)
+- [ ] Resolve the 11 open cases: the lasso selection of Clarke's Chapter 9 (8), the Amemiya–MaCurdy estimator of Jones's Chapter 8 (2), and the LM test of a restricted VECM in Becketti's Chapter 9 (1)
 
 ### Milestone 4: keep checking, add books
 
 - [ ] Review the 210 close results and tighten those caused by convergence tolerances to agreement
 - [ ] Rerun all 99 books after each StatsPAI release and update the numbers on this page (CI already runs `tools/compare.py` for every book)
 - [x] Write the StatsPAI version of the 43 books whose data and original code are in place, and check it against Stata (42 checked; the code for Khandker et al. is written and waits for the World Bank data)
-- [ ] Sort the differences in the 50 new books into the five causes above and add them to milestones 1–3
+- [x] Sort the differences in all 99 books into the five causes above and add them to milestones 1–3 (December 2026, StatsPAI 1.48.0)
 - [ ] Once the data are downloaded by hand, run the [parts skipped for now](#data-to-be-obtained-by-hand-parts-skipped-for-now) (all of Khandker; chapters of Jones, Baltagi, Verbeek and *Mastering 'Metrics*)
 - [ ] Replicate the books on the [waiting list](#waiting-list)
 
