@@ -19,10 +19,10 @@
 # The book fits every model with **pyfixest**. Here `sp.regress` fits the
 # models without fixed effects (formula transforms such as `C()`,
 # `np.log()` and `np.power()` work there) and `sp.feols` the ones with
-# absorbed fixed effects or instruments. StatsPAI's own `feols` kernel
-# reads plain column names only; with a transform in the formula, or
-# `vcov="HC2"`, it hands the model to pyfixest, which is not installed
-# here, so the logs are made as columns first.
+# absorbed fixed effects or instruments. StatsPAI 1.48.0's own `feols`
+# kernel evaluates `C()`, `np.log()` and `I()` terms itself, so the
+# cigarette models keep the book's formulas; `vcov="HC2"` is still handed
+# to pyfixest, which is not installed here.
 #
 # | Example | Book (pyfixest) | Stata |
 # |---|---|---|
@@ -153,14 +153,14 @@ dfiv = pd.read_csv(tc_data.path("CigarettesSW.csv"),
     rprice=lambda x: x["price"] / x["cpi"],
     rincome=lambda x: x["income"] / x["population"] / x["cpi"],
 )
-dfiv = dfiv.assign(lpacks=np.log(dfiv["packs"]), lrprice=np.log(dfiv["rprice"]),
-                   lrincome=np.log(dfiv["rincome"]))
-res_iv = sp.feols("lpacks ~ lrincome | year + state | lrprice ~ taxs", dfiv, cluster="year")
-sec3_16_iv = coefs(res_iv.params[["lrprice", "lrincome"]], res_iv.nobs)
+logs = {"np.log(rprice)": "lrprice", "np.log(rincome)": "lrincome"}  # the Stata names
+res_iv = sp.feols("np.log(packs) ~ np.log(rincome) | year + state | np.log(rprice) ~ taxs", dfiv,
+                  cluster="year")
+sec3_16_iv = coefs(res_iv.params.rename(logs)[["lrprice", "lrincome"]], res_iv.nobs)
 res_iv.summary()
 
 # %%
-res_ols = sp.feols("lpacks ~ lrprice + lrincome | year + state", dfiv, cluster="year")
-sec3_17_cigs_ols = coefs(res_ols.params, res_ols.nobs)
+res_ols = sp.feols("np.log(packs) ~ np.log(rprice) + np.log(rincome) | year + state", dfiv, cluster="year")
+sec3_17_cigs_ols = coefs(res_ols.params.rename(logs), res_ols.nobs)
 pd.DataFrame({"IV": res_iv.params, "OLS": res_ols.params,
               "IV se": res_iv.std_errors, "OLS se": res_ols.std_errors})

@@ -79,23 +79,15 @@ inter = ["i.industry##i.countrycode"] + [f"i.industry##{v}" for v in (
     "i.age_unknown", "c.lnemp")]
 
 
-def ols(terms, rescale=False):
+def ols(terms):
     X = fvdesign(wms, ["foundfam_owned"] + terms)
-    if rescale:
-        # sp.regress (1.47) checks every 0/1 regressor against the product of
-        # every pair of other 0/1 regressors (a "did = treat * post" guardrail):
-        # cubic in the number of dummies, hours for the ~800 columns here.
-        # Doubling the control columns makes them non-binary; it halves their
-        # own coefficients and leaves foundfam_owned's coefficient and
-        # standard error unchanged (only those two are reported).
-        X.iloc[:, 1:] = X.iloc[:, 1:] * 2.0
     return sp.regress("management ~ " + " + ".join(X.columns), data=pd.concat([wms[["management"]], X], axis=1),
                       robust="hc1")
 
 
 ex21_2_simple = sp.regress("management ~ foundfam_owned", data=wms, robust="hc1")
 ex21_2_conf = ols(conf)
-r = ols(inter, rescale=True)
+r = ols(inter)
 ex21_2_inter = scalars(b=r.params["foundfam_owned"], se=r.std_errors["foundfam_owned"])
 print({"no confounders": ex21_2_simple.params["foundfam_owned"], "with confounders": ex21_2_conf.params["foundfam_owned"],
        "interacted": r.params["foundfam_owned"]})

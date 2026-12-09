@@ -12,11 +12,12 @@ it is worked through with
 chapter, and every coefficient, margin, contrast and standard error is
 checked against Stata 18.
 
-**Parity with Stata: 219 of 224 results identical, 4 within 1e-2, 1
-differs. All five are in the random-slope models of Chapter 15, where the
-likelihood is nearly flat in a school-level variance; one of them is a
-StatsPAI convergence problem.** Full report:
-[`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata: 225 of 231 results identical, 3 within 1e-2, 3
+differ. Four are in the random-slope models of Chapter 15, where the
+likelihood is nearly flat in a school-level variance (in one of them Stata
+stops below the maximum); two are in the survey chapter: a StatsPAI
+problem with `margins` after a survey logit, and the N reported for a
+subpopulation.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -64,8 +65,10 @@ calls:
 | `anova y A##B` | no `sp.anova`: the model in sum coding, `C(A, Sum) * C(B, Sum)`, and `sp.test` of each term |
 | `mkspline`, `fp`, `nl` | spline columns built by hand; the 44 fractional polynomials and the knot grid are loops over `sp.regress`; the knot as a parameter is `sp.nls` |
 | `mixed y x \|\| g: z, cov(un)` | `sp.mixed(df, "y", ["x"], "g", x_random=["z"], method="ml")` |
+| `mixed y x \|\| g:, noconstant residuals(un, t(t))` | `sp.mixed(..., noconstant=True, residuals="unstructured", residuals_time="t")` |
 | `xtreg y x, re` | `sp.panel(df, "y ~ x", entity="g", time="t", method="re")` |
 | `svy: regress`, `svy: logit` | `sp.svyglm(formula, sp.svydesign(...), family=...)` |
+| `margins` after `svy:` | `sp.margins` / `sp.margins_at` on the `sp.svyglm` result (linear models; see below for logit) |
 
 Stata orders a grid `at(a=(...) b=(...))` by the order in which the
 variables enter the model, not the order written inside `at()`, so some
@@ -88,44 +91,50 @@ variables enter the model, not the order written inside `at()`, so some
 | 12 | [Piecewise by categorical interactions](ch12_piecewise_by_categorical.py) | [ipynb](notebooks/ch12_piecewise_by_categorical.ipynb) | [do](stata/ch12.do) | 7/7 ✅ |
 | 13 | [Continuous by continuous by categorical interactions](ch13_continuous_by_continuous_by_categorical.py) | [ipynb](notebooks/ch13_continuous_by_continuous_by_categorical.ipynb) | [do](stata/ch13.do) | 5/5 ✅ |
 | 14 | [Continuous by categorical by categorical interactions](ch14_continuous_by_categorical_by_categorical.py) | [ipynb](notebooks/ch14_continuous_by_categorical_by_categorical.ipynb) | [do](stata/ch14.do) | 4/4 ✅ |
-| 15 | [Multilevel models](ch15_multilevel.py) | [ipynb](notebooks/ch15_multilevel.ipynb) | [do](stata/ch15.do) | 18 ✅ · 4 ⚠️ · 1 ❌ |
+| 15 | [Multilevel models](ch15_multilevel.py) | [ipynb](notebooks/ch15_multilevel.ipynb) | [do](stata/ch15.do) | 19 ✅ · 3 ⚠️ · 1 ❌ |
 | 16 | [Time as a continuous predictor](ch16_time_continuous.py) | [ipynb](notebooks/ch16_time_continuous.ipynb) | [do](stata/ch16.do) | 21/21 ✅ |
-| 17 | [Time as a categorical predictor](ch17_time_categorical.py) | [ipynb](notebooks/ch17_time_categorical.ipynb) | [do](stata/ch17.do) | 20/20 ✅ |
+| 17 | [Time as a categorical predictor](ch17_time_categorical.py) | [ipynb](notebooks/ch17_time_categorical.ipynb) | [do](stata/ch17.do) | 24/24 ✅ |
 | 18 | [Nonlinear models](ch18_nonlinear.py) | [ipynb](notebooks/ch18_nonlinear.ipynb) | [do](stata/ch18.do) | 21/21 ✅ |
-| 19 | [Complex survey data](ch19_survey.py) | [ipynb](notebooks/ch19_survey.ipynb) | [do](stata/ch19.do) | 3/3 ✅ |
+| 19 | [Complex survey data](ch19_survey.py) | [ipynb](notebooks/ch19_survey.ipynb) | [do](stata/ch19.do) | 4 ✅ · 2 ❌ |
 
 Chapter 1 has no code. The appendices on `margins`, `marginsplot`, factor
 variables and customizing output have no new models. The graphs
 (`marginsplot`) are not redrawn: each chapter compares the numbers behind
 them.
 
-What is not reproduced:
+What is not reproduced, and how some results are reached:
 
-- **Margins after `mixed`, `xtreg` and `svy:`.** `sp.mixed` and
-  `sp.svyglm` results carry no coefficient covariance matrix, and
-  `sp.margins` refuses `sp.panel` results. The joint tests after `mixed`
-  use the result's `wald_test`. Slopes and contrasts come from the same
-  random-intercept model fitted by GLS (`xtreg, re`), which `sp.lincom`
-  and `sp.test` accept. The `margins` after `svy:` are left out.
-- **Residual covariance structures** (`mixed ..., residuals(...)`,
-  Chapter 17): `sp.mixed` has no such option. The random-intercept
-  (exchangeable) model is fitted.
+- **Margins after `mixed` and `xtreg`.** The slopes and contrasts come from
+  the same random-intercept model fitted by GLS (`xtreg, re`), with
+  `sp.lincom` and `sp.test`, in the do-files as here. Since StatsPAI 1.48.0
+  `sp.lincom`, `sp.test` and `sp.margins` also accept `sp.mixed` and
+  `sp.panel` results. The joint tests after `mixed` use the result's
+  `wald_test`.
 - **`nl`** for an unknown knot (Chapter 4): `sp.nls`. Education is in whole
   years, so the sum of squares has a local minimum between each pair of them;
   both programs start at 8.5, 9.5, ..., 17.5 and keep the smallest (knot
   13.519).
 
-What the differences are (all in Chapter 15):
+What the differences are:
 
-- `sec15_3_mixed` (⚠️), `sec15_3_mixed_vc` (❌), `sec15_3_mixed_test`
-  (⚠️): **StatsPAI problem.** With its default tolerance, `sp.mixed` stops
-  before the maximum: log likelihood −18136.293975 against Stata's
-  −18136.293746. The school-level intercept variance is barely identified
-  (Stata 4.92, s.e. 74), and StatsPAI stops at 8.28. With `tol=1e-12` it
-  gets to −18136.293752 and 5.20. The coefficients still agree to 3e-4.
+- `sec15_3_mixed_vc` (❌), `sec15_3_mixed_test` (⚠️): the school-level
+  intercept variance is barely identified (Stata 4.92, s.e. 74). Stata's
+  `mixed` stops below the maximum, at log likelihood −18136.293746 after a
+  non-concave step; StatsPAI 1.48.0 reaches −18136.293664 on the boundary
+  where the intercept and slope are perfectly correlated, with an intercept
+  variance of 3.91 and no standard errors there. The coefficients agree to
+  1e-4 (`sec15_3_mixed`, ✅).
 - `sec15_2_slope_vc`, `sec15_5_mixed_vc` (⚠️): both programs reach the
   same log likelihood (to 1e-9), but the likelihood is flat in the
   intercept variance, so the variances differ by 0.01–0.1%.
+- `sec19_3_slopes` (❌): **StatsPAI problem.** `sp.margins` after
+  `sp.svyglm(family="binomial")` returns the slope of the linear index (the
+  logit coefficient, 0.0370) instead of the slope of the probability
+  (Stata 0.00839), without a warning. The survey logit itself agrees
+  (`sec19_3_svylogit`, ✅).
+- `sec19_2_subpop` (❌): the coefficients and standard errors agree, but
+  `sp.svyglm(subpop=)` reports N = 5,436 (the subpopulation) where Stata's
+  `e(N)` is the 10,351 rows of the design.
 
 The book's random-slope models of Chapter 16 and the random-intercept
 models of Chapters 15–17 match Stata's `mixed` to 1e-6.

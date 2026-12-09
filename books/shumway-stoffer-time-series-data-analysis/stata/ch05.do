@@ -54,6 +54,18 @@ forvalues h = 1/50 {
     file write pfile "ex5_4_fcast,h`h'," %21.0g (f[`n'+`h']) "," %21.0g (se54[1,`h']) _n
 }
 
+* Examples 5.3, 5.4, 5.6, 5.11 and 5.12 -- psi-weights, ACF and PACF of given
+* models: arima with the coefficients fixed by constraints, then irf (parmaw.ado)
+parmaw ex5_3_psi, ar(1) lags(20) what(psi)
+parmaw ex5_4_psi, ar(1.9 -.9) lags(60) what(psi)
+parmaw ex5_6_psi, ar(.35) lags(10) what(psi)
+parmaw ex5_11_acf, ar(0 0 0 0 0 0 0 0 0 0 0 .95) lags(100) what(acf) steps(8000)
+* the PACF is zero beyond lag 12; past lag 23 those zeros are rounding noise
+parmaw ex5_11_pacf, ar(0 0 0 0 0 0 0 0 0 0 0 .95) lags(23) what(pacf) steps(8000)
+parmaw ex5_12_model_acf, ar(0 0 0 0 0 0 0 0 0 0 0 .8) ma(-.5) lags(50) what(acf) steps(4000)
+* the PACF is below 4e-8 after lag 36, where rounding (6e-16) dominates
+parmaw ex5_12_model_pacf, ar(0 0 0 0 0 0 0 0 0 0 0 .8) ma(-.5) lags(36) what(pacf) steps(4000)
+
 * Example 5.5 -- EWMA: level starts at x1, alpha by the one-step sum of squares
 simload ex5_5
 tssmooth exponential s = x, s0(`=x[1]')

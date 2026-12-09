@@ -18,6 +18,7 @@
 # | R (TSA) | Stata | StatsPAI |
 # |---|---|---|
 # | `periodogram(y)` | Mata port of `spec.pgram` (`stata/tsa_mvspec.do`), doubled | `2 * sp.periodogram(y, method="raw", taper=0, detrend="mean", fast=True)` |
+# | `ARMAspec(model=list(ar=, ma=))` | `psdensity, pspectrum` after `arima` held at the parameters, times $2\pi$ | `sp.arma_spectrum(ar=, ma=)` |
 #
 # **TSA's periodogram.** TSA's `periodogram()` calls its own `spec()`, whose
 # defaults differ from R's `spectrum()`: no taper, no detrending, the mean
@@ -26,11 +27,19 @@
 # `pergram` uses yet another scale and shows no numbers, so the do-file uses
 # the Mata port of `spec.pgram` written for the Shumway–Stoffer port.
 #
-# Not covered: the theoretical ARMA spectra (`ARMAspec`, Exhibits 13.9–13.17;
-# StatsPAI 1.47.0 has no such function), the periodogram of a random sum of
-# cosines (Exhibit 13.3) and of a simulated AR(1) (Exhibit 13.18; R draws),
-# the Monte Carlo study of the periodogram's sampling distribution
-# (Exhibits 13.19–13.22) and the plots.
+# **ARMA spectra.** TSA's `ARMAspec` gives $\sigma^2 |\theta(e^{-2\pi i f})|^2
+# / |\phi(e^{-2\pi i f})|^2$ with $\sigma^2 = 1$ at 500 frequencies from 0 to
+# 1/2, as `sp.arma_spectrum`. Stata's `psdensity, pspectrum` after an `arima`
+# held at the book's parameters (`armaat` in
+# [`stata/tsa_setup.do`](stata/tsa_setup.do)) is the same spectrum per radian,
+# at $\omega = 2\pi f$: the do-file multiplies it by $2\pi$. R writes the MA
+# terms with a plus sign, the book with a minus sign (`ma=-theta`). The
+# seasonal AR of Exhibit 13.18 has `peroid=12`, a typo, in the authors'
+# script; the period is 12.
+#
+# Not covered: the periodogram of a random sum of cosines (Exhibit 13.3) and
+# of a simulated AR(1) (R draws), the Monte Carlo study of the periodogram's
+# sampling distribution (Exhibits 13.21–13.26) and the plots.
 #
 # Original code for this chapter: [`chap13.R`](original/chap13.R)
 # ([sources and licence](original/README.md)).
@@ -42,6 +51,11 @@ import statspai as sp
 
 from tsa_data import series, sim_path
 from tsafit import vector
+
+
+def arma_spec(ar=None, ma=None):
+    """TSA's ARMAspec (sigma^2 = 1) at 500 frequencies from 0 to 1/2: terms s1..s500."""
+    return vector("s", sp.arma_spectrum(ar=ar, ma=ma, n_freq=500)["spectrum"].to_numpy())
 
 
 def tsa_periodogram(x):
@@ -79,3 +93,25 @@ print(ex13_2_pgram.params.nlargest(2).to_string())   # n A^2 / 2: 192 at f = 4/9
 # %%
 ex13_7_star = tsa_periodogram(series("star"))
 print(ex13_7_star.params.nlargest(3).to_string())
+
+# %% [markdown]
+# ## Exhibits 13.9–13.19 — Spectral densities of MA, AR, ARMA and seasonal models
+#
+# ```r
+# ARMAspec(model=list(ma=-0.9)); ARMAspec(model=list(ma=-c(1, -0.6)))
+# ARMAspec(model=list(ar=0.9)); ARMAspec(model=list(ar=c(1.5, -.75)))
+# ARMAspec(model=list(ar=0.5, ma=-0.8))
+# ARMAspec(model=list(ar=.5, seasonal=list(sar=.9, period=12)))
+# ARMAspec(model=list(ma=-.4, seasonal=list(sma=-.9, period=12)))
+# ```
+
+# %%
+z10 = [0.0] * 10
+ex13_9_ma1 = arma_spec(ma=[-0.9])
+ex13_11_ma2 = arma_spec(ma=[-1.0, 0.6])
+ex13_12_ar1 = arma_spec(ar=[0.9])
+ex13_14_ar2 = arma_spec(ar=[1.5, -0.75])
+ex13_17_arma11 = arma_spec(ar=[0.5], ma=[-0.8])
+ex13_18_sar = arma_spec(ar=[0.5] + z10 + [0.9, -0.45])       # (1 - .5B)(1 - .9B^12)
+ex13_19_sma = arma_spec(ma=[-0.4] + z10 + [-0.9, 0.36])      # (1 - .4B)(1 - .9B^12)
+print(ex13_12_ar1.params.iloc[[0, 1, 499]].round(4).to_dict())

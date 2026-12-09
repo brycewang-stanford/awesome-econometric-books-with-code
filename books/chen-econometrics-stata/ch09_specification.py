@@ -27,7 +27,7 @@
 # | `predict lev, leverage` | `sp.influence_measures(fit)["leverage"]` |
 # | Chow test from three SSRs, `test d yd` | `sp.chow_test(...)`, `sp.test(fit, "d yd")` |
 # | `newey c y d yd, lag(3)` | `sp.regress(..., robust="newey", hac_lags=3)` |
-# | `ipolate y1 year, gen(y2)` | no StatsPAI function: `np.interp` |
+# | `ipolate y1 year, gen(y2)` | `sp.ipolate(data, "y1", "year")` |
 #
 # Original code for this chapter: [`Chapter_09.do`](original/Chapter_09.do)
 # ([sources and licence](original/README.md)).
@@ -264,16 +264,16 @@ print(f"Chow: book formula {sec9_9_chow:.3f}; F({chow['df1']}, {chow['df2']}) = 
 # gen y3=exp(lny3)
 # ```
 #
-# StatsPAI has no `ipolate`; `np.interp` interpolates linearly in `year`.
-# `ipolate` stores a double, `gen` a float.
+# `sp.ipolate` is Stata's `ipolate`. `ipolate` stores a double, `gen` a
+# float.
 
 # %%
 c = read_data("consumption").sort_values("year").reset_index(drop=True)
 gap = c.year.isin([1980, 1990, 2000, 2010])
 c["y1"] = c.y.where(~gap)
-c["y2"] = np.interp(c.year, c.year[~gap], c.y1[~gap])
+c["y2"] = sp.ipolate(c, "y1", "year")
 c["lny1"] = f32(np.log(c.y1))
-c["lny3"] = np.interp(c.year, c.year[~gap], c.lny1[~gap])
+c["lny3"] = sp.ipolate(c, "lny1", "year")
 c["y3"] = f32(np.exp(c.lny3))
 print(c.loc[gap, ["year", "y", "y2", "y3"]])
 sec9_10_ipolate = scalars(**{f"{v}_{int(yr)}": c.loc[c.year == yr, v].iloc[0]

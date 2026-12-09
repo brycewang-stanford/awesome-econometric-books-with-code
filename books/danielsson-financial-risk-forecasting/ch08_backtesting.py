@@ -17,20 +17,19 @@
 #
 # | R (book) | StatsPAI / Python | Stata |
 # |---|---|---|
-# | EWMA, moving-window `sd`, historical simulation | NumPy | Mata |
-# | `ugarchfit` GARCH(1,1) on each window | `sp.garch(100*window, mean=False)`, `.forecast(1)` | `arch ... in t1/t2, noconstant arch(1) garch(1)`, `predict, variance` |
-# | `bern_test`, `ind_test` (Listings 8.9, 8.11) | NumPy ports of the book's functions | the same in Mata |
+# | EWMA, moving-window `sd`, historical simulation | `sp.rolling_var(method="ewma" \| "normal" \| "historical")` | Mata |
+# | `ugarchfit` GARCH(1,1) on each window | `sp.garch(100*window, mean=False, constraints="positive_variance")`, `.forecast(1)` | `arch ... in t1/t2, noconstant arch(1) garch(1)`, `predict, variance` |
+# | violation ratio, `bern_test`, `ind_test`, normalised ES (Listings 8.7–8.17) | `sp.var_backtest` | the book's functions in Mata |
 #
 # The data are the index log returns of Listing 8.1 (N = 5676), an
 # estimation window of WE = 1000 days, p = 0.01, so 4676 forecast days.
-# StatsPAI has no VaR backtesting functions (violation ratio, the Kupiec
-# Bernoulli coverage test, the Christoffersen independence test, the ES
-# backtest); they are NumPy here, compared with Stata as plain numbers.
+# `sp.rolling_var` forecasts day t from the returns up to day t − 1, as the
+# book's loop does, and reports the VaR on the scale of the returns (the
+# book's VaR is its negative, the portfolio value being 1).
 #
 # **The GARCH backtest is thinned.** The book refits the GARCH model on each
-# of the 4676 windows. `sp.garch` takes about 0.35 s per fit on returns in
-# percent (1.3 s on the raw returns), so the full loop would take almost
-# half an hour on every run of this script. The script fits
+# of the 4676 windows. `sp.garch` takes about 0.25 s per fit here, so the
+# full loop would take some 20 minutes on every run of this script. The script fits
 # every 50th window (94 forecasts, days 1001, 1051, …, 5651) and compares
 # those VaR forecasts one by one with Stata's; the violation ratio and the
 # coverage tests of the GARCH model, which need all 4676 forecasts, are not
@@ -39,6 +38,14 @@
 # t1/t2`), as the book does: `arch ... in t1/t2` on the full data starts the
 # variance recursion differently. EWMA, MA and HS use all 4676 days.
 #
+# **The GARCH constraint.** Stata's `arch` maximises the likelihood without
+# a stationarity constraint. In 13 of the 94 windows (days 3201–3951) its
+# maximum has α + β between 1.0002 and 1.0045. `sp.garch` keeps α + β < 1 by
+# default, as rugarch (the book's package) does, and would stop on that
+# boundary there; `constraints="positive_variance"` drops the constraint, as
+# Stata does, and only asks that every variance be positive. StatsPAI warns
+# on each such window; the script counts them.
+#
 # Listing 8.15 does not restart the EWMA variance: it continues from the
 # value the loop of Listing 8.5 left in `s11`. This is reproduced as written.
 #
@@ -46,23 +53,13 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-import math
+import warnings
 
 import numpy as np
 import statspai as sp
-from scipy.stats import chi2, norm
+from scipy.stats import norm
 from frf_data import read
 from frffit import scalars, vec
-
-_BOUNDARY = ("in 13 of the 94 windows (days 3201-3951) Stata's maximum has alpha + beta > 1 (up to 1.0045); "
-             "sp.garch keeps alpha + beta < 1 and stops on the boundary, with a log likelihood 0.001-0.40 lower "
-             "(rugarch, the book's package, imposes the same stationarity constraint by default); "
-             "the other 81 windows match to 1e-6")
-PARITY_NOTES = {
-    "ex8_5_garch_var": "StatsPAI difference: " + _BOUNDARY + "; the VaR forecasts of the 13 windows differ by up to 3.2%",
-    "ex8_5_garch_ll": "StatsPAI difference: " + _BOUNDARY,
-    "ex8_5_garch_persist": "StatsPAI difference: " + _BOUNDARY,
-}
 
 # %% [markdown]
 # ## Listing 8.3 — Set the backtest up: the EWMA variance after the first window
@@ -71,17 +68,18 @@ PARITY_NOTES = {
 # p = read.csv('index.csv'); y = diff(log(p$Index)); WE = 1000; p = 0.01; l1 = ceiling(WE*p)
 # portfolio_value = 1; lambda = 0.94; s11 = var(y); for(t in 2:WE) s11=lambda*s11+(1-lambda)*y[t-1]^2
 # ```
+#
+# `init="full"` starts the EWMA at `var(y)` of the whole series, as the book
+# does. `window=1` gives the EWMA variance of every day from day 2 on; the
+# book's `s11` after this loop is that of day WE.
 
 # %%
 y = np.diff(np.log(read("index")["Index"].to_numpy()))
 n, WE, p, value, lam = len(y), 1000, 0.01, 1, 0.94
-l1 = math.ceil(WE * p)
 z = norm.ppf(p)
-s11 = np.var(y, ddof=1)
-for t in range(2, WE + 1):                  # R's t = 2..WE
-    s11 = lam * s11 + (1 - lam) * y[t - 2] ** 2
-ex8_3_init = s11
-print(s11)
+ewma_all = sp.rolling_var(y, window=1, alpha=p, method="ewma", lam=lam, init="full").forecasts
+ex8_3_init = ewma_all["sigma"].loc[WE - 1] ** 2    # 0-based row of day WE
+print(ex8_3_init)
 
 # %% [markdown]
 # ## Listing 8.5 — Running the backtest: EWMA, MA and HS on every day
@@ -94,17 +92,19 @@ print(s11)
 #   ys = sort(window); VaR[t,3] = -ys[l1]*portfolio_value       # HS
 #   ... GARCH(1,1) ... }
 # ```
+#
+# MA: the normal VaR with mean zero, `sd(window) * qnorm(p)`
+# (`zero_mean=True`); HS: the `ceiling(WE*p)`-th smallest return of the
+# window (`type=1`), and with `es_rule="order"` the ES of Listing 8.15, the
+# mean of those `ceiling(WE*p)` returns.
 
 # %%
-days = range(WE + 1, n + 1)                 # R's t
-VaR = np.full((n, 3), np.nan)
-for t in days:
-    window = y[t - WE - 1:t - 1]
-    s11 = lam * s11 + (1 - lam) * y[t - 2] ** 2
-    VaR[t - 1, 0] = -z * np.sqrt(s11) * value
-    VaR[t - 1, 1] = -np.std(window, ddof=1) * z * value
-    VaR[t - 1, 2] = -np.sort(window)[l1 - 1] * value
-s11_after_backtest = s11
+fc = {
+    "ewma": sp.rolling_var(y, window=WE, alpha=p, method="ewma", lam=lam, init="full").forecasts,
+    "ma": sp.rolling_var(y, window=WE, alpha=p, method="normal", zero_mean=True).forecasts,
+    "hs": sp.rolling_var(y, window=WE, alpha=p, method="historical", type=1, es_rule="order").forecasts,
+}
+s11_after_backtest = fc["ewma"]["sigma"].iloc[-1] ** 2
 
 # %% [markdown]
 # The GARCH(1,1) forecast on every 50th window (see the top of the chapter).
@@ -114,7 +114,9 @@ garch_days = list(range(WE + 1, n + 1, 50))
 garch_var, garch_ll, garch_ab = [], [], []
 for t in garch_days:
     window = y[t - WE - 1:t - 1]
-    g = sp.garch(100 * window, mean=False, vce="oim")
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", RuntimeWarning)   # alpha + beta >= 1: counted below
+        g = sp.garch(100 * window, mean=False, vce="oim", constraints="positive_variance")
     garch_var.append(-np.sqrt(float(g.forecast(1)[0])) / 100 * z * value)
     garch_ll.append(g.log_likelihood)
     garch_ab.append(g.persistence)
@@ -122,6 +124,7 @@ ex8_5_garch_var = vec("v", garch_var)
 ex8_5_garch_ll = vec("ll", garch_ll)          # log likelihood of each window
 ex8_5_garch_persist = vec("ab", garch_ab)     # alpha + beta of each window
 print(len(garch_days), "GARCH forecasts; first and last:", garch_var[0], garch_var[-1])
+print(sum(a >= 1 for a in garch_ab), "windows with alpha + beta >= 1, the largest", max(garch_ab))
 
 # %% [markdown]
 # ## Listing 8.7 — Violation ratios and the volatility of the VaR forecasts
@@ -130,14 +133,15 @@ print(len(garch_days), "GARCH forecasts; first and last:", garch_var[0], garch_v
 # for (i in 1:4){ VR = sum(y[(WE+1):length(y)]< -VaR[(WE+1):length(y),i])/(p*(length(y)-WE))
 #   s = sd(VaR[(WE+1):length(y),i]); cat(i,"VR",VR,"VaR vol",s,"\n") }
 # ```
+#
+# `sp.var_backtest` counts a violation when the return is below the VaR;
+# its `violation_ratio` is the book's VR. The volatility of the VaR is the
+# standard deviation of the forecasts.
 
 # %%
-ya = y[WE:]
-VaRa = VaR[WE:]
 names = ["ewma", "ma", "hs"]
-vr = {}
-for i, m in enumerate(names):
-    vr[m] = scalars(VR=np.sum(ya < -VaRa[:, i]) / (p * (n - WE)), vol=np.std(VaRa[:, i], ddof=1))
+bt = {m: sp.var_backtest(fc[m]["return"], fc[m]["var"], alpha=p) for m in names}
+vr = {m: scalars(VR=bt[m].violation_ratio, vol=fc[m]["var"].std(ddof=1)) for m in names}
 ex8_7_vr_ewma, ex8_7_vr_ma, ex8_7_vr_hs = vr["ewma"], vr["ma"], vr["hs"]
 for m in names:
     print(m, vr[m].params.to_dict())
@@ -152,33 +156,13 @@ for m in names:
 # for (i in 1:4){ q = y[W1:length(y)] < -VaR[W1:length(y),i]; v = VaRa*0; v[q,i] = 1
 #   ber = bern_test(p,v[,i]); ind = ind_test(v[,i]) ... 1-pchisq(ber,1) ... }
 # ```
-
+#
+# `lr_uc` is the book's `bern_test` (Kupiec) and `lr_ind` its `ind_test`
+# (Christoffersen), each with a χ²(1) p-value.
 
 # %%
-def bern_test(p, v):
-    lv, sv = len(v), v.sum()
-    al = np.log(p) * sv + np.log(1 - p) * (lv - sv)
-    bl = np.log(sv / lv) * sv + np.log(1 - sv / lv) * (lv - sv)
-    return -2 * (al - bl)
-
-
-def ind_test(V):
-    a, b = V[:-1], V[1:]
-    v00 = np.sum((a == 0) & (b == 0)); v01 = np.sum((a == 0) & (b == 1))
-    v10 = np.sum((a == 1) & (b == 0)); v11 = np.sum((a == 1) & (b == 1))
-    p00, p01 = v00 / (v00 + v01), v01 / (v00 + v01)
-    p10, p11 = v10 / (v10 + v11), v11 / (v10 + v11)
-    hat_p = (v01 + v11) / (v00 + v01 + v10 + v11)
-    al = np.log(1 - hat_p) * (v00 + v10) + np.log(hat_p) * (v01 + v11)
-    bl = np.log(p00) * v00 + np.log(p01) * v01 + np.log(p10) * v10 + np.log(p11) * v11
-    return -2 * (al - bl)
-
-
-tests = {}
-for i, m in enumerate(names):
-    v = (ya < -VaRa[:, i]).astype(float)
-    ber, ind = bern_test(p, v), ind_test(v)
-    tests[m] = scalars(bern=ber, bern_p=1 - chi2.cdf(ber, 1), ind=ind, ind_p=1 - chi2.cdf(ind, 1))
+tests = {m: scalars(bern=bt[m].lr_uc, bern_p=bt[m].p_uc, ind=bt[m].lr_ind, ind_p=bt[m].p_ind)
+         for m in names}
 ex8_13_ewma, ex8_13_ma, ex8_13_hs = tests["ewma"], tests["ma"], tests["hs"]
 for m in names:
     print(m, tests[m].params.to_dict())
@@ -193,22 +177,17 @@ for m in names:
 #   ys = sort(window); VaR2[t,2] = -ys[l1] * portfolio_value; ES[t,2] = -mean(ys[1:l1]) * portfolio_value }
 # for (i in 1:2){ q = ya <= -VaRa[,i]; nES = mean(ya[q] / -ESa[q,i]) }
 # ```
+#
+# The book's second loop does not restart the EWMA: it starts from the
+# variance the first loop ended with (that of the last day). `init=` sets
+# that variance for day WE, the first row of `y[WE-1:]`, and the recursion
+# then runs over days WE + 1, ..., n as in the book. `var_backtest(es=)`
+# gives the normalised ES, the mean of return / ES over the violations.
 
 # %%
-s11 = s11_after_backtest
-VaR2 = np.full((n, 2), np.nan)
-ES = np.full((n, 2), np.nan)
-for t in days:
-    window = y[t - WE - 1:t - 1]
-    s11 = lam * s11 + (1 - lam) * y[t - 2] ** 2
-    VaR2[t - 1, 0] = -z * np.sqrt(s11) * value
-    ES[t - 1, 0] = np.sqrt(s11) * norm.pdf(z) / p
-    ys = np.sort(window)
-    VaR2[t - 1, 1] = -ys[l1 - 1] * value
-    ES[t - 1, 1] = -ys[:l1].mean() * value
-nes = []
-for i in range(2):
-    q = ya <= -VaR2[WE:, i]
-    nes.append(np.mean(ya[q] / -ES[WE:, i][q]))
+ewma_es = sp.rolling_var(y[WE - 1:], window=1, alpha=p, method="ewma", lam=lam,
+                         init=s11_after_backtest).forecasts
+nes = [sp.var_backtest(f["return"], f["var"], alpha=p, es=f["es"]).nes
+       for f in (ewma_es, fc["hs"])]
 ex8_17_nes = scalars(ewma=nes[0], hs=nes[1])
 print(ex8_17_nes)

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**270 ✅ · 0 ⚠️ · 0 ❌**
+**275 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_introduction
 
@@ -148,6 +148,7 @@ relative differences over the terms of the example (constant included).
 | `sec7_1_newref` | EconometricResults | 9 | 7.4e-14 | 2.9e-14 | 534 | ✅ |  |
 | `sec7_2_anova_model` | EconometricResults | 9 | 7.4e-14 | 2.9e-14 | 534 | ✅ |  |
 | `sec7_2_anova` | Fit | 4 | 1.1e-14 | 0 |  | ✅ |  |
+| `sec7_2_anova_table` | Fit | 9 | 5.9e-15 | 0 |  | ✅ |  |
 | `ex7_8` | EconometricResults | 10 | 2.6e-12 | 1.6e-14 | 136 | ✅ |  |
 | `ex7_8_anova_rc` | scalar | 1 | 3.9e-15 |  |  | ✅ |  |
 | `sec7_3_interact` | EconometricResults | 8 | 1.2e-13 | 2.0e-13 | 366 | ✅ |  |
@@ -253,6 +254,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_4` | EconometricResults | 7 | 1.4e-10 | 4.3e-12 | 130 | ✅ |  |
 | `ex12_7` | EconometricResults | 5 | 8.9e-15 | 1.6e-14 | 38 | ✅ |  |
 | `ex12_7_newey` | EconometricResults | 5 | 8.9e-15 | 5.3e-11 | 38 | ✅ |  |
+| `ex12_7_vcovhac` | EconometricResults | 5 | 8.9e-15 | 1.2e-11 | 38 | ✅ |  |
 | `ex12_9` | EconometricResults | 2 | 6.6e-16 | 5.8e-16 | 688 | ✅ |  |
 
 ## ch13_pooled_panel
@@ -290,7 +292,7 @@ relative differences over the terms of the example (constant included).
 | `sec14_5_cre2` | PanelResults | 8 | 1.8e-11 | 8.5e-13 | 4360 | ✅ |  |
 | `ex13_9_default` | PanelResults | 11 | 1.0e-13 | 3.7e-14 | 540 | ✅ |  |
 | `ex13_9_cluster_sss` | PanelResults | 11 | 1.0e-13 | 9.2e-14 | 540 | ✅ |  |
-| `ex13_9_cluster_hc0` | Fit | 11 | 1.0e-13 | 9.2e-14 | 540 | ✅ |  |
+| `ex13_9_cluster_hc0` | PanelResults | 11 | 1.0e-13 | 9.2e-14 | 540 | ✅ |  |
 
 ## ch15_instrumental_variables
 
@@ -318,6 +320,8 @@ relative differences over the terms of the example (constant included).
 | `ex16_5_iv2` | Fit | 5 | 1.5e-13 | 1.9e-13 | 428 | ✅ |  |
 | `ex16_5_3sls_hours` | Fit | 6 | 2.7e-11 | 2.5e-13 | 428 | ✅ |  |
 | `ex16_5_3sls_wage` | Fit | 5 | 1.7e-12 | 4.1e-13 | 428 | ✅ |  |
+| `ex16_5_3sls_dfk_hours` | Fit | 6 | 1.7e-11 | 1.7e-13 | 428 | ✅ |  |
+| `ex16_5_3sls_dfk_wage` | Fit | 5 | 3.9e-12 | 1.7e-13 | 428 | ✅ |  |
 
 ## ch17_limited_dependent
 
@@ -359,6 +363,7 @@ relative differences over the terms of the example (constant included).
 | `ex18_4` | EconometricResults | 4 | 4.3e-14 | 1.7e-14 | 35 | ✅ |  |
 | `ex18_4_adf` | Fit | 1 | 1.7e-12 | 0 |  | ✅ |  |
 | `ex18_4_adf_pval` | scalar | 1 | 5.8e-12 |  |  | ✅ |  |
+| `ex18_4_adf_reg` | Fit | 4 | 6.7e-14 | 3.3e-14 | 35 | ✅ |  |
 | `sec18_3_spurious1` | EconometricResults | 2 | 1.3e-15 | 2.0e-16 | 50 | ✅ |  |
 | `sec18_3_spurious2` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex18_8_m1` | EconometricResults | 2 | 5.7e-16 | 2.9e-16 | 48 | ✅ |  |

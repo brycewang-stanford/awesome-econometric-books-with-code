@@ -10,7 +10,7 @@ SciPy and NumPy. Here every script that produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: all 285 results identical (✅ ≤ 1e-4 relative).**
+**Parity with Stata: all 286 results identical (✅ ≤ 1e-4 relative).**
 The comparisons cover:
 
 - coefficients, standard errors (classical, HC0, HC3, HAC, clustered) and N;
@@ -84,7 +84,7 @@ first replication.
 | 15 | [Instrumental variables and 2SLS](ch15_instrumental_variables.py) | [ipynb](notebooks/ch15_instrumental_variables.ipynb) | [do](stata/ch15.do) | 13/13 ✅ |
 | 16 | [Simultaneous equations models](ch16_simultaneous_equations.py) | [ipynb](notebooks/ch16_simultaneous_equations.ipynb) | [do](stata/ch16.do) | 5/5 ✅ |
 | 17 | [Limited dependent variables and sample selection](ch17_limited_dependent.py) | [ipynb](notebooks/ch17_limited_dependent.ipynb) | [do](stata/ch17.do) | 32/32 ✅ |
-| 18 | [Advanced time series topics](ch18_advanced_time_series.py) | [ipynb](notebooks/ch18_advanced_time_series.ipynb) | [do](stata/ch18.do) | 13/13 ✅ |
+| 18 | [Advanced time series topics](ch18_advanced_time_series.py) | [ipynb](notebooks/ch18_advanced_time_series.ipynb) | [do](stata/ch18.do) | 14/14 ✅ |
 
 Not covered:
 
@@ -116,9 +116,8 @@ Not covered:
 | `IV2SLS(...).fit(cov_type="unadjusted", debiased=True)` | `sp.ivreg("y ~ x + (d ~ z)")` | `ivregress 2sls ..., small` | StatsPAI lists the instrumented regressor last, Stata first: `endog_first` in [`hpfit.py`](hpfit.py) reorders |
 | `IV3SLS` | `sp.three_sls` | `reg3` | — |
 | `PanelOLS`, `RandomEffects`, `FirstDifferenceOLS` | `sp.panel(method="fe" / "re" / "fd")` | `xtreg, fe` / `xtreg, re` / `regress D.(...)` | StatsPAI orders terms its own way (factor terms first, the squares last); the do-files list them in the same order |
-| `FirstDifferenceOLS` with `year` as regressor and `cluster` | regressor `trend` = a copy of `year` | `vce(cluster county)` | StatsPAI 1.47.0 fails on the duplicate column `year` |
 | `get_margeff()` | `sp.margins(fit)` | `margins, dydx(*)` with `c.exper##c.exper` | `sp.margins` differentiates through `I(exper**2)`; the book's by-hand APEs treat `exper` and its square separately (both are given) |
 | `GenericLikelihoodModel` Tobit and censored regression | `sp.tobit(..., ll=0)`, `sp.intreg` (upper bound `NaN` when censored) | `tobit, ll(0)`, `intreg` | σ is compared on its own (Stata stores var(e) or ln σ) |
 | Heckit by hand | the same, plus `sp.heckman(..., method="twostep")` | `heckman ..., twostep` | the corrected standard errors |
-| `adfuller(..., regresults=True)` | `sp.regress` of the ADF regression, `sp.unitroot` | `dfuller lgdp, trend lags(1)` | `sp.unitroot` has no regression table |
+| `adfuller(..., regresults=True)` | `sp.regress` of the ADF regression, `sp.unitroot` and its `.regression` (StatsPAI 1.48.0) | `dfuller lgdp, trend lags(1) regress` | `dfuller` counts the trend from 0, so its constant differs from the hand-built regression's |
 | `glm(..., family=Poisson()).fit(scale="X2")` | `sp.glm(..., family="poisson", scale="x2")` | `glm ..., family(poisson) scale(x2)` | — |

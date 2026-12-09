@@ -19,7 +19,8 @@
 # | R (book) | StatsPAI | Stata |
 # |---|---|---|
 # | `arima(x, order=c(p,0,q))` | `sp.arima(x, order=(p,0,q), vce="oim")` | `arima x, ar(1/p) ma(1/q) vce(oim)` |
-# | `Keenan.test(x, m)` (TSA) | helper `keenan` (OLS, see Chapter 1) | `regress`, `test` |
+# | `arima(x, order=c(12,0,0), fixed=c1)` (subset AR) | `sp.arima(x, order=([1, 2, 6, 11, 12], 0, 0), trend="n", vce="oim")` | `arima x, ar(1 2 6 11 12) noconstant vce(oim)` |
+# | `Keenan.test(x, m)` (TSA) | `sp.keenan_test(x, order=m, constant=False)` | `regress`, `test` (see Chapter 1) |
 # | `tar(x, p1, p2, d)` (TSA) | `sp.threshold("y ~ L1 + ...", threshold="Ld", vce="ols")` | `threshold x, threshvar(Ld.x) regionvars(L(1/p).x)` |
 # | `msmFit(lm, k, p, sw)` (MSwM) | `sp.mswitch(y, switch=..., model="dr", ar=p, switch_ar=True, switch_variance=True)` | `mswitch dr y, switch(z L(1/p).y) varswitch` |
 # | `lstar(x, m=8, thDelay=4)` (tsDyn) | `sp.nls` with the logistic transition | `nl` |
@@ -48,10 +49,9 @@
 #   `thDelay=4` counts from the first lag). With the book's estimates as
 #   starting values `sp.nls` reaches the book's sum of squares (147.069).
 #
-# **Not covered.** The AR(12) with fixed zero coefficients (`arima(...,
-# fixed=)`): `sp.arima` 1.47 fits no subset models (StatsPAI's unreleased main
-# adds them: `order=([1, 3], 0, 0)`). `auto.arima`'s order
-# search (only its chosen ARMA(3,2) is compared). NTS's `thr.test`. The
+# **Not covered.** `auto.arima`'s order search: `sp.arima(auto=True)`
+# follows `forecast::auto.arima`, but Stata has no automatic order search
+# (only its chosen ARMA(3,2) is compared). NTS's `thr.test`. The
 # Markov-switching AR(3) refitted on the lagged regressors (`m2` after the
 # linear AR(3)): in Stata's and StatsPAI's form it is the same model as the
 # MSwM `p=3` fit above. `cvlm` cross-validation (random subsamples). NTS's
@@ -68,15 +68,13 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from nts_data import read, scan, simulate_ms
-from ntsfit import Fit, arima_fit, keenan, lagmat, lb, ms_fit, scalars, thr_fit
+from ntsfit import Fit, arima_fit, lagmat, lb, ms_fit, scalars, thr_fit
 
 PARITY_NOTES = {
     "ex2_8_ms_gdp3": "Two transition probabilities are on the boundary (about 1e-7). Stata runs only with "
                      "their parameters held at StatsPAI's values (constraints) and then reports no standard "
                      "errors for the transition probabilities, so those are not compared; every other "
                      "estimate and its standard error is.",
-    "ex2_11_lstar": "Both stop at residual SS 147.069 (the book's); the surface is nearly flat in the "
-                    "transition parameters, and the estimates differ by up to 2e-4 relative.",
 }
 
 # %% [markdown]
@@ -99,6 +97,20 @@ ex2_3_copper_arma32 = arima_fit(m2)
 print(ex2_3_copper_arma32)
 ex2_3_copper_lb = lb(np.asarray(m2.residuals), [10], model_df=5)
 print(ex2_3_copper_lb)
+
+# %% [markdown]
+# ## 2.2 The AR(12) with coefficients fixed at zero: lags 1, 2, 6, 11 and 12
+#
+# ```r
+# c1 <- c(NA,NA,0,0,0,NA,0,0,0,0,NA,NA,0)    # the intercept is fixed at 0 too
+# m1a <- arima(copper, order=c(12,0,0), fixed=c1)
+# ```
+
+# %%
+m1a = sp.arima(copper, order=([1, 2, 6, 11, 12], 0, 0), trend="n", vce="oim")
+ex2_1_copper_subset = arima_fit(m1a)
+ex2_1_copper_subset_ll = float(m1a.log_likelihood)
+print(ex2_1_copper_subset, ex2_1_copper_subset_ll, sep="\n")
 
 # %% [markdown]
 # ## 2.2 Threshold AR(2) for the copper prices, threshold variable x(t-1)
@@ -124,7 +136,8 @@ print(ex2_4_copper_tar, ex2_4_copper_thd, sep="\n")
 
 # %%
 precip = scan("m-precipitationLondon")
-ex2_5_precip_keenan = keenan(precip, 4)
+kp = sp.keenan_test(precip, order=4, constant=False)     # TSA's form: AR without a constant
+ex2_5_precip_keenan = scalars(F=kp.statistic, p=kp.pvalue, N=kp.n_obs)
 print(ex2_5_precip_keenan)
 
 pr = lagmat(precip, [1, 2, 3, 4])

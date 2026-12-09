@@ -1,6 +1,6 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 21: duration models --
-* Stata reference run of mus221duration.do. Graphs, list, stdescribe/stvary,
-* Gompertz, inverse-Gaussian frailty and the random time-varying regressor are
+* Stata reference run of mus221duration.do. Graphs, list, stdescribe/stvary
+* and the random time-varying regressor are
 * left out.
 clear all
 do mus_setup.do
@@ -72,6 +72,10 @@ foreach dist in exponential weibull loglogistic lognormal {
     matrix S = r(S)
     psc sec21_7_aic_`dist' S[1,5]
 }
+streg ui logwage, dist(gompertz) nohr vce(robust) nolog
+pnz sec21_7_gompertz
+streg ui logwage, dist(weibull) frailty(invgau) nohr vce(robust) nolog
+pnz sec21_7_weibull_ig
 streg ui logwage, dist(lognormal) frailty(gamma) nolog vce(robust)
 pnz sec21_7_frailty
 

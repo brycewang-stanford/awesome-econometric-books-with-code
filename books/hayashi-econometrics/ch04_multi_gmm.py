@@ -21,20 +21,18 @@
 # | R (hayashir vignette) / Stata | StatsPAI |
 # |---|---|
 # | `systemfit(method = "SUR")` / `sureg (eq1) (eq2)` | `sp.sureg({"eq1": (y, [x...]), ...}, data)` |
-# | `systemfit(..., restrict.matrix = ...)` / `sureg ..., constraints(1)` | `sp.gmm` with the SUR weight $(\hat\Sigma \otimes S_{xx})^{-1}$ (see below) |
+# | `systemfit(..., restrict.matrix = ...)` / `sureg ..., constraints(1)` | `sp.sureg(..., constraints=["[labor_share]lpk_pf = [capital_share]lpl_pf"])` |
 # | `systemfit(method = "OLS")$residCov` | `sp.regress` per equation, residual covariance |
 # | `reg3 (eq1) (eq2), endog() exog()` (3SLS) | `sp.three_sls({...}, data, instruments=[...])` |
 # | `gmm (eq1) (eq2), instruments() twostep` | `sp.gmm(..., method="twostep")` |
 # | `lincom`, `test` | `sp.lincom`, `sp.test` |
 #
-# **SUR with the symmetry restriction.** `sp.sureg` has no way to impose a
-# cross-equation restriction. Hayashi shows (Section 4.5) that SUR is
-# multiple-equation GMM with the regressors as instruments and the weight
-# $(\hat\Sigma \otimes S_{xx})^{-1}$; with the restriction written into the
-# parameter vector, `sp.gmm` gives the restricted SUR estimator. As Stata's
-# `sureg, constraints()` does, $\hat\Sigma$ comes from the residuals of the
-# restricted system estimated by OLS (the same GMM problem with weight
-# $(I \otimes S_{xx})^{-1}$).
+# **SUR with the symmetry restriction.** StatsPAI 1.48.0's `sp.sureg`
+# takes cross-equation constraints (`constraints=`), as Stata's `sureg,
+# constraints()`: $\hat\Sigma$ comes from the residuals of the restricted
+# system estimated by OLS. (Through 1.47 the restricted SUR was written as
+# multiple-equation GMM with the SUR weight $(\hat\Sigma \otimes
+# S_{xx})^{-1}$, Hayashi's Section 4.5; the numbers are the same.)
 #
 # **The Griliches system.** The exercise's specification is ours: in each
 # year log wage on schooling, IQ, experience, tenure, `RNS` and `SMSA`
@@ -47,10 +45,8 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-import warnings
 
 import numpy as np
-import pandas as pd
 import statspai as sp
 
 from hy_data import read
@@ -100,39 +96,10 @@ sec4_7_sur
 # `sureg (...) (...), constraints(1)`
 
 # %%
-Xs = np.column_stack([d["lpl_pf"], d["lpk_pf"], d["lq"], np.ones(n)])
-Ys = d[["labor_share", "capital_share"]].to_numpy(float)
-names7 = ["g11", "g12", "b1q", "a1", "g22", "b2q", "a2"]
-# full coefficient vector (Stata's order) from the 7 parameters
-A = np.zeros((8, 7))
-A[0, 0] = A[1, 1] = A[2, 2] = A[3, 3] = 1      # labor: lpl_pf lpk_pf lq _cons
-A[4, 1] = A[5, 4] = A[6, 5] = A[7, 6] = 1      # capital: lpl_pf (= g12) lpk_pf lq _cons
-full_names = [f"{e}:{v}" for e in ("labor_share", "capital_share")
-              for v in ("lpl_pf", "lpk_pf", "lq", "_cons")]
-
-
-def share_moments(theta, data=None):
-    b = A @ theta
-    e1 = Ys[:, 0] - Xs @ b[:4]
-    e2 = Ys[:, 1] - Xs @ b[4:]
-    return np.column_stack([e1[:, None] * Xs, e2[:, None] * Xs])
-
-
-Sxx_inv = np.linalg.inv(Xs.T @ Xs / n)
-step1 = sp.gmm(share_moments, np.zeros(7), W=np.kron(np.eye(2), Sxx_inv),
-               method="onestep", param_names=names7)
-b1 = A @ step1.params.to_numpy(float)
-E = np.column_stack([Ys[:, 0] - Xs @ b1[:4], Ys[:, 1] - Xs @ b1[4:]])
-Sigma = E.T @ E / n
-# se="unadjusted" is (D'WD)^-1/n, the SUR variance under conditional homoskedasticity.
-# sp.gmm warns that W is not the inverse of the robust S; that is intended here.
-with warnings.catch_warnings():
-    warnings.filterwarnings("ignore", message=r"gmm\(se='unadjusted'\)")
-    sur_r = sp.gmm(share_moments, np.zeros(7), W=np.linalg.inv(np.kron(Sigma, Xs.T @ Xs / n)),
-                   method="onestep", se="unadjusted", param_names=names7)
-# A only selects parameters, so each coefficient's s.e. is its parameter's
-sec4_7_sur_r = Fit(pd.Series(A @ sur_r.params.to_numpy(float), index=full_names),
-                   pd.Series(A @ sur_r.std_errors.to_numpy(float), index=full_names), nobs=n)
+shares = {"labor_share": ("labor_share", ["lpl_pf", "lpk_pf", "lq"]),
+          "capital_share": ("capital_share", ["lpl_pf", "lpk_pf", "lq"])}
+sur_r = sp.sureg(shares, data=d, constraints=["[labor_share]lpk_pf = [capital_share]lpl_pf"])
+sec4_7_sur_r = Fit(sur_r.params, sur_r.std_errors, nobs=n)
 sec4_7_sur_r
 
 # %% [markdown]
@@ -142,7 +109,7 @@ sec4_7_sur_r
 
 
 # %%
-lc = sp.lincom(sur_r, "g11 + 2*g12 + g22")
+lc = sp.lincom(sur_r, "[labor_share]lpl_pf + 2*[labor_share]lpk_pf + [capital_share]lpk_pf")
 sec4_7_gamma33, sec4_7_gamma33_se = lc["estimate"], lc["se"]
 lc
 
@@ -155,10 +122,12 @@ lc
 # Stata: `predict s1, equation(labor_share)` and so on
 
 # %%
-b = A @ sur_r.params.to_numpy(float)
-s1, s2 = Xs @ b[:4], Xs @ b[4:]
+bl = sur_r.params[[f"labor_share:{v}" for v in ("lpl_pf", "lpk_pf", "lq", "Intercept")]].to_numpy(float)
+bk = sur_r.params[[f"capital_share:{v}" for v in ("lpl_pf", "lpk_pf", "lq", "Intercept")]].to_numpy(float)
+Xs = np.column_stack([d["lpl_pf"], d["lpk_pf"], d["lq"], np.ones(n)])
+s1, s2 = Xs @ bl, Xs @ bk
 s3 = 1 - s1 - s2
-g11, g12, g22 = sur_r.params[["g11", "g12", "g22"]]
+g11, g12, g22 = bl[0], bl[1], bk[1]
 g13, g23 = -g11 - g12, -g12 - g22
 sec4_7_eta = scalars(eta12=np.mean((g12 + s1 * s2) / (s1 * s2)),
                      eta13=np.mean((g13 + s1 * s3) / (s1 * s3)),

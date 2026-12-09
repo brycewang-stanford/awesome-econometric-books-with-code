@@ -37,8 +37,10 @@
 # **Not covered.** The GLARMA negative-binomial model of the `Asthma` data
 # (an R data set; no GLARMA in StatsPAI or Stata); the autoregressive
 # conditional mean (ACM) models of trade counts (`ACMx`, no counterpart);
-# the skew-t GARCH and the leverage (APARCH) form of fGarch (no skew-t in
-# StatsPAI or Stata); the functional time series of electricity demand
+# the skew-t GARCH, its leverage form (fGarch `leverage=T`) and rugarch's
+# skew-t EGARCH: StatsPAI 1.48.0 fits them (`sp.garch(dist="skewt")`,
+# `model="aparch"`), but Stata's `arch` has no skewed t distribution, so
+# there is no reference; the functional time series of electricity demand
 # (`fds`, an R data set). Plots.
 #
 # Original code for this chapter:
@@ -54,11 +56,12 @@ from ntsfit import arch_fit
 y = 100 * read("SPY0717").rtn.to_numpy()
 
 PARITY_NOTES = {
-    "ex5_4_egarch": "Same estimates and log likelihood (to 1e-9); the standard errors of mu and of the "
-                    "variance constant differ (StatsPAI .0155 and .0035, Stata .0190 and .0040). The EGARCH "
-                    "likelihood has kinks in mu (the |z| term), so its numerical Hessian depends on the step: "
-                    "StatsPAI's relative step (about 2e-6 for mu) gives .0155, an absolute step of 1e-4 gives "
-                    "Stata's .019. See the problem file.",
+    "ex5_4_egarch": "Stata's iterations stop at log likelihood -3599.9331795; StatsPAI reaches -3599.9331788, "
+                    "which Stata's own likelihood gives at StatsPAI's estimates, so the estimates differ by up "
+                    "to 1.8e-3 (variance constant .001819 against .001822). The standard errors of mu and of "
+                    "the variance constant differ by up to 18% (StatsPAI .0155 and .0035, Stata .0190 and "
+                    ".0040; Stata at StatsPAI's estimates .0182 and .0039): the |z| term puts kinks in the "
+                    "likelihood near mu, and the numerical Hessian depends on the difference step.",
 }
 
 # %% [markdown]

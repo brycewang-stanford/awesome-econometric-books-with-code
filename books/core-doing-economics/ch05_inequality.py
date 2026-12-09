@@ -24,12 +24,11 @@
 #
 # **The Gini coefficient.** The book computes it as half the relative mean
 # absolute difference over all *n*² ordered pairs of values (the plug-in
-# Gini, which Stata's `ineqdeco` reports). `sp.inequality_index(index="gini")`
-# returns the bias-corrected Gini, the plug-in one times *n*/(*n* − 1); with
-# ten deciles that is 10/9 of the book's number, and it has no option for
-# the plug-in version. The book's numbers come from `gini_book` (NumPy); the
-# StatsPAI value is shown next to them, and the comparison with Stata
-# (`sec5_1_gini_sp`) records the factor.
+# Gini, which Stata's `ineqdeco` reports). That is
+# `sp.inequality_index(index="gini", gini="population")`; the default,
+# `gini="corrected"`, is the bias-corrected Gini, *n*/(*n* − 1) times the
+# plug-in one (10/9 with ten deciles). The book's formula (`gini_book`,
+# NumPy) is shown next to StatsPAI's for the four distributions of 5.1.
 #
 # Original code for this chapter:
 # [`empirical_project_5.ipynb`](original/empirical_project_5.ipynb)
@@ -63,18 +62,13 @@ pd.DataFrame(lorenz, index=[f"{c}, {y}" for c, y in cases], columns=range(1, 11)
 
 # %% [markdown]
 # The Gini coefficients of those four distributions: the book's (plug-in)
-# formula, and `sp.inequality_index`'s bias-corrected value.
+# formula, and `sp.inequality_index(gini="population")`.
 
 # %%
 g_book = [gini_book(r[deciles].astype(float)) for r in rows]
-g_sp = [sp.inequality_index(r[deciles].to_numpy(float), index="gini") for r in rows]
+g_sp = [sp.inequality_index(r[deciles].to_numpy(float), index="gini", gini="population") for r in rows]
 sec5_1_gini = series(g_book, "g")
 sec5_1_gini_sp = series(g_sp, "g")
-PARITY_NOTES = {"sec5_1_gini_sp": "sp.inequality_index(index='gini') returns the bias-corrected Gini, the plug-in "
-                                  "value times n/(n - 1) = 10/9 for ten deciles (China 1980: 0.3232 against "
-                                  "0.2909); the Stata reference is the plug-in Gini of the book and of `ineqdeco`. "
-                                  "StatsPAI has no option for the plug-in version; the book's numbers "
-                                  "(sec5_1_gini) come from gini_book and agree."}
 pd.DataFrame({"book (plug-in)": g_book, "sp.inequality_index": g_sp},
              index=[f"{c}, {y}" for c, y in cases]).round(4)
 
@@ -85,7 +79,7 @@ pd.DataFrame({"book (plug-in)": g_book, "sp.inequality_index": g_sp},
 # 0.73.
 
 # %%
-df["gini"] = [gini_book(v) for v in df[deciles].to_numpy(float)]
+df["gini"] = [sp.inequality_index(v, index="gini", gini="population") for v in df[deciles].to_numpy(float)]
 s = sp.sumstats(df, vars=["gini"], stats=["n", "mean", "sd", "min", "p25", "median", "p75", "max"],
                 output="numeric", percentile_method="linear").loc["gini"]
 sec5_1_gini_describe = scalars(count=s["N"], mean=s["Mean"], std=s["Std. Dev."], min=s["Min"],

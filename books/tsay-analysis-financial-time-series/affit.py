@@ -78,8 +78,12 @@ def arima_fit(r) -> Fit:
 def arch_fit(r) -> Fit:
     """An ``sp.garch`` result in Stata's order: mean (``_cons``), ARCHM,
     ARMA, then ARCH (``arch``, ``egarch``-type terms, ``garch``, ``_cons``),
-    then ``lndfm2``."""
+    then ``lndfm2``. Parameters held at given values (``fixed=``, Stata's
+    ``constraint`` or ``distribution(t 5)``) are left out, as ``parch``
+    leaves out the omitted ones."""
     p, s = r.params, r.std_errors
+    fixed = set(getattr(r, "fixed", None) or ())
+    p, s = p.drop(list(fixed & set(p.index))), s.drop(list(fixed & set(s.index)))
     out = []
     if "mu" in p.index:
         out.append(("_cons", p["mu"], s["mu"]))
@@ -94,7 +98,8 @@ def arch_fit(r) -> Fit:
     else:
         out += [(f"ARCH_arch{k[6:-1]}", p[k], s[k]) for k in p.index if k.startswith("alpha[")]
         out += [(f"ARCH_garch{k[5:-1]}", p[k], s[k]) for k in p.index if k.startswith("beta[")]
-    out.append(("ARCH_cons", p["omega"], s["omega"]))
+    if "omega" in p.index:
+        out.append(("ARCH_cons", p["omega"], s["omega"]))
     if "nu" in p.index:
         nu, snu = float(p["nu"]), float(s["nu"])
         out.append(("lndfm2_cons", np.log(nu - 2), snu / (nu - 2)))

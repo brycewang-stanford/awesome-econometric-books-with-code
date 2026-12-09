@@ -20,11 +20,8 @@
 # Data: the 2003 Medical Expenditure Panel Survey, people aged 65 and over;
 # `ltotexp` is the log of total medical expenditure.
 #
-# Stata's `vce(robust)` is `robust="hc1"`. StatsPAI has no `cnsreg`; the
-# restriction phylim = actlim is substituted into the model (one regressor
-# phylim + actlim), which gives exactly the restricted estimates. It has no
-# `rreg` either (robust regression with Huber and biweights), so that
-# estimator is not reproduced.
+# Stata's `vce(robust)` is `robust="hc1"`. `cnsreg` is `sp.cnsreg` and
+# `rreg` (robust regression with Huber and biweights) is `sp.rreg`.
 #
 # Original code for this chapter: [`mus203reg.do`](original/mus203reg.do)
 # ([sources and licence](original/README.md)).
@@ -64,12 +61,7 @@ sec3_4_ols = sp.regress(f"ltotexp ~ {x}", data=df, robust="hc1")
 print(sec3_4_ols.summary())
 sec3_4_f1 = sp.test(sec3_4_ols, "phylim = actlim")["statistic"]
 sec3_4_f3 = sp.test(sec3_4_ols, "phylim actlim totchr")["statistic"]
-df["lim"] = df.phylim + df.actlim
-rls = sp.regress("ltotexp ~ suppins + lim + totchr + age + female + income", data=df, robust="hc1")
-order = ["suppins", "lim", "lim", "totchr", "age", "female", "income", "Intercept"]
-names = ["suppins", "phylim", "actlim", "totchr", "age", "female", "income", "_cons"]
-sec3_4_cnsreg = Fit(pd.Series(rls.params[order].to_numpy(), index=names),
-                    pd.Series(rls.std_errors[order].to_numpy(), index=names), nobs=int(rls.nobs))
+sec3_4_cnsreg = sp.cnsreg(f"ltotexp ~ {x}", data=df, constraints="phylim = actlim", vce="robust")
 sec3_4_educ = sp.regress("ltotexp ~ suppins + phylim + actlim + totchr + age + female + educyr",
                          data=df, robust="hc1")
 print(sp.regtable(sec3_4_ols, sec3_4_educ))
@@ -117,7 +109,9 @@ print(f"t (mean = 7500) = {sec3_6_ttest:.4f}; t (by insurance, unequal variances
 #
 # ```stata
 # predict dfits, dfits
+# rreg ltotexp ...
 # qreg ltotexp ..., vce(robust)
+# rreg totexp ... if totexp > 0
 # estat ovtest
 # estat hettest, iid
 # estat imtest
@@ -128,8 +122,10 @@ print(f"t (mean = 7500) = {sec3_6_ttest:.4f}; t (by insurance, unequal variances
 ols = sp.regress(f"ltotexp ~ {x}", data=df)
 im = sp.influence_measures(ols)
 sec3_7_dfits = summ(pd.DataFrame({"dfits": np.asarray(im.dfits).astype("float32").astype(float)}), ["dfits"])
+sec3_7_rreg = sp.rreg(df, formula=f"ltotexp ~ {x}")
 qr = sp.qreg(df, formula=f"ltotexp ~ {x}", quantile=0.5, vce="robust")
 sec3_7_qreg = qr
+sec3_7_rreg_level = sp.rreg(df[df.totexp > 0], formula=f"totexp ~ {x}")
 sec3_7_ovtest = sp.estat(sec3_4_ols, "ovtest", powers=4, print_results=False)["statistic"]
 sec3_7_hettest_fitted = sp.estat(ols, "hettest", variables="fitted", version="iid", print_results=False)["statistic"]
 sec3_7_hettest_x = sp.estat(ols, "hettest", version="iid", print_results=False)["statistic"]
@@ -178,3 +174,11 @@ print(f"weighted mean {sec3_8_mean:.2f} (se {sec3_8_mean_se:.2f})")
 
 # %%
 sec3_9_mata = sp.regress(f"ltotexp ~ {x}", data=df[df.totexp > 0], robust="hc1")
+
+PARITY_NOTES = {
+    "sec3_7_rreg": "coefficients identical; standard errors 2e-4 apart: sp.rreg approximates rreg's "
+                   "pseudovalue variance (StatsPAI documents agreement to about 2e-3)",
+    "sec3_7_rreg_level": "coefficients agree to 2e-5 (rreg's weight tolerance 0.01); every standard error "
+                         "is 3.4% below Stata's (suppins 111.26 against 115.18), one common factor: "
+                         "sp.rreg's variance formula is not Stata's on these heavy-tailed levels",
+}

@@ -17,7 +17,7 @@
 #
 # | R (book) | StatsPAI / Python | Stata |
 # |---|---|---|
-# | EWMA covariance loop, λ = 0.94 | the same recursion in NumPy (StatsPAI has no EWMA/RiskMetrics function) | the same recursion in Mata |
+# | EWMA covariance loop, λ = 0.94 | the same recursion in NumPy (`sp.rolling_var(method="ewma")` gives the variance of one series or portfolio, not the correlations) | the same recursion in Mata |
 # | `rmgarch::gogarchfit` | — | — |
 # | `rmgarch::dccfit` | — | `mgarch dcc` |
 #
@@ -27,7 +27,7 @@
 # compared.
 #
 # **Not covered.** GO-GARCH (Listing 3.5) and DCC (Listing 3.7): StatsPAI
-# has no multivariate GARCH (Stata has `mgarch dcc` but no GO-GARCH); the
+# 1.48.0 has no multivariate GARCH (Stata has `mgarch dcc` but no GO-GARCH); the
 # plot of Listing 3.9.
 #
 # Original code for this chapter: [`ch03.R`](original/ch03.R)

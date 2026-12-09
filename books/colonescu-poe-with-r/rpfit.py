@@ -104,74 +104,6 @@ def r_quantile(x, q: float) -> float:
     return float(np.quantile(np.asarray(pd.Series(x).dropna(), float), q))
 
 
-# --- R sandwich's HAC covariances ----------------------------------------------
-# sp.lrvar does the kernel sum (with VAR(1) prewhitening and recolouring);
-# the bandwidth rules are written out because sandwich gives the estimating
-# function of the intercept weight 0 in them, which sp.lrvar's built-in
-# "andrews" / "newey-west" rules do not (they weight every column).
-
-def _var1(U):
-    Y, Z = U[1:], U[:-1]
-    A = np.linalg.solve(Z.T @ Z, Z.T @ Y)
-    return Y - Z @ A
-
-
-def _ar1(x):
-    x = x - x.mean()
-    y, z = x[1:], x[:-1]
-    Z = np.column_stack([np.ones(len(z)), z])
-    b = np.linalg.lstsq(Z, y, rcond=None)[0]
-    r = y - Z @ b
-    return b[1], r @ r / len(y)
-
-
-def _bw_andrews_qs(U, w):
-    a = np.array([_ar1(U[:, j]) for j in range(U.shape[1])])
-    rho, s2 = a[:, 0], a[:, 1]
-    den = np.sum(w * (np.sqrt(s2) / (1 - rho)) ** 4)
-    return 1.3221 * (len(U) * np.sum(w * 4 * rho ** 2 * s2 ** 2 / (1 - rho) ** 8) / den) ** 0.2
-
-
-def _bw_newey_west(U, w, prewhite):
-    m = int(np.floor((3 if prewhite else 4) * (len(U) / 100) ** (2 / 9)))
-    if prewhite:
-        U = _var1(U)
-    n = len(U)
-    hw = U @ w
-    sig = np.array([np.sum(hw[:n - j] * hw[j:]) / n for j in range(m + 1)])
-    s0, s1 = sig[0] + 2 * sig[1:].sum(), 2 * np.sum(np.arange(1, m + 1) * sig[1:])
-    return 1.1447 * ((s1 / s0) ** 2) ** (1 / 3) * (n + prewhite) ** (1 / 3)
-
-
-def sandwich_hac(model, X: pd.DataFrame, kind: str) -> Fit:
-    """``vcovHAC`` / ``NeweyWest`` / ``kernHAC`` (R package sandwich, defaults) of an OLS fit.
-
-    ``X`` holds the regressors in the order of ``model.params``, the constant
-    as a column of ones named ``Intercept``.
-    """
-    import statspai as sp
-
-    Xm = X.to_numpy(float)
-    e = np.asarray(model.residuals(), float)
-    U = Xm * e[:, None]
-    n, k = U.shape
-    w = np.array([0.0 if c == "Intercept" else 1.0 for c in X.columns])
-    if kind == "vcovHAC":
-        S, kern, pw, adj = _bw_andrews_qs(U, w), "qs", 0, True
-    elif kind == "kernHAC":
-        S, kern, pw, adj = _bw_andrews_qs(_var1(U), w), "qs", 1, True
-    elif kind == "NeweyWest":
-        S, kern, pw, adj = np.floor(_bw_newey_west(U, w, 1)) + 1, "bartlett", 1, False
-    else:
-        raise ValueError(kind)
-    lr = sp.lrvar(U, kernel=kern, bandwidth=S, prewhite=pw, demean=False)
-    meat = n * np.asarray(lr.lrvar) * (n / (n - k) if adj else 1.0)
-    XtXi = np.linalg.inv(Xm.T @ Xm)
-    V = XtXi @ meat @ XtXi
-    return Fit(pd.Series(np.asarray(model.params, float), index=model.params.index),
-               pd.Series(np.sqrt(np.diag(V)), index=model.params.index), int(n))
-
-
 CONSTANTS = ("Intercept", "_cons", "const")
 
 
@@ -179,8 +111,8 @@ def exog_first(res, endog) -> Fit:
     """An ``sp.iv`` fit with its terms in the order exogenous, endogenous, constant.
 
     The Stata references post ``ivregress`` in this order (``endoglast``).
-    StatsPAI 1.47 lists the exogenous regressors first; later releases list
-    the endogenous ones first, so the order is fixed here.
+    StatsPAI 1.48.0 lists the constant first, then the endogenous and the
+    exogenous regressors, so the order is fixed here.
     """
     p = res.params
     idx = ([t for t in p.index if t not in endog and t not in CONSTANTS] + list(endog)

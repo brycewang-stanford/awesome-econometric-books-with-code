@@ -175,7 +175,7 @@ _DETAIL = {"N": "N", "mean": "Mean", "sd": "Std. Dev.", "var": "Variance", "skew
            "p75": "P75", "p90": "P90", "p95": "P95", "p99": "P99", "sum": "Sum", "min": "Min", "max": "Max"}
 
 
-def detail(data: pd.DataFrame, var: str, weights=None) -> dict:
+def detail(data: pd.DataFrame, var: str, weights=None, weights_as=None) -> dict:
     """``summarize var, detail`` through ``sp.sumstats``: a dict keyed like Stata's ``r()``
     (N, mean, sd, var, skewness, kurtosis, p1 ... p99, sum, min, max)."""
     import statspai as sp
@@ -183,5 +183,5 @@ def detail(data: pd.DataFrame, var: str, weights=None) -> dict:
     stats = ["n", "mean", "sd", "variance", "skewness", "kurtosis", "p1", "p5", "p10", "p25", "p50",
              "p75", "p90", "p95", "p99", "sum", "min", "max"]
     s = sp.sumstats(data, vars=[var], stats=stats, output="numeric", percentile_method="stata",
-                    weights=weights).loc[var]
+                    weights=weights, weights_as=weights_as).loc[var]
     return {k: float(s[c]) for k, c in _DETAIL.items()}

@@ -94,6 +94,20 @@ pex ex2_11
 nl (x = {A}*cos(2*_pi*{omega}*t + {phi})), initial(A 10 omega `=1/55' phi 0) eps(1e-12)
 pall ex2_12
 
+* Example 2.13 -- symmetric 13-term moving average of the SOI (ENSO)
+ssload ENSO
+tssmooth ma double ensof = ENSO, weights(0.5 1 1 1 1 1 <1> 1 1 1 1 1 0.5)
+forvalues i = 7/`=_N-6' {
+    file write pfile "ex2_13,f`=`i'-6'," %21.0g (ensof[`i']) ",0" _n
+}
+
+* Example 2.14 -- normal kernel smoother; ksmooth's bandwidth 1 is a
+* standard deviation of 0.3706506 years
+lpoly ENSO time, degree(0) kernel(gaussian) bwidth(0.3706506) at(time) generate(ks) nograph
+forvalues i = 1/`=_N' {
+    file write pfile "ex2_14,k`i'," %21.0g (ks[`i']) ",0" _n
+}
+
 * Example 2.17: trend = centred 2x4 moving average, seasonal = quarter means
 ssload hor
 keep if time >= 2002

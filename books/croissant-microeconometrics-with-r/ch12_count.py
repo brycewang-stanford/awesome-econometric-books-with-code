@@ -207,8 +207,7 @@ print(sec12_4_kt_pois.summary())
 # %%
 _iv = ("sp.ivpoisson and Stata's ivpoisson gmm (multiplicative) converge to points that differ by "
        "{} relative; both are unchanged when the instruments are rescaled, so it is not a "
-       "convergence-tolerance issue; the cause (moment or weighting definition) is not identified "
-       "(see the StatsPAI problems file)")
+       "convergence-tolerance issue; the cause (moment or weighting definition) is not identified")
 PARITY_NOTES = {
     "sec12_3_hurdle_zero": "quasi-complete separation (workschl > 0 always makes a trip): workschl's "
     "coefficient diverges and each program stops it at a different large value, which moves the other "

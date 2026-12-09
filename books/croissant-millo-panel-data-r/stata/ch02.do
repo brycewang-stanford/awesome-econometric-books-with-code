@@ -41,6 +41,17 @@ revariant ikn qn, id(cusip) method(nerlove)
 pex ex2_2_nerlove
 pnum ex2_2_nerlove_comp sigma2_e r(sigma2_e) sigma2_u r(sigma2_u) theta r(theta)
 
+* Example 2-8: two-way random effects (plm's components, by hand)
+retwoway ikn qn, id(cusip) time(year) method(swar)
+pex ex2_8_swar
+pnum ex2_8_swar_comp sigma_idios sqrt(r(s2_idios)) sigma_id sqrt(r(s2_id)) sigma_time sqrt(r(s2_time)) theta_id r(theta_id) theta_time r(theta_time) theta_total r(theta_total)
+retwoway ikn qn, id(cusip) time(year) method(amemiya)
+pex ex2_8_amemiya
+pnum ex2_8_amemiya_comp sigma_idios sqrt(r(s2_idios)) sigma_id sqrt(r(s2_id)) sigma_time sqrt(r(s2_time)) theta_id r(theta_id) theta_time r(theta_time) theta_total r(theta_total)
+retwoway ikn qn, id(cusip) time(year) method(nerlove)
+pex ex2_8_nerlove
+pnum ex2_8_nerlove_comp sigma_idios sqrt(r(s2_idios)) sigma_id sqrt(r(s2_id)) sigma_time sqrt(r(s2_time)) theta_id r(theta_id) theta_time r(theta_time) theta_total r(theta_total)
+
 * Example 2-3
 summarize qn
 scalar xbar = r(mean)

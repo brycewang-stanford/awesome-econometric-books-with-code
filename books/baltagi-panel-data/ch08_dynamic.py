@@ -19,7 +19,7 @@
 # | Stata (`xtabond2`) | StatsPAI |
 # |---|---|
 # | `xtabond2 y L.y x, gmm(L.y, collapse) iv(x) noleveleq robust` | `sp.xtabond(d, y=, x=, id=, time=, lags=1, collapse=True, robust=True)` |
-# | `... twostep` (Windmeijer-corrected SEs) | `sp.xtabond(..., twostep=True)` |
+# | `... twostep` (Windmeijer-corrected SEs) | `sp.xtabond(..., twostep=True, singular_weight="invsym")` |
 # | `xtabond2 ... robust` without `noleveleq` (system GMM) | `sp.xtabond(..., method="system")` |
 #
 # Baltagi's cigarette demand equation (46 states, 1963–1992): log sales per
@@ -29,9 +29,10 @@
 #
 # **Two-step GMM.** The tables of the book are two-step estimates with
 # Windmeijer's correction. With 53 (55) instruments for 46 states the
-# two-step weight matrix is singular: Stata warns and uses a generalized
-# inverse, `sp.xtabond(twostep=True)` refuses. The one-step robust
-# estimates are compared as well.
+# two-step weight matrix is singular. Stata warns and uses a generalized
+# inverse; `sp.xtabond` refuses by default and, with
+# `singular_weight="invsym"`, uses the same generalized inverse as
+# `xtabond2`. The one-step robust estimates are compared as well.
 #
 # **Not covered.** The Keane–Runkle estimates of Tables 8.4 and 8.5
 # (Negash's `xtkr`): StatsPAI has no Keane–Runkle (forward-filtering 2SLS)
@@ -47,12 +48,13 @@ import statspai as sp
 import bal_data as bd
 from bal_fit import gmm_fit, scalars
 
-two_note = ("StatsPAI 1.47.0 refuses two-step GMM when the moment conditions (53 / 55) outnumber the 46 "
-            "states; Stata's xtabond2 warns and uses a generalized inverse")
 sargan_note = ("the Arellano-Bond AR tests match; the Sargan statistic differs by the factor 1288 / (1288 - K): "
                "StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N (the 1288 "
                "differenced observations); times 1288 / (1288 - K) StatsPAI's value is Stata's to 1e-11")
-PARITY_NOTES = {"ex8_2": two_note, "ex8_2_tests": two_note, "ex8_3": two_note, "ex8_3_tests": two_note,
+two_note = ("the Arellano-Bond AR tests and Hansen's J match; the Sargan statistic (the one-step one, as in "
+            "xtabond2) differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the "
+            "divisor N - K, xtabond2 with N")
+PARITY_NOTES = {"ex8_2_tests": two_note, "ex8_3_tests": two_note,
                 "ex8_2_onestep_tests": sargan_note, "ex8_3_onestep_tests": sargan_note}
 
 cig = bd.cigarettes()
@@ -77,11 +79,10 @@ def tests(r, hansen=True):
 # ```
 
 # %%
-try:
-    r = sp.xtabond(cig, twostep=True, **gmm)
-    ex8_2, ex8_2_tests = gmm_fit(r), tests(r)
-except Exception as e:
-    print("two-step difference GMM:", e)
+r = sp.xtabond(cig, twostep=True, singular_weight="invsym", **gmm)
+ex8_2, ex8_2_tests = gmm_fit(r), tests(r)
+print(r.detail.round(4).to_string())
+print(ex8_2_tests)
 
 r = sp.xtabond(cig, **gmm)
 ex8_2_onestep, ex8_2_onestep_tests = gmm_fit(r), tests(r, hansen=False)
@@ -100,11 +101,10 @@ print(ex8_2_onestep_tests)
 # `sp.xtabond(method="system")`.
 
 # %%
-try:
-    r = sp.xtabond(cig, method="system", twostep=True, **gmm)
-    ex8_3, ex8_3_tests = gmm_fit(r), tests(r)
-except Exception as e:
-    print("two-step system GMM:", e)
+r = sp.xtabond(cig, method="system", twostep=True, singular_weight="invsym", **gmm)
+ex8_3, ex8_3_tests = gmm_fit(r), tests(r)
+print(r.detail.round(4).to_string())
+print(ex8_3_tests)
 
 r = sp.xtabond(cig, method="system", **gmm)
 ex8_3_onestep, ex8_3_onestep_tests = gmm_fit(r), tests(r, hansen=False)

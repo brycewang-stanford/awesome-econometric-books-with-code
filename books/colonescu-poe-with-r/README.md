@@ -12,19 +12,19 @@ produces an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 226 of 228 results identical, 2 within 1e-2, none
-differs.** Compared: coefficients, standard errors, N, F, Wald, χ² and LM
+**Parity with Stata: all 230 results identical.** Compared: coefficients, standard errors, N, F, Wald, χ² and LM
 tests, `lincom`/`nlcom`/`margins` results, predictions and their standard
-errors, HAC standard errors, unit-root, KPSS and cointegration statistics,
+errors, HAC standard errors, exponential smoothing, unit-root, KPSS and
+cointegration statistics (Engle–Granger and Phillips–Ouliaris),
 VAR impulse responses and variance decompositions, ARCH/GARCH estimates,
 panel estimators (FE, RE, Hausman–Taylor) and their tests, SUR, and
 discrete-choice, count, Tobit and Heckit models. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
-The two ⚠️ are not wrong numbers in StatsPAI. In both GARCH models of
-Chapter 14, Stata's `arch` stops before the maximum. StatsPAI's log
-likelihood is higher, and with `ltolerance(1e-12) nrtolerance(1e-12)` Stata
-arrives at StatsPAI's estimates.
+In both GARCH models of Chapter 14, Stata's `arch` stops before the
+maximum with its default tolerances; the do-file sets
+`ltolerance(1e-12) nrtolerance(1e-12)`, and Stata then arrives at
+StatsPAI's estimates.
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -65,12 +65,12 @@ run without Stata.
 | 6 | [Further inference in multiple regression](ch06_further_inference.py) | 6.1–6.7 (F tests, omitted variables, AIC/BIC, RESET, VIF, prediction) | [ipynb](notebooks/ch06_further_inference.ipynb) | [do](stata/ch06.do) | 14/14 ✅ |
 | 7 | [Indicator variables](ch07_indicator_variables.py) | 7.1–7.8 (Chow test, log-linear dummies, LPM, Project STAR, difference-in-differences) | [ipynb](notebooks/ch07_indicator_variables.ipynb) | [do](stata/ch07.do) | 26/26 ✅ |
 | 8 | [Heteroskedasticity](ch08_heteroskedasticity.py) | 8.2–8.7 (Breusch–Pagan, Goldfeld–Quandt, HC1/HC3, WLS, feasible GLS, LPM) | [ipynb](notebooks/ch08_heteroskedasticity.ipynb) | [do](stata/ch08.do) | 18/18 ✅ |
-| 9 | [Time series: stationary variables](ch09_time_series_stationary.py) | 9.2–9.8 (distributed lags, ACF, Breusch–Godfrey, Durbin–Watson, `sandwich` HAC, NLS AR(1), ARDL, AR forecasts) | [ipynb](notebooks/ch09_time_series_stationary.ipynb) | [do](stata/ch09.do) | 20/20 ✅ |
+| 9 | [Time series: stationary variables](ch09_time_series_stationary.py) | 9.2–9.8 (distributed lags, ACF, Breusch–Godfrey, Durbin–Watson, `sandwich` HAC, NLS AR(1), ARDL, AR forecasts, exponential smoothing) | [ipynb](notebooks/ch09_time_series_stationary.ipynb) | [do](stata/ch09.do) | 21/21 ✅ |
 | 10 | [Random regressors](ch10_random_regressors.py) | 10.1–10.2 (2SLS, weak instruments, Wu–Hausman, Sargan, Cragg–Donald) | [ipynb](notebooks/ch10_random_regressors.ipynb) | [do](stata/ch10.do) | 9/9 ✅ |
 | 11 | [Simultaneous equations models](ch11_simultaneous_equations.py) | truffles and Fulton fish market (reduced forms, 2SLS) | [ipynb](notebooks/ch11_simultaneous_equations.ipynb) | [do](stata/ch11.do) | 8/8 ✅ |
-| 12 | [Time series: nonstationarity](ch12_time_series_nonstationary.py) | 12.2–12.5 (spurious regression, ADF, `ndiffs`/KPSS, Engle–Granger, ECM by NLS) | [ipynb](notebooks/ch12_time_series_nonstationary.ipynb) | [do](stata/ch12.do) | 11/11 ✅ |
+| 12 | [Time series: nonstationarity](ch12_time_series_nonstationary.py) | 12.2–12.5 (spurious regression, ADF, `ndiffs`/KPSS, Engle–Granger, Phillips–Ouliaris, ECM by NLS) | [ipynb](notebooks/ch12_time_series_nonstationary.ipynb) | [do](stata/ch12.do) | 12/12 ✅ |
 | 13 | [VEC and VAR models](ch13_var_vec.py) | 13.2–13.4 (VEC, VAR, impulse responses, FEVD) | [ipynb](notebooks/ch13_var_vec.ipynb) | [do](stata/ch13.do) | 11/11 ✅ |
-| 14 | [Time-varying volatility and ARCH models](ch14_arch_models.py) | 14.1–14.2 (ARCH LM test, ARCH(1), GARCH(1,1)) | [ipynb](notebooks/ch14_arch_models.ipynb) | [do](stata/ch14.do) | 6 ✅ · 2 ⚠️ |
+| 14 | [Time-varying volatility and ARCH models](ch14_arch_models.py) | 14.1–14.2 (ARCH LM test, ARCH(1), GARCH(1,1)) | [ipynb](notebooks/ch14_arch_models.ipynb) | [do](stata/ch14.do) | 8/8 ✅ |
 | 15 | [Panel data models](ch15_panel_data.py) | 15.1–15.5 (pooled with cluster SEs, LSDV, within, `pFtest`, Honda LM, RE, Hausman, Hausman–Taylor, Grunfeld: `pvcm`, `pooltest`, `gqtest`, SUR) | [ipynb](notebooks/ch15_panel_data.ipynb) | [do](stata/ch15.do) | 23/23 ✅ |
 | 16 | [Qualitative and limited dependent variable models](ch16_qualitative_ldv.py) | 16.3–16.10 (probit and its marginal effects, logit/LPM/probit, prediction table, Wald tests, mlogit, conditional logit, ordered probit, Poisson and overdispersion, Tobit, Heckit) | [ipynb](notebooks/ch16_qualitative_ldv.ipynb) | [do](stata/ch16.do) | 29/29 ✅ |
 
@@ -88,8 +88,8 @@ say which one they use. The most common cases:
   and StatsPAI the observed information, so they differ in the third
   digit (Chapter 16; for the logit the two are the same).
 - **Clustered standard errors.** `vcovHC(type="HC0", cluster="group")` has
-  no small-sample factor. StatsPAI's and Stata's clustered standard errors
-  are rescaled to the book's (Chapter 15).
+  no small-sample factor: `sp.regress(vce="cr0")`. Stata's clustered
+  standard errors are rescaled to the book's (Chapter 15).
 - **SUR.** `systemfit` divides the residual cross-products by
   `T − k` (Stata's `sureg, dfk`). `sp.sureg` and Stata's default `sureg`
   divide by `T`, so their standard errors are the book's divided by
@@ -117,15 +117,17 @@ Not covered:
   and the ordered probit with `MCMCpack`. Its draws are random, so the
   models are fitted here by maximum likelihood (`sp.clogit`, `sp.oprobit`;
   Stata `clogit`, `oprobit`).
-- **No StatsPAI or Stata counterpart:**
-  - `tseries::po.test` (Phillips–Ouliaris, Chapter 12);
-  - `HoltWinters` simple exponential smoothing by least squares
-    (Chapter 9; `forecast::ets` is reproduced with `sp.ets`, which has no
-    Stata counterpart to compare with);
-  - Zakoian's threshold GARCH and the APARCH-in-mean model (Chapter 14).
-- **Student-t GARCH (Chapter 14).** Its degrees of freedom run off to
-  infinity for these data and Stata does not converge. It is shown but
-  not compared; its Gaussian limit is compared instead.
+- **No Stata counterpart:** `forecast::ets` (Chapter 9) is reproduced
+  with `sp.ets`; Stata has no ETS estimator to compare with.
+- **Student-t GARCH models (Chapter 14).** The book fits GARCH(1,1),
+  Zakoian's threshold GARCH (`sp.garch(model="tgarch")`) and an
+  APARCH-in-mean model (`sp.garch(model="aparch", in_mean=True)`), all
+  with Student-t errors. Their degrees of freedom run off to infinity for
+  these data, and Stata's `arch, distribution(t)` does not converge. They
+  are shown but not compared; the Gaussian GARCH(1,1) is compared instead.
+  Stata gives no reference for the threshold and APARCH models even with
+  normal errors: its power-ARCH models report a log likelihood that is not
+  the sum of the normal log densities at their own predicted variances.
 - Graphs and the `head`/`kable` displays.
 
 ## Where the StatsPAI code needed care
@@ -135,9 +137,11 @@ Not covered:
 | `lm(y ~ x)` | `sp.regress("y ~ x", data=)` | |
 | `predict(m, newdata, interval=)` | `m.predict(newdata=, what="confidence" \| "prediction")`, `sp.predictions` | gives the standard errors as well |
 | `car::linearHypothesis` | `sp.test` | the same F or χ² |
-| `vcovHAC`, `NeweyWest`, `kernHAC` | `rpfit.sandwich_hac`, built on `sp.lrvar` | `sp.regress(robust="hac")` is Stata's `newey`; `sp.lrvar`'s automatic bandwidth weights the intercept column, which `sandwich` does not |
-| `gqtest` | two `sp.regress` fits | no Goldfeld–Quandt function |
-| `ivreg(y ~ x + w \| z + w)` | `sp.iv("y ~ w + (x ~ z)", small=True)` | `small=True` for R's t and F; `rpfit.exog_first` fixes the term order, which StatsPAI 1.48 changes |
+| `vcovHAC`, `NeweyWest`, `kernHAC` | `sp.regress(robust="hac", hac_kernel=, hac_bandwidth=, hac_prewhite=, hac_small=)` | `hac_lags="nw1994"` is `NeweyWest(lag=NULL)`; Stata has no such options, so the do-file computes them in Mata |
+| `gqtest` | `sp.gqtest(m, order_by=, point=)` | `order_by` takes a regressor or an array (the firm in Chapter 15) |
+| `po.test` | `sp.phillips_ouliaris(test="Zalpha")` | Stata: `pperron, noconstant` on the residuals |
+| `HoltWinters(beta=FALSE, gamma=FALSE)` | `sp.tssmooth(y, s0=y[0])` | Stata's `tssmooth exponential, s0()` |
+| `ivreg(y ~ x + w \| z + w)` | `sp.iv("y ~ w + (x ~ z)", small=True)` | `small=True` for R's t and F; `rpfit.exog_first` puts the terms in Stata's order (StatsPAI 1.48.0 lists the endogenous regressors first) |
 | `plm(model="within" / "random")` | `sp.panel(method="fe" / "re")` | Swamy–Arora is the default |
 | `plmtest(pooled)` (Honda) | `sqrt(PanelResults.bp_lm_test()["statistic"])` | |
 | `phtest(fe, re)` | `sp.hausman(fe, re)` | |
@@ -145,6 +149,6 @@ Not covered:
 | `pooltest` | `sp.chow_test` | |
 | `multinom(y ~ x)` | `sp.mlogit(..., base=0)` | `base=` is the position of the base outcome among the sorted outcomes, not its value |
 | `predict(multinom, newdata, "probs")` | `sp.margins_at(m, at=, predict="pr", category=k)` | one call per outcome |
-| `AER::dispersiontest` | by hand from the Poisson fit | `sp.poisson` reports Cameron and Trivedi's regression test instead |
-| `AER::tobit` | `sp.tobit(data, y=, x=, ll=0)` | its result has no covariance matrix, so `sp.nlcom` cannot take a delta-method standard error of a marginal effect |
+| `AER::dispersiontest` | `sp.dispersiontest` | |
+| `AER::tobit` | `sp.tobit(data, y=, x=, ll=0)` | |
 | `sampleSelection::selection(method="ml")` | `sp.heckman(..., method="ml")` | |

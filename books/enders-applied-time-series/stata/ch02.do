@@ -4,6 +4,19 @@ do aets_setup.do
 do aets_progs.do
 parity_open ch02
 
+* page 56: Worksheet 2.1, MA(infinity) weights of an ARMA(2,1) (no Stata command: Mata recursion)
+mata:
+    // p[j+1] = psi_j, with psi_0 = 1
+    p = J(50, 1, 0)
+    p[1] = 1
+    p[2] = 0.5 + 1.6 * p[1]
+    for (j = 2; j <= 49; j++) p[j+1] = 1.6 * p[j] - 0.9 * p[j-1]
+    st_matrix("PSI", p[|2 \ 50|])
+end
+forvalues j = 1/49 {
+    pnum sec2_56_psi psi`j' PSI[`j',1]
+}
+
 * pages 70-76: simulated series
 import delimited using "$csv/sim_2.csv", clear asdouble
 gen t = _n

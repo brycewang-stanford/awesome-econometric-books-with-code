@@ -41,6 +41,9 @@ replace sell = ln(sell)
 replace lot = ln(lot)
 gen long id = _n
 merge 1:1 id using `wild', nogenerate assert(match)
+* the LSCV bandwidth of the local-linear fit (npregress's default stops early)
+npregress kernel sell lot, estimator(linear) kernel(gaussian) noderivatives tolerance(1e-10) ltolerance(1e-12) iterate(200)
+psc sec1_3_lscv_bw el(e(bwidth), 1, 1)
 lpoly sell lot, degree(1) kernel(gaussian) bwidth(`h_ag') at(lot) generate(m) nograph
 pvec sec1_3_llls m
 gen double e = sell - m

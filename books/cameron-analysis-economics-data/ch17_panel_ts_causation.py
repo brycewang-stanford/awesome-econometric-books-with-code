@@ -35,11 +35,9 @@
 # The numbers are the book's (Table 17.2: wins 0.00255 in the pooled
 # regression, standard error 0.00071 default, 0.00098 clustered).
 #
-# Three workarounds, all listed in the notes on StatsPAI: `season` is both a
-# regressor and the panel's time variable, which StatsPAI 1.47.0 refuses
-# (`ValueError: The column label 'season' is not unique`), so a copy of it
-# is passed as `time=`; `sp.xtsum` cannot summarize the panel id itself
-# (the book's `xtsum ... teamid`), so it summarizes a copy; and clustered standard errors after `sp.panel` need
+# `season` is both a regressor and the panel's time variable, and the
+# book's `xtsum` includes the panel id `teamid`; StatsPAI 1.48.0 takes both
+# as they are. Clustered standard errors after `sp.panel` need
 # `ssc="stata"` to get Stata's G/(G − 1) factor (the default follows
 # linearmodels).
 #
@@ -62,13 +60,10 @@ from aedfit import cg, fitstats, mg, re_info, scalars, summ, test_dict, xts
 nba = read("nba")
 V = ["revenue", "lnrevenue", "wins", "season", "playoff", "champ", "allstars", "lncitypop", "teamid"]
 sec17_3_summ = summ(nba, V)
-# StatsPAI 1.47.0 cannot take the panel id itself among the variables
-# (TypeError in pd.factorize); its xtsum goes through a copy of the column
-xt = sp.xtsum(nba.assign(teamid_copy=nba["teamid"]), V[:-1] + ["teamid_copy"], id="teamid")
+xt = sp.xtsum(nba, V, id="teamid")
 print(xt.round(4))
-for v in V[:-1]:
+for v in V:
     globals()[f"sec17_3_xtsum_{v}"] = xts(xt, v)
-sec17_3_xtsum_teamid = xts(xt, "teamid_copy")
 
 # %% [markdown]
 # Within and between variation of log revenue by hand: team means, and
@@ -98,15 +93,14 @@ print(sp.regtable(sec17_3_olsdef, sec17_3_olshet, sec17_3_olsclu))
 
 # %%
 X = "wins + season + playoff + champ + allstars + lncitypop"
-nba["t"] = nba["season"]          # season is also a regressor; see the note above
 sec17_3_long_het = sp.regress("lnrevenue ~ " + X, data=nba, robust="hc1")
 sec17_3_long_clu = sp.regress("lnrevenue ~ " + X, data=nba, cluster="teamid")
-sec17_3_redef = sp.panel(nba, "lnrevenue ~ " + X, entity="teamid", time="t", method="re")
+sec17_3_redef = sp.panel(nba, "lnrevenue ~ " + X, entity="teamid", time="season", method="re")
 sec17_3_redef_info = re_info(sec17_3_redef)
-sec17_3_rerob = sp.panel(nba, "lnrevenue ~ " + X, entity="teamid", time="t", method="re",
+sec17_3_rerob = sp.panel(nba, "lnrevenue ~ " + X, entity="teamid", time="season", method="re",
                          robust="cluster", cluster="teamid", ssc="stata")
-sec17_3_fedef = sp.panel(nba, "lnrevenue ~ " + X, entity="teamid", time="t", method="fe")
-sec17_3_feclu = sp.panel(nba, "lnrevenue ~ " + X, entity="teamid", time="t", method="fe",
+sec17_3_fedef = sp.panel(nba, "lnrevenue ~ " + X, entity="teamid", time="season", method="fe")
+sec17_3_feclu = sp.panel(nba, "lnrevenue ~ " + X, entity="teamid", time="season", method="fe",
                          robust="cluster", cluster="teamid", ssc="stata")
 print(sp.regtable(sec17_3_long_het, sec17_3_long_clu, sec17_3_redef, sec17_3_rerob, sec17_3_fedef, sec17_3_feclu))
 

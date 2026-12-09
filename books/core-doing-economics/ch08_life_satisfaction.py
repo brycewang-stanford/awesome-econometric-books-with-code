@@ -84,9 +84,9 @@ cond = data["S002EVS"].isin(["1999-2001", "2008-2010"]) & data["X047D"].notna()
 
 
 def ecdf_pct(x: pd.Series) -> pd.Series:
-    v = np.sort(x.to_numpy())
-    return pd.Series(np.round(np.searchsorted(v, x.to_numpy(), side="right") / len(v) * 100, 1),
-                     index=x.index)
+    F = sp.ecdf(x)  # one row per distinct value: value, ecdf
+    pos = np.searchsorted(F["value"].to_numpy(), x.to_numpy(), side="right") - 1
+    return pd.Series(np.round(F["ecdf"].to_numpy()[pos] * 100, 1), index=x.index)
 
 
 data["inc_percentile"] = np.nan

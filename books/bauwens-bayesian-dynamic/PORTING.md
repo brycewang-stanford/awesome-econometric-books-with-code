@@ -1,6 +1,6 @@
 # Porting plan: Bauwens, Lubrano & Richard, *Bayesian Inference in Dynamic Econometric Models*
 
-Status: done (2026-12-08, StatsPAI 1.47.0): 3 chapter scripts, 27 compared, 27 ✅, 0 ⚠️,
+Status: done (2026-12-09, StatsPAI 1.48.0): 3 chapter scripts, 28 compared, 28 ✅, 0 ⚠️,
 0 ❌, 0 🎲 (see `parity/PARITY.md` and the book's README). Where the port departs from the
 plan below:
 

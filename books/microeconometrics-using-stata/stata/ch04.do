@@ -103,6 +103,8 @@ margins, eyex(income) atmeans
 pmg sec4_6_eyex_atmeans
 margins, dyex(totchr age income) at(suppins=1 phylim=1 actlim=1 totchr=2 age=70 female=1 income=20)
 pmg sec4_6_dyex_at
+margins, eydx(totchr age income) at(suppins=1 phylim=1 actlim=1 totchr=2 age=70 female=1 income=20)
+pmg sec4_6_eydx_at
 
 * 4.7  The Oaxaca-Blinder decomposition (physicians' earnings)
 use "$mus/mus204mabeldecomp", clear

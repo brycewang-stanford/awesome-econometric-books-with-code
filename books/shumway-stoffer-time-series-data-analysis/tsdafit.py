@@ -105,19 +105,13 @@ def spec_fit(r, xfreq: float = 1.0, df: bool = True) -> Fit:
 
 
 def yule_walker(x, p: int):
-    """R's ``ar.yw(x, order=p)`` from ``sp.corrgram``'s autocorrelations: the
+    """R's ``ar.yw(x, order=p)`` by ``sp.ar_yw(x, order_max=p, aic=False)``: the
     coefficients with their asymptotic standard errors, and (mean, var.pred).
     ``ar.yw`` scales the innovation variance by n / (n - p - 1)."""
     import statspai as sp
 
     x = np.asarray(x, float)
-    n = len(x)
-    cg = sp.corrgram(x, lags=p, pac="yw")
-    rho = np.r_[1.0, cg["AC"].to_numpy()]
-    R = np.array([[rho[abs(i - j)] for j in range(p)] for i in range(p)])
-    phi = np.linalg.solve(R, rho[1:])
-    c0 = np.mean((x - x.mean()) ** 2)
-    var_pred = c0 * np.prod(1 - cg["PAC"].to_numpy() ** 2) * n / (n - (p + 1))
-    se = np.sqrt(np.diag(np.linalg.inv(R * c0) * var_pred / n))
+    r = sp.ar_yw(x, order_max=p, aic=False)
     names = [f"ar{j}" for j in range(1, p + 1)]
-    return Fit(pd.Series(phi, index=names), pd.Series(se, index=names)), scalars(mean=x.mean(), var_pred=var_pred)
+    return (Fit(pd.Series(r.params.to_numpy(), index=names), pd.Series(r.se.to_numpy(), index=names)),
+            scalars(mean=r.x_mean, var_pred=r.var_pred))

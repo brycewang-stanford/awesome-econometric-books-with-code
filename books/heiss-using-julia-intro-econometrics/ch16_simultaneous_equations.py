@@ -67,7 +67,8 @@ print(f"correlation of the two equations' residuals: {cor_u1u2:.4f}")
 # linearmodels, which divides by n − k instead (Stata: `reg3, dfk`); the
 # book's `nwifeinc` coefficient is −0.1770 instead of −0.1882, the other
 # estimates move in the fourth digit or later and the standard errors by
-# under 1%.
+# under 1%. StatsPAI 1.48.0 has that variant too (`dfk=True`), compared
+# below with Stata's `reg3, dfk`.
 #
 # Stata: `reg3 (hours educ age kidslt6 nwifeinc lwage) (lwage educ exper expersq hours)`.
 
@@ -89,3 +90,18 @@ def equation(res, eq):
 
 ex16_5_3sls_hours = equation(sys3, "hours")
 ex16_5_3sls_wage = equation(sys3, "logwage")
+
+# %% [markdown]
+# The book's `debiased=true`: the cross-equation covariance divided by
+# n − k (StatsPAI 1.48.0, `dfk=True`).
+#
+# Stata: `reg3 (...) (...), dfk`.
+
+# %%
+sys3_dfk = sp.three_sls(
+    equations={"hours": ("hours", ["educ", "age", "kidslt6", "nwifeinc"], ["logwage"]),
+               "logwage": ("logwage", ["educ", "exper", "expersq"], ["hours"])},
+    data=mroz, instruments=["educ", "age", "kidslt6", "nwifeinc", "exper", "expersq"], dfk=True)
+ex16_5_3sls_dfk_hours = equation(sys3_dfk, "hours")
+ex16_5_3sls_dfk_wage = equation(sys3_dfk, "logwage")
+ex16_5_3sls_dfk_hours.params

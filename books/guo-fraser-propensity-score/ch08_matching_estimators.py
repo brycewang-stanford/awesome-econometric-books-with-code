@@ -106,10 +106,10 @@ print(sec8_4_1_pate, sec8_4_1_patt, sec8_4_1_patc, sep="\n")
 #
 # The book's standard errors are the sample ones (see above); here both
 # sides use the population standard error, so the pooled standard errors
-# differ from the book's Table 8.7 while the pooled effects agree. Three
-# high-dose designs differ from Stata by up to 2%: there some covariates are
-# exactly collinear and the two programs resolve the bias-adjustment
-# regression differently (see the notes on StatsPAI).
+# differ from the book's Table 8.7 while the pooled effects agree. One
+# high-dose design differs from Stata by 5e-4: in two of its imputations the
+# matched controls are exactly collinear and the two programs resolve the
+# bias-adjustment regression differently (see the notes on StatsPAI).
 
 # %%
 BASE = "ageyc fmale blck whit hisp pcedu ipovl pcemft fthr tchange".split()
@@ -143,10 +143,10 @@ for g in ("g4", "g5"):
 sec8_4_2_mi_nn = Fit(pd.Series(q), pd.Series(s))
 sec8_4_2_n = scalars(**{f"n_{k}": v for k, v in n.items()})
 PARITY_NOTES = {
-    "sec8_4_2_mi_nn": "39 of 42 pooled effects agree to 1e-14. The three high-dose designs hi_g4int (2.0%), "
-                      "hi_g4aca (0.5%) and hi_g5int (0.02%) differ in every imputation. In the g4 high-dose "
-                      "samples dccereg2, dccscom2 and dccpros2 are exactly collinear among the treated (rank 16 "
-                      "of 17); StatsPAI's bias-adjustment regression takes np.linalg.lstsq's minimum-norm "
-                      "solution without dropping a covariate, Stata omits one (suspected cause)",
+    "sec8_4_2_mi_nn": "StatsPAI difference: 41 of 42 pooled effects agree to 1e-6; hi_g5int differs by 5e-4 "
+                      "because 2 of its 50 imputations differ (no. 15: 0.009069 against Stata's 0.010058; "
+                      "no. 37). There the controls used as matches are exactly collinear (rank 16 of 17) in "
+                      "the bias-adjustment regression; Stata omits a covariate, StatsPAI solves the "
+                      "regression without dropping one",
 }
 print(pd.DataFrame({"effect": q, "se": s, "average N": n}).round(4))

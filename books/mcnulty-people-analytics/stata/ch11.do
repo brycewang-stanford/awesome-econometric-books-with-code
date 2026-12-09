@@ -45,4 +45,15 @@ forvalues i = 1/`=rowsof(T)' {
 }
 pnum ex11_5 `list'
 
+quietly power onecorrelation 0 0.3, n(50(1)150)
+matrix T = r(pss_table)
+local cols : colnames T
+local cn : list posof "N" in cols
+local cp : list posof "power" in cols
+local list
+forvalues i = 1/`=rowsof(T)' {
+    local list `list' n`=T[`i',`cn']' T[`i',`cp']
+}
+pnum ex11_6 `list'
+
 parity_close

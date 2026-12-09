@@ -51,8 +51,11 @@
 # **Not covered.** The multivariate portmanteau and Breusch–Godfrey tests
 # (`serial.test`), the multivariate ARCH-LM test (`arch.test`), the
 # fluctuation stability test (`stability(type="fluctuation")`), the test for
-# instantaneous causality (`causality()$Instant`) and the fan charts: StatsPAI
-# has none of them. R's `SVAR(estmethod="scoring")` and `"direct"` are two
+# instantaneous causality (`causality()$Instant`) and the fan charts.
+# StatsPAI 1.48.0 has the portmanteau, ARCH-LM, fluctuation and
+# instantaneous-causality tests (`VARResult.portmanteau`, `.arch_test`,
+# `.fluctuation_test`, `.instant_causality`), but Stata has no built-in
+# command for any of them to check against. R's `SVAR(estmethod="scoring")` and `"direct"` are two
 # optimisers for the same likelihood, which StatsPAI and Stata maximise
 # their own way.
 #

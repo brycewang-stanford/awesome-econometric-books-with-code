@@ -40,6 +40,10 @@ cmclogit d p q, casevars(income) basealternative(beach) nolog vce(robust)
 pnz sec18_5_cl
 predict double pasclogit, pr
 psum sec18_5_pred pasclogit
+margins, dydx(p)
+pmg sec18_5_ame_p
+margins, dydx(p) alternative(private)
+pmg sec18_5_ame_p_private
 cmclogit d, casevars(income) basealternative(beach) nolog vce(robust)
 pnz sec18_5_cl_income
 

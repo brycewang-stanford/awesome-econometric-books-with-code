@@ -20,9 +20,9 @@
 # |---|---|---|
 # | `(muhat - mu0)/sehat.muhat`, `2*(1 - pt(S, 59))` | `sp.ttest(df, y="ret", mu=mu0)` | `ttest ret == mu0` |
 # | z-scores, ±2 SE intervals, tests of ρ = 0.5, of μ₁ = μ₂ and of equal Sharpe ratios | arithmetic on `sp.sumstats` / `sp.pwcorr` estimates | arithmetic |
-# | `skewness`, `kurtosis`, JB = n(S²/6 + K²/24), `jarque.bera.test` | `sp.estat(sp.regress("MSFT ~ 1", df), "normality")` | `summarize, detail`, then the formula |
+# | `skewness`, `kurtosis`, JB = n(S²/6 + K²/24), `jarque.bera.test` | `sp.jarque_bera(df, "MSFT")` | `summarize, detail`, then the formula |
 # | `rollapply(…, 24, mean)`, `sd` | `sp.rolling("SBUX ~ 1", window=24)` | moving windows in Mata |
-# | bootstrap loop with `sample()`, `boot(x, ValueAtRisk.boot, R=999)` | `sp.bootstrap(df, statistic, n_boot, seed=123)` | the same resamples, in Mata |
+# | bootstrap loop with `sample()`, `boot(x, ValueAtRisk.boot, R=999)` | `sp.bootstrap(df, statistic, indices=boot_indices(n, B, 123))` | the same resamples, in Mata |
 #
 # Data: monthly cc returns of MSFT, SBUX and the S&P 500, February 1998 to
 # May 2012 (172 months); the five stocks of §9.11 (AMZN, BA, COST, JWN,
@@ -36,13 +36,16 @@
 #   (`zcf_data.sim_returns()`, written to `<cache>/csv/sim60.csv` for Stata),
 #   so the test statistics differ from the book's; the computations are the
 #   same.
-# * The bootstraps of §9.11 use the resamples `sp.bootstrap(..., seed=123)`
-#   draws, exported to Stata in `<cache>/csv/boot_five203.csv`. In R the five
+# * The bootstraps of §9.11 use the resamples `zcf_data.boot_indices()`
+#   draws (NumPy, seed 123), passed to `sp.bootstrap(..., indices=)` and
+#   exported to Stata in `<cache>/csv/boot_five203.csv`. In R the five
 #   `boot()` calls for the VaR follow each other without a new `set.seed`;
 #   here each starts from seed 123.
 #
 # **Not covered.** The plots (time series, rolling estimates with bands,
-# bootstrap histograms and QQ plots); `boot.ci` intervals.
+# bootstrap histograms and QQ plots); `boot.ci` intervals (see Chapter 8:
+# `sp.bootstrap`'s intervals follow other conventions than `boot.ci`'s and
+# Stata's).
 #
 # Original code for this chapter:
 # [`ch09-Hypothesis-Testing.R`](original/ch09-Hypothesis-Testing.R)
@@ -53,7 +56,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from scipy.stats import chi2, norm, t as tdist
-from zcf_data import sim_returns
+from zcf_data import boot_indices, sim_returns
 from zcffit import monthly, scalars, simple, vector
 
 names = ["MSFT", "SBUX", "SP500"]
@@ -136,14 +139,15 @@ ex9_4_means
 # roll.muhat = rollapply(gwnMonthlyRetC, width = 24, FUN = mean); roll.sigmahat = ... sd
 # ```
 #
-# `sp.estat(fit, "normality")` after a regression on a constant runs the
-# Jarque–Bera test on the demeaned returns: its skewness and excess
-# kurtosis are the moment ratios PerformanceAnalytics reports, and its JB
-# is `n(S²/6 + K²/24)`, as in the book and `tseries::jarque.bera.test`.
+# `sp.jarque_bera` is `tseries::jarque.bera.test`: its skewness and
+# kurtosis are the moment ratios PerformanceAnalytics reports (kurtosis − 3
+# is the excess kurtosis), and its JB is `n(S²/6 + K²/24)`, as in the book.
 # (`sp.sktest` is the D'Agostino test that Stata's `sktest` runs, not JB.)
 
 # %%
-nt = pd.DataFrame({v: sp.estat(sp.regress(f"{v} ~ 1", data=r), "normality") for v in names}).T
+jb = {v: sp.jarque_bera(r, v) for v in names}
+nt = pd.DataFrame({v: {"skewness": t.skewness, "excess_kurtosis": t.kurtosis - 3, "jarque_bera": t.statistic,
+                       "jb_pvalue": t.pvalue} for v, t in jb.items()}).T
 ex9_6_jb = scalars(**vector("q", chi2.ppf([0.90, 0.95, 0.99], 2)), **vector("skew_", nt["skewness"]),
                    **vector("ekurt_", nt["excess_kurtosis"]), **vector("jb_", nt["jarque_bera"]),
                    **vector("p_", nt["jb_pvalue"]))
@@ -187,7 +191,7 @@ se = {**{f"mu_{v}": g[f"sd_{v}"] / np.sqrt(n5) for v in stocks}, **{f"s2_{v}": g
       **{f"sd_{v}": g[f"sd_{v}"] / np.sqrt(2 * n5) for v in stocks},
       **{f"cor_{a}_{b}": (1 - g[f"cor_{a}_{b}"] ** 2) / np.sqrt(n5) for a, b in lower}}
 ex9_11_se = scalars(**se)
-bt = sp.bootstrap(five, gwn, n_boot=1000, seed=123)
+bt = sp.bootstrap(five, gwn, indices=boot_indices(n5, 1000, 123))
 ex9_11_boot = scalars(**bt.std_errors)
 pd.DataFrame({"analytic": pd.Series(se), "bootstrap": bt.std_errors})
 
@@ -199,7 +203,7 @@ def var05(d, v):
 
 out = {}
 for v in stocks:
-    b = sp.bootstrap(five, lambda d, v=v: var05(d, v), n_boot=999, seed=123)
-    out.update({f"est_{v}": b.estimate, f"bias_{v}": b.boot_distribution.mean() - b.estimate, f"se_{v}": b.se})
+    b = sp.bootstrap(five, lambda d, v=v: var05(d, v), indices=boot_indices(n5, 999, 123))
+    out.update({f"est_{v}": b.estimate, f"bias_{v}": b.bias, f"se_{v}": b.se})
 ex9_11_varboot = scalars(**out)
 ex9_11_varboot

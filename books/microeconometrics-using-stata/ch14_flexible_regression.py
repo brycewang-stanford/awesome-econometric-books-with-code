@@ -16,8 +16,12 @@
 # do-file [`stata/ch14.do`](stata/ch14.do) runs the authors'
 # `mus214flexreg.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
-# Left out: the simulated densities of 14.2, `npregress`, `fp`, `orthpoly`,
-# `lowess` and `gam` (StatsPAI has none of them), and `contrast`.
+# `mkspline` is `sp.mkspline` and `lowess` is `sp.lowess`. Left out: the
+# simulated densities of 14.2, `npregress` (no series or cross-validated
+# kernel estimator with Stata's bandwidth rule), `fp` with fixed powers
+# (`sp.fracpoly` searches the powers; it cannot fix them at 1 2 3 4),
+# `orthpoly`, `gam`, and `contrast` after `fmm` (the same test as the
+# `test` that is compared).
 #
 # Original code for this chapter:
 # [`mus214flexreg.do`](original/mus214flexreg.do)
@@ -168,37 +172,22 @@ d["zseg1"] = d.z
 d["zseg2"] = np.where(d.z > -1, d.z + 1, 0)
 d["zseg3"] = np.where(d.z > 1, d.z - 1, 0)
 sec14_4_piecewise = sp.regress("y ~ zseg1 + zseg2 + zseg3", data=d, robust="hc1")
-# mkspline ..., marginal builds the same three regressors
-d["zmk1"], d["zmk2"], d["zmk3"] = d.zseg1, d.zseg2, d.zseg3
+# mkspline zmk1 -1 zmk2 1 zmk3 = z, marginal builds the same three regressors
+d = d.join(sp.mkspline(d, "z", knots=[-1, 1], marginal=True, prefix="zmk"))
 sec14_4_mkspline = sp.regress("y ~ zmk1 + zmk2 + zmk3", data=d, robust="hc1")
 sec14_4_partial = sp.regress("y ~ x1 + x2 + zmk1 + zmk2 + zmk3", data=d, robust="hc1")
 
 # %% [markdown]
 # ### A restricted cubic spline with five knots
 #
-# `mkspline, cubic nknots(5)` places knots at the 5, 27.5, 50, 72.5 and 95
-# percentiles and builds Harrell's basis; StatsPAI has no `mkspline`, so it
-# is written out.
+# `mkspline zspline = z, cubic nknots(5)` places knots at the 5, 27.5, 50,
+# 72.5 and 95 percentiles and builds Harrell's basis: `sp.mkspline(cubic=True)`.
 
 # %%
-knots = np.array([float(np.percentile(d.z, p, method="weibull")) for p in (5, 27.5, 50, 72.5, 95)])
-for j, k in enumerate(knots, start=1):
+rcs = sp.mkspline(d, "z", cubic=True, nknots=5, prefix="zspline")
+for j, k in enumerate(rcs.attrs["knots"], start=1):
     globals()[f"sec14_4_knot{j}"] = k
-
-
-def rcs(z, t):
-    cols = [z]
-    K = len(t)
-    pos = lambda u: np.maximum(u, 0) ** 3
-    for j in range(K - 2):
-        cols.append((pos(z - t[j]) - pos(z - t[K - 2]) * (t[K - 1] - t[j]) / (t[K - 1] - t[K - 2])
-                     + pos(z - t[K - 1]) * (t[K - 2] - t[j]) / (t[K - 1] - t[K - 2])) / (t[K - 1] - t[0]) ** 2)
-    return np.column_stack(cols)
-
-
-basis = rcs(d.z.to_numpy(), knots)
-for j in range(basis.shape[1]):
-    d[f"zspline{j + 1}"] = basis[:, j]
+d = d.join(rcs)
 sec14_4_natural = sp.regress("y ~ zspline1 + zspline2 + zspline3 + zspline4", data=d, robust="hc1")
 d["yhatnatural"] = np.asarray(sec14_4_natural.predict(d))
 sec14_4_yhatnat = summ(d, ["yhatnatural"])
@@ -206,14 +195,21 @@ sec14_4_yhatnat = summ(d, ["yhatnatural"])
 # %% [markdown]
 # ## 14.5 — Local linear regression
 #
-# `lpoly y z, degree(1) kernel(epan2)` with Stata's rule-of-thumb bandwidth
-# 0.473952 (`sp.lpoly`'s own default is Silverman's rule).
+# `lpoly y z, degree(1) kernel(epan2)` with Stata's rule-of-thumb bandwidth:
+# `bandwidth="rot"` (`sp.lpoly`'s own default is Silverman's rule).
 
 # %%
-h = 0.4739524597679566
-sec14_5_bwidth = h
-lp = sp.lpoly(d, y="y", x="z", degree=1, kernel="epanechnikov", bandwidth=h, grid=d.z.to_numpy())
+lp = sp.lpoly(d, y="y", x="z", degree=1, kernel="epanechnikov", bandwidth="rot", grid=d.z.to_numpy())
+sec14_5_bwidth = lp.bandwidth
 sec14_5_lpoly = summ(pd.DataFrame({"yhatlpoly": np.asarray(lp.fitted)}), ["yhatlpoly"])
+
+# %% [markdown]
+# `lowess y z, generate(yhatlowess)`: Stata's running-line smoother with
+# bandwidth 0.8 and tricube weights.
+
+# %%
+lw = sp.lowess(d, "y", "z")
+sec14_5_lowess = summ(pd.DataFrame({"yhatlowess": np.asarray(lw.fitted)}), ["yhatlowess"])
 
 # %%
 PARITY_NOTES = {

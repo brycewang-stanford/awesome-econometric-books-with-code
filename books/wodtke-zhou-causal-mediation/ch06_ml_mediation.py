@@ -23,7 +23,7 @@
 # | `regimp` (regression imputation, pooled model `reg Y D C`) | `sp.g_computation(by_arm=False)` | the book's program |
 # | `teffects ra (Y C) (D)` (one model per arm) | `sp.g_computation(by_arm=True)` | `teffects ra` |
 # | `teffects ipw (Y) (D C)` | `sp.ipw(cross_fit=False)` | `teffects ipw` |
-# | `ipwate` (IPW, weights censored at the 1st/99th centiles within each arm) | `sp.logit` + `sp.regress(weights=)` | the book's program |
+# | `ipwate` (IPW, weights censored at the 1st/99th centiles within each arm) | `sp.ipw(truncate=(0.01, 0.99), truncate_by="arm", truncate_quantile="centile")` | the book's program |
 # | `teffects aipw (Y C) (D C)` | `sp.aipw(cross_fit=False, trim=0.0)` | `teffects aipw` |
 # | `drate` (AIPW with the pooled outcome model and censored weights) | `sp.regress` + `sp.logit` | the book's program |
 #
@@ -74,11 +74,11 @@ ex6_1_ra, ex6_1_teffects_ra
 # Without censoring, `sp.ipw` (logit propensity on C, normalized weights,
 # no cross-fitting) is `teffects ipw`. The book's `ipwate` censors the
 # weights at the 1st and 99th centiles **within each arm** (Stata `centile`,
-# the (N + 1)p interpolation, numpy's `method="weibull"`) and then runs a
-# weighted regression of Y on D. `sp.ipw(truncate=(0.01, 0.99))` truncates at
-# percentiles over both arms instead (ATE −0.151 here, against the book's
-# −0.170), so the censored estimator is written out with `sp.logit` and a
-# weighted `sp.regress`.
+# the (N + 1)p interpolation) and then runs a weighted regression of Y on D:
+# `sp.ipw(truncate=(0.01, 0.99), truncate_by="arm",
+# truncate_quantile="centile")`. The default `truncate_by="pooled"` takes the
+# percentiles over both arms (ATE −0.151 here, against the book's −0.170).
+# The censored weights are also built by hand below, for `drate`.
 
 # %%
 ipw = sp.ipw(nl, "y", D, C, cross_fit=False, n_bootstrap=200, seed=3308004)
@@ -90,10 +90,11 @@ for a in (0, 1):
     g = nl[D].to_numpy() == a
     lo, hi = np.percentile(w[g], [1, 99], method="weibull")
     w[g] = np.clip(w[g], lo, hi)
-nl["w_censored"] = w
-wls = sp.regress(f"y ~ {D}", nl, weights="w_censored", weights_as="sampling")  # [pw=]
-ex6_1_ipw_censored = scalars(psi0=wls.params["Intercept"], psi1=wls.params["Intercept"] + wls.params[D], ATE=wls.params[D])
-print("sp.ipw(truncate=(.01, .99)):",
+ipw_c = sp.ipw(nl, "y", D, C, cross_fit=False, truncate=(0.01, 0.99), truncate_by="arm",
+               truncate_quantile="centile", n_bootstrap=200, seed=3308004)
+po = ipw_c.model_info["potential_outcome_means"]
+ex6_1_ipw_censored = scalars(psi0=po[0], psi1=po[1], ATE=ipw_c.estimate)
+print("sp.ipw(truncate=(.01, .99)), pooled:",
       sp.ipw(nl, "y", D, C, cross_fit=False, truncate=(0.01, 0.99), n_bootstrap=50, seed=3308004).estimate)
 ex6_1_teffects_ipw, ex6_1_ipw_censored
 

@@ -25,14 +25,12 @@
 # | `arima y x, ar(1)` | `sp.arima(y, order=(1, 0, 0), exog=x)` |
 # | `estat ic` | `.log_likelihood`, `.aic`, `.bic` |
 # | `predict yhat` (one step) | `.fitted_values` |
+# | `predict, structural` / `dynamic()` / `t0()` | `.predict(structural=True)` / `.predict(dynamic=)` / `.predict(t0=)` |
+# | `predict, dynamic()` after the end of the estimation sample | `.forecast(h)` (`exog=` for the ARMAX model) |
 # | `predict r, residual` | `.residuals` |
 # | `corrgram x, lags(20)` / `ac` / `pac` | `sp.corrgram(x, lags=20)` |
 # | `wntestq r` | `sp.ljungbox(r, lags)` |
 # | `wntestb r` | `sp.cumulative_periodogram_test(r)` |
-#
-# `predict, dynamic()`, `predict, structural` and `predict, t0()` have no
-# StatsPAI method: they are computed below from StatsPAI's estimates and
-# residuals (the recursions of an AR(1) and an MA(2) model are short).
 #
 # Stata's `arima` stops its default iterations about 1e-4 (relative) short of
 # the maximum of the likelihood; the do-file uses Newton–Raphson with tight
@@ -211,30 +209,13 @@ t08 = int(np.flatnonzero(dates == tq(2008, 1))[0])
 show = dates > tq(2006, 4)
 
 
-def ar1_paths(r, y, t0):
-    mu, phi = r.params["const"], r.params["ar.L1"]
-    xb = np.asarray(r.fitted_values, float)
-    dy = xb.copy()
-    dy[t0:] = mu + phi ** np.arange(1, len(y) - t0 + 1) * (y[t0 - 1] - mu)
-    st = np.full(len(y), mu)
-    tz = np.full(len(y), np.nan)
-    tz[t0] = mu
-    tz[t0 + 1:] = mu + phi * (y[t0:-1] - mu)
-    return xb, st, dy, tz
-
-
-def ma2_dynamic(r, t0):
-    mu, t1, t2 = r.params["const"], r.params["ma.L1"], r.params["ma.L2"]
-    xb, e = np.asarray(r.fitted_values, float), np.asarray(r.residuals, float)
-    dy = xb.copy()
-    dy[t0] = mu + t1 * e[t0 - 1] + t2 * e[t0 - 2]
-    dy[t0 + 1] = mu + t2 * e[t0 - 1]
-    dy[t0 + 2:] = mu
-    return xb, dy
-
-
-axb, ast, ady, at0 = ar1_paths(fits["ar1"], growth, t08)
-mxb, mdy = ma2_dynamic(fits["ma2"], t08)
+r1, r2 = fits["ar1"], fits["ma2"]
+axb = r1.predict()["prediction"].to_numpy()
+ast = r1.predict(structural=True)["prediction"].to_numpy()
+ady = r1.predict(dynamic=t08)["prediction"].to_numpy()
+at0 = r1.predict(t0=t08)["prediction"].to_numpy()
+mxb = r2.predict()["prediction"].to_numpy()
+mdy = r2.predict(dynamic=t08)["prediction"].to_numpy()
 for name, path in {"arxb": axb, "arst": ast, "ardy": ady, "art0": at0, "maxb": mxb, "mady": mdy}.items():
     v = 400 * path[show]
     v = v[~np.isnan(v)]                      # t0(): nothing before 2008q1
@@ -270,11 +251,8 @@ ar1 = sp.arima(est.g400.to_numpy(), order=(1, 0, 0))
 ma2 = sp.arima(est.g400.to_numpy(), order=(0, 0, 2))
 sec6_5_ar1, sec6_5_ma2 = arima_fit(ar1), arima_fit(ma2)
 h = len(full) - t0
-mu, phi = ar1.params["const"], ar1.params["ar.L1"]
-ardg = mu + phi ** np.arange(1, h + 1) * (full.g400[t0 - 1] - mu)
-e = np.asarray(ma2.residuals, float)
-m0, th1, th2 = ma2.params["const"], ma2.params["ma.L1"], ma2.params["ma.L2"]
-madg = np.r_[m0 + th1 * e[-1] + th2 * e[-2], m0 + th2 * e[-1], np.full(h - 2, m0)]
+ardg = ar1.forecast(h)["forecast"].to_numpy()
+madg = ma2.forecast(h)["forecast"].to_numpy()
 sec6_5_ardg = scalars(**{f"h{j}": v for j, v in enumerate(ardg, 1)})
 sec6_5_madg = scalars(**{f"h{j}": v for j, v in enumerate(madg, 1)})
 
@@ -293,10 +271,8 @@ xest = qm[qm.date < T02].dropna(subset=["g400", "paych"]).reset_index(drop=True)
 armax = sp.arima(xest.g400.to_numpy(), order=(1, 0, 0), exog=xest[["paych"]].to_numpy())
 sec6_5_armax = arima_fit(armax, exog=["x1"])
 xfull = qm.dropna(subset=["g400", "paych"]).reset_index(drop=True)
-b0, b1, ph = armax.params["const"], armax.params["x1"], armax.params["ar.L1"]
-struct = b0 + b1 * xfull.paych.to_numpy()
 k0 = len(xest)
-dyn = struct[k0:] + ph ** np.arange(1, len(xfull) - k0 + 1) * (xfull.g400[k0 - 1] - struct[k0 - 1])
+dyn = armax.forecast(len(xfull) - k0, exog=xfull[["paych"]].to_numpy()[k0:])["forecast"].to_numpy()
 sec6_5_armax_dyn = scalars(**{f"h{j}": v for j, v in enumerate(dyn, 1)})
 print(pd.DataFrame({"growth": full.g400[t0:t0 + 4].to_numpy(), "AR(1)": ardg[:4], "MA(2)": madg[:4],
                     "ARMAX": dyn[:4]}).round(2))

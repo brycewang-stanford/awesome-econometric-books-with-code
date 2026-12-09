@@ -12,6 +12,10 @@ poisson yp x1 x2 if yp>0, nolog
 pex ex14_2_pois_pos
 tpoisson yp x1 x2 if yp>0, nolog
 pex ex14_2_tpois
+* the book's trncregress (user-written), dist(poisson) ltrunc(0): the same model as tpoisson, ll(0)
+use "$hh/medpar", clear
+tpoisson los white hmo type2 type3, ll(0) nolog
+pex ex14_2_trnc_poisson
 
 * 14.3 zero-inflated models
 import delimited using "$sim/zip_sim.csv", clear asdouble

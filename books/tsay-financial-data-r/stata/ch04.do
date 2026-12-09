@@ -1,6 +1,7 @@
 * Tsay, An Introduction to Analysis of Financial Data with R, Chapter 4 (ch04.do).
 clear all
 do ts_setup.do
+do tsml.do
 parity_open ch04
 
 capture program drop plb
@@ -89,9 +90,24 @@ gen double v2 = sqrt(hgt)
 quietly correlate v1 v2
 pnum sec4_6_vols cor r(rho) v1_first v1[1] v1_last v1[_N] v2_last v2[_N] persistence `pers'
 
+* skewed Student t (fGarch sstd): no Stata command, the likelihood in Mata;
+* start values as fGarch's (mean, 0.1 var, 0.1, 0.8, nu 4, skew 1)
+quietly summarize intc
+tsml_fit sstd intc "`r(mean)' `=0.1*r(Var)' 0.1 0.8 4 1" "mu omega alpha1 beta1 nu skew"
+pex sec4_6_garch_sstd
+local tt = (_b[skew] - 1)/_se[skew]
+pnum sec4_6_sstd_test t `tt' p 2*normal(-abs(`tt'))
+
 * two-pass: ARMA(1,1) of the squared demeaned returns
 arima ysq, ar(1) ma(1) $tight
 parima sec4_6_twopass
+
+* IGARCH(1,1) without mean or variance constant (the book's Igarch defaults)
+constraint 1 [ARCH]L.arch + [ARCH]L.garch = 1
+constraint 2 [ARCH]_cons = 0
+arch intc, noconstant arch(1) garch(1) constraints(1 2) $tight
+pex sec4_6_igarch, eq(ARCH)
+psc sec4_6_igarch_ll e(ll)
 
 * 4.7 GARCH-M, returns in percent
 gen double y100 = intc*100
@@ -118,6 +134,22 @@ gen double eu100 = eu*100
 arch eu100, arch(1) tarch(1) garch(1) $tight
 pgjr sec4_9_gjr
 pzlb sec4_9_gjr_lb
+
+* 4.10 APARCH(1,1) and NGARCH(1,1), rugarch's start of the recursion: Stata's
+* arch, aparch() reports a likelihood that is not the sum over its own
+* predicted variances, and Stata has no NGARCH, so the likelihoods are
+* maximised in Mata. Start values as fGarch's (mean, 0.1 var, 0.1, 0.1, 0.8,
+* delta 2; theta 0.1). From Ngarch.R's own start (omega .01, theta .7) BFGS
+* stalls in a flat region far from the maximum
+quietly summarize eu100
+local m = r(mean)
+local v = r(Var)
+tsml_fit aparch eu100 "`m' `=0.1*`v'' 0.1 0.1 0.8 2" "mu omega alpha1 gamma1 beta1 delta"
+pex sec4_10_aparch
+tsml_fit aparch2 eu100 "`m' `=0.1*`v'' 0.1 0.1 0.8" "mu omega alpha1 gamma1 beta1"
+pex sec4_10_aparch_d2
+tsml_fit ngarch eu100 "`m' `=0.1*`v'' 0.1 0.8 0.1" "mu omega alpha1 beta1 theta1"
+pex sec4_10_ngarch
 
 * 4.8 EGARCH(1,1) of monthly IBM log returns
 import delimited using "$csv/m-ibmsp6709.csv", clear asdouble

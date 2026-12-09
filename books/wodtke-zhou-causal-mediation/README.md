@@ -63,17 +63,16 @@ What to know about the comparisons:
   [`stata/rpathimp.ado`](stata/rpathimp.ado), the text's estimator written
   in Stata; `cmed`'s numbers are printed in the notebook's markdown.
 - **IPW and AIPW in Table 6.1:** the book's programs censor the weights at
-  the 1st/99th centiles within each arm. `sp.ipw(truncate=)` takes
-  percentiles over both arms (ATE −0.151 against −0.170), so the censored
-  estimators are written out with `sp.logit` and `sp.regress`; the
-  uncensored ones (`sp.ipw`, `sp.aipw(cross_fit=False, trim=0.0)`,
+  the 1st/99th centiles within each arm: `sp.ipw(truncate=(0.01, 0.99),
+  truncate_by="arm", truncate_quantile="centile")` (the default
+  `truncate_by="pooled"` gives ATE −0.151 against −0.170). The censored AIPW
+  (`drate`) is written out with `sp.logit` and `sp.regress`; the uncensored
+  estimators (`sp.ipw`, `sp.aipw(cross_fit=False, trim=0.0)`,
   `sp.g_computation`) are compared with `teffects`.
 - **Choices made in this port** (no one was asked): the CDE of a model
-  without D × M is the coefficient of D (`sp.four_way_decomposition` always
-  includes the interaction); `sp.margins(at={M: v})` is called once per
-  value (StatsPAI 1.47.0 refuses a list; fixed on its main branch);
-  `sp.mediate_interventional` is shown for Table 4.3's design but not
-  compared, since it fits a different model.
+  without D × M is `sp.four_way_decomposition(..., interaction=False)`, the
+  coefficient of D; `sp.mediate_interventional` is shown for Table 4.3's
+  design but not compared, since it fits a different model.
 
 ## Not covered
 

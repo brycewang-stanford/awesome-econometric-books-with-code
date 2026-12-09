@@ -85,7 +85,7 @@ daily["Temp2"] = daily["Temperature"] ** 2
 fp_data.save("ch10_vic", daily[["ds", "Demand", "Temperature", "Weekday", "Temp2"]])
 X = daily[["Temperature", "Weekday", "Temp2"]].to_numpy()
 vic_fit = sp.arima(daily["Demand"].to_numpy(), order=(2, 1, 2), seasonal_order=(2, 0, 0, 7), exog=X)
-sec10_3_vic = arima_fit(vic_fit, exog=["x1", "x2", "x3"], lost=1)
+sec10_3_vic = arima_fit(vic_fit, exog=["x1", "x2", "x3"])
 sec10_3_vic_lb = lb_fit(vic_fit.residuals[1:], 14, model_df=8)
 future_days = pd.date_range(daily["ds"].iloc[-1], periods=15, freq="D")[1:]
 Xf = np.column_stack([np.full(14, 26.0), (~future_days.dayofweek.isin([5, 6])).astype(float),
@@ -109,7 +109,7 @@ det = sp.arima(ay, order=(1, 0, 0), exog=air[["trend"]].to_numpy(), trend="c")
 sec10_4_air_det = arima_fit(det, exog=["x1"])
 sec10_4_air_det_fc = fcast_fit(det, 20, exog=(len(ay) + np.arange(1, 21.0))[:, None])
 sto = sp.arima(ay, order=(0, 1, 1), trend="c")
-sec10_4_air_stoch = arima_fit(sto, lost=1)
+sec10_4_air_stoch = arima_fit(sto)
 sec10_4_air_stoch_fc = fcast_fit(sto, 20)
 pd.DataFrame({"deterministic": det.forecast(20, exog=(len(ay) + np.arange(1, 21.0))[:, None])["forecast"], "stochastic": sto.forecast(20)["forecast"]}).iloc[[0, 9, 19]]
 
@@ -134,7 +134,7 @@ for K in range(1, 7):
     cafe_orders[K] = auto.order
     fit = sp.arima(cafe_y, order=auto.order, exog=F, trend="c")
     names = [f"x{j}" for j in range(1, F.shape[1] + 1)]
-    globals()[f"sec10_5_cafe_k{K}"] = arima_fit(fit, exog=names, lost=1)
+    globals()[f"sec10_5_cafe_k{K}"] = arima_fit(fit, exog=names)
     globals()[f"sec10_5_cafe_k{K}_ic"] = ic_aicc(fit)
 cafe_orders
 

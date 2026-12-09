@@ -10,22 +10,22 @@ example of the guide that produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 120 of 127 results identical; 4 more differ by less
-than 1e-2 and 3 by more, all for reasons outside StatsPAI's arithmetic:
+**Parity with Stata: 122 of 129 results identical; 3 more differ by less
+than 1e-2 and 4 by more, all for reasons outside StatsPAI's arithmetic:
 the likelihoods of the larger ARMA models have several maxima, and
-StatsPAI stops at the higher one in 13 of the 14 models where the two
+StatsPAI stops at the higher one in all 14 models where the two
 programs disagree. Also behind the differences: numerical Hessians of the
 EGARCH and GJR likelihoods, which have kinks, and where Stata's
 smoothing-constant search stops.** Compared: coefficients, standard errors, N, F, Wald,
 LM and χ² tests, summary statistics, correlations, principal components,
 quantile regressions, diagnostic and stability tests, recursive estimates,
-ARMA estimates, forecasts and information criteria, 2SLS and GMM, VAR
+ARMA estimates, forecasts and information criteria, exponential smoothing, 2SLS and GMM, VAR
 lag-order criteria, Granger tests, impulse responses and variance
 decompositions, unit-root and Johansen tests, VECM estimates, ARCH LM
 tests, GARCH, EGARCH and GJR models and their variance forecasts,
 Markov-switching estimates, panel, logit and probit models with marginal
 effects, the Monte Carlo and bootstrap studies, Fama–MacBeth estimates,
-and value-at-risk figures. Full report:
+value-at-risk figures, Hill and GPD tail estimates. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 Chapters are numbered as in the *Python Guide*, which follows the
@@ -67,7 +67,7 @@ script before its do-file. The guide's own code is in
 | 8 | [Quantile regression](ch08_quantile_regression.py) | the CAPM at the median and nine deciles | [ipynb](notebooks/ch08_quantile_regression.ipynb) | [do](stata/ch08.do) | 10/10 ✅ |
 | 9 | [Principal components](ch09_principal_components.py) | six Treasury yields: eigenvalues, loadings | [ipynb](notebooks/ch09_principal_components.ipynb) | [do](stata/ch09.do) | 2/2 ✅ |
 | 10 | [Diagnostic tests](ch10_diagnostic_tests.py) | Breusch–Pagan, White and Newey–West SEs, Durbin–Watson, Breusch–Godfrey, Jarque–Bera, outlier dummies, RESET, Chow, CUSUM, recursive estimates | [ipynb](notebooks/ch10_diagnostic_tests.ipynb) | [do](stata/ch10.do) | 13/13 ✅ |
-| 11 | [ARMA models](ch11_arma.py) | correlogram, ARMA(1,1), AIC/SBIC of 36 ARMA(p, q) | [ipynb](notebooks/ch11_arma.ipynb) | [do](stata/ch11.do) | 5/9 ✅ · 2 ⚠️ · 2 ❌ |
+| 11 | [ARMA models](ch11_arma.py) | correlogram, ARMA(1,1), AIC/SBIC of 36 ARMA(p, q) | [ipynb](notebooks/ch11_arma.ipynb) | [do](stata/ch11.do) | 5/9 ✅ · 1 ⚠️ · 3 ❌ |
 | 12 | [Forecasting with ARMA](ch12_arma_forecasting.py) | AR(2), static and dynamic forecasts, RMSE | [ipynb](notebooks/ch12_arma_forecasting.ipynb) | [do](stata/ch12.do) | 8/8 ✅ |
 | 13 | [Exponential smoothing](ch13_exponential_smoothing.py) | simple exponential smoothing, Stata's version and the ETS model | [ipynb](notebooks/ch13_exponential_smoothing.ipynb) | [do](stata/ch13.do) | 1/2 ✅ · 1 ⚠️ |
 | 14 | [Simultaneous equations](ch14_simultaneous_equations.py) | inflation and stock returns by 2SLS | [ipynb](notebooks/ch14_simultaneous_equations.ipynb) | [do](stata/ch14.do) | 2/2 ✅ |
@@ -81,7 +81,23 @@ script before its do-file. The guide's own code is in
 | 22 | [Limited dependent variables](ch22_limited_dependent.py) | MSc failures: LPM, logit, probit, marginal effects | [ipynb](notebooks/ch22_limited_dependent.ipynb) | [do](stata/ch22.do) | 5/5 ✅ |
 | 23 | [Simulation methods](ch23_simulation.py) | Dickey–Fuller critical values, an Asian option, a GARCH bootstrap of the MCRR | [ipynb](notebooks/ch23_simulation.ipynb) | [do](stata/ch23.do) | 6/6 ✅ |
 | 24 | [Fama–MacBeth](ch24_fama_macbeth.py) | four factors in 25 size/value portfolios | [ipynb](notebooks/ch24_fama_macbeth.ipynb) | [do](stata/ch24.do) | 2/2 ✅ |
-| 25 | [Value at risk](ch25_var.py) | normal and historical VaR, Hill estimator, GPD | [ipynb](notebooks/ch25_var.ipynb) | [do](stata/ch25.do) | 4/4 ✅ |
+| 25 | [Value at risk](ch25_var.py) | normal and historical VaR, the guide's and Hill's tail estimators, GPD | [ipynb](notebooks/ch25_var.ipynb) | [do](stata/ch25.do) | 6/6 ✅ |
+
+What the differences are (StatsPAI 1.48.0):
+
+- ❌ `sec11_3_ar3`, `sec11_3_ar4`, `sec11_3_ar5`, ⚠️ `sec11_3_ar1`: the
+  AIC and SBIC of the ARMA(p, q) grid. The likelihoods of the larger
+  models have several maxima; in 14 of the 36 models the programs stop at
+  different ones, and `sp.arima`'s is the higher one in all 14 (Stata's
+  `arima` at the StatsPAI estimates gives the StatsPAI log likelihood).
+- ⚠️ `sec13_1_ses`: the sum of squares of simple exponential smoothing is
+  flat in the smoothing constant; Stata's search stops 1e-4 (relative)
+  from the minimum that `sp.tssmooth` finds. The sums of squares agree to
+  1e-8, the forecasts to 5e-5.
+- ❌ `sec19_2_egarch`, ⚠️ `sec19_2_gjr`: estimates and log likelihoods
+  agree to 1e-5; the robust standard errors differ by up to 1% (EGARCH)
+  and 4e-4 (GJR), because the likelihoods have kinks and the two programs'
+  numerical Hessians differ. The OPG matrices agree to 1e-6.
 
 **How the numbers compare with the guide's.** Where the guide's code
 differs from the textbook's method or from the Stata command, the scripts
@@ -97,8 +113,10 @@ follow the code and say so. The differences that recur:
   subsamples (Chapter 10); its second ECM uses the current log levels, not
   lags (Chapter 18). The scripts reproduce the code and add the standard
   version where it differs.
-- Its forward selection (Chapter 7), Hill estimator and GPD fit (Chapter
-  25) are the guide's own procedures and are written out as such.
+- Its forward selection (Chapter 7) and its "Hill estimator" (Chapter 25,
+  with the worst return as the reference order statistic) are the guide's
+  own procedures and are written out as such. Hill's (1975) estimator
+  (`sp.hill`) and the GPD fit (`sp.gpd_fit`) are added next to them.
 - The Johansen statistics printed in the guide come from an earlier copy
   of the yield data than the published `fred.xls`.
 

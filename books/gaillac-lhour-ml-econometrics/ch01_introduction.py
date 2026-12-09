@@ -29,10 +29,8 @@
 # The book fits scikit-learn's `LogisticRegression(C=1e6)`, a logit with an
 # L2 penalty of 1e-6; here the unpenalised logit `sp.logit` (Stata
 # `logit`). The ROC curve and the area under it, with DeLong's standard
-# error, come from `sp.epi.roc_curve` (Stata `roctab`, which also uses
-# DeLong's standard error). The function sits in StatsPAI's epidemiology
-# module and is not exported at the top level (`sp.roc_curve` does not
-# exist in 1.47.0).
+# error, come from `sp.roc_curve` (Stata `roctab`, which also uses
+# DeLong's standard error).
 #
 # Original code for this chapter:
 # [`roc_curve.ipynb`](original/ch01_introduction/roc_curve.ipynb)
@@ -106,12 +104,12 @@ print(logit.summary())
 # %%
 b = logit.params
 p_hat = 1 / (1 + np.exp(-(b["Intercept"] + test[cols].to_numpy() @ b[cols].to_numpy())))
-roc = sp.epi.roc_curve(test["y"].to_numpy(), p_hat)
+roc = sp.roc_curve(test["y"].to_numpy(), p_hat)
 sec1_1_auc = est(roc.auc, roc.auc_se)
 fpr, tpr = np.asarray(roc.fpr), np.asarray(roc.tpr)
 book = LogisticRegression(C=1e6).fit(X_train, y_train)
 print(f"AUC, sp.logit: {roc.auc:.6f} ({roc.auc_se:.6f}); scikit-learn C=1e6 (the book): "
-      f"{sp.epi.roc_curve(y_test, book.predict_proba(X_test)[:, 1]).auc:.6f}")
+      f"{sp.roc_curve(y_test, book.predict_proba(X_test)[:, 1]).auc:.6f}")
 
 fig, ax = plt.subplots(figsize=(6, 6))
 ax.plot(fpr, tpr, color="black", label=f"Logit classifier (AUC = {roc.auc:.2f})")

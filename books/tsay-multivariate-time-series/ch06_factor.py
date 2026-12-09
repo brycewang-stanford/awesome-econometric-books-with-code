@@ -21,7 +21,7 @@
 # | `VAR(x, p)`; `VARX(zt, 2, xt, 1)` | `sp.var(x, lags=p, exog=[...])` | `var ..., lags(1/p) exog(...)` |
 # | `VARorder(x)` | `sp.varsoc(x, maxlag=13)` | `varsoc ..., maxlag(13)` |
 # | `Mlm(zt, xt)` | `sp.regress` per equation | `regress` per equation |
-# | `factanal(x, 3, rotation="none")` | `sp.factor(x, method="ml", n_factors=3)` | `factor ..., ml factors(3)` |
+# | `factanal(x, 3, rotation="none")` | `sp.factor(x, method="ml", n_factors=3)` (`order="stata"` for Stata's column order) | `factor ..., ml factors(3)` |
 # | `SWfore(y, x, 350, m)` | `sp.pca` + `sp.regress` | `pca` + `regress` |
 #
 # **How the book's numbers compare.** `princomp` divides the covariance
@@ -34,9 +34,8 @@
 # **Not covered.** The seasonal VARMA models of Section 6.1 (`sVARMA`,
 # `refsVARMA`): StatsPAI has no VARMA. `VARXorder`'s joint grid over the
 # orders $(p, m)$ of the VARX model (StatsPAI has no VARX order selection;
-# `varsoc` with fixed exogenous terms is not the same table). `refVARX` and
-# `refREGts` (zero-restricted models: no constrained VAR in StatsPAI),
-# `REGts` (regression with VAR errors, joint ML), `Vmiss`/`Vpmiss` (VAR
+# `varsoc` with fixed exogenous terms is not the same table). `REGts` and
+# `refREGts` (regression with VAR errors, joint ML: no StatsPAI function), `Vmiss`/`Vpmiss` (VAR
 # missing-value estimation), `hfactor` (constrained and hierarchical factor
 # models), `apca` (asymptotic principal components), the classification of
 # `mbcluster.r` (MCMC) and the plots.
@@ -45,9 +44,6 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-PARITY_NOTES = {"ex6_6_loadings": "same loadings; sp.factor orders the factors by sum of squared "
-                "loadings (R's order), Stata by the eigenvalues of Psi^-1/2 R Psi^-1/2: columns 2 and 3 swap"}
-
 import numpy as np
 import pandas as pd
 import statspai as sp
@@ -133,6 +129,32 @@ print(vx.sigma_u.round(5))
 # VAR(2) uses as a presample value; filling them with zero keeps the book's
 # (and Stata's) sample, $t = 3, \dots, 226$.
 #
+# ## 6.3 — The refined VARX model
+#
+# ```r
+# m1a=refVARX(m1,thres=1)
+# ```
+#
+# ```stata
+# constraint define 1 [hoil]_cons = 0         // ... the book's five zeros
+# var Greg hoil, lags(1/2) exog(oilp gasp L.oilp L.gasp) constraints(1/5)
+# ```
+#
+# The book's zeros: the heating-oil constant, hoil on $L_1$ Greg, Greg on
+# $L_2$ hoil and hoil on both second lags. `refVARX` re-estimates each
+# equation by least squares; StatsPAI and Stata fit the constrained system by
+# iterated SUR, so the estimates are close to the book's (Greg constant
+# 0.1828, s.e. 0.028; Greg on $L_2$ Greg −0.327), not equal.
+
+# %%
+zeros = ["hoil:_cons", "hoil:L1.Greg", "Greg:L2.hoil", "hoil:L2.Greg", "hoil:L2.hoil"]
+rvx = sp.var(gas.fillna({"oilp_L1": 0.0, "gasp_L1": 0.0}), Z, lags=2, exog=XL,
+             constraints={n: 0.0 for n in zeros})
+for e in Z:
+    globals()[f"ex6_3_refvarx_{e}"] = eq_fit(rvx, e, exog=XL)
+print(ex6_3_refvarx_Greg)
+
+# %% [markdown]
 # ## 6.4 — Multivariate linear regression
 #
 # ```r
@@ -216,21 +238,20 @@ print(p6.eigenvalues.round(5))
 # %%
 fa = sp.factor(rtns, method="ml", n_factors=3)
 ex6_6_factanal = scalars(**{f"psi_{s}": fa.uniqueness[s] for s in S})
-ex6_6_loadings = matrix_fit(sign_fix(fa.loadings.to_numpy()))
 print(pd.concat([fa.uniqueness.rename("uniqueness"), fa.loadings], axis=1).round(3))
 
 # %% [markdown]
-# The uniquenesses are Stata's and the book's. The loadings are the same
-# columns, but `sp.factor` orders the factors by their sums of squared
-# loadings (4.061, 1.228, 0.854, R's and the book's order) and Stata's
-# `factor, ml` by the eigenvalues of $\Psi^{-1/2} R\, \Psi^{-1/2}$, which
-# here puts the third column second: `ex6_6_loadings` is ❌ for that reason
-# alone (the columns agree once matched).
+# The uniquenesses are Stata's and the book's. By default `sp.factor`
+# orders the factors by their sums of squared loadings (4.061, 1.228,
+# 0.854), R's and the book's order, printed above. Stata's `factor, ml`
+# orders them by the eigenvalues of $\Psi^{-1/2} R\, \Psi^{-1/2}$, which
+# here puts the third column second; `order="stata"` gives that order, and
+# those loadings are compared with Stata's (signs fixed as in the PCA).
 
 # %%
-J = sign_fix(fa.loadings.to_numpy())
-w = (J ** 2 / fa.uniqueness.to_numpy()[:, None]).sum(0)
-print("L' Psi^-1 L diagonal:", w.round(3), "-> Stata's order", np.argsort(-w) + 1)
+fa_st = sp.factor(rtns, method="ml", n_factors=3, order="stata")
+ex6_6_loadings = matrix_fit(sign_fix(fa_st.loadings.to_numpy()))
+print(fa_st.loadings.round(3))
 
 # %% [markdown]
 # ## 6.7 — Diffusion-index forecasts

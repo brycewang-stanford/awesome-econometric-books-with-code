@@ -22,7 +22,7 @@
 # | `glm y x1 x2 x3, family(binomial d)` | `sp.glm("cbind(y, f) ~ x1 + x2 + x3", family="binomial")` with `f = d − y` |
 # | `glm ..., scale(x2)` | `sp.glm(..., scale="x2")` |
 # | `glm ..., irls scale(x2)` | `sp.glm(..., information="expected", scale="x2")` |
-# | `glm ..., link(loglog)` | the clog-log model of the other outcome, signs reversed (see Chapter 10) |
+# | `glm ..., link(loglog)` | `sp.glm(..., link="loglog")` |
 #
 # The simulated data of Section 11.1, and the 100 replications of the
 # book's `GlogitSim` program, are drawn in Python ([`hhsim.py`](hhsim.py))
@@ -30,8 +30,9 @@
 # they differ from the book's by sampling noise.
 #
 # **Not covered:** Newey–West standard errors with Anderson weights after
-# a log-log GLM (`glm ..., irls nwest(anderson 2)`; StatsPAI's GLM has no
-# Newey–West option with these weights) and Williams' procedure
+# a log-log GLM (`glm ..., irls nwest(anderson 2)`; StatsPAI 1.48.0's
+# `sp.glm(robust="hac", lags=)` has the Newey–West (Bartlett) weights only,
+# not Anderson's) and Williams' procedure
 # (`williams`, user-written, not on SSC; StatsPAI has none).
 #
 # Original code for this chapter: [`overdis.do`](original/overdis.do)
@@ -113,7 +114,5 @@ g = "cbind(die, live) ~ " + " + ".join(x)
 fit = sp.glm(g, data=grp, family="binomial")
 ex11_2_grouped = gfit(fit, ll=False)
 ex11_2_grouped_x2 = gfit(sp.glm(g, data=grp, family="binomial", scale="x2"), ll=False)
-gl = "cbind(live, die) ~ " + " + ".join(x)
-ex11_2_grouped_loglog = gfit(sp.glm(gl, data=grp, family="binomial", link="cloglog", scale="x2"),
-                             ll=False, negate=True)
+ex11_2_grouped_loglog = gfit(sp.glm(g, data=grp, family="binomial", link="loglog", scale="x2"), ll=False)
 fit.summary()

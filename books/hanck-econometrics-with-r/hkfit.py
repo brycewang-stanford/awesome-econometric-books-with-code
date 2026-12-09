@@ -89,15 +89,3 @@ def stata_pctile(x, p: int) -> float:
     s = np.sort(np.asarray(pd.Series(x).dropna(), float))
     i, rem = divmod(len(s) * int(p), 100)
     return float((s[i - 1] + s[i]) / 2) if rem == 0 else float(s[i])
-
-
-def stata_order(res, names) -> Fit:
-    """An IV fit with its coefficients in Stata's order: the instrumented
-    regressors ``names`` first, then the exogenous ones, the constant last
-    (``sp.ivreg`` lists the exogenous regressors first)."""
-    const = [t for t in res.params.index if t in ("Intercept", "const", "_cons")]
-    rest = [t for t in res.params.index if t not in names and t not in const]
-    src = list(names) + rest + const
-    idx = list(names) + rest + ["_cons"] * len(const)
-    return Fit(pd.Series(res.params[src].to_numpy(), index=idx),
-               pd.Series(res.std_errors[src].to_numpy(), index=idx), nobs=int(res.nobs))

@@ -119,25 +119,20 @@ sec8_5_twoway = keep(two, ["exp2", "wks"])
 # xtreg lwage exp exp2 wks ed, re vce(cluster id) theta
 # xtreg lwage exp exp2 wks ed meanexp meanexp2 meanwks meaned, re vce(cluster id)
 # ```
-# StatsPAI does not report θ, σ_u and σ_e of the random-effects fit; they
-# are computed from the within and between residuals (Swamy–Arora).
+# `sp.panel` reports θ, σ_u and σ_e of the random-effects fit (Swamy–Arora)
+# in `model_info`, and σ_u, σ_e and ρ of the fixed-effects fit, as `xtreg`
+# does. The between regression uses 595 individual means; `xtreg, be`
+# reports the 4,165 observations as N (`model_info["n_rows"]`).
 
 # %%
-sec8_6_be = sp.panel(psid, f, entity="id", time="t", method="be")
+be = sp.panel(psid, f, entity="id", time="t", method="be")
+sec8_6_be = Fit(be.params, be.std_errors, nobs=int(be.model_info["n_rows"]))
 sec8_6_re_cluster = sp.panel(psid, f, entity="id", time="t", method="re", cluster="id")
 print(sec8_6_re_cluster.summary())
 
 
-def sse(m) -> float:
-    return float((np.asarray(m.residuals()) ** 2).sum())
-
-
-fe = sp.panel(psid, f.replace(" + ed", ""), entity="id", time="t", method="fe")
-n_id, T = 595, 7
-s2e = sse(fe) / (len(psid) - n_id - 3)
-s2u = sse(sec8_6_be) / (n_id - len(sec8_6_be.params)) - s2e / T
-sec8_6_re_sigma_e, sec8_6_re_sigma_u = np.sqrt(s2e), np.sqrt(s2u)
-sec8_6_re_theta = 1 - np.sqrt(s2e / (T * s2u + s2e))
+mi = sec8_6_re_cluster.model_info
+sec8_6_re_sigma_e, sec8_6_re_sigma_u, sec8_6_re_theta = mi["sigma_e"], mi["sigma_u"], mi["theta"]
 print(f"theta = {sec8_6_re_theta:.6f}, sigma_u = {sec8_6_re_sigma_u:.6f}, sigma_e = {sec8_6_re_sigma_e:.6f}")
 
 for v in ["exp", "exp2", "wks", "ed"]:
@@ -164,12 +159,10 @@ d = sec8_7_fe.diagnostics
 sec8_7_fe_r2_w = d["R-squared (within)"]
 sec8_7_fe_r2_b = d["R-squared (between)"]
 sec8_7_fe_r2_o = d["R-squared (overall)"]
-u_i = (psid.lwage - sum(sec8_7_fe.params[v] * psid[v] for v in ["exp", "exp2", "wks"])).groupby(psid.id).mean()
-sec8_7_fe_sigma_u = float(u_i.std(ddof=1))
-sec8_7_fe_sigma_e = sec8_6_re_sigma_e
-sec8_7_fe_rho = sec8_7_fe_sigma_u ** 2 / (sec8_7_fe_sigma_u ** 2 + sec8_7_fe_sigma_e ** 2)
+mi = sec8_7_fe.model_info
+sec8_7_fe_sigma_u, sec8_7_fe_sigma_e, sec8_7_fe_rho = mi["sigma_u"], mi["sigma_e"], mi["rho"]
 sec8_7_fe_robust = sec8_5_fe_cluster
-for key, r in [("be", sec8_6_be)]:
+for key, r in [("be", be)]:
     for k, name in [("r2_w", "within"), ("r2_b", "between"), ("r2_o", "overall")]:
         globals()[f"sec8_7_{key}_{k}"] = r.diagnostics.get(f"R-squared ({name})")
 sec8_7_re = sp.panel(psid, f, entity="id", time="t", method="re")
@@ -212,9 +205,3 @@ sec8_9_fd = sp.regress("d_lwage ~ d_exp2 + d_wks", data=psid, cluster="id")
 sec8_9_fd = Fit(sec8_9_fd.params.rename({"d_exp2": "exp2", "d_wks": "wks"}),
                 sec8_9_fd.std_errors.rename({"d_exp2": "exp2", "d_wks": "wks"}), nobs=int(sec8_9_fd.nobs))
 print(sec8_9_fd.params)
-
-# %%
-PARITY_NOTES = {
-    "sec8_6_be": "N reported differently: xtreg, be reports the 4,165 observations, sp.panel the 595 "
-                 "individuals; coefficients and standard errors are identical",
-}

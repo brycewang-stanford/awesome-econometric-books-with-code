@@ -1,5 +1,4 @@
 * Imbens and Rubin, chapters 13-21 -- Stata reference run for ch13_21_observational.py
-* (reads the subclassification blocks the chapter script writes to the data cache)
 clear all
 do ir_setup.do
 parity_open ch13
@@ -120,15 +119,45 @@ pest ex19_1_ipw_att _b[ATET:r1vs0.treat] _se[ATET:r1vs0.treat]
 teffects aipw (re78 `covs') (treat `covs', logit), ate
 pest ex19_2_aipw_ate _b[ATE:r1vs0.treat] _se[ATE:r1vs0.treat]
 
-* -- chapter 17: blocking estimator on the blocks of the chapter script --
-preserve
-import delimited using "$ird/derived/ch17_blocks.csv", clear asdouble
+* -- chapter 17: subclassification by the book's splitting rule, then the blocking estimator --
+* split a block at the median of the linearized score while |t| > 1.96 and both
+* halves keep 3 treated, 3 controls and K + 2 units (K = terms of the score)
+local K : word count `final'
+generate long blk = 1
+local todo 1
+local next 2
+while "`todo'" != "" {
+    gettoken b todo : todo
+    quietly summarize lps if blk == `b' & treat == 1
+    local m1 = r(mean)
+    local s1 = r(Var) / r(N)
+    quietly summarize lps if blk == `b' & treat == 0
+    local t = (`m1' - r(mean)) / sqrt(`s1' + r(Var) / r(N))
+    quietly summarize lps if blk == `b', detail
+    scalar med = r(p50)
+    local ok = 1
+    foreach half in "lps < scalar(med)" "lps >= scalar(med)" {
+        quietly count if blk == `b' & `half' & treat == 1
+        local h1 = r(N)
+        quietly count if blk == `b' & `half' & treat == 0
+        if `h1' < 3 | r(N) < 3 | `h1' + r(N) < `K' + 2 local ok = 0
+    }
+    if abs(`t') > 1.96 & `ok' {
+        quietly replace blk = `next' + 1 if blk == `b' & lps >= scalar(med)
+        quietly replace blk = `next' if blk == `b' & lps < scalar(med)
+        local todo `todo' `next' `=`next' + 1'
+        local next = `next' + 2
+    }
+}
+bysort blk: egen double blkmin = min(lps)
+egen long block = group(blkmin)
 quietly count
 local N = r(N)
 local tau = 0
 local var = 0
 levelsof block, local(blocks)
 local nb : word count `blocks'
+local sizes
 foreach j of local blocks {
     quietly summarize re78 if block == `j' & treat == 1
     local m1 = r(mean)
@@ -138,10 +167,11 @@ foreach j of local blocks {
     local w = (`n1' + r(N)) / `N'
     local tau = `tau' + `w' * (`m1' - r(mean))
     local var = `var' + `w'^2 * (`v1' + r(Var) / r(N))
+    local sizes `sizes' treated_`=`j'-1' `n1' control_`=`j'-1' `=r(N)'
 }
 pest ex17_1_subclass `tau' sqrt(`var')
 psc ex17_2_nblocks `nb'
-restore
+pnum ex17_3_block_sizes `sizes'
 
 * -- chapter 18: bias-adjusted nearest-neighbour matching --
 ir_lalonde cps

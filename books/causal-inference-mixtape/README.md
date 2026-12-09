@@ -62,10 +62,9 @@ it happens:
 
 | Example | What | How the script handles it |
 |---|---|---|
-| 7.2 JIVE | `sp.jive` keeps collinear regressors, so on the book's full control list it returns 0.160 instead of Stata's 0.162, with no warning | Drops `t6` and `judge_pre_8`, the columns Stata's `jive` drops; then identical |
 | 7.2 first stage | Stata's `test` skips the omitted dummy; `sp.test` refuses it | Tests the identified dummies |
-| 7.1, 7.2 | `sp.ivreg` lists the endogenous regressor last; `sp.iv` defaults to small-sample SEs | `small=False`; the do-file reorders `e(b)` |
-| 9.4 abortion | `sp.regress` refuses zero analytic weights; Stata drops those rows | Drops the zero-weight row |
+| 7.1, 7.2 | `sp.iv` defaults to small-sample SEs | `small=False` |
+| 9.4 abortion | Stata drops zero analytic weights | Drops the zero-weight row explicitly (`sp.regress` 1.48.0 drops it too) |
 | 10.1 synth | `sp.synth` has no `mspeperiod()` | `treatment_time=1994` with explicit predictor windows |
 | 10.2 placebos | `placebo=True` leaves the treated unit out of the placebo donor pools; the book keeps it | Fits each placebo state directly |
 

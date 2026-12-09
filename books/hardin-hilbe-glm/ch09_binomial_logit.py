@@ -40,10 +40,6 @@
 import numpy as np
 import statspai as sp
 
-PARITY_NOTES = {
-    "ex9_6_linear": "coefficients, SEs, deviance match; StatsPAI's Gaussian log likelihood uses the dispersion deviance/(N-k), Stata the ML variance deviance/N (see Chapter 5)",
-}
-
 from glm4_data import read
 from hhfit import gfit, scalars
 

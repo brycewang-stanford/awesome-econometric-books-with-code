@@ -45,11 +45,6 @@
 # %%
 import statspai as sp
 
-PARITY_NOTES = {
-    "ex16_7_gologit": "coefficients match; StatsPAI 1.47.0's standard errors are up to 0.2% off (the Hessian of a model with price, in dollars, among the regressors); an analytic-gradient Hessian gives Stata's values, and so does StatsPAI main",
-    "ex16_7_ppo": "as ex16_7_gologit (standard errors up to 0.03% off in 1.47.0; StatsPAI main matches Stata)",
-}
-
 from glm4_data import read
 from hhfit import allp, scalars
 from hhsim import data

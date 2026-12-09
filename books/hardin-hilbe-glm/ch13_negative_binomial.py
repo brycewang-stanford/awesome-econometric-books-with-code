@@ -21,8 +21,8 @@
 # |---|---|
 # | `nbreg los hmo white type2 type3, irr` | `sp.nbreg("los ~ hmo + white + type2 + type3", data=d)` |
 # | `glm ..., family(nbinomial ml)` | `sp.glm(..., family="negative_binomial")` (α estimated) |
-# | `glm ..., family(nbinomial 0.09414)` (α fixed) | no StatsPAI option |
-# | `glm ..., link(nbinomial)` (canonical link) | no StatsPAI option |
+# | `glm ..., family(nbinomial 0.09414)` (α fixed) | `sp.glm(..., family="negative_binomial", nb_alpha=0.09414)` |
+# | `glm ..., family(nbinomial 1) link(nbinomial)` (canonical link) | `sp.glm(..., family="negative_binomial", link="nbinomial", nb_alpha=1)` |
 #
 # Stata's `glm, family(nbinomial ml)` first finds α by maximum likelihood
 # (`nbreg`) and then fits the GLM with α held fixed, so its coefficients
@@ -32,11 +32,13 @@
 # book's `NegbinSim`, are drawn in Python ([`hhsim.py`](hhsim.py)) and read
 # by the Stata run from CSV.
 #
-# **Not covered:** the GLM with α fixed at 0.09414 for the Doll data and
-# the four canonical-link negative binomial models (`link(nbinomial)`,
-# α = 1, scaled and clustered): `sp.glm` neither fixes α nor has the
-# canonical negative binomial link; the Hilbe command `negbin` (not
-# distributed); the plot of the length-of-stay counts.
+# StatsPAI 1.48.0 holds α fixed (`nb_alpha=`) and has the canonical
+# negative binomial link (`link="nbinomial"`, with a known α).
+#
+# **Not covered:** the canonical-link model with α estimated
+# (`family(nbinomial ml) link(nbinomial)`): `sp.glm`'s canonical link needs
+# a known α; the Hilbe command `negbin` (not distributed); the plot of the
+# length-of-stay counts.
 #
 # Original code for this chapter: [`negbin.do`](original/negbin.do)
 # ([sources and licence](original/README.md)).
@@ -44,11 +46,6 @@
 # %%
 import pandas as pd
 import statspai as sp
-
-PARITY_NOTES = {
-    "ex13_4_glm": "StatsPAI problem: sp.glm(family='negative_binomial') stops before the maximum of the likelihood (it updates alpha between IRLS rounds): alpha agrees (0.44576), but white -0.127089 against Stata's (nbreg's) -0.129065 and log likelihood -4797.47705 against -4797.47660; same on StatsPAI main",
-    "ex13_4_sim": "as ex13_4_glm (StatsPAI's NB GLM short of the maximum; smaller gap with 10,000 observations)",
-}
 
 from glm4_data import read
 from hhfit import gfit, order, scalars
@@ -70,6 +67,21 @@ glm = sp.glm(f, data=medpar, family="negative_binomial")
 ex13_4_glm = gfit(glm)
 ex13_4_glm_alpha = glm.diagnostics["NB alpha"]
 nb.summary()
+
+# %% [markdown]
+# Deaths of British doctors by smoking and age group, person-years as
+# exposure, with α held at 0.09414.
+#
+# ```stata
+# use doll
+# glm deaths smokes a2-a5, family(nbinomial 0.09414) exposure(pyears) eform nolog
+# ```
+
+# %%
+doll = read("doll")
+ex13_4_doll = gfit(sp.glm("deaths ~ smokes + a2 + a3 + a4 + a5", data=doll, family="negative_binomial",
+                          nb_alpha=0.09414, exposure="pyears"))
+ex13_4_doll.params
 
 # %% [markdown]
 # 10,000 simulated negative binomial counts with α = 0.5 and
@@ -95,3 +107,23 @@ for r, g in mc.groupby("rep"):
 mean = pd.DataFrame(rows, columns=["pearson", "deviance"]).mean()
 ex13_4_mc = scalars(**mean)
 mean
+
+# %% [markdown]
+# ## 13.2.3 The canonical link
+#
+# The canonical negative binomial link η = ln(αμ/(1 + αμ)) with α = 1, then
+# with the Pearson-scaled and the provider-clustered standard errors.
+#
+# ```stata
+# glm los white type2 type3, family(nbinomial 1) link(nbinomial) eform nolog
+# glm los white type2 type3, family(nbinomial 1) link(nbinomial) scale(x2) eform nolog noheader
+# glm los white type2 type3, family(nbinomial 1) link(nbinomial) vce(cluster provnum) eform nolog noheader
+# ```
+
+# %%
+fc = "los ~ white + type2 + type3"
+canon = dict(data=medpar, family="negative_binomial", link="nbinomial", nb_alpha=1.0)
+ex13_2_canon = gfit(sp.glm(fc, **canon))
+ex13_2_canon_x2 = gfit(sp.glm(fc, scale="x2", **canon))
+ex13_2_canon_cluster = gfit(sp.glm(fc, cluster="provnum", **canon))
+ex13_2_canon.params

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**226 ✅ · 2 ⚠️ · 0 ❌**
+**230 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_simple_linear_regression
 
@@ -135,7 +135,7 @@ relative differences over the terms of the example (constant included).
 | `sec8_2_bp` | Fit | 5 | 4.4e-15 | 0 |  | ✅ |  |
 | `sec8_2_bptest` | scalar | 1 | 6.0e-16 |  |  | ✅ |  |
 | `sec8_2_gq_cps2` | Fit | 4 | 1.4e-15 | 0 |  | ✅ |  |
-| `sec8_2_gq_food` | Fit | 3 | 3.4e-15 | 0 |  | ✅ |  |
+| `sec8_2_gq_food` | Fit | 3 | 2.6e-15 | 0 |  | ✅ |  |
 | `sec8_3_hc1` | EconometricResults | 2 | 6.8e-16 | 5.2e-16 | 40 | ✅ |  |
 | `sec8_3_andy_bp` | scalar | 1 | 6.4e-15 |  |  | ✅ |  |
 | `sec8_3_lh_robust` | scalar | 1 | 5.3e-14 |  |  | ✅ |  |
@@ -166,15 +166,16 @@ relative differences over the terms of the example (constant included).
 | `sec9_3_bg_chi4_fill0` | scalar | 1 | 3.9e-16 |  |  | ✅ |  |
 | `sec9_3_bg_chi4_fillna` | scalar | 1 | 2.1e-16 |  |  | ✅ |  |
 | `sec9_3_dw` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
-| `sec9_4_vcovhac` | Fit | 2 | 0 | 9.1e-16 | 90 | ✅ |  |
-| `sec9_4_neweywest` | Fit | 2 | 0 | 8.4e-16 | 90 | ✅ |  |
-| `sec9_4_kernhac` | Fit | 2 | 0 | 6.6e-16 | 90 | ✅ |  |
+| `sec9_4_vcovhac` | EconometricResults | 2 | 0 | 9.1e-16 | 90 | ✅ |  |
+| `sec9_4_neweywest` | EconometricResults | 2 | 0 | 8.4e-16 | 90 | ✅ |  |
+| `sec9_4_kernhac` | EconometricResults | 2 | 0 | 6.6e-16 | 90 | ✅ |  |
 | `sec9_4_nls` | _NLSResults | 3 | 3.8e-08 | 4.6e-07 | 89 | ✅ |  |
 | `sec9_4_gen` | EconometricResults | 4 | 4.0e-15 | 6.7e-16 | 89 | ✅ |  |
 | `sec9_4_nlwald` | scalar | 1 | 1.4e-12 |  |  | ✅ |  |
 | `sec9_7_ar2` | EconometricResults | 3 | 2.9e-16 | 4.0e-16 | 96 | ✅ |  |
 | `sec9_7_ic` | Fit | 10 | 5.3e-16 | 0 |  | ✅ |  |
 | `sec9_8_fcst` | Fit | 8 | 6.4e-16 | 0 |  | ✅ |  |
+| `sec9_8_hw` | Fit | 3 | 5.7e-06 | 0 |  | ✅ |  |
 
 ## ch10_random_regressors
 
@@ -216,6 +217,7 @@ relative differences over the terms of the example (constant included).
 | `sec12_3_ndiffs` | Fit | 9 | 3.3e-15 | 0 |  | ✅ |  |
 | `sec12_4_fb` | EconometricResults | 2 | 2.4e-16 | 1.6e-15 | 104 | ✅ |  |
 | `sec12_4_adf` | EconometricResults | 2 | 4.4e-16 | 4.4e-16 | 102 | ✅ |  |
+| `sec12_4_po` | scalar | 1 | 1.2e-15 |  |  | ✅ |  |
 | `sec12_5_ecm` | _NLSResults | 5 | 5.1e-10 | 3.4e-10 | 102 | ✅ |  |
 | `sec12_5_adf` | EconometricResults | 2 | 3.3e-10 | 2.2e-10 | 101 | ✅ |  |
 
@@ -243,10 +245,10 @@ relative differences over the terms of the example (constant included).
 | `sec14_1_arch` | EconometricResults | 2 | 4.7e-16 | 8.3e-16 | 499 | ✅ |  |
 | `sec14_1_lm` | Fit | 2 | 9.1e-16 | 0 |  | ✅ |  |
 | `sec14_1_archtest` | scalar | 1 | 2.6e-15 |  |  | ✅ |  |
-| `sec14_1_garch01` | Fit | 2 | 7.9e-04 | 3.2e-04 |  | ⚠️ | Stata's `arch` stops early: its log likelihood is -938.82200087, StatsPAI's -938.82199847 is higher; with `ltolerance(1e-12) nrtolerance(1e-12)` Stata reaches StatsPAI's estimates. |
-| `sec14_1_garch01_ll` | scalar | 1 | 2.6e-09 |  |  | ✅ |  |
-| `sec14_2_garch` | Fit | 4 | 3.1e-04 | 3.0e-04 |  | ⚠️ | Stata's `arch` stops early (log likelihood -736.02813678 vs StatsPAI's -736.02813464); with `ltolerance(1e-12) nrtolerance(1e-12)` Stata gives -736.0281346433, StatsPAI's optimum. |
-| `sec14_2_garch_ll` | scalar | 1 | 2.9e-09 |  |  | ✅ |  |
+| `sec14_1_garch01` | Fit | 2 | 5.2e-07 | 3.6e-07 |  | ✅ |  |
+| `sec14_1_garch01_ll` | scalar | 1 | 1.9e-15 |  |  | ✅ |  |
+| `sec14_2_garch` | Fit | 4 | 7.5e-07 | 5.2e-07 |  | ✅ |  |
+| `sec14_2_garch_ll` | scalar | 1 | 4.5e-15 |  |  | ✅ |  |
 
 ## ch15_panel_data
 
@@ -254,7 +256,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec15_1_pdim` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec15_2_pooled` | EconometricResults | 9 | 1.5e-13 | 6.1e-14 | 3580 | ✅ |  |
-| `sec15_2_pooled_cr0` | Fit | 9 | 1.5e-13 | 3.4e-13 | 3580 | ✅ |  |
+| `sec15_2_pooled_cr0` | EconometricResults | 9 | 1.5e-13 | 3.5e-13 | 3580 | ✅ |  |
 | `sec15_3_lsdv10` | EconometricResults | 15 | 2.0e-11 | 6.2e-13 | 50 | ✅ |  |
 | `sec15_3_within` | PanelResults | 6 | 1.4e-13 | 1.8e-13 | 3580 | ✅ |  |
 | `sec15_3_within10` | PanelResults | 5 | 2.5e-14 | 2.3e-14 | 50 | ✅ |  |

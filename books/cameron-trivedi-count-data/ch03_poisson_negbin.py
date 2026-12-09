@@ -21,18 +21,17 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `poisson y x, vce(robust)` | `sp.poisson(f, data=d, robust="robust")` |
+# | `poisson y x, vce(opg)`; `glm ..., vce(opg)`; `nbreg ..., vce(opg)` | `robust="opg"` in `sp.poisson`, `sp.glm`, `sp.nbreg` |
+# | `glm y x, family(nbinomial a)` | `sp.glm(f, data=d, family="negative_binomial", nb_alpha=a)` |
 # | `glm y x, family(poisson) scale(x2)` | `sp.glm(f, data=d, family="poisson", scale="x2")` |
 # | `nbreg y x [, dispersion(constant)]` | `sp.nbreg(f, data=d [, dispersion="constant"])` |
 # | `gmm (...), instruments() onestep` | `sp.gmm(moments, theta0, method="onestep", W=...)` |
 # | `margins, dydx(*) [atmeans]` | `sp.margins(m, d, method="ame" / "mem")` |
+# | `margins, eyex(*)` | `sp.margins(m, d, slope="eyex")` |
 # | `cloglog`, `probit`, `logit`, `oprobit` | `sp.cloglog`, `sp.probit`, `sp.logit`, `sp.oprobit` |
 # | `nl (y = exp({xb: x one})), vce(robust)` | `sp.nls(callable, d, y=..., vce="robust")` |
 #
-# Left out: `vce(opg)` (StatsPAI 1.47 has no outer-product-of-gradient
-# variance), the NB2 quasi-generalized pseudo-ML of `glm, family(nbinomial
-# a)` with a fixed `a` (`sp.glm` always estimates the NB2 dispersion),
-# `margins, eyex(*)` (no elasticities in `sp.margins`), the bootstrap and
-# jackknife (commented out by the authors), `countfit` and the graphs. The
+# Left out: the bootstrap and jackknife (commented out by the authors), `countfit` and the graphs. The
 # `ml` programs `lfpois` and `lfnb2` reproduce `poisson` and `nbreg` and are
 # not repeated. The simulation of 3.3.6 draws its data here with NumPy and
 # writes them to the data cache for the Stata run.
@@ -48,8 +47,8 @@ from racd_data import read
 from racdfit import Fit, mg, nbfull, relabel, simfile, stata_names, summ, vec
 
 # The .dta file stores the variables as float32. Stata computes in double
-# precision; so must Python: sp.nls 1.47 otherwise does its arithmetic in
-# float32 and stops early (AGE 3.682 instead of 3.626 in Section 3.7).
+# precision; so does Python here (sp.nls on the float32 columns did its
+# arithmetic in float32 and stopped early in StatsPAI 1.47.0).
 d = read("racd03data").astype(float)
 X = ["SEX", "AGE", "AGESQ", "INCOME", "LEVYPLUS", "FREEPOOR", "FREEREPA", "ILLNESS", "ACTDAYS", "HSCORE",
      "CHCOND1", "CHCOND2"]
@@ -64,6 +63,8 @@ XC = X + ["_cons"]
 # glm DVISITS $XLIST, family(poisson) link(log) vce(robust)
 # poisson DVISITS $XLIST
 # glm DVISITS $XLIST, family(poisson) link(log) scale(x2)    // NB1 standard errors
+# poisson DVISITS $XLIST, vce(opg)
+# glm DVISITS $XLIST, family(poisson) link(log) vce(opg)
 # ```
 
 # %%
@@ -73,6 +74,8 @@ sec3_2_glm_rob = sp.glm(f, data=d, family="poisson", robust="robust")
 sec3_2_poisson = sp.poisson(f, data=d)
 sec3_2_glm = sp.glm(f, data=d, family="poisson")
 sec3_2_glm_x2 = sp.glm(f, data=d, family="poisson", scale="x2")
+sec3_2_poisson_opg = sp.poisson(f, data=d, robust="opg")
+sec3_2_glm_opg = sp.glm(f, data=d, family="poisson", robust="opg")
 print(sec3_2_poisson_rob.summary())
 
 # %% [markdown]
@@ -104,7 +107,13 @@ sec3_2_poisson_nb2se = Fit(stata_names(p.params)[XC], pd.Series(np.sqrt(np.diag(
 # ```stata
 # nbreg DVISITS $XLIST, dispersion(mean) [vce(robust)]
 # nbreg DVISITS $XLIST, dispersion(constant) [vce(robust)]
+# nbreg DVISITS $XLIST, dispersion(mean) vce(opg)
+# glm DVISITS $XLIST, family(nbinomial $aglm) [vce(robust)]     // NB2 QGPMLE, alpha fixed
 # ```
+#
+# The QGPMLE holds α at the moment estimate of the Poisson fit above
+# (`alphanb2`); the authors' "NB1 OPG" line repeats `dispersion(mean)`, so
+# it is the NB2 OPG fit again and is not repeated.
 
 # %%
 nb2 = sp.nbreg(f, data=d)
@@ -113,6 +122,9 @@ sec3_3_nb2_rob = nbfull(sp.nbreg(f, data=d, robust="robust"), "DVISITS", XC)
 nb1 = sp.nbreg(f, data=d, dispersion="constant")
 sec3_3_nb1 = nbfull(nb1, "DVISITS", XC)
 sec3_3_nb1_rob = nbfull(sp.nbreg(f, data=d, dispersion="constant", robust="robust"), "DVISITS", XC)
+sec3_3_nb2_opg = nbfull(sp.nbreg(f, data=d, robust="opg"), "DVISITS", XC)
+sec3_3_qgpmle = sp.glm(f, data=d, family="negative_binomial", nb_alpha=sec3_2_alphanb2)
+sec3_3_qgpmle_rob = sp.glm(f, data=d, family="negative_binomial", nb_alpha=sec3_2_alphanb2, robust="robust")
 print(nb2.summary())
 
 # %% [markdown]
@@ -207,6 +219,7 @@ sec3_4_lm_nb1_rob = sp.regress("ystar ~ 1", data=od, robust="hc1")
 # poisson DVISITS $XLIST, vce(robust)
 # margins, dydx(*)                                    // AME column
 # margins, dydx(*) atmeans                            // MEM column
+# margins, eyex(*)                                    // Elast column
 # poisson DVISITS i.SEX c.AGE##c.AGE ... i.CHCOND2, vce(robust)
 # margins, dydx(*)                                    // treatment effects of the dummies
 # ```
@@ -216,6 +229,7 @@ sec3_6_ols = sp.regress(f, data=d, robust="hc1")
 pr = sec3_2_poisson_rob
 sec3_6_ame = mg(sp.margins(pr, d, variables=X))
 sec3_6_mem = mg(sp.margins(pr, d, variables=X, method="mem"))
+sec3_6_eyex = mg(sp.margins(pr, d, variables=X, slope="eyex").rename(columns={"ey/ex": "margin"}))
 ff = ("DVISITS ~ C(SEX) + AGE + I(AGE**2) + INCOME + C(LEVYPLUS) + C(FREEPOOR) + C(FREEREPA) + ILLNESS"
       " + ACTDAYS + HSCORE + C(CHCOND1) + C(CHCOND2)")
 pf = sp.poisson(ff, data=d, robust="robust")
@@ -260,13 +274,3 @@ nlfit = sp.nls(lambda c, data: np.exp(sum(c[v] * data[v] for v in X) + c["one"])
                start={**{v: 0.0 for v in X}, "one": 0.0}, vce="robust")
 sec3_7_nls = relabel(nlfit, [f"xb_{v}" for v in X + ["one"]], X + ["one"])
 print(pd.DataFrame({"cloglog": sec3_7_cloglog.params, "Poisson": pr.params}).round(3))
-
-
-# %%
-PARITY_NOTES = {
-    "sec3_7_nls": "StatsPAI difference: sp.nls 1.47 stops just short of the minimum along the nearly flat "
-                  "AGE / AGESQ direction (residual sum of squares 1e-8 above Stata's 2714.3713909; the "
-                  "largest coefficient difference is 7.7e-4 relative). StatsPAI main reaches Stata's "
-                  "minimum. With the float32 columns of the .dta file (no astype(float)) 1.47 stops far "
-                  "earlier: AGE 3.682 against 3.626",
-}

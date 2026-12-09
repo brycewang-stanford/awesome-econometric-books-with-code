@@ -98,7 +98,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_1_stats` | Fit | 4 | 5.7e-16 | 0 |  | ✅ |  |
 | `ex15_2_health` | Fit | 12 | 2.0e-14 | 0 |  | ✅ |  |
 | `ex15_3_hosp` | Fit | 12 | 4.4e-14 | 0 |  | ✅ |  |
-| `ex15_2_sampsi` | Fit | 6 | 4.3e-14 | 0 |  | ✅ |  |
+| `ex15_2_sampsi` | Fit | 6 | 2.4e-14 | 0 |  | ✅ |  |
 | `ex15_4_icc` | Fit | 4 | 6.9e-15 | 0 |  | ✅ |  |
 | `ex15_5_clus` | Fit | 14 | 4.9e-12 | 0 |  | ✅ |  |
 

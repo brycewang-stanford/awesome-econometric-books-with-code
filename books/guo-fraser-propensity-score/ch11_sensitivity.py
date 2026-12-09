@@ -39,11 +39,12 @@
 # **Not covered.** The Monte Carlo study of Section 11.2 (14 data
 # generating settings, 10,000 replications each, comparing OLS, greedy
 # matching, the treatment-effects model, matching estimators, weighting and
-# subclassification). Its data come from `corr2data` (exact sample moments;
-# StatsPAI has no counterpart) and its greedy matching uses `psmatch2,
-# noreplacement descending caliper(.086)` after a random sort, which
-# `sp.psmatch2` cannot reproduce (no `descending`); the results are
-# Monte Carlo summaries of Stata's own random numbers.
+# subclassification). Its data come from Stata's `corr2data` and its greedy
+# matching from `psmatch2, noreplacement descending caliper(.086)` after a
+# random sort. StatsPAI has both (`sp.corr2data`, `sp.psmatch2(descending=True)`),
+# but the results are Monte Carlo summaries of Stata's own random numbers,
+# which NumPy cannot redraw; sharing the draws would mean 140,000 samples
+# run through six estimators on both sides, which is not done here.
 #
 # Original code for this chapter:
 # [`11-2`](original/stata/PSA-Chapter11-text-Section-11-2.docx),

@@ -19,6 +19,9 @@
 # |---|---|---|
 # | `mvspec(x)` | Mata port of `mvspec` (below) | `sp.periodogram(x, method="raw", taper=0, fast=True)` |
 # | `mvspec(x, spans=c(7,7), taper=.5)` | the same, with the modified Daniell kernel | `sp.periodogram(x, method="smoothed", spans=[7, 7], taper=.5, fast=True)` |
+# | `mvspec(x, kernel=kernel("daniell", 4))` | the same, with flat Daniell weights | `sp.periodogram(x, method="smoothed", spans=9, kernel="daniell", taper=0, fast=True)` |
+# | `spec.ic(x)`, `spec.ic(x, BIC=TRUE)` | Levinson–Durbin in Mata on the detrended series | `sp.periodogram(xd, method="ar", max_order=K, ic="aic" \| "bic")` |
+# | `mvspec(cbind(x, y), kernel=kernel("daniell", 9))` | the Mata port for two series, squared coherence | `sp.cross_spectrum(x, y, spans=19, kernel="daniell", taper=0, fast=True)` |
 # | `Mod(fft(x))^2/n` | the same, without detrending | `sp.periodogram(x, method="raw", taper=0, detrend="none")` |
 # | `sarima(R, 1,0,0, xreg=X)` | `arima R X, ar(1)` | `sp.arima(R, order=(1, 0, 0), exog=X)` |
 #
@@ -36,12 +39,8 @@
 # freedom.
 #
 # Left out: pictures (4.1, the aliasing figure, 4.4, 4.9, 4.17, 4.20,
-# 4.26), the plain Daniell kernel of Examples 4.16 and 4.25 (`spans` in
-# `sp.periodogram` gives the modified Daniell kernel only, and the
-# coherence of 4.25 has no StatsPAI function), the AIC/BIC choice of AR
-# spectrum of Example 4.22 (`spec.ic`), and astsa's `LagReg` and
-# `SigExtract` (Examples 4.28–4.29; the regression that ends Example 4.28
-# is here).
+# 4.26) and astsa's `LagReg` and `SigExtract` (Examples 4.28–4.29; no
+# StatsPAI function; the regression that ends Example 4.28 is here).
 #
 # Original code for this chapter:
 # [`textRcode.md`, Chapter 4](original/textRcode.md#chapter-4)
@@ -52,6 +51,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from scipy.stats import chi2
+from scipy.stats import f as f_dist
 
 from ss_data import series
 from ssfit import Fit, arima_fit, join, scalars, vector
@@ -150,6 +150,23 @@ ex4_19_notaper = spec_fit(sp.periodogram(enso, method="smoothed", spans=[7, 7, 7
 print(ex4_18.params.iloc[[17, -1]], ex4_19.params.iloc[[17, -1]], sep="\n")
 
 # %% [markdown]
+# ## Example 4.16 — The averaged periodogram of the SOI (flat Daniell, L = 9)
+#
+# ```r
+# kd = kernel("daniell", 4)  # nine 1/9s
+# ENSO.av = mvspec(ENSO, lowess=TRUE, kernel=kd)
+# ##  Bandwidth: 0.125 | Degrees of Freedom: 17.96 | split taper: 0%
+# ```
+# `kernel("daniell", 4)` gives equal weights to nine frequencies:
+# `spans=9, kernel="daniell"`. As in Example 4.15, a straight line is
+# removed instead of the book's lowess trend.
+
+# %%
+r416 = sp.periodogram(enso, method="smoothed", spans=9, kernel="daniell", taper=0, fast=True)
+ex4_16 = spec_fit(r416, 12)
+print(f"df {r416.df:.2f}")
+
+# %% [markdown]
 # ## Example 4.21 — Earthquake and explosion spectra
 #
 # ```r
@@ -186,3 +203,50 @@ ex4_28_ols = sp.regress("R ~ RL1 + SL5", data=fish)
 ex4_28 = arima_fit(sp.arima(fish.R.to_numpy(), order=(1, 0, 0), exog=fish[["RL1", "SL5"]].to_numpy()),
                    exog=["x1", "x2"])
 print(ex4_28_ols.summary(), ex4_28.summary(), sep="\n")
+
+# %% [markdown]
+# ## Example 4.22 — Parametric (AR) spectral estimation of the SOI
+#
+# ```r
+# spec.ic(ENSO, lowess=TRUE)
+# ```
+# `spec.ic` detrends the series, fits Yule–Walker autoregressions of orders
+# 0 to $\lceil .1 n\rceil = 87$ and keeps the one with the smallest AIC (or,
+# with `BIC=TRUE`, BIC). Here a straight line is removed (the book: a lowess
+# trend); `sp.periodogram(method="ar", ic=...)` chooses the order on the
+# detrended series. The AIC spectrum is compared at 500 frequencies.
+
+# %%
+n = len(enso)
+K = int(np.ceil(.1 * n))
+xd = np.asarray(sp.regress("y ~ t", data=pd.DataFrame({"y": enso, "t": np.arange(1, n + 1)})).residuals())
+r_aic = sp.periodogram(xd, method="ar", max_order=K)
+r_bic = sp.periodogram(xd, method="ar", max_order=K, ic="bic")
+ex4_22_order = scalars(aic=r_aic.order, bic=r_bic.order)
+ex4_22_aic = Fit(*(lambda v: (pd.Series(v, index=[f"s{k}" for k in range(1, len(v) + 1)]),
+                              pd.Series(0.0, index=[f"s{k}" for k in range(1, len(v) + 1)])))(
+    r_aic.table["spectrum"].to_numpy() / 12))
+print(ex4_22_order.params)
+
+# %% [markdown]
+# ## Example 4.25 — Squared coherence of SOI and Recruitment
+#
+# ```r
+# sr = mvspec(cbind(soi,rec), kernel=kernel("daniell",9), plot.type='coh')
+# f = qf(.999, 2, sr$df-2)
+# abline(h = f/(18+f), col=8)
+# ```
+# `kernel("daniell", 9)` gives equal weights to 19 frequencies. The squared
+# coherence at the 240 Fourier frequencies and the degrees of freedom are
+# compared; Stata has no cross-spectrum, so the do-file extends the Mata port
+# of `mvspec` to two series. The 0.1% threshold is printed, not compared: the
+# book's F/(18 + F) takes L = 19, `coherence_threshold` takes L = df/2, which
+# padding from 453 to 480 observations makes 17.9.
+
+# %%
+soi, rec = series("soi").to_numpy(), series("rec").to_numpy()
+coh425 = sp.cross_spectrum(soi, rec, spans=19, kernel="daniell", taper=0, fast=True, frequency=12)
+ex4_25 = join(vector("coh", coh425.table["coherence"]), scalars(df=coh425.df))
+F = f_dist.ppf(.999, 2, coh425.df - 2)
+print(f"df = {coh425.df:.4f}; C = {coh425.coherence_threshold(0.001):.4f} (L = df/2), "
+      f"{F / (18 + F):.4f} (the book's L = 19)")

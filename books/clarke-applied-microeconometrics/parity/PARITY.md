@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**174 ✅ · 5 ⚠️ · 19 ❌ · 25 🎲**
+**180 ✅ · 5 ⚠️ · 16 ❌ · 25 🎲**
 
 ## ch02_experiments
 
@@ -130,10 +130,10 @@ relative differences over the terms of the example (constant included).
 | `ex6_1_kernels` | Fit | 200 | 3.5e-06 | 0 |  | ✅ |  |
 | `ex6_1_bw` | Fit | 1 | 3.0e-16 | 0 |  | ✅ |  |
 | `ex6_1_bandwidths` | Fit | 200 | 5.5e-08 | 0 |  | ✅ |  |
-| `ex6_2_default` | Fit | 200 | 7.1e-01 | 0 |  | ❌ | the four fits at lpoly's default bandwidth: different bandwidths (see ex6_2_default_bw); at the bandwidths the book sets (ex6_2_bandwidths) the curves are Stata's |
-| `ex6_2_default_bw` | Fit | 4 | 4.7e+00 | 0 |  | ❌ | lpoly's default bandwidth is a rule of thumb (a pilot global polynomial fit, kernel-specific constants) that StatsPAI does not have: sp.lpoly falls back to Silverman's rule, so the bandwidths differ (Stata 0.227 triangle, 0.0925 Epanechnikov) |
+| `ex6_2_default` | Fit | 200 | 5.3e-08 | 0 |  | ✅ |  |
+| `ex6_2_default_bw` | Fit | 4 | 2.1e-15 | 0 |  | ✅ |  |
 | `ex6_2_bandwidths` | Fit | 200 | 5.6e-08 | 0 |  | ✅ |  |
-| `ex6_3_sides` | Fit | 200 | 1.4e-01 | 0 |  | ❌ | the four one-sided fits at lpoly's default bandwidth (see ex6_2_default_bw); the Monte Carlo bands at bandwidth 0.25 (ex6_3_bands) are Stata's |
+| `ex6_3_sides` | Fit | 200 | 5.0e-08 | 0 |  | ✅ |  |
 | `ex6_3_bands` | Fit | 400 | 5.9e-08 | 0 |  | ✅ |  |
 | `ex6_4_rd_uniform` | Fit | 8 | 4.1e-11 | 2.3e-12 | 214558 | ✅ |  |
 | `ex6_4_ols_all` | EconometricResults | 4 | 6.9e-11 | 1.3e-12 | 214558 | ✅ |  |
@@ -233,8 +233,11 @@ relative differences over the terms of the example (constant included).
 | `ex8_2_ivqte_cond25` | Fit | 1 | 2.4e-13 | 0 |  | ✅ |  |
 | `ex8_2_ivqte_cond50` | Fit | 1 | 7.6e-15 | 0 |  | ✅ |  |
 | `ex8_2_ivqte_cond75` | Fit | 1 | 7.0e-03 | 0 |  | ⚠️ | the quantile-regression linear program has more than one solution here: the check-function objective at StatsPAI's and at Stata's coefficients is the same to 1e-6 (checked for sqreg at 0.25-0.8), and the two solvers return different vertices |
-| `ex8_2_firpo` | Fit | 4 | 7.1e+00 | 0 |  | ❌ | ivqte's trim(0.001) discards the 12,032 observations whose score lies outside [0.001, 0.999] (4,145 remain); sp.qte clips their scores to the bounds and keeps them, so it returns about the raw difference in quantiles. Dropping the same observations by hand gives 4040, -1302, -3566, -2801 against Stata's 4005, -1367, -3634, -2864; the rest is ivqte's weighted quantile rule (problem report) |
+| `ex8_2_firpo` | Fit | 4 | 4.8e-02 | 0 |  | ❌ | both drop the observations whose score lies outside [0.001, 0.999] (ivqte's trim(0.001), sp.qte(trim_method='drop')), but the quantiles still differ: 4040, -1302, -3566, -2801 against Stata's 4005, -1367, -3634, -2864. ivqte shifts its inverse-probability weights before the weighted quantile; StatsPAI keeps the unshifted weights by design (problem report) |
 | `ex8_3_bins` | Fit | 47 | 0 | 0 |  | ✅ |  |
+| `ex8_3_lprobust` | Fit | 24 | 3.3e-13 | 0 |  | ✅ |  |
+| `ex8_3_extrap50` | Fit | 2 | 2.9e-13 | 0 |  | ✅ |  |
+| `ex8_3_extrap` | Fit | 21 | 3.2e-14 | 1.5e-13 |  | ✅ |  |
 | `ex8_4_logit` | EconometricResults | 39 | 2.7e-06 | 1.8e-07 | 2608 | ✅ |  |
 | `ex8_4_support` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex8_5_mte` | Fit | 21 | 8.2e-05 | 1.1e-07 |  | ✅ |  |

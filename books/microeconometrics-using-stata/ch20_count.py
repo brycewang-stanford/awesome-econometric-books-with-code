@@ -18,9 +18,9 @@
 # emergency-room visits of the elderly (MEPS).
 #
 # Left out: the random draws, the spost commands (`countfit`, `prcounts`,
-# `prvalue`), `chi2gof`, `estat gof`, `gnbreg`, `tnbreg`, `gsem`, `qcount`
-# (no StatsPAI counterpart), `margins, predict(pr(2))` after `nbreg`, `margins`
-# after `zinb` with factor terms, and the bootstrap.
+# `prvalue`), `chi2gof`, `estat gof`, `gnbreg`, `gsem`, `qcount` (no
+# StatsPAI counterpart), `margins` after `zinb` with factor terms, and the
+# bootstrap.
 #
 # Original code for this chapter: [`mus220count.do`](original/mus220count.do)
 # ([sources and licence](original/README.md)).
@@ -48,6 +48,8 @@ sec20_3_summ = summ(meps, ["docvis"] + xl)
 # regress ystar muhat, noconstant          // overdispersion test
 # margins, dydx(*)
 # ```
+# The overdispersion regression is also `sp.dispersiontest(..., trafo=2)`
+# (R AER's test): its z is the t statistic of `muhat`.
 
 # %%
 sec20_3_poisson = sp.poisson(f, data=meps)
@@ -60,6 +62,7 @@ meps["muhat"] = mu
 meps["ystar"] = ((meps.docvis - mu) ** 2 - meps.docvis) / mu
 sec20_3_overdisp = sp.regress("ystar ~ -1 + muhat", data=meps)
 print(sec20_3_overdisp.summary())
+sec20_3_disptest = sp.dispersiontest(sec20_3_poisson_rob, trafo=2)
 pf = sp.poisson("docvis ~ C(private) + C(medicaid) + age + I(age**2) + educyr + C(actlim) + totchr",
                 data=meps, robust="robust")
 order = ["private", "medicaid", "age", "educyr", "actlim", "totchr"]
@@ -70,7 +73,11 @@ sec20_3_ame = mg(sp.margins(pf, meps, variables=order))
 #
 # ```stata
 # nbreg docvis $xlist, vce(robust)
+# poisson docvis $xlist
 # predict p2hat, pr(2)
+# margins, predict(pr(2))
+# nbreg docvis $xlist, vce(robust)
+# margins, predict(pr(2)) at(private=1 medicaid=1)
 # ```
 
 # %%
@@ -88,6 +95,8 @@ sec20_4_alpha = alpha
 meps["ynbhat"] = np.asarray(nb.predict(meps))
 sec20_4_rho2 = float(meps[["docvis", "ynbhat"]].corr().iloc[0, 1] ** 2)
 sec20_4_p2mean = float(poisson_dist.pmf(2, meps.yphat).mean())
+sec20_4_margins_pr2 = mg(sp.margins_at(sec20_3_poisson, meps, at={}, predict="pr(2)"))
+sec20_4_nb_pr2_at = mg(sp.margins_at(nb, meps, at={"private": 1, "medicaid": 1}, predict="pr(2)"))
 
 nlfit = sp.nls(lambda c, data: np.exp(sum(c[v] * data[v] for v in xl) + c["constant"]), meps, y="docvis",
                start={**{v: 0.0 for v in xl}, "constant": 0.0}, vce="robust")
@@ -110,6 +119,26 @@ names_h = [f"logit_{v}" for v in xl + ["_cons"]] + [f"negbinomial_{v}" for v in 
 sign = np.r_[-np.ones(len(xl) + 1), np.ones(len(xl) + 2)]
 sec20_5_hurdle = Fit(pd.Series(sign * h.params[src].to_numpy(), index=names_h),
                      pd.Series(h.std_errors[src].to_numpy(), index=names_h), nobs=int(h.nobs))
+
+# %% [markdown]
+# The second part by itself: the zero-truncated negative binomial for the
+# positives, and its average marginal effects.
+#
+# ```stata
+# tnbreg docvis $xlist if docvis>0, vce(robust)
+# tnbreg docvis $xlistfv if docvis>0, vce(robust)
+# margins, dydx(*)
+# ```
+
+# %%
+pos = meps[meps.docvis > 0].reset_index(drop=True)
+tnb = sp.tnbreg(pos, formula=f, vce="robust")
+keep = [t for t in tnb.params.index if t != "lnalpha"]
+sec20_5_tnbreg = Fit(tnb.params[keep], tnb.std_errors[keep], nobs=int(tnb.nobs))
+sec20_5_tnbreg_lnalpha = float(tnb.params["lnalpha"])
+tnf = sp.tnbreg(pos, formula="docvis ~ C(private) + C(medicaid) + age + I(age**2) + educyr + C(actlim) + totchr",
+                vce="robust")
+sec20_5_tnbreg_ame = mg(sp.margins(tnf, pos, variables=["private", "medicaid", "age", "educyr", "actlim", "totchr"]))
 
 # %% [markdown]
 # ## 20.6 — A two-component mixture of Poissons
@@ -217,10 +246,6 @@ print(pd.DataFrame({t: globals()[f"sec20_8_{t}"].params for t in ["add1", "add2"
 
 # %%
 PARITY_NOTES = {
-    "sec20_4_nls": "sp.nls stops slightly short on this ill-conditioned problem: residual sum of squares "
-                   "169,854.54276 against Stata's 169,854.54275",
-    "sec20_5_hurdle": "standard errors differ by up to 0.2% (numerical Hessian with age2 ~ 5,600); "
-                      "coefficients identical",
     "sec20_6_ll_default": "Stata's default start stops at a local maximum: -12,100.19; StatsPAI and Stata "
                           "with random starts reach -11,502.69",
     "sec20_7_zinb": "weakly identified inflation term (actlim -4.2, standard error 19): a flat ridge; the "

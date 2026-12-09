@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**111 ✅ · 0 ⚠️ · 2 ❌**
+**142 ✅ · 2 ⚠️ · 3 ❌**
 
 ## ch03_trends
 
@@ -18,6 +18,12 @@ relative differences over the terms of the example (constant included).
 | `ex3_12_rstud_acf` | Fit | 21 | 2.2e-13 | 0 |  | ✅ |  |
 | `ex3_17_rstud_acf` | Fit | 17 | 3.4e-14 | 0 |  | ✅ |  |
 
+## ch05_nonstationary
+
+| Example | Result | Terms | Δb | Δse | N | Status | Note |
+|---|---|---:|---:|---:|---:|:-:|---|
+| `ex5_11_boxcox` | Fit | 45 | 7.5e-06 | 0 |  | ✅ |  |
+
 ## ch06_specification
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
@@ -28,38 +34,47 @@ relative differences over the terms of the example (constant included).
 | `ex6_9_ar1` | Fit | 40 | 3.4e-14 | 0 |  | ✅ |  |
 | `ex6_11_ar2` | Fit | 40 | 7.1e-13 | 0 |  | ✅ |  |
 | `ex6_13_arma11` | Fit | 40 | 8.7e-14 | 0 |  | ✅ |  |
+| `ex6_6_ma1_1_se` | Fit | 20 | 2.3e-16 | 0 |  | ✅ |  |
+| `ex6_9_ma2_se` | Fit | 20 | 2.1e-16 | 0 |  | ✅ |  |
 | `ex6_18_oil` | Fit | 23 | 3.3e-16 | 0 |  | ✅ |  |
 | `ex6_19_dloil` | Fit | 23 | 1.4e-15 | 0 |  | ✅ |  |
 | `ex6_20_d2rwalk` | Fit | 17 | 4.7e-16 | 0 |  | ✅ |  |
 | `ex6_21_drwalk` | Fit | 17 | 9.5e-16 | 0 |  | ✅ |  |
+| `ex6_21_drwalk_se` | Fit | 17 | 4.5e-16 | 0 |  | ✅ |  |
 | `sec6_4_adf_c0` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
 | `sec6_4_adf_ct0` | scalar | 1 | 2.4e-15 |  |  | ✅ |  |
 | `sec6_4_adf_c8` | scalar | 1 | 3.6e-14 |  |  | ✅ |  |
 | `sec6_4_adf_ct8` | scalar | 1 | 1.3e-14 |  |  | ✅ |  |
+| `sec6_4_ar_aic` | Fit | 10 | 2.6e-15 | 0 |  | ✅ |  |
 | `ex6_26_larain` | Fit | 20 | 3.1e-15 | 0 |  | ✅ |  |
 | `ex6_28_color` | Fit | 30 | 4.8e-14 | 0 |  | ✅ |  |
 | `ex6_29_hare` | Fit | 24 | 4.8e-14 | 0 |  | ✅ |  |
 | `ex6_32_dloil` | Fit | 44 | 5.0e-15 | 0 |  | ✅ |  |
+| `ex6_25_color_se` | Fit | 15 | 2.1e-16 | 0 |  | ✅ |  |
+| `ex6_27_boxcox` | Fit | 45 | 2.1e-05 | 0 |  | ✅ |  |
 
 ## ch07_estimation
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex7_1_mom` | Fit | 3 | 8.0e-16 | 0 |  | ✅ |  |
-| `ex7_2_yw_ar1` | Fit | 2 | 8.0e-16 | 0 |  | ✅ |  |
+| `ex7_1_css_ma1_4` | Fit | 2 | 1.7e-07 | 1.5e-07 | 60 | ✅ |  |
+| `ex7_2_yw_ar1` | Fit | 2 | 3.2e-16 | 0 |  | ✅ |  |
 | `ex7_3_ols_ar1` | EconometricResults | 2 | 8.3e-16 | 6.5e-16 | 59 | ✅ |  |
 | `ex7_4_mle_ar1` | Fit | 3 | 8.2e-08 | 2.7e-07 | 60 | ✅ |  |
 | `ex7_2_yw_ar1_2` | Fit | 2 | 2.4e-16 | 0 |  | ✅ |  |
 | `ex7_3_ols_ar1_2` | EconometricResults | 2 | 7.1e-16 | 3.6e-16 | 59 | ✅ |  |
 | `ex7_4_mle_ar1_2` | Fit | 3 | 7.5e-08 | 1.8e-08 | 60 | ✅ |  |
-| `ex7_2_yw_ar2` | Fit | 3 | 4.4e-15 | 0 |  | ✅ |  |
+| `ex7_2_yw_ar2` | Fit | 3 | 5.7e-15 | 0 |  | ✅ |  |
 | `ex7_3_ols_ar2` | EconometricResults | 3 | 2.2e-15 | 1.2e-15 | 118 | ✅ |  |
 | `ex7_4_mle_ar2` | Fit | 4 | 9.5e-07 | 1.2e-07 | 120 | ✅ |  |
-| `ex7_2_yw_color` | Fit | 2 | 2.1e-16 | 0 |  | ✅ |  |
+| `ex7_2_yw_color` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex7_3_ols_color` | EconometricResults | 2 | 6.7e-16 | 1.9e-16 | 34 | ✅ |  |
 | `ex7_4_mle_color` | Fit | 3 | 4.8e-07 | 6.3e-07 | 35 | ✅ |  |
+| `ex7_6_arma11_cond` | Fit | 4 | 2.8e-07 | 4.1e-07 | 100 | ✅ |  |
 | `ex7_6_arma11` | Fit | 4 | 7.0e-07 | 3.3e-07 | 100 | ✅ |  |
 | `ex7_7_hare_ar3` | Fit | 5 | 1.8e-06 | 1.4e-05 | 31 | ✅ |  |
+| `ex7_9_oil_css` | Fit | 2 | 2.1e-07 | 1.8e-07 | 240 | ✅ |  |
 | `ex7_9_oil_ima` | Fit | 2 | 6.8e-08 | 4.8e-08 | 240 | ✅ |  |
 
 ## ch08_diagnostics
@@ -71,6 +86,7 @@ relative differences over the terms of the example (constant included).
 | `ex8_12_color_lb` | Fit | 6 | 6.2e-07 | 0 |  | ✅ |  |
 | `ex8_10_hare_ar2` | Fit | 4 | 7.2e-08 | 4.9e-07 | 31 | ✅ |  |
 | `ex8_10_hare_acf` | Fit | 14 | 1.2e-06 | 0 |  | ✅ |  |
+| `ex8_5_hare_ar13` | Fit | 4 | 4.7e-08 | 1.8e-07 | 31 | ✅ |  |
 | `ex8_3_oil_lb` | Fit | 6 | 2.6e-08 | 0 |  | ✅ |  |
 | `ex8_13_color_ar2` | Fit | 4 | 3.2e-08 | 1.1e-07 | 35 | ✅ |  |
 | `ex8_14_color_arma11` | Fit | 4 | 9.9e-07 | 1.8e-06 | 35 | ✅ |  |
@@ -89,6 +105,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
+| `ex10_3_acf_a` | Fit | 13 | 3.7e-08 | 0 |  | ✅ |  |
+| `ex10_3_acf_b` | Fit | 13 | 3.7e-08 | 0 |  | ✅ |  |
+| `ex10_4_acf_a` | Fit | 16 | 4.0e-08 | 0 |  | ✅ |  |
+| `ex10_4_acf_b` | Fit | 16 | 4.0e-08 | 0 |  | ✅ |  |
 | `ex10_10_acf` | Fit | 36 | 2.8e-14 | 0 |  | ✅ |  |
 | `ex10_12_acf_d` | Fit | 36 | 4.3e-14 | 0 |  | ✅ |  |
 | `ex10_13_acf_dd` | Fit | 36 | 2.1e-15 | 0 |  | ✅ |  |
@@ -111,7 +131,10 @@ relative differences over the terms of the example (constant included).
 | `ex11_17_lm` | EconometricResults | 2 | 7.1e-16 | 4.4e-16 | 104 | ✅ |  |
 | `ex11_17_resid` | Fit | 40 | 1.4e-13 | 0 |  | ✅ |  |
 | `ex11_20_m2` | Fit | 8 | 1.5e-06 | 2.8e-06 | 104 | ✅ |  |
+| `ex11_18_m3` | Fit | 6 | 2.0e-07 | 3.4e-06 | 104 | ✅ |  |
+| `ex11_19_m4` | Fit | 5 | 1.2e-07 | 1.1e-05 | 104 | ✅ |  |
 | `ex11_21_boardings` | Fit | 5 | 6.0e-06 | 2.4e-05 | 68 | ✅ |  |
+| `ex11_22_m2` | Fit | 7 | 3.8e-06 | 1.5e-04 | 68 | ⚠️ | same log likelihood (158.02343) and estimates within 4e-6; the standard error of the MA(3) coefficient differs by 1.5e-4 relative (.147478 vs .147455), numerical second derivatives of a flat likelihood |
 
 ## ch12_garch
 
@@ -127,16 +150,19 @@ relative differences over the terms of the example (constant included).
 | `ex12_17_sim_sq` | Fit | 52 | 3.8e-15 | 0 |  | ✅ |  |
 | `ex12_22_abs_arma11` | Fit | 4 | 7.8e-07 | 1.6e-05 | 500 | ✅ |  |
 | `ex12_24_g11` | Fit | 3 | 1.4e-05 | 6.1e-06 | 500 | ✅ |  |
-| `ex12_23_g22` | Fit | 5 | 1.9e+00 | 1.0e+00 | 500 | ❌ | GARCH(2,2) of a simulated GARCH(1,1): not identified. sp.garch stops with beta2 = 0 on the boundary (log likelihood -475.696, boundary warning); Stata's arch is not concave and stops after 100 iterations at -475.809 (beta1 .286, beta2 .469); started from StatsPAI's point it moves to beta2 = -0.020 (-475.685), again without convergence |
+| `ex12_23_g22` | Fit | 5 | 1.1e+01 | 1.1e+00 | 500 | ❌ | StatsPAI problem: a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified. With constraints='positive_variance' sp.garch stops at a local maximum, log likelihood -475.169 (beta1 1.662, beta2 -0.723); Stata's arch (BFGS, then Newton-Raphson) converges to -467.837 (beta1 -0.165, beta2 0.853), where sp.garch's own likelihood is the same |
+| `ex12_23_g22_ll` | scalar | 1 | 1.6e-02 |  |  | ❌ | see ex12_23_g22: sp.garch stops at a lower local maximum |
 | `ex12_25_m1` | Fit | 3 | 1.1e-05 | 6.1e-06 | 500 | ✅ |  |
 | `ex12_25_m1_ll` | scalar | 1 | 3.1e-13 |  |  | ✅ |  |
-| `ex12_30_m2` | Fit | 4 | 1.0e+00 | 3.3e-02 | 500 | ❌ | StatsPAI difference: sp.garch keeps the ARCH and GARCH coefficients non-negative; its GARCH(1,2) stops with alpha1 = 3e-14 on that boundary (log likelihood -481.8297, with a boundary warning), while Stata's unconstrained maximum has alpha1 = -0.0045 (-481.8246) |
-| `ex12_30_m2_ll` | scalar | 1 | 1.1e-05 |  |  | ✅ |  |
+| `ex12_30_m2` | Fit | 4 | 1.1e-04 | 1.3e-04 | 500 | ⚠️ | same maximum (log likelihood -481.8246452, within 5e-10); alpha1 = -0.00449 is close to zero, so an absolute difference of 5e-7 is 1.1e-4 relative |
+| `ex12_30_m2_ll` | scalar | 1 | 9.5e-13 |  |  | ✅ |  |
 | `ex12_28_gbox_sq` | Fit | 8 | 1.8e-06 | 0 |  | ✅ |  |
 | `ex12_31_gbox_abs` | Fit | 8 | 5.5e-06 | 0 |  | ✅ |  |
 | `ex12_31_normality` | Fit | 4 | 1.2e-05 | 0 |  | ✅ |  |
 | `ex12_34_hk` | Fit | 4 | 8.2e-07 | 1.4e-07 | 431 | ✅ |  |
 | `ex12_34_mcleodli` | Fit | 52 | 9.6e-07 | 0 |  | ✅ |  |
+| `ex12_35_hk_garch` | Fit | 7 | 9.7e-05 | 2.7e-01 | 431 | ❌ | Stata's standard errors are off: same maximum (log likelihood 1044.13033; estimates within 1e-4), but Stata's numerical Hessian of this flat likelihood (omega is 3.5e-5) gives standard errors up to 25% larger, and different ones after one more Newton-Raphson run from its own estimate (alpha1 .0954, then .0909); sp.garch's (.0762) are those of a finite-difference Hessian at Stata's estimate as the step shrinks |
+| `ex12_35_hk_garch_ll` | scalar | 1 | 1.4e-10 |  |  | ✅ |  |
 
 ## ch13_spectral
 
@@ -144,11 +170,20 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex13_2_pgram` | Fit | 48 | 3.0e-15 | 0 |  | ✅ |  |
 | `ex13_7_star` | Fit | 300 | 7.6e-12 | 0 |  | ✅ |  |
+| `ex13_9_ma1` | Fit | 500 | 1.5e-15 | 0 |  | ✅ |  |
+| `ex13_11_ma2` | Fit | 500 | 1.7e-15 | 0 |  | ✅ |  |
+| `ex13_12_ar1` | Fit | 500 | 1.5e-15 | 0 |  | ✅ |  |
+| `ex13_14_ar2` | Fit | 500 | 3.3e-15 | 0 |  | ✅ |  |
+| `ex13_17_arma11` | Fit | 500 | 1.3e-15 | 0 |  | ✅ |  |
+| `ex13_18_sar` | Fit | 500 | 4.6e-14 | 0 |  | ✅ |  |
+| `ex13_19_sma` | Fit | 500 | 4.8e-14 | 0 |  | ✅ |  |
 
 ## ch14_spectral_estimation
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
+| `ex14_1_daniell5` | Fit | 101 | 1.4e-14 | 0 |  | ✅ |  |
+| `ex14_2_daniell15` | Fit | 101 | 7.0e-15 | 0 |  | ✅ |  |
 | `ex14_9_star_t0` | Fit | 301 | 7.6e-12 | 0 |  | ✅ |  |
 | `ex14_9_star_t10` | Fit | 301 | 1.8e-10 | 0 |  | ✅ |  |
 | `ex14_9_star_t20` | Fit | 301 | 8.0e-11 | 0 |  | ✅ |  |
@@ -172,6 +207,10 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec15_2_keenan_spots` | Fit | 2 | 7.0e-14 | 0 |  | ✅ |  |
 | `sec15_2_keenan_predator` | Fit | 2 | 1.5e-12 | 0 |  | ✅ |  |
+| `sec15_2_tsay_spots` | Fit | 2 | 5.0e-13 | 0 |  | ✅ |  |
+| `sec15_2_tsay_predator` | Fit | 2 | 1.3e-11 | 0 |  | ✅ |  |
 | `ex15_12_tar` | Fit | 10 | 9.4e-14 | 1.6e-13 | 53 | ✅ |  |
 | `ex15_12_threshold` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex15_12_tar14` | Fit | 7 | 4.7e-13 | 5.6e-14 | 53 | ✅ |  |
+| `ex15_12_tar14_threshold` | scalar | 1 | 0 |  |  | ✅ |  |
 

@@ -27,12 +27,12 @@
 # | `regress price` | `sp.regress("price ~ 1", data=d)` |
 # | `predict yhat` | `m.predict(d)` |
 # | `lpoly price size, degree(1) bw(300)` | `sp.lpoly(d, "price", "size", degree=1, kernel="epanechnikov", bandwidth=√5·300)` |
+# | `lowess price size` | `sp.lowess(d, "price", "size")` (Stata's convention, bandwidth 0.8) |
 #
 # The numbers are the book's (Table 5.5: slope 73.77 with standard error
 # 11.17, intercept 115,017, R² 0.6175).
 #
-# **Not covered.** `lowess price size`: StatsPAI has no LOWESS smoother.
-# The scatter plots are not redrawn. The do-file's
+# **Not covered.** The scatter plots are not redrawn. The do-file's
 # `generate double resid = y - yhat` refers to a variable `y` the house data
 # do not have; the residual here is `price - yhat`.
 #
@@ -143,3 +143,14 @@ lp = sp.lpoly(house, "price", "size", degree=1, kernel="epanechnikov", bandwidth
               grid=grid, ci=False)
 fitted = np.asarray(lp.fitted, float)
 sec5_12_lpoly = vec(fitted[~np.isnan(fitted)])
+
+# %% [markdown]
+# Lowess with Stata's default bandwidth 0.8 (`lowess price size`), the
+# third line of Figure 5.7, at each of the 29 houses in order of size.
+# Lowess fits on neighbourhoods of a fixed number of points, so where
+# several houses have the same size the fit depends on their order; both
+# programs sort by size, then price.
+
+# %%
+by_size = house.sort_values(["size", "price"])
+sec5_12_lowess = vec(sp.lowess(by_size, "price", "size").fitted)

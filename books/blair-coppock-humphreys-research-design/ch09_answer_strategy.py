@@ -11,16 +11,18 @@
 # | `difference_in_means(views ~ success)` (Clingingsmith et al.) | `sp.difference_in_means` | `regress views success, vce(hc2)` |
 # | `resample_data()` bootstrap | the same 500 resamples (counts written to CSV) | `regress ... [fw = c#]` |
 # | `lm_robust(Y ~ Z, weights = ipw)` | `sp.regress(..., weights="ipw", vce="hc2")` | `regress Y Z [aw = ipw], vce(hc2)` |
-# | `lm_robust(... ~ treat + ward, weights, clusters = street)` (CR2) | `sp.regress(..., cluster="street", vce="CR2")` | `regress ... [aw = weights], vce(hc2 street, dfadjust)` |
+# | `lm_robust(... ~ treat + ward, weights, clusters = street)` (CR2) | `sp.regress(..., cluster="street", vce="CR2", dfadjust=True)` | `regress ... [aw = weights], vce(hc2 street, dfadjust)` |
 # | randomization inference (`block_and_cluster_ra`) | the same 500 assignments | the same 500 assignments |
 #
 # Simulated data are NumPy draws shared with Stata (see Chapter 2). The two
 # real data sets come from the `rdss` package (`rdss_data.py`).
 #
 # **Not covered:** Declaration 9.3 (Bayesian mean with `rstanarm::stan_glm`,
-# log link, normal prior on the intercept): StatsPAI's Bayesian regression has
-# no log-link Gaussian model, and Stata's `bayes:` uses another sampler, so
-# no number could be checked.
+# log link, normal prior on the intercept): StatsPAI's Bayesian regressions
+# have no log-link Gaussian model. The posterior could be written out for
+# `sp.bayes_custom` (random-walk Metropolis), but its draws, like those of
+# Stata's `bayesmh`, come from a different sampler, so no number could be
+# checked.
 #
 # Original code for this chapter: [`declaration_9.1.R`](original/book/scripts_declarations/declaration_9.1.R) to
 # [`declaration_9.7.R`](original/book/scripts_declarations/declaration_9.7.R),
@@ -119,8 +121,9 @@ ex9_6_d2_weighted
 # ## Declaration 9.7 — Foos et al. (2021): observed estimate and randomization inference
 #
 # The observed estimate: OLS of turnout on treatment and ward dummies with the
-# study's weights, CR2 standard errors clustered by street (the book: 2.8
-# percentage points). Then 500 assignments under the sharp null, drawn with
+# study's weights, CR2 standard errors clustered by street, and the p-value
+# and interval on Bell–McCaffrey degrees of freedom (the book: 2.8
+# percentage points, p = 0.125). Then 500 assignments under the sharp null, drawn with
 # the study's protocol (streets within wards, `block_m` streets treated per
 # ward), each re-estimated with its own inverse probability weights.
 
@@ -128,9 +131,11 @@ ex9_6_d2_weighted
 foos = read("foos_etal")
 foos.to_csv(rs.CACHE / "csv" / "foos_etal.csv", index=False, float_format="%.17g")
 fit9_7 = sp.regress("marked_register_2014 ~ treat + C(ward)", data=foos, weights="weights",
-                    cluster="street", vce="CR2")
+                    cluster="street", vce="CR2", dfadjust=True)
 ex9_7_obs = one(fit9_7, "treat")
-ex9_7_obs
+ci9_7 = fit9_7.conf_int().loc["treat"]
+ex9_7_p = scalars(p=fit9_7.pvalues["treat"], lo=ci9_7.iloc[0], hi=ci9_7.iloc[1])
+ex9_7_p
 
 # %%
 rng = np.random.default_rng(97)

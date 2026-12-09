@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**121 ✅ · 0 ⚠️ · 2 ❌**
+**143 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch02_correlation
 
@@ -59,17 +59,23 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
+| `ex4_3_psi` | Fit | 50 | 0 | 0 |  | ✅ |  |
 | `ex4_10` | Fit | 4 | 1.7e-06 | 2.6e-06 | 150 | ✅ |  |
 | `ex4_11` | Fit | 3 | 0 | 0 |  | ✅ |  |
+| `ex4_12_psi` | Fit | 10 | 0 | 0 |  | ✅ |  |
+| `ex4_12_pi` | Fit | 10 | 0 | 0 |  | ✅ |  |
+| `ex4_12_rw` | Fit | 20 | 0 | 0 |  | ✅ |  |
+| `ex4_19_acf` | Fit | 24 | 2.0e-15 | 0 |  | ✅ |  |
+| `ex4_19_pacf` | Fit | 2 | 4.0e-15 | 0 |  | ✅ |  |
 | `ex4_22_acf` | Fit | 96 | 3.2e-13 | 0 |  | ✅ |  |
 | `ex4_22` | EconometricResults | 3 | 7.3e-15 | 1.3e-15 | 451 | ✅ |  |
-| `ex4_25` | Fit | 2 | 5.0e-15 | 1.3e-15 |  | ✅ |  |
-| `ex4_25_var` | Fit | 2 | 2.5e-15 | 0 |  | ✅ |  |
+| `ex4_25` | Fit | 2 | 5.7e-15 | 4.9e-16 |  | ✅ |  |
+| `ex4_25_var` | Fit | 2 | 3.7e-15 | 0 |  | ✅ |  |
 | `ex4_26` | Fit | 3 | 7.7e-16 | 0 |  | ✅ |  |
 | `ex4_28_acf` | Fit | 72 | 3.6e-14 | 0 |  | ✅ |  |
-| `ex4_28_css` | Fit | 1 | 8.7e-08 | 0 |  | ✅ |  |
+| `ex4_28_css` | Fit | 1 | 7.2e-08 | 0 |  | ✅ |  |
 | `ex4_29` | Fit | 2 | 2.7e-08 | 1.5e-07 | 633 | ✅ |  |
-| `ex4_30` | Fit | 8 | 3.5e-05 | 1.4e+12 | 1000 | ❌ | estimates agree to 3.5e-5 (Stata restarted from StatsPAI's estimates; from its own start Stata stops at a lower maximum, ll -1411.30 vs -1404.45); the maximum has an MA root of modulus 1.0000, where the OPG standard errors are degenerate: Stata gives 0 for ma.L3, StatsPAI 0.4-1.4 for the MA terms and 0.72 for sigma (Stata 0.026) |
+| `ex4_30` | Fit | 8 | 3.5e-05 | 1.4e+12 | 1000 | ❌ | StatsPAI 1.48.0: estimates agree to 3.5e-5 and the log likelihoods to 6e-9 (Stata restarted from StatsPAI's estimates; from its own start Stata stops at a lower maximum, ll -1411.30 vs -1404.45). The maximum has an MA root of modulus 1.00001, where the OPG matrix is nearly singular: the AR and constant standard errors are within 2.1% of Stata's, but StatsPAI gives 0.96, 0.52 and 1.44 for the MA terms (Stata .039, .039 and 0) and 0.72 for sigma (Stata 0.026); StatsPAI now warns that these standard errors are not a guide |
 | `ex4_30_ll` | Fit | 1 | 5.9e-09 | 0 |  | ✅ |  |
 | `ex4_33_ar1` | Fit | 2 | 2.0e-08 | 3.5e-08 | 100 | ✅ |  |
 | `ex4_33_ar2` | Fit | 3 | 5.1e-07 | 2.6e-08 | 100 | ✅ |  |
@@ -83,13 +89,20 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex5_2_diff` | Fit | 2 | 2.7e-08 | 1.5e-07 | 633 | ✅ |  |
 | `ex5_2` | Fit | 2 | 2.7e-08 | 1.5e-07 | 633 | ✅ |  |
+| `ex5_3_psi` | Fit | 20 | 0 | 0 |  | ✅ |  |
+| `ex5_4_psi` | Fit | 60 | 0 | 0 |  | ✅ |  |
 | `ex5_4` | Fit | 3 | 3.5e-06 | 1.9e-07 | 99 | ✅ |  |
 | `ex5_4_fcast` | Fit | 50 | 8.8e-07 | 3.6e-07 |  | ✅ |  |
-| `ex5_5` | Fit | 1 | 5.2e-02 | 0 |  | ❌ | different definitions: sp.ets estimates the initial level with alpha by maximum likelihood; HoltWinters (and Stata's tssmooth exponential with s0 = x1) fix the initial level at x1 and choose alpha by the one-step sum of squares; sp.ets cannot fix the initial level |
+| `ex5_5` | Fit | 1 | 8.4e-05 | 0 |  | ✅ | Stata's search for alpha stops at .3317292; sp.tssmooth's .3317013 is the minimiser of the one-step sum of squares to 1e-8 (sum of squares 1.4e-7 lower), hence the 8e-5 difference |
 | `ex5_6_acf` | Fit | 48 | 2.4e-16 | 0 |  | ✅ |  |
 | `ex5_6_acf_growth` | Fit | 50 | 1.2e-13 | 0 |  | ✅ |  |
 | `ex5_6_ma2` | Fit | 4 | 4.9e-07 | 5.0e-07 | 222 | ✅ |  |
 | `ex5_6_ar1` | Fit | 3 | 1.4e-07 | 2.7e-07 | 222 | ✅ |  |
+| `ex5_6_psi` | Fit | 10 | 1.2e-15 | 0 |  | ✅ |  |
+| `ex5_11_acf` | Fit | 100 | 2.8e-15 | 0 |  | ✅ |  |
+| `ex5_11_pacf` | Fit | 23 | 2.7e-15 | 0 |  | ✅ |  |
+| `ex5_12_model_acf` | Fit | 50 | 4.1e-16 | 0 |  | ✅ |  |
+| `ex5_12_model_pacf` | Fit | 36 | 1.3e-09 | 0 |  | ✅ |  |
 | `ex5_7_ma3` | Fit | 5 | 5.4e-07 | 3.1e-07 | 222 | ✅ |  |
 | `ex5_7_ar2` | Fit | 4 | 4.4e-07 | 2.9e-07 | 222 | ✅ |  |
 | `ex5_8_ma2` | Fit | 3 | 7.1e-15 | 0 |  | ✅ |  |
@@ -118,6 +131,9 @@ relative differences over the terms of the example (constant included).
 | `ex6_5_thal2` | Fit | 65 | 1.1e-13 | 0 |  | ✅ |  |
 | `ex6_5_cere1` | Fit | 65 | 3.8e-13 | 0 |  | ✅ |  |
 | `ex6_5_cere2` | Fit | 65 | 1.5e-13 | 0 |  | ✅ |  |
+| `ex6_7_wn` | Fit | 500 | 2.2e-16 | 0 |  | ✅ |  |
+| `ex6_9_ma` | Fit | 500 | 1.4e-15 | 0 |  | ✅ |  |
+| `ex6_10_ar` | Fit | 500 | 5.6e-15 | 0 |  | ✅ |  |
 
 ## ch07_spectral_estimation
 
@@ -136,31 +152,36 @@ relative differences over the terms of the example (constant included).
 | `ex7_8_t50` | Fit | 241 | 9.5e-14 | 0 |  | ✅ |  |
 | `ex7_11_order` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex7_11_aic` | Fit | 500 | 7.3e-15 | 0 |  | ✅ |  |
+| `ex7_13` | Fit | 241 | 2.1e-13 | 0 |  | ✅ |  |
 
 ## ch08_additional
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex8_1_acf` | Fit | 40 | 1.8e-06 | 0 |  | ✅ |  |
-| `ex8_1` | Fit | 4 | 5.6e-06 | 3.7e-06 | 222 | ✅ | StatsPAI difference (small): estimates agree to 6e-6; omega (7.3e-5) is smaller than the numerical-Hessian step, and the standard errors are up to 5e-4 off (relative); with the returns in percent (ex8_1_pct) everything agrees |
+| `ex8_1` | Fit | 4 | 5.6e-06 | 3.7e-06 | 222 | ✅ |  |
 | `ex8_1_pct` | Fit | 4 | 1.6e-06 | 1.3e-06 | 222 | ✅ |  |
 | `ex8_2_acf` | Fit | 122 | 4.3e-14 | 0 |  | ✅ |  |
 | `ex8_2_acf_u2` | Fit | 122 | 5.3e-05 | 0 |  | ✅ |  |
-| `ex8_2` | Fit | 6 | 2.3e-05 | 9.5e-06 | 2517 | ✅ | StatsPAI difference: estimates agree to 2e-5; omega is 1.6e-6, below the numerical-Hessian step of sp.garch 1.47, so its standard error is 6.3e-14 (Stata 4.5e-7) and those of alpha1 and beta1 are 6% and 24% too small; with the returns in percent (ex8_2_pct) they agree. Fixed on StatsPAI main (step scaled to the parameter) |
+| `ex8_2` | Fit | 6 | 2.3e-05 | 9.5e-06 | 2517 | ✅ |  |
 | `ex8_2_pct` | Fit | 6 | 8.6e-06 | 6.6e-06 | 2517 | ✅ |  |
 | `ex8_5_df` | Fit | 1 | 9.4e-14 | 0 |  | ✅ |  |
 | `ex8_5_adf` | Fit | 1 | 1.8e-13 | 0 |  | ✅ |  |
 | `ex8_5_pp` | Fit | 2 | 5.5e-14 | 0 |  | ✅ |  |
+| `ex8_6` | Fit | 3 | 4.7e-08 | 2.4e-07 | 634 | ✅ |  |
+| `ex8_6_ll` | Fit | 1 | 4.0e-09 | 0 |  | ✅ |  |
+| `ex8_7` | Fit | 4 | 4.3e-07 | 1.3e-06 | 634 | ✅ |  |
+| `ex8_7_ll` | Fit | 1 | 2.4e-09 | 0 |  | ✅ |  |
 | `ex8_10` | Fit | 3 | 5.5e-08 | 1.4e-06 |  | ✅ |  |
 | `ex8_10_ll` | Fit | 1 | 5.3e-16 | 0 |  | ✅ |  |
 | `ex8_11_ccf` | Fit | 313 | 8.7e-15 | 0 |  | ✅ |  |
 | `ex8_11_acf` | Fit | 208 | 5.7e-14 | 0 |  | ✅ |  |
 | `ex8_11_order` | Fit | 1 | 0 | 0 |  | ✅ |  |
-| `ex8_11` | Fit | 221 | 3.3e-14 | 0 |  | ✅ |  |
-| `sec8_6_yw` | Fit | 1 | 0 | 0 |  | ✅ |  |
-| `sec8_6_yw_var` | Fit | 2 | 2.2e-16 | 0 |  | ✅ |  |
-| `sec8_6_mc` | Fit | 4 | 2.9e-16 | 0 |  | ✅ |  |
-| `sec8_6_boot` | Fit | 4 | 1.7e-15 | 0 |  | ✅ |  |
+| `ex8_11` | Fit | 221 | 3.4e-14 | 0 |  | ✅ |  |
+| `sec8_6_yw` | Fit | 1 | 1.2e-16 | 4.7e-16 |  | ✅ |  |
+| `sec8_6_yw_var` | Fit | 2 | 1.3e-15 | 0 |  | ✅ |  |
+| `sec8_6_mc` | Fit | 4 | 5.8e-16 | 0 |  | ✅ |  |
+| `sec8_6_boot` | Fit | 4 | 2.0e-15 | 0 |  | ✅ |  |
 | `ex8_12_low` | EconometricResults | 5 | 8.3e-15 | 6.4e-15 | 110 | ✅ |  |
 | `ex8_12_high` | EconometricResults | 5 | 9.3e-16 | 3.6e-16 | 17 | ✅ |  |
 | `ex8_12_thr` | Fit | 2 | 2.0e-16 | 0 |  | ✅ |  |

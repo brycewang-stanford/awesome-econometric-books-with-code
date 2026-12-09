@@ -181,6 +181,19 @@ forvalues i = 1/`=rowsof(W)' {
 }
 matrix R = e(RMSPE)
 pnum ex24_5_synth_reg_fit rmspe R[1,1]
+* not in the book: equal predictor weights V (customV)
+set varabbrev on
+synth gdptb_us cons exp imp gcf land pop inf gdppc_w ///
+  gdptb_us(2005) gdptb_us(2007) gdptb_us(2009), ///
+  trunit(1) trperiod(2010) xperiod(2004(1)2009) customV(1 1 1 1 1 1 1 1 1 1 1)
+set varabbrev off
+matrix W = e(W_weights)
+forvalues i = 1/`=rowsof(W)' {
+    local c = W[`i', 1]
+    pnum ex24_6_synth_cv_w w`=`c'' W[`i',2]
+}
+matrix R = e(RMSPE)
+pnum ex24_6_synth_cv_fit rmspe R[1,1]
 use "`syn'", clear
 keep if _time<.
 generate lndiffY = ln(_Y_treated) - ln(_Y_synthetic)

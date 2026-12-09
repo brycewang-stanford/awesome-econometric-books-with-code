@@ -22,45 +22,44 @@ forvalues j = 2/8 {
     pnum sec10_1_attrition N1_`j' N1 N4_`j' N4 surv_`j' N4/N0 dropout_`j' N1-N2 rejoiner_`j' N3 rattr_`j' (N1-N2)/N1 nattr_`j' (N1-N4)/N1
 }
 
-* Verbeek-Nijman variable-addition tests (the random-effects versions are not compared:
-* sp.panel_probit is too slow on this panel; see the book README)
+* Verbeek-Nijman variable-addition tests, pooled and random-effects probits
 quietly probit y $xvard Ti, robust cluster(pid)
 test Ti = 0
 psc sec10_2_ti_pooled r(chi2)
-* quietly xtprobit y $xvars Ti, intp(24)
-* test Ti = 0
-* psc sec10_2_ti_re r(chi2)
+quietly xtprobit y $xvars Ti, intp(24)
+test Ti = 0
+psc sec10_2_ti_re r(chi2)
 quietly probit y $xvars allwavesm, robust cluster(pid)
 test allwavesm = 0
 psc sec10_2_all_pooled r(chi2)
-* quietly xtprobit y $xvars allwavesm, intp(24)
-* test allwavesm = 0
-* psc sec10_2_all_re r(chi2)
+quietly xtprobit y $xvars allwavesm, intp(24)
+test allwavesm = 0
+psc sec10_2_all_re r(chi2)
 quietly probit y $xvars nextwavem, robust cluster(pid)
 test nextwavem = 0
 psc sec10_2_next_pooled r(chi2)
-* quietly xtprobit y $xvars nextwavem, intp(24)
-* test nextwavem = 0
-* psc sec10_2_next_re r(chi2)
+quietly xtprobit y $xvars nextwavem, intp(24)
+test nextwavem = 0
+psc sec10_2_next_re r(chi2)
 
 quietly probit y $xvarw Ti, robust cluster(pid)
 test Ti = 0
 psc sec10_2_ti_pooled_w r(chi2)
-* quietly xtprobit y $xvarw Ti, intp(24)
-* test Ti = 0
-* psc sec10_2_ti_re_w r(chi2)
+quietly xtprobit y $xvarw Ti, intp(24)
+test Ti = 0
+psc sec10_2_ti_re_w r(chi2)
 quietly probit y $xvarw allwavesm, robust cluster(pid)
 test allwavesm = 0
 psc sec10_2_all_pooled_w r(chi2)
-* quietly xtprobit y $xvarw allwavesm, intp(24)
-* test allwavesm = 0
-* psc sec10_2_all_re_w r(chi2)
+quietly xtprobit y $xvarw allwavesm, intp(24)
+test allwavesm = 0
+psc sec10_2_all_re_w r(chi2)
 quietly probit y $xvarw nextwavem, robust cluster(pid)
 test nextwavem = 0
 psc sec10_2_next_pooled_w r(chi2)
-* quietly xtprobit y $xvarw nextwavem, intp(24)
-* test nextwavem = 0
-* psc sec10_2_next_re_w r(chi2)
+quietly xtprobit y $xvarw nextwavem, intp(24)
+test nextwavem = 0
+psc sec10_2_next_re_w r(chi2)
 
 * inverse-probability weights from wave-by-wave response probits
 forvalues j = 2/8 {

@@ -797,6 +797,18 @@ def draw_19_1(rng):
     return pd.DataFrame({"Z": Z, "Y": Z * tau + U, "inq": tau.mean()})
 
 
+def draw_19_2(rng, kappa=2.0, delta=0.8, alpha=0.5):
+    """Declaration 19.2: two-round bargaining; a share alpha of norm-following
+    proposers offer 0.75, the others the equilibrium offer (delta for Z = 1,
+    1 - delta for Z = 0); offers are Beta with mean pi and precision kappa."""
+    N = 200
+    typ = (rng.random(N) < alpha).astype(float)
+    Z = complete_ra(rng, N)
+    pi = typ * 0.75 + (1 - typ) * (Z * delta + (1 - Z) * (1 - delta))
+    y = rng.beta(pi * kappa, (1 - pi) * kappa)
+    return pd.DataFrame({"type": typ, "Z": Z, "Y": y, "inq_k": kappa, "inq_d": delta, "inq_a": alpha})
+
+
 def draw_19_3(rng, mu=0.2, tau=0.0):
     N = 200
     se = np.maximum(0.1, np.abs(rng.normal(0.8, 0.5, N)))

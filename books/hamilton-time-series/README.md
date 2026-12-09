@@ -9,9 +9,8 @@ The book's examples that RcompHam94, its R companion, reproduces are re-run
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 88 of 93 results identical, 3 within 1e-2, 2 differ
-(both the same StatsPAI GARCH problem: `sp.garch` keeps α₁ + α₂ ≤ 1, and
-the ARCH(2) maximum lies beyond it).** Full report:
+**Parity with Stata: 111 of 112 results identical, 1 within 1e-3 (a robust
+ARCH standard error).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -30,31 +29,33 @@ ch14_gmm.py` before `stata/ch14.do` (it writes the simulated draws).
 
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
+| 1 | [Difference equations: dynamic multipliers](ch01_difference_equations.py) (pp. 4, 5, 15) | [ipynb](notebooks/ch01_difference_equations.ipynb) | [do](stata/ch01.do) | 8/8 ✅ |
+| 3 | [Stationary ARMA processes: theoretical autocorrelations](ch03_arma.py) (p. 50) | [ipynb](notebooks/ch03_arma.ipynb) | [do](stata/ch03.do) | 4/4 ✅ |
 | 4 | [Forecasting: sample ACF and PACF of GNP growth](ch04_forecasting.py) (p. 112) | [ipynb](notebooks/ch04_forecasting.ipynb) | [do](stata/ch04.do) | 2/2 ✅ |
-| 6 | [Spectral analysis of industrial production](ch06_spectral.py) (p. 167) | [ipynb](notebooks/ch06_spectral.ipynb) | [do](stata/ch06.do) | 4/4 ✅ |
+| 6 | [Spectral analysis of industrial production](ch06_spectral.py) (p. 167) | [ipynb](notebooks/ch06_spectral.ipynb) | [do](stata/ch06.do) | 6/6 ✅ |
 | 13 | [The Kalman filter: a common-factor model of consumption and income](ch13_kalman.py) (pp. 376, 382) | [ipynb](notebooks/ch13_kalman.ipynb) | [do](stata/ch13.do) | 6/6 ✅ |
-| 14 | [Generalized method of moments](ch14_gmm.py) (p. 410) | [ipynb](notebooks/ch14_gmm.ipynb) | [do](stata/ch14.do) | 4 ✅ · 1 ⚠️ |
+| 14 | [Generalized method of moments](ch14_gmm.py) (p. 410) | [ipynb](notebooks/ch14_gmm.ipynb) | [do](stata/ch14.do) | 5/5 ✅ |
+| 15 | [Fractional integration: the GPH estimate of d](ch15_long_memory.py) (p. 448) | [ipynb](notebooks/ch15_long_memory.ipynb) | [do](stata/ch15.do) | 2/2 ✅ |
 | 17 | [Unit roots: Dickey–Fuller and Phillips–Perron tests](ch17_unit_roots.py) (p. 489) | [ipynb](notebooks/ch17_unit_roots.ipynb) | [do](stata/ch17.do) | 22/22 ✅ |
 | 19 | [Cointegration: PPP, consumption and income, dynamic OLS](ch19_cointegration.py) (p. 582) | [ipynb](notebooks/ch19_cointegration.ipynb) | [do](stata/ch19.do) | 31/31 ✅ |
 | 20 | [Johansen's test and restrictions on the cointegrating vector](ch20_johansen.py) (p. 647) | [ipynb](notebooks/ch20_johansen.ipynb) | [do](stata/ch20.do) | 8/8 ✅ |
-| 21 | [ARCH: the federal funds rate](ch21_arch.py) (p. 660) | [ipynb](notebooks/ch21_arch.ipynb) | [do](stata/ch21.do) | 6 ✅ · 2 ⚠️ · 2 ❌ |
+| 21 | [ARCH: the federal funds rate](ch21_arch.py) (p. 660) | [ipynb](notebooks/ch21_arch.ipynb) | [do](stata/ch21.do) | 12 ✅ · 1 ⚠️ |
 | 22 | [Markov switching in GNP growth](ch22_markov_switching.py) (p. 697) | [ipynb](notebooks/ch22_markov_switching.ipynb) | [do](stata/ch22.do) | 5/5 ✅ |
 
 What the differences are:
 
-- ❌ `ex21_660_arch2`, `ex21_660_arch2_robust`, ⚠️ `ex21_660_arch2_ll`:
-  **StatsPAI difference** — the maximum of the AR(1)–ARCH(2) likelihood
-  has α₁ + α₂ = 1.49 (Stata, log likelihood −206.512); `sp.garch` keeps
-  α₁ + α₂ ≤ 1 and stops on that boundary (−207.353).
-- ⚠️ `ex21_660_arch2_boundary`: **StatsPAI difference** — against Stata's
-  fit with α₁ + α₂ = 1 imposed, StatsPAI 1.47.0 stops just short of the
-  constrained maximum (log likelihood −207.352959 vs −207.352935). StatsPAI
-  main reaches it and warns.
-- ⚠️ `ex14_410_ml`: the same estimate; Stata's `mlexp, vce(robust)`
-  multiplies the sandwich by n/(n − 1), `sp.gmm` does not (1e-3 relative in
-  the standard error).
+- ⚠️ `ex21_660_arch2_reg_robust`: the ARCH(2) model with the regression mean
+  (`arch y L.y, arch(1/2)`): estimates and log likelihood agree to 2e-7, the
+  observed-information standard errors to 5e-5, but the robust standard
+  errors of the two mean coefficients differ by 1.2e-4. Not traced further;
+  the AR(1)-disturbance form agrees to 3e-5.
 
-Also worth knowing: in Chapter 13 the factor model is fitted to the growth
+Also worth knowing: the ARCH(2) maximum of the federal funds rate has
+α₁ + α₂ > 1, so Chapter 21 fits it with `sp.garch(...,
+constraints="positive_variance")` (Stata's rule; the default keeps
+α₁ + α₂ ≤ 1). Stata's own run of the AR(1)-disturbance form stops at a
+lower local maximum from its default start; started from its fit with
+α₁ + α₂ = 1 imposed it reaches StatsPAI's maximum. In Chapter 13 the factor model is fitted to the growth
 rates in percent, because on their own scale (variances of order 1e-5)
 `sp.statespace` reaches the maximum but returns NaN standard errors; the
 estimates are converted back exactly. `sp.johansen`, `sp.vec` and
@@ -63,22 +64,15 @@ estimates are converted back exactly. `sp.johansen`, `sp.vec` and
 
 Not covered:
 
-- p. 50 (theoretical autocorrelations of ARMA processes)
-  and pp. 4, 5, 15 (dynamic multipliers of difference equations): StatsPAI
-  1.47.0 has no ARMA autocorrelation or ψ-weight function (`sp.arma_acf`
-  and `sp.arma_to_ma` are on StatsPAI main, not yet released), and Stata
-  has no command for them.
 - p. 55 (simulated AR(1) paths): a plot of R's `rnorm` draws,
   with no estimation.
-- p. 448 (GPH estimates of the fractional difference d, `fdGPH`): StatsPAI
-  has no long-memory estimator, Stata no built-in GPH.
-- The Bartlett-window spectra of Figures 6.5–6.6: `sp.periodogram` has no
-  lag-window estimator; they are computed in NumPy in `ch06_spectral.py`
-  and not checked.
-- The regression form of the ARCH mean in `p660.R` (y on a constant and
-  y_{t−1}): `sp.garch` takes no regressors, so the AR(1)-disturbance form
-  (Stata `arch y, ar(1)`) is compared instead.
 - p. 51 and all other plots.
+
+Stata has no command for ψ-weights, theoretical autocorrelations, lag-window
+spectra or the GPH estimate: Chapters 1 and 3 get them from `arima` with
+fixed coefficients and `irf` ([`stata/parmaw.ado`](stata/parmaw.ado)),
+Chapter 6 from [6.3.15] in Mata, Chapter 15 from the periodogram in Mata
+and `regress`.
 
 ## Data
 

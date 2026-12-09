@@ -117,18 +117,19 @@ library = [
     LassoCV(cv=5, random_state=0), RandomForestRegressor(n_estimators=300, min_samples_leaf=5, random_state=0),
     HistGradientBoostingRegressor(random_state=0),
 ]
-sl = sp.super_learner(Xm, y, library=library, n_folds=10, random_state=4197)
+sl = sp.super_learner(Xm, y, library=library, n_folds=10, random_state=4197, meta="nnls")
 sl_table = pd.DataFrame({"learner": [type(m).__name__ for m in library], "cv_risk": sl.cv_risks_,
                          "weight": sl.weights_})
 sl_table
 
 # %% [markdown]
 # The discrete Super Learner (`Lrnr_cv_selector`) picks the learner with the
-# smallest cross-validated risk; `sp.super_learner` has no such option, so
-# it is read off the table:
+# smallest cross-validated risk: `sp.super_learner(meta="discrete")` on the
+# same folds.
 
 # %%
-sl_table.loc[sl_table["cv_risk"].idxmin()]
+sl_d = sp.super_learner(Xm, y, library=library, n_folds=10, random_state=4197, meta="discrete")
+pd.DataFrame({"learner": [type(m).__name__ for m in library], "cv_risk": sl_d.cv_risks_, "weight": sl_d.weights_})
 
 # %% [markdown]
 # Counterfactual predictions (Section 6.3): the ensemble's mean prediction

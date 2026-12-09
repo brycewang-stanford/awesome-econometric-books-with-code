@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**58 ✅ · 1 ⚠️ · 0 ❌**
+**61 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch16_pandas
 
@@ -38,6 +38,8 @@ relative differences over the terms of the example (constant included).
 | `sec19_3_kendall` | Fit | 5 | 3.5e-16 | 0 |  | ✅ |  |
 | `sec19_3_linregress` | EconometricResults | 2 | 8.7e-15 | 3.4e-16 | 10 | ✅ |  |
 | `sec19_3_linregress_fit` | Fit | 2 | 8.7e-15 | 0 |  | ✅ |  |
+| `sec19_4_ks_normal` | Fit | 6 | 8.4e-06 | 0 |  | ✅ |  |
+| `sec19_4_ks_gamma` | Fit | 6 | 1.1e-05 | 0 |  | ✅ |  |
 
 ## ch21_statsmodels
 
@@ -93,6 +95,7 @@ relative differences over the terms of the example (constant included).
 | `sec31_2_ts_S5V5` | EconometricResults | 4 | 5.0e-14 | 1.1e-15 | 1026 | ✅ |  |
 | `sec31_2_cs` | EconometricResults | 3 | 5.1e-15 | 2.4e-15 | 25 | ✅ |  |
 | `sec31_2_gmm` | EconometricResults | 103 | 2.2e-14 | 4.2e-10 | 1026 | ✅ |  |
+| `sec31_2_gmm_j` | Fit | 3 | 6.6e-09 | 0 |  | ✅ |  |
 | `sec31_3_gmm` | EconometricResults | 42 | 1.5e-05 | 9.7e-07 | 1026 | ✅ | sp.gmm reports converged=False (no warning) although it is at the minimum: its Gauss-Newton finish asks for a relative step below 1e-14, which the second step never reaches here, so it stops after 100 steps. Stata's gmm needs conv_ptol(1e-10) conv_vtol(1e-14) to reach the same minimum (140 steps); with its defaults it stops at a criterion 5e-7 higher |
 | `sec31_3_gmm_j` | Fit | 2 | 4.9e-11 | 0 |  | ✅ |  |
 

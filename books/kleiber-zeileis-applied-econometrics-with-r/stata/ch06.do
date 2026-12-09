@@ -85,6 +85,19 @@ pex sec6_4_seg2
 regress dd dd1 dd12 if obs > scalar(bp2) & !missing(dd12)
 pex sec6_4_seg3
 
+* 6.1 Holt-Winters, additive seasonal, to 1982m12, 24 forecasts (same data) ----
+tssmooth shwinters double hw = value if year < 1983, additive period(12) forecast(24)
+pnum sec6_1_hw w_level r(alpha) rss r(rss)
+quietly count if year < 1983
+local n0 = r(N)
+forvalues j = 1/24 {
+    file write pfile "sec6_1_hw,f`j'," %21.0g (hw[`n0' + `j']) ",0" _n
+}
+
+* 6.4 basic structural model, StructTS(log(UKDriverDeaths)) (same data) ------
+ucm dd, model(lltrend) seasonal(12)
+pnum sec6_4_structts ll e(ll) var_level el(e(b),1,1) var_irregular el(e(b),1,4)
+
 * 6.2 seasonal ARIMA ----------------------------------------------------------
 kzload UKNonDurables
 gen t = yq(year, period)

@@ -34,9 +34,17 @@
 # StatsPAI at about 3 million, and Stata's `arch, distribution(t)` does
 # not converge. The Gaussian GARCH(1,1), the limit of that model, is
 # compared instead. The threshold GARCH (`fGARCH`/`TGARCH`, Zakoian's
-# model for the conditional standard deviation) and the APARCH-in-mean
-# model have no StatsPAI counterpart (`sp.garch` offers GARCH, GJR and
-# EGARCH variances).
+# model for the conditional standard deviation; `sp.garch(model="tgarch")`)
+# and the APARCH-in-mean model (`sp.garch(model="aparch", in_mean=True)`)
+# are fitted but not compared either: their t degrees of freedom run off
+# too, and Stata has no reference. Its power-ARCH models (`arch, aparch()
+# pgarch()`, with the power held at 1 for Zakoian's model) report a log
+# likelihood that is not the sum of the normal log densities at their own
+# predicted variances (−731.3154 against −731.3582 for the Gaussian
+# TGARCH, whose maximum in `sp.garch` is −731.3579).
+#
+# Stata's `arch` stops short of the maximum with its default tolerances;
+# the do-file sets `ltolerance(1e-12) nrtolerance(1e-12)`.
 #
 # Original code for this chapter:
 # [`ch14_time-varying-volatility-and-arch-models.R`](original/ch14_time-varying-volatility-and-arch-models.R)
@@ -99,10 +107,22 @@ print(g.summary())
 garch_t = sp.garch(r, p=1, q=1, dist="t", vce="opg")
 print(garch_t.params)
 
+# %% [markdown]
+# The book's threshold GARCH and APARCH-in-mean models, both with Student-t
+# errors (shown, not compared; see the top of the chapter). `presample=
+# "rugarch"` starts the recursion as rugarch does; `in_mean=True` puts the
+# conditional variance in the mean (`archm=TRUE, archpow=2`).
+#
+# ```r
+# garchMod <- ugarchspec(variance.model=list(model="fGARCH", garchOrder=c(1,1), submodel="TGARCH"),
+#            mean.model=list(armaOrder=c(0,0)), distribution.model="std")
+# garchMod <- ugarchspec(variance.model=list(model="fGARCH", garchOrder=c(1,1), submodel="APARCH"),
+#            mean.model=list(armaOrder=c(0,0), include.mean=TRUE, archm=TRUE, archpow=2),
+#            distribution.model="std")
+# ```
+
 # %%
-PARITY_NOTES = {
-    "sec14_1_garch01": "Stata's `arch` stops early: its log likelihood is -938.82200087, StatsPAI's -938.82199847 is higher; "
-                       "with `ltolerance(1e-12) nrtolerance(1e-12)` Stata reaches StatsPAI's estimates.",
-    "sec14_2_garch": "Stata's `arch` stops early (log likelihood -736.02813678 vs StatsPAI's -736.02813464); with "
-                     "`ltolerance(1e-12) nrtolerance(1e-12)` Stata gives -736.0281346433, StatsPAI's optimum.",
-}
+tgarch_t = sp.garch(r, model="tgarch", dist="t", vce="oim", presample="rugarch")
+print(tgarch_t.params)
+aparchm_t = sp.garch(r, model="aparch", in_mean=True, dist="t", vce="oim", presample="rugarch")
+print(aparchm_t.params)

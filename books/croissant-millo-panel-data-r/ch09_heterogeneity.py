@@ -16,18 +16,16 @@
 # reference: [`stata/ch09.do`](stata/ch09.do). Code from `?Dialysis`,
 # `?HousePricesUS` and `?RDSpillovers`.
 #
-# | R (`plm`) | StatsPAI / this book's helpers | Stata |
+# | R (`plm`) | StatsPAI | Stata |
 # |---|---|---|
-# | `pvcm(model = "random")` (Swamy) | `cmfit.swamy` (one `sp.regress` per unit) | `xtrc` |
-# | `pvcm(model = "within")`, `pmg(model = "mg")` | `cmfit.unit_ols` + `cmfit.mean_group` | `regress` by unit, `xtmg` |
+# | `pvcm(model = "random")` (Swamy) | `sp.xtrc(delta="swamy" / "xtrc")` | `xtrc`, this book's `swamy.ado` |
+# | `pvcm(model = "within")` | `sp.regress` by unit (`cmfit.unit_ols`) | `regress` by unit |
+# | `pmg(model = "mg")` | `sp.xtmg(method="mg")` | `xtmg` |
 # | `pooltest` | sums of `sp.regress` / `sp.panel` residuals | the same, by hand |
-# | `pmg(model = "cmg")`, `pcce(model = "mg"/"p")` | `cmfit.cce` | `xtmg, cce`, `xtdcce2` |
+# | `pmg(model = "cmg")`, `pcce(model = "mg"/"p")` | `sp.xtmg(method="cce" / "cce_pooled")` | `xtmg, cce`, `xtdcce2` |
 # | `purtest(test = "levinlin"/"madwu"/"ips")` | `sp.panel_unitroot(test = "llc"/"fisher"/"ips")` | `xtunitroot llc/fisher/ips` |
-# | `pcdtest` | `cmfit.cd_stats` | `pcd` (this book's ado) |
-#
-# StatsPAI has no Swamy, mean-group or CCE estimator (they are in the
-# problem file); the helpers build them from `sp.regress` fits, and Stata's
-# own commands check them.
+# | `pcdtest` | `sp.pcdtest` | `pcd` (this book's ado) |
+# | `cipstest` | `sp.cips` | `pescadf`, by hand |
 #
 # Original code for this chapter: [`Ch9.R`](original/Codes/Ch9.R)
 # ([sources and licence](original/README.md)).
@@ -37,7 +35,14 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from cm_data import read_data, sim
-from cmfit import Fit, cce, cd_stats, cips, mean_group, scalars, swamy, unit_ols
+from cmfit import lc, scalars, subset, unit_ols
+
+
+def cd_stats(data, variable=None, **kw):
+    """pcdtest's CD statistic and the average correlation and absolute
+    correlation, from sp.pcdtest."""
+    r = {t: sp.pcdtest(data, variable, test=t, **kw).statistic for t in ("cd", "rho", "absrho")}
+    return scalars(cd=r["cd"], mean_rho=r["rho"], mean_absrho=r["absrho"])
 
 # %% [markdown]
 # ## Example 9-1 — Diffusion of dialysis technology: random coefficients
@@ -46,14 +51,18 @@ from cmfit import Fit, cce, cd_stats, cips, mean_group, scalars, swamy, unit_ols
 # trend interacted with certificate-of-need regulation, with coefficients
 # that vary across the 50 states (Swamy). In 21 states regulation does not
 # change, so `trreg` cannot be estimated there: `plm` gives it no weight in
-# those states, as `swamy` does; Stata's `xtrc` refuses such panels, and the
-# Stata side is this book's `swamy.ado`.
+# those states, as `sp.xtrc` does; Stata's `xtrc` refuses such panels, and
+# the Stata side is this book's `swamy.ado`. Here plm's Δ (the covariance
+# of the state coefficients minus their average OLS covariance) is not
+# positive semi-definite, so `delta="swamy"` falls back to the first term,
+# as `plm` does.
 
 # %%
 dia = read_data("Dialysis")
 dia["ly"] = np.log(dia.diffusion / (1 - dia.diffusion))
 dia["trreg"] = dia.trend * dia.regulation
-ex9_1_swamy, delta = swamy(dia, "ly ~ trend + trreg", "state")
+ex9_1_swamy = sp.xtrc(dia, "ly ~ trend + trreg", id="state", delta="swamy")
+delta = ex9_1_swamy.model_info["delta"].to_numpy(float)
 ex9_1_delta_sd = scalars(**dict(zip(["sd_cons", "sd_trend", "sd_trreg"], np.sqrt(np.diag(delta)))))
 print(pd.DataFrame({"coef": ex9_1_swamy.params, "se": ex9_1_swamy.std_errors,
                     "stdev": np.sqrt(np.diag(delta))}))
@@ -63,17 +72,15 @@ print(pd.DataFrame({"coef": ex9_1_swamy.params, "se": ex9_1_swamy.std_errors,
 #
 # `plm` estimates Swamy's Delta as the covariance of the state coefficients
 # minus the average of their OLS covariances; Stata's `xtrc` uses the first
-# term alone, so it is compared with `swamy(first_term=True)`, and the
-# book's estimate with this book's `swamy.ado`.
+# term alone (`sp.xtrc`'s default, `delta="xtrc"`); the book's estimate
+# (`delta="swamy"`) is checked with this book's `swamy.ado`.
 
 # %%
 hp = read_data("HousePricesUS")
 hp["lp"], hp["li"] = np.log(hp.price), np.log(hp.income)
-ex9_2_swamy, _ = swamy(hp, "lp ~ li", "state")
-# Stata's xtrc does not subtract the average OLS covariance from Delta:
-ex9_2_xtrc, _ = swamy(hp, "lp ~ li", "state", first_term=True)
-units = unit_ols(hp, "lp ~ li", "state")
-ex9_2_mg = mean_group(units, len(hp))
+ex9_2_swamy = sp.xtrc(hp, "lp ~ li", id="state", delta="swamy")
+ex9_2_xtrc = sp.xtrc(hp, "lp ~ li", id="state", delta="xtrc")
+ex9_2_mg = sp.xtmg(hp, "lp ~ li", id="state", time="year", method="mg")
 print(pd.DataFrame({"Swamy": ex9_2_swamy.params, "MG": ex9_2_mg.params}))
 
 # %% [markdown]
@@ -82,24 +89,18 @@ print(pd.DataFrame({"Swamy": ex9_2_swamy.params, "MG": ex9_2_mg.params}))
 # Production functions with a linear trend, unit by unit (119
 # country-sectors); the dynamic model adds the lagged output, and the
 # long-run elasticity of R&D is lnrd / (1 - lag), by the delta method with
-# the mean-group covariance.
+# the mean-group covariance (`sp.nlcom`). `trend=True` counts 1, 2, ... over
+# each unit's own rows, as the book's `trend`.
 
 # %%
 rds = read_data("RDSpillovers").sort_values(["id", "year"])
 prev = rds.groupby("id").year.shift(1)
 rds["lag_lny"] = rds.groupby("id").lny.shift(1).where(prev == rds.year - 1)
 rds["trend"] = rds.groupby("id").cumcount() + 1.0
-mg_rds = unit_ols(rds, "lny ~ lnl + lnk + lnrd + trend", "id")
-ex9_3_mg = mean_group(mg_rds, len(rds))
+ex9_3_mg = sp.xtmg(rds, "lny ~ lnl + lnk + lnrd", id="id", time="year", method="mg", trend=True)
 dyn = rds.dropna(subset=["lag_lny"]).copy()
-dyn["trend"] = dyn.groupby("id").cumcount() + 1.0
-dmg_rds = unit_ols(dyn, "lny ~ lag_lny + lnl + lnk + lnrd + trend", "id")
-ex9_3_dmg = mean_group(dmg_rds, len(dyn))
-C = dmg_rds[["lag_lny", "lnrd"]].to_numpy(float)
-V = np.cov(C.T) / len(C)
-b, r = C.mean(0)[1], C.mean(0)[0]
-g = np.array([b / (1 - r) ** 2, 1 / (1 - r)])
-ex9_3_lr = Fit(pd.Series({"est": b / (1 - r)}), pd.Series({"est": float(np.sqrt(g @ V @ g))}))
+ex9_3_dmg = sp.xtmg(dyn, "lny ~ lag_lny + lnl + lnk + lnrd", id="id", time="year", method="mg", trend=True)
+ex9_3_lr = lc(sp.nlcom(ex9_3_dmg, "lnrd / (1 - lag_lny)"))
 print(pd.DataFrame({"static MG": ex9_3_mg.params, "dynamic MG": ex9_3_dmg.params}))
 
 # %% [markdown]
@@ -109,6 +110,7 @@ print(pd.DataFrame({"static MG": ex9_3_mg.params, "dynamic MG": ex9_3_dmg.params
 # regressions with that of the pooled OLS and of the within model.
 
 # %%
+units = unit_ols(hp, "lp ~ li", "state")
 ssr_u, df_u = units._ssr.sum(), units._df.sum()
 pool = sp.regress("lp ~ li", data=hp)
 within = sp.panel(hp, "lp ~ li", entity="state", time="year", method="fe")
@@ -123,11 +125,13 @@ print(units[["Intercept", "li"]].describe())
 # ## Examples 9-5 and 9-6 — Common correlated effects
 #
 # CCE mean group (`pmg(model = "cmg")` and `pcce(model = "mg")` have the
-# same slope) and pooled CCE.
+# same slope) and pooled CCE. The CCE mean group also averages the
+# coefficients of the period means; the slope is compared.
 
 # %%
-ex9_5_ccemg = cce(hp, "lp", ["li"], "state", "year", model="mg")
-ex9_6_ccep = cce(hp, "lp", ["li"], "state", "year", model="p")
+ccemg = sp.xtmg(hp, "lp ~ li", id="state", time="year", method="cce")
+ex9_5_ccemg = subset(ccemg, ["li"])
+ex9_6_ccep = sp.xtmg(hp, "lp ~ li", id="state", time="year", method="cce_pooled")
 print(pd.DataFrame({"CCEMG": ex9_5_ccemg.params, "CCEP": ex9_6_ccep.params}))
 
 # %% [markdown]
@@ -137,12 +141,13 @@ print(pd.DataFrame({"CCEMG": ex9_5_ccemg.params, "CCEP": ex9_6_ccep.params}))
 # and White ones of `plm`'s `vcovNW`/`vcovHC`). The panel is unbalanced (11
 # to 26 years): `plm` divides the cross-products by the number of
 # observations and the dispersion term by the shortest T_i squared, which do
-# not cancel; Stata's `xtdcce2` scales each unit by its own T_i.
+# not cancel (`cce_scaling="plm"`); Stata's `xtdcce2` scales each unit by
+# its own T_i (`cce_scaling="unit"`).
 
 # %%
-ex9_7_ccep = cce(rds, "lny", ["lnl", "lnk", "lnrd"], "id", "year", model="p")
-# the same estimates; every unit's moments scaled by its own T_i (xtdcce2):
-ex9_7_ccep_unit = cce(rds, "lny", ["lnl", "lnk", "lnrd"], "id", "year", model="p", unit_t=True)
+ex9_7_ccep = sp.xtmg(rds, "lny ~ lnl + lnk + lnrd", id="id", time="year", method="cce_pooled")
+ex9_7_ccep_unit = sp.xtmg(rds, "lny ~ lnl + lnk + lnrd", id="id", time="year", method="cce_pooled",
+                          cce_scaling="unit")
 print(pd.DataFrame({"coef": ex9_7_ccep.params, "se": ex9_7_ccep.std_errors}))
 
 # %% [markdown]
@@ -226,38 +231,43 @@ for v, name in (("li", "income"), ("lp", "price")):
         rhs = " + ".join([f"l{v}"] + [f"ld{v}{k}" for k in range(1, p + 1)])
         d = hp.dropna(subset=[f"d{v}", f"l{v}", f"ld{v}{p}"]).copy()
         d["trend"] = d.groupby("state").cumcount() + 1.0
-        e = pd.Series(np.nan, index=d.index)
-        for _, g in d.groupby("state"):
-            f = sp.regress(f"d{v} ~ {rhs} + trend", data=g)
-            e.loc[g.index] = np.asarray(f.residuals(), float)
-        tab[(name, p)] = cd_stats(e, d.state, d.year)
+        tab[(name, p)] = cd_stats(d, id="state", time="year", formula=f"d{v} ~ {rhs} + trend")
         globals()[f"ex9_9_{name}_adf{p}"] = tab[(name, p)]
 print(pd.DataFrame({k: f.params for k, f in tab.items()}).round(3))
 
 # %% [markdown]
-# Pesaran's CIPS test (two lags; StatsPAI has none, see the problem file):
-# log price with a constant, its first difference without, and the residuals
-# of the CCE mean-group and pooled models of Examples 9-5 and 9-6 without.
+# Pesaran's CIPS test (`sp.cips`, two lags; the statistic only, `reps=0`
+# skips the simulated p-value): log price with a constant, its first
+# difference without, and the residuals of the CCE mean-group and pooled
+# models of Examples 9-5 and 9-6 without.
 #
 # In a balanced panel the pooled CCE residuals average to zero in every
 # period (every state is projected off the same period means), so the four
 # period-mean regressors of their CIPS regressions are rounding noise
-# (about 1e-14). `sp.regress` and Stata's `regress` drop them and both give
-# -2.862, the plain ADF; R's `lm` keeps them and the book prints -2.234, a
-# number set by that noise.
+# (about 1e-14). Stata's `regress` drops them and gives -2.862, the plain
+# ADF; `sp.cips` keeps them, as R's `lm` does, and the statistic is set by
+# that noise (here -2.618, in the book -2.234).
 
 # %%
-ex9_9_cips_lp = cips(hp.lp, hp.state, hp.year, kind="drift")
+def cips(data, variable, kind):
+    return scalars(cips=sp.cips(data, variable, id="state", time="year", lags=2, type=kind, reps=0).statistic)
+
+
+ex9_9_cips_lp = cips(hp, "lp", "drift")
 dlp = hp.dropna(subset=["dlp"])
-ex9_9_cips_dlp = cips(dlp.dlp, dlp.state, dlp.year, kind="none")
-ex9_9_cips_ccemg = cips(ex9_5_ccemg.resid.loc[hp.index], hp.state, hp.year, kind="none")
-ex9_9_cips_ccep = cips(ex9_6_ccep.resid.loc[hp.index], hp.state, hp.year, kind="none")
+ex9_9_cips_dlp = cips(dlp, "dlp", "none")
+ex9_9_cips_ccemg = cips(hp, ccemg.model_info["resid"].loc[hp.index], "none")
+ex9_9_cips_ccep = cips(hp, ex9_6_ccep.model_info["resid"].loc[hp.index], "none")
 print(pd.Series({k: globals()[f"ex9_9_cips_{k}"].params["cips"] for k in ("lp", "dlp", "ccemg", "ccep")}))
 
 # %%
 PARITY_NOTES = {
-    "ex9_7_ccep": "same coefficients; plm's pcce standard errors on an unbalanced panel scale "
-    "sum X'MX by 1/N_obs and the dispersion by 1/min(T_i)^2 (lnl 0.08808), xtdcce2 scales each "
-    "unit by its own T_i (0.04281); ex9_7_ccep_unit computes the latter and matches; not a "
-    "StatsPAI problem (StatsPAI has no CCE estimator)",
+    "ex9_7_ccep": "same coefficients; sp.xtmg's default cce_scaling='plm' (plm's pcce) scales "
+    "sum X'MX by 1/N_obs and the dispersion by 1/min(T_i)^2 on this unbalanced panel (se of lnl "
+    "0.08808), xtdcce2 scales each unit by its own T_i (0.04281); ex9_7_ccep_unit "
+    "(cce_scaling='unit') matches; a convention, not a StatsPAI problem",
+    "ex9_9_cips_ccep": "the pooled CCE residuals average to zero in every period, so the four "
+    "period-mean regressors of the CADF regressions are rounding noise (about 1e-14): Stata's "
+    "regress drops them (-2.862), sp.cips keeps them, as R's lm, and gives a number set by the "
+    "noise (-2.618; the book's R: -2.234)",
 }

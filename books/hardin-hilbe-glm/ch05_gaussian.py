@@ -25,9 +25,8 @@
 # | `glm ..., link(log)` | `sp.glm(..., link="log")` |
 #
 # Each GLM is compared on its coefficients, standard errors, N, deviance,
-# Pearson chi2 and log likelihood. StatsPAI's Gaussian log likelihood is
-# evaluated at the dispersion deviance/(N − k), Stata's at the maximum-
-# likelihood variance deviance/N: they differ by about 4e-5 (relative).
+# Pearson chi2 and log likelihood (StatsPAI 1.48.0 evaluates the Gaussian
+# log likelihood at the maximum-likelihood variance deviance/N, as Stata).
 #
 # Stata's `import delimited` reads `beta.txt` in single precision unless
 # told otherwise; the reference run uses `asdouble`, as pandas does, so the
@@ -41,10 +40,6 @@
 # %%
 import numpy as np
 import statspai as sp
-
-PARITY_NOTES = {
-    "ex5_9_lognormal": "coefficients, SEs, deviance match; StatsPAI's Gaussian log likelihood uses the dispersion deviance/(N-k), Stata (and R's logLik) the ML variance deviance/N: -321.467 vs -321.385 (the same 4e-5 relative gap is under the tolerance in the other Gaussian fits)",
-}
 
 from glm4_data import read
 from hhfit import gfit, order

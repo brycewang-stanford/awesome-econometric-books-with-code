@@ -51,6 +51,9 @@ encode street, generate(st)
 encode ward, generate(wd)
 regress marked_register_2014 treat i.wd [aw = weights], vce(hc2 st, dfadjust)
 pterm ex9_7_obs treat
+matrix T = r(table)
+local j = colnumb(T, "treat")
+pnum ex9_7_p p T[4,`j'] lo T[5,`j'] hi T[6,`j']
 scalar obs = abs(_b[treat])
 tempfile foos
 save `foos'

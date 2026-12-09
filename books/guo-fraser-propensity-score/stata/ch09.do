@@ -7,9 +7,10 @@ parity_open ch09
 
 capture program drop llrboot
 program define llrboot
-    * llrboot <id> <treat> <outcome> <bw>: ATT and the SD of the ATT over the resamples f1-f50
-    args id treat y bw
-    quietly psmatch2 `treat', outcome(`y') pscore(logit) llr bw(`bw')
+    * llrboot <id> <treat> <outcome> <bw> [<trim>]: ATT and the SD of the ATT over the resamples f1-f50
+    args id treat y bw trim
+    if "`trim'" != "" local trim trim(`trim')
+    quietly psmatch2 `treat', outcome(`y') pscore(logit) llr bw(`bw') `trim'
     local att = r(att)
     tempname m
     matrix `m' = J(50, 1, .)
@@ -17,7 +18,7 @@ program define llrboot
         preserve
         quietly drop if f`r' == 0
         quietly expand f`r'
-        quietly psmatch2 `treat', outcome(`y') pscore(logit) llr bw(`bw')
+        quietly psmatch2 `treat', outcome(`y') pscore(logit) llr bw(`bw') `trim'
         matrix `m'[`r', 1] = r(att)
         restore
     }
@@ -48,6 +49,11 @@ gen total=bc3_tpt-pbc_tpt
 foreach bw in 06 01 05 8 {
     foreach y in extern intern total {
         llrboot sec9_4_1_bw`bw' aodserv `y' .`bw'
+    }
+}
+foreach k in 2 5 10 {
+    foreach y in extern intern total {
+        llrboot sec9_4_1_trim`k' aodserv `y' .06 `k'
     }
 }
 

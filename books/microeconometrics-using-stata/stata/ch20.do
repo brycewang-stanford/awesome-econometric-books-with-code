@@ -1,7 +1,7 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 20: count-data models --
 * Stata reference run of mus220count.do. Random draws, spost commands
-* (countfit, prcounts, prvalue), chi2gof, gnbreg, tnbreg, gsem, qcount and
-* the bootstrap are left out.
+* (countfit, prcounts, prvalue), chi2gof, gnbreg, gsem, qcount and the
+* bootstrap are left out.
 clear all
 do mus_setup.do
 parity_open ch20
@@ -25,6 +25,7 @@ predict double muhat, n
 qui generate double ystar = ((docvis - muhat)^2 - docvis)/muhat
 regress ystar muhat, noconstant
 pex sec20_3_overdisp
+psc sec20_3_disptest _b[muhat]/_se[muhat]
 qui poisson docvis i.private i.medicaid c.age##c.age educyr i.actlim totchr, vce(robust)
 margins, dydx(*)
 pmg sec20_3_ame
@@ -40,6 +41,11 @@ poisson docvis $xlist, nolog
 predict double p2hat, pr(2)
 summarize p2hat
 psc sec20_4_p2mean r(mean)
+margins, predict(pr(2))
+pmg sec20_4_margins_pr2
+qui nbreg docvis $xlist, vce(robust)
+margins, predict(pr(2)) at(private=1 medicaid=1)
+pmg sec20_4_nb_pr2_at
 nl (docvis = exp({xb: $xlist} + {constant})), vce(robust) nolog
 pall sec20_4_nls
 
@@ -48,6 +54,13 @@ logit docvis $xlist, nolog vce(robust)
 pex sec20_5_logit
 hnblogit docvis $xlist, nolog vce(robust)
 pnz sec20_5_hurdle
+tnbreg docvis $xlist if docvis>0, nolog vce(robust)
+pex sec20_5_tnbreg
+psc sec20_5_tnbreg_lnalpha _b[/lnalpha]
+global xlistfv i.private i.medicaid c.age##c.age educyr i.actlim totchr
+qui tnbreg docvis $xlistfv if docvis>0, vce(robust)
+margins, dydx(*)
+pmg sec20_5_tnbreg_ame
 
 * 20.6  Finite mixtures of Poissons
 global xfv i.private i.medicaid c.age##c.age c.educyr i.actlim c.totchr

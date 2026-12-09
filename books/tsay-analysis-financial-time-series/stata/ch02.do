@@ -50,11 +50,23 @@ psc sec2_4_vw_ar3_phi0 (1-_b[ARMA:L1.ar]-_b[ARMA:L2.ar]-_b[ARMA:L3.ar])*_b[vwrtn
 predict double res3, residuals
 plb sec2_4_vw_ar3_lb res3 3 12
 
+* 2.4 subset AR(3): lag 2 fixed at zero
+arima vwrtn, ar(1 3) $tight
+parima sec2_4_vw_ar13
+predict double res13, residuals
+plb sec2_4_vw_ar13_lb res13 2 12
+
 * 2.5 MA(9) of the equal-weighted index
 arima ewrtn, ma(1/9) $tight
 parima sec2_5_ew_ma9
 predict double res9, residuals
 plb sec2_5_ew_ma9_lb res9 9 12
+
+* 2.5 subset MA model, lags 1, 3 and 9
+arima ewrtn, ma(1 3 9) $tight
+parima sec2_5_ew_ma139
+predict double res139, residuals
+plb sec2_5_ew_ma139_lb res139 3 12
 
 * 2.4 AR(3) of GNP growth (Example 2.1)
 import delimited using "$csv/dgnp82.csv", clear asdouble
@@ -132,5 +144,19 @@ regress c3 c1, noconstant
 pex sec2_9_changes
 arima c3 c1, ma(1) noconstant $tight
 parima sec2_9_c3_ma1
+
+* 2.11 ARFIMA(0,d,0) of the absolute daily index returns in percent (about 10 minutes)
+import delimited using "$csv/d-ibm3dx7008.csv", clear asdouble
+gen t = _n
+tsset t
+foreach v in vw ew {
+    gen double a`v' = abs(100 * `v'retd)
+    arfima a`v'
+    file write pfile "sec2_11_arfima_`v',_cons," %21.0g (_b[a`v':_cons]) "," %21.0g (_se[a`v':_cons]) _n
+    file write pfile "sec2_11_arfima_`v',d," %21.0g (_b[ARFIMA:d]) "," %21.0g (_se[ARFIMA:d]) _n
+    file write pfile "sec2_11_arfima_`v',sigma2," %21.0g (_b[/sigma2]) "," %21.0g (_se[/sigma2]) _n
+    file write pfile "sec2_11_arfima_`v',_N," %21.0g (e(N)) "," _n
+    pnum sec2_11_arfima_`v'_ll ll e(ll)
+}
 
 parity_close

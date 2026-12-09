@@ -65,16 +65,17 @@ The robust fits, Hausman test and σ_u/σ_e of Chapter 10 continue the book's
 Examples 10.4–10.5 (UCLA's Stata 8 code could not compute the robust standard
 errors the book reports).
 
-Not covered: UCLA's `fitstat` model-fit table (Example 16.3, a community
-command), its graphs, and the examples of chapters without published code.
+Not covered: UCLA's `fitstat` model-fit table after `tobit` (Example 16.3,
+SPost): StatsPAI 1.48.0 has `sp.fitstat`, but only after logit, probit,
+ordered, multinomial and count models; a `sp.tobit` result does not store the
+intercept-only log likelihood it needs. Also the graphs and the examples of
+chapters without published code.
 
 ## Where the StatsPAI code needed care
 
 | Stata | StatsPAI | Why |
 |---|---|---|
-| `ivreg y x1 (x2 = z)` | `sp.iv("y ~ x1 + (x2 ~ z)", small=True)` | StatsPAI lists the instrumented variable after the exogenous ones; the do-files repost Stata's `e(b)` in that order (`stata/endoglast.ado`) |
 | `ivreg2 ..., [robust]` | `sp.iv(..., small=False, [robust="hc1"])` | `ivreg2` reports large-sample statistics |
-| `xtreg, be` with period dummies | leave the dummies out | `sp.panel(method="be")` stops with a rank error where Stata omits them |
 | `xtreg, re` sigma_u, sigma_e | `r.model_info["sigma_u"]`, `["sigma_e"]` (StatsPAI 1.47.0 or later) | not printed by `summary()` |
 | `sureg` | `sp.sureg`, constant moved last | `params_all` lists each equation's constant first |
 | `streg ..., dist(weibull) nohr` | `sp.survreg` then `sp.nlcom` with −b/σ | StatsPAI reports the accelerated-failure-time form |

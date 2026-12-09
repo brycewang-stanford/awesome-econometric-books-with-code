@@ -17,8 +17,7 @@
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. Ambulatory
 # expenditures (MEPS), then panel attrition among Australian doctors (MABEL).
 #
-# Left out: `gsem`, marginal effects after `truncreg` (`sp.margins` has no
-# `predict()` for it), `heckmancopula` (community command, not on SSC),
+# Left out: `gsem`, `heckmancopula` (community command, not on SSC),
 # `xtbalance` / `xtdescribe` and graphs.
 #
 # Original code for this chapter: [`mus219tobit.do`](original/mus219tobit.do)
@@ -65,6 +64,7 @@ def tcoef(res, terms=xl):
 # margins, dydx(*) predict(ystar(0,.)) atmeans
 # margins, dydx(*) predict(pr(5000,10000)) atmeans
 # truncreg ambexp $xlist, ll(0) vce(robust)
+# margins, dydx(*) predict(e(0,.)) atmeans
 # ```
 
 # %%
@@ -80,6 +80,9 @@ sec19_3_me_ystar = mg(sp.margins(fv, amb, variables=xl, method="mem", predict="y
 sec19_3_me_pr = mg(sp.margins(fv, amb, variables=xl, method="mem", predict="pr(5000,10000)"))
 tr = sp.truncreg(amb[amb.ambexp > 0], y="ambexp", x=xl, ll=0, robust="robust")
 sec19_3_truncreg = coef(tr, nobs=int((amb.ambexp > 0).sum()))
+pos = amb[amb.ambexp > 0].reset_index(drop=True)
+trf = sp.truncreg(pos, formula=f"ambexp ~ {X}", ll=0, robust="robust")
+sec19_3_truncreg_me = mg(sp.margins(trf, pos, variables=xl, method="mem", predict="e(0,.)"))
 sec19_3_tobit_oim = tcoef(sp.tobit(amb, formula=f"ambexp ~ {X}", ll=0))
 
 # %% [markdown]
@@ -353,8 +356,11 @@ print(pd.DataFrame({"pooled": sec19_10_heckpool.params, "wave 2": sec19_10_heck2
 
 # %%
 PARITY_NOTES = {
-    "sec19_3_truncreg": "StatsPAI bug: sp.truncreg does not converge on expenditures in dollars "
-                        "(converged=False, log likelihood -23,589 against Stata's -23,266) and only "
-                        "warns that some standard errors are not finite; with ambexp/1000 it reproduces "
-                        "Stata's estimates",
+    "sec19_3_truncreg": "both at the same maximum (log likelihood -23,265.70426; StatsPAI's 4e-8 higher); "
+                        "the likelihood is flat (sigma 17,536, Wald chi2 7.55), Stata cannot converge "
+                        "tighter (r(430)), and the coefficients stop 4e-5 apart",
+    "sec19_3_truncreg_me": "StatsPAI problem: after sp.truncreg on expenditures in dollars, "
+                           "predict(what='e') returns inf (xb/sigma is about -12 here, and the "
+                           "denominator of the inverse Mills ratio rounds to zero), so sp.margins(predict='e(0,.)') gives NaN without "
+                           "an error; Stata: age 184.01 (SE 27.36)",
 }

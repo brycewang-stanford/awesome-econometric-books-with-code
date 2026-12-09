@@ -23,7 +23,8 @@ The zip archives also hold two Windows plug-ins for Stata's ``boost`` command
 (``boost32.dll``, ``boost64.dll``); they are not data and are not unpacked.
 
 ``python psa_data.py`` downloads everything, writes the shared bootstrap
-resamples (``boot_counts``) for the Stata reference run and lists the data sets.
+resamples (``boot_counts``) and random sort orders (``sort_keys``) for the
+Stata reference run and lists the data sets.
 """
 
 from __future__ import annotations
@@ -134,9 +135,36 @@ def write_boot() -> None:
         boot_counts(key).to_csv(CACHE / "boot" / f"{key}.csv", index=False)
 
 
+# Random sort orders for greedy matching (``generate x=uniform()``, ``sort x``
+# before ``psmatch2 ..., noreplacement descending``). The book draws them
+# without a seed; here they are drawn once (fixed seed) as integer ranks, one
+# column per matching run, and Stata reads them from <cache>/sort/.
+SORT = {
+    "ch5_1": ("ch5/chpt5_1", ["k1", "k2", "k5", "k6", "k9", "k10"], 5081),
+    "ch5_pros": ("ch5/cccpros57", ["k"], 5085),
+    "ch5_ragg": ("ch5/cccragg24", ["k"], 5086),
+}
+
+
+def sort_keys(key: str) -> pd.DataFrame:
+    """A random permutation of the rows (ranks 1..n) for each run, in the file's row order."""
+    name, cols, seed = SORT[key]
+    n = len(read(name))
+    rng = np.random.default_rng(seed)
+    return pd.DataFrame({c: rng.permutation(n) + 1 for c in cols})
+
+
+def write_sort() -> None:
+    """Write the sort orders as CSV for the Stata reference run."""
+    (CACHE / "sort").mkdir(parents=True, exist_ok=True)
+    for key in SORT:
+        sort_keys(key).to_csv(CACHE / "sort" / f"{key}.csv", index=False)
+
+
 if __name__ == "__main__":
     fetch_all()
     write_boot()
+    write_sort()
     all_names = names()
     for n in all_names:
         d = read(n)

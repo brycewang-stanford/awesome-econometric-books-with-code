@@ -16,9 +16,8 @@
 # Stata reference: [`stata/ch13.do`](stata/ch13.do).
 #
 # The t-tests are `sp.ttest`, the Bonferroni, Holm and Benjamini–Hochberg
-# adjustments `sp.adjust_pvalues`. StatsPAI's `sp.oneway` and
-# `sp.pwcompare` offer Bonferroni, Šidák, Scheffé and Holm comparisons but
-# not Tukey's, so the lab's `pairwise_tukeyhsd` (statsmodels) stays.
+# adjustments `sp.adjust_pvalues`, Tukey's comparisons
+# `sp.oneway(compare="tukey")` (StatsPAI 1.48.0).
 #
 # Original code for this chapter:
 # [`Ch13-multiple-lab.ipynb`](original/Ch13-multiple-lab.ipynb)
@@ -28,7 +27,6 @@
 import numpy as np
 import pandas as pd
 import statspai as sp
-from statsmodels.stats.multicomp import pairwise_tukeyhsd
 from isl_data import data, save_csv
 from islfit import scalars, vector
 
@@ -94,17 +92,19 @@ sec13_6_2_paired = scalars(t=paired.statistic, p=paired.pvalue)
 
 # %% [markdown]
 # Tukey's honestly significant differences for all ten pairs of the five
-# managers: mean differences and adjusted p-values. Stata:
+# managers (the lab's `pairwise_tukeyhsd`): mean differences (manager b less
+# manager a) and adjusted p-values, `sp.oneway(compare="tukey")`. Stata:
 # `pwmean returns, over(manager) mcompare(tukey) effects`.
 
 # %%
-returns = np.hstack([fund_mini.iloc[:, i] for i in range(5)])
-managers = np.hstack([[i + 1] * 50 for i in range(5)])
-tukey = pairwise_tukeyhsd(returns, managers)
-print(tukey.summary())
-pairs = [f"{a}vs{b}" for a in range(1, 6) for b in range(a + 1, 6)]
-sec13_6_2_tukey_diff = scalars(**dict(zip(pairs, tukey.meandiffs)))
-sec13_6_2_tukey_p = scalars(**dict(zip(pairs, tukey.pvalues)))
+long = pd.DataFrame({"returns": np.hstack([fund_mini.iloc[:, i] for i in range(5)]),
+                     "manager": np.hstack([[i + 1] * 50 for i in range(5)])})
+tukey = sp.oneway(long, "returns", by="manager", compare="tukey")
+diffs, padj = tukey.estimates["differences"], tukey.estimates["pvalues"]
+pairs = [(a, b) for a in range(1, 6) for b in range(a + 1, 6)]
+sec13_6_2_tukey_diff = scalars(**{f"{a}vs{b}": diffs.loc[b, a] for a, b in pairs})
+sec13_6_2_tukey_p = scalars(**{f"{a}vs{b}": padj.loc[b, a] for a, b in pairs})
+print(pd.DataFrame({"diff": sec13_6_2_tukey_diff.params, "p_adj": sec13_6_2_tukey_p.params}))
 
 # %% [markdown]
 # ## 13.6.3 The false discovery rate

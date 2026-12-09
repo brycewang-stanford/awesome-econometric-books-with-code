@@ -19,12 +19,15 @@
 # |---|---|---|
 # | `tseries::adf.test(x, k)` (constant and trend) | `sp.unitroot(x, test="adf", trend="ct", lags=k)` | `dfuller x, trend lags(k)` |
 # | `forecast::ndiffs(x)` (KPSS) | `sp.ndiffs(x)`; statistic `sp.unitroot(x, test="kpss", lags=trunc(3√n/13))` | `rpkpss.ado` (Mata) |
+# | `tseries::po.test(cbind(b, f))` | `sp.phillips_ouliaris(test="Zalpha")` | `pperron e, noconstant` on the residuals |
 # | `nls(...)` | `sp.nls` | `nl` |
 #
 # `adf.test` reports a p-value interpolated from its own table; Stata and
 # StatsPAI use MacKinnon's response surface, so only the statistic is
-# compared. `tseries::po.test` (Phillips–Ouliaris) has no StatsPAI or
-# Stata counterpart and is not covered.
+# compared. `tseries::po.test` (Phillips–Ouliaris) is
+# `sp.phillips_ouliaris(test="Zalpha")`; Stata has no such command, but the
+# statistic is the Phillips–Perron Z(ρ) of the cointegrating residuals
+# without a constant (`pperron e, noconstant lags(1)`).
 #
 # Original code for this chapter:
 # [`ch12_time-series-nonstationarity.R`](original/ch12_time-series-nonstationarity.R)
@@ -109,6 +112,21 @@ sec12_4_fb = fb
 e = lagged(ehat_fb, "e")
 sec12_4_adf = sp.regress("De ~ Le + LDe - 1", data=e)
 print(sec12_4_adf.params)
+
+# %% [markdown]
+# The Phillips–Ouliaris test, `po.test(bfx)`: the Z(α) statistic of the
+# residuals of `b ~ f` (`demean=TRUE`, so `trend="c"`), with the Bartlett
+# lag `trunc(n/100)` of `lshort=TRUE`. The book prints −20.508.
+#
+# ```r
+# bfx <- as.matrix(cbind(b,f), demean=FALSE)
+# po.test(bfx)
+# ```
+
+# %%
+po = sp.phillips_ouliaris(usa, ["b", "f"], trend="c", test="Zalpha", lags="short")
+sec12_4_po = po.statistic
+print(po)
 
 # %% [markdown]
 # ## 12.5 The error correction model

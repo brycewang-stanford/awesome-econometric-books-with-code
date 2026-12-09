@@ -22,16 +22,20 @@
 # | `AIC(fit)/n - log(2*pi)` | from `e(ll)` | from `.diagnostics["Log-Likelihood"]` |
 # | `nls(x ~ A*cos(2*pi*omega*t + phi))` | `nl` | `sp.nls` |
 # | `decompose(x)` | moving average and seasonal means | `sp.classical_decompose` |
+# | `filter(x, sides=2, filter=w)` | `tssmooth ma, weights()` | `sp.tssmooth(x, method="ma", weights=, center=)` |
+# | `ksmooth(t, x, "normal", bandwidth=b)` | `lpoly, degree(0) kernel(gaussian) bwidth(0.3706506 b)` | `sp.lpoly(degree=0, kernel="gaussian", bandwidth=0.3706506 b)` |
 #
 # R's `AIC` counts the error variance as a parameter ($k + 1$ in all);
 # Stata's `estat ic` and StatsPAI's `AIC` do not. The book's information
 # criteria are therefore computed from the log likelihood, which is what
 # is compared.
 #
-# Left out: the plots of Examples 2.8 and 2.9, and the smoothers of
-# Examples 2.13–2.16 (moving average, kernel, lowess, smoothing splines),
-# for which StatsPAI has no function (`sp.tsfilter` offers the HP, BK, CF
-# and Butterworth filters); `stl` (Example 2.17) has no Stata counterpart.
+# Left out: the plots of Examples 2.8 and 2.9; the lowess trends of
+# Example 2.15, which run with `sp.lowess(convention="r")` (R's `lowess`,
+# with its robustness iterations) but are not compared, because Stata's
+# `lowess` has no robustness iterations; the smoothing splines of Example
+# 2.16 (`smooth.spline`), for which StatsPAI has no function; and `stl`
+# (Example 2.17), which has no Stata counterpart.
 #
 # Original code for this chapter:
 # [`textRcode.md`, Chapter 2](original/textRcode.md#chapter-2)
@@ -216,6 +220,52 @@ ex2_12 = sp.nls("x ~ {A} * cos(2 * 3.141592653589793 * {omega} * t + {phi})", da
                 start={"A": 10, "omega": 1 / 55, "phi": 0})
 print(ex2_11.summary())
 print(ex2_12.summary())
+
+# %% [markdown]
+# ## Example 2.13 — A moving average of the SOI
+#
+# ```r
+# wgts  = c(.5, rep(1,11), .5)/12
+# ENSOf = filter(ENSO, sides=2, filter=wgts)
+# ```
+# `sp.tssmooth(method="ma", weights=..., center=6)` is Stata's
+# `tssmooth ma, weights(.5 1 ... <1> ... 1 .5)`; at the ends both average the
+# terms that exist, where `filter` gives NA, so the 850 values with the full
+# window are compared.
+
+# %%
+enso = series("ENSO")
+ma213 = sp.tssmooth(enso.to_numpy(), method="ma", weights=[.5] + [1] * 11 + [.5], center=6)
+ex2_13 = vector("f", np.asarray(ma213.smoothed)[6:-6])
+
+# %% [markdown]
+# ## Example 2.14 — Kernel smoothing of the SOI
+#
+# ```r
+# lines(ksmooth(time(ENSO), ENSO, "normal", bandwidth=1))
+# ```
+# `ksmooth` evaluates the smoother at `max(100, n)` evenly spaced points,
+# which are the 862 monthly time points here, with a normal kernel whose
+# quartiles are at ±b/4, a standard deviation of $0.3706506 \times 1$ year.
+
+# %%
+dens = pd.DataFrame({"ENSO": enso.to_numpy(), "time": enso.index.to_numpy()})
+ks214 = sp.lpoly(dens, y="ENSO", x="time", bandwidth=0.3706506, degree=0, kernel="gaussian",
+                 grid=dens.time.to_numpy(), ci=False)
+ex2_14 = vector("k", np.asarray(ks214.fitted))
+
+# %% [markdown]
+# ## Example 2.15 — Lowess trends (not compared)
+#
+# ```r
+# trend(ENSO, lowess=TRUE)
+# lines(lowess(ENSO, f=.03), lwd=2, col=4)  # El Niño cycle
+# ```
+
+# %%
+lw_trend = sp.lowess(dens, "ENSO", "time", convention="r")
+lw_cycle = sp.lowess(dens, "ENSO", "time", convention="r", bwidth=.03)
+print(lw_trend.fitted.iloc[[0, -1]].round(4).to_numpy(), lw_cycle.fitted.iloc[[0, -1]].round(4).to_numpy())
 
 # %% [markdown]
 # ## Example 2.17 — Classical decomposition of Hawaiian hotel occupancy

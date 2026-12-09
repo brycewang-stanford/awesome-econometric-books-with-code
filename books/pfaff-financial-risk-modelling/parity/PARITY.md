@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**61 ✅ · 6 ⚠️ · 1 ❌**
+**65 ✅ · 6 ⚠️ · 1 ❌**
 
 ## ch03_financial_data
 
@@ -35,6 +35,15 @@ relative differences over the terms of the example (constant included).
 | `ex6_2_es_emp` | Fit | 50 | 2.9e-16 | 0 |  | ✅ |  |
 | `ex6_4_var_nor` | Fit | 161 | 6.0e-16 | 0 |  | ✅ |  |
 | `ex6_4_backtest` | Fit | 3 | 0 | 0 |  | ✅ |  |
+
+## ch07_extreme_values
+
+| Example | Result | Terms | Δb | Δse | N | Status | Note |
+|---|---|---:|---:|---:|---:|:-:|---|
+| `ex7_1_gev` | Fit | 3 | 9.0e-08 | 3.6e-07 | 48 | ✅ |  |
+| `ex7_1_years` | Fit | 3 | 2.3e-07 | 0 |  | ✅ |  |
+| `ex7_3_gpd` | Fit | 2 | 2.6e-07 | 3.2e-07 | 102 | ✅ |  |
+| `ex7_3_risk` | Fit | 4 | 1.2e-07 | 0 |  | ✅ |  |
 
 ## ch08_volatility
 
@@ -108,5 +117,5 @@ relative differences over the terms of the example (constant included).
 | `ex13_11_garch_usd` | Fit | 4 | 6.4e-06 | 5.4e-06 | 520 | ✅ |  |
 | `ex13_11_fcst` | Fit | 7 | 1.1e-05 | 0 |  | ✅ |  |
 | `ex13_14_weekly` | Fit | 19 | 2.8e-16 | 0 |  | ✅ |  |
-| `ex13_15_arima` | Fit | 48 | 5.4e+00 | 0 |  | ❌ | 40 of 48 forecasts agree. StatsPAI difference in 5 windows (HSI_201, SP500_251, GDAX_251, SP500_301, SP500_351): sp.arima stops at a lower local maximum of the ARIMA(1,1,1) likelihood (by 0.13-0.88 log-likelihood units) than Stata's multi-start search, which finds one near phi = -theta, |phi| 0.95-0.997; R's arima stops low too. In 3 windows (HSI_51, FTSE100_301, CAC40_351) Stata's best point has theta = 1 (MA unit root), outside the invertible region sp.arima and R keep to |
+| `ex13_15_arima` | Fit | 48 | 5.4e+00 | 0 |  | ❌ | 40 of 48 forecasts agree. StatsPAI difference in 5 windows (HSI_201, SP500_251, GDAX_251, SP500_301, SP500_351): sp.arima stops at a lower local maximum of the ARIMA(1,1,1) likelihood (by 0.13-0.88 log-likelihood units) than Stata's multi-start search, which finds one near phi = -theta, with abs(phi) 0.95-0.997; R's arima stops low too. In 3 windows (HSI_51, FTSE100_301, CAC40_351) Stata's best point has theta = 1 (MA unit root), outside the invertible region sp.arima and R keep to |
 

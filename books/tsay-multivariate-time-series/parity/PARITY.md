@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**105 ✅ · 0 ⚠️ · 1 ❌**
+**121 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_linear_ts
 
@@ -17,6 +17,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
+| `ex2_1_gamma` | Fit | 12 | 4.6e-16 | 0 |  | ✅ |  |
 | `ex2_3_ls_uk` | Fit | 7 | 1.0e-14 | 7.6e-16 | 123 | ✅ |  |
 | `ex2_3_ls_ca` | Fit | 7 | 1.8e-15 | 1.2e-15 | 123 | ✅ |  |
 | `ex2_3_ls_us` | Fit | 7 | 3.8e-15 | 7.9e-16 | 123 | ✅ |  |
@@ -26,6 +27,12 @@ relative differences over the terms of the example (constant included).
 | `ex2_3_stats` | Fit | 14 | 7.8e-16 | 0 |  | ✅ |  |
 | `ex2_5_varsoc` | Fit | 96 | 9.0e-13 | 0 |  | ✅ |  |
 | `sec2_5_mts` | Fit | 42 | 4.7e-16 | 0 |  | ✅ |  |
+| `ex2_7_mq` | Fit | 46 | 5.2e-15 | 0 |  | ✅ |  |
+| `ex2_8_varchi` | Fit | 6 | 1.1e-14 | 0 |  | ✅ |  |
+| `ex2_8_refvar_uk` | Fit | 7 | 2.6e-05 | 4.0e-05 | 123 | ✅ |  |
+| `ex2_8_refvar_ca` | Fit | 7 | 4.5e-05 | 2.8e-05 | 123 | ✅ |  |
+| `ex2_8_refvar_us` | Fit | 7 | 6.7e-05 | 4.2e-05 | 123 | ✅ |  |
+| `ex2_8_refvar_stats` | Fit | 7 | 2.5e-07 | 0 |  | ✅ |  |
 | `ex2_10_fcast` | Fit | 24 | 5.6e-15 | 0 |  | ✅ |  |
 | `ex2_10_fcast_se` | Fit | 24 | 2.9e-16 | 0 |  | ✅ |  |
 | `ex2_11_oirf_uk_uk` | Fit | 13 | 2.3e-14 | 1.5e-15 |  | ✅ |  |
@@ -60,10 +67,14 @@ relative differences over the terms of the example (constant included).
 | `ex3_5_pce_mts` | Fit | 42 | 9.9e-16 | 0 |  | ✅ |  |
 | `ex3_5_pce_var_pceg` | Fit | 7 | 3.2e-14 | 3.3e-15 | 635 | ✅ |  |
 | `ex3_5_pce_var_dspig` | Fit | 7 | 1.5e-15 | 3.7e-15 | 635 | ✅ |  |
+| `ex3_6_pce_refvar_pceg` | Fit | 7 | 5.8e-07 | 4.5e-06 | 635 | ✅ |  |
+| `ex3_6_pce_refvar_dspig` | Fit | 7 | 6.7e-12 | 5.7e-11 | 635 | ✅ |  |
 | `ex3_8_hs_varsoc` | Fit | 96 | 3.7e-13 | 0 |  | ✅ |  |
 | `ex3_8_hs_mts` | Fit | 42 | 1.3e-16 | 0 |  | ✅ |  |
 | `ex3_8_hs_var_hs` | Fit | 9 | 2.2e-14 | 2.7e-15 | 487 | ✅ |  |
 | `ex3_8_hs_var_mort` | Fit | 9 | 1.7e-14 | 3.3e-15 | 487 | ✅ |  |
+| `ex3_9_hs_refvar_hs` | Fit | 9 | 7.1e-07 | 1.5e-06 | 487 | ✅ |  |
+| `ex3_9_hs_refvar_mort` | Fit | 9 | 8.0e-06 | 2.6e-05 | 487 | ✅ |  |
 
 ## ch05_unit_roots
 
@@ -116,6 +127,8 @@ relative differences over the terms of the example (constant included).
 | `ex6_3_mts` | Fit | 42 | 8.6e-15 | 0 |  | ✅ |  |
 | `ex6_3_varx_Greg` | Fit | 9 | 1.4e-11 | 2.0e-13 | 224 | ✅ |  |
 | `ex6_3_varx_hoil` | Fit | 9 | 2.3e-11 | 2.0e-13 | 224 | ✅ |  |
+| `ex6_3_refvarx_Greg` | Fit | 9 | 1.1e-05 | 1.2e-05 | 224 | ✅ |  |
+| `ex6_3_refvarx_hoil` | Fit | 9 | 4.0e-05 | 8.7e-05 | 224 | ✅ |  |
 | `ex6_4_mlm_Greg` | EconometricResults | 3 | 2.0e-14 | 2.6e-14 | 226 | ✅ |  |
 | `ex6_4_mlm_hoil` | EconometricResults | 3 | 3.1e-14 | 5.8e-14 | 226 | ✅ |  |
 | `ex6_4_res_varsoc` | Fit | 96 | 4.2e-13 | 0 |  | ✅ |  |
@@ -126,8 +139,8 @@ relative differences over the terms of the example (constant included).
 | `ex6_5_var3_ca` | Fit | 10 | 2.8e-11 | 4.6e-09 | 123 | ✅ |  |
 | `ex6_5_var3_us` | Fit | 10 | 6.9e-11 | 4.6e-09 | 123 | ✅ |  |
 | `ex6_6_pca` | Fit | 120 | 1.2e-13 | 0 |  | ✅ |  |
-| `ex6_6_factanal` | Fit | 10 | 5.6e-06 | 0 |  | ✅ |  |
-| `ex6_6_loadings` | Fit | 30 | 4.6e+01 | 0 |  | ❌ | same loadings; sp.factor orders the factors by sum of squared loadings (R's order), Stata by the eigenvalues of Psi^-1/2 R Psi^-1/2: columns 2 and 3 swap |
+| `ex6_6_factanal` | Fit | 10 | 6.6e-07 | 0 |  | ✅ |  |
+| `ex6_6_loadings` | Fit | 30 | 1.5e-05 | 0 |  | ✅ |  |
 | `ex6_7_swfore` | Fit | 5 | 8.3e-15 | 0 |  | ✅ |  |
 
 ## ch07_mvol
@@ -135,10 +148,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex7_1_march_ibmsp` | Fit | 2 | 8.4e-15 | 0 |  | ✅ |  |
+| `ex7_1_march4_ibmsp` | Fit | 6 | 4.0e-14 | 0 |  | ✅ |  |
 | `ex7_2_var1_dec1` | Fit | 4 | 7.4e-14 | 2.8e-15 | 608 | ✅ |  |
 | `ex7_2_var1_dec2` | Fit | 4 | 2.1e-14 | 1.1e-14 | 608 | ✅ |  |
 | `ex7_2_var1_dec5` | Fit | 4 | 5.6e-13 | 8.1e-15 | 608 | ✅ |  |
 | `ex7_2_march` | Fit | 2 | 7.2e-15 | 0 |  | ✅ |  |
+| `ex7_2_march4` | Fit | 6 | 4.7e-13 | 0 |  | ✅ |  |
 | `ex7_6_dccpre_ibm` | Fit | 3 | 2.0e-06 | 3.9e-06 | 612 | ✅ |  |
 | `ex7_6_dccpre_sp` | Fit | 3 | 8.4e-06 | 1.3e-05 | 612 | ✅ |  |
 | `ex7_6_dccpre_ko` | Fit | 3 | 6.6e-06 | 7.1e-06 | 612 | ✅ |  |

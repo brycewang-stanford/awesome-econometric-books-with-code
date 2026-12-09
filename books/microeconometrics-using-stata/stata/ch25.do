@@ -1,7 +1,7 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 25: endogenous treatment,
 * synthetic control, regression discontinuity -- Stata reference run of
-* mus225treatext.do. eregress, synth, ivqte, cdeco and graphs are left out;
-* the random draws come from mus_data.py.
+* mus225treatext.do. eregress, synth, ivqte aai, cdeco and graphs are left
+* out; the random draws come from mus_data.py.
 clear all
 do mus_setup.do
 parity_open ch25
@@ -105,5 +105,12 @@ replace dtreat = 1 if (u1 < 0.1 & margin < 0)
 replace dtreat = 0 if (u2 < 0.4 & margin > 0)
 rdrobust vote margin, c(0) fuzzy(dtreat) all
 prd sec25_7_fuzzy
+
+* 25.12  Unconditional quantile treatment effects (Firpo), SSC ivqte
+use "$mus/mus203mepsmedexp", clear
+drop if ltotexp == .
+ivqte ltotexp (suppins), dummy(white female) continuous(totchr age) ///
+   quantile(0.25(0.25)0.75) variance trim(0.1)
+pex sec25_12_uqte
 
 parity_close

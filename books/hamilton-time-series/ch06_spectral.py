@@ -21,7 +21,7 @@
 # | R (RcompHam94) | StatsPAI | Stata |
 # |---|---|---|
 # | `s.Y.omega`: (1/2π)[γ̂₀ + 2 Σ γ̂ⱼ cos(ωj)] over all T − 1 autocovariances [6.2.5] | `sp.periodogram(x, method="raw", taper=0, detrend="mean", scale="radians")` | Mata port of `spec.pgram` ([`stata/ham_mvspec.do`](stata/ham_mvspec.do)), demeaned, untapered, divided by 2π |
-# | `s.Y.omega.Bartlett`, q = 12 [6.3.15] | no StatsPAI function: NumPy below | — |
+# | `s.Y.omega.Bartlett`, q = 12 [6.3.15] | `sp.periodogram(x, method="lagwindow", window="bartlett", window_lags=12, taper=0, detrend="mean", scale="radians")` | [6.3.15] in Mata from the sample autocovariances |
 # | `spectrum(x, span=10)` and the like | `sp.periodogram(x, method="smoothed", spans=10, taper=0.1, fast=True)` | the same Mata port with `spans(10) taper(0.1)` |
 #
 # **The sample spectrum.** Hamilton's [6.2.5] with all T − 1 sample
@@ -38,10 +38,14 @@
 # (`pergram` gives the raw log periodogram only), so the do-file uses a Mata
 # port of `spec.pgram`.
 #
-# **Not covered.** The Bartlett-window estimates of Figures 6.5 and 6.6
-# ([6.3.15], q = 12): `sp.periodogram` smooths with the modified Daniell
-# kernel only and has no lag-window (Bartlett, Parzen) estimator, so they
-# are computed in NumPy below and not checked. The plots.
+# **Bartlett window.** `sp.periodogram(method="lagwindow")` evaluates the
+# lag-window estimate on its own grid of 500 frequencies, ω = πk/499,
+# k = 0, …, 499, not at the Fourier frequencies 2πj/T where `p167.R`
+# evaluates it; the estimate is the same function of ω, so both sides are
+# compared on StatsPAI's grid. Stata has no lag-window spectral estimator:
+# the do-file evaluates [6.3.15] in Mata from the sample autocovariances.
+#
+# **Not covered.** The plots.
 #
 # Original code for this chapter:
 # [`p167.R`](original/RcompHam94/demo/p167.R), explained in
@@ -100,22 +104,20 @@ print(r_raw.table[["freq", "omega", "spectrum"]].head(8))
 #   1/(2*pi) * (gammas[[1]] + 2*sum((1 - 1:params/(params+1)) * gammas[2:(params+1)] * cos(1:params*omega)))
 # ```
 #
-# StatsPAI has no lag-window estimator, so this is NumPy and is not checked.
+#
+# Stata: [6.3.15] in Mata at the same 500 frequencies (`pbartlett` in the do-file)
 
 
 # %%
 def bartlett(x, q=12):
-    n = len(x)
-    xc = x - x.mean()
-    g = np.array([xc[k:] @ xc[:n - k] / n for k in range(q + 1)])
-    w = 1 - np.arange(1, q + 1) / (q + 1)
-    om = 2 * np.pi / n * np.arange(1, (n - 1) // 2 + 1)
-    return np.array([(g[0] + 2 * (w * g[1:]) @ np.cos(np.arange(1, q + 1) * o)) / (2 * np.pi) for o in om])
+    r = sp.periodogram(x, method="lagwindow", window="bartlett", window_lags=q, taper=0, detrend="mean",
+                       scale="radians")
+    return vector("s", r.table["spectrum"].to_numpy())
 
 
-bartlett_growth = bartlett(logdiff)
-bartlett_year = bartlett(yeardiff)
-print(np.round(bartlett_growth[:8], 4), np.round(bartlett_year[:8], 4), sep="\n")
+ex6_167_bartlett_growth = bartlett(logdiff)
+ex6_167_bartlett_year = bartlett(yeardiff)
+print(ex6_167_bartlett_growth.params.head(8).round(4), ex6_167_bartlett_year.params.head(8).round(4), sep="\n")
 
 # %% [markdown]
 # ## `spectrum()` with modified Daniell smoothing

@@ -11,7 +11,6 @@ pex ex5_3_first
 test motheduc fatheduc huseduc
 psc ex5_3_firstF r(F)
 ivregress 2sls lwage exper expersq (educ = fatheduc huseduc motheduc), small
-endoglast
 pex ex5_3_iv
 reg lwage exper expersq educ
 pex ex5_3_ols
@@ -20,13 +19,11 @@ pex ex5_3_ols
 ivregress 2sls lwage exper expersq kidslt6 kidsge6 (educ = fatheduc huseduc motheduc), small
 test kidslt6 kidsge6
 psc ex5_4_f r(F)
-endoglast
 pex ex5_4_iv
 
 * Example 5.5  Multiple indicators: KWW as instrument for IQ
 use "$wcs/nls80", clear
 ivregress 2sls lwage exper tenure married south urban black educ (iq = kww), small
-endoglast
 pex ex5_5
 
 parity_close

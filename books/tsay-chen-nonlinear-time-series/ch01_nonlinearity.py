@@ -18,15 +18,16 @@
 #
 # | R (book) | StatsPAI | Stata |
 # |---|---|---|
-# | `Keenan.test(x, m)` (TSA) | OLS AR(m) without a constant, then its squared fitted values added (`sp.regress`, `sp.test`; helper `keenan`) | `regress ..., noconstant`, `predict`, `regress`, `test` |
-# | `Tsay.test(x, m)` (TSA) | OLS AR(m) plus the cross products of the lags, joint F (`sp.regress`, `sp.test`; helper `tsay_f`) | `regress`, `test` |
+# | `Keenan.test(x, m)` (TSA) | `sp.keenan_test(x, order=m, constant=False)` | `regress ..., noconstant`, `predict`, `regress`, `test` |
+# | `Tsay.test(x, m)` (TSA) | `sp.tsay_test(x, order=m)` | `regress`, `test` |
 # | Engle's ARCH test by `lm` + `anova` | `sp.regress` of the squared returns on 10 lags, overall F | `regress` |
 #
-# Neither StatsPAI nor Stata has these nonlinearity tests as commands; both
-# are built here from OLS regressions exactly as TSA's code builds them
-# (TSA's `Keenan.test` fits the AR *without* a constant and rescales the
-# F statistic to N - 2m - 2 degrees of freedom; `Tsay.test` is the partial
-# F of the cross products in a regression with a constant).
+# StatsPAI has both tests (`sp.keenan_test`, `sp.tsay_test`); Stata has no
+# command for them, so the Stata side builds them from OLS regressions as
+# TSA's code does. TSA's `Keenan.test` fits the AR *without* a constant and
+# rescales the F statistic to N - 2m - 2 degrees of freedom
+# (`constant=False`; StatsPAI's default keeps the constant); `Tsay.test` is
+# the partial F of the cross products in a regression with a constant.
 #
 # **How the numbers compare with the book's.** On the posted
 # `m-precipitationLondon.txt` the Keenan statistic is the book's (29.23,
@@ -52,7 +53,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from nts_data import read
-from ntsfit import keenan, tsay_f, lagmat, scalars
+from ntsfit import lagmat, scalars
 
 unrate = read("q-unrate").V1.to_numpy()
 
@@ -64,7 +65,8 @@ unrate = read("q-unrate").V1.to_numpy()
 # ```
 
 # %%
-ex1_4_keenan_unrate = keenan(unrate, 5)
+k = sp.keenan_test(unrate, order=5, constant=False)
+ex1_4_keenan_unrate = scalars(F=k.statistic, p=k.pvalue, N=k.n_obs)
 print(ex1_4_keenan_unrate)
 
 # %% [markdown]
@@ -75,7 +77,8 @@ print(ex1_4_keenan_unrate)
 # ```
 
 # %%
-ex1_5_tsay_unrate = tsay_f(unrate, 5)
+ts = sp.tsay_test(unrate, order=5)
+ex1_5_tsay_unrate = scalars(F=ts.statistic, p=ts.pvalue, N=ts.n_obs)
 print(ex1_5_tsay_unrate)
 
 # %% [markdown]

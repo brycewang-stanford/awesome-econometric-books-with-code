@@ -47,11 +47,10 @@ rhs = "park_extra_magic_morning + regular + value + park_close + park_temperatur
 # ## Clone, predict, average
 #
 # For the ATT and ATU, `newdata` holds only exposed (or only unexposed)
-# days. There the contrast is given as `variables={t: [0, 1]}`: with the
-# bare variable name, `sp.avg_comparisons` sees a single value in `newdata`,
-# treats the exposure as continuous and compares `x + 1` with `x` (2 with 1
-# for the exposed days), which is wrong for a logistic model
-# (StatsPAI-problems report); R decides from the model's data.
+# days. The contrast is spelled out as `variables={t: [0, 1]}`. (StatsPAI
+# 1.47.0 read the bare variable name from `newdata`, saw a single value and
+# compared 2 with 1 for the exposed days; from 1.48.0 it decides from the
+# model's data, as R does, and the bare name gives the same numbers.)
 #
 # ```stata
 # regress wait_minutes_posted_avg i.park_extra_magic_morning regular value park_close park_temperature_high
@@ -97,9 +96,8 @@ print(ex13_4.params.to_dict())
 # without Extra Magic Mornings, and their risk difference, risk ratio
 # (`comparison = "lnratioavg"`) and odds ratio (`"lnoravg"`), the RD for the
 # exposed and the unexposed, and the baseline probability
-# (`avg_predictions`). StatsPAI's `avg_comparisons` has no `"lnoravg"`, so
-# the odds ratio is computed from the two average predictions, without a
-# standard error.
+# (`avg_predictions`). `comparison="lnratioavg"` and `"lnoravg"` give the
+# log risk ratio and log odds ratio with delta-method standard errors.
 #
 # ```stata
 # logit wait_over_60 i.park_extra_magic_morning regular value park_close park_temperature_high
@@ -121,7 +119,8 @@ ex13_7 = comp(sp.avg_comparisons(ex13_5, variables=t),
               sp.avg_comparisons(ex13_5, variables={t: [0, 1]}, newdata=d[d[t] == 0]),
               sp.avg_predictions(ex13_5, variables={t: [0]}))
 ex13_8 = comp(sp.avg_comparisons(ex13_5, variables=t, comparison="lnratioavg"))
-print("RR", np.exp(ex13_8.params.iloc[0]), "OR", ex13_6.params["odds_ratio"])
+ex13_8_lnor = comp(sp.avg_comparisons(ex13_5, variables=t, comparison="lnoravg"))
+print("RR", np.exp(ex13_8.params.iloc[0]), "OR", np.exp(ex13_8_lnor.params.iloc[0]))
 
 # %% [markdown]
 # ## A continuous exposure: the posted wait at 8 AM

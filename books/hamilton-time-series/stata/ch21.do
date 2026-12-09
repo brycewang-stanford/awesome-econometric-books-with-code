@@ -25,13 +25,24 @@ local b0 = _b[_cons]
 local b1 = _b[L.y]
 local s2 = e(rmse)^2
 
-arch y, ar(1) arch(1/2) $tight
-parch ex21_660_arch2
-psc ex21_660_arch2_ll e(ll)
+* regression form, as RcompHam94 (y on a constant and L.y)
+arch y L.y, arch(1/2) $tight
+parch ex21_660_arch2_reg
+psc ex21_660_arch2_reg_ll e(ll)
+arch y L.y, arch(1/2) technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(100) vce(robust)
+parch ex21_660_arch2_reg_robust
+
+* AR(1) disturbance form. From Stata's default start Newton-Raphson stops at a lower
+* local maximum (ll -206.512); started from Stata's own fit with alpha1 + alpha2 = 1
+* it reaches the maximum (ll -202.422).
 constraint define 9 [ARCH]L.arch + [ARCH]L2.arch = 1
 arch y, ar(1) arch(1/2) constraints(9) $tight
 pnum ex21_660_arch2_boundary mu _b[y:_cons] ar1 _b[ARMA:L.ar] alpha1 _b[ARCH:L.arch] alpha2 _b[ARCH:L2.arch] omega _b[ARCH:_cons] ll e(ll)
-arch y, ar(1) arch(1/2) technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(100) vce(robust)
+matrix b9 = e(b)
+arch y, ar(1) arch(1/2) from(b9) $tight
+parch ex21_660_arch2
+psc ex21_660_arch2_ll e(ll)
+arch y, ar(1) arch(1/2) from(b9) technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(100) vce(robust)
 parch ex21_660_arch2_robust
 
 * GMM with the moments of p. 664 (exactly identified), t = 4..552

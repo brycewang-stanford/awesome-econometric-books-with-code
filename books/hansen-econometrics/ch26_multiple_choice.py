@@ -18,9 +18,9 @@
 # [`stata/ch26.do`](stata/ch26.do) runs the author's `chapter26.do`;
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
-# Left out: the marginal effects with respect to another alternative's cost
-# (`margins, alternative()`, no StatsPAI equivalent) and the mixed logit
-# (simulated likelihood: the two programs use different draws).
+# Left out: the marginal effects after the multinomial probits (`sp.margins`
+# does not take an `sp.mprobit` result, and Stata simulates them) and the
+# mixed logit (simulated likelihood: the two programs use different draws).
 #
 # Original code for this chapter: [`chapter26.do`](original/chapter26.do) and
 # the figure programs [`figure26_*.R`](original/)
@@ -39,7 +39,6 @@ k["alt"] = k.alternative.map(ALT)
 for a, n in [(2, "air"), (3, "bus"), (4, "car")]:
     k[f"{n}_income"] = k.income * (k.alternative == a)
     k[f"{n}_urban"] = k.urban * (k.alternative == a)
-    k[f"{n}_cons"] = (k.alternative == a).astype(float)
 
 
 def pick(r, src, names):
@@ -52,15 +51,37 @@ order = ["cost", "intime"] + [f"{n}:{v}" for n in ["air", "bus", "car"] for v in
 # %% [markdown]
 # ## Conditional logit
 #
-# `cmclogit` with case variables is `clogit` with alternative constants and
-# their interactions with income and urban.
+# ```stata
+# cmset case alternative
+# cmclogit choice cost intime, basealternative(train) casevars(income urban)
+# ```
+#
+# `sp.clogit(alt=, case_vars=, base=)` adds the alternative constants and
+# their interactions with the case variables, as `cmclogit` does.
 
 # %%
-x = ["cost", "intime"] + [f"{n}_{v}" for n in ["air", "bus", "car"] for v in ["income", "urban", "cons"]]
-cl = sp.clogit("choice ~ " + " + ".join(x), data=k, group="case")
+cl = sp.clogit("choice ~ cost + intime", data=k, group="case", alt="alternative", case_vars=["income", "urban"],
+               base=1)
 print(cl.summary())
+x = ["cost", "intime"] + [f"{a}:{v}" for a in ["2.0", "3.0", "4.0"] for v in ["income", "urban", "Intercept"]]
 sec26_9_cmclogit = pick(cl, x, order)
 sec26_9_cmclogit_ll = cl.model_info.get("log_likelihood", cl.model_info.get("ll"))
+
+# %% [markdown]
+# The effect of each alternative's cost and travel time on the probability
+# of choosing the train, averaged over the travellers:
+#
+# ```stata
+# margins, dydx(cost) outcome(train) alternative(train)
+# margins, dydx(cost) outcome(train) alternative(air)     // ... car, and intime
+# ```
+
+# %%
+me = sp.margins(cl, data=k, variables=["cost", "intime"])
+me = me[(me.outcome == 1) & me.alternative.isin([1, 2, 4])]
+names = [f"{v}_{ALT[int(a)]}" for v, a in zip(me.variable, me.alternative)]
+sec26_9_cmclogit_margins = Fit(pd.Series(me["dy/dx"].to_numpy(), index=names), pd.Series(me.se.to_numpy(), index=names))
+print(sec26_9_cmclogit_margins)
 
 # %% [markdown]
 # ## Nested logit

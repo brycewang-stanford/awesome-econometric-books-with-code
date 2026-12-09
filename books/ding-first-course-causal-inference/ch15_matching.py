@@ -84,22 +84,14 @@ print(m_cps.estimate, m_cps.se, m_cps_iid.se)
 # ### The matched pairs
 #
 # The book regresses the within-pair differences of the outcome on a constant
-# and on the within-pair differences of the covariates. `sp.match` does not
-# return the matched sets, so they are found here: for every treated unit the
-# control(s) at the smallest inverse-variance-weighted distance, ties kept
-# (Stata: `teffects nnmatch ..., generate(nn)`).
+# and on the within-pair differences of the covariates. `sp.match` stores
+# the matched sets in `model_info["matches"]` (one row per treated unit and
+# matched control, ties kept; Stata: `teffects nnmatch ..., generate(nn)`).
 
 # %%
 X = cps[x_cps].to_numpy(float)
-w = 1 / X.var(axis=0, ddof=1)
 treated = np.flatnonzero(cps["treat"] == 1)
-controls = np.flatnonzero(cps["treat"] == 0)
-pairs = []
-for i in treated:
-    d = ((X[controls] - X[i]) ** 2 * w).sum(axis=1)
-    for j in controls[d <= d.min() * (1 + 1e-12)]:
-        pairs.append((i, j))
-pairs = np.array(pairs)
+pairs = m_cps.model_info["matches"][["unit", "match"]].to_numpy()
 print(len(pairs), "matched pairs for", len(treated), "treated units")
 
 y = cps["re78"].to_numpy()

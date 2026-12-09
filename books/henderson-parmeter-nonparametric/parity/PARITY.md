@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**66 ✅ · 0 ⚠️ · 2 ❌**
+**67 ✅ · 0 ⚠️ · 2 ❌**
 
 ## ch01_introduction
 
@@ -15,6 +15,7 @@ relative differences over the terms of the example (constant included).
 | `sec1_1_co2_2005` | Fit | 152 | 4.8e-08 | 0 |  | ✅ |  |
 | `sec1_2_ols` | EconometricResults | 3 | 1.2e-13 | 1.3e-13 | 205 | ✅ |  |
 | `sec1_2_lcls` | Fit | 205 | 2.8e-15 | 0 |  | ✅ |  |
+| `sec1_3_lscv_bw` | scalar | 1 | 5.6e-06 |  |  | ✅ |  |
 | `sec1_3_llls` | Fit | 546 | 3.8e-08 | 0 |  | ✅ |  |
 | `sec1_3_boot_se` | Fit | 546 | 1.7e-06 | 0 |  | ✅ |  |
 
@@ -73,8 +74,8 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex5_2_cd` | _NLSResults | 3 | 2.0e-07 | 1.0e-06 | 1244 | ✅ |  |
-| `ex5_2_ces` | _NLSResults | 4 | 5.2e+00 | 1.0e+00 | 1244 | ❌ | neither program reaches the least-squares minimum (SSR 588.47 at delta = 1 - 2e-8, rho = 16.19, found with scipy least_squares): from the same start Stata's nl stops at a local minimum with rho = -3.92 (SSR 930.64), sp.nls stops on the flat ridge at rho = 10.65 (SSR 591.40) without a warning |
-| `ex5_2_ces_ssr` | scalar | 1 | 3.7e-01 |  |  | ❌ | neither program reaches the least-squares minimum (SSR 588.47 at delta = 1 - 2e-8, rho = 16.19, found with scipy least_squares): from the same start Stata's nl stops at a local minimum with rho = -3.92 (SSR 930.64), sp.nls stops on the flat ridge at rho = 10.65 (SSR 591.40) without a warning |
+| `ex5_2_ces` | _NLSResults | 4 | 5.2e+00 | 1.0e+00 | 1244 | ❌ | Stata stops short: from the same start Stata's nl stops at a local minimum with rho = -3.92 (SSR 930.64); StatsPAI 1.48.0's sp.nls reaches the least-squares minimum on the flat ridge (SSR 588.469, delta = 1 - 2e-8, rho = 16.47) and warns that it has not converged (relative offset 7e-4) |
+| `ex5_2_ces_ssr` | scalar | 1 | 3.7e-01 |  |  | ❌ | Stata stops short: from the same start Stata's nl stops at a local minimum with rho = -3.92 (SSR 930.64); StatsPAI 1.48.0's sp.nls reaches the least-squares minimum on the flat ridge (SSR 588.469, delta = 1 - 2e-8, rho = 16.47) and warns that it has not converged (relative offset 7e-4) |
 | `ex5_2_gq` | EconometricResults | 6 | 2.8e-13 | 5.6e-14 | 1244 | ✅ |  |
 | `ex5_2_gl` | EconometricResults | 4 | 1.1e-13 | 1.7e-14 | 1244 | ✅ |  |
 | `ex5_2_gq_shares` | Fit | 12 | 3.4e-11 | 0 |  | ✅ |  |

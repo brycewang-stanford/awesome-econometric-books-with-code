@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**110 ✅ · 0 ⚠️ · 0 ❌**
+**112 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_finite_sample
 
@@ -70,6 +70,7 @@ relative differences over the terms of the example (constant included).
 | `ex3_1_liml` | EconometricResults | 13 | 4.4e-08 | 1.1e-08 | 758 | ✅ |  |
 | `ex3_1_gmm_s` | EconometricResults | 13 | 2.1e-10 | 3.0e-11 | 758 | ✅ |  |
 | `ex3_1_c` | scalar | 1 | 3.1e-11 |  |  | ✅ |  |
+| `ex3_1_c_orthog` | scalar | 1 | 2.9e-13 |  |  | ✅ |  |
 | `sec3_9_vig1` | EconometricResults | 9 | 6.8e-13 | 2.0e-13 | 758 | ✅ |  |
 | `sec3_9_vig2` | EconometricResults | 10 | 7.8e-13 | 2.1e-13 | 758 | ✅ |  |
 | `sec3_9_vig3` | EconometricResults | 10 | 6.5e-12 | 1.5e-12 | 758 | ✅ |  |
@@ -81,10 +82,10 @@ relative differences over the terms of the example (constant included).
 | `sec4_7_summ` | Fit | 16 | 2.0e-16 | 1.5e-16 |  | ✅ |  |
 | `sec4_7_sur` | Fit | 8 | 2.6e-12 | 8.3e-14 | 99 | ✅ |  |
 | `sec4_7_isur` | Fit | 8 | 2.6e-12 | 8.3e-14 | 99 | ✅ |  |
-| `sec4_7_sur_r` | Fit | 8 | 6.9e-08 | 5.6e-10 | 99 | ✅ |  |
-| `sec4_7_gamma33` | scalar | 1 | 9.4e-09 |  |  | ✅ |  |
-| `sec4_7_gamma33_se` | scalar | 1 | 4.4e-11 |  |  | ✅ |  |
-| `sec4_7_eta` | Fit | 3 | 3.4e-07 | 0 |  | ✅ |  |
+| `sec4_7_sur_r` | Fit | 8 | 9.1e-13 | 9.6e-14 | 99 | ✅ |  |
+| `sec4_7_gamma33` | scalar | 1 | 3.4e-14 |  |  | ✅ |  |
+| `sec4_7_gamma33_se` | scalar | 1 | 2.9e-14 |  |  | ✅ |  |
+| `sec4_7_eta` | Fit | 3 | 3.0e-12 | 0 |  | ✅ |  |
 | `sec4_7_pooled_cov` | Fit | 6 | 4.2e-15 | 0 |  | ✅ |  |
 | `ex4_1_3sls` | SURResult | 14 | 1.6e-11 | 5.9e-13 | 758 | ✅ |  |
 | `ex4_1_gmm` | EconometricResults | 14 | 3.9e-06 | 4.2e-08 | 758 | ✅ |  |
@@ -119,10 +120,11 @@ relative differences over the terms of the example (constant included).
 | `sec6_8_yen_wald` | scalar | 1 | 2.9e-15 |  |  | ✅ |  |
 | `sec6_8_dm_wald` | scalar | 1 | 5.9e-15 |  |  | ✅ |  |
 | `sec6_8_pound_wald` | scalar | 1 | 1.7e-15 |  |  | ✅ |  |
-| `sec6_8_yen_trunc` | Fit | 2 | 4.2e-16 | 2.5e-14 | 778 | ✅ |  |
-| `sec6_8_dm_trunc` | Fit | 2 | 5.9e-16 | 4.1e-14 | 778 | ✅ |  |
-| `sec6_8_pound_trunc` | Fit | 2 | 4.4e-16 | 1.6e-14 | 778 | ✅ |  |
+| `sec6_8_yen_trunc` | EconometricResults | 2 | 4.2e-16 | 2.5e-14 | 778 | ✅ |  |
+| `sec6_8_dm_trunc` | EconometricResults | 2 | 5.9e-16 | 4.2e-14 | 778 | ✅ |  |
+| `sec6_8_pound_trunc` | EconometricResults | 2 | 4.4e-16 | 1.6e-14 | 778 | ✅ |  |
 | `sec6_8_vig` | EconometricResults | 2 | 9.3e-16 | 1.6e-16 | 778 | ✅ |  |
+| `sec6_8_vig_qs` | EconometricResults | 2 | 9.3e-16 | 3.5e-15 | 778 | ✅ |  |
 
 ## ch09_unit_roots
 

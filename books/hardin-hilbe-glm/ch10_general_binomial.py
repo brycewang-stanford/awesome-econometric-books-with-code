@@ -21,13 +21,13 @@
 # |---|---|
 # | `glm ..., family(binomial) link(probit)` | `sp.glm(..., family="binomial", link="probit")` |
 # | `glm ..., family(binomial) link(cloglog)` | `sp.glm(..., family="binomial", link="cloglog")` |
-# | `glm ..., family(binomial) link(loglog)` | no log-log link in `sp.glm`: the clog-log model of 1 − y, with the signs of the coefficients reversed |
+# | `glm ..., family(binomial) link(loglog)` | `sp.glm(..., family="binomial", link="loglog")` (StatsPAI 1.48.0) |
 # | `glm damage ..., family(binomial examine)` | `sp.glm("cbind(damage, undamaged) ~ ...", family="binomial")` |
 #
 # The log-log model, Pr(y = 1) = exp(−exp(−η)), is the complementary
-# log-log model of the other outcome: Pr(y = 0) = 1 − exp(−exp(−η)). Fitting
-# `sp.glm(..., link="cloglog")` to 1 − y gives −β with the same standard
-# errors, deviance and likelihood.
+# log-log model of the other outcome: Pr(y = 0) = 1 − exp(−exp(−η)).
+# StatsPAI 1.48.0 has the link itself (`link="loglog"`); through 1.47 it
+# was fitted as the clog-log model of 1 − y with the signs reversed.
 #
 # **Not covered:** the plots of the link functions; generalized binomial
 # regression (`ml model d0 gbinreg_ll`, Famoye's model, and the
@@ -62,18 +62,16 @@ fit.summary()
 # %% [markdown]
 # ## 10.4 The clog-log and log-log models
 #
-# The log-log model of the heart data (as the clog-log model of survival),
-# then the Warsaw data under four links.
+# The log-log model of the heart data, then the Warsaw data under four
+# links.
 
 # %%
-heart["alive"] = 1 - heart["death"]
-fit = sp.glm("alive ~ " + x, data=heart, family="binomial", link="cloglog")
-ex10_4_loglog = gfit(fit, negate=True)
+fit = sp.glm("death ~ " + x, data=heart, family="binomial", link="loglog")
+ex10_4_loglog = gfit(fit)
 w = "cbind(menarche, notmen) ~ age"
 ex10_4_warsaw_logit = gfit(sp.glm(w, data=warsaw, family="binomial"), ll=False)
 ex10_4_warsaw_probit = gfit(sp.glm(w, data=warsaw, family="binomial", link="probit"), ll=False)
-ex10_4_warsaw_loglog = gfit(sp.glm("cbind(notmen, menarche) ~ age", data=warsaw, family="binomial",
-                                   link="cloglog"), ll=False, negate=True)
+ex10_4_warsaw_loglog = gfit(sp.glm(w, data=warsaw, family="binomial", link="loglog"), ll=False)
 ex10_4_warsaw_cloglog = gfit(sp.glm(w, data=warsaw, family="binomial", link="cloglog"), ll=False)
 fit.summary()
 

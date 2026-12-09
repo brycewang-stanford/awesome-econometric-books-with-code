@@ -9,11 +9,9 @@ The book's R examples, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 99 results; 75 identical, 5 within 1e-2, 13 MCMC
-posteriors within Monte Carlo error, 6 differ (each one explained: 4 are
-StatsPAI problems — the zero-inflated negative binomial stops at a lower
-local maximum, and 1.47.0's Brant test, fixed on StatsPAI's main branch —
-and 2 are Stata MCMC chains that do not mix).** Full report:
+**Parity with Stata: 103 results; 83 identical, 5 within 1e-2, 13 MCMC
+posteriors within Monte Carlo error, 2 differ (both are Stata MCMC chains
+that do not mix).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -28,8 +26,7 @@ The data go to `~/.cache/hrpa-data` (or `$HRPA_CACHE`). `python hrpa_data.py`
 also writes CSV copies of the data and of the subsamples of the Bayesian
 chapters to `<cache>/csv`, which the Stata reference runs in [`stata/`](stata/)
 read (`cd stata; stata-mp -b do ch05.do`). [`mpfit.py`](mpfit.py) holds the
-small helpers shared by the chapters (several numbers as one example, the
-pseudo-R² measures).
+small helpers shared by the chapters (several numbers as one example).
 
 ## Chapters
 
@@ -40,11 +37,11 @@ pseudo-R² measures).
 | 4 | [Linear regression](ch04_linear_regression.py) | [ipynb](notebooks/ch04_linear_regression.ipynb) | [do](stata/ch04.do) | 12/12 ✅ |
 | 5 | [Binomial logistic regression](ch05_binomial_logistic.py) | [ipynb](notebooks/ch05_binomial_logistic.ipynb) | [do](stata/ch05.do) | 7/7 ✅ |
 | 6 | [Multinomial logistic regression](ch06_multinomial.py) | [ipynb](notebooks/ch06_multinomial.ipynb) | [do](stata/ch06.do) | 8/8 ✅ |
-| 7 | [Proportional odds logistic regression](ch07_ordinal.py) | [ipynb](notebooks/ch07_ordinal.ipynb) | [do](stata/ch07.do) | 7 ✅ · 1 ❌ |
-| 8 | [Count outcomes: Poisson, negative binomial, zero-inflated](ch08_count.py) | [ipynb](notebooks/ch08_count.ipynb) | [do](stata/ch08.do) | 8 ✅ · 3 ❌ |
+| 7 | [Proportional odds logistic regression](ch07_ordinal.py) | [ipynb](notebooks/ch07_ordinal.ipynb) | [do](stata/ch07.do) | 8/8 ✅ |
+| 8 | [Count outcomes: Poisson, negative binomial, zero-inflated](ch08_count.py) | [ipynb](notebooks/ch08_count.ipynb) | [do](stata/ch08.do) | 13 ✅ · 1 ⚠️ |
 | 9 | [Explicit and latent hierarchy: mixed models, CFA and SEM](ch09_hierarchical.py) | [ipynb](notebooks/ch09_hierarchical.ipynb) | [do](stata/ch09.do) | 6 ✅ · 4 ⚠️ |
 | 10 | [Survival analysis](ch10_survival.py) | [ipynb](notebooks/ch10_survival.ipynb) | [do](stata/ch10.do) | 4/4 ✅ |
-| 11 | [Power analysis](ch11_power.py) | [ipynb](notebooks/ch11_power.ipynb) | [do](stata/ch11.do) | 4 ✅ · 1 ⚠️ |
+| 11 | [Power analysis](ch11_power.py) | [ipynb](notebooks/ch11_power.ipynb) | [do](stata/ch11.do) | 6/6 ✅ |
 | 12 | [Bayesian inference](ch12_bayesian_inference.py) | [ipynb](notebooks/ch12_bayesian_inference.ipynb) | [do](stata/ch12.do) | 1/1 ✅ |
 | 13 | [Bayesian linear regression](ch13_bayesian_linear.py) | [ipynb](notebooks/ch13_bayesian_linear.ipynb) | [do](stata/ch13.do) | 2 ✅ · 5 🎲 |
 | 14 | [Other Bayesian regression models](ch14_other_bayesian.py) | [ipynb](notebooks/ch14_other_bayesian.ipynb) | [do](stata/ch14.do) | 5 ✅ · 5 🎲 · 2 ❌ |
@@ -55,16 +52,10 @@ Chapters 1 (the importance of regression in people analytics) and 16
 
 What the differences are:
 
-- ❌ `ex8_7`, `ex8_7_inflate`, `ex8_7_alpha`: **StatsPAI difference** —
-  `sp.zinb` stops at a lower local maximum of the zero-inflated negative
-  binomial likelihood (−2811.6132 against Stata's −2811.3288); the
-  inflation equation differs completely, the count equation in the third
-  digit. Stata, started from StatsPAI's estimates, stays there, so both
-  points are maxima.
-- ❌ `ex7_5`: **StatsPAI difference** — 1.47.0's `brant_test` after
-  `sp.ologit` is not Brant's test (omnibus χ² 5.30 against 14.16 from
-  Stata's and R's `brant`); StatsPAI's changelog records the fix on its
-  main branch, not yet released.
+- ⚠️ `ex8_7_inflate`: the zero-inflated negative binomial now reaches
+  Stata's maximum (log likelihood −2811.3288); the inflation equation is
+  flat there (the SE of `is_manager` is 1.65) and the two optimizers stop
+  about 3e-4 apart on it. The count equation and α agree to 2e-5.
 - ❌ `ex14_3`, `ex14_7_var`: **Stata's MCMC chains** — `bayes: ologit`
   mixes poorly even in blocks with 50,000 draws (efficiency 0.002), and
   `bayes: melogit`'s random-intercept variance stays near 0.04 although
@@ -76,8 +67,6 @@ What the differences are:
 - ⚠️ `ex9_6_paths`: the eight structural coefficients agree to about 3e-7
   in absolute terms; the relative gap of 1.2e-4 is on the near-zero `Eco`
   path (0.0018), at the optimisers' tolerance.
-- ⚠️ `ex11_5`: **StatsPAI difference** — `sp.power_ols` uses a normal
-  approximation; WebPower and Stata use the exact noncentral F (2e-4 apart).
 - 🎲 the Bayesian models (chapters 13–15): posterior means within three
   Monte Carlo standard errors of Stata's; the maximum-likelihood fits on the
   same samples (added, ✅) anchor them, and so does the conjugate normal
@@ -89,26 +78,25 @@ What the differences are:
 |---|---|---|
 | `relevel(product, ref = "A")`; `multinom(...)` | `sp.mlogit(..., base=0)` | `base` is the position of the reference outcome among the sorted outcomes |
 | `polr(...)$zeta` | the `/cut1`, `/cut2` terms of `sp.ologit` | same sign convention as `polr` and Stata |
-| `DescTools::PseudoR2(..., c("McFadden", "CoxSnell", "Nagelkerke", "Tjur"))` | `mpfit.pseudo_r2` from `.diagnostics` | StatsPAI reports McFadden's only |
+| `DescTools::PseudoR2(..., c("McFadden", "CoxSnell", "Nagelkerke", "Tjur"))` | `sp.fitstat(...)`: `r2_mcfadden`, `r2_ml`, `r2_cu`, `r2_tjur` | SPost's names: Cox–Snell is the ML R², Nagelkerke the Cragg–Uhler R² |
 | `glm(..., family = "quasipoisson")` | `sp.glm(..., family="poisson", scale="x2")` | |
-| `zeroinfl(y ~ x \| z)` | `sp.zip_model` / `sp.zinb(..., inflate=[...])` | 1.47.0 takes column names only, not `C()` |
+| `zeroinfl(y ~ x \| z)` | `sp.zip_model` / `sp.zinb(..., inflate=[...])` | |
+| `AER::dispersiontest(m)`, `performance::check_zeroinflation(m)` | `sp.dispersiontest(m)`, `sp.check_zeroinflation(m)` | Stata has no command; the do-file computes both from their definitions |
 | `survfit(Surv(month, left) ~ g)` | `sp.kaplan_meier(..., conf_type="log")` | R's intervals are on the log scale, StatsPAI's and Stata's default on log–log |
 | `coxph(...)` | `sp.cox("month + left ~ ...")` | Efron ties, as `coxph`; Stata needs `efron` |
 | `cox.zph(m)` | `.ph_test()` (R's score test); `.ph_test(method="approx")` | Stata's `estat phtest` is the older approximation, which is what is compared |
 | `lavaan::cfa`, `lavaan::sem` | `sp.path_analysis(model, data)` in lavaan syntax | the fit measures are in `.fit`, the parameter table in `.params` |
 | `wp.t(d = 0.5, p = 0.8, type = "paired")` | `sp.power_ttest(delta=0.5, power=0.8, type="paired")` | `params["n_exact"]` is WebPower's real-valued n |
+| `wp.correlation(n, r = 0.3)` | `sp.power_onecorrelation(n=..., effect_size=0.3)` | Stata `power onecorrelation` |
 | `dagitty::adjustmentSets(dag)` | `sp.dag(...).adjustment_sets("Test", "Hire")` | |
 | `brm(..., family = cumulative())` | `sp.bayes_regress(..., model="ologit", cut_prior_var=1e4)` | StatsPAI's cut-point prior is on −cut1 and log(cut2 − cut1); the do-file writes the same prior with `logdensity()` |
 | `brm(...)` default priors, samples from `set.seed(123)` | N(0, 10,000) priors; NumPy subsamples (`hrpa_data.draws`) | R's sampler cannot be reproduced in Python; the posteriors differ from the book's printed ones |
 
-Not covered (no StatsPAI counterpart, listed in the notes on StatsPAI):
-the Cox–Snell, Nagelkerke and Tjur pseudo-R² as StatsPAI output (computed
-by hand instead); the Lipsitz and Pulkstenis–Robinson tests of ordinal
-models; `AER::dispersiontest` (on StatsPAI's main branch, unreleased) and
-`check_zeroinflation`; profile-likelihood confidence intervals (Wald
-intervals are compared); the power of a correlation test (`wp.correlation`)
-and of a logistic regression (`wp.logistic`); the Bayes-factor tests of
-Chapter 12 (`ttestBF`, `correlationBF`, `contingencyTableBF`); the Bayesian
+Not covered (no StatsPAI counterpart in StatsPAI 1.48.0): the Lipsitz
+and Pulkstenis–Robinson tests of ordinal models; profile-likelihood
+confidence intervals (Wald intervals are compared); the power of a
+logistic regression (`wp.logistic`); the Bayes-factor tests of Chapter 12
+(`ttestBF`, `correlationBF`, `contingencyTableBF`); the Bayesian
 multinomial (`categorical()`), adjacent-category (`acat()`) and Cox models
 of Chapter 14; the shared-frailty and stratified survival models fitted
 with `frailtypack::frailtyPenal` (penalised-spline baseline, in neither

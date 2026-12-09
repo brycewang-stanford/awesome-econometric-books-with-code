@@ -191,14 +191,9 @@ for k in range(1, 5):
     # month before the window supplies the first lags (Stata's L. operator).
     eqs = ["dp", "du", "dlnemp"]
     vdata = cs.loc[max(train.index.min() - 1, 0):train.index.max()].dropna(subset=eqs)
-    B = sp.var(vdata, variables=eqs, lags=1, exog=mo).params
-    state = dict(zip(eqs, train[eqs].iloc[-1]))
-    path = []
-    for _, row in test.iterrows():
-        state = {eq: B[f"{eq}:_cons"] + sum(B[f"{eq}:L1.{c}"] * state[c] for c in eqs)
-                 + sum(B[f"{eq}:{c}"] * row[c] for c in mo) for eq in eqs}
-        path.append(state["dp"])
-    rmse[f"M7_f{k}"] = np.sqrt(((p_test - rebuild(last_p, np.array(path))) ** 2).mean())
+    # Stata: forecast solve (forecast exogenous mo2-mo12): the test year's month dummies as exog=
+    fc = sp.var(vdata, variables=eqs, lags=1, exog=mo).forecast(len(test), exog=test[mo])
+    rmse[f"M7_f{k}"] = np.sqrt(((p_test - rebuild(last_p, fc["dp"].to_numpy())) ** 2).mean())
 for m in range(1, 8):
     rmse[f"M{m}_cv"] = np.sqrt(np.mean([rmse[f"M{m}_f{k}"] ** 2 for k in range(1, 5)]))
 ex18_2_cv = scalars(**rmse)
@@ -225,9 +220,9 @@ ax.legend()
 plt.show()
 
 # %%
-_arima = ("ARIMA forecasts (M2-M4) agree to about 1e-4 (relative). The likelihood of these "
+_arima = ("ARIMA forecasts (M2-M4) agree to within 4e-4 (relative). The likelihood of these "
           "near-unit-root models is flat: for M4 on 2000-2016 the two log-likelihoods agree to "
-          "3e-8 (-257.47383169 Stata, -257.47383172 sp.arima) while the AR and month "
+          "3e-9 (-257.4738316910 Stata, -257.4738316937 sp.arima 1.48.0) while the AR and month "
           "coefficients differ in the fifth digit -- where each optimizer stops, not a "
           "different model. The OLS and VAR forecasts agree to 1e-10.")
 PARITY_NOTES = {

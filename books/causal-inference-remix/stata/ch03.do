@@ -130,6 +130,7 @@ end
 ksmirnov y, by(d) exact
 return list
 pnum sec3_7_ks D r(D) p r(p)
+pnum sec3_7_ks_exact p r(p_exact)
 
 * Thornton (2008): the SDO and 999 random re-assignments (thornton_ri.do)
 use "$remix/thornton_hiv.dta", clear

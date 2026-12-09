@@ -41,14 +41,14 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex6_1` | Fit | 12 | 2.9e-16 | 0 |  | ✅ |  |
 | `ex6_2` | Fit | 2 | 1.4e-16 | 0 |  | ✅ |  |
-| `ex6_3` | Fit | 2 | 1.9e-16 | 0 |  | ✅ |  |
+| `ex6_3` | Fit | 2 | 2.4e-16 | 0 |  | ✅ |  |
 
 ## ch10_method_of_moments
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex10_1` | Fit | 2 | 2.5e-16 | 3.5e-16 |  | ✅ |  |
-| `ex10_1_cov` | Fit | 4 | 2.5e-15 | 0 |  | ✅ |  |
+| `ex10_1_cov` | Fit | 4 | 2.2e-15 | 0 |  | ✅ |  |
 | `ex10_2` | Fit | 4 | 4.5e-16 | 1.8e-15 |  | ✅ |  |
 | `ex10_3` | Fit | 4 | 7.1e-16 | 2.3e-16 |  | ✅ |  |
 | `ex10_4` | Fit | 1 | 0 | 3.4e-11 |  | ✅ |  |
@@ -103,5 +103,5 @@ relative differences over the terms of the example (constant included).
 | `ex18_6_process` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex18_7_process` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex18_6_ks` | Fit | 3 | 4.0e-16 | 0 |  | ✅ |  |
-| `ex18_7_ks` | Fit | 3 | 1.3e-16 | 0 |  | ✅ |  |
+| `ex18_7_ks` | Fit | 3 | 2.8e-15 | 0 |  | ✅ |  |
 

@@ -8,14 +8,13 @@ package Benchmarking are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata: 10 of 11 results identical, 1 differs (a StatsPAI standard-error
-problem).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata: all 12 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **Scope: stochastic frontier analysis only.** Most of the book is data envelopment
-analysis (DEA), a linear program per firm. StatsPAI has no DEA function (1.47.0 and
-its main branch), so the DEA examples are listed under *Not covered* below and filed
-as a missing feature; they are not computed here with hand-written code. Only the SFA
-part (Chapters 7–8) is ported.
+analysis (DEA), a linear program per firm. StatsPAI 1.48.0 has no DEA function, so
+the DEA examples are listed under *Not covered* below and filed as a missing feature;
+they are not computed here with hand-written code. Only the SFA part (Chapters 7–8)
+is ported.
 
 ## Run it
 
@@ -29,32 +28,28 @@ python ch07_sfa.py        # or open notebooks/ch07_sfa.ipynb
 
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
-| 7–8 | [Stochastic frontier analysis](ch07_sfa.py) | [ipynb](notebooks/ch07_sfa.ipynb) | [do](stata/ch07.do) | 10 ✅ · 1 ❌ |
+| 7–8 | [Stochastic frontier analysis](ch07_sfa.py) | [ipynb](notebooks/ch07_sfa.ipynb) | [do](stata/ch07.do) | 12 ✅ |
 
 - **7.1** (`sfa.Rd`): the normal–half-normal production frontier of the help page,
   linear in x1 and x2; σ², λ, the LR test of σ_u = 0; the three efficiencies of each
   unit (Battese–Coelli E[exp(−u)\|ε], Jondrow exp(−E[u\|ε]) and the conditional mode
-  exp(−M[u\|ε])). R's `rnorm` draws cannot be reproduced, so the data are drawn once
-  with NumPy (seed 20110101) and Stata reads the same file: StatsPAI and Stata are
+  exp(−M[u\|ε]), `efficiency("bc" | "jlms" | "mode")`). R's `rnorm` draws cannot be
+  reproduced, so the data are drawn once with NumPy (seed 20110101) and Stata reads the same file: StatsPAI and Stata are
   compared exactly, but the help page's printed numbers are not reproduced.
 - **7.2** (`milkProd`): a log Cobb–Douglas frontier of milk on energy, vet and cows,
   and the farms' efficiencies. The help page only builds `x` and `y`; the log
   specification is this port's choice.
-- **7.3** (`pigdata`): a log Cobb–Douglas cost frontier, homogeneous in prices.
-  Benchmarking's `sfa` fits cost frontiers, but no help page has an example; this one
-  is not from the original code.
+- **7.3** (`pigdata`): a log Cobb–Douglas cost frontier, homogeneous in prices, and
+  two efficiencies: E[exp(−u)\|ε] (`efficiency("bc")`) and Stata's `predict, te`,
+  E[exp(u)\|ε] (`efficiency("bc_stata")`). Benchmarking's `sfa` fits cost frontiers,
+  but no help page has an example; this one is not from the original code.
 
-What the differences are:
+Notes:
 
-- ❌ `ex7_2_milk`: **StatsPAI difference** — estimates and log likelihood match; the
-  standard errors of the frontier coefficients are up to 1.1% larger than Stata's.
-  `sp.frontier`'s Richardson Hessian uses a fixed step of 1e-3, too large for this
-  likelihood; a smaller step at StatsPAI's own estimates gives Stata's numbers.
-- `ex7_1_teMode` is computed with NumPy from StatsPAI's estimates: `sp.frontier` has
-  no conditional-mode efficiency.
 - `ex7_3_pigcost_te`: after a cost frontier Stata's `predict, te` is E[exp(u)\|ε]
   (≥ 1) and StatsPAI's `efficiency("bc")` is E[exp(−u)\|ε] (≤ 1); the do-file computes
-  the latter from Stata's estimates.
+  the latter from Stata's estimates. `ex7_3_pigcost_testata` compares Stata's own
+  number with `efficiency("bc_stata")`.
 
 ## Not covered
 

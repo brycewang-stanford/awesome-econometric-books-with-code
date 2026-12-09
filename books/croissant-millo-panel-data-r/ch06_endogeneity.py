@@ -27,10 +27,10 @@
 #
 # Not compared: in Example 6-2, `r1b` (EC2SLS with the instruments split
 # into those uncorrelated and those correlated with the effects) and, in
-# Example 6-4, `r12` (EC3SLS, a two-equation system): neither StatsPAI nor
-# Stata estimates them. The book's random-effects 2SLS uses Nerlove's
-# variance components (`random.method = "nerlove"`); StatsPAI and Stata use
-# Swamy–Arora's, so their EC2SLS numbers are not the book's.
+# Example 6-4, `r12` (EC3SLS, a two-equation system): neither StatsPAI
+# 1.48.0 nor Stata estimates them. The book's random-effects 2SLS uses
+# Nerlove's variance components (`random.method = "nerlove"`); `sp.xtivreg`
+# and Stata use Swamy–Arora's, so their EC2SLS numbers are not the book's.
 #
 # Original code for this chapter: [`Ch6.R`](original/Codes/Ch6.R)
 # ([sources and licence](original/README.md)).

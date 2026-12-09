@@ -17,10 +17,10 @@
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. The Oregon Health
 # Insurance Experiment.
 #
-# Left out: `teffects nnmatch` and `pscore`/`atts` tables, `tebalance`,
-# `poparms`, the multivalued-treatment (Medicare) examples — StatsPAI's
-# `teffects` estimators take a binary treatment — quantile treatment effects
-# and graphs.
+# Left out: the `pscore`/`atts` tables, `tebalance`, `poparms`, the
+# multivalued-treatment (Medicare) examples — StatsPAI's `teffects`
+# estimators take a binary treatment — quantile treatment effects and
+# graphs.
 #
 # Original code for this chapter: [`mus224treat.do`](original/mus224treat.do)
 # ([sources and licence](original/README.md)).
@@ -129,6 +129,25 @@ ps2 = np.asarray(sp.logit("lottery ~ " + " + ".join(z), data=si).predict(si))
 pm2 = sp.match(si.assign(ps=ps2), y="oop", treat="lottery", covariates=["ps"], method="nnmatch",
                estimand="ATE", metric="euclidean")
 sec24_6_psmatch = Fit(pd.Series({"ATE": pm2.estimate}), pd.Series({"ATE": pm2.se}))
+
+# %% [markdown]
+# Nearest-neighbour matching on the covariates, with exact matching on one
+# variable: `sp.match(method="nnmatch", exact=...)` with Stata's metrics.
+#
+# ```stata
+# generate dhhbig = dhhsize2 + dhhsize3
+# teffects nnmatch (oop $wave) (lottery), ematch(dhhbig) metric(mahalanobis)
+# teffects nnmatch (oop $zlist) (lottery), ematch(female_list) metric(euclidean)
+# ```
+
+# %%
+d["dhhbig"] = d.dhhsize2 + d.dhhsize3
+for tag, cov, ex, metric in [("mahal", wave, "dhhbig", "mahalanobis"), ("euclid", z, "female_list", "euclidean")]:
+    sm = d.dropna(subset=["oop", "lottery", ex] + cov)
+    nn = sp.match(sm, y="oop", treat="lottery", covariates=cov, method="nnmatch", estimand="ATE", metric=metric,
+                  exact=[ex])
+    globals()[f"sec24_6_nnm_{tag}"] = Fit(pd.Series({"ATE": nn.estimate}), pd.Series({"ATE": nn.se}), nobs=len(sm))
+print(sec24_6_nnm_mahal.params, sec24_6_nnm_euclid.params)
 
 # %%
 PARITY_NOTES = {

@@ -68,4 +68,33 @@ gen double p_h = invlogit(eta_h)
 roctab Default p_h if test == 1
 pnum sec4_2_credit_auc auc_in `auc_in' se_in `se_in' auc_oos r(area) se_oos r(se)
 
+* 4.1 forensic glass (glass.R): k nearest neighbours on the standardized
+* chemistry, trained without the ten test rows drawn by the Python script;
+* group shares as priors (knn's majority vote), a tied vote to the group of
+* the nearest tied neighbour. Groups 1-6 in alphabetical order.
+import delimited using "$bds/csv/fgl_knn.csv", clear asdouble case(preserve)
+encode type, generate(g)
+local chem RI Na Mg Al Si K Ca Ba Fe
+local args1
+local args5
+foreach k in 1 5 {
+    discrim knn `chem' if test == 0, k(`k') group(g) priors(proportional) ties(nearest) notable
+    predict byte c`k' if test == 1, classification
+    predict double pr`k'_* if test == 1, pr
+}
+local i = 0
+local argp
+forvalues r = 1/`=_N' {
+    if test[`r'] == 1 {
+        local ++i
+        local args1 `args1' k1_r`i' c1[`r']
+        local args5 `args5' k5_r`i' c5[`r']
+        forvalues j = 1/6 {
+            local argp `argp' r`i'_g`j' pr5_`j'[`r']
+        }
+    }
+}
+pnum sec4_1_glass_knn `args1' `args5'
+pnum sec4_1_glass_knn5_post `argp'
+
 parity_close

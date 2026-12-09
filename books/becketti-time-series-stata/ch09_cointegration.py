@@ -20,25 +20,26 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `dfuller y, lags(4)` | `sp.unitroot(y, test="adf", trend="c", lags=4)` |
-# | `dfgls y, maxlag(4) notrend` | `sp.unitroot(y, test="dfgls", trend="c", lags=k)` |
+# | `dfuller y, lags(4) drift` | `sp.unitroot(y, test="adf", trend="drift", lags=4)` |
+# | `dfgls y, maxlag(4) notrend` | `sp.unitroot(y, test="dfgls", trend="c", lags=k, max_lags=4, common_sample=True)` |
 # | `pperron y` | `sp.unitroot(y, test="pp", trend="c")` |
 # | `vecrank y1 y2 y3, lags(3) trend(rtrend) max` | `sp.johansen(d, [...], lags=2, trend="rt", test="trace"/"maxeig")` |
+# | `vecrank ..., ic` | `sp.johansen(...).ic_table` |
 # | `vec y1 y2 y3, rank(2) lags(3) trend(trend)` | `sp.vec(d, [...], lags=2, rank=2, trend="ct")` |
-# | `vecstable`, `veclmar` | `.stability()`, `.lm_test(2)` |
+# | `vec ..., aconstraints() bconstraints()` | `sp.vec(..., alpha_constraints=[...], beta_constraints=[...])` |
+# | `test [D_y1]_trend ... [D_y3]_cons` | Wald test from `.params` and `.vcov` |
+# | `vecstable`, `veclmar`, `vecnorm` | `.stability()`, `.lm_test(2)`, `.normality_test()` |
 # | `fcast compute O_, step(8)` | `.forecast(8)` |
 #
 # Stata counts the lags of a VECM in levels; StatsPAI counts the lagged
 # differences, so Stata's `lags(p)` is `lags=p - 1`.
 #
-# **Not covered.** The VECMs with constraints on the adjustment and
-# cointegrating parameters (`vec ..., aconstraints() bconstraints()`, the
-# final model of `coint-3.do` and the commented-out block of `coint-2.do`)
-# have no StatsPAI counterpart, and with them the diagnostics, IRFs and
-# forecasts that `coint-3.do` runs on that model. The
-# information criteria of `vecrank, ic` and the joint test of the
-# constants and trends of a VECM (`test [D_y1]_trend ... [D_y3]_cons`) need
-# results `sp.johansen` and `sp.vec` do not return. Graphs are not
-# reproduced.
+# **Not covered.** The standard errors of β in the VECM with restrictions
+# on α only (`sp.vec` returns none; the estimates are compared), the
+# dynamic in-sample forecasts of the constrained `lags(3)` model of
+# `coint-3.do` (`fcast compute, dynamic()`; `.forecast()` starts at the end
+# of the sample), and the commented-out constrained block of `coint-2.do`,
+# which the book does not run. Graphs are not reproduced.
 #
 # Original code for this chapter: [`coint-1.do`](original/coint-1.do),
 # [`coint-2.do`](original/coint-2.do), [`coint-3.do`](original/coint-3.do) and
@@ -80,13 +81,12 @@ def lagged_regression(y, k) -> Fit:
 # ```
 #
 # `dfuller, drift` computes the same statistic as `dfuller` and takes its
-# p-value from Student's t distribution; StatsPAI has no `drift` option, so
-# the p-value is computed from the t distribution below.
+# p-value from Student's t distribution: `trend="drift"`.
 #
 # `dfgls, maxlag(4)` reports the test for 4, 3, 2 and 1 lags, every one of
-# them on the sample the longest lag allows; `sp.unitroot` runs each lag on
-# every observation that lag allows. Only the row for the longest lag uses
-# the same sample in both programs.
+# them on the sample the longest lag allows: `max_lags=4,
+# common_sample=True`. Without it `sp.unitroot` runs each lag on every
+# observation that lag allows.
 
 # %%
 q = read_data("quarterly")
@@ -94,15 +94,24 @@ lgdp = f32(np.log(q.gdp2005))
 sec9_1_reg = lagged_regression(lgdp, 4)
 adf = sp.unitroot(lgdp, test="adf", trend="c", lags=4)
 sec9_1_dfuller = scalars(Zt=adf.statistic, p=adf.pvalue, N=adf.n_obs)
-sec9_1_drift = scalars(Zt=adf.statistic, p=stats.t.cdf(adf.statistic, df=adf.n_obs - 6))
-sec9_1_dfgls_max = sp.unitroot(lgdp, test="dfgls", trend="c", lags=4).statistic
+drift = sp.unitroot(lgdp, test="adf", trend="drift", lags=4)
+sec9_1_drift = scalars(Zt=drift.statistic, p=drift.pvalue)
+dfgls = sp.unitroot(lgdp, test="dfgls", trend="c", lags=4, max_lags=4, common_sample=True)
+sec9_1_dfgls_max = dfgls.statistic
 PARITY_NOTES = {
-    "sec9_1_dfgls": "dfgls, maxlag(4) runs the shorter lags on the sample of the longest one; sp.unitroot on all "
-                    "the observations each lag allows (the 4-lag row, sec9_1_dfgls_max, matches)",
-    "sec9_4_veclmar": "for a VECM with no lagged differences (lags(1)) .lm_test() and veclmar differ; with lagged "
-                      "differences they agree (sec9_4_veclmar_rtrend3); reported to StatsPAI",
+    "sec9_4_veclmar": "for a VECM with no lagged differences (lags(1)) .lm_test() and veclmar differ: Stata's "
+                      "veclmar uses two rows before the estimation sample (a difference StatsPAI 1.48.0 documents); "
+                      "with lagged differences they agree (sec9_4_veclmar_rtrend3)",
+    "sec9_4_vecnorm": "for the same lags(1) VECM .normality_test() and vecnorm differ: StatsPAI uses the estimation "
+                      "residuals (equal to Stata's predict, residuals); Stata's vecnorm does not, its statistics change "
+                      "with the rows kept before the estimation sample (JB for D_dcwage 1.848 with them, 1.584 after "
+                      "keep if date>=tq(1990:3)); for the lags(3) model of coint-3.do they agree (sec9_4_pc_vecnorm)",
+    "sec9_4_pc_veclmar": "after the VECM with restrictions on alpha and beta, .lm_test() gives 6.795 and 9.929 where "
+                         "veclmar gives 5.288 and 7.674; without the restrictions (the none3 model) the two agree "
+                         "(3.0259, 6.5265); the cause is not identified",
 }
-sec9_1_dfgls = scalars(**{f"k{k}": sp.unitroot(lgdp, test="dfgls", trend="c", lags=k).statistic for k in (3, 2, 1)})
+sec9_1_dfgls = scalars(**{f"k{k}": dfgls.lag_table.loc[k, "statistic"] for k in (3, 2, 1)})
+print(dfgls.lag_table)
 pp = sp.unitroot(lgdp, test="pp", trend="c")
 sec9_1_pperron = scalars(Zrho=pp.z_rho, Zt=pp.statistic, p=pp.pvalue, lags=pp.lags)
 print(adf.summary())
@@ -178,6 +187,7 @@ for tag, c in wages.items():
     j = sp.johansen(c, W, lags=1, trend="c")
     globals()[f"sec9_2_{tag}_vecrank_default"] = scalars(**{f"trace{r}": s for r, s in enumerate(j.test_stats)})
     for trend, code in TREND.items():
+        ic = {}
         for p in (1, 2, 3):
             tr = sp.johansen(c, W, lags=p - 1, trend=code, test="trace")
             mx = sp.johansen(c, W, lags=p - 1, trend=code, test="maxeig")
@@ -185,7 +195,12 @@ for tag, c in wages.items():
                 **{f"trace{r}": s for r, s in enumerate(tr.test_stats)},
                 **{f"max{r}": s for r, s in enumerate(mx.test_stats)},
                 **{f"lambda{r + 1}": s for r, s in enumerate(tr.eigenvalues)})
+            # vecrank, ic: log likelihood and information criteria at each rank
+            ic.update({f"{k}{r.rank}_p{p}": getattr(r, k) for r in tr.ic_table.itertuples()
+                       for k in ("ll", "sbic", "hqic", "aic")})
+        globals()[f"sec9_2_{tag}_{trend}_ic"] = scalars(**ic)
 print(sec9_2_idx_rtrend3.params)
+print(sp.johansen(wages["idx"], W, lags=0, trend="ct").ic_table)
 
 # %% [markdown]
 # ## 9.3 — The VECMs (`coint-2.do`, `coint-3.do`)
@@ -195,6 +210,7 @@ print(sec9_2_idx_rtrend3.params)
 # estimates store trendlags3
 # test [D_dcwage]_trend [D_mdwage]_trend [D_vawage]_trend
 # test [D_dcwage]_cons [D_mdwage]_cons [D_vawage]_cons
+# test [D_dcwage]_trend [D_mdwage]_trend [D_vawage]_trend [D_dcwage]_cons [D_mdwage]_cons [D_vawage]_cons
 # quietly vec dcwage mdwage vawage, rank(2) lags(3) trend(rtrend)
 # estimates store rtrendlags3
 # lrtest trendlags3 rtrendlags3
@@ -206,10 +222,8 @@ print(sec9_2_idx_rtrend3.params)
 # Every model is fitted from 1990q4, the first quarter `lags(3)` allows, so
 # that the likelihood-ratio tests compare models on the same sample.
 #
-# The joint Wald test of the three trends uses the covariance matrix of a
-# VECM, $\hat\Sigma \otimes (Z'Z)^{-1}$: the three coefficients share
-# $q = [(Z'Z)^{-1}]_{tt}$, which the standard error of any one of them
-# gives as $q = \mathrm{se}_e^2/\hat\sigma_{ee}$.
+# The joint Wald tests of the trends, of the constants and of both use the
+# coefficient covariance matrix `.vcov` (Stata's `e(V)`).
 
 # %%
 def vec_eq(v, eq) -> Fit:
@@ -234,13 +248,16 @@ def vec_beta(v) -> Fit:
                pd.Series([s.loc[r, ce] for ce, r in keys], index=idx), nobs=int(v.n_obs))
 
 
-def wald_common(v, term) -> Fit:
-    eqs = [f"D_{x}" for x in v.var_names]
-    b = np.array([v.coefs[e].coef[term] for e in eqs])
-    sig = np.asarray(v.sigma_ml, float)
-    qtt = v.coefs[eqs[0]].se[term] ** 2 / sig[0, 0]
-    chi2 = float(b @ np.linalg.solve(qtt * sig, b))
+def wald(v, names) -> Fit:
+    """Joint Wald test that the terms ``names`` are zero, from ``.params``
+    and ``.vcov`` (Stata's ``e(b)`` and ``e(V)``)."""
+    b = v.params[names].to_numpy()
+    chi2 = float(b @ np.linalg.solve(v.vcov.loc[names, names].to_numpy(), b))
     return scalars(chi2=chi2, p=stats.chi2.sf(chi2, len(b)))
+
+
+def wald_common(v, term) -> Fit:
+    return wald(v, [f"D_{x}:{term}" for x in v.var_names])
 
 
 def fit_vec(c, trend, p, start=tq(1990, 4)):
@@ -275,6 +292,7 @@ for e in W:
 sec9_3_idx_rtrend3_beta = vec_beta(mi["rtrend3"])
 sec9_3_idx_final_beta = vec_beta(mi["rconstant1"])
 sec9_3_idx_test_cons = wald_common(mi["trend3"], "_cons")
+sec9_3_idx_test_both = wald(mi["trend3"], [f"D_{x}:{t}" for t in ("_trend", "_cons") for x in W])
 pairs_idx = [("trend3", "rtrend3"), ("rtrend3", "constant3"), ("constant3", "rconstant3"), ("rtrend3", "rconstant3"),
              ("rconstant3", "none3"), ("rconstant3", "rconstant2"), ("rconstant2", "rconstant1"), ("rtrend3", "rconstant1")]
 for a, b in pairs_idx:
@@ -286,12 +304,53 @@ for a, b in [("trend3", "rtrend3"), ("rtrend3", "constant3"), ("constant3", "rco
 print(mi["rconstant1"].summary())
 
 # %% [markdown]
+# `coint-3.do` ends with restrictions on the wages per member of the labour
+# force: DC does not adjust to the second relation, Maryland not to the
+# first, and then each relation links one state to Virginia.
+#
+# ```stata
+# constraint 1 [D_dcwage]L1._ce2=0
+# constraint 2 [D_mdwage]L1._ce1=0
+# vec dcwage mdwage vawage, rank(2) lags(3) trend(none) aconstraints(1/2)
+# constraint 3 [_ce1]dcwage=1
+# constraint 4 [_ce1]mdwage=0
+# constraint 5 [_ce2]dcwage=0
+# constraint 6 [_ce2]mdwage=1
+# vec dcwage mdwage vawage, rank(2) lags(3) trend(none) aconstraints(1/2) bconstraints(3/6)
+# estimates store final
+# ```
+#
+# With restrictions on α only, `sp.vec` reports β without standard errors,
+# so only the estimates are compared. The fixed coefficients are left out
+# of the comparison: Stata reports rounding noise of about 1e-17 for them.
+
+# %%
+AC = ["[D_dcwage]L._ce2 = 0", "[D_mdwage]L._ce1 = 0"]
+BC = ["[_ce1]dcwage = 1", "[_ce1]mdwage = 0", "[_ce2]dcwage = 0", "[_ce2]mdwage = 1"]
+cp = wages["pc"][wages["pc"].date >= tq(1990, 4) - 3].reset_index(drop=True)
+va_ = sp.vec(cp, W, lags=2, rank=2, trend="n", alpha_constraints=AC)
+sec9_3_pc_aconst = scalars(ll=va_.log_likelihood,
+                           **{f"a_{e}{k}": va_.alpha.loc[e, f"_ce{k}"]
+                              for e, k in [("D_dcwage", 1), ("D_mdwage", 2), ("D_vawage", 1), ("D_vawage", 2)]},
+                           **{f"b{k}_{x}": va_.beta.loc[x, f"_ce{k}"] for k in (1, 2) for x in W})
+fpc = sp.vec(cp, W, lags=2, rank=2, trend="n", alpha_constraints=AC, beta_constraints=BC)
+FIXED = {"D_dcwage": "L._ce2", "D_mdwage": "L._ce1"}
+for e in W:
+    f_ = vec_eq(fpc, f"D_{e}")
+    keep = [k for k in f_.params.index if k != FIXED.get(f"D_{e}")]
+    globals()[f"sec9_3_pc_final_{e}"] = Fit(f_.params[keep], f_.std_errors[keep], nobs=int(fpc.n_obs))
+sec9_3_pc_final_beta = vec_beta(fpc)
+rt = fpc.restriction_test
+sec9_3_pc_final_lr = scalars(chi2=rt["statistic"], df=rt["df"], p=rt["pvalue"], ll=fpc.log_likelihood)
+print(fpc.summary())
+
+# %% [markdown]
 # ## 9.4 — Checking the final model (`coint-2.do`)
 #
 # ```stata
 # vecstable
 # veclmar
-# vecnorm                                   // not in StatsPAI
+# vecnorm
 # predict ce1, ce equation(_ce1)
 # predict ce2, ce equation(_ce2)
 # irf create wages, set(wages) step(20)
@@ -301,12 +360,15 @@ print(mi["rconstant1"].summary())
 # fcast compute W_, step(16) dynamic(tq(2010:1))
 # ```
 #
-# StatsPAI's VECM has no normality test (`vecnorm`), so that step is not
-# reproduced. Stata's `irf create` and `fcast compute` use the residual
+# `vecnorm` is `.normality_test()`; for this model, like `veclmar`, it does
+# not reproduce Stata's (see the notes in the parity report), for the
+# `lags(3)` model of `coint-3.do` below it does. Stata's `irf create` and
+# `fcast compute` use the residual
 # covariance with divisor $T-d$ after `vec`: `sigma_df="unbiased"`.
 # For this model, which has no lagged differences, `.lm_test()` does not
-# reproduce `veclmar`; for the `lags(3)` model of section 9.3 it does (both
-# are shown). The dynamic forecasts that start inside the sample are written out from
+# reproduce `veclmar`, whose auxiliary regression takes two rows from
+# before the estimation sample; for the `lags(3)` model of section 9.3 it
+# does (both are shown). The dynamic forecasts that start inside the sample are written out from
 # the model in levels, $y_t = y_{t-1} + \alpha(\beta' y_{t-1} + \mu)$.
 
 # %%
@@ -315,6 +377,16 @@ sec9_4_vecstable = scalars(**{f"mod{i + 1}": m for i, m in enumerate(fin.stabili
 sec9_4_veclmar = scalars(**{f"{k}_{r.lag}": getattr(r, k) for r in fin.lm_test(2).itertuples() for k in ("chi2", "p")})
 sec9_4_veclmar_rtrend3 = scalars(**{f"{k}_{r.lag}": getattr(r, k) for r in mi["rtrend3"].lm_test(2).itertuples()
                                     for k in ("chi2", "p")})
+
+
+def vecnorm(v) -> Fit:
+    t = v.normality_test()
+    return scalars(**{f"{r.test}_{r.equation}_{k}": getattr(r, k) for r in t.itertuples() for k in ("chi2", "p")},
+                   **{f"{r.test}_{r.equation}": r.value for r in t.itertuples() if np.isfinite(r.value)})
+
+
+sec9_4_vecnorm = vecnorm(fin)
+print(fin.normality_test())
 
 c = wages["idx"]
 Y = c[W].to_numpy()
@@ -352,6 +424,32 @@ def dynamic(start, steps):
 for name, start, steps, hs in [("w", tq(2006, 1), 32, (1, 4, 8, 16, 32)), ("W", tq(2010, 1), 16, (1, 4, 8, 16))]:
     p_ = dynamic(start, steps)
     globals()[f"sec9_4_dyn_{name}"] = scalars(**{f"{e}_{h}": p_[h - 1, i] for i, e in enumerate(W) for h in hs})
+print(fc.round(2))
+
+# %% [markdown]
+# The same checks, IRFs and forecasts on the constrained final model of
+# `coint-3.do`:
+#
+# ```stata
+# estimates restore final
+# vecstable
+# veclmar
+# vecnorm
+# irf create wages, set(wages) step(20)
+# fcast compute O_, step(8)
+# ```
+
+# %%
+sec9_4_pc_vecstable = scalars(**{f"mod{i + 1}": m for i, m in enumerate(fpc.stability().modulus)})
+sec9_4_pc_veclmar = scalars(**{f"{k}_{r.lag}": getattr(r, k) for r in fpc.lm_test(2).itertuples() for k in ("chi2", "p")})
+sec9_4_pc_vecnorm = vecnorm(fpc)
+ir = fpc.irf(20, sigma_df="unbiased")
+for k, path in ir["irf"].items():
+    imp, resp = [s.strip() for s in k.split("->")]
+    globals()[f"sec9_4_pc_oirf_{imp}_{resp}"] = scalars(**{f"s{h}": path[h] for h in (1, 2, 4, 8, 12, 20)})
+fc = fpc.forecast(8, sigma_df="unbiased")
+sec9_4_pc_fcast = scalars(**{f"{e}_{h}": fc.loc[h, e] for e in W for h in range(1, 9)})
+sec9_4_pc_fcast_se = scalars(**{f"{e}_{h}": fc.loc[h, f"{e}_se"] for e in W for h in range(1, 9)})
 print(fc.round(2))
 
 # %% [markdown]

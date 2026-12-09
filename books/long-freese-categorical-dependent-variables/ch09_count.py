@@ -17,12 +17,14 @@
 # reference run: [`stata/ch09.do`](stata/ch09.do).
 #
 # Articles published by biochemists in the last three years of their PhD
-# (`couart4`): `sp.poisson`, `sp.nbreg`, `sp.zip_model`, `sp.zinb` and
-# `sp.hurdle`. StatsPAI's `margins` gives rates but not count probabilities
-# (`predict(pr(k))`), and `predict` fails after the zero-inflated and hurdle
-# models, so rates and Pr(y = k) are computed by `lffit.Count` from the
-# StatsPAI estimates (delta-method standard errors where the fit stores a
-# covariance matrix: Poisson and NB2).
+# (`couart4`): `sp.poisson`, `sp.nbreg`, `sp.tnbreg`, `sp.zip_model`,
+# `sp.zinb` and `sp.hurdle`. Rates and Pr(y = k) are computed by
+# `lffit.Count` from the StatsPAI estimates, with delta-method standard
+# errors on the full covariance matrix (NB2: coefficients and ln α
+# together). It was written for StatsPAI 1.47.0, whose `margins` gave no
+# count probabilities; 1.48.0 adds `sp.margins(predict="pr(k)")` after
+# `sp.poisson` / `sp.nbreg` and `predict(what="pr0")` after the
+# zero-inflated and hurdle models.
 #
 # Original code for this chapter:
 # [`rm3ch9-count.do`](original/rm3ch9-count.do)
@@ -206,7 +208,8 @@ plt.show()
 # %% [markdown]
 # ## 9.5 and 9.6 Zero-truncated and hurdle models
 #
-# StatsPAI has no `tnbreg`; `sp.hurdle(count_model="negbin")` fits a logit
+# The zero-truncated negative binomial is `sp.tnbreg(ll=0)` on the positive
+# counts (Stata `tnbreg`). `sp.hurdle(count_model="negbin")` fits a logit
 # for having any articles and a zero-truncated negative binomial for the
 # number of articles among those with at least one, which are Stata's
 # `logit` on all observations and `tnbreg` on the positive counts (the
@@ -218,17 +221,19 @@ pick = lambda prefix: Fit(hur.params[[f"{prefix}_{c}" for c in X] + [f"{prefix}_
                           .set_axis(X + ["Intercept"]),
                           hur.std_errors[[f"{prefix}_{c}" for c in X] + [f"{prefix}_const"]]
                           .set_axis(X + ["Intercept"]), int((art["art"] > 0).sum()))
-sec9_5_ztnb = pick("count")
-sec9_6_hurdle_ztnb = sec9_5_ztnb
+ztnb = sp.tnbreg(art[art["art"] > 0], y="art", x=X, ll=0)
+ztfit = order(ztnb, X)
+sec9_5_ztnb = Fit(ztfit.params.drop("lnalpha"), ztfit.std_errors.drop("lnalpha"), ztfit.nobs)
+sec9_6_hurdle_ztnb = pick("count")
 sec9_6_hurdle_logit = Fit(*[s.set_axis(X + ["Intercept"]) for s in
                             (hur.params[[f"hurdle_{c}" for c in X] + ["hurdle_const"]],
                              hur.std_errors[[f"hurdle_{c}" for c in X] + ["hurdle_const"]])], len(art))
-ll_ztnb = sp.hurdle(F, data=art, count_model="negbin").model_info["ll"] - sp.logit(
-    "any ~ " + " + ".join(X), data=art.assign(any=(art["art"] > 0).astype(float))).model_info["ll"]
-sec9_5_ztnb_alpha = scalars(disp=np.exp(hur.params["ln_alpha"]), lndisp=hur.params["ln_alpha"], ll=ll_ztnb)
+sec9_5_ztnb_alpha = scalars(disp=ztnb.model_info["dispersion"], lndisp=ztnb.params["lnalpha"],
+                            ll=ztnb.diagnostics["log_likelihood"])
 H = Count(hur, X, "hurdle")
 sec9_6_hurdle_pred = scalars(prob0=H.pr(art, 0).mean(), rate=H.rate(art).mean())
-pd.DataFrame({"logit": sec9_6_hurdle_logit.params, "ZTNB": sec9_5_ztnb.params}).round(3)
+pd.DataFrame({"logit": sec9_6_hurdle_logit.params, "ZTNB (hurdle)": sec9_6_hurdle_ztnb.params,
+              "ZTNB (tnbreg)": sec9_5_ztnb.params}).round(3)
 
 # %% [markdown]
 # ## 9.7 Zero-inflated models
@@ -246,10 +251,9 @@ sec9_7_zinb = zfit(zinb, ZN + ["ln_alpha"])
 sec9_7_zip_ll, sec9_7_zinb_ll = zip_.model_info["ll"], zinb.model_info["ll"]
 ZP, ZB = Count(zip_, X, "zip"), Count(zinb, X, "zinb")
 sec9_7_zip_meanpred, sec9_7_zinb_meanpred = meanpred(ZP), meanpred(ZB)
-# `lrtest zip zinb, force`: `sp.lrtest` refuses two different model families
-# (as Stata does without `force`), so the statistic is computed from the
-# two log likelihoods; the same holds for the NB-versus-Poisson LR in 9.4.
-sec9_7_lr_zip_zinb = scalars(stat=2 * (sec9_7_zinb_ll - sec9_7_zip_ll), df=1)
+# `lrtest zip zinb, force` is `sp.lrtest(..., force=True)` (StatsPAI 1.48.0).
+lr_zz = sp.lrtest(zip_, zinb, force=True)
+sec9_7_lr_zip_zinb = scalars(stat=lr_zz.chi2, df=lr_zz.df)
 sec9_7_zinb_robust = zfit(sp.zinb(F, data=art, inflate=X, robust="robust"), ZN + ["ln_alpha"])
 sec9_7_prm_meanpred = sec9_2_meanpred
 pd.DataFrame({"count": zinb.params[X + ["const"]].to_numpy(),
@@ -259,8 +263,8 @@ pd.DataFrame({"count": zinb.params[X + ["const"]].to_numpy(),
 # %% [markdown]
 # Two ideal types: a married man with three young children from a strong
 # program with an active mentor, and a married woman with three young
-# children from a weak program whose mentor did not publish. `sp.zinb`
-# stores no covariance matrix, so these predictions have no standard errors.
+# children from a weak program whose mentor did not publish. The Stata run
+# exports the predictions only.
 
 # %%
 RI = pd.DataFrame([dict(female=0, married=1, kid5=3, phd=3, mentor=10),
@@ -310,11 +314,8 @@ sp.vuong(zinb, nb)
 
 # %%
 PARITY_NOTES = {
-    "sec9_4_nb_pr0_mentor": "estimates agree to 5e-8. sp.nbreg stores the covariance of the coefficients only "
-                            "(and the standard error of ln alpha); the delta method here takes the "
-                            "covariance between the coefficients and ln alpha as zero, which Stata's full "
-                            "covariance matrix does not, so the standard errors of Pr(0) differ by up to 2%.",
-    "sec9_7_zip": "the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI and "
-                  "Stata stop 2e-6 apart; every other estimate and standard error agrees to 1e-5 and the "
-                  "log likelihoods agree.",
+    "sec9_7_zip": "the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI 1.48.0 "
+                  "and Stata stop 2e-6 apart (relative difference 1.6e-3); every other estimate and standard "
+                  "error agrees to 1e-5, and StatsPAI's log likelihood is 2e-9 higher. A tighter tol does not "
+                  "move it.",
 }

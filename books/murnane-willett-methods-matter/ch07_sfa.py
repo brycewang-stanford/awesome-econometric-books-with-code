@@ -51,14 +51,6 @@ from mwm_data import read
 d = read("ch7_sfa")
 d["row"] = d.groupby("schid").cumcount()  # pupil number within school: sp.panel needs a time index
 
-PARITY_NOTES = {
-    "ex7_2": "StatsPAI problem: sp.panel(method='re') fails on an intercept-only formula ('wattack ~ 1') "
-             "with 'ValueError: No objects to concatenate' in panel_ssc_inference; fixed on StatsPAI main "
-             "(which gives _cons 477.5356, s.e. 1.447118, sigma_u 8.870527 as Stata)",
-    "ex7_2_var": "see ex7_2",
-}
-
-
 def re_fit(formula):
     """xtreg ..., re: the fit and its variance components (sigma_u, sigma_e, rho)."""
     m = sp.panel(d, formula, entity="schid", time="row", method="re")
@@ -87,12 +79,8 @@ ex7_1_schools = scalars(**{f"{c}{s}": sch.loc[s, c] for s in sch.index for c in 
 # (ρ = 0.200): σ²_u = 78.69, σ²_e = 314.20 on the page.
 
 # %%
-try:
-    ex7_2, ex7_2_var = re_fit("wattack ~ 1")
-    print(ex7_2.summary())
-except ValueError as err:  # StatsPAI 1.47.0: intercept-only random effects fails
-    print("sp.panel failed:", err)
-    ex7_2 = ex7_2_var = float("nan")
+ex7_2, ex7_2_var = re_fit("wattack ~ 1")
+print(ex7_2.summary())
 
 # %% [markdown]
 # ## Example 7.3 — Adding the treatment

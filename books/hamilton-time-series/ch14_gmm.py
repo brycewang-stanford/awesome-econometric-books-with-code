@@ -21,7 +21,7 @@
 #
 # | R (RcompHam94) | StatsPAI | Stata |
 # |---|---|---|
-# | `optimize(f=-sum(log(dt(Y, df=nu))))` | `sp.gmm` with the score of the t log density (exactly identified: the MLE) | `mlexp (lngamma((ν+1)/2) − ...)` |
+# | `optimize(f=-sum(log(dt(Y, df=nu))))` | `sp.mle` with the t log density and its score, `vce="robust"` | `mlexp (lngamma((ν+1)/2) − ...), vce(robust)` |
 # | `nu <- 2*mu2/(mu2-1)` [14.1.5] | NumPy | `summarize`, `display` |
 # | `compute.estimates(Y, h)`: W = I, then Ŝ⁻¹ with Ŝ = (1/T) Σ h h′ [14.1.18]; J = T·Q [14.1.27] | `sp.gmm(moments, theta0, method="twostep")`, `T * Q` | `gmm (...) (...), twostep winitial(identity)`; `e(J)` |
 #
@@ -35,8 +35,8 @@
 # criterion, instead of at the first-step estimate. Here Ŝ is evaluated at
 # the first-step estimate, as [14.1.18] says (and as Stata's `gmm` does).
 #
-# **Standard errors.** The ML standard error is the sandwich (`mlexp, vce(robust)`),
-# which is what GMM on the score gives; for the two-step GMM the robust
+# **Standard errors.** The ML standard error is the sandwich with Stata's
+# n/(n − 1) factor (`mlexp, vce(robust)`, `sp.mle(vce="robust")`); for the two-step GMM the robust
 # sandwich with the weight of the second step (Stata's convention:
 # `sandwich_weight="estimation"`).
 #
@@ -49,14 +49,9 @@
 import numpy as np
 import pandas as pd
 import statspai as sp
-from scipy.special import digamma
+from scipy.special import digamma, gammaln
 from ham_data import CACHE
 from hamfit import Fit, scalars
-
-PARITY_NOTES = {
-    "ex14_410_ml": "same estimate; Stata's vce(robust) after mlexp multiplies the sandwich by n/(n-1) = 500/499, "
-                   "sp.gmm does not, so the standard error differs by 1e-3 (relative)",
-}
 
 rng = np.random.default_rng(410)
 draws = pd.DataFrame({
@@ -85,13 +80,18 @@ def as_fit(g, name):
 
 
 # %%
+def t_loglik(theta, data=None):
+    nu = theta[0]
+    return gammaln((nu + 1) / 2) - gammaln(nu / 2) - 0.5 * np.log(np.pi * nu) - (nu + 1) / 2 * np.log1p(Y ** 2 / nu)
+
+
 def t_score(theta, data=None):
     nu = theta[0]
     return (0.5 * digamma((nu + 1) / 2) - 0.5 * digamma(nu / 2) - 1 / (2 * nu)
             - 0.5 * np.log1p(Y ** 2 / nu) + (nu + 1) / 2 * Y ** 2 / (nu ** 2 + nu * Y ** 2))[:, None]
 
 
-ml = sp.gmm(t_score, np.array([10.0]), method="onestep", small=False, param_names=["nu"])
+ml = sp.mle(t_loglik, [10.0], param_names=["nu"], vce="robust", gradient=t_score)
 ex14_410_ml = as_fit(ml, "nu")
 print(ex14_410_ml)
 

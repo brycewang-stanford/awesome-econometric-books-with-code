@@ -14,7 +14,7 @@ an estimate, a test or a number with a Stata counterpart is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 100 of 121 compared results agree to 1e-4 (✅), 16 within 1% (⚠️), 5 further apart (❌); every ⚠️ and ❌ has its reason in [parity/PARITY.md](parity/PARITY.md).** The comparisons cover:
+**Parity with Stata: 102 of 121 compared results agree to 1e-4 (✅), 14 within 1% (⚠️), 5 further apart (❌); every ⚠️ and ❌ has its reason in [parity/PARITY.md](parity/PARITY.md).** The comparisons cover:
 
 - least squares with classical, HC0, HC1, HC3 and clustered standard
   errors, on designs of up to 980 columns, and out-of-sample R²;
@@ -67,8 +67,8 @@ The chapter numbers follow the order of the notebook modules.
 
 | Ch. | Module | Notebooks | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
-| 1 | PM1 | [Linear regression: overfitting, wage prediction, the gender wage gap](ch01_linear_regression.py) | [ipynb](notebooks/ch01_linear_regression.ipynb) | [do](stata/ch01.do) | 18 ✅ · 1 ⚠️ |
-| 2 | PM2 | [Penalized regression, double lasso, heterogeneous effects, convergence](ch02_penalized_regression.py) | [ipynb](notebooks/ch02_penalized_regression.ipynb) | [do](stata/ch02.do) | 16 ✅ · 2 ⚠️ · 1 ❌ |
+| 1 | PM1 | [Linear regression: overfitting, wage prediction, the gender wage gap](ch01_linear_regression.py) | [ipynb](notebooks/ch01_linear_regression.ipynb) | [do](stata/ch01.do) | 19 ✅ |
+| 2 | PM2 | [Penalized regression, double lasso, heterogeneous effects, convergence](ch02_penalized_regression.py) | [ipynb](notebooks/ch02_penalized_regression.ipynb) | [do](stata/ch02.do) | 17 ✅ · 1 ⚠️ · 1 ❌ |
 | 3 | PM3 | [Nonlinear ML for wage prediction (least squares and lasso part)](ch03_nonlinear_prediction.py) | [ipynb](notebooks/ch03_nonlinear_prediction.ipynb) | [do](stata/ch03.do) | 6 ✅ |
 | 4 | PM4 | [DML: 401(k), convergence, gun ownership](ch04_dml.py) | [ipynb](notebooks/ch04_dml.ipynb) | [do](stata/ch04.do) | 8 ✅ · 2 ⚠️ · 4 ❌ |
 | 6 | CM1 | [Randomised trials: vaccines, regression adjustment, the Penn bonus experiment](ch06_rct.py) | [ipynb](notebooks/ch06_rct.ipynb) | [do](stata/ch06.do) | 16 ✅ · 2 ⚠️ |
@@ -107,7 +107,7 @@ Not covered:
 | `hdmpy.rlasso(X, y, post=...)` | `sp.rlasso(X, y, post=..., control={"iteration": "lassopack"})` | `rlasso y X, robust [lassopsi]`, `predict, xb lasso` / `xb ols` | the default `iteration="hdm"` is the book's; lassopack iterates the loadings differently |
 | the notebooks' `dml()` (PLR) | `sp.dml(..., model="plr", fold_indices=labels)` | residuals by fold, `mean(ry·rd)/mean(rd²)` | scikit-learn learners plug in; `fold_indices` takes the book's folds |
 | `dr()` (IRM, trimming 0.01) | `sp.dml(..., model="irm", trimming_threshold=0.01)` | outcome regressions by treatment arm, `logit`, the AIPW score | checked to equal the book's formula |
-| PLIV `dml()` | `sp.dml(..., model="pliv", instrument=..., n_folds=k)` | the IV moment by hand; `ivregress 2sls ..., noconstant vce(robust)` for proxy controls | `n_folds` must match the folds passed (see the problem report) |
+| PLIV `dml()` | `sp.dml(..., model="pliv", instrument=..., n_folds=k)` | the IV moment by hand; `ivregress 2sls ..., noconstant vce(robust)` for proxy controls | `n_folds` must match the folds passed (in StatsPAI 1.48.0 it is taken from `fold_indices` when left at its default) |
 | a custom estimator class | `RegressorMixin, BaseEstimator` in that order | — | with the mixin second, scikit-learn ≥ 1.6 does not see a classifier, and `sp.dml` takes hard labels |
 | `sm.OLS` on a rank-deficient design | `ls_rankdef` in [`cmfit.py`](cmfit.py) (pinv at numpy's rank tolerance) | `regress` (drops columns) | `sp.regress` stops on these designs; statsmodels' pinv keeps near-zero singular values |
 | `rdrobust(x, y, rho=1, masspoints="off")` | `sp.rdrobust(..., rho=1, masspoints="off")`, conventional estimate and robust s.e. from `model_info` | `rdrobust ..., rho(1) masspoints(off)`: `e(tau_cl)`, `e(se_tau_rb)` | — |

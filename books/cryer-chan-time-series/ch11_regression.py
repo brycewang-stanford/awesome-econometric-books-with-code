@@ -23,6 +23,7 @@
 # | `lm(sales ~ price)` | `regress` | `sp.regress` |
 # | `arima(sales, order=c(1,0,4), xreg=data.frame(price))` | `arima log_sales price, ar(1) ma(1/4)` | `sp.arima(sales, order=(1, 0, 4), exog=price)` |
 # | `arima(lb, order=c(1,0,0), seasonal=list(order=c(1,0,0), period=12), xreg=lp)` | `arima lb lp, ar(1) mar(1,12)` | `sp.arima(lb, order=(1, 0, 0), seasonal_order=(1, 0, 0, 12), exog=lp)` |
+# | `arima(..., order=c(1,0,4), fixed=c(NA,0,NA,0,NA,NA,NA))` | `arima log_sales price, ar(1) ma(2 4)` | `sp.arima(sales, order=(1, 0, [2, 4]), exog=price)` |
 #
 # **Prewhitening.** TSA's `prewhiten` fits `ar.ols` to `x`, with the order
 # chosen by AIC, and filters both series with that autoregression. The order
@@ -38,10 +39,8 @@
 # miles with a transfer function (`arimax` with `xtransf`/`transfer`,
 # Exhibits 11.1–11.4), outlier detection (`detectAO`, `detectIO`), the
 # innovative outlier in the CO₂ model (`arimax(..., io=)`, Exhibit 11.10),
-# and `eacf`. Not covered (StatsPAI 1.47.0 has no subset ARMA): the sales
-# models with fixed MA coefficients (`fixed=`, Exhibits 11.18–11.19) and the
-# boardings model with $\theta_1 = \theta_2 = 0$ (Exhibit 11.22). Also left
-# out: the prewhitening of the boardings series by an ARIMA(2,1,0) model of
+# and `eacf` (StatsPAI 1.48.0 has `sp.eacf`, but Stata has no counterpart).
+# Also left out: the prewhitening of the boardings series by an ARIMA(2,1,0) model of
 # the price (`prewhiten(..., x.model=m1)`), the simulated distribution of
 # spurious correlations (Exhibit 11.13) and the plots.
 #
@@ -55,6 +54,12 @@ import statspai as sp
 
 from tsa_data import read, sim_path
 from tsafit import Fit, acf_fit, arima_fit, ccf_fit
+
+PARITY_NOTES = {
+    "ex11_22_m2": "same log likelihood (158.02343) and estimates within 4e-6; the standard error of the "
+                  "MA(3) coefficient differs by 1.5e-4 relative (.147478 vs .147455), numerical second "
+                  "derivatives of a flat likelihood",
+}
 
 # %% [markdown]
 # ## Exhibits 11.5–11.8 — An AR(1) with an additive outlier
@@ -140,6 +145,21 @@ ex11_20_m2 = arima_fit(sp.arima(bb["log_sales"].to_numpy(), order=(1, 0, 4), exo
 print(ex11_17_lm.summary(), ex11_20_m2.summary(), sep="\n\n")
 
 # %% [markdown]
+# ## Exhibits 11.18–11.19 — The same with MA(1) and MA(3) fixed at zero, then AR(1) too
+#
+# ```r
+# chip.m3 = arima(sales, order=c(1,0,4), xreg=data.frame(price), fixed=c(NA,0,NA,0,NA,NA,NA))
+# chip.m4 = arima(sales, order=c(0,0,4), xreg=data.frame(price), fixed=c(0,NA,0,NA,NA,NA))
+# ```
+
+# %%
+ex11_18_m3 = arima_fit(sp.arima(bb["log_sales"].to_numpy(), order=(1, 0, [2, 4]), exog=bb[["price"]], vce="oim"),
+                       exog=["price"])
+ex11_19_m4 = arima_fit(sp.arima(bb["log_sales"].to_numpy(), order=(0, 0, [2, 4]), exog=bb[["price"]], vce="oim"),
+                       exog=["price"])
+print(ex11_18_m3.summary(), ex11_19_m4.summary(), sep="\n\n")
+
+# %% [markdown]
 # ## Exhibit 11.21 — Public transportation boardings in Denver
 #
 # ```r
@@ -154,3 +174,21 @@ ex11_21_boardings = arima_fit(sp.arima(bd["log_boardings"].to_numpy(), order=(1,
                                        seasonal_order=(1, 0, 0, 12), exog=bd[["log_price"]], vce="oim"),
                               exog=["log_price"])
 print(ex11_21_boardings.summary())
+
+# %% [markdown]
+# ## Exhibit 11.22 — Boardings: MA(3) with $\theta_1 = \theta_2 = 0$ and an additive outlier at $t = 32$
+#
+# ```r
+# boardings.m2 = arima(log.boardings, order=c(1,0,3), seasonal=list(order=c(1,0,0), period=12),
+#                      xreg=data.frame(log.price, outlier=c(rep(0,31),1,rep(0,36))), fixed=c(NA,0,0,rep(NA,5)))
+# ```
+#
+# The outlier at $t = 32$ is the one TSA's `detectAO` finds; outlier
+# detection itself is not covered.
+
+# %%
+bd["outlier"] = (np.arange(1, len(bd) + 1) == 32).astype(float)
+ex11_22_m2 = arima_fit(sp.arima(bd["log_boardings"].to_numpy(), order=(1, 0, [3]), seasonal_order=(1, 0, 0, 12),
+                                exog=bd[["log_price", "outlier"]], vce="oim"),
+                       exog=["log_price", "outlier"])
+print(ex11_22_m2.summary())

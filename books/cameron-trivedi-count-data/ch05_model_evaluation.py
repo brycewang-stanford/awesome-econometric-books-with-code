@@ -170,11 +170,3 @@ sec5_4_zip_aic, sec5_4_zip_bic = z.model_info["aic"], z.model_info["bic"]
 sec5_4_zip_ll = z.model_info["ll"]
 sec5_4_vuong = sp.vuong(z, p)["statistic"]
 print(pd.Series({"Poisson": sec5_4_poisson_bic, "hurdle": sec5_4_hurdle_bic, "ZIP": sec5_4_zip_bic}, name="BIC"))
-
-# %%
-PARITY_NOTES = {
-    "sec5_3_cgof": "StatsPAI difference: the six cell differences sum to zero, so the regressors are "
-                   "collinear; sp.regress 1.47 does not omit one (coefficients of +-3.5e14) and stops at a "
-                   "larger residual sum of squares (78.34 against 77.34), so N R-squared is 47.66 against "
-                   "Stata's 48.66 (StatsPAI main omits the column)",
-}

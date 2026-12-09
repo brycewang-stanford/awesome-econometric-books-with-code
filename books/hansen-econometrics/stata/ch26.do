@@ -1,6 +1,6 @@
 * Hansen, Econometrics, Chapter 26: multiple choice -- Stata reference run of
-* chapter26.do (Koppelman travel-mode data). Marginal effects after cm
-* commands and the mixed logit (simulated) are not exported.
+* chapter26.do (Koppelman travel-mode data). Marginal effects after cmmprobit
+* and the mixed logit (simulated) are not exported.
 clear all
 do hansen_setup.do
 parity_open ch26
@@ -10,6 +10,12 @@ cmset case alternative
 cmclogit choice cost intime, basealternative(train) casevars(income urban)
 pnz sec26_9_cmclogit
 psc sec26_9_cmclogit_ll e(ll)
+foreach v in cost intime {
+    foreach a in train air car {
+        quietly margins, dydx(`v') outcome(train) alternative(`a')
+        file write pfile "sec26_9_cmclogit_margins,`v'_`a'," %21.0g (r(b)[1,1]) "," %21.0g (sqrt(r(V)[1,1])) _n
+    }
+}
 
 gen air_income = income*(alternative == 2)
 gen bus_income = income*(alternative == 3)

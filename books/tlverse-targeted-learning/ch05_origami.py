@@ -54,9 +54,10 @@ from tlfit import ch05_sample, scalars
 
 PARITY_NOTES = {
     "ex5_5_m2": "the ARIMA(5,1,1)(0,1,1)12 likelihood has several local maxima on these short windows; "
-    "folds 2-4, 7, 9 match to 1e-6; fold 1: same log likelihood (58.0102) on a flat ridge with the seasonal MA at -1, "
-    "forecast MSE 192.6 vs 184.3; folds 5 and 6: Stata stops at a lower maximum (log likelihood 160.623 vs StatsPAI's "
-    "160.902, 189.522 vs 189.555); fold 8: sp.arima stops 0.004 below Stata's maximum (250.978 vs 250.982)",
+    "folds 2-4 match to 1e-6; fold 1: the same log likelihood (58.0102) on a flat ridge with the seasonal MA at -1, "
+    "forecast MSE 192.6 vs 184.3; folds 5-9: Stata's arima stops at lower maxima than sp.arima (log likelihood "
+    "160.623 vs 160.902, 189.522 vs 189.571, 220.088 vs 220.218, 250.982 vs 251.206, 278.775 vs 279.143), "
+    "so the forecasts differ (MSE up to 30% apart). Not a StatsPAI error",
 }
 
 # %% [markdown]

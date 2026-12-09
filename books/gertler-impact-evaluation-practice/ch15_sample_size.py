@@ -25,19 +25,20 @@
 #
 # | Book's code | StatsPAI | Stata |
 # |---|---|---|
-# | `sampsi m1 m2, p(0.8) sd1() sd2()` (do-file; normal approximation) | `sp.power_rct(n, effect_size, sigma=sd)` | `sampsi` (still runs in Stata 18) |
+# | `sampsi m1 m2, p(0.8) sd1() sd2()` (do-file; normal approximation) | `sp.power("rct", effect_size=, sigma=, power_target=0.8)` | `sampsi` (still runs in Stata 18) |
 # | `pwr.t.test(d = delta / sd, power = 0.8)` (R; t test) | `sp.power_ttest(delta=..., sd=..., power=0.8)` | `power twomeans m1 m2, sd() power(0.8)` |
 # | `iclassr y locality` (do-file), `clus.rho(type = 3)` (R) | `sp.loneway(d, y, by="locality_identifier")` | `loneway y locality_identifier` |
-# | `sampclus, numclus(100) rho()` (do-file), `crtpwr.2mean(m = 50, ...)` (R) | `sp.power_cluster_rct(n_clusters, cluster_size, effect_size, icc, sigma)` | `power twomeans ..., cluster k1() k2() rho()` |
+# | `sampclus, numclus(100) rho()` (do-file), `crtpwr.2mean(m = 50, ...)` (R) | `sp.power("cluster_rct", n=, cluster_size=None, icc=, sigma=, power_target=0.8)` | `power twomeans ..., cluster k1() k2() rho()` |
 #
 # **What is compared.** `sp.power_ttest` solves for the sample size of the
 # t test, as Stata's `power twomeans` and R's `pwr.t.test` do; both the
 # integer size per group and the fractional solution are compared.
-# StatsPAI has no sample-size solver for the normal-approximation formula
-# of the do-file's `sampsi` that rounds per group, nor for the cluster size
-# of a cluster-randomized design: the fractional sizes are found here by
-# solving `sp.power_rct` and `sp.power_cluster_rct` for 80% power with
-# SciPy's root finder, and compared with Stata's `nfractional` solutions.
+# `sp.power("rct", power_target=0.8)` solves the normal-approximation
+# formula of the do-file's `sampsi` (`params["n_exact"]`, and
+# `["n_per_arm"]` rounded up per group), and `sp.power("cluster_rct",
+# cluster_size=None)` the cluster size of a cluster-randomized design
+# (`["cluster_size_exact"]`); the fractional sizes are compared with
+# Stata's `nfractional` solutions.
 #
 # **Not covered.** `iclassr` (STB sg65) and `sampclus` (STB sxd4) are not
 # installed; Stata's built-in `loneway` computes the same ANOVA estimate of
@@ -58,7 +59,6 @@ import math
 
 import statspai as sp
 from iepfit import hisp, scalars
-from scipy.optimize import brentq
 
 d = hisp()
 s = d[(d.eligible == 1) & (d["round"] == 1) & (d.treatment_locality == 1)]
@@ -111,10 +111,9 @@ print(ex15_2_health)
 # %%
 z_sizes = {}
 for k in (1, 2, 3):
-    n1 = brentq(lambda n: float(sp.power_rct(n=2 * n, effect_size=k, sigma=sd_h).power) - 0.8, 10, 1e6,
-                xtol=1e-10)
-    z_sizes[f"n1frac_d{k}"] = n1
-    z_sizes[f"n1_d{k}"] = math.ceil(n1)
+    r = sp.power("rct", n=None, effect_size=k, sigma=sd_h, power_target=0.8)
+    z_sizes[f"n1frac_d{k}"] = r.params["n_exact"] / 2
+    z_sizes[f"n1_d{k}"] = r.params["n_per_arm"]
 ex15_2_sampsi = scalars(**z_sizes)
 print(ex15_2_sampsi)
 
@@ -141,9 +140,9 @@ print(ex15_4_icc)
 
 # %%
 def cluster_size(k_total, eff):
-    f = lambda m: float(sp.power_cluster_rct(n_clusters=k_total, cluster_size=m, effect_size=eff,
-                                             icc=icc, sigma=sd_h).power) - 0.8
-    return brentq(f, 1.0, 1e6, xtol=1e-10)
+    r = sp.power("cluster_rct", n=k_total, cluster_size=None, effect_size=eff, icc=icc, sigma=sd_h,
+                 power_target=0.8)
+    return r.params["cluster_size_exact"]
 
 
 clus = {}

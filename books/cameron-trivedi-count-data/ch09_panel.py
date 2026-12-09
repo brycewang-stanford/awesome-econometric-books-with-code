@@ -21,10 +21,11 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `poisson y x, vce(cluster id)`; `lincom` | `sp.poisson(f, data, cluster="id")`; `sp.lincom(m, "a + b")` |
-# | `xtgee y x, family(poisson) corr(exch \| ar1)` | `sp.gee(f, data, id="id", family="poisson", corstr=...)` |
+# | `xtgee y x, family(poisson) corr(exch \| ar1) [vce(robust)]` | `sp.gee(f, data, id="id", family="poisson", corstr=..., ssc="stata")` |
 # | `xtsum y x` | `sp.xtsum(data, vars, id="id")` |
 # | `xtpoisson y x, fe` | `sp.poisson(f + " + C(id)")` on firms with some patents |
-# | `xtpoisson y x, fe vce(robust)` | `sp.fepois("y ~ x \| id", data, vcov={"CRV1": "id"})` |
+# | `xtpoisson y x, fe vce(robust)` | `sp.fepois("y ~ x \| id", data, vcov={"CRV1": "id"}, ssc=sp.ssc("xtpoisson"))` |
+# | `xtpoisson y x, re` (gamma) | `sp.xtpoisson(data, y, x, "id")` |
 # | `xtnbreg y x, fe` / `re` | `sp.xtnbreg(f, data, entity="id", model="fe" / "re")` |
 # | `xtpoisson y x, re normal` | `sp.mepoisson(data, y, x, "id", nAGQ=12)` |
 # | `gmm gmm_poipre, ... instruments(...)` (Chamberlain) | `sp.gmm(moments, theta0, vcov="cluster", cluster=id)` |
@@ -34,10 +35,11 @@
 # conv_vtol(1e-12)`); at the default tolerance of the authors' run Stata
 # stops about 1e-4 (relative) short of the minimum.
 #
-# Not covered: the Poisson–gamma random-effects model (`xtpoisson, re`,
-# also in the correlated random-effects and dynamic columns of Tables 9.3,
-# 9.5 and 9.6; StatsPAI has the normal random effect only), the negative
-# binomial GEE with a fixed α (`xtgee, family(nbinomial .78)`; `sp.gee`
+# The Poisson–gamma random-effects models (`xtpoisson, re`, Tables 9.3,
+# 9.5 and 9.6) are compared with Stata's default standard errors; the
+# authors prefer bootstrap ones there, which depend on the random draws.
+#
+# Not covered: the negative binomial GEE with a fixed α (`xtgee, family(nbinomial .78)`; `sp.gee`
 # holds the negative binomial α at one), the bootstrap and jackknife
 # standard errors (different random draws), and `xtdescribe`.
 #
@@ -49,7 +51,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from racd_data import read
-from racdfit import Fit, lc, nbfull, relabel, vec
+from racdfit import lc, nbfull, relabel, vec
 
 d = read("racd09data").astype(float).sort_values(["id", "YEAR"]).reset_index(drop=True)
 X = ["LOGR", "LOGR1", "LOGR2", "LOGR3", "LOGR4", "LOGR5", "LOGK", "SCISECT", "dyear2", "dyear3", "dyear4", "dyear5"]
@@ -111,10 +113,11 @@ print(sec9_4_pcs_clu.summary())
 # xtgee PAT $XLIST, family(poisson) corr(ar1) vce(robust)
 # ```
 # Stata's model-based variance holds the Poisson scale at one and divides
-# the correlation moments by N (`dof_correction=False`).
+# the correlation moments by N (`dof_correction=False`); its robust variance
+# carries the factor G/(G − 1) (`ssc="stata"`).
 
 # %%
-gx = dict(id="id", time="YEAR", family="poisson", dof_correction=False, tol=1e-12, maxiter=1000)
+gx = dict(id="id", time="YEAR", family="poisson", dof_correction=False, tol=1e-12, maxiter=1000, ssc="stata")
 sec9_4_gee_exch = sp.gee(f, d, corstr="exchangeable", vce="model", scale=1, **gx)
 ge = sp.gee(f, d, corstr="exchangeable", **gx)
 sec9_4_gee_exch_rob = ge
@@ -145,15 +148,16 @@ sec9_4_pfe_sum = lc(sp.lincom(pfe, SUM))
 # %% [markdown]
 # `xtpoisson, fe vce(robust)` clusters the sandwich on the firm. The Poisson
 # with firm dummies and a firm-clustered variance (`sp.fepois`, which
-# absorbs the dummies) is the same estimator of β; its variance applies its
-# own small-sample factor.
+# absorbs the dummies) is the same estimator of β. Its default small-sample
+# factor is fixest's; `sp.ssc("xtpoisson")` switches it to Stata's (none).
 #
 # ```stata
 # xtpoisson PAT $XLIST, fe vce(robust)
 # ```
 
 # %%
-sec9_4_pfe_rob = sp.fepois("PAT ~ " + " + ".join(XTV) + " | id", dfe, vcov={"CRV1": "id"})
+sec9_4_pfe_rob = sp.fepois("PAT ~ " + " + ".join(XTV) + " | id", dfe, vcov={"CRV1": "id"},
+                           ssc=sp.ssc("xtpoisson"))
 nfe = sp.xtnbreg(f, data=d, entity="id", time="YEAR", model="fe")
 sec9_4_nbfe = nfe
 sec9_4_nbfe_sum = lc(sp.lincom(nfe, SUM))
@@ -165,6 +169,8 @@ print(nfe.summary())
 # ```stata
 # xtpoisson PAT $XLIST, re normal
 # xtnbreg PAT $XLIST, re
+# xtpoisson PAT $XLIST, re                     // gamma random effects
+# xtpoisson PAT $XLIST $MEANS, re              // conditionally correlated: firm means of the R&D terms
 # ```
 
 # %%
@@ -177,6 +183,18 @@ sec9_5_nbre = relabel(nre, X + ["_cons"], X + ["_cons"])
 sec9_5_nbre_lnr = float(nre.params["/ln_r"])
 sec9_5_nbre_lns = float(nre.params["/ln_s"])
 sec9_5_nbre_sum = lc(sp.lincom(nre, SUM))
+pg = sp.xtpoisson(d, "PAT", X, "id")
+print(pg.summary())
+sec9_5_pgre = pg
+sec9_5_pgre_ll = pg.diagnostics["Log-Likelihood"]
+sec9_5_pgre_lnalpha = float(pg.params["lnalpha"])
+sec9_5_pgre_sum = lc(sp.lincom(pg, SUM))
+RD = ["LOGR", "LOGR1", "LOGR2", "LOGR3", "LOGR4", "LOGR5"]
+for v in RD:
+    d[f"{v}MEAN"] = d.groupby("id")[v].transform("mean")
+pcc = sp.xtpoisson(d, "PAT", X + [f"{v}MEAN" for v in RD], "id")
+sec9_5_pccre = pcc
+sec9_5_pccre_sum = lc(sp.lincom(pcc, SUM))
 
 # %% [markdown]
 # ## 9.8 Dynamic models: pooled and population-averaged (Tables 9.5–9.6)
@@ -184,8 +202,10 @@ sec9_5_nbre_sum = lc(sp.lincom(nre, SUM))
 # ```stata
 # poisson PAT $XLISTD, vce(cluster id)
 # xtpoisson PAT $XLISTD, pa vce(robust)
+# xtpoisson PAT $XLISTD, re                    // the book: vce(boot)
 # poisson PAT $XLISTD2, vce(cluster id)        // with the initial condition and firm means
 # xtpoisson PAT $XLISTD2, pa vce(robust)
+# xtpoisson PAT $XLISTD2, re                   // the book: vce(boot)
 # ```
 
 # %%
@@ -202,8 +222,14 @@ sec9_8_dpcs_sum = lc(sp.lincom(dp, SUMD))
 dpa = sp.gee("PAT ~ " + " + ".join(XD), d, corstr="exchangeable", **gx)
 sec9_8_dppa = dpa
 sec9_8_dppa_sum = lc(sp.lincom(dpa, SUMD))
+dre = sp.xtpoisson(d, "PAT", XD, "id")
+sec9_8_dpre = dre
+sec9_8_dpre_sum = lc(sp.lincom(dre, SUMD))
 sec9_8_dpcs2 = sp.poisson("PAT ~ " + " + ".join(XD2), data=d, cluster="id")
 sec9_8_dppa2 = sp.gee("PAT ~ " + " + ".join(XD2), d, corstr="exchangeable", **gx)
+dcc = sp.xtpoisson(d, "PAT", XD2, "id")
+sec9_8_dpccre = dcc
+sec9_8_dpccre_sum = lc(sp.lincom(dcc, SUMD))
 
 # %% [markdown]
 # ## 9.8 Fixed effects by GMM: Chamberlain's quasi-differences (Table 9.6)
@@ -245,22 +271,7 @@ g2 = sp.gmm(chamberlain(Z2), sec9_8_gmm.params.to_numpy(), method="twostep",
             W=np.linalg.inv(Z2.T @ Z2 / len(Z2)), vcov="cluster", cluster=ids, small=False,
             sandwich_weight="estimation", param_names=XG)
 sec9_8_gmm_oid = g2
-# sp.gmm 1.47 keeps no covariance matrix, so sp.lincom refuses the sum of the
-# three R&D coefficients. Refit with the sum as a parameter
-# (LOGR = s - LOGR1 - LOGR2): the same estimator, and its SE is lincom's.
-R = np.eye(len(XG))
-R[1, 1:4] = [1.0, -1.0, -1.0]  # b = R @ theta, theta = (PAT1, s, LOGR1, LOGR2, ...)
-
-
-def chamberlain_sum(Z):
-    m = chamberlain(Z)
-    return lambda th, data=None: m(R @ th)
-
-
-g2s = sp.gmm(chamberlain_sum(Z2), np.linalg.solve(R, sec9_8_gmm.params.to_numpy()), method="twostep",
-             W=np.linalg.inv(Z2.T @ Z2 / len(Z2)), vcov="cluster", cluster=ids, small=False,
-             sandwich_weight="estimation", param_names=["PAT1", "SUM"] + XG[2:])
-sec9_8_gmm_oid_sum = Fit(pd.Series({"est": g2s.params["SUM"]}), pd.Series({"est": g2s.std_errors["SUM"]}))
+sec9_8_gmm_oid_sum = lc(sp.lincom(g2, "LOGR + LOGR1 + LOGR2"))
 sec9_8_gmm_oid_j = g2.diagnostics["J_stat"]
 print(g2.summary())
 
@@ -291,22 +302,7 @@ sec9_8_pfe_gmm = sp.gmm(poi_fe, sec9_4_pfe.params[XTV].to_numpy(), method="onest
                         cluster=gid, small=False, W=np.linalg.inv(Xf.T @ Xf / len(Xf)), param_names=XTV)
 
 # %%
-_GEE = ("Convention: Stata's xtgee, vce(robust) multiplies the cluster sandwich by G/(G-1) "
-        "(G = 346 firms), so its standard errors are sqrt(346/345) = 1.0014 times sp.gee's; "
-        "sp.gee 1.47 has no switch for the factor (StatsPAI main adds ssc=\"stata\"). "
-        "Coefficients agree to 1e-6")
 PARITY_NOTES = {
-    "sec9_4_pfe_rob": "Convention: sp.fepois's CRV1 variance carries the fixest factor "
-                      "G/(G-1) (N-1)/(N-K) = (324/323)(1619/1609) = 1.00933; the standard errors of "
-                      "xtpoisson, fe vce(robust) match it without the factor (ratio 1.004655 = "
-                      "sqrt(1.00933) on every term). Changing ssc= in sp.fepois 1.47 needs pyfixest. "
-                      "Coefficients agree to 1e-10",
-    "sec9_4_gee_exch_rob": _GEE,
-    "sec9_4_gee_exch_rob_sum": _GEE,
-    "sec9_4_gee_ar1_rob": _GEE,
-    "sec9_8_dppa": _GEE + " (xtpoisson, pa is xtgee)",
-    "sec9_8_dppa_sum": _GEE + " (xtpoisson, pa is xtgee)",
-    "sec9_8_dppa2": _GEE + " (xtpoisson, pa is xtgee)",
     "sec9_5_pren": "Quadrature: the 12-point Gauss-Hermite integrals differ slightly (log likelihood "
                    "-5245.01261 in StatsPAI, -5245.01275 in Stata, unchanged by a tighter Stata "
                    "tolerance); the largest coefficient difference is 1.2e-4 relative on LOGR4 "

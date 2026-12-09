@@ -6,7 +6,7 @@ Python itself (NumPy, pandas, flow control, performance). The examples that esti
 from data are re-run here with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 58 of 59 results identical (✅), 1 ⚠️, 0 ❌.** Full report:
+**Parity with Stata (StatsPAI 1.48.0): 61 of 62 results identical (✅), 1 ⚠️, 0 ❌.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -28,10 +28,10 @@ of 103 moment conditions numerically, and the two-step GMM of §31.3 needs tight
 |---:|---|---|---|:-:|
 | 16 | [pandas: the state GDP and NSW examples of §16.6 (group statistics, `describe`, a two-sample t-test)](ch16_pandas.py) | [ipynb](notebooks/ch16_pandas.ipynb) | [do](stata/ch16.do) | 8/8 ✅ |
 | 18 | [Custom functions: `olsnw`, OLS with the Newey-West covariance](ch18_functions.py) | [ipynb](notebooks/ch18_functions.ipynb) | [do](stata/ch18.do) | 3/3 ✅ |
-| 19 | [Probability and statistics functions: moments, Pearson, Spearman, Kendall, `linregress`](ch19_statistics.py) | [ipynb](notebooks/ch19_statistics.ipynb) | [do](stata/ch19.do) | 6/6 ✅ |
+| 19 | [Probability and statistics functions: moments, Pearson, Spearman, Kendall, `linregress`, one-sample Kolmogorov–Smirnov](ch19_statistics.py) | [ipynb](notebooks/ch19_statistics.ipynb) | [do](stata/ch19.do) | 8/8 ✅ |
 | 21 | [statsmodels: OLS, HC0, formulas, a binomial GLM, a seasonal AR](ch21_statsmodels.py) | [ipynb](notebooks/ch21_statsmodels.ipynb) | [do](stata/ch21.do) | 9/9 ✅ |
 | 22 | [Optimization: nonlinear least squares](ch22_optimization.py) | [ipynb](notebooks/ch22_optimization.ipynb) | [do](stata/ch22.do) | 2/2 ✅ |
-| 31 | [Examples: GJR-GARCH, Fama-MacBeth, GMM risk premia](ch31_examples.py) | [ipynb](notebooks/ch31_examples.ipynb) | [do](stata/ch31.do) | 30/31 ✅, 1 ⚠️ |
+| 31 | [Examples: GJR-GARCH, Fama-MacBeth and the J test of the alphas, GMM risk premia](ch31_examples.py) | [ipynb](notebooks/ch31_examples.ipynb) | [do](stata/ch31.do) | 31/32 ✅, 1 ⚠️ |
 
 Chapter numbers are those of the 5th edition. Each script names, at its top, the notes' code it
 follows, the StatsPAI function and the Stata command, and what it leaves out.
@@ -72,9 +72,11 @@ The script reports Welch's test (`ttest, unequal`) and prints the notes' number 
 | `groupby(...).mean()` by a 0/1 column named `Treated` | `sp.sumstats(by=..., by_labels={0: "0", 1: "1"})` | without `by_labels` the groups are headed `Control` / `Treated` |
 | `fit(cov_type='HC0')` | `sp.regress(..., robust="hc0")` | Stata: `ivregress 2sls` without instruments, `vce(robust)` (no small-sample factor) |
 | `olsnw` (Bartlett, no N/(N − K)) | `sp.regress(..., robust="hac", hac_lags=L)` | `robust="newey"` is Stata's `newey`, with the factor |
+| `stats.kstest(x, 'norm')` | `sp.ksmirnov(df, "x", cdf="normal")`, `cdf=scipy.stats.gamma(2)` | the large-sample p-value, Stata's; `kstest` gives the exact one for n = 100 (`exact=True` adds it) |
 | `stats.spearmanr` p-value | `sp.spearman(...).pvalue` | the t approximation, Stata's `r(p_tdist)`; Stata 18 prints `r(p)` from a beta fit |
 | `SARIMAX(..., seasonal_order=(0,1,0,13))` | `sp.arima(order=(1, 0, 0), seasonal_order=(0, 1, 0, 13))` | `n_used` is Stata's `e(N)`; `n` also counts the 13 years lost to differencing |
 | `arch_model`-style GJR by `fmin_slsqp` | `sp.garch(model="gjr", vce="robust")` | parameters renamed `alpha1`, `gamma1`, `beta1` |
+| `alpha @ inv(vcvAlpha) @ alpha.T` | `sp.test(gmm, "a1 a2 ... a25")` | Stata's `test` after `gmm` |
 | the Fama-MacBeth GMM covariance, two-step GMM | `sp.gmm(moment_fn, theta0, method=..., small=False)` | `small=False` for Stata's z statistics; `sp.gmm` reports `converged=False` in §31.3 although it is at the minimum; Stata needs `conv_ptol(1e-10) conv_vtol(1e-14)` to get there (problem report E1) |
 
 ## Not covered
@@ -93,13 +95,11 @@ The script reports Welch's test (`ttest, unequal`) and prints the notes' number 
   variance of the errors, which no StatsPAI function reports.
 - Chapter 19 §19.2, the distribution objects of `scipy.stats` (pdf, cdf, ppf, moments) and
   `gamma.fit` (a maximum likelihood fit of a univariate distribution): no StatsPAI counterpart.
-  §19.4 `stats.kstest`, the one-sample Kolmogorov–Smirnov test: `sp.ksmirnov` 1.47.0 is two-sample
-  only (StatsPAI main adds the one-sample form). `histogram`, `mode`, `corrcoef`.
+  `histogram`, `mode`, `corrcoef`.
 - Chapter 21 §21.3, a list of other statsmodels models without examples; the `summary()` text.
 - Chapter 22 §22.1–22.5 and 22.7: the optimizers themselves (`fmin_bfgs`, `fmin_slsqp` on a
   utility function, `brent`, `fminbound`), nothing estimated.
-- Chapter 31: the J test of the 25 alphas in §31.2 (`sp.gmm` 1.47.0 does not store the covariance
-  matrix that `sp.test` needs; main does); §31.4, writing tables as LaTeX; the plots.
+- Chapter 31: §31.4, writing tables as LaTeX; the plots.
 - No data needed a login or a manual download.
 
 ## Data

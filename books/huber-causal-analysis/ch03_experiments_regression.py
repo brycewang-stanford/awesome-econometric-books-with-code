@@ -34,7 +34,9 @@
 # **Not covered.** The second picture of example 5, the gradient of the
 # kernel regression (`plot(results, gradients = TRUE)`; Stata `margins,
 # dydx(D)` after a local-linear `npregress`): `sp.lpoly` returns the fitted
-# curve, not its derivative.
+# curve, not its derivative, and `sp.lprobust(deriv=1)` estimates the slope
+# of a local polynomial of order 1 or more, not the gradient of the
+# local-constant fit that `np` plots.
 #
 # Original code for this chapter: R
 # [`causal_analysis_R_examples.R`](original/causal_analysis_R_examples.R#L3-L73),

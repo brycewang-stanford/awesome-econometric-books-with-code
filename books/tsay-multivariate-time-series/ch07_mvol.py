@@ -17,20 +17,20 @@
 #
 # | MTS (R) | StatsPAI | Stata |
 # |---|---|---|
-# | `MarchTest(at)`: Q(m) of $e_t = a_t'\hat\Sigma^{-1}a_t - k$ | NumPy for $e_t$, `sp.ljungbox(e, lags=10)` | Mata for $e_t$, `wntestq e, lags(10)` |
+# | `MarchTest(at)`: Q(m) of $e_t = a_t'\hat\Sigma^{-1}a_t - k$ | `sp.march_test(at, lags=10)` | Mata for $e_t$, `wntestq e, lags(10)` |
+# | `MarchTest(at)`: rank-based test, $Q_k(m)$ of $a_t^2$, robust $Q_k(m)$ | `sp.march_test(at, lags=10)` | Mata (`stata/pmq.ado`): MTS's formulas |
 # | `VAR(rtn, 1)` | `sp.var(rtn, lags=1, se_df="r")` | `var ..., lags(1) dfk` |
 # | `dccPre(rtn, include.mean=T, p=0)` | `sp.garch(x - mean, mean=False)` | `arch x, noconstant arch(1) garch(1)` |
 #
-# **How the book's numbers compare.** The Q(m) statistics and the VAR(1) are
-# the book's. `dccPre` fits each GARCH(1,1) with fGarch's `garchFit`; on
+# **How the book's numbers compare.** The four `MarchTest` statistics and
+# the VAR(1) are the book's. Stata has no multivariate ARCH test; the
+# do-file computes MTS's formulas in Mata on Stata's data and residuals. `dccPre` fits each GARCH(1,1) with fGarch's `garchFit`; on
 # these monthly series its estimates agree with `sp.garch` and Stata's `arch`
 # to the digits the book prints (IBM: ω 0.000419, α 0.126739, β 0.788307),
 # and the standard errors to two or three digits.
 #
-# **Not covered.** StatsPAI has no multivariate volatility model and no
-# multivariate ARCH test: the other three statistics of `MarchTest` (the
-# rank-based test and the multivariate Ljung–Box $Q_k(m)$ of the squared
-# series, plain and robust), `EWMAvol`, `BEKK11`, `MCholV`, the DCC models
+# **Not covered.** StatsPAI 1.48.0 has no multivariate volatility model:
+# `EWMAvol`, `BEKK11`, `MCholV`, the DCC models
 # of `dccFit` (Tse–Tsui and Engle; Stata's `mgarch dcc` is a joint ML fit,
 # not the book's two-step estimator), `gogarch`, `mtCopula`, `comVol` and the
 # model checks `MCHdiag`. The first lines of the session test simulated noise
@@ -44,7 +44,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from mts_data import read
-from mtsfit import arch_fit, eq_fit, march_q
+from mtsfit import arch_fit, eq_fit, march_q, march_rest
 
 pd.set_option("display.width", 160)
 
@@ -57,14 +57,18 @@ pd.set_option("display.width", 160)
 #
 # ```stata
 # pmarch ex7_1_march_ibmsp 10 ibm sp     // stata/pmarch.ado: e_t in Mata, wntestq
+# pmq ex7_1_march4_ibmsp 10 0 ibm sp, march   // the demeaned returns; stata/pmq.ado
 # ```
 #
-# Book: Q(10) = 38.06663, p-value 3.695e-05.
+# Book: Q(10) = 38.06663, p-value 3.695e-05; rank-based 108.3798; $Q_k(m)$
+# 109.4194 (p 2.277e-08); robust 118.7134 (p 9.894e-10).
 
 # %%
 ibmsp = np.log(read("m-ibmsp-6111")[["ibm", "sp"]] + 1)
-ex7_1_march_ibmsp = march_q(ibmsp, 10)
-print(ex7_1_march_ibmsp)
+at = ibmsp - ibmsp.mean()
+ex7_1_march_ibmsp = march_q(at, 10)
+ex7_1_march4_ibmsp = march_rest(at, 10)
+print(sp.march_test(at, lags=10))
 
 # %% [markdown]
 # ## 7.2 — VAR(1) of the decile returns and the test on its residuals
@@ -78,7 +82,8 @@ print(ex7_1_march_ibmsp)
 # ```
 #
 # Book: constants 0.006376978, 0.007034631, 0.007342962 (s.e. 0.001759562,
-# 0.001950008, 0.002237004); Q(10) of the residuals 244.7878.
+# 0.001950008, 0.002237004); `MarchTest` of the residuals: Q(10) 244.7878,
+# rank-based 215.215, $Q_k(m)$ 176.9811, robust 155.2633.
 
 # %%
 dec = np.log(read("m-dec125910-6111")[["dec1", "dec2", "dec5"]] + 1)
@@ -87,7 +92,8 @@ for e in dec.columns:
     globals()[f"ex7_2_var1_{e}"] = eq_fit(v, e)
 print(ex7_2_var1_dec1)
 ex7_2_march = march_q(v.residuals, 10)
-print(ex7_2_march)
+ex7_2_march4 = march_rest(v.residuals, 10)
+print(sp.march_test(v.residuals, lags=10))
 
 # %% [markdown]
 # ## 7.6 — The first step of the DCC models

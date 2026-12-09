@@ -33,9 +33,9 @@
 # **Not covered.** The four-equation multivariate probit `mvprobit`
 # (Tables 5.3–5.4, simulated maximum likelihood with GHK draws), its likelihood
 # ratio tests and `APE_mvprobit.do`: StatsPAI has a two-equation `sp.biprobit`
-# and a Bayesian `sp.bayes_mvprobit`, but no classical multivariate probit. The
-# tabulation of causes of death needs Stata's `icd9` coding of `ucause` and is
-# left out.
+# and a Bayesian `sp.bayes_mvprobit`, but StatsPAI 1.48.0 has no classical
+# multivariate probit. The tabulation of causes of death needs Stata's `icd9`
+# coding of `ucause` and is left out.
 #
 # Original code for this chapter: [`AHE_2ed_Ch_5.do`](original/AHE_2ed_Ch_5.do),
 # [`APE_probit.do`](original/APE_probit.do) ([sources and licence](original/README.md)).

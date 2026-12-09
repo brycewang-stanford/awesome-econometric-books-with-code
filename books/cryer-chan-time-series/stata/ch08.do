@@ -27,6 +27,10 @@ parima ex8_10_hare_ar2
 predict double e, residuals
 pacf ex8_10_hare_acf e 14
 
+* Exhibit 8.5 -- hare AR(3) with phi2 = 0 (R's fixed=c(NA,0,NA,NA))
+arima sh, ar(1 3) $tight
+parima ex8_5_hare_ar13
+
 * Exhibit 8.3 -- log oil IMA(1,1)
 tsaload oil_price
 generate double lo = ln(oil_price)

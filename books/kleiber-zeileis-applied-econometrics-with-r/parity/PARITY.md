@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**139 ✅ · 2 ⚠️ · 0 ❌**
+**144 ✅ · 3 ⚠️ · 0 ❌**
 
 ## ch01_introduction
 
@@ -65,14 +65,15 @@ relative differences over the terms of the example (constant included).
 | `sec3_6_pool` | EconometricResults | 3 | 5.6e-16 | 3.6e-15 | 60 | ✅ |  |
 | `sec3_6_fe` | PanelResults | 2 | 9.3e-16 | 1.9e-15 | 60 | ✅ |  |
 | `sec3_6_pFtest` | scalar | 1 | 1.9e-15 |  |  | ✅ |  |
-| `sec3_6_re` | EconometricResults | 3 | 1.2e-15 | 1.2e-15 | 60 | ✅ |  |
-| `sec3_6_re_theta` | scalar | 1 | 0 |  |  | ✅ |  |
+| `sec3_6_re` | Fit | 3 | 1.8e-15 | 1.3e-15 | 60 | ✅ |  |
+| `sec3_6_re_theta` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
 | `sec3_6_bplm` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
 | `sec3_6_honda` | scalar | 1 | 1.1e-16 |  |  | ✅ |  |
-| `sec3_6_hausman` | scalar | 1 | 7.9e-13 |  |  | ✅ |  |
+| `sec3_6_hausman` | scalar | 1 | 4.0e-13 |  |  | ✅ |  |
 | `sec3_6_empl_ab` | Fit | 7 | 1.2e-12 | 9.5e-13 | 611 | ✅ |  |
 | `sec3_6_ab_tests` | Fit | 3 | 1.4e-12 | 0 |  | ✅ |  |
 | `sec3_7_sur` | Fit | 6 | 2.2e-13 | 4.5e-15 |  | ✅ |  |
+| `sec3_7_sur_dfk` | Fit | 6 | 5.5e-13 | 2.5e-15 |  | ✅ |  |
 
 ## ch04_diagnostics
 
@@ -87,7 +88,7 @@ relative differences over the terms of the example (constant included).
 | `sec4_1_ps_noinf` | EconometricResults | 2 | 1.3e-16 | 2.2e-16 | 47 | ✅ |  |
 | `sec4_2_bp` | scalar | 1 | 2.0e-15 |  |  | ✅ |  |
 | `sec4_2_bp2` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
-| `sec4_2_gq` | scalar | 1 | 0 |  |  | ✅ |  |
+| `sec4_2_gq` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
 | `sec4_2_reset` | scalar | 1 | 2.2e-13 |  |  | ✅ |  |
 | `sec4_2_rain` | scalar | 1 | 5.0e-16 |  |  | ✅ |  |
 | `sec4_2_harvey` | scalar | 1 | 8.7e-16 |  |  | ✅ |  |
@@ -132,15 +133,18 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_nb_ll` | scalar | 1 | 2.8e-16 |  |  | ✅ |  |
 | `sec5_3_pois_robust` | EconometricResults | 8 | 5.7e-09 | 3.1e-10 | 659 | ✅ |  |
 | `sec5_3_pois_hc0` | EconometricResults | 8 | 5.7e-09 | 3.1e-10 | 659 | ✅ |  |
-| `sec5_3_pois_opg` | Fit | 8 | 5.7e-09 | 2.9e-10 | 659 | ✅ |  |
+| `sec5_3_pois_opg` | EconometricResults | 8 | 5.7e-09 | 2.9e-10 | 659 | ✅ |  |
 | `sec5_3_expected` | Fit | 10 | 3.4e-10 | 0 |  | ✅ |  |
-| `sec5_3_zinb` | Fit | 12 | 6.0e-05 | 6.4e-04 | 659 | ⚠️ | sp.zinb reports converged=False (also with maxiter=2000, tol=1e-10) and stops on a flat ridge of the inflation equation: log likelihoods agree to 1e-9, inflate_quality is -8.39682 vs Stata's -8.39632 (6e-5), its standard error 4.1057 vs 4.1031 (6e-4) |
+| `sec5_3_zinb` | Fit | 12 | 6.0e-05 | 6.4e-04 | 659 | ⚠️ | a flat ridge of the inflation equation: both programs report convergence and the log likelihoods agree to 1e-11 (StatsPAI's -721.9513913063 is 8e-9 above Stata's), but inflate_quality is -8.39682 vs Stata's -8.39632 (6e-5) and its standard error 4.1057 vs 4.1031 (6e-4) |
 | `sec5_3_zinb_ll` | scalar | 1 | 1.1e-11 |  |  | ✅ |  |
 | `sec5_3_hurdle_zero` | EconometricResults | 3 | 6.9e-07 | 1.5e-07 | 659 | ✅ |  |
+| `sec5_3_hurdle_book_zero` | Fit | 3 | 6.9e-07 | 1.5e-07 | 659 | ✅ |  |
+| `sec5_3_hurdle_book_count` | Fit | 9 | 3.0e-09 | 1.8e-09 | 242 | ✅ |  |
 | `sec5_3_hurdle_count` | Fit | 9 | 3.0e-09 | 1.8e-09 | 242 | ✅ |  |
 | `sec5_4_tobit` | LimitedDepResult | 6 | 3.0e-11 | 3.6e-11 | 601 | ✅ |  |
 | `sec5_4_tobit2` | LimitedDepResult | 6 | 2.2e-07 | 3.8e-07 | 601 | ✅ |  |
 | `sec5_4_tobit_robust` | LimitedDepResult | 6 | 3.0e-11 | 2.8e-11 | 601 | ✅ |  |
+| `sec5_4_tobit_lh` | Fit | 1 | 6.2e-12 | 0 |  | ✅ |  |
 | `sec5_5_mnl` | Fit | 6 | 5.4e-08 | 6.7e-08 | 258 | ✅ |  |
 | `sec5_5_polr` | Fit | 4 | 1.0e-10 | 9.3e-11 | 258 | ✅ |  |
 | `sec5_5_aic` | Fit | 2 | 4.6e-16 | 0 |  | ✅ |  |
@@ -151,6 +155,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec6_1_seasonal` | Fit | 12 | 9.6e-14 | 0 |  | ✅ |  |
 | `sec6_1_trend` | Fit | 180 | 4.8e-16 | 0 |  | ✅ |  |
+| `sec6_1_hw` | Fit | 26 | 1.7e-05 | 0 |  | ✅ |  |
 | `sec6_2_arima` | Fit | 2 | 7.0e-05 | 1.0e-05 |  | ✅ |  |
 | `sec6_2_arima_ll` | scalar | 1 | 9.1e-11 |  |  | ✅ |  |
 | `sec6_2_arima_sigma2` | scalar | 1 | 1.2e-05 |  |  | ✅ |  |
@@ -169,6 +174,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_4_seg1` | EconometricResults | 3 | 4.0e-15 | 2.9e-16 | 46 | ✅ |  |
 | `sec6_4_seg2` | EconometricResults | 3 | 1.6e-15 | 8.5e-16 | 111 | ✅ |  |
 | `sec6_4_seg3` | EconometricResults | 3 | 9.1e-16 | 1.9e-16 | 23 | ✅ |  |
+| `sec6_4_structts` | Fit | 3 | 1.3e-04 | 0 |  | ⚠️ | Stata stops short: ucm reports 'convergence not achieved' with the slope and seasonal variances at the boundary 0; StatsPAI's log likelihood is higher (171.7018207 vs 171.7018190), and the level variance differs by 1.3e-4 (0.00100094 vs 0.00100107) |
 | `sec6_5_garch` | Fit | 3 | 1.4e-05 | 2.0e-05 |  | ✅ |  |
 
 ## ch07_programming
@@ -180,6 +186,6 @@ relative differences over the terms of the example (constant included).
 | `sec7_1_dw_mean` | Fit | 48 | 1.5e-15 | 0 |  | ✅ |  |
 | `sec7_2_boot` | Fit | 4 | 2.1e-13 | 0 |  | ✅ |  |
 | `sec7_2_boot_ci` | Fit | 4 | 3.7e-16 | 0 |  | ✅ |  |
-| `sec7_3_zr` | Fit | 5 | 4.0e-07 | 9.8e-07 | 25 | ✅ |  |
-| `sec7_3_zr_ll` | scalar | 1 | 6.9e-14 |  |  | ✅ |  |
+| `sec7_3_zr` | EconometricResults | 5 | 4.1e-07 | 1.1e-06 | 25 | ✅ |  |
+| `sec7_3_zr_ll` | scalar | 1 | 6.7e-14 |  |  | ✅ |  |
 

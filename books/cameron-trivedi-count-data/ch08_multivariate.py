@@ -133,11 +133,3 @@ for yv, tag in (("EMR", "xb3"), ("HOSP", "xb4")):
     globals()[f"sec8_9_poisson_{yv}"] = sp.poisson(f"{yv} ~ " + " + ".join(XN), data=nm, robust="robust")
     globals()[f"sec8_9_nb2_{yv}"] = sp.nbreg(f"{yv} ~ " + " + ".join(XN), data=nm, robust="robust")
 print(sec8_9_nb2_EMR.summary())
-
-# %%
-PARITY_NOTES = {
-    "sec8_9_nls_EMR": "StatsPAI difference: sp.nls stops just short of the minimum (residual sum of squares "
-                      "6e-8 above Stata's 1995.25241641); coefficients differ by up to 2.5e-3 (relative). StatsPAI main matches Stata",
-    "sec8_9_nls_HOSP": "StatsPAI difference: sp.nls stops just short of the minimum (residual sum of squares "
-                       "2e-8 above Stata's 2239.97694170); coefficients differ by up to 2.3e-4 (relative). StatsPAI main matches Stata",
-}

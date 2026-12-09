@@ -35,5 +35,9 @@ forvalues i = 1/3 {
 }
 predict double p
 pshare ex5_3_share p alt
+* Exercise 4(d): the shares when the car's cost doubles, estimates held
+replace cost = 2 * cost if alt == "car"
+predict double p2
+pshare ex5_4_share p2 alt
 
 parity_close

@@ -30,13 +30,12 @@
 # the full gamma density at the estimated dispersion, and Stata's IRLS
 # fits report none.
 #
-# **StatsPAI difference:** with frequency weights StatsPAI 1.47.0 counts
-# the 123 rows, not the 8,942 claims they stand for, in N and in the
-# degrees of freedom of the Pearson dispersion, so its standard errors are
-# 9 times too large (fixed on StatsPAI's main branch, unreleased).
+# With frequency weights (`weights_as="frequency"`) StatsPAI 1.48.0 counts
+# the 8,942 claims the 123 rows stand for in N and in the degrees of
+# freedom of the Pearson dispersion, as Stata's `[fw=]`.
 #
-# **Not covered:** Anscombe residuals (`predict, anscombe`; StatsPAI has
-# none) and their plot; `lgamma`, a user-written command for the
+# **Not covered:** the plot of the Anscombe residuals (the residuals
+# themselves are compared); `lgamma`, a user-written command for the
 # log-gamma model, which is not on SSC (the GLM with a log link is the same
 # model).
 #
@@ -47,13 +46,8 @@
 import pandas as pd
 import statspai as sp
 
-PARITY_NOTES = {
-    "ex6_2_irls": "StatsPAI difference: with weights_as='frequency' StatsPAI 1.47.0 uses the 123 rows, not the 8,942 weighted observations, for N and for the degrees of freedom of the Pearson dispersion; standard errors 9.1 times Stata's (coefficients, deviance and Pearson chi2 match). Fixed on StatsPAI main",
-    "ex6_3": "StatsPAI difference: as ex6_2_irls (frequency weights counted as rows)",
-}
-
 from glm4_data import read
-from hhfit import Fit, gfit
+from hhfit import Fit, gfit, terms
 
 # %% [markdown]
 # ## 6.2 Example: reciprocal link
@@ -68,6 +62,18 @@ kw = dict(data=claims, family="gamma", weights="number", weights_as="frequency")
 fit = sp.glm(f, information="expected", **kw)
 ex6_2_irls = gfit(fit, ll=False)
 fit.summary()
+
+# %% [markdown]
+# The Anscombe residuals of the fit, 3(y^(1/3) − μ^(1/3))/μ^(1/3) for the
+# gamma family, one per row of the data (StatsPAI 1.48.0).
+#
+# ```stata
+# predict double anscombe, anscombe
+# ```
+
+# %%
+ex6_2_anscombe = terms(fit.residuals(type="anscombe"))
+ex6_2_anscombe.params.head()
 
 # %% [markdown]
 # ## 6.3 ML estimation

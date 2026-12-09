@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**388 ✅ · 2 ⚠️ · 3 ❌**
+**391 ✅ · 2 ⚠️ · 3 ❌**
 
 ## ch02_preparing_data
 
@@ -103,6 +103,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_2_price4` | Fit | 36 | 0 | 0 |  | ✅ |  |
 | `ex7_2_dist7` | Fit | 21 | 0 | 0 |  | ✅ |  |
 | `ex7_2_price7` | Fit | 7 | 0 | 0 |  | ✅ |  |
+| `ex7_2_lowess` | Fit | 8 | 7.7e-15 | 0 |  | ✅ |  |
 | `ex7_3_reg` | EconometricResults | 2 | 2.2e-16 | 4.0e-16 | 207 | ✅ |  |
 | `ex7_3_deals` | Fit | 10 | 2.8e-16 | 0 |  | ✅ |  |
 | `ex7_3_resid` | Fit | 3 | 2.3e-16 | 0 |  | ✅ |  |
@@ -357,7 +358,7 @@ relative differences over the terms of the example (constant included).
 | `ex18_1_rmse_month` | Fit | 12 | 1.3e-14 | 0 |  | ✅ |  |
 | `ex18_1_holdout` | Fit | 1 | 1.3e-15 | 0 |  | ✅ |  |
 | `ex18_2_summ` | Fit | 20 | 1.2e-16 | 0 |  | ✅ |  |
-| `ex18_2_cv` | Fit | 35 | 4.0e-04 | 0 |  | ⚠️ | ARIMA forecasts (M2-M4) agree to about 1e-4 (relative). The likelihood of these near-unit-root models is flat: for M4 on 2000-2016 the two log-likelihoods agree to 3e-8 (-257.47383169 Stata, -257.47383172 sp.arima) while the AR and month coefficients differ in the fifth digit -- where each optimizer stops, not a different model. The OLS and VAR forecasts agree to 1e-10. |
+| `ex18_2_cv` | Fit | 35 | 4.0e-04 | 0 |  | ⚠️ | ARIMA forecasts (M2-M4) agree to within 4e-4 (relative). The likelihood of these near-unit-root models is flat: for M4 on 2000-2016 the two log-likelihoods agree to 3e-9 (-257.4738316910 Stata, -257.4738316937 sp.arima 1.48.0) while the AR and month coefficients differ in the fifth digit -- where each optimizer stops, not a different model. The OLS and VAR forecasts agree to 1e-10. |
 | `ex18_2_holdout` | Fit | 2 | 5.3e-05 | 0 |  | ✅ |  |
 
 ## ch19_framework_for_causal_analysis
@@ -509,4 +510,6 @@ relative differences over the terms of the example (constant included).
 | `ex24_4_synth_gap` | Fit | 12 | 1.7e+00 | 0 |  | ❌ | `synth ..., nested` is a numerical search over the predictor weights V and stops at a local optimum: its donor weights (Togo 0.537, Cameroon 0.193, Burundi 0.178, Nicaragua 0.078, Liberia 0.013) give a pre-2010 RMSPE of 0.0843; `sp.synth(..., v_method='nested')` finds Togo 0.767, Cameroon 0.191, Nicaragua 0.042, RMSPE 0.0679, a lower value of the same objective. Not a StatsPAI problem. The log gaps differ by at most 0.005; compared relatively, the near-zero pre-2010 gaps fail. |
 | `ex24_5_synth_reg_w` | Fit | 22 | 0 | 0 |  | ✅ |  |
 | `ex24_5_synth_reg_fit` | Fit | 1 | 7.6e-08 | 0 |  | ✅ |  |
+| `ex24_6_synth_cv_w` | Fit | 22 | 0 | 0 |  | ✅ |  |
+| `ex24_6_synth_cv_fit` | Fit | 1 | 9.4e-09 | 0 |  | ✅ |  |
 

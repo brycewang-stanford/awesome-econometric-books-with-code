@@ -13,7 +13,7 @@ and checked against Stata 18, one number at a time. Chapters 1, 2, 3 and
 other chapters' specifications are written from the book's examples.
 The ids (`sec4_3`, …) number the examples of this port, not Greene's.
 
-**Parity with Stata: 174 of 182 results identical, 4 within 1e-2, 2 differ (one a StatsPAI standard-error problem, one only the observation count), 2 Bayesian results within Monte Carlo error.** Full report:
+**Parity with Stata (StatsPAI 1.48.0): 183 of 185 results identical, none differ, 2 Bayesian results within Monte Carlo error.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -41,17 +41,17 @@ bootstrap draws of `sec4_3` are drawn in Python and saved for Stata.
 | 4 | [Estimating the regression model by least squares](ch04_estimating_regression.py) | [ipynb](notebooks/ch04_estimating_regression.ipynb) | [do](stata/ch04.do) | 10/10 ✅ |
 | 5 | [Hypothesis tests and model selection](ch05_hypothesis_tests.py) | [ipynb](notebooks/ch05_hypothesis_tests.ipynb) | [do](stata/ch05.do) | 15/15 ✅ |
 | 6 | [Functional form, dummy variables and structural change](ch06_functional_form.py) | [ipynb](notebooks/ch06_functional_form.ipynb) | [do](stata/ch06.do) | 19/19 ✅ |
-| 7 | [Nonlinear, semiparametric and nonparametric regression](ch07_nonlinear_regression.py) | [ipynb](notebooks/ch07_nonlinear_regression.ipynb) | [do](stata/ch07.do) | 13/13 ✅ |
+| 7 | [Nonlinear, semiparametric and nonparametric regression](ch07_nonlinear_regression.py) | [ipynb](notebooks/ch07_nonlinear_regression.ipynb) | [do](stata/ch07.do) | 14/14 ✅ |
 | 8 | [Endogeneity and instrumental variables](ch08_endogeneity_iv.py) | [ipynb](notebooks/ch08_endogeneity_iv.ipynb) | [do](stata/ch08.do) | 9/9 ✅ |
 | 9 | [The generalized regression model and heteroscedasticity](ch09_heteroscedasticity.py) | [ipynb](notebooks/ch09_heteroscedasticity.ipynb) | [do](stata/ch09.do) | 12/12 ✅ |
-| 10 | [Systems of regression equations](ch10_systems.py) | [ipynb](notebooks/ch10_systems.ipynb) | [do](stata/ch10.do) | 10/10 ✅ |
-| 11 | [Models for panel data](ch11_panel_data.py) | [ipynb](notebooks/ch11_panel_data.ipynb) | [do](stata/ch11.do) | 13 ✅ · 1 ❌ |
+| 10 | [Systems of regression equations](ch10_systems.py) | [ipynb](notebooks/ch10_systems.ipynb) | [do](stata/ch10.do) | 12/12 ✅ |
+| 11 | [Models for panel data](ch11_panel_data.py) | [ipynb](notebooks/ch11_panel_data.ipynb) | [do](stata/ch11.do) | 14/14 ✅ |
 | 13 | [The generalized method of moments](ch13_gmm.py) | [ipynb](notebooks/ch13_gmm.ipynb) | [do](stata/ch13.do) | 5/5 ✅ |
 | 14 | [Maximum likelihood estimation](ch14_mle.py) | [ipynb](notebooks/ch14_mle.ipynb) | [do](stata/ch14.do) | 10/10 ✅ |
 | 16 | [Bayesian estimation and inference](ch16_bayesian.py) | [ipynb](notebooks/ch16_bayesian.ipynb) | [do](stata/ch16.do) | 1 ✅ · 2 🎲 |
-| 17 | [Binary outcomes and discrete choices](ch17_binary_choice.py) | [ipynb](notebooks/ch17_binary_choice.ipynb) | [do](stata/ch17.do) | 7 ✅ · 2 ⚠️ |
-| 18 | [Multinomial choices and event counts](ch18_multinomial_counts.py) | [ipynb](notebooks/ch18_multinomial_counts.ipynb) | [do](stata/ch18.do) | 9 ✅ · 1 ⚠️ |
-| 19 | [Limited dependent variables: truncation, censoring, selection, durations](ch19_limited_dependent.py) | [ipynb](notebooks/ch19_limited_dependent.ipynb) | [do](stata/ch19.do) | 10 ✅ · 1 ⚠️ · 1 ❌ |
+| 17 | [Binary outcomes and discrete choices](ch17_binary_choice.py) | [ipynb](notebooks/ch17_binary_choice.ipynb) | [do](stata/ch17.do) | 9/9 ✅ |
+| 18 | [Multinomial choices and event counts](ch18_multinomial_counts.py) | [ipynb](notebooks/ch18_multinomial_counts.ipynb) | [do](stata/ch18.do) | 10/10 ✅ |
+| 19 | [Limited dependent variables: truncation, censoring, selection, durations](ch19_limited_dependent.py) | [ipynb](notebooks/ch19_limited_dependent.ipynb) | [do](stata/ch19.do) | 12/12 ✅ |
 | 20 | [Serial correlation](ch20_serial_correlation.py) | [ipynb](notebooks/ch20_serial_correlation.ipynb) | [do](stata/ch20.do) | 7/7 ✅ |
 | 21 | [Nonstationary data](ch21_nonstationary.py) | [ipynb](notebooks/ch21_nonstationary.ipynb) | [do](stata/ch21.do) | 6/6 ✅ |
 
@@ -60,28 +60,14 @@ have no script: Chapter 12 has no data example of its own, and the
 comparable parts of Chapter 15 are elsewhere (the bootstrap is `sec4_3`,
 the quadrature random effects probit `sec17_3_reprobit`).
 
-What the differences are:
-
-- ❌ `sec19_4`: **StatsPAI difference** — the panel stochastic cost
-  frontier (Swiss railroads, time-invariant half-normal inefficiency):
-  estimates and log likelihood match, but `sp.xtfrontier`'s standard errors
-  are 0.73–1.14 times Stata's. An independent finite-difference Hessian of
-  the same likelihood reproduces Stata's; StatsPAI's Richardson Hessian uses
-  too large a step.
-- ❌ `sec11_1_be`: estimates and standard errors match; the between
-  estimator's `nobs` is 595 (person means), Stata's `e(N)` 4,165.
-- ⚠️ `sec19_3_ml`: **StatsPAI difference** — Heckman ML standard errors up
-  to 0.2% off (fixed on StatsPAI main, not yet released).
-- ⚠️ `sec17_3_reprobit`: random effects probit, estimates within 3e-6 and
-  standard errors within 1.1e-4 of Stata's (an earlier run of the same
-  script matched to 1e-8; `sp.panel_probit` stops at slightly different
-  points from run to run).
-- ⚠️ `sec17_3_felogit`, `sec18_6_zinb`: same estimates; the standard error
-  of the income term (HHNINC, in marks, coefficients of order 1e-5–1e-4)
-  differs by 3e-4.
-- 🎲 `sec16_1`, `sec16_2`: Bayesian posterior means (Gibbs sampling in
-  StatsPAI, Gibbs and Metropolis–Hastings in Stata) within three Monte
-  Carlo standard errors.
+What the differences are: only the two Bayesian results, `sec16_1` and
+`sec16_2` (🎲), posterior means (Gibbs sampling in StatsPAI, Gibbs and
+Metropolis–Hastings in Stata) within three Monte Carlo standard errors.
+With StatsPAI 1.48.0 the frontier, Heckman ML, random effects probit,
+fixed effects logit and ZINB standard errors match Stata, and the between
+estimator's observation count is compared through
+`model_info["n_rows"]` (4,165 observations; `nobs` is the 595 person
+means).
 
 Conventions converted in the scripts or do-files (each one documented where
 it is used): IV standard errors with n − K (Stata `small`;
@@ -96,8 +82,13 @@ short of the maximum StatsPAI finds); Stata's `regress` drops two terms of
 NIST's Filippelli polynomial, so the reference there is a QR solution in
 Mata (StatsPAI matches NIST's certified values).
 
-Not covered: the translog cost-share system (Table F10.2; `sp.sureg` has
-no cross-equation constraints); the mixed logit of the California
+New with StatsPAI 1.48.0: Berndt and Wood's translog cost-share system
+(Table F10.2) with the symmetry restrictions across equations
+(`sp.sureg(constraints=)`, Stata `sureg, constraints()`), and Zellner and
+Revankar's generalized production function by maximum likelihood
+(`sp.mle`, Stata `mlexp`).
+
+Not covered: the mixed logit of the California
 utilities (Table F18.4; simulated likelihood with different draws); the
 baseball attendance data (F6.5), the Redbook affairs survey (F17.2) and the
 Appendix C table (C.1), whose examples cannot be specified without the

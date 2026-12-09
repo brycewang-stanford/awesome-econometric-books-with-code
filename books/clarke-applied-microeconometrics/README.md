@@ -10,12 +10,14 @@ release. Here each chapter's examples are redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against the author's Stata code, run in Stata 18, one number at a time.
 
-**Parity with Stata: 174 of 223 results match exactly (✅), 5 ⚠️, 19 ❌, 25 Monte Carlo 🎲.** Every ⚠️/❌ has a note in the report; most ❌ are explained (Firpo trimming, non-unique quantile regressions, the near-singular 420-control regression), and Chapter 9's double-selection picks remain open. Compared: coefficients, standard
+**Parity with Stata: 180 of 226 results match exactly (✅), 5 ⚠️, 16 ❌, 25 Monte Carlo 🎲.** Every ⚠️/❌ has a note in the report. The ❌ are: synthetic-control weights from a different local optimum (Chapter 4); non-unique quantile regressions, and Firpo QTEs where `ivqte` shifts its weights (Chapter 8); the near-singular 420-control regression, and Chapter 9's double-selection picks among almost collinear controls, which remain open. The ⚠️ are rounding at a stored macro, zeros in exact arithmetic and one non-unique quantile. Compared: coefficients, standard
 errors and N of every regression; matching estimates, balance tables and
 trimming rules; permutation and bootstrap p-values; event-study
 coefficients of five estimators; synthetic-control weights; RD point
 estimates, bandwidths and effective samples; kernel densities and local
-polynomial fits point by point; quantile treatment effects; marginal
+polynomial fits point by point (at `lpoly`'s rule-of-thumb bandwidth too);
+quantile treatment effects; `lprobust` extrapolations away from the
+cut-off with their robust bias-corrected standard errors; marginal
 treatment effects with delta-method standard errors; lasso selections.
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 The author's code for every chapter, in all three languages, is in
@@ -58,9 +60,9 @@ within three Monte Carlo standard errors (🎲).
 | 3 | [Matching and weighting](ch03_matching.py) | propensity scores, common support, IPW, `teffects` matching | [ipynb](notebooks/ch03_matching.ipynb) | [do](stata/ch03.do) | 30 ✅ · 1 ⚠️ |
 | 4 | [Difference-in-differences](ch04_difference_in_differences.py) | wild and pairs bootstrap, Bacon and dCDH decompositions, five event-study estimators, synthetic control, SDID | [ipynb](notebooks/ch04_difference_in_differences.ipynb) | [do](stata/ch04.do) | 17 ✅ · 1 ⚠️ · 1 ❌ · 1 🎲 |
 | 5 | [Instrumental variables](ch05_instrumental_variables.py) | 2SLS, first stages, twin-birth instruments | [ipynb](notebooks/ch05_instrumental_variables.ipynb) | [do](stata/ch05.do) | 32 ✅ |
-| 6 | [Regression discontinuity](ch06_regression_discontinuity.py) | kernels, `lpoly`, `rdrobust`, `rddensity`, bandwidth choices | [ipynb](notebooks/ch06_regression_discontinuity.ipynb) | [do](stata/ch06.do) | 38 ✅ · 3 ❌ |
+| 6 | [Regression discontinuity](ch06_regression_discontinuity.py) | kernels, `lpoly` (rule-of-thumb and fixed bandwidths), `rdrobust`, `rddensity`, bandwidth choices | [ipynb](notebooks/ch06_regression_discontinuity.ipynb) | [do](stata/ch06.do) | 41 ✅ |
 | 7 | [Multiple hypothesis testing](ch07_multiple_hypothesis_testing.py) | power, Bonferroni/Holm, Romano–Wolf, Anderson/PCA/sum indices, rejection-rate simulations | [ipynb](notebooks/ch07_multiple_hypothesis_testing.ipynb) | [do](stata/ch07.do) | 18 ✅ · 2 ⚠️ · 22 🎲 |
-| 8 | [Quantile effects and MTE](ch08_quantile_and_mte.py) | `qreg`/`sqreg`, `ivqte`, Firpo QTE, parametric MTE, PRTE | [ipynb](notebooks/ch08_quantile_and_mte.ipynb) | [do](stata/ch08.do) | 15 ✅ · 1 ⚠️ · 4 ❌ |
+| 8 | [Quantile effects and MTE](ch08_quantile_and_mte.py) | `qreg`/`sqreg`, `ivqte`, Firpo QTE, `lprobust` extrapolation away from the cut-off, parametric MTE, PRTE | [ipynb](notebooks/ch08_quantile_and_mte.ipynb) | [do](stata/ch08.do) | 18 ✅ · 1 ⚠️ · 4 ❌ |
 | 9 | [Penalised regression](ch09_machine_learning.py) | lasso at Stata's grid penalty, plug-in lasso, PDS, `dsregress`, DML by hand | [ipynb](notebooks/ch09_machine_learning.ipynb) | [do](stata/ch09.do) | 14 ✅ · 11 ❌ |
 
 **Conventions worth knowing.**
@@ -73,7 +75,9 @@ within three Monte Carlo standard errors (🎲).
 - Stata's `epanechnikov` kernel (the default of `kdensity` and `lpoly`) has
   unit variance; StatsPAI's has support ±1 (Stata's `epan2`). The scripts
   use StatsPAI's kernel with √5 times Stata's bandwidth, which is the same
-  smooth. `kdensity, n(#)` evaluates from the minimum minus the bandwidth
+  smooth. Where the book leaves the bandwidth to `lpoly`,
+  `sp.lpoly(bandwidth="rot")` is `lpoly`'s rule of thumb (with
+  `kernel="epan"`, Stata's kernel itself). `kdensity, n(#)` evaluates from the minimum minus the bandwidth
   to the maximum plus the bandwidth.
 - The book's `sort pscore` (Chapter 3) is unstable when scores tie; the
   do-file sorts stably and says so.
@@ -81,12 +85,14 @@ within three Monte Carlo standard errors (🎲).
 Not covered:
 
 - Chapter 1 (no code) and the R- and Python-only parts of the website.
-- `lprobust` (extrapolating RD effects away from the cut-off, Chapter 8)
-  and `mtefe` (Chapter 8): StatsPAI has no counterpart.
+- `mtefe` (Chapter 8): `sp.mte` fits Brinch, Mogstad and Wiswall's
+  model (each covariate interacted with the polynomial, each treatment
+  state fitted separately), not `mtefe`'s local-IV polynomial or its
+  semiparametric model; StatsPAI has no counterpart of those.
 - `cate` and the H2O SHAP plots (Chapter 9): Stata 19 only.
 - The cross-validated lasso and elastic net, and `xporegress`, of Chapter 9:
-  their folds come from Stata's random-number generator. StatsPAI's ridge
-  is shown without comparison; its cross-validated lasso did not finish in
-  10 minutes on the 171 controls and is not run.
+  their folds come from Stata's random-number generator, and Stata's
+  `lasso` cannot be given the folds. StatsPAI's ten-fold cross-validated
+  lasso and its ridge are shown without comparison.
 - The book's loop over 1–20 outcomes in Chapter 7 (a million regressions):
   run in Python only, and plotted.

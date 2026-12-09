@@ -32,14 +32,7 @@ import statspai as sp
 from cirfit import q7, scalars, seven_dwarfs
 
 warnings.filterwarnings("ignore")
-PARITY_NOTES = {
-    "ex8_5": "MatchIt with ratio = 4 matches in rounds: every treated day takes its first control, then every "
-    "treated day its second, and so on (the do-file's nnround.ado, which reproduces R's 43.2365); "
-    "sp.match(n_matches=4, replace=False) gives each treated day its four controls before moving on, so "
-    "later treated days get other controls (StatsPAI-problems report)",
-    "ex8_6": "same cause as ex8_5 with ratio = 2 and a caliper: R and the do-file match 118 controls with "
-    "propensity sum 23.6448, sp.match 118 controls with sum 23.5770",
-}
+PARITY_NOTES = {}
 d = seven_dwarfs(9)
 cov = ["regular", "value", "park_close", "park_temperature_high"]
 emm = d["park_extra_magic_morning"].to_numpy()
@@ -88,7 +81,9 @@ print(ex8_3.params)
 # matching without replacement, the treated days taken from the highest score
 # down; then 1:4, and 1:2 within a caliper of 0.2 standard deviations of the
 # logit. The results: the matched days and the summed propensity of the
-# matched controls.
+# matched controls. MatchIt's `ratio = k` hands out the controls in rounds
+# (every treated day its first control, then every treated day its second,
+# ...): `sp.match(..., ratio_order="rounds")`, the do-file's `nnround.ado`.
 #
 # ```stata
 # nnround park_extra_magic_morning lps, ratio(1) generate(m1)
@@ -103,7 +98,8 @@ d["lps"] = np.log(ps / (1 - ps))
 def matched(k, caliper=None):
     kw = {} if caliper is None else {"caliper": caliper}
     res = sp.match(d, y="wait_minutes_posted_avg", treat="park_extra_magic_morning", covariates=cov,
-                   pscore="lps", replace=False, m_order="largest", n_matches=k, estimand="ATT", **kw)
+                   pscore="lps", replace=False, m_order="largest", n_matches=k, ratio_order="rounds",
+                   estimand="ATT", **kw)
     md = res.matched_data
     on = md["_weight"].fillna(0) > 0
     c = md[on & (md["park_extra_magic_morning"] == 0)]

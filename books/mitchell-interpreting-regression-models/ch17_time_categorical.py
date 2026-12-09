@@ -15,15 +15,16 @@
 #
 # Mitchell (2021), Chapter 17, with StatsPAI: sleep measured at three
 # months, with a random intercept per person (`sp.mixed`, Stata's
-# `mixed ... || id:`). The chapter's other residual covariance structures
-# (`residuals(unstructured)`, `ar 1`, ...) are skipped: `sp.mixed` has no
-# `residuals()` option. The means and contrasts come from the same model
-# fitted by GLS (`xtreg, re`, `sp.panel`), as `sp.lincom` refuses `sp.mixed`
-# results. Stata reference run: [`stata/ch17.do`](stata/ch17.do).
+# `mixed ... || id:`), and with an unstructured or AR(1) residual
+# covariance instead of the random intercept (`sp.mixed(residuals=...)`,
+# Stata's `residuals()`). The means and contrasts come from the same
+# random-intercept model fitted by GLS (`xtreg, re`, `sp.panel`). Stata
+# reference run: [`stata/ch17.do`](stata/ch17.do).
 #
 # | Stata | StatsPAI |
 # |---|---|
 # | `mixed sleep i.month \|\| id:` | `sp.mixed(df, "sleep", ["m2", "m3"], "id", method="ml")` |
+# | `mixed sleep i.month \|\| id:, noconstant residuals(un, t(month))` | `sp.mixed(..., noconstant=True, residuals="unstructured", residuals_time="month")` |
 # | `xtreg sleep i.month, re` | `sp.panel(df, "sleep ~ C(month)", entity="id", time="t", method="re")` |
 # | `margins month`, `contrast ar.month` | `sp.lincom` of the coefficients |
 # | `testparm i.month` | `fit.wald_test([...])` (mixed), `sp.test(fit, [...])` (xtreg) |
@@ -32,7 +33,7 @@
 import statspai as sp
 
 import ivrm_data
-from ivrmfit import lcs, order, test_dict, vc, wald
+from ivrmfit import lcs, order, scalars, test_dict, vc, wald
 
 
 def sleep(name):
@@ -71,6 +72,18 @@ sec17_2_re = order(fit, ["month[2]", "month[3]"])
 sec17_2_means = lcs(fit, ["const", "const + month[2]", "const + month[3]"])
 sec17_2_ar = lcs(fit, ["month[2]", "month[3] - month[2]"])
 sec17_2_test = test_dict(sp.test(fit, ["month[2] = 0", "month[3] = 0"]))
+
+# %% [markdown]
+# The same means with the residual covariance modelled directly:
+# unstructured, then first-order autoregressive, over the three months.
+
+# %%
+for tag, r in [("un", "unstructured"), ("ar1", "ar1")]:
+    fit = sp.mixed(d, "sleep", ["m2", "m3"], "id", method="ml", noconstant=True, residuals=r,
+                   residuals_time="month")
+    globals()[f"sec17_2_{tag}"] = order(fit, ["m2", "m3"])
+    globals()[f"sec17_2_{tag}_ll"] = scalars(ll=fit.log_likelihood)
+    print(tag, fit.variance_components)
 
 # %% [markdown]
 # ## 17.3 Time by a two-level group

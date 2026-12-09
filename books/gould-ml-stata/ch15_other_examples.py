@@ -24,6 +24,7 @@
 # | `mycox studytime i.drug age, failure(died)` | `stcox i.drug age, breslow nohr` | `sp.cox(..., ties="breslow", hazard_ratio=False)` |
 # | `myrereg lnC lnQ lnPF lf, panel(i)` | `xtreg lnC lnQ lnPF lf, mle` | `sp.panel(..., method="mle")` |
 # | `mysureg (iGM fGM cGM) ... (iUS fUS cUS)` | `sureg (...), isure` | `sp.sureg({...}, method="iterative")` |
+# | `ml model d0 myrereghet_d0 (xb: lnC = lnQ lnPF lf) (lns_u:) (lns_e: lnQ)` | — | `sp.mle(loglik, start)` |
 #
 # **Cox ties.** `mycox2_d0` is the Breslow partial likelihood; `sp.cox`
 # defaults to Efron's, so `ties="breslow"` is set.
@@ -48,14 +49,13 @@
 # follow the data sets the book ships for these examples, Greene's tables
 # F7.1 and F13.1; the book's text, not its files, names the exact calls.
 #
-# **Not covered.** The heteroskedastic random-effects variant
-# (`myrereghet_d0`): StatsPAI's random-effects ML has no model for the
-# variance. The survey-data chapter (`svy:` with these commands): the
+# **Not covered.** The survey-data chapter (`svy:` with these commands): the
 # book's files have no survey data set for it.
 #
 # Original code:
 # [`mycox.ado`](original/mycox.ado), [`mycox2_d0.ado`](original/mycox2_d0.ado),
 # [`myrereg.ado`](original/myrereg.ado), [`myrereg2_d2.ado`](original/myrereg2_d2.ado),
+# [`myrereghet_d0.ado`](original/myrereghet_d0.ado),
 # [`mysureg.ado`](original/mysureg.ado), [`mysureg_lf0.ado`](original/mysureg_lf0.ado),
 # [`mysuregc_d2.ado`](original/mysuregc_d2.ado)
 # ([sources and licence](original/README.md)).
@@ -126,3 +126,51 @@ ex15_3_sureg = table({stata_name(k): v for k, v in sur.params.items()},
 S = np.asarray(sur.sigma)
 ex15_3_sigma = scalars(s11=S[0, 0], s21=S[1, 0], s22=S[1, 1], s33=S[2, 2], s54=S[4, 3], s55=S[4, 4])
 print(ex15_3_sigma)
+
+# %% [markdown]
+# ## Random effects with a model for the error variance
+#
+# ```stata
+# global MY_panel i
+# ml model d0 myrereghet_d0 (xb: lnC = lnQ lnPF lf) (lns_u:) (lns_e: lnQ)
+# ml maximize
+# ```
+#
+# `myrereghet_d0` is `myrereg`'s likelihood with ln σₑ,ᵢₜ = w′γ. With
+# zᵢₜ = yᵢₜ − x′β and aᵢ = 1/(1/σᵤ² + Σₜ 1/σₑ,ᵢₜ²), firm i contributes
+#
+# −½ [Σₜ zᵢₜ²/σₑ,ᵢₜ² − aᵢ (Σₜ zᵢₜ/σₑ,ᵢₜ²)² − ln aᵢ + Σₜ ln(2π σₑ,ᵢₜ²) + 2 ln σᵤ].
+#
+# A `d0` evaluator returns only these firm-level sums, so `sp.mle` gets one
+# value per firm (the observed-information variance needs no more). The
+# regressor of the ln σₑ equation, `lnQ`, is this port's choice: the book's
+# files contain the evaluator, not the call. Start: the homoskedastic fit
+# above, with γ(lnQ) = 0.
+
+# %%
+y = air["lnC"].to_numpy(float)
+X = np.column_stack([air[["lnQ", "lnPF", "lf"]].to_numpy(float), np.ones(len(air))])
+W = np.column_stack([air["lnQ"].to_numpy(float), np.ones(len(air))])
+firm = np.unique(air["i"].to_numpy(), return_inverse=True)[1]
+D = np.zeros((len(air), firm.max() + 1))
+D[np.arange(len(air)), firm] = 1                      # sums within firms: v @ D
+
+
+def rereghet_d0(theta, data=None):
+    z = y - X @ theta[:4]
+    lns_u = theta[4]
+    s_e2 = np.exp(2 * (W @ theta[5:]))
+    a = 1 / (np.exp(-2 * lns_u) + (1 / s_e2) @ D)
+    return -0.5 * ((z**2 / s_e2) @ D - a * ((z / s_e2) @ D) ** 2 - np.log(a)
+                   + np.log(2 * np.pi * s_e2) @ D + 2 * lns_u)
+
+
+b_re = ex15_2_rereg.params
+start = {"xb_lnQ": b_re["lnQ"], "xb_lnPF": b_re["lnPF"], "xb_lf": b_re["lf"],
+         "xb__cons": b_re["Intercept"], "lns_u__cons": np.log(ex15_2_sigma_u),
+         "lns_e_lnQ": 0.0, "lns_e__cons": np.log(ex15_2_sigma_e)}
+het = sp.mle(rereghet_d0, start)
+ex15_4_rereghet = table(het.params, het.std_errors, nobs=len(air))
+ex15_4_ll = float(het.diagnostics["log_likelihood"])
+print(het.summary())
+print(f"log likelihood = {ex15_4_ll:.4f}")

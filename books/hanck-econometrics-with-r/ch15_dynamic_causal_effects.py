@@ -23,16 +23,15 @@
 # |---|---|---|
 # | `NeweyWest(m, lag = L, prewhite = F)` | `robust="hac", hac_lags=L` | `newey, lag(L)`, rescaled by $(n-k)/n$ |
 # | `NeweyWest(m, lag = L, prewhite = F, adjust = T)` | `robust="hac", hac_lags=L, hac_small=True` | `newey, lag(L)` |
-# | `NeweyWest(m, prewhite = F, adjust = T)` (automatic lag) | the lag from `sp.lrvar(..., bandwidth="newey-west", integer_lag=True)` | the same rule in Mata (`nwbw.ado`) |
-# | `vcovHAC(m)` (quadratic-spectral kernel, Andrews bandwidth) | `sp.lrvar(scores, kernel="qs", bandwidth="andrews")` in the sandwich formula (`qs_hac` below) | Mata (`qshac.ado`) |
+# | `NeweyWest(m, prewhite = F, adjust = T)` (automatic lag) | `robust="hac", hac_lags="nw1994", hac_small=True` | the same rule in Mata (`nwbw.ado`) |
+# | `vcovHAC(m)` (quadratic-spectral kernel, Andrews bandwidth) | `robust="hac", hac_kernel="qs", hac_bandwidth="andrews", hac_small=True` | Mata (`qshac.ado`) |
 #
 # `vcovHAC()` without arguments uses the quadratic-spectral kernel with
 # the bandwidth of Andrews (1991) from AR(1) fits to the scores $x_t
 # \hat u_t$ (the intercept's score has weight zero), no prewhitening, and
-# the factor $n/(n-k)$; `sp.lrvar` computes the long-run covariance of the
-# scores, and the sandwich around it is a few lines of NumPy. These
-# standard errors were also checked against R (sandwich 3.1.3) to
-# $10^{-9}$.
+# the factor $n/(n-k)$ (`hac_small=True`). Stata has no such estimator; the
+# do-files compute it in Mata. These standard errors were also checked
+# against R (sandwich 3.1.3) to $10^{-9}$.
 #
 # Original code for this chapter: [`15-ch15.Rmd`](original/15-ch15.Rmd)
 # ([sources and licence](original/README.md)).
@@ -43,30 +42,15 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from hk_data import CACHE, aer
-from hkfit import Fit, scalars
+from hkfit import scalars
 
 SIM = CACHE / "sim"
 SIM.mkdir(parents=True, exist_ok=True)
 
 
-def scores(fit, data, y, xs):
-    """The OLS scores x_t * u_t (intercept first), in time order."""
-    d = data.dropna(subset=xs + [y])
-    X = np.column_stack([np.ones(len(d))] + [d[x].to_numpy() for x in xs])
-    return pd.DataFrame(X * fit.residuals()[:, None], columns=["Intercept"] + xs), X
-
-
-def qs_hac(fit, data, y, xs):
+def qs_hac(formula, data):
     """R's vcovHAC(fit): QS kernel, Andrews bandwidth from the slope scores, n/(n-k)."""
-    sc, X = scores(fit, data, y, xs)
-    bw = sp.lrvar(sc, y=xs, kernel="qs", bandwidth="andrews", demean=False).bandwidth
-    meat = np.asarray(sp.lrvar(sc, kernel="qs", bandwidth=bw, demean=False).lrvar)
-    n, k = X.shape
-    bread = np.linalg.inv(X.T @ X)
-    V = n * bread @ meat @ bread * n / (n - k)
-    names = ["Intercept"] + xs
-    return Fit(pd.Series(fit.params[names].to_numpy(), index=names),
-               pd.Series(np.sqrt(np.diag(V)), index=names), nobs=n)
+    return sp.regress(formula, data=data, robust="hac", hac_kernel="qs", hac_bandwidth="andrews", hac_small=True)
 
 
 # %% [markdown]
@@ -106,10 +90,8 @@ plt.show()
 
 # %%
 lags = lambda a, b, p="fdd": [p if k == 0 else f"{p}{k}" for k in range(a, b + 1)]
-SR = sp.regress("pctc ~ fdd", data=fj)
-sec15_1_SR = qs_hac(SR, fj, "pctc", ["fdd"])
-DLM = sp.regress("pctc ~ " + " + ".join(lags(0, 6)), data=fj)
-sec15_1_DLM = qs_hac(DLM, fj, "pctc", lags(0, 6))
+sec15_1_SR = qs_hac("pctc ~ fdd", fj)
+DLM = sec15_1_DLM = qs_hac("pctc ~ " + " + ".join(lags(0, 6)), fj)
 print(pd.DataFrame({"b": sec15_1_DLM.params, "HAC se": sec15_1_DLM.std_errors}).round(4))
 
 # %% [markdown]
@@ -123,8 +105,7 @@ print(pd.DataFrame({"b": sec15_1_DLM.params, "HAC se": sec15_1_DLM.std_errors}).
 # %%
 cum_mult = DLM.params.drop("Intercept").cumsum()
 print(cum_mult.round(4))
-CM = sp.regress("pctc ~ " + " + ".join(lags(0, 5, "dfdd") + ["fdd6"]), data=fj)
-sec15_3_cum = qs_hac(CM, fj, "pctc", lags(0, 5, "dfdd") + ["fdd6"])
+sec15_3_cum = qs_hac("pctc ~ " + " + ".join(lags(0, 5, "dfdd") + ["fdd6"]), fj)
 print(pd.DataFrame({"b": sec15_3_cum.params, "HAC se": sec15_3_cum.std_errors}).round(4))
 
 # %% [markdown]
@@ -166,8 +147,8 @@ print(f"by hand: {sec15_4_by_hand:.6f}; NeweyWest: {sec15_4_nw.std_errors['X']:.
 # errors ($\phi = 0.5$) and an AR(1) regressor ($\phi = 0.25$), NumPy draws
 # (burn-in 100). The distributed-lag model with Newey–West standard errors
 # whose lag is chosen by `bwNeweyWest` (Newey and West 1994, Bartlett
-# kernel, no prewhitening): `sp.lrvar` with `bandwidth="newey-west"` on the
-# sum of the slope scores, the weighting `bwNeweyWest` uses.
+# kernel, no prewhitening, the intercept's score left out):
+# `hac_lags="nw1994"`.
 
 # %%
 rng = np.random.default_rng(15)
@@ -185,11 +166,8 @@ for k in (1, 2):
     sim[f"X{k}"], sim[f"Y{k}"] = sim.X.shift(k), sim.Y.shift(k)
 
 dlm0 = sp.regress("Y ~ X + X1", data=sim)
-sc, _ = scores(dlm0, sim, "Y", ["X", "X1"])
-nw = sp.lrvar(sc[["X", "X1"]].sum(axis=1), kernel="bartlett", bandwidth="newey-west", integer_lag=True,
-              demean=False)
-nw_lag = int(round(nw.bandwidth)) - 1
-sec15_5_dlm = sp.regress("Y ~ X + X1", data=sim, robust="hac", hac_lags=nw_lag, hac_small=True)
+sec15_5_dlm = sp.regress("Y ~ X + X1", data=sim, robust="hac", hac_lags="nw1994", hac_small=True)
+nw_lag = sec15_5_dlm.model_info["hac_lags"]
 print(f"Newey-West lag: {nw_lag}")
 print(sec15_5_dlm.summary())
 cg = sp.corrgram(pd.Series(dlm0.residuals()), lags=10)

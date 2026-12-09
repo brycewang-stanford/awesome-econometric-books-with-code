@@ -10,7 +10,7 @@ and his own Matlab code for mixed logit by maximum simulated likelihood
 are re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: 37 of 40 results identical, 1 within 1e-2, 2 differ
+**Parity with Stata: 37 of 41 results identical, 2 within 1e-2, 2 differ
 (both in the multinomial probit, where Stata's simulation-based `cmmprobit`
 does not converge; not a StatsPAI difference).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -35,7 +35,7 @@ format, shares, numbers in the shape `tools/compare.py` compares).
 |---:|---|---|---|:-:|
 | 3 | [Logit: Exercise 1, heating systems](ch03_logit.py) | [ipynb](notebooks/ch03_logit.ipynb) | [do](stata/ch03.do) | 17/17 ✅ |
 | 4 | [GEV: Exercise 2, nested logit for heating and cooling](ch04_gev.py) | [ipynb](notebooks/ch04_gev.ipynb) | [do](stata/ch04.do) | 12/12 ✅ |
-| 5 | [Probit: Exercise 4, multinomial probit for mode choice](ch05_probit.py) | [ipynb](notebooks/ch05_probit.ipynb) | [do](stata/ch05.do) | 1 ✅ · 1 ⚠️ · 2 ❌ |
+| 5 | [Probit: Exercise 4, multinomial probit for mode choice](ch05_probit.py) | [ipynb](notebooks/ch05_probit.ipynb) | [do](stata/ch05.do) | 1 ✅ · 2 ⚠️ · 2 ❌ |
 | 6 | [Mixed logit: Exercise 3, electricity suppliers](ch06_mixed_logit.py) | [ipynb](notebooks/ch06_mixed_logit.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
 | 10 | [Simulation-assisted estimation: Train's mixed logit by MSL (`mxlmsl`)](ch10_simulation_estimation.py) | [ipynb](notebooks/ch10_simulation_estimation.ipynb) | [do](stata/ch10.do) | 2/2 ✅ |
 
@@ -65,22 +65,26 @@ How the comparison is set up:
 
 What the differences are:
 
-- ❌ `ex5_1`, `ex5_1_cov`; ⚠️ `ex5_3_share`: **not a StatsPAI
-  difference.** `cmmprobit` (2,000 Hammersley points) does not converge on
-  this model: after 25 iterations its simulated likelihood only "backs up"
-  (also from StatsPAI's estimates, also with 3,000 points), and its Hessian
-  is singular where it stops (no standard error for `lnl3_3`). The
-  coefficients agree to 6e-2 (cost, time and the constants to 3e-3), the
-  log likelihoods to 2.5e-5 (`ex5_1_ll` ✅), the shares to 3e-4; Stata's
+- ❌ `ex5_1`, `ex5_1_cov`; ⚠️ `ex5_3_share`, `ex5_4_share`: **not a
+  StatsPAI difference.** `cmmprobit` (2,000 Hammersley points) does not
+  converge on this model: after 25 iterations its simulated likelihood only
+  "backs up" (also from StatsPAI's estimates, also with 3,000 points), and
+  its Hessian is singular where it stops (no standard error for `lnl3_3`).
+  The coefficients agree to 6e-2 (cost, time and the constants to 3e-3), the
+  log likelihoods to 2.5e-5 (`ex5_1_ll` ✅), the shares to 3e-4, and the
+  shares after the car's cost doubles (Exercise 4(d)) to 1.4e-3; Stata's
   standard errors are not usable (cost 0.0919 against 0.1024).
 
 Not covered:
 
-- **No StatsPAI function:** the uniform mixing distribution, and with it
-  the models `Elec.mxl3`–`Elec.mxl5` of Exercise 3 (uniform `wk`,
-  lognormal `tod`/`seas`, correlated coefficients) and their tests; the
-  score (LM) tests of Exercises 1 and 3; the shares after a change in the
-  data in Exercise 4(d) (`sp.mprobit` has no prediction for new data);
+- **No Stata reference:** the models `Elec.mxl3`–`Elec.mxl5` of Exercise 3
+  (uniform `wk`, lognormal `tod`/`seas`, correlated coefficients) and their
+  tests. StatsPAI 1.48.0 has the uniform mixing distribution
+  (`sp.mixlogit(random_dist={"wk": "uniform"})`), but SSC `mixlogit`, whose
+  Halton draws `sp.mixlogit` reproduces, has no uniform coefficient, and
+  Stata's `cmmixlogit` draws its own points, so it maximises another
+  simulated likelihood.
+- **No StatsPAI function:** the score (LM) tests of Exercises 1 and 3;
   hierarchical Bayes mixed logit (Chapter 12, Train's `mxlhb.m`; Stata's
   `bayes:` does not support `mixlogit` either).
 - **Simulation runs that only show R's simulation error:** Exercise 4(b)

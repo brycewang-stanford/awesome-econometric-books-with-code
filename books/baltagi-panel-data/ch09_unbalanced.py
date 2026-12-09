@@ -19,6 +19,7 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `xtreg y x, re` / `fe` / `mle` (unbalanced) | `sp.panel(d, "y ~ x", entity=i, time=t, method="re")` / `"fe"` / `"mle"` |
+# | `xtreg y x, sa` (unbalanced) | `sp.panel(..., method="re", random_method="sa")` |
 # | `mixed y x \|\| region: \|\| state:, mle` | `sp.mixed(d, y=, x_fixed=, group=["region", "state"], method="ml")` |
 # | `mixed ..., reml` | `sp.mixed(..., method="reml")` |
 #
@@ -26,11 +27,11 @@
 # are grouped into 92 towns. Stata needs only `xtset townid`; `sp.panel`
 # insists on a time column, so the tracts are numbered within each town.
 #
-# **Not covered.** Table 9.3 as printed (`xtreg, sa`, the Swamy–Arora
-# estimator with Baltagi and Chang's formulas for unbalanced panels), and
-# the Wallace–Hussain, Amemiya and Henderson-type estimators of Table 9.1:
-# `sp.panel(method="re")` has only Stata's default variance components on
-# an unbalanced panel.
+# **Not covered.** The Wallace–Hussain, Amemiya and Henderson-type
+# estimators of Table 9.1: Stata has none of them. StatsPAI 1.48.0 fits
+# Wallace–Hussain and Amemiya on unbalanced panels
+# (`random_method="walhus"`, `"amemiya"`, plm's formulas), but with no
+# Stata command to check them they are not compared.
 #
 # Original code for this chapter:
 # [`baltagi_panel_data_stata.txt`, lines 2140–2431](original/negash-stata/baltagi_panel_data_stata.txt#L2140-L2431)
@@ -72,6 +73,23 @@ ex9_2 = with_aux(mle, sigma_u=(mi["sigma_u"], mi["sigma_u_se"]), sigma_e=(mi["si
 ex9_2_ll = mi["ll"]
 print(ex9_1_re.summary())
 print(ex9_2)
+
+# %% [markdown]
+# ## Table 9.3 — Swamy–Arora on the unbalanced panel
+#
+# `xtreg, sa` estimates the variance components with Baltagi and Chang's
+# formulas for unbalanced panels; Stata's default `re` (Table 9.1) uses
+# others.
+#
+# ```stata
+# xtreg mv `x', sa
+# ```
+
+# %%
+ex9_3 = sp.panel(hed, fh, entity="townid", time="tract", method="re", random_method="sa")
+mi = ex9_3.model_info
+ex9_3_sig = scalars(sigma_u=mi["sigma_u"], sigma_e=mi["sigma_e"])
+print(ex9_3.summary())
 
 # %% [markdown]
 # ## Tables 9.5–9.6 — Nested error components: states within regions

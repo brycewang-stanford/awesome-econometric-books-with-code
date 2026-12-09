@@ -30,6 +30,7 @@
 # | `irf table fevd` | `.fevd(20)` |
 # | `fcast compute F_, step(40)` | `.forecast(40, param_uncertainty=True)` |
 # | `svar ..., aeq(A) beq(B)` / `lreq(C)` | `sp.svar(fit, A=, B=)` / `sp.svar(fit, long_run=)` |
+# | `svar ..., aeq(A) varconst(1/8)` | `sp.svar(sp.var(..., constraints=[...]), A=, B=np.eye(3))` |
 # | `xcorr y x, lags(12)` | `sp.xcorr(y, x, lags=12)` |
 #
 # StatsPAI's VAR has no `predict`: the one-step predictions, their standard
@@ -37,11 +38,11 @@
 # sample (`fcast compute, dynamic()`) are computed below from the estimated
 # coefficients. `tssmooth ma` is written out as a rolling mean.
 #
-# **Not covered.** `svar ..., varconst()` (the Taylor-rule models of
-# `var-6.do` and `var-8.do`, which constrain the coefficients of the
-# underlying VAR) has no StatsPAI counterpart; neither has the book's own
-# `varbench` command (`var-3.do`), a forecasting benchmark written in Stata.
-# Graphs are not reproduced.
+# **Not covered.** The Taylor-rule SVAR on the quarters after 2002q1
+# (`var-8.do`): Stata's iterated SURE for the constrained VAR does not
+# converge on those 36 quarters, so there is no reference. The book's own
+# `varbench` command (`var-3.do`), a forecasting benchmark written in Stata,
+# has no StatsPAI counterpart. Graphs are not reproduced.
 #
 # Original code for this chapter: [`fig95.do`](original/fig95.do),
 # [`var-1.do`](original/var-1.do), [`var-2.do`](original/var-2.do),
@@ -276,6 +277,30 @@ print(sr.summary())
 print(lr3.summary())
 
 # %% [markdown]
+# The over-identified SVAR once more, now with three coefficients of the
+# fedfunds equation set to zero (`varconst(1/3) var`, `var-6.do`):
+#
+# ```stata
+# constraint 1 [fedfunds]L4.fedfunds = 0
+# constraint 2 [fedfunds]L3.unrate = 0
+# constraint 3 [fedfunds]L3.inflation = 0
+# svar fedfunds unrate inflation if date<=tq(2002q1), lags(1 2 3 4) aeq(A) beq(B) varconst(1/3) var
+# ```
+#
+# `sp.var(constraints=)` fits the constrained VAR by iterated SURE, as
+# Stata's `isure`.
+
+# %%
+c3 = ["[fedfunds]L4.fedfunds = 0", "[fedfunds]L3.unrate = 0", "[fedfunds]L3.inflation = 0"]
+vc = sp.var(est, FUI, lags=4, constraints=c3)
+sec8_5_varconst_fedfunds = eq_fit(vc, "fedfunds")
+sec8_5_varconst_ll = vc.log_likelihood
+oc = sp.svar(vc, A=[[1, 0, 0], [nan, 1, 0], [nan, 0, 1]], B=np.diag([nan] * 3))
+sec8_5_varconst = svar_fit(oc)
+sec8_5_varconst_lr = scalars(chi2=oc.overid["statistic"], p=oc.overid["pvalue"], ll=oc.log_likelihood)
+print(oc.table)
+
+# %% [markdown]
 # ## 8.6 — Cross-correlations (`var-7.do`)
 #
 # ```stata
@@ -305,7 +330,43 @@ for y, x in [("unrate", "inflation"), ("inflation", "fedfunds"), ("unrate", "fed
 print(sec8_6_unrate_inflation_all.params.round(3).to_numpy())
 
 # %% [markdown]
-# ## 8.7 — A Taylor rule in the VAR (`var-8.do`)
+# ## 8.7 — A Taylor rule in the VAR (`var-6.do`, `var-8.do`)
+#
+# The book first imposes the rule on the VAR itself: the fedfunds equation
+# gets the coefficients 1.5/4 on each lag of inflation and −1.25/4 on each
+# lag of unrate, and A links the inflation and unrate shocks (B = I, as
+# `aeq()` alone means in Stata; `var-6.do` fits the same model with the
+# variables in another order):
+#
+# ```stata
+# matrix A = [1,.,0\.,1,0\0,0,1]
+# constraint 1 [fedfunds]L.inflation  = 1.5/4      // ... to L4.inflation
+# constraint 5 [fedfunds]L.unrate  = -1.25/4       // ... to L4.unrate
+# svar inflation unrate fedfunds if date<=tq(2002q1), lags(1 2 3 4) aeq(A) varconst(1/8) noislog
+# ```
+#
+# The likelihood of this SVAR has several local maxima. From its default
+# start Stata stops at one of them (log likelihood −1262.67); the reference
+# run starts Stata from several points and keeps the highest maximum,
+# −1201.587, which is the one `sp.svar` finds.
+
+# %%
+tc = ([f"[fedfunds]L{l}.inflation = {1.5 / 4}" for l in range(1, 5)]
+      + [f"[fedfunds]L{l}.unrate = {-1.25 / 4}" for l in range(1, 5)])
+vt = sp.var(est, IUF, lags=4, constraints=tc)
+# the free coefficients of the fedfunds equation (the others are fixed by the rule;
+# Stata reports rounding noise of 1e-14 as their standard errors)
+free = [f"L{l}.fedfunds" for l in range(1, 5)] + ["_cons"]
+sec8_7_rule_fedfunds = scalars(**{f"{k}_{n}": getattr(vt, a)[f"fedfunds:{n}"] for n in free
+                                  for k, a in (("b", "params"), ("se", "std_errors"))})
+st = sp.svar(vt, A=[[1, nan, 0], [nan, 1, 0], [0, 0, 1]], B=np.eye(3))
+sec8_7_rule = svar_fit(st)
+sec8_7_rule_lr = scalars(chi2=st.overid["statistic"], p=st.overid["pvalue"], ll=st.log_likelihood,
+                         var_ll=vt.log_likelihood)
+print(st.table)
+
+# %% [markdown]
+# Then Gustavo Sanchez's version, with the rule as a variable:
 #
 # ```stata
 # tssmooth ma umean = unrate, window(4 0 0)
@@ -330,13 +391,8 @@ gv = sp.var(te, ["inflation", "unrate", "taylor"], lags=4)
 for e in ["inflation", "unrate", "taylor"]:
     globals()[f"sec8_7_gustavo_{e}"] = eq_fit(gv, e)
 # Stata's sample for this VAR starts in 1960q3: the first quarter, where
-# taylor is missing, still supplies the lags. sp.var drops a row with a
-# missing exogenous variable before it builds the lags, which would lose
-# 1960q3 as well; the placeholder below is never used in the estimation
-# (1960q1 is not an estimation row) and restores Stata's sample.
-t2 = t[t.date <= tq(2002, 1)].copy()
-t2.loc[t2.taylor.isna(), "taylor"] = 0.0
-g2 = sp.var(t2, IUF, lags=2, exog=["taylor"])
+# taylor is missing, still supplies the lags, and so it does in sp.var.
+g2 = sp.var(t[t.date <= tq(2002, 1)], IUF, lags=2, exog=["taylor"])
 
 
 

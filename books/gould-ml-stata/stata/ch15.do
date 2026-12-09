@@ -46,4 +46,13 @@ forvalues j = 1/15 {
 }
 assert mreldif(S, S0) < 1e-5
 
+* random-effects regression with a model for ln sigma_e: myrereghet_d0
+* (the regressor of the lns_e equation, lnQ, is this port's choice)
+use "$data/tablef7-1", clear
+global MY_panel i
+ml model d0 myrereghet_d0 (xb: lnC = lnQ lnPF lf) (lns_u:) (lns_e: lnQ)
+ml maximize, $tight
+peqs ex15_4_rereghet xb lns_u lns_e
+psc ex15_4_ll e(ll)
+
 parity_close

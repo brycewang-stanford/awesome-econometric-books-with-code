@@ -17,11 +17,10 @@
 # reference run: [`stata/ch07.do`](stata/ch07.do).
 #
 # The models are fitted with `sp.ologit`, `sp.oprobit` and `sp.gologit`.
-# StatsPAI's `margins_at` cannot rebuild an ordered model whose formula has
-# `I()` or `C()` terms, and `sp.predictions` / `sp.avg_comparisons` are not
-# available after ordered models, so SPost's predictions (`mtable`, `mgen`)
-# and changes (`mchange`) are computed by `lffit.Ordinal` from the StatsPAI
-# estimates: Pr(y = j | x) from the fitted coefficients and cut points, with
+# SPost's predictions (`mtable`, `mgen`) and changes (`mchange`) are
+# computed by `lffit.Ordinal` from the StatsPAI estimates (written when
+# `sp.predictions` / `sp.avg_comparisons` refused ordered models; StatsPAI
+# 1.48.0 runs them after `sp.ologit`): Pr(y = j | x) from the fitted coefficients and cut points, with
 # delta-method standard errors from the fit's covariance matrix (what
 # `margins` does). Factor variables are numeric indicators; `agesq` is
 # rebuilt from `age` whenever age changes (`c.age##c.age`).
@@ -36,7 +35,7 @@ import pandas as pd
 import statspai as sp
 
 import lf_data
-from lffit import (Fit, Ordinal, by_outcome, cuts, lr, main_eq, mchange_matrix, order,
+from lffit import (FITSTAT_ORDINAL, Fit, Ordinal, by_outcome, cuts, fitstat, lr, main_eq, mchange_matrix, order,
                    scalars, test_dict, tst)
 
 OUT = ["lower", "working", "middle", "upper"]
@@ -46,10 +45,8 @@ OUT = ["lower", "working", "middle", "upper"]
 #
 # The book fits `ologit` to the binary labor-force outcome to show that it
 # reproduces the logit: same slopes, one cut point equal to minus the
-# logit's intercept. `sp.ologit` refuses an outcome with two categories
-# (`Ordered model requires J >= 3 categories`), so only the logit is fitted
-# here; the Stata run exports the `ologit` estimates (`sec7_2_ologit`,
-# `sec7_2_ologit_cut`), which equal the logit's to every printed digit.
+# logit's intercept. StatsPAI 1.48.0's `sp.ologit` fits a two-category
+# outcome, as Stata's `ologit` does.
 
 # %%
 lfp = lf_data.load("binlfp4")
@@ -57,13 +54,11 @@ lfp["a2"] = (lfp["agecat"] == 2).astype(float)
 lfp["a3"] = (lfp["agecat"] == 3).astype(float)
 XB = ["k5", "k618", "a2", "a3", "wc", "hc", "lwg", "inc"]
 sec7_2_logit = order(sp.logit("lfp ~ " + " + ".join(XB), data=lfp), XB)
-try:
-    sp.ologit("lfp ~ " + " + ".join(XB), data=lfp)
-except ValueError as err:
-    print("sp.ologit:", err)
-logit_as_ologit = pd.DataFrame({"b": sec7_2_logit.params})
-logit_as_ologit.loc["/cut1 = -Intercept"] = -sec7_2_logit.params["Intercept"]
-logit_as_ologit.round(3)
+olm2 = sp.ologit("lfp ~ " + " + ".join(XB), data=lfp)
+sec7_2_ologit, sec7_2_ologit_cut = main_eq(olm2), cuts(olm2)
+logit_as_ologit = pd.DataFrame({"logit": sec7_2_logit.params, "ologit": olm2.params.rename({"/cut1": "Intercept"})})
+logit_as_ologit.loc["Intercept", "ologit"] *= -1   # the cut point is minus the intercept
+logit_as_ologit.round(4)
 
 # %% [markdown]
 # ## 7.3 Ordered logit and ordered probit
@@ -124,31 +119,15 @@ pd.DataFrame({k: v.params for k, v in {"Wald white": sec7_4_white, "LR white": s
 # %% [markdown]
 # ## 7.5 Measures of fit
 #
-# SPost's `fitstat` after `ologit`, from the StatsPAI fit: the count R²
-# predicts the most probable category; `Vystar` is var(xb) + π²/3.
-
+# SPost's `fitstat` after `ologit` is `sp.fitstat` (StatsPAI 1.48.0): the
+# count R² predicts the most probable category; `Vystar` is var(xb) + π²/3.
 
 # %%
-def fitstat_ordinal(model, o, frame, y):
-    ll, ll0 = model.model_info["log_likelihood"], model.model_info["log_likelihood_0"]
-    n, k = len(frame), len(model.params)
-    xb = o.X(frame) @ o.theta[:len(o.cols)]
-    vxb = np.var(xb, ddof=1)
-    pred = o.prob(frame).argmax(axis=1) + 1
-    correct = np.mean(pred == y)
-    nmax = pd.Series(y).value_counts().max()
-    r2_ml = 1 - np.exp(2 * (ll0 - ll) / n)
-    return scalars(ll=ll, ll_0=ll0, lrx2=2 * (ll - ll0), r2_mf=1 - ll / ll0, r2_mfadj=1 - (ll - k) / ll0,
-                   r2_ml=r2_ml, r2_cu=r2_ml / (1 - np.exp(2 * ll0 / n)), r2_mz=vxb / (vxb + np.pi ** 2 / 3),
-                   r2_ct=correct, r2_ctadj=(correct * n - nmax) / (n - nmax), aic=-2 * ll + 2 * k,
-                   bic=-2 * ll + k * np.log(n), Vystar=vxb + np.pi ** 2 / 3)
-
-
 XL = [c for c in X if c != "agesq"]
 linm = sp.ologit("class ~ " + " + ".join(XL), data=gss)
 O = Ordinal(olm, X, prep=prep)
-sec7_5_fit_linage = fitstat_ordinal(linm, Ordinal(linm, XL), gss, gss["class"].to_numpy())
-sec7_5_fit_quadage = fitstat_ordinal(olm, O, gss, gss["class"].to_numpy())
+sec7_5_fit_linage = fitstat(linm, FITSTAT_ORDINAL)
+sec7_5_fit_quadage = fitstat(olm, FITSTAT_ORDINAL)
 fits = pd.DataFrame({"linear age": sec7_5_fit_linage.params, "quadratic age": sec7_5_fit_quadage.params})
 fits["difference"] = fits["quadratic age"] - fits["linear age"]
 fits.round(4)
@@ -173,14 +152,10 @@ sec7_6_brant_all = brant["_omnibus"]["chi2"]
 pd.DataFrame(brant).T
 
 # %% [markdown]
-# These are not Brant's statistics. StatsPAI 1.47 sums, for each variable,
-# the squared deviations of the three binary-logit slopes from their
-# unweighted mean, each divided by its own variance, ignoring that the
-# three binary logits are fitted to the same observations (their estimates
-# are correlated), and adds these up for the omnibus test. Brant (1990)
-# tests the equality of the slopes with the full covariance of the stacked
-# binary-logit estimates; computed from three `sp.logit` fits it
-# reproduces Stata's `brant` exactly (243.39 overall, 125.59 for income).
+# A check: Brant (1990) tests the equality of the slopes with the full
+# covariance of the stacked binary-logit estimates. Computed by hand from
+# three `sp.logit` fits it gives `result.brant_test`'s numbers and Stata's
+# `brant` (243.39 overall, 125.59 for income).
 
 # %%
 Z = np.column_stack([np.ones(len(gss)), gss[X].to_numpy(float)])
@@ -438,22 +413,7 @@ pd.DataFrame({"1996 - 2012": de, "se": dse}, index=OUT).round(4)
 
 # %%
 PARITY_NOTES = {
-    "sec7_2_ologit": "sp.ologit refuses an outcome with two categories (J >= 3 required); "
-                     "Stata's ologit fits it and reproduces the logit.",
-    "sec7_2_ologit_cut": "see sec7_2_ologit: no StatsPAI fit.",
     "sec7_3_college": "college predicts the upper class perfectly: no finite MLE for its coefficient; "
                       "both programs stop at a large value (StatsPAI 34.9, Stata 35.5, s.e. 10^5-10^6). "
                       "The other seven coefficients and standard errors agree to 1e-6.",
-    "sec7_6_brant": "StatsPAI's result.brant_test is not Brant's test: it ignores the covariance between "
-                    "the binary-logit estimates. Brant's statistic computed by hand from three sp.logit "
-                    "fits (brant_by_hand) reproduces Stata exactly.",
-    "sec7_6_brant_all": "see sec7_6_brant; the omnibus is the sum of the per-variable statistics.",
-    "sec7_9_income_marg": "estimates agree to 1e-7; the standard errors from sp.margins after ologit "
-                          "differ by up to 6e-4 (relative). The delta method on the same vcov "
-                          "(lffit.Ordinal) gives Stata's standard errors.",
-    "sec7_9_income": "the Marginal row: see sec7_9_income_marg; the +1 and +SD rows agree.",
-    "sec7_14_gologit": "coefficients agree to 1e-7; standard errors of age, agesq and the constants differ "
-                       "by up to 2.7e-3. With agesq rescaled (agesq/100) sp.gologit gives Stata's standard "
-                       "errors exactly: its Hessian is inaccurate for a badly scaled regressor.",
-    "sec7_14_ideal12": "standard errors inherit the sp.gologit covariance (see sec7_14_gologit).",
 }

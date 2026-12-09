@@ -47,8 +47,7 @@
 # regressions only) and what is built on them (Tables 6.3–6.7, the
 # directional gradients, Figure 6.3); the hurdle first parts with an NB1 or
 # NB2 binary likelihood (`ml` programs) and the NB1 hurdle (`sp.hurdle` has
-# a logit first part and a Poisson or NB2 count part); the intercept-only
-# ordered probit (`sp.oprobit` needs a regressor); the Monte Carlo of
+# a logit first part and a Poisson or NB2 count part); the Monte Carlo of
 # Table 6.18 (50 replications of a Poisson and a mixture fit) and the
 # histograms.
 #
@@ -270,6 +269,7 @@ print(zn.summary())
 # hplogit children, vce(robust)              // here: logit and tpoisson
 # hnblogit children, vce(robust)             // here: logit and tnbreg
 # zip children, inflate(_cons) vce(robust)
+# oprobit childrange, vce(robust)            // children top-coded at 6
 # ```
 
 # %%
@@ -296,6 +296,9 @@ sec6_5_hnb_ll = hn.model_info["ll"]
 zs = sp.zip_model("children ~ 1", data=swiss, inflate=[], robust="robust")
 sec6_5_zip = relabel(zs, ["children__cons", "inflate__cons"], ["const", "inflate_const"])
 sec6_5_zip_ll = zs.model_info["ll"]
+swiss["childrange"] = swiss["children"].clip(upper=6)
+op = sp.oprobit("childrange ~ 1", data=swiss, robust="robust")
+sec6_5_oprobit = relabel(op, [f"cut{j}" for j in range(1, 7)])
 
 # %% [markdown]
 # ## 6.5 Swiss fertility with regressors
@@ -376,12 +379,6 @@ PARITY_NOTES = {
                           "to 3e-9",
     "sec6_4_zinb": "Flat likelihood: four inflation coefficients run off to infinity (left out), and the "
                    "two programs stop at different points along those directions (inflate SO -135 "
-                   "against -38.6), which moves the other estimates by up to 5e-4 relative; the log "
-                   "likelihoods agree (-719.36934 and -719.36934). StatsPAI 1.47's numerical Hessian "
-                   "adds up to 0.4% on the standard errors (StatsPAI main: 0.07%)",
-    "sec6_5_zip_x": "StatsPAI difference: sp.zip_model 1.47 computes the robust standard errors from a "
-                    "numerical Hessian whose step does not scale with the regressor; with agesq "
-                    "(up to 2,500) in the model the standard errors of age, agesq and the constants are "
-                    "up to 1% off (age 0.020504 against 0.020671). Dividing agesq by 100 gives Stata's "
-                    "numbers, as does StatsPAI main. Coefficients agree to 3e-5",
+                   "against -38.6), which moves the other estimates by up to 5e-4 and their standard "
+                   "errors by up to 7e-4 (relative); the log likelihoods agree (-719.36934 and -719.36934)",
 }

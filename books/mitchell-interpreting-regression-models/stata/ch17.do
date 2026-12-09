@@ -1,4 +1,5 @@
-* Mitchell (2021), Chapter 17 -- time as categorical (mixed, and xtreg, re for the contrasts).
+* Mitchell (2021), Chapter 17 -- time as categorical (mixed with a random intercept or
+* residual covariance structures, and xtreg, re for the contrasts).
 clear all
 do ivrm_setup.do
 parity_open ch17
@@ -19,6 +20,12 @@ contrast ar.month, nowald
 pmg sec17_2_ar
 testparm i.month
 ptest sec17_2_test
+mixed sleep i.month || id:, noconstant residuals(unstructured, t(month))
+pex sec17_2_un
+pnum sec17_2_un_ll ll e(ll)
+mixed sleep i.month || id:, noconstant residuals(ar 1, t(month))
+pex sec17_2_ar1
+pnum sec17_2_ar1_ll ll e(ll)
 
 * 17.3
 use "$iv/sleep_catcat23", clear

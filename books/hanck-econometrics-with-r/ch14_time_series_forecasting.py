@@ -51,7 +51,7 @@ SIM.mkdir(parents=True, exist_ok=True)
 
 def ser(fit):
     """The standard error of the regression, R's summary(m)$sigma."""
-    return float(np.sqrt(np.sum(fit.residuals() ** 2) / fit.df_resid))
+    return float(fit.diagnostics["Root MSE"])
 
 
 # %% [markdown]
@@ -376,8 +376,8 @@ def df_t(Y, with_trend):
 ADFD, ADFDT = df_t(RWD, False), df_t(RWDT, True)
 check = sp.regress("dy ~ ylag", data=pd.DataFrame({"dy": np.diff(RWD[:, 0]), "ylag": RWD[:-1, 0]}))
 assert abs(check.tvalues["ylag"] - ADFD[0]) < 1e-8
-print(pd.DataFrame({"drift": np.quantile(ADFD, [0.1, 0.05, 0.01]),
-                    "drift+trend": np.quantile(ADFDT, [0.1, 0.05, 0.01])}, index=["10%", "5%", "1%"]).round(2))
+print(pd.DataFrame({"drift": sp.sample_quantile(ADFD, [0.1, 0.05, 0.01], type=7),
+                    "drift+trend": sp.sample_quantile(ADFDT, [0.1, 0.05, 0.01], type=7)}, index=["10%", "5%", "1%"]).round(2))
 
 x = np.linspace(-6, 3, 400)
 plt.plot(x, stats.norm.pdf(x), color="darkred", label="N(0,1)")

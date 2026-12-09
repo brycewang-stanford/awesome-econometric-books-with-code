@@ -26,15 +26,20 @@
 # | `MASS::glm.nb(...)` | `sp.nbreg(...)` | `nbreg ...` |
 # | `lmtest::lrtest(poisson, nb)`, `AIC(...)` | log likelihoods, `.diagnostics["AIC"]` | `e(chi2_c)`, `estat ic` |
 # | `predict(nb, new_employees, type = "response")` | `.predict(new)` | `predict, n` |
+# | `AER::dispersiontest(poisson)` | `sp.dispersiontest(...)` | `regress` of ((y − μ)² − y)/μ on a constant |
+# | `performance::check_zeroinflation(...)` | `sp.check_zeroinflation(...)` | `predict, pr(0)`, summed |
 # | `pscl::zeroinfl(y ~ x \| x, dist = "poisson" / "negbin")` | `sp.zip_model(..., inflate=[...])`, `sp.zinb(...)` | `zip` / `zinb ..., inflate(...)` |
 #
 # `glm.nb` reports θ = 1/α; Stata and StatsPAI report α. The book's
 # `exp(confint(...))` gives profile-likelihood intervals; StatsPAI and
 # Stata give Wald intervals.
 #
-# **Not covered.** `AER::dispersiontest` (the Cameron–Trivedi
-# overdispersion test) and `performance::check_zeroinflation` have no
-# StatsPAI or built-in Stata counterpart. The book's Python aside fits
+# Stata has no command for `AER::dispersiontest` or
+# `performance::check_zeroinflation`; the do-file computes both from their
+# definitions after `poisson` / `nbreg` (`regress` on the auxiliary
+# variable, `predict, pr(0)`).
+#
+# **Not covered.** The book's Python aside fits
 # `statsmodels`' GLM with a `NegativeBinomial()` family, which fixes
 # α = 1 and is not the `glm.nb` model, so it is not ported.
 #
@@ -44,8 +49,8 @@
 
 # %%
 PARITY_NOTES = {
-    k: "StatsPAI's ZINB stops at a lower local maximum (ll −2811.6132 against Stata's −2811.3288)"
-    for k in ("ex8_7", "ex8_7_inflate", "ex8_7_alpha")
+    "ex8_7_inflate": "same maximum as Stata (ll −2811.3288); the inflation equation is flat there "
+                     "(is_manager −0.3588, SE 1.65), and the two optimizers stop 3e-4 apart in relative terms",
 }
 
 # %%
@@ -74,6 +79,24 @@ print(d.days_absent.describe(), (d.days_absent == 0).mean())
 ex8_1 = sp.poisson(f, data=d)
 print(ex8_1.summary())
 print(np.exp(ex8_1.params))
+
+# %% [markdown]
+# ## Overdispersion test
+#
+# ```r
+# library(AER)
+# dispersiontest(absent_poisson_model)
+# ```
+#
+# Cameron and Trivedi's test of Var(y) = μ against Var(y) = c·μ, c > 1:
+# z is the t statistic of the mean of ((y − μ̂)² − y)/μ̂, and the
+# dispersion estimate is 1 plus that mean.
+
+# %%
+disp = sp.dispersiontest(ex8_1)
+print(disp)
+ex8_1_disp = scalars(z=disp["statistic"], dispersion=disp["estimate"])
+ex8_1_disp
 
 # %% [markdown]
 # ## Quasi-Poisson: the same coefficients, standard errors scaled by √φ
@@ -142,6 +165,23 @@ ex8_5 = scalars(mu1=p[0], mu2=p[1], mu3=p[2])
 ex8_5
 
 # %% [markdown]
+# ## Checking for zero-inflation
+#
+# ```r
+# check_zeroinflation(absent_poisson_model)
+# check_zeroinflation(absent_nb_model)
+# ```
+#
+# The observed zeros against the sum of the predicted probabilities of a
+# zero. The Poisson model predicts 1.7 zeros where there are 56; the
+# negative binomial model predicts 49.
+
+# %%
+ex8_6_zicheck_poisson = scalars(**{k: sp.check_zeroinflation(ex8_1)[k] for k in ("observed_zeros", "predicted_zeros", "ratio")})
+ex8_6_zicheck_nb = scalars(**{k: sp.check_zeroinflation(ex8_3)[k] for k in ("observed_zeros", "predicted_zeros", "ratio")})
+print(ex8_6_zicheck_poisson, ex8_6_zicheck_nb, sep="\n")
+
+# %% [markdown]
 # ## Zero-inflated Poisson and zero-inflated negative binomial models
 #
 # ```r
@@ -153,14 +193,12 @@ ex8_5
 # In `pscl` and Stata the inflation equation is a logit for the
 # probability of a structural zero. Each equation is one example.
 #
-# **The ZINB fits differ (❌).** The ZINB likelihood here has two local
-# maxima. StatsPAI 1.47.0 starts BFGS from OLS of log(y+1), zero
-# inflation coefficients and α = 1, and stops at the lower one
-# (log likelihood −2811.6132, inflation intercept −0.95). Stata starts
-# from the negative binomial fit and reaches the higher one (−2811.3288,
-# inflation intercept 2.48). Started from StatsPAI's estimates, Stata
-# also stops at −2811.6132, so both points are maxima and Stata's is the
-# maximum-likelihood estimate.
+# The ZINB likelihood here has two local maxima (log likelihoods
+# −2811.6132 and −2811.3288). StatsPAI 1.48.0 and Stata both reach the
+# higher one (inflation intercept 2.48). The inflation equation is flat
+# there (the SE of `is_manager` is 1.65), and the two optimizers stop
+# about 3e-4 apart in relative terms on it (⚠️); the count equation and
+# α agree to 2e-5.
 
 # %%
 def equations(res):

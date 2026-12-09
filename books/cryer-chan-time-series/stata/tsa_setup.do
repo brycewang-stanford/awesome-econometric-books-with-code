@@ -31,3 +31,22 @@ program define simload
     generate t = _n
     tsset t
 end
+
+capture program drop armaat
+program define armaat
+    * armaat (<values>) <arima options>: an ARMA model held at the parameters
+    * (arima of a dummy white-noise series with from(, copy) iterate(0)), so
+    * that e(b) holds them for estat acplot and psdensity; the data play no
+    * role. The values are in the order of e(b), sigma last.
+    gettoken b 0 : 0, match(paren)
+    tempname B
+    matrix `B' = (`b')
+    clear
+    quietly set obs 300
+    quietly generate t = _n
+    quietly tsset t
+    set seed 1
+    quietly generate double y = rnormal()
+    quietly arima y, noconstant `0' from(`B', copy) iterate(0)
+    matrix list e(b)
+end

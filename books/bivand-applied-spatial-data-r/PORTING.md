@@ -1,7 +1,7 @@
 # Porting plan: Bivand, Pebesma and Gómez-Rubio, *Applied Spatial Data Analysis with R* (2nd ed., 2013)
 
-Status: done (2026-12-08, StatsPAI 1.47.0): 57 compared, 50 ✅, 3 ⚠️,
-2 ❌, 2 🎲 (Chapters 4, 7 and 9; Chapter 10 left out, its data are not in
+Status: done (2026-12-09, StatsPAI 1.48.0): 69 compared, 63 ✅, 3 ⚠️,
+1 ❌, 2 🎲 (Chapters 4, 7 and 9; Chapter 10 left out, its data are not in
 the bundles). See README.md.
 
 The book is mostly about R's spatial classes, I/O and

@@ -129,5 +129,9 @@ asmprobit choice time, case(id) alternatives(mode) casevars(hinc psize) ///
     correlation(independent) stddev(homoskedastic) nolog
 pall sec8_10_asmprobit_ind
 psc sec8_10_asmprobit_ind_ll e(ll)
+* the default: unstructured correlation, heteroskedastic standard deviations
+asmprobit choice time, case(id) alternatives(mode) casevars(hinc psize) nolog
+pall sec8_10_asmprobit
+psc sec8_10_asmprobit_ll e(ll)
 
 parity_close

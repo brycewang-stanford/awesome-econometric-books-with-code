@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**79 ✅ · 5 ⚠️ · 2 ❌ · 13 🎲**
+**83 ✅ · 5 ⚠️ · 2 ❌ · 13 🎲**
 
 ## ch02_basics
 
@@ -78,23 +78,26 @@ relative differences over the terms of the example (constant included).
 | `ex7_3` | Fit | 4 | 1.4e-15 | 0 |  | ✅ |  |
 | `ex7_4_yellowplus` | EconometricResults | 9 | 1.7e-09 | 2.5e-10 | 2291 | ✅ |  |
 | `ex7_4_red` | EconometricResults | 9 | 2.2e-09 | 2.7e-10 | 2291 | ✅ |  |
-| `ex7_5` | Fit | 9 | 9.1e-09 | 0 |  | ✅ | StatsPAI 1.47.0's brant_test is not Brant's test (fixed on main, unreleased) |
+| `ex7_5` | Fit | 9 | 9.1e-09 | 0 |  | ✅ |  |
 
 ## ch08_count
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex8_1` | EconometricResults | 4 | 1.4e-07 | 1.9e-08 | 865 | ✅ |  |
+| `ex8_1_disp` | Fit | 2 | 2.2e-08 | 0 |  | ✅ |  |
 | `ex8_2` | GLMResults | 4 | 4.6e-09 | 1.5e-10 | 865 | ✅ |  |
 | `ex8_3` | EconometricResults | 4 | 7.9e-11 | 7.1e-12 | 865 | ✅ |  |
 | `ex8_3_theta` | Fit | 2 | 1.0e-11 | 0 |  | ✅ |  |
 | `ex8_4` | Fit | 3 | 2.8e-15 | 0 |  | ✅ |  |
 | `ex8_5` | Fit | 3 | 7.4e-12 | 0 |  | ✅ |  |
+| `ex8_6_zicheck_poisson` | Fit | 3 | 3.3e-07 | 0 |  | ✅ |  |
+| `ex8_6_zicheck_nb` | Fit | 3 | 9.2e-12 | 0 |  | ✅ |  |
 | `ex8_6` | Fit | 4 | 8.4e-10 | 5.7e-11 |  | ✅ |  |
 | `ex8_6_inflate` | Fit | 4 | 9.5e-10 | 2.1e-10 |  | ✅ |  |
-| `ex8_7` | Fit | 4 | 2.1e-05 | 5.6e-06 |  | ✅ | StatsPAI's ZINB stops at a lower local maximum (ll −2811.6132 against Stata's −2811.3288) |
-| `ex8_7_inflate` | Fit | 4 | 3.1e-04 | 2.1e-04 |  | ⚠️ | StatsPAI's ZINB stops at a lower local maximum (ll −2811.6132 against Stata's −2811.3288) |
-| `ex8_7_alpha` | scalar | 1 | 3.0e-06 |  |  | ✅ | StatsPAI's ZINB stops at a lower local maximum (ll −2811.6132 against Stata's −2811.3288) |
+| `ex8_7` | Fit | 4 | 2.1e-05 | 5.6e-06 |  | ✅ |  |
+| `ex8_7_inflate` | Fit | 4 | 3.1e-04 | 2.1e-04 |  | ⚠️ | same maximum as Stata (ll −2811.3288); the inflation equation is flat there (is_manager −0.3588, SE 1.65), and the two optimizers stop 3e-4 apart in relative terms |
+| `ex8_7_alpha` | scalar | 1 | 3.0e-06 |  |  | ✅ |  |
 
 ## ch09_hierarchical
 
@@ -128,7 +131,8 @@ relative differences over the terms of the example (constant included).
 | `ex11_2` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
 | `ex11_3` | Fit | 81 | 1.9e-15 | 0 |  | ✅ |  |
 | `ex11_4` | Fit | 7 | 4.9e-16 | 0 |  | ✅ |  |
-| `ex11_5` | Fit | 9 | 7.5e-13 | 0 |  | ✅ | sp.power_ols uses a normal approximation (z critical value, ncp = √(n−k−1)·effect) instead of the exact noncentral F of WebPower and Stata |
+| `ex11_5` | Fit | 9 | 7.5e-13 | 0 |  | ✅ |  |
+| `ex11_6` | Fit | 101 | 6.4e-16 | 0 |  | ✅ |  |
 
 ## ch12_bayesian_inference
 

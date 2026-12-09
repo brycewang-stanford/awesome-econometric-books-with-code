@@ -23,17 +23,17 @@
 # | `adf.test(x, k)`, `pp.test(x)` (tseries) | `dfuller x, trend lags(k)`, `pperron x, trend lags(l)` | `sp.unitroot(x, test=..., trend="ct", lags=...)` |
 # | `ssm(y, A=1, alpha, phi=1, sigw, sigv, fixphi=TRUE)` | Kalman filter likelihood in Mata, `optimize()` | `sp.statespace(y, build, start)` |
 # | `pre.white(x, y, diff=TRUE)`, `ccf2` | `corrgram` + Mata, `xcorr` | `sp.corrgram` (Yule–Walker), `sp.xcorr` |
-# | `ar.yw(x, order=1)`, `ar.boot(x, 1)` | `corrgram` + Mata | `sp.corrgram` + the Yule–Walker equations |
+# | `ar.yw(x, order=1)`, `ar.boot(x, 1)` | `corrgram` + Mata | `sp.ar_yw(x, order_max=1, aic=False)` |
+# | `arfima(x, order=c(0,0,q))` (arfima) | `arfima x, ma(1/q)` | `sp.arfima(x, ma=q)` |
 # | `uTAR(x, p1=4, p2=4)` (NTS) | `threshold`, `regress if` | `sp.threshold`, `sp.regress` |
 #
 # **GARCH.** fGarch starts the variance recursion differently from Stata's
 # `arch` (and from `sp.garch(presample="stata")`), so the book's estimates
 # differ from both in the third or fourth digit; StatsPAI and Stata are
 # compared with OIM standard errors. On the raw returns the constant of the
-# variance equation $\omega$ is of order $10^{-5}$–$10^{-6}$, and
-# `sp.garch`'s numerical Hessian in StatsPAI 1.47 uses a step larger than
-# $\omega$; each model is therefore also fitted to the returns in percent,
-# where $\omega$ is $10^4$ times larger.
+# variance equation $\omega$ is of order $10^{-5}$–$10^{-6}$; each model is
+# also fitted to the returns in percent, where $\omega$ is $10^4$ times
+# larger, and both agree with Stata.
 #
 # **Example 8.10.** `ssm` starts the filter at $x_0 \sim N(\bar y_{1:5},
 # \operatorname{var}(\text{jitter}(y_{1:5})))$; the random `jitter` is left
@@ -46,9 +46,14 @@
 # Yule–Walker estimates from them, so the comparison is exact (the book's
 # numbers come from R's generator and differ).
 #
-# **Not covered.** The APARCH model of Example 8.3: `sp.garch` 1.47 has no
-# APARCH. The fractionally differenced models of Examples 8.6 and 8.7
-# (`arfima`): StatsPAI has no ARFIMA. The plots.
+# **ARFIMA.** R's `arfima` package and Stata's `arfima` both maximise the
+# exact Gaussian likelihood with the mean estimated; `sp.arfima` does the
+# same. The book's π(d) weights of Example 8.6 are a formula in d̂.
+#
+# **Not covered.** The APARCH model of Example 8.3: `sp.garch(model="aparch")`
+# (StatsPAI 1.48.0) fits it, but Stata's `arch, aparch` does not maximise the
+# likelihood its own predicted variances give (see the StatsPAI changelog),
+# so there is no Stata reference to check it against. The plots.
 #
 # Original code for this chapter:
 # [`Rcode.md`, Chapter 8](original/Rcode.md#L1343-L1560)
@@ -61,16 +66,6 @@ import statspai as sp
 
 from tsda_data import read, series, sim_path
 from tsdafit import Fit, acf_fit, ccf_fit, garch_fit, join, scalars, vector, yule_walker
-
-PARITY_NOTES = {
-    "ex8_1": "StatsPAI difference (small): estimates agree to 6e-6; omega (7.3e-5) is smaller than the "
-             "numerical-Hessian step, and the standard errors are up to 5e-4 off (relative); with the "
-             "returns in percent (ex8_1_pct) everything agrees",
-    "ex8_2": "StatsPAI difference: estimates agree to 2e-5; omega is 1.6e-6, below the numerical-Hessian "
-             "step of sp.garch 1.47, so its standard error is 6.3e-14 (Stata 4.5e-7) and those of alpha1 "
-             "and beta1 are 6% and 24% too small; with the returns in percent (ex8_2_pct) they agree. "
-             "Fixed on StatsPAI main (step scaled to the parameter)",
-}
 
 
 def save(name, **cols):
@@ -138,6 +133,36 @@ def unitroot(test, lags, z_rho=False):
 
 ex8_5_df, ex8_5_adf, ex8_5_pp = unitroot("adf", 0), unitroot("adf", 8), unitroot("pp", 6, z_rho=True)
 print(ex8_5_df.params, ex8_5_adf.params, ex8_5_pp.params, sep="\n")
+
+# %% [markdown]
+# ## Examples 8.6 and 8.7 — Fractionally differenced models for the log varve series
+#
+# ```r
+# library(arfima)
+# summary(varve.fd <- arfima(log(varve), order = c(0,0,0)))
+# summary(varve1.fd <- arfima(log(varve), order=c(0,0,1)))
+# ```
+
+# %%
+lvarve = np.log(series("varve").to_numpy())
+
+
+def arfima_fit(r):
+    """sp.arfima estimates in the order of Stata's e(b) (constant, MA terms, d,
+    sigma2), named as stata/pall.ado writes them."""
+    names = [{"const": "lv__cons", "d": "ARFIMA_d", "sigma2": "/_sigma2"}.get(k, "ARFIMA_L.ma")
+             for k in r.params.index]
+    return Fit(pd.Series(r.params.to_numpy(), index=names), pd.Series(r.se.to_numpy(), index=names),
+               nobs=int(r.n))
+
+
+fd86 = sp.arfima(lvarve)
+fd87 = sp.arfima(lvarve, ma=1)
+ex8_6 = arfima_fit(fd86)
+ex8_6_ll = scalars(ll=fd86.log_likelihood)
+ex8_7 = arfima_fit(fd87)
+ex8_7_ll = scalars(ll=fd87.log_likelihood)
+print(ex8_6.summary(), ex8_7.summary(), sep="\n")
 
 # %% [markdown]
 # ## Example 8.10 — Global land temperature as a random walk with drift plus noise

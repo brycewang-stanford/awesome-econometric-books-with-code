@@ -22,8 +22,7 @@
 # willingness to pay from the payment ladder, its correlates, the share
 # voting yes at each cost, and a t-test comparing the two formats.
 #
-# StatsPAI has no Cronbach's alpha; it is computed here from its formula,
-# k/(k − 1) × (1 − sum of item variances / variance of the sum).
+# Cronbach's alpha is `sp.cronbach_alpha` (Stata `alpha, asis`).
 #
 # Original code for this chapter:
 # [`empirical_project_11.ipynb`](original/empirical_project_11.ipynb)
@@ -64,14 +63,9 @@ for name, items in scales.items():
 # Correlations among each scale's items (`sp.pwcorr`) and Cronbach's alpha.
 
 # %%
-def cronbach(items: pd.DataFrame) -> float:
-    k = items.shape[1]
-    return k / (k - 1) * (1 - items.var().sum() / items.sum(axis=1).var())
-
-
 for name, items in scales.items():
     globals()[f"sec11_1_corr_{name}"] = series(sp.pwcorr(wtp, items, output="dataframe").to_numpy(), "r")
-sec11_1_alpha = scalars(**{name: cronbach(wtp[items]) for name, items in scales.items()})
+sec11_1_alpha = scalars(**{name: sp.cronbach_alpha(wtp, items).alpha for name, items in scales.items()})
 sec11_1_alpha.params
 
 # %% [markdown]

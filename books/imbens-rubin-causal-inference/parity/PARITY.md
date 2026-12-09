@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**39 ✅ · 1 ⚠️ · 0 ❌ · 5 🎲**
+**42 ✅ · 0 ⚠️ · 0 ❌ · 5 🎲**
 
 ## ch05_07_randomized
 
@@ -50,6 +50,7 @@ relative differences over the terms of the example (constant included).
 | `ex10_2_fep` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex10_3_fep_x` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex10_3_stat` | scalar | 1 | 2.6e-14 |  |  | ✅ |  |
+| `ex10_5_fisher_ci` | Fit | 5 | 0 | 0 |  | ✅ |  |
 | `ex10_4_reg` | EconometricResults | 10 | 4.4e-14 | 1.3e-15 | 16 | ✅ |  |
 
 ## ch13_21_observational
@@ -59,10 +60,11 @@ relative differences over the terms of the example (constant included).
 | `ex13_1_ps` | EconometricResults | 15 | 2.9e-06 | 8.0e-06 | 16177 | ✅ |  |
 | `ex14_1_normdiff` | Fit | 5 | 6.6e-07 | 0 |  | ✅ |  |
 | `ex14_2_logsd` | Fit | 5 | 1.6e-06 | 0 |  | ✅ |  |
-| `ex14_3_normdiff_bin` | Fit | 6 | 1.9e-03 | 0 |  | ⚠️ | convention: sp.bal_tab standardizes a binary covariate by the population variance p(1-p) of each group, the book and Stata reference by the sample variance; with 185 treated units the two differ by about 0.2% |
+| `ex14_3_normdiff_bin` | Fit | 6 | 2.6e-15 | 0 |  | ✅ |  |
 | `ex16_1_trim` | Fit | 5 | 7.4e-07 | 0 |  | ✅ |  |
 | `ex17_1_subclass` | Fit | 1 | 7.2e-16 | 1.3e-16 |  | ✅ |  |
 | `ex17_2_nblocks` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex17_3_block_sizes` | Fit | 10 | 0 | 0 |  | ✅ |  |
 | `ex18_1_att_m1` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `ex18_2_att_m4` | Fit | 1 | 9.1e-16 | 0 |  | ✅ |  |
 | `ex18_3_ate_m1` | Fit | 1 | 1.1e-15 | 2.2e-15 |  | ✅ |  |

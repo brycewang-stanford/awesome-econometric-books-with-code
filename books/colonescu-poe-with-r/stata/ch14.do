@@ -17,12 +17,13 @@ regress r
 estat archlm, lags(1)
 psc sec14_1_archtest el(r(arch),1,1)
 
-arch r, arch(1) noconstant
+* Stata's default tolerances stop arch short of the maximum; tighter ones reach it.
+arch r, arch(1) noconstant ltolerance(1e-12) nrtolerance(1e-12)
 file write pfile "sec14_1_garch01,alpha1," %21.0g (_b[ARCH:L.arch]) "," %21.0g (_se[ARCH:L.arch]) _n
 file write pfile "sec14_1_garch01,omega," %21.0g (_b[ARCH:_cons]) "," %21.0g (_se[ARCH:_cons]) _n
 psc sec14_1_garch01_ll e(ll)
 
-arch r, arch(1) garch(1)
+arch r, arch(1) garch(1) ltolerance(1e-12) nrtolerance(1e-12)
 file write pfile "sec14_2_garch,mu," %21.0g (_b[r:_cons]) "," %21.0g (_se[r:_cons]) _n
 file write pfile "sec14_2_garch,alpha1," %21.0g (_b[ARCH:L.arch]) "," %21.0g (_se[ARCH:L.arch]) _n
 file write pfile "sec14_2_garch,beta1," %21.0g (_b[ARCH:L.garch]) "," %21.0g (_se[ARCH:L.garch]) _n

@@ -23,16 +23,21 @@
 # | `VAR(x, p=1, type='both')` (vars) | `var x, lags(1) exog(trend)` | `sp.var(x, lags=1, trend="ct")` |
 # | `VARselect(x, lag.max=10, type="both")` | `varsoc x, maxlag(10) exog(trend)` | `sp.varsoc(x, maxlag=10, trend="ct")` |
 # | `predict(fit, n.ahead=24)` | `fcast compute f_, step(24)` | `.forecast(24)` |
+# | `arfima(x, order=c(0,0,q))` (arfima) | `arfima x, ma(1/q)` | `sp.arfima(x, ma=q)` |
+# | `uTAR(x, p1=4, p2=4)` (NTS) | `threshold`, `regress if` | `sp.threshold`, `sp.regress` |
 #
-# Left out, with no StatsPAI function: fractional differencing (`arfima`,
-# Examples 5.1–5.2; Stata has `arfima`) and the Whittle likelihood of
-# Example 5.3 (its log-periodogram regression is here); the Keenan and
-# Tsay nonlinearity tests of Example 5.6; the APARCH model of Example 5.8;
-# the threshold AR fit of `uTAR` that ends Example 5.9 (its two
-# regressions are here); the multivariate portmanteau
-# (`serial.test`, `type="PT.adjusted"`) of Example 5.11, replaced here by
-# the LM test that StatsPAI and Stata (`varlmar`) share; and the
-# VARMA fit of Example 5.12 (`marima`).
+# Left out: the Whittle likelihood of Example 5.3 (`sp.arfima(method="whittle")`
+# fits it, but Stata has no Whittle estimator; the log-periodogram regression
+# is here); the Keenan and Tsay nonlinearity tests of Example 5.6
+# (`sp.keenan_test`, `sp.tsay_test` in StatsPAI 1.48.0; Stata has neither
+# test, and the book detrends the SOI with R's robust lowess); the APARCH
+# model of Example 5.8 (`sp.garch(model="aparch")` fits it, but Stata's
+# `arch, aparch` does not maximise the likelihood of its own predicted
+# variances, so it is not a reference); the multivariate portmanteau
+# (`serial.test`, `type="PT.adjusted"`) of Example 5.11:
+# `VARResult.portmanteau(adjusted=True)` computes it, but Stata has none, so
+# the LM test that StatsPAI and Stata (`varlmar`) share is compared instead;
+# and the VARMA fit of Example 5.12 (`marima`, no StatsPAI function).
 #
 # **GARCH likelihoods.** fGarch starts the variance recursion at the
 # sample variance and conditions on the first observations of the AR
@@ -45,13 +50,6 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-PARITY_NOTES = {
-    "ex5_5": "standard error of omega (6e-5) .15% off Stata's: StatsPAI's numerical Hessian "
-             "on a tiny parameter (see ex5_7)",
-    "ex5_7": "StatsPAI bug: with omega near 1.6e-6 the OIM standard errors break "
-             "(omega's is 6e-14, Stata's 4.5e-7); estimates agree; returns in percent (ex5_7_pct) agree",
-}
-
 import numpy as np
 import pandas as pd
 import statspai as sp
@@ -70,6 +68,33 @@ from ssfit import Fit, acf_fit, join, scalars, vector
 lv = np.log(series("varve").to_numpy())
 sec5_1_acf = acf_fit(lv, 100)
 print(sec5_1_acf.params.iloc[[0, 49, 99]])
+
+# %% [markdown]
+# ## Examples 5.1 and 5.2 — Fractionally differenced models for the log varves
+#
+# ```r
+# library(arfima)
+# summary(varve.fd <- arfima(log(varve)))
+# summary(varve1.fd <- arfima(log(varve), order=c(0,0,1)))
+# ```
+# Exact Gaussian maximum likelihood with the mean estimated, on all three
+# sides (R's `arfima`, Stata's `arfima`, `sp.arfima`). The book's π(d)
+# weights are a formula in d̂.
+
+# %%
+def arfima_fit(r):
+    """sp.arfima estimates in the order of Stata's e(b) (constant, MA terms, d,
+    sigma2), named as stata/pall.ado writes them."""
+    names = [{"const": "lv__cons", "d": "ARFIMA_d", "sigma2": "/_sigma2"}.get(k, "ARFIMA_L.ma")
+             for k in r.params.index]
+    return Fit(pd.Series(r.params.to_numpy(), index=names), pd.Series(r.se.to_numpy(), index=names),
+               nobs=int(r.n))
+
+
+fd51, fd52 = sp.arfima(lv), sp.arfima(lv, ma=1)
+ex5_1, ex5_1_ll = arfima_fit(fd51), scalars(ll=fd51.log_likelihood)
+ex5_2, ex5_2_ll = arfima_fit(fd52), scalars(ll=fd52.log_likelihood)
+print(ex5_1.summary(), ex5_2.summary(), sep="\n")
 
 # %% [markdown]
 # ## Example 5.3 — The log-periodogram (GPH) regression
@@ -152,12 +177,9 @@ ex5_7 = garch_fit(sp.garch(djiar, p=1, q=1, ar=1, dist="t"))
 print(ex5_7.summary())
 
 # %% [markdown]
-# On these returns $\omega$ is about $1.6\times10^{-6}$, and StatsPAI's
-# standard errors go wrong: $\omega$'s comes out as $6\times10^{-14}$ (Stata:
-# $4.5\times10^{-7}$) and those of $\alpha_1$ and $\beta_1$ are 6% and 24%
-# too small. The estimates themselves agree with Stata's. With the returns
-# in percent, $\omega$ is $10^4$ times larger and every standard error
-# agrees:
+# On these returns $\omega$ is about $1.6\times10^{-6}$; with the returns in
+# percent it is $10^4$ times larger. Both fits agree with Stata's
+# (StatsPAI 1.47.0's numerical Hessian broke on the small $\omega$).
 
 # %%
 ex5_7_pct = garch_fit(sp.garch(100 * djiar, p=1, q=1, ar=1, dist="t"))
@@ -182,6 +204,27 @@ dflu = dflu.dropna()
 ex5_9_low = sp.regress("d ~ L1 + L2 + L3 + L4", data=dflu[dflu.L1 < .05])
 ex5_9_high = sp.regress("d ~ L1 + L2 + L3 + L4", data=dflu[dflu.L1 >= .05])
 print(ex5_9_low.summary(), ex5_9_high.summary(), sep="\n")
+
+# %% [markdown]
+# The example ends with the estimated threshold:
+#
+# ```r
+# library(NTS)
+# flutar = uTAR(diff(flu), p1=4, p2=4)
+# ```
+# `uTAR` searches the threshold of $\nabla flu_{t-1}$ over a trimmed grid and
+# fits each regime by least squares. `sp.threshold` and Stata's `threshold`
+# search the observed values with 10% trimming; the regimes at the
+# estimated threshold are then fitted separately, as `uTAR` reports them.
+
+# %%
+tar = sp.threshold("d ~ L1 + L2 + L3 + L4", data=dflu.reset_index(drop=True), threshold="L1", vce="ols")
+thr = tar.model_info["threshold"]
+ex5_9_tar_low = sp.regress("d ~ L1 + L2 + L3 + L4", data=dflu[dflu.L1 <= thr])
+ex5_9_tar_high = sp.regress("d ~ L1 + L2 + L3 + L4", data=dflu[dflu.L1 > thr])
+ssr = sum(float(np.sum(np.asarray(r.residuals()) ** 2)) for r in (ex5_9_tar_low, ex5_9_tar_high))
+ex5_9_tar = scalars(threshold=thr, ssr=ssr)
+print(ex5_9_tar.params)
 
 # %% [markdown]
 # ## Examples 5.10 and 5.11 — Vector autoregressions for mortality, temperature and pollution

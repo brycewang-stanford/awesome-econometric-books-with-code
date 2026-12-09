@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**21 ✅ · 0 ⚠️ · 0 ❌**
+**29 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch02_introduction_to_ml
 
@@ -18,6 +18,9 @@ relative differences over the terms of the example (constant included).
 | `ex2_3_probit` | EconometricResults | 3 | 3.8e-09 | 1.1e-09 | 74 | ✅ |  |
 | `ex2_4_weibull` | Fit | 4 | 1.2e-08 | 2.2e-08 | 48 | ✅ |  |
 | `ex2_4_lngamma` | scalar | 1 | 3.3e-08 |  |  | ✅ |  |
+| `ex2_5_mle_normal` | EconometricResults | 4 | 2.4e-08 | 1.2e-08 | 74 | ✅ |  |
+| `ex2_6_hetnormal` | EconometricResults | 5 | 1.8e-08 | 1.0e-04 | 74 | ⚠️ | Same estimates (to 2e-8). The standard errors differ by up to 1.0e-4 (relative; se of lnsigma:_cons 0.198954 against 0.198967): both sides take the Hessian by numerical differences, sp.mle of the scores and ml (method lf) of the log likelihood. |
+| `ex2_7_hetregress` | Fit | 5 | 2.1e-15 | 5.5e-12 | 74 | ✅ |  |
 
 ## ch05_methods
 
@@ -27,6 +30,8 @@ relative differences over the terms of the example (constant included).
 | `ex5_1_probit_robust` | EconometricResults | 3 | 1.9e-13 | 1.1e-13 | 74 | ✅ |  |
 | `ex5_2_normal_robust` | GLMResults | 3 | 2.0e-14 | 2.5e-14 | 74 | ✅ |  |
 | `ex5_3_logit_cluster` | EconometricResults | 3 | 1.4e-14 | 3.7e-13 | 69 | ✅ |  |
+| `ex5_4_probit_opg` | EconometricResults | 3 | 1.9e-13 | 4.6e-14 | 74 | ✅ |  |
+| `ex5_5_mle_normal_robust` | EconometricResults | 4 | 2.1e-15 | 3.6e-12 | 74 | ✅ |  |
 | `ex6_1_weibull_robust` | Fit | 4 | 2.9e-15 | 6.7e-11 | 48 | ✅ |  |
 | `ex6_1_lngamma_se` | scalar | 1 | 3.8e-13 |  |  | ✅ |  |
 
@@ -36,6 +41,8 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex11_1_poisson_donuts` | EconometricResults | 6 | 1.2e-07 | 5.2e-09 | 1753 | ✅ |  |
 | `ex11_2_poisson_coffee` | EconometricResults | 6 | 7.0e-07 | 6.1e-08 | 1753 | ✅ |  |
+| `ex11_3_bipoisson` | EconometricResults | 13 | 7.1e-14 | 6.8e-13 | 1753 | ✅ |  |
+| `ex11_3_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 
 ## ch15_other_examples
 
@@ -47,4 +54,6 @@ relative differences over the terms of the example (constant included).
 | `ex15_2_sigma_e` | scalar | 1 | 2.4e-08 |  |  | ✅ |  |
 | `ex15_3_sureg` | Fit | 15 | 2.0e-12 | 2.7e-14 | 20 | ✅ |  |
 | `ex15_3_sigma` | Fit | 6 | 8.5e-14 | 0 |  | ✅ |  |
+| `ex15_4_rereghet` | Fit | 7 | 4.0e-07 | 2.3e-07 | 90 | ✅ |  |
+| `ex15_4_ll` | scalar | 1 | 4.8e-15 |  |  | ✅ |  |
 

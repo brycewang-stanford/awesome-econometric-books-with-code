@@ -1,6 +1,7 @@
 * Tsay, An Introduction to Analysis of Financial Data with R, Chapter 6 (ch06.do).
 clear all
 do ts_setup.do
+do tsml.do
 parity_open ch06
 
 * 6.6 ordered probit of the price-change category (CAT, 4 January 2010)
@@ -39,6 +40,19 @@ gen double di = D > 0 if A == 1
 logit di dim1 if A == 1
 pex sec6_7_logit_d
 
+* size of the change: geometric with logit(p) = omega + beta S(t-1) (GeoSize.R),
+* rises and falls; start values as GeoSize's (logit(1/(mean+1)), 1)
+gen double S = abs(cpch - 4)
+gen double Sim1 = L.S
+foreach k in 1 -1 {
+    local id = cond(`k' == 1, "sec6_7_geosize_pos", "sec6_7_geosize_neg")
+    quietly summarize S if D == `k' & !missing(Sim1)
+    local p0 = 1/(r(mean) + 1)
+    mlexp (ln(invlogit({omega} + {beta}*Sim1)) + (S - 1)*ln(1 - invlogit({omega} + {beta}*Sim1))) if D == `k' & !missing(Sim1), from(omega=`=logit(`p0')' beta=1) $tight
+    tsml_repost
+    pex `id'
+}
+
 * 6.8 durations between trades, 9:30 to 16:00, 4-8 January 2010
 import delimited using "$csv/taq-cat-t-jan04t082010.csv", clear asdouble
 gen double sec = 3600*hour + 60*minute + second
@@ -50,5 +64,38 @@ gen double f1 = (sec - 3600*12)/(3600*6.5)
 gen double f1sq = f1^2
 regress ldt f1 f1sq
 pex sec6_8_duration
+
+* ACD models of the durations adjusted for the diurnal pattern (acd.R), by
+* maximum likelihood in Mata from acd.R's start values (mean, 0.1/r, 0.8/s, 1)
+predict double xb, xb
+gen double adj = dt/exp(xb)
+gen n = _n
+quietly summarize adj
+local m = r(mean)
+tsml_fit acd_exp adj "`m' 0.1 0.8" "omega alpha1 beta1"
+pex sec6_8_acd_exp
+tsml_fit acd_wei adj "`m' 0.1 0.8 1" "omega alpha1 beta1 shape"
+pex sec6_8_acd_weibull
+tsml_fit acd12_wei adj "`m' 0.1 0.4 0.4 1" "omega alpha1 beta1 beta2 shape"
+pex sec6_8_acd12_weibull
+quietly summarize adj if n <= 1200
+local m = r(mean)
+tsml_fit acd_wei adj "`m' 0.1 0.8 1" "omega alpha1 beta1 shape" if n <= 1200
+pex sec6_8_acd_sub
+* standardised durations x / psi from t = 2 on, and their Ljung-Box tests
+keep if n <= 1200
+tsset n
+gen double psi = `m'
+replace psi = _b[omega] + _b[alpha1]*adj[_n-1] + _b[beta1]*psi[_n-1] in 2/l
+gen double ep = adj/psi if n > 1
+gen double ep2 = ep^2
+quietly wntestq ep, lags(10)
+local q10 = r(stat)
+quietly wntestq ep, lags(20)
+local q20 = r(stat)
+quietly wntestq ep2, lags(10)
+local s10 = r(stat)
+quietly wntestq ep2, lags(20)
+pnum sec6_8_acd_sub_lb Q10 `q10' Q20 `q20' Qsq10 `s10' Qsq20 r(stat)
 
 parity_close

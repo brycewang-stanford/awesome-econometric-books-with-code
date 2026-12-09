@@ -15,24 +15,23 @@
 # Chapter 3: `filter-1.do`, `filter-3.do` and `filter-4.do` (`filter-2.do`
 # only draws graphs). Stata reference: [`stata/ch03.do`](stata/ch03.do).
 #
-# StatsPAI has no counterpart of Stata's `tssmooth` (its `sp.ets` fits
-# exponential smoothing as a state-space model whose initial states are
-# estimated, not set by Stata's start-up rules), so the smoothers come from
-# [`bk_smooth.py`](bk_smooth.py), which writes out the formulas of
-# `[TS] tssmooth`:
+# The smoothers are `sp.tssmooth`, Stata's `tssmooth` with its start-up
+# rules (`sp.ets`, by contrast, fits exponential smoothing as a state-space
+# model whose initial states are estimated):
 #
-# | Stata | here |
+# | Stata | StatsPAI |
 # |---|---|
-# | `tssmooth nl s = x, smoother(3h)` | `nl(x, "3h")` |
-# | `tssmooth ma s = x, weights(1 <2> 1)` | `ma(x, [1, 2, 1], center=1)` |
-# | `tssmooth exponential s = x, parms(0.3)` | `exponential(x, 0.3)` |
-# | `tssmooth dexponential s = x` | `dexponential(x)` |
-# | `tssmooth hwinters s = x, parms(0.7 0.5) samp0(10)` | `hwinters(x, 0.7, 0.5, samp0=10)` |
+# | `tssmooth nl s = x, smoother(3h)` | `sp.tssmooth(x, method="nl", smoother="3h")` |
+# | `tssmooth ma s = x, weights(1 <2> 1)` | `sp.tssmooth(x, method="ma", weights=[1, 2, 1], center=1)` |
+# | `tssmooth exponential s = x, parms(0.3)` | `sp.tssmooth(x, method="exponential", alpha=0.3)` |
+# | `tssmooth dexponential s = x` | `sp.tssmooth(x, method="dexponential")` |
+# | `tssmooth hwinters s = x, parms(0.7 0.5) samp0(10)` | `sp.tssmooth(x, method="hwinters", alpha=0.7, beta=0.5, samp0=10)` |
 #
 # The book's simulated trend and cycle (`filter-3.do`) are the `trend` and
 # `cycle` datasets shipped with it; the TED spread and its 3RSSH smooth are
 # the shipped `ted` dataset. **Not covered:** the compound smoother 3RSSH
-# (repeated medians with splitting), which `bk_smooth` does not implement.
+# (repeated medians with splitting): StatsPAI 1.48.0's `sp.tssmooth` has
+# no splitting step (`S`).
 #
 # Original code for this chapter: [`filter-1.do`](original/filter-1.do),
 # [`filter-2.do`](original/filter-2.do), [`filter-3.do`](original/filter-3.do)
@@ -44,16 +43,25 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from bk_data import read_data
-from bk_smooth import dexponential, exponential, hwinters, ma, nl
 from bkfit import scalars
 
 PARITY_NOTES = {
     k: "smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search "
        "stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's"
-    for k in ["sec3_3_cycle_default", "sec3_3_gdp_ewma_alpha", "sec3_3_lgdp_ewma_alpha", "sec3_3_lgdp_hw_parms",
-              "sec3_3_cycle_default_alpha", "sec3_3_ted_dewma_alpha"]
+    for k in ["sec3_3_cycle_default", "sec3_3_gdp_ewma_alpha", "sec3_3_lgdp_ewma_alpha"]
 }
 f32 = lambda v: np.asarray(v, float).astype("float32").astype(float)
+
+
+def smooth(x, method, **kw):
+    """tssmooth through sp.tssmooth: the new variable and its estimated
+    parameters (`r(alpha)`, `r(beta)`)."""
+    r = sp.tssmooth(np.asarray(x, float), method=method, **kw)
+    return r.smoothed.to_numpy(), r.params
+
+
+def nl(x, smoother):
+    return smooth(x, "nl", smoother=smoother)[0]
 
 
 def series(x, step=1) -> object:
@@ -148,41 +156,41 @@ sec3_2_ted_3h = scalars(mean=s3h.mean(), sd=s3h.std(ddof=1), min=s3h.min(), max=
 # inside the sample and at the end points, where both use
 # $(2x_1 + x_2)/3$.
 #
-# Where the book lets Stata choose the smoothing coefficients, the
-# optimiser below finds them by minimising the same sum of squared
+# Where the book lets Stata choose the smoothing coefficients,
+# `sp.tssmooth` finds them by minimising the same sum of squared
 # forecast errors; Stata's search stops on its own tolerance, so the
 # coefficients can differ in the third or fourth digit where the criterion
 # is flat (see the parity notes).
 
 # %%
-nlh, mah = nl(tr.rawtrend, "h"), ma(tr.rawtrend, [1, 2, 1], center=1)
+nlh, mah = nl(tr.rawtrend, "h"), smooth(tr.rawtrend, "ma", weights=[1, 2, 1], center=1)[0]
 sec3_3_nlh = series(nlh)
 sec3_3_mah = series(mah)
 sec3_3_nlhe = series(nl(tr.rawtrend, "he"))
 print("largest |NLh - MAh|:", np.abs(nlh - mah).max())
 
 rc = cy.rawcycle.to_numpy()
-dflt, info = exponential(rc)
+dflt, info = smooth(rc, "exponential")
 sec3_3_cycle_default_alpha = info["alpha"]
 sec3_3_cycle_default = series(dflt)
-ew, _ = exponential(rc, 0.3, s0=0.26)
+ew, _ = smooth(rc, "exponential", alpha=0.3, s0=0.26)
 sec3_3_cycle_ewma = series(ew)
 
 tedd = read_data("ted")
-dew, info = dexponential(tedd.ted.to_numpy())
+dew, info = smooth(tedd.ted, "dexponential")
 sec3_3_ted_dewma_alpha = info["alpha"]
 sec3_3_ted_dewma = scalars(mean=dew.mean(), sd=dew.std(ddof=1), first=dew[0], last=dew[-1])
 
 q = read_data("quarterly")
 gdp = q.gdp.dropna().to_numpy()
-hw, _ = hwinters(gdp, 0.7, 0.5, samp0=10)
+hw, _ = smooth(gdp, "hwinters", alpha=0.7, beta=0.5, samp0=10)
 sec3_3_gdp_hw = series(hw, 10)
-ewg, info = exponential(gdp)
+ewg, info = smooth(gdp, "exponential")
 sec3_3_gdp_ewma_alpha = info["alpha"]
 lgdp = f32(np.log(gdp))
-lhw, info = hwinters(lgdp, samp0=10)
+lhw, info = smooth(lgdp, "hwinters", samp0=10)
 sec3_3_lgdp_hw_parms = scalars(a=info["alpha"], b=info["beta"])   # "alpha" is an auxiliary name in compare.py
 sec3_3_lgdp_hw = series(lhw, 10)
-lew, info = exponential(lgdp)
+lew, info = smooth(lgdp, "exponential")
 sec3_3_lgdp_ewma_alpha = info["alpha"]
 print(sec3_3_lgdp_hw_parms.params)

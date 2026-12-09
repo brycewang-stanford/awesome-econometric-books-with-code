@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from hk_data import CACHE, aer
-from hkfit import scalars, stata_order
+from hkfit import scalars
 
 SIM = CACHE / "sim"
 SIM.mkdir(parents=True, exist_ok=True)
@@ -192,6 +192,6 @@ plt.ylabel("Y")
 plt.show()
 fz.to_csv(SIM / "ch13_fuzzy.csv", index=False)
 frdd = sp.ivreg("Y ~ W + (treatProb ~ D)", data=fz)
-sec13_4_fuzzy = stata_order(frdd, ["treatProb"])
+sec13_4_fuzzy = frdd
 sec13_4_fuzzy_sharp = sp.regress("Y ~ D + W", data=fz)
 print(sp.regtable(frdd, sec13_4_fuzzy_sharp, model_names=["fuzzy (2SLS)", "sharp (OLS)"]))

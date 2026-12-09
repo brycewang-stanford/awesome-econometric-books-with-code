@@ -25,8 +25,9 @@
 #
 # **Not ported.** The MIDAS regressions with Beta and exponential-Almon
 # weights are nonlinear least squares started from fixed values with
-# `scipy.optimize.minimize`; StatsPAI has no MIDAS estimator, and the
-# book's own results depend on that optimiser. The mixed-frequency VAR
+# `scipy.optimize.minimize`, and the book's results depend on that
+# optimiser. StatsPAI 1.48.0 has `sp.midas` (R `midasr`'s normalised
+# weights), but Stata 18 has no MIDAS command to check it against. The mixed-frequency VAR
 # (`empirical_example_mfvar*.py`) is a Bayesian state-space sampler.
 #
 # Original code for this chapter: [`Chapter_11/`](original/Chapter_11/)

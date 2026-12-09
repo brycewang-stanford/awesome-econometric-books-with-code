@@ -2,7 +2,9 @@
 * Linear detrending (or demeaning), split cosine taper, zero padding to a
 * length with no prime factor above 5, |DFT|^2 / (n xfreq), frequency 0
 * replaced by the mean of its neighbours, modified Daniell smoothing applied
-* circularly. Used by ch13.do, ch14.do and ch15.do (copied from the Shumway-Stoffer port).
+* circularly (option daniell: the flat Daniell kernel of R's
+* kernel("daniell", m)). Used by ch13.do, ch14.do and ch15.do (copied from
+* the Shumway-Stoffer port).
 mata:
 real scalar tsa_nextn(real scalar n)
 {
@@ -25,11 +27,12 @@ real scalar tsa_nextn(real scalar n)
    0 nothing */
 real colvector tsa_mvspec(real colvector x0, real rowvector spans, real scalar taper,
                          real scalar detrend, real scalar fast, real scalar xfreq,
-                         real scalar df)
+                         real scalar df, | real scalar flat)
 {
     real scalar n0, N, m, K, j, k, i, M, u2, u4, Lh
     real colvector x, w, I, pg, kern, kd, kc, sm
     real matrix X, A
+    if (args() < 8) flat = 0
     n0 = rows(x0)
     x = x0
     if (detrend == 1) {
@@ -54,12 +57,13 @@ real colvector tsa_mvspec(real colvector x0, real rowvector spans, real scalar t
     pg = J(N, 1, .)
     for (k = 0; k < N; k++) pg[k + 1] = I[min((k, N - k)) + 1]
     pg[1] = 0.5 * (pg[2] + pg[N])
-    /* modified Daniell kernels, applied circularly */
+    /* modified Daniell kernels (flat: Daniell), applied circularly */
     kern = 1
     for (j = 1; j <= cols(spans); j++) {
         m = floor(spans[j] / 2)
         kd = J(2 * m + 1, 1, 1 / (2 * m))
         kd[1] = kd[2 * m + 1] = 1 / (4 * m)
+        if (flat) kd = J(2 * m + 1, 1, 1 / (2 * m + 1))
         kc = J(rows(kern) + 2 * m, 1, 0)
         for (i = 1; i <= rows(kern); i++) kc[|i \ i + 2 * m|] = kc[|i \ i + 2 * m|] + kern[i] * kd
         kern = kc
@@ -75,12 +79,13 @@ real colvector tsa_mvspec(real colvector x0, real rowvector spans, real scalar t
 }
 
 void tsa_spec(string scalar var, string scalar spans, real scalar taper,
-             real scalar detrend, real scalar fast, real scalar xfreq)
+             real scalar detrend, real scalar fast, real scalar xfreq, | real scalar flat)
 {
     real scalar df
     real rowvector sp
+    if (args() < 7) flat = 0
     sp = strlen(spans) ? strtoreal(tokens(spans)) : J(1, 0, .)
-    st_matrix("S", tsa_mvspec(st_data(., var), sp, taper, detrend, fast, xfreq, df)')
+    st_matrix("S", tsa_mvspec(st_data(., var), sp, taper, detrend, fast, xfreq, df, flat)')
     st_numscalar("df", df)
 }
 end
@@ -88,13 +93,13 @@ end
 capture program drop pspec
 program define pspec
     * pspec var, id() [spans() taper() nodetrend demean nofast xfreq() prefix()
-    * scale() noexport]: terms <prefix>1..<prefix>K = scale * spectrum, then df
+    * scale() noexport daniell]: terms <prefix>1..<prefix>K = scale * spectrum, then df
     * when prefix is s; the spectrum is left in matrix S, its df in scalar df
     syntax varname, id(string) [spans(numlist) taper(real 0) noDETrend DEMEAN ///
-        noFAST xfreq(real 1) prefix(string) scale(real 1) noEXPort]
+        noFAST xfreq(real 1) prefix(string) scale(real 1) noEXPort DANiell]
     if "`prefix'" == "" local prefix s
     local dt = cond("`demean'" != "", 2, "`detrend'" == "")
-    mata: tsa_spec("`varlist'", "`spans'", `taper', `dt', "`fast'" == "", `xfreq')
+    mata: tsa_spec("`varlist'", "`spans'", `taper', `dt', "`fast'" == "", `xfreq', "`daniell'" != "")
     if "`export'" != "" exit
     forvalues k = 1/`=colsof(S)' {
         file write pfile "`id',`prefix'`k'," %21.0g (`scale' * S[1,`k']) ",0" _n

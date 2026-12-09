@@ -1,7 +1,7 @@
 * The Effect (2e), Chapter 21: partial identification -- Stata reference run
-* of the chapter's code. Needs sensemakr and psmatch2. rmhbounds and rbounds
-* (Rosenbaum bounds) are not compared: StatsPAI has no Mantel-Haenszel bounds
-* and, as the book notes, rbounds' output for a binary outcome is meaningless.
+* of the chapter's code. Needs sensemakr, psmatch2 and rmhbounds. rbounds is
+* not compared: as the book notes, its output for a binary outcome is
+* meaningless.
 clear all
 do effect_setup.do
 parity_open ch21
@@ -37,4 +37,14 @@ use "$fx/ccdrug.dta", clear
 psmatch2 male i.drgi_culpability i.drgi_class i.age i.offense i.prev_convictions first_offense, outcome(custody)
 psc ex21_4_att r(att)
 psc ex21_4_seatt r(seatt)
+* Mantel-Haenszel bounds on psmatch2's matched sample (matrix outmat: gamma,
+* Q+, Q-, p+, p-). On these 16,973 units rmhbounds overflows for every
+* gamma > 1 (missing values); gamma = 1 is exported
+rmhbounds custody, gamma(1(.1)2)
+matrix M = outmat
+local k = 1
+foreach nm in q_plus q_minus p_plus p_minus {
+    local ++k
+    file write pfile "ex21_5_mhbounds,`nm'," %21.0g (M[1, `k']) ",0" _n
+}
 parity_close

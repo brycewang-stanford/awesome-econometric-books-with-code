@@ -1,9 +1,39 @@
 * Guo and Fraser, Propensity Score Analysis, Chapter 5 (Section 5.8).
-* The matching runs (psmatch2 after an unseeded random sort, R optmatch, boost) are not
-* rerun: the book's matched samples svl_*, chpt5_2, post1-post4, gbm_pm, boost_pm are used.
+* The book's matching runs (psmatch2 after an unseeded random sort, R optmatch, boost) cannot
+* be redrawn: the book's matched samples svl_*, chpt5_2, post1-post4, gbm_pm, boost_pm are used.
+* The greedy psmatch2 runs are rerun on random orders drawn by python psa_data.py
+* (<cache>/sort/ch5_*.csv). Needs psmatch2 (SSC).
 clear all
 do gf_setup.do
 parity_open ch05
+
+capture program drop pgreedy
+program define pgreedy
+    * pgreedy <id> <data> <keys> <keyvar> <treat> <ps> <caliper> [<psexpr>]:
+    * psmatch2 ..., noreplacement descending after sorting by <keyvar>; writes n and,
+    * for each matched treated row t<row>, the row of its control
+    args id data keys k treat ps cal psexpr
+    preserve
+    import delimited using "$psa/sort/`keys'.csv", clear
+    gen long row = _n
+    tempfile kf
+    quietly save `kf'
+    use "`data'", clear
+    gen long row = _n
+    quietly merge 1:1 row using `kf', nogenerate
+    if "`psexpr'" != "" gen double `ps' = `psexpr'
+    drop if `ps' == .
+    sort `k'
+    quietly psmatch2 `treat', pscore(`ps') caliper(`cal') noreplacement descending
+    sort _id
+    gen long match = row[_n1]
+    quietly keep if _nn == 1
+    pnum `id' n _N
+    forvalues i = 1/`=_N' {
+        file write pfile "`id',t`=row[`i']'," %21.0g (match[`i']) ",0" _n
+    }
+    restore
+end
 
 * ---- 5.8.1 propensity score models
 use "$psa/ch5/chpt5_1_original", clear
@@ -15,6 +45,13 @@ logit aodserv `x1' ra cidi cgneed cwwrep
 pex sec5_8_1_logit2
 logit aodserv `x1' ra cidi cgneed
 pex sec5_8_1_logit3
+
+* greedy matching within calipers, schemes 1, 2, 5, 6, 9, 10
+foreach s in 1 2 5 6 9 10 {
+    local j = cond(`s' <= 2, 1, cond(`s' <= 6, 2, 3))
+    local cal = cond(`s' == 1, .31062825, cond(`s' == 5, .4897675, cond(`s' == 9, .4010275, .1)))
+    pgreedy sec5_8_1_cal_s`s' "$psa/ch5/chpt5_1" ch5_1 k`s' aodserv logit`j' `cal' log((1-p`j')/p`j')
+}
 
 use "$psa/ch5/chpt5_1", clear
 keep if p1 != .
@@ -39,6 +76,8 @@ foreach s in all 1 2 3 4 5 6 7 8 9 10 11 12 {
     }
     quietly sts test aodserv
     pnum `id' logrank r(chi2)
+    quietly sts test aodserv, wilcoxon
+    pnum sec5_8_1_gehan `s' r(chi2)
 }
 
 * ---- 5.8.2 unadjusted comparisons
@@ -109,6 +148,10 @@ foreach y in cccpros57 cccragg24 {
     use "$psa/ch5/`y'", clear
     logit intschb `xs'
     pex sec5_8_5_logit_sgl_`tag'
+    local c1 = cond("`tag'" == "pros", .08528376, .07356514)
+    local c2 = cond("`tag'" == "pros", .05649421, .06009162)
+    pgreedy sec5_8_5_psm_sgl_`tag' "$psa/ch5/`y'" ch5_`tag' k intschb ps_sgl `c1'
+    pgreedy sec5_8_5_psm_sch_`tag' "$psa/ch5/`y'" ch5_`tag' k intschb ps_sch `c2'
     balance585 sec5_8_5_bal_pre_`tag' ""
     quietly xtreg `y', i(schbl) mle
     pnum sec5_8_5_icc_`tag' orig e(rho)
@@ -126,6 +169,17 @@ foreach y in cccpros57 cccragg24 {
         pnum sec5_8_5_`iid'_`tag' `s'_mset e(rho)
         mixed585 sec5_8_5_mixed_`s'_`tag' `y'
     }
+}
+
+* cross-classified random effects (the book: mle emonly; here the ML maximum)
+foreach s in pros ragg {
+    local y = cond("`s'" == "pros", "cccpros57", "cccragg24")
+    local f = cond("`s'" == "pros", "post1", "post4")
+    use "$psa/ch5/`f'", clear
+    mixed `y' intschb `xs' || _all: R.schbl || _all: R.mset, ml
+    pex sec5_8_5_ccrem_`s'
+    pnum sec5_8_5_ccrem_`s' var_schbl exp(2*_b[lns1_1_1:_cons]) var_mset exp(2*_b[lns1_2_1:_cons]) ///
+        var_e exp(2*_b[lnsig_e:_cons])
 }
 
 * ---- 5.8.6 difference scores within the gbm and boost pairs

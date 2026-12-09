@@ -9,8 +9,7 @@ R code ([`textRcode.md`](original/textRcode.md), from
 by example, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: 82 of 84 results identical, 1 within 1e-2, 1 differs
-(a StatsPAI bug in GARCH standard errors, explained below).** Full report:
+**Parity with Stata (StatsPAI 1.48.0): all 109 results identical (✅).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -42,22 +41,18 @@ numbers differ from the book's, which come from R's generator.
 | Ch. | Topic | Examples | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
 | 1 | [Characteristics of time series](ch01_characteristics.py) | 1.26–1.30, Property 1.2 | [ipynb](notebooks/ch01_characteristics.ipynb) | [do](stata/ch01.do) | 9/9 ✅ |
-| 2 | [Regression and exploratory data analysis](ch02_regression_eda.py) | 2.1–2.7, 2.10–2.12, 2.17 | [ipynb](notebooks/ch02_regression_eda.ipynb) | [do](stata/ch02.do) | 21/21 ✅ |
-| 3 | [ARIMA models](ch03_arima.py) | 3.7, 3.17, 3.27, 3.30, 3.39–3.41, 3.45 | [ipynb](notebooks/ch03_arima.ipynb) | [do](stata/ch03.do) | 16/16 ✅ |
-| 4 | [Spectral analysis and filtering](ch04_spectral.py) | 4.2, 4.5, 4.12, 4.15, 4.18, 4.19, 4.21, 4.28 | [ipynb](notebooks/ch04_spectral.ipynb) | [do](stata/ch04.do) | 12/12 ✅ |
-| 5 | [Additional time domain topics](ch05_additional_time_domain.py) | §5.1, 5.3–5.5, 5.7, 5.9–5.11 | [ipynb](notebooks/ch05_additional_time_domain.ipynb) | [do](stata/ch05.do) | 16 ✅ · 1 ⚠️ · 1 ❌ |
+| 2 | [Regression and exploratory data analysis](ch02_regression_eda.py) | 2.1–2.7, 2.10–2.14, 2.17 | [ipynb](notebooks/ch02_regression_eda.ipynb) | [do](stata/ch02.do) | 23/23 ✅ |
+| 3 | [ARIMA models](ch03_arima.py) | 3.7, 3.8, 3.11, 3.12, 3.15, 3.17, 3.27, 3.30, 3.32, 3.38–3.41, 3.43, 3.45 | [ipynb](notebooks/ch03_arima.ipynb) | [do](stata/ch03.do) | 28/28 ✅ |
+| 4 | [Spectral analysis and filtering](ch04_spectral.py) | 4.2, 4.5, 4.12, 4.15, 4.16, 4.18, 4.19, 4.21, 4.22, 4.25, 4.28 | [ipynb](notebooks/ch04_spectral.ipynb) | [do](stata/ch04.do) | 16/16 ✅ |
+| 5 | [Additional time domain topics](ch05_additional_time_domain.py) | §5.1, 5.1–5.5, 5.7, 5.9–5.11 | [ipynb](notebooks/ch05_additional_time_domain.ipynb) | [do](stata/ch05.do) | 25/25 ✅ |
 | 6 | [State space models](ch06_state_space.py) | 6.5, 6.6, 6.13, 6.19 | [ipynb](notebooks/ch06_state_space.ipynb) | [do](stata/ch06.do) | 8/8 ✅ |
 
-What the differences are:
-
-- ❌ `ex5_7`: **StatsPAI bug**. For the AR(1)–GARCH(1,1) of daily DJIA
-  returns, `sp.garch` gives the same estimates as Stata's `arch`, but its
-  standard errors are wrong. The standard error of ω (≈ 1.6e-6) comes out
-  as 6e-14 (Stata: 4.5e-7), and those of α and β are 6% and 24% too small.
-  Its numerical Hessian uses a step of 1e-6 for ω. With the returns in
-  percent (`ex5_7_pct`), every number matches.
-- ⚠️ `ex5_5`: the same cause on a milder scale (ω ≈ 6e-5 for GNP growth):
-  ω's standard error is 0.15% off.
+There are no differences left. The GARCH standard errors of Examples 5.5
+and 5.7 (ω of order 1e-5 to 1e-6), which StatsPAI 1.47.0 got wrong, agree
+in 1.48.0 on the raw returns and on the returns in percent. In `ex3_38`,
+Stata's `tssmooth exponential` stops its search for α 8e-5 (relative) short
+of the minimiser of the one-step sum of squares that `sp.tssmooth` finds,
+within the ✅ limit.
 
 How the Stata side is set up:
 
@@ -74,6 +69,15 @@ How the Stata side is set up:
   port of astsa's `mvspec` ([`ss_mvspec.do`](stata/ss_mvspec.do)).
 - **Kalman filter.** The filter and smoother of Example 6.5 are checked
   against the recursions written out in Mata.
+- **ψ-weights, theoretical ACFs.** Stata has no command for them. The
+  do-file fits `arima` to a dummy series with every ARMA coefficient fixed
+  by `constraint` and reads the ψ-weights from `irf`; π-weights, ACF and
+  PACF follow in Mata ([`parmaw.ado`](stata/parmaw.ado)). Where a
+  theoretical PACF is zero, both sides return rounding noise, and those lags
+  are left out.
+- **Coherence.** Stata has no cross-spectrum: the squared coherence of
+  Example 4.25 is checked against the Mata port of `mvspec`, extended to
+  two series (and to the flat Daniell kernel for Example 4.16).
 
 Not covered:
 
@@ -82,22 +86,24 @@ Not covered:
 - **Models fitted with `optim` or EM over astsa's `Kfilter`.** These use
   fixed initial states and bounds (Examples 6.7–6.11, 6.14, 6.15, 6.22),
   and include the bootstrap and MCMC examples (3.36, 6.24 on).
-- **No StatsPAI function** (listed in the notes on StatsPAI):
-  - kernel, lowess and spline smoothers (2.13–2.16);
-  - theoretical ACFs and ψ-weights (3.8–3.15);
-  - conditional least squares (3.32);
-  - exponential smoothing (3.38);
-  - the plain Daniell kernel and coherence (4.16, 4.25);
-  - AR spectral order selection, `LagReg` and `SigExtract` (4.22, 4.28–4.29);
-  - ARFIMA and the Whittle likelihood (5.1–5.3);
-  - nonlinearity tests (5.6), APARCH (5.8) and `uTAR` (5.9);
-  - the multivariate portmanteau (5.11);
-  - `marima` (5.12);
-  - hidden Markov models (6.17–6.18).
+- **No StatsPAI function**: smoothing splines (2.16); `LagReg` and
+  `SigExtract` (4.28–4.29); the VARMA fit of `marima` (5.12); hidden Markov
+  models (6.17–6.18).
+- **No Stata counterpart**: the lowess trends of 2.15 run with
+  `sp.lowess(convention="r")` but are not compared (Stata's `lowess` has no
+  robustness iterations); the Whittle likelihood of 5.3
+  (`sp.arfima(method="whittle")`); the Keenan and Tsay tests of 5.6
+  (`sp.keenan_test`, `sp.tsay_test`; the book also detrends with R's
+  lowess); APARCH (5.8): `sp.garch(model="aparch")` fits it, but Stata's
+  `arch, aparch` does not maximise the likelihood of its own predicted
+  variances, so it is no reference; the multivariate portmanteau
+  `serial.test(type="PT.adjusted")` of 5.11 (`VARResult.portmanteau(adjusted=True)`;
+  Stata has no multivariate portmanteau, so the LM test is compared
+  instead).
 - **Book values from a different detrending.** The book's
   `mvspec(..., lowess=TRUE)` detrends with lowess. StatsPAI and the
-  do-files remove a straight line, so Examples 4.15, 4.18 and 4.19 show
-  `mvspec(x)`'s numbers.
+  do-files remove a straight line, so Examples 4.15, 4.16, 4.18, 4.19 and
+  4.22 show `mvspec(x)`'s (and `spec.ic(x)`'s) numbers.
 
 ## Files
 

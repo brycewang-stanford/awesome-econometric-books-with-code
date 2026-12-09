@@ -24,9 +24,9 @@
 # | `prais y x` / `corc y x` | `sp.prais(..., method="prais")` / `method="corc"` |
 # | `nl (y = ...)` | `sp.nls("y ~ ...", data=d)` |
 # | `nlcom` | `sp.nlcom` |
-# | `ivregress liml y x (L.y = L.x)` | `sp.iv("y ~ x + (L_y ~ L_x)", data=d, method="liml", small=False)` |
-# | `ivregress gmm ..., wmatrix(hac bartlett 1)` | `sp.gmm(moments, ..., vcov="hac", hac_bandwidth=2)` |
-# | `runtest x` | no StatsPAI function (computed with NumPy) |
+# | `ivregress liml y x (L.y = L.x)` | `sp.liml("y ~ x + (L_y ~ L_x)", data=d, small=False)` |
+# | `ivregress gmm ..., wmatrix(hac bartlett 1)` | `sp.iv(..., method="gmm", wmatrix="hac", hac_lags=1, gmm_vcov="efficient", small=False)` |
+# | `runtest x` | `sp.runtest(d, "x")` |
 #
 # **Simulations.** Stata's `set seed` draws cannot be reproduced in Python, so
 # each simulated data set is drawn once with NumPy (fixed seed, the book's
@@ -45,7 +45,6 @@ import pandas as pd
 import statspai as sp
 from bk_data import read_data, sim_path
 from bkfit import Fit, nl, nlfit, pick, scalars
-from scipy import stats
 
 
 def lagged(d: pd.DataFrame, cols, k: int = 1, time: str = "t") -> pd.DataFrame:
@@ -56,20 +55,6 @@ def lagged(d: pd.DataFrame, cols, k: int = 1, time: str = "t") -> pd.DataFrame:
 
 def stat(r, name="statistic"):
     return scalars(chi2=r[name], p=r.get("pvalue", r.get("p_value", np.nan)))
-
-
-def runtest(x) -> Fit:
-    """Stata's runtest: runs above and below the median (ties with it dropped)."""
-    x = np.asarray(x, float)
-    med = np.median(x)
-    s = x[x != med] > med
-    n1, n0 = s.sum(), (~s).sum()
-    n = n1 + n0
-    runs = 1 + np.sum(s[1:] != s[:-1])
-    mu = 2 * n1 * n0 / n + 1
-    var = 2 * n1 * n0 * (2 * n1 * n0 - n) / (n ** 2 * (n - 1))
-    z = (runs - mu) / np.sqrt(var)
-    return scalars(runs=runs, n=n, z=z, p=2 * stats.norm.sf(abs(z)))
 
 
 # %% [markdown]
@@ -103,7 +88,8 @@ m["D_pmms30"] = m.pmms30 - m.L_pmms30
 m["D_fncc30"] = m.fncc30 - m.L_fncc30
 s = m[["pmms30", "fncc30", "D_pmms30", "D_fncc30", "pssp30"]].agg(["count", "mean", "std"])
 sec5_1_summ = scalars(**{f"{k}_{v}": s.loc[k, v] for v in s.columns for k in s.index})
-sec5_1_runtest = runtest(m.pssp30)
+rt = sp.runtest(m, "pssp30")
+sec5_1_runtest = scalars(runs=rt.n_runs, n=rt.n_obs, z=rt.statistic, p=rt.pvalue)
 
 sec5_1_ols = sp.regress("pmms30 ~ fncc30", data=m)
 sec5_1_dw = sp.estat(sec5_1_ols, "dwatson", print_results=False)["statistic"]
@@ -224,11 +210,9 @@ print(sec5_3_nl.summary())
 # ivregress gmm y x (L.y = L.x), wmatrix(hac bartlett 1)
 # ```
 #
-# `ivregress gmm` with a HAC weight matrix has no counterpart in `sp.iv`
-# (its `wmatrix=` takes `robust`, `unadjusted` and `cluster`); the generic
-# `sp.gmm` with the linear IV moments and `vcov="hac"` is used instead.
-# `sp.gmm`'s `hac_bandwidth` is the Bartlett bandwidth, lags + 1: Stata's
-# `hac bartlett 1` (one lag) is `hac_bandwidth=2`.
+# `ivregress gmm ..., wmatrix(hac bartlett 1)` is `sp.iv(method="gmm",
+# wmatrix="hac", hac_lags=1)`; `gmm_vcov="efficient"` and `small=False` give
+# Stata's default standard errors.
 
 # %%
 d3 = simulate(51, 3)
@@ -242,23 +226,14 @@ sec5_4_nl = nlfit(sp.nls("y ~ ({rho}+{alpha})*L_y - {rho}*{alpha}*L2_y + (1-{rho
                    data=d3.iloc[2:]))
 iv3 = d3.iloc[1:].reset_index(drop=True)
 # `ivregress liml` has large-sample standard errors (divisor N): `small=False`.
-# `sp.liml` itself has no `small` option in StatsPAI 1.47.0.
-liml = sp.iv("y ~ x + (L_y ~ L_x)", data=iv3, method="liml", small=False)
+liml = sp.liml("y ~ x + (L_y ~ L_x)", data=iv3, small=False)
 sec5_4_liml = pick(liml, ["L_y", "x", "Intercept"])   # Stata lists the endogenous regressor first
 print(sp.regtable(sec5_4_ols, sec5_4_newey, sec5_4_transform, liml))
 print(sec5_4_nl.summary())
 
 # %%
-Y = iv3.y.to_numpy()
-X = np.column_stack([iv3.L_y, iv3.x, np.ones(len(iv3))])
-Z = np.column_stack([iv3.x, iv3.L_x, np.ones(len(iv3))])
-
-
-def iv_moments(theta, data=None):
-    return Z * (Y - X @ theta)[:, None]
-
-
-b2sls = np.linalg.solve(X.T @ Z @ np.linalg.solve(Z.T @ Z, Z.T @ X), X.T @ Z @ np.linalg.solve(Z.T @ Z, Z.T @ Y))
-sec5_4_gmm_hac = sp.gmm(iv_moments, b2sls, method="twostep", vcov="hac", hac_bandwidth=2,
-                        param_names=["L_y", "x", "_cons"], small=False)
-print(sec5_4_gmm_hac.summary())
+# ivregress gmm y x (L.y = L.x), wmatrix(hac bartlett 1)
+gh = sp.iv("y ~ x + (L_y ~ L_x)", data=iv3, method="gmm", wmatrix="hac", hac_lags=1,
+           gmm_vcov="efficient", small=False)
+sec5_4_gmm_hac = pick(gh, ["L_y", "x", "Intercept"])
+print(gh.summary())

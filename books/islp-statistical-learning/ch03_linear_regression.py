@@ -28,7 +28,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from isl_data import data
-from islfit import OrthoPoly, scalars, vector
+from islfit import scalars, vector
 
 Boston = data("Boston")
 
@@ -103,16 +103,15 @@ print(sec3_6_5_interaction.summary())
 # %% [markdown]
 # ## 3.6.6 Non-linear transformations of the predictors
 #
-# `poly('lstat', degree=2)` is an orthogonal polynomial (R's `poly()`);
-# StatsPAI has no `poly()`, so `OrthoPoly` in `islfit.py` builds the same
-# columns. `anova_lm(results1, results3)` compares the model with `lstat`
-# and `age` with the quadratic one. Stata: the same orthogonal columns
-# from `isl_poly()` (Gram–Schmidt in Mata), `regress`, and the F test of the
+# `poly('lstat', degree=2)` is an orthogonal polynomial (R's `poly()`),
+# the formula term `poly(lstat, 2)` of `sp.regress` (StatsPAI 1.48.0).
+# `anova_lm(results1, results3)` compares the model with `lstat` and `age`
+# with the quadratic one. Stata: the same orthogonal columns from
+# `isl_poly()` (Gram–Schmidt in Mata), `regress`, and the F test of the
 # added column.
 
 # %%
-B2 = pd.concat([Boston, OrthoPoly(2).fit(Boston.lstat).frame(Boston.lstat, "lstat_p")], axis=1)
-sec3_6_6_poly2 = sp.regress("medv ~ lstat_p1 + lstat_p2 + age", data=B2)
+sec3_6_6_poly2 = sp.regress("medv ~ poly(lstat, 2) + age", data=Boston)
 print(sec3_6_6_poly2.summary())
 rss1 = (sec3_6_3_lstat_age.residuals() ** 2).sum()
 rss3 = (sec3_6_6_poly2.residuals() ** 2).sum()

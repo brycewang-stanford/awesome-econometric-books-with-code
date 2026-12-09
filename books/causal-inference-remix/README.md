@@ -11,7 +11,7 @@ Remix kept the 1st edition's code (judge fixed effects, sex-work panel, Texas
 synthetic control), the scripts reuse that port, renamed after the Remix's
 sections.
 
-**Parity with Stata: 207 of 212 results identical, none differ; the other 5
+**Parity with Stata: 208 of 213 results identical, none differ; the other 5
 are Monte Carlo or grid results within their error (🎲).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -48,7 +48,7 @@ chapter).
 
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
-| 3 | [Potential outcomes and randomization](ch03_potential_outcomes.py) | [ipynb](notebooks/ch03_potential_outcomes.ipynb) | [do](stata/ch03.do) | 11 ✅ · 1 🎲 |
+| 3 | [Potential outcomes and randomization](ch03_potential_outcomes.py) | [ipynb](notebooks/ch03_potential_outcomes.ipynb) | [do](stata/ch03.do) | 12 ✅ · 1 🎲 |
 | 4 | [Directed acyclic graphs](ch04_dags.py) | [ipynb](notebooks/ch04_dags.ipynb) | [do](stata/ch04.do) | 7/7 ✅ |
 | 5 | [Causal cross-sectional designs (matching, FWL, NSW)](ch05_cross_sectional_designs.py) | [ipynb](notebooks/ch05_cross_sectional_designs.ipynb) | [do](stata/ch05.do) | 26/26 ✅ |
 | 6 | [Regression discontinuity](ch06_regression_discontinuity.py) | [ipynb](notebooks/ch06_regression_discontinuity.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
@@ -96,8 +96,6 @@ Not covered:
   a Stata check.
 - Andrews' two-step tests of `twostepweakiv` (K and LC with size control);
   its Anderson–Rubin set is compared.
-- The exact p-value of `ksmirnov, exact`: StatsPAI 1.47.0 has only the
-  asymptotic one (the main branch adds `exact=True`).
 - `Pre_avg` of `estat event` after `csdid2`: `sp.aggte` has no average of the
   pre-treatment event times.
 - Pictures (`cmogram`, `coefplot`, `estat plot`, `synth ..., fig`) are drawn

@@ -1,7 +1,7 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 14: flexible regression --
 * Stata reference run of mus214flexreg.do. The finite mixtures use the MABEL
 * data; the semiparametric examples use data drawn by mus_data.py. The random
-* draws of 14.2, npregress, fp, orthpoly, gam and lowess are left out.
+* draws of 14.2, npregress, fp, orthpoly and gam are left out.
 clear all
 do mus_setup.do
 parity_open ch14
@@ -89,5 +89,7 @@ psum sec14_4_yhatnat yhatnatural
 lpoly y z, degree(1) at(z) generate(yhatlpoly) kernel(epan2) nograph
 psc sec14_5_bwidth r(bwidth)
 psum sec14_5_lpoly yhatlpoly
+lowess y z, generate(yhatlowess) nograph
+psum sec14_5_lowess yhatlowess
 
 parity_close

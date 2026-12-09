@@ -34,4 +34,5 @@ Status: done (2026-12-08, StatsPAI 1.47.0): 95 compared, 86 ✅, 5 ⚠️,
   `vce(oim)`). The EGARCH starts from a neutral `from()`, because Stata's
   default start gives a lower local maximum.
 - Example 7.3 fits AR(2) means and estimates the t degrees of freedom on
-  both sides (the RATS programs use lag 2 only and fix ν = 5).
+  both sides, and (since StatsPAI 1.48.0, `sp.garch(fixed=)`) the RATS
+  programs' own models as well: lag 2 only, ν = 5 fixed.

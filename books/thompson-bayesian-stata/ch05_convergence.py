@@ -10,6 +10,7 @@
 # | `mcmcac theta` (autocorrelations) | `sp.corrgram(chain, lags=10)` | `corrgram theta, lags(10)` |
 # | `mcmcbgr theta, chain(chain)` (Brooks–Gelman–Rubin) | `sp.gelman_rubin([chain1, chain2, chain3])` | coda's `gelman.diag` formula in Mata |
 # | `mcmcgeweke theta` | `sp.geweke_diag(chain)` | — (printed only) |
+# | `mcmcrun logpost` for the beta-blocker model (Section 5.6) | `sp.bayes_custom(logpost, ...)` | `bayesmh y, likelihood(llf(...))` |
 #
 # **The chains.** Sections 5.2–5.4 analyse artificial AR(1) chains
 # (mean 5, sd 1, autocorrelation 0 or 0.8, with and without an early
@@ -36,19 +37,19 @@
 # **Not covered.** `mcmcgeweke` (the author's version uses AR(1) standard
 # errors, `sp.geweke_diag` coda's spectral density at zero: printed only);
 # `mcmclength`, `mcmcsection`, `mcmccusum`, `mcmctrace` (plots and run-length
-# rules); the beta-blocker meta-analysis model of Section 5.6 (a
-# hand-written posterior for 23 parameters: StatsPAI has no sampler for a
-# user-written log posterior).
+# rules).
 #
 # Original code for this chapter: [`chapter5.do`](original/bas/do/chapter5.do)
 # ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np
+import pandas as pd
 import statspai as sp
+from scipy.special import expit
 
 from bas_data import read, sim_chains
-from basfit import chain_stats, scalars
+from basfit import Fit, chain_stats, scalars
 
 chains = sim_chains()
 short, long, three = chains["short"], chains["long"], chains["three"]
@@ -111,3 +112,50 @@ sec5_6_sd = scalars(**summ["sd"].to_dict())
 sec5_6_q025 = scalars(**summ["q2.5"].to_dict())
 sec5_6_q50 = scalars(**summ["q50"].to_dict())
 sec5_6_q975 = scalars(**summ["q97.5"].to_dict())
+
+# %% [markdown]
+# ## Section 5.6 — the beta-blocker model, sampled again
+#
+# The book's `logpost`: in trial i the control deaths y0ᵢ ~ Bin(n0ᵢ, pᵢ)
+# and the treated deaths y1ᵢ ~ Bin(n1ᵢ, φ pᵢ), with priors pᵢ ~ Beta(4, 36)
+# and φ ~ Gamma(2, scale 0.5), 23 parameters. `sp.bayes_custom` samples
+# (logit pᵢ, log φ) with one multivariate random-walk proposal (200,000
+# draws); Stata's `bayesmh` takes the same log likelihood as an `llf()`
+# expression on the 44 trial arms, with one Metropolis block per
+# parameter as in the book's `mcmcrun` (50,000 draws). The posterior means
+# of the 22 risks and φ are compared within three Monte Carlo standard
+# errors.
+#
+# ```stata
+# mcmcrun logpost theta using temp/temp.csv, ///
+#     samp(22(mhstrnc , sd(sigma) lb(0) ub(1)) (mhslogn , sd(sigma)) ) ///
+#     burn(1000) adapt update(25000) savelogp thin(5) par(p1-p22 phi)
+# ```
+
+# %%
+bbd = read("betablocker")
+y0, n0, y1, n1 = (bbd[c].to_numpy(float) for c in ("y0", "n0", "y1", "n1"))
+
+
+def bb_logpost(th):
+    p, phi = expit(th[:22]), np.exp(th[22])
+    q = phi * p
+    if np.any(q >= 1):
+        return -np.inf
+    loglik = np.sum(y0 * np.log(p) + (n0 - y0) * np.log1p(-p) + y1 * np.log(q) + (n1 - y1) * np.log1p(-q))
+    logprior = np.sum(3 * np.log(p) + 35 * np.log1p(-p)) + np.log(phi) - 2 * phi
+    return loglik + logprior + np.sum(np.log(p) + np.log1p(-p)) + np.log(phi)    # + Jacobians
+
+
+bbfit = sp.bayes_custom(bb_logpost, {**{f"lp{i}": np.log(0.1 / 0.9) for i in range(1, 23)}, "lphi": 0.0},
+                        draws=200000, burnin=5000, seed=386719)
+bdr = bbfit.draws
+bdr = pd.concat([expit(bdr.iloc[:, :22]).set_axis([f"p{i}" for i in range(1, 23)], axis=1),
+                 np.exp(bdr["lphi"]).rename("phi")], axis=1)
+summ56 = pd.concat({c: sp.mcmc_summary(bdr[c].to_numpy()).iloc[0] for c in bdr}, axis=1).T
+sec5_6_bayes = Fit(summ56["mean"].astype(float), summ56["sd"].astype(float), 2 * len(bbd))
+mcse5_6 = summ56["ts_se"].astype(float).to_dict()
+summ56[["mean", "sd", "ts_se", "q2.5", "q97.5"]]
+
+# %%
+PARITY_MCMC = {"sec5_6_bayes": mcse5_6}

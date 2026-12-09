@@ -3,6 +3,20 @@ clear all
 do tsa_setup.do
 parity_open ch10
 
+* Exhibits 10.3-10.4 -- theoretical ACFs (R's ARMAacf): estat acplot of the
+* model held at the book's parameters (sigma = 1)
+armaat (0.5, 0.8, 1) ma(1) mma(1,12)
+ptacf ex10_3_acf_a 13
+armaat (-0.5, 0.8, 1) ma(1) mma(1,12)
+ptacf ex10_3_acf_b 13
+armaat (0.4, 0.75, 1) ma(1) mar(1,12)
+* lags where the ACF is not zero (the points the book marks); at the others
+* estat acplot returns rounding noise of 1e-14 instead of 0
+local nz 1 11/13 23/25 35/37 47/49 59/61
+ptacf ex10_4_acf_a 61 `nz'
+armaat (-0.4, 0.75, 1) ma(1) mar(1,12)
+ptacf ex10_4_acf_b 61 `nz'
+
 tsaload co2
 pacf ex10_10_acf co2 36
 generate double d = D.co2

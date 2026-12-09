@@ -27,25 +27,22 @@
 # | `vcov(diff2)`, `vcovHC(diff2)` | `robust=False`, `True` (Windmeijer) | without / with `robust` |
 # | `mtest(order = 2)`, `sargan()` | `model_info["ar2_z"]`, `["hansen_stat"]` | `e(ar2)`, `e(hansen)` |
 #
-# **The GMM models are not exactly the book's.** `pgmm` instruments the
-# lagged income with the single column `lag(income, 2)` (an "IV-style"
-# instrument). `sp.xtabond` has IV-style instruments only for strictly
-# exogenous regressors, so here lagged income is an endogenous regressor
-# with `income` lagged twice as a GMM-style instrument (one column per
-# period, `xtabond2 ..., gmm(income, lag(2 2))`). And `plm` takes the lags
-# from the whole panel before keeping `sample == 1`, so the instruments
-# reach into periods outside the estimation sample; `sp.xtabond` has no
-# separate estimation sample, so its data are the `sample == 1` rows. Stata
-# runs the same models, so the comparison is exact; the book's numbers
-# (e.g. 0.505 and −0.090 for the one-step difference GMM) are different
-# models.
+# **Two versions of the GMM models.** `pgmm` instruments the lagged income
+# with the single column `lag(income, 2)` (an "IV-style" instrument), and it
+# takes the lags from the whole panel before keeping `sample == 1`, so the
+# instruments reach into periods outside the estimation sample. The main
+# models below are simpler: lagged income is an endogenous regressor with
+# `income` lagged twice as a GMM-style instrument (one column per period,
+# `xtabond2 ..., gmm(income, lag(2 2))`), on the `sample == 1` rows only.
+# Stata runs the same models, so the comparison is exact; they are not the
+# book's (0.505 and −0.090 for the one-step difference GMM). The book's
+# difference GMM is fitted as well, with `sp.xtabond(iv_instruments=,
+# instrumented=, sample=)`; see Example 7-5.
 #
 # Original code for this chapter: [`Ch7.R`](original/Codes/Ch7.R)
 # ([sources and licence](original/README.md)).
 
 # %%
-import inspect
-
 import numpy as np
 import pandas as pd
 import statspai as sp
@@ -92,13 +89,11 @@ print(pd.DataFrame({"time": ex7_2_time.params, "twoways": ex7_3_twoways.params})
 #
 # The first-differenced equation with time dummies, the lagged differences
 # instrumented by the levels lagged twice. The book writes the full set of
-# period dummies without an intercept (`year - 1`); here the same model is
-# written with an intercept and one dummy less. (`sp.iv` gets `C(t) - 1`
-# wrong: it drops the intercept *and* the first dummy, so the model loses a
-# period effect and the slopes change — see the StatsPAI problem file.)
+# period dummies without an intercept (`year - 1`), as here; the do-file
+# writes the same model with an intercept and one dummy less.
 
 # %%
-ah = sp.iv("ddem ~ C(t) + (Lddem + Ldinc ~ L2dem + L2inc)", data=est)
+ah = sp.iv("ddem ~ C(t) - 1 + (Lddem + Ldinc ~ L2dem + L2inc)", data=est)
 ex7_4_ahsiao = subset(ah, ["Lddem", "Ldinc"], ah.nobs)
 print(ex7_4_ahsiao.params, ex7_4_ahsiao.std_errors)
 
@@ -126,6 +121,29 @@ print(pd.DataFrame({"onestep": ex7_5_diff1.params, "twostep": ex7_5_diff2.params
 print(ex7_10_diff2_tests.params)
 
 # %% [markdown]
+# The book's model: `lag(income, 2)` as one IV-style instrument
+# (`iv_instruments=["L2.income"]`, with `L.income` instrumented by it
+# alone) and the lags taken from the whole panel (`sample="sample"`).
+# `xtabond2 ... if sample == 1, iv(L2.income)` drops an equation whose
+# instrument is unobserved (`iv_missing="drop"`, compared); `pgmm` sets the
+# instrument to zero and keeps it (`iv_missing="zero"`), which gives the
+# book's 0.505 and −0.090 and has no Stata counterpart (printed only).
+
+# %%
+dfull = di[["cid", "t", "democracy", "income", "sample"]]
+KWB = dict(y="democracy", id="cid", time="t", time_dummies=True, instrumented=["L.income"],
+           iv_instruments=["L2.income"], sample="sample")
+book1 = sp.xtabond(dfull, **KWB)
+book2 = sp.xtabond(dfull, twostep=True, **KWB)
+ex7_5_pgmm_diff1 = gmm(book1)
+ex7_5_pgmm_diff2 = gmm(book2)
+ex7_10_pgmm_diff2_tests = tests(book2)
+pgmm1 = sp.xtabond(dfull, iv_missing="zero", **KWB)
+pgmm2 = sp.xtabond(dfull, twostep=True, iv_missing="zero", **KWB)
+print(pd.DataFrame({"onestep (xtabond2)": ex7_5_pgmm_diff1.params, "twostep (xtabond2)": ex7_5_pgmm_diff2.params,
+                    "onestep (pgmm)": gmm(pgmm1).params, "twostep (pgmm)": gmm(pgmm2).params}))
+
+# %% [markdown]
 # ## Example 7-7 — System GMM
 #
 # Two-step system GMM on the whole panel (the book's `sys2` has no subset).
@@ -139,12 +157,10 @@ print(ex7_10_diff2_tests.params)
 # do-file states StatsPAI's set explicitly.
 
 # %%
-# StatsPAI after 1.47.0 keeps the first level-period dummy by default, as
-# xtabond2 does; time_dummy_rule="xtdpd" keeps the set the do-file states.
-XTDPD = ({"time_dummy_rule": "xtdpd"}
-         if "time_dummy_rule" in inspect.signature(sp.xtabond).parameters else {})
+# sp.xtabond's default keeps the first level-period dummy, as xtabond2 does;
+# time_dummy_rule="xtdpd" keeps the set the do-file states.
 sys2 = sp.xtabond(di[["cid", "t", "democracy", "income"]], method="system", twostep=True,
-                  **KW, **XTDPD)
+                  time_dummy_rule="xtdpd", **KW)
 ex7_7_sys2 = gmm(sys2, n=sys2.model_info["n_obs_level"])
 ex7_9_sys2_tests = tests(sys2)
 print(ex7_7_sys2.params, ex7_9_sys2_tests.params, sep="\n")

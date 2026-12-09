@@ -21,9 +21,9 @@
 # satisfaction surveys and has no computed numbers; its Wikipedia scraping
 # example is not ported.
 #
-# The Gini coefficient is the book's (plug-in) formula, as in Project 5,
-# which `sp.inequality_index` does not offer (it returns the bias-corrected
-# value, here 100/99 of the book's).
+# The Gini coefficient is the book's (plug-in) formula, as in Project 5:
+# `sp.inequality_index(index="gini", gini="population")` (the default,
+# `gini="corrected"`, would give 100/99 of the book's value).
 #
 # Original code for this chapter:
 # [`empirical_project_12.ipynb`](original/empirical_project_12.ipynb)
@@ -35,7 +35,7 @@ import pandas as pd
 import statspai as sp
 
 import ce_data
-from cefit import Fit, gini_book, scalars, series
+from cefit import Fit, scalars, series
 
 f = ce_data.path("doing-economics-project-12-datafile.xlsx")
 income = pd.read_excel(f, skiprows=12).dropna(axis=0).rename(columns={"Unnamed: 0": "Percentile"})
@@ -67,7 +67,7 @@ share.round(2)
 gini = {}
 for year in [2011, 2012, 2013]:
     x = np.repeat(np.r_[0, lev[year].to_numpy()], households) + (6000 if year == 2012 else 0)
-    gini[f"g{year}"] = gini_book(x)
+    gini[f"g{year}"] = sp.inequality_index(x, index="gini", gini="population")
 sec12_1_gini = scalars(**gini)
 gini
 

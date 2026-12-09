@@ -18,8 +18,9 @@
 # |---|---|---|
 # | `-qnorm(p)`, `dnorm(qnorm(p))/p` | `scipy.stats.norm` | `invnormal()`, `normalden()` |
 #
-# VaR and ES of the standard normal at six probabilities. StatsPAI has no
-# VaR/ES function for a distribution; the numbers are closed forms.
+# VaR and ES of the standard normal at six probabilities. StatsPAI's VaR
+# functions (`sp.value_at_risk`) work on a sample of returns; for a given
+# distribution the numbers are closed forms.
 #
 # Original code for this chapter: [`ch04.R`](original/ch04.R)
 # ([sources and licence](original/README.md)).

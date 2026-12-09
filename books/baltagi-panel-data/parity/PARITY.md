@@ -5,14 +5,14 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**79 ✅ · 0 ⚠️ · 10 ❌**
+**89 ✅ · 1 ⚠️ · 7 ❌**
 
 ## ch02_one_way
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex2_1_ols` | EconometricResults | 3 | 2.3e-15 | 5.8e-15 | 200 | ✅ |  |
-| `ex2_1_be` | PanelResults | 3 | 1.5e-15 | 9.7e-16 | 10 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations |
+| `ex2_1_be` | PanelResults | 3 | 1.5e-15 | 9.7e-16 | 10 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations; StatsPAI 1.48.0 keeps that number in model_info['n_rows'] |
 | `ex2_1_fe` | PanelResults | 2 | 1.8e-15 | 3.5e-15 | 200 | ✅ |  |
 | `ex2_1_re` | PanelResults | 3 | 5.7e-15 | 1.8e-15 | 200 | ✅ |  |
 | `ex2_1_mle` | Fit | 5 | 1.3e-09 | 2.0e-05 | 200 | ✅ |  |
@@ -22,7 +22,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_1_mle_ll` | scalar | 1 | 1.2e-11 |  |  | ✅ |  |
 | `ex2_1_mle_lr` | scalar | 1 | 1.3e-10 |  |  | ✅ |  |
 | `ex2_5_ols` | EconometricResults | 4 | 2.6e-15 | 1.9e-15 | 342 | ✅ |  |
-| `ex2_5_be` | PanelResults | 4 | 3.5e-15 | 3.8e-14 | 18 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations |
+| `ex2_5_be` | PanelResults | 4 | 3.5e-15 | 3.8e-14 | 18 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations; StatsPAI 1.48.0 keeps that number in model_info['n_rows'] |
 | `ex2_5_fe` | PanelResults | 3 | 4.2e-15 | 1.5e-15 | 342 | ✅ |  |
 | `ex2_5_re` | PanelResults | 4 | 7.2e-14 | 2.1e-14 | 342 | ✅ |  |
 | `ex2_5_mle` | Fit | 6 | 2.1e-06 | 5.7e-06 | 342 | ✅ |  |
@@ -32,7 +32,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_5_mle_ll` | scalar | 1 | 2.3e-13 |  |  | ✅ |  |
 | `ex2_5_mle_lr` | scalar | 1 | 2.8e-13 |  |  | ✅ |  |
 | `ex2_6_ols` | EconometricResults | 5 | 5.7e-14 | 3.4e-14 | 816 | ✅ |  |
-| `ex2_6_be` | PanelResults | 5 | 6.9e-14 | 2.2e-13 | 48 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations |
+| `ex2_6_be` | PanelResults | 5 | 6.9e-14 | 2.2e-13 | 48 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations; StatsPAI 1.48.0 keeps that number in model_info['n_rows'] |
 | `ex2_6_fe` | PanelResults | 4 | 2.4e-13 | 4.4e-15 | 816 | ✅ |  |
 | `ex2_6_re` | PanelResults | 5 | 6.6e-11 | 5.6e-13 | 816 | ✅ |  |
 | `ex2_6_mle` | Fit | 7 | 4.0e-05 | 7.5e-06 | 816 | ✅ |  |
@@ -49,6 +49,9 @@ relative differences over the terms of the example (constant included).
 | `ex3_1_fe` | PanelResults | 21 | 1.6e-14 | 3.0e-15 | 200 | ✅ |  |
 | `ex3_1_year_F` | scalar | 1 | 9.5e-15 |  |  | ✅ |  |
 | `ex3_1_twoway` | PanelResults | 2 | 2.6e-15 | 4.6e-16 | 200 | ✅ |  |
+| `ex3_1_ml` | MixedResult | 3 | 3.5e-06 | 3.8e-06 | 200 | ✅ |  |
+| `ex3_1_ml_var` | Fit | 3 | 4.4e-04 | 0 |  | ⚠️ | the likelihood is flat in the year variance (14.94, standard error 118): the two programs stop at 14.9418 (StatsPAI) and 14.9352 (Stata, also with nrtolerance(1e-12) ltolerance(1e-14)); the log likelihoods agree to 2e-12 relative, StatsPAI's 1.8e-9 higher, and the coefficients and the other two variances to 1e-5 |
+| `ex3_1_ml_ll` | scalar | 1 | 1.7e-12 |  |  | ✅ |  |
 | `ex3_1_joint_F` | scalar | 1 | 3.7e-15 |  |  | ✅ |  |
 | `ex3_1_firm_F` | scalar | 1 | 2.8e-15 |  |  | ✅ |  |
 
@@ -95,14 +98,14 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
+| `ex8_2` | Fit | 26 | 6.1e-09 | 2.3e-09 | 1288 | ✅ |  |
+| `ex8_2_tests` | Fit | 4 | 2.0e-02 | 0 |  | ❌ | the Arellano-Bond AR tests and Hansen's J match; the Sargan statistic (the one-step one, as in xtabond2) differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N |
 | `ex8_2_onestep` | Fit | 26 | 2.9e-11 | 1.1e-11 | 1288 | ✅ |  |
 | `ex8_2_onestep_tests` | Fit | 3 | 2.0e-02 | 0 |  | ❌ | the Arellano-Bond AR tests match; the Sargan statistic differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N (the 1288 differenced observations); times 1288 / (1288 - K) StatsPAI's value is Stata's to 1e-11 |
+| `ex8_3` | Fit | 27 | 4.9e-07 | 2.4e-07 | 1334 | ✅ |  |
+| `ex8_3_tests` | Fit | 4 | 2.1e-02 | 0 |  | ❌ | the Arellano-Bond AR tests and Hansen's J match; the Sargan statistic (the one-step one, as in xtabond2) differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N |
 | `ex8_3_onestep` | Fit | 27 | 6.4e-08 | 2.4e-08 | 1334 | ✅ |  |
 | `ex8_3_onestep_tests` | Fit | 3 | 2.1e-02 | 0 |  | ❌ | the Arellano-Bond AR tests match; the Sargan statistic differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N (the 1288 differenced observations); times 1288 / (1288 - K) StatsPAI's value is Stata's to 1e-11 |
-| `ex8_2` |  |  |  |  |  | ❌ | missing in StatsPAI script; StatsPAI 1.47.0 refuses two-step GMM when the moment conditions (53 / 55) outnumber the 46 states; Stata's xtabond2 warns and uses a generalized inverse |
-| `ex8_2_tests` |  |  |  |  |  | ❌ | missing in StatsPAI script; StatsPAI 1.47.0 refuses two-step GMM when the moment conditions (53 / 55) outnumber the 46 states; Stata's xtabond2 warns and uses a generalized inverse |
-| `ex8_3` |  |  |  |  |  | ❌ | missing in StatsPAI script; StatsPAI 1.47.0 refuses two-step GMM when the moment conditions (53 / 55) outnumber the 46 states; Stata's xtabond2 warns and uses a generalized inverse |
-| `ex8_3_tests` |  |  |  |  |  | ❌ | missing in StatsPAI script; StatsPAI 1.47.0 refuses two-step GMM when the moment conditions (53 / 55) outnumber the 46 states; Stata's xtabond2 warns and uses a generalized inverse |
 
 ## ch09_unbalanced
 
@@ -110,10 +113,12 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex9_1_ols` | EconometricResults | 14 | 4.1e-13 | 6.8e-14 | 506 | ✅ |  |
 | `ex9_1_fe` | PanelResults | 8 | 8.8e-15 | 6.3e-14 | 506 | ✅ |  |
-| `ex9_1_re` | PanelResults | 14 | 4.6e-11 | 3.2e-13 | 506 | ✅ |  |
-| `ex9_1_re_sig` | Fit | 2 | 8.2e-16 | 0 |  | ✅ |  |
+| `ex9_1_re` | PanelResults | 14 | 1.9e-11 | 2.2e-13 | 506 | ✅ |  |
+| `ex9_1_re_sig` | Fit | 2 | 2.7e-15 | 0 |  | ✅ |  |
 | `ex9_2` | Fit | 16 | 5.2e-05 | 1.3e-05 | 506 | ✅ |  |
 | `ex9_2_ll` | scalar | 1 | 6.4e-11 |  |  | ✅ |  |
+| `ex9_3` | PanelResults | 14 | 8.8e-11 | 4.1e-13 | 506 | ✅ |  |
+| `ex9_3_sig` | Fit | 2 | 2.9e-13 | 0 |  | ✅ |  |
 | `ex9_5` | MixedResult | 7 | 2.3e-07 | 2.7e-07 | 816 | ✅ |  |
 | `ex9_5_var` | Fit | 3 | 4.6e-06 | 0 |  | ✅ |  |
 | `ex9_5_ll` | scalar | 1 | 1.0e-14 |  |  | ✅ |  |
@@ -126,9 +131,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex10_1` | Fit | 10 | 1.2e-09 | 1.9e-12 | 1620 | ✅ |  |
-| `ex10_1_fepois` | Fit | 10 | 1.4e-10 | 1.2e-01 | 1620 | ❌ | same estimates; sp.fepois(vcov='iid') multiplies the variance by fixest's (n - 1)/(n - K) with K = 334 (the 324 firm effects counted), so its standard errors are sqrt(1619/1286) = 1.122 times Stata's; it has no way to turn the factor off without pyfixest |
+| `ex10_1_fepois` | Fit | 10 | 1.4e-10 | 5.7e-10 | 1620 | ✅ |  |
 | `ex10_2` | EconometricResults | 11 | 4.3e-09 | 1.5e-10 | 1620 | ✅ |  |
 | `ex10_2_ll` | scalar | 1 | 3.4e-15 |  |  | ✅ |  |
+| `ex10_3` | EconometricResults | 13 | 1.5e-07 | 2.5e-08 | 1730 | ✅ |  |
+| `ex10_3_ll` | scalar | 1 | 1.7e-15 |  |  | ✅ |  |
+| `ex10_3_lnalpha` | Fit | 2 | 1.7e-07 | 0 |  | ✅ |  |
 | `ex10_4` | EconometricResults | 15 | 1.2e-06 | 6.4e-08 | 1730 | ✅ |  |
 | `ex10_4_ll` | scalar | 1 | 3.3e-15 |  |  | ✅ |  |
 

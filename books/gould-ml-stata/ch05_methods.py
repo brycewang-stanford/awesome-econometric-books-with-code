@@ -31,6 +31,8 @@
 # | `ml model lf2 myprobit_lf2 (...), vce(robust)` | `probit, vce(robust)` | `sp.probit(..., robust="robust")` |
 # | `ml model lf2 mynormal_lf2 (...) /lnsigma, vce(robust)` | — | `sp.glm(..., family="gaussian", robust="robust")` |
 # | `ml model lf2 mylogit_lf2 (...), vce(cluster rep78)` | `logit, vce(cluster rep78)` | `sp.logit(..., cluster="rep78")` |
+# | `ml model lf2 myprobit_lf2 (...), vce(opg)` | `probit, vce(opg)` | `sp.probit(..., robust="opg")` |
+# | `ml model lf2 mynormal_lf2 (mpg: ...) (lnsigma:), vce(robust)` | — | `sp.mle(..., vce="robust")` |
 # | `ml model lf2 myweibull_lf2 (...) /lngamma, vce(robust)` | `streg, time vce(robust)` | `sp.survreg(..., robust="robust")` |
 #
 # `ml`'s robust variance is the sandwich of the observed information and the
@@ -43,10 +45,7 @@
 # shows `vce(robust)` and `vce(cluster ...)` as options of `ml model`, and
 # the examples here apply them to the chapter's own models.
 #
-# **Not covered.** `vce(opg)` (the outer product of the gradients):
-# StatsPAI's `sp.probit`, `sp.logit` and `sp.survreg` have no OPG variance.
-# The robust standard error of `/lnsigma` in the normal model: `sp.glm`
-# reports no ancillary scale parameter. The debugging and timing material
+# **Not covered.** The debugging and timing material
 # (`ml check`, `d1debug`, `d2debug`, the "bad" evaluators `myprobit_bad_*`
 # and `myweibull_bad_*`) computes nothing new. `myprobit_gf0` hard-codes its
 # regressors and repeats the probit.
@@ -61,6 +60,7 @@
 # ([sources and licence](original/README.md)).
 
 # %%
+import numpy as np
 import statspai as sp
 from ml5_data import read
 from mlfit import fit
@@ -118,6 +118,47 @@ print(ex5_2_normal_robust.summary())
 # %%
 ex5_3_logit_cluster = sp.logit("foreign ~ mpg + weight", data=auto, cluster="rep78")
 print(ex5_3_logit_cluster.summary())
+
+# %% [markdown]
+# ## Outer product of the gradients (method lf2)
+#
+# ```stata
+# ml model lf2 myprobit_lf2 (foreign = mpg weight), vce(opg)
+# ml maximize
+# ```
+
+# %%
+ex5_4_probit_opg = sp.probit("foreign ~ mpg + weight", data=auto, robust="opg")
+print(ex5_4_probit_opg.summary())
+
+# %% [markdown]
+# ## Robust standard error of ln σ
+#
+# `sp.glm` (above) reports no scale parameter. The normal likelihood
+# written for `sp.mle` (as in Chapter 2) gives the robust standard error of
+# ln σ as well; `vce="robust"` is `ml`'s sandwich with the factor N/(N − 1).
+#
+# ```stata
+# ml model lf2 mynormal_lf2 (mpg: mpg = weight displacement) (lnsigma:), vce(robust)
+# ml maximize
+# ```
+
+# %%
+y = auto["mpg"].to_numpy(float)
+X = np.column_stack([auto["weight"], auto["displacement"], np.ones(len(auto))])
+
+
+def mynormal_lf(theta, data=None):
+    """ln φ((y − xβ)/σ) − ln σ; theta = (β, ln σ)."""
+    lnsigma = theta[3]
+    z = (y - X @ theta[:3]) / np.exp(lnsigma)
+    return -0.5 * np.log(2 * np.pi) - 0.5 * z**2 - lnsigma
+
+
+start = {"mpg_weight": 0.0, "mpg_displacement": 0.0, "mpg__cons": y.mean(),
+         "lnsigma__cons": np.log(y.std())}
+ex5_5_mle_normal_robust = sp.mle(mynormal_lf, start, vce="robust")
+print(ex5_5_mle_normal_robust.summary())
 
 # %% [markdown]
 # ## Robust variance of the Weibull model (method lf2)

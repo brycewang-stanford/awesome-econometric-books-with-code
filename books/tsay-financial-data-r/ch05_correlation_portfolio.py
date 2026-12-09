@@ -22,7 +22,8 @@
 # | R | StatsPAI | Stata |
 # |---|---|---|
 # | `garchFit(~1+garch(1,1))`, `volatility()` | `sp.garch(x)`, `.sigma2` | `arch x, arch(1) garch(1)`, `predict, variance` |
-# | `garchFit(~arma(3,0)+garch(1,1), include.mean=F)` | `sp.garch(x, ar=3, mean=False)` | `arch x, ar(1/3) arch(1) garch(1) noconstant` |
+# | `garchFit(~arma(3,0)+garch(1,1), include.mean=F)` | `sp.garch(x, ar=3, mean=False, constraints="positive_variance")` | `arch x, ar(1/3) arch(1) garch(1) noconstant` |
+# | `garchFit(~arma(1,0)+garch(1,1), include.mean=F, cond.dist="sstd")` | `sp.garch(x, ar=1, mean=False, dist="skewt", constraints="positive_variance")` | no skewed t: the likelihood maximised in Mata (`tsml_fit`) |
 # | `arima(x, seasonal=list(order=c(2,0,0), period=5))` | `sp.arima(x, seasonal_order=(2,0,0,5))` | `arima x, sarima(2,0,0,5)` |
 # | `lm(cat ~ sp5)` | `sp.regress("cat ~ sp5")` | `regress cat sp5` |
 #
@@ -34,9 +35,7 @@
 # **Not covered.** The global minimum-variance portfolio and the EWMA
 # correlations: the script uses return series (`ba`, `ibm`, `msft`, `pg`,
 # `abt`, `wmt`, `rtn`) that it never defines and that are not in the
-# chapter's data files. The skew-t GARCH (`cond.dist="sstd"`) and the GARCH
-# back-test that uses it: neither `sp.garch` nor Stata has a skew-t
-# distribution. Plots.
+# chapter's data files. Plots.
 #
 # Original code for this chapter: [`backtest.r`](original/backtest.r) and
 # [`ch5rscripts.txt`](original/ch5rscripts.txt)
@@ -47,22 +46,21 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from ts_data import read
-from tsfit import scalars, arch_fit, arima_fit
+from tsfit import scalars, arch_fit, arima_fit, named_fit
 
 PARITY_NOTES = {
     "sec5_2_cor": "built from the GARCH volatilities of CSCO, CAT, their sum and their difference, each fitted "
                   "on a flat likelihood with the same log likelihood on both sides; their small differences add up "
                   "to 1.4e-4 (relative) in the correlations",
-    "sec5_4_ar3_garch": "StatsPAI difference: Stata's maximum has alpha + beta = 1.0005, outside the region "
-                        "alpha + beta < 1 that sp.garch enforces; sp.garch stops at alpha + beta = 1 with a log "
-                        "likelihood of -1270.14 against Stata's -1263.07",
-    "sec5_4_ar3_garch_t": "StatsPAI difference: as sec5_4_ar3_garch (log likelihood -1250.75 against -1245.81)",
 }
 PARITY_NOTES.update({
     k: "same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates "
        "differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3"
     for k in ["sec5_2_cat", "sec5_2_xm", "sec5_3_xm", "sec5_3_sp5"]
 })
+PARITY_NOTES["sec5_4_ar1_garch_sstd"] = (
+    "same log likelihood as the Mata maximisation (to 1e-12); estimates agree to 1e-5 (relative) and the "
+    "standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), differ by up to 7e-4")
 
 # %% [markdown]
 # ## 5.2 — Time-varying correlation from GARCH volatilities: CSCO and CAT
@@ -145,13 +143,38 @@ print(sec5_4_sar, sec5_4_sar_nomean, sec5_4_sar_only, sep="\n\n")
 # m4=garchFit(~arma(3,0)+garch(1,1),data=adjcp,include.mean=F,cond.dist="std")
 # ```
 
+#
+# The maximum lies just outside the stationarity region (alpha + beta =
+# 1.0005 with normal errors). `sp.garch`'s default keeps alpha + beta < 1 and
+# would stop on that boundary; `constraints="positive_variance"` (StatsPAI
+# 1.48.0) asks only that every variance be positive, as Stata's `arch` and
+# fGarch do.
+
 # %%
 adjcp = cprice[10:716] - 0.0983 * cprice[5:711] - 0.1152 * cprice[0:706]
-ga = sp.garch(adjcp, ar=3, mean=False, vce="oim")
+ga = sp.garch(adjcp, ar=3, mean=False, vce="oim", constraints="positive_variance")
 sec5_4_ar3_garch = arch_fit(ga)
-gat = sp.garch(adjcp, ar=3, mean=False, dist="t", vce="oim")
+gat = sp.garch(adjcp, ar=3, mean=False, dist="t", vce="oim", constraints="positive_variance")
 sec5_4_ar3_garch_t = arch_fit(gat)
 print(ga.summary(), gat.summary(), sep="\n")
+
+# %% [markdown]
+# ### AR(1)–GARCH(1,1) with skewed Student-t errors
+#
+# ```r
+# m5=garchFit(~arma(1,0)+garch(1,1),data=adjcp,trace=F,include.mean=F,cond.dist="sstd")
+# ```
+#
+# `sp.garch(adjcp, ar=1, mean=False, dist="skewt")`, again with only
+# positive variances required (alpha + beta = 1.014 at the maximum). Stata's
+# `arch` has no skewed t; the reference maximises the same likelihood with
+# Mata's `optimize()` (`tsml_fit` in [`stata/tsml.do`](stata/tsml.do)).
+
+# %%
+gs = sp.garch(adjcp, ar=1, mean=False, dist="skewt", vce="oim", constraints="positive_variance")
+SSTD = {"ar[1]": "ar1", "omega": "omega", "alpha[1]": "alpha1", "beta[1]": "beta1", "nu": "nu", "skew": "skew"}
+sec5_4_ar1_garch_sstd = named_fit(gs, SSTD)
+print(gs.summary())
 
 # %% [markdown]
 # ### Back-testing the AR(3) model, origin 650, horizons 1 and 2
@@ -175,3 +198,25 @@ e1, e2 = np.asarray(err[1]), np.asarray(err[2])
 sec5_4_backtest = scalars(rmse1=np.sqrt(np.mean(e1 ** 2)), rmse2=np.sqrt(np.mean(e2 ** 2)),
                           mae1=np.mean(np.abs(e1)), mae2=np.mean(np.abs(e2)))
 print(sec5_4_backtest)
+
+# %% [markdown]
+# ### Back-testing the AR(1)–GARCH(1,1) skew-t model
+#
+# ```r
+# source("backtestGarch.R"); M4F=backtestGarch(adjcp,650,2,inc.mean=F,cdist="sstd")
+# ```
+#
+# The same refits at every origin, each forecast from `.forecast_mean(2)`.
+
+# %%
+errg = {1: [], 2: []}
+for n in range(650, T):
+    fm = sp.garch(adjcp[:n], ar=1, mean=False, dist="skewt", vce="oim",
+                  constraints="positive_variance").forecast_mean(2)
+    for j in (1, 2):
+        if n + j <= T:
+            errg[j].append(adjcp[n + j - 1] - fm[j - 1])
+g1e, g2e = np.asarray(errg[1]), np.asarray(errg[2])
+sec5_4_backtest_sstd = scalars(rmse1=np.sqrt(np.mean(g1e ** 2)), rmse2=np.sqrt(np.mean(g2e ** 2)),
+                               mae1=np.mean(np.abs(g1e)), mae2=np.mean(np.abs(g2e)))
+print(sec5_4_backtest_sstd)

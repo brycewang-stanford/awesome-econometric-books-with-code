@@ -64,8 +64,10 @@ for s in (1, 0):
 ck["treatment"] = ck.time * ck.state
 sec18_3_did = sp.regress("fte ~ state + time + treatment", data=ck, cluster="store")
 print(sec18_3_did.summary())
-# The stores have no time variable for xtreg (and sp.panel stops with an error
-# when the time column is also a regressor), so the row number is the "time"
+# xtreg needs no time variable; sp.panel needs one with unique entity-period
+# pairs, which the state fixed effects (many stores per state and period) do not
+# have, so the row number is the "time". (StatsPAI 1.47.0 also stopped when the
+# time column was a regressor; 1.48.0 accepts it.)
 ck["row"] = np.arange(len(ck))
 ck.attrs.update(y="fte", t="row")
 sec18_4_fe_state = keep(sp.panel(ck, "fte ~ treatment + time", entity="state", time="row", method="fe"),

@@ -93,4 +93,12 @@ pex sec9_4_gen
 testnl _b[L.du] = -_b[L.inf]*_b[du]
 psc sec9_4_nlwald r(chi2)
 
+* 9.8: HoltWinters(g, beta=FALSE, gamma=FALSE), simple exponential smoothing
+* with alpha by least squares, the level starting at the first observation
+use "$rp/okun.dta", clear
+gen t = _n
+tsset t
+tssmooth exponential double sm = g, s0(`=g[1]') forecast(1)
+pnum sec9_8_hw a r(alpha) sse r(rss) fc1 sm[_N]
+
 parity_close

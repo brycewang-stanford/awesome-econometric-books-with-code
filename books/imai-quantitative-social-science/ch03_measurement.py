@@ -31,7 +31,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statspai as sp
-from sklearn.cluster import KMeans
 from qss_data import qss
 from qssfit import gmeans, props, q7, rsumm, scalars, series
 
@@ -150,31 +149,31 @@ print(sp.pwcorr(pol, ["gini", "gap"]))
 # dimensions of the 80th and the 112th Congress. R picks random starting
 # centers; here both programs start from the first *k* legislators (Stata
 # `cluster kmeans ..., start(firstk)`) and run Lloyd's algorithm to
-# convergence (scikit-learn, as StatsPAI has no k-means), so the final
-# centers and cluster sizes can be compared. With these starts the
+# convergence (`sp.kmeans(start="firstk")`), so the final centers and
+# cluster sizes can be compared. With these starts the
 # two-cluster solutions are R's; R's best-of-five four-cluster solution may
 # differ (k-means has local optima).
 
 # %%
 def kmeans_fit(x, k):
-    km = KMeans(n_clusters=k, init=x[:k], n_init=1, algorithm="lloyd", tol=0, max_iter=1000).fit(x)
-    sizes = np.bincount(km.labels_, minlength=k)
+    km = sp.kmeans(x, k, start="firstk")
     b = {}
     for j in range(k):
-        b[f"c{j + 1}_1"], b[f"c{j + 1}_2"], b[f"n{j + 1}"] = *km.cluster_centers_[j], sizes[j]
+        b[f"c{j + 1}_1"], b[f"c{j + 1}_2"] = km.centers.iloc[j]
+        b[f"n{j + 1}"] = km.sizes.iloc[j]
     return scalars(**b), km
 
 
-dw = {c: congress.loc[congress.congress == c, ["dwnom1", "dwnom2"]].to_numpy() for c in (80, 112)}
+dw = {c: congress.loc[congress.congress == c, ["dwnom1", "dwnom2"]].reset_index(drop=True) for c in (80, 112)}
 sec3_7_k80_2, k80two = kmeans_fit(dw[80], 2)
 sec3_7_k112_2, k112two = kmeans_fit(dw[112], 2)
 sec3_7_k80_4, k80four = kmeans_fit(dw[80], 4)
 sec3_7_k112_4, k112four = kmeans_fit(dw[112], 4)
-print(k80two.cluster_centers_, k112two.cluster_centers_, sep="\n")
-print(pd.crosstab(congress.loc[congress.congress == 112, "party"].to_numpy(), k112two.labels_ + 1))
+print(k80two, k112two, sep="\n")
+print(pd.crosstab(congress.loc[congress.congress == 112, "party"].to_numpy(), np.asarray(k112two.labels)))
 fig, ax = plt.subplots(1, 2, figsize=(9, 4))
 for a, c, km in ((ax[0], 80, k80four), (ax[1], 112, k112four)):
-    a.scatter(dw[c][:, 0], dw[c][:, 1], c=km.labels_, s=8)
-    a.scatter(km.cluster_centers_[:, 0], km.cluster_centers_[:, 1], marker="*", s=200, c="k")
+    a.scatter(dw[c]["dwnom1"], dw[c]["dwnom2"], c=np.asarray(km.labels), s=8)
+    a.scatter(km.centers["dwnom1"], km.centers["dwnom2"], marker="*", s=200, c="k")
     a.set_title(f"{c}th Congress")
 plt.show()

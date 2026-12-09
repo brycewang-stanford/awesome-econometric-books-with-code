@@ -50,6 +50,11 @@ pvarsoc ex3_5_pce_varsoc
 pmtsorder ex3_5_pce_mts 2 638
 var pceg dspig, lags(1/3) dfk
 pvar ex3_5_pce_var pceg dspig
+* refVAR(m1, thres=1): the book's zero
+constraint define 1 [pceg]L2.pceg = 0
+var pceg dspig, lags(1/3) constraints(1)
+pvar ex3_6_pce_refvar pceg dspig
+constraint drop _all
 
 * 3.16 housing starts and mortgage rate
 import delimited using "$csv/m-hsmort7112.csv", clear asdouble
@@ -67,5 +72,13 @@ pvarsoc ex3_8_hs_varsoc
 pmtsorder ex3_8_hs_mts 2 491
 var hs mort, lags(1/4) dfk
 pvar ex3_8_hs_var hs mort
+* refVAR(m1, thres=1): the book's four zeros
+constraint define 1 [mort]_cons = 0
+constraint define 2 [hs]L3.hs = 0
+constraint define 3 [mort]L3.hs = 0
+constraint define 4 [mort]L4.hs = 0
+var hs mort, lags(1/4) constraints(1/4)
+pvar ex3_9_hs_refvar hs mort
+constraint drop _all
 
 parity_close

@@ -12,6 +12,11 @@ glm los hmo white type2 type3, family(nbinomial ml) eform nolog $tight
 pglm ex13_4_glm
 psc ex13_4_glm_alpha e(a)
 
+* Doll data: alpha held at 0.09414
+use "$hh/doll", clear
+glm deaths smokes a2-a5, family(nbinomial 0.09414) exposure(pyears) nolog $tight
+pglm ex13_4_doll
+
 * simulated NB2 data (drawn in Python), alpha = 0.5
 import delimited using "$sim/negbin.csv", clear asdouble
 glm nby x1 x2, family(nbinomial ml) nolog $tight
@@ -34,5 +39,14 @@ quietly summarize R1
 local m1 = r(mean)
 quietly summarize R2
 pnum ex13_4_mc pearson `m1' deviance r(mean)
+
+* 13.2.3 the canonical link, alpha = 1: model-based, scaled and clustered SEs
+use "$hh/medpar", clear
+glm los white type2 type3, family(nbinomial 1) link(nbinomial) nolog $tight
+pglm ex13_2_canon
+glm los white type2 type3, family(nbinomial 1) link(nbinomial) scale(x2) nolog $tight
+pglm ex13_2_canon_x2
+glm los white type2 type3, family(nbinomial 1) link(nbinomial) vce(cluster provnum) nolog $tight
+pglm ex13_2_canon_cluster
 
 parity_close

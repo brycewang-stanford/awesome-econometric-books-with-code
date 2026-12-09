@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**11 ✅ · 0 ⚠️ · 0 ❌**
+**12 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch07_sfa
 
@@ -15,11 +15,12 @@ relative differences over the terms of the example (constant included).
 | `ex7_1_sigma` | Fit | 6 | 2.4e-09 | 0 |  | ✅ |  |
 | `ex7_1_te` | Fit | 50 | 4.5e-09 | 0 |  | ✅ |  |
 | `ex7_1_teJ` | Fit | 50 | 4.8e-09 | 0 |  | ✅ |  |
-| `ex7_1_teMode` | Fit | 50 | 4.9e-09 | 0 |  | ✅ | computed with NumPy from StatsPAI's estimates (bofit.mode_efficiency): sp.frontier has no conditional-mode efficiency |
+| `ex7_1_teMode` | Fit | 50 | 4.9e-09 | 0 |  | ✅ |  |
 | `ex7_2_milk` | Fit | 6 | 3.2e-11 | 5.7e-10 | 108 | ✅ |  |
 | `ex7_2_milk_sigma` | Fit | 6 | 2.4e-12 | 0 |  | ✅ |  |
 | `ex7_2_milk_te` | Fit | 108 | 4.7e-12 | 0 |  | ✅ |  |
 | `ex7_3_pigcost` | Fit | 10 | 9.1e-10 | 2.0e-09 | 248 | ✅ |  |
 | `ex7_3_pigcost_sigma` | Fit | 6 | 3.6e-11 | 0 |  | ✅ |  |
-| `ex7_3_pigcost_te` | Fit | 248 | 1.4e-11 | 0 |  | ✅ | Stata's predict, te after a cost frontier is E[exp(u)|e] >= 1; StatsPAI's efficiency('bc') is E[exp(-u)|e] <= 1. The do-file computes E[exp(-u)|e] from Stata's estimates with the Battese-Coelli formula |
+| `ex7_3_pigcost_te` | Fit | 248 | 1.4e-11 | 0 |  | ✅ | efficiency('bc') is E[exp(-u)|e] <= 1; Stata's predict, te after a cost frontier is E[exp(u)|e] >= 1 (ex7_3_pigcost_testata, efficiency('bc_stata')). The do-file computes E[exp(-u)|e] from Stata's estimates with the Battese-Coelli formula |
+| `ex7_3_pigcost_testata` | Fit | 248 | 1.4e-11 | 0 |  | ✅ |  |
 

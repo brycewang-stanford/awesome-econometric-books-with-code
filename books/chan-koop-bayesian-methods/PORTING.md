@@ -1,7 +1,7 @@
 # Porting plan: Chan, Koop, Poirier & Tobias, *Bayesian Econometric Methods* (2nd ed.)
 
-Status: done (2026-12-08, StatsPAI 1.47.0): 10 chapter scripts (Chapters 11–20), 37 compared,
-29 ✅, 0 ⚠️, 0 ❌, 8 🎲; see the README and `parity/PARITY.md`. Bayesian models without a StatsPAI
+Status: done (2026-12-08, StatsPAI 1.47.0; 2026-12-09, StatsPAI 1.48.0 adds 20.1 and 20.2): 10 chapter
+scripts (Chapters 11–20), 39 compared, 29 ✅, 0 ⚠️, 0 ❌, 10 🎲; see the README and `parity/PARITY.md`. Bayesian models without a StatsPAI
 sampler are compared through their ML/OLS anchors and listed as not covered.
 
 A book of exercises with worked solutions (CUP, 2nd ed. 2019). Chapters 11–20
@@ -247,8 +247,8 @@ that have a Stata counterpart. Pure sampler-teaching exercises are documented on
 | Example id | What the book computes | Original (file:lines) | StatsPAI | Stata reference | Parity |
 |---|---|---|---|---|---|
 | ex20_1_ols | VAR(2) by OLS (anchor) | — | `sp.var(d, variables=[...], lags=2)` | `var INFLATION UNRATE FEDFUNDS, lags(1/2)` | ✅ |
-| ex20_1 | VAR(2) with an independent Normal–Wishart prior, Gibbs; impulse responses | VAR.m:1-85; construct_IR.m | no StatsPAI function (`sp.bvar` is Minnesota with fixed Σ only) | `bayes, prior(...) : var ..., lags(1/2)` with normal and iwishart priors; `bayesirf` | ⛔ (Stata only) |
-| ex20_2 | Minnesota BVAR(1) with fixed Σ, closed form | bvar_minnesota.m:1-170 | `sp.bvar(d, lags=1, ...)`, but its prior mean is fixed at a random walk (1 on own lag 1), while the book uses 0 | `bayes, minnfixedcovprior(mean(...)) : var ...`, or Mata closed form | ⛔ until `sp.bvar` takes a prior mean; the Mata reference is ready |
+| ex20_1_nw | VAR(2) with an independent Normal–Wishart prior, Gibbs (impulse responses not compared) | VAR.m:1-85 | `sp.bvar(..., prior="normal-wishart", prior_mean=0, coef_prior_var=[1]*6+[10], sigma_df=6, sigma_scale=1)` (StatsPAI 1.48.0) | `bayes, minniwishprior(mean(0,0,0) cov(C) df(6) scale(I)) : var ..., lags(1/2)` | 🎲 |
+| ex20_2 | Minnesota BVAR(1) with fixed Σ, closed form | bvar_minnesota.m:1-170 | `sp.bvar(d, lags=1, prior_mean=0, lambda1=√.5, lambda2=√.5, lambda3=1, lambda4=10/√.5)` (StatsPAI 1.48.0; Σ fixed at the AR variances, the book uses the OLS covariance) | `bayes, minnfixedcovprior(mean(0,0,0) ...) : var ..., lags(1)` | 🎲 |
 | ex20_5 | VAR with SSVS | VAR_SVSS.m:1-324 | no StatsPAI function | none | ⛔ |
 | ex20_6 | TVP-VAR | VAR_TVP.m:1-125 | no StatsPAI function (`sp.tvp_var` is Kalman/forgetting, not MCMC) | none | ⛔ |
 | ex20_7 | VAR with stochastic volatility | VAR_SV.m:1-108 | no StatsPAI function | none | ⛔ |
@@ -310,10 +310,9 @@ that have a Stata counterpart. Pure sampler-teaching exercises are documented on
 - Bayesian Markov switching: no StatsPAI function (`sp.mswitch` is MLE).
 - Bayesian ARCH/GARCH (MH): no StatsPAI function.
 - UC-SV and SV-in-mean: no StatsPAI function (`sp.stochvol` is the basic SV).
-- BVAR with an independent Normal–Wishart prior, SSVS-VAR, Bayesian TVP-VAR and VAR-SV: no
-  StatsPAI function.
-- `sp.bvar` has no option for the prior mean (it is fixed at a random walk) or for the
-  Koop–Korobilis hyperparameters (a_bar₁, a_bar₂, a_bar₃).
+- SSVS-VAR, Bayesian TVP-VAR and VAR-SV: no StatsPAI function. (StatsPAI 1.48.0 added the
+  independent Normal–Wishart BVAR and the Minnesota prior mean, now used for 20.1 and 20.2;
+  the Koop–Korobilis hyperparameters map to λ₁ = λ₂ = √0.5, λ₃ = 1, λ₄ = 10/√0.5.)
 - Tooling (repo, not StatsPAI): `tools/compare.py` has no MCSE-based tolerance for
   posterior means and standard deviations.
 
@@ -328,4 +327,4 @@ that have a Stata counterpart. Pure sampler-teaching exercises are documented on
 6. ch13_hierarchical.py (S–M): rats `mixed` and `bayes: mixed`.
 7. ch19_volatility.py and ch18_state_space.py (S): the MLE anchors; the rest documented.
 8. ch15_mixtures.py and ch20_multivariate_ts.py (S–M): `fmm`, `qreg` and VAR anchors; the
-   Minnesota BVAR waits for `sp.bvar` to take a prior mean.
+   two BVARs with `sp.bvar` (StatsPAI 1.48.0).

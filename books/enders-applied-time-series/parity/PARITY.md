@@ -5,12 +5,13 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**265 ✅ · 6 ⚠️ · 1 ❌**
+**282 ✅ · 7 ⚠️ · 0 ❌**
 
 ## ch02_stationary_models
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
+| `sec2_56_psi` | Fit | 49 | 0 | 0 |  | ✅ |  |
 | `sec2_70_acf_y1` | Fit | 40 | 8.7e-14 | 0 |  | ✅ |  |
 | `sec2_70_acf_y2` | Fit | 40 | 6.0e-12 | 0 |  | ✅ |  |
 | `sec2_70_y1_ar1` | Fit | 3 | 1.0e-08 | 2.5e-08 | 100 | ✅ |  |
@@ -40,17 +41,17 @@ relative differences over the terms of the example (constant included).
 | `sec2_88_arma11_q` | Fit | 6 | 1.1e-07 | 0 |  | ✅ |  |
 | `sec2_88_arma21` | Fit | 6 | 1.1e-06 | 1.6e-06 | 205 | ✅ |  |
 | `sec2_88_arma21_q` | Fit | 6 | 1.7e-06 | 0 |  | ✅ |  |
-| `sec2_88_ar127` | Fit | 6 | 9.5e-05 | 3.7e-05 | 205 | ✅ |  |
-| `sec2_88_ar127_q` | Fit | 6 | 3.5e-05 | 0 |  | ✅ |  |
-| `sec2_88_arma217` | Fit | 7 | 1.1e-05 | 1.1e-05 | 205 | ✅ |  |
-| `sec2_88_arma217_q` | Fit | 5 | 4.3e-06 | 0 |  | ✅ |  |
-| `sec2_88_fc` | Fit | 6 | 5.2e-06 | 0 |  | ✅ |  |
+| `sec2_88_ar127` | Fit | 6 | 7.3e-07 | 1.5e-06 | 205 | ✅ |  |
+| `sec2_88_ar127_q` | Fit | 6 | 1.2e-06 | 0 |  | ✅ |  |
+| `sec2_88_arma217` | Fit | 7 | 3.5e-07 | 6.7e-07 | 205 | ✅ |  |
+| `sec2_88_arma217_q` | Fit | 5 | 1.2e-06 | 0 |  | ✅ |  |
+| `sec2_88_fc` | Fit | 6 | 4.4e-08 | 0 |  | ✅ |  |
 | `sec2_88_eval_ar7` | EconometricResults | 2 | 8.9e-08 | 1.3e-08 | 50 | ✅ |  |
 | `sec2_88_eval_ar7_test` | Fit | 2 | 2.2e-07 | 0 |  | ✅ |  |
-| `sec2_88_eval_arma` | EconometricResults | 2 | 2.0e-03 | 5.3e-06 | 50 | ⚠️ | the constant is 0.0026: an absolute difference of 5e-6, from the 50 forecasts of the subset ARMA(2,(1,7)) (statsmodels; sp.arima cannot fit it) and Stata's, which differ at the 1e-6 level; the slope matches to 1e-6 |
-| `sec2_88_eval_arma_test` | Fit | 2 | 2.1e-04 | 0 |  | ⚠️ | the same 1e-6 differences in the subset-ARMA forecasts (statsmodels) move the small F (0.032) by 2e-4 (relative) |
-| `sec2_88_gn` | scalar | 1 | 3.6e-05 |  |  | ✅ |  |
-| `sec2_88_dm` | scalar | 1 | 1.3e-05 |  |  | ✅ |  |
+| `sec2_88_eval_arma` | EconometricResults | 2 | 6.5e-06 | 2.5e-08 | 50 | ✅ |  |
+| `sec2_88_eval_arma_test` | Fit | 2 | 2.4e-06 | 0 |  | ✅ |  |
+| `sec2_88_gn` | scalar | 1 | 3.8e-07 |  |  | ✅ |  |
+| `sec2_88_dm` | scalar | 1 | 4.3e-08 |  |  | ✅ |  |
 | `sec2_98_acf_dlx` | Fit | 48 | 3.6e-14 | 0 |  | ✅ |  |
 | `sec2_98_acf_sdlx` | Fit | 48 | 5.0e-14 | 0 |  | ✅ |  |
 | `sec2_98_ar1_sma1` | Fit | 5 | 1.0e-06 | 5.4e-07 | 202 | ✅ |  |
@@ -72,20 +73,36 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec3_134_stats` | Fit | 7 | 2.2e-16 | 0 |  | ✅ |  |
-| `sec3_134_ar13` | Fit | 5 | 8.6e-08 | 1.3e-07 | 1378 | ✅ |  |
-| `sec3_134_ar1_ma3` | Fit | 5 | 3.6e-07 | 1.4e-07 | 1378 | ✅ |  |
-| `sec3_134_ma13` | Fit | 5 | 3.2e-07 | 7.3e-08 | 1378 | ✅ |  |
-| `sec3_134_ma13_q` | Fit | 4 | 3.4e-07 | 0 |  | ✅ |  |
-| `sec3_134_archlm` | Fit | 2 | 1.0e-07 | 0 |  | ✅ |  |
-| `sec3_134_archlm_reg` | EconometricResults | 5 | 1.1e-07 | 8.4e-09 | 1374 | ✅ |  |
+| `sec3_134_ar13` | Fit | 5 | 3.0e-05 | 3.9e-07 | 1378 | ✅ |  |
+| `sec3_134_ar1_ma3` | Fit | 5 | 1.1e-05 | 8.9e-08 | 1378 | ✅ |  |
+| `sec3_134_ma13` | Fit | 5 | 8.2e-07 | 8.5e-08 | 1378 | ✅ |  |
+| `sec3_134_ma13_q` | Fit | 4 | 9.8e-07 | 0 |  | ✅ |  |
+| `sec3_134_archlm` | Fit | 2 | 3.4e-07 | 0 |  | ✅ |  |
+| `sec3_134_archlm_reg` | EconometricResults | 5 | 3.2e-07 | 2.5e-08 | 1374 | ✅ |  |
+| `sec3_134_garch` | Fit | 6 | 2.0e-05 | 1.9e-05 | 1378 | ✅ |  |
+| `sec3_134_garch_t` | Fit | 7 | 1.6e-05 | 1.3e-05 | 1378 | ✅ |  |
+| `sec3_134_igarch` | Fit | 6 | 9.4e-06 | 1.2e-05 | 1378 | ✅ |  |
+| `sec3_134_garchm` | Fit | 7 | 2.1e-05 | 5.1e-04 | 1378 | ⚠️ | log likelihoods equal; estimates within 2e-5 (relative, the mean constant 0.0256), standard errors within 5e-4: sp.garch's numerical Hessian (MA mean, ARCH in mean) against Stata's |
+| `sec3_134_tarch` | Fit | 7 | 1.4e-05 | 1.3e-04 | 1378 | ⚠️ | log likelihoods equal; estimates within 1.4e-5, standard errors within 1.3e-4 (numerical Hessians) |
+| `sec3_134_egarch` | Fit | 7 | 1.4e-05 | 1.7e-04 | 1378 | ⚠️ | log likelihoods equal; estimates within 1.4e-5, standard errors within 1.7e-4 (numerical Hessians) |
+| `sec3_134_igarch_q` | Fit | 2 | 4.3e-07 | 0 |  | ✅ |  |
+| `sec3_134_igarch_q2` | Fit | 2 | 3.3e-06 | 0 |  | ✅ |  |
+| `sec3_134_igarch_archlm_reg` | EconometricResults | 6 | 8.8e-05 | 2.3e-07 | 1373 | ✅ |  |
+| `sec3_134_igarch_archlm` | Fit | 2 | 1.3e-05 | 0 |  | ✅ |  |
+| `sec3_134_leverage_reg` | EconometricResults | 4 | 2.5e-06 | 3.8e-07 | 1375 | ✅ |  |
+| `sec3_134_leverage` | Fit | 2 | 3.2e-06 | 0 |  | ✅ |  |
+| `sec3_134_signbias` | EconometricResults | 2 | 1.1e-06 | 3.8e-07 | 1377 | ✅ |  |
+| `sec3_134_signbias3` | EconometricResults | 4 | 1.1e-04 | 3.7e-07 | 1377 | ⚠️ | regression on the IGARCH standardised residuals, which differ at the 1e-6 level; the largest relative difference (1.1e-4) is in a coefficient of -0.0075 |
 | `sec3_135_ar1` | EconometricResults | 2 | 7.8e-15 | 4.6e-14 | 262 | ✅ |  |
 | `sec3_135_archlm_reg` | EconometricResults | 5 | 4.2e-13 | 1.3e-12 | 258 | ✅ |  |
 | `sec3_135_archlm` | Fit | 2 | 8.7e-15 | 0 |  | ✅ |  |
-| `sec3_136_arma` | Fit | 7 | 2.7e-05 | 7.7e-05 | 212 | ✅ |  |
-| `sec3_136_q` | Fit | 5 | 1.2e-04 | 0 |  | ⚠️ | the subset ARMA residuals of statsmodels and Stata differ slightly in the first quarters (both exact ML, different start of the filter); Q differs by 1e-4 (relative) |
-| `sec3_136_q2` | Fit | 6 | 4.3e-04 | 0 |  | ⚠️ | as sec3_136_q, for the squared residuals (4e-4) |
-| `sec3_136_archlm_reg` | EconometricResults | 8 | 8.1e-05 | 4.5e-06 | 205 | ✅ |  |
-| `sec3_136_archlm` | Fit | 2 | 8.5e-05 | 0 |  | ✅ |  |
+| `sec3_136_arma` | Fit | 7 | 5.7e-07 | 2.3e-07 | 212 | ✅ |  |
+| `sec3_136_q` | Fit | 5 | 9.4e-07 | 0 |  | ✅ |  |
+| `sec3_136_q2` | Fit | 6 | 4.3e-06 | 0 |  | ✅ |  |
+| `sec3_136_archlm_reg` | EconometricResults | 8 | 4.3e-07 | 2.7e-08 | 205 | ✅ |  |
+| `sec3_136_archlm` | Fit | 2 | 1.7e-06 | 0 |  | ✅ |  |
+| `sec3_136_garch` | Fit | 9 | 1.6e-06 | 2.5e-06 | 212 | ✅ |  |
+| `sec3_136_arch3` | Fit | 10 | 1.0e-06 | 1.2e-06 | 212 | ✅ |  |
 | `sec3_158_stats` | Fit | 7 | 2.6e-15 | 0 |  | ✅ |  |
 | `sec3_158_acf` | Fit | 25 | 6.1e-15 | 0 |  | ✅ |  |
 | `sec3_158_acf_q` | Fit | 10 | 1.7e-14 | 0 |  | ✅ |  |
@@ -101,7 +118,7 @@ relative differences over the terms of the example (constant included).
 | `sec3_158_archlm1` | Fit | 2 | 3.9e-08 | 0 |  | ✅ |  |
 | `sec3_158_garch` | Fit | 7 | 3.9e-06 | 1.5e-05 | 3270 | ✅ |  |
 | `sec3_158_garch_t` | Fit | 8 | 2.5e-06 | 9.3e-06 | 3270 | ✅ |  |
-| `sec3_158_tarch_t` | Fit | 9 | 1.0e+00 | 5.9e-01 | 3270 | ❌ | StatsPAI difference: sp.garch(model='gjr') keeps alpha >= 0 and stops on the boundary (alpha 0, log likelihood -4528.10, with a boundary warning); Stata's unconstrained maximum has alpha = arch + tarch = -0.022 and log likelihood -4524.62 |
+| `sec3_158_tarch_t` | Fit | 9 | 7.0e-06 | 1.3e-04 | 3270 | ⚠️ | with constraints='positive_variance' sp.garch reaches Stata's maximum (alpha = -0.022, log likelihood -4524.62, equal to 1e-12); estimates within 7e-6, standard errors within 1.3e-4 (numerical Hessians) |
 | `sec3_158_egarch_t` | Fit | 9 | 1.6e-05 | 3.7e-03 | 3270 | ⚠️ | estimates and log likelihood match; standard errors from two numerical Hessians differ by up to 4e-3 (relative) |
 | `sec3_158_arch12` | Fit | 17 | 7.2e-04 | 7.2e-06 | 3270 | ⚠️ | log likelihoods equal to 1e-12; the largest relative difference (7e-4) is in alpha1 = 0.00026, near zero, which the likelihood hardly pins down |
 | `sec3_169_euro_q` | Fit | 6 | 2.3e-15 | 0 |  | ✅ |  |

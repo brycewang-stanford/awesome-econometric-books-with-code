@@ -115,9 +115,9 @@ print(sample.loc[sample["dfcut"] == 1, ["idcode", "wage", "ttl_exp", "_dfbeta_1"
 # ## Predicting the level from a log-linear model
 #
 # `levpredict` (Baum, SSC) retransforms `exp(xb)` with `exp(s²/2)` under
-# normal errors, or with Duan's smearing factor, the mean of `exp(residual)`.
-# Both are one line on top of `sp.regress`. Poisson and gamma GLM with a log
-# link predict the level directly.
+# normal errors, or with Duan's smearing factor, the mean of `exp(residual)`:
+# `sp.levpredict(fit, method="normal" | "duan")`. Poisson and gamma GLM with
+# a log link predict the level directly.
 
 # %%
 nlsw = webuse("nlsw88")
@@ -126,13 +126,11 @@ nlsw["lwage"] = np.log(nlsw["wage"]).astype(np.float32).astype(float)
 ll = sp.regress("lwage ~ ttl_exp + tenure + grade + " + " + ".join(FACTORS), data=nlsw, robust="hc1")
 ex5_8 = ordered(ll, "ttl_exp", "tenure", "grade", *FACTORS)
 s = nlsw.loc[ll.sample_index].copy()
-xb = ll.fitted_values()
-rmse = np.sqrt(ll.data_info["rss"] / ll.df_resid)
 # Stata: levpredict w_norm / levpredict w_duan, duan
-s["w_norm"] = np.exp(xb) * np.exp(0.5 * rmse ** 2)
-s["w_duan"] = np.exp(xb) * np.mean(np.exp(ll.residuals()))
+s["w_norm"] = np.asarray(sp.levpredict(ll, method="normal"), float)
+s["w_duan"] = np.asarray(sp.levpredict(ll, method="duan"), float)
 ex5_9 = summ(s, ["wage", "w_norm", "w_duan"])
-print("mean level prediction ignoring E[exp(u)]:", np.exp(xb).mean())
+print("mean level prediction ignoring E[exp(u)]:", np.exp(ll.fitted_values()).mean())
 
 # %%
 # Stata: poisson wage ttl_exp tenure c.grade i.(race south smsa union), robust

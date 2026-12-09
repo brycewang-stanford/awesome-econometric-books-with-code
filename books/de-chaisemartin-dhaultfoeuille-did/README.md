@@ -11,7 +11,7 @@ Every number those do-files compute is redone here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 75 of 93 results identical, 5 within 1e-2, 4 simulated on both sides and within Monte Carlo or grid error, 9 different or not computable in StatsPAI.**
+**Parity with Stata: 76 of 93 results identical, 5 within 1e-2, 4 simulated on both sides and within Monte Carlo or grid error, 8 different or not computable in StatsPAI.**
 Compared:
 - TWFE, first-difference, distributed-lag and event-study regressions
   (coefficients, clustered standard errors, N, joint pre-trend tests, the
@@ -23,7 +23,8 @@ Compared:
   Borusyak–Jaravel–Spiess (`did_imputation`) and its pre-trend test;
 - de Chaisemartin–D'Haultfœuille event-study effects (`did_multiplegt_dyn`):
   placebos, joint tests, `trends_nonparam`, `effects_equal`,
-  `normalized`, `same_switchers`, `by_path`;
+  `normalized`, `same_switchers`, `by_path`; average slopes with stayers
+  (`did_multiplegt_stat, exact_match`);
 - interactive fixed effects (`fect`), synthetic control and synthetic DID
   point estimates (`sdid_event`);
 - Roth's pre-test power (`pretrends`), sup-t bands (`sotable`), and
@@ -40,8 +41,8 @@ Where the two programs differ, and why:
 |---|:-:|---|
 | **StatsPAI.** `sp.did_multiplegt_dyn` counts 3 more switchers than Stata among counties that enter the unbalanced Gentzkow panel after 1868 (1122 vs 1119 at effect 1). On the balanced subpanel the two agree exactly. | 4 ❌ · 1 ⚠️ | Chapter 8 |
 | **StatsPAI.** `sp.fect`'s EM stops at a different point from Stata `fect`'s at the same `tol(1e-4)` (ATT 0.131 vs 0.297); the problem converges very slowly, and at StatsPAI's default `max_iter` it stops unconverged without a warning. | 2 ❌ | Chapter 4 |
-| **Not in StatsPAI.** `did_multiplegt_stat` (AS/WAS estimators). | 2 ❌ | Chapter 8 |
-| **Not in StatsPAI.** `csdid` with yearly population weights (each 2×2 weighted by its base year); `sp.callaway_santanna` needs a weight constant within unit. With the 1968 population all 50 numbers agree. | 1 ❌ | Chapter 6 |
+| **Stata.** `did_multiplegt_stat, exact_match` fits the stayers' mean outcome change at each previous treatment level by a regression on a polynomial of degree 13–18 in that level; `regress` omits near-collinear powers, so from 1888 on the fit is not the cell mean that StatsPAI uses (AS 0.006119 vs 0.006061). Same switchers and stayers; with the binary treatment both agree exactly. | 1 ❌ | Chapter 8 |
+| **Not in StatsPAI for this panel.** `csdid` with yearly population weights (each 2×2 weighted by its base year). StatsPAI 1.48.0 has that rule (`weights_period="base"`) only for a balanced panel with a weight in every state-year; 52 state-years have no divorce rate. With the 1968 population all 50 numbers agree. | 1 ❌ | Chapter 6 |
 | Simulated on both sides: `sotable`'s sup-t critical value (Genz–Bretz draws vs 1,000,000 Gaussian draws). | 1 ⚠️ | Chapter 6 |
 | A joint-test p-value of 6.7e-12: a 3e-6 relative difference in the χ² moves p by 2e-4. | 1 ⚠️ | Chapter 6 |
 | Synthetic DID's unit and time weights come from iterative solvers in both programs: the ATT agrees, the yearly effects to 6.6e-4. | 1 ⚠️ | Chapter 4 |
@@ -88,7 +89,7 @@ by the topic they illustrate.
 | 4 | [Moser–Voena (2012): relaxing parallel trends — controls, `trends_nonparam`, IFE, SC, SDID, HonestDiD](ch04_moser_voena_relaxing_pt.py) | [ipynb](notebooks/ch04_moser_voena_relaxing_pt.ipynb) | [do](stata/ch04.do) | 11 ✅ · 1 ⚠️ · 2 ❌ · 2 🎲 |
 | 5 | [Gentzkow et al. (2011): TWFE and FD regressions with a non-binary treatment and their weights](ch05_gentzkow_twfe_weights.py) | [ipynb](notebooks/ch05_gentzkow_twfe_weights.ipynb) | [do](stata/ch05.do) | 7/7 ✅ |
 | 6 | [Wolfers (2006): binary staggered design — TWFE weights, Sun–Abraham, CS, dCDH, BJS](ch06_wolfers_staggered.py) | [ipynb](notebooks/ch06_wolfers_staggered.ipynb) | [do](stata/ch06.do) | 12 ✅ · 2 ⚠️ · 1 ❌ · 1 🎲 |
-| 8 | [Gentzkow et al. (2011): general designs — distributed lags, dCDH (normalized, by path), binarizing](ch08_gentzkow_general_designs.py) | [ipynb](notebooks/ch08_gentzkow_general_designs.ipynb) | [do](stata/ch08.do) | 12 ✅ · 1 ⚠️ · 6 ❌ |
+| 8 | [Gentzkow et al. (2011): general designs — distributed lags, dCDH (normalized, by path), AS/WAS, binarizing](ch08_gentzkow_general_designs.py) | [ipynb](notebooks/ch08_gentzkow_general_designs.ipynb) | [do](stata/ch08.do) | 13 ✅ · 1 ⚠️ · 5 ❌ |
 | 9 | [Pierce–Schott (2016): heterogeneous adoption — HC2/Bell–McCaffrey, fdTR weights, DID-RD (`did_had`)](ch09_pierce_schott_had.py) | [ipynb](notebooks/ch09_pierce_schott_had.ipynb) | [do](stata/ch09.do) | 14/14 ✅ |
 
 Not compared, and why:
@@ -101,7 +102,6 @@ Not compared, and why:
 - **`did_multiplegt_dyn, design(0.8, console)`** only lists the treatment
   paths; the path-specific effects of `by_path(3)` are compared (Stata keeps
   the last path, (0, 1, 2), in `e()`).
-- **`did_multiplegt_stat`** (Chapter 8): StatsPAI has no counterpart.
 
 ## Where the book's code was changed
 
@@ -114,10 +114,11 @@ Not compared, and why:
 - **Callaway–Sant'Anna with population weights (Chapter 6).** The book
   weights `csdid` by each state's population in every year (`stpop`);
   `csdid` then weights each 2×2 comparison by its base-year population.
-  `sp.callaway_santanna` accepts only weights that are constant within a
-  unit, so the book's estimate is Stata only, and both programs are also run
-  with the 1968 population (`stpop1968`, in the data set): all 50 numbers
-  agree.
+  `sp.callaway_santanna(weights_period="base")` follows that rule but needs
+  a balanced panel with a weight in every state-year, and 52 state-years
+  have no divorce rate, so the book's estimate is Stata only. Both programs
+  are also run with the 1968 population (`stpop1968`, in the data set): all
+  50 numbers agree.
 - **Bootstrap off.** See above.
 - **`sdid_event`'s yearly effects (Chapter 4).** `sp.sdid` returns the unit
   and time weights and the ATT; the yearly effects are formed from the
@@ -134,7 +135,8 @@ Not compared, and why:
 | `eventstudyinteract` with binned end points | `sp.sun_abraham(event_window=(-14, 12), window_rule="bin", control_cohort=)` | order: event times 0…12, then −2…−14 |
 | `csdid ..., notyet agg(event)` | `sp.callaway_santanna(control_group="notyettreated", estimator="reg", parity="stata")` + `sp.aggte(type="dynamic")` | `parity="stata"`: varying base period, pair-balanced 2×2 |
 | `did_multiplegt_dyn, effects(k)` | `sp.did_multiplegt_dyn(dynamic=k-1)` | Stata's `Effect_k` is horizon k−1 |
-| `did_imputation, pre(k)` | `sp.did_imputation(pretrends=k)` | StatsPAI reports χ²(k); Stata's F is χ²/k on (k, clusters − 1) df |
+| `did_imputation, pre(k)` | `sp.did_imputation(pretrends=k)` | `model_info["pretrend_test"]` has the χ²(k) and Stata's F (`f_statistic`, `f_pvalue`) |
+| `did_multiplegt_stat, exact_match placebo(1)` | `sp.did_multiplegt_stat(exact_match=True, placebo=1)` | |
 | `sotable` | `sp.uniform_bands(which="pre")` or `(terms=[...])` | both simulate |
 | `pretrends power 0.5, numpre(6)` | `sp.pretrends_slope_for_power(b, 0.5, sigma=V, num_pre_periods=6)` | the same coefficient vector |
 | `honestdid, delta(rm) mvec(1)` | `sp.honest_did_from_moments(method="relative_magnitude", m_grid=[1])` | |

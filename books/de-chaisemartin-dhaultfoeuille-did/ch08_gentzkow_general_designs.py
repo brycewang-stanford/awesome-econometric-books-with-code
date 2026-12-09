@@ -176,10 +176,17 @@ print(same.detail[["horizon", "delta_l", "se"]].round(4).to_string())
 #
 # `did_multiplegt_stat` (de Chaisemartin, D'Haultfœuille, Pasquier, Sow and
 # Vazquez-Bare, 2022) estimates average slopes (AS, WAS) between consecutive
-# periods, with exact matching on the baseline treatment. StatsPAI has no
-# counterpart, so `ex8_6_stat` is Stata only (see the problem report). The
-# two frequency tables show how often the lagged treatment is nonzero when
-# the treatment changes.
+# periods, with exact matching on the baseline treatment:
+# `sp.did_multiplegt_stat(..., exact_match=True)`. Each switcher's outcome
+# change is compared with the mean change of the stayers that had the same
+# treatment in the previous period. Stata fits that mean by regressing the
+# stayers' outcome changes on a polynomial in the previous treatment whose
+# degree is the number of its distinct values (up to 18, in a treatment
+# that reaches 45 newspapers). The regression is numerically singular,
+# `regress` omits some powers, and from 1888 on the fitted values are no
+# longer the cell means; StatsPAI uses the cell means. The two frequency
+# tables show how often the lagged treatment is nonzero when the treatment
+# changes.
 #
 # ```stata
 # did_multiplegt_stat prestout cnty90 year numdailies, placebo(1) exact_match
@@ -194,6 +201,18 @@ def counts(s: pd.Series) -> Fit:
     return scalars(**{f"n{int(k)}": v for k, v in vc.items()})
 
 
+def stat(res) -> Fit:
+    """AS, WAS and their first placebos, in the order of Stata's e(b)."""
+    d = res.detail[res.detail["level"] == "aggregate"].set_index(["estimator", "placebo"])
+    keys = [("AS", 0, "AS"), ("WAS", 0, "WAS"), ("AS", 1, "PlaceboAS"), ("WAS", 1, "PlaceboWAS")]
+    return Fit(pd.Series({n: float(d.loc[(e, p), "estimate"]) for e, p, n in keys}),
+               pd.Series({n: float(d.loc[(e, p), "se"]) for e, p, n in keys}))
+
+
+stat_res = sp.did_multiplegt_stat(gk, "prestout", "cnty90", "year", "numdailies", placebo=1, exact_match=True)
+ex8_6_stat = stat(stat_res)
+print(stat_res.detail[stat_res.detail["level"] == "aggregate"][["estimator", "placebo", "estimate", "se",
+                                                                 "n_switchers", "n_stayers"]].to_string())
 ex8_6_tab_first = counts(gk.loc[gk["year"] == gk["first_change"], "lag_numdailies"])
 chg = gk["changedailies"].notna() & (gk["changedailies"] != 0) & (gk["year"] != 1868)
 ex8_6_tab_changes = counts(gk.loc[chg, "lag_numdailies"])
@@ -225,6 +244,9 @@ bin_fd = sp.hdfe_ols("changeprestout ~ bin_stag_fd | year", data=gk, cluster="cn
                      absorb_dof="areg", drop_singletons=False)
 ex8_7_bin_fd = coef(bin_fd, ["bin_stag_fd"])
 print(bin_twfe.params["bin_stag"], bin_fd.params["bin_stag_fd"])
+ex8_7_bin_stat = stat(sp.did_multiplegt_stat(gk, "prestout", "cnty90", "year", "bin_stag", placebo=1,
+                                             exact_match=True))
+print(ex8_7_bin_stat.params.round(6).to_dict())
 
 # %% [markdown]
 # ## Non-normalized and normalized event studies
@@ -248,6 +270,10 @@ PARITY_NOTES = {
     "ex8_2_ytilde": LATE,
     "ex8_4_normalized": LATE,
     "ex8_4_tests": "p-values of the joint placebo and equal-effects tests; " + LATE,
-    "ex8_6_stat": "not computed: StatsPAI has no did_multiplegt_stat (AS/WAS estimators)",
-    "ex8_7_bin_stat": "not computed: StatsPAI has no did_multiplegt_stat (AS/WAS estimators)",
+    "ex8_6_stat": ("the stayers' mean outcome change at each previous treatment level: StatsPAI takes the cell "
+                   "mean; Stata regresses on a polynomial of degree 13-18 in the previous treatment (up to 45), "
+                   "`regress` omits near-collinear powers, and from 1888 on the fitted values are not the cell "
+                   "means (1888: AS 0.003831 with cell means, 0.003791 Stata). Same switchers and stayers in "
+                   "every period; the placebos agree to 1e-7 in absolute terms; the binary treatment of ex8_7_bin_stat agrees "
+                   "exactly (problem report: a Stata problem)"),
 }

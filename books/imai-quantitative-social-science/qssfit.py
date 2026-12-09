@@ -75,13 +75,11 @@ def test(res) -> Fit:
 
 
 def q7(x, p: float) -> float:
-    """R's default quantile (type 7), as ``quantile(x, p)``; missing values dropped."""
-    x = np.sort(np.asarray(pd.Series(x).dropna(), dtype=float))
-    h = (len(x) - 1) * p
-    lo = int(np.floor(h))
-    if lo + 1 >= len(x):
-        return float(x[-1])
-    return float(x[lo] + (h - lo) * (x[lo + 1] - x[lo]))
+    """R's default quantile (type 7), as ``quantile(x, p)``, through
+    ``sp.sample_quantile``; missing values dropped."""
+    import statspai as sp
+
+    return float(sp.sample_quantile(pd.Series(x).dropna().to_numpy(float), [p], type=7)[0])
 
 
 def gmeans(data: pd.DataFrame, y: str, by: str) -> Fit:

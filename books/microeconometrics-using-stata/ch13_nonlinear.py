@@ -17,9 +17,10 @@
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two. Doctor visits of
 # young adults (MEPS 2002), modelled as a count.
 #
-# Left out: `mlexp` (no user-likelihood command), `vce(opg)` and
-# `vce(unconditional)` (not available), the bootstrap, and the Pearson,
-# deviance and Anscombe residuals (`sp.glm` returns response residuals only).
+# `mlexp` is `sp.mle`, `vce(opg)` is `robust="opg"`, `margins, vce(unconditional)`
+# is `sp.margins(vce="unconditional")`, and the Pearson, deviance and
+# Anscombe residuals of `glm` are `.residuals(type=...)`. Left out: the
+# bootstrap.
 #
 # Original code for this chapter:
 # [`mus213nonlin.do`](original/mus213nonlin.do)
@@ -52,6 +53,7 @@ def named(res, prefix_names, src=None):
 #
 # ```stata
 # poisson docvis private chronic female income, vce(robust)
+# mlexp (-exp({xb: private chronic female income _cons}) + docvis*{xb:} - lnfactorial(docvis)), vce(robust)
 # nl (docvis = exp({private}*private + ... + {intercept}))
 # glm docvis private chronic female income, family(poisson) link(log) vce(robust)
 # gmm (docvis - exp({xb:private chronic female income _cons})), ///
@@ -61,6 +63,13 @@ def named(res, prefix_names, src=None):
 # %%
 sec13_2_poisson = sp.poisson(f, data=d, robust="robust")
 print(sec13_2_poisson.summary())
+
+from scipy.special import gammaln
+
+yv = d.docvis.to_numpy(float)
+Xm = np.column_stack([d[v].to_numpy(float) for v in xs] + [np.ones(len(d))])
+sec13_3_mlexp = sp.mle(lambda b, data: -np.exp(Xm @ b) + yv * (Xm @ b) - gammaln(yv + 1),
+                       start=dict.fromkeys(xs + ["_cons"], 0.0), data=d, vce="robust")
 
 
 def expmean(b, data):
@@ -146,12 +155,14 @@ sec13_4_cf = named(cf, names)
 #
 # ```stata
 # poisson docvis private chronic female income              // observed information
+# poisson ..., vce(opg)
 # poisson ..., vce(robust)
 # poisson ..., vce(cluster age)
 # ```
 
 # %%
 sec13_5_oim = sp.poisson(f, data=d)
+sec13_5_opg = sp.poisson(f, data=d, robust="opg")
 sec13_5_robust = sec13_2_poisson
 sec13_5_cluster = sp.poisson(f, data=d, cluster="age")
 print(pd.DataFrame({"oim": sec13_5_oim.std_errors, "robust": sec13_5_robust.std_errors,
@@ -187,6 +198,7 @@ sec13_6_lincom_eform = lc({"estimate": float(np.exp(idx["estimate"])), "se": flo
 # margins private
 # margins, dydx(*)
 # margins, dydx(*) atmeans
+# margins, dydx(*) vce(unconditional)
 # ```
 
 # %%
@@ -201,6 +213,7 @@ sec13_7_ame_fv = mg(sp.margins(fv, d, variables=xs))
 sec13_7_ame = mg(sp.margins(m, d, variables=xs))
 sec13_7_mem_fv = mg(sp.margins(fv, d, variables=xs, method="mem"))
 sec13_7_mer_fv = mg(sp.margins(fv, d, variables=xs, at=point))
+sec13_7_ame_fv_unc = mg(sp.margins(fv, d, variables=xs, vce="unconditional"))
 print(sp.margins(fv, d, variables=xs))
 
 # %% [markdown]
@@ -255,6 +268,12 @@ sec13_7_dyex_mean = nl(sp.nlcom(m, f"income*{inc_bar!r}*exp({xb})"))
 
 # %% [markdown]
 # ## 13.8 — Model diagnostics
+#
+# ```stata
+# estat ic
+# qui glm docvis private chronic female income, family(poisson) vce(robust)
+# predict upearson, pearson     // also deviance, anscombe
+# ```
 
 # %%
 sec13_8_pseudor2 = m.model_info["pseudo_r2"]
@@ -263,6 +282,9 @@ sec13_8_aic, sec13_8_bic = ic["AIC"], ic["BIC"]
 gl = sp.glm(f, data=d, family="poisson", robust="robust")
 d["uraw"] = d.docvis - np.asarray(gl.predict(d))
 sec13_8_uraw = summ(d, ["uraw"])
+for kind in ("pearson", "deviance", "anscombe"):
+    d[f"u{kind}"] = np.asarray(gl.residuals(type=kind))
+sec13_8_uother = summ(d, ["upearson", "udeviance", "uanscombe"])
 
 # %%
 _ZERO = ("the mean of Poisson score residuals is zero by the first-order conditions: StatsPAI gives "

@@ -11,9 +11,12 @@ The rest are the numbers both sides must share:
 * bandwidths chosen by the authors' criteria (rule of thumb, likelihood
   and least-squares cross-validation, direct plug-in), translated from
   ``original/sourcecode/chapter2.code.R`` and ``chapter5.code.R`` to NumPy.
-  StatsPAI has no LSCV/LCV bandwidth selector (see the notes on StatsPAI);
-  the bandwidths are computed here once and handed to both StatsPAI and
-  Stata as fixed numbers;
+  The authors search from the rule of thumb, and StatsPAI 1.48.0's
+  ``sp.kdensity(bw_method="lscv" | "lcv")`` can land on another minimum
+  (3 of 16 cases), so the density bandwidths are computed here once and
+  handed to both StatsPAI and Stata as fixed numbers. The local-linear
+  LSCV bandwidth comes from ``sp.lpoly(bandwidth="cv")``;
+  ``llls_lscv_bw`` only prints the authors' value next to it;
 * the wild-bootstrap multipliers (Mammen's two-point distribution, as in
   the authors' code), drawn once with NumPy and written to
   ``<cache>/derived`` so that Stata loops over the same draws.

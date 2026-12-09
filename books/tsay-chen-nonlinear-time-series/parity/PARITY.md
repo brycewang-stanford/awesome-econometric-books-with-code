@@ -5,14 +5,14 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**45 ✅ · 0 ⚠️ · 1 ❌**
+**48 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch01_nonlinearity
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex1_4_keenan_unrate` | Fit | 3 | 9.9e-12 | 0 |  | ✅ |  |
-| `ex1_5_tsay_unrate` | Fit | 3 | 9.1e-09 | 0 |  | ✅ |  |
+| `ex1_4_keenan_unrate` | Fit | 3 | 2.4e-12 | 0 |  | ✅ |  |
+| `ex1_5_tsay_unrate` | Fit | 3 | 4.8e-10 | 0 |  | ✅ |  |
 | `ex1_3_archlm` | Fit | 2 | 5.8e-15 | 0 |  | ✅ |  |
 
 ## ch02_parametric
@@ -22,15 +22,17 @@ relative differences over the terms of the example (constant included).
 | `ex2_1_copper_ar12` | Fit | 14 | 2.3e-06 | 4.9e-05 | 197 | ✅ |  |
 | `ex2_3_copper_arma32` | Fit | 6 | 8.6e-07 | 9.0e-06 | 197 | ✅ |  |
 | `ex2_3_copper_lb` | Fit | 2 | 2.0e-06 | 0 |  | ✅ |  |
+| `ex2_1_copper_subset` | Fit | 6 | 2.4e-07 | 2.5e-06 | 197 | ✅ |  |
+| `ex2_1_copper_subset_ll` | scalar | 1 | 1.4e-15 |  |  | ✅ |  |
 | `ex2_4_copper_tar` | Fit | 6 | 2.7e-15 | 2.2e-15 | 195 | ✅ |  |
 | `ex2_4_copper_thd` | Fit | 2 | 5.0e-16 | 0 |  | ✅ |  |
-| `ex2_5_precip_keenan` | Fit | 3 | 4.9e-14 | 0 |  | ✅ |  |
+| `ex2_5_precip_keenan` | Fit | 3 | 5.7e-14 | 0 |  | ✅ |  |
 | `ex2_6_precip_tar` | Fit | 10 | 1.3e-12 | 2.4e-14 | 132 | ✅ |  |
 | `ex2_6_precip_thd` | Fit | 2 | 1.9e-16 | 0 |  | ✅ |  |
 | `ex2_7_ms_sim` | Fit | 11 | 2.4e-06 | 1.7e-06 | 299 | ✅ |  |
 | `ex2_8_ms_gdp3` | Fit | 22 | 2.0e-05 | 2.0e-05 | 270 | ✅ | Two transition probabilities are on the boundary (about 1e-7). Stata runs only with their parameters held at StatsPAI's values (constraints) and then reports no standard errors for the transition probabilities, so those are not compared; every other estimate and its standard error is. |
 | `ex2_10_indpro_sarima` | Fit | 10 | 3.6e-06 | 4.9e-05 | 1165 | ✅ |  |
-| `ex2_11_lstar` | _NLSResults | 20 | 2.8e-07 | 2.6e-07 | 1145 | ✅ | Both stop at residual SS 147.069 (the book's); the surface is nearly flat in the transition parameters, and the estimates differ by up to 2e-4 relative. |
+| `ex2_11_lstar` | _NLSResults | 20 | 2.8e-07 | 2.6e-07 | 1145 | ✅ |  |
 | `ex2_12_lm1` | EconometricResults | 14 | 6.8e-15 | 4.0e-15 | 1145 | ✅ |  |
 | `ex2_12_lm1_lb` | Fit | 2 | 2.2e-15 | 0 |  | ✅ |  |
 | `ex2_12_lm2` | EconometricResults | 12 | 3.2e-15 | 1.5e-15 | 1145 | ✅ |  |
@@ -43,6 +45,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex3_2_unempdur_ar1` | Fit | 2 | 4.8e-08 | 5.7e-08 | 277 | ✅ |  |
+| `ex3_3_lowess` | Fit | 6 | 2.6e-15 | 0 |  | ✅ |  |
 | `ex3_4_npreg` | Fit | 5 | 3.3e-15 | 0 |  | ✅ |  |
 | `ex3_5_locpoly0` | Fit | 5 | 6.5e-16 | 0 |  | ✅ |  |
 | `ex3_5_locpoly1` | Fit | 5 | 1.2e-15 | 0 |  | ✅ |  |
@@ -71,7 +74,7 @@ relative differences over the terms of the example (constant included).
 | `ex5_4_garch_norm_ll` | scalar | 1 | 1.3e-13 |  |  | ✅ |  |
 | `ex5_4_garch_t` | Fit | 5 | 7.6e-06 | 5.8e-06 | 2640 | ✅ |  |
 | `ex5_4_garch_t_ll` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
-| `ex5_4_egarch` | Fit | 5 | 1.8e-03 | 1.8e-01 | 2640 | ❌ | Same estimates and log likelihood (to 1e-9); the standard errors of mu and of the variance constant differ (StatsPAI .0155 and .0035, Stata .0190 and .0040). The EGARCH likelihood has kinks in mu (the |z| term), so its numerical Hessian depends on the step: StatsPAI's relative step (about 2e-6 for mu) gives .0155, an absolute step of 1e-4 gives Stata's .019. See the problem file. |
+| `ex5_4_egarch` | Fit | 5 | 1.8e-03 | 1.8e-01 | 2640 | ❌ | Stata's iterations stop at log likelihood -3599.9331795; StatsPAI reaches -3599.9331788, which Stata's own likelihood gives at StatsPAI's estimates, so the estimates differ by up to 1.8e-3 (variance constant .001819 against .001822). The standard errors of mu and of the variance constant differ by up to 18% (StatsPAI .0155 and .0035, Stata .0190 and .0040; Stata at StatsPAI's estimates .0182 and .0039): the |z| term puts kinks in the likelihood near mu, and the numerical Hessian depends on the difference step. |
 | `ex5_4_egarch_ll` | scalar | 1 | 2.0e-10 |  |  | ✅ |  |
 
 ## ch06_state_space

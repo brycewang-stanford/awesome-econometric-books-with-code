@@ -14,10 +14,14 @@
 # ISLP, lab of Chapter 12, with
 # [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The principal
 # components of `USArrests` are `sp.pca`, checked against Stata's `pca`
-# ([`stata/ch12.do`](stata/ch12.do)). StatsPAI has no k-means or
-# hierarchical clustering, so that part keeps the lab's scikit-learn and
-# SciPy code and is not compared; neither is matrix completion (NumPy's SVD
-# in the lab).
+# ([`stata/ch12.do`](stata/ch12.do)). K-means and hierarchical clustering
+# of the lab's simulated data are `sp.kmeans` and `sp.hclust` (StatsPAI
+# 1.48.0), checked against Stata's `cluster kmeans` and `cluster
+# completelinkage` / `averagelinkage` / `singlelinkage`. Matrix completion
+# (NumPy's SVD in the lab) is run but not compared: neither program has it.
+# Not ported: the correlation-based dissimilarity on a new unseeded sample,
+# and the NCI60 analysis of Section 12.5.4 (its data are not fetched by
+# `isl_data.py`).
 #
 # Original code for this chapter:
 # [`Ch12-unsup-lab.ipynb`](original/Ch12-unsup-lab.ipynb)
@@ -31,7 +35,7 @@ from scipy.cluster.hierarchy import cut_tree, linkage
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 from sklearn.preprocessing import StandardScaler
-from isl_data import data
+from isl_data import data, save_csv
 from islfit import scalars
 
 # %% [markdown]
@@ -101,14 +105,60 @@ print(count, np.corrcoef(Xapp[ismiss], X[ismiss])[0, 1])
 #
 # K-means with K = 2 and K = 3 on the lab's simulated data, and complete,
 # average and single linkage on the same data.
+#
+# The lab's `KMeans(n_init=20)` keeps the best of 20 random k-means++
+# starts, which neither Stata nor StatsPAI can redraw. Here `sp.kmeans`
+# starts from the first K rows (`start="firstk"`, Stata `start(firstk)`)
+# and runs Lloyd's algorithm; on these data that reaches the lab's best
+# solution for both K (total within sum of squares 71.846 and 56.840, the
+# lab's `inertia_`). Compared: the total within sum of squares, the group
+# sizes and the centres, group j being the one grown from row j. The lab's
+# single random start (`n_init=1`, 62.308) is not compared.
 
 # %%
 rng = np.random.default_rng(1)
 Xs = rng.standard_normal((50, 2))
 Xs[:25, 0] += 3
 Xs[:25, 1] -= 4
-km2 = KMeans(n_clusters=2, random_state=2, n_init=20).fit(Xs)
-km3 = KMeans(n_clusters=3, random_state=3, n_init=20).fit(Xs)
-print(km2.labels_, km3.inertia_)
+sim = pd.DataFrame(Xs, columns=["x1", "x2"])
+save_csv("ch12_sim", sim.map(lambda v: f"{v:.17g}"))
+
+
+def km_fit(r):
+    c = r.centers.to_numpy()
+    return scalars(tot_withinss=r.tot_withinss,
+                   **{f"size{j + 1}": s for j, s in enumerate(r.sizes)},
+                   **{f"c{j + 1}_{v}": c[j, i] for j in range(len(c)) for i, v in enumerate(["x1", "x2"])})
+
+
+km2 = sp.kmeans(sim, 2, start="firstk")
+km3 = sp.kmeans(sim, 3, start="firstk")
+sec12_5_3_kmeans2 = km_fit(km2)
+sec12_5_3_kmeans3 = km_fit(km3)
+print(km2.labels.to_numpy(), km3.tot_withinss)
+lab2 = KMeans(n_clusters=2, random_state=2, n_init=20).fit(Xs)
+lab3 = KMeans(n_clusters=3, random_state=3, n_init=20).fit(Xs)
+print("lab:", lab2.inertia_, lab3.inertia_, KMeans(n_clusters=3, random_state=3, n_init=1).fit(Xs).inertia_)
+
+# %% [markdown]
+# Hierarchical clustering with Euclidean distances (`HClust(linkage=...)`
+# in the lab), then the complete-linkage tree on the standardized data
+# (`StandardScaler`, divisor n). Compared: the 49 merge heights in
+# increasing order, and for the unscaled trees the sizes of the four
+# clusters of `cut_tree(..., n_clusters=4)`, largest first (the two
+# programs number the clusters differently).
+
+# %%
+def hc_fit(h, cut=True):
+    out = {f"h{j + 1}": v for j, v in enumerate(np.sort(h.height))}
+    if cut:
+        out.update({f"s{j + 1}": v for j, v in enumerate(np.sort(h.cut(k=4).value_counts().to_numpy())[::-1])})
+    return scalars(**out)
+
+
 for method in ("complete", "average", "single"):
-    print(method, cut_tree(linkage(Xs, method), n_clusters=4).T)
+    hc = sp.hclust(sim, method=method)
+    globals()[f"sec12_5_3_hc_{method}"] = hc_fit(hc)
+    print(method, hc.cut(k=4).to_numpy(), cut_tree(linkage(Xs, method), n_clusters=4).ravel(), sep="\n")
+sim_scaled = pd.DataFrame(StandardScaler().fit_transform(Xs), columns=["x1", "x2"])
+sec12_5_3_hc_scaled = hc_fit(sp.hclust(sim_scaled, method="complete"), cut=False)

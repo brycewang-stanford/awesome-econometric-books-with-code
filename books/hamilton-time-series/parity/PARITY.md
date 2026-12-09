@@ -5,7 +5,29 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**89 ✅ · 2 ⚠️ · 2 ❌**
+**111 ✅ · 1 ⚠️ · 0 ❌**
+
+## ch01_difference_equations
+
+| Example | Result | Terms | Δb | Δse | N | Status | Note |
+|---|---|---:|---:|---:|---:|:-:|---|
+| `ex1_4_phi08` | Fit | 18 | 0 | 0 |  | ✅ |  |
+| `ex1_4_phim08` | Fit | 18 | 0 | 0 |  | ✅ |  |
+| `ex1_4_phi11` | Fit | 18 | 0 | 0 |  | ✅ |  |
+| `ex1_4_phim11` | Fit | 18 | 0 | 0 |  | ✅ |  |
+| `ex1_5_transitory` | Fit | 14 | 0 | 0 |  | ✅ |  |
+| `ex1_5_permanent` | Fit | 14 | 2.0e-16 | 0 |  | ✅ |  |
+| `ex1_15_a` | Fit | 17 | 0 | 0 |  | ✅ |  |
+| `ex1_15_b` | Fit | 17 | 0 | 0 |  | ✅ |  |
+
+## ch03_arma
+
+| Example | Result | Terms | Δb | Δse | N | Status | Note |
+|---|---|---:|---:|---:|---:|:-:|---|
+| `ex3_50_ma1` | Fit | 19 | 0 | 0 |  | ✅ |  |
+| `ex3_50_ma4` | Fit | 19 | 0 | 0 |  | ✅ |  |
+| `ex3_50_ar08` | Fit | 19 | 1.0e-15 | 0 |  | ✅ |  |
+| `ex3_50_arm08` | Fit | 19 | 1.0e-15 | 0 |  | ✅ |  |
 
 ## ch04_forecasting
 
@@ -19,6 +41,8 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex6_167_raw` | Fit | 258 | 3.6e-12 | 0 |  | ✅ |  |
+| `ex6_167_bartlett_growth` | Fit | 500 | 3.6e-15 | 0 |  | ✅ |  |
+| `ex6_167_bartlett_year` | Fit | 500 | 5.1e-14 | 0 |  | ✅ |  |
 | `ex6_167_daniell_level` | Fit | 271 | 6.9e-13 | 0 |  | ✅ |  |
 | `ex6_167_daniell_growth` | Fit | 271 | 1.3e-13 | 0 |  | ✅ |  |
 | `ex6_167_daniell_year` | Fit | 257 | 5.3e-13 | 0 |  | ✅ |  |
@@ -38,11 +62,18 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex14_410_ml` | Fit | 1 | 6.6e-07 | 1.0e-03 | 500 | ⚠️ | same estimate; Stata's vce(robust) after mlexp multiplies the sandwich by n/(n-1) = 500/499, sp.gmm does not, so the standard error differs by 1e-3 (relative) |
+| `ex14_410_ml` | Fit | 1 | 6.6e-07 | 8.7e-07 | 500 | ✅ |  |
 | `ex14_410_mom` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex14_410_gmm` | Fit | 1 | 3.2e-08 | 1.7e-07 | 500 | ✅ |  |
 | `ex14_410_gmm_J` | scalar | 1 | 9.6e-14 |  |  | ✅ |  |
 | `ex14_410_gamma` | Fit | 1 | 3.4e-10 | 1.4e-08 | 500 | ✅ |  |
+
+## ch15_long_memory
+
+| Example | Result | Terms | Δb | Δse | N | Status | Note |
+|---|---|---:|---:|---:|---:|:-:|---|
+| `ex15_448_gnp` | Fit | 4 | 3.3e-16 | 0 |  | ✅ |  |
+| `ex15_448_tbill` | Fit | 4 | 4.2e-15 | 0 |  | ✅ |  |
 
 ## ch17_unit_roots
 
@@ -129,9 +160,12 @@ relative differences over the terms of the example (constant included).
 | `ex21_660_F34` | scalar | 1 | 9.7e-15 |  |  | ✅ |  |
 | `ex21_660_F234` | scalar | 1 | 8.2e-15 |  |  | ✅ |  |
 | `ex21_660_TR2` | scalar | 1 | 5.9e-15 |  |  | ✅ |  |
-| `ex21_660_arch2` | Fit | 5 | 4.5e-01 | 6.5e-01 | 552 | ❌ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
-| `ex21_660_arch2_robust` | Fit | 5 | 4.5e-01 | 7.7e-01 | 552 | ❌ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
-| `ex21_660_arch2_ll` | scalar | 1 | 4.1e-03 |  |  | ⚠️ | StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary (alpha1 0.742, alpha2 0.258, log likelihood -207.353) |
+| `ex21_660_arch2_reg` | Fit | 5 | 1.7e-07 | 5.3e-05 | 551 | ✅ |  |
+| `ex21_660_arch2_reg_robust` | Fit | 5 | 1.7e-07 | 1.2e-04 | 551 | ⚠️ | estimates and log likelihood agree to 2e-7 and the OIM standard errors to 5e-5; the robust (sandwich) standard errors of the two mean coefficients differ by 1.2e-4 (the AR(1)-disturbance form agrees to 3e-5); not traced further |
+| `ex21_660_arch2_reg_ll` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
+| `ex21_660_arch2` | Fit | 5 | 1.2e-07 | 1.3e-05 | 552 | ✅ |  |
+| `ex21_660_arch2_robust` | Fit | 5 | 1.2e-07 | 2.7e-05 | 552 | ✅ |  |
+| `ex21_660_arch2_ll` | scalar | 1 | 5.1e-15 |  |  | ✅ |  |
 | `ex21_660_arch2_boundary` | Fit | 6 | 2.4e-07 | 0 |  | ✅ |  |
 | `ex21_660_gmm` | Fit | 5 | 6.9e-16 | 2.2e-10 | 549 | ✅ |  |
 

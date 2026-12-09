@@ -9,9 +9,8 @@ The examples of UCLA's textbook pages are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 185 of 188 results identical, 3 differ — two StatsPAI
-1.47.0 problems that are fixed on StatsPAI's main branch, where all 188
-are identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata: all 188 results identical (StatsPAI 1.48.0).** Full
+report: [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is [`PORTING.md`](PORTING.md).
 
 ## Run it
@@ -32,8 +31,8 @@ and `attnd` (`net install st0026_2, from(http://www.stata-journal.com/software/s
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 4 | [A randomized experiment: New York vouchers](ch04_vouchers.py) | [ipynb](notebooks/ch04_vouchers.ipynb) | [do](stata/ch04.do) | 4/4 ✅ |
-| 7 | [A cluster-randomized experiment: Success for All](ch07_sfa.py) | [ipynb](notebooks/ch07_sfa.ipynb) | [do](stata/ch07.do) | 17 ✅ · 2 ❌ |
-| 8 | [A natural experiment with survey weights: Dynarski](ch08_dynarski.py) | [ipynb](notebooks/ch08_dynarski.ipynb) | [do](stata/ch08.do) | 6 ✅ · 1 ❌ |
+| 7 | [A cluster-randomized experiment: Success for All](ch07_sfa.py) | [ipynb](notebooks/ch07_sfa.ipynb) | [do](stata/ch07.do) | 19/19 ✅ |
+| 8 | [A natural experiment with survey weights: Dynarski](ch08_dynarski.py) | [ipynb](notebooks/ch08_dynarski.ipynb) | [do](stata/ch08.do) | 7/7 ✅ |
 | 9 | [Regression discontinuity: Maimonides' rule](ch09_class_size.py) | [ipynb](notebooks/ch09_class_size.ipynb) | [do](stata/ch09.do) | 15/15 ✅ |
 | 10 | [Instrumental variables, 2SLS and 3SLS: Dee](ch10_dee.py) | [ipynb](notebooks/ch10_dee.ipynb) | [do](stata/ch10.do) | 30/30 ✅ |
 | 11 | [A lottery with imperfect compliance: Colombia](ch11_colombia.py) | [ipynb](notebooks/ch11_colombia.ipynb) | [do](stata/ch11.do) | 10/10 ✅ |
@@ -44,16 +43,6 @@ pages is reproduced except the two bootstrap standard errors of `atts`,
 which come from Stata's random numbers: here both programs use the same 50
 resamples drawn by NumPy, so the bootstrap standard errors are compared
 exactly instead.
-
-What the differences are:
-
-- ❌ `ex7_2`, `ex7_2_var`: **StatsPAI difference** — `sp.panel(method="re")`
-  fails on an intercept-only model (`wattack ~ 1`, Stata `xtreg wattack, re`)
-  with `ValueError: No objects to concatenate`. Fixed on StatsPAI main.
-- ❌ `ex8_4_lincom`: **StatsPAI difference** — `sp.lincom` refuses a survey
-  regression, whose result carries no covariance matrix. Fixed on StatsPAI
-  main. The same number is computed in 1.47.0 by reparametrising the model
-  (`ex8_4_reparam`, ✅).
 
 Decisions taken in the port:
 

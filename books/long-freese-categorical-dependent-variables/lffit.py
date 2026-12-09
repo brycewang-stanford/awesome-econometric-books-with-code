@@ -189,33 +189,29 @@ def lr(res) -> Fit:
     return tst(res.chi2, res.df, res.p_value)
 
 
-def fitstat_binary(model, y, xb, link="logit") -> Fit:
-    """SPost's ``fitstat, ic`` after ``logit`` / ``probit``, computed from the
-    StatsPAI fit: its log likelihoods and its linear prediction ``xb`` on the
-    estimation sample, outcome ``y`` (0/1)."""
-    from scipy import stats
-    y = np.asarray(y, float)
-    xb = np.asarray(xb, float)
-    n, k = len(y), len(model.params)
-    p = 1 / (1 + np.exp(-xb)) if link == "logit" else stats.norm.cdf(xb)
-    ll = strip_ll(model)
-    ll0 = float(model.model_info["ll_null"])
-    lrx2 = 2 * (ll - ll0)
-    r2_ml = 1 - np.exp(2 * (ll0 - ll) / n)
-    verr = np.pi ** 2 / 3 if link == "logit" else 1.0
-    vxb = np.var(xb, ddof=1)
-    yhat = (p > 0.5).astype(float)
-    correct = np.mean(yhat == y)
-    nmax = max(y.sum(), n - y.sum())
-    dev = -2 * ll
-    return scalars(
-        ll=ll, ll_0=ll0, lrx2=lrx2, r2_mf=1 - ll / ll0, r2_mfadj=1 - (ll - k) / ll0,
-        r2_ml=r2_ml, r2_cu=r2_ml / (1 - np.exp(2 * ll0 / n)), r2_mz=vxb / (vxb + verr),
-        r2_ef=1 - np.sum((y - p) ** 2) / np.sum((y - y.mean()) ** 2),
-        tjur=p[y == 1].mean() - p[y == 0].mean(), r2_ct=correct,
-        r2_ctadj=(correct * n - nmax) / (n - nmax), aic=dev + 2 * k, aicbyn=(dev + 2 * k) / n,
-        bic=dev + k * np.log(n), bic_dev=dev - (n - k) * np.log(n),
-        bic_p=-lrx2 + (k - 1) * np.log(n), Vystar=vxb + verr)
+# SPost's ``fitstat`` names, as the do-files export them, and the keys of
+# ``sp.fitstat`` (StatsPAI 1.48.0) they are read from.
+FITSTAT_KEYS = {"ll": "ll", "ll_0": "ll_0", "lrx2": "lr_chi2", "r2_mf": "r2_mcfadden",
+                "r2_mfadj": "r2_mcfadden_adj", "r2_ml": "r2_ml", "r2_cu": "r2_cu", "r2_mz": "r2_mz",
+                "r2_ef": "r2_efron", "tjur": "r2_tjur", "r2_ct": "r2_count", "r2_ctadj": "r2_count_adj",
+                "aic": "aic", "aicbyn": "aic_n", "bic": "bic", "bic_p": "bic_prime", "Vystar": "var_ystar"}
+FITSTAT_BINARY = ["ll", "ll_0", "lrx2", "r2_mf", "r2_mfadj", "r2_ml", "r2_cu", "r2_mz", "r2_ef", "tjur",
+                  "r2_ct", "r2_ctadj", "aic", "aicbyn", "bic", "bic_dev", "bic_p", "Vystar"]
+FITSTAT_ORDINAL = ["ll", "ll_0", "lrx2", "r2_mf", "r2_mfadj", "r2_ml", "r2_cu", "r2_mz", "r2_ct",
+                   "r2_ctadj", "aic", "bic", "Vystar"]
+
+
+def fitstat(model, keys=FITSTAT_BINARY) -> Fit:
+    """SPost's ``fitstat`` (``fitstat, ic`` after a binary model) from
+    ``sp.fitstat``. ``bic_dev``, the BIC on the deviance, is
+    deviance − df · ln N from the same table."""
+    import statspai as sp
+    s = sp.fitstat(model)
+    out = {}
+    for k in keys:
+        out[k] = (s["deviance"] - s["deviance_df"] * np.log(s["N"]) if k == "bic_dev"
+                  else s[FITSTAT_KEYS[k]])
+    return scalars(**out)
 
 
 def at_means(model, data, cols, at=None, sample=None, **kw):
@@ -259,9 +255,8 @@ def cuts(model) -> Fit:
 
 
 # --------------------------------------------------------------------------
-# Ordered and generalized ordered models (ch07). StatsPAI's ``margins_at``
-# fails after ``ologit`` when the formula has ``I()`` or ``C()`` terms and
-# ``sp.predictions`` / ``sp.avg_comparisons`` refuse ologit, so SPost's
+# Ordered and generalized ordered models (ch07). Written for StatsPAI 1.47.0,
+# whose ``sp.predictions`` / ``sp.avg_comparisons`` refused ologit: SPost's
 # predictions and changes are computed here from the StatsPAI estimates and
 # their covariance matrix: Pr(y = j | x) from the fitted parameters, standard
 # errors by the delta method with a numerical gradient, as ``margins`` does.
@@ -410,12 +405,12 @@ def eq_fit(model, eqs, terms) -> Fit:
 
 class Count(Ordinal):
     """Rates and Pr(y = k | x) of StatsPAI count models, from their estimates,
-    with the delta-method tools of ``Ordinal`` (``margins, predict(pr(k))``,
-    which StatsPAI's ``margins`` does not offer after count models).
+    with the delta-method tools of ``Ordinal`` (``margins, predict(pr(k))``;
+    written for StatsPAI 1.47.0, whose ``margins`` did not offer it).
 
-    kind: ``poisson`` / ``nbreg`` (parameters ``_cons``, regressors; for
-    ``nbreg`` ln(alpha) is appended with its standard error, the covariance
-    with the coefficients taken as zero, as StatsPAI reports it), ``zip`` /
+    kind: ``poisson`` / ``nbreg`` (parameters ``Intercept``, regressors; for
+    ``nbreg`` ln(alpha) is appended, with the joint covariance that StatsPAI
+    1.48.0 stores in ``data_info["var_cov_full"]``), ``zip`` /
     ``zinb`` (``const``, regressors, ``inflate_*``, ``ln_alpha``) or
     ``hurdle`` (``hurdle_*`` a logit for a positive count, ``count_*`` a
     zero-truncated negative binomial, ``ln_alpha``)."""
@@ -425,19 +420,18 @@ class Count(Ordinal):
         try:
             V = model.vcov()
             V = pd.DataFrame(V.loc[p.index, p.index] if hasattr(V, "loc") else V, index=p.index, columns=p.index)
-        except Exception:   # sp.zip_model / sp.zinb / sp.hurdle store no covariance matrix
+        except Exception:   # no covariance matrix under these names: predictions without SEs
             V = pd.DataFrame(np.nan, index=p.index, columns=p.index)
         if kind == "nbreg":
             p["lnalpha"] = np.log(model.model_info["dispersion"])
-            V = V.reindex(index=p.index, columns=p.index, fill_value=0.0)
-            V.loc["lnalpha", "lnalpha"] = model.model_info["se_lnalpha"] ** 2
+            V = model.data_info["var_cov_full"].rename(index={"ln_alpha": "lnalpha"}, columns={"ln_alpha": "lnalpha"})
+            V = V.loc[p.index, p.index]
         self.names, self.theta, self.V = list(p.index), p.to_numpy().copy(), V.to_numpy(float)
         self.cols, self.kind, self.prep, self.link = list(cols), kind, None, "log"
         icols = list(inflate if inflate is not None else cols)
         ix = lambda names: [self.names.index(n) for n in names]
         if kind in ("poisson", "nbreg"):
-            cons = "_cons" if "_cons" in self.names else "Intercept"   # renamed after 1.47
-            self.mu_idx = ix([cons] + self.cols)
+            self.mu_idx = ix(["Intercept"] + self.cols)
         elif kind in ("zip", "zinb"):
             self.mu_idx = ix(["const"] + self.cols)
             self.g_idx = ix(["inflate_const"] + [f"inflate_{c}" for c in icols])

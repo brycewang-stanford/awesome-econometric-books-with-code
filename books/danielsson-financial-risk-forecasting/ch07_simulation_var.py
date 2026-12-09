@@ -25,7 +25,7 @@
 # book, but NumPy's generator) and Stata reads the same numbers, so the two
 # sides compute the same simulation and are compared exactly. The book's own
 # printed numbers differ from these by simulation noise. StatsPAI has no
-# option-pricing or simulation-VaR function; these listings are NumPy.
+# option-pricing function; these listings are NumPy.
 #
 # **Not covered.** Listings 7.1 and 7.3 (a plot and printing random numbers)
 # and the density plots of Listings 7.9 and 7.15.

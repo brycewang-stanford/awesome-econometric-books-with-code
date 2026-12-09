@@ -25,7 +25,9 @@
 # | `arima(..., seasonal=list(order=c(P,D,Q), period=s))` | `seasonal_order=(P, D, Q, s)` | `sarima(P,D,Q,s)` |
 # | `arima(..., xreg=z)` | `exog=z` | `arima x z, ...` |
 # | `predict(m, h)` | `.forecast(h)` | `predict ..., y dynamic()` and `mse` |
+# | `arima(x, order=c(3,0,0), fixed=c(NA,0,NA,NA))` | `sp.arima(x, order=([1, 3], 0, 0))` | `arima x, ar(1 3)` |
 # | `adfTest(x, lags, type)` (fUnitRoots) | `sp.unitroot(test="adf", lags=, trend=)` | `dfuller x, lags() [trend]` |
+# | `fdGPH(x)` (fracdiff) | `sp.gph(x)` | `regress` of the log periodogram (Mata `fft()`) |
 # | `lm(y ~ x)` | `sp.regress` | `regress` |
 #
 # Every ARIMA model is fitted by exact maximum likelihood (R's default
@@ -35,31 +37,30 @@
 # reports: `sp.arima(vce="oim")` (its default is OPG) and Stata's
 # `arima, vce(oim)`.
 #
-# **Subset ARMA models.** `sp.arima` takes the orders as integers: it cannot
-# fit an AR(3) with the lag-2 coefficient fixed at zero or an MA(9) with
-# lags 1, 3 and 9 only (R's `fixed=`; Stata `ar(1 3)`, `ma(1 3 9)`). Those
-# three models are fitted with statsmodels' `SARIMAX` (on which `sp.arima`
-# runs), the mean entered as a regressor, and checked against Stata the
-# same way.
+# **Subset ARMA models.** R's `fixed=` with zeros (an AR(3) without the
+# lag-2 term, an MA(9) with lags 1, 3 and 9 only) is a list of lags in
+# `sp.arima` (StatsPAI 1.48.0): `order=([1, 3], 0, 0)`, `order=(0, 0, [1,
+# 3, 9])`; Stata `ar(1 3)`, `ma(1 3 9)`.
 #
-# **Not covered.** `eacf` (package TSA) and the long-memory estimates
-# (`fdGPH`, `fracdiff`): neither StatsPAI nor Stata has them. Plots.
+# **Not covered.** `eacf` (package TSA): StatsPAI 1.48.0 has it
+# (`sp.eacf`), but Stata has no extended ACF to check it against. The
+# ARFIMA(1,d,1) of the long-memory section (`fracdiff(ew,nar=1,nma=1)`):
+# `sp.arfima(x, ar=1, ma=1)` is Stata's exact-likelihood `arfima`, but on
+# these 9,845 returns its Durbin–Levinson recursion (a Python loop, 0.34 s
+# per likelihood evaluation) gave no result in an hour, too long for a
+# chapter script. Plots.
 #
 # Original code for this chapter: [`backtest.r`](original/backtest.r) and
 # [`ch2rscripts.txt`](original/ch2rscripts.txt)
 # ([sources and licence](original/README.md)).
 
 # %%
-import warnings
-
 import numpy as np
 import pandas as pd
 import statspai as sp
 from scipy import stats
-from statsmodels.tools.sm_exceptions import ConvergenceWarning
-from statsmodels.tsa.statespace.sarimax import SARIMAX
 from ts_data import read
-from tsfit import Fit, scalars, arima_fit, sm_fit, fcast_fit, lb
+from tsfit import Fit, scalars, arima_fit, fcast_fit, lb
 
 PARITY_NOTES = {
     "sec2_8_dec_sar": "estimates match; observed-information standard errors from two numerical Hessians "
@@ -76,28 +77,6 @@ def corrgram_fit(x, lags, pac=False) -> Fit:
     if pac:
         out.update({f"pac{k}": v for k, v in zip(range(1, lags + 1), cg["PAC"])})
     return scalars(**out)
-
-
-def sarimax(y, order, exog=None, seasonal_order=(0, 0, 0, 0), mean=True):
-    """Exact ML, observed-information (Hessian) standard errors, the mean as a regressor (statsmodels)."""
-    y = np.asarray(y, float)
-    X = np.ones((len(y), 1)) if mean else None
-    names = ["const"] if mean else []
-    if exog is not None:
-        X = np.column_stack([exog] + ([X] if X is not None else []))
-        names = ["x1"] + names
-    m = SARIMAX(pd.Series(y), exog=None if X is None else pd.DataFrame(X, columns=names), order=order,
-                seasonal_order=seasonal_order, trend="n")
-    r = m.fit(disp=False, method="lbfgs", maxiter=2000, cov_type="none",
-              optim_score="harvey", optim_complex_step=False)
-    # L-BFGS stops early (1e-4 relative); BFGS from there reaches the maximum
-    # cov_type="approx": the Hessian by complex-step differences (statsmodels' "oim" is Harvey's
-    # approximation to it). BFGS reports that it cannot meet gtol=1e-12
-    # exactly: the warning is silenced, the estimates are at the maximum.
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", ConvergenceWarning)
-        return m.fit(start_params=r.params, disp=False, method="bfgs", gtol=1e-12, maxiter=2000,
-                     cov_type="approx")
 
 
 # %% [markdown]
@@ -200,9 +179,9 @@ sec2_4_vw_ar3_lb = lb(vw_ar3.residuals, 12, model_df=3)
 print(vw_ar3.summary(), sec2_4_vw_ar3_phi0, sec2_4_vw_ar3_lb, sep="\n")
 
 # %%
-vw_ar13 = sarimax(vw, ([1, 3], 0, 0))
-sec2_4_vw_ar13 = sm_fit(vw_ar13)
-sec2_4_vw_ar13_lb = lb(vw_ar13.resid, 12, model_df=2)
+vw_ar13 = sp.arima(vw, order=([1, 3], 0, 0), vce="oim")
+sec2_4_vw_ar13 = arima_fit(vw_ar13)
+sec2_4_vw_ar13_lb = lb(vw_ar13.residuals, 12, model_df=2)
 print(sec2_4_vw_ar13.summary(), sec2_4_vw_ar13_lb, sep="\n")
 
 # %% [markdown]
@@ -219,18 +198,15 @@ print(sec2_4_vw_ar13.summary(), sec2_4_vw_ar13_lb, sep="\n")
 ew = m3d.ewrtn.to_numpy()
 ew_ma9 = sp.arima(ew, order=(0, 0, 9), vce="oim")
 sec2_5_ew_ma9 = arima_fit(ew_ma9)
-ew_ma139 = sarimax(ew, (0, 0, [1, 3, 9]))
-sec2_5_ew_ma139 = sm_fit(ew_ma139)
-sec2_5_ew_ma139_lb = lb(ew_ma139.resid, 12, model_df=3)
+ew_ma139 = sp.arima(ew, order=(0, 0, [1, 3, 9]), vce="oim")
+sec2_5_ew_ma139 = arima_fit(ew_ma139)
+sec2_5_ew_ma139_lb = lb(ew_ma139.residuals, 12, model_df=3)
 print(sec2_5_ew_ma9.summary(), sec2_5_ew_ma139.summary(), sec2_5_ew_ma139_lb, sep="\n\n")
 
 # %%
-ew_986 = sarimax(ew[:986], (0, 0, [1, 3, 9]))
-sec2_5_ew_986 = sm_fit(ew_986)
-fc = ew_986.get_forecast(10, exog=np.ones((10, 1)))
-names = [f"f{j}" for j in range(1, 11)]
-sec2_5_ew_forecast = Fit(pd.Series(fc.predicted_mean.to_numpy(), index=names),
-                         pd.Series(fc.se_mean.to_numpy(), index=names))
+ew_986 = sp.arima(ew[:986], order=(0, 0, [1, 3, 9]), vce="oim")
+sec2_5_ew_986 = arima_fit(ew_986)
+sec2_5_ew_forecast = fcast_fit(ew_986.forecast(10))
 print(sec2_5_ew_forecast)
 
 # %% [markdown]
@@ -350,6 +326,27 @@ sec2_9_c3_ma1 = arima_fit(c3_ma1)
 c3 = chg.c3.to_numpy()
 sec2_9_rsq = float((np.sum(c3 ** 2) - np.sum(np.asarray(c3_ma1.residuals) ** 2)) / np.sum(c3 ** 2))
 print(sec2_9_levels.summary(), sec2_9_changes.summary(), c3_ma1.summary(), sec2_9_rsq, sep="\n")
+
+# %% [markdown]
+# ## 2.10 — Long memory: absolute daily returns of the value-weighted index (`d-ibm3dx7008.txt`)
+#
+# ```r
+# ew=abs(da$vwretd); m3=fdGPH(ew)
+# ```
+#
+# `fdGPH` is the Geweke–Porter-Hudak regression of the log periodogram at
+# the first `m = n^0.5` Fourier frequencies on `ln(4 sin^2(lambda / 2))`;
+# `d` is minus its slope: `sp.gph(x)`. Stata has no GPH command; the
+# do-file computes the periodogram in Mata and runs the same `regress`. The
+# regression standard error divides by m − 2 (`regress`'s), where fracdiff
+# divides by m − 1; the asymptotic one is `pi / sqrt(6 sum (z - mean z)^2)`
+# on both sides.
+
+# %%
+vwa = np.abs(read("d-ibm3dx7008").vwretd.to_numpy())
+gph = sp.gph(vwa)
+sec2_10_gph = scalars(d=gph.d, se_reg=gph.se_regression, se_asy=gph.se_asymptotic, m=gph.m)
+print(gph)
 
 # %% [markdown]
 # ## 2.11 — Model comparison by back-testing: growth of US real GDP (`q-gdpc96.txt`)

@@ -12,8 +12,8 @@ against Stata 18, one number at a time.
 
 **Parity with Stata: 23 of 24 results identical, 0 within 1e-2, 1 differs
 (the cross-validated MSE of an ARIMA(5,1,1)(0,1,1)₁₂ whose likelihood has
-several local maxima; on one of the nine windows `sp.arima` stops short of
-Stata's maximum).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+several local maxima; on five of the nine windows Stata's `arima` stops at a
+lower maximum than `sp.arima`).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **What is compared.** The book's estimators are Super Learner ensembles and
 TMLE (sl3, tmle3, tmle3mopttx, tmle3shift, tmle3mediate). Their folds and
@@ -82,13 +82,13 @@ What each chapter checks:
 What the difference is:
 
 - ❌ `ex5_5_m2`: the ARIMA(5,1,1)(0,1,1)₁₂ likelihood has several local
-  maxima on these short windows. Folds 2–4, 7 and 9 match to 1e-6. Fold 1:
-  the same log likelihood (58.0102) on a flat ridge with the seasonal MA at
-  −1. Folds 5 and 6: Stata stops at a lower maximum (160.623 against
-  StatsPAI's 160.902; 189.522 against 189.555). Fold 8: **StatsPAI
-  difference**, `sp.arima` stops 0.004 below Stata's maximum (250.978
-  against 250.982). The ARIMA(0,1,1)(0,1,1)₁₂ model (`ex5_5`) matches on
-  every fold.
+  maxima on these short windows. Folds 2–4 match to 1e-6. Fold 1: the same
+  log likelihood (58.0102) on a flat ridge with the seasonal MA at −1.
+  Folds 5–9: Stata's `arima` stops at lower maxima than `sp.arima` 1.48.0
+  (log likelihood 160.623 against 160.902, 189.522 against 189.571,
+  220.088 against 220.218, 250.982 against 251.206, 278.775 against
+  279.143), so the forecasts differ. Not a StatsPAI error. The
+  ARIMA(0,1,1)(0,1,1)₁₂ model (`ex5_5`) matches on every fold.
 
 ## Where the StatsPAI code needed care
 
@@ -102,7 +102,7 @@ What the difference is:
 | `arima()` (CSS-ML) | `sp.arima(...)`; Stata `arima ..., technique(nr)` with tight tolerances | exact ML on both sides |
 | `tmle_shift()` with `haldensify` | `sp.lmtp(..., shift=lambda a: a + δ)` with its default logistic learners | same parameter, density ratio by classification instead of a HAL density |
 | `tmle_NIE()`, `tmle_NDE()` | `sp.mediation_decompose(..., inference="analytical")` | no efficient mediation estimator; a linear-model decomposition is added instead |
-| `sp.lmtp(outcome_learner=LogisticRegression())` | leave `outcome_learner` unset | a classifier's `.predict` returns labels, and the estimate becomes 0 or 1 (see the notes on StatsPAI) |
+| `sp.lmtp(outcome_learner=LogisticRegression())` | leave `outcome_learner` unset | StatsPAI 1.47.0 used a classifier's labels as probabilities; 1.48.0 uses the positive-class probability, so a classifier now works too |
 | Stata `logit` with a perfect predictor | `replace g = 0 if missing(g)` before the TMLE | Stata drops the 18 rows; R and `sp.logit` keep them with g ≈ 0, bounded to 0.025 |
 
 ## Not covered
@@ -112,9 +112,11 @@ No StatsPAI counterpart (listed in the notes on StatsPAI):
 - **Ch. 5**: the leave-one-out, Monte Carlo and bootstrap fold displays
   (random index sets with nothing to estimate). The random-forest CV runs with
   scikit-learn and is printed only.
-- **Ch. 6**: variable importance (`importance()`), screeners, learner
-  pipelines, the discrete Super Learner and other meta-learners; the
-  ensemble's weights, CV risks and counterfactual means are printed only.
+- **Ch. 6**: variable importance (`importance()`), screeners and learner
+  pipelines. The ensemble (NNLS) and the discrete Super Learner
+  (`sp.super_learner(meta="nnls" | "discrete")`) are fitted, and their
+  weights, CV risks and counterfactual means printed only: Stata has no
+  Super Learner.
 - **Ch. 7**: the Super Learner TMLE is printed only; the manual
   `Targeted_Likelihood` steps give the same numbers as the spec-based fit.
 - **Ch. 8**: every tmle3mopttx fit (the blip rule with its Super Learners,

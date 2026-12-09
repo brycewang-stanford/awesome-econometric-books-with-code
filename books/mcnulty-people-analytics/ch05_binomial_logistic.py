@@ -21,7 +21,7 @@
 # |---|---|---|
 # | `glm(promoted ~ sales, family = "binomial")` | `sp.logit("promoted ~ sales", d)` | `logit promoted sales` |
 # | `glm("promoted ~ .", data = makedummies(salespeople))` | `sp.logit("promoted ~ sales + customer_rate + C(performance)", d)` | `logit promoted i.performance sales customer_rate` |
-# | `DescTools::PseudoR2(..., c("McFadden", "CoxSnell", "Nagelkerke", "Tjur"))` | `mpfit.pseudo_r2` from `.diagnostics` (StatsPAI reports McFadden only) | `e(r2_p)`, `e(ll)`, `e(ll_0)` |
+# | `DescTools::PseudoR2(..., c("McFadden", "CoxSnell", "Nagelkerke", "Tjur"))` | `sp.fitstat(...)` (`r2_mcfadden`, `r2_ml`, `r2_cu`, `r2_tjur`) | `e(r2_p)`, `e(ll)`, `e(ll_0)` |
 # | `generalhoslem::logitgof(y, fitted(m))` | `sp.logit_gof(m, groups=10)` | `estat gof, group(10)` |
 # | `AIC(m)` | `.diagnostics["AIC"]` | `estat ic` |
 # | `predict(m, new_data, type = "response")` | `.predict(new_data)` | `predict, pr` |
@@ -41,7 +41,7 @@ import numpy as np
 import pandas as pd
 
 import statspai as sp
-from mpfit import pseudo_r2, salespeople, scalars
+from mpfit import salespeople, scalars
 
 d = salespeople()
 print(len(d))
@@ -90,15 +90,14 @@ print(ex5_3.summary())
 # DescTools::PseudoR2(simpler_model, which = c("McFadden", "CoxSnell", "Nagelkerke", "Tjur"))
 # ```
 #
-# StatsPAI reports McFadden's pseudo-R² and both log likelihoods; the
-# other three are computed from them (and, for Tjur's, from the fitted
-# probabilities).
+# `sp.fitstat` gives the measures of SPost's `fitstat`: Cox–Snell is
+# its maximum-likelihood R² (`r2_ml`), Nagelkerke its Cragg–Uhler R²
+# (`r2_cu`), and Tjur's D is `r2_tjur`.
 
 # %%
-dg = ex5_3.diagnostics
-ex5_4 = scalars(**pseudo_r2(dg["Log-Likelihood"], dg["Log-Lik. (null)"], len(d),
-                            y=d.promoted, p=ex5_3.fitted_values()))
-print(dg["Pseudo R-squared"])
+fs = sp.fitstat(ex5_3)
+print(fs)
+ex5_4 = scalars(mcfadden=fs["r2_mcfadden"], coxsnell=fs["r2_ml"], nagelkerke=fs["r2_cu"], tjur=fs["r2_tjur"])
 ex5_4
 
 # %% [markdown]

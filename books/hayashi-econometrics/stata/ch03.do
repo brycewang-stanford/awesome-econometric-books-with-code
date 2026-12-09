@@ -37,6 +37,9 @@ ivregress gmm log_wage (education iq_score = `Z') `X'
 pex ex3_1_gmm_s
 estat overid
 psc ex3_1_c `j1' - r(HansenJ)
+* Hayashi's C (both J statistics with the full model's S): ivreg2 (SSC), orthog()
+ivreg2 log_wage education (iq_score = `Z') `X', gmm2s robust orthog(education)
+psc ex3_1_c_orthog e(cstat)
 
 local V experience tenure southern_residence lives_metro age age2 married
 regress log_wage education `V'

@@ -1,7 +1,7 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 27: semiparametric
 * regression -- Stata reference run of mus227semipar.do. The 5% sample is
-* drawn by mus_data.py. npregress series, semipar, sls, the bootstraps and
-* graphs are left out.
+* drawn by mus_data.py. semipar, sls, the bootstraps and graphs are left
+* out.
 clear all
 do mus_setup.do
 parity_open ch27
@@ -28,6 +28,14 @@ psum sec27_3_ll243 m_ll243
 npregress kernel earnings hours, kernel(epan2) estimator(constant) noderivatives meanbwidth(243, copy)
 predict double m_lc243
 psum sec27_3_lc243 m_lc243
+
+* 27.4  Series regression: cubic spline, knots by cross-validation
+npregress series earnings hours, spline criterion(cv)
+psc sec27_4_series_knots e(order)
+predict double yhatnpseries
+psum sec27_4_series_fit yhatnpseries
+margins, at(hours=(1000(1000)3000))
+pmg sec27_4_series_at
 
 * 27.5  The partially linear design: OLS with the correct quadratic
 import delimited using "$mus/sim_ch14_semi.csv", clear asdouble

@@ -50,9 +50,14 @@ def plot_frd(out, xlab):
 
 
 def rd_fuzzy(df, y, x, d):
-    r = sp.rdrobust(df, y, x, fuzzy=d)
+    # rdrobust_version="4.1.1": the conventions of Stata's rdrobust 11.1.1;
+    # the book's R rdrobust 4.0.0 (StatsPAI's default) is printed for reference
+    r = sp.rdrobust(df, y, x, fuzzy=d, rdrobust_version="4.1.1")
     c, b = r.detail.iloc[0], r.detail.iloc[1]
     print(r.detail[["method", "estimate", "se"]])
+    r0 = sp.rdrobust(df, y, x, fuzzy=d)
+    print("rdrobust 4.0.0 (the book's): h =", r0.model_info["bandwidth_h"])
+    print(r0.detail[["method", "estimate", "se"]])
     return scalars(est=c["estimate"], est_bc=b["estimate"], se=c["se"], se_robust=b["se"],
                    h=r.model_info["bandwidth_h"])
 
@@ -92,14 +97,8 @@ plot_frd(it, "bandwidth h")
 sec24_3_italy_rdrobust = rd_fuzzy(italy, "outcome", "rv0", "D")
 
 # %% [markdown]
-# `sp.rdrobust` agrees with R's `rdrobust` 4.0.0 (the book's) to 1e-9 on both
-# data sets. Stata's `rdrobust` 11.1.1 selects a slightly different bandwidth
-# on the Italian data (h = 0.280790 against 0.280772), so its estimates differ
-# in the fifth digit.
-
-# %%
-PARITY_NOTES = {
-    "sec24_3_italy_rdrobust": "rdrobust versions: Stata rdrobust 11.1.1 selects h = 0.280790, "
-    "R rdrobust 4.0.0 (the book) and sp.rdrobust h = 0.280772 and agree with each other to 1e-9 "
-    "(-0.148562 / -0.155331, se 0.100586 / 0.120549); Stata -0.148577 / -0.155356.",
-}
+# With `rdrobust_version="4.1.1"`, `sp.rdrobust` follows Stata's `rdrobust`
+# 11.1.1. R's `rdrobust` 4.0.0, the book's, selects a slightly different
+# bandwidth on the Italian data (h = 0.280772 against 0.280790), so the
+# book's estimates differ from Stata's in the fifth digit; StatsPAI's
+# default (`"4.0.0"`) reproduces the book's to 1e-9.

@@ -31,4 +31,10 @@ foreach v in cort3 cort4 thal1 thal2 cere1 cere2 {
     pspec `v', id(ex6_5_`v')
 }
 
+* Examples 6.7, 6.9 and 6.10 -- ARMA spectra (arma.spec): psdensity after arima
+* with the coefficients fixed by constraints, 500 frequencies (parmaw.ado)
+parmaw ex6_7_wn, lags(500) what(spec)
+parmaw ex6_9_ma, ma(.5) lags(500) what(spec)
+parmaw ex6_10_ar, ar(1 -.9) lags(500) what(spec)
+
 parity_close

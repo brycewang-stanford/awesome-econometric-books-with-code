@@ -63,7 +63,7 @@ print(t.summary())
 ex16_3_tobit = tfit(t, xh)
 ex16_3_sigma = float(t.model_info["sigma"])
 ex16_3_ll = t.model_info["log_likelihood"]
-xb = t.params["const"] + sum(t.params[v] * mroz[v] for v in xh)
+xb = t.params["Intercept"] + sum(t.params[v] * mroz[v] for v in xh)
 s = ex16_3_sigma
 mroz["yhat"] = norm.cdf(xb / s) * xb + s * norm.pdf(xb / s)
 ex16_3_fit = sp.regress("hours ~ yhat", data=mroz)

@@ -8,9 +8,8 @@ programs for the examples of Chapters 2–7 are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 261 of 272 results identical, 6 within 1e-2, 5 differ
-(each one explained: 4 are StatsPAI GARCH problems, 1 is only the
-observation count of a differenced ARIMA).** Full report:
+**Parity with Stata (StatsPAI 1.48.0): 282 of 289 results identical, 7
+within 1e-2, none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -30,8 +29,8 @@ page of the RATS program they follow: `sec3_158_garch_t` is the t-GARCH of
 
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
-| 2 | [Stationary time-series models](ch02_stationary_models.py) | [ipynb](notebooks/ch02_stationary_models.ipynb) | [do](stata/ch02.do) | 52 ✅ · 2 ⚠️ · 1 ❌ |
-| 3 | [Modeling volatility](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 37 ✅ · 4 ⚠️ · 4 ❌ |
+| 2 | [Stationary time-series models](ch02_stationary_models.py) | [ipynb](notebooks/ch02_stationary_models.ipynb) | [do](stata/ch02.do) | 56/56 ✅ |
+| 3 | [Modeling volatility](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 54 ✅ · 7 ⚠️ |
 | 4 | [Models with trend (unit roots)](ch04_trends_unit_roots.py) | [ipynb](notebooks/ch04_trends_unit_roots.ipynb) | [do](stata/ch04.do) | 56/56 ✅ |
 | 5 | [Multiequation time-series models](ch05_multiequation.py) | [ipynb](notebooks/ch05_multiequation.ipynb) | [do](stata/ch05.do) | 28/28 ✅ |
 | 6 | [Cointegration and error-correction models](ch06_cointegration.py) | [ipynb](notebooks/ch06_cointegration.ipynb) | [do](stata/ch06.do) | 35/35 ✅ |
@@ -49,36 +48,34 @@ observations. Everything else (least squares, VARs, Johansen, unit-root
 and threshold regressions, nonlinear least squares) is the book's
 computation.
 
-What the differences are:
+What the differences are (all 7 ⚠️ in Chapter 3, GARCH models):
 
-- **StatsPAI 1.47 (3 ❌, fixed on StatsPAI main).** The observed-information
-  standard errors of `sp.garch` on daily log returns of the euro, pound and
-  franc (ω about 1e-7) are off by up to 15%: the numerical-Hessian step is
-  not scaled to ω. Estimates and log likelihoods match; on returns × 100
-  the standard errors match Stata's.
-- **StatsPAI by design (1 ❌).** The t-TARCH of page 158: `sp.garch(model="gjr")`
-  keeps α ≥ 0 and stops on the boundary (log likelihood −4528.10, with a
-  warning); Stata's unconstrained maximum has α = −0.022 (−4524.62).
-- **Convention (1 ❌).** The seasonal ARIMA of M1 (page 98): estimates,
-  standard errors and log likelihood match; `sp.arima`'s `n` counts the 212
-  undifferenced observations, Stata's `e(N)` the 207 used (StatsPAI main
-  adds `n_used`).
-- **Within 1e-2 (6 ⚠️).** Statistics built on the residuals or forecasts of
-  the subset ARMA models (statsmodels and Stata start the filter slightly
-  differently); EGARCH standard errors from two numerical Hessians (4e-3);
-  an ARCH(12) coefficient of 0.00026 that the likelihood hardly pins down.
+- **Numerical Hessians (5 ⚠️).** The GARCH-in-mean, TARCH and EGARCH of
+  the oil price (MA(1) mean), and the t-TARCH and t-EGARCH of the NYSE
+  returns: log likelihoods equal, estimates within 2e-5, standard errors
+  within 5e-4 (4e-3 for the t-EGARCH). `sp.garch` takes numerical
+  derivatives for these models, Stata its own.
+- **A coefficient near zero (1 ⚠️).** The ARCH(12) of the NYSE returns:
+  log likelihoods equal to 1e-12; the largest difference (7e-4) is in
+  α1 = 0.00026, which the likelihood hardly pins down.
+- **Derived (1 ⚠️).** The Engle–Ng sign-bias regression on the IGARCH
+  standardised residuals: a coefficient of −0.0075 differs by 1.1e-4.
 
-Not covered (listed in each chapter's first cell): subset ARMA models are
-fitted with statsmodels' `SARIMAX`, because `sp.arima` 1.47 takes integer
-orders only (they are checked against Stata all the same); GARCH models with
-moving-average terms in the mean, IGARCH, variance regressors and
-multivariate GARCH (CCC, DCC, VECH, BEKK) and its volatility impulse
-responses (no StatsPAI counterpart); transfer-function models with rational
-lags; HEGY and Perron tests with an unknown break as packaged procedures
-(their regressions are covered); Bai–Perron multiple breaks (shown, not
-compared: no Stata command); the threshold bootstrap and the Monte Carlo
-impulse-response bands; the Enders–Granger example of page 464 (wrong data
-on the site); simulations, the neural network and plots.
+The t-TARCH of page 158 has α = arch + tarch = −0.022 at Stata's maximum;
+`sp.garch(constraints="positive_variance")` drops the default α ≥ 0 and
+reaches it.
+
+Not covered (listed in each chapter's first cell): the spread's ARCH(2),
+GARCH(2, 1) and GARCH(1, 2) of page 136 (Stata does not converge, or stops
+at a lower local maximum than `sp.garch`); variance regressors (`sp.garch`
+1.48.0 puts regressors in the mean only) and multivariate GARCH (CCC, DCC,
+VECH, BEKK) with its volatility impulse responses (no StatsPAI
+counterpart); transfer-function models with rational lags; HEGY and Perron
+tests with an unknown break as packaged procedures (their regressions are
+covered); Bai–Perron multiple breaks (shown, not compared: no Stata
+command); the threshold bootstrap and the Monte Carlo impulse-response
+bands; the Enders–Granger example of page 464 (wrong data on the site);
+simulations, the neural network and plots.
 
 ## Data
 

@@ -27,6 +27,13 @@ pex ex18_4
 dfuller lgdp, trend lags(1)
 pnum ex18_4_adf statistic r(Zt)
 psc ex18_4_adf_pval r(p)
+* dfuller, regress prints the ADF regression but leaves no e(b): the same regression,
+* with dfuller's trend (the time variable minus its minimum)
+dfuller lgdp, trend lags(1) regress
+quietly summarize year
+generate long _trend = year - r(min)
+regress D.lgdp L.lgdp LD.lgdp _trend
+pex ex18_4_adf_reg
 
 * ---- spurious regression: the saved draws, closed-form simple regression
 mata:

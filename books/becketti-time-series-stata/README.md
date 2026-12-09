@@ -7,8 +7,8 @@ Sean Becketti, *Introduction to Time Series Using Stata*, revised edition
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 329 of 335 results identical, 4 within 1e-2, 2 differ
-(each one explained; one is a StatsPAI difference).** Full report:
+**Parity with Stata (StatsPAI 1.48.0): 380 of 391 results identical, 7
+within 1e-2, 4 differ (each one explained).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -42,12 +42,12 @@ with the data and are used as they are.
 | 1 | [Just enough Stata](ch01_just_enough_stata.py) | juststata-1, -2, -3, -5 | [ipynb](notebooks/ch01_just_enough_stata.ipynb) | [do](stata/ch01.do) | 14/14 ✅ |
 | 2 | [Just enough statistics](ch02_just_enough_statistics.py) | juststata-4 | [ipynb](notebooks/ch02_just_enough_statistics.ipynb) | [do](stata/ch02.do) | 16/16 ✅ |
 | 3 | [Filtering time-series data](ch03_filtering.py) | filter-1, -3, -4 | [ipynb](notebooks/ch03_filtering.ipynb) | [do](stata/ch03.do) | 22 ✅ · 3 ⚠️ |
-| 4 | [A first pass at forecasting](ch04_first_forecasts.py) | forecast-1, -1a; HW of gdp-1, -4 | [ipynb](notebooks/ch04_first_forecasts.ipynb) | [do](stata/ch04.do) | 13 ✅ · 1 ⚠️ |
+| 4 | [A first pass at forecasting](ch04_first_forecasts.py) | forecast-1, -1a, -2b; HW of gdp-1, -4 | [ipynb](notebooks/ch04_first_forecasts.ipynb) | [do](stata/ch04.do) | 16 ✅ · 2 ⚠️ · 1 ❌ |
 | 5 | [Autocorrelated disturbances](ch05_autocorrelated_disturbances.py) | ar1-1, ar1-mdl1..3 | [ipynb](notebooks/ch05_autocorrelated_disturbances.ipynb) | [do](stata/ch05.do) | 39/39 ✅ |
 | 6 | [Univariate time-series models](ch06_univariate_models.py) | bj-1, gdp-1..4 | [ipynb](notebooks/ch06_univariate_models.ipynb) | [do](stata/ch06.do) | 36/36 ✅ |
-| 7 | [Modeling time-series volatility](ch07_volatility.py) | garch-1..3 | [ipynb](notebooks/ch07_volatility.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
-| 8 | [Vector autoregressions](ch08_vector_autoregressions.py) | var-1..9, fig95 | [ipynb](notebooks/ch08_vector_autoregressions.ipynb) | [do](stata/ch08.do) | 71/71 ✅ |
-| 9 | [Models of nonstationary time series](ch09_cointegration.py) | coint-1..4 | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 102 ✅ · 2 ❌ |
+| 7 | [Modeling time-series volatility](ch07_volatility.py) | garch-1..3 | [ipynb](notebooks/ch07_volatility.ipynb) | [do](stata/ch07.do) | 26 ✅ · 2 ⚠️ |
+| 8 | [Vector autoregressions](ch08_vector_autoregressions.py) | var-1..9, fig95 | [ipynb](notebooks/ch08_vector_autoregressions.ipynb) | [do](stata/ch08.do) | 78/78 ✅ |
+| 9 | [Models of nonstationary time series](ch09_cointegration.py) | coint-1..4 | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 133 ✅ · 3 ❌ |
 
 The Holt–Winters forecasts of `gdp-1.do` and `gdp-4.do` (Chapter 6) sit
 with the other smoothers in Chapter 4. `extra.do` is marked "DON'T RERUN"
@@ -57,49 +57,55 @@ online) and is left out.
 What the differences are:
 
 - ⚠️ `sec3_3_cycle_default`, `sec3_3_gdp_ewma_alpha`,
-  `sec3_3_lgdp_ewma_alpha`, `sec4_3_gdp1_parms`: smoothing coefficients that
-  Stata chooses by optimisation (`tssmooth exponential` without
-  `parms()`, `tssmooth hwinters`). The criterion is flat near the optimum
-  (α ≈ 0.9998 to 1); Stata's search stops on its tolerance, and the sum of
-  squared errors here is no larger. `tssmooth hwinters` is run with tight
-  tolerances, which brings the Holt–Winters coefficients to within 2e-4.
-- ❌ `sec9_1_dfgls`: `dfgls, maxlag(4)` runs the 3-, 2- and 1-lag tests on
-  the sample of the 4-lag test; `sp.unitroot` runs each lag on all the
-  observations it allows. The 4-lag row (`sec9_1_dfgls_max`) matches.
-- ❌ `sec9_4_veclmar`: **StatsPAI difference** — for the final VECM, which
-  has no lagged differences (`lags(1)`), `.lm_test()` gives 12.56 and 9.23
-  where `veclmar` gives 3.47 and 7.66; for the `lags(3)` model the two
-  agree (`sec9_4_veclmar_rtrend3`).
+  `sec3_3_lgdp_ewma_alpha`, `sec4_3_gdp1_parms`, `sec4_3_gdp4_parms`:
+  smoothing coefficients that Stata chooses by optimisation (`tssmooth
+  exponential` without `parms()`, `tssmooth hwinters`). The criterion is
+  flat near the optimum (α ≈ 0.9998 to 1); Stata's search stops on its
+  tolerance, and the sum of squared errors here is no larger.
+- ❌ `sec4_2_backtest_parms`: the seasonal Holt–Winters back-test of
+  `forecast-2b.do`, whose β sits at its bound of 0. `sp.tssmooth` reaches
+  β = 0 (sum of squares 0.0261661), Stata stops at β = 6.5e-6
+  (0.0261664), so α and γ differ by about 5e-4; the 500-week forecasts
+  (`sec4_2_backtest`) match.
+- ⚠️ `sec7_3_egarch3` (and its Wald test `sec7_3_egarch3_test`): the
+  ARMA(2,1)-EGARCH model with three lags. Both programs reach the same
+  maximum (coefficients within 2e-6, log likelihoods within 1e-10), but
+  the OPG standard errors differ by up to 1.6e-3 (relative); with one lag
+  (`sec7_3_egarch11`) they agree.
+- ❌ `sec9_4_veclmar`: for the final VECM, which has no lagged differences
+  (`lags(1)`), `.lm_test()` gives 12.56 and 9.23 where `veclmar` gives
+  3.47 and 7.66: Stata's `veclmar` uses two rows before the estimation
+  sample (a difference StatsPAI 1.48.0 documents); for the `lags(3)` model
+  the two agree (`sec9_4_veclmar_rtrend3`).
+- ❌ `sec9_4_vecnorm`: on the same `lags(1)` model `vecnorm` does not use
+  the estimation residuals (its statistics change with the rows kept
+  before the sample); `.normality_test()` agrees with `vecnorm` on the
+  `lags(3)` model (`sec9_4_pc_vecnorm`).
+- ❌ `sec9_4_pc_veclmar`: after the VECM with restrictions on α and β,
+  `.lm_test()` (6.80, 9.93) and `veclmar` (5.29, 7.67) differ; without the
+  restrictions they agree.
 
-Not covered (no StatsPAI counterpart, listed in the notes on StatsPAI):
-ARCH/GARCH/EGARCH models with an MA or ARMA mean equation (`arch ...,
-ma(1 2)` in `garch-2.do`, all the models of `garch-3.do` after
-`arima(2,0,1)`); SVARs with constraints on the VAR coefficients
-(`svar ..., varconst()`, `var-6.do`, `var-8.do`); VECMs with constraints on
-α and β (`vec ..., aconstraints() bconstraints()`, `coint-2.do`,
-`coint-3.do`) and the diagnostics, IRFs and forecasts `coint-3.do` runs on
-that model; `vecnorm`; `vecrank, ic`; the 3RSSH
-smoother; the seasonal Holt–Winters smoother of `forecast-2b.do`
-(`tssmooth shwinters`); the book's `varbench` command (`var-3.do`). Graphs
-(`tsline`, `ac`, `pac`, `irf graph`, `fcast graph`, `xcorr` plots) are not
-reproduced.
+Not covered: the 3RSSH smoother (`sp.tssmooth` has no splitting step);
+the Taylor-rule SVAR on the quarters after 2002q1 (`var-8.do`; Stata's
+constrained VAR does not converge there, so there is no reference); the
+dynamic in-sample forecasts (`fcast compute, dynamic()`) of the
+constrained `coint-3.do` model and the standard errors of β with
+restrictions on α only (`sp.vec` returns NaN); the book's `varbench`
+command (`var-3.do`). Graphs (`tsline`, `ac`, `pac`, `irf graph`, `fcast
+graph`, `xcorr` plots) are not reproduced.
 
 ## Where the StatsPAI code needed care
 
 | Stata | StatsPAI | Why |
 |---|---|---|
-| `tssmooth nl`, `ma`, `exponential`, `dexponential`, `hwinters` | [`bk_smooth.py`](bk_smooth.py) | no `tssmooth` in StatsPAI; `sp.ets` estimates the initial states instead of using Stata's start-up rules |
-| `runtest` | by hand (NumPy) | no StatsPAI function |
+| `tssmooth hwinters` (`gdp-1.do` only) | [`bk_smooth.hwinters`](bk_smooth.py) | the sum of squared errors has two local minima in β; Stata stops at β ≈ 0.295, `sp.tssmooth` finds the lower one at β ≈ 0.019 (0.025507 vs 0.025925); every other `tssmooth` call is `sp.tssmooth` |
 | `arima`, `arch` | `sp.arima`, `sp.garch(..., vce="opg")`; Stata run with `technique(nr)` and tight tolerances | Stata's default convergence stops about 1e-4 short of the maximum |
 | `arima` `sigma` | `sqrt(sigma2)`, se by the delta method | StatsPAI reports the variance |
-| `predict, structural` / `dynamic()` / `t0()` after `arima`; `predict, stdp` and `fcast compute, dynamic()` after `var` | from the estimated coefficients | `sp.arima` and `sp.var` forecast only from the end of the sample |
-| `ivregress gmm, wmatrix(hac bartlett 1)` | `sp.gmm(..., vcov="hac", hac_bandwidth=2)` | `sp.iv` has no HAC weight matrix; `hac_bandwidth` counts lags + 1 |
-| `ivregress liml` | `sp.iv(..., method="liml", small=False)` | `sp.liml` always applies the small-sample correction |
-| `dfuller, drift` p-value | Student's t | `sp.unitroot` has no `drift` option |
+| `predict, stdp` and `fcast compute, dynamic()` after `var` and `vec` | from the estimated coefficients | `sp.var` and `sp.vec` forecast only from the end of the sample |
+| `arch ...` with ARCH/GARCH terms | `sp.garch(..., constraints="positive_variance")` for the MA and ARMA means | Stata does not keep the coefficients non-negative (`alpha3` of the MA(2)-ARCH(3) model is negative) |
 | `xcorr y x` | `sp.xcorr(y, x)` with the lag sign reversed | StatsPAI's lag k is Stata's lag −k |
-| `var ..., exog(taylor)` with `taylor` missing in the first quarter | a placeholder in the unused first row | `sp.var` drops a row with a missing exogenous variable before building the lags, losing one observation |
 | `irf create` / `fcast compute` after `vec` | `sigma_df="unbiased"` | Stata uses the residual covariance with divisor T − d after `vec` |
-| joint Wald test of the VECM trends / constants | from the standard errors and `sigma_ml` | `sp.vec` returns no coefficient covariance matrix |
 | `vec, lags(p)`, `vecrank, lags(p)` | `lags=p - 1` | StatsPAI counts lagged differences |
+| `svar ..., aeq(A) varconst()` | `sp.svar(sp.var(..., constraints=), A=, B=np.eye(K))` | with `A=` alone `sp.svar` leaves the diagonal of B free; Stata's `aeq()` alone fixes B = I |
 | `nl` with parameters `rho`, `alpha` | named `<name>__cons` | the parity tool drops terms called `rho` / `alpha` |
 | `generate` (float storage), `generate int` | `f32`, `np.trunc`, overflow above 32,740 to missing | Stata stores new variables as floats unless `double` is asked for |

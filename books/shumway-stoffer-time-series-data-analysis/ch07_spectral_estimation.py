@@ -20,7 +20,8 @@
 # |---|---|---|
 # | `mvspec(x)` | Mata port of `mvspec` ([`stata/tsda_mvspec.do`](stata/tsda_mvspec.do)) | `sp.periodogram(x, method="raw", taper=0, fast=True)` |
 # | `mvspec(x, spans=c(7,7), taper=.1)` | the same, with modified Daniell kernels | `sp.periodogram(x, method="smoothed", spans=[7, 7], taper=.1, fast=True)` |
-# | `spec.ic(x)`, `spec.ic(x, BIC=TRUE)` | Levinson–Durbin in Mata on the detrended series | `sp.periodogram(xd, method="ar", max_order=46)`; BIC from the innovation variances |
+# | `mvspec(cbind(x, y), kernel=kernel("daniell", 9))` | the Mata port, two series, flat Daniell weights, squared coherence | `sp.cross_spectrum(x, y, spans=19, kernel="daniell", taper=0, fast=True)` |
+# | `spec.ic(x)`, `spec.ic(x, BIC=TRUE)` | Levinson–Durbin in Mata on the detrended series | `sp.periodogram(xd, method="ar", max_order=46, ic="aic" \| "bic")` |
 #
 # `mvspec` detrends linearly, does not taper by default, pads to a length
 # with no prime factor above 5 (`fast`), and divides the spectrum by the
@@ -28,9 +29,7 @@
 # spectrum is divided by the same number here. The bandwidth is reported in
 # cycles per year, as in the book.
 #
-# **Not covered.** The squared coherence of SOI and Recruitment
-# (Example 7.13): StatsPAI 1.47 has no cross-spectrum or coherence, and no
-# flat Daniell kernel. The "periodogram is bad" illustration with
+# **Not covered.** The "periodogram is bad" illustration with
 # `rnorm(1000)` (a picture). The plots, including the kernel weights of
 # Example 7.7 and the tapers of Example 7.8.
 #
@@ -44,7 +43,8 @@ import pandas as pd
 import statspai as sp
 
 from tsda_data import series
-from tsdafit import scalars, spec_fit
+from scipy import stats
+from tsdafit import join, scalars, spec_fit, vector
 
 soi, rec = series("soi").to_numpy(), series("rec").to_numpy()
 
@@ -130,19 +130,38 @@ ex7_8_t0, ex7_8_t20, ex7_8_t50 = (
 # ```
 # `spec.ic` detrends the series, fits Yule–Walker autoregressions of orders
 # 0 to $\lceil .1 n\rceil = 46$ and keeps the one with the smallest AIC (or
-# BIC); `sp.periodogram(method="ar")` chooses by AIC. BIC is
-# $\text{AIC} - 2p + p\log n$, from the innovation variances of the fits.
+# BIC): `sp.periodogram(method="ar", ic="aic" | "bic")` on the detrended series.
 
 # %%
 n = len(soi)
 tt = np.arange(1, n + 1)
 xd = sp.regress("y ~ t", data=pd.DataFrame({"y": soi, "t": tt})).residuals()
-fits = [sp.periodogram(xd, method="ar", order=p) for p in range(47)]
-v = np.array([f.var_pred * (n - p - 1) / n for p, f in enumerate(fits)])
-aic = n * np.log(v) + 2 * np.arange(47)
-bic = aic - 2 * np.arange(47) + np.arange(47) * np.log(n)
 r_aic = sp.periodogram(xd, method="ar", max_order=46)
-p_bic = int(np.argmin(bic))
+p_bic = sp.periodogram(xd, method="ar", max_order=46, ic="bic").order
 ex7_11_order = scalars(aic=r_aic.order, bic=p_bic)
 ex7_11_aic = spec_fit(r_aic, 12, df=False)
 print(ex7_11_order.params)  # both choose p = 15, so the BIC spectrum is the AIC one
+
+# %% [markdown]
+# ## Example 7.13 — Squared coherence of SOI and Recruitment
+#
+# ```r
+# sr = mvspec(cbind(soi,rec), kernel=kernel("daniell",9), plot.type="coh")
+# ( f = qf(.999, 2, sr$df-2) )
+# ( C = f/(18+f) )
+# ```
+# `kernel("daniell", 9)` gives equal weights to 19 frequencies:
+# `spans=19, kernel="daniell"`. The squared coherence at the 240 Fourier
+# frequencies and the degrees of freedom are compared; Stata has no
+# cross-spectrum, so the do-file extends the Mata port of `mvspec` to two
+# series. The 0.1% threshold is printed, not compared: the book's
+# C = F/(18 + F) takes L = 19, `coherence_threshold` takes L = df/2, which
+# padding from 453 to 480 observations makes 17.9.
+
+# %%
+coh713 = sp.cross_spectrum(soi, rec, spans=19, kernel="daniell", taper=0, fast=True, frequency=12)
+ex7_13 = join(vector("coh", coh713.table["coherence"]), scalars(df=coh713.df))
+F = stats.f.ppf(.999, 2, coh713.df - 2)
+print(f"df = {coh713.df:.4f}; C = {coh713.coherence_threshold(0.001):.4f} (L = df/2), "
+      f"{F / (18 + F):.4f} (the book's L = 19)")
+coh713.table[["freq", "coherence"]].head(12)

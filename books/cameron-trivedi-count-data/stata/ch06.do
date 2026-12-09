@@ -3,8 +3,7 @@
 * fmm (the authors used Deb's user-written fmm). Hurdle models are fitted as
 * their two parts (logit, and tnbreg / tpoisson on the positives). Left out:
 * finite mixtures of negative binomials, the ml hurdle first parts, the NB1
-* hurdle, the intercept-only oprobit, the Monte Carlo of Table 6.18 and the
-* graphs. The data of 6.6 are NumPy's draws (python ch06_empirical_illustrations.py).
+* hurdle, the Monte Carlo of Table 6.18 and the graphs. The data of 6.6 are NumPy's draws (python ch06_empirical_illustrations.py).
 clear all
 do racd_setup.do
 parity_open ch06
@@ -196,6 +195,10 @@ psc sec6_5_hnb_ll ll1 + e(ll)
 zip children, inflate(_cons) vce(robust)
 pnz sec6_5_zip
 psc sec6_5_zip_ll e(ll)
+generate childrange = children
+replace childrange = 6 if children >= 6 & !missing(children)
+oprobit childrange, vce(robust)
+pex sec6_5_oprobit
 tabulate education, generate(deduc)
 tabulate intlang, generate(dlang)
 tabulate religion, generate(drelig)

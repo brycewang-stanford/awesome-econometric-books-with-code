@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**302 ✅ · 8 ⚠️ · 16 ❌**
+**305 ✅ · 8 ⚠️ · 13 ❌**
 
 ## ch02_stata_basics
 
@@ -179,23 +179,23 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec11_9_summ` | Fit | 40 | 1.2e-16 | 0 |  | ✅ |  |
-| `sec11_9_surv_child` | Fit | 3 | 2.2e-16 | 0 |  | ✅ |  |
+| `sec11_9_surv_child` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec11_9_surv_female` | Fit | 3 | 1.3e-16 | 0 |  | ✅ |  |
-| `sec11_9_surv_class1` | Fit | 3 | 1.1e-16 | 0 |  | ✅ |  |
-| `sec11_9_surv_class2` | Fit | 3 | 1.1e-16 | 0 |  | ✅ |  |
-| `sec11_9_surv_class3` | Fit | 3 | 1.3e-16 | 0 |  | ✅ |  |
-| `sec11_9_surv_class4` | Fit | 3 | 1.3e-16 | 0 |  | ✅ |  |
+| `sec11_9_surv_class1` | Fit | 3 | 0 | 0 |  | ✅ |  |
+| `sec11_9_surv_class2` | Fit | 3 | 0 | 0 |  | ✅ |  |
+| `sec11_9_surv_class3` | Fit | 3 | 0 | 0 |  | ✅ |  |
+| `sec11_9_surv_class4` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec11_9_lpm` | EconometricResults | 6 | 7.0e-15 | 2.0e-14 | 2201 | ✅ |  |
-| `sec11_9_logit` | EconometricResults | 6 | 5.3e-09 | 7.5e-10 | 24 ≠ Stata | ❌ | StatsPAI problem: with weights= (frequency weights) the coefficients and standard errors match, but nobs is 24 (rows) instead of 2,201 (the sum of the weights, Stata's e(N)) |
+| `sec11_9_logit` | EconometricResults | 6 | 5.3e-09 | 7.5e-10 | 2201 | ✅ |  |
 | `sec11_9_logit_fit` | Fit | 3 | 1.6e-15 | 0 |  | ✅ |  |
-| `sec11_9_logit_r` | EconometricResults | 6 | 5.3e-09 | 1.7e+01 | 24 ≠ Stata | ❌ | StatsPAI problem: robust standard errors with frequency weights are wrong (e.g. child 1.41 vs Stata 0.277, also with weights_as='frequency'); on the expanded data sp.logit(robust='robust') gives Stata's numbers. nobs is also 24 instead of 2,201 |
+| `sec11_9_logit_r` | EconometricResults | 6 | 5.3e-09 | 1.6e-09 | 2201 | ✅ |  |
 | `sec11_9_logit_or` | Fit | 10 | 3.9e-09 | 0 |  | ✅ |  |
 | `sec11_9_logit_ame` | Fit | 5 | 4.7e-09 | 4.1e-10 |  | ✅ |  |
 | `sec11_9_logit_mem` | Fit | 5 | 4.3e-09 | 4.4e-09 |  | ✅ |  |
 | `sec11_9_logit_clas` | Fit | 5 | 0 | 0 |  | ✅ |  |
 | `sec11_9_prob_c1_woman` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec11_9_prob_c3_man` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec11_9_probit` | EconometricResults | 6 | 6.8e-12 | 3.6e-13 | 24 ≠ Stata | ❌ | StatsPAI problem: nobs is 24 rows instead of 2,201 (sum of frequency weights) |
+| `sec11_9_probit` | EconometricResults | 6 | 6.8e-12 | 3.6e-13 | 2201 | ✅ |  |
 | `sec11_9_probit_fit` | Fit | 3 | 1.6e-15 | 0 |  | ✅ |  |
 | `sec11_9_probit_ame` | Fit | 5 | 6.3e-12 | 5.9e-13 |  | ✅ |  |
 | `sec11_9_probit_clas` | Fit | 5 | 0 | 0 |  | ✅ |  |

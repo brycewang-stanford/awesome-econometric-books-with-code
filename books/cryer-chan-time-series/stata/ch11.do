@@ -55,9 +55,20 @@ pacf ex11_17_resid u 20 yw
 arima log_sales price, ar(1) ma(1/4) $tight
 parima ex11_20_m2
 
+* Exhibits 11.18-11.19 -- MA(1) and MA(3) (then AR(1)) fixed at zero
+arima log_sales price, ar(1) ma(2 4) $tight
+parima ex11_18_m3
+arima log_sales price, ma(2 4) $tight
+parima ex11_19_m4
+
 * Exhibit 11.21 -- Denver boardings
 tsaload boardings
 arima log_boardings log_price, ar(1) mar(1,12) $tight
 parima ex11_21_boardings
+
+* Exhibit 11.22 -- MA(3) with theta1 = theta2 = 0 and an additive outlier at t = 32
+generate outlier = t == 32
+arima log_boardings log_price outlier, ar(1) ma(3) mar(1,12) $tight
+parima ex11_22_m2
 
 parity_close

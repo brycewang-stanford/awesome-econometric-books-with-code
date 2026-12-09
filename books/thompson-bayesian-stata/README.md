@@ -8,8 +8,8 @@ The author's do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18.
 
-**Parity with Stata: 49 results; the 41 deterministic ones are identical
-(within 1e-4) and the 8 MCMC posterior means agree within Monte Carlo
+**Parity with Stata: 53 results; the 41 deterministic ones are identical
+(within 1e-4) and the 12 MCMC posterior means agree within Monte Carlo
 error (🎲); none differ.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 The book predates Stata's own `bayes` commands: its examples run the
@@ -87,13 +87,13 @@ reads the same numbers.
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [Bayesian calculations](ch02_bayesian_calculations.py) | [ipynb](notebooks/ch02_bayesian_calculations.ipynb) | [do](stata/ch02.do) | 6 ✅ · 1 🎲 |
-| 3 | [Metropolis–Hastings: polyp counts](ch03_metropolis_hastings.py) | [ipynb](notebooks/ch03_metropolis_hastings.ipynb) | [do](stata/ch03.do) | 3 ✅ · 1 🎲 |
+| 3 | [Metropolis–Hastings: polyp counts](ch03_metropolis_hastings.py) | [ipynb](notebooks/ch03_metropolis_hastings.ipynb) | [do](stata/ch03.do) | 3 ✅ · 2 🎲 |
 | 4 | [Gibbs sampling: shoulder pain](ch04_gibbs_sampling.py) | [ipynb](notebooks/ch04_gibbs_sampling.ipynb) | [do](stata/ch04.do) | 2 ✅ · 2 🎲 |
-| 5 | [Assessing convergence](ch05_convergence.py) | [ipynb](notebooks/ch05_convergence.ipynb) | [do](stata/ch05.do) | 16/16 ✅ |
+| 5 | [Assessing convergence](ch05_convergence.py) | [ipynb](notebooks/ch05_convergence.ipynb) | [do](stata/ch05.do) | 16 ✅ · 1 🎲 |
 | 6 | [Validating the code: ordinal regression](ch06_ordinal.py) | [ipynb](notebooks/ch06_ordinal.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
 | 7 | [Logistic regression and plate random effects](ch07_logistic.py) | [ipynb](notebooks/ch07_logistic.ipynb) | [do](stata/ch07.do) | 3 ✅ · 2 🎲 |
-| 8 | [WinBUGS: the dugongs growth curve](ch08_nonlinear.py) | [ipynb](notebooks/ch08_nonlinear.ipynb) | [do](stata/ch08.do) | 2/2 ✅ |
-| 9 | [Model checking: salmonella](ch09_model_checking.py) | [ipynb](notebooks/ch09_model_checking.ipynb) | [do](stata/ch09.do) | 3/3 ✅ |
+| 8 | [WinBUGS: the dugongs growth curve](ch08_nonlinear.py) | [ipynb](notebooks/ch08_nonlinear.ipynb) | [do](stata/ch08.do) | 2 ✅ · 1 🎲 |
+| 9 | [Model checking: salmonella](ch09_model_checking.py) | [ipynb](notebooks/ch09_model_checking.ipynb) | [do](stata/ch09.do) | 3 ✅ · 1 🎲 |
 | 10 | [Bayes factors: neural tube defects](ch10_bayes_factors.py) | [ipynb](notebooks/ch10_bayes_factors.ipynb) | [do](stata/ch10.do) | 1 ✅ · 1 🎲 |
 | 11 | [Case studies: larynx cancer rates](ch11_case_studies.py) | [ipynb](notebooks/ch11_case_studies.ipynb) | [do](stata/ch11.do) | 2/2 ✅ |
 | 12 | [Writing programs: the Bayesian lasso](ch12_bayesian_lasso.py) | [ipynb](notebooks/ch12_bayesian_lasso.ipynb) | [do](stata/ch12.do) | 1 ✅ · 1 🎲 |
@@ -101,11 +101,16 @@ reads the same numbers.
 Chapter 1 (two figures) is not covered.
 
 What the 🎲 results are: posterior means of the normal regression with
-informative priors (Ch. 2), the Poisson rate (Ch. 3), the Gibbs-sampled
-regression and the Laplace (median) regression (Ch. 4), the logistic
+informative priors (Ch. 2), the Poisson rate and the zero-truncated
+generalized Poisson with the book's gamma priors (Ch. 3), the Gibbs-sampled
+regression and the Laplace (median) regression (Ch. 4), the beta-blocker
+meta-analysis (Ch. 5.6, 23 parameters), the logistic
 regression and the random-effects logit of the broomrape data (Ch. 7), the
-four simulated log marginal likelihoods (Ch. 10) and the ten Bayesian-lasso
-slopes (Ch. 12). The largest |Δ| / MCSE of the difference is 2.5 (limit 3).
+dugongs growth curve (Ch. 8), the overdispersed salmonella model (Ch. 9),
+the four simulated log marginal likelihoods (Ch. 10) and the ten
+Bayesian-lasso slopes (Ch. 12). The book's own log posteriors (Ch. 3, 5, 8)
+are sampled by `sp.bayes_custom` and by `bayesmh` (an `llf()` expression,
+a nonlinear mean). The largest |Δ| / MCSE of the difference is 2.5 (limit 3).
 
 ## Decisions and differences
 
@@ -120,7 +125,8 @@ slopes (Ch. 12). The largest |Δ| / MCSE of the difference is 2.5 (limit 3).
   Stata, so both sides summarise the same numbers; they differ from the
   book's printed values, which came from Stata's random numbers.
 - **Binomial data are expanded** to one 0/1 row per trial for the Bayesian
-  models (`sp.bayes_mixed` has no `trials=`); the likelihood is the same.
+  models (written before `sp.bayes_mixed` had `trials=`, which StatsPAI
+  1.48.0 adds); the likelihood is the same.
 - **The Chapter 12 Stata reference is the book's own `BLASSO` sampler**
   (copied unchanged into `stata/ch12.do`): the Stata 18 installation used has
   no `bayesselect`. Its Monte Carlo standard errors are batch means (50
@@ -136,15 +142,11 @@ slopes (Ch. 12). The largest |Δ| / MCSE of the difference is 2.5 (limit 3).
 
 ## Not covered
 
-- **No StatsPAI counterpart** (listed in the notes on StatsPAI): a sampler for
-  a user-written log posterior (the book's `mcmcrun`; the beta-blocker
-  meta-analysis of Ch. 5, the gamma-prior MH of Ch. 3); Bayesian nonlinear
-  regression (the dugongs posterior, Ch. 8); the Bayesian ordered logit with
-  the book's priors on the cut-points (Ch. 6, printed only); the
-  observation-level random effect of the salmonella model (Ch. 9:
-  `sp.bayes_mixed` refuses one observation per group); the multivariate
-  normal jaw-growth model (Ch. 8.4); the Bayesian age–period–cohort,
-  measurement-error, mixture and recurrent-event case studies (Ch. 11).
+- **No StatsPAI counterpart** (listed in the notes on StatsPAI): the Bayesian
+  ordered logit with the book's priors on the cut-points (Ch. 6, printed
+  only); the multivariate normal jaw-growth model (Ch. 8.4); the Bayesian
+  age–period–cohort, measurement-error, mixture and recurrent-event case
+  studies (Ch. 11).
 - **Not ported**: WinBUGS/OpenBUGS runs; proposal-scale experiments,
   griddy-Gibbs and slice samplers (Ch. 3–4); `mcmcgeweke` (printed only:
   different standard-error definition), `mcmclength`, `mcmccusum` and the

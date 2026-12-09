@@ -15,10 +15,9 @@
 # [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # Stata reference: [`stata/ch04.do`](stata/ch04.do).
 #
-# Logistic, linear and Poisson regressions are StatsPAI fits. StatsPAI has
-# no discriminant analysis, naive Bayes or nearest-neighbour classifier, so
-# those cells keep the lab's scikit-learn code (scikit-learn is a StatsPAI
-# dependency); Stata's `discrim` checks them.
+# Logistic, linear and Poisson regressions are StatsPAI fits, and so are
+# LDA, QDA, naive Bayes and k-nearest neighbours: `sp.discrim` (StatsPAI
+# 1.48.0), checked against Stata's `discrim`.
 #
 # Original code for this chapter:
 # [`Ch04-classification-lab.ipynb`](original/Ch04-classification-lab.ipynb)
@@ -31,11 +30,10 @@ import statspai as sp
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis as LDA
 from sklearn.discriminant_analysis import QuadraticDiscriminantAnalysis as QDA
 from sklearn.model_selection import train_test_split
-from sklearn.naive_bayes import GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
 from sklearn.preprocessing import StandardScaler
 from isl_data import data, save_csv
-from islfit import lda, qda, scalars, vector
+from islfit import scalars, vector
 
 
 def confusion(pred_up, true_up, prefix=""):
@@ -98,8 +96,8 @@ print(sec4_7_2_confusion_lag12.params, sec4_7_2_newdata.params, sep="\n")
 # LDA on `Lag1`, `Lag2` (priors = class shares). The book's output
 # (`scalings_` = −0.64201904, −0.51352928) uses the pooled covariance with
 # divisor n − K, as scikit-learn did then; scikit-learn 1.9 divides by n
-# (−0.642663, −0.514045), so `lda` in `islfit.py` keeps the book's
-# estimator. Stata:
+# (−0.642663, −0.514045). `sp.discrim(method="lda")` keeps the book's
+# estimator (`variance="unbiased"`, its default). Stata:
 # `discrim lda Lag1 Lag2 if Year < 2005, group(up) priors(proportional)`.
 # The scalings are the canonical discriminant coefficients (Stata:
 # `estat loadings, unstandardized`); their sign is arbitrary, so both sides
@@ -108,11 +106,14 @@ print(sec4_7_2_confusion_lag12.params, sec4_7_2_newdata.params, sep="\n")
 # %%
 X_train, X_test = Smarket.loc[train, ["Lag1", "Lag2"]], test[["Lag1", "Lag2"]]
 L_train, L_test = Smarket.Direction[train], test.Direction
-_, lda_prob, means, priors, scal = lda(X_train, L_train, X_test)
+lda_fit = sp.discrim(Smarket.loc[train], "Direction", ["Lag1", "Lag2"], method="lda")
+lda_prob = lda_fit.predict(test, type="posterior").to_numpy()   # columns Down, Up
+means = lda_fit.means.to_numpy()
+scal = lda_fit.loadings.loc[["Lag1", "Lag2"], "function1"].to_numpy()
 scal = scal * -np.sign(scal[0])
 sec4_7_3_lda = scalars(mean_down_Lag1=means[0, 0], mean_down_Lag2=means[0, 1],
                        mean_up_Lag1=means[1, 0], mean_up_Lag2=means[1, 1],
-                       prior_up=priors[1], scaling_Lag1=scal[0], scaling_Lag2=scal[1])
+                       prior_up=lda_fit.priors["Up"], scaling_Lag1=scal[0], scaling_Lag2=scal[1])
 print(LDA().fit(X_train, L_train).scalings_[:, 0])  # scikit-learn 1.9: divisor n
 sec4_7_3_lda_test = scalars(**confusion(lda_prob[:, 1] >= 0.5, L_test == "Up"),
                             mean_prob_up=lda_prob[:, 1].mean(), n_down_gt_0_9=np.sum(lda_prob[:, 0] > 0.9),
@@ -124,13 +125,14 @@ print(sec4_7_3_lda.params, sec4_7_3_lda_test.params, sep="\n")
 #
 # The book's output (`covariance_[0]` = 1.50662277, ...) is the class
 # covariance with divisor n_k − 1, which scikit-learn used until recently;
-# scikit-learn 1.9 divides by n_k. `qda` in `islfit.py` keeps the book's
-# estimator. Stata: `discrim qda ... priors(proportional)`; the covariance of
+# scikit-learn 1.9 divides by n_k. `sp.discrim(method="qda")` keeps the
+# book's estimator. Stata: `discrim qda ... priors(proportional)`; the covariance of
 # the `Down` class with `correlate, covariance`.
 
 # %%
-_, qda_prob, qda_cov = qda(X_train, L_train, X_test)
-c0 = qda_cov[0]
+qda_fit = sp.discrim(Smarket.loc[train], "Direction", ["Lag1", "Lag2"], method="qda")
+qda_prob = qda_fit.predict(test, type="posterior").to_numpy()
+c0 = qda_fit.group_covariances["Down"].to_numpy()
 print(QDA(store_covariance=True).fit(X_train, L_train).covariance_[0])  # scikit-learn 1.9: divisor n_k
 sec4_7_4_qda = scalars(cov_down_11=c0[0, 0], cov_down_12=c0[0, 1], cov_down_22=c0[1, 1],
                        **confusion(qda_prob[:, 1] >= 0.5, L_test == "Up"),
@@ -140,17 +142,18 @@ print(sec4_7_4_qda.params)
 # %% [markdown]
 # ## 4.7.5 Naive Bayes
 #
-# Gaussian naive Bayes: class means and variances (divisor n), test
-# predictions. Stata has no naive Bayes command; the do-file computes the
-# class densities with `normalden()`.
+# Gaussian naive Bayes: class means and variances (divisor n, as the lab's
+# `GaussianNB`: `variance="ml"`), test predictions. Stata has no naive Bayes
+# command; the do-file computes the class densities with `normalden()`.
 
 # %%
-NB = GaussianNB().fit(X_train, L_train)
-nb_prob = NB.predict_proba(X_test)
-sec4_7_5_nb = scalars(theta_down_Lag1=NB.theta_[0, 0], theta_down_Lag2=NB.theta_[0, 1],
-                      theta_up_Lag1=NB.theta_[1, 0], theta_up_Lag2=NB.theta_[1, 1],
-                      var_down_Lag1=NB.var_[0, 0], var_down_Lag2=NB.var_[0, 1],
-                      var_up_Lag1=NB.var_[1, 0], var_up_Lag2=NB.var_[1, 1],
+nb_fit = sp.discrim(Smarket.loc[train], "Direction", ["Lag1", "Lag2"], method="naive_bayes", variance="ml")
+nb_prob = nb_fit.predict(test, type="posterior").to_numpy()
+th, va = nb_fit.means.to_numpy(), nb_fit.group_sd.to_numpy() ** 2
+sec4_7_5_nb = scalars(theta_down_Lag1=th[0, 0], theta_down_Lag2=th[0, 1],
+                      theta_up_Lag1=th[1, 0], theta_up_Lag2=th[1, 1],
+                      var_down_Lag1=va[0, 0], var_down_Lag2=va[0, 1],
+                      var_up_Lag1=va[1, 0], var_up_Lag2=va[1, 1],
                       **confusion(nb_prob[:, 1] >= 0.5, L_test == "Up"),
                       mean_prob_up=nb_prob[:, 1].mean())
 print(sec4_7_5_nb.params)
@@ -163,7 +166,7 @@ print(sec4_7_5_nb.params)
 # %%
 acc = {}
 for K in (1, 3):
-    pred = KNeighborsClassifier(n_neighbors=K).fit(np.asarray(X_train), L_train).predict(np.asarray(X_test))
+    pred = sp.discrim(Smarket.loc[train], "Direction", ["Lag1", "Lag2"], method="knn", k=K).predict(test)
     acc[f"k{K}"] = np.mean(pred == L_test)
 sec4_7_6_knn_smarket = scalars(**acc)
 print(acc)

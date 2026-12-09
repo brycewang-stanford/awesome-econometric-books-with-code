@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**89 ✅ · 0 ⚠️ · 0 ❌ · 1 🎲**
+**97 ✅ · 0 ⚠️ · 0 ❌ · 1 🎲**
 
 ## ch03_linear_regression
 
@@ -39,7 +39,7 @@ relative differences over the terms of the example (constant included).
 | `sec4_7_3_lda` | Fit | 7 | 1.0e-14 | 0 |  | ✅ |  |
 | `sec4_7_3_lda_test` | Fit | 8 | 4.0e-09 | 0 |  | ✅ |  |
 | `sec4_7_4_qda` | Fit | 9 | 2.2e-09 | 0 |  | ✅ |  |
-| `sec4_7_5_nb` | Fit | 14 | 1.0e-09 | 0 |  | ✅ |  |
+| `sec4_7_5_nb` | Fit | 14 | 1.0e-15 | 0 |  | ✅ |  |
 | `sec4_7_6_knn_smarket` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `sec4_7_7_lm` | EconometricResults | 40 | 2.5e-12 | 9.8e-14 | 8645 | ✅ |  |
 | `sec4_7_7_lm_sum` | EconometricResults | 40 | 1.9e-11 | 2.3e-13 | 8645 | ✅ |  |
@@ -67,9 +67,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec6_5_1_forward_cp` | EconometricResults | 11 | 1.4e-13 | 1.2e-14 | 263 | ✅ |  |
-| `sec6_5_1_cp` | Fit | 2 | 2.9e-16 | 0 |  | ✅ |  |
-| `sec6_5_1_insample_mse` | Fit | 20 | 1.4e-15 | 0 |  | ✅ |  |
-| `sec6_5_1_cv_mse` | Fit | 20 | 7.3e-15 | 0 |  | ✅ |  |
+| `sec6_5_1_cp` | Fit | 2 | 1.4e-16 | 0 |  | ✅ |  |
+| `sec6_5_1_insample_mse` | Fit | 20 | 4.7e-16 | 0 |  | ✅ |  |
+| `sec6_5_1_cv_mse` | Fit | 20 | 1.6e-14 | 0 |  | ✅ |  |
 | `sec6_5_2_ridge_l39` | Fit | 20 | 4.7e-10 | 0 |  | ✅ |  |
 | `sec6_5_2_ridge_l59` | Fit | 20 | 8.2e-08 | 0 |  | ✅ |  |
 | `sec6_5_2_ridge_valid` | Fit | 2 | 1.6e-08 | 0 |  | ✅ |  |
@@ -79,12 +79,14 @@ relative differences over the terms of the example (constant included).
 | `sec6_5_3_pcr2` | Fit | 4 | 1.6e-15 | 0 |  | ✅ |  |
 | `sec6_5_3_pcr_cv` | Fit | 19 | 1.3e-15 | 0 |  | ✅ |  |
 | `sec6_5_3_null_cv` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
+| `sec6_5_3_pls2` | Fit | 20 | 2.8e-15 | 0 |  | ✅ |  |
+| `sec6_5_3_pls_cv` | Fit | 19 | 4.7e-16 | 0 |  | ✅ |  |
 
 ## ch07_nonlinear
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec7_8_1_poly4` | EconometricResults | 5 | 5.1e-15 | 1.4e-15 | 3000 | ✅ |  |
+| `sec7_8_1_poly4` | EconometricResults | 5 | 5.3e-15 | 1.6e-15 | 3000 | ✅ |  |
 | `sec7_8_1_anova` | Fit | 4 | 7.3e-13 | 0 |  | ✅ |  |
 | `sec7_8_1_anova_educ` | Fit | 2 | 1.7e-13 | 0 |  | ✅ |  |
 | `sec7_8_1_logit` | EconometricResults | 5 | 3.0e-07 | 1.7e-06 | 3000 | ✅ |  |
@@ -119,6 +121,12 @@ relative differences over the terms of the example (constant included).
 | `sec12_5_1_moments` | Fit | 8 | 3.3e-16 | 0 |  | ✅ |  |
 | `sec12_5_1_loadings` | Fit | 16 | 2.2e-14 | 0 |  | ✅ |  |
 | `sec12_5_1_variance` | Fit | 8 | 1.4e-15 | 0 |  | ✅ |  |
+| `sec12_5_3_kmeans2` | Fit | 7 | 3.5e-15 | 0 |  | ✅ |  |
+| `sec12_5_3_kmeans3` | Fit | 10 | 3.5e-15 | 0 |  | ✅ |  |
+| `sec12_5_3_hc_complete` | Fit | 53 | 7.2e-16 | 0 |  | ✅ |  |
+| `sec12_5_3_hc_average` | Fit | 53 | 7.2e-16 | 0 |  | ✅ |  |
+| `sec12_5_3_hc_single` | Fit | 53 | 7.2e-16 | 0 |  | ✅ |  |
+| `sec12_5_3_hc_scaled` | Fit | 49 | 4.3e-15 | 0 |  | ✅ |  |
 
 ## ch13_multiple_testing
 
@@ -131,7 +139,7 @@ relative differences over the terms of the example (constant included).
 | `sec13_6_2_bonferroni` | Fit | 5 | 7.9e-15 | 0 |  | ✅ |  |
 | `sec13_6_2_holm` | Fit | 5 | 7.9e-15 | 0 |  | ✅ |  |
 | `sec13_6_2_paired` | Fit | 2 | 4.2e-16 | 0 |  | ✅ |  |
-| `sec13_6_2_tukey_diff` | Fit | 10 | 6.7e-15 | 0 |  | ✅ |  |
+| `sec13_6_2_tukey_diff` | Fit | 10 | 2.4e-15 | 0 |  | ✅ |  |
 | `sec13_6_2_tukey_p` | Fit | 10 | 8.7e-10 | 0 |  | ✅ |  |
 | `sec13_6_3_qvalues` | Fit | 12 | 9.1e-15 | 0 |  | ✅ |  |
 | `sec13_6_4_ttest` | Fit | 2 | 1.5e-07 | 0 |  | ✅ |  |

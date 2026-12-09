@@ -29,9 +29,8 @@
 # | `hausman_alt.do` (means and deviations, `test M = D`) | `sp.panel(..., method="re")`, `sp.test(r, ["M1 = D1", ...])` |
 # | `xthtaylor y $xvars, endog(...)` (`amacurdy`) | `sp.xthtaylor(f, d, id="pid", time="wavenum", endog=[...], method="ht"` / `"amacurdy")` |
 #
-# Every number agrees with Stata 18 except two: the auxiliary random-effects
-# regression of `hausman_alt.do` (standard errors 1.3% off) and the Amemiya–MaCurdy
-# estimator (see the notes below). The book's do-file runs `hausman_alt.do`
+# Every number agrees with Stata 18 except the Amemiya–MaCurdy estimator (see the
+# notes below). The book's do-file runs `hausman_alt.do`
 # with `xtreg ..., re i(pid)`; the auxiliary regression is reproduced
 # here in the script.
 #
@@ -53,16 +52,12 @@ xvars = ("age agesqrd exp expsqrd jbsize covmem covnon jobpriv ljtrain widow div
          "Scot Wales yr9293 yr9394 yr9495 yr9596").split()
 xvars_fe = [v for v in xvars if v not in ("age", "agesqrd", "white", "deg")]
 PARITY_NOTES = {
-    "sec8_3_aux": "StatsPAI problem: coefficients match (2e-10); standard errors 1.3% off because sigma_u "
-                  "differs (0.39478 vs Stata 0.39353). In the between regression the deviations D have unit "
-                  "means of zero and Stata drops them; sp.panel(method='re') still counts them in the degrees "
-                  "of freedom of the between residual variance",
-    "sec8_3_hausman_alt": "inherits the sigma_u difference of sec8_3_aux (582.80 in Stata)",
-    "sec8_4_am": "StatsPAI difference: same variance components as Stata (sigma_u 0.86751), coefficients "
-                 "differ by up to 15% on small terms (age 0.050228 vs 0.050191): sp.xthtaylor(method="
-                 "'amacurdy') uses each period's value of the exogenous time-varying regressors as "
-                 "instruments; Stata's xthtaylor, amacurdy gives another answer with the same data, also "
-                 "without the year dummies. The difference was not resolved",
+    "sec8_4_am": "StatsPAI 1.48.0 difference: same variance components as Stata (sigma_u 0.86751), "
+                 "coefficients 0.02% to 2% apart (age 0.050228 vs 0.050191, deg 0.72428 vs 0.73924) and 15% "
+                 "on London, whose coefficient is near zero (0.0020250 vs 0.0017627); deg's SE 1.6% apart. "
+                 "sp.xthtaylor(method='amacurdy') uses each period's value of the exogenous time-varying "
+                 "regressors as instruments; Stata's xthtaylor, amacurdy gives another answer with the same "
+                 "data, also without the year dummies. Not resolved",
     "sec8_4_am_hausman": "inherits the difference of sec8_4_am (Stata 6.5437)",
 }
 

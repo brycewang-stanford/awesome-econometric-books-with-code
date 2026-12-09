@@ -17,8 +17,9 @@
 # `mus217binary.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 # Private supplementary health insurance in the Health and Retirement Study.
 #
-# Left out: the Hosmer–Lemeshow test, `hetprobit`, `eprobit` and `locreg`
-# (no StatsPAI counterpart), `prvalue` / `prchange` (spost), and graphs.
+# The Hosmer–Lemeshow test is `sp.logit_gof(groups=)` and `hetprobit` is
+# `sp.hetprobit`. Left out: `eprobit` and `locreg` (no StatsPAI
+# counterpart), `prvalue` / `prchange` (spost), and graphs.
 #
 # Original code for this chapter:
 # [`mus217binary.do`](original/mus217binary.do)
@@ -87,6 +88,11 @@ roc = sp.roc_curve(d.ins, d.plogit)
 print(roc.summary() if hasattr(roc, "summary") else roc)
 sec17_5_auc = roc.auc
 
+# Hosmer-Lemeshow tests with 4 and 10 groups after the logit (`estat gof, group()`)
+sec17_5_gof4 = sp.logit_gof(sec17_4_logit, groups=4)
+sec17_5_gof10 = sp.logit_gof(sec17_4_logit, groups=10)
+print(sec17_5_gof4["statistic"], sec17_5_gof10["statistic"])
+
 # %% [markdown]
 # ## 17.6 — Marginal effects
 #
@@ -118,6 +124,23 @@ b = sec17_4_logit.params
 xb = b.iloc[0] + sum(b[v] * hrs[v] for v in xv)
 m2 = sp.logit(f + " + xbhatsq", data=hrs.assign(xbhatsq=xb ** 2), robust="robust")
 sec17_7_xbhatsq = sp.test(m2, "xbhatsq = 0")["chi2"]
+
+# %% [markdown]
+# ## 17.8 — Heteroskedastic probit
+#
+# ```stata
+# hetprobit ins retire $xlist, het(age chronic) vce(robust)
+# ```
+# The likelihood is flat (Wald χ² 0.96). Stata's default tolerances stop
+# about 1e-3 short of the maximum, so the do-file tightens them.
+
+# %%
+hp = sp.hetprobit(hrs, formula=f, het=["age", "chronic"], vce="robust")
+main = [t for t in hp.params.index if not t.startswith("lnsigma:")]
+sec17_8_hetprobit = Fit(hp.params[main], hp.std_errors[main], nobs=int(hp.nobs))
+het = [t for t in hp.params.index if t.startswith("lnsigma:")]
+sec17_8_hetprobit_lnsigma = Fit(hp.params[het].rename(lambda t: t.split(":")[1]),
+                                hp.std_errors[het].rename(lambda t: t.split(":")[1]))
 
 # %% [markdown]
 # ## 17.9 — Endogenous log household income
@@ -194,11 +217,3 @@ sec17_10_nl = Fit(pd.Series(nlg.params.to_numpy(), index=names),
                   pd.Series(nlg.std_errors.to_numpy(), index=names), nobs=len(grp))
 sec17_10_fracreg = sp.fracreg(grp, y="av_ins", x=["av_educyear", "av_hstatusg"], link="logit", robust="robust")
 sec17_10_ols = sp.regress("av_ins ~ av_educyear + av_hstatusg", data=grp, robust="hc1")
-
-# %%
-PARITY_NOTES = {
-    "sec17_9_ivprobit": "StatsPAI bug: the standard errors of sp.ivprobit's maximum likelihood are wrong "
-                        "when regressors are badly scaled (age2 ~ 4,500): robust se of linc 0.493 against "
-                        "Stata's 0.385; the numerical Hessian is not rescaled. With age2/1000 they agree "
-                        "(0.3852). Coefficients are identical",
-}

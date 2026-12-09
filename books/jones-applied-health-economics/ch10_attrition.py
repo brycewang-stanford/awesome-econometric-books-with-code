@@ -28,10 +28,7 @@
 # | `probit insampm $z1 if wavenum == j` | `sp.probit("insampm ~ …", d[d.wavenum == j])` |
 # | `probit y $xvarw [pweight=ipw], robust cluster(pid)` | `sp.probit(f, d, weights="ipw", weights_as="sampling", cluster="pid")` |
 # | `margins, dydx(*)` | `sp.margins` (averaged with the weights) |
-#
-# **Not covered.** The random-effects versions of the six variable-addition
-# tests (`xtprobit …, intp(24)`): `sp.panel_probit` is too slow on this panel
-# (see Chapter 9).
+# | `xtprobit y $xvars Ti, intp(24)` + `test Ti = 0` | `sp.panel_probit(d, y="y", x=…, id="pid", time="wavenum", n_quadrature=24)` + `sp.test` |
 #
 # Original code for this chapter: [`AHE_2ed_Ch_10.do`](original/AHE_2ed_Ch_10.do)
 # ([sources and licence](original/README.md)).
@@ -45,6 +42,15 @@ from ahefit import scalars
 from ahe_panel import XV10, XVARD, XVARW, Z1, ape, factor_formula, panel
 
 XV = XV10                       # Chapter 10: lninc last
+WOOL_RE = ("StatsPAI problem: sp.panel_probit does not fit the random-effects version of Wooldridge's "
+           "dynamic probit (24 points): Newton stops after 200 iterations without converging (with Ti: log "
+           "likelihood -13810.59), the standard errors of hprobt_1 and hprobt1 are NaN and sp.test returns NaN; "
+           "Stata's xtprobit converges")
+PARITY_NOTES = {
+    "sec10_2_ti_re_w": WOOL_RE + " (chi2 2.5904)",
+    "sec10_2_all_re_w": WOOL_RE + " (chi2 5.3190)",
+    "sec10_2_next_re_w": WOOL_RE + " (chi2 18.9203)",
+}
 d = panel(XV)
 
 # %% [markdown]
@@ -72,9 +78,10 @@ pd.DataFrame({k: [att[f"{k}_{j}"] for j in range(2, 9)] for k in
 
 # %% [markdown]
 # ## Section 10.3 — Testing for attrition bias
-# Verbeek–Nijman variable-addition tests in the pooled probit (cluster-robust Wald test), for
-# the static model and for Wooldridge's dynamic model. As in the book's code, the first pooled
-# test uses the dynamic regressors `$xvard` (not `$xvars`).
+# Verbeek–Nijman variable-addition tests in the pooled probit (cluster-robust Wald test) and in
+# the random-effects probit (24 quadrature points), for the static model and for Wooldridge's
+# dynamic model. As in the book's code, the first pooled test uses the dynamic regressors
+# `$xvard` (not `$xvars`); the random-effects one uses `$xvars`.
 
 
 # %%
@@ -83,12 +90,23 @@ def vn_pooled(xs, z):
     return float(sp.test(r, f"{z} = 0")["statistic"])  # the Wald chi2
 
 
+def vn_re(xs, z):
+    r = sp.panel_probit(d, y="y", x=xs + [z], id="pid", time="wavenum", n_quadrature=24)
+    return float(sp.test(r, f"{z} = 0")["statistic"])
+
+
 sec10_2_ti_pooled = vn_pooled(XVARD, "Ti")
+sec10_2_ti_re = vn_re(XV, "Ti")
 sec10_2_all_pooled = vn_pooled(XV, "allwavesm")
+sec10_2_all_re = vn_re(XV, "allwavesm")
 sec10_2_next_pooled = vn_pooled(XV, "nextwavem")
+sec10_2_next_re = vn_re(XV, "nextwavem")
 sec10_2_ti_pooled_w = vn_pooled(XVARW, "Ti")
+sec10_2_ti_re_w = vn_re(XVARW, "Ti")
 sec10_2_all_pooled_w = vn_pooled(XVARW, "allwavesm")
+sec10_2_all_re_w = vn_re(XVARW, "allwavesm")
 sec10_2_next_pooled_w = vn_pooled(XVARW, "nextwavem")
+sec10_2_next_re_w = vn_re(XVARW, "nextwavem")
 pd.Series({k: v for k, v in globals().items() if k.startswith("sec10_2_")}).round(3)
 
 # %% [markdown]

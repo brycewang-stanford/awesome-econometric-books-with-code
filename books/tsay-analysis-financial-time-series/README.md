@@ -9,7 +9,7 @@ against Stata 18, one number at a time. This is not the same book as Tsay's
 *An Introduction to Analysis of Financial Data with R* (2012), which is in
 [`../tsay-financial-data-r/`](../tsay-financial-data-r/).
 
-**Parity with Stata (StatsPAI 1.48.0): 90 of 95 results identical, 4
+**Parity with Stata (StatsPAI 1.48.0): 106 of 112 results identical, 5
 within 1e-2, 1 differs: a Heywood case where StatsPAI follows R's bound.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -37,10 +37,10 @@ programs from the same page are kept unchanged in [`original/`](original/).
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 1 | [Financial time series and their characteristics](ch01_returns.py) | [ipynb](notebooks/ch01_returns.ipynb) | [do](stata/ch01.do) | 11/11 ✅ |
-| 2 | [Linear time series analysis and its applications](ch02_linear.py) | [ipynb](notebooks/ch02_linear.ipynb) | [do](stata/ch02.do) | 22 ✅ · 2 ⚠️ |
-| 3 | [Conditional heteroscedastic models](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 19 ✅ · 1 ⚠️ |
+| 2 | [Linear time series analysis and its applications](ch02_linear.py) | [ipynb](notebooks/ch02_linear.ipynb) | [do](stata/ch02.do) | 30 ✅ · 2 ⚠️ |
+| 3 | [Conditional heteroscedastic models](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 21 ✅ · 1 ⚠️ |
 | 6 | [Continuous-time models (estimating μ and σ)](ch06_continuous.py) | [ipynb](notebooks/ch06_continuous.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
-| 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 3 ✅ · 1 ⚠️ |
+| 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 9 ✅ · 2 ⚠️ |
 | 8 | [Multivariate time series analysis](ch08_multivariate.py) | [ipynb](notebooks/ch08_multivariate.ipynb) | [do](stata/ch08.do) | 12/12 ✅ |
 | 9 | [Principal component analysis and factor models](ch09_factor.py) | [ipynb](notebooks/ch09_factor.ipynb) | [do](stata/ch09.do) | 18 ✅ · 1 ❌ |
 | 11 | [State-space models and the Kalman filter](ch11_state_space.py) | [ipynb](notebooks/ch11_state_space.ipynb) | [do](stata/ch11.do) | 3/3 ✅ |
@@ -66,37 +66,52 @@ What the differences are:
   about 1e-3.
 - ⚠️ `ex7_3_garch_t`: estimates and standard errors agree to 1.3e-4
   (relative).
+- ⚠️ `ex7_3_garch_t5` (the book's model: lag 2 only, ν = 5): the log
+  likelihoods agree (StatsPAI's is 4e-8 higher), but the likelihood is flat
+  in ω and α, so the estimates differ by up to 6e-5 and the standard errors
+  by up to 1.9e-4 (relative).
 
-StatsPAI 1.48.0 removed three differences of the 1.47.0 run: the `sp.garch`
+StatsPAI 1.48.0 also made 17 new comparisons possible, all ✅ but
+`ex7_3_garch_t5`: the subset AR and MA models of Sections 2.4–2.5
+(`sp.arima` with lag lists), ARFIMA(0, d, 0) of the absolute daily index
+returns (Section 2.11, `sp.arfima`; a few minutes per series on each side), an
+IGARCH(1,1) (Section 3.7), RiskMetrics (Section 7.2) and the RATS models of
+Example 7.3 as written (`sp.garch(fixed=)`). It removed three differences
+of the 1.47.0 run: the `sp.garch`
 standard errors when ω is small (`ex7_3_garch`, `ex7_3_garch_t`), and
 `n_used` gives Stata's `e(N)` for a differenced ARIMA (`sec2_8_jnj`).
 
 ## Not covered
 
-These parts of the book have no StatsPAI 1.47.0 counterpart. They are
-listed in the notes on StatsPAI, where the features that StatsPAI main
-already has are marked:
+StatsPAI 1.48.0 added subset ARMA lags, IGARCH and RiskMetrics, `fixed=`
+parameters in `sp.garch` (the book's Example 7.3 exactly) and ARFIMA; these
+are now compared (see above). What is left:
 
-- subset ARMA models (fixed zero coefficients);
-- IGARCH and RiskMetrics, CHARMA, APARCH and NGARCH;
-- t-GARCH with fixed degrees of freedom (Example 7.3 fixes ν = 5);
-- ARFIMA (long memory);
-- the TAR, SETAR, STAR, neural-network and Markov-switching AR models of
-  Chapter 4;
-- the ACD duration models and the price-change models of Chapter 5;
-- extreme value theory of Chapter 7 (GEV, GPD, peaks over threshold);
-- VARMA and VMA models;
-- the multivariate Ljung–Box statistics Q_k(m);
-- threshold cointegration;
-- multivariate GARCH (Chapter 10);
-- MCMC (Chapter 12), and the stochastic volatility model.
+- **No Stata reference** (StatsPAI 1.48.0 fits them, Stata 18 has no
+  command, so they are not compared):
+  - APARCH and NGARCH (`sp.garch(model="aparch" | "ngarch")`): Stata's
+    `arch, aparch` likelihood is not the sum over its own predicted
+    variances, and Stata has no NGARCH;
+  - the GPH estimate of d (`sp.gph`, printed in Chapter 2);
+  - the ACD duration models of Chapter 5 (`sp.acd`);
+  - extreme value theory of Chapter 7: GEV, the Hill estimator, GPD and
+    peaks over threshold (`sp.gev_fit`, `sp.hill`, `sp.gpd_fit`);
+  - the multivariate Ljung–Box statistics Q_k(m) (`sp.mq`);
+  - the stochastic volatility model and MCMC (Chapter 12), `sp.stochvol`.
+- **No StatsPAI function** (listed in the notes on StatsPAI): CHARMA and
+  random-coefficient AR models; STAR and neural-network models and the
+  price-change models of Chapter 5; VARMA and VMA models; threshold
+  cointegration; multivariate GARCH (Chapter 10).
+- **Not ported yet:** Chapter 4 (its TAR and Markov-switching AR models
+  could use `sp.threshold` and `sp.mswitch`, against Stata's `threshold`
+  and `mswitch`).
 
 Also left out:
 
 - the macroeconomic and BARRA factor models of Chapter 9, whose data files
   the scripts do not use;
 - the forecasts of volatility;
-- the quantile regression of Section 7.4;
+- the empirical quantiles and the quantile regression of Section 7.4;
 - the filtered and smoothed states of Chapter 11;
 - plots.
 
@@ -110,6 +125,9 @@ Also left out:
 | Tsay's EGARCH(1,0) | `sp.garch(x, model="egarch", ar=1)` | Tsay's form, with the AR operator on the log variance, is Nelson's EGARCH(1,1) with the constant reparametrised |
 | TGARCH(1,1) | `sp.garch(x, model="gjr")`; Stata `α = arch + tarch`, `γ = −tarch` by `lincom` | Stata puts the threshold term on positive shocks |
 | `archTest(x, m)` | `sp.regress` of the squared demeaned series on its lags | no StatsPAI function; `sp.estat(..., "archlm")` gives Engle's T·R² version |
-| RATS `rt - p0 - p2*rt{2}` | `sp.garch(r, ar=2)` | `sp.garch` takes the AR order as an integer, so both lags are fitted, on both sides |
+| RATS `rt - p0 - p2*rt{2}` | `sp.garch(r, ar=2, fixed={"ar[1]": 0})` | lag 1 held at zero (Stata `ar(2)`); the AR(2) mean with both lags is fitted as well |
+| RATS t density with 5 degrees of freedom | `sp.garch(..., dist="t", fixed={"nu": 5})` | Stata `distribution(t 5)` |
+| IGARCH, RiskMetrics | `sp.garch(model="igarch")`, with `mean=False, fixed={"omega": 0}` for RiskMetrics | Stata `arch` with `constraints()`: α + β = 1 (and ω = 0) |
+| subset AR or MA lags | `sp.arima(order=([1, 3], 0, 0), method="statespace")` | Stata `ar(1 3)`, `ma(1 3 9)` |
 | `ca.jo(x, K=p)` | `sp.johansen(..., lags=p-1)`; Stata `vecrank, lags(p)` | StatsPAI counts the lagged differences, Stata the order of the VAR in levels |
 | `princomp(x)` | `sp.pca(x, covariance=True)`; Stata `pca, covariance mineigen(0)` | `princomp` divides by n, the other two by n − 1; Stata drops components with eigenvalue below 1e-5 by default |

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**329 ✅ · 4 ⚠️ · 2 ❌**
+**380 ✅ · 7 ⚠️ · 4 ❌**
 
 ## ch01_just_enough_stata
 
@@ -66,14 +66,14 @@ relative differences over the terms of the example (constant included).
 | `sec3_3_nlh` | Fit | 60 | 5.9e-08 | 0 |  | ✅ |  |
 | `sec3_3_mah` | Fit | 60 | 5.9e-08 | 0 |  | ✅ |  |
 | `sec3_3_nlhe` | Fit | 60 | 5.9e-08 | 0 |  | ✅ |  |
-| `sec3_3_cycle_default_alpha` | scalar | 1 | 8.4e-05 |  |  | ✅ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
+| `sec3_3_cycle_default_alpha` | scalar | 1 | 8.4e-05 |  |  | ✅ |  |
 | `sec3_3_cycle_default` | Fit | 60 | 9.5e-04 | 0 |  | ⚠️ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
 | `sec3_3_cycle_ewma` | Fit | 60 | 2.9e-07 | 0 |  | ✅ |  |
-| `sec3_3_ted_dewma_alpha` | scalar | 1 | 2.9e-05 |  |  | ✅ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
+| `sec3_3_ted_dewma_alpha` | scalar | 1 | 2.9e-05 |  |  | ✅ |  |
 | `sec3_3_ted_dewma` | Fit | 4 | 4.2e-06 | 0 |  | ✅ |  |
 | `sec3_3_gdp_hw` | Fit | 27 | 4.7e-08 | 0 |  | ✅ |  |
 | `sec3_3_gdp_ewma_alpha` | scalar | 1 | 1.6e-04 |  |  | ⚠️ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
-| `sec3_3_lgdp_hw_parms` | Fit | 2 | 3.0e-05 | 0 |  | ✅ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
+| `sec3_3_lgdp_hw_parms` | Fit | 2 | 3.0e-05 | 0 |  | ✅ |  |
 | `sec3_3_lgdp_hw` | Fit | 27 | 5.0e-08 | 0 |  | ✅ |  |
 | `sec3_3_lgdp_ewma_alpha` | scalar | 1 | 1.6e-04 |  |  | ⚠️ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
 
@@ -91,10 +91,15 @@ relative differences over the terms of the example (constant included).
 | `sec4_1_share_small` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec4_1_share_tenth` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec4_1_tenth` | Fit | 12 | 1.2e-16 | 0 |  | ✅ |  |
+| `sec4_2_shw_parms` | Fit | 3 | 2.5e-07 | 0 |  | ✅ |  |
+| `sec4_2_shw_state` | Fit | 5 | 9.8e-07 | 0 |  | ✅ |  |
+| `sec4_2_shw` | Fit | 7 | 0 | 0 |  | ✅ |  |
+| `sec4_2_backtest_parms` | Fit | 3 | 1.0e+00 | 0 |  | ❌ | coefficients chosen by optimisation: on the back-test sample the trend coefficient beta sits at its bound of 0; sp.tssmooth reaches beta = 0 and a sum of squared one-step errors of 0.0261661, Stata's logit-scale search stops at beta = 6.5e-6 with 0.0261664 (penalised 0.0261663), so alpha and gamma differ by about 5e-4 and the 500-week forecasts by about 1e-5 (sec4_2_backtest matches) |
+| `sec4_2_backtest` | Fit | 4 | 1.3e-05 | 0 |  | ✅ |  |
 | `sec4_3_gdp1_parms` | Fit | 2 | 1.9e-04 | 0 |  | ⚠️ | coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat |
-| `sec4_3_gdp1` | Fit | 4 | 2.9e-07 | 0 |  | ✅ | coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat |
-| `sec4_3_gdp4_parms` | Fit | 2 | 9.9e-05 | 0 |  | ✅ | coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat |
-| `sec4_3_gdp4` | Fit | 5 | 2.8e-07 | 0 |  | ✅ | coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat |
+| `sec4_3_gdp1` | Fit | 4 | 2.9e-07 | 0 |  | ✅ |  |
+| `sec4_3_gdp4_parms` | Fit | 2 | 1.0e-04 | 0 |  | ⚠️ | coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat |
+| `sec4_3_gdp4` | Fit | 5 | 2.9e-07 | 0 |  | ✅ |  |
 
 ## ch05_autocorrelated_disturbances
 
@@ -137,8 +142,8 @@ relative differences over the terms of the example (constant included).
 | `sec5_4_transform` | EconometricResults | 5 | 1.8e-12 | 8.2e-15 | 118 | ✅ |  |
 | `sec5_4_transform_durbinalt` | Fit | 2 | 3.7e-13 | 0 |  | ✅ |  |
 | `sec5_4_nl` | Fit | 4 | 2.4e-06 | 3.8e-06 | 118 | ✅ |  |
-| `sec5_4_liml` | Fit | 3 | 2.6e-12 | 9.2e-13 | 119 | ✅ |  |
-| `sec5_4_gmm_hac` | EconometricResults | 3 | 1.9e-13 | 5.1e-10 | 119 | ✅ |  |
+| `sec5_4_liml` | Fit | 3 | 4.0e-12 | 1.5e-12 | 119 | ✅ |  |
+| `sec5_4_gmm_hac` | Fit | 3 | 6.3e-13 | 1.4e-13 | 119 | ✅ |  |
 
 ## ch06_univariate_models
 
@@ -197,10 +202,22 @@ relative differences over the terms of the example (constant included).
 | `sec7_2_arch2` | Fit | 5 | 2.8e-06 | 9.0e-07 | 260 | ✅ |  |
 | `sec7_2_arch3` | Fit | 6 | 1.4e-05 | 1.2e-06 | 260 | ✅ |  |
 | `sec7_2_arima_ma2` | Fit | 4 | 2.1e-07 | 5.0e-07 | 260 | ✅ |  |
+| `sec7_2_ma2_arch1` | Fit | 5 | 4.0e-07 | 1.3e-06 | 260 | ✅ |  |
+| `sec7_2_ma2_arch2` | Fit | 6 | 1.4e-06 | 6.1e-07 | 260 | ✅ |  |
+| `sec7_2_ma2_arch3` | Fit | 7 | 5.4e-05 | 1.1e-06 | 260 | ✅ |  |
 | `sec7_2_variance` | Fit | 5 | 1.3e-05 | 0 |  | ✅ |  |
 | `sec7_3_ols` | EconometricResults | 9 | 3.1e-13 | 1.7e-13 | 618 | ✅ |  |
 | `sec7_3_archlm` | Fit | 8 | 9.6e-14 | 0 |  | ✅ |  |
 | `sec7_3_arma21` | Fit | 5 | 5.9e-06 | 7.8e-06 | 626 | ✅ |  |
+| `sec7_3_arch3` | Fit | 8 | 3.6e-06 | 3.8e-06 | 626 | ✅ |  |
+| `sec7_3_garch11` | Fit | 7 | 3.5e-06 | 4.0e-06 | 626 | ✅ |  |
+| `sec7_3_garch21` | Fit | 8 | 1.9e-05 | 7.0e-06 | 626 | ✅ |  |
+| `sec7_3_garch12` | Fit | 8 | 8.8e-06 | 1.1e-05 | 626 | ✅ |  |
+| `sec7_3_corr` | Fit | 1 | 2.7e-08 | 0 |  | ✅ |  |
+| `sec7_3_egarch3` | Fit | 11 | 2.2e-06 | 1.6e-03 | 626 | ⚠️ | same maximum (the coefficients agree to 2e-6 and the log likelihoods, sec7_3_egarch3_ll, to 1e-10); the OPG standard errors of sp.garch(model='egarch') with three lags differ from Stata's by up to 1.6e-3 (relative); with one lag (sec7_3_egarch11) they agree |
+| `sec7_3_egarch3_ll` | Fit | 1 | 2.7e-14 | 0 |  | ✅ |  |
+| `sec7_3_egarch3_test` | Fit | 2 | 5.7e-04 | 0 |  | ⚠️ | Wald test with the OPG covariance of sec7_3_egarch3, whose standard errors differ by up to 1.6e-3 |
+| `sec7_3_egarch11` | Fit | 8 | 1.3e-05 | 7.5e-06 | 626 | ✅ |  |
 
 ## ch08_vector_autoregressions
 
@@ -257,6 +274,10 @@ relative differences over the terms of the example (constant included).
 | `sec8_5_lr2` | Fit | 3 | 4.0e-13 | 1.2e-09 | 165 | ✅ |  |
 | `sec8_5_lr3` | Fit | 4 | 7.0e-13 | 2.9e-10 | 165 | ✅ |  |
 | `sec8_5_lr3_test` | Fit | 2 | 5.9e-14 | 0 |  | ✅ |  |
+| `sec8_5_varconst_fedfunds` | Fit | 13 | 1.4e-05 | 1.6e-05 | 165 | ✅ |  |
+| `sec8_5_varconst_ll` | scalar | 1 | 2.8e-16 |  |  | ✅ |  |
+| `sec8_5_varconst` | Fit | 5 | 1.2e-07 | 4.4e-09 | 165 | ✅ |  |
+| `sec8_5_varconst_lr` | Fit | 3 | 3.8e-09 | 0 |  | ✅ |  |
 | `sec8_6_corr` | Fit | 6 | 3.7e-13 | 0 |  | ✅ |  |
 | `sec8_6_unrate_inflation_all` | Fit | 25 | 4.2e-15 | 0 |  | ✅ |  |
 | `sec8_6_unrate_inflation_early` | Fit | 25 | 1.9e-15 | 0 |  | ✅ |  |
@@ -270,6 +291,9 @@ relative differences over the terms of the example (constant included).
 | `sec8_6_unrate_fedfunds_early` | Fit | 25 | 1.8e-16 | 0 |  | ✅ |  |
 | `sec8_6_unrate_fedfunds_late` | Fit | 25 | 6.2e-16 | 0 |  | ✅ |  |
 | `sec8_6_unrate_fedfunds_out` | Fit | 25 | 7.6e-16 | 0 |  | ✅ |  |
+| `sec8_7_rule_fedfunds` | Fit | 10 | 2.1e-11 | 0 |  | ✅ |  |
+| `sec8_7_rule` | Fit | 2 | 7.1e-06 | 5.9e-06 | 165 | ✅ |  |
+| `sec8_7_rule_lr` | Fit | 4 | 4.2e-06 | 0 |  | ✅ |  |
 | `sec8_7_taylor` | Fit | 4 | 1.5e-16 | 0 |  | ✅ |  |
 | `sec8_7_gustavo_inflation` | Fit | 13 | 5.2e-13 | 2.5e-12 | 164 | ✅ |  |
 | `sec8_7_gustavo_unrate` | Fit | 13 | 4.1e-12 | 2.5e-12 | 164 | ✅ |  |
@@ -286,7 +310,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_1_dfuller` | Fit | 3 | 7.1e-14 | 0 |  | ✅ |  |
 | `sec9_1_drift` | Fit | 2 | 1.1e-13 | 0 |  | ✅ |  |
 | `sec9_1_dfgls_max` | scalar | 1 | 7.3e-15 |  |  | ✅ |  |
-| `sec9_1_dfgls` | Fit | 3 | 2.1e-02 | 0 |  | ❌ | dfgls, maxlag(4) runs the shorter lags on the sample of the longest one; sp.unitroot on all the observations each lag allows (the 4-lag row, sec9_1_dfgls_max, matches) |
+| `sec9_1_dfgls` | Fit | 3 | 6.1e-15 | 0 |  | ✅ |  |
 | `sec9_1_pperron` | Fit | 4 | 1.4e-12 | 0 |  | ✅ |  |
 | `sec9_1_rw` | Fit | 4 | 5.4e-09 | 0 |  | ✅ |  |
 | `sec9_1_ar` | Fit | 4 | 3.2e-09 | 0 |  | ✅ |  |
@@ -301,18 +325,23 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_idx_trend1` | Fit | 9 | 5.0e-15 | 0 |  | ✅ |  |
 | `sec9_2_idx_trend2` | Fit | 9 | 2.4e-15 | 0 |  | ✅ |  |
 | `sec9_2_idx_trend3` | Fit | 9 | 2.6e-14 | 0 |  | ✅ |  |
+| `sec9_2_idx_trend_ic` | Fit | 48 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec9_2_idx_rtrend1` | Fit | 9 | 2.7e-14 | 0 |  | ✅ |  |
 | `sec9_2_idx_rtrend2` | Fit | 9 | 2.8e-14 | 0 |  | ✅ |  |
 | `sec9_2_idx_rtrend3` | Fit | 9 | 1.7e-14 | 0 |  | ✅ |  |
+| `sec9_2_idx_rtrend_ic` | Fit | 48 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec9_2_idx_constant1` | Fit | 9 | 2.6e-14 | 0 |  | ✅ |  |
 | `sec9_2_idx_constant2` | Fit | 9 | 3.0e-14 | 0 |  | ✅ |  |
 | `sec9_2_idx_constant3` | Fit | 9 | 1.8e-14 | 0 |  | ✅ |  |
+| `sec9_2_idx_constant_ic` | Fit | 48 | 1.5e-15 | 0 |  | ✅ |  |
 | `sec9_2_idx_rconstant1` | Fit | 9 | 3.4e-13 | 0 |  | ✅ |  |
 | `sec9_2_idx_rconstant2` | Fit | 9 | 1.5e-13 | 0 |  | ✅ |  |
 | `sec9_2_idx_rconstant3` | Fit | 9 | 1.2e-12 | 0 |  | ✅ |  |
+| `sec9_2_idx_rconstant_ic` | Fit | 48 | 5.0e-14 | 0 |  | ✅ |  |
 | `sec9_2_idx_none1` | Fit | 9 | 1.1e-13 | 0 |  | ✅ |  |
 | `sec9_2_idx_none2` | Fit | 9 | 7.9e-13 | 0 |  | ✅ |  |
 | `sec9_2_idx_none3` | Fit | 9 | 2.7e-13 | 0 |  | ✅ |  |
+| `sec9_2_idx_none_ic` | Fit | 48 | 1.6e-14 | 0 |  | ✅ |  |
 | `sec9_2_pc_dfgls_max` | scalar | 1 | 1.2e-14 |  |  | ✅ |  |
 | `sec9_2_pc_dfuller` | Fit | 2 | 8.2e-14 | 0 |  | ✅ |  |
 | `sec9_2_pc_varsoc4` | Fit | 33 | 1.6e-13 | 0 |  | ✅ |  |
@@ -321,23 +350,28 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_pc_trend1` | Fit | 9 | 3.9e-15 | 0 |  | ✅ |  |
 | `sec9_2_pc_trend2` | Fit | 9 | 4.6e-15 | 0 |  | ✅ |  |
 | `sec9_2_pc_trend3` | Fit | 9 | 6.7e-15 | 0 |  | ✅ |  |
+| `sec9_2_pc_trend_ic` | Fit | 48 | 2.2e-16 | 0 |  | ✅ |  |
 | `sec9_2_pc_rtrend1` | Fit | 9 | 1.6e-14 | 0 |  | ✅ |  |
 | `sec9_2_pc_rtrend2` | Fit | 9 | 1.5e-14 | 0 |  | ✅ |  |
 | `sec9_2_pc_rtrend3` | Fit | 9 | 3.3e-14 | 0 |  | ✅ |  |
+| `sec9_2_pc_rtrend_ic` | Fit | 48 | 8.7e-16 | 0 |  | ✅ |  |
 | `sec9_2_pc_constant1` | Fit | 9 | 2.0e-14 | 0 |  | ✅ |  |
 | `sec9_2_pc_constant2` | Fit | 9 | 1.4e-14 | 0 |  | ✅ |  |
 | `sec9_2_pc_constant3` | Fit | 9 | 3.1e-14 | 0 |  | ✅ |  |
+| `sec9_2_pc_constant_ic` | Fit | 48 | 4.5e-16 | 0 |  | ✅ |  |
 | `sec9_2_pc_rconstant1` | Fit | 9 | 3.2e-09 | 0 |  | ✅ |  |
 | `sec9_2_pc_rconstant2` | Fit | 9 | 8.3e-09 | 0 |  | ✅ |  |
 | `sec9_2_pc_rconstant3` | Fit | 9 | 2.0e-08 | 0 |  | ✅ |  |
+| `sec9_2_pc_rconstant_ic` | Fit | 48 | 5.9e-11 | 0 |  | ✅ |  |
 | `sec9_2_pc_none1` | Fit | 9 | 3.0e-13 | 0 |  | ✅ |  |
 | `sec9_2_pc_none2` | Fit | 9 | 2.3e-13 | 0 |  | ✅ |  |
 | `sec9_2_pc_none3` | Fit | 9 | 3.4e-13 | 0 |  | ✅ |  |
+| `sec9_2_pc_none_ic` | Fit | 48 | 6.6e-15 | 0 |  | ✅ |  |
 | `sec9_3_idx_trend3_dcwage` | Fit | 10 | 2.6e-13 | 2.7e-15 | 82 | ✅ |  |
 | `sec9_3_idx_trend3_mdwage` | Fit | 10 | 6.2e-14 | 3.2e-15 | 82 | ✅ |  |
 | `sec9_3_idx_trend3_vawage` | Fit | 10 | 1.1e-13 | 3.1e-15 | 82 | ✅ |  |
 | `sec9_3_idx_trend3_beta` | Fit | 2 | 6.2e-16 | 4.8e-15 | 82 | ✅ |  |
-| `sec9_3_idx_test_trend` | Fit | 2 | 1.0e-14 | 0 |  | ✅ |  |
+| `sec9_3_idx_test_trend` | Fit | 2 | 9.5e-15 | 0 |  | ✅ |  |
 | `sec9_3_idx_ll` | Fit | 7 | 1.3e-14 | 0 |  | ✅ |  |
 | `sec9_3_pc_trend3_dcwage` | Fit | 10 | 2.1e-13 | 2.2e-15 | 82 | ✅ |  |
 | `sec9_3_pc_trend3_mdwage` | Fit | 10 | 8.6e-14 | 1.3e-15 | 82 | ✅ |  |
@@ -354,6 +388,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_3_idx_rtrend3_beta` | Fit | 4 | 8.7e-14 | 8.8e-15 | 82 | ✅ |  |
 | `sec9_3_idx_final_beta` | Fit | 4 | 5.5e-12 | 2.2e-13 | 82 | ✅ |  |
 | `sec9_3_idx_test_cons` | Fit | 2 | 5.9e-14 | 0 |  | ✅ |  |
+| `sec9_3_idx_test_both` | Fit | 2 | 1.5e-13 | 0 |  | ✅ |  |
 | `sec9_3_idx_lr_trend3_rtrend3` | Fit | 3 | 4.1e-12 | 0 |  | ✅ |  |
 | `sec9_3_idx_lr_rtrend3_constant3` | Fit | 3 | 2.3e-13 | 0 |  | ✅ |  |
 | `sec9_3_idx_lr_constant3_rconstant3` | Fit | 3 | 4.3e-12 | 0 |  | ✅ |  |
@@ -367,9 +402,16 @@ relative differences over the terms of the example (constant included).
 | `sec9_3_pc_lr_constant3_rconstant3` | Fit | 3 | 1.1e-11 | 0 |  | ✅ |  |
 | `sec9_3_pc_lr_rconstant3_none3` | Fit | 3 | 6.0e-13 | 0 |  | ✅ |  |
 | `sec9_3_pc_lr_none3_none2` | Fit | 3 | 2.7e-12 | 0 |  | ✅ |  |
+| `sec9_3_pc_aconst` | Fit | 11 | 7.3e-05 | 0 |  | ✅ |  |
+| `sec9_3_pc_final_dcwage` | Fit | 7 | 9.2e-09 | 1.5e-09 | 82 | ✅ |  |
+| `sec9_3_pc_final_mdwage` | Fit | 7 | 5.8e-09 | 4.0e-09 | 82 | ✅ |  |
+| `sec9_3_pc_final_vawage` | Fit | 8 | 3.5e-08 | 5.3e-09 | 82 | ✅ |  |
+| `sec9_3_pc_final_beta` | Fit | 2 | 7.8e-10 | 3.0e-08 | 82 | ✅ |  |
+| `sec9_3_pc_final_lr` | Fit | 4 | 2.3e-13 | 0 |  | ✅ |  |
 | `sec9_4_vecstable` | Fit | 3 | 1.5e-14 | 0 |  | ✅ |  |
-| `sec9_4_veclmar` | Fit | 4 | 2.6e+00 | 0 |  | ❌ | for a VECM with no lagged differences (lags(1)) .lm_test() and veclmar differ; with lagged differences they agree (sec9_4_veclmar_rtrend3); reported to StatsPAI |
+| `sec9_4_veclmar` | Fit | 4 | 2.6e+00 | 0 |  | ❌ | for a VECM with no lagged differences (lags(1)) .lm_test() and veclmar differ: Stata's veclmar uses two rows before the estimation sample (a difference StatsPAI 1.48.0 documents); with lagged differences they agree (sec9_4_veclmar_rtrend3) |
 | `sec9_4_veclmar_rtrend3` | Fit | 4 | 1.4e-14 | 0 |  | ✅ |  |
+| `sec9_4_vecnorm` | Fit | 30 | 7.9e+01 | 0 |  | ❌ | for the same lags(1) VECM .normality_test() and vecnorm differ: StatsPAI uses the estimation residuals (equal to Stata's predict, residuals); Stata's vecnorm does not, its statistics change with the rows kept before the estimation sample (JB for D_dcwage 1.848 with them, 1.584 after keep if date>=tq(1990:3)); for the lags(3) model of coint-3.do they agree (sec9_4_pc_vecnorm) |
 | `sec9_4_ce` | Fit | 8 | 4.4e-08 | 0 |  | ✅ |  |
 | `sec9_4_oirf_dcwage_dcwage` | Fit | 6 | 2.6e-13 | 0 |  | ✅ |  |
 | `sec9_4_oirf_dcwage_mdwage` | Fit | 6 | 4.8e-13 | 0 |  | ✅ |  |
@@ -385,5 +427,19 @@ relative differences over the terms of the example (constant included).
 | `sec9_4_growth` | Fit | 4 | 4.3e-12 | 0 |  | ✅ |  |
 | `sec9_4_dyn_w` | Fit | 15 | 3.6e-14 | 0 |  | ✅ |  |
 | `sec9_4_dyn_W` | Fit | 12 | 3.8e-14 | 0 |  | ✅ |  |
+| `sec9_4_pc_vecstable` | Fit | 9 | 2.2e-09 | 0 |  | ✅ |  |
+| `sec9_4_pc_veclmar` | Fit | 4 | 3.7e-01 | 0 |  | ❌ | after the VECM with restrictions on alpha and beta, .lm_test() gives 6.795 and 9.929 where veclmar gives 5.288 and 7.674; without the restrictions (the none3 model) the two agree (3.0259, 6.5265); the cause is not identified |
+| `sec9_4_pc_vecnorm` | Fit | 30 | 2.8e-06 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_dcwage_dcwage` | Fit | 6 | 2.5e-08 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_dcwage_mdwage` | Fit | 6 | 5.4e-08 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_dcwage_vawage` | Fit | 6 | 7.0e-07 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_mdwage_dcwage` | Fit | 6 | 2.1e-07 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_mdwage_mdwage` | Fit | 6 | 4.4e-08 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_mdwage_vawage` | Fit | 6 | 5.6e-08 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_vawage_dcwage` | Fit | 6 | 1.2e-09 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_vawage_mdwage` | Fit | 6 | 4.5e-09 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_vawage_vawage` | Fit | 6 | 3.4e-09 | 0 |  | ✅ |  |
+| `sec9_4_pc_fcast` | Fit | 24 | 2.6e-09 | 0 |  | ✅ |  |
+| `sec9_4_pc_fcast_se` | Fit | 24 | 3.4e-09 | 0 |  | ✅ |  |
 | `sec9_5_spurious` | EconometricResults | 2 | 1.4e-15 | 1.2e-15 | 2000 | ✅ |  |
 

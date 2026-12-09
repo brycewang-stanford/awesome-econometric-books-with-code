@@ -8,8 +8,6 @@ in ``stata/`` write them:
 * ``arima_fit``: ``sp.arima`` as ``parima`` exports ``arima`` (regressors,
   ``_cons``, AR, MA, seasonal AR, seasonal MA, then ``sig`` = sigma, whose
   standard error comes from that of sigma^2 by the delta method);
-* ``sm_fit``: the same for a statsmodels ``SARIMAX`` fit, the stand-in for
-  subset ARMA models (lags 1, 2 and 7 only), which ``sp.arima`` 1.47 cannot fit;
 * ``arch_fit``: ``sp.garch`` as ``parch`` exports ``arch``;
 * ``scalars``: several plain numbers as one example;
 * ``lb``: Ljung-Box Q statistics and p-values (``wntestq``);
@@ -73,46 +71,6 @@ def arima_fit(r, nobs: Optional[int] = None) -> Fit:
                nobs=int(r.n) if nobs is None else nobs)
 
 
-def sarimax(y, ar=(), ma=(), mean=True, exog=None, exog_names=()):
-    """Exact ML of an ARMA model with subset lags (``ar=[1, 2, 7]``), the mean
-    as a regressor, observed-information standard errors (statsmodels)."""
-    from statsmodels.tools.sm_exceptions import ConvergenceWarning
-    from statsmodels.tsa.statespace.sarimax import SARIMAX
-
-    y = np.asarray(y, float)
-    cols, names = [], []
-    if exog is not None:
-        cols.append(np.asarray(exog, float).reshape(len(y), -1)); names += list(exog_names)
-    if mean:
-        cols.append(np.ones((len(y), 1))); names.append("const")
-    X = pd.DataFrame(np.column_stack(cols), columns=names) if cols else None
-    m = SARIMAX(pd.Series(y), exog=X, order=(list(ar) or 0, 0, list(ma) or 0), trend="n")
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", ConvergenceWarning)
-        warnings.simplefilter("ignore", UserWarning)
-        r = m.fit(disp=False, method="lbfgs", maxiter=2000, cov_type="none")
-        return m.fit(start_params=r.params, disp=False, method="bfgs", gtol=1e-12, maxiter=2000,
-                     cov_type="approx")
-
-
-def sm_fit(res, exog_names=()) -> Fit:
-    """A statsmodels ``SARIMAX`` result in ``parima``'s order and names."""
-    p, s = res.params, res.bse
-    keys, names = list(exog_names), list(exog_names)
-    if "const" in p.index:
-        keys.append("const"); names.append("_cons")
-    for prefix, pre in (("ar.L", "ar"), ("ma.L", "ma")):
-        for k in p.index:
-            if k.startswith(prefix):
-                keys.append(k); names.append(pre + k.rsplit("L", 1)[1])
-    b = [float(p[k]) for k in keys]
-    se = [float(s[k]) for k in keys]
-    sig = float(np.sqrt(p["sigma2"]))
-    b.append(sig); se.append(float(s["sigma2"]) / (2 * sig)); names.append("sig")
-    b.append(float(res.llf)); se.append(0.0); names.append("ll")
-    return Fit(pd.Series(b, index=names), pd.Series(se, index=names), nobs=int(res.nobs))
-
-
 def arch_fit(r) -> Fit:
     """An ``sp.garch`` result in Stata's order: mean (``_cons``), ARCHM,
     ARMA, then ARCH (``arch``/``tarch``/``earch`` terms, ``garch``, ``_cons``),
@@ -124,6 +82,7 @@ def arch_fit(r) -> Fit:
     if "archm" in p.index:
         out.append(("ARCHM_sigma2", p["archm"], s["archm"]))
     out += [(f"ARMA_ar{k[3:-1]}", p[k], s[k]) for k in p.index if k.startswith("ar[")]
+    out += [(f"ARMA_ma{k[3:-1]}", p[k], s[k]) for k in p.index if k.startswith("ma[")]
     model = getattr(r, "model", "garch")
     if model == "egarch":
         out += [(f"ARCH_earch{k[6:-1]}", p[k], s[k]) for k in p.index if k.startswith("theta[")]
@@ -186,10 +145,11 @@ def test_fit(t) -> Fit:
 
 def gjr_fit(r) -> Fit:
     """``sp.garch(model="gjr")`` as ``pgjr`` exports Stata's ``arch, tarch()``:
-    mean, AR terms, omega, alpha, gamma, beta, ln(nu - 2), log likelihood."""
+    mean, AR and MA terms, omega, alpha, gamma, beta, ln(nu - 2), log likelihood."""
     p, s = r.params, r.std_errors
     out = [("_cons", p["mu"], s["mu"])]
     out += [(f"ar{k[3:-1]}", p[k], s[k]) for k in p.index if k.startswith("ar[")]
+    out += [(f"ma{k[3:-1]}", p[k], s[k]) for k in p.index if k.startswith("ma[")]
     out += [("omega", p["omega"], s["omega"]), ("alpha1", p["alpha[1]"], s["alpha[1]"]),
             ("gamma1", p["gamma[1]"], s["gamma[1]"]), ("beta1", p["beta[1]"], s["beta[1]"])]
     if "nu" in p.index:

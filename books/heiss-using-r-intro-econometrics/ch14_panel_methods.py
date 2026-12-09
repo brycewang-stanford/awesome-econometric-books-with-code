@@ -31,7 +31,7 @@ import pandas as pd
 import scipy.stats as stats
 import statspai as sp
 from hr_data import data
-from hrfit import Fit, scalars
+from hrfit import scalars
 
 # %% [markdown]
 # ## 14.1 Fixed effects estimation
@@ -162,9 +162,9 @@ print(sec14_5_cre2.summary())
 # `coeftest(reg, vcovHC)` on a `plm` fit clusters by county (Arellano) with
 # no small-sample factor; `vcovHC(reg, type="sss")` multiplies it by
 # G/(G − 1) · (N − 1)/(N − K), as Stata's `vce(cluster)` does.
-# `sp.panel(..., cluster="county")` gives the latter. StatsPAI has no
-# option for the unadjusted one, so it is the clustered variance divided by
-# that factor (the do-file does the same to Stata's).
+# `sp.panel(..., cluster="county")` gives the latter, and StatsPAI 1.48.0's
+# `ssc="none"` the former (the do-file divides Stata's clustered variance by
+# that factor).
 #
 # Stata: `regress D.(...), vce(cluster county)`, rescaled for the first version.
 
@@ -175,9 +175,8 @@ f13_9 = ("np.log(crmrte) ~ d83 + d84 + d85 + d86 + d87 + lprbarr + lprbconv + lp
 ex13_9_default = sp.panel(crime4, f13_9, entity="county", time="year", method="fd", constant=True)
 ex13_9_cluster_sss = sp.panel(crime4, f13_9, entity="county", time="year", method="fd",
                               constant=True, cluster="county")
-N, K, G = int(ex13_9_cluster_sss.nobs), len(ex13_9_cluster_sss.params), crime4["county"].nunique()
-ex13_9_cluster_hc0 = Fit(ex13_9_cluster_sss.params,
-                         ex13_9_cluster_sss.std_errors * np.sqrt((G - 1) / G * (N - K) / (N - 1)), N)
+ex13_9_cluster_hc0 = sp.panel(crime4, f13_9, entity="county", time="year", method="fd",
+                              constant=True, cluster="county", ssc="none")
 print(pd.DataFrame({"b": ex13_9_default.params, "se": ex13_9_default.std_errors,
                     "se vcovHC": ex13_9_cluster_hc0.std_errors,
                     "se sss": ex13_9_cluster_sss.std_errors}).round(4))

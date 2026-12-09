@@ -78,6 +78,12 @@ pzlb sec3_5_intc_garch_lb
 arch intc, arch(1) garch(1) distribution(t) $tight
 parch sec3_5_intc_garch_t
 
+* 3.7 IGARCH(1,1): alpha + beta = 1
+constraint 1 [ARCH]L.arch + [ARCH]L.garch = 1
+arch intc, arch(1) garch(1) constraints(1) $tight
+parch sec3_7_intc_igarch
+pnum sec3_7_intc_igarch_ll ll e(ll)
+
 * 3.5 S&P 500 monthly excess returns
 import delimited using "$csv/sp500.csv", clear asdouble
 gen t = _n

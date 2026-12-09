@@ -34,6 +34,13 @@ pex sec12_4_fb
 predict e, resid
 regress D.e L.e L.D.e, noconstant
 pex sec12_4_adf
+* tseries::po.test(cbind(b, f)): Phillips-Ouliaris Z(alpha) is the Phillips-Perron
+* Z(rho) of the cointegrating residuals without a constant, Bartlett lag
+* trunc(n/100) = 1 (po.test's lshort)
+quietly regress b f
+predict double e_po, resid
+pperron e_po, noconstant lags(1)
+psc sec12_4_po r(Zrho)
 
 * forecast::ndiffs: difference while the KPSS test (5%: statistic above 0.463) rejects
 gen Df = D.f

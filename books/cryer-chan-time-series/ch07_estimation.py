@@ -18,10 +18,12 @@
 # | R | Stata | StatsPAI |
 # |---|---|---|
 # | `estimate.ma1.mom(x)` (the book's function) | `corrgram`, then the formula | `sp.corrgram`, then the formula |
-# | `ar(x, order.max=p, AIC=F, method="yw")` | Yule–Walker equations from `corrgram` (`pyw.ado`) | `yule_walker` (`tsafit.py`) from `sp.corrgram` |
+# | `ar(x, order.max=p, AIC=F, method="yw")` | Yule–Walker equations from `corrgram` (`pyw.ado`) | `sp.ar_yw(x, order_max=p, aic=False)` |
 # | `ar(x, order.max=p, AIC=F, method="ols")` | `regress xd L(1/p).xd` | `sp.regress` on the demeaned series |
 # | `ar(x, ..., method="mle")`, `arima(x, order=c(p,0,q))` | `arima x, arima(p,0,q)` | `sp.arima(x, order=(p, 0, q), vce="oim")` |
 # | `arima(log(oil.price), order=c(0,1,1))` | `arima D.lo, ma(1) noconstant` | `sp.arima(lo, order=(0, 1, 1))` |
+# | `arima(x, order=c(0,0,1), method="CSS", include.mean=F)` | `arima x, ma(1) noconstant condition` | `sp.arima(x, order=(0, 0, 1), method="css", trend="n")` |
+# | conditional likelihood with a mean (Stata's convention) | `arima x, ar(1) ma(1) condition` | `sp.arima(x, order=(1, 0, 1), method="condition")` |
 #
 # **Conventions.** The book writes MA terms with a minus sign, R, Stata and
 # StatsPAI with a plus: the book's $\theta$ is minus the MA coefficient below.
@@ -30,18 +32,27 @@
 # divides the innovation variance by $n$ and reports no standard errors; the
 # maximum likelihood fits here are `arima`'s, with observed-information
 # standard errors (`vce="oim"`, Stata's `technique(nr)`), as R's `arima`.
-# The Yule–Walker estimates are computed from `sp.corrgram`'s sample
-# autocorrelations; StatsPAI has no Yule–Walker AR fit of its own.
+# Stata has no Yule–Walker AR fit: the do-file solves the Yule–Walker
+# equations from `corrgram`'s autocorrelations.
 #
 # The simulated series `ma1.3.s` and `ma1.4.s` (R's `arima.sim` with
 # `set.seed(1234)`) cannot be redrawn outside R: they are drawn here with
 # NumPy and written to the cache for Stata, so their estimates differ from
 # the book's.
 #
-# Not covered: conditional sum of squares (`method="CSS"`, Exhibits 7.4 and
-# 7.6–7.7; `sp.arima` has exact maximum likelihood only), and the
-# model-based bootstrap of the hare AR(3) (`arima.boot`, Exhibits 7.10–7.11;
-# `sp.bootstrap_series` resamples the series, not the model's innovations).
+# **Conditional sum of squares.** R's `method="CSS"` (`sp.arima(method="css")`)
+# sets the presample errors to zero and drops the first $p$ observations;
+# Stata's `arima, condition` (`sp.arima(method="condition")`) keeps every
+# observation and sets the presample values of the demeaned series to zero
+# as well. For a pure MA model without a mean (the MA(1) of `ma1.4.s` and
+# the IMA(1,1) of the log oil price) the two are the same estimator and are
+# compared directly. For the ARMA(1,1) with a mean they differ, so the book's
+# CSS fit is printed and Stata's conditional fit is the one compared. With
+# `condition` Stata reports the innovation variance $\sigma^2$, not $\sigma$.
+#
+# Not covered: the model-based bootstrap of the hare AR(3) (`arima.boot`,
+# Exhibits 7.10–7.11; `sp.bootstrap_series` resamples the series, not the
+# model's innovations).
 #
 # Original code for this chapter: [`chap7.R`](original/chap7.R)
 # ([sources and licence](original/README.md)).
@@ -91,6 +102,17 @@ print(ex7_1_mom.params.to_string())
 print("ma1.3.s:", ma1_mom(sims["ma1_3_s"]))  # |r1| >= .5 gives NA in the book's function too
 
 # %% [markdown]
+# The same MA(1) by conditional sum of squares:
+#
+# ```r
+# arima(ma1.4.s, order=c(0,0,1), method='CSS', include.mean=F)
+# ```
+
+# %%
+ex7_1_css_ma1_4 = arima_fit(sp.arima(sims["ma1_4_s"], order=(0, 0, 1), method="css", trend="n", vce="oim"), variance=True)
+print(ex7_1_css_ma1_4.summary())
+
+# %% [markdown]
 # ## Exhibits 7.2–7.5 — Yule–Walker, least squares and maximum likelihood for AR models
 #
 # ```r
@@ -107,15 +129,18 @@ for nm, x, p in (("ar1", series("ar1.s"), 1), ("ar1_2", series("ar1.2.s"), 1),
           globals()[f"ex7_4_mle_{nm}"].params.round(4).to_dict())
 
 # %% [markdown]
-# ## Exhibit 7.4 — ARMA(1,1) by maximum likelihood
+# ## Exhibit 7.6 — ARMA(1,1) by conditional sum of squares and maximum likelihood
 #
 # ```r
-# arima(arma11.s, order=c(1,0,1), method='ML')
+# arima(arma11.s, order=c(1,0,1), method='CSS'); arima(arma11.s, order=c(1,0,1), method='ML')
 # ```
 
 # %%
-ex7_6_arma11 = arima_fit(sp.arima(series("arma11.s"), order=(1, 0, 1), vce="oim"))
-print(ex7_6_arma11.summary())
+arma11 = series("arma11.s")
+print(sp.arima(arma11, order=(1, 0, 1), method="css", vce="oim").params.round(4).to_dict())  # R's CSS
+ex7_6_arma11_cond = arima_fit(sp.arima(arma11, order=(1, 0, 1), method="condition", vce="oim"), variance=True)
+ex7_6_arma11 = arima_fit(sp.arima(arma11, order=(1, 0, 1), vce="oim"))
+print(ex7_6_arma11_cond.summary(), ex7_6_arma11.summary(), sep="\n\n")
 
 # %% [markdown]
 # ## Exhibit 7.8 — AR(3) for the square root of the hare abundance
@@ -129,12 +154,14 @@ ex7_7_hare_ar3 = arima_fit(sp.arima(np.sqrt(series("hare")), order=(3, 0, 0), vc
 print(ex7_7_hare_ar3.summary())
 
 # %% [markdown]
-# ## Exhibit 7.9 — IMA(1,1) for the log oil price by maximum likelihood
+# ## Exhibit 7.9 — IMA(1,1) for the log oil price by conditional sum of squares and maximum likelihood
 #
 # ```r
-# arima(log(oil.price), order=c(0,1,1), method='ML')
+# arima(log(oil.price), order=c(0,1,1), method='CSS'); arima(log(oil.price), order=c(0,1,1), method='ML')
 # ```
 
 # %%
-ex7_9_oil_ima = arima_fit(sp.arima(np.log(series("oil.price")), order=(0, 1, 1), vce="oim"), lost=1)
-print(ex7_9_oil_ima.summary())
+lo = np.log(series("oil.price"))
+ex7_9_oil_css = arima_fit(sp.arima(lo, order=(0, 1, 1), method="css", vce="oim"), lost=1, variance=True)
+ex7_9_oil_ima = arima_fit(sp.arima(lo, order=(0, 1, 1), vce="oim"), lost=1)
+print(ex7_9_oil_css.summary(), ex7_9_oil_ima.summary(), sep="\n\n")

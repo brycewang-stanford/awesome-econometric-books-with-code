@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**360 ✅ · 1 ⚠️ · 5 ❌**
+**362 ✅ · 1 ⚠️ · 5 ❌**
 
 ## ch02_data_management
 
@@ -109,13 +109,13 @@ relative differences over the terms of the example (constant included).
 | `ex4_15` | Fit | 3 | 1.4e-14 | 0 |  | ✅ |  |
 | `ex4_15_lc` | Fit | 1 | 1.3e-15 | 0 |  | ✅ |  |
 | `ex4_16` | Fit | 3 | 4.2e-13 | 0 |  | ✅ |  |
-| `ex4_17` | Fit | 9 | 2.2e-14 | 8.1e-15 | 1861 | ✅ | cnsreg by substitution (smsa = 0.7 - south); `south` is the coefficient of south - smsa |
+| `ex4_17` | Fit | 9 | 2.3e-14 | 1.0e-13 | 1861 | ✅ |  |
 | `ex4_18` | Fit | 3 | 7.1e-14 | 0 |  | ✅ |  |
 | `ex4_19` | Fit | 3 | 7.1e-14 | 0 |  | ✅ |  |
 | `ex4_20` | Fit | 3 | 5.3e-14 | 0 |  | ✅ |  |
 | `ex4_21` | Fit | 3 | 4.8e-12 | 0 |  | ✅ | testnl as the Wald test of sp.nlcom(ttl_exp*grade - 0.1) |
 | `ex4_21_nl` | Fit | 1 | 6.9e-15 | 1.3e-13 |  | ✅ |  |
-| `ex4_22` | Fit | 5 | 5.6e-13 | 0 |  | ✅ | nnest's J and Cox-Pesaran statistics from auxiliary sp.regress fits |
+| `ex4_22` | Fit | 5 | 8.8e-13 | 0 |  | ✅ |  |
 | `ex4_23` | EconometricResults | 2 | 1.8e-16 | 3.6e-16 | 100 | ✅ |  |
 | `ex4_23_pi` | Fit | 12 | 2.0e-16 | 2.8e-16 |  | ✅ |  |
 | `ex4_24` | Fit | 7 | 3.3e-14 | 2.0e-15 | 1866 | ✅ |  |
@@ -128,7 +128,7 @@ relative differences over the terms of the example (constant included).
 | `ex4_31` | Fit | 8 | 3.5e-12 | 3.0e-12 |  | ✅ |  |
 | `ex4_32` | Fit | 2 | 5.5e-13 | 5.3e-13 |  | ✅ |  |
 | `ex4_32_test` | Fit | 3 | 3.3e-13 | 0 |  | ✅ | test 0.union == 1.union after margins, post: the interaction coefficient's test |
-| `ex4_33` | Fit | 3 | 1.4e-13 | 5.5e-09 |  | ✅ | margins, eyex(): delta method by hand (sp.margins has no elasticities) |
+| `ex4_33` | Fit | 3 | 3.5e-12 | 2.9e-12 |  | ✅ |  |
 | `ex4_34` | Fit | 12 | 1.8e-14 | 1.6e-13 |  | ✅ |  |
 | `ex4_35` | Fit | 23 | 6.6e-12 | 6.5e-12 |  | ✅ |  |
 
@@ -228,7 +228,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_26` | Fit | 4 | 2.7e-16 | 2.9e-16 |  | ✅ |  |
 | `ex7_27` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex7_28` | Fit | 8 | 3.0e-11 | 1.1e-11 | 2246 | ✅ |  |
-| `ex7_29` | Fit | 4 | 2.3e-11 | 5.0e-09 |  | ✅ | margins, eydx(): delta method by hand (sp.margins has no elasticities) |
+| `ex7_29` | Fit | 4 | 2.3e-11 | 1.5e-11 |  | ✅ |  |
 | `ex7_29_hat` | Fit | 4 | 1.1e-11 | 6.8e-14 |  | ✅ |  |
 | `ex7_30` | Fit | 4 | 3.1e-09 | 4.2e-08 |  | ✅ |  |
 | `ex7_31` | EconometricResults | 5 | 1.3e-13 | 1.6e-14 | 2246 | ✅ |  |
@@ -253,38 +253,40 @@ relative differences over the terms of the example (constant included).
 | `ex8_3` | Fit | 13 | 1.3e-09 | 2.5e-13 | 758 | ✅ |  |
 | `ex8_3_stats` | Fit | 5 | 6.3e-13 | 0 |  | ✅ |  |
 | `ex8_4` | Fit | 8 | 0 | 0 |  | ✅ |  |
-| `ex8_5` | GMM | 2 | 1.4e-14 | 1.4e-14 | 46 | ✅ | HAC two-step GMM (Bartlett, bw 3) in bm_iv.py: sp.iv has no HAC |
-| `ex8_5_stats` | Fit | 2 | 7.2e-15 | 0 |  | ✅ |  |
+| `ex8_5` | EconometricResults | 2 | 1.9e-14 | 1.1e-15 | 46 | ✅ |  |
+| `ex8_5_stats` | Fit | 2 | 1.1e-14 | 0 |  | ✅ |  |
 | `ex8_6` | Fit | 13 | 1.3e-09 | 2.5e-13 | 758 | ✅ |  |
-| `ex8_6_c` | Fit | 3 | 4.6e-12 | 0 |  | ✅ | C statistic in bm_iv.py (no orthog() in StatsPAI) |
+| `ex8_6_c` | Fit | 3 | 4.7e-13 | 0 |  | ✅ |  |
 | `ex8_7` | Fit | 13 | 1.3e-09 | 2.5e-13 | 758 | ✅ |  |
-| `ex8_7_c` | Fit | 3 | 4.4e-12 | 0 |  | ✅ | C statistic in bm_iv.py (no orthog() in StatsPAI) |
+| `ex8_7_c` | Fit | 3 | 3.9e-13 | 0 |  | ✅ |  |
 | `ex8_8` | Fit | 13 | 3.2e-09 | 6.8e-13 | 758 | ✅ |  |
 | `ex8_8_stats` | Fit | 2 | 8.1e-14 | 0 |  | ✅ |  |
-| `ex8_9` | Fit | 5 | 3.9e-12 | 0 |  | ✅ | Pagan-Hall in bm_iv.py (no ivhettest in StatsPAI) |
+| `ex8_9` | Fit | 5 | 3.9e-12 | 0 |  | ✅ | Pagan-Hall on the two-step GMM residuals in bm_iv.py (sp.pagan_hall takes a 2SLS fit) |
 | `ex8_10` | Fit | 5 | 6.5e-01 | 0 |  | ❌ | ivhettest bug with factor variables (not StatsPAI): with i.year it multiplies each year dummy from 1967 on by the coefficient of the year before; ex8_10_dummies is the same test run with the data set's _Iyear_* dummies |
-| `ex8_10_dummies` | Fit | 5 | 4.0e-11 | 0 |  | ✅ | Pagan-Hall in bm_iv.py |
-| `ex8_11` | GMM | 2 | 6.4e-12 | 4.5e-12 | 90 | ✅ | HAC 2SLS (Bartlett, bw 5) in bm_iv.py: sp.iv has no HAC |
+| `ex8_10_dummies` | Fit | 5 | 4.0e-11 | 0 |  | ✅ | Pagan-Hall on the two-step GMM residuals in bm_iv.py |
+| `ex8_11` | GMM | 2 | 6.4e-12 | 4.5e-12 | 90 | ✅ | large-sample HAC 2SLS (Bartlett, bw 5) in bm_iv.py: sp.iv's HAC option is the GMM weight matrix |
 | `ex8_11_stats` | Fit | 2 | 2.6e-12 | 0 |  | ✅ |  |
+| `ex8_11_ac` | Fit | 2 | 1.4e-15 | 0 |  | ✅ |  |
 | `ex8_12` | Fit | 13 | 4.4e-12 | 2.2e-12 | 758 | ✅ |  |
 | `ex8_12_stats` | Fit | 5 | 3.8e-13 | 0 |  | ✅ |  |
+| `ex8_12_red` | Fit | 2 | 3.1e-15 | 0 |  | ✅ |  |
 | `ex8_13_iv` | Fit | 13 | 3.2e-11 | 2.3e-13 | 758 | ✅ |  |
 | `ex8_13_ols` | Fit | 13 | 8.3e-14 | 4.1e-14 | 758 | ✅ |  |
 | `ex8_13` | Fit | 3 | 4.5e-12 | 0 |  | ✅ |  |
 | `ex8_14` | Fit | 13 | 3.2e-11 | 2.3e-13 | 758 | ✅ |  |
 | `ex8_14_endog` | Fit | 3 | 2.7e-13 | 0 |  | ✅ |  |
 | `ex8_15` | Fit | 6 | 8.6e-12 | 7.8e-12 | 758 | ✅ |  |
-| `ex8_15_stats` | Fit | 2 | 6.2e-13 | 0 |  | ✅ | Hansen J after robust 2SLS in bm_iv.py |
+| `ex8_15_stats` | Fit | 2 | 2.1e-12 | 0 |  | ✅ |  |
 | `ex8_16` | Fit | 6 | 1.9e-12 | 1.1e-12 | 758 | ✅ |  |
-| `ex8_16_stats` | Fit | 2 | 7.7e-13 | 0 |  | ✅ | Hansen J after robust 2SLS in bm_iv.py |
+| `ex8_16_stats` | Fit | 2 | 1.5e-13 | 0 |  | ✅ |  |
 | `ex8_17_StdIV` | Fit | 6 | 1.9e-12 | 1.1e-12 | 758 | ✅ |  |
-| `ex8_17_StdIV_stats` | Fit | 2 | 7.7e-13 | 0 |  | ✅ |  |
+| `ex8_17_StdIV_stats` | Fit | 2 | 1.5e-13 | 0 |  | ✅ |  |
 | `ex8_17_GenInst` | Fit | 6 | 5.0e-11 | 9.2e-12 | 758 | ✅ |  |
-| `ex8_17_GenInst_stats` | Fit | 2 | 2.5e-13 | 0 |  | ✅ |  |
+| `ex8_17_GenInst_stats` | Fit | 2 | 4.1e-12 | 0 |  | ✅ |  |
 | `ex8_17_GenExtInst` | Fit | 6 | 4.0e-13 | 1.0e-12 | 758 | ✅ |  |
-| `ex8_17_GenExtInst_stats` | Fit | 2 | 5.4e-13 | 0 |  | ✅ |  |
+| `ex8_17_GenExtInst_stats` | Fit | 2 | 1.5e-13 | 0 |  | ✅ |  |
 | `ex8_18` | Fit | 13 | 1.6e-13 | 1.9e-12 | 758 | ✅ |  |
-| `ex8_19` | Fit | 9 | 1.2e-13 | 0 |  | ✅ | cfregress (Stata 19): point estimates of the two-step control function only |
+| `ex8_19` | Fit | 9 | 2.6e-14 | 0 |  | ✅ | cfregress (Stata 19): point estimates of the two-step control function only |
 
 ## ch09_panel_data
 
@@ -295,7 +297,7 @@ relative differences over the terms of the example (constant included).
 | `ex9_2_stats` | Fit | 5 | 9.4e-16 | 0 |  | ✅ |  |
 | `ex9_3` | PanelResults | 10 | 1.9e-14 | 2.0e-14 | 336 | ✅ |  |
 | `ex9_3_test` | Fit | 3 | 6.2e-14 | 0 |  | ✅ |  |
-| `ex9_4` | PanelResults | 5 | 8.8e-15 | 3.8e-15 | 48 ≠ Stata | ❌ | coefficients match; sp.panel(method='be') reports nobs = 48 (the panel means), xtreg, be e(N) = 336 observations |
+| `ex9_4` | PanelResults | 5 | 8.8e-15 | 3.8e-15 | 48 ≠ Stata | ❌ | coefficients match; sp.panel(method='be') reports nobs = 48 (the panel means), xtreg, be e(N) = 336 observations (StatsPAI 1.48.0 keeps that number in model_info['n_rows']) |
 | `ex9_5` | PanelResults | 5 | 8.6e-13 | 5.2e-14 | 336 | ✅ |  |
 | `ex9_5_stats` | Fit | 3 | 2.7e-16 | 0 |  | ✅ |  |
 | `ex9_6` | Fit | 3 | 7.5e-14 | 0 |  | ✅ |  |
@@ -307,18 +309,18 @@ relative differences over the terms of the example (constant included).
 | `ex9_9_stats` | Fit | 5 | 2.8e-13 | 0 |  | ✅ |  |
 | `ex9_10` | Fit | 8 | 9.2e-11 | 6.3e-12 | 288 | ✅ |  |
 | `ex9_10_stats` | Fit | 5 | 3.1e-12 | 0 |  | ✅ |  |
-| `ex9_10_td` | Fit | 8 | 8.5e+00 | 2.0e-01 | 288 | ❌ | StatsPAI bug: system GMM with time_dummies=True leaves out the 1983 dummy that the level equation needs; ex9_10 passes the dummies by hand and matches |
+| `ex9_10_td` | Fit | 8 | 8.5e+00 | 2.0e-01 | 288 | ❌ | L.fatal and spircons and their standard errors match (0.5858824, 0.0788272); the year effects are normalised differently: sp.xtabond(time_dummies=True) leaves out the last year (1988), xtabond2 with i.year the 1984 dummy, so the year coefficients and the constant differ; ex9_10 passes Stata's dummies by hand and matches |
 | `ex9_11` | Fit | 28 | 0 | 0 |  | ✅ |  |
 | `ex9_12_pi32d` | Fit | 6 | 1.8e-09 | 1.5e-12 | 38 | ✅ |  |
 | `ex9_12_pi33d` | Fit | 6 | 1.0e-11 | 3.4e-12 | 38 | ✅ |  |
 | `ex9_12_pi34d` | Fit | 6 | 4.6e-12 | 2.8e-13 | 38 | ✅ |  |
 | `ex9_12_pi35d` | Fit | 6 | 5.4e-11 | 1.4e-12 | 38 | ✅ |  |
 | `ex9_12_sigma` | Fit | 4 | 5.7e-12 | 0 |  | ✅ |  |
-| `ex9_13` | Fit | 3 | 2.4e-07 | 0 |  | ✅ |  |
-| `ex9_14_pi32d` | Fit | 6 | 1.7e-07 | 3.6e-12 | 38 | ✅ |  |
-| `ex9_14_pi33d` | Fit | 6 | 4.9e-08 | 5.0e-12 | 38 | ✅ |  |
-| `ex9_14_pi34d` | Fit | 6 | 4.2e-08 | 3.4e-12 | 38 | ✅ |  |
-| `ex9_14_pi35d` | Fit | 6 | 5.8e-08 | 3.5e-12 | 38 | ✅ |  |
+| `ex9_13` | Fit | 3 | 1.6e-10 | 0 |  | ✅ |  |
+| `ex9_14_pi32d` | Fit | 6 | 2.9e-11 | 2.5e-12 | 38 | ✅ |  |
+| `ex9_14_pi33d` | Fit | 6 | 5.2e-11 | 1.0e-12 | 38 | ✅ |  |
+| `ex9_14_pi34d` | Fit | 6 | 2.4e-11 | 1.1e-12 | 38 | ✅ |  |
+| `ex9_14_pi35d` | Fit | 6 | 1.2e-11 | 8.1e-13 | 38 | ✅ |  |
 | `ex9_15_invest` | Fit | 52 | 0 | 0 |  | ✅ |  |
 | `ex9_15_kstock` | Fit | 52 | 0 | 0 |  | ✅ |  |
 | `ex9_15_time` | Fit | 52 | 0 | 0 |  | ✅ |  |
@@ -340,26 +342,26 @@ relative differences over the terms of the example (constant included).
 | `ex10_7` | Fit | 28 | 0 | 2.0e-16 |  | ✅ |  |
 | `ex10_8` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex10_9` | GLMResults | 3 | 4.9e-15 | 7.5e-14 | 56 | ✅ |  |
-| `ex10_10` | Fit | 3 | 9.5e-15 | 4.1e-13 | 538 | ✅ |  |
+| `ex10_10` | GLMResults | 3 | 9.5e-15 | 4.1e-13 | 538 | ✅ |  |
 | `ex10_11` | Fit | 8 | 5.0e-10 | 6.0e-10 | 1939 | ✅ |  |
 | `ex10_12` | Fit | 7 | 1.9e-10 | 2.8e-10 |  | ✅ |  |
 | `ex10_13` | Fit | 4 | 1.9e-10 | 2.8e-10 |  | ✅ |  |
 | `ex10_14` | Fit | 24 | 0 | 1.2e-16 |  | ✅ |  |
-| `ex10_15` | EconometricResults | 6 | 1.0e-13 | 9.5e-11 | 4075 | ✅ |  |
-| `ex10_16` | Fit | 3 | 6.9e-10 | 1.6e-09 |  | ✅ |  |
-| `ex10_17` | Fit | 1 | 1.7e-08 | 4.5e-08 |  | ✅ |  |
-| `ex10_18` | EconometricResults | 6 | 7.0e-09 | 3.0e-09 | 4075 | ✅ |  |
+| `ex10_15` | Fit | 6 | 9.8e-14 | 6.1e-11 | 4075 | ✅ |  |
+| `ex10_16` | Fit | 3 | 6.9e-10 | 1.7e-09 |  | ✅ |  |
+| `ex10_17` | Fit | 1 | 2.0e-09 | 1.0e-09 |  | ✅ |  |
+| `ex10_18` | Fit | 6 | 7.0e-09 | 3.0e-09 | 4075 | ✅ |  |
 | `ex10_19` | Fit | 12 | 0 | 0 |  | ✅ |  |
 | `ex10_20` | Fit | 2 | 2.6e-13 | 6.8e-14 | 98 | ✅ |  |
 | `ex10_20_cuts` | Fit | 4 | 3.5e-13 | 0 |  | ✅ |  |
 | `ex10_21` | Fit | 16 | 0 | 2.1e-16 |  | ✅ |  |
 | `ex10_22` | Fit | 5 | 5.2e-08 | 4.7e-09 | 2000 | ✅ |  |
 | `ex10_23` | Fit | 5 | 5.2e-08 | 9.8e-09 | 2000 | ✅ |  |
-| `ex10_24` | Fit | 3 | 9.1e-09 | 5.7e-06 |  | ✅ |  |
+| `ex10_24` | Fit | 3 | 9.1e-09 | 7.7e-11 |  | ✅ |  |
 | `ex10_24_delta` | Fit | 3 | 9.1e-09 | 8.2e-11 |  | ✅ |  |
 | `ex10_25` | Fit | 5 | 5.2e-09 | 1.7e-09 | 2000 | ✅ |  |
 | `ex10_25_alpha` | Fit | 2 | 6.6e-07 | 0 |  | ✅ |  |
-| `ex10_26` | Fit | 3 | 7.0e-09 | 6.3e-05 |  | ✅ |  |
+| `ex10_26` | Fit | 3 | 7.0e-09 | 4.3e-08 |  | ✅ |  |
 | `ex10_26_delta` | Fit | 3 | 7.0e-09 | 2.6e-09 |  | ✅ |  |
 | `ex10_27` | Fit | 20 | 0 | 1.5e-16 |  | ✅ |  |
 | `ex10_28` | Fit | 4 | 1.3e-05 | 5.3e-06 | 3677 | ✅ |  |

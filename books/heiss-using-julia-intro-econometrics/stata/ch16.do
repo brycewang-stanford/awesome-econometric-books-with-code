@@ -20,5 +20,8 @@ pnum ex16_5_cor cor_u1u2 r(rho)
 reg3 (hours educ age kidslt6 nwifeinc logwage) (logwage educ exper ex_sq hours)
 pex ex16_5_3sls_hours, eq(hours)
 pex ex16_5_3sls_wage, eq(logwage)
+reg3 (hours educ age kidslt6 nwifeinc logwage) (logwage educ exper ex_sq hours), dfk
+pex ex16_5_3sls_dfk_hours, eq(hours)
+pex ex16_5_3sls_dfk_wage, eq(logwage)
 
 parity_close

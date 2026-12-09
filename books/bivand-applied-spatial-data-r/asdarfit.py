@@ -2,7 +2,7 @@
 
 - ``read_gal(name)`` reads a GeoDa ``.gal`` neighbour file into a dict
   ``{i: [j, ...]}`` with 0-based ids, the ids ``spdep::read.gal`` uses for
-  ``NY_nb.gal`` (StatsPAI has no ``.gal`` reader).
+  ``NY_nb.gal`` (the scripts now use ``sp.read_gal``, StatsPAI 1.48.0).
 - ``subset_nb(nb, keep)`` is ``spdep``'s ``subset.nb``: the neighbours among
   the kept regions, renumbered 0..m-1.
 - ``dense(nb, weights=None)`` is the n x n weights matrix.

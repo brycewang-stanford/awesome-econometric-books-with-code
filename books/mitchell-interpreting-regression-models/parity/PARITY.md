@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**219 ✅ · 3 ⚠️ · 2 ❌**
+**225 ✅ · 3 ⚠️ · 3 ❌**
 
 ## ch02_continuous_linear
 
@@ -219,9 +219,9 @@ relative differences over the terms of the example (constant included).
 | `sec15_2_slope_vc` | Fit | 4 | 1.0e-03 | 3.4e-03 |  | ⚠️ | the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size); both programs stop at the same log likelihood (-17694.335370 Stata, -17694.335369 StatsPAI) with variances 0.01-0.1% apart. |
 | `sec15_2_re` | Fit | 3 | 8.5e-13 | 1.0e-13 | 2926 | ✅ |  |
 | `sec15_2_cluster` | Fit | 3 | 1.5e-14 | 1.5e-14 | 2926 | ✅ |  |
-| `sec15_3_mixed` | Fit | 6 | 8.1e-05 | 8.7e-05 |  | ✅ | sp.mixed stops before the maximum: log likelihood -18136.293975 against Stata's -18136.293746 (a StatsPAI problem, see the problem report). Coefficients agree to 3e-4 relative, standard errors to 1e-3. |
-| `sec15_3_mixed_vc` | Fit | 4 | 2.1e-01 | NaN on one side |  | ❌ | the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size); sp.mixed stops early (see sec15_3_mixed) at var(_cons) = 8.28 (Stata 4.92, s.e. 74). With tol=1e-12 it reaches log likelihood -18136.293752 and var(_cons) = 5.20. |
-| `sec15_3_mixed_test` | Fit | 3 | 9.5e-04 | 0 |  | ⚠️ | follows sec15_3_mixed: chi2 11.811 against 11.817. |
+| `sec15_3_mixed` | Fit | 6 | 8.1e-05 | 8.7e-05 |  | ✅ |  |
+| `sec15_3_mixed_vc` | Fit | 4 | 2.1e-01 | NaN on one side |  | ❌ | the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size); Stata's mixed stops below the maximum (log likelihood -18136.293746, after a non-concave step); sp.mixed reaches -18136.293664 at the boundary where corr(_cons, ses) = 1, with var(_cons) = 3.91 (Stata 4.92, s.e. 74), and reports no standard errors there. |
+| `sec15_3_mixed_test` | Fit | 3 | 9.5e-04 | 0 |  | ⚠️ | follows sec15_3_mixed_vc: chi2 11.819 against 11.817. |
 | `sec15_3_re` | Fit | 6 | 1.7e-13 | 1.6e-15 | 2973 | ✅ |  |
 | `sec15_3_slopes` | Fit | 3 | 2.0e-14 | 4.6e-16 |  | ✅ |  |
 | `sec15_3_test` | Fit | 3 | 1.7e-13 | 0 |  | ✅ |  |
@@ -273,19 +273,23 @@ relative differences over the terms of the example (constant included).
 | `sec17_2_means` | Fit | 3 | 4.4e-15 | 4.5e-15 |  | ✅ |  |
 | `sec17_2_ar` | Fit | 2 | 9.4e-14 | 2.9e-15 |  | ✅ |  |
 | `sec17_2_test` | Fit | 3 | 3.7e-12 | 0 |  | ✅ |  |
+| `sec17_2_un` | Fit | 3 | 4.2e-15 | 1.8e-07 |  | ✅ |  |
+| `sec17_2_un_ll` | Fit | 1 | 3.2e-15 | 0 |  | ✅ |  |
+| `sec17_2_ar1` | Fit | 3 | 1.6e-14 | 1.6e-08 |  | ✅ |  |
+| `sec17_2_ar1_ll` | Fit | 1 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec17_3_mixed` | Fit | 6 | 3.0e-13 | 7.4e-07 |  | ✅ |  |
 | `sec17_3_mixed_vc` | Fit | 2 | 1.4e-05 | 4.8e-06 |  | ✅ |  |
 | `sec17_3_mixed_test` | Fit | 3 | 2.2e-05 | 0 |  | ✅ |  |
-| `sec17_3_re` | Fit | 6 | 1.5e-12 | 4.0e-15 | 600 | ✅ |  |
-| `sec17_3_simple` | Fit | 3 | 9.4e-14 | 3.1e-15 |  | ✅ |  |
-| `sec17_3_test` | Fit | 3 | 8.0e-13 | 0 |  | ✅ |  |
+| `sec17_3_re` | Fit | 6 | 1.1e-12 | 4.0e-15 | 600 | ✅ |  |
+| `sec17_3_simple` | Fit | 3 | 5.9e-14 | 3.1e-15 |  | ✅ |  |
+| `sec17_3_test` | Fit | 3 | 5.9e-13 | 0 |  | ✅ |  |
 | `sec17_4_mixed` | Fit | 9 | 1.7e-13 | 9.4e-08 |  | ✅ |  |
 | `sec17_4_mixed_vc` | Fit | 2 | 1.4e-06 | 6.9e-07 |  | ✅ |  |
 | `sec17_4_mixed_test` | Fit | 3 | 3.0e-06 | 0 |  | ✅ |  |
-| `sec17_4_re` | Fit | 9 | 1.1e-12 | 1.1e-14 | 900 | ✅ |  |
-| `sec17_4_inter` | Fit | 4 | 2.4e-13 | 6.2e-15 |  | ✅ |  |
-| `sec17_4_test` | Fit | 3 | 2.1e-12 | 0 |  | ✅ |  |
-| `sec17_4_simple_m3` | Fit | 2 | 6.6e-14 | 1.7e-15 |  | ✅ |  |
+| `sec17_4_re` | Fit | 9 | 1.2e-12 | 1.1e-14 | 900 | ✅ |  |
+| `sec17_4_inter` | Fit | 4 | 2.6e-13 | 6.0e-15 |  | ✅ |  |
+| `sec17_4_test` | Fit | 3 | 2.5e-12 | 0 |  | ✅ |  |
+| `sec17_4_simple_m3` | Fit | 2 | 7.1e-14 | 2.1e-15 |  | ✅ |  |
 
 ## ch18_nonlinear
 
@@ -318,6 +322,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec19_2_svyreg` | Fit | 4 | 1.6e-14 | 3.3e-14 | 10351 | ✅ |  |
+| `sec19_2_slopes` | Fit | 2 | 1.5e-14 | 1.5e-14 |  | ✅ |  |
+| `sec19_2_at` | Fit | 4 | 1.1e-15 | 7.5e-14 |  | ✅ |  |
 | `sec19_2_subpop` | Fit | 2 | 9.6e-16 | 2.4e-15 | 5436 ≠ Stata | ❌ | StatsPAI 1.48.0 difference: coefficients and standard errors agree, but sp.svyglm(subpop=) sets nobs to the 5436 rows of the subpopulation, while Stata's e(N) is the 10351 rows of the design (e(N_sub) holds 5436) |
 | `sec19_3_svylogit` | Fit | 4 | 1.5e-09 | 2.8e-10 | 10351 | ✅ |  |
+| `sec19_3_slopes` | Fit | 2 | 4.8e+00 | 5.9e+00 |  | ❌ | StatsPAI problem: sp.margins after sp.svyglm(family="binomial") works on the linear index, not the probability, and says nothing: dy/dx of age is 0.0370 for men (the logit coefficient) against Stata's 0.00839; the coefficients themselves agree (sec19_3_svylogit) |
 

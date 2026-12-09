@@ -143,7 +143,8 @@ print(f"TWFE {ex9_3_twfe:.4f} = {ex9_3_never_weight:.3f} x {ex9_3_never_beta:.4f
 #     if bf15==1 [aweight=totpop], cluster(fip)
 # ```
 # One state-year has a population of zero. Stata drops zero analytic weights
-# silently; `sp.regress` refuses them, so that row is dropped explicitly.
+# silently; the script drops that row explicitly (`sp.regress` 1.48.0 also
+# drops it, with the same N).
 
 # %%
 abortion = read_data("abortion.dta")

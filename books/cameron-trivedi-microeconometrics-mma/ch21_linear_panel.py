@@ -222,7 +222,8 @@ sec21_5_tscorr = scalars(**{f"id{i}": mom[mom.id == i].sort_values("year").lnhr.
 #
 # `xtgee` divides the scale and correlation moments by $N$
 # (`dof_correction=False`); default (model-based) and robust standard
-# errors, and the panel bootstrap for the first three.
+# errors (with Stata's G/(G − 1), `ssc="stata"`), and the panel bootstrap
+# for the first three.
 
 # %%
 GEE = {"ind": "independence", "exch": "exchangeable", "ar1": "ar1", "unstr": "unstructured"}
@@ -230,7 +231,7 @@ for k, c in GEE.items():
     for vce, suf in (("model", ""), ("robust", "_robust")):
         try:
             globals()[f"sec21_5_gee_{k}{suf}"] = sp.gee("lnhr ~ lnwg", mom, id="id", corstr=c, time="year",
-                                                        vce=vce, dof_correction=False)
+                                                        vce=vce, dof_correction=False, ssc="stata")
         except Exception as err:   # see the note below
             print(f"sp.gee(corstr={c!r}):", type(err).__name__, str(err).splitlines()[0])
 for k in ("ind", "exch", "ar1"):
@@ -240,9 +241,3 @@ for k in ("ind", "exch", "ar1"):
 print(pd.DataFrame({k: [globals()[f"sec21_5_gee_{k}"].params["lnwg"], globals()[f"sec21_5_gee_{k}"].std_errors["lnwg"],
                         globals()[f"sec21_5_gee_{k}_robust"].std_errors["lnwg"]]
                     for k in ("ind", "exch", "ar1")}, index=["lnwg", "s.e.", "robust s.e."]).round(4))
-
-PARITY_NOTES = {
-    f"sec21_5_gee_{k}_robust": "Stata's xtgee, vce(robust) multiplies the sandwich by G/(G-1) "
-                               "(sqrt(532/531) = 1.00094); sp.gee(vce='robust') does not"
-    for k in ("ind", "exch", "ar1")
-}

@@ -19,8 +19,8 @@
 # Predictive margins are `sp.margins_at` (with `at={}` for the overall mean
 # prediction, `subset=` for `margins if`, `contrast="first"` for the
 # difference against the first level); marginal effects are `sp.margins`
-# (`method="mem"` for `atmeans`). `sp.margins` has no `eyex()`/`dyex()`:
-# elasticities are written out for `sp.nlcom` and `sp.lincom`. The authors'
+# (`method="mem"` for `atmeans`); `slope="eyex"` / `"dyex"` gives Stata's
+# `eyex()` / `dyex()` elasticities. The authors'
 # `rego` (a Shapley decomposition of R²) has no StatsPAI counterpart and is
 # not reproduced.
 #
@@ -33,7 +33,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from mus_data import read_data, sim_csv
-from musfit import Fit, average_expr, lc, mg, nl, summ
+from musfit import Fit, lc, mg, summ
 
 f32 = lambda v: np.asarray(v, float).astype("float32").astype(float)   # Stata's float storage
 x = "suppins + phylim + actlim + totchr + age + female + income"
@@ -148,7 +148,13 @@ print(f"women minus men, predictive margins: {sec4_5_pw:.1f} (se {sec4_5_pw_se:.
 # margins, dydx(*) at(suppins=1 phylim=1 actlim=1 totchr=2 age=70 female=1 income=20)
 # margins, eyex(income)
 # margins, dyex(totchr age income) at(...)
+# margins, eydx(*) at(...)
 # ```
+# `eydx(*)` is compared for the continuous regressors. For the factor
+# variables (`i.suppins`, `i.phylim`, `i.actlim`, `i.female`) Stata reports
+# the discrete change ln y(1) − ln y(0); `sp.margins(slope="eydx")` refuses
+# factor variables (and on 0/1 numeric columns gives the derivative
+# (dy/dx)/y instead).
 
 # %%
 v7 = ["suppins", "phylim", "actlim", "totchr", "age", "female", "income"]
@@ -162,28 +168,13 @@ sec4_6_mem = mg(sp.margins(sec4_5, meps, variables=v7, method="mem"))
 at20 = {"suppins": 1, "phylim": 1, "actlim": 1, "totchr": 2, "age": 70, "female": 1, "income": 20}
 sec4_6_mer = mg(sp.margins(sec4_5, meps, variables=v7, at=at20))
 
-# elasticities: (dy/dincome) * income / yhat, with yhat a function of the coefficients
-def xb_expr(r: dict) -> str:
-    g = {k: repr(float(v)) for k, v in r.items()}
-    return (f"(_cons + suppins*{g['suppins']} + phylim*{g['phylim']} + actlim*{g['actlim']}"
-            f" + totchr*{g['totchr']} + age*{g['age']} + female*{g['female']} + income*{g['income']}"
-            f" + _b[I(age ** 2)]*{float(r['age']) ** 2!r} + _b[female:income]*{float(r['female'] * r['income'])!r})")
-
-
-def eyex_income(r: dict) -> str:
-    return f"(income + _b[female:income]*{float(r['female'])!r})*{float(r['income'])!r}/{xb_expr(r)}"
-
-
-est = meps.dropna(subset=["totexp"] + v7)
-rows = est[v7].to_dict("records")
-avg = sp.nlcom(sec4_5, average_expr(eyex_income(r) for r in rows))
-sec4_6_eyex_avg = nl(avg)
-sec4_6_eyex_at = nl(sp.nlcom(sec4_5, eyex_income(at20)))
-# atmeans: every covariate at its mean; age^2 and female*income are evaluated at those means
-sec4_6_eyex_atmeans = nl(sp.nlcom(sec4_5, eyex_income(est[v7].mean().to_dict())))
-sec4_6_dyex_at = nl(sp.lincom(sec4_5, "2*totchr"),
-                    sp.lincom(sec4_5, "70*age + 9800*_b[I(age ** 2)]"),
-                    sp.lincom(sec4_5, "20*income + 20*_b[female:income]"))
+# elasticities: sp.margins(slope="eyex" | "dyex"), with delta-method SEs
+sec4_6_eyex_avg = mg(sp.margins(sec4_5, meps, variables=["income"], slope="eyex"))
+sec4_6_eyex_at = mg(sp.margins(sec4_5, meps, variables=["income"], slope="eyex", at=at20))
+sec4_6_eyex_atmeans = mg(sp.margins(sec4_5, meps, variables=["income"], slope="eyex", method="mem"))
+sec4_6_dyex_at = mg(sp.margins(sec4_5, meps, variables=["totchr", "age", "income"], slope="dyex", at=at20))
+# semielasticities (dy/dx)/y at the point, for the continuous regressors; see the note above
+sec4_6_eydx_at = mg(sp.margins(sec4_5, meps, variables=["totchr", "age", "income"], slope="eydx", at=at20))
 print("elasticity of expenditure with respect to income:",
       round(sec4_6_eyex_avg.params.iloc[0], 4), "(average)", round(sec4_6_eyex_at.params.iloc[0], 4), "(at the point)")
 

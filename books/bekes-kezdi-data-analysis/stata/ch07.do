@@ -26,6 +26,8 @@ pstat ex7_2_price4 price, s(mean sd min p25 p50 p75 p95 max N) by(dist4groups)
 egen dist7groups = cut(distance), at(0(1)7)
 pstat ex7_2_dist7 distance, s(min max N) by(dist7groups)
 pstat ex7_2_price7 price, s(mean) by(dist7groups)
+lowess price distance, bwidth(0.8) generate(price_lowess) nograph
+pstat ex7_2_lowess price_lowess, s(mean sd min p25 p50 p75 max N)
 
 regress price distance
 pex ex7_3_reg

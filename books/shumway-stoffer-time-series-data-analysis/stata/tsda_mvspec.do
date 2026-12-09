@@ -3,6 +3,7 @@
 * length with no prime factor above 5, |DFT|^2 / (n xfreq), frequency 0
 * replaced by the mean of its neighbours, modified Daniell smoothing applied
 * circularly. Used by ch06.do and ch07.do (copied from books/shumway-stoffer-time-series).
+* ss_coh: the squared coherence of two series with a flat Daniell kernel.
 mata:
 real scalar ss_nextn(real scalar n)
 {
@@ -72,6 +73,54 @@ real colvector ss_mvspec(real colvector x0, real rowvector spans, real scalar ta
     }
     df = 2 * Lh / (u4 / u2^2) * (n0 / N)
     return(sm[|2 \ K + 1|] / u2)
+}
+
+/* the squared coherence of mvspec(cbind(x, y), kernel=kernel("daniell", m)):
+   both series detrended (a line), tapered and padded as in ss_mvspec; the two
+   periodograms and the cross-periodogram d_x conj(d_y) / (n xfreq), frequency
+   0 replaced by the mean of its neighbours, smoothed circularly with m-point
+   flat Daniell weights 1 / (2m + 1); |f_xy|^2 / (f_x f_y) at k = 1..floor(N/2) */
+real colvector ss_mvcoh(real colvector x0, real colvector y0, real scalar mh,
+                        real scalar taper, real scalar fast, real scalar df)
+{
+    real scalar n0, N, m, K, k, i, j, v
+    real colvector w, kern, s
+    real matrix Z, X, A, C, S, P, SM
+    n0 = rows(x0)
+    Z = (x0, y0)
+    X = J(n0, 1, 1), (1::n0)
+    for (v = 1; v <= 2; v++) Z[., v] = Z[., v] - X * qrsolve(X, Z[., v])
+    m = floor(n0 * taper)
+    if (m > 0) {
+        w = 0.5 * (1 :- cos(pi() * (2 * (1::m) :- 1) / (2 * m)))
+        Z[|1, 1 \ m, 2|] = Z[|1, 1 \ m, 2|] :* w
+        Z[|n0 - m + 1, 1 \ n0, 2|] = Z[|n0 - m + 1, 1 \ n0, 2|] :* w[m::1]
+    }
+    N = fast ? ss_nextn(n0) : n0
+    if (N > n0) Z = Z \ J(N - n0, 2, 0)
+    A = (2 * pi() / N) * ((0::N - 1) * (0::N - 1)')
+    C = cos(A) * Z
+    S = -sin(A) * Z
+    /* columns: I_xx, I_yy, Re I_xy, Im I_xy */
+    P = (C[., 1] :^ 2 + S[., 1] :^ 2, C[., 2] :^ 2 + S[., 2] :^ 2,
+         C[., 1] :* C[., 2] + S[., 1] :* S[., 2], S[., 1] :* C[., 2] - C[., 1] :* S[., 2]) / n0
+    P[1, .] = 0.5 * (P[2, .] + P[N, .])
+    kern = J(2 * mh + 1, 1, 1 / (2 * mh + 1))
+    SM = J(N, 4, 0)
+    for (i = 1; i <= N; i++) {
+        for (j = -mh; j <= mh; j++) SM[i, .] = SM[i, .] + kern[j + mh + 1] * P[mod(i - 1 - j, N) + 1, .]
+    }
+    df = 2 / sum(kern :^ 2) * (n0 / N)
+    K = floor(N / 2)
+    SM = SM[|2, 1 \ K + 1, 4|]
+    return((SM[., 3] :^ 2 + SM[., 4] :^ 2) :/ (SM[., 1] :* SM[., 2]))
+}
+
+void ss_coh(string scalar xv, string scalar yv, real scalar mh, real scalar taper, real scalar fast)
+{
+    real scalar df
+    st_matrix("COH", ss_mvcoh(st_data(., xv), st_data(., yv), mh, taper, fast, df)')
+    st_numscalar("df", df)
 }
 
 void ss_spec(string scalar var, string scalar spans, real scalar taper,

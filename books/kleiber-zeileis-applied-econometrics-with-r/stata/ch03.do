@@ -243,7 +243,13 @@ pterm sec3_7_sur value_ibm [investibm]_b[valueibm] [investibm]_se[valueibm]
 pterm sec3_7_sur capital_ibm [investibm]_b[capitalibm] [investibm]_se[capitalibm]
 pterm sec3_7_sur cons_chr [investchr]_b[_cons] [investchr]_se[_cons]
 pterm sec3_7_sur cons_ibm [investibm]_b[_cons] [investibm]_se[_cons]
-* the book (systemfit) divides by sqrt((T-k_i)(T-k_j)): shown, not exported (sp.sureg has no such option)
+* the book (systemfit) divides by sqrt((T-k_i)(T-k_j)): sureg, dfk (sp.sureg(dfk=True))
 sureg (investchr valuechr capitalchr) (investibm valueibm capitalibm), dfk
+pterm sec3_7_sur_dfk value_chr [investchr]_b[valuechr] [investchr]_se[valuechr]
+pterm sec3_7_sur_dfk capital_chr [investchr]_b[capitalchr] [investchr]_se[capitalchr]
+pterm sec3_7_sur_dfk value_ibm [investibm]_b[valueibm] [investibm]_se[valueibm]
+pterm sec3_7_sur_dfk capital_ibm [investibm]_b[capitalibm] [investibm]_se[capitalibm]
+pterm sec3_7_sur_dfk cons_chr [investchr]_b[_cons] [investchr]_se[_cons]
+pterm sec3_7_sur_dfk cons_ibm [investibm]_b[_cons] [investibm]_se[_cons]
 
 parity_close

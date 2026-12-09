@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**51 ✅ · 2 ⚠️ · 1 ❌**
+**55 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_financial_markets
 
@@ -50,11 +50,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex5_3_hs` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex5_5_hs_port` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex5_7_es_hs` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex5_5_hs_port` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex5_9_normal` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
 | `ex5_11_port_normal` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
-| `ex5_15_es_normal` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex5_13_t` | Fit | 5 | 8.9e-08 | 0 |  | ✅ |  |
+| `ex5_15_es_normal` | scalar | 1 | 2.1e-16 |  |  | ✅ |  |
 | `ex5_17_es_int` | scalar | 1 | 5.7e-12 |  |  | ✅ |  |
 | `ex5_19_ma` | Fit | 6 | 0 | 0 |  | ✅ |  |
 | `ex5_21_ewma` | scalar | 1 | 0 |  |  | ✅ |  |
@@ -88,21 +89,21 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_3_init` | scalar | 1 | 5.1e-16 |  |  | ✅ |  |
-| `ex8_5_garch_var` | Fit | 94 | 3.2e-02 | 0 |  | ❌ | StatsPAI difference: in 13 of the 94 windows (days 3201-3951) Stata's maximum has alpha + beta > 1 (up to 1.0045); sp.garch keeps alpha + beta < 1 and stops on the boundary, with a log likelihood 0.001-0.40 lower (rugarch, the book's package, imposes the same stationarity constraint by default); the other 81 windows match to 1e-6; the VaR forecasts of the 13 windows differ by up to 3.2% |
-| `ex8_5_garch_ll` | Fit | 94 | 2.7e-04 | 0 |  | ⚠️ | StatsPAI difference: in 13 of the 94 windows (days 3201-3951) Stata's maximum has alpha + beta > 1 (up to 1.0045); sp.garch keeps alpha + beta < 1 and stops on the boundary, with a log likelihood 0.001-0.40 lower (rugarch, the book's package, imposes the same stationarity constraint by default); the other 81 windows match to 1e-6 |
-| `ex8_5_garch_persist` | Fit | 94 | 4.5e-03 | 0 |  | ⚠️ | StatsPAI difference: in 13 of the 94 windows (days 3201-3951) Stata's maximum has alpha + beta > 1 (up to 1.0045); sp.garch keeps alpha + beta < 1 and stops on the boundary, with a log likelihood 0.001-0.40 lower (rugarch, the book's package, imposes the same stationarity constraint by default); the other 81 windows match to 1e-6 |
+| `ex8_3_init` | scalar | 1 | 3.8e-16 |  |  | ✅ |  |
+| `ex8_5_garch_var` | Fit | 94 | 7.3e-07 | 0 |  | ✅ |  |
+| `ex8_5_garch_ll` | Fit | 94 | 4.4e-13 | 0 |  | ✅ |  |
+| `ex8_5_garch_persist` | Fit | 94 | 7.1e-07 | 0 |  | ✅ |  |
 | `ex8_7_vr_ewma` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex8_7_vr_ma` | Fit | 2 | 5.2e-16 | 0 |  | ✅ |  |
 | `ex8_7_vr_hs` | Fit | 2 | 6.1e-15 | 0 |  | ✅ |  |
-| `ex8_13_ewma` | Fit | 4 | 4.0e-15 | 0 |  | ✅ |  |
-| `ex8_13_ma` | Fit | 4 | 2.7e-15 | 0 |  | ✅ |  |
-| `ex8_13_hs` | Fit | 4 | 2.0e-15 | 0 |  | ✅ |  |
+| `ex8_13_ewma` | Fit | 4 | 3.8e-07 | 0 |  | ✅ |  |
+| `ex8_13_ma` | Fit | 4 | 5.5e-11 | 0 |  | ✅ |  |
+| `ex8_13_hs` | Fit | 4 | 5.7e-14 | 0 |  | ✅ |  |
 | `ex8_17_nes` | Fit | 2 | 1.8e-16 | 0 |  | ✅ |  |
 
 ## ch09_extreme_value
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex9_1_hill` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex9_1_hill` | scalar | 1 | 2.5e-15 |  |  | ✅ |  |
 

@@ -1,7 +1,6 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 6: linear regression with
 * correlated errors -- Stata reference run of mus206glscluster.do. The
-* bootstrap rows are left out (Stata and NumPy resample differently); mixed
-* models are compared with their default (ML) variance.
+* bootstrap rows are left out (Stata and NumPy resample differently).
 clear all
 do mus_setup.do
 parity_open ch06
@@ -92,6 +91,15 @@ psc sec6_6_slope_ll e(ll)
 mixed pharvis lnhhexp illness || commune: || hh:, mle difficult
 pex sec6_6_3level
 psc sec6_6_3level_ll e(ll)
+mixed pharvis lnhhexp illness || hh: , mle vce(robust)
+pex sec6_6_mixed_rob
+mixed pharvis lnhhexp illness || hh: , mle vce(cluster hh)
+pex sec6_6_mixed_hh
+mixed pharvis lnhhexp illness || hh: , mle vce(cluster commune)
+pex sec6_6_mixed_comm
+mixed pharvis lnhhexp illness || _all: R.illness || commune: , mle difficult
+pex sec6_6_crossed
+psc sec6_6_crossed_ll e(ll)
 
 * 6.7  Systems: seemingly unrelated regressions
 use "$mus/mus206mepssur", clear
@@ -99,7 +107,17 @@ sureg (ldrugexp age age2 actlim totchr medicaid private) ///
       (ltotothr age age2 educyr actlim totchr private), corr
 pex sec6_7_sur_drug, eq(ldrugexp)
 pex sec6_7_sur_other, eq(ltotothr)
-* (tests after sureg are left out: sp.sureg results carry no joint covariance)
+test age age2
+psc sec6_7_sur_test_both r(chi2)
+test [ldrugexp]age [ldrugexp]age2
+psc sec6_7_sur_test_drug r(chi2)
+test [ldrugexp]private = [ltotothr]private
+psc sec6_7_sur_test_private r(chi2)
+constraint 1 [ldrugexp]private = [ltotothr]private
+sureg (ldrugexp age age2 actlim totchr medicaid private) ///
+      (ltotothr age age2 educyr actlim totchr private), constraints(1)
+pex sec6_7_sur_cns_drug, eq(ldrugexp)
+pex sec6_7_sur_cns_other, eq(ltotothr)
 qui regress ldrugexp age age2 actlim totchr medicaid private
 estimates store DRUG
 qui regress ltotothr age age2 educyr actlim totchr private

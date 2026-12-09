@@ -11,7 +11,7 @@ every lab cell that StatsPAI and Stata can both compute deterministically
 is redone with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: 89 of 90 results identical (✅ ≤ 1e-4 relative); the
+**Parity with Stata: 97 of 98 results identical (✅ ≤ 1e-4 relative); the
 other one is a permutation p-value, within Monte Carlo error of Stata's
 (🎲). No ⚠️ and no ❌.**
 The comparisons cover:
@@ -23,10 +23,12 @@ The comparisons cover:
 - the validation set, leave-one-out and k-fold cross-validation, and the
   bootstrap (with the lab's own splits, folds and draws);
 - forward stepwise selection by Cp, ridge and lasso (coefficients and
-  cross-validation curves), and principal components regression;
+  cross-validation curves), principal components regression and partial
+  least squares;
 - B-splines, natural splines, step functions and a least-squares GAM;
 - Kaplan–Meier curves, log-rank tests and Cox regression (Efron ties);
-- principal components (loadings, eigenvalues);
+- principal components (loadings, eigenvalues), k-means and hierarchical
+  clustering (complete, average and single linkage);
 - one-sample, paired and two-sample t-tests, Bonferroni, Holm and
   Benjamini–Hochberg adjustments, Tukey's HSD and a permutation test.
 
@@ -72,12 +74,12 @@ the same way. Run a chapter script before its do-file.
 | 3 | [Linear regression](ch03_linear_regression.py) | [ipynb](notebooks/ch03_linear_regression.ipynb) | [do](stata/ch03.do) | 12/12 ✅ |
 | 4 | [Classification](ch04_classification.py) | [ipynb](notebooks/ch04_classification.ipynb) | [do](stata/ch04.do) | 18/18 ✅ |
 | 5 | [Resampling methods](ch05_resampling.py) | [ipynb](notebooks/ch05_resampling.ipynb) | [do](stata/ch05.do) | 10/10 ✅ |
-| 6 | [Linear model selection and regularization](ch06_model_selection.py) | [ipynb](notebooks/ch06_model_selection.ipynb) | [do](stata/ch06.do) | 13/13 ✅ |
+| 6 | [Linear model selection and regularization](ch06_model_selection.py) | [ipynb](notebooks/ch06_model_selection.ipynb) | [do](stata/ch06.do) | 15/15 ✅ |
 | 7 | [Moving beyond linearity](ch07_nonlinear.py) | [ipynb](notebooks/ch07_nonlinear.ipynb) | [do](stata/ch07.do) | 9/9 ✅ |
 | 8 | [Tree-based methods](ch08_trees.py) | [ipynb](notebooks/ch08_trees.ipynb) | — | run only |
 | 9 | [Support vector machines](ch09_svm.py) | [ipynb](notebooks/ch09_svm.ipynb) | — | run only |
 | 11 | [Survival analysis and censored data](ch11_survival.py) | [ipynb](notebooks/ch11_survival.ipynb) | [do](stata/ch11.do) | 13/13 ✅ |
-| 12 | [Unsupervised learning](ch12_unsupervised.py) | [ipynb](notebooks/ch12_unsupervised.ipynb) | [do](stata/ch12.do) | 3/3 ✅ (PCA) |
+| 12 | [Unsupervised learning](ch12_unsupervised.py) | [ipynb](notebooks/ch12_unsupervised.ipynb) | [do](stata/ch12.do) | 9/9 ✅ (PCA, clustering) |
 | 13 | [Multiple testing](ch13_multiple_testing.py) | [ipynb](notebooks/ch13_multiple_testing.ipynb) | [do](stata/ch13.do) | 11 ✅ + 1 🎲 |
 
 Not covered:
@@ -86,14 +88,23 @@ Not covered:
   graphics.
 - **Chapter 10 (deep learning).** It needs PyTorch, which is not a
   dependency of this repository.
-- **Trees, random forests, boosting and SVMs (Chapters 8 and 9),
-  clustering and matrix completion (Chapter 12), PLS (Chapter 6),
-  smoothing splines and `lowess` (Chapter 7).** StatsPAI has none of these.
-  The scripts run the lab's scikit-learn, SciPy, statsmodels or NumPy code
-  and print its numbers, but nothing is compared: Stata has no built-in
-  counterpart, or the numbers depend on the implementation. The lab's
-  best-subset search (`l0bnb`), BART and smoothing-spline GAMs (`pygam`)
-  are left out.
+- **Trees, random forests, boosting and SVMs (Chapters 8 and 9), matrix
+  completion (Chapter 12) and smoothing splines (Chapter 7).** StatsPAI
+  1.48.0 has none of these. The scripts run the lab's scikit-learn or NumPy
+  code and print its numbers, but nothing is compared: Stata has no
+  built-in counterpart, or the numbers depend on the implementation. The
+  lab's best-subset search (`l0bnb`), BART and smoothing-spline GAMs
+  (`pygam`) are left out.
+- **`lowess` (Chapter 7).** The lab's statsmodels `lowess` robustifies the
+  fit with three reweighting passes and evaluates it on a grid; Stata's
+  `lowess` has no reweighting passes and smooths only at the data points.
+  It is run as in the lab, not compared.
+- **The rest of the Chapter 12 lab.** The correlation-based dissimilarity is
+  computed on a new sample drawn without a seed, and the NCI60 analysis of
+  Section 12.5.4 is not ported yet (its data are not fetched by
+  `isl_data.py`). The lab's k-means keeps the best of 20 random starts;
+  here both programs start from the first K rows, which reaches the same
+  solution on the lab's data.
 - **Two cells whose numbers are not well defined.** In the Caravan data,
   147 of the 1,000 test customers have tied nearest neighbours, so the KNN
   predictions depend on the implementation. The Caravan logistic regression
@@ -107,16 +118,19 @@ Not covered:
 
 | Lab (Python) | StatsPAI | Stata | Why |
 |---|---|---|---|
-| `poly('lstat', 2)`, `bs(...)`, `ns(...)` | `OrthoPoly` in [`islfit.py`](islfit.py); the formula terms `bs()` and `cr(..., constraints='center')` in `sp.regress` | `isl_poly()` / `isl_bspline()` in Mata ([`isl_setup.do`](stata/isl_setup.do)); `mkspline ..., cubic` | StatsPAI formulas have no orthogonal `poly()`. `bs()` gives ISLP's B-spline basis exactly; `cr()` spans the natural-spline space with another basis, and its knots are passed explicitly (`cr(df=)` places them elsewhere than `ns(df=)`). Natural splines are compared on the fit (R², fitted curve), since `mkspline` uses a third basis of the same space |
-| `LDA`, `QDA` (scikit-learn) | `lda`, `qda` in [`islfit.py`](islfit.py) | `discrim lda/qda, priors(proportional)` | scikit-learn 1.9 divides the covariances by n (n_k); the book's output, like Stata, uses n − K (n_k − 1) |
+| `poly('lstat', 2)`, `bs(...)`, `ns(...)` | the formula terms `poly()`, `bs()` and `ns()` in `sp.regress` | `isl_poly()` / `isl_bspline()` in Mata ([`isl_setup.do`](stata/isl_setup.do)); `mkspline ..., cubic` | `poly()` and `ns()` (StatsPAI 1.48.0) and `bs()` give ISLP's columns exactly. Natural splines are compared on the fit (R², fitted curve), since `mkspline` spans the same space with another basis. A `poly()` fit predicts on new rows only while the data frame it was fitted on is still alive, so the scripts keep it in a variable |
+| `LDA`, `QDA`, `GaussianNB`, `KNeighborsClassifier` (scikit-learn) | `sp.discrim(method="lda" / "qda" / "naive_bayes" / "knn")` | `discrim lda/qda/knn, priors(proportional)`; naive Bayes in Stata code | scikit-learn 1.9 divides the LDA / QDA covariances by n (n_k); the book's output, like Stata and `sp.discrim`'s default, uses n − K (n_k − 1). `GaussianNB` divides by n_k: `variance="ml"` |
 | `contrast('hr', 'sum')` | sum-to-zero columns built by hand | the same columns | StatsPAI lists factor terms first; the do-file follows its order |
-| `Stepwise.first_peak` with Cp | NumPy forward search, `sp.regress` for the chosen model | the same search in Mata | `sp.stepwise` has no Cp |
+| `Stepwise.first_peak` with Cp | `sp.stepwise(method="forward", criterion="cp", path=True)`, `sp.regress` for the chosen model | the same search in Mata | StatsPAI's Cp is leaps' RSS/σ̂² − n + 2p; the lab's (RSS + 2pσ̂²)/n is σ̂²(Cp + n)/n, the same ranking |
+| `PLSRegression(scale=True)` | `sp.pls` | NIPALS in Mata | Stata has no PLS command. The lab's CV averages the five fold errors with equal weights; `sp.pls(foldid=)` pools them, so the folds are looped |
 | `ElasticNet.path(..., l1_ratio=0)` (ridge) | `sp.glmnet(alpha=0, lambda_=λ·sd(y))` | closed form in Mata | `sp.glmnet` follows R glmnet and scales y by its sd (divisor n) first |
 | `ElasticNetCV(l1_ratio=1)` (lasso) | `sp.glmnet(alpha=1)` on each fold | `lasso linear ..., selection(none) lambda() penaltywt()` | Stata re-standardizes and rescales the weights; weights 1/sd and λ × their mean undo that |
 | `PCA` + `LinearRegression` | `sp.pca`, `sp.regress` | `pca`, `regress` | the sign of a component is arbitrary: both report a positive first loading |
 | `KaplanMeierFitter`, `logrank_test`, `CoxPHFitter` | `sp.kaplan_meier`, `sp.survival.logrank_test`, `sp.cox(ties="efron")` | `sts`, `sts test`, `stcox, efron` | lifelines uses Efron ties; Stata's default is Breslow |
 | `multipletests` | `sp.adjust_pvalues` | in Mata | — |
-| `pairwise_tukeyhsd` | the same (statsmodels) | `pwmean, mcompare(tukey)` | StatsPAI has no Tukey comparison |
+| `pairwise_tukeyhsd` | `sp.oneway(compare="tukey")` | `pwmean, mcompare(tukey)` | — |
+| `KMeans(n_init=20)`, `AgglomerativeClustering` | `sp.kmeans(start="firstk")`, `sp.hclust` | `cluster kmeans, start(firstk)`, `cluster completelinkage` / `averagelinkage` / `singlelinkage` | random k-means++ starts cannot be redrawn in Stata; the first K rows reach the lab's solution. Cluster numbers differ between programs, so cluster sizes are compared |
+| `cross_validate(..., cv=392)` (LOOCV) | `sp.cv_error(folds="loo")` | 392 refits | the lab's 10-fold CV weights the folds equally, `sp.cv_error(foldid=)` by size, so the folds are looped |
 | permutation test with `rng.shuffle` | the same | `permute` | the lab prints 1 − p (0.9602); p is compared, as a Monte Carlo number |
 
 Where the book's printed number differs from the exact one: the ridge

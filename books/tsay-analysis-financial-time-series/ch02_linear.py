@@ -22,8 +22,11 @@
 # | `arima(x, order=c(p,d,q))` | `sp.arima(x, order=(p, d, q), vce="oim")` | `arima x, arima(p,d,q)` |
 # | `arima(..., seasonal=list(order=c(P,D,Q), period=s))` | `sp.arima(..., seasonal_order=(P, D, Q, s))` | `arima ..., sarima(P,D,Q,s)` |
 # | `arima(y, order=c(0,0,1), xreg=x)` | `sp.arima(y, order=(0, 0, 1), exog=x)` | `arima y x, ma(1)` |
+# | `arima(x, order=c(3,0,0), fixed=c(NA,0,NA,NA))` (subset model) | `sp.arima(x, order=([1, 3], 0, 0), method="statespace")` | `arima x, ar(1 3)` |
 # | `adfTest(x, lags, type)` (fUnitRoots) | `sp.unitroot(test="adf", lags=, trend=)` | `dfuller x, lags() [trend]` |
 # | `lm` | `sp.regress` | `regress` |
+# | `fracdiff` / ARFIMA(0, d, 0) by maximum likelihood | `sp.arfima(x)` | `arfima x` |
+# | `fdGPH(x)` | `sp.gph(x)` (not compared) | none |
 #
 # **How these numbers compare with the book's.** R's `arima` maximises the
 # exact Gaussian likelihood, as `sp.arima` and Stata's `arima` do, and reports
@@ -32,11 +35,8 @@
 # R reports the mean of a stationary model ("intercept"); Stata and
 # `sp.arima` report the same mean as `_cons`.
 #
-# **Not covered.** The subset models of the book (the AR(3) of the
-# value-weighted index with the lag-2 coefficient fixed at zero, the MA model
-# of the equal-weighted index with lags 1, 3 and 9 only): `sp.arima` takes
-# the orders as integers and cannot fix coefficients. Long-memory models
-# (`fdGPH`, ARFIMA), which StatsPAI does not fit. Plots.
+# **Not covered.** The GPH estimate of d (`fdGPH`) is printed with `sp.gph`
+# but not compared: Stata has no log-periodogram estimator. Plots.
 #
 # Chapter 2 has no code on the book's page; the data are listed there
 # ([sources and licence](original/README.md)).
@@ -139,9 +139,24 @@ sec2_4_vw_ar3_lb = lb(vw_ar3.residuals, 12, model_df=3)
 print(vw_ar3.summary(), sec2_4_vw_ar3_phi0, sec2_4_vw_ar3_lb, sep="\n")
 
 # %% [markdown]
+# ### The subset AR(3) of the value-weighted index
+#
+# The lag-2 coefficient of the AR(3) is insignificant; the book refits the
+# model with it fixed at zero. `sp.arima` takes the lags as a list (StatsPAI
+# 1.48.0), Stata's `arima` as `ar(1 3)`. The Ljung–Box test of the residuals
+# uses 12 − 2 degrees of freedom.
+
+# %%
+vw_ar13 = sp.arima(vw, order=([1, 3], 0, 0), method="statespace", vce="oim")
+sec2_4_vw_ar13 = arima_fit(vw_ar13)
+sec2_4_vw_ar13_lb = lb(vw_ar13.residuals, 12, model_df=2)
+print(vw_ar13.summary(), sec2_4_vw_ar13_lb, sep="\n")
+
+# %% [markdown]
 # ## 2.5 — MA(9) of the monthly equal-weighted index returns
 #
-# The full MA(9) the book starts from; its subset MA model is not covered.
+# The full MA(9) the book starts from, then the subset MA model with lags 1,
+# 3 and 9 only (`sp.arima(order=(0, 0, [1, 3, 9]))`, Stata's `ma(1 3 9)`).
 
 # %%
 ew = m.ewrtn.to_numpy()
@@ -149,6 +164,12 @@ ew_ma9 = sp.arima(ew, order=(0, 0, 9), vce="oim")
 sec2_5_ew_ma9 = arima_fit(ew_ma9)
 sec2_5_ew_ma9_lb = lb(ew_ma9.residuals, 12, model_df=9)
 print(ew_ma9.summary(), sec2_5_ew_ma9_lb, sep="\n")
+
+# %%
+ew_ma139 = sp.arima(ew, order=(0, 0, [1, 3, 9]), method="statespace", vce="oim")
+sec2_5_ew_ma139 = arima_fit(ew_ma139)
+sec2_5_ew_ma139_lb = lb(ew_ma139.residuals, 12, model_df=3)
+print(ew_ma139.summary(), sec2_5_ew_ma139_lb, sep="\n")
 
 # %% [markdown]
 # ## 2.7 — Unit-root tests
@@ -215,3 +236,31 @@ sec2_9_changes = sp.regress("c3 ~ c1 - 1", data=chg)
 c3_ma1 = sp.arima(chg.c3.to_numpy(), order=(0, 0, 1), exog=chg[["c1"]], trend="n", vce="oim")
 sec2_9_c3_ma1 = arima_fit(c3_ma1)
 print(sec2_9_levels.summary(), sec2_9_changes.summary(), c3_ma1.summary(), sep="\n")
+
+# %% [markdown]
+# ## 2.11 — Long memory: ARFIMA(0, d, 0) of the absolute daily index returns
+#
+# The absolute daily simple returns (in percent) of the CRSP value- and
+# equal-weighted indices, 1970–2008 (`d-ibm3dx7008.txt`, 9,845 days). Their
+# sample ACFs decay slowly. `sp.arfima` (StatsPAI 1.48.0) fits the fractional
+# difference d by exact Gaussian maximum likelihood, as Stata's `arfima`;
+# its likelihood is O(n²), so each fit takes a few minutes here. The GPH
+# estimate of d (`fdGPH`, `sp.gph`) is printed beside it.
+
+
+# %%
+def arfima_fit(a) -> Fit:
+    """``sp.arfima`` estimates as Stata's e(b): the mean, d, sigma2."""
+    names = ["_cons", "d", "sigma2"]
+    return Fit(pd.Series(a.params[["const", "d", "sigma2"]].to_numpy(float), index=names),
+               pd.Series(a.se[["const", "d", "sigma2"]].to_numpy(float), index=names), nobs=int(a.n))
+
+
+dd = read("d-ibm3dx7008")
+for name, col in [("vw", "vwretd"), ("ew", "ewretd")]:
+    absr = np.abs(100 * dd[col].to_numpy(float))
+    fd = sp.arfima(absr)
+    globals()[f"sec2_11_arfima_{name}"] = arfima_fit(fd)
+    globals()[f"sec2_11_arfima_{name}_ll"] = scalars(ll=fd.log_likelihood)
+    print(name, fd.params.to_dict(), "log likelihood", fd.log_likelihood)
+    print("  GPH:", sp.gph(absr))

@@ -20,17 +20,18 @@
 #
 # | Book (R) | StatsPAI | Stata 18 |
 # |---|---|---|
-# | `read.gal`, `nb2listw(style=)` | `asdarfit.read_gal` (no reader in StatsPAI), `sp.W(nb, weights=)` | Mata from the edge list, `spmatrix spfrommata, normalize(none)` |
+# | `read.gal`, `nb2listw(style=)` | `sp.read_gal`, `sp.W(nb, weights=)` | Mata from the edge list, `spmatrix spfrommata, normalize(none)` |
 # | `knearneigh`, `dnearneigh` | `sp.knn_weights`, `sp.distance_band` | Mata distance matrix |
-# | `moran.test`, `moran.mc` | `sp.moran` (randomisation variance; permutations) | Mata (Cliff and Ord) |
+# | `moran.test`, `moran.mc` | `sp.moran` (randomisation or normality variance; permutations) | Mata (Cliff and Ord) |
 # | `lm.morantest` | `sp.moran_residuals(e, W, X=X)` | Mata (Cliff and Ord residual moments) |
-# | `sp.correlogram`, `localmoran` | `sp.moran` per lag order, `sp.moran_local` | Mata |
+# | `sp.correlogram`, `localmoran` | `sp.spatial_correlogram`, `sp.moran_local` | Mata |
 # | `lm`, `lm(weights=)`, `bptest`, `vcovHC(type="HC4")` | `sp.regress`, `weights=`, `sp.het_test`, `robust="hc4"` | `regress`, `[aw=]`, `estat hettest, rhs iid`, Mata HC4 |
 # | `lm.LMtests` | `sp.lm_tests` | Mata (Anselin et al. 1996) |
 # | `spautolm` (SAR), `errorsarlm` | `sp.sem` | `spregress, ml errorlag()` |
 # | `lagsarlm`, `type="mixed"`, `impacts` | `sp.sar`, `sp.sdm`, `sp.impacts` | `spregress, ml dvarlag() ivarlag()`, `estat impact` |
 # | `errorsarlm(etype="emixed")` | `sp.sdem` | `spregress, ml errorlag() ivarlag()` |
-# | `sphet::spreg(model="lag"/"error")` | `sp.sar_gmm(w_lags=2)`, `sp.sem_gmm` | `spregress, gs2sls` |
+# | — (Stata's OIM standard errors) | `sp.sem` / `sp.sar` / `sp.sdm` with `vce="oim"` | `spregress, ml` |
+# | `sphet::spreg(model="lag"/"error")` | `sp.sar_gmm(w_lags=2)`, `sp.sem_gmm` (and `sig2n_k=False`, `method="gs2sls"` for Stata's conventions) | `spregress, gs2sls` |
 # | `glm(family=poisson)` with offset | `sp.glm(family="poisson", offset=)` | `glm, family(poisson) offset()` |
 #
 # **The book's numbers.** The data, the neighbour list and every
@@ -50,8 +51,9 @@
 # `sp.sdm` report, as `spatialreg` does, the analytical information matrix
 # (Anselin 1988). Stata's `spregress, ml` reports the observed information
 # (OIM), which differs by 1–6% here; the Stata reference therefore
-# recomputes the analytical matrix at Stata's own estimates, and Stata's OIM
-# standard errors stay in its log. `sp.sdem` reports OIM standard errors, as
+# recomputes the analytical matrix at Stata's own estimates. With
+# `vce="oim"` the three StatsPAI fits report the OIM standard errors, which
+# are compared with Stata's own (`_oim` examples). `sp.sdem` reports OIM standard errors, as
 # Stata does (they agree to 1e-7), while the book's `errorsarlm(etype=
 # "emixed")` reports the analytical ones (λ s.e. 0.0875 against 0.0922).
 #
@@ -72,18 +74,16 @@ import warnings
 import numpy as np
 import pandas as pd
 from scipy import stats
-from scipy.sparse.csgraph import shortest_path
 
 import statspai as sp
-from asdar_data import read
-from asdarfit import (Fit, dense, nums, read_gal, row_std, s012, spatial, sub, subset_nb,
-                      to_stata, w_to_stata)
+from asdar_data import path, read
+from asdarfit import Fit, dense, nums, row_std, s012, spatial, sub, subset_nb, to_stata, w_to_stata
 
 warnings.filterwarnings("ignore", category=UserWarning)
 
 # %%
 NY8 = read("lat/NY8_utm18.shp")
-NY_nb = read_gal("lat/NY_nb.gal")
+NY_nb = sp.read_gal(path("lat/NY_nb.gal")).neighbors
 n = len(NY8)
 B = dense(NY_nb)
 Wm = dense(NY_nb, row_std(NY_nb))
@@ -194,17 +194,15 @@ pd.DataFrame({k: v.params for k, v in [("uncorr_x", ex9_3_moran_u), ("autocorr_x
 # %% [markdown]
 # Moran's I of the leukaemia cases with row-standardised and with binary
 # weights (`moran.test`, variance under randomisation). The test under
-# normality (`randomisation=FALSE`) is the same as `lm.morantest` of the
-# intercept-only model, which is how StatsPAI gives it:
-# `sp.moran_residuals` with a column of ones; its p-value is two-sided
-# (R's is one-sided, "greater": half of it here).
+# normality (`randomisation=FALSE`) is `sp.moran(assumption="normality")`;
+# its `p_norm` is two-sided (R's is one-sided, "greater": half of it here).
 
 # %%
 cases = NY8["Cases"].to_numpy()
 ex9_4_moran_w = moran_nums(cases, w_W)
 ex9_4_moran_cases = moran_nums(cases, w_B)
-I_n, p_n = sp.moran_residuals(cases - cases.mean(), w_B, row_normalize=False, X=np.ones((n, 1)))
-ex9_4b_moran_norm = nums(I=I_n, p=p_n)
+m_n = sp.moran(cases, w_B, permutations=0, assumption="normality")
+ex9_4b_moran_norm = nums(I=m_n.value, p=m_n.p_norm)
 pd.DataFrame({k: v.params for k, v in [("W", ex9_4_moran_w), ("B", ex9_4_moran_cases)]}).T
 
 # %% [markdown]
@@ -264,20 +262,14 @@ pd.Series(ex9_7_eb_moran.params)
 # the neighbours of order k are the tracts k contiguity steps away
 # (`nblag`). Moran's I does not change when the weights are rescaled, so
 # the globally standardised style C gives the same I, E(I) and Var(I) as
-# binary weights. StatsPAI has no correlogram or `nblag`; the lag orders are
-# the shortest-path distances on the contiguity graph and `sp.moran` gives
-# each I.
+# binary weights; `sp.spatial_correlogram` takes the styles R, B, V and D,
+# so it is run with B.
 
 # %%
-steps = shortest_path(B, unweighted=True, directed=False)
-cor_I, cor_V = {}, {}
-for k in range(1, 9):
-    nb_k = {i: list(np.flatnonzero(steps[i] == k)) for i in range(n)}
-    m = sp.moran(cases, sp.W(nb_k), permutations=0)
-    cor_I[f"I{k}"], cor_V[f"V{k}"] = m.value, m.variance
-ex9_8_correlog = nums(**cor_I)
-ex9_8_correlog_var = nums(**cor_V)
-pd.DataFrame({"I": cor_I.values(), "Var(I)": cor_V.values()}, index=range(1, 9))
+cor = sp.spatial_correlogram(cases, w_B, 8, method="I", transform="B")
+ex9_8_correlog = nums(**{f"I{k}": v for k, v in zip(cor["lag"], cor["I"])})
+ex9_8_correlog_var = nums(**{f"V{k}": v for k, v in zip(cor["lag"], cor["variance"])})
+cor
 
 # %% [markdown]
 # Local Moran's I_i with globally standardised weights (`localmoran`,
@@ -350,6 +342,10 @@ nysar = sp.sem(B, data=NY8, formula=f, row_normalize=False)
 nysar.summary()
 ex9_13_sar_B = sub(nysar, coef, nobs=n)
 ex9_13_sar_B_lambda = spatial(nysar, "lambda")
+# Stata's own (OIM) standard errors: vce="oim"
+nysar_oim = sp.sem(B, data=NY8, formula=f, row_normalize=False, vce="oim")
+ex9_13_sar_B_oim = sub(nysar_oim, coef, nobs=n)
+ex9_13_sar_B_oim_lambda = spatial(nysar_oim, "lambda")
 ll_ols = -n / 2 * (np.log(2 * np.pi) + np.log(e_ols @ e_ols / n) + 1)
 ex9_13b_lr = 2 * (nysar.diagnostics["Log-Likelihood"] - ll_ols)
 ex9_13b_lr
@@ -408,6 +404,9 @@ nylag = sp.sar(Wm, data=NY8, formula=f, row_normalize=False)
 nylag.summary()
 ex9_21_lag = sub(nylag, coef, nobs=n)
 ex9_21_lag_rho = spatial(nylag, "rho")
+nylag_oim = sp.sar(Wm, data=NY8, formula=f, row_normalize=False, vce="oim")
+ex9_21_lag_oim = sub(nylag_oim, coef, nobs=n)
+ex9_21_lag_oim_rho = spatial(nylag_oim, "rho")
 y = NY8["Z"].to_numpy()
 e_lag = y - nylag.params["rho"] * (Wm @ y) - X @ nylag.params[coef].to_numpy()
 aux = sp.regress("e2 ~ PEXPOSURE + PCTAGE65P + PCTOWNHOME", data=NY8.assign(e2=e_lag ** 2))
@@ -424,6 +423,9 @@ nymix.summary()
 coef_d = coef + [f"W_{v}" for v in xvars]
 ex9_22_mixed = sub(nymix, coef_d, nobs=n)
 ex9_22_mixed_rho = spatial(nymix, "rho")
+nymix_oim = sp.sdm(Wm, data=NY8, formula=f, row_normalize=False, vce="oim")
+ex9_22_mixed_oim = sub(nymix_oim, coef_d, nobs=n)
+ex9_22_mixed_oim_rho = spatial(nymix_oim, "rho")
 ex9_22b_lr = 2 * (nymix.diagnostics["Log-Likelihood"] - nylag.diagnostics["Log-Likelihood"])
 ex9_22b_lr
 
@@ -448,6 +450,9 @@ nyerr = sp.sem(Wm, data=NY8, formula=f, row_normalize=False)
 nyerr.summary()
 ex9_24_err = sub(nyerr, coef, nobs=n)
 ex9_24_err_lambda = spatial(nyerr, "lambda")
+nyerr_oim = sp.sem(Wm, data=NY8, formula=f, row_normalize=False, vce="oim")
+ex9_24_err_oim = sub(nyerr_oim, coef, nobs=n)
+ex9_24_err_oim_lambda = spatial(nyerr_oim, "lambda")
 ex9_24b_lr = 2 * (nymix.diagnostics["Log-Likelihood"] - nyerr.diagnostics["Log-Likelihood"])
 ex9_24b_lr
 
@@ -461,19 +466,29 @@ ex9_25_emixed_lambda = spatial(nyerr1, "lambda")
 # Generalised moments: the GM/2SLS lag model with instruments X, WX and
 # W²X (`sphet::spreg(model="lag", het=FALSE)`; Stata `gs2sls dvarlag()`
 # with its default `impower(2)`) and the GM error model of Kelejian and
-# Prucha (`spreg(model="error", het=FALSE)`).
+# Prucha (`spreg(model="error", het=FALSE)`). Each is followed by the
+# version with Stata's conventions: `sig2n_k=False` divides σ² by n, as
+# `gs2sls` does, and `method="gs2sls"` is the Drukker–Prucha–Raciborski
+# estimator of `spregress, gs2sls errorlag()`.
 
 # %%
 nyGMlag = sp.sar_gmm(Wm, data=NY8, formula=f, row_normalize=False, w_lags=2)
 nyGMlag.summary()
 ex9_26_gmlag = sub(nyGMlag, coef, nobs=n)
 ex9_26_gmlag_rho = spatial(nyGMlag, "rho")
+nyGMlag_n = sp.sar_gmm(Wm, data=NY8, formula=f, row_normalize=False, w_lags=2, sig2n_k=False)
+ex9_26_gmlag_n = sub(nyGMlag_n, coef, nobs=n)
+ex9_26_gmlag_n_rho = spatial(nyGMlag_n, "rho")
 
 # %%
 nyGMerr = sp.sem_gmm(Wm, data=NY8, formula=f, row_normalize=False)
 nyGMerr.summary()
 ex9_27_gmerr = sub(nyGMerr, coef, nobs=n)
-ex9_27_gmerr_lambda = nums(spatial=nyGMerr.params["lambda"])   # sp.sem_gmm gives no s.e. for lambda (NaN)
+ex9_27_gmerr_lambda = nums(spatial=nyGMerr.params["lambda"])
+nyGMerr_gs = sp.sem_gmm(Wm, data=NY8, formula=f, row_normalize=False, method="gs2sls")
+nyGMerr_gs.summary()
+ex9_27_gs2sls = sub(nyGMerr_gs, coef, nobs=n)
+ex9_27_gs2sls_lambda = spatial(nyGMerr_gs, "lambda")
 
 # %% [markdown]
 # ## 9.5 A Poisson model of the case counts
@@ -498,11 +513,12 @@ PARITY_NOTES = {
     "ex9_7_eb_moran_p": "permutation p-value; StatsPAI and Stata draw their own permutations",
     "ex9_26_gmlag": "estimates identical; s.e. larger by sqrt(n/(n-k)) = sqrt(281/276) = 1.009: "
                     "sp.sar_gmm divides sigma^2 by n - k, as spatialreg::stsls (the book: rho s.e. "
-                    "0.16758), Stata's gs2sls by n",
-    "ex9_26_gmlag_rho": "as ex9_26_gmlag: s.e. scaled by sqrt(n/(n-k))",
+                    "0.16758), Stata's gs2sls by n; with sig2n_k=False (ex9_26_gmlag_n) they match",
+    "ex9_26_gmlag_rho": "as ex9_26_gmlag: s.e. scaled by sqrt(n/(n-k)); ex9_26_gmlag_n (sig2n_k=False) matches",
     "ex9_27_gmerr": "different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM, spatialreg::GMerrorsar "
                     "(the book; StatsPAI equals it to 1e-6: lambda 0.193913); Stata's gs2sls errorlag() "
-                    "is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040)",
+                    "is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040), which "
+                    "sp.sem_gmm(method='gs2sls') reproduces in ex9_27_gs2sls",
     "ex9_27_gmerr_lambda": "lambda 0.19391 (StatsPAI = GMerrorsar, the book) vs 0.22004 (Stata gs2sls); see "
-                           "ex9_27_gmerr. sp.sem_gmm 1.47.0 gives no s.e. for lambda (NaN), so none is compared",
+                           "ex9_27_gmerr; ex9_27_gs2sls_lambda, sp.sem_gmm(method='gs2sls'), matches Stata",
 }

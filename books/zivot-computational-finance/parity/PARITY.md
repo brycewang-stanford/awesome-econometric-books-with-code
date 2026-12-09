@@ -104,7 +104,7 @@ relative differences over the terms of the example (constant included).
 | `ex9_4_cor` | Fit | 18 | 6.6e-15 | 0 |  | ✅ |  |
 | `ex9_4_diff` | Fit | 3 | 3.3e-16 | 0 |  | ✅ |  |
 | `ex9_4_sharpe` | Fit | 5 | 3.4e-16 | 0 |  | ✅ |  |
-| `ex9_6_jb` | Fit | 15 | 2.4e-14 | 0 |  | ✅ |  |
+| `ex9_6_jb` | Fit | 15 | 5.2e-14 | 0 |  | ✅ |  |
 | `ex9_6_roll` | Fit | 9 | 1.4e-16 | 0 |  | ✅ |  |
 | `ex9_11_est` | Fit | 15 | 5.9e-15 | 0 |  | ✅ |  |
 | `ex9_11_corr` | Fit | 20 | 4.1e-14 | 0 |  | ✅ |  |

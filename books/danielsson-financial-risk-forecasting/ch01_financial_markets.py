@@ -18,7 +18,7 @@
 # | R (book) | StatsPAI | Stata |
 # |---|---|---|
 # | `mean`, `sd`, `min`, `max`, `moments::skewness`, `kurtosis` | `sp.sumstats(..., output="numeric")` | `summarize y, detail` |
-# | `tseries::jarque.bera.test(y)` | the statistic from `sp.sumstats`'s moments | the same formula from `r(skewness)`, `r(kurtosis)` |
+# | `tseries::jarque.bera.test(y)` | `sp.jarque_bera(y)` | the formula from `r(skewness)`, `r(kurtosis)` |
 # | `acf(y, 20)` | `sp.corrgram(y, lags=20)` | `corrgram y, lags(20)` |
 # | `Box.test(y, lag=20, type="Ljung-Box")` | `sp.ljungbox(y, lags=20)` | `wntestq y, lags(20)` |
 # | `cor(y)` | `sp.pwcorr(..., output="dataframe")` | `correlate` |
@@ -55,8 +55,7 @@ st = sp.sumstats(pd.DataFrame({"y": y}), vars=["y"], output="numeric",
                  stats=["n", "mean", "sd", "min", "max", "skewness", "kurtosis"]).loc["y"]
 ex1_3_stats = scalars(mean=st["Mean"], sd=st["Std. Dev."], min=st["Min"], max=st["Max"],
                       skew=st["Skewness"], kurt=st["Kurtosis"])
-n, S, K = len(y), st["Skewness"], st["Kurtosis"]
-ex1_3_jb = n * (S ** 2 / 6 + (K - 3) ** 2 / 24)
+ex1_3_jb = sp.jarque_bera(y).statistic
 print(ex1_3_stats)
 print("Jarque-Bera:", ex1_3_jb)
 

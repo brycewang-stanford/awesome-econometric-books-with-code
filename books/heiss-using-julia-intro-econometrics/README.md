@@ -14,7 +14,7 @@ and linearmodels through PyCall. Here every script that produces a number
 is redone with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: all 258 results identical (✅ ≤ 1e-4 relative).**
+**Parity with Stata: all 260 results identical (✅ ≤ 1e-4 relative).**
 The comparisons cover coefficients, standard errors (classical, HC0, HAC)
 and N; t, F, LM and LR tests, Breusch–Pagan, White, Durbin–Watson,
 Breusch–Godfrey (by hand) and RESET; confidence and prediction intervals
@@ -78,7 +78,7 @@ first replication.
 | 13 | [Pooled cross-sections and simple panel data methods](ch13_pooled_panel.py) | [ipynb](notebooks/ch13_pooled_panel.ipynb) | [do](stata/ch13.do) | 9/9 ✅ |
 | 14 | [Advanced panel data methods](ch14_panel_methods.py) | [ipynb](notebooks/ch14_panel_methods.ipynb) | [do](stata/ch14.do) | 9/9 ✅ |
 | 15 | [Instrumental variables and 2SLS](ch15_instrumental_variables.py) | [ipynb](notebooks/ch15_instrumental_variables.ipynb) | [do](stata/ch15.do) | 13/13 ✅ |
-| 16 | [Simultaneous equations models](ch16_simultaneous_equations.py) | [ipynb](notebooks/ch16_simultaneous_equations.ipynb) | [do](stata/ch16.do) | 5/5 ✅ |
+| 16 | [Simultaneous equations models](ch16_simultaneous_equations.py) | [ipynb](notebooks/ch16_simultaneous_equations.ipynb) | [do](stata/ch16.do) | 7/7 ✅ |
 | 17 | [Limited dependent variables and sample selection](ch17_limited_dependent.py) | [ipynb](notebooks/ch17_limited_dependent.ipynb) | [do](stata/ch17.do) | 30/30 ✅ |
 | 18 | [Advanced time series topics](ch18_advanced_time_series.py) | [ipynb](notebooks/ch18_advanced_time_series.ipynb) | [do](stata/ch18.do) | 13/13 ✅ |
 
@@ -88,11 +88,12 @@ Where the book's own numbers differ from these:
   Julia's, as above.
 - **3SLS** (Example 16.5): the book passes `debiased=true` to linearmodels'
   `IV3SLS`, which divides the cross-equation covariance by n − k (Stata
-  `reg3, dfk`). `sp.three_sls` in StatsPAI 1.47.0 divides by n, as Stata's
-  default `reg3`, and that is what is compared; the book's estimates
-  differ slightly (`nwifeinc` −0.1770 against −0.1882, the others in the
-  fourth digit or later) and its standard errors are up to 0.8% larger. StatsPAI's main branch adds
-  `three_sls(dfk=True)`, which reproduces the book's numbers exactly.
+  `reg3, dfk`). `sp.three_sls` divides by n by default, as Stata's
+  default `reg3`, which is compared; the book's estimates differ slightly
+  from it (`nwifeinc` −0.1770 against −0.1882, the others in the fourth
+  digit or later) and its standard errors are up to 0.8% larger. StatsPAI
+  1.48.0's `three_sls(dfk=True)` reproduces the book's numbers and is
+  compared with `reg3, dfk` as well (`ex16_5_3sls_dfk_*`).
 - **Cochrane–Orcutt** (Example 12.5): the book calls statsmodels'
   `GLSAR.iterative_fit`, which estimates ρ by Yule–Walker; `sp.prais(...,
   method="corc")` and Stata's `prais, corc` use the residual regression,

@@ -19,15 +19,13 @@
 # Patents and R&D (Hall, Griliches and Hausman): 346 firms, 1975–1979;
 # patents `PAT` on log R&D `LOGR` (Table 23.1).
 #
-# * pooled Poisson: `sp.poisson`; fixed effects (`xtpoisson, fe`): the
-#   Poisson with firm dummies, `sp.poisson` (the same estimates and
-#   variance as the conditional likelihood; `sp.fepois` gives the same
-#   estimates and is used in the bootstrap);
+# * pooled Poisson: `sp.poisson`; fixed effects (`xtpoisson, fe`):
+#   `sp.fepois(..., ssc=sp.ssc("xtpoisson"))`, the Poisson with firm
+#   effects (the same estimates and variance as the conditional likelihood);
 # * random effects with normal heterogeneity (`xtpoisson, re normal`):
 #   `sp.mepoisson`, 12-point adaptive quadrature as Stata;
-# * random effects with gamma heterogeneity (`xtpoisson, re`): not in
-#   StatsPAI; its closed-form likelihood is maximized by hand
-#   (`mma_panel.xtpoisson_re`);
+# * random effects with gamma heterogeneity (`xtpoisson, re`):
+#   `sp.xtpoisson` (StatsPAI 1.48.0);
 # * population averaged (`xtpoisson, pa`, i.e. `xtgee` with an
 #   exchangeable correlation) and NLS (`xtgee, family(gaussian)
 #   link(log)`): `sp.gee`.
@@ -46,7 +44,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from mma_data import read
-from mma_panel import boot_panel, xtpoisson_re
+from mma_panel import boot_panel, re_parts
 from mma_sim import boot_counts
 from mmafit import Fit, coefs, scalars
 
@@ -77,14 +75,12 @@ sec23_3_lin_re = sp.panel(pat, "LPAT ~ LOGR", entity="id", time="year", method="
 sec23_3_poisson = sp.poisson("PAT ~ LOGR", data=pat)
 sec23_3_poisson_het = sp.poisson("PAT ~ LOGR", data=pat, robust="robust")
 sec23_3_poisson_panel = sp.poisson("PAT ~ LOGR", data=pat, cluster="id")
-# conditional (fixed effects) Poisson = Poisson with firm dummies, without
-# the firms whose patents are all zero (as xtpoisson, fe drops them). The
-# dummies give Stata's standard error; sp.fepois(vcov="iid") gives the same
-# coefficient but scales its variance by (n - 1)/(n - K) with the 323 fixed
-# effects counted in K (fixest's small-sample adjustment, 11.8% here).
-pos = pat[pat.groupby("id").PAT.transform("sum") > 0]
-fe_d = sp.poisson("PAT ~ LOGR + C(id)", data=pos)
-sec23_3_poisson_fe = Fit(fe_d.params[["LOGR"]], fe_d.std_errors[["LOGR"]], len(pos))
+# conditional (fixed effects) Poisson = Poisson with firm effects; the firms
+# whose patents are all zero are dropped (as xtpoisson, fe drops them).
+# ssc=sp.ssc("xtpoisson") gives Stata's variance (no small-sample factor;
+# fixest's default scales it by (n - 1)/(n - K) with the fixed effects in K).
+fe_d = sp.fepois("PAT ~ LOGR | id", pat, vcov="iid", ssc=sp.ssc("xtpoisson"))
+sec23_3_poisson_fe = Fit(fe_d.params[["LOGR"]], fe_d.std_errors[["LOGR"]], fe_d.nobs)
 
 me = sp.mepoisson(pat, y="PAT", x_fixed=["LOGR"], group="id", nAGQ=12)
 sec23_3_poisson_re_normal = Fit(me.params[["LOGR", "_cons"]], me.bse[["LOGR", "_cons"]], len(pat))
@@ -96,18 +92,18 @@ sec23_3_poisson_re_normal_aux = scalars(ln_sig2u=np.log(s2u),
 print(me.summary())
 
 
-# gamma random effects by hand (mma_panel.xtpoisson_re)
-gre = xtpoisson_re(pat, "PAT", ["LOGR"], "id")
-sec23_3_poisson_re, sec23_3_poisson_re_aux = gre.fit, gre.aux
+# gamma random effects
+gre = sp.xtpoisson(pat, "PAT", ["LOGR"], "id")
+sec23_3_poisson_re, sec23_3_poisson_re_aux = re_parts(gre, ["LOGR"])
 
 sec23_3_poisson_pa = sp.gee("PAT ~ LOGR", pat, id="id", family="poisson", corstr="exchangeable", time="year",
                             vce="model", dof_correction=False, scale=1)
 sec23_3_poisson_pa_panel = sp.gee("PAT ~ LOGR", pat, id="id", family="poisson", corstr="exchangeable",
-                                  time="year", vce="robust", dof_correction=False)
+                                  time="year", vce="robust", dof_correction=False, ssc="stata")
 sec23_3_nls = sp.gee("PAT ~ LOGR", pat, id="id", family="gaussian", link="log", corstr="independence",
                      vce="model", dof_correction=False)
 sec23_3_nls_panel = sp.gee("PAT ~ LOGR", pat, id="id", family="gaussian", link="log", corstr="independence",
-                           vce="robust", dof_correction=False)
+                           vce="robust", dof_correction=False, ssc="stata")
 print(pd.DataFrame({k: [globals()[f"sec23_3_{k}"].params["LOGR"], globals()[f"sec23_3_{k}"].std_errors["LOGR"]]
                     for k in ("poisson", "poisson_panel", "poisson_fe", "poisson_re", "poisson_re_normal",
                               "poisson_pa", "poisson_pa_panel", "nls", "nls_panel")},
@@ -123,7 +119,7 @@ W = boot_counts("ch23_pat", len(pat), 500, 10003, clusters=pat.id)
 BOOT = {
     "poisson": lambda d: coefs(sp.poisson("PAT ~ LOGR", data=d), ["LOGR", "_cons"]),
     "poisson_fe": lambda d: sp.fepois("PAT ~ LOGR | id", d, vcov="iid").params[["LOGR"]].to_numpy(),
-    "poisson_re": lambda d: xtpoisson_re(d, "PAT", ["LOGR"], "id", start=gre.theta).theta[:2],
+    "poisson_re": lambda d: sp.xtpoisson(d, "PAT", ["LOGR"], "id").params[["LOGR", "_cons"]].to_numpy(),
     "poisson_pa": lambda d: sp.gee("PAT ~ LOGR", d, id="id", family="poisson", corstr="exchangeable", time="year",
                                    dof_correction=False).params[["LOGR", "Intercept"]].to_numpy(),
     "nls": lambda d: sp.gee("PAT ~ LOGR", d, id="id", family="gaussian", link="log", corstr="independence",
@@ -142,7 +138,4 @@ PARITY_NOTES = {
     "sec23_3_poisson_re_normal_aux": "same estimates as above; the log likelihood StatsPAI reports "
                                      "(-5554.01604) differs from Stata's by 9e-4 because the two adaptive "
                                      "quadrature rules differ",
-    "sec23_3_poisson_pa_panel": "Stata's xtgee, vce(robust) multiplies the sandwich by G/(G-1) "
-                                "(sqrt(346/345) = 1.00145); sp.gee(vce='robust') does not",
-    "sec23_3_nls_panel": "the same G/(G-1) factor of Stata's xtgee, vce(robust)",
 }

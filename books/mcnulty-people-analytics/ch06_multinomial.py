@@ -23,7 +23,7 @@
 # | `glm(product_A ~ age + gender + household + position_level + absent, binomial)` | `sp.logit(...)` | `logit product_A i.gender age household position_level absent` |
 # | `nnet::multinom(product ~ ...)` with reference A | `sp.mlogit(..., base=0)` | `mlogit product i.gender ..., baseoutcome(1)` |
 # | C against B by subtraction | `sp.mlogit(..., base=1)` | `mlogit ..., baseoutcome(2)` |
-# | `DescTools::PseudoR2(simpler_multi_model, ...)` | `mpfit.pseudo_r2` from `.diagnostics` | `e(r2_p)`, `e(ll)`, `e(ll_0)` |
+# | `DescTools::PseudoR2(simpler_multi_model, ...)` | `sp.fitstat(...)` | `e(r2_p)`, `e(ll)`, `e(ll_0)` |
 #
 # `multinom` fits by BFGS in a neural network and stops at a relative
 # tolerance of 1e-8, so its printed coefficients can differ from the
@@ -43,7 +43,7 @@ import pandas as pd
 
 import statspai as sp
 from hrpa_data import read
-from mpfit import Fit, pseudo_r2, scalars
+from mpfit import Fit, scalars
 
 d = read("health_insurance")
 d["product_A"] = (d["product"] == "A").astype(int)
@@ -133,7 +133,7 @@ ex6_4
 simpler = sp.mlogit("product ~ age + C(gender) + household + position_level", data=d, base=0)
 ex6_5_B = equation(simpler, "B")
 ex6_5_C = equation(simpler, "C")
-g = simpler.diagnostics
-ex6_5_fit = scalars(aic_full=multi_model.diagnostics["AIC"], aic_simple=g["AIC"],
-                    **pseudo_r2(g["Log-Likelihood"], g["Log-Likelihood_0"], g["n_obs"]))
+fs = sp.fitstat(simpler)
+ex6_5_fit = scalars(aic_full=multi_model.diagnostics["AIC"], aic_simple=simpler.diagnostics["AIC"],
+                    mcfadden=fs["r2_mcfadden"], coxsnell=fs["r2_ml"], nagelkerke=fs["r2_cu"])
 ex6_5_fit

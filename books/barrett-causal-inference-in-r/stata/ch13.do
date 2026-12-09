@@ -49,6 +49,8 @@ pmg ex13_7 4
 margins `t', post
 nlcom ln(_b[1.`t']/_b[0.`t'])
 pmg ex13_8 1
+nlcom ln(_b[1.`t']/(1 - _b[1.`t'])) - ln(_b[0.`t']/(1 - _b[0.`t']))
+pmg ex13_8_lnor 1
 
 * the posted wait at 8 AM as a continuous exposure
 sd 9

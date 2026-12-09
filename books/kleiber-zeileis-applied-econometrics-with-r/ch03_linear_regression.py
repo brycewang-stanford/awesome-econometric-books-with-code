@@ -338,27 +338,25 @@ print(sec3_6_pFtest)
 # components (`random.method = "walhus"`): with three firms and two
 # regressors the between regression behind Swamy–Arora, the default of
 # both `sp.panel(method="re")` and Stata's `xtreg, re`, has no degrees of
-# freedom left, and both refuse. StatsPAI has no Wallace–Hussain option, so
-# the components come from the pooled OLS residuals, as in `plm`, and the
-# quasi-demeaned regression is fitted with `sp.regress`.
+# freedom left, and both refuse. StatsPAI 1.48.0 has plm's components:
+# `sp.panel(method="re", random_method="walhus")`. Stata has no
+# Wallace–Hussain option, so the do-file computes the components from the
+# pooled OLS residuals, as `plm` does, and fits the quasi-demeaned
+# regression with `regress`.
 
 # %%
 N, T = gr["firm"].nunique(), gr["year"].nunique()
 e = pd.Series(np.asarray(gr_pool.residuals()), index=gr.index)
-ebar = e.groupby(gr["firm"]).transform("mean")
-sigma2_nu = float(((e - ebar) ** 2).sum()) / (N * T - N)
-sigma2_1 = float((ebar ** 2).sum()) / N
-theta = 1 - np.sqrt(sigma2_nu / sigma2_1)
-print("idiosyncratic", sigma2_nu, "individual", (sigma2_1 - sigma2_nu) / T, "theta", theta)
-grs = gr.copy()
-for v in ["invest", "value", "capital"]:
-    grs[v] = gr[v] - theta * gr.groupby("firm")[v].transform("mean")
-grs["c_theta"] = 1 - theta
-# Stata: the same transformation, regress s_invest s_value s_capital c_theta, noconstant
-gr_re = sp.regress("invest ~ 0 + value + capital + c_theta", data=grs)
-sec3_6_re = gr_re
-sec3_6_re_theta = theta
+# Stata: the components from the pooled residuals, then
+#        regress s_invest s_value s_capital c_theta, noconstant
+gr_re = sp.panel(gr, "invest ~ value + capital", entity="firm", time="year", method="re",
+                 random_method="walhus")
 print(gr_re.summary())
+re_terms = ["value", "capital", "Intercept"]
+sec3_6_re = Fit(gr_re.params[re_terms].rename({"Intercept": "c_theta"}),
+                gr_re.std_errors[re_terms].rename({"Intercept": "c_theta"}), nobs=len(gr))
+sec3_6_re_theta = float(gr_re.model_info["theta"])
+print("sigma_u", gr_re.model_info["sigma_u"], "sigma_e", gr_re.model_info["sigma_e"], "theta", sec3_6_re_theta)
 
 # %%
 # R: plmtest(gr_pool) (Honda) and type = "bp"; Stata: xttest0's formula on the pooled residuals
@@ -406,7 +404,8 @@ sec3_6_ab_tests = scalars(hansen=empl_ab.model_info["hansen_stat"], ar1=empl_ab.
 #
 # SUR for Chrysler and IBM. `systemfit` estimates the error covariance with
 # the degrees-of-freedom correction `sqrt((T - k_i)(T - k_j))`, Stata's
-# `sureg, dfk`; `sp.sureg` divides by T, Stata's `sureg` default.
+# `sureg, dfk` and `sp.sureg(dfk=True)`; Stata's and StatsPAI's default
+# divides by T. Both are compared.
 
 # %%
 gr2 = Grunfeld[Grunfeld["firm"].isin(["Chrysler", "IBM"])]
@@ -423,3 +422,13 @@ sur.index = [i.replace(":Intercept", ":_cons") for i in sur.index]
 order = ["Chrysler:value_chr", "Chrysler:capital_chr", "IBM:value_ibm", "IBM:capital_ibm",
          "Chrysler:_cons", "IBM:_cons"]
 sec3_7_sur = Fit(sur.loc[order, "b"], sur.loc[order, "se"])
+
+# %%
+# R: systemfit(..., method = "SUR") (the book's numbers)
+# Stata: sureg (invest_chr value_chr capital_chr) (invest_ibm value_ibm capital_ibm), dfk
+gr_sur_dfk = sp.sureg({"Chrysler": ("invest_chr", ["value_chr", "capital_chr"]),
+                       "IBM": ("invest_ibm", ["value_ibm", "capital_ibm"])}, data=w, dfk=True)
+sur_dfk = pd.DataFrame({"b": gr_sur_dfk.params, "se": gr_sur_dfk.std_errors})
+sur_dfk.index = [i.replace(":Intercept", ":_cons") for i in sur_dfk.index]
+sec3_7_sur_dfk = Fit(sur_dfk.loc[order, "b"], sur_dfk.loc[order, "se"])
+print(sec3_7_sur_dfk.params)

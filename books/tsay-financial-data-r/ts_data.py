@@ -40,7 +40,7 @@ FILES = {
     "m-ibmsp6709": True, "m-dec12910": True, "q-gnp4710": True, "m-ibm3dx2608": True,
     "m-3m4608": True, "q-gdp4708": True, "d-sp55008": True, "d-vix0810": True,
     "q-ko-earns8309": True, "m-deciles08": True, "w-gs1yr": True, "w-gs3yr": True,
-    "q-gdpc96": True,
+    "q-gdpc96": True, "d-ibm3dx7008": True,
     "m-intcsp7309": True, "d-useu9910": True, "d-sp58010": True, "m-sp56710": True,
     "d-c2c-0110": True, "d-sp500-0110": False, "w-petroprice": True,
     "taq-cat-t-jan042010": True, "taq-cat-cpch-jan042010": False, "taq-cat-t-jan04t082010": True,

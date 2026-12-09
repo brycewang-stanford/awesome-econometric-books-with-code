@@ -32,7 +32,8 @@
 #
 # **Not covered.** The ERS point-optimal test (`ur.ers(type="P-test")`,
 # listing 5-3) and the Schmidt–Phillips τ and ρ tests (`ur.sp`, listing 5-4):
-# StatsPAI has neither, and Stata has no built-in command for them. The plot
+# StatsPAI 1.48.0 has the first (`sp.unitroot(test="ers")`) but not the
+# second, and Stata has no built-in command for either. The plot
 # of the ADF regression (`plot(lc.ct)`) is not reproduced.
 #
 # Original code for this chapter: [`Rcode-5-1.R`](original/inst/book-ex/Rcode-5-1.R),

@@ -20,14 +20,17 @@
 # strong Republican) by age, income, race, sex and education: `sp.mlogit`.
 # As after `ologit` (chapter 7), SPost's predictions and changes are
 # computed from the StatsPAI estimates with delta-method standard errors
-# (`lffit.Multinomial`), since `sp.predictions` and `sp.avg_comparisons`
-# are not available after `mlogit`. Alternative-specific models: `sp.clogit`
-# (Stata's `asclogit`) and `sp.mprobit` (`mprobit`, `asmprobit`).
+# (`lffit.Multinomial`, written when `sp.predictions` and
+# `sp.avg_comparisons` refused `mlogit`; StatsPAI 1.48.0 runs them).
+# Alternative-specific models: `sp.clogit` (Stata's `asclogit`) and
+# `sp.mprobit` (`mprobit`, `asmprobit`).
 #
 # Not ported: `mlogtest, lrcombine` and the constrained `mlogit` (StatsPAI's
 # `mlogit` takes no constraints), the IIA tests `mlogtest, hausman` and
 # `smhsiao` (which the book advises against using), `slogit` and `rologit`
-# (no StatsPAI estimator).
+# (no StatsPAI estimator), and `estat mfx` after `asclogit` (marginal
+# effects at the means or at given values; `sp.margins` after
+# `sp.clogit(alt=)` gives average effects only).
 #
 # Original code for this chapter:
 # [`rm3ch8-nominal.do`](original/rm3ch8-nominal.do)
@@ -55,12 +58,12 @@ print(est["party"].value_counts().sort_index().set_axis(LAB))
 # ## 8.2 The multinomial logit model
 #
 # `mlogit party age income i.black i.female i.educ, base(5)`: strong
-# Republicans are the base outcome (`base=` takes the position of the base
-# outcome among the sorted outcomes).
+# Republicans are the base outcome (`base_value=5`; `base=` would take the
+# position of the base outcome among the sorted outcomes).
 
 # %%
 F = "party ~ " + " + ".join(X)
-mnlm = sp.mlogit(F, data=est, base=4)
+mnlm = sp.mlogit(F, data=est, base_value=5)
 sec8_2_mlogit = eq_fit(mnlm, [1, 2, 3, 4], X + ["_cons"])
 pd.DataFrame({LAB[k - 1]: mnlm.params[[f"[{k}]{t}" for t in X + ["_cons"]]].to_numpy() for k in (1, 2, 3, 4)},
              index=X + ["_cons"]).round(3)
@@ -79,8 +82,8 @@ groups = {"age": ["age"], "income": ["income"], "black": ["black"], "female": ["
           "educ": ["educ2", "educ3"]}
 for v, cols in groups.items():
     rest = [c for c in X if c not in cols]
-    globals()[f"sec8_4_lr_{v}"] = lr(sp.lrtest(sp.mlogit("party ~ " + " + ".join(rest), data=est, base=4), mnlm))
-sec8_4_lr_ageinc = lr(sp.lrtest(sp.mlogit("party ~ black + female + educ2 + educ3", data=est, base=4), mnlm))
+    globals()[f"sec8_4_lr_{v}"] = lr(sp.lrtest(sp.mlogit("party ~ " + " + ".join(rest), data=est, base_value=5), mnlm))
+sec8_4_lr_ageinc = lr(sp.lrtest(sp.mlogit("party ~ black + female + educ2 + educ3", data=est, base_value=5), mnlm))
 for v, cols in groups.items():
     globals()[f"sec8_4_wald_{v}"] = test_dict(sp.test(mnlm, [f"[{k}]{c}" for c in cols for k in (1, 2, 3, 4)]))
 for i in range(1, 5):
@@ -243,12 +246,11 @@ pd.DataFrame({"mlogit": sec8_9_mlogit_base1.params.to_numpy(), "clogit": sec8_9_
 #
 # `sp.mprobit` fits the multinomial probit on data in long form. With
 # independent, homoskedastic errors it is Stata's `mprobit` (case-specific
-# variables only). With two outcomes it is the binary probit, and
-# `sp.mprobit` declines two alternatives (`with two this is sp.probit`).
-# Stata's `mprobit` normalizes the variance of each outcome's error to 1, so
-# the variance of their difference is 2 and its coefficients are √2 times
-# the probit's; `probitparam` normalizes the difference to variance 1 and
-# reproduces the probit. Both are therefore the `sp.probit` estimates, scaled.
+# variables only). With two outcomes it is the binary probit (StatsPAI
+# 1.48.0 fits two alternatives). Stata's `mprobit` normalizes the variance
+# of each outcome's error to 1, so the variance of their difference is 2 and
+# its coefficients are √2 times the probit's; `probitparam` normalizes the
+# difference to variance 1 and reproduces the probit (`sp.probit`).
 
 # %%
 lfp = lf_data.load("binlfp4")
@@ -258,8 +260,16 @@ sec8_10_probit = order(pb, XB)
 TB = XB + ["Intercept"]
 sec8_10_mprobit_bin_pp = Fit(pb.params[TB].set_axis([f"m{j}" for j in range(1, 9)]),
                              pb.std_errors[TB].set_axis([f"m{j}" for j in range(1, 9)]))
-sec8_10_mprobit_bin = Fit(np.sqrt(2) * sec8_10_mprobit_bin_pp.params, np.sqrt(2) * sec8_10_mprobit_bin_pp.std_errors)
-pd.DataFrame({"probit": pb.params[TB].to_numpy(), "mprobit": sec8_10_mprobit_bin.params.to_numpy()},
+lfp["caseid"] = np.arange(len(lfp))
+lb = lfp[["caseid", "lfp"] + XB].merge(pd.DataFrame({"alt": [0, 1]}), how="cross")
+lb["choice"] = (lb["lfp"] == lb["alt"]).astype(float)
+mpb = sp.mprobit(lb, y="choice", case_vars=XB, chid="caseid", alt="alt", base=0,
+                 correlation="independent", stddev="homoskedastic")
+NB = [f"1:{c}" for c in XB + ["_cons"]]
+sec8_10_mprobit_bin = Fit(mpb.params[NB].set_axis([f"m{j}" for j in range(1, 9)]),
+                          mpb.std_errors[NB].set_axis([f"m{j}" for j in range(1, 9)]))
+pd.DataFrame({"probit": pb.params[TB].to_numpy(), "mprobit": sec8_10_mprobit_bin.params.to_numpy(),
+              "mprobit / probit": sec8_10_mprobit_bin.params.to_numpy() / pb.params[TB].to_numpy()},
              index=TB).round(4)
 
 # %%
@@ -276,7 +286,7 @@ sec8_10_mprobit_party_ll
 # %% [markdown]
 # The alternative-specific multinomial probit (`asmprobit`) with independent
 # homoskedastic errors for the travel data. Stata maximizes a simulated
-# likelihood (150 Hammersley points); `sp.mprobit` integrates numerically.
+# likelihood (Hammersley points); `sp.mprobit` integrates by quadrature.
 
 # %%
 amp = sp.mprobit(trav.astype({"mode": int}), y="choice", x=["time"], case_vars=["hinc", "psize"], chid="id",
@@ -288,12 +298,63 @@ sec8_10_asmprobit_ind_ll = float(amp.model_info["log_likelihood"])
 pd.DataFrame({"b": amp.params[TA], "se": amp.std_errors[TA]}).round(4)
 
 # %% [markdown]
-# With five alternatives `sp.mprobit` maximizes a simulated likelihood (500
-# Halton points), even though with independent errors each probability is a
-# one-dimensional integral, Pr(j) = ∫ φ(z) Π_{k≠j} Φ(z + v_j − v_k) dz,
-# which Stata evaluates by quadrature. Evaluated exactly (80-point
-# Gauss–Hermite), the log likelihood is −1962.0988 at Stata's estimates and
-# −1962.1004 at StatsPAI's; StatsPAI reports −1961.45 for its own.
+# Without `correlation()` and `stddev()`: `asmprobit`'s default unstructured
+# correlation and heteroskedastic standard deviations, differenced with the
+# base alternative (train) and scaled by bus. The covariance is estimated as
+# its Cholesky factor, `/lnl2_2` and `/l2_1`, as in Stata.
+
+# %%
+ampu = sp.mprobit(trav.astype({"mode": int}), y="choice", x=["time"], case_vars=["hinc", "psize"], chid="id",
+                  alt="mode", base=1, scale=2)
+TU = TA + ["lnl2_2", "l2_1"]
+sec8_10_asmprobit = Fit(ampu.params[TU].set_axis([f"m{j}" for j in range(1, 10)]),
+                        ampu.std_errors[TU].set_axis([f"m{j}" for j in range(1, 10)]))
+sec8_10_asmprobit_ll = float(ampu.model_info["log_likelihood"])
+print(ampu.model_info["covariance"])
+pd.DataFrame({"b": ampu.params[TU], "se": ampu.std_errors[TU]}).round(4)
+
+# %% [markdown]
+# A check: with three alternatives each probability is a bivariate normal
+# probability of the differenced errors, which SciPy computes directly.
+# The exact log likelihood is −79.90538 at StatsPAI's estimates and
+# −79.90540 at Stata's (`stata_asmprobit`, from the reference run), so
+# StatsPAI's quadrature reaches the maximum and Stata's simulated
+# likelihood (−79.9023) stops nearby.
+
+# %%
+from scipy.stats import multivariate_normal
+
+tw = trav.astype({"mode": int}).sort_values(["id", "mode"])
+nc = tw["id"].nunique()
+Tt, ch3 = tw["time"].to_numpy().reshape(nc, 3), tw["choice"].to_numpy().reshape(nc, 3).argmax(1)
+Hc, Pc = tw["hinc"].to_numpy().reshape(nc, 3)[:, 0], tw["psize"].to_numpy().reshape(nc, 3)[:, 0]
+DIFF = {0: np.array([[1., 0], [0, 1]]), 1: np.array([[-1., 0], [-1, 1]]), 2: np.array([[0, -1.], [1, -1]])}
+
+
+def asmprobit_exact_ll(th):
+    b, h2, p2, c2, h3, p3, c3, lnl22, l21 = th
+    V = np.column_stack([b * Tt[:, 0], b * Tt[:, 1] + h2 * Hc + p2 * Pc + c2, b * Tt[:, 2] + h3 * Hc + p3 * Pc + c3])
+    L = np.array([[np.sqrt(2), 0], [l21, np.exp(lnl22)]])
+    total = 0.0
+    for j in range(3):
+        rows = ch3 == j
+        up = np.column_stack([V[rows, j] - V[rows, k] for k in range(3) if k != j])
+        cov = DIFF[j] @ L @ L.T @ DIFF[j].T
+        total += sum(np.log(multivariate_normal(mean=[0, 0], cov=cov).cdf(u)) for u in up)
+    return float(total)
+
+
+# Stata's estimates, read from the reference run (stata/ch08.do), not typed in
+ref = pd.read_csv("parity/stata_results/ch08.csv", skipinitialspace=True)
+stata_asmprobit = ref.loc[ref["id"] == "sec8_10_asmprobit", "b"].astype(float).to_numpy()
+{"StatsPAI": asmprobit_exact_ll(ampu.params[TU].to_numpy()), "Stata": asmprobit_exact_ll(stata_asmprobit)}
+
+# %% [markdown]
+# A check of the five-alternative fit: with independent errors each
+# probability is a one-dimensional integral, Pr(j) = ∫ φ(z) Π_{k≠j}
+# Φ(z + v_j − v_k) dz. Evaluated with 80-point Gauss–Hermite quadrature at
+# StatsPAI's estimates it gives −1962.0988, the log likelihood that
+# `sp.mprobit` (quadrature in StatsPAI 1.48.0) and Stata report.
 
 # %%
 from scipy import stats as st
@@ -316,13 +377,13 @@ mnp_exact_ll(mpp.params[NP].to_numpy())
 
 # %%
 PARITY_NOTES = {
-    "sec8_10_mprobit_party": "sp.mprobit maximizes a 500-point Halton simulated likelihood with five "
-                             "alternatives; with independent errors the probabilities are one-dimensional "
-                             "integrals (Stata: quadrature). Exact log likelihood: -1962.0988 at Stata's "
-                             "estimates, -1962.1004 at StatsPAI's (mnp_exact_ll).",
-    "sec8_10_mprobit_party_ll": "StatsPAI reports its simulated log likelihood (-1961.45); see sec8_10_mprobit_party.",
-    "sec8_10_asmprobit_ind": "Stata's asmprobit maximizes a simulated likelihood (150 Hammersley points); "
+    "sec8_10_asmprobit_ind": "Stata's asmprobit maximizes a simulated likelihood (Hammersley points); "
                              "sp.mprobit integrates by quadrature (32 points). Log likelihoods -94.0427 "
-                             "and -94.0405.",
+                             "(Stata) and -94.0405 (StatsPAI 1.48.0); estimates differ by up to 1.8e-4.",
     "sec8_10_asmprobit_ind_ll": "see sec8_10_asmprobit_ind.",
+    "sec8_10_asmprobit": "Stata's asmprobit maximizes a simulated likelihood (Hammersley points, ll -79.9023); "
+                         "sp.mprobit integrates by quadrature (ll -79.9054). The exact likelihood is -79.90538 at "
+                         "StatsPAI's estimates and -79.90540 at Stata's (asmprobit_exact_ll): StatsPAI is at the "
+                         "maximum. The covariance parameter l2_1 differs most (-1.454 against -1.466).",
+    "sec8_10_asmprobit_ll": "see sec8_10_asmprobit.",
 }

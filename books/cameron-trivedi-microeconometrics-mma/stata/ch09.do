@@ -28,8 +28,8 @@ foreach spec in "epan2 `bwepan2'" "epan2 `=0.5*`bwepan2''" "epan2 `=2*`bwepan2''
         file write pfile "sec9_2_kdensity_`j',f`i'," %21.0g (f[`i']) ",0" _n
     }
 }
-* nonparametric regression of log wage on schooling (the book uses lowess,
-* knnreg and kernreg; here local constant and local linear lpoly)
+* nonparametric regression of log wage on schooling: kernreg as local
+* constant and local linear lpoly
 gen e = 7 + _n if _n <= 11
 foreach deg in 0 1 {
     capture drop m
@@ -37,6 +37,23 @@ foreach deg in 0 1 {
     forvalues i = 1/11 {
         file write pfile "sec9_4_lpoly_deg`deg',m`i'," %21.0g (m[`i']) ",0" _n
     }
+}
+* lowess (Figure 9.3) and the centred kNN running mean; with tied schooling
+* the fit depends on the row order, so sort by schooling and the ids. With
+* bwidth(0.1) the fit is missing where the neighbourhood has one schooling
+* value (skipped)
+sort educatn intnum persnum
+foreach b in 8 4 1 {
+    capture drop m
+    lowess lnhwage educatn, bwidth(0.`b') generate(m) nograph
+    forvalues i = 1/`=_N' {
+        if !missing(m[`i']) file write pfile "sec9_4_lowess_bw0`b',m`i'," %21.0g (m[`i']) ",0" _n
+    }
+}
+capture drop m
+lowess lnhwage educatn, bwidth(0.3) mean noweight generate(m) nograph
+forvalues i = 1/`=_N' {
+    file write pfile "sec9_4_knn,m`i'," %21.0g (m[`i']) ",0" _n
 }
 
 * ---- 9.4-9.5 nonparametric regression on generated data ----

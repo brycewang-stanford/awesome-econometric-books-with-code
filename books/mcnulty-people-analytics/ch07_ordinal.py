@@ -23,7 +23,7 @@
 # |---|---|---|
 # | `MASS::polr(discipline ~ n_yellow_25 + n_red_25 + position + country + level + result)` | `sp.ologit(...)` | `ologit discipline i.position i.country i.level i.result n_yellow_25 n_red_25` |
 # | `summary(model)$zeta` | the `/cut1`, `/cut2` terms | `/cut1`, `/cut2` |
-# | `DescTools::PseudoR2(model, c("McFadden", "CoxSnell", "Nagelkerke", "AIC"))` | `mpfit.pseudo_r2` from `.diagnostics` | `e(r2_p)`, `e(ll)`, `e(ll_0)`, `estat ic` |
+# | `DescTools::PseudoR2(model, c("McFadden", "CoxSnell", "Nagelkerke", "AIC"))` | `sp.fitstat(...)` | `e(r2_p)`, `e(ll)`, `e(ll_0)`, `estat ic` |
 # | two binomial `glm`s (yellow or worse; red) | `sp.logit` ×2 | `logit` ×2 |
 #
 # `polr` writes the model as logit P(Y ≤ j) = ζ_j − xβ, as Stata and
@@ -39,15 +39,12 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-PARITY_NOTES = {"ex7_5": "StatsPAI 1.47.0's brant_test is not Brant's test (fixed on main, unreleased)"}
-
-# %%
 import numpy as np
 import pandas as pd
 
 import statspai as sp
 from hrpa_data import read
-from mpfit import Fit, pseudo_r2, scalars
+from mpfit import Fit, scalars
 
 soccer = read("soccer")
 soccer["discipline"] = soccer.discipline.map({"None": 0, "Yellow": 1, "Red": 2})
@@ -93,8 +90,8 @@ ex7_2
 # ## Pseudo-R² and AIC of the full model
 
 # %%
-g = model.diagnostics
-ex7_3 = scalars(**pseudo_r2(g["Log-Likelihood"], g["Log-Likelihood_0"], g["n_obs"]), aic=g["AIC"])
+fs = sp.fitstat(model)
+ex7_3 = scalars(mcfadden=fs["r2_mcfadden"], coxsnell=fs["r2_ml"], nagelkerke=fs["r2_cu"], aic=fs["aic"])
 ex7_3
 
 # %% [markdown]
@@ -126,12 +123,9 @@ print(pd.DataFrame({"yellowplus": ex7_4_yellowplus.params, "red": ex7_4_red.para
 # brant::brant(model)
 # ```
 #
-# **❌ in StatsPAI 1.47.0.** Its `brant_test` gives an omnibus χ² of
-# 5.30 where Stata's `brant` (and R's `brant`, the same Wald test on the
-# stacked binary logits) give 14.16. The StatsPAI changelog
-# (`[Unreleased]`) records the fix: the test is now computed as spost13's
-# `brant` does. The terms are compared in order (t1–t8, then the
-# omnibus test).
+# StatsPAI's `brant_test` is the Wald test on the stacked binary logits,
+# as spost13's `brant` and R's `brant` compute it (omnibus χ² 14.16).
+# The terms are compared in order (t1–t8, then the omnibus test).
 
 # %%
 bt = model.brant_test

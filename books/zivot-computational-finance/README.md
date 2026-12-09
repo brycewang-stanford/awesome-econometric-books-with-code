@@ -46,9 +46,9 @@ quantiles, autocorrelations, rolling statistics, delta-method and jackknife stan
 portfolio weights, single index betas) are the book's. Where the book draws R random numbers
 the numbers differ from the book's, and Python and Stata share one set of draws instead:
 
-- the bootstraps of Chapters 8 and 9: `zcf_data.boot_indices()` draws the resamples exactly as
-  `sp.bootstrap(..., seed=123)` does and writes them to `<cache>/csv/boot_*.csv`, where the
-  do-files read them (this relies on how `sp.bootstrap` uses its seed: problem D1 in the notes);
+- the bootstraps of Chapters 8 and 9: `zcf_data.boot_indices()` draws the resamples (NumPy,
+  seed 123), `sp.bootstrap(..., indices=)` uses them, and `zcf_data.py` writes them to
+  `<cache>/csv/boot_*.csv`, where the do-files read them;
 - the 60 simulated returns of §9.3: drawn with NumPy (`zcf_data.sim_returns()`), written to
   `<cache>/csv/sim60.csv`.
 
@@ -69,10 +69,10 @@ Decisions taken in porting, where the book's code is incomplete or wrong:
 | `skewness`, `kurtosis` (PerformanceAnalytics) | `sp.sumstats` moments, kurtosis − 3 | PerformanceAnalytics reports excess kurtosis |
 | `acf(cbind(x, y))` cross-lag correlations | `sp.xcorr(x, y, lags=1)`: lag +1 is `cor(x[t+1], y[t])` | the sign convention of the lags |
 | `rollapply(x, 24, mean / sd / cor)` | `sp.rolling("y ~ 1")` (intercept, RMSE); `sp.rolling("y ~ x")` (correlation from R²) | no rolling-moment function |
-| `car::deltaMethod(theta, g, V)` | `sp.nlcom` on an `EconometricResults` built from (θ̂, V̂); q.05 written as a number | no way to post (b, V); no `invnormal()` in `sp.nlcom` (C3, C4) |
-| `bootstrap::jackknife`, `boot()` | `sp.jackknife`, `sp.bootstrap`; bias = mean of replicates − estimate | `BootstrapResult` has no `.bias` (D2) |
-| `jarque.bera.test(x)` | `sp.estat(sp.regress("x ~ 1", df), "normality")` | no JB test on a series (D3); `sp.sktest` is D'Agostino |
-| IntroCompFinR portfolio functions, risk budgets | NumPy closed forms in the scripts | no portfolio or risk-budgeting functions (C1, C2) |
+| `car::deltaMethod(theta, g, V)` | `sp.nlcom((b, V), "mu+sigma*invnormal(0.05)")` | the pair (θ̂, V̂) is posted directly, as `ereturn post b V` |
+| `bootstrap::jackknife`, `boot()` | `sp.jackknife`, `sp.bootstrap(..., indices=)`; `BootstrapResult.bias` | the resamples are passed in, so Stata can use the same ones |
+| `jarque.bera.test(x)` | `sp.jarque_bera(df, "x")` | its kurtosis is the raw moment ratio (subtract 3); `sp.sktest` is D'Agostino |
+| IntroCompFinR portfolio functions, risk budgets | NumPy closed forms in the scripts | StatsPAI 1.48.0 has no portfolio or risk-budgeting functions |
 
 ## Not covered
 
@@ -83,9 +83,12 @@ Decisions taken in porting, where the book's code is incomplete or wrong:
 - Chapter 11 (two-asset portfolio arithmetic on typed-in numbers): the same formulas as
   Chapter 12, which is covered; no StatsPAI function is involved.
 - Chapter 13 (portfolios without short sales): quadratic programs (`quadprog::solve.QP`), no
-  StatsPAI counterpart (C1).
-- `boot.ci` intervals (normal, percentile, BCa), all plots and tables, and the Yahoo downloads
-  of Chapter 1 (see Gaps).
+  StatsPAI counterpart.
+- `boot.ci` intervals (normal, percentile, BCa): `sp.bootstrap(ci_method=)` has the three, but
+  its normal interval is not bias-corrected and its percentiles use NumPy's linear rule, not
+  `boot.ci`'s (R + 1)α order statistics; Stata's `estat bootstrap` follows a third rule, so
+  there is no common reference.
+- All plots and tables, and the Yahoo downloads of Chapter 1 (see Gaps).
 
 ## Data
 

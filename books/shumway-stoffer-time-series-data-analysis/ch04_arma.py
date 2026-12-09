@@ -22,7 +22,10 @@
 # | `sarima(..., no.constant=TRUE)` | `arima ..., noconstant` | `sp.arima(..., trend="n")` |
 # | `sarima.for(x, h, p, d, q)` | `predict, y dynamic()`, `predict, mse` | `.forecast(h)` |
 # | `ar.ols(x, 2, demean=FALSE, intercept=TRUE)` | `regress x L.x L2.x` | `sp.regress` |
-# | `ar.yw(x, order=2)` | `corrgram` + Mata | `sp.corrgram` + the Yule–Walker equations |
+# | `ar.yw(x, order=2)` | `corrgram` + Mata | `sp.ar_yw(x, order_max=2, aic=False)` |
+# | `ARMAtoMA`, `ARMAtoAR` | `arima` with every ARMA coefficient fixed by `constraint`, then `irf` ([`stata/parmaw.ado`](stata/parmaw.ado)) | `sp.arma_to_ma`, `sp.arma_to_ar` |
+# | `ARMAacf(..., pacf=)` | the same `irf` ψ-weights: ρ(h) = Σψⱼψⱼ₊ₕ / Σψⱼ², PACF by Durbin–Levinson in Mata | `sp.arma_acf(..., pacf=)` |
+# | Gauss–Newton conditional least squares | `arima, condition` | `sp.arima(..., method="condition")` |
 # | `acf2(x, H)` | `corrgram`, `pac x, yw` | `sp.corrgram(x, lags=H, pac="yw")` |
 # | `polyroot(c(1, -.3, -.4))` | Mata `polyroots()` | `np.roots` |
 #
@@ -36,13 +39,14 @@
 # generator gives other numbers) and written to CSV for Stata, so
 # StatsPAI and Stata fit the same data.
 #
-# **Not covered.** The $\psi$- and $\pi$-weights (`ARMAtoMA`, `ARMAtoAR`,
-# Examples 4.3 and 4.12) and the theoretical ACF/PACF (`ARMAacf`,
-# Example 4.19): StatsPAI 1.47 has no function for them. Example 4.28's
-# Gauss–Newton conditional least squares is the book's own algorithm,
-# reproduced in NumPy below and checked against Stata's `arima, condition`;
-# `sp.arima` has no conditional-sum-of-squares estimator, so there is no
-# StatsPAI estimate. Example 4.31's `auto.arima` (forecast package) runs
+# Stata has no command for the $\psi$- and $\pi$-weights or the theoretical
+# ACF of a given ARMA model. The do-file fits `arima` to a dummy series with
+# every ARMA coefficient fixed by `constraint` (only σ is free) and reads the
+# ψ-weights from `irf` (the simple impulse response); the π-weights are the
+# ψ-weights of the inverted model, and the ACF and PACF follow from the
+# ψ-weights ([`stata/parmaw.ado`](stata/parmaw.ado)).
+#
+# **Not covered.** Example 4.31's `auto.arima` (forecast package) runs
 # as `sp.arima(auto=True)` but is not compared: Stata has no automatic
 # order search.
 #
@@ -57,10 +61,12 @@ import statspai as sp
 from scipy.stats import norm as normal
 
 PARITY_NOTES = {
-    "ex4_30": "estimates agree to 3.5e-5 (Stata restarted from StatsPAI's estimates; from its own start "
-              "Stata stops at a lower maximum, ll -1411.30 vs -1404.45); the maximum has an MA root of "
-              "modulus 1.0000, where the OPG standard errors are degenerate: Stata gives 0 for ma.L3, "
-              "StatsPAI 0.4-1.4 for the MA terms and 0.72 for sigma (Stata 0.026)",
+    "ex4_30": "StatsPAI 1.48.0: estimates agree to 3.5e-5 and the log likelihoods to 6e-9 (Stata restarted "
+              "from StatsPAI's estimates; from its own start Stata stops at a lower maximum, ll -1411.30 vs "
+              "-1404.45). The maximum has an MA root of modulus 1.00001, where the OPG matrix is nearly "
+              "singular: the AR and constant standard errors are within 2.1% of Stata's, but StatsPAI gives 0.96, 0.52 "
+              "and 1.44 for the MA terms (Stata .039, .039 and 0) and 0.72 for sigma (Stata 0.026); "
+              "StatsPAI now warns that these standard errors are not a guide",
 }
 
 from tsda_data import series, sim_path
@@ -86,6 +92,17 @@ def fcast_fit(fc, h):
     se = (fc["upper"] - fc["forecast"]) / normal.ppf(0.975)
     return Fit(pd.Series(fc["forecast"].to_numpy(), index=idx), pd.Series(se.to_numpy(), index=idx))
 
+
+# %% [markdown]
+# ## Example 4.3 — The ψ-weights of an AR(2)
+#
+# ```r
+# psi = ts(c(1, ARMAtoMA(ar=c(1.5, -.75), ma=0, 50)), start=0, freq=12)
+# ```
+
+# %%
+ex4_3_psi = vector("psi", sp.arma_to_ma(ar=[1.5, -.75], lag_max=50))
+print(ex4_3_psi.params.head(12).round(4).to_dict())
 
 # %% [markdown]
 # ## Example 4.10 — Parameter redundancy
@@ -116,6 +133,38 @@ ex4_11 = scalars(ar_root1=ar_roots[0], ar_root2=ar_roots[1], ma_root=np.roots([.
 print(ex4_11.params)
 
 # %% [markdown]
+# ## Example 4.12 — ψ- and π-weights of an ARMA(1,1), and of a random walk
+#
+# ```r
+# round( ARMAtoMA(ar=.8, ma=-.5, 10), 2) # first 10 psi-weights
+# round( ARMAtoAR(ar=.8, ma=-.5, 10), 2) # first 10 pi-weights
+# ARMAtoMA(ar=1, ma=0, 20)
+# ```
+
+# %%
+ex4_12_psi = vector("psi", sp.arma_to_ma(ar=.8, ma=-.5, lag_max=10))
+ex4_12_pi = vector("pi", sp.arma_to_ar(ar=.8, ma=-.5, lag_max=10))
+ex4_12_rw = vector("psi", sp.arma_to_ma(ar=1, lag_max=20))
+print(ex4_12_psi.params.round(2).to_dict(), ex4_12_pi.params.round(2).to_dict(), sep="\n")
+
+# %% [markdown]
+# ## Example 4.19 — ACF and PACF of an AR(2)
+#
+# ```r
+# ACF  = ARMAacf(ar=c(1.5,-.75), ma=0, 24)[-1]
+# PACF = ARMAacf(ar=c(1.5,-.75), ma=0, 24, pacf=TRUE)
+# ```
+# The PACF of an AR(2) is zero beyond lag 2: StatsPAI returns about 1e-15
+# there and Stata's Durbin–Levinson recursion 1e-14, so only lags 1 and 2
+# are compared.
+
+# %%
+ex4_19_acf = vector("acf", sp.arma_acf(ar=[1.5, -.75], lag_max=24).iloc[1:])
+pacf419 = sp.arma_acf(ar=[1.5, -.75], lag_max=24, pacf=True)
+ex4_19_pacf = vector("pacf", pacf419.iloc[:2])
+print(ex4_19_acf.params.round(3).to_dict(), pacf419.round(3).to_dict(), sep="\n")
+
+# %% [markdown]
 # ## Example 4.22 — Recruitment: ACF/PACF and AR(2) by least squares
 #
 # ```r
@@ -138,6 +187,7 @@ print(ex4_22.summary())
 # rec.yw = ar.yw(rec, order=2)
 # rec.yw$x.mean; rec.yw$ar; sqrt(diag(rec.yw$asy.var.coef)); rec.yw$var.pred
 # ```
+# `sp.ar_yw(rec, order_max=2, aic=False)` (through `tsdafit.yule_walker`).
 
 # %%
 ex4_25, ex4_25_var = yule_walker(rec, 2)
@@ -174,10 +224,9 @@ print(ex4_26.params)
 # for (j in 1:niter){ ... w[t] = x[t] - para[j]*w[t-1]; z[t] = w[t-1] - para[j]*z[t-1] ...
 #                     para[j+1] = para[j] + Szw[j]/Sz[j] }
 # ```
-# The book's algorithm minimises the conditional sum of squares. It is
-# written here in NumPy (StatsPAI has no conditional-sum-of-squares ARMA)
-# and run to convergence; the do-file gets the same minimiser from
-# `arima, condition`.
+# The book's algorithm minimises the conditional sum of squares:
+# `sp.arima(..., method="condition")` (Stata's `arima, condition`) finds the
+# same minimiser. The book's Gauss–Newton steps are printed beside it.
 
 # %%
 lv = np.log(series("varve").to_numpy())
@@ -192,8 +241,9 @@ for _ in range(100):
         w[t] = dlv[t] - th * w[t - 1]
         z[t] = w[t - 1] - th * z[t - 1]
     th = th + (z @ w) / (z @ z)
-ex4_28_css = scalars(theta=th)        # x_t = w_t + theta w_(t-1), the sign of Stata and sp.arima
-print(ex4_28_css.params)
+css428 = sp.arima(dlv, order=(0, 0, 1), trend="n", method="condition")
+ex4_28_css = scalars(theta=css428.params["ma.L1"])  # x_t = w_t + theta w_(t-1), the sign of Stata and sp.arima
+print(f"sp.arima(method='condition'): theta = {css428.params['ma.L1']:.6f}; book's Gauss-Newton: {th:.6f}")
 
 # %% [markdown]
 # ## Example 4.29 — MA(1) for the differenced log varve, by maximum likelihood

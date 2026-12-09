@@ -131,16 +131,16 @@ print(sec4_2_bp["statistic"], sec4_2_bp2["statistic"])
 
 # %% [markdown]
 # The Goldfeld–Quandt test ordered by `citeprice`, splitting the sample in
-# half (no StatsPAI function: two `sp.regress` fits).
+# half (R: `gqtest(jour_lm, order.by = ~ citeprice, data = journals)`;
+# StatsPAI: `sp.gqtest`). Stata has no command for it: the do-file runs the
+# two `regress` fits on the sorted halves.
 
 # %%
-o = journals.sort_values("citeprice", kind="mergesort")
-half = len(o) // 2
-f1 = sp.regress("lsubs ~ lciteprice", data=o.iloc[:half])
-f2 = sp.regress("lsubs ~ lciteprice", data=o.iloc[half:])
+# Stata: regress on each half of the data sorted by citeprice; ratio of e(rss)/e(df_r)
+gq = sp.gqtest(jour_lm, order_by=journals["citeprice"].to_numpy())
+sec4_2_gq = gq["statistic"]
+print(gq)
 rss = lambda f: float(np.sum(np.asarray(f.residuals()) ** 2))
-sec4_2_gq = (rss(f2) / f2.df_resid) / (rss(f1) / f1.df_resid)
-print("GQ =", sec4_2_gq)
 
 # %% [markdown]
 # **Functional form.** RESET with the squared and cubed fitted values
@@ -224,9 +224,10 @@ print(sec4_3_anova["statistic"], sec4_3_wald_hc4["statistic"])
 # %% [markdown]
 # **HAC standard errors.** The book's `kernHAC()` (quadratic spectral
 # kernel, Andrews bandwidth) and `NeweyWest()` (Newey–West bandwidth) both
-# prewhiten the scores with a VAR(1) by default. StatsPAI's Newey–West has
-# neither prewhitening nor these automatic bandwidths, nor a quadratic
-# spectral kernel, so the book's two rows are not reproduced. Shown instead:
+# prewhiten the scores with a VAR(1) by default. StatsPAI 1.48.0 computes
+# both (`hac_kernel="qs", hac_bandwidth="andrews", hac_prewhite=1` and
+# `hac_lags="nw1994", hac_prewhite=1`, R sandwich's numbers), but Stata has
+# no prewhitened HAC estimator, so they are shown, not compared. Compared:
 # the Newey–West estimator at StatsPAI's default lag,
 # `floor(4 (T/100)^(2/9))` = 4, which Stata's `newey, lag(4)` computes.
 
@@ -235,7 +236,12 @@ lag = int(np.floor(4 * (consump1.nobs / 100) ** (2 / 9)))
 # Stata: newey consumption dpi L.dpi, lag(4)
 sec4_3_newey = sp.regress("consumption ~ dpi + L_dpi", data=usm, robust="newey", hac_lags=lag)
 print(lag)
-print(pd.DataFrame({"SE": consump1.std_errors, "NW(4)": sec4_3_newey.std_errors}).T)
+# R: kernHAC(consump1); NeweyWest(consump1) (not compared: no Stata counterpart)
+kern_hac = sp.regress("consumption ~ dpi + L_dpi", data=usm, robust="hac", hac_kernel="qs",
+                      hac_bandwidth="andrews", hac_prewhite=1)
+nw_auto = sp.regress("consumption ~ dpi + L_dpi", data=usm, robust="hac", hac_lags="nw1994", hac_prewhite=1)
+print(pd.DataFrame({"SE": consump1.std_errors, "NW(4)": sec4_3_newey.std_errors,
+                    "kernHAC": kern_hac.std_errors, "NeweyWest": nw_auto.std_errors}).T)
 
 # %% [markdown]
 # ## 4.4 Resistant regression
@@ -283,9 +289,8 @@ taus = np.round(np.arange(0.05, 0.951, 0.05), 2)
 big = {t: sp.qreg(CPS1988, formula=cps_f, quantile=float(t)) for t in taus}
 coefs = pd.DataFrame({t: r.params for t, r in big.items()}).T
 # Stata order of e(b): the slopes, then the constant
-# the constant is const up to StatsPAI 1.47.0, Intercept after it
-cols = ["experience", "exper2", "education", "Intercept" if "Intercept" in coefs.columns else "const"]
-sec4_5_rqbig = scalars(**{f"{v.replace('const', 'Intercept')}_q{int(round(t * 100))}": coefs.loc[t, v] for t in taus for v in cols})
+cols = ["experience", "exper2", "education", "Intercept"]
+sec4_5_rqbig = scalars(**{f"{v}_q{int(round(t * 100))}": coefs.loc[t, v] for t in taus for v in cols})
 fig, axes = plt.subplots(2, 2, figsize=(8, 6))
 for ax, v in zip(axes.flat, coefs.columns):
     ses = np.array([big[t].std_errors[v] for t in taus])

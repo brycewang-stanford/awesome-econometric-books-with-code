@@ -24,7 +24,7 @@ import pandas as pd
 import scipy.interpolate as si
 import statspai as sp
 from bm_data import read, webuse
-from bmfit import Fit, avg_elasticity, mg, ordered, scalars, summ, test_dict
+from bmfit import Fit, mg, ordered, scalars, summ, test_dict
 
 
 def contrast_f(res):
@@ -179,12 +179,12 @@ m28 = sp.regress("lwage ~ C(expcat) * ttl_exp", data=nlsw)
 ex7_28 = ordered(m28, "C(expcat)[T.1.0]", "C(expcat)[T.2.0]", "C(expcat)[T.3.0]", "ttl_exp",
                  "C(expcat)[T.1.0]:ttl_exp", "C(expcat)[T.2.0]:ttl_exp", "C(expcat)[T.3.0]:ttl_exp")
 # Stata: margins, eydx(ttl_exp) over(expcat)
-el = [avg_elasticity(m28, nlsw, "ttl_exp", kind="eydx", subset=nlsw["expcat"] == k) for k in range(4)]
-ex7_29 = Fit(pd.Series([e for e, _ in el], index=[f"m{k}" for k in range(1, 5)]),
-             pd.Series([s for _, s in el], index=[f"m{k}" for k in range(1, 5)]))
+el = pd.concat([sp.margins(m28, nlsw, variables=["ttl_exp"], slope="eydx", subset=nlsw["expcat"] == k)
+                for k in range(4)], ignore_index=True)
+ex7_29 = mg(el, "ey/dx")
 nlsw["lwagehat"] = m28.fitted_values()
 ex7_29_hat = summ(nlsw, ["lwagehat"])
-print(pd.DataFrame(el, columns=["eydx", "se"]))
+print(el)
 # Stata: margins, at(ttl_exp=2 expcat=0) at(ttl_exp=2.01 expcat=1) at(ttl_exp=12 expcat=2) at(ttl_exp=12.01 expcat=3)
 pts = [(2, 0), (2.01, 1), (12, 2), (12.01, 3)]
 ex7_30 = mg(pd.concat([sp.margins_at(m28, nlsw, at={"ttl_exp": [x], "expcat": [k]}) for x, k in pts]))
@@ -199,22 +199,21 @@ plt.show()
 #
 # Stata's `makespline linear ..., local knotslist(2 6 12)` is the
 # linear spline "local to the knots" (as `mkspline`): one column per
-# segment, each the part of experience inside it. `makespline bspline` is
-# the cubic B-spline basis with interior knots 2, 6, 12; its boundary knots
-# lie 1% of the range of experience beyond the minimum and the maximum (read
-# off the basis Stata creates: the first term is 0.653, not 1, at the
-# minimum). StatsPAI has no spline basis; both are built from
-# NumPy / SciPy and passed to `sp.regress`. The seven B-spline columns sum to
-# one, so the last is dropped for collinearity with the constant, as in
-# Stata.
+# segment, each the part of experience inside it, `sp.mkspline`.
+# `makespline bspline` is the cubic B-spline basis with interior knots 2, 6,
+# 12; its boundary knots lie 1% of the range of experience beyond the
+# minimum and the maximum (read off the basis Stata creates: the first term
+# is 0.653, not 1, at the minimum). `sp.mkspline` makes linear and
+# restricted cubic splines, not B-splines, so this basis is built with
+# SciPy and passed to `sp.regress`. The seven B-spline columns sum to one,
+# so one is dropped for collinearity with the constant.
 
 # %%
 knots = [2, 6, 12]
 x = nlsw["ttl_exp"]
-edges = [-np.inf] + knots + [np.inf]
+lin = sp.mkspline(nlsw, "ttl_exp", knots=knots)
 for j in range(4):
-    lo = 0 if j == 0 else knots[j - 1]
-    nlsw[f"sp{j + 1}"] = (x.clip(upper=edges[j + 1]) - lo).clip(lower=0) if j else x.clip(upper=knots[0])
+    nlsw[f"sp{j + 1}"] = lin[f"ttl_exp_sp{j + 1}"]
 # Stata: regress lwage _sp*
 ex7_31 = sp.regress("lwage ~ sp1 + sp2 + sp3 + sp4", data=nlsw)
 nlsw["lwagespline"] = ex7_31.fitted_values()
@@ -234,11 +233,9 @@ nlsw["lwagespline"] = ex7_32.fitted_values()
 ex7_32_hat = summ(nlsw, ["lwagespline"])
 
 # %% [markdown]
-# **StatsPAI does not notice the collinearity.** The seven columns sum to
-# exactly one, but `sp.regress` keeps all of them and the constant, with no
-# warning, and returns coefficients of the order of 10¹¹ (the condition
-# number of the design is 10¹⁶). Stata drops `_bsp_1_7`. Leaving out the last
-# column by hand gives Stata's estimates:
+# The seven columns sum to exactly one: `sp.regress` drops `bsp7`, the last
+# of the dependent columns in formula order, and Stata drops
+# `_bsp_1_7`. Leaving out the last column by hand gives the same estimates:
 
 # %%
 # Stata: regress lwage _bsp_1_1-_bsp_1_6
@@ -283,6 +280,5 @@ print(ex7_34_sb.params)
 # %%
 PARITY_NOTES = {
     "ex7_1": "mean over(): group means and sd/sqrt(n)",
-    "ex7_29": "margins, eydx(): delta method by hand (sp.margins has no elasticities)",
     "ex7_34_sb": "estat sbknown: sp.chow_test with two break dates",
 }

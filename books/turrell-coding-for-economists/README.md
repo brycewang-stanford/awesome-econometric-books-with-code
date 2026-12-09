@@ -142,10 +142,11 @@ Inside the ported chapters, these are left out:
   chi-squared statistic has no Yates correction; pingouin's first row has
   one. The book's Welch test asks for `correction="true"`, which current
   pingouin rejects; Welch's test is what the text describes.
-- **pyfixest.** StatsPAI's own `feols` reads bare column names only.
-  Formula transforms (`C()`, `np.log`) and `vcov="HC2"` are handed to
-  pyfixest, which is not a dependency. So models without fixed effects go
-  through `sp.regress`, and logs are made as columns for the IV. The
+- **pyfixest.** StatsPAI 1.48.0's own `feols` evaluates `C()`,
+  `np.log()` and `I()` terms itself, so the IV and the cigarette OLS keep
+  the book's formulas. `vcov="HC2"` is still handed to pyfixest, which is
+  not a dependency; the models without fixed effects go through
+  `sp.regress`. The
   book's clustering by year in the cigarette models leaves zero standard
   errors (two clusters, with year effects absorbed), so only the
   coefficients are compared.
@@ -153,7 +154,9 @@ Inside the ported chapters, these are left out:
   bound; arch's rounds up to 23). The do-file runs the same search.
   arch's KPSS default bandwidth is the automatic Hobijn–Franses–Ooms
   choice (22 lags; `kpss, auto` gives 1.01). StatsPAI's is the fixed
-  ⌊4(T/100)^¼⌋ = 7, which is what is compared.
+  ⌊4(T/100)^¼⌋ = 7, which is what is compared. (StatsPAI 1.48.0's
+  `lags="hobijn"` is statsmodels' version of the rule, 20 lags here, not
+  arch's 22.)
 - **scikit-learn.** The lasso and ridge are the same objectives. For the
   elastic net, `sp.glmnet` follows R's `glmnet`, which scales the outcome
   before penalising, so the book's (α, ρ) are translated into glmnet's

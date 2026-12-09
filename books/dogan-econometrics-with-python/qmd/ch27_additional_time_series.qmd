@@ -20,11 +20,13 @@ reference: [`stata/ch27.do`](https://github.com/brycewang-stanford/awesome-econo
 | `VAR(...).select_order(4)` | `sp.varsoc` | `varsoc` |
 | `VAR(...).fit(2)` | `sp.var(..., se_df="r")` | `var, lags(1/2) dfk small` |
 | `acorr_ljungbox` | `sp.ljungbox` | `wntestq` |
+| `test_whiteness(nlags=4)` | `.portmanteau(lags=4)` | Mata, from the residuals |
 | `test_causality(kind='f')` | `sp.granger_causality` | `vargranger` |
 | `forecast`, `irf` | `.forecast`, `sp.irf` | `fcast compute`, `irf create` |
 | `adfuller(autolag='AIC')` | `sp.unitroot(lags="aic")` | `dfuller` |
 | `VECM(deterministic='ci')`, `coint_johansen` | `sp.vec(trend="rc")`, `sp.johansen` | `vec, trend(rconstant)`, `vecrank` |
 | `arch_model(...)` | `sp.garch(vce="robust")` | `arch, arch(1) garch(1) vce(robust)` |
+| `jarque_bera` | `sp.jarque_bera` | `summarize, detail` (skewness, kurtosis) |
 
 Original code for this chapter:
 [`Chapter17-AdditionalTopicsTimeSeries.qmd`](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/blob/main/books/dogan-econometrics-with-python/original/Chapter17-AdditionalTopicsTimeSeries.qmd)
@@ -108,9 +110,10 @@ sec27_2_var_rspread = var_eq(var_model, "RSPREAD")
 Ljung-Box tests with four lags, equation by equation, and the
 multivariate portmanteau test of the book (`test_whiteness`,
 `Q = T sum_{h=1}^{4} tr(C_h' C_0^{-1} C_h C_0^{-1})`, chi-squared with
-`K^2 (h - p) = 8` degrees of freedom). StatsPAI has no multivariate
-portmanteau test, so it is computed here from the residuals; StatsPAI's
-`lm_test` gives the Lagrange-multiplier alternative (Stata `varlmar`).
+`K^2 (h - p) = 8` degrees of freedom), which is `VARResult.portmanteau`
+(R `vars::serial.test`; Stata has no command for it, so the do-file
+computes it from the residuals); StatsPAI's `lm_test` gives the
+Lagrange-multiplier alternative (Stata `varlmar`).
 
 ```{python}
 resid = var_model.residuals
@@ -121,15 +124,9 @@ sec27_3_lb_ygrowth = scalars(Q=lb_y.loc[4, "statistic"], p=lb_y.loc[4, "p_value"
 sec27_3_lb_rspread = scalars(Q=lb_r.loc[4, "statistic"], p=lb_r.loc[4, "p_value"])
 print(lb_y, lb_r, sep="\n")
 
-u = resid.to_numpy()
-T, K = u.shape
-C = lambda h: u[h:].T @ u[: T - h] / T
-C0i = np.linalg.inv(C(0))
-Q = T * sum(np.trace(C(h).T @ C0i @ C(h) @ C0i) for h in range(1, 5))
-from scipy.stats import chi2
-
-sec27_3_portmanteau = scalars(Q=Q, p=chi2.sf(Q, K * K * (4 - 2)))
-print(f"portmanteau Q(4) = {Q:.4f}, p = {chi2.sf(Q, 8):.4f}")
+pt = var_model.portmanteau(lags=4).iloc[0]
+sec27_3_portmanteau = scalars(Q=pt["chi2"], p=pt["p"])
+print(f"portmanteau Q(4) = {pt['chi2']:.4f}, df = {int(pt['df'])}, p = {pt['p']:.4f}")
 
 # Stata: varlmar, mlag(4)
 lm = var_model.lm_test(4)
@@ -341,18 +338,13 @@ sec27_13_forecast = scalars(**{f"h{k}": v for k, v in enumerate(var_fc, start=1)
 print("mean forecast:", garch.params["mu"], " variance forecasts:", np.round(var_fc, 4))
 ```
 
-Jarque-Bera test of the standardized residuals. StatsPAI has `sp.sktest`
-(D'Agostino), not the Jarque-Bera statistic of the book, so it is computed
-from the sample skewness and kurtosis.
+Jarque-Bera test of the standardized residuals, `sp.jarque_bera` (R
+`tseries::jarque.bera.test`, the statistic of the book).
 
 ```{python}
-z = np.asarray(garch.std_residuals)
-zc = z - z.mean()
-skew = np.mean(zc ** 3) / np.mean(zc ** 2) ** 1.5
-kurt = np.mean(zc ** 4) / np.mean(zc ** 2) ** 2
-jb = len(z) / 6 * (skew ** 2 + (kurt - 3) ** 2 / 4)
-sec27_13_jb = scalars(JB=jb, skewness=skew, kurtosis=kurt)
-print(f"JB = {jb:.2f}, p = {chi2.sf(jb, 2):.3g}")
+jbt = sp.jarque_bera(np.asarray(garch.std_residuals))
+sec27_13_jb = scalars(JB=jbt.statistic, skewness=jbt.skewness, kurtosis=jbt.kurtosis)
+print(f"JB = {jbt.statistic:.2f}, p = {jbt.pvalue:.3g}")
 ```
 
 ```{python}

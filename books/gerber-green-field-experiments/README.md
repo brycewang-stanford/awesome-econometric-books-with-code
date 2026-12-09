@@ -9,7 +9,7 @@ chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 91 results; 80 identical, 1 within 1e-2 (a constant
+**Parity with Stata (StatsPAI 1.48.0): 92 results; 81 identical, 1 within 1e-2 (a constant
 that is 0 by construction), none differ, and 10 Monte Carlo
 randomization-inference p-values that agree within Monte Carlo error 🎲
 (StatsPAI and Stata each draw their own assignments).** Full report:
@@ -38,7 +38,7 @@ the SSC package `leebounds` (`ssc install leebounds`).
 | 4 | [Using covariates in experimental design and analysis](ch04_covariates_blocking.py) | [ipynb](notebooks/ch04_covariates_blocking.ipynb) | [do](stata/ch04.do) | 6 ✅ · 1 🎲 |
 | 5 | [One-sided noncompliance](ch05_one_sided_noncompliance.py) | [ipynb](notebooks/ch05_one_sided_noncompliance.ipynb) | [do](stata/ch05.do) | 5 ✅ · 1 ⚠️ |
 | 6 | [Two-sided noncompliance](ch06_two_sided_noncompliance.py) | [ipynb](notebooks/ch06_two_sided_noncompliance.ipynb) | [do](stata/ch06.do) | 19/19 ✅ |
-| 7 | [Attrition](ch07_attrition.py) | [ipynb](notebooks/ch07_attrition.ipynb) | [do](stata/ch07.do) | 8/8 ✅ |
+| 7 | [Attrition](ch07_attrition.py) | [ipynb](notebooks/ch07_attrition.ipynb) | [do](stata/ch07.do) | 9/9 ✅ |
 | 8 | [Interference between experimental units](ch08_interference.py) | [ipynb](notebooks/ch08_interference.ipynb) | [do](stata/ch08.do) | 6/6 ✅ |
 | 9 | [Heterogeneous treatment effects](ch09_heterogeneity.py) | [ipynb](notebooks/ch09_heterogeneity.ipynb) | [do](stata/ch09.do) | 10 ✅ · 5 🎲 |
 | 10 | [Mediation](ch10_mediation.py) | [ipynb](notebooks/ch10_mediation.ipynb) | [do](stata/ch10.do) | 4/4 ✅ |
@@ -69,17 +69,17 @@ What the differences are:
   assignments are drawn once with NumPy and written to files that the
   Stata run reads (chapters 4, 6, 7, 8, 9, 10); the book's published
   Monte Carlo numbers are therefore not reproduced digit by digit.
-- **Frequency weights.** `sp.regress` and `sp.ivreg` (StatsPAI 1.47.0)
-  refuse frequency weights, so the rows of the authors' Table 6.5 data are
-  repeated `wt` times; N, degrees of freedom and standard errors are then
-  Stata's `[fw=wt]` ones.
+- **Frequency weights.** The Table 6.5 regressions use
+  `weights_as="frequency"` (StatsPAI 1.48.0), Stata's `[fw=wt]`: N, degrees
+  of freedom and standard errors are those of the rows repeated `wt` times.
 - **2SLS standard errors** divide by N − K, as R's `ivreg` and
   `sp.ivreg`; the do-files use `ivregress ..., small`. R's HC3 for an IV
   fit (sandwich's default) has no Stata counterpart and is printed only.
-- **Attrition bounds.** StatsPAI has no Manski extreme-value bounds for
-  missing outcomes (`sp.manski_bounds` is for non-random treatment and
-  drops missing outcomes); the authors' `manski2()` is written in NumPy and
-  checked against Stata, and `sp.lee_bounds` is compared with `leebounds`.
+- **Attrition bounds.** StatsPAI has no double-sampling bounds, so the
+  authors' `manski2()` is written in NumPy and checked against Stata. The
+  extreme-value bounds on the first-round data (`manski2`'s naive bounds on
+  the effect) are `sp.attrition_bounds(method="manski", y_lower=0,
+  y_upper=1)`, and `sp.lee_bounds` is compared with `leebounds`.
 - **Interference.** The exposure probabilities of chapter 8 are simulated
   as in the R code; the same contrasts with exact probabilities come from
   `sp.network_exposure(design="complete")` and are checked against

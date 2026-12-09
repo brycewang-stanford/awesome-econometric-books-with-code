@@ -51,6 +51,15 @@ assert mreldif(e(V), B0) < 1e-6
 ml model lf2 mynormal_lf2 (mpg = weight displacement) /lnsigma, vce(robust)
 ml maximize, $tight
 pex ex5_2_normal_robust
+* the same fit with the equation for ln sigma exported (sp.mle)
+ml model lf2 mynormal_lf2 (mpg: mpg = weight displacement) (lnsigma:), vce(robust)
+ml maximize, $tight
+peqs ex5_5_mle_normal_robust mpg lnsigma
+
+* 5.x outer product of the gradients (scores of method lf2)
+ml model lf2 myprobit_lf2 (foreign = mpg weight), vce(opg)
+ml maximize, $tight
+pex ex5_4_probit_opg
 
 * 5.x cluster-robust variance (clusters: rep78, 5 missing values dropped)
 ml model lf2 mylogit_lf2 (foreign = mpg weight), vce(cluster rep78)

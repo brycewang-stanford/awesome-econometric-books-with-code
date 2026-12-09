@@ -22,12 +22,18 @@
 # | (two-way within transformation) | `sp.panel(d, "y ~ x", entity=i, time=t, method="twoway")` |
 # | `regress y x i.firm i.year` + `testparm` | `sp.regress("y ~ x + C(firm) + C(year)", data=d).test(...)` |
 #
-# **Not covered.** The two-way random effects estimators of Table 3.1
-# (Wallace–Hussain, Amemiya, Swamy–Arora, Nerlove, ML with firm and year
-# effects): neither Stata's `xtreg` nor `sp.panel` fits a two-way random
-# effects model. Negash's Chapter 3 code repeats the one-way random effects
-# fits of Chapter 2 under the two-way heading; they are in
-# [Chapter 2](ch02_one_way.py).
+# **Two-way random effects by ML.** The ML column of Table 3.1 is a linear
+# mixed model with crossed firm and year effects: Stata's `mixed` with
+# `|| _all: R.firm || year:`, `sp.mixed(..., crossed=True)`.
+#
+# **Not covered.** The other two-way random effects estimators of Table
+# 3.1 (Wallace–Hussain, Amemiya, Swamy–Arora, Nerlove): Stata's `xtreg`
+# fits no two-way random effects model, so there is no reference to
+# check. StatsPAI 1.48.0 fits them on a balanced panel
+# (`sp.panel(method="re", effect="twoways", random_method=...)`, plm's
+# formulas). Negash's Chapter 3
+# code repeats the one-way random effects fits of Chapter 2 under the
+# two-way heading; they are in [Chapter 2](ch02_one_way.py).
 #
 # Original code for this chapter:
 # [`baltagi_panel_data_stata.txt`, lines 681–884](original/negash-stata/baltagi_panel_data_stata.txt#L681-L884)
@@ -36,8 +42,14 @@
 # %%
 import statspai as sp
 import bal_data as bd
+from bal_fit import scalars
 
 grunfeld = bd.grunfeld()
+
+PARITY_NOTES = {"ex3_1_ml_var": "the likelihood is flat in the year variance (14.94, standard error 118): the two "
+                                "programs stop at 14.9418 (StatsPAI) and 14.9352 (Stata, also with nrtolerance(1e-12) "
+                                "ltolerance(1e-14)); the log likelihoods agree to 2e-12 relative, StatsPAI's 1.8e-9 "
+                                "higher, and the coefficients and the other two variances to 1e-5"}
 
 # %% [markdown]
 # ## Table 3.1 — Two-way within estimator, Grunfeld's data
@@ -63,6 +75,23 @@ print("F test of the year effects:", ex3_1_year_F)
 ex3_1_twoway = sp.panel(grunfeld, "invest ~ value + cap", entity="firm", time="year",
                         method="twoway")
 print(ex3_1_twoway.summary())
+
+# %% [markdown]
+# ## Table 3.1 — Two-way random effects by maximum likelihood
+#
+# Crossed random effects for firm and year (not part of Negash's code).
+#
+# ```stata
+# mixed invest value cap || _all: R.firm || year:, mle
+# ```
+
+# %%
+ex3_1_ml = sp.mixed(grunfeld, y="invest", x_fixed=["value", "cap"], group=["firm", "year"],
+                    crossed=True, method="ml")
+vc = ex3_1_ml.variance_components
+ex3_1_ml_var = scalars(firm=vc["var(_cons|firm)"], year=vc["var(_cons|year)"], resid=vc["var(Residual)"])
+ex3_1_ml_ll = ex3_1_ml.log_likelihood
+print(ex3_1_ml.summary())
 
 # %% [markdown]
 # ## Tests of the firm and year effects (Section 4.2 of the book)

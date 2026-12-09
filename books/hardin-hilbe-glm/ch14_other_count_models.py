@@ -20,30 +20,27 @@
 # | Book (Stata) | StatsPAI |
 # |---|---|
 # | `poisson y x1 x2` | `sp.poisson("y ~ x1 + x2", data=d)` |
-# | `tpoisson y x1 x2 if y>0` | count part of `sp.hurdle("y ~ x1 + x2", data=d)` (see below) |
+# | `tpoisson y x1 x2 if y>0` | `sp.tpoisson(formula="y ~ x1 + x2", data=d[d.y > 0], ll=0)` |
+# | `trncregress ..., dist(poisson) ltrunc(0)` | `sp.tpoisson(..., ll=0)` (Stata `tpoisson, ll(0)`) |
 # | `zip y x1 x2, inflate(x1 x2)` | `sp.zip_model("y ~ x1 + x2", data=d, inflate=["x1", "x2"])` |
-# | the book's Poisson-logit hurdle evaluator (`ml model lf`) | `sp.hurdle("y ~ x1 + x2", data=d)` |
+# | the book's Poisson-logit hurdle evaluator (`ml model lf`) | `sp.hurdle("y ~ x1 + x2", data=d)`; `zero=["z1", "z2"]` for other covariates in the binary part |
 # | `nbreg y x1 x2, dispersion(constant)` (NB1) | `sp.nbreg(..., dispersion="constant")` |
 # | `nbreg y x1 x2` (NB2) | `sp.nbreg("y ~ x1 + x2", data=d)` |
 # | `estat ic` | `fit.model_info["ll"]`, `["aic"]`, `["bic"]` |
 # | `fmm 3: poisson y x1 x2 x3` | `sp.fmm("y ~ x1 + x2 + x3", data=d, k=3, family="poisson")` |
 #
-# StatsPAI has no zero-truncated Poisson command. The hurdle model's
-# likelihood is the product of a binary part (zero or not) and a
-# zero-truncated count part for the positive counts, with no parameters in
-# common, so the count part of `sp.hurdle` is the zero-truncated Poisson
-# fit of the positive counts, standard errors included. In the same way
-# the book's second hurdle model, with different covariates in its binary
-# part, is `sp.hurdle`'s count part plus `sp.logit` of the zero indicator.
-# The book's evaluator models Pr(y = 0) in the logit equation; `sp.hurdle`
-# models Pr(y > 0), so its binary coefficients have the opposite signs.
+# StatsPAI 1.48.0 has the zero-truncated Poisson model (`sp.tpoisson`) and
+# lets the binary part of `sp.hurdle` have its own covariates (`zero=`). The
+# book's hurdle evaluator models Pr(y = 0) in the logit equation;
+# `sp.hurdle` models Pr(y > 0), so its binary coefficients have the
+# opposite signs.
 #
 # The simulated data sets are drawn in Python ([`hhsim.py`](hhsim.py)) and
 # read by the Stata run from CSV.
 #
-# **Not covered** (no StatsPAI command): the zero-truncated negative
-# binomial and the NB hurdle (`tnbreg`, `nbreg` hurdles); the generalized
-# Poisson and zero-inflated generalized Poisson (`gpoisson`, `zigp`); the
+# **Not covered** (no StatsPAI command): the NB hurdle; the
+# truncated generalized Poisson and Poisson inverse Gaussian models
+# (`trncregress, dist(gpoisson)`, `dist(pig)`); the generalized Poisson and zero-inflated generalized Poisson (`gpoisson`, `zigp`); the
 # negative binomial(P), Famoye and Waring models (`nbregp`, `nbregf`,
 # `nbregw`) beyond their NB1 and NB2 starting fits; the heterogeneous
 # negative binomial (`gnbreg`) beyond its NB2 and Poisson comparison
@@ -58,27 +55,12 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-import numpy as np
 import pandas as pd
 import statspai as sp
-
-PARITY_NOTES = {
-    "ex14_13_nbreg": "StatsPAI problem: sp.nbreg stops with 'SVD did not converge' on these counts (mean 57, maximum 52,694); Stata's nbreg converges (alpha 3.686). Same on StatsPAI main",
-    "ex14_13_nbreg_alpha": "as ex14_13_nbreg",
-}
 
 from glm4_data import read
 from hhfit import Fit, allp, gfit, order, scalars
 from hhsim import data
-
-
-def count_part(h, nobs):
-    """The zero-truncated count part of an ``sp.hurdle`` fit, named as
-    ``poisson``/``tpoisson`` name the terms."""
-    names = [t for t in h.params.index if t.startswith("count_")]
-    b = pd.Series(h.params[names].to_numpy(float), index=[t[6:] for t in names])
-    se = pd.Series(h.std_errors[names].to_numpy(float), index=b.index)
-    return Fit(b.rename({"const": "_cons"}), se.rename({"const": "_cons"}), nobs)
 
 
 # %% [markdown]
@@ -93,8 +75,23 @@ ztp = data("ztp")
 pos = ztp[ztp["yp"] > 0]
 ex14_2_pois = order(sp.poisson("yp ~ x1 + x2", data=ztp))
 ex14_2_pois_pos = order(sp.poisson("yp ~ x1 + x2", data=pos))
-ex14_2_tpois = count_part(sp.hurdle("yp ~ x1 + x2", data=ztp), nobs=len(pos))
+ex14_2_tpois = order(sp.tpoisson(formula="yp ~ x1 + x2", data=pos, ll=0))
 ex14_2_tpois.params
+
+# %% [markdown]
+# The zero-truncated Poisson model of length of stay (the book's
+# `trncregress`, a user-written command, with `dist(poisson) ltrunc(0)`;
+# Stata's `tpoisson, ll(0)` fits the same model).
+#
+# ```stata
+# use medpar, clear
+# trncregress los white hmo i.type, dist(poisson) ltrunc(0) nolog eform
+# ```
+
+# %%
+medpar = read("medpar")
+ex14_2_trnc_poisson = order(sp.tpoisson(formula="los ~ white + hmo + type2 + type3", data=medpar, ll=0))
+ex14_2_trnc_poisson.params
 
 # %% [markdown]
 # ## 14.3 Zero-inflated models
@@ -136,23 +133,20 @@ ex14_5_hurdle = Fit(
 )
 ex14_5_hurdle_ll = hfit.model_info["ll"]
 ex14_5_logit = order(sp.logit("yzero ~ x1 + x2", data=hd))
-ex14_5_tpois = count_part(hfit, nobs=int((hd["yz"] > 0).sum()))
+ex14_5_tpois = order(sp.tpoisson(formula="yz ~ x1 + x2", data=hd[hd["yz"] > 0], ll=0))
 hfit.summary()
 
 # %% [markdown]
-# The second hurdle model has the covariates z1 and z2 in its binary part,
-# which `sp.hurdle` does not allow; since the likelihood separates, it is
-# `sp.hurdle`'s count part and `sp.logit` of the zero indicator.
+# The second hurdle model has the covariates z1 and z2 in its binary part
+# (`zero=`, StatsPAI 1.48.0).
 
 # %%
-h2 = sp.hurdle("yh ~ x1 + x2", data=hd)
-lg2 = sp.logit("yhzero ~ z1 + z2", data=hd)
-c2 = order(count_part(h2, nobs=len(hd)), first=["x1", "x2", "_cons"])
-l2 = order(lg2, first=["z1", "z2", "Intercept"])
+h2 = sp.hurdle("yh ~ x1 + x2", data=hd, zero=["z1", "z2"])
+names2 = ["count_x1", "count_x2", "count_const", "hurdle_z1", "hurdle_z2", "hurdle_const"]
 ex14_5_hurdle2 = Fit(
-    pd.Series(list(c2.params) + list(l2.params), index=[f"m{j}" for j in range(1, 7)]),
-    pd.Series(list(c2.std_errors) + list(l2.std_errors), index=[f"m{j}" for j in range(1, 7)]),
-    len(hd),
+    pd.Series([s * h2.params[t] for s, t in zip(sign, names2)], index=[f"m{j}" for j in range(1, 7)]),
+    pd.Series([h2.std_errors[t] for t in names2], index=[f"m{j}" for j in range(1, 7)]),
+    int(h2.nobs),
 )
 ex14_5_hurdle2.params
 
@@ -225,12 +219,10 @@ mix.summary()
 
 # %%
 fnb = data("fmm_nb")
-try:
-    nbf = sp.nbreg("yfmm ~ n1 + n2 + b1 + b2", data=fnb)
-    ex14_13_nbreg = order(nbf)
-    ex14_13_nbreg_alpha = nbf.model_info["dispersion"]
-except np.linalg.LinAlgError as e:  # StatsPAI 1.47.0 and main: see PARITY_NOTES
-    print("sp.nbreg failed:", e)
+# (StatsPAI 1.47.0 stopped here with "SVD did not converge"; 1.48.0 converges.)
+nbf = sp.nbreg("yfmm ~ n1 + n2 + b1 + b2", data=fnb)
+ex14_13_nbreg = order(nbf)
+ex14_13_nbreg_alpha = nbf.model_info["dispersion"]
 
 # %% [markdown]
 # ## 14.15 Heaped data

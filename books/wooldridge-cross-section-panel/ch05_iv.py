@@ -37,9 +37,7 @@ mroz = read_data("mroz")
 # reg educ exper expersq motheduc fatheduc huseduc if lwage ~= .
 # ivreg lwage exper expersq (educ = fatheduc huseduc motheduc)
 # ```
-# `ivreg` is `ivregress 2sls, small`: `sp.iv(..., small=True)`. StatsPAI lists
-# the instrumented variable after the exogenous ones; the do-file reposts
-# Stata's `e(b)` in that order.
+# `ivreg` is `ivregress 2sls, small`: `sp.iv(..., small=True)`.
 
 # %%
 w = mroz[mroz.lwage.notna()]

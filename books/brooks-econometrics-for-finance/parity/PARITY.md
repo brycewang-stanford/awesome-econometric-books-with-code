@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**120 ✅ · 3 ⚠️ · 4 ❌**
+**122 ✅ · 3 ⚠️ · 4 ❌**
 
 ## ch02_data_management
 
@@ -205,7 +205,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec20_1_jandum` | EconometricResults | 11 | 1.3e-14 | 2.7e-15 | 383 | ✅ |  |
 | `sec20_2_mswitch` | Fit | 6 | 1.4e-06 | 2.0e-06 | 326 | ✅ |  |
-| `sec20_2_mswitch_ll` | scalar | 1 | 8.4e-15 |  |  | ✅ |  |
+| `sec20_2_mswitch_ll` | scalar | 1 | 8.6e-15 |  |  | ✅ |  |
 | `sec20_2_duration` | Fit | 2 | 3.2e-06 | 0 |  | ✅ |  |
 
 ## ch21_panel_data
@@ -250,7 +250,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec25_1_normal` | Fit | 5 | 4.8e-14 | 0 |  | ✅ |  |
-| `sec25_2_historical` | Fit | 3 | 1.2e-16 | 0 |  | ✅ |  |
+| `sec25_2_historical` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec25_3_hill` | Fit | 5 | 3.5e-16 | 0 |  | ✅ |  |
-| `sec25_4_gpd` | Fit | 4 | 1.2e-07 | 0 |  | ✅ |  |
+| `sec25_3_hill_std` | Fit | 3 | 4.5e-16 | 0 |  | ✅ |  |
+| `sec25_4_gpd` | Fit | 4 | 1.4e-07 | 0 |  | ✅ |  |
+| `sec25_4_gpd_se` | Fit | 2 | 4.9e-07 | 0 |  | ✅ |  |
 

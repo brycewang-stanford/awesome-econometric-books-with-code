@@ -4,11 +4,19 @@
 program define pgjr
     args id
     file write pfile "`id',_cons," %21.0g (_b[_cons]) "," %21.0g (_se[_cons]) _n
-    capture local b = _b[ARMA:L.ar]
-    if !_rc {
-        file write pfile "`id',ar1," %21.0g (_b[ARMA:L.ar]) "," %21.0g (_se[ARMA:L.ar]) _n
-        capture local b = _b[ARMA:L2.ar]
-        if !_rc file write pfile "`id',ar2," %21.0g (_b[ARMA:L2.ar]) "," %21.0g (_se[ARMA:L2.ar]) _n
+    * every ARMA term in e(b)'s order: L.ar -> ar1, L2.ar -> ar2, L.ma -> ma1, ...
+    tempname bm
+    matrix `bm' = e(b)
+    local names : colnames `bm'
+    local eqs : coleq `bm'
+    forvalues j = 1/`=colsof(`bm')' {
+        local nm : word `j' of `names'
+        local e : word `j' of `eqs'
+        if "`e'" == "ARMA" {
+            local kind = substr("`nm'", strpos("`nm'",".")+1, .)
+            local lag = cond(substr("`nm'",1,2)=="L.", "1", substr("`nm'",2,strpos("`nm'",".")-2))
+            file write pfile "`id',`kind'`lag'," %21.0g (_b[ARMA:`nm']) "," %21.0g (_se[ARMA:`nm']) _n
+        }
     }
     file write pfile "`id',omega," %21.0g (_b[ARCH:_cons]) "," %21.0g (_se[ARCH:_cons]) _n
     quietly lincom [ARCH]L.arch + [ARCH]L.tarch

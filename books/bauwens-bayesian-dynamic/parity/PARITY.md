@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**27 ✅ · 0 ⚠️ · 0 ❌**
+**28 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch07_heteroskedasticity_arch
 
@@ -47,5 +47,6 @@ relative differences over the terms of the example (constant included).
 | `ex9_2_w` | Fit | 32 | 6.1e-12 | 0 |  | ✅ |  |
 | `ex9_2_mode` | Fit | 8 | 4.2e-05 | 4.2e-05 | 77 | ✅ |  |
 | `ex9_2_joh` | Fit | 18 | 9.8e-11 | 0 |  | ✅ |  |
+| `ex9_2_joh_s` | Fit | 19 | 9.6e-11 | 0 |  | ✅ |  |
 | `ex9_2_post` | Fit | 44 | 8.4e-09 | 0 |  | ✅ | griddy-Gibbs with the same uniforms on both sides (NumPy draws read by Mata); intended kernel, not the book's (whose gama_f is prior-only) |
 

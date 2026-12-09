@@ -36,16 +36,15 @@
 #
 # The folds of the cross-validation are the book's: percentiles of the
 # person identifier `dupersid`, so both sides fit the same 100 training
-# samples. The numbers agree with Stata 18 except for the gamma GLM with a
-# square-root link, which `sp.glm` does not fit (it diverges), and small
-# differences that come from Stata's default convergence tolerances (see the
-# notes below).
+# samples. The numbers agree with Stata 18 except for small differences that
+# come from Stata's default convergence tolerances (see the notes below).
 #
 # **Not covered.** The generalized gamma regressions (`gengam2`, homo- and
 # heteroskedastic), the extended estimating equations (`pglm`) and the
 # two-component finite mixture of gamma regressions (`fmm …, mixtureof(gamma)`):
 # StatsPAI has no generalized gamma, no EEE and no gamma components in
-# `sp.fmm`. The descriptive `tab posexp` and `describe` are left out.
+# `sp.fmm` (StatsPAI 1.48.0). The descriptive `tab posexp` and `describe` are
+# left out.
 #
 # Original code for these chapters: [`AHE_2ed_Ch_3&12.do`](original/AHE_2ed_Ch_3&12.do)
 # ([sources and licence](original/README.md)).
@@ -59,11 +58,10 @@ from ahefit import Fit, detail, scalars, summ
 from ahe_data import read
 
 PARITY_NOTES = {
-    "sec3_5_sqrtgamma": "StatsPAI problem: sp.glm(family='gamma', link='sqrt') diverges (intercept 3e11, "
-                        "converged False, no error); Stata glm, link(power 0.5) f(gamma) converges to "
-                        "_cons 61.70 (also with information='expected', link='power' or maxiter=1000)",
-    "sec12_1_sqrtgamma": "not computed: the sqrt-link gamma GLM does not converge in sp.glm",
-    "sec12_2_sqrtgamma": "not computed: the sqrt-link gamma GLM does not converge in sp.glm",
+    "sec12_1_sqrtgamma": "Stata's glm stops at its default tolerance in the link test (glm y p p2, "
+                         "link(power 0.5)): with ltolerance(1e-14) tolerance(1e-12) its chi2 moves from "
+                         "0.1759589 to 0.1759817 and the mean prediction error from -25.86898 to -25.86926, "
+                         "sp.glm's values",
     "sec12_1_ols": "only the mean prediction error differs: it is zero by construction (OLS with a "
                    "constant), 1.5e-12 in Stata and 6.3e-13 here; every other statistic matches to 1e-9",
     "sec12_1_poisson": "only the mean prediction error differs: zero by construction (the Poisson score), "
@@ -280,9 +278,7 @@ for nm, (link, fam) in GLMS.items():
     yhat = inv[link](yh)
     globals()[f"sec3_5_{nm}"] = r
     if not r.model_info.get("converged", True):
-        # sp.glm does not converge for the gamma GLM with a square-root link (see the
-        # StatsPAI problem report); its evaluation is left out rather than computed from a
-        # diverged fit.
+        # an evaluation is left out rather than computed from a fit that did not converge
         print(f"{nm}: sp.glm did not converge; intercept {r.params['Intercept']:.4g}")
         continue
     globals()[f"sec12_1_{nm}"] = scalars(**lnktglm(yh, link, fam), **hoslem(d["y"], yhat),

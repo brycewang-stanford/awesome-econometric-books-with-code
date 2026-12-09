@@ -45,8 +45,8 @@
 # **Not covered.** The figures of listings 3-1 and 3-2 (the three trending
 # series; time plots and spectra of a long- and a short-memory series).
 # The rescaled range of listing 3-3 is a few lines of NumPy: StatsPAI has no
-# R/S or GPH estimator (`fracdiff`'s `fdGPH` and `fdSperio`), so the R/S
-# numbers are printed, not compared.
+# R/S estimator, and its GPH estimator (`sp.gph`, new in 1.48.0) has no
+# built-in Stata counterpart, so the R/S numbers are printed, not compared.
 #
 # Original code for this chapter: [`Rcode-3-1.R`](original/inst/book-ex/Rcode-3-1.R),
 # [`Rcode-3-2.R`](original/inst/book-ex/Rcode-3-2.R),

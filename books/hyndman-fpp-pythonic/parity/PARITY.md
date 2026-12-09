@@ -130,7 +130,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_9_h02_rmse` | Fit | 16 | 7.8e-03 | 0 |  | ⚠️ | Training fits of ARIMA(3,0,3)(0,1,1), (2,1,3)(0,1,1) and (2,1,4)(0,1,1): Stata stops at local maxima (e.g. 214011: log L 234.18 against StatsPAI's 237.78), so their test RMSE differ; the other thirteen agree. |
 | `sec9_10_cement` | Fit | 7 | 2.3e-05 | 3.7e-05 | 76 | ✅ |  |
 | `sec9_10_cement_lb` | Fit | 1 | 1.5e-06 | 0 |  | ✅ |  |
-| `sec9_10_cement_fc` | Fit | 10 | 5.6e-07 | 1.4e-03 |  | ⚠️ | StatsPAI issue: with a drift and seasonal differencing the forecast standard errors are 0.08-0.14% larger than sigma*(sum psi^2)^(1/2) (h = 1: 102.868 vs sigma = 102.720); the point forecasts agree. |
+| `sec9_10_cement_fc` | Fit | 10 | 5.6e-07 | 1.4e-03 |  | ⚠️ | Point forecasts agree; the forecast standard errors differ by 0.08-0.14% (h = 1: 102.868 vs sigma = 102.720). StatsPAI gives the exact finite-sample Kalman MSE (R predict.Arima is also above sigma), the do-file the asymptotic sigma*(sum psi^2)^(1/2): a convention, not an error. |
 
 ## ch10_dynamic_regression
 

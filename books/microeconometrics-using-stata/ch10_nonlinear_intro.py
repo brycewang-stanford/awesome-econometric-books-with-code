@@ -17,8 +17,8 @@
 # `mus210nonlinintro.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 # Whether young adults visited a doctor (MEPS 2002).
 #
-# Left out: the graphs and `mlexp`, which maximizes a likelihood written by the
-# user (StatsPAI has no generic maximum-likelihood command).
+# Left out: the graphs. The book's `mlexp` probit (a likelihood written by
+# the user) is `sp.mle`.
 #
 # Original code for this chapter:
 # [`mus210nonlinintro.do`](original/mus210nonlinintro.do)
@@ -96,15 +96,23 @@ sec10_5_phat = summ(d, ["phatlogit"])
 sec10_5_corr = d[["phatprobit", "phatlogit"]].corr().iloc[0, 1]
 
 # %% [markdown]
-# ## 10.6 — Nonlinear least squares and GLM
+# ## 10.6 — Maximum likelihood by hand, nonlinear least squares and GLM
 #
 # ```stata
+# gen int q = 2*visit - 1
+# mlexp (ln(normal(q*{xb: private chronic female income _cons}))), vce(robust)
 # nl (visit = normal({xb: private chronic female income}+{b0})), vce(robust)
 # glm visit private chronic female income, family(binomial) link(probit) vce(robust)
 # ```
 
 # %%
 from scipy.stats import norm
+
+q = 2 * d.visit.to_numpy() - 1
+Xm = np.column_stack([d[v].to_numpy(float) for v in xs] + [np.ones(len(d))])
+sec10_6_mlexp = sp.mle(lambda b, data: norm.logcdf(q * (Xm @ b)), start=dict.fromkeys(xs + ["_cons"], 0.0),
+                       data=d, vce="robust")
+print(sec10_6_mlexp.summary())
 
 nlfit = sp.nls(lambda b, data: norm.cdf(data.private * b["private"] + data.chronic * b["chronic"]
                                        + data.female * b["female"] + data.income * b["income"] + b["b0"]),

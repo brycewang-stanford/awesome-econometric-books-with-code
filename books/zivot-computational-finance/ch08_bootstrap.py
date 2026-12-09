@@ -18,9 +18,9 @@
 #
 # | R | StatsPAI | Stata |
 # |---|---|---|
-# | `car::deltaMethod(thetahat, "mu+sigma*q.05", vcov)` | `sp.nlcom(fit, "mu+sigma*(-1.6448…)")` on a posted (b, V) | `ereturn post b V`, `nlcom` |
+# | `car::deltaMethod(thetahat, "mu+sigma*q.05", vcov)` | `sp.nlcom((b, V), "mu+sigma*invnormal(0.05)")` | `ereturn post b V`, `nlcom` |
 # | `bootstrap::jackknife(x, theta)` | `sp.jackknife(df, statistic)` | `jackknife …: summarize` |
-# | `boot(x, statistic, R=999)` | `sp.bootstrap(df, statistic, n_boot=999, seed=123)` | the same resamples, in Mata |
+# | `boot(x, statistic, R=999)` | `sp.bootstrap(df, statistic, indices=boot_indices(n, 999, 123))` | the same resamples, in Mata |
 #
 # Data: monthly simple and cc returns of MSFT, February 1998 to May 2012
 # (172 months). W0 = $100,000, r_f = 0.03/12 for the estimates of §8.1.
@@ -28,19 +28,22 @@
 # **How the book's numbers compare.** Estimates, delta-method and jackknife
 # standard errors are the book's. The bootstrap numbers are not: R's
 # `set.seed(123)` resamples cannot be drawn in Python. Python and Stata use
-# the same resamples instead: `zcf_data.boot_indices()` draws them exactly
-# as `sp.bootstrap(..., seed=123)` does and writes them to
-# `<cache>/csv/boot_msft172.csv` for Stata (this relies on how
-# `sp.bootstrap` uses its seed, see the problem file). Like R, each
-# `boot()` call starts again from seed 123, so all statistics share the
-# first 999 resamples.
+# the same resamples instead: `zcf_data.boot_indices()` draws them (with
+# NumPy, seed 123), `sp.bootstrap(..., indices=)` uses them, and
+# `zcf_data.py` writes them to `<cache>/csv/boot_msft172.csv` for Stata.
+# Like R, each `boot()` call starts again from seed 123, so all statistics
+# share the first 999 resamples.
 #
 # The book's §8.3 Sharpe-ratio code sets `SRhat = muhatS - r.f`, without
 # dividing by σ̂ as its formula does; `ex8_3_sr` reproduces the code and
 # adds the ratio as `sr_ratio`.
 #
-# **Not covered.** `boot.ci` intervals (normal, percentile, BCa) and the
-# bootstrap plots; §8.7, the Monte Carlo comparison of the three methods
+# **Not covered.** `boot.ci` intervals (normal, percentile, BCa):
+# `sp.bootstrap(ci_method=)` has the three, but with other conventions (its
+# normal interval is not bias-corrected, its percentiles are NumPy's
+# linear rule, not `boot.ci`'s (R + 1)α order statistics), and Stata's
+# `estat bootstrap` follows a third rule, so there is no common reference.
+# The bootstrap plots; §8.7, the Monte Carlo comparison of the three methods
 # (`set.seed(111)`, R draws, 1000 × 4 × 999 bootstraps).
 #
 # Original code for this chapter:
@@ -52,6 +55,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from scipy.stats import norm
+from zcf_data import boot_indices
 from zcffit import monthly, scalars, simple
 
 RS = simple(monthly("msft", smpl="1998-01::2012-05"))   # columns: MSFT
@@ -122,25 +126,22 @@ ex8_3_var
 # dm3 = deltaMethod(thetahatC, "-W0*(exp(mu+sigma*q.05)-1)", var.thetahatC)
 # ```
 #
-# `sp.nlcom` takes a fitted result. The (θ̂, V̂) pair is posted as an
-# `EconometricResults` with V̂ in `data_info["var_cov"]` (StatsPAI has no
-# public way to post an estimate vector and its covariance, see the problem
-# file). Its expression language has no `invnormal()`, so q.05 is written
-# as a number.
+# `sp.nlcom` takes the pair (θ̂, V̂) directly, as `car::deltaMethod` and
+# Stata's `ereturn post b V` + `nlcom` do, and its expressions may use
+# `invnormal()`.
 
 
 # %%
 def posted(mu, sd):
     b = pd.Series({"mu": mu, "sigma": sd})
-    se = pd.Series({"mu": sd / np.sqrt(n), "sigma": sd / np.sqrt(2 * n)})
-    V = pd.DataFrame(np.diag(se ** 2), index=b.index, columns=b.index)
-    return sp.EconometricResults(params=b, std_errors=se, model_info={}, data_info={"var_cov": V})
+    V = pd.DataFrame(np.diag([sd ** 2 / n, sd ** 2 / (2 * n)]), index=b.index, columns=b.index)
+    return b, V
 
 
 thS, thC = posted(muS, sdS), posted(muC, sdC)
-q05 = repr(float(z05))
-exprs = {"dm1": (thS, f"mu+sigma*({q05})"), "dm2": (thS, f"-{W0}*(mu+sigma*({q05}))"),
-         "dm3": (thC, f"-{W0}*(exp(mu+sigma*({q05}))-1)"), "dm4": (thS, f"(mu-{rf!r})/sigma")}
+q05 = "invnormal(0.05)"
+exprs = {"dm1": (thS, f"mu+sigma*{q05}"), "dm2": (thS, f"-{W0}*(mu+sigma*{q05})"),
+         "dm3": (thC, f"-{W0}*(exp(mu+sigma*{q05})-1)"), "dm4": (thS, f"(mu-{rf!r})/sigma")}
 dm = {k: sp.nlcom(fit, e) for k, (fit, e) in exprs.items()}
 for k, d in dm.items():
     globals()[f"ex8_3_{k}"] = scalars(est=d["estimate"], se=d["se"])
@@ -187,14 +188,14 @@ ex8_5_jack_vec
 # set.seed(123); muhat.boot = boot(msftRetS, statistic = mean.boot, R=999)   # and sd, f1..f4
 # ```
 #
-# The bias is the mean of the bootstrap replicates minus the estimate; the
-# standard error is their standard deviation.
+# The bias (`BootstrapResult.bias`) is the mean of the bootstrap replicates
+# minus the estimate; the standard error is their standard deviation.
 
 
 # %%
 def boot(df, k, reps):
-    b = sp.bootstrap(df, fstat(k), n_boot=reps, seed=123)
-    return scalars(est=b.estimate, bias=b.boot_distribution.mean() - b.estimate, se=b.se)
+    b = sp.bootstrap(df, fstat(k), indices=boot_indices(len(df), reps, 123))
+    return scalars(est=b.estimate, bias=b.bias, se=b.se)
 
 
 ex8_6_boot_brute = boot(RS, "mu", 1000)

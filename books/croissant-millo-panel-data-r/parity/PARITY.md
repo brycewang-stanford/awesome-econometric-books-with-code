@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**125 ✅ · 1 ⚠️ · 3 ❌**
+**134 ✅ · 0 ⚠️ · 4 ❌**
 
 ## ch01_introduction
 
@@ -26,26 +26,32 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex2_1_pooling` | PanelResults | 2 | 8.1e-15 | 3.2e-13 | 6580 | ✅ |  |
 | `ex2_1_within` | PanelResults | 1 | 9.7e-15 | 1.8e-13 | 6580 | ✅ |  |
-| `ex2_1_between` | PanelResults | 2 | 7.1e-16 | 4.1e-14 | 188 ≠ Stata | ❌ | N: sp.panel(method='be') reports the 188 firms (the observations of the between regression), xtreg, be the 6,580 rows; coefficients and standard errors identical |
-| `ex2_1_fixef` | Fit | 6 | 9.6e-16 | 0 |  | ✅ |  |
-| `ex2_1_fixef_dmean` | Fit | 6 | 7.8e-15 | 0 |  | ✅ |  |
-| `ex2_1_fixef_dfirst` | Fit | 6 | 7.5e-15 | 0 |  | ✅ |  |
+| `ex2_1_between` | PanelResults | 2 | 7.1e-16 | 4.1e-14 | 188 ≠ Stata | ❌ | N: sp.panel(method='be') reports the 188 firms (the observations of the between regression; model_info['n_rows'] holds the 6,580 rows), xtreg, be the 6,580 rows; coefficients and standard errors identical |
+| `ex2_1_fixef` | Fit | 6 | 6.6e-16 | 0 |  | ✅ |  |
+| `ex2_1_fixef_dmean` | Fit | 6 | 1.4e-14 | 0 |  | ✅ |  |
+| `ex2_1_fixef_dfirst` | Fit | 6 | 5.7e-15 | 0 |  | ✅ |  |
 | `ex2_1_lsdv` | EconometricResults | 189 | 7.8e-10 | 1.9e-12 | 6580 | ✅ |  |
 | `ex2_2_swar` | PanelResults | 2 | 6.4e-14 | 5.0e-14 | 6580 | ✅ |  |
 | `ex2_2_ercomp` | Fit | 3 | 0 | 0 |  | ✅ |  |
-| `ex2_2_amemiya` | EconometricResults | 2 | 2.1e-14 | 1.1e-13 | 6580 | ✅ |  |
-| `ex2_2_amemiya_comp` | Fit | 3 | 2.1e-16 | 0 |  | ✅ |  |
-| `ex2_2_nerlove` | EconometricResults | 2 | 6.3e-14 | 6.4e-14 | 6580 | ✅ |  |
-| `ex2_2_nerlove_comp` | Fit | 3 | 2.0e-16 | 0 |  | ✅ |  |
+| `ex2_2_amemiya` | Fit | 2 | 2.1e-14 | 1.1e-13 | 6580 | ✅ |  |
+| `ex2_2_amemiya_comp` | Fit | 3 | 0 | 0 |  | ✅ |  |
+| `ex2_2_nerlove` | Fit | 2 | 6.3e-14 | 6.4e-14 | 6580 | ✅ |  |
+| `ex2_2_nerlove_comp` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `ex2_3_weights` | Fit | 4 | 1.8e-15 | 0 |  | ✅ |  |
 | `ex2_4_slopes` | Fit | 4 | 8.1e-15 | 0 |  | ✅ |  |
-| `ex2_4_ercomp` | Fit | 4 | 1.2e-15 | 0 |  | ✅ |  |
-| `ex2_5_slopes` | Fit | 4 | 7.0e-14 | 0 |  | ✅ |  |
-| `ex2_5_ercomp` | Fit | 4 | 2.3e-15 | 0 |  | ✅ |  |
-| `ex2_6_slopes` | Fit | 4 | 6.7e-14 | 0 |  | ✅ |  |
-| `ex2_6_ercomp` | Fit | 4 | 4.9e-14 | 0 |  | ✅ |  |
-| `ex2_7_slopes` | Fit | 4 | 1.4e-14 | 0 |  | ✅ |  |
-| `ex2_7_ercomp` | Fit | 4 | 6.7e-16 | 0 |  | ✅ |  |
+| `ex2_4_ercomp` | Fit | 4 | 8.0e-16 | 0 |  | ✅ |  |
+| `ex2_5_slopes` | Fit | 4 | 5.6e-14 | 0 |  | ✅ |  |
+| `ex2_5_ercomp` | Fit | 4 | 9.1e-16 | 0 |  | ✅ |  |
+| `ex2_6_slopes` | Fit | 4 | 8.5e-14 | 0 |  | ✅ |  |
+| `ex2_6_ercomp` | Fit | 4 | 4.3e-14 | 0 |  | ✅ |  |
+| `ex2_7_slopes` | Fit | 4 | 2.2e-14 | 0 |  | ✅ |  |
+| `ex2_7_ercomp` | Fit | 4 | 1.0e-15 | 0 |  | ✅ |  |
+| `ex2_8_swar` | Fit | 2 | 1.9e-14 | 1.4e-13 | 6580 | ✅ |  |
+| `ex2_8_swar_comp` | Fit | 6 | 0 | 0 |  | ✅ |  |
+| `ex2_8_amemiya` | Fit | 2 | 6.2e-14 | 2.2e-13 | 6580 | ✅ |  |
+| `ex2_8_amemiya_comp` | Fit | 6 | 3.2e-16 | 0 |  | ✅ |  |
+| `ex2_8_nerlove` | Fit | 2 | 3.6e-14 | 7.4e-14 | 6580 | ✅ |  |
+| `ex2_8_nerlove_comp` | Fit | 6 | 4.7e-16 | 0 |  | ✅ |  |
 
 ## ch03_advanced_error_components
 
@@ -63,11 +69,11 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex4_10_cd_unit` | Fit | 1 | 5.6e-15 | 0 |  | ✅ |  |
+| `ex4_10_cd_unit` | Fit | 1 | 8.5e-12 | 0 |  | ✅ |  |
 | `ex4_10_2fe` | EconometricResults | 3 | 2.2e-14 | 4.8e-15 | 2637 | ✅ |  |
 | `ex4_10_cd_2fe` | Fit | 3 | 6.2e-11 | 0 |  | ✅ |  |
 | `ex4_11_cd_dlp` | Fit | 3 | 9.9e-16 | 0 |  | ✅ |  |
-| `ex4_11_cortab` | Fit | 36 | 4.3e-16 | 0 |  | ✅ |  |
+| `ex4_11_cortab` | Fit | 36 | 6.4e-16 | 0 |  | ✅ |  |
 | `ex4_11_cd_ar2` | Fit | 1 | 9.6e-16 | 0 |  | ✅ |  |
 
 ## ch05_robust_inference
@@ -106,11 +112,14 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex7_2_time` | EconometricResults | 2 | 1.3e-14 | 4.4e-15 | 945 | ✅ |  |
 | `ex7_3_twoways` | EconometricResults | 2 | 4.8e-15 | 1.4e-15 | 945 | ✅ |  |
-| `ex7_4_ahsiao` | Fit | 2 | 6.4e-15 | 9.1e-14 | 838 | ✅ |  |
+| `ex7_4_ahsiao` | Fit | 2 | 3.3e-15 | 7.6e-15 | 838 | ✅ |  |
 | `ex7_5_diff1` | Fit | 2 | 4.0e-13 | 2.8e-12 | 691 | ✅ |  |
 | `ex7_5_diff2` | Fit | 2 | 1.6e-11 | 2.7e-12 | 691 | ✅ |  |
 | `ex7_8_diff2_conventional` | Fit | 2 | 1.6e-11 | 1.8e-12 | 691 | ✅ |  |
 | `ex7_10_diff2_tests` | Fit | 3 | 2.8e-12 | 0 |  | ✅ |  |
+| `ex7_5_pgmm_diff1` | Fit | 2 | 4.9e-14 | 2.4e-14 | 762 | ✅ |  |
+| `ex7_5_pgmm_diff2` | Fit | 2 | 1.9e-13 | 2.4e-13 | 762 | ✅ |  |
+| `ex7_10_pgmm_diff2_tests` | Fit | 3 | 2.5e-13 | 0 |  | ✅ |  |
 | `ex7_7_sys2` | Fit | 2 | 3.6e-12 | 9.1e-12 | 988 | ✅ |  |
 | `ex7_9_sys2_tests` | Fit | 3 | 6.5e-13 | 0 |  | ✅ |  |
 | `ex7_6_diff25` | Fit | 2 | 8.3e-12 | 3.2e-12 | 125 | ✅ |  |
@@ -144,45 +153,45 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex9_1_swamy` | Fit | 3 | 4.0e-15 | 7.3e-14 | 700 | ✅ |  |
-| `ex9_1_delta_sd` | Fit | 3 | 1.0e-13 | 0 |  | ✅ |  |
-| `ex9_2_swamy` | Fit | 2 | 9.9e-13 | 2.9e-14 | 1421 | ✅ |  |
-| `ex9_2_xtrc` | Fit | 2 | 2.5e-13 | 4.8e-14 | 1421 | ✅ |  |
-| `ex9_2_mg` | Fit | 2 | 1.3e-15 | 2.7e-16 | 1421 | ✅ |  |
-| `ex9_3_mg` | Fit | 5 | 7.9e-14 | 4.0e-14 | 2637 | ✅ |  |
-| `ex9_3_dmg` | Fit | 6 | 5.8e-13 | 5.1e-14 | 2518 | ✅ |  |
-| `ex9_3_lr` | Fit | 1 | 1.2e-13 | 6.9e-12 |  | ✅ |  |
+| `ex9_1_swamy` | EconometricResults | 3 | 4.7e-15 | 3.5e-14 | 700 | ✅ |  |
+| `ex9_1_delta_sd` | Fit | 3 | 4.6e-14 | 0 |  | ✅ |  |
+| `ex9_2_swamy` | EconometricResults | 2 | 2.9e-14 | 4.0e-14 | 1421 | ✅ |  |
+| `ex9_2_xtrc` | EconometricResults | 2 | 6.4e-13 | 2.9e-14 | 1421 | ✅ |  |
+| `ex9_2_mg` | EconometricResults | 2 | 8.6e-14 | 4.3e-14 | 1421 | ✅ |  |
+| `ex9_3_mg` | EconometricResults | 5 | 5.1e-10 | 1.5e-11 | 2637 | ✅ |  |
+| `ex9_3_dmg` | EconometricResults | 6 | 4.9e-10 | 1.0e-10 | 2518 | ✅ |  |
+| `ex9_3_lr` | Fit | 1 | 9.3e-11 | 4.2e-11 |  | ✅ |  |
 | `ex9_4_pooltest` | Fit | 3 | 2.8e-16 | 0 |  | ✅ |  |
 | `ex9_4_pooltest_within` | Fit | 2 | 6.6e-16 | 0 |  | ✅ |  |
-| `ex9_5_ccemg` | Fit | 1 | 2.8e-10 | 3.0e-10 | 1421 | ✅ |  |
-| `ex9_6_ccep` | Fit | 1 | 1.5e-10 | 9.7e-11 | 1421 | ✅ |  |
-| `ex9_7_ccep` | Fit | 3 | 4.4e-10 | 1.1e+00 | 2637 | ❌ | same coefficients; plm's pcce standard errors on an unbalanced panel scale sum X'MX by 1/N_obs and the dispersion by 1/min(T_i)^2 (lnl 0.08808), xtdcce2 scales each unit by its own T_i (0.04281); ex9_7_ccep_unit computes the latter and matches; not a StatsPAI problem (StatsPAI has no CCE estimator) |
-| `ex9_7_ccep_unit` | Fit | 3 | 4.4e-10 | 2.3e-08 | 2637 | ✅ |  |
+| `ex9_5_ccemg` | Fit | 1 | 5.1e-12 | 2.9e-12 | 1421 | ✅ |  |
+| `ex9_6_ccep` | EconometricResults | 1 | 1.5e-10 | 8.1e-11 | 1421 | ✅ |  |
+| `ex9_7_ccep` | EconometricResults | 3 | 4.4e-10 | 1.1e+00 | 2637 | ❌ | same coefficients; sp.xtmg's default cce_scaling='plm' (plm's pcce) scales sum X'MX by 1/N_obs and the dispersion by 1/min(T_i)^2 on this unbalanced panel (se of lnl 0.08808), xtdcce2 scales each unit by its own T_i (0.04281); ex9_7_ccep_unit (cce_scaling='unit') matches; a convention, not a StatsPAI problem |
+| `ex9_7_ccep_unit` | EconometricResults | 3 | 4.4e-10 | 2.3e-08 | 2637 | ✅ |  |
 | `ex9_7_spurious_r02` | Fit | 3 | 9.1e-09 | 0 |  | ✅ |  |
 | `ex9_7_spurious_r1` | Fit | 3 | 5.7e-08 | 0 |  | ✅ |  |
 | `ex9_7_df` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `ex9_8_llc` | Fit | 1 | 1.8e-14 | 0 |  | ✅ |  |
 | `ex9_8_madwu` | Fit | 1 | 5.0e-13 | 0 |  | ✅ |  |
 | `ex9_8_ips` | Fit | 1 | 3.3e-13 | 0 |  | ✅ |  |
-| `ex9_9_income_adf1` | Fit | 3 | 7.2e-16 | 0 |  | ✅ |  |
-| `ex9_9_income_adf2` | Fit | 3 | 1.5e-15 | 0 |  | ✅ |  |
-| `ex9_9_income_adf3` | Fit | 3 | 2.0e-15 | 0 |  | ✅ |  |
-| `ex9_9_income_adf4` | Fit | 3 | 4.3e-15 | 0 |  | ✅ |  |
-| `ex9_9_price_adf1` | Fit | 3 | 1.7e-15 | 0 |  | ✅ |  |
-| `ex9_9_price_adf2` | Fit | 3 | 2.4e-15 | 0 |  | ✅ |  |
-| `ex9_9_price_adf3` | Fit | 3 | 1.5e-15 | 0 |  | ✅ |  |
-| `ex9_9_price_adf4` | Fit | 3 | 4.4e-16 | 0 |  | ✅ |  |
-| `ex9_9_cips_lp` | Fit | 1 | 2.2e-16 | 0 |  | ✅ |  |
-| `ex9_9_cips_dlp` | Fit | 1 | 6.1e-16 | 0 |  | ✅ |  |
-| `ex9_9_cips_ccemg` | Fit | 1 | 2.2e-11 | 0 |  | ✅ |  |
-| `ex9_9_cips_ccep` | Fit | 1 | 4.4e-12 | 0 |  | ✅ |  |
+| `ex9_9_income_adf1` | Fit | 3 | 1.3e-14 | 0 |  | ✅ |  |
+| `ex9_9_income_adf2` | Fit | 3 | 3.6e-13 | 0 |  | ✅ |  |
+| `ex9_9_income_adf3` | Fit | 3 | 6.0e-13 | 0 |  | ✅ |  |
+| `ex9_9_income_adf4` | Fit | 3 | 8.9e-13 | 0 |  | ✅ |  |
+| `ex9_9_price_adf1` | Fit | 3 | 4.3e-14 | 0 |  | ✅ |  |
+| `ex9_9_price_adf2` | Fit | 3 | 6.0e-14 | 0 |  | ✅ |  |
+| `ex9_9_price_adf3` | Fit | 3 | 9.0e-14 | 0 |  | ✅ |  |
+| `ex9_9_price_adf4` | Fit | 3 | 5.9e-14 | 0 |  | ✅ |  |
+| `ex9_9_cips_lp` | Fit | 1 | 1.6e-12 | 0 |  | ✅ |  |
+| `ex9_9_cips_dlp` | Fit | 1 | 4.9e-16 | 0 |  | ✅ |  |
+| `ex9_9_cips_ccemg` | Fit | 1 | 2.2e-13 | 0 |  | ✅ |  |
+| `ex9_9_cips_ccep` | Fit | 1 | 8.5e-02 | 0 |  | ❌ | the pooled CCE residuals average to zero in every period, so the four period-mean regressors of the CADF regressions are rounding noise (about 1e-14): Stata's regress drops them (-2.862), sp.cips keeps them, as R's lm, and gives a number set by the noise (-2.618; the book's R: -2.234) |
 
 ## ch10_spatial
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex10_2_lcd_price` | Fit | 3 | 1.9e-16 | 0 |  | ✅ |  |
-| `ex10_2_lcd_ccemg` | Fit | 3 | 1.0e-10 | 0 |  | ✅ |  |
+| `ex10_2_lcd_ccemg` | Fit | 3 | 2.9e-12 | 0 |  | ✅ |  |
 | `ex10_14_pooling` | EconometricResults | 13 | 4.3e-13 | 4.2e-14 | 430 | ✅ |  |
-| `ex10_14_sem` | Fit | 13 | 6.5e-08 | 2.5e-03 | 430 | ⚠️ | same estimates (lambda 0.8614642 in both); standard errors from the expected information matrix in sp.sem (coefficients equal splm's, the book's: prec 0.153350) and from the observed Hessian in Stata's spregress, ml (0.153456), at most 0.25% apart; lambda's se 0.025400 (expected) vs 0.025482 (observed, Stata and splm). sp.sem has no vce='oim' option |
+| `ex10_14_sem` | Fit | 13 | 6.5e-08 | 2.6e-07 | 430 | ✅ |  |
 

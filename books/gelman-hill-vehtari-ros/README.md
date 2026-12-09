@@ -11,7 +11,7 @@ regression chapters, 6–22, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 79 of 84 results identical, 5 MCMC posteriors within Monte Carlo error (🎲), none differ.** Full report:
+**Parity with Stata (StatsPAI 1.48.0): 80 of 85 results identical, 5 MCMC posteriors within Monte Carlo error (🎲), none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 🎲 marks MCMC output: posterior means of StatsPAI and Stata agree within
 three Monte Carlo standard errors of their difference, with the same data,
@@ -48,7 +48,7 @@ within the chapter (not the book's section number).
 | 19 | [Regression on the treatment variable (Electric Company)](ch19_treatment_regression.py) | [ipynb](notebooks/ch19_treatment_regression.ipynb) | [do](stata/ch19.do) | 9/9 ✅ |
 | 20 | [Observational comparison within the experiment (supplement vs replace)](ch20_observational.py) | [ipynb](notebooks/ch20_observational.ipynb) | [do](stata/ch20.do) | 8/8 ✅ |
 | 21 | [Instrumental variables (Sesame Street), regression discontinuity (Chile schools)](ch21_advanced_causal.py) | [ipynb](notebooks/ch21_advanced_causal.ipynb) | [do](stata/ch21.do) | 12/12 ✅ |
-| 22 | [Golf putting: grouped and expanded logistic regression](ch22_advanced_regression.py) | [ipynb](notebooks/ch22_advanced_regression.ipynb) | [do](stata/ch22.do) | 2/2 ✅ |
+| 22 | [Golf putting: grouped and expanded logistic regression, the geometry-based model](ch22_advanced_regression.py) | [ipynb](notebooks/ch22_advanced_regression.ipynb) | [do](stata/ch22.do) | 3/3 ✅ |
 
 Chapters 16–18 (design and sample size, poststratification and imputation,
 randomized experiments) are simulation studies or descriptive and have no
@@ -75,6 +75,10 @@ regression example that both programs can reproduce; see *Not covered*.
   posterior mean (largest ratio 2.54, the five-point sex-ratio data). Stata's
   `igamma(a, b)` is IG with shape a and scale b; StatsPAI's
   `sigma2_prior=(a0, d0)` is IG(a0/2, d0/2).
+- **The geometry-based golf model** (`golf_trig.stan`, Ch. 22) has one
+  parameter and a flat prior, so its posterior median sits next to the
+  maximum likelihood estimate; that is compared: `sp.mle` with the
+  binomial log likelihood against Stata's `mlexp` (σ = 0.02665).
 - **Term order.** StatsPAI (patsy) lists categorical terms before numeric
   ones whatever the formula order, so the do-files put `i.var` first; Stata
   lists the endogenous regressor first in `ivregress`, so the Chapter 21
@@ -90,8 +94,7 @@ regression example that both programs can reproduce; see *Not covered*.
 - rstanarm-specific tools with no StatsPAI or Stata counterpart: `loo`,
   `loo_R2`, `kfold`, `loo_compare` (Chapters 11, 12, 14), posterior
   predictive checks; robit regression (Student-t link, Chapter 15);
-  `stan_gamm4` splines (Chapter 22); the custom Stan golf model
-  (`golf_trig.stan`); the `brms` joint IV model of the Chile example; the
+  `stan_gamm4` splines (Chapter 22); the `brms` joint IV model of the Chile example; the
   regularized horseshoe regressions of the student-grades example.
 - `arm::matching` propensity-score matching of the child-care (IHDP) example
   (Chapter 20): no program reproduces the package's matched set.

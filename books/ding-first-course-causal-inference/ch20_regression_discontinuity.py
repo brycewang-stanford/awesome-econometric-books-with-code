@@ -74,42 +74,42 @@ plt.show()
 # victory in this one (`x`), cutoff 0. `sp.rdrobust` with the defaults of R's
 # `rdrobust`: local linear, triangular kernel, the MSE-optimal bandwidth.
 #
+# The running variable has mass points, and the rdrobust releases differ
+# slightly there: R's `rdrobust` 4.0.0 (the book's, and StatsPAI's default)
+# selects h = 0.13563, Stata's `rdrobust` 11.1.1 h = 0.13530.
+# `sp.rdrobust(rdrobust_version="4.1.1")` follows the conventions of the
+# later releases (R 4.1.1, Stata 11.1.1), and that fit is compared with
+# Stata. The book's 4.0.0 fit is printed below it.
+#
 # Stata: `rdrobust y x`
 
 # %%
 house = data("house")
-rd = sp.rdrobust(house, "y", "x")
+rd = sp.rdrobust(house, "y", "x", rdrobust_version="4.1.1")
 print(rd.summary())
 conv, rob = rd.detail.iloc[0], rd.detail.iloc[1]
 sec20_2_rdrobust = scalars(est=conv["estimate"], est_bc=rob["estimate"], se=conv["se"],
                            se_robust=rob["se"], h=rd.model_info["bandwidth_h"],
                            b=rd.model_info["bandwidth_b"])
 print(rd.detail)
+rd_book = sp.rdrobust(house, "y", "x")  # rdrobust 4.0.0, the book's
+print(rd_book.model_info["bandwidth_h"], rd_book.model_info["bandwidth_b"])
+print(rd_book.detail)
 
 # %% [markdown]
-# Stata's `rdrobust` (version 11.1.1) selects a slightly different bandwidth
-# on these data (h = 0.1353 against 0.1356 in R's `rdrobust` 4.0.0 and
-# StatsPAI, which agree to 1e-10; the running variable has mass points). With
-# the bandwidths fixed at R's values the point estimates agree, the
-# nearest-neighbour standard errors still differ by 0.2%:
+# With the bandwidths fixed at the book's values (R's `rdrobust` 4.0.0) the
+# point estimates are the same in every release; the nearest-neighbour
+# standard errors are those of the release chosen (4.1.1 here, as Stata).
 #
 # Stata: `rdrobust y x, h(0.135626307) b(0.240172012)`
 
 # %%
-h_r, b_r = rd.model_info["bandwidth_h"], rd.model_info["bandwidth_b"]
-rd_h = sp.rdrobust(house, "y", "x", h=h_r, b=b_r)
+h_r, b_r = rd_book.model_info["bandwidth_h"], rd_book.model_info["bandwidth_b"]
+rd_h = sp.rdrobust(house, "y", "x", h=h_r, b=b_r, rdrobust_version="4.1.1")
 sec20_2_rdrobust_fixed_h = scalars(est=rd_h.detail.iloc[0]["estimate"], est_bc=rd_h.detail.iloc[1]["estimate"],
                                    se=rd_h.detail.iloc[0]["se"], se_robust=rd_h.detail.iloc[1]["se"])
 print(h_r, b_r)
-PARITY_NOTES = {
-    "sec20_2_rdrobust": "rdrobust versions: Stata rdrobust 11.1.1 selects h = 0.13530, b = 0.23984; "
-    "R rdrobust 4.0.0 (the book) and sp.rdrobust select h = 0.13563, b = 0.24017 and agree with "
-    "each other to 1e-10 (estimate 0.063725, bias-corrected 0.059370, se 0.010958 / 0.012530).",
-    "sec20_2_rdrobust_fixed_h": "same h and b: the two point estimates agree to 1e-12; the "
-    "nearest-neighbour standard errors differ by 0.2% (Stata 0.010935 / 0.012508, R and "
-    "sp.rdrobust 0.010958 / 0.012530): Stata rdrobust 11.1.1 forms the nn residuals over mass "
-    "points differently from R rdrobust 4.0.0, which StatsPAI follows.",
-}
+print(rd_h.detail)
 
 # %%
 fig, ax = plt.subplots(figsize=(9, 4))

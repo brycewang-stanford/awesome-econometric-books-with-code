@@ -259,8 +259,6 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex3_4_supt_crit": "sup-t critical value simulated on both sides (sotable: t draws with "
-    "e(df_r); sp.uniform_bands: 1,000,000 Gaussian draws)",
     "ex3_4_supt_p": "sup-t p-value simulated on both sides",
     "ex3_6_slope": "pretrends finds the slope by a root search to tolerance eps^(1/4) = 1.2e-4 on a power "
     "computed by the Genz-Bretz quasi-Monte Carlo plugin (same tolerance); 0.009834 vs 0.009825",

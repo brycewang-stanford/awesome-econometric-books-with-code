@@ -62,6 +62,7 @@ forvalues x = 0/9 {
     quietly summarize pp`x'
     file write pfile "sec5_3_expected,e`x'," %21.0g (r(sum)) ",0" _n
 }
+* AER dispersiontest(): the auxiliary regressions
 regress z
 pnum sec5_3_disp1 dispersion 1+_b[_cons] z _b[_cons]/_se[_cons]
 regress z mu, noconstant
@@ -97,6 +98,8 @@ psc sec5_3_zinb_ll e(ll)
 gen positive = trips > 0
 logit positive quality income
 pex sec5_3_hurdle_zero
+* the book's hurdle (zero part quality income): the logit and the truncated NB2 separately
+pex sec5_3_hurdle_book_zero
 tnbreg trips `X' if trips > 0, ll(0)
 foreach v in `X' {
     pterm sec5_3_hurdle_count `v' [trips]_b[`v'] [trips]_se[`v']
@@ -104,6 +107,12 @@ foreach v in `X' {
 pterm sec5_3_hurdle_count cons [trips]_b[_cons] [trips]_se[_cons]
 pterm sec5_3_hurdle_count ln_alpha [/]_b[lnalpha] [/]_se[lnalpha]
 file write pfile "sec5_3_hurdle_count,_N," %21.0g (e(N)) "," _n
+foreach v in `X' {
+    pterm sec5_3_hurdle_book_count `v' [trips]_b[`v'] [trips]_se[`v']
+}
+pterm sec5_3_hurdle_book_count cons [trips]_b[_cons] [trips]_se[_cons]
+pterm sec5_3_hurdle_book_count ln_alpha [/]_b[lnalpha] [/]_se[lnalpha]
+file write pfile "sec5_3_hurdle_book_count,_N," %21.0g (e(N)) "," _n
 
 * 5.4 Censored dependent variables -------------------------------------------
 kzload Affairs
@@ -113,6 +122,9 @@ tobit affairs age yearsmarried religiousness occupation rating, ll(0) ul(4)
 pex sec5_4_tobit2
 tobit affairs age yearsmarried religiousness occupation rating, ll(0) vce(robust)
 pex sec5_4_tobit_robust
+* linearHypothesis(..., vcov = sandwich): Wald chi2 = r(F) * r(df)
+test age occupation
+pnum sec5_4_tobit_lh chi2 r(F)*r(df)
 
 * 5.5 Multinomial and ordered responses --------------------------------------
 kzload BankWages

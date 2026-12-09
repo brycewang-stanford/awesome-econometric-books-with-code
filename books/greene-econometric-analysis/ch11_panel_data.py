@@ -36,12 +36,7 @@
 import numpy as np
 import statspai as sp
 from gr_data import read
-from grfit import scalars
-
-PARITY_NOTES = {
-    "sec11_1_be": "estimates and standard errors match; the between result's nobs is 595, "
-                  "the number of person means, Stata's e(N) the 4,165 observations (e(N_g) = 595)",
-}
+from grfit import scalars, table
 
 # %% [markdown]
 # ## 11.1 — Cornwell and Rupert's wage equation: pooled, fixed, random and between (Table F8.1)
@@ -62,7 +57,10 @@ f = "LWAGE ~ " + " + ".join(xv + ["ED", "FEM", "BLK"])
 sec11_1_pooled = sp.regress(f, data=cr, cluster="id")
 sec11_1_fe = sp.panel(cr, f, entity="id", time="t", method="fe")
 sec11_1_re = sp.panel(cr, f, entity="id", time="t", method="re")
-sec11_1_be = sp.panel(cr, f, entity="id", time="t", method="be")
+be = sp.panel(cr, f, entity="id", time="t", method="be")
+# the between result's nobs is the 595 person means; Stata's e(N) counts the
+# 4,165 observations, which StatsPAI 1.48.0 reports as model_info["n_rows"]
+sec11_1_be = table(dict(be.params), dict(be.std_errors), nobs=be.model_info["n_rows"])
 print(sec11_1_fe.params, sec11_1_re.params, sep="\n\n")
 
 # %% [markdown]

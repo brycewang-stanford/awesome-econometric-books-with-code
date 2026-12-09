@@ -40,6 +40,16 @@ ex19_1_ipw_att,est, 2.097467152464309148, .8055108190483966091
 ex19_2_aipw_ate,est, 1.509673176952991858, .7732432937738589196
 ex17_1_subclass,est, 1.229873214793159919, .8390233217820870504
 ex17_2_nblocks,_scalar,                    5,
+ex17_3_block_sizes,treated_0,                   33,0
+ex17_3_block_sizes,control_0,                  184,0
+ex17_3_block_sizes,treated_1,                   46,0
+ex17_3_block_sizes,control_1,                   61,0
+ex17_3_block_sizes,treated_2,                   31,0
+ex17_3_block_sizes,control_2,                   24,0
+ex17_3_block_sizes,treated_3,                   18,0
+ex17_3_block_sizes,control_3,                    9,0
+ex17_3_block_sizes,treated_4,                   24,0
+ex17_3_block_sizes,control_4,                    4,0
 ex18_1_att_m1,est, 1.806975867741895225, .8985540698608380783
 ex18_2_att_m4,est, 1.467391074709554655, .7403388108011369484
 ex18_3_ate_m1,est,-6.274141383773456759, 2.245635035658001932

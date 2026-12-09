@@ -80,7 +80,8 @@ Stata's, the comparison is with Stata and the chapter says so:
 - `vcovHAC()` (quadratic-spectral kernel, Andrews bandwidth) and
   `NeweyWest()` with its automatic lag have no Stata command; the do-files
   compute them in Mata ([`qshac.ado`](stata/qshac.ado),
-  [`nwbw.ado`](stata/nwbw.ado)) and the scripts with `sp.lrvar`
+  [`nwbw.ado`](stata/nwbw.ado)), the scripts with `sp.regress(robust="hac")`
+  and `hac_kernel="qs", hac_bandwidth="andrews"` or `hac_lags="nw1994"`
   (Chapters 15–16). Both agree with R to 1e-9.
 - A few lines of the book's code do not compute what the text describes:
   the pseudo out-of-sample forecasts of Chapter 14 and the direct forecasts
@@ -110,10 +111,8 @@ Not covered:
 |---|---|---|
 | `glm(..., family = binomial("probit"))` + `vcovHC(type = "HC1")` | `sp.probit(..., robust="robust")` | `robust="hc1"` uses n/(n−k), `"robust"` Stata's n/(n−1) |
 | `lm(y ~ factor)` with a nullable integer column | `astype(float)` before `C()` | patsy rejects pandas' `Int64` |
-| `ivreg(y ~ x + w \| w + z)` | `sp.ivreg("y ~ w + (x ~ z)")`, then `hkfit.stata_order` | StatsPAI lists the exogenous regressors first |
 | `lm(y ~ factor + x)` | `sp.regress("y ~ C(f) + x")`, Stata `i.f x` | StatsPAI lists `C()` dummies first |
-| `vcovHAC(m)` | `sp.lrvar(scores, kernel="qs", bandwidth="andrews")` in the sandwich | `sp.regress(robust="hac")` has only the Bartlett kernel |
-| `NeweyWest(m)` (automatic lag) | `sp.lrvar(..., bandwidth="newey-west", integer_lag=True)` for `hac_lags` | no automatic Newey–West (1994) lag in `sp.regress` |
-| `summary(m)$sigma` | `sqrt(Σû² / df_resid)` | no Root MSE in 1.47.0 diagnostics |
-| `quantile(x, type = 7)` | `numpy.quantile` | `sp.sumstats` offers fixed percentiles only; Stata reference `pq7.ado` |
+| `vcovHAC(m)` | `sp.regress(..., robust="hac", hac_kernel="qs", hac_bandwidth="andrews", hac_small=True)` | R's default kernel and bandwidth; `hac_small` is `adjust = TRUE` |
+| `NeweyWest(m)` (automatic lag) | `sp.regress(..., robust="hac", hac_lags="nw1994", hac_small=True)` | Newey–West (1994) lag, intercept score left out, as `bwNeweyWest` |
+| `quantile(x, type = 7)` | `sp.sample_quantile(x, probs, type=7)` | Stata has no type-7 percentile; Stata reference `pq7.ado` |
 | `ur.df(..., selectlags = "AIC")` | explicit regressions on the common sample | `sp.unitroot(lags="aic")` re-estimates on all observations, as Stata does |

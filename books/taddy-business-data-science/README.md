@@ -7,9 +7,9 @@ to Optimize, Automate, and Accelerate Business Decisions* (McGraw-Hill,
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 134 of 138 results identical, 2 close (⚠️), 2 differ
+**Parity with Stata: 136 of 140 results identical, 2 close (⚠️), 2 differ
 (❌). None of the four is a StatsPAI error; the reason for each is given
-in the report.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+below and in the report.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -57,7 +57,7 @@ scripts are kept unchanged in [`original/`](original/).
 | 1 | [Uncertainty](ch01_uncertainty.py) | `web-browsers.R`, `lipids.R` | [ipynb](notebooks/ch01_uncertainty.ipynb) | [do](stata/ch01.do) | 5/5 ✅ |
 | 2 | [Regression](ch02_regression.py) | `oj.R`, `spam.R`, `ozone.R`, `timespace.R`, `pickup.R`, `stocks.R` | [ipynb](notebooks/ch02_regression.ipynb) | [do](stata/ch02.do) | 44/44 ✅ |
 | 3 | [Regularization](ch03_regularization.py) | `semiconductor.R`, `browsers.R` | [ipynb](notebooks/ch03_regularization.ipynb) | [do](stata/ch03.do) | 10 ✅ · 1 ⚠️ |
-| 4 | [Classification](ch04_classification.py) | `credit.R`, `naref.R`, `roc.R` | [ipynb](notebooks/ch04_classification.ipynb) | [do](stata/ch04.do) | 3/3 ✅ |
+| 4 | [Classification](ch04_classification.py) | `credit.R`, `naref.R`, `roc.R` | [ipynb](notebooks/ch04_classification.ipynb) | [do](stata/ch04.do) | 5/5 ✅ |
 | 5 | [Experiments](ch05_experiments.py) | `ORhealth.R`, `paidsearch.R`, `RD.R`, `endo.R` | [ipynb](notebooks/ch05_experiments.ipynb) | [do](stata/ch05.do) | 27/27 ✅ |
 | 6 | [Controls](ch06_controls.py) | `oj.R`, `abortion.R`, `orthoML.R`, `ORhealth.R`, `dominicks-beer.R`, `basque.R` | [ipynb](notebooks/ch06_controls.ipynb) | [do](stata/ch06.do) | 19 ✅ · 2 ❌ |
 | 7 | [Factorization](ch07_factorization.py) | `protein.R`, `rollcall_votes.R`, `nbc.R`, `gas.R`, `wine.R` | [ipynb](notebooks/ch07_factorization.ipynb) | [do](stata/ch07.do) | 18/18 ✅ |
@@ -66,6 +66,23 @@ scripts are kept unchanged in [`original/`](original/).
 
 Examples are named after the book's chapters and sections (`sec6_2_dml` is
 the double ML estimate of section 6.2).
+
+What the differences are (none is a StatsPAI error):
+
+- ⚠️ `sec3_3_web_1se`: the same 91 non-zero coefficients at the same
+  penalty; the largest absolute difference is 7.1e-6, and two small
+  coefficients pass 1e-4 relative (6.6e-4 and 5.1e-4). The coordinate
+  descents stop at slightly different points on 1,000 standardized columns.
+- ❌ `sec6_3_hte`: the cross-validation curve is flat at its minimum. The
+  CV errors at the 82nd and 83rd penalties differ by 2.4e-8, less than the
+  fold fits of the two programs (2e-6), so StatsPAI picks the 82nd and Stata
+  the 83rd. At Stata's penalty the average effect agrees to 5.8e-5.
+- ❌ `sec6_5_placebo`: 16 of the 17 regions agree to 5e-5. For Madrid, Stata's
+  lasso stops at the 67th of the 87 penalties in one leave-one-out training
+  set, so its CV picks a local minimum; StatsPAI fits the whole path.
+- ⚠️ `sec8_2_words`: in folds 2–4 Stata's lasso drops bigram columns that are
+  linearly dependent within the training set; `sp.glmnet` keeps them, as R's
+  glmnet does. The CV error differs by 4.5e-4.
 
 ## How the lasso is compared
 
@@ -113,7 +130,6 @@ here):
   elasticities (1.6 million × 1,000 dummies);
 - the multinomial logistic lasso, distributed multinomial regression and
   multinomial inverse regression (`distrom::dmr`, `textir::srproj`);
-- kNN classification (`glass.R`);
 - topic models (`maptpx::topics`) and association rules (`lastfm.R`);
 - CART trees (`tree`, `cv.tree`, `prune.tree`), Breiman random forests
   (`ranger`, `randomForest`) and the causal tree (`causalTree`);
@@ -139,4 +155,5 @@ are not in the repository.
 | `glm(FAIL ~ ., family=binomial)` on 200 signals | `sp.logit` | in one training set of the out-of-sample loop the signals separate the outcome completely; `sp.logit` says so and that fold is not compared |
 | `R2()` with `predict(type="response")` | deviance from the linear index | probabilities round to 0 or 1 (spam, semiconductors); `bdsfit.deviance_logit` keeps the log terms finite |
 | `vcovCL()`, `vcovHC()` | `sp.regress(cluster=)`, `robust="hc3"` | R's `vcovHC` default is HC3, `vcovCL` is CR1 |
+| `knn(train, test, cl, k)` | `sp.discrim(method="knn", priors="proportional", ties="nearest")` | `knn`'s majority vote is the posterior with the group shares as priors; a tied vote, which `knn` breaks at random, goes to the nearest tied neighbour (Stata `discrim knn, ties(nearest)`) |
 | `kmeans(x, k, nstart)` | `sp.kmeans(start=rows)` | starts drawn with NumPy and saved; R's default algorithm is Hartigan–Wong, StatsPAI and Stata use Lloyd's |

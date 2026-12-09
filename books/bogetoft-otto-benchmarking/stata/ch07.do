@@ -50,5 +50,8 @@ scalar ss = sqrt(su2*sv2/(su2+sv2))
 gen double mus = e*su2/(su2+sv2)
 gen double te = exp(-mus + ss^2/2)*normal(mus/ss - ss)/normal(mus/ss)
 pvec ex7_3_pigcost_te te te
+* Stata's own predict, te after a cost frontier: E[exp(u) | e] >= 1
+predict double tes, te
+pvec ex7_3_pigcost_testata tes te
 
 parity_close

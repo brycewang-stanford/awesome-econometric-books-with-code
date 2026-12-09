@@ -24,8 +24,9 @@
 #
 # * exponential and Weibull: `sp.survreg`, converted to the hazard form;
 # * exponential with gamma frailty: `sp.survreg(frailty="gamma")`;
-# * Weibull with inverse-Gaussian frailty: StatsPAI has gamma frailty only,
-#   so this likelihood is maximized by hand (`mma_duration.ph_ml`).
+# * Weibull with inverse-Gaussian frailty: `sp.survreg(dist="weibull",
+#   metric="ph", frailty="invgaussian")` (StatsPAI 1.48.0; about two minutes,
+#   as it tries two starting values).
 #
 # The book's exponential model with inverse-Gaussian frailty is commented
 # out of its program (it did not converge) and is not repeated.
@@ -39,7 +40,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from mma_data import read
-from mma_duration import column_summary, hazard_form, ph_ml, sts_columns
+from mma_duration import column_summary, hazard_form, ph_parts, sts_columns
 from mmafit import scalars
 
 ema = read("ema1996.dta").rename(columns={"reprate": "RR", "disrate": "DR", "ui": "UI", "logwage": "LOGWAGE"})
@@ -107,12 +108,12 @@ p = np.exp(lnp)
 H0 = np.exp(X @ ex18_9_weibull.params[XLIST + ["_cons"]].to_numpy()) * t ** p
 r_wei, c_wei = coxsnell("ex18_9_weibull", H0)
 
-wig = ph_ml(t, d, X, XLIST + ["_cons"], weibull=True, frailty="invgauss",
-            start=np.append(np.append(ex18_9_weibull.params[XLIST + ["_cons"]].to_numpy(), lnp), 0.0))
-ex18_9_weibull_ig = wig.fit
-ex18_9_weibull_ig_aux = wig.aux()
-ex18_9_weibull_ig_ll = wig.ll
-bw, lnp_ig, lnth_ig = wig.theta[:-2], wig.theta[-2], wig.theta[-1]
+wig = sp.survreg(data=ema, duration="spell", event="censor1", x=XLIST, dist="weibull", metric="ph",
+                  frailty="invgaussian", robust="robust")
+ex18_9_weibull_ig, ex18_9_weibull_ig_aux = ph_parts(wig, XLIST, n)
+ex18_9_weibull_ig_ll = wig.model_info["ll_log_time"]
+bw = wig.params[XLIST + ["_cons"]].to_numpy()
+lnp_ig, lnth_ig = wig.params["ln_p"], wig.params["log(theta)"]
 H0 = np.exp(X @ bw) * t ** np.exp(lnp_ig)
 r_wig, c_wig = coxsnell("ex18_9_weibull_ig", (np.sqrt(1 + 2 * np.exp(lnth_ig) * H0) - 1) / np.exp(lnth_ig))
 print(pd.DataFrame({"Weibull + IG": ex18_9_weibull_ig.params[XLIST[:6]],

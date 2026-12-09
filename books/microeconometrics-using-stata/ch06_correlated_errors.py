@@ -16,11 +16,9 @@
 # do-file [`stata/ch06.do`](stata/ch06.do) runs the authors'
 # `mus206glscluster.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
-# Left out: the cluster bootstrap (Stata and NumPy resample differently),
-# robust and cluster-robust standard errors of `mixed` (`sp.mixed` has only
-# the ML/REML variance), crossed random effects, and tests after `sureg`
-# (`sp.sureg` results carry no joint covariance matrix; the cross-equation
-# test is done with `sp.suest` instead).
+# Left out: the cluster bootstrap (Stata and NumPy resample differently)
+# and the cluster-robust standard errors of the three-level `mixed` model
+# (`sp.mixed(vce="cluster")` covers two-level models).
 #
 # Original code for this chapter:
 # [`mus206glscluster.do`](original/mus206glscluster.do)
@@ -124,7 +122,12 @@ print(sp.regtable(sec6_5_pa, sec6_5_re, sec6_5_fe, model_labels=["PA", "RE", "FE
 # mixed pharvis lnhhexp illness || hh: , mle
 # mixed pharvis lnhhexp illness || hh: illness, mle covar(unstructured)
 # mixed pharvis lnhhexp illness || commune: || hh:, mle
+# mixed pharvis lnhhexp illness || hh: , mle vce(robust)        // also vce(cluster hh), vce(cluster commune)
+# mixed pharvis lnhhexp illness || _all: R.illness || commune: , mle
 # ```
+# `vce="robust"` clusters on the group, as Stata's `mixed, vce(robust)`
+# does. The last model has crossed (non-nested) random intercepts for
+# illness and commune: `crossed=True`.
 
 # %%
 def mixed_fit(m) -> Fit:
@@ -139,6 +142,12 @@ sl = sp.mixed(v, y="pharvis", x_fixed=["lnhhexp", "illness"], group="hh", x_rand
 sec6_6_slope, sec6_6_slope_ll = mixed_fit(sl), sl.log_likelihood
 l3 = sp.mixed(v, y="pharvis", x_fixed=["lnhhexp", "illness"], group=["commune", "hh"], method="ml")
 sec6_6_3level, sec6_6_3level_ll = mixed_fit(l3), l3.log_likelihood
+for tag, kw in [("rob", dict(vce="robust")), ("hh", dict(vce="cluster", cluster="hh")),
+                ("comm", dict(vce="cluster", cluster="commune"))]:
+    globals()[f"sec6_6_mixed_{tag}"] = mixed_fit(sp.mixed(v, y="pharvis", x_fixed=["lnhhexp", "illness"],
+                                                          group="hh", method="ml", **kw))
+cr = sp.mixed(v, y="pharvis", x_fixed=["lnhhexp", "illness"], group=["illness", "commune"], method="ml", crossed=True)
+sec6_6_crossed, sec6_6_crossed_ll = mixed_fit(cr), cr.log_likelihood
 print(mx.summary())
 
 # %% [markdown]
@@ -146,9 +155,16 @@ print(mx.summary())
 #
 # ```stata
 # sureg (ldrugexp age age2 actlim totchr medicaid private) (ltotothr age age2 educyr actlim totchr private)
+# test age age2
+# test [ldrugexp]age [ldrugexp]age2
+# test [ldrugexp]private = [ltotothr]private
+# constraint 1 [ldrugexp]private = [ltotothr]private
+# sureg (...) (...), constraints(1)
 # suest DRUG OTHER
 # test _b[DRUG_mean:private] = _b[OTHER_mean:private]
 # ```
+# `sp.test` reads Stata's `[eq]var` names after `sp.sureg`, and
+# `sp.sureg(constraints=...)` takes the cross-equation restriction.
 
 # %%
 sur = read_data("mus206mepssur")
@@ -161,6 +177,16 @@ sec6_7_sur_drug = Fit(pd.Series(np.r_[b[1:7], b[0]], index=x1 + ["_cons"]),
                       pd.Series(np.r_[se[1:7], se[0]], index=x1 + ["_cons"]), nobs=len(both))
 sec6_7_sur_other = Fit(pd.Series(np.r_[b[8:14], b[7]], index=x2 + ["_cons"]),
                        pd.Series(np.r_[se[8:14], se[7]], index=x2 + ["_cons"]), nobs=len(both))
+sec6_7_sur_test_both = sp.test(sr, "[ldrugexp]age = 0, [ldrugexp]age2 = 0, [ltotothr]age = 0, [ltotothr]age2 = 0")
+sec6_7_sur_test_drug = sp.test(sr, "[ldrugexp]age = 0, [ldrugexp]age2 = 0")
+sec6_7_sur_test_private = sp.test(sr, "[ldrugexp]private = [ltotothr]private")
+src = sp.sureg({"ldrugexp": ("ldrugexp", x1), "ltotothr": ("ltotothr", x2)}, both,
+               constraints=["[ldrugexp]private = [ltotothr]private"])
+b, se = np.asarray(src.params_all), np.asarray(src.se_all)
+sec6_7_sur_cns_drug = Fit(pd.Series(np.r_[b[1:7], b[0]], index=x1 + ["_cons"]),
+                          pd.Series(np.r_[se[1:7], se[0]], index=x1 + ["_cons"]), nobs=len(both))
+sec6_7_sur_cns_other = Fit(pd.Series(np.r_[b[8:14], b[7]], index=x2 + ["_cons"]),
+                           pd.Series(np.r_[se[8:14], se[7]], index=x2 + ["_cons"]), nobs=len(both))
 su = sp.suest(sur, ["ldrugexp ~ " + " + ".join(x1), "ltotothr ~ " + " + ".join(x2)])
 sec6_7_suest = su.test_equal("private")["chi2"]
 suc = sp.suest(sur, ["ldrugexp ~ " + " + ".join(x1), "ltotothr ~ " + " + ".join(x2)], cluster="age")
@@ -195,6 +221,4 @@ PARITY_NOTES = {
                      "G/(G-1); sp.regress uses G_min/(G_min-1) on all of them, which is vcemway's "
                      "vmcfactor(minimum) (sec6_4_twoway_min, identical); sp.regress has no option "
                      "for the per-term factor (sp.suest has cluster_df='per_term')",
-    "sec6_6_slope": "random-slope ML: StatsPAI stops a little short of the maximum (log likelihood "
-                    "-38818.717804 against Stata's -38818.717726)",
 }

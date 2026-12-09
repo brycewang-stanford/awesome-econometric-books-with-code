@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**156 ✅ · 0 ⚠️ · 0 ❌**
+**157 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_first_time
 
@@ -78,10 +78,11 @@ relative differences over the terms of the example (constant included).
 | `sec7_2_tabsum` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `sec7_2_pctile` | Fit | 9 | 0 | 0 |  | ✅ |  |
 | `sec7_2_mean_over` | Fit | 2 | 1.3e-16 | 7.8e-16 | 2996 | ✅ |  |
+| `sec7_3_hist_income` | Fit | 71 | 5.5e-08 | 0 |  | ✅ |  |
 | `sec7_3_kdens_epan2` | Fit | 50 | 1.8e-14 | 0 |  | ✅ |  |
 | `sec7_3_bw` | Fit | 2 | 2.0e-16 | 0 |  | ✅ |  |
-| `sec7_3_kdens_men` | Fit | 50 | 7.9e-15 | 0 |  | ✅ |  |
-| `sec7_3_kdens_women` | Fit | 50 | 2.3e-15 | 0 |  | ✅ |  |
+| `sec7_3_kdens_men` | Fit | 50 | 7.7e-15 | 0 |  | ✅ |  |
+| `sec7_3_kdens_women` | Fit | 50 | 2.2e-15 | 0 |  | ✅ |  |
 
 ## ch08_inference
 

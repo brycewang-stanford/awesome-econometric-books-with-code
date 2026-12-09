@@ -17,6 +17,9 @@ pspec star, id(ex14_9_star_t50) nodetrend demean taper(.5)
 
 * Exhibits 14.10-14.14 -- simulated series
 simload ch14_ar1
+* Exhibits 14.1-14.2 -- flat Daniell kernels, m = 5 and m = 15
+pspec y, id(ex14_1_daniell5) nodetrend demean spans(11) daniell
+pspec y, id(ex14_2_daniell15) nodetrend demean spans(31) daniell
 parspec y, id(ex14_10_ar1_ar) order(1)
 pnum ex14_10_ar1_ar order 1
 simload ch14_ar2

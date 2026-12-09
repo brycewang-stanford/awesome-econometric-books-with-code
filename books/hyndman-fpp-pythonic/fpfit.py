@@ -64,11 +64,11 @@ def ccf_fit(x, y, lags: int) -> Fit:
     return Fit(pd.Series(tab["xcorr"].to_numpy(float), index=names), pd.Series(0.0, index=names))
 
 
-def arima_fit(r, exog=(), lost: int = 0) -> Fit:
+def arima_fit(r, exog=()) -> Fit:
     """ARIMA estimates in the order of Stata's e(b): regressors, AR, MA,
-    seasonal AR, seasonal MA, sigma; the constant (or drift) last. ``lost``
-    is the number of observations differencing removes (Stata's e(N) counts
-    the differenced series)."""
+    seasonal AR, seasonal MA, sigma; the constant (or drift) last. N is
+    ``n_used`` (StatsPAI 1.48.0): the observations left after differencing,
+    Stata's e(N)."""
     p, s = r.params, r.std_errors
     keys = list(p.index)
     arma = ([k for k in keys if k.startswith("ar.L")] + [k for k in keys if k.startswith("ma.L")]
@@ -79,7 +79,7 @@ def arima_fit(r, exog=(), lost: int = 0) -> Fit:
     b = [p[k] for k in exog] + [p[k] for k in arma] + [sig] + ([p[const]] if const else [])
     se = ([s[k] for k in exog] + [s[k] for k in arma] + [s["sigma2"] / (2 * sig)]
           + ([s[const]] if const else []))
-    return Fit(pd.Series(b, index=names), pd.Series(se, index=names), nobs=int(r.n) - lost)
+    return Fit(pd.Series(b, index=names), pd.Series(se, index=names), nobs=int(r.n_used))
 
 
 def ic(r) -> Fit:

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**134 ✅ · 2 ⚠️ · 2 ❌**
+**136 ✅ · 2 ⚠️ · 2 ❌**
 
 ## ch01_uncertainty
 
@@ -89,6 +89,8 @@ relative differences over the terms of the example (constant included).
 | `sec4_2_credit_cv` | Fit | 4 | 8.1e-08 | 0 |  | ✅ |  |
 | `sec4_2_credit_rates` | Fit | 5 | 7.4e-16 | 0 |  | ✅ |  |
 | `sec4_2_credit_auc` | Fit | 4 | 3.1e-09 | 0 |  | ✅ |  |
+| `sec4_1_glass_knn` | Fit | 20 | 0 | 0 |  | ✅ |  |
+| `sec4_1_glass_knn5_post` | Fit | 60 | 0 | 0 |  | ✅ |  |
 
 ## ch05_experiments
 

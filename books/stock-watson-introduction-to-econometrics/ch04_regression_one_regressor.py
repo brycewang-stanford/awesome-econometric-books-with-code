@@ -36,7 +36,9 @@ from swfit import scalars, stata_pctile, summ
 ca = read_data("caschool")
 sec4_1_summ = summ(ca, ["str", "testscr"])
 qs = np.arange(5, 100, 5)
-# sp.sumstats has p5, p10, p25, ... but not every multiple of five
+# sp.sumstats has p5, p10, p25, ... but not every multiple of five; sp.sample_quantile(type=2)
+# (StatsPAI 1.48.0) forms n p in floating point, as R does: 420 x .55 = 231.00000000000003 is not
+# an integer, so its 55th percentile is one order statistic where Stata takes the mean of two
 pt = [stata_pctile(ca.testscr, int(q)) for q in qs]
 ps = [stata_pctile(ca["str"], int(q)) for q in qs]
 for i in range(19):

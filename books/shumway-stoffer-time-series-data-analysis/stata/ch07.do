@@ -71,6 +71,15 @@ forvalues k = 1/500 {
     file write pfile "ex7_11_aic,s`k'," %21.0g (SAR[1,`k']) ",0" _n
 }
 
+* Example 7.13 -- squared coherence of SOI and Recruitment, kernel("daniell", 9)
+* (equal weights on 19 frequencies), no taper, padded (ss_coh in tsda_mvspec.do)
+tsload soirec
+mata: ss_coh("soi", "rec", 9, 0, 1)
+forvalues k = 1/`=colsof(COH)' {
+    file write pfile "ex7_13,coh`k'," %21.0g (COH[1,`k']) ",0" _n
+}
+file write pfile "ex7_13,df," %21.0g (df) ",0" _n
+
 * Example 7.6 -- the sawtooth 100:1 %% 20, frequency 20
 clear
 set obs 100

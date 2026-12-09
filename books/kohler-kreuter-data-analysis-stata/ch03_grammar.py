@@ -23,7 +23,7 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `summarize x [aweight=w]` | `sp.sumstats(d, vars=["x"], weights="w")` |
-# | `summarize x [fweight=n]` | `sp.sumstats` on the rows expanded `n` times (no frequency weights in `sp.sumstats`) |
+# | `summarize x [fweight=n]` | `sp.sumstats(..., weights="n", weights_as="frequency")` |
 # | `mean x [pweight=w]` | `sp.survey.svymean("x", sp.svydesign(d, weights="w"))` |
 #
 # The book's code has no do-file for this chapter; the two data sets are
@@ -57,14 +57,12 @@ sec3_1_if = summ(data1[(data1["edu"] == 4) & (data1["sex"] == 2)], ["ybirth"])
 #
 # `summarize ybirth [fweight=n]` treats each row of `freqwe` as `n`
 # identical respondents: N is the number of respondents (4,875), not of
-# rows. `sp.sumstats` takes only analytic weights, which give the same mean
-# but another N and standard deviation, so the rows are expanded first
-# (`expand n` in Stata).
+# rows. Analytic weights would give the same mean but another N and
+# standard deviation; `weights_as="frequency"` gives Stata's `[fweight=]`.
 
 # %%
 freqwe = read("freqwe")
-expanded = freqwe.loc[freqwe.index.repeat(freqwe["n"].astype(int))]
-r = detail(expanded, "ybirth")
+r = detail(freqwe, "ybirth", weights="n", weights_as="frequency")
 sec3_2_fw = scalars(N=r["N"], sum_w=freqwe["n"].sum(), mean=r["mean"], sd=r["sd"])
 print(pd.Series(r).round(3))
 # Stata: summarize ybirth  (unweighted: 81 years of birth)

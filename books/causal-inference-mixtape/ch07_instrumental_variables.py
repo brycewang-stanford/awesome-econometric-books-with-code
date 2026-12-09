@@ -122,21 +122,13 @@ ex7_2_2sls_max = sp.iv(f"guilt ~ {plus(x_max)} + (jail3 ~ {plus(judge_pre)})", d
                        robust="hc1", small=False)
 
 # %% [markdown]
-# `sp.jive` does not drop collinear regressors. Given the full lists it returns
-# a JIVE estimate that differs from Stata's (0.160 instead of 0.162 with the
-# minimum controls) and meaningless coefficients on the collinear dummies, with
-# no warning. Dropping the two collinear columns that `jive` itself drops
-# (`t6` and `judge_pre_8`) reproduces Stata's UJIVE1 exactly.
+# JIVE (Stata's `jive`, UJIVE1). On the full lists `sp.jive` drops the two
+# collinear columns that `jive` drops, `t6` and `judge_pre_8` (StatsPAI
+# 1.48.0; 1.47.0 kept them and returned 0.160 instead of 0.162).
 
 # %%
-jive_naive = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_min, z=judge_pre, robust="hc1")
-print(f"sp.jive on the full lists: {jive_naive.params['jail3']:.4f} (Stata: 0.1624)")
-
-z_ok = [z for z in judge_pre if z != "judge_pre_8"]
-ex7_2_jive_min = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=[x for x in x_min if x != "t6"],
-                         z=z_ok, robust="hc1")
-ex7_2_jive_max = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=[x for x in x_max if x != "t6"],
-                         z=z_ok, robust="hc1")
+ex7_2_jive_min = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_min, z=judge_pre, robust="hc1")
+ex7_2_jive_max = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_max, z=judge_pre, robust="hc1")
 
 print(sp.regtable(ex7_2_ols_min, ex7_2_ols_max, ex7_2_2sls_min, ex7_2_2sls_max,
                   ex7_2_jive_min, ex7_2_jive_max, keep=["jail3"],
@@ -149,9 +141,6 @@ print(f"first-stage F on the judge dummies (minimum controls): {ex7_2_first_min_
 
 # %%
 PARITY_NOTES = {
-    "ex7_2_jive_min": "t6 and judge_pre_8 dropped by hand: sp.jive keeps collinear columns "
-                      "(full lists give 0.1599 vs Stata 0.1624)",
-    "ex7_2_jive_max": "t6 and judge_pre_8 dropped by hand (sp.jive keeps collinear columns)",
     "ex7_2_ols_min": "t1 listed last so StatsPAI drops the same collinear dummy as Stata",
     "ex7_2_ols_max": "t1 listed last so StatsPAI drops the same collinear dummy as Stata",
     "ex7_2_first_min": "judge_pre_2 and t1 listed last (Stata's choice of collinear dummies)",

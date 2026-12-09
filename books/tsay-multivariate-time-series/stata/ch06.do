@@ -35,6 +35,15 @@ pvarsoc ex6_3_varsoc
 pmtsorder ex6_3_mts 2 226
 var Greg hoil, lags(1/2) exog(oilp gasp L.oilp L.gasp)
 pvar ex6_3_varx Greg hoil
+* refVARX(m1, thres=1): the book's five zeros
+constraint define 1 [hoil]_cons = 0
+constraint define 2 [hoil]L.Greg = 0
+constraint define 3 [Greg]L2.hoil = 0
+constraint define 4 [hoil]L2.Greg = 0
+constraint define 5 [hoil]L2.hoil = 0
+var Greg hoil, lags(1/2) exog(oilp gasp L.oilp L.gasp) constraints(1/5)
+pvar ex6_3_refvarx Greg hoil
+constraint drop _all
 
 * 6.4 multivariate linear regression and VARorder of its residuals
 foreach v in Greg hoil {
@@ -70,8 +79,9 @@ foreach v of varlist TXN-GS {
 }
 pca TXN-GS, covariance
 ppca ex6_6_pca
-* tight tolerances: the default stops about 1e-4 short of the maximum
-factor TXN-GS, ml factors(3) tolerance(1e-10) ltolerance(1e-12)
+* tight tolerances: the default stops about 1e-4 short of the maximum, and
+* tolerance(1e-10) still leaves the small loadings 1e-4 (relative) short
+factor TXN-GS, ml factors(3) tolerance(1e-14) ltolerance(1e-16) iterate(5000)
 pfactor ex6_6_factanal
 psignvec ex6_6_loadings e(L)
 

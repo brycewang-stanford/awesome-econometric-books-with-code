@@ -106,8 +106,8 @@ relative differences over the terms of the example (constant included).
 | `ex7_2_first_min_f` | scalar | 1 | 5.0e-12 |  |  | ✅ |  |
 | `ex7_2_2sls_min` | EconometricResults | 11 | 1.4e-09 | 1.7e-09 | 331971 | ✅ |  |
 | `ex7_2_2sls_max` | EconometricResults | 37 | 5.8e-07 | 1.6e-10 | 331971 | ✅ |  |
-| `ex7_2_jive_min` | EconometricResults | 11 | 1.1e-08 | 1.9e-09 | 331971 | ✅ | t6 and judge_pre_8 dropped by hand: sp.jive keeps collinear columns (full lists give 0.1599 vs Stata 0.1624) |
-| `ex7_2_jive_max` | EconometricResults | 37 | 1.1e-07 | 3.9e-10 | 331971 | ✅ | t6 and judge_pre_8 dropped by hand (sp.jive keeps collinear columns) |
+| `ex7_2_jive_min` | EconometricResults | 11 | 1.1e-08 | 1.9e-09 | 331971 | ✅ |  |
+| `ex7_2_jive_max` | EconometricResults | 37 | 1.1e-07 | 3.9e-10 | 331971 | ✅ |  |
 
 ## ch08_panel_data
 

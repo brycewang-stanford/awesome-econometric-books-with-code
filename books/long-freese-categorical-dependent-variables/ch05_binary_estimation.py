@@ -26,7 +26,7 @@ import pandas as pd
 import statspai as sp
 
 import lf_data
-from lffit import fitstat_binary, lr, ordered, scalars, test_dict, tst
+from lffit import fitstat, lr, ordered, scalars, test_dict, tst
 
 lfp = lf_data.load("binlfp4")
 X = ["k5", "k618", "C(agecat)", "C(wc)", "C(hc)", "lwg", "inc"]
@@ -141,17 +141,16 @@ sec5_4_leastlikely1.params
 # %% [markdown]
 # ## 5.5 Measures of fit
 #
-# `fitstat` for two non-nested models, `estat ic`, and the Hosmer–Lemeshow
+# `fitstat` (`sp.fitstat`) for two non-nested models, `estat ic`, and the Hosmer–Lemeshow
 # test (`sp.logit_gof(fit, groups=10)`, Stata `estat gof, group(10)`) for
 # 5 to 15 groups.
 
 # %%
-y = lfp["lfp"].to_numpy(float)
 X2 = ["k5", "C(agecat)", "C(wc)", "inc", "I(inc ** 2)"]
 m2 = sp.logit("lfp ~ " + " + ".join(X2), data=lfp)
 sec5_5_model2 = ordered(m2, *X2)
-sec5_5_fit1 = fitstat_binary(logit, y, logit.predict(data=lfp, pred_type="link"))
-sec5_5_fit2 = fitstat_binary(m2, y, m2.predict(data=lfp, pred_type="link"))
+sec5_5_fit1 = fitstat(logit)
+sec5_5_fit2 = fitstat(m2)
 ic1 = sp.estat(logit, "ic", print_results=False)
 ic2 = sp.estat(m2, "ic", print_results=False)
 sec5_5_ic1 = scalars(ll=ic1["ll"], aic=ic1["AIC"], bic=ic1["BIC"])

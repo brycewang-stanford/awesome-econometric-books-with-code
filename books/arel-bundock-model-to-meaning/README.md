@@ -13,7 +13,7 @@ package. Its examples are re-run with
 `avg_` versions, and every number is checked against Stata 18's `margins`,
 `lincom` and `nlcom`.
 
-**Parity with Stata: 124 of 132 results identical, 1 close (⚠️), 7 differ
+**Parity with Stata (StatsPAI 1.48.0): 124 of 132 results identical, 1 close (⚠️), 7 differ
 (❌).** Six of the ❌ are StatsPAI problems (wrong numbers or an error in
 `sp.comparisons` on a one-row grid, after `sp.oprobit` and after
 `sp.melogit`); one is Stata's: its `melogit` cannot declare convergence on

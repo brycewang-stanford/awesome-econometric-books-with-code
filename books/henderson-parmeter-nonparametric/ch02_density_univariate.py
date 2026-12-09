@@ -23,15 +23,20 @@
 # **How these numbers compare with the book's.** The authors' `kdensity()`
 # divides by (n − 1)·h without leaving the own observation out, so their
 # densities are n/(n − 1) times the usual estimate that StatsPAI and Stata
-# compute (the leave-one-out version inside `lcv` is correct). StatsPAI has
-# no LSCV, likelihood-CV or plug-in bandwidth selector; the authors'
+# compute (the leave-one-out version inside `lcv` is correct). The authors'
 # criteria are translated to NumPy and their minimisers handed to both
 # sides. `bobyqa` searches locally from the rule of thumb; the NumPy version
-# searches a grid on (0, 5·sd] and refines the best point, so a bandwidth
-# can differ from the book's where the criterion has several minima.
+# walks downhill from the rule of thumb on a grid over (0, 5·sd] and refines
+# the minimum it reaches. StatsPAI 1.48.0's `sp.kdensity(bw_method="lscv" |
+# "lcv")` minimises the same criteria, but not locally from the rule of
+# thumb: it gives the same bandwidth (to 2·10⁻⁶) in 13 of the 16 cases and
+# another minimum in the other 3, all Epanechnikov (shown below). Stata has no LSCV or likelihood-CV bandwidth for `kdensity`, so
+# these bandwidths are not compared; the densities at them are. StatsPAI
+# has no plug-in selector of the authors' kind.
 #
-# **Not covered:** the triweight kernel (neither StatsPAI nor Stata
-# `kdensity` has it); the histograms (plots).
+# **Not covered:** the triweight kernel (StatsPAI 1.48.0's
+# `sp.kdensity(kernel="triweight")` has it, but Stata's `kdensity` does not,
+# so there is no reference); the histograms (plots).
 #
 # Original code for this chapter: [`chapter2.replicate.R`](original/chapter2.replicate.R),
 # [`sourcecode/chapter2.code.R`](original/sourcecode/chapter2.code.R)
@@ -95,6 +100,18 @@ for yr in years:
     rows.append((yr, "gau", "dpi", h))
     globals()[f"sec2_3_dpi_gau_{yr}"] = vec(kde(ys[yr], "gaussian", h))
 print(pd.DataFrame(rows, columns=["year", "kernel", "rule", "h"]).pivot(index="year", columns=["kernel", "rule"], values="h").round(5))
+
+# %% [markdown]
+# StatsPAI's own cross-validated bandwidths, `sp.kdensity(bw_method=...)`,
+# next to the authors' local minimisers (not compared with Stata, which has
+# no such selector).
+
+# %%
+mine = [(yr, short[kern], rule, h, sp.kdensity(pd.DataFrame({"x": ys[yr]}), "x", kernel=kern,
+                                                 bw_method=rule, grid=ys[yr]).bandwidth)
+        for yr, s, rule, h in [(r[0], r[1], r[2], r[3]) for r in rows if r[2] != "dpi"]
+        for kern in [k for k, v in short.items() if v == s]]
+print(pd.DataFrame(mine, columns=["year", "kernel", "rule", "authors (NumPy)", "sp.kdensity"]).round(6))
 
 # %%
 save_derived("ch02_bw", pd.DataFrame(bws, columns=["year", "kernel", "rule", "h"]))

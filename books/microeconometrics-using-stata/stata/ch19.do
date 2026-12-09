@@ -1,7 +1,6 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 19: Tobit and selection
-* models -- Stata reference run of mus219tobit.do. gsem, margins after
-* truncreg, heckmancopula (not on SSC), xtbalance/xtdescribe and graphs are
-* left out.
+* models -- Stata reference run of mus219tobit.do. gsem, heckmancopula (not
+* on SSC), xtbalance/xtdescribe and graphs are left out.
 clear all
 do mus_setup.do
 parity_open ch19
@@ -24,6 +23,8 @@ pmg sec19_3_me_pr
 
 truncreg ambexp $xlist, ll(0) nolog vce(robust)
 pex sec19_3_truncreg, eq(eq1)
+margins, dydx(*) predict(e(0,.)) atmeans noatlegend
+pmg sec19_3_truncreg_me
 tobit ambexp $xlist, ll(0) nolog
 pex sec19_3_tobit_oim, eq(ambexp)
 

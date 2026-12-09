@@ -35,7 +35,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statspai as sp
-from scipy import optimize, stats
+from scipy import stats
 from kz_data import CACHE, load
 from kzfit import Fit, scalars
 
@@ -101,9 +101,10 @@ print(sim.shape)
 # For each replication: OLS of `y` on `x`, the Durbin–Watson statistic and
 # the Breusch–Godfrey LM test of order 1 (R: `dwtest()`, `bgtest()`;
 # `sp.estat(..., "dwatson")`, `sp.estat(..., "bgodfrey")`). R's `dwtest()`
-# also gives an exact p-value (Pan's algorithm); StatsPAI and Stata report
-# only the statistic, so the power of the DW test is not reproduced, only
-# its average statistic.
+# also gives an exact p-value (Pan's algorithm). StatsPAI 1.48.0's
+# `sp.dwtest` gives it too, but Stata's `estat dwatson` reports only the
+# statistic, so the power of the DW test has no Stata reference and is not
+# reproduced, only its average statistic.
 
 # %%
 rows = []
@@ -224,9 +225,10 @@ sec7_2_boot_ci = scalars(basic_lo=basic[0], basic_hi=basic[1], t_lo=tci[0], t_hi
 # \qquad \varepsilon \sim N(0, \sigma^2),$$
 #
 # whose log likelihood carries the Jacobian $\log(1 + \theta y) - \log y$.
-# StatsPAI has no general-purpose maximum likelihood routine (R's `optim()`,
-# Stata's `ml`), so the likelihood is maximized with SciPy, started from
-# StatsPAI's OLS fit as in the book.
+# R maximizes it with `optim(..., hessian = TRUE)`, Stata with `ml model
+# lf`; StatsPAI 1.48.0 with `sp.mle`, which takes the log likelihood of
+# each observation and reports standard errors from the observed
+# information. All three start from the OLS fit, as in the book.
 
 # %%
 eq = load("Equipment")
@@ -235,14 +237,13 @@ K = (eq["capital"] / eq["firms"]).to_numpy()
 L = (eq["labor"] / eq["firms"]).to_numpy()
 
 
-def nlogL(par):
-    b, theta, sigma2 = par[:3], par[3], par[4]
-    if sigma2 <= 0 or np.any(1 + theta * Y <= 0):
-        return np.inf
-    rhs = b[0] + b[1] * np.log(K) + b[2] * np.log(L)
-    lhs = np.log(Y) + theta * Y
-    return -np.sum(np.log(1 + theta * Y) - np.log(Y)
-                   + stats.norm.logpdf(lhs, loc=rhs, scale=np.sqrt(sigma2)))
+def loglik(par, d):
+    b1, b2, b3, theta, sigma2 = par
+    y = d["Y"].to_numpy()
+    rhs = b1 + b2 * np.log(d["K"].to_numpy()) + b3 * np.log(d["L"].to_numpy())
+    lhs = np.log(y) + theta * y
+    return (np.log(1 + theta * y) - np.log(y)
+            - 0.5 * np.log(2 * np.pi * sigma2) - (lhs - rhs) ** 2 / (2 * sigma2))
 
 
 eqd = pd.DataFrame({"Y": Y, "K": K, "L": L})
@@ -251,31 +252,13 @@ par0 = np.r_[fm0.params.to_numpy(), 0.0, np.mean(fm0.residuals() ** 2)]
 print("start:", par0)
 
 # %% [markdown]
-# R uses Nelder–Mead, which stops early; a quasi-Newton search started from
-# the Nelder–Mead point reaches the maximum. Standard errors come from the
-# inverse of the numerical Hessian, as R's `optim(..., hessian = TRUE)`.
+# R uses Nelder–Mead, which stops a little early; `sp.mle` (quasi-Newton,
+# then Newton steps) and Stata's `ml` reach the maximum.
 
 # %%
-nm = optimize.minimize(nlogL, par0, method="Nelder-Mead", options={"maxiter": 5000, "xatol": 1e-10,
-                                                                   "fatol": 1e-12})
-opt = optimize.minimize(nlogL, nm.x, method="BFGS", options={"gtol": 1e-10})
-
-
-def hessian(f, x, h=1e-4):
-    k = len(x)
-    H = np.empty((k, k))
-    step = h * np.maximum(np.abs(x), 1e-2)
-    for i in range(k):
-        for j in range(k):
-            ei, ej = np.eye(k)[i] * step[i], np.eye(k)[j] * step[j]
-            H[i, j] = (f(x + ei + ej) - f(x + ei - ej) - f(x - ei + ej) + f(x - ei - ej)) / (4 * step[i] * step[j])
-    return H
-
-
-H = hessian(nlogL, opt.x)
-ml_se = np.sqrt(np.diag(np.linalg.inv(H)))
 names = ["beta1", "beta2", "beta3", "theta", "sigma2"]
-print(pd.DataFrame({"estimate": opt.x, "se": ml_se}, index=names))
-print("log-likelihood:", -opt.fun)
-sec7_3_zr = Fit(pd.Series(opt.x, index=names), pd.Series(ml_se, index=names), nobs=len(Y))
-sec7_3_zr_ll = -opt.fun
+# Stata: ml model lf kzzr (xb: lY = lK lL) /theta /sigma2 ; ml maximize
+zr = sp.mle(loglik, dict(zip(names, par0)), data=eqd)
+print(zr.summary())
+sec7_3_zr = zr
+sec7_3_zr_ll = zr.diagnostics["log_likelihood"]

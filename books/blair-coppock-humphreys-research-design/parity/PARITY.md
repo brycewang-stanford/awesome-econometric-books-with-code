@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**157 ✅ · 0 ⚠️ · 0 ❌**
+**162 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_what_is_a_design
 
@@ -61,6 +61,7 @@ relative differences over the terms of the example (constant included).
 | `ex9_6_d2_weighted` | Fit | 6 | 6.5e-16 | 0 |  | ✅ |  |
 | `ex9_6` | EconometricResults | 2 | 5.6e-16 | 7.0e-16 | 100 | ✅ |  |
 | `ex9_7_obs` | Fit | 1 | 6.9e-13 | 6.6e-14 | 8375 | ✅ |  |
+| `ex9_7_p` | Fit | 3 | 2.8e-12 | 0 |  | ✅ |  |
 | `ex9_7_ri` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_7_ri_sd` | scalar | 1 | 9.6e-14 |  |  | ✅ |  |
 
@@ -184,7 +185,7 @@ relative differences over the terms of the example (constant included).
 | `ex18_3_dim` | Fit | 6 | 2.7e-13 | 0 |  | ✅ |  |
 | `ex18_3_ols` | Fit | 6 | 7.1e-13 | 0 |  | ✅ |  |
 | `ex18_3_lin` | Fit | 6 | 1.6e-13 | 0 |  | ✅ |  |
-| `ex18_4` | Fit | 1 | 1.3e-15 | 6.6e-16 | 500 | ✅ |  |
+| `ex18_4` | CausalResult | 1 | 1.3e-15 | 6.6e-16 | 500 | ✅ |  |
 | `ex18_4_diag` | Fit | 6 | 1.6e-12 | 0 |  | ✅ |  |
 | `ex18_5` | EconometricResults | 2 | 3.7e-15 | 2.2e-15 | 300 | ✅ |  |
 | `ex18_5_diag` | Fit | 6 | 2.5e-15 | 0 |  | ✅ |  |
@@ -216,6 +217,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
+| `ex19_2` | EconometricResults | 3 | 1.8e-08 | 5.1e-08 | 200 | ✅ |  |
+| `ex19_2_k_diag` | Fit | 6 | 3.5e-07 | 0 |  | ✅ |  |
+| `ex19_2_d_diag` | Fit | 6 | 2.1e-06 | 0 |  | ✅ |  |
+| `ex19_2_a_diag` | Fit | 6 | 4.1e-07 | 0 |  | ✅ |  |
 | `ex19_3_tau0_reml` | Fit | 7 | 6.7e-05 | 0 |  | ✅ |  |
 | `ex19_3_tau0_fe` | Fit | 7 | 2.7e-15 | 0 |  | ✅ |  |
 | `ex19_3_tau1_reml` | Fit | 7 | 1.4e-08 | 0 |  | ✅ |  |

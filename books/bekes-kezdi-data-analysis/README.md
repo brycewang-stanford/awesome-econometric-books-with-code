@@ -12,7 +12,7 @@ copied to [`original/`](original/)); where a case study has only R or Python
 code (most of Chapters 15–17), the do-file in [`stata/`](stata/) was written
 for this port.
 
-**Parity with Stata: 385 of 393 results identical, 3 within 1e-2, 5 differ (all in Chapter 24's synthetic control: Stata's `synth, nested` stops at a worse optimum, and `sp.synth`'s regression-based V mishandles collinear predictors, problem A1).** Full report:
+**Parity with Stata (StatsPAI 1.48.0): 391 of 396 results identical, 2 within 1e-2, 3 differ (all in Chapter 24's synthetic control: Stata's `synth, nested` stops at a worse optimum of the same objective; with V from a regression or fixed by `customV()`, the weights agree).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -48,7 +48,7 @@ a split differ from the book's.
 | 4 | [Comparison and correlation (management quality and firm size)](ch04_comparison_correlation.py) | [ipynb](notebooks/ch04_comparison_correlation.ipynb) | [do](stata/ch04.do) | 12/12 ✅ |
 | 5 | [Generalizing from data (stock-market losses; repeated samples, bootstrap)](ch05_generalizing_from_data.py) | [ipynb](notebooks/ch05_generalizing_from_data.ipynb) | [do](stata/ch05.do) | 6/6 ✅ |
 | 6 | [Testing hypotheses (online vs offline prices; stock-market loss)](ch06_testing_hypotheses.py) | [ipynb](notebooks/ch06_testing_hypotheses.ipynb) | [do](stata/ch06.do) | 10/10 ✅ |
-| 7 | [Simple regression (hotel prices and distance; OLS simulation)](ch07_simple_regression.py) | [ipynb](notebooks/ch07_simple_regression.ipynb) | [do](stata/ch07.do) | 13/13 ✅ |
+| 7 | [Simple regression (hotel prices and distance; OLS simulation)](ch07_simple_regression.py) | [ipynb](notebooks/ch07_simple_regression.ipynb) | [do](stata/ch07.do) | 14/14 ✅ |
 | 8 | [Complicated patterns and messy data (hotels; life expectancy and income; measurement error)](ch08_complicated_patterns.py) | [ipynb](notebooks/ch08_complicated_patterns.ipynb) | [do](stata/ch08.do) | 22/22 ✅ |
 | 9 | [Generalizing regression results (gender and age differences in earnings; hotels across cities and dates)](ch09_generalizing_results.py) | [ipynb](notebooks/ch09_generalizing_results.ipynb) | [do](stata/ch09.do) | 34/34 ✅ |
 | 10 | [Multiple regression (gender gap; hotels)](ch10_multiple_regression.py) | [ipynb](notebooks/ch10_multiple_regression.ipynb) | [do](stata/ch10.do) | 27/27 ✅ |
@@ -58,13 +58,13 @@ a split differ from the book's.
 | 14 | [Model building for prediction (used cars, log price; Airbnb Hackney)](ch14_model_building_for_prediction.py) | [ipynb](notebooks/ch14_model_building_for_prediction.ipynb) | [do](stata/ch14.do) | 31/31 ✅ |
 | 15 | [Regression trees — linear benchmarks only (used cars)](ch15_regression_trees.py) | [ipynb](notebooks/ch15_regression_trees.ipynb) | [do](stata/ch15.do) | 6/6 ✅ |
 | 17 | [Probability prediction and classification (firm exit)](ch17_probability_prediction.py) | [ipynb](notebooks/ch17_probability_prediction.ipynb) | [do](stata/ch17.do) | 11/11 ✅ |
-| 18 | [Forecasting from time series (swimming pool tickets; Case–Shiller LA)](ch18_forecasting_from_time_series.py) | [ipynb](notebooks/ch18_forecasting_from_time_series.ipynb) | [do](stata/ch18.do) | 7 ✅ · 2 ⚠️ |
+| 18 | [Forecasting from time series (swimming pool tickets; Case–Shiller LA)](ch18_forecasting_from_time_series.py) | [ipynb](notebooks/ch18_forecasting_from_time_series.ipynb) | [do](stata/ch18.do) | 8 ✅ · 1 ⚠️ |
 | 19 | [A framework for causal analysis (food and health)](ch19_framework_for_causal_analysis.py) | [ipynb](notebooks/ch19_framework_for_causal_analysis.ipynb) | [do](stata/ch19.do) | 7/7 ✅ |
 | 20 | [Experiments (working from home; A/B test, power)](ch20_designing_and_analyzing_experiments.py) | [ipynb](notebooks/ch20_designing_and_analyzing_experiments.ipynb) | [do](stata/ch20.do) | 33/33 ✅ |
 | 21 | [Regression and matching (founder/family ownership and management quality)](ch21_regression_and_matching_with_observational_data.py) | [ipynb](notebooks/ch21_regression_and_matching_with_observational_data.ipynb) | [do](stata/ch21.do) | 9/9 ✅ |
 | 22 | [Difference in differences (AA–US Airways merger and prices)](ch22_difference_in_differences.py) | [ipynb](notebooks/ch22_difference_in_differences.ipynb) | [do](stata/ch22.do) | 22/22 ✅ |
 | 23 | [Panel data: FE, FD (immunization and child survival; Asian import demand)](ch23_methods_for_panel_data.py) | [ipynb](notebooks/ch23_methods_for_panel_data.ipynb) | [do](stata/ch23.do) | 25/25 ✅ |
-| 24 | [Control groups: event study, synthetic control (football managers; Haiti earthquake)](ch24_appropriate_control_groups_for_panel_data.py) | [ipynb](notebooks/ch24_appropriate_control_groups_for_panel_data.ipynb) | [do](stata/ch24.do) | 18 ✅ · 1 ⚠️ · 5 ❌ |
+| 24 | [Control groups: event study, synthetic control (football managers; Haiti earthquake)](ch24_appropriate_control_groups_for_panel_data.py) | [ipynb](notebooks/ch24_appropriate_control_groups_for_panel_data.ipynb) | [do](stata/ch24.do) | 22 ✅ · 1 ⚠️ · 3 ❌ |
 
 Chapter 1 (data collection) has no estimates; Chapter 16 (random forests and
 boosting on Airbnb London) is not ported: StatsPAI has no random forest or
@@ -77,7 +77,7 @@ deterministic and can be matched exactly:
 |---:|---|---|
 | 13 | OLS models M1–M5, BIC, prediction intervals, 4-fold CV (the authors' `crossfold` replaced by a loop) | — |
 | 14 | OLS models and their fit statistics, 5-fold CV, holdout prediction intervals, the LASSO of the R code (`glmnet`, λ = 0.05–1, `sp.glmnet(cv=True, foldid=)` with the shared folds; Stata `lasso` on the same design matrix) (used cars; Airbnb Hackney) | the do-file's `cvlasso` (lassopack), whose penalty comes from its own random inner folds |
-| 15 | the sample, the 70/30 split, the three linear benchmarks' test RMSE | CART (`rpart`) and lowess: no StatsPAI estimator, no built-in Stata one |
+| 15 | the sample, the 70/30 split, the three linear benchmarks' test RMSE | CART (`rpart`): no StatsPAI estimator, no built-in Stata one; the R `loess` benchmark: `sp.lowess` is `lowess`, not `loess`, and Stata has no `loess` |
 | 16 | — | random forest, GBM (see above) |
 | 17 | OLS and logit X1–X5, marginal effects, 5-fold CV, RMSE, AUC, ROC points, the loss-minimizing threshold, confusion tables | logit LASSO (`glmnet`), classification tree, random forest |
 | 18 | OLS with seasonal dummies, ARIMA and VAR forecasts, leave-one-year-out CV, holdout RMSE | `prophet` |
@@ -94,10 +94,8 @@ Not covered anywhere: graphs (the numbers behind them are compared),
 | `i.x`, `a##b`, `c.x#i.g` | `bkfit.fvdesign` | builds the same dummies and products, drops the same base levels |
 | `L.x`, `D.x`, `F.x` under `xtset` | `bkfit.tslag` | the value k periods earlier in the same unit, missing when that period is absent (not the previous row) |
 | `xtile`, `centile`, `pctile` | `bkfit.xtile`, `bkfit.stata_pctile` | Stata's definitions of the cut points |
-| `areg y x, absorb(c) cluster(c)` | `sp.regress(... + C(c), cluster="c")` | `sp.feols("y ~ x \| c")` follows fixest's small-sample factor, 3.7% smaller SEs (problem B1) |
+| `areg y x, absorb(c) cluster(c)` | `sp.regress(... + C(c), cluster="c")` | `sp.feols("y ~ x \| c")` follows fixest's small-sample factor, 3.7% smaller SEs; `ssc={"k_fixef": "full"}` gives areg's but needs the optional pyfixest engine |
 | `synth ..., nested` | `sp.synth(..., v_method="nested")` | Stata stops at a worse local optimum (pre-2010 RMSPE 0.0843 vs 0.0679) |
 | `logit ..., asis` / R `glm` | `sp.logit(..., perfect_prediction="keep")` | keeps quasi-separated dummies, as the authors' R code does |
-| `fcast compute` after `var ..., exog()` | recursion on `sp.var(...).params` | `forecast()` takes no exogenous values (problem C1) |
-| `regress` with ~800 interaction dummies (Ch. 21) | `sp.regress` on the design with the control dummies doubled | `sp.regress`'s design check compares every 0/1 regressor with every product of two others, cubic in their number (hours here); doubled controls are not 0/1, and the reported coefficient is unchanged (problem D1) |
 | `set type double` | float64 throughout | the do-files store every generated variable as double |
 | `return` (a variable) | `ret` | `return` cannot appear in a formula |

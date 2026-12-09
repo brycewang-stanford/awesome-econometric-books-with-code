@@ -148,6 +148,5 @@ plt.show()
 # ```
 
 # %%
-ex14_7 = sp.feols("lwage ~ expersq + union + married + hours | nr + year", data,
-                  vcov={"CL": "nr+year"})
+ex14_7 = sp.feols("lwage ~ expersq + union + married + hours | nr + year", data, vcov="twoway")
 print(ex14_7.summary())

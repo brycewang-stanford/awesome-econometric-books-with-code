@@ -151,8 +151,8 @@ print(pd.DataFrame({"degree": sec5_2_flo_degree.params.values, "closeness (W-F)"
 #
 # R: the directed network of who follows whom among 91 senators; in- and
 # out-degree (the three senators with the most of each), closeness along
-# incoming and outgoing paths (StatsPAI's closeness follows out-ties, so the
-# incoming version is computed on the transposed network), betweenness
+# incoming and outgoing paths (`sp.closeness_centrality(mode="in")` and
+# `mode="out"`), betweenness
 # along directed paths and with the ties taken as undirected, and
 # PageRank. Directed betweenness and PageRank equal igraph's (the book's).
 # The undirected betweenness does not: the book's
@@ -178,8 +178,8 @@ sec5_2_tw_indegree = series(senator.indegree, "v")
 sec5_2_tw_outdegree = series(senator.outdegree, "v")
 print(senator.sort_values("indegree", ascending=False, kind="stable").head(3))
 print(senator.sort_values("outdegree", ascending=False, kind="stable").head(3))
-sec5_2_tw_close_out = series(sp.closeness_centrality(gd), "v")
-sec5_2_tw_close_in = series(sp.closeness_centrality(sp.network_graph(A.T, directed=True)), "v")
+sec5_2_tw_close_out = series(sp.closeness_centrality(gd, mode="out"), "v")
+sec5_2_tw_close_in = series(sp.closeness_centrality(gd, mode="in"), "v")
 sec5_2_tw_btw_directed = series(sp.betweenness_centrality(gd, normalized=False), "v")
 gu = sp.network_graph(np.maximum(A, A.T))
 sec5_2_tw_btw_undirected = series(sp.betweenness_centrality(gu, normalized=False), "v")

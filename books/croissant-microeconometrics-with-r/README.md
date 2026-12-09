@@ -14,8 +14,8 @@ chunk that produces an estimate, a test or a number is redone here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 285 of 293 results identical, 8 within 1e-2, none
-that differ.** Compared:
+**Parity with Stata (StatsPAI 1.48.0): 291 of 295 results identical, 4
+within 1e-2, none that differ.** Compared:
 
 - OLS, constrained least squares and SUR; WLS and GLS; HC and cluster
   standard errors; Breusch–Pagan tests;
@@ -24,7 +24,8 @@ that differ.** Compared:
 - IV, GMM and 3SLS; within and first-difference estimators;
 - RD (`rdrobust`, `rddensity`), DiD and matching;
 - probit, logit and ordered logit; IV probit;
-- tobit, two-part and Heckman models;
+- tobit, heteroscedastic tobit, two-part and Heckman models; exogeneity
+  tests of the control-function tobit;
 - Poisson, negative binomial (NB1 and NB2), hurdle, zero-inflated and IV
   Poisson models;
 - Kaplan–Meier, the log-rank test, AFT, Cox and frailty models, and
@@ -33,20 +34,18 @@ that differ.** Compared:
 
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
-The eight ⚠️, each explained in the report:
+The four ⚠️, each explained in the report:
 
-- **Tobit standard errors (§11.3, three models).** `sp.tobit` takes its
-  standard errors from a finite-difference Hessian, and the step does not
-  scale with the regressors. The gap with Stata is at most 0.8%. The
-  script also computes the Hessian with steps scaled to the parameters,
-  and that version reproduces Stata exactly.
 - **IV Poisson GMM (§12.4, two models).** `sp.ivpoisson` and
   `ivpoisson gmm, multiplicative` stop at points that differ by up to
-  1.2e-3. Rescaling does not move either result.
-- **Convergence tolerance (§10.5, §12.3, §14.3).** These are:
-  - the ML IV probit;
-  - the hurdle model's zero part, where `workschl` is quasi-separated;
-  - the Wald test of the nested logit's dissimilarity parameter.
+  4e-4 (one-step) and 1.2e-3 (two-step). Rescaling the instruments does
+  not move either result, and the cause is not found.
+- **Hurdle model (§12.3).** In the zero part `workschl` is
+  quasi-separated: its coefficient diverges, each program stops it at a
+  different large value, and the other coefficients move by up to 9e-4.
+- **Nested logit (§14.3).** The likelihood is flat in the dissimilarity
+  parameter: `sp.nlogit` stops at λ = 0.461881 and Stata at 0.461892, so
+  the Wald test of λ = 1 is 23.5736 against 23.5704.
 
 ## Run it
 
@@ -96,8 +95,8 @@ the helpers in [`stata/`](stata/):
 | 7 | [Endogeneity](ch07_endogeneity.py) | IV and ILS, slave trade and development (2SLS, GMM, diagnostics), watermelon 3SLS, twins fixed effects | [ipynb](notebooks/ch07_endogeneity.ipynb) | [do](stata/ch07.do) | 30/30 ✅ |
 | 8 | [Treatment effects](ch08_treateff.py) | Afghan schools experiment, PACES IV, probation RD (`rdrobust`, `rddensity`), fuzzy RD, car thefts DiD, Napster, matching | [ipynb](notebooks/ch08_treateff.ipynb) | [do](stata/ch08.do) | 25/25 ✅ |
 | 9 | [Spatial data](ch09_spatial.py) | Louisiana county growth, Solow model with restrictions | [ipynb](notebooks/ch09_spatial.ipynb) | [do](stata/ch09.do) | 6/6 ✅ |
-| 10 | [Binomial models](ch10_binomial.py) | LPM, probit, logit; deviance; four variance estimators; conditional moment tests; IV probit (min χ², ML, two-step); ordered logit | [ipynb](notebooks/ch10_binomial.ipynb) | [do](stata/ch10.do) | 23 ✅ · 1 ⚠️ |
-| 11 | [Censored and truncated models](ch11_tobit.py) | charitable giving (tobit, two-step, conditional moment tests), food and portfolio shares (heteroscedastic tobit), trade-protection control function, Heckman | [ipynb](notebooks/ch11_tobit.ipynb) | [do](stata/ch11.do) | 18 ✅ · 3 ⚠️ |
+| 10 | [Binomial models](ch10_binomial.py) | LPM, probit, logit; deviance; four variance estimators; conditional moment tests; IV probit (min χ², ML, two-step); ordered logit | [ipynb](notebooks/ch10_binomial.ipynb) | [do](stata/ch10.do) | 24/24 ✅ |
+| 11 | [Censored and truncated models](ch11_tobit.py) | charitable giving (tobit, two-step, conditional moment tests), food and portfolio shares (heteroscedastic tobit), trade-protection control function and exogeneity tests, Heckman | [ipynb](notebooks/ch11_tobit.ipynb) | [do](stata/ch11.do) | 23/23 ✅ |
 | 12 | [Count data](ch12_count.py) | nine Poisson fits and dispersion, quasi-Poisson, NB1/NB2, hurdle, ZIP/ZINB, IV Poisson (GMM) | [ipynb](notebooks/ch12_count.ipynb) | [do](stata/ch12.do) | 34 ✅ · 3 ⚠️ |
 | 13 | [Duration models](ch13_duration.py) | Kaplan–Meier and log-rank, exponential/Weibull/log-normal/log-logistic AFT, Cox, gamma frailty, Kakadu interval regression | [ipynb](notebooks/ch13_duration.ipynb) | [do](stata/ch13.do) | 17/17 ✅ |
 | 14 | [Random utility models](ch14_rum.py) | Toronto–Montreal mode choice (multinomial logit, surplus, value of time), telephone nested logit, Dutch railways willingness to pay | [ipynb](notebooks/ch14_rum.ipynb) | [do](stata/ch14.do) | 8 ✅ · 1 ⚠️ |
@@ -123,11 +122,14 @@ Not covered:
   - the sampling-distribution figures;
   - the Monte Carlo of §7.2;
   - the Vuong test example of §5.
-- **No StatsPAI counterpart:**
-  - `cmtest` after the duration models and `cmtest(test = "reset")` after the probit;
-  - the SCLS trimmed estimator and `endogtest`;
+- **No StatsPAI 1.48.0 counterpart:**
+  - `cmtest` after the duration models and `cmtest(test = "reset")` after
+    the probit (`sp.cmtest` takes probit and tobit fits, without a RESET
+    form);
   - the heteroscedastic logit (§14.2);
-  - the Weibull interval regression (§13.6).
+  - the Weibull interval regression (§13.6; Stata has `stintreg`).
+- **No Stata counterpart:** the SCLS trimmed estimator of §11.2
+  (`sp.tobit(method="scls")` has it).
 - **Another implementation would not give the same numbers:**
   - `MatchIt` and `tidysynth` (the Basque synthetic control, §8);
   - the mixed logit models (§14.4), whose results depend on the
@@ -145,8 +147,9 @@ Not covered:
 | R | StatsPAI | Why |
 |---|---|---|
 | `micsr::binomreg`, `ordreg` | `sp.probit`, `sp.logit`, `sp.ologit` | |
-| `micsr::tobit1`, `AER::tobit` | `sp.tobit` (+ `tobit_vcov` in ch11) | `sp.tobit` stores no covariance matrix, so `sp.test` refuses joint tests |
-| heteroscedastic tobit (`tobit1(scedas = )`) | `scipy.optimize` | no StatsPAI counterpart (Stata: `intreg, het()`) |
+| `micsr::tobit1`, `AER::tobit` | `sp.tobit` | |
+| `endogtest(model = "tobit")`, `waldtest()` | `sp.test` after `sp.tobit` | `endogtest` uses the expected information, `sp.test` and Stata `test` the observed one |
+| heteroscedastic tobit (`crch`) | `sp.intreg(het=)` | the two-limit tobit is an interval regression with open bounds at 0 and 1 (Stata `intreg, het()`) |
 | `glm(family = poisson / quasipoisson)`, `MASS::glm.nb` | `sp.poisson`, `sp.nbreg` | |
 | `countreg::hurdle`, `zeroinfl` | `sp.cloglog` + `sp.hurdle`, `sp.zip_model`, `sp.zinb` | `sp.cloglog` does not drop a quasi-separated regressor |
 | `micsr::expreg(method = "iv"/"gmm")` | `sp.ivpoisson(errors = "multiplicative")` | |
@@ -154,7 +157,7 @@ Not covered:
 | `survreg`, `coxph`, `weibreg(mixing = TRUE)` | `sp.survreg`, `sp.cox`, `sp.survreg(frailty = "gamma")` | |
 | `mlogit` (conditional / multinomial) | `sp.clogit` on long data | constants and interactions with individual variables are built by hand |
 | `mlogit(nests = )` | `sp.nlogit` | its N is the number of choice situations |
-| `plm(model = "random", random.method = "walhus")` | by hand | no Wallace–Hussain estimator in StatsPAI |
+| `plm(model = "random", random.method = "walhus")` | `sp.panel(method="re", random_method="walhus")` | Stata has no Wallace–Hussain option: the do-file quasi-demeans the data by hand |
 | `pglm(family = gaussian)` (ML random effects) | `sp.mixed(method="ml")` | identical to `xtreg, mle` |
 | `micsr::cmtest()` after probit and tobit | `sp.cmtest` | Stata has no command: the do-files compute the tests in Mata ([`mx_cmtest.do`](stata/mx_cmtest.do)); identical (and to `micsr` to 1e-10) |
 | `vcovCL(type = "HC0")` | `sp.regress(cluster = )` × (G−1)/G·(N−K)/(N−1) | no CR0 option |

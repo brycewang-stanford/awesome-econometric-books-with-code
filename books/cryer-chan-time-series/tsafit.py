@@ -68,20 +68,21 @@ def ccf_fit(x, y, lags: int) -> Fit:
     return Fit(pd.Series(tab["xcorr"].to_numpy(float), index=names), pd.Series(0.0, index=names))
 
 
-def arima_fit(r, exog=(), lost: int = 0) -> Fit:
+def arima_fit(r, exog=(), lost: int = 0, variance: bool = False) -> Fit:
     """ARIMA estimates in the order of Stata's e(b): regressors, AR, MA,
     seasonal AR, seasonal MA, sigma; the constant last. ``lost`` is the
     number of observations differencing removes (Stata's e(N) counts the
-    differenced series)."""
+    differenced series). ``variance=True`` reports sigma2 (``sig2``), as
+    Stata's ``arima, condition`` does."""
     p, s = r.params, r.std_errors
     keys = list(p.index)
     arma = ([k for k in keys if k.startswith("ar.L")] + [k for k in keys if k.startswith("ma.L")]
             + [k for k in keys if k.startswith("ar.S")] + [k for k in keys if k.startswith("ma.S")])
     sig = float(np.sqrt(p["sigma2"]))
     const = next((k for k in ("const", "drift", "intercept") if k in keys), None)
-    names = list(exog) + arma + ["sig"] + (["const"] if const else [])
-    b = [p[k] for k in exog] + [p[k] for k in arma] + [sig] + ([p[const]] if const else [])
-    se = ([s[k] for k in exog] + [s[k] for k in arma] + [s["sigma2"] / (2 * sig)]
+    names = list(exog) + arma + ["sig2" if variance else "sig"] + (["const"] if const else [])
+    b = [p[k] for k in exog] + [p[k] for k in arma] + [p["sigma2"] if variance else sig] + ([p[const]] if const else [])
+    se = ([s[k] for k in exog] + [s[k] for k in arma] + [s["sigma2"] if variance else s["sigma2"] / (2 * sig)]
           + ([s[const]] if const else []))
     return Fit(pd.Series(b, index=names), pd.Series(se, index=names), nobs=int(r.n) - lost)
 
@@ -97,20 +98,12 @@ def forecast_fit(r, h: int, exog=None, se: bool = True) -> Fit:
 
 
 def yule_walker(x, p: int) -> Fit:
-    """R's ``ar(x, order.max=p, AIC=FALSE, method="yw")``: the Yule-Walker
-    equations solved from ``sp.corrgram``'s autocorrelations (ar1..arp), and
-    ``var.pred = c0 prod(1 - pacf^2) n / (n - p - 1)``."""
+    """R's ``ar(x, order.max=p, AIC=FALSE, method="yw")``, ``sp.ar_yw``: the
+    coefficients ar1..arp and ``var.pred = c0 prod(1 - pacf^2) n / (n - p - 1)``."""
     import statspai as sp
 
-    x = np.asarray(x, float)
-    n = len(x)
-    cg = sp.corrgram(x, lags=p, pac="yw")
-    rho = np.r_[1.0, cg["AC"].to_numpy()]
-    R = np.array([[rho[abs(i - j)] for j in range(p)] for i in range(p)])
-    phi = np.linalg.solve(R, rho[1:])
-    c0 = np.mean((x - x.mean()) ** 2)
-    var_pred = c0 * np.prod(1 - cg["PAC"].to_numpy() ** 2) * n / (n - p - 1)
-    return join(vector("ar", phi), scalars(var_pred=var_pred))
+    r = sp.ar_yw(np.asarray(x, float), order_max=p, aic=False)
+    return join(vector("ar", r.params.to_numpy()), scalars(var_pred=r.var_pred))
 
 
 def lb_fit(x, lags, model_df: int = 0) -> Fit:
@@ -131,18 +124,22 @@ def spec_fit(r, scale: float = 1.0, df: bool = True) -> Fit:
     return join(f, scalars(df=r.df)) if df else f
 
 
-def arch_fit(r) -> Fit:
-    """An ``sp.garch`` result in the order of ``stata/parch.ado``: the mean
-    (``_cons``), then ``ARCH_arch<k>``, ``ARCH_garch<k>`` and the variance
-    constant (``_cons`` when the model has no mean, as Stata's first
-    equation is then ARCH; otherwise ``ARCH_cons``)."""
+def arch_fit(r, exog=()) -> Fit:
+    """An ``sp.garch`` result in the order of ``stata/parch.ado``: the
+    regressors of the mean (``exog``) and its constant (``_cons``), the AR
+    terms of the disturbance (``ARMA_ar<k>``), then ``ARCH_arch<k>``,
+    ``ARCH_garch<k>`` and the variance constant (``_cons`` when the model has
+    no mean equation, as Stata's first equation is then ARCH; otherwise
+    ``ARCH_cons``)."""
     p, s = r.params, r.std_errors
-    out = []
+    out = [(k, p[k], s[k]) for k in exog]
     if "mu" in p.index:
         out.append(("_cons", p["mu"], s["mu"]))
+    out += [(f"ARMA_ar{k[3:-1]}", p[k], s[k]) for k in p.index if k.startswith("ar[")]
     out += [(f"ARCH_arch{k[6:-1]}", p[k], s[k]) for k in p.index if k.startswith("alpha[")]
     out += [(f"ARCH_garch{k[5:-1]}", p[k], s[k]) for k in p.index if k.startswith("beta[")]
-    out.append(("ARCH_cons" if "mu" in p.index else "_cons", p["omega"], s["omega"]))
+    mean_eq = "mu" in p.index or len(exog) > 0
+    out.append(("ARCH_cons" if mean_eq else "_cons", p["omega"], s["omega"]))
     names = [o[0] for o in out]
     return Fit(pd.Series([float(o[1]) for o in out], index=names),
                pd.Series([float(o[2]) for o in out], index=names), nobs=int(r.n))
@@ -157,3 +154,11 @@ def moments(x) -> Fit:
     sk = np.mean(d**3) / m2**1.5
     ku = np.mean(d**4) / m2**2 - 3
     return scalars(skewness=sk, kurtosis=ku, jb=len(x) * (sk**2 / 6 + ku**2 / 24))
+
+
+def boxcox_fit(r) -> Fit:
+    """An ``sp.boxcox_ar`` result in the order of ``stata/pboxcox.ado``: the
+    profile log likelihood on the grid (ll1..ll41), the maximising lambda,
+    the 95% interval and the highest AR order searched."""
+    return join(vector("ll", r.loglik.to_numpy(float)),
+                scalars(mle=r.mle, ci_lo=r.ci[0], ci_hi=r.ci[1], order_max=r.order_max))

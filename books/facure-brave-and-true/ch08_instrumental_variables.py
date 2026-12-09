@@ -109,7 +109,7 @@ def parse(model, exog="years_of_schooling"):
 
 def endog_last(r, endog="years_of_schooling"):
     """The coefficients with the instrumented regressor last, as Stata lists
-    them here (StatsPAI after 1.47.0 puts it right after the constant)."""
+    them here (StatsPAI 1.48.0 puts it right after the constant)."""
     idx = [t for t in r.params.index if t != endog] + [endog]
     return Fit(pd.Series(r.params)[idx], pd.Series(r.std_errors)[idx], int(r.nobs))
 

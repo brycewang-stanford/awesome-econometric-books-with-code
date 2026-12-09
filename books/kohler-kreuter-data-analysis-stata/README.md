@@ -10,7 +10,7 @@ The book's examples are re-run with
 reading and reshaping data) and checked against Stata 18, one number at a
 time.
 
-**Parity with Stata: 156 of 156 results identical (relative difference
+**Parity with Stata: 157 of 157 results identical (relative difference
 ≤ 1e-4; most agree to 1e-12).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -44,7 +44,7 @@ the book's example numbers.
 | 3 | [The grammar of Stata (if, by, weights)](ch03_grammar.py) | [ipynb](notebooks/ch03_grammar.ipynb) | [do](stata/ch03.do) | 8/8 ✅ |
 | 4 | [General comments on the statistical commands](ch04_statistical_commands.py) | [ipynb](notebooks/ch04_statistical_commands.ipynb) | [do](stata/ch04.do) | 7/7 ✅ |
 | 5 | [Creating and changing variables](ch05_variables.py) | [ipynb](notebooks/ch05_variables.ipynb) | [do](stata/ch05.do) | 2/2 ✅ |
-| 7 | [Describing and comparing distributions](ch07_distributions.py) | [ipynb](notebooks/ch07_distributions.ipynb) | [do](stata/ch07.do) | 12/12 ✅ |
+| 7 | [Describing and comparing distributions](ch07_distributions.py) | [ipynb](notebooks/ch07_distributions.ipynb) | [do](stata/ch07.do) | 13/13 ✅ |
 | 8 | [Statistical inference](ch08_inference.py) | [ipynb](notebooks/ch08_inference.ipynb) | [do](stata/ch08.do) | 18/18 ✅ |
 | 9 | [Introduction to linear regression](ch09_linear_regression.py) | [ipynb](notebooks/ch09_linear_regression.ipynb) | [do](stata/ch09.do) | 49/49 ✅ |
 | 10 | [Regression models for categorical dependent variables](ch10_categorical.py) | [ipynb](notebooks/ch10_categorical.ipynb) | [do](stata/ch10.do) | 25/25 ✅ |
@@ -64,10 +64,10 @@ Notes on the comparison:
   `sp.estat(m, "ovtest")` follow R's defaults; the scripts pass
   `variables="fitted", version="normal"` and `powers=4` to get Stata's.
   `sp.kdensity`'s `"epanechnikov"` kernel is Stata's `epan2`; Stata's
-  default kernel is reproduced with the bandwidth multiplied by √5.
-  `sp.mlogit(base=)` is an index into the sorted outcomes (`base=0` is
-  Stata's `baseoutcome(1)` here). `sp.sumstats` has no frequency weights,
-  so `[fweight=]` is reproduced on expanded rows.
+  default kernel is `kernel="epan"`. `sp.mlogit(base=)` is an index into
+  the sorted outcomes; `base_value=1` is Stata's `baseoutcome(1)`.
+  `sp.sumstats` reads weights as analytic unless
+  `weights_as="frequency"` (Stata's `[fweight=]`).
 - **The authors' `ml_step1.do`** compares the float variable `yedu` with
   the double values `levelsof` writes, so the split `yedu == 16.1` never
   matches and gets R² = 0 (it should be 0.0128). The reference do-file
@@ -77,7 +77,8 @@ Notes on the comparison:
   (`i = 5, 15, ..., 995`).
 
 Not covered: the figures (`gr*.do`, `rplot.do`, `grols.do` and the box
-plots, histograms and quantile plots of Chapters 6–7); the sampling
+plots and quantile plots of Chapters 6–7; the bins of a histogram are
+compared, `sp.histogram` against `twoway__histogram_gen`); the sampling
 simulations `ansamples.do` (needs the SSC command `gsample`) and `grci.do`,
 which draw figures only; `import excel`, `import spss` and `import
 sasxport8` of `popst1.xls/.sav/.v8xpt` (the last two need `pyreadstat`); `crdata1.do`, `crdata2.do` and

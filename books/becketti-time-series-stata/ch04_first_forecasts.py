@@ -13,18 +13,14 @@
 #
 # Becketti, *Introduction to Time Series Using Stata* (rev. ed., 2020),
 # Chapter 4: `forecast-1.do` and `forecast-1a.do` (smoothing forecasts of
-# the unemployment rate), with the Holt–Winters forecasts of log real GDP
-# that `gdp-1.do` and `gdp-4.do` add in Chapter 6. Stata reference:
-# [`stata/ch04.do`](stata/ch04.do).
+# the unemployment rate), `forecast-2b.do` (seasonal Holt–Winters forecasts
+# of the currency component of M1), with the Holt–Winters forecasts of log
+# real GDP that `gdp-1.do` and `gdp-4.do` add in Chapter 6. Stata
+# reference: [`stata/ch04.do`](stata/ch04.do).
 #
-# As in Chapter 3, StatsPAI has no `tssmooth`; the smoothers come from
-# [`bk_smooth.py`](bk_smooth.py).
-#
-# **Not covered.** `forecast-2b.do` forecasts weekly currency with the
-# seasonal Holt–Winters smoother (`tssmooth shwinters`, 52 seasons, three
-# coefficients chosen by Stata's optimiser), which `bk_smooth` does not
-# implement; `forecast-2a.do` only shows the `tsset` error that the
-# duplicated weeks cause.
+# As in Chapter 3, the smoothers are `sp.tssmooth`, Stata's `tssmooth`
+# with its start-up rules. `forecast-2a.do` only shows the `tsset` error
+# that the duplicated weeks cause, and is not run.
 #
 # Original code for this chapter: [`forecast-1.do`](original/forecast-1.do),
 # [`forecast-1a.do`](original/forecast-1a.do),
@@ -36,15 +32,30 @@
 # %%
 import numpy as np
 import pandas as pd
-from bk_data import read_data, tm, tq
-from bk_smooth import dexponential, exponential, hwinters
+import statspai as sp
+from bk_data import mdy, read_data, tm, tq
+from bk_smooth import hwinters
 from bkfit import scalars
 
 f32 = lambda v: np.asarray(v, float).astype("float32").astype(float)
 PARITY_NOTES = {
     k: "coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat"
-    for k in ["sec4_3_gdp1_parms", "sec4_3_gdp1", "sec4_3_gdp4_parms", "sec4_3_gdp4"]
+    for k in ["sec4_3_gdp1_parms", "sec4_3_gdp4_parms"]
 }
+PARITY_NOTES.update({
+    k: "coefficients chosen by optimisation: on the back-test sample the trend coefficient beta sits at its "
+       "bound of 0; sp.tssmooth reaches beta = 0 and a sum of squared one-step errors of 0.0261661, Stata's "
+       "logit-scale search stops at beta = 6.5e-6 with 0.0261664 (penalised 0.0261663), so alpha and gamma differ "
+       "by about 5e-4 and the 500-week forecasts by about 1e-5 (sec4_2_backtest matches)"
+    for k in ["sec4_2_backtest_parms"]
+})
+
+
+def smooth(x, method, **kw):
+    """tssmooth through sp.tssmooth: the new variable and its estimated
+    parameters (`r(alpha)`, `r(beta)`)."""
+    r = sp.tssmooth(np.asarray(x, float), method=method, **kw)
+    return r.smoothed.to_numpy(), r.params
 
 # %% [markdown]
 # ## 4.1 — EWMA, DEWMA and no-change forecasts (`forecast-1.do`, `forecast-1a.do`)
@@ -76,19 +87,19 @@ m = read_data("monthly")
 m = m.dropna(subset=["unrate"]).reset_index(drop=True)
 u = f32(m.unrate)
 N = len(u)
-ewma, _ = exponential(u, 0.9)
+ewma, _ = smooth(u, "exponential", alpha=0.9)
 apr = np.where(np.arange(N) >= 736, ewma[735], np.nan)
 dec = np.where(np.arange(N) >= 744, ewma[743], np.nan)
 oneewma = f32(ewma) - u
 onenoch = np.r_[np.nan, u[:-1] - u[1:]]
 k_apr = int((m.date < tm(2009, 5)).sum())
 k_dec = int((m.date < tm(2010, 1)).sum())
-d_apr = dexponential(u[:k_apr], 0.5, forecast=35)[0][k_apr:]
-d_dec = dexponential(u[:k_dec], 0.5, forecast=27)[0][k_dec:]
-dewma, _ = dexponential(u, 0.5)
+d_apr = smooth(u[:k_apr], "dexponential", alpha=0.5, forecast=35)[0][k_apr:]
+d_dec = smooth(u[:k_dec], "dexponential", alpha=0.5, forecast=27)[0][k_dec:]
+dewma, _ = smooth(u, "dexponential", alpha=0.5)
 onedewma = f32(dewma) - u
-h_apr = hwinters(u[:k_apr], 0.8, 0.3, forecast=35)[0][k_apr:]
-h_dec = hwinters(u[:k_dec], 0.8, 0.3, forecast=27)[0][k_dec:]
+h_apr = smooth(u[:k_apr], "hwinters", alpha=0.8, beta=0.3, forecast=35)[0][k_apr:]
+h_dec = smooth(u[:k_dec], "hwinters", alpha=0.8, beta=0.3, forecast=27)[0][k_dec:]
 
 
 def err_stats(e):
@@ -111,22 +122,80 @@ sec4_1_tenth = scalars(**{f"{k}_{s}": getattr(pd.Series(v), s)() for k, v in ten
 print(sec4_1_rmse.params.round(4))
 
 # %% [markdown]
-# ## 4.2 — Holt–Winters forecasts of GDP (`gdp-1.do`, `gdp-4.do`)
+# ## 4.2 — Seasonal Holt–Winters forecasts of currency (`forecast-2b.do`)
+#
+# ```stata
+# use currcomp
+# generate lcc = log(currcomp)
+# generate wdate = wofd(date)
+# drop if wdate==wdate[_n-1]
+# tsset wdate, weekly
+# tssmooth shwinters shw = lcc, forecast(104)
+# tssmooth shwinters backtest = lcc if wdate<=tw(2000w17), forecast(500)
+# ```
+#
+# Stata's weeks (`wofd`) put the last 8 or 9 days of a year in week 52, so
+# a few years have two observations in that week; the book keeps the first.
+# With 52 seasons (`period=52`), the seasonal model is multiplicative and
+# its start values come from the first half of the years (`samp0`), as in
+# Stata. The three coefficients are chosen by minimising the sum of squared
+# one-step forecast errors; the reference run uses tight tolerances for the
+# full sample.
+
+# %%
+cc = read_data("currcomp")
+doy = cc.date - np.array([mdy(1, 1, int(y)) for y in cc.year])
+cc["wdate"] = 52 * (cc.year - 1960) + np.minimum(doy // 7, 51)   # Stata's wofd()
+cc = cc[cc.wdate != cc.wdate.shift()].reset_index(drop=True)
+lcc = f32(np.log(cc.currcomp))
+shw_fit = sp.tssmooth(lcc, method="shwinters", period=52, forecast=104)
+shw = f32(shw_fit.smoothed)
+T = len(lcc)
+p = shw_fit.params
+sec4_2_shw_parms = scalars(a=p["alpha"], b=p["beta"], g=p["gamma"])
+sec4_2_shw_state = scalars(s1_0=shw_fit.initial["s1_0"], s2_0=shw_fit.initial["s2_0"],
+                           level=shw_fit.final["level"], slope=shw_fit.final["slope"], rmse=shw_fit.rmse)
+sec4_2_shw = scalars(t1=shw[0], t2=shw[1], tT=shw[T - 1], **{f"h{h}": shw[T + h - 1] for h in (1, 26, 52, 104)})
+print(sec4_2_shw_parms.params)
+
+# %%
+kb = int((cc.wdate <= 52 * (2000 - 1960) + 16).sum())     # wdate <= tw(2000w17)
+bt_fit = sp.tssmooth(lcc[:kb], method="shwinters", period=52, forecast=500)
+bt = f32(bt_fit.smoothed)
+p = bt_fit.params
+sec4_2_backtest_parms = scalars(a=p["alpha"], b=p["beta"], g=p["gamma"])
+sec4_2_backtest = scalars(**{f"h{h}": bt[kb + h - 1] for h in (1, 100, 250, 500)})
+print(sec4_2_backtest_parms.params, "rss", bt_fit.rss)
+
+
+# %% [markdown]
+# ## 4.3 — Holt–Winters forecasts of GDP (`gdp-1.do`, `gdp-4.do`)
 #
 # ```stata
 # generate lrgdp = log(gdp2005)
 # tssmooth hwinters hw = lrgdp, forecast(12)
 # tssmooth hwinters hw = lrgdp if date<tq(2002q2), forecast(40)
 # ```
+#
+# Both programs choose α and β by minimising the sum of squared one-step
+# errors, and α goes to its bound of 1. On the full sample that sum has
+# two local minima in β: Stata stops at the one near β = 0.295, while
+# `sp.tssmooth` finds the lower one near β = 0.019 (printed below, not
+# compared). To reproduce the book's forecasts, `gdp-1.do` is run with
+# [`bk_smooth.hwinters`](bk_smooth.py), whose bounded search lands where
+# Stata's does. The shorter sample of `gdp-4.do` has a single minimum and
+# uses `sp.tssmooth`.
 
 # %%
 q = read_data("quarterly")
 lrgdp = f32(np.log(q.gdp2005))
 hw1, i1 = hwinters(lrgdp, forecast=12)
+glob = sp.tssmooth(lrgdp, method="hwinters")
+print("bk_smooth:", i1["alpha"], i1["beta"], "SSE", i1["rss"], "| sp.tssmooth:", glob.params, "SSE", glob.rss)
 sec4_3_gdp1_parms = scalars(a=i1["alpha"], b=i1["beta"])
 sec4_3_gdp1 = scalars(**{f"h{h}": hw1[len(lrgdp) + h - 1] for h in (1, 4, 8, 12)})
 k = int((q.date < tq(2002, 2)).sum())
-hw4, i4 = hwinters(lrgdp[:k], forecast=40)
+hw4, i4 = smooth(lrgdp[:k], "hwinters", forecast=40)
 sec4_3_gdp4_parms = scalars(a=i4["alpha"], b=i4["beta"])
 sec4_3_gdp4 = scalars(**{f"h{h}": hw4[k + h - 1] for h in (1, 4, 8, 20, 40)})
 print(sec4_3_gdp1_parms.params, sec4_3_gdp4_parms.params)

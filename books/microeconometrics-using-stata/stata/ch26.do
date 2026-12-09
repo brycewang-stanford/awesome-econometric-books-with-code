@@ -1,6 +1,6 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 26: spatial regression --
-* Stata reference run of mus226spatial.do; maps, spdistance and x_ols are
-* left out.
+* Stata reference run of mus226spatial.do; maps, spdistance and x_ols (not
+* installed) are left out.
 clear all
 do mus_setup.do
 parity_open ch26
@@ -49,5 +49,7 @@ pkeep sec26_7_sem_ml hrate:ln_population hrate:poverty hrate:_cons W:e.hrate
 spregress hrate ln_population poverty, gs2sls dvarlag(W) errorlag(W) ///
     ivarlag(W: ln_population poverty) heteroskedastic
 pnz sec26_8_sarar_durbin
+spivregress hrate ln_population (poverty=gini), gs2sls dvarlag(W) heteroskedastic
+pnz sec26_8_spiv
 
 parity_close

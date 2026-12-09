@@ -14,7 +14,7 @@ every chapter whose code produces a number is redone with
 against Stata 18, one number at a time. The authors' files are in
 [`original/`](original/) (commit `f82e49d`).
 
-**Parity with Stata: 56 of 62 results identical; 1 within 5e-3 (Stata's `synth` rounds donor weights to 0.001), and 5 synthetic-control results differ for reasons outside StatsPAI (the nested V search of each program, and placebo fits whose weights are not unique); no wrong number from StatsPAI.** Compared: logit coefficients and the
+**Parity with Stata (StatsPAI 1.48.0): 56 of 62 results identical; 1 within 5e-3 (Stata's `synth` rounds donor weights to 0.001), and 5 synthetic-control results differ for reasons outside StatsPAI (the nested V search of each program, and placebo fits whose weights are not unique); no wrong number from StatsPAI.** Compared: logit coefficients and the
 AUC; ridge paths, OLS and singular values; the post-selection densities of
 Leeb and Pötscher; naive post-selection, double selection and cross-fitted
 double selection on 20 shared simulation draws; the LaLonde experimental

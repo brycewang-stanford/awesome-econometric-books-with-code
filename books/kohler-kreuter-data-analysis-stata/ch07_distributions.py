@@ -23,10 +23,11 @@
 # | `tabstat x, by(g) statistics(...)` | `sp.sumstats(d, vars=["x"], by="g", stats=[...])` |
 # | `_pctile x, percentiles(...)` | `sp.egen(d, "pctile", "x", p=...)` |
 # | `mean x, over(g)` | `sp.ci` by group |
-# | `kdensity x, at(g)` | `sp.kdensity(d, "x", kernel="epanechnikov", bandwidth=√5·h, grid=g)` |
+# | `histogram x` | `sp.histogram(d, "x", bins="stata")` (the bins, counts and densities) |
+# | `kdensity x, at(g)` | `sp.kdensity(d, "x", kernel="epan", bw_method="stata", grid=g)` |
 #
-# **Not covered.** Histograms, box plots, bar charts, dot charts and
-# quantile plots (figures only).
+# **Not covered.** Box plots, bar charts, dot charts and quantile plots
+# (figures only); the histogram is compared through the numbers it draws.
 #
 # Original code for this chapter: [`denscomp.do`](original/daus4/denscomp.do)
 # (the kernel density comparison; [`grmeans.do`](original/daus4/grmeans.do)
@@ -96,14 +97,31 @@ sec7_2_mean_over = Fit(pd.Series(ci["mean"].to_numpy(), index=["men", "women"]),
                        pd.Series(ci["se"].to_numpy(), index=["men", "women"]), int(ci["n"].sum()))
 
 # %% [markdown]
+# ## Histogram of income
+#
+# `histogram income` draws the density of income in Stata's default number
+# of bins, min(√N, 10 log10 N) = 34 here, of equal width from the minimum.
+# `sp.histogram(bins="stata")` returns the same bins; Stata's numbers come
+# from `twoway__histogram_gen`, the program behind `histogram`.
+
+# %%
+h = sp.histogram(data1, "income", bins="stata")
+print(h.table.head(8))
+sec7_3_hist_income = scalars(bins=len(h.counts), start=h.edges[0], width=h.width[0],
+                             **{f"d{j + 1}": v for j, v in enumerate(h.density)},
+                             **{f"n{j + 1}": v for j, v in enumerate(h.counts)})
+plt.bar(h.mid, h.density, width=h.width, edgecolor="w")
+plt.xlabel("Individual labor earnings"); plt.ylabel("Density")
+plt.show()
+
+# %% [markdown]
 # ## Kernel density of log income, men and women
 #
 # `denscomp.do` evaluates both densities at one grid. Stata's default
-# kernel is the Epanechnikov kernel on [−√5, √5] (unit variance) with
-# bandwidth 0.9 min(sd, IQR/1.349) n^(−1/5). `sp.kdensity`'s
-# `"epanechnikov"` is Stata's `epan2` (support [−1, 1]), so the default
-# kernel is written out here as `epan2` with the bandwidth multiplied by √5,
-# which is the same function.
+# kernel is the Epanechnikov kernel on [−√5, √5] (unit variance),
+# `kernel="epan"` in `sp.kdensity`, with bandwidth 0.9 min(sd, IQR/1.349)
+# n^(−1/5) (`bw_method="stata"`). `sp.kdensity`'s `"epanechnikov"` is
+# Stata's `epan2` (support [−1, 1]), compared at the same bandwidth.
 
 # %%
 data1["linc"] = f32(np.log(data1["income"]))
@@ -114,8 +132,7 @@ for s, name in ((1, "men"), (2, "women")):
     sub = data1[(data1["sex"] == s) & data1["linc"].notna()]
     k = sp.kdensity(sub, "linc", kernel="epanechnikov", bw_method="stata", grid=grid)
     bws[name] = k.bandwidth
-    k5 = sp.kdensity(sub, "linc", kernel="epanechnikov", bandwidth=np.sqrt(5) * k.bandwidth, grid=grid)
-    dens[name] = np.asarray(k5.density)
+    dens[name] = np.asarray(sp.kdensity(sub, "linc", kernel="epan", bw_method="stata", grid=grid).density)
     if s == 1:
         sec7_3_kdens_epan2 = scalars(**{f"d{j + 1}": v for j, v in enumerate(np.asarray(k.density))})
 sec7_3_bw = scalars(**bws)

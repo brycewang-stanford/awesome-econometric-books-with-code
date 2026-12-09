@@ -41,7 +41,7 @@ SIM.mkdir(parents=True, exist_ok=True)
 # R: `data(CASchools)`; the student–teacher ratio `STR = students/teachers`
 # and the test score `score = (read + math)/2`; their means, standard
 # deviations and quantiles (`quantile()`, R's default type 7: linear
-# interpolation between order statistics — `np.quantile`'s default too).
+# interpolation between order statistics, `sp.sample_quantile(type=7)`).
 # Stata has no type-7 percentile, so the do-file computes the same
 # interpolation by hand.
 
@@ -52,7 +52,7 @@ CASchools["score"] = (CASchools.read + CASchools.math) / 2
 
 quantiles = [0.10, 0.25, 0.4, 0.5, 0.6, 0.75, 0.9]
 summary = pd.DataFrame(
-    {v: [CASchools[v].mean(), CASchools[v].std()] + list(np.quantile(CASchools[v], quantiles))
+    {v: [CASchools[v].mean(), CASchools[v].std()] + list(sp.sample_quantile(CASchools[v], quantiles, type=7))
      for v in ("STR", "score")},
     index=["Average", "StandardDeviation"] + [f"quantile.{int(q * 100)}%" for q in quantiles]).T
 print(summary.round(2))

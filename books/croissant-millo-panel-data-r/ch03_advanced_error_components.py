@@ -23,8 +23,9 @@
 # | `plm(effect="twoways")` | `sp.feols("y ~ x \| id + week")` | `xtreg ... i.week, fe` |
 #
 # Not compared: the two-way random-effects models (`random.method =
-# "walhus"`, `"amemiya"`, `"swar"` with `effect = "twoways"`) — neither
-# StatsPAI nor Stata has a two-way random-effects estimator — and Example 3-2,
+# "walhus"`, `"amemiya"`, `"swar"` with `effect = "twoways"`): StatsPAI
+# 1.48.0's `sp.panel(effect="twoways")` refuses this unbalanced panel, and
+# Stata has no two-way random-effects estimator; and Example 3-2,
 # a three-equation random-effects system with cross-equation restrictions
 # (`plm(list(...), restrict.matrix = R)`), which has no counterpart in either.
 #

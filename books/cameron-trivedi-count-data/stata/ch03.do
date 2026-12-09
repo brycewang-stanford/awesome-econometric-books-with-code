@@ -1,6 +1,5 @@
 * Regression Analysis of Count Data (2nd ed.), Chapter 3 -- Stata reference
-* run of racd03.do. Left out: vce(opg), glm family(nbinomial a) with a fixed
-* a, margins eyex(), the bootstraps, countfit, the ml programs that repeat
+* run of racd03.do. Left out: the bootstraps, countfit, the ml programs that repeat
 * poisson / nbreg, and the graphs. The simulated data of 3.3.6 are NumPy's
 * draws (python ch03_poisson_negbin.py writes them to the cache).
 clear all
@@ -23,6 +22,10 @@ glm DVISITS $XLIST, family(poisson) link(log)
 pex sec3_2_glm
 glm DVISITS $XLIST, family(poisson) link(log) scale(x2)
 pex sec3_2_glm_x2
+poisson DVISITS $XLIST, vce(opg)
+pex sec3_2_poisson_opg
+glm DVISITS $XLIST, family(poisson) link(log) vce(opg)
+pex sec3_2_glm_opg
 * Poisson with NB2 standard errors
 quietly poisson DVISITS $XLIST
 matrix InvHessian = e(V)
@@ -51,6 +54,13 @@ pnz sec3_3_nb1
 scalar llnb1 = e(ll)
 nbreg DVISITS $XLIST, dispersion(constant) vce(robust)
 pnz sec3_3_nb1_rob
+nbreg DVISITS $XLIST, dispersion(mean) vce(opg)
+pnz sec3_3_nb2_opg
+* NB2 QGPMLE: glm with alpha fixed at the Poisson moment estimate
+glm DVISITS $XLIST, family(nbinomial `=alphanb2')
+pex sec3_3_qgpmle
+glm DVISITS $XLIST, family(nbinomial `=alphanb2') vce(robust)
+pex sec3_3_qgpmle_rob
 * NB2 QGPMLE as GMM (the authors' {b2} on both AGE and AGESQ is kept)
 gmm ( (DVISITS - exp({b1}*SEX+{b2}*AGE+{b2}*AGESQ+{b3}*INCOME+{b4}*LEVYPLUS ///
       +{b5}*FREEPOOR+{b6}*FREEREPA+{b7}*ILLNESS+{b8}*ACTDAYS+{b9}*HSCORE    ///
@@ -86,6 +96,9 @@ pmg sec3_6_ame
 quietly poisson DVISITS $XLIST, vce(robust)
 margins, dydx(*) atmeans
 pmg sec3_6_mem
+quietly poisson DVISITS $XLIST, vce(robust)
+margins, eyex(*)
+pmg sec3_6_eyex
 poisson DVISITS i.SEX c.AGE##c.AGE c.INCOME i.LEVYPLUS i.FREEPOOR i.FREEREPA ///
   c.ILLNESS c.ACTDAYS c.HSCORE i.CHCOND1 i.CHCOND2, vce(robust)
 margins, dydx(*)

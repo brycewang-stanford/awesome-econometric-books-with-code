@@ -1,7 +1,7 @@
 * Becketti, Introduction to Time Series Using Stata (rev. ed.), Chapter 8 --
-* vector autoregressions: var-1.do ... var-9.do and fig95.do. The constrained
-* SVARs (varconst()) and varbench are run but not exported (no StatsPAI
-* counterpart).
+* vector autoregressions: var-1.do ... var-9.do and fig95.do. varbench and
+* the constrained SVAR on the quarters after 2002q1 (its constrained VAR
+* does not converge) are not run.
 clear all
 do bk_setup.do
 parity_open ch08
@@ -201,6 +201,12 @@ constraint 1 [fedfunds]L4.fedfunds = 0
 constraint 2 [fedfunds]L3.unrate = 0
 constraint 3 [fedfunds]L3.inflation = 0
 svar fedfunds unrate inflation if date<=tq(2002q1), lags(1 2 3 4) aeq(A) beq(B) varconst(1/3) var
+psvar sec8_5_varconst
+local p = chi2tail(e(oid_df), e(chi2_oid))
+pnum sec8_5_varconst_lr chi2 e(chi2_oid) p `p' ll e(ll)
+quietly var fedfunds unrate inflation if date<=tq(2002q1), lags(1 2 3 4) constraints(1/3) isure
+pvareq sec8_5_varconst_fedfunds fedfunds
+psc sec8_5_varconst_ll e(ll)
 matrix C = [.,.\0,.]
 svar fedfunds unrate if date<=tq(2002q1), lags(1 2 3 4) lreq(C) nolog
 psvar sec8_5_lr2
@@ -249,7 +255,38 @@ constraint 5 [fedfunds]L.unrate  = -1.25/4
 constraint 6 [fedfunds]L2.unrate = -1.25/4
 constraint 7 [fedfunds]L3.unrate = -1.25/4
 constraint 8 [fedfunds]L4.unrate = -1.25/4
-svar inflation unrate fedfunds if date<=tq(2002q1), lags(1 2 3 4) aeq(A) varconst(1/8) noislog
+quietly var inflation unrate fedfunds if date<=tq(2002q1), lags(1 2 3 4) constraints(1/8) isure
+foreach n in L.fedfunds L2.fedfunds L3.fedfunds L4.fedfunds _cons {
+    local k = cond("`n'" == "L.fedfunds", "L1.fedfunds", "`n'")
+    pnum sec8_7_rule_fedfunds b_`k' _b[fedfunds:`n'] se_`k' _se[fedfunds:`n']
+}
+local var_ll = e(ll)
+* the SVAR likelihood has several local maxima: start from five points
+* (A[2,1], A[1,2]) and keep the highest maximum (Stata refuses the start
+* A = I as not identified)
+local best = .
+foreach s in "0 0" "0.5 0.5" "-0.5 0.5" "0.5 -0.5" "-0.5 -0.5" {
+    local s1 : word 1 of `s'
+    local s2 : word 2 of `s'
+    matrix b1 = (1, `s1', 0, `s2', 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+    capture quietly svar inflation unrate fedfunds if date<=tq(2002q1), lags(1 2 3 4) aeq(A) varconst(1/8) noislog from(b1, copy)
+    if _rc {
+        display "start (`s'): not identified at the start values"
+        continue
+    }
+    display "start (`s'): log likelihood " %15.8f e(ll)
+    if missing(`best') | e(ll) > `best' {
+        local best = e(ll)
+        local bs "`s'"
+    }
+}
+local s1 : word 1 of `bs'
+local s2 : word 2 of `bs'
+matrix b1 = (1, `s1', 0, `s2', 1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 0, 0, 0, 1)
+svar inflation unrate fedfunds if date<=tq(2002q1), lags(1 2 3 4) aeq(A) varconst(1/8) noislog from(b1, copy)
+psvar sec8_7_rule
+local p = chi2tail(e(oid_df), e(chi2_oid))
+pnum sec8_7_rule_lr chi2 e(chi2_oid) p `p' ll e(ll) var_ll `var_ll'
 tssmooth ma umean = unrate, window(4 0 0)
 tssmooth ma imean = inflation, window(4 0 0)
 generate taylor = fedfunds - 1.5*imean + 1.25*umean

@@ -1,7 +1,7 @@
 * Regression Analysis of Count Data (2nd ed.), Chapter 9 -- Stata reference
-* run of racd09.do. Left out: xtpoisson, re (gamma) and the models built on
-* it, xtgee family(nbinomial a), the bootstrap and jackknife standard
-* errors, and xtdescribe.
+* run of racd09.do. Left out: xtgee family(nbinomial a), the bootstrap and
+* jackknife standard errors (xtpoisson, re is run with its default ones),
+* and xtdescribe.
 clear all
 do racd_setup.do
 parity_open ch09
@@ -64,6 +64,24 @@ psc sec9_5_nbre_lnr _b[/ln_r]
 psc sec9_5_nbre_lns _b[/ln_s]
 lincom `SUM'
 plc sec9_5_nbre_sum
+xtpoisson PAT $XLIST, re
+pex sec9_5_pgre
+psc sec9_5_pgre_ll e(ll)
+psc sec9_5_pgre_lnalpha _b[/lnalpha]
+lincom `SUM'
+plc sec9_5_pgre_sum
+* conditionally correlated random effects: firm means of the R&D terms
+preserve
+sort id
+foreach v in LOGR LOGR1 LOGR2 LOGR3 LOGR4 LOGR5 {
+    by id: egen double `v'MEAN = mean(`v')
+}
+sort id YEAR
+xtpoisson PAT $XLIST LOGRMEAN LOGR1MEAN LOGR2MEAN LOGR3MEAN LOGR4MEAN LOGR5MEAN, re
+pex sec9_5_pccre
+lincom `SUM'
+plc sec9_5_pccre_sum
+restore
 
 * 9.8 dynamic models
 global XLISTD PAT1 LOGR LOGR1 LOGR2 LOGK SCISECT dyear2 dyear3 dyear4 dyear5
@@ -75,6 +93,10 @@ xtpoisson PAT $XLISTD, pa vce(robust)
 pex sec9_8_dppa
 lincom LOGR + LOGR1 + LOGR2
 plc sec9_8_dppa_sum
+xtpoisson PAT $XLISTD, re
+pex sec9_8_dpre
+lincom LOGR + LOGR1 + LOGR2
+plc sec9_8_dpre_sum
 sort id
 foreach v in LOGR LOGR1 LOGR2 {
     by id: egen double `v'MEAN = mean(`v')
@@ -87,6 +109,10 @@ poisson PAT $XLISTD2, vce(cluster id)
 pex sec9_8_dpcs2
 xtpoisson PAT $XLISTD2, pa vce(robust)
 pex sec9_8_dppa2
+xtpoisson PAT $XLISTD2, re
+pex sec9_8_dpccre
+lincom LOGR + LOGR1 + LOGR2
+plc sec9_8_dpccre_sum
 
 * Chamberlain GMM
 program gmm_poipre

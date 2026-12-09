@@ -11,6 +11,8 @@ drop if ltotexp == .
 psum sec15_2_summ ltotexp suppins totchr age female white
 centile ltotexp, centile(25)
 psc sec15_2_centile r(c_1)
+qreg ltotexp, quantile(.25) nolog
+pex sec15_2_q25_cons
 qreg ltotexp suppins totchr age female white, quantile(.25) nolog
 pex sec15_2_q25
 predict double xb

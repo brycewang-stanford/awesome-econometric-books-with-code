@@ -219,12 +219,8 @@ V = V.dropna(subset=xs + ["dTB3"])
 
 
 def nw_auto(y):
-    m0 = sp.regress(f"{y} ~ " + " + ".join(xs), data=V)
-    X = V[xs].to_numpy()
-    hw = pd.Series((X * m0.residuals()[:, None]).sum(axis=1))
-    bw = sp.lrvar(hw, kernel="bartlett", bandwidth="newey-west", integer_lag=True, demean=False).bandwidth
-    lag = int(round(bw)) - 1
-    return lag, sp.regress(f"{y} ~ " + " + ".join(xs), data=V, robust="hac", hac_lags=lag, hac_small=True)
+    m = sp.regress(f"{y} ~ " + " + ".join(xs), data=V, robust="hac", hac_lags="nw1994", hac_small=True)
+    return m.model_info["hac_lags"], m
 
 
 lag1, sec16_3_vecm1 = nw_auto("dTB10")

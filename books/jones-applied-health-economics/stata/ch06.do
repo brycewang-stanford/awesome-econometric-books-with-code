@@ -98,9 +98,24 @@ pst sec6_7_quit_lnorm
 streg $xquit, d(loglogistic)
 pst sec6_7_quit_llog
 
-* lifespan (delayed entry at the age of the interview): Kaplan-Meier only
+* lifespan (delayed entry at the age of the interview): Kaplan-Meier and parametric models
 replace quit = 0 if quit==.
 stset lifespan, failure(death) enter(age)
 pkm sec6_8_km_life 50 60 70 75 80 85 90
+global xls "sc12 sc45 lhqdg lhqhndA lhqnone lhqoth part unemp sick retd keephse wkshft1 rural suburb male lnage start quit"
+streg $xls, d(exp) time
+pst sec6_8_life_exp
+streg $xls, d(w) time
+pst sec6_8_life_weib
+streg $xls, d(lognormal)
+pst sec6_8_life_lnorm
+streg $xls, d(loglogistic)
+pst sec6_8_life_llog
+streg $xls, d(gompertz) nohr
+pst sec6_8_life_gomp
+predict double md, median time
+quietly summ md
+pnum sec6_8_life_gomp_pred median r(mean)
+drop md
 
 parity_close

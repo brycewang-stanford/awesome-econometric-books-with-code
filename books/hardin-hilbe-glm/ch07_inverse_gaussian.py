@@ -31,11 +31,10 @@
 # Pearson chi2: Stata reports the inverse Gaussian log likelihood with the
 # dispersion set to 1, StatsPAI at the estimated dispersion.
 #
-# **StatsPAI difference:** the canonical link of the inverse Gaussian is
-# 1/μ² (Stata's and R's default). StatsPAI's default for
-# `family="inverse_gaussian"` is the reciprocal link 1/μ, and `link="power"`
-# takes no exponent, so the canonical model cannot be fitted: Sections 7.5
-# and the canonical-link fit of 7.6 differ (❌).
+# The canonical link of the inverse Gaussian is 1/μ² (Stata's and R's
+# default); it is also `sp.glm`'s default for `family="inverse_gaussian"`
+# from StatsPAI 1.48.0 on (`link="power(-2)"`; through 1.47 the default was
+# 1/μ).
 #
 # **Not covered:** the density plots of Section 7.2.
 #
@@ -44,11 +43,6 @@
 
 # %%
 import statspai as sp
-
-PARITY_NOTES = {
-    "ex7_5": "StatsPAI difference: sp.glm(family='inverse_gaussian') uses the link 1/mu (model_info['link'] == 'inverse') as its 'canonical' default; the canonical link is 1/mu^2 (Stata, R), and link='power' takes no exponent, so this model cannot be fitted",
-    "ex7_6_canonical": "StatsPAI difference: as ex7_5, StatsPAI's default inverse Gaussian link is 1/mu, not the canonical 1/mu^2",
-}
 
 from glm4_data import read
 from hhfit import gfit

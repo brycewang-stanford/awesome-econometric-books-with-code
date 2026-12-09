@@ -23,9 +23,10 @@
 # | TVAR: grid of 100 thresholds between the 15th and 85th percentiles, least squares by regime | the book's grid search (numpy) | the same grid in Mata |
 # | `model_ic` (Gaussian log likelihood, $\hat\Sigma = U'U/T$) | from the residuals | Mata |
 #
-# StatsPAI has no threshold-VAR estimator, so the threshold search is the
-# book's own code; the comparison checks the grid, the regime split and
-# the regime VARs.
+# StatsPAI 1.48.0's `sp.tvar` is `tsDyn::TVAR`: it searches over the observed
+# values of the threshold variable, not over the book's 100 equally spaced
+# points, so the threshold search here is the book's own code; the
+# comparison checks the grid, the regime split and the regime VARs.
 #
 # **Not ported.** Approach 1 (TVP-VAR with stochastic volatility, 3,000
 # Gibbs draws) and Approach 2 (Markov-switching VAR, 5,000 Gibbs draws) are

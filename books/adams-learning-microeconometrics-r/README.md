@@ -15,7 +15,7 @@ produces an estimate is redone with
 book's own algorithms, NumPy) and checked against Stata 18, one number at a
 time.
 
-**Parity with Stata: 136 of 138 results identical, 2 within 2e-4.** The two
+**Parity with Stata (StatsPAI 1.48.0): 136 of 138 results identical, 2 within 2e-4.** The two
 ⚠️ are Stata stopping short — `heckman` at its default convergence tolerance
 (Chapter 5) and `synth`'s quadratic programme on a nearly flat set of donor
 weights (Chapter 10); in both the minimum is the same. Compared:

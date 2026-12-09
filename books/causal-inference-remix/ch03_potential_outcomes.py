@@ -22,7 +22,7 @@
 # | `reg y vents, robust` | `sp.regress("y ~ vents", robust="hc1")` | same |
 # | `areg y x, absorb(county_time) cluster(hhid)` | `sp.regress("y ~ x + C(county_time)", cluster="hhid")` | `areg` |
 # | `combin id, k(4)` + difference in means | `sp.fisher_exact(..., statistic="ate")` (all 70 assignments) | `combin` |
-# | `ksmirnov y, by(d) exact` | `sp.ksmirnov(df, y="y", by="d")` | `ksmirnov` |
+# | `ksmirnov y, by(d) exact` | `sp.ksmirnov(df, y="y", by="d", exact=True)` | `ksmirnov` |
 # | 999 random re-assignments (Thornton) | `sp.fisher_exact(..., n_perm=1000)` | the book's loop |
 #
 # **How the numbers compare with the book's.** The doctor simulations draw
@@ -30,11 +30,6 @@
 # same process is drawn once with NumPy ([`rmx_data.py`](rmx_data.py)) and
 # the do-file reads those draws, so both programs estimate on the same
 # numbers; the book's printed values (ATE 0.59 and so on) are close, not equal.
-#
-# **Not covered.** The exact p-value of `ksmirnov, exact`: `sp.ksmirnov`
-# 1.47.0 reports only the asymptotic p-value (the statistic and that p-value
-# are compared). `sp.ksmirnov(..., exact=True)` is on StatsPAI's main branch
-# (1.48.0), not yet on PyPI when this was run.
 #
 # Original code for this chapter:
 # [`03-Potential_Outcomes_and_Randomization.do`](original/03-Potential_Outcomes_and_Randomization.do)
@@ -181,6 +176,9 @@ ks = pd.DataFrame({
 ks_test = sp.ksmirnov(ks, y="y", by="d")
 print(ks_test)
 sec3_7_ks = nums(D=ks_test.statistic, p=ks_test.pvalue)
+# the exact p-value of `ksmirnov, exact` (StatsPAI 1.48.0)
+ks_exact = sp.ksmirnov(ks, y="y", by="d", exact=True)
+sec3_7_ks_exact = nums(p=ks_exact.estimates["p_exact"])
 
 for g, label, ls in [(1, "Treatment", "-"), (0, "Control", "--")]:
     y = np.sort(ks.loc[ks["d"] == g, "y"])

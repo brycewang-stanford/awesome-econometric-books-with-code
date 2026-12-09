@@ -10,9 +10,8 @@ sessions, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 105 of 106 results identical, 1 differs (the column
-order of an ML factor analysis: the same loadings, ordered as R orders them,
-not as Stata does).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata: 121 of 121 results identical.** Full report:
+[`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -31,11 +30,11 @@ first, then `stata-mp -b do ch02.do` from that folder. The data go to
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 1 | [Multivariate linear time series](ch01_linear_ts.py) | [ipynb](notebooks/ch01_linear_ts.ipynb) | [do](stata/ch01.do) | 1/1 ✅ |
-| 2 | [Stationary vector autoregressive time series](ch02_var.py) | [ipynb](notebooks/ch02_var.ipynb) | [do](stata/ch02.do) | 30/30 ✅ |
-| 3 | [Vector autoregressive moving-average time series](ch03_varma.py) | [ipynb](notebooks/ch03_varma.ipynb) | [do](stata/ch03.do) | 12/12 ✅ |
+| 2 | [Stationary vector autoregressive time series](ch02_var.py) | [ipynb](notebooks/ch02_var.ipynb) | [do](stata/ch02.do) | 37/37 ✅ |
+| 3 | [Vector autoregressive moving-average time series](ch03_varma.py) | [ipynb](notebooks/ch03_varma.ipynb) | [do](stata/ch03.do) | 16/16 ✅ |
 | 5 | [Unit-root nonstationary processes](ch05_unit_roots.py) | [ipynb](notebooks/ch05_unit_roots.ipynb) | [do](stata/ch05.do) | 27/27 ✅ |
-| 6 | [Factor models and selected topics](ch06_factor.py) | [ipynb](notebooks/ch06_factor.ipynb) | [do](stata/ch06.do) | 27 ✅ · 1 ❌ |
-| 7 | [Multivariate volatility models](ch07_mvol.py) | [ipynb](notebooks/ch07_mvol.ipynb) | [do](stata/ch07.do) | 8/8 ✅ |
+| 6 | [Factor models and selected topics](ch06_factor.py) | [ipynb](notebooks/ch06_factor.ipynb) | [do](stata/ch06.do) | 30/30 ✅ |
+| 7 | [Multivariate volatility models](ch07_mvol.py) | [ipynb](notebooks/ch07_mvol.ipynb) | [do](stata/ch07.do) | 10/10 ✅ |
 
 Chapter 4 (structural specification of VARMA models: Kronecker indices and
 scalar component models) has no StatsPAI counterpart and is not covered.
@@ -43,13 +42,10 @@ The book-local Stata helpers that export the results are in `stata/*.ado`,
 the Python helpers that shape StatsPAI's results the same way in
 [`mtsfit.py`](mtsfit.py).
 
-What the difference is:
-
-- ❌ `ex6_6_loadings`: **StatsPAI difference** — `sp.factor(method="ml")`
-  orders the factors by their sums of squared loadings (R's and the book's
-  order), Stata's `factor, ml` by the eigenvalues of
-  Ψ^{-1/2} R Ψ^{-1/2}; for the ten stocks the second and third columns swap.
-  The loadings themselves and the uniquenesses (`ex6_6_factanal` ✅) agree.
+There are no differences left. The ML factor loadings of Chapter 6
+(`ex6_6_loadings`) are compared with `sp.factor(order="stata")`, which orders
+the factors as Stata's `factor, ml` does; the default order is R's and the
+book's.
 
 How the book's printed numbers compare (each chapter says more):
 
@@ -66,25 +62,33 @@ How the book's printed numbers compare (each chapter says more):
 - The book's impulse responses and variance decompositions are those of
   the refined (zero-restricted) model `refVAR`; here they are those of the
   unrestricted VAR(2).
+- The refined models (`refVAR`, `refVARX`) keep the book's zeros.
+  `sp.var(constraints=)` and Stata's `var, constraints()` fit the system by
+  iterated SUR; MTS fits each equation by least squares, so the book's
+  refined estimates differ slightly.
+- Stata has no multivariate portmanteau or multivariate ARCH test: `mq` and
+  `MarchTest` are checked against MTS's formulas computed in Mata on Stata's
+  residuals (`stata/pmq.ado`, `stata/pmarch.ado`).
 - `princomp` divides by n, `pca` and `sp.pca` by n − 1 (eigenvalues
   differ by n/(n − 1); proportions and vectors are the same).
 - Stata's `factor, ml` stops about 1e-4 short of the maximum with its
-  default tolerances; the do-file tightens them.
-- Reproduced to the printed digits: ADF/PP and Johansen statistics of
-  Chapter 5, `factanal` uniquenesses and loadings, `SWfore`'s five MSEs,
-  `MarchTest`'s Q(10) (38.06663, 244.7878), `dccPre`'s GARCH(1,1) estimates.
+  default tolerances; the do-file tightens them (`tolerance(1e-14)`).
+- Reproduced to the printed digits: the theoretical Γ₀, Γ₁ of Chapter 2,
+  `mq`'s Q(m) table, `VARchi` (15.16379, 31.68739), ADF/PP and Johansen
+  statistics of Chapter 5, `factanal` uniquenesses and loadings, `SWfore`'s
+  five MSEs, all four `MarchTest` statistics (Q(10) 38.06663, 244.7878),
+  `dccPre`'s GARCH(1,1) estimates.
 
-Not covered (no StatsPAI counterpart, listed in the notes on StatsPAI):
-VMA and VARMA estimation, `Eccm` and seasonal VARMA (Chapters 3 and 6); all
-of Chapter 4; zero-restricted models (`refVAR`, `refVARMA`, `refVARX`,
-`refECMvar1`, `refREGts`) and the `VARchi` test; the multivariate
-portmanteau tests `mq` / `MTSdiag`; `BVAR` with a conjugate prior; the
-theoretical VAR autocovariances (shown in NumPy); `VARXorder`, `REGts`,
-`Vmiss` / `Vpmiss`; `hfactor` and `apca`; the MCMC clustering of
-`mbcluster.r`; the rank-based and Q_k(m) parts of `MarchTest`, `EWMAvol`,
-`BEKK11`, `MCholV`, the DCC models of `dccFit`, `gogarch`, `mtCopula`,
-`comVol` and `MCHdiag` (Chapter 7). Examples on simulated data (`rnorm`)
-and the plots are not reproduced.
+Not covered (no StatsPAI 1.48.0 counterpart unless noted): VMA and VARMA
+estimation, `Eccm`, `refVARMA` and seasonal VARMA (Chapters 3 and 6); all of
+Chapter 4; `refECMvar1` (zero restrictions on an error-correction model);
+`BVAR` with MTS's conjugate prior (`sp.bvar(prior="conjugate")` exists, but
+Stata has no closed-form conjugate BVAR to check it against);
+`VARXorder`, `REGts` / `refREGts`, `Vmiss` / `Vpmiss`; `hfactor` and `apca`;
+the MCMC clustering of `mbcluster.r`; `EWMAvol`, `BEKK11`, `MCholV`, the DCC
+models of `dccFit`, `gogarch`, `mtCopula`, `comVol` and `MCHdiag`
+(Chapter 7). Examples on simulated data (`rnorm`) and the plots are not
+reproduced.
 
 ## Data
 

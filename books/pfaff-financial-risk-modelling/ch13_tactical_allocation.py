@@ -71,7 +71,7 @@ PARITY_NOTES = {
     "ex13_15_arima": "40 of 48 forecasts agree. StatsPAI difference in 5 windows (HSI_201, "
                      "SP500_251, GDAX_251, SP500_301, SP500_351): sp.arima stops at a lower local "
                      "maximum of the ARIMA(1,1,1) likelihood (by 0.13-0.88 log-likelihood units) than "
-                     "Stata's multi-start search, which finds one near phi = -theta, |phi| 0.95-0.997; "
+                     "Stata's multi-start search, which finds one near phi = -theta, with abs(phi) 0.95-0.997; "
                      "R's arima stops low too. In 3 windows (HSI_51, FTSE100_301, CAC40_351) Stata's "
                      "best point has theta = 1 (MA unit root), outside the invertible region sp.arima "
                      "and R keep to",

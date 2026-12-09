@@ -55,6 +55,9 @@ foreach v in prepop mincov prgnp usgnp {
 }
 regress ln_prepop ln_mincov ln_prgnp ln_usgnp time
 pex ex12_7
+* R's sandwich::vcovHAC: quadratic-spectral kernel, Andrews bandwidth, n/(n-k) (qshac.ado, Mata)
+qshac
+pex ex12_7_vcovhac
 newey ln_prepop ln_mincov ln_prgnp ln_usgnp time, lag(2)
 pex ex12_7_newey
 

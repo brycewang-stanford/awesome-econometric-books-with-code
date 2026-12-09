@@ -132,10 +132,13 @@ for lam in (10, 1000):
 
 # %% [markdown]
 # The book's cross-validated lasso (`selection(cv)`) splits the sample with
-# Stata's random-number generator, so it is not compared. StatsPAI's own
-# `sp.lasso_select(psid, y="y", x=controls, method="cv")` did not finish
-# within 10 minutes on these 171 polynomial controls (problem report), so
-# it is not run here.
+# Stata's random-number generator, and Stata's `lasso` cannot be given the
+# folds, so it is not compared. StatsPAI's own ten-fold cross-validated
+# lasso is shown instead (about a minute on these controls).
+
+# %%
+cvl = sp.lasso_select(psid, y="y", x=lasso_vars, method="cv", verbose=False)
+print(cvl.summary() if hasattr(cvl, "summary") else cvl)
 
 # %% [markdown]
 # The plug-in penalty: `sp.rlasso` with the `lassopack` iteration

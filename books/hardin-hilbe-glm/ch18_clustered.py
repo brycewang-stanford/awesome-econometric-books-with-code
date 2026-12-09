@@ -21,18 +21,19 @@
 # |---|---|
 # | `glm ..., family(poisson) vce(cluster ship) exposure(service)` | `sp.glm(..., family="poisson", cluster="ship", exposure="service")` |
 # | `glm ... i.ship, family(poisson) exposure(service)` | `sp.glm("... + C(ship)", ..., exposure="service")` |
-# | `xtpoisson ..., fe exposure(service)` | the Poisson fit with ship dummies (see below) |
+# | `xtpoisson ..., fe exposure(service)` | `sp.ppmlhdfe(..., absorb="ship", exposure="service", robust="nonrobust")` |
 # | `xtpoisson ..., re normal exposure(service)` | `sp.mepoisson(d, y, x_fixed, group="ship", offset="lnservice", nAGQ=12)` |
+# | `xtpoisson ..., re exposure(service)` (gamma) | `sp.xtpoisson(d, y, x, id="ship", exposure="service")` |
+# | `xtpoisson ..., pa exposure(service) vce(robust)` | `sp.gee(..., family="poisson", corstr="exchangeable", exposure="service", ssc="stata", dof_correction=False)` |
 # | `mlogit y x1 x2, baseoutcome(1)` | `sp.mlogit("y ~ x1 + x2", data=d, base=0)` |
 # | `glm y x1 x2 x3 x4` | `sp.glm("y ~ x1 + x2 + x3 + x4", data=d)` |
 #
 # The conditional fixed-effects Poisson estimator (`xtpoisson, fe`) gives
 # the same coefficients and standard errors as the Poisson model with a
-# dummy for each panel, the point the book makes in Section 18.3. StatsPAI's
-# fixed-effects Poisson commands do not stand in here: `sp.fepois` needs
-# the optional package pyfixest (not in this repository's requirements)
-# and `sp.ppmlhdfe` takes no offset or exposure. The `xtpoisson, fe` row
-# is therefore the dummy-variable fit, with the ship coefficients left out.
+# dummy for each panel, the point the book makes in Section 18.3. Both are
+# compared: the dummy-variable GLM, and StatsPAI 1.48.0's `sp.ppmlhdfe` with
+# the ship absorbed, which takes an exposure (through 1.47 it took none, and
+# the `xtpoisson, fe` row was the dummy-variable fit).
 #
 # `sp.mepoisson` reports the random-effect variance; Stata's `xtpoisson,
 # re normal` reports its logarithm (`/lnsig2u`), so the variance and its
@@ -40,14 +41,18 @@
 # The simulated data sets are drawn in Python ([`hhsim.py`](hhsim.py)) and
 # read by the Stata run from CSV.
 #
-# **Not covered:** the gamma random-effects Poisson model (`xtpoisson, re`;
-# no StatsPAI command); `gllamm` (user-written; the same model as `re
-# normal`); the population-averaged Poisson model (`xtpoisson, pa`, a GEE
-# with exchangeable correlation: `sp.gee` takes no offset or exposure);
-# the multinomial logit with a random effect (`gsem`; no StatsPAI
-# command), only the pooled `mlogit` of the same data is compared; the
-# SIMEX fit of the measurement-error model (`simex`, user-written and
-# simulation-based), only the three regressions the book compares it with.
+# StatsPAI 1.48.0 adds the gamma random-effects Poisson model
+# (`sp.xtpoisson`) and an exposure for `sp.gee`, so the population-averaged
+# model is compared too.
+#
+# **Not covered:** `gllamm` (user-written; the same model as `re
+# normal`); the multinomial logit with a random effect (`gsem`; no
+# StatsPAI command), only the pooled `mlogit` of the same data is
+# compared; the SIMEX fit of the measurement-error model (`simex`,
+# user-written): `sp.simex` takes known error standard deviations, while
+# the book's `simex` estimates them from the replicates (a1, a2; b1, b2),
+# and both draw their own pseudo-errors, so only the three regressions the
+# book compares it with are compared.
 #
 # Original code for this chapter: [`cluster.do`](original/cluster.do)
 # ([sources and licence](original/README.md)).
@@ -76,7 +81,8 @@ f = "accident ~ " + " + ".join(xs)
 ex18_2_cluster = gfit(sp.glm(f, data=ships, family="poisson", cluster="ship", exposure="service"))
 dum = sp.glm(f + " + C(ship)", data=ships, family="poisson", exposure="service")
 ex18_3_dummies = gfit(dum, first=xs)
-ex18_3_fe = order(dum, first=xs, drop=[t for t in dum.params.index if t not in xs])
+fe = sp.ppmlhdfe(f, data=ships, absorb="ship", exposure="service", robust="nonrobust")
+ex18_3_fe = order(fe)
 dum.summary()
 
 # %% [markdown]
@@ -97,6 +103,27 @@ ex18_4_re_normal_ll = re.log_likelihood
 re.summary()
 
 # %% [markdown]
+# The gamma random-effects model (Stata's default `xtpoisson, re`), with
+# the log of the frailty variance α, and the population-averaged model, a
+# Poisson GEE with exchangeable correlation and robust standard errors.
+#
+# ```stata
+# xtpoisson accident op_75_79 co_65_69 co_70_74 co_75_79, re exposure(service) eform nolog
+# xtpoisson accident op_75_79 co_65_69 co_70_74 co_75_79, pa exposure(service) vce(robust) eform nolog
+# ```
+
+# %%
+rg = sp.xtpoisson(ships, "accident", xs, id="ship", exposure="service")
+ex18_4_re_gamma = terms(rg.params[xs + ["_cons", "lnalpha"]], rg.std_errors[xs + ["_cons", "lnalpha"]], rg.nobs)
+ex18_4_re_gamma_ll = rg.model_info["ll"]
+# dof_correction=False: Stata's xtgee divides the correlation and scale sums by
+# N, not N − k (its `nmp` option); ssc="stata" adds G/(G − 1) to the robust variance
+pa = sp.gee(f, data=ships, id="ship", family="poisson", corstr="exchangeable", exposure="service",
+            ssc="stata", dof_correction=False)
+ex18_4_pa = order(pa)
+rg.summary()
+
+# %% [markdown]
 # ## 18.4 A multinomial outcome with a shared frailty
 #
 # 500 ids with four replicates each, sharing a gamma(1, 1) frailty; the
@@ -114,13 +141,11 @@ ml.summary()
 #
 # A linear model in which x3 and x4 are observed with error, twice each:
 # the fit with the true regressors and the two fits with the error-prone
-# copies (attenuated coefficients). The Gaussian log likelihood is not
-# compared (StatsPAI's uses the dispersion deviance/(N − k), Stata's
-# deviance/N; see Chapter 5).
+# copies (attenuated coefficients).
 
 # %%
 me = data("meas_error")
-ex18_6_true = gfit(sp.glm("y ~ x1 + x2 + x3 + x4", data=me), ll=False)
-ex18_6_rep1 = gfit(sp.glm("y ~ x1 + x2 + a1 + b1", data=me), ll=False)
-ex18_6_rep2 = gfit(sp.glm("y ~ x1 + x2 + a2 + b2", data=me), ll=False)
+ex18_6_true = gfit(sp.glm("y ~ x1 + x2 + x3 + x4", data=me))
+ex18_6_rep1 = gfit(sp.glm("y ~ x1 + x2 + a1 + b1", data=me))
+ex18_6_rep2 = gfit(sp.glm("y ~ x1 + x2 + a2 + b2", data=me))
 ex18_6_rep1.params

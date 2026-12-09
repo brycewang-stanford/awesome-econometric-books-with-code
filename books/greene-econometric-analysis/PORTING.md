@@ -336,7 +336,7 @@ Data: `F21.1` money, output, deflator (136 quarterly), `F5.2`.
 - Random-parameter linear/frontier models (NLOGIT RPM) — none.
 - True fixed/random effects stochastic frontier (Greene 2005) — none
   (`sfpanel` in Stata).
-- `sp.sureg` has no constraints argument: cross-equation restrictions (translog share systems, Stata `sureg, constraints()`) are impossible.
+- `sp.sureg` has no constraints argument: cross-equation restrictions (translog share systems, Stata `sureg, constraints()`) are impossible. (Closed in StatsPAI 1.48.0: `sp.sureg(constraints=)`, used in `sec10_4_translog_*`.)
 
 ## Suggested order
 

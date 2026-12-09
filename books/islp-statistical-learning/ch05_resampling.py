@@ -30,24 +30,19 @@ import pandas as pd
 import statspai as sp
 from sklearn.model_selection import KFold, ShuffleSplit, train_test_split
 from isl_data import data, save_csv
-from islfit import OrthoPoly, scalars, vector
+from islfit import scalars, vector
 
 Auto = data("Auto").reset_index(drop=True)
 n = len(Auto)
 
 
-def poly_frame(fit_x, x, degree):
-    """poly('horsepower', degree) fitted on fit_x, evaluated at x."""
-    return OrthoPoly(degree).fit(fit_x).frame(x, "hp")
-
-
 def eval_mse(degree, train, test):
-    """The lab's evalMSE: fit on train, mean squared error on test."""
-    tr = pd.concat([Auto.loc[train, ["mpg"]].reset_index(drop=True),
-                    poly_frame(Auto.horsepower[train], Auto.horsepower[train], degree)], axis=1)
-    te = poly_frame(Auto.horsepower[train], Auto.horsepower[test], degree)
-    fit = sp.regress("mpg ~ " + " + ".join(te.columns), data=tr)
-    pred = fit.predict(data=te)
+    """The lab's evalMSE: fit on train, mean squared error on test. The
+    formula term ``poly(horsepower, d)`` is fitted on the training rows and
+    evaluated at the test rows, as ISLP's ``poly`` in a ``ModelSpec``."""
+    rows = Auto.loc[train]  # kept alive: predict() rebuilds poly() from the fitting rows
+    fit = sp.regress(f"mpg ~ poly(horsepower, {degree})", data=rows)
+    pred = fit.predict(data=Auto.loc[test])
     return np.mean((Auto.mpg[test].to_numpy() - np.asarray(pred)) ** 2)
 
 
@@ -76,26 +71,20 @@ print(sec5_3_1_valid_rs0.params, sec5_3_1_valid_rs3.params, sep="\n")
 # ## 5.3.2 Cross-validation
 #
 # Leave-one-out CV for degrees 1–5 (`cross_validate(..., cv=392)` in the
-# lab). For least squares the LOOCV error has the closed form (5.2),
-# mean((yᵢ − ŷᵢ)/(1 − hᵢ))², which gives the same number as 392 refits.
-# Stata: the 392 refits, one row left out at a time.
+# lab): `sp.cv_error(..., folds="loo")` (StatsPAI 1.48.0, R
+# `boot::cv.glm`'s first `delta`). Stata: the 392 refits, one row left out
+# at a time.
 
 # %%
-def loocv(degree):
-    P = poly_frame(Auto.horsepower, Auto.horsepower, degree)
-    df = pd.concat([Auto[["mpg"]], P], axis=1)
-    fit = sp.regress("mpg ~ " + " + ".join(P.columns), data=df)
-    X = np.column_stack([np.ones(n), P])
-    h = np.einsum("ij,ji->i", X, np.linalg.solve(X.T @ X, X.T))
-    return np.mean((fit.residuals() / (1 - h)) ** 2)
-
-
-sec5_3_2_loocv = vector("degree", [loocv(d) for d in range(1, 6)])
+sec5_3_2_loocv = vector("degree", [sp.cv_error(f"mpg ~ poly(horsepower, {d})", Auto, folds="loo").mse
+                                   for d in range(1, 6)])
 print(sec5_3_2_loocv.params)
 
 # %% [markdown]
 # Ten-fold CV with `KFold(n_splits=10, shuffle=True, random_state=0)`; the
-# folds are saved for Stata.
+# folds are saved for Stata. The lab averages the ten fold errors with equal
+# weights (folds of 40 and 39 cars), while `sp.cv_error(foldid=)` weights
+# them by fold size, as `cv.glm`; so the folds are looped here.
 
 # %%
 fold = np.zeros(n, int)

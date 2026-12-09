@@ -36,7 +36,7 @@ def nl(*results) -> Fit:
 
 
 def mg(table: pd.DataFrame) -> Fit:
-    col = next(c for c in ("margin", "dy/dx", "dydx", "estimate", "effect") if c in table.columns)
+    col = next(c for c in ("margin", "dy/dx", "dydx", "ey/ex", "dy/ex", "ey/dx", "estimate", "effect") if c in table.columns)
     idx = [f"m{j}" for j in range(1, len(table) + 1)]
     return Fit(pd.Series(table[col].to_numpy(dtype=float), index=idx),
                pd.Series(table["se"].to_numpy(dtype=float), index=idx))

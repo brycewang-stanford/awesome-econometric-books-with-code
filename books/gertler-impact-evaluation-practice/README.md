@@ -13,7 +13,7 @@ the World Bank's do-file (Examples 1–16 of the technical companion) and
 Lukas F. Beiser-McGrath's R walk-through, which adds the book's tables
 the do-file skips. Every result is checked against Stata 18.
 
-**Parity with Stata: all 60 results identical (60 ✅, 0 ⚠️, 0 ❌).** Full
+**Parity with Stata (StatsPAI 1.48.0): all 60 results identical (60 ✅, 0 ⚠️, 0 ❌).** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -74,18 +74,14 @@ covered.
   −11.156 and −10.001, because R's `glm` stops about 1e-6 from the
   maximum and `MatchIt` breaks ties its own way: 5 (full model) and 197 (limited
   model) of the 5,928 matched households differ.
-- **Frequency weights.** `reg ... [fweight=_weight]` is run by repeating
-  each row `_weight` times (StatsPAI 1.47.0 has no frequency weights in
-  `sp.regress`; the next release adds `weights_as="frequency"`).
-- **Fixed effects.** `sp.panel(..., time="round")` fails when `round` is
-  also a regressor (fixed on StatsPAI's main branch); a copy named
-  `period` is the time index.
+- **Frequency weights.** `reg ... [fweight=_weight]` is
+  `sp.regress(..., weights="_weight", weights_as="frequency")`.
 - **Power.** `sp.power_ttest` gives the t-test sample sizes of
-  `power twomeans` (R `pwr.t.test`). StatsPAI cannot solve for the
-  per-group size of the do-file's `sampsi` or for the cluster size of a
-  cluster-randomized design; those are found by solving `sp.power_rct`
-  and `sp.power_cluster_rct` for 80% power with SciPy and compared with
-  `power twomeans, knownsds` / `cluster` (`nfractional`). `iclassr` and
+  `power twomeans` (R `pwr.t.test`). `sp.power("rct", power_target=0.8)`
+  solves the do-file's `sampsi` (normal approximation, rounded per group)
+  and `sp.power("cluster_rct", cluster_size=None)` the cluster size of a
+  cluster-randomized design; both are compared with `power twomeans,
+  knownsds` / `cluster` (`nfractional`). `iclassr` and
   `sampclus` (STB) are replaced by `loneway` and `power twomeans, cluster`.
 
 ## Not covered

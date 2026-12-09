@@ -22,17 +22,26 @@
 # |---|---|---|
 # | `dynlm(y ~ 1 + L(y))` | `sp.regress("y ~ L_y", d)` | `regress y L.y` |
 # | `dynlm(u2 ~ 1 + L(u2,1:4))`, `Wald.F.Test`, T·R² | `sp.regress`, `sp.test`, `n_obs * r2` | `regress u2 L(1/4).u2`, `test`, `estat archlm, lags(4)` after `regress y L.y` |
-# | `optim(fn=arch.normal)`: AR(1) mean, ARCH(2) variance [21.1.19], QML s.e. [21.1.21] | `sp.garch(y, p=0, q=2, ar=1, vce="oim"/"robust")` | `arch y, ar(1) arch(1/2)`, `vce(oim)` / `vce(robust)` |
+# | `optim(fn=arch.normal)`: regression mean, ARCH(2) variance [21.1.19], QML s.e. [21.1.21] | `sp.garch(y, p=0, q=2, exog=L_y, constraints="positive_variance", vce="oim"/"robust", ssc="stata")` | `arch y L.y, arch(1/2)`, `vce(oim)` / `vce(robust)` |
+# | the same with an AR(1) disturbance | `sp.garch(y, p=0, q=2, ar=1, constraints="positive_variance")` | `arch y, ar(1) arch(1/2)` |
 # | `GMM.estimates()`: the moments of p. 664, W = I then Ŝ⁻¹ | `sp.gmm(moments, theta0, method="twostep")` | `gmm (...)`, `twostep winitial(identity)` |
 #
 # **The book's numbers and the model.** RcompHam94 writes the mean as a
 # regression, y_t = β₀ + β₁ y_{t−1} + u_t, and maximises the likelihood of
 # the observations after the first two with Nelder–Mead from crude starting
-# values. `sp.garch` has no regressors in the mean: its `ar=1` is the AR(1)
-# written as an AR disturbance, y_t = μ + u_t, u_t = ρ u_{t−1} + ε_t, with
-# pre-sample disturbances at zero, which is Stata's `arch y, ar(1)`. So
-# StatsPAI is compared with that Stata model; the regression form (Stata
-# `arch y L.y, arch(1/2)`, the book's) is not available in StatsPAI.
+# values. `sp.garch(exog=)` fits that regression form (Stata `arch y L.y,
+# arch(1/2)`); the AR(1)-disturbance form, y_t = μ + u_t,
+# u_t = ρ u_{t−1} + ε_t with pre-sample disturbances at zero (Stata `arch y,
+# ar(1)`), is compared as well.
+#
+# **Stationarity.** By default `sp.garch` keeps α₁ + α₂ ≤ 1. The ARCH(2)
+# maximum of these data lies beyond (α₁ + α₂ ≈ 1.25 to 1.36), so the fits are
+# made with `constraints="positive_variance"`, which only asks for positive
+# variances, as Stata's `arch` and the R code do. Stata's own Newton–Raphson
+# run of the AR(1) form from its default start stops at a lower local
+# maximum (log likelihood −206.512); started from its own fit with
+# α₁ + α₂ = 1 imposed, it reaches the maximum StatsPAI finds (−202.422), and
+# the do-file uses that start.
 #
 # **Not covered.** The scaled-t ARCH likelihood `arch.scaled.t` of `p660.R`,
 # which the script defines but never fits, and the plot (Figure 21.1).
@@ -49,18 +58,17 @@ import statspai as sp
 from ham_data import read
 from hamfit import Fit, scalars, window, lag
 
-PARITY_NOTES = {
-    k: "StatsPAI difference: the maximum of the ARCH(2) likelihood has alpha1 + alpha2 = 1.49 (Stata, "
-       "log likelihood -206.512); sp.garch keeps alpha1 + alpha2 <= 1 and stops on that boundary "
-       "(alpha1 0.742, alpha2 0.258, log likelihood -207.353)"
-    for k in ("ex21_660_arch2", "ex21_660_arch2_robust", "ex21_660_arch2_ll")
-}
-
 s = window(read("fedfunds"), 1955.0, 2000 + 11 / 12)
 y = s.FFED.to_numpy()
 d = pd.DataFrame({"y": y})
 d["L_y"] = lag(y)
 print(len(y))
+
+PARITY_NOTES = {
+    "ex21_660_arch2_reg_robust": "estimates and log likelihood agree to 2e-7 and the OIM standard errors to 5e-5; "
+                                 "the robust (sandwich) standard errors of the two mean coefficients differ by "
+                                 "1.2e-4 (the AR(1)-disturbance form agrees to 3e-5); not traced further",
+}
 
 # %% [markdown]
 # ## AR(1) for the federal funds rate and the test for ARCH effects (p. 664)
@@ -94,39 +102,54 @@ print(ex21_660_ar1.params, ex21_660_u2.params, ex21_660_F34["statistic"], ex21_6
 # se <- arch.standard.errors(optimizer.results$par, YT)   # [21.1.21] sandwich
 # ```
 #
-# Stata: `arch y, ar(1) arch(1/2) technique(nr) ... vce(oim)`, and `vce(robust)`
+# The regression form, as in the R code (551 observations, 1955:2–2000:12):
+#
+# Stata: `arch y L.y, arch(1/2) technique(nr) ... vce(oim)`, and `vce(robust)`
 
 
 # %%
-def arch_fit(g):
-    names = ["mu", "ar[1]", "alpha[1]", "alpha[2]", "omega"]
-    out = ["_cons", "ARMA_ar1", "ARCH_arch1", "ARCH_arch2", "ARCH_cons"]
+def arch_fit(g, mean_terms, out_mean):
+    names = mean_terms + ["alpha[1]", "alpha[2]", "omega"]
+    out = out_mean + ["ARCH_arch1", "ARCH_arch2", "ARCH_cons"]
     return Fit(pd.Series(g.params[names].to_numpy(), index=out),
                pd.Series(g.std_errors[names].to_numpy(), index=out), nobs=g.n)
 
 
-g_oim = sp.garch(y, p=0, q=2, ar=1, vce="oim")
-g_rob = sp.garch(y, p=0, q=2, ar=1, vce="robust")
-ex21_660_arch2 = arch_fit(g_oim)
-ex21_660_arch2_robust = arch_fit(g_rob)
+yr, X = y[1:], d[["L_y"]].iloc[1:].reset_index(drop=True)
+gr_oim = sp.garch(yr, p=0, q=2, exog=X, constraints="positive_variance", vce="oim")
+gr_rob = sp.garch(yr, p=0, q=2, exog=X, constraints="positive_variance", vce="robust", ssc="stata")
+ex21_660_arch2_reg = arch_fit(gr_oim, ["mu", "L_y"], ["_cons", "y_y1"])
+ex21_660_arch2_reg_robust = arch_fit(gr_rob, ["mu", "L_y"], ["_cons", "y_y1"])
+ex21_660_arch2_reg_ll = gr_oim.log_likelihood
+print(gr_oim.summary())
+
+# %% [markdown]
+# The AR(1)-disturbance form (552 observations):
+#
+# Stata: `arch y, ar(1) arch(1/2) technique(nr) ... vce(oim) from(b)`, with `b`
+# Stata's own fit under α₁ + α₂ = 1 (see above), and `vce(robust)`
+
+# %%
+g_oim = sp.garch(y, p=0, q=2, ar=1, constraints="positive_variance", vce="oim")
+g_rob = sp.garch(y, p=0, q=2, ar=1, constraints="positive_variance", vce="robust", ssc="stata")
+ex21_660_arch2 = arch_fit(g_oim, ["mu", "ar[1]"], ["_cons", "ARMA_ar1"])
+ex21_660_arch2_robust = arch_fit(g_rob, ["mu", "ar[1]"], ["_cons", "ARMA_ar1"])
 ex21_660_arch2_ll = g_oim.log_likelihood
 print(g_oim.summary())
 
 # %% [markdown]
-# `sp.garch` stops on the boundary α₁ + α₂ = 1. Stata's fit with that
-# constraint imposed (`constraint [ARCH]L.arch + [ARCH]L2.arch = 1`) shows
-# whether the two likelihoods are the same function: the estimates and the
-# log likelihood are compared here (the standard errors of a constrained
-# fit are not). StatsPAI (from 1.48.0) reaches the constrained maximum
-# (log likelihood −207.352935, Stata's), warns that it stopped on the
-# boundary, and gives the standard errors of the constrained model (0.053556
-# for both α, as Stata's `arch ..., constraints()`). It does not reach the
-# unconstrained maximum that Stata reports.
+# With its default `constraints="stationary"`, `sp.garch` stops on the
+# boundary α₁ + α₂ = 1. Stata's fit with that constraint imposed
+# (`constraint [ARCH]L.arch + [ARCH]L2.arch = 1`) is the same constrained
+# maximum: the estimates and the log likelihood are compared here (the
+# standard errors of a constrained fit are not). StatsPAI warns that it
+# stopped on the boundary.
 
 # %%
-gp = g_oim.params
+g_st = sp.garch(y, p=0, q=2, ar=1, vce="oim")
+gp = g_st.params
 ex21_660_arch2_boundary = scalars(mu=gp["mu"], ar1=gp["ar[1]"], alpha1=gp["alpha[1]"], alpha2=gp["alpha[2]"],
-                                  omega=gp["omega"], ll=g_oim.log_likelihood)
+                                  omega=gp["omega"], ll=g_st.log_likelihood)
 print(ex21_660_arch2_boundary)
 
 # %% [markdown]

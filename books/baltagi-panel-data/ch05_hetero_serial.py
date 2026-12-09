@@ -25,8 +25,7 @@
 # **`sp.panel_fgls` and Stata's names.** Each `xtgls` fit is compared with
 # the `sp.panel_fgls` call that asks for the same model by Stata's names
 # (`corr="ar1"` a common autocorrelation, `corr="psar1"` one per panel,
-# `panels="correlated"`). StatsPAI 1.47.0 swapped the two `corr` options and
-# ignored `panels="correlated"`; from 1.48.0 the numbers are Stata's.
+# `panels="correlated"`).
 #
 # **Not covered.** The joint LM test of Table 5.3 and its robust versions
 # (Negash's `xttest1`): StatsPAI has no LM tests for serial correlation in

@@ -16,9 +16,8 @@
 # Stata reference: [`stata/ch06.do`](stata/ch06.do).
 #
 # Ridge and lasso fits are `sp.glmnet`, principal components `sp.pca`,
-# least squares fits `sp.regress`. StatsPAI's `sp.stepwise` has no Cp
-# criterion, so the forward search is a short NumPy loop; StatsPAI has no
-# partial least squares, so PLS keeps the lab's scikit-learn code.
+# least squares fits `sp.regress`, forward selection by Cp `sp.stepwise`,
+# partial least squares `sp.pls`.
 #
 # Original code for this chapter:
 # [`Ch06-varselect-lab.ipynb`](original/Ch06-varselect-lab.ipynb)
@@ -28,7 +27,6 @@
 import numpy as np
 import pandas as pd
 import statspai as sp
-from sklearn.cross_decomposition import PLSRegression
 from sklearn.model_selection import KFold, ShuffleSplit
 from isl_data import data, save_csv
 from islfit import scalars, vector
@@ -51,56 +49,45 @@ save_csv("hitters_kfold", {"fold": fold})
 # %% [markdown]
 # ## 6.5.1 Subset selection methods
 #
-# Forward stepwise selection scored by Mallows' Cp,
-# (RSS + 2 p σ̂²)/n with σ̂² from the full model and p the number of columns
-# (intercept included); the search stops at the first step that does not
-# lower Cp (`Stepwise.first_peak`). At each step the best candidate is the
-# one with the smallest RSS. Stata: the same search in Mata, then `regress`.
+# Forward stepwise selection scored by Mallows' Cp:
+# `sp.stepwise(method="forward", criterion="cp", path=True)` (StatsPAI
+# 1.48.0). At each step the candidate with the smallest RSS enters; the
+# search stops at the first step that does not lower Cp
+# (`Stepwise.first_peak`). StatsPAI reports leaps' Cp, RSS/σ̂² − n + 2p with
+# σ̂² from the full model and p the number of columns (intercept included);
+# the lab's (RSS + 2 p σ̂²)/n is σ̂²(Cp + n)/n, the same ranking. Stata: the
+# same search in Mata, then `regress`.
 
 # %%
-def rss(Xa, y):
-    Z = np.column_stack([np.ones(len(y)), Xa])
-    b = np.linalg.lstsq(Z, y, rcond=None)[0]
-    return ((y - Z @ b) ** 2).sum(), b
-
-
-def forward_order(Xa, y):
-    """Order in which forward selection adds the columns (smallest RSS first)."""
-    chosen, left = [], list(range(Xa.shape[1]))
-    while left:
-        best = min(left, key=lambda j: rss(Xa[:, chosen + [j]], y)[0])
-        chosen.append(best)
-        left.remove(best)
-    return chosen
-
-
-sigma2 = rss(X, Y)[0] / (n - p - 1)
-order = forward_order(X, Y)
-cp = [(rss(X[:, order[:k]], Y)[0] + 2 * (k + 1) * sigma2) / n for k in range(p + 1)]
-k_cp = next(k for k in range(p) if cp[k + 1] >= cp[k])
-selected = [terms[j] for j in sorted(order[:k_cp])]
+DY = D.assign(Salary=Y)
+step = sp.stepwise(DY, "Salary", terms, method="forward", criterion="cp", path=True, verbose=False)
+selected = [t for t in terms if t in step.selected]
 print(selected)
-sec6_5_1_forward_cp = sp.regress("Salary ~ " + " + ".join(selected), data=D.assign(Salary=Y))
-sec6_5_1_cp = scalars(n_terms=k_cp, cp=cp[k_cp])
+sec6_5_1_forward_cp = sp.regress("Salary ~ " + " + ".join(selected), data=DY)
+k_cp = len(step.selected)
+sigma2 = step.path.rss.iloc[-1] / (n - p - 1)
+sec6_5_1_cp = scalars(n_terms=k_cp, cp=sigma2 * (step.path.cp.iloc[k_cp] + n) / n)
 
 # %% [markdown]
-# The whole forward path (0 to 19 terms): in-sample MSE, and the 5-fold
-# cross-validated MSE with the path re-searched on each training fold
-# (`KFold(5, random_state=0, shuffle=True)`; the folds are saved for
+# The whole forward path (0 to 19 terms, `step.path`): in-sample MSE, and
+# the 5-fold cross-validated MSE with the path re-searched on each training
+# fold (`KFold(5, random_state=0, shuffle=True)`; the folds are saved for
 # Stata).
 
 # %%
-def path_predictions(Xtr, ytr, Xte):
-    o = forward_order(Xtr, ytr)
-    out = []
-    for k in range(p + 1):
-        b = rss(Xtr[:, o[:k]], ytr)[1]
-        out.append(np.column_stack([np.ones(len(Xte)), Xte[:, o[:k]]]) @ b)
-    return np.column_stack(out)
+def path_predictions(train, test):
+    """Predictions at the test rows of the 20 models of the forward path
+    searched on the training rows."""
+    path = sp.stepwise(DY.loc[train], "Salary", terms, method="forward", criterion="cp",
+                       path=True, verbose=False).path
+    return np.column_stack([np.asarray(sp.regress("Salary ~ " + (" + ".join(v) if len(v) else "1"),
+                                                  data=DY.loc[train]).predict(data=DY.loc[test]))
+                            for v in path.variables])
 
 
-sec6_5_1_insample_mse = vector("step", ((path_predictions(X, Y, X) - Y[:, None]) ** 2).mean(0))
-cv_mse = np.array([((path_predictions(X[fold != k], Y[fold != k], X[fold == k]) - Y[fold == k, None]) ** 2).mean(0)
+allrows = np.ones(n, bool)
+sec6_5_1_insample_mse = vector("step", ((path_predictions(allrows, allrows) - Y[:, None]) ** 2).mean(0))
+cv_mse = np.array([((path_predictions(fold != k, fold == k) - Y[fold == k, None]) ** 2).mean(0)
                    for k in range(1, 6)])
 sec6_5_1_cv_mse = vector("step", cv_mse.mean(0))
 print(sec6_5_1_cv_mse.params.round(1).to_numpy())
@@ -251,12 +238,23 @@ sec6_5_3_null_cv = np.mean([np.mean((Y[fold == k] - Y[fold != k].mean()) ** 2) f
 print(sec6_5_3_pcr_cv.params.round(1).to_numpy(), sec6_5_3_null_cv)
 
 # %% [markdown]
-# Partial least squares (`PLSRegression`) is run as in the lab but not
-# compared: Stata has no PLS command.
+# Partial least squares (the lab's `PLSRegression(n_components=2,
+# scale=True)`): `sp.pls` (StatsPAI 1.48.0, R `pls::plsr`), with the
+# predictors scaled by their standard deviations (divisor n − 1). Compared:
+# the coefficients of the two-component fit in the predictors' units
+# (scikit-learn's `coef_`) and the intercept on that scale (scikit-learn's
+# `intercept_` is the mean of `Salary`, the intercept of the centred
+# predictors). Then the lab's 5-fold CV over 1 to 19 components (equal
+# weight per fold, as `GridSearchCV`; `sp.pls(foldid=)` pools the folds'
+# squared errors instead, so the folds are looped). Stata has no PLS
+# command: the do-file runs NIPALS in Mata.
 
 # %%
-pls = PLSRegression(n_components=2, scale=True).fit(X, Y)
-pls_cv = [np.mean([np.mean((Y[fold == k] - PLSRegression(n_components=m, scale=True)
-                            .fit(X[fold != k], Y[fold != k]).predict(X[fold == k]).ravel()) ** 2)
+pls = sp.pls(DY, "Salary", terms, n_components=2)
+sec6_5_3_pls2 = scalars(**pls.coefficients["2 comps"].to_dict(), intercept=pls.intercept["2 comps"])
+print(sec6_5_3_pls2.params)
+pls_folds = {k: sp.pls(DY.loc[fold != k], "Salary", terms, n_components=19) for k in range(1, 6)}
+pls_cv = [np.mean([np.mean((Y[fold == k] - np.asarray(pls_folds[k].predict(DY.loc[fold == k], n_components=m))) ** 2)
                    for k in range(1, 6)]) for m in range(1, 20)]
+sec6_5_3_pls_cv = vector("m", pls_cv)
 print(np.round(pls_cv, 1))

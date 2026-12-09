@@ -61,7 +61,7 @@ print(n)
 ci = sp.ci(mwm, ["wage", "education"])
 print(ci)
 ex10_1 = est(["wage", "education"], ci["mean"], ci["se"])
-C = np.cov(wage, educ)
+C = sp.pwcorr(mwm, ["wage", "education"], covariance=True, output="numeric").to_numpy()
 ex10_1_cov = scalars(n=n, v_wage=C[0, 0], c_wage_ed=C[0, 1], v_education=C[1, 1])
 print(ex10_1_cov.params)
 
@@ -151,10 +151,10 @@ def ratio_moments(theta, data):
     return np.column_stack([data["wage"] - theta[0] * theta[1], data["education"] - theta[1]])
 
 
-# sp.nlcom cannot take a ratio of two sp.gmm parameters (the result stores no
-# covariance matrix, see the problem report), so the ratio is a parameter of
-# the GMM problem itself; just identified, its robust standard error is the
-# delta-method one.
+# The ratio is a parameter of the GMM problem itself; just identified, its
+# robust standard error is the delta-method one. (StatsPAI 1.48.0 also stores
+# the covariance matrix of an sp.gmm fit, so sp.nlcom on two mean parameters
+# would give the same number.)
 gm = sp.gmm(ratio_moments, np.array([ratio, me]), data=mwm, method="onestep", se="robust",
             param_names=["ratio", "me"])
 ex10_5_gmm = est(["ratio", "me"], gm.params, gm.std_errors)

@@ -19,12 +19,15 @@
 #
 # The chapter uses `ivregress` and the user-written `ivreg2`, `ivreg2h` and
 # `ivhettest`. `sp.iv` covers 2SLS and two-step GMM with classical and
-# robust variances, the Sargan, Basmann and Hansen J tests, the
-# Kleibergen–Paap and Cragg–Donald statistics, the Anderson–Rubin test and
-# the Durbin endogeneity test. What it lacks — a HAC weight matrix, the
-# Hansen J after robust 2SLS, the C statistic of `orthog()`, the Pagan–Hall
-# test — is written out in NumPy in [`bm_iv.py`](bm_iv.py) with `ivreg2`'s
-# formulas.
+# robust variances (and a HAC weight matrix for GMM), the Sargan, Basmann
+# and Hansen J tests, the Kleibergen–Paap and Cragg–Donald statistics, the
+# Anderson–Rubin test and the Durbin endogeneity test; `sp.c_statistic`
+# (`orthog()`), `sp.iv_redundancy` (`redundant()`), `sp.cumby_huizinga`
+# (`actest`) and `sp.pagan_hall` (`ivhettest`) take a 2SLS fit. Two things
+# are written out in NumPy in [`bm_iv.py`](bm_iv.py) with `ivreg2`'s
+# formulas: the large-sample HAC variance of 2SLS (`ivreg2, robust bw()`)
+# and the Pagan–Hall test on the residuals of two-step GMM, which is where
+# the book runs `ivhettest`.
 #
 # `ivreg2` reports large-sample statistics (no `N-K`, HC0, z); in StatsPAI
 # that is `small=False`.
@@ -74,17 +77,21 @@ print(pd.Series(d).loc[["Hansen J statistic", "KP rk LM", "KP rk Wald F"]])
 #
 # `ivreg2 cinf (unem = l(2/3).unem), bw(3) gmm2s robust`: two-step GMM whose
 # weight matrix is the Bartlett-kernel long-run covariance with bandwidth 3
-# (two lags). `sp.iv` has no HAC option; `bm_iv.fit` computes it.
+# (two lags): `sp.iv(method="gmm", wmatrix="hac", hac_lags=2)` with the
+# efficient-GMM variance. The autocovariances run over the rows in their
+# order, so the data are sorted by year and the rows the lags leave empty
+# are dropped first.
 
 # %%
 ph = read("phillips").sort_values("year").reset_index(drop=True)
 ex8_4 = summ(ph[ph["cinf"].notna()], ["cinf", "unem"])
 ph["L2_unem"], ph["L3_unem"] = ph["unem"].shift(2), ph["unem"].shift(3)
-y, X, Z, names, _ = bm_iv.design(ph, "cinf", [], ["unem"], ["L2_unem", "L3_unem"])
-hac = bm_iv.fit(y, X, Z, names, robust=True, bw=3, gmm2s=True)
+phs = ph.dropna(subset=["cinf", "unem", "L2_unem", "L3_unem"])
+hac = sp.iv("cinf ~ (unem ~ L2_unem + L3_unem)", data=phs, method="gmm", wmatrix="hac", hac_lags=2,
+            gmm_vcov="efficient", small=False)
 ex8_5 = hac
-ex8_5_stats = scalars(j=hac.j, jdf=hac.jdf)
-print(pd.DataFrame({"b": hac.params, "se": hac.std_errors}), "J =", round(hac.j, 4))
+ex8_5_stats = scalars(j=hac.diagnostics["Hansen J statistic"], jdf=hac.diagnostics["Hansen J df"])
+print(hac.summary())
 
 # %% [markdown]
 # ## Testing a subset of the overidentifying restrictions: the C statistic
@@ -92,20 +99,21 @@ print(pd.DataFrame({"b": hac.params, "se": hac.std_errors}), "J =", round(hac.j,
 # `orthog(s)` asks whether `s` is a valid instrument: the J statistic of the
 # full model minus the J of the model in which `s` is not used as an
 # instrument (it stays a regressor), with the restricted model's moment
-# covariance taken from the full one.
+# covariance taken from the full one. `sp.c_statistic` takes the robust
+# 2SLS fit: after efficient GMM, `ivreg2`'s C uses the same 2SLS-residual
+# moment covariance.
 
 # %%
-y, X, Z, names, _ = bm_iv.design(g, "lw", EXOG + YEARS, ["iq"], ["med", "kww", "age", "mrt"])
-zcols = ["med", "kww", "age", "mrt"] + EXOG + YEARS + ["_cons"]
+iv4r = sp.iv(f4, data=g, robust="hc1", small=False)
 # Stata: ivreg2 ..., gmm2s robust orthog(s)
 ex8_6 = ex8_3
-c_s, j_full = bm_iv.cstat(y, X, Z, names, [i for i, c in enumerate(zcols) if c != "s"])
-ex8_6_c = scalars(cstat=c_s, cstatdf=1, j=j_full)
+c = sp.c_statistic(iv4r, "s")
+ex8_6_c = scalars(cstat=c["statistic"], cstatdf=c["df"], j=c["j_full"])
 # Stata: ivreg2 ..., gmm2s robust orthog(age mrt)
 ex8_7 = ex8_3
-c_am, _ = bm_iv.cstat(y, X, Z, names, [i for i, c in enumerate(zcols) if c not in ("age", "mrt")])
-ex8_7_c = scalars(cstat=c_am, cstatdf=2, j=j_full)
-print("C(s) =", c_s, " C(age mrt) =", c_am)
+c2 = sp.c_statistic(iv4r, ["age", "mrt"])
+ex8_7_c = scalars(cstat=c2["statistic"], cstatdf=c2["df"], j=c2["j_full"])
+print("C(s) =", c["statistic"], " C(age mrt) =", c2["statistic"])
 
 # %%
 # Stata: ivreg2 lw s expr tenure rns smsa i.year (iq = med kww), gmm2s robust
@@ -125,6 +133,10 @@ ex8_8_stats = scalars(j=gmm2.diagnostics["Hansen J statistic"], jdf=gmm2.diagnos
 # by the coefficient of the year before. The do-file also runs it with the
 # year dummies `_Iyear_*` of the data set, which gives the statistics
 # computed here.
+#
+# The book runs `ivhettest` after two-step GMM, so the statistics use the
+# GMM residuals. `sp.pagan_hall` takes a 2SLS fit (its residuals), so here
+# they are computed in [`bm_iv.py`](bm_iv.py) on the GMM fit.
 
 # %%
 yy, XX, ZZ, nn, _ = bm_iv.design(g, "lw", EXOG + YEARS, ["iq"], ["med", "kww"])
@@ -143,9 +155,15 @@ print(pd.DataFrame([ph_lev, ph_fit], index=["levels of IVs", "fitted value & squ
 # %% [markdown]
 # ## 2SLS with HAC standard errors
 #
-# `ivreg2 investment (income = L(1/2).income), robust bw(5)`. (The book
-# follows it with `actest`, the Cumby–Huizinga test for autocorrelation,
-# which neither StatsPAI nor this port has.)
+# `ivreg2 investment (income = L(1/2).income), robust bw(5)`: 2SLS with
+# large-sample HAC standard errors (Bartlett, bandwidth 5), computed in
+# `bm_iv.fit`; `sp.iv` offers a HAC weight matrix for GMM, not this
+# variance for 2SLS. The book follows it with `actest, lags(8)`, the
+# Cumby–Huizinga test that the error is not autocorrelated at lags 1–8,
+# under conditional homoskedasticity: `sp.cumby_huizinga(q=0, s=8,
+# vce="iid")` on the 2SLS fit. Its second call, `actest, lags(8) robust
+# bw(4) kernel(bartlett)`, uses a HAC long-run covariance that
+# `sp.cumby_huizinga` does not offer, and is not covered.
 
 # %%
 lu = webuse("lutkepohl").sort_values("qtr").reset_index(drop=True)
@@ -155,6 +173,12 @@ hac2 = bm_iv.fit(y, X, Z, names, robust=True, bw=5)
 ex8_11 = hac2
 ex8_11_stats = scalars(j=hac2.j, jdf=hac2.jdf)
 print(pd.DataFrame({"b": hac2.params, "se": hac2.std_errors}))
+# Stata: actest, lags(8)
+lus = lu.dropna(subset=["investment", "income", "L1_income", "L2_income"])
+iv11 = sp.iv("investment ~ (income ~ L1_income + L2_income)", data=lus, robust="hc1", small=False)
+ac = sp.cumby_huizinga(iv11, q=0, s=8, vce="iid")
+ex8_11_ac = scalars(chi2=ac["statistic"], df=ac["df"])
+print(ac["statistic"], ac["pvalue"])
 
 # %% [markdown]
 # ## Weak instruments
@@ -174,6 +198,10 @@ ex8_12_stats = scalars(sargan=dw["Sargan statistic"], idstat=dw["KP rk LM"],
                        cdf=dw["First-stage F (iq)"], arf=ar_f,
                        archi2=ar_f * k_z * n_w / (n_w - len(weak.params) - k_z + 1))
 print(weak.summary())
+# Stata: ... redundant(mrt): is mrt redundant given age?
+red = sp.iv_redundancy(weak, "mrt")
+ex8_12_red = scalars(stat=red["statistic"], df=red["df"])
+print(red["statistic"], red["pvalue"])
 
 # %% [markdown]
 # ## Testing for endogeneity
@@ -201,8 +229,7 @@ print(en["durbin"], en["statistic"])
 # `ivreg2h` (Baum and Schaffer) builds instruments `(z - z̄) ε̂` from the
 # residuals `ε̂` of the regression of the endogenous variable on the
 # exogenous ones, then runs `ivreg2`. The instruments are plain pandas; the
-# estimation is `sp.iv`. Its Hansen J after robust 2SLS comes from
-# `bm_iv.fit`.
+# estimation and the Hansen J after robust 2SLS are `sp.iv`'s.
 
 # %%
 def lewbel(data, endog, exog, z):
@@ -223,8 +250,7 @@ def iv_robust(data, endog, exog, excluded):
     """ivreg2 ..., robust: 2SLS with HC0 standard errors and the Hansen J."""
     m = sp.iv(f"lw ~ ({endog} ~ " + " + ".join(excluded) + ") + " + " + ".join(exog), data=data,
               robust="hc1", small=False)
-    y, X, Z, names, _ = bm_iv.design(data, "lw", exog, [endog], excluded)
-    return ordered(m, endog, *exog), bm_iv.fit(y, X, Z, names, robust=True).j, len(excluded) - 1
+    return ordered(m, endog, *exog), m.diagnostics["Hansen J statistic"], m.diagnostics["Hansen J df"]
 
 
 X4 = ["expr", "tenure", "rns", "smsa"]
@@ -260,33 +286,26 @@ print(ex8_18.params)
 
 # %% [markdown]
 # **Control function.** The book ends with Stata 19's `cfregress wage ...
-# (iq = kww age) (s = med age), vce(robust)`. Its point estimates are OLS
-# of `wage` on the regressors and the residuals of the two first stages; the
-# do-file computes these in Stata 18 (the `cfregress` standard errors, which
-# allow for the generated residuals, are not compared).
+# (iq = kww age) (s = med age), vce(robust)`, which is `sp.cfregress`. Its
+# point estimates are OLS of `wage` on the regressors and the residuals of
+# the two first stages; the do-file computes these in Stata 18 (the
+# `cfregress` standard errors, which allow for the generated residuals, are
+# not compared: there is no Stata 19 here).
 
 # %%
-yrs = " + ".join(YEARS)
-v_iq = sp.regress(f"iq ~ expr + tenure + rns + smsa + {yrs} + kww + age", data=g)
-v_s = sp.regress(f"s ~ expr + tenure + rns + smsa + {yrs} + med + age", data=g)
-g["v_iq"], g["v_s"] = v_iq.residuals(), v_s.residuals()
-cf = sp.regress(f"wage ~ expr + tenure + rns + smsa + {yrs} + iq + s + v_iq + v_s", data=g, robust="hc1")
-ex8_19 = scalars(**{v: cf.params[v if v != "_cons" else "Intercept"]
+cf = sp.cfregress(g, "wage", exog=["expr", "tenure", "rns", "smsa"] + YEARS,
+                  endog={"iq": ["kww", "age"], "s": ["med", "age"]})
+ex8_19 = scalars(**{v: cf.params[{"v_iq": "cf_iq", "v_s": "cf_s"}.get(v, v)]
                     for v in ["expr", "tenure", "rns", "smsa", "iq", "s", "v_iq", "v_s", "_cons"]})
-print(cf.params[["iq", "s", "v_iq", "v_s"]])
+print(cf.summary())
 
 # %%
 PARITY_NOTES = {
-    "ex8_5": "HAC two-step GMM (Bartlett, bw 3) in bm_iv.py: sp.iv has no HAC",
-    "ex8_6_c": "C statistic in bm_iv.py (no orthog() in StatsPAI)",
-    "ex8_7_c": "C statistic in bm_iv.py (no orthog() in StatsPAI)",
-    "ex8_9": "Pagan-Hall in bm_iv.py (no ivhettest in StatsPAI)",
+    "ex8_9": "Pagan-Hall on the two-step GMM residuals in bm_iv.py (sp.pagan_hall takes a 2SLS fit)",
     "ex8_10": "ivhettest bug with factor variables (not StatsPAI): with i.year it multiplies each year "
               "dummy from 1967 on by the coefficient of the year before; ex8_10_dummies is the same test "
               "run with the data set's _Iyear_* dummies",
-    "ex8_10_dummies": "Pagan-Hall in bm_iv.py",
-    "ex8_11": "HAC 2SLS (Bartlett, bw 5) in bm_iv.py: sp.iv has no HAC",
-    "ex8_15_stats": "Hansen J after robust 2SLS in bm_iv.py",
-    "ex8_16_stats": "Hansen J after robust 2SLS in bm_iv.py",
+    "ex8_10_dummies": "Pagan-Hall on the two-step GMM residuals in bm_iv.py",
+    "ex8_11": "large-sample HAC 2SLS (Bartlett, bw 5) in bm_iv.py: sp.iv's HAC option is the GMM weight matrix",
     "ex8_19": "cfregress (Stata 19): point estimates of the two-step control function only",
 }

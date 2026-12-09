@@ -79,5 +79,12 @@ lpoly price size, degree(1) bwidth(300) at(size) generate(ylpoly) nograph
 forvalues j = 1/`=_N' {
     if !missing(ylpoly[`j']) pnum sec5_12_lpoly v`j' ylpoly[`j']
 }
+* lowess with the default bandwidth 0.8, at each house in order of size.
+* Within tied sizes the fit depends on the row order: sort by price too.
+sort size price
+lowess price size, generate(ylowess) nograph
+forvalues j = 1/`=_N' {
+    pnum sec5_12_lowess v`j' ylowess[`j']
+}
 
 parity_close

@@ -13,7 +13,7 @@ produces a number is redone in Python with
 against Stata 18, one number at a time. The Python edition of the same book
 is in [`../heiss-using-python-intro-econometrics`](../heiss-using-python-intro-econometrics/).
 
-**Parity with Stata: all 270 results identical (✅ ≤ 1e-4 relative).**
+**Parity with Stata: all 275 results identical (✅ ≤ 1e-4 relative).**
 The comparisons cover:
 
 - coefficients, standard errors (classical, HC0, HC3, Newey–West, clustered) and N;
@@ -76,18 +76,18 @@ replication.
 | 4 | [Multiple regression analysis: inference](ch04_inference.py) | [ipynb](notebooks/ch04_inference.ipynb) | [do](stata/ch04.do) | 19/19 ✅ |
 | 5 | [OLS asymptotics](ch05_asymptotics.py) | [ipynb](notebooks/ch05_asymptotics.ipynb) | [do](stata/ch05.do) | 8/8 ✅ |
 | 6 | [Further issues](ch06_further_issues.py) | [ipynb](notebooks/ch06_further_issues.ipynb) | [do](stata/ch06.do) | 21/21 ✅ |
-| 7 | [Qualitative regressors](ch07_qualitative.py) | [ipynb](notebooks/ch07_qualitative.ipynb) | [do](stata/ch07.do) | 15/15 ✅ |
+| 7 | [Qualitative regressors](ch07_qualitative.py) | [ipynb](notebooks/ch07_qualitative.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
 | 8 | [Heteroskedasticity](ch08_heteroskedasticity.py) | [ipynb](notebooks/ch08_heteroskedasticity.ipynb) | [do](stata/ch08.do) | 29/29 ✅ |
 | 9 | [Specification and data issues](ch09_specification.py) | [ipynb](notebooks/ch09_specification.ipynb) | [do](stata/ch09.do) | 15/15 ✅ |
 | 10 | [Basic regression analysis with time series](ch10_time_series.py) | [ipynb](notebooks/ch10_time_series.ipynb) | [do](stata/ch10.do) | 11/11 ✅ |
 | 11 | [Further issues with time series](ch11_time_series_further.py) | [ipynb](notebooks/ch11_time_series_further.ipynb) | [do](stata/ch11.do) | 5/5 ✅ |
-| 12 | [Serial correlation and heteroskedasticity in time series](ch12_serial_correlation.py) | [ipynb](notebooks/ch12_serial_correlation.ipynb) | [do](stata/ch12.do) | 14/14 ✅ |
+| 12 | [Serial correlation and heteroskedasticity in time series](ch12_serial_correlation.py) | [ipynb](notebooks/ch12_serial_correlation.ipynb) | [do](stata/ch12.do) | 15/15 ✅ |
 | 13 | [Pooled cross-sections and simple panel data methods](ch13_pooled_panel.py) | [ipynb](notebooks/ch13_pooled_panel.ipynb) | [do](stata/ch13.do) | 9/9 ✅ |
 | 14 | [Advanced panel data methods](ch14_panel_methods.py) | [ipynb](notebooks/ch14_panel_methods.ipynb) | [do](stata/ch14.do) | 18/18 ✅ |
 | 15 | [Instrumental variables and 2SLS](ch15_instrumental_variables.py) | [ipynb](notebooks/ch15_instrumental_variables.ipynb) | [do](stata/ch15.do) | 13/13 ✅ |
-| 16 | [Simultaneous equations models](ch16_simultaneous_equations.py) | [ipynb](notebooks/ch16_simultaneous_equations.ipynb) | [do](stata/ch16.do) | 4/4 ✅ |
+| 16 | [Simultaneous equations models](ch16_simultaneous_equations.py) | [ipynb](notebooks/ch16_simultaneous_equations.ipynb) | [do](stata/ch16.do) | 6/6 ✅ |
 | 17 | [Limited dependent variables and sample selection](ch17_limited_dependent.py) | [ipynb](notebooks/ch17_limited_dependent.ipynb) | [do](stata/ch17.do) | 25/25 ✅ |
-| 18 | [Advanced time series topics](ch18_advanced_time_series.py) | [ipynb](notebooks/ch18_advanced_time_series.ipynb) | [do](stata/ch18.do) | 13/13 ✅ |
+| 18 | [Advanced time series topics](ch18_advanced_time_series.py) | [ipynb](notebooks/ch18_advanced_time_series.ipynb) | [do](stata/ch18.do) | 14/14 ✅ |
 
 Not covered:
 
@@ -104,10 +104,6 @@ Not covered:
   revises its adjusted prices, so there is no fixed number to compare with.
   Example 11.4 and the ARCH regression of Example 12.9 are covered with the
   book's NYSE data.
-- **`sandwich::vcovHAC` in Example 12.7.** It uses a quadratic spectral
-  kernel with Andrews' automatic bandwidth, which neither StatsPAI nor Stata
-  offers. The script compares Newey–West standard errors instead and quotes
-  the book's `vcovHAC` standard errors in the text.
 - **Figures that only draw a formula.** The figures of data and of
   simulations are kept.
 
@@ -117,20 +113,20 @@ Not covered:
 |---|---|---|---|
 | `car::hccm(reg)` | `sp.regress(..., robust="hc3")` | `regress ..., vce(hc3)` | `hccm` is HC3 by default, not Stata's HC1 |
 | `hccm(reg, type="hc0")` | `robust="hc0"` | `regress`, then `e(V)` × (n−k)/n ([`hc0.ado`](stata/hc0.ado)) | Stata has no HC0 option |
-| `car::Anova(reg)` | `sp.test` of each factor's coefficients | `testparm` | StatsPAI has no ANOVA table; without interactions the type II F is the joint test |
+| `car::Anova(reg)` | `sp.anova(fit, data, typ=2)`; also `sp.test` of each factor's coefficients | `anova`; `testparm` | without interactions Stata's partial sums of squares are the type II ones, and the type II F is the joint test |
 | `lmtest::resettest(reg)` | `sp.estat(fit, "reset", powers=3)` | ŷ² and ŷ³ by hand | `estat ovtest` always uses powers 2–4 |
 | `lmtest::bgtest(reg, order=3, type="F")` | `sp.estat(fit, "bgodfrey", lags=3, version="fstat")` | auxiliary regression with the first lags set to 0 | the book's manual test drops those rows instead; both are kept |
 | `orcutt::cochrane.orcutt` | `sp.prais(..., method="corc")` | `prais ..., corc` | — |
-| `sandwich::vcovHAC` | not available; `robust="hac", hac_lags=2, hac_small=True` | `newey ..., lag(2)` | see "Not covered" |
+| `sandwich::vcovHAC` | `robust="hac", hac_kernel="qs", hac_bandwidth="andrews", hac_small=True` (StatsPAI 1.48.0) | `qshac.ado` (Mata) | Stata has no quadratic-spectral HAC; Newey–West with 2 lags (`newey, lag(2)`) is compared as well |
 | `plm(..., model="fd")` | `sp.panel(..., method="fd", constant=True)` | `regress D.(...)` | plm keeps a constant in the differenced equation |
-| `coeftest(reg, vcovHC)` after `plm` | `cluster="county"`, standard errors × √((G−1)/G · (N−K)/(N−1)) | `vce(cluster county)`, `e(V)` rescaled ([`vscale.ado`](stata/vscale.ado)) | plm's clustered variance has no small-sample factor, and StatsPAI offers none without one; `vcovHC(type="sss")` is Stata's and is compared directly |
+| `coeftest(reg, vcovHC)` after `plm` | `cluster="county", ssc="none"` (StatsPAI 1.48.0) | `vce(cluster county)`, `e(V)` rescaled ([`vscale.ado`](stata/vscale.ado)) | plm's clustered variance has no small-sample factor; `vcovHC(type="sss")` is Stata's and is compared directly |
 | `plm(..., model="within" / "random")` | `sp.panel(method="fe" / "re")` | `xtreg, fe` / `xtreg, re` | StatsPAI orders terms its own way; the do-files list them in the same order |
 | `AER::ivreg` | `sp.ivreg("y ~ x + (d ~ z)")` | `ivregress 2sls ..., small` | StatsPAI lists the instrumented regressor last, Stata first: `endog_first` in [`hrfit.py`](hrfit.py) reorders |
-| `systemfit(..., method="3SLS")` | `sp.three_sls` | `reg3` | systemfit divides the residual covariance by √((N−K₁)(N−K₂)); `reg3, dfk` gives the book's numbers, StatsPAI has no such option |
+| `systemfit(..., method="3SLS")` | `sp.three_sls`; `sp.three_sls(dfk=True)` | `reg3`; `reg3, dfk` | systemfit divides the residual covariance by √((N−K₁)(N−K₂)); `dfk=True` (StatsPAI 1.48.0) and `reg3, dfk` give the book's numbers |
 | `mfx::logitmfx(..., atmean=FALSE)` | `sp.margins(fit)` with `expersq` as a column | `margins, dydx(*)` with `expersq` a variable | mfx differentiates `I(exper^2)` as a variable of its own |
 | `lrtest(restr, unrestr)` (restricted model a logit) | log likelihoods of `sp.logit` and `sp.probit` | `2*(ll_probit − ll_logit)` | the book compares a probit with a restricted logit; kept as in the book |
 | `censReg`, `margEff(...)` | `sp.tobit(..., ll=0)`, `sp.margins(..., predict="ystar(0,.)", method="mem")` | `tobit, ll(0)`, `margins, dydx(*) predict(ystar(0,.)) atmeans` | σ is compared on its own (Stata stores var(e)) |
 | `survreg(Surv(log(durat), uncensored, type="right") ...)` | `sp.intreg` with upper bound `NaN` when censored | `intreg` | σ is compared on its own (Stata stores ln σ) |
 | `sampleSelection::selection(..., method="2step")` | `sp.heckman(..., method="twostep")` | `heckman ..., twostep` | — |
-| `ur.df(..., type="trend", lags=1)` | `sp.regress` of the ADF regression, `sp.unitroot` | `dfuller lgdp, trend lags(1)` | `sp.unitroot` has no regression table |
+| `ur.df(..., type="trend", lags=1)` | `sp.regress` of the ADF regression, `sp.unitroot` and its `.regression` | `dfuller lgdp, trend lags(1) regress` | `dfuller` counts the trend from 0, so its constant differs from the hand-built regression's |
 | `glm(..., family=quasipoisson)` | `sp.glm(..., family="poisson", scale="x2")` | `glm ..., family(poisson) scale(x2)` | — |

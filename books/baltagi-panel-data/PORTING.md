@@ -1,7 +1,7 @@
 # Porting plan: Baltagi, *Econometric Analysis of Panel Data* (6th ed., Springer, 2021)
 
-Status: done (2026-12-08, StatsPAI 1.47.0): 89 compared, 69 ✅, 2 ⚠️,
-18 ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
+Status: done (2026-12-09, StatsPAI 1.48.0): 97 compared, 89 ✅, 1 ⚠️,
+7 ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
 from the plan below:
 
 - `ex9_3` (`xtreg, sa` on the unbalanced hedonic panel) is not compared:

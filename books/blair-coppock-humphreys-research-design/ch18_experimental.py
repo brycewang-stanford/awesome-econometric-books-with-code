@@ -8,7 +8,7 @@
 # |---|---|---|
 # | `lm_robust(Y ~ Z ...)` (HC2) | `sp.regress(..., vce="hc2")` | `regress ..., vce(hc2)` |
 # | `lm_lin(Y ~ Z, covariates = ~ X)` | `sp.lm_lin(d, "Y", "Z", ["X"])` | `regress Y Z Xc Z×Xc, vce(hc2)` (X centred) |
-# | `lm_lin(..., weights = ipw)` | `sp.regress("Y ~ Z * Xc", weights="ipw", vce="hc2")` (see notes) | `regress ... [aw = ipw], vce(hc2)` |
+# | `lm_lin(..., weights = ipw)` | `sp.lm_lin(d, "Y", "Z", ["X"], weights="ipw")` | `regress ... [aw = ipw], vce(hc2)` (see notes) |
 # | `lm_robust(Y ~ Z, clusters = cluster)` (CR2) | `sp.regress(..., cluster=, vce="CR2", dfadjust=True)` | `regress Y Z, vce(hc2 cluster, dfadjust)` |
 # | `iv_robust(Y ~ D \| Z)` (HC2) | `sp.ivreg("Y ~ (D ~ Z)", vce="hc2")` | `ivhc2` (book-local) |
 # | `lm_robust(Y ~ Z, fixed_effects = ~ periods + units, clusters = units, se_type = "CR2")` | `sp.regress("Y ~ Z + C(periods) + C(units)", cluster="units", vce="CR2", dfadjust=True)` | `regress Y Z i.periods i.units, vce(hc2 units, dfadjust)` |
@@ -20,10 +20,10 @@
 # **Notes.**
 # * Declaration 18.1 is the two-arm design of Declaration 10.1 (see
 #   `ex10_1_diag`).
-# * 18.4: `sp.lm_lin` has no `weights` argument, so the weighted Lin
-#   estimator is written out with `sp.regress` (treatment interacted with the
-#   centred covariate). With inverse-probability weights each block's weights
-#   sum to its size, so weighted and unweighted centring coincide here.
+# * 18.4: `sp.lm_lin(weights=)` centres the covariate at its weighted mean,
+#   as `estimatr`; the do-file centres it at the plain mean. With
+#   inverse-probability weights each block's weights sum to its size, so the
+#   two centrings coincide here.
 # * CR2 standard errors: estimatr refers them to t with Bell–McCaffrey
 #   degrees of freedom; in StatsPAI that is `dfadjust=True` (default
 #   `G − 1`), in Stata `vce(hc2 clustvar, dfadjust)`.
@@ -50,7 +50,7 @@ import warnings
 import statspai as sp
 
 import rdss_sim as rs
-from rdfit import diagnose, from_causal, from_regress, one, scalars
+from rdfit import diagnose, from_causal, from_regress, scalars
 
 warnings.simplefilter("ignore")
 S = 500
@@ -88,10 +88,8 @@ ex18_3_lin
 
 # %%
 sims18_4 = rs.simulate("d18_4", rs.draw_18_4, S)
-sims18_4["Xc"] = sims18_4.X - sims18_4.groupby("sim").X.transform("mean")
-ex18_4 = one(sp.regress("Y ~ Z * Xc", data=sims18_4[sims18_4.sim == 1], weights="ipw", vce="hc2"), "Z")
-ex18_4_diag = diagnose(sims18_4, lambda d: from_regress(
-    sp.regress("Y ~ Z * Xc", data=d, weights="ipw", vce="hc2"), "Z"))
+ex18_4 = sp.lm_lin(sims18_4[sims18_4.sim == 1], "Y", "Z", ["X"], weights="ipw")
+ex18_4_diag = diagnose(sims18_4, lambda d: from_causal(sp.lm_lin(d, "Y", "Z", ["X"], weights="ipw")))
 ex18_4_diag
 
 # %% [markdown]

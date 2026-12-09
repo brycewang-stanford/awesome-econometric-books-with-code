@@ -33,7 +33,7 @@ import pandas as pd
 import scipy.stats as stats
 import statspai as sp
 from hk_data import aer
-from hkfit import scalars, stata_order
+from hkfit import scalars
 
 # %% [markdown]
 # ## 12.1 The IV estimator with a single regressor and a single instrument
@@ -58,9 +58,7 @@ c1985 = cig[cig.year == 1985].reset_index(drop=True)
 # R: the first stage `lm(log(rprice) ~ salestax)` with HC1 standard errors
 # and its $R^2$; the second stage by hand, `lm(log(packs) ~ lcigp_pred)`,
 # with `vcovHC()`'s default HC3 (these standard errors are not valid
-# 2SLS standard errors — the book's point); then `ivreg()`. `sp.ivreg`
-# lists the exogenous regressors before the instrumented one;
-# `stata_order` puts them in Stata's order for the comparison.
+# 2SLS standard errors — the book's point); then `ivreg()`.
 
 # %%
 sec12_1_s1 = sp.regress("lrprice ~ salestax", data=c1995, robust="hc1")
@@ -69,7 +67,7 @@ c1995["lcigp_pred"] = sec12_1_s1.fitted_values()
 sec12_1_s2 = sp.regress("lpacks ~ lcigp_pred", data=c1995, robust="hc3")
 iv1 = sp.ivreg("lpacks ~ (lrprice ~ salestax)", data=c1995, robust="hc1")
 print(sp.regtable(sec12_1_s1, sec12_1_s2, iv1, model_names=["first stage", "second stage", "ivreg"]))
-sec12_1_iv = stata_order(iv1, ["lrprice"])
+sec12_1_iv = iv1
 
 # %% [markdown]
 # ## 12.2 The general IV regression model
@@ -81,7 +79,7 @@ sec12_1_iv = stata_order(iv1, ["lrprice"])
 iv2 = sp.ivreg("lpacks ~ lrincome + (lrprice ~ salestax)", data=c1995, robust="hc1")
 iv3 = sp.ivreg("lpacks ~ lrincome + (lrprice ~ salestax + cigtax)", data=c1995, robust="hc1")
 print(sp.regtable(iv2, iv3))
-sec12_2_iv2, sec12_2_iv3 = stata_order(iv2, ["lrprice"]), stata_order(iv3, ["lrprice"])
+sec12_2_iv2, sec12_2_iv3 = iv2, iv3
 
 # %% [markdown]
 # ## 12.4 Application to the demand for cigarettes
@@ -104,7 +102,7 @@ d2 = sp.ivreg("packsdiff ~ incomediff + (pricediff ~ cigtaxdiff)", data=diff, ro
 d3 = sp.ivreg("packsdiff ~ incomediff + (pricediff ~ salestaxdiff + cigtaxdiff)", data=diff,
                          robust="hc1")
 print(sp.regtable(d1, d2, d3, model_names=["IV: salestax", "IV: cigtax", "IVs: salestax, cigtax"]))
-sec12_4_diff1, sec12_4_diff2, sec12_4_diff3 = (stata_order(d, ["pricediff"]) for d in (d1, d2, d3))
+sec12_4_diff1, sec12_4_diff2, sec12_4_diff3 = d1, d2, d3
 
 # %% [markdown]
 # ### Instrument relevance

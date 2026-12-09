@@ -11,7 +11,7 @@ that computes from data or a simulation is ported: `chapter6.R`,
 `chapter10.R`, and the data-driven figure programs of Chapters 2, 4, 11, 12,
 17 and 18. Each number is computed with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) (or NumPy where
-StatsPAI has no function for it) and checked against Stata 18.
+StatsPAI 1.48.0 has no function for it) and checked against Stata 18.
 
 **Parity with Stata: 58 of 58 results identical (≤ 1e-4).**
 Compared: means, variances, covariances and their standard errors,
@@ -68,11 +68,11 @@ Not covered:
 | `density(x)`, `bw.nrd0`, `kdensity, at()` | `sp.kdensity(bandwidth=, kernel=, grid=)`, `bw_method="silverman"` | R scales every kernel to unit variance: its rectangular kernel is uniform on (−√3, √3), its Epanechnikov kernel on (−√5, √5); `sp.kdensity`'s `uniform` and `epanechnikov` and Stata's `rectangle` live on (−1, 1), so they get the bandwidth b·√3 (b·√5). R evaluates `density()` on a 512-point FFT grid; both programs here compute the exact sums at chosen points |
 | `bw.SJ(w)` | `sp.kdensity(bw_method="sheather-jones")` | solved exactly: 2.142230. R's `bw.SJ` bins the pairs and stops `uniroot` early (2.142972; with `nb = 2e6, tol = 1e-12` it gives 2.142228). Stata has no selector: the do-file solves the same equation in Mata (✅ to 1e-15) |
 | `quantile(x, p)`, `IQR(x)` | `sp.sumstats(percentile_method="linear")`; Stata `pq7.ado` | R's default is type 7; Stata's `summarize, detail` and `_pctile` use other definitions |
-| `hist(w, breaks, freq=FALSE)` | NumPy `searchsorted` | R's bins are right-closed, `np.histogram`'s left-closed |
+| `hist(w, breaks, freq=FALSE)` | `sp.histogram(bins=edges, closed="right")` | R's bins are right-closed (the first closed on both sides), `np.histogram`'s left-closed; StatsPAI 1.48.0 takes `closed="right"`, and the edges must cover all the data |
 | `sd(x)` and the book's SE formulas | `sp.sumstats` (divisor n − 1) | the book uses `var()`; the robust GMM covariance uses n, and both programs follow each one |
 | `exp(mean(log(w)))` with delta-method SE | `sp.regress("lwage ~ 1")` + `sp.nlcom("exp(_b[Intercept])")` | Stata `mean` + `nlcom` |
-| ratio of means with its SE | `sp.gmm` with the ratio as a parameter | `sp.nlcom` cannot follow `sp.gmm`, whose result stores no covariance matrix |
-| `nlm`/Newton for the t likelihood | the book's gradient and Hessian in NumPy; the score as `sp.gmm` moments | StatsPAI has no general MLE. Stata `mlexp` from the converged Newton point stops with "backed up" (r(430)), so the do-file starts it from the grid point; it stops 1e-6 short of the Newton solution (✅) |
-| `cov(x, y)`, `cor(x, y)` | NumPy; `sp.pwcorr` printed | `sp.pwcorr` returns formatted text, not numbers |
+| ratio of means with its SE | `sp.gmm` with the ratio as a parameter | Stata's form; in StatsPAI 1.48.0 `sp.nlcom` after `sp.gmm` on the two means gives the same SE |
+| `nlm`/Newton for the t likelihood | the book's three Newton steps in NumPy; the MLE with `sp.mle(loglik, gradient=scores)` (StatsPAI 1.48.0); the score as `sp.gmm` moments | Stata `mlexp` from the converged Newton point stops with "backed up" (r(430)), so both programs start from r = 4, v = 0.2; the estimates agree to 1e-6 (✅) |
+| `cov(x, y)`, `cor(x, y)` | `sp.pwcorr(covariance=True, output="numeric")` | StatsPAI 1.48.0 returns the covariance matrix as numbers |
 | `set.seed(429); runif(100); rnorm(100)` | NumPy draws saved once to CSV, read by Stata | R's generator cannot be reproduced: the Chapter 18 numbers agree between the two programs but are not the book's sample |
-| `ksmirnov u = u`, `ksmirnov z = normal(z)` | NumPy D⁺, D⁻ | `sp.ksmirnov` is the two-sample test only |
+| `ksmirnov u = u`, `ksmirnov z = normal(z)`; the EDF | `sp.ksmirnov(cdf="uniform")`, `sp.ksmirnov(cdf="normal")`; `sp.ecdf` | StatsPAI 1.48.0 runs the one-sample test; its table gives D⁺ on the variable's row and −D⁻ on the `Cumulative` row, as Stata's `r(D_2)` |

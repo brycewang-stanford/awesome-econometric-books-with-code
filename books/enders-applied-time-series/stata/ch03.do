@@ -19,6 +19,41 @@ parll sec3_134_ma13
 predict double e if e(sample), residuals
 plb sec3_134_ma13_q e 2 4 8
 parchlm sec3_134_archlm e 4
+* GARCH models with an MA(1) mean (sp.garch(ma=1))
+arch rate if t >= 5, ma(1) arch(1) garch(1) $tight
+parchll sec3_134_garch
+arch rate if t >= 5, ma(1) arch(1) garch(1) distribution(t) $tight
+parchll sec3_134_garch_t
+* IGARCH with drift: alpha + beta = 1, omega free (sp.garch(model="igarch"))
+constraint 1 [ARCH]L.arch + [ARCH]L.garch = 1
+arch rate if t >= 5, ma(1) arch(1) garch(1) constraints(1) $tight
+parchll sec3_134_igarch
+predict double eig if e(sample), residuals
+predict double hig if e(sample), variance
+gen double stdu = eig/sqrt(hig)
+gen double stdusq = stdu^2
+gen double dsign = stdu < 0 if !missing(stdu)
+gen double dsignu = dsign*stdu
+gen double dsignpu = (1-dsign)*stdu
+arch rate if t >= 5, ma(1) archm arch(1) garch(1) $tight
+parchll sec3_134_garchm
+arch rate if t >= 5, ma(1) arch(1) tarch(1) garch(1) $tight
+pgjr sec3_134_tarch
+* EGARCH: plain Newton-Raphson reaches the maximum; technique(bhhh 20 nr 200)
+* difficult stops at -3901.6 here
+arch rate if t >= 5, ma(1) earch(1) egarch(1) $tight
+parchll sec3_134_egarch
+plb sec3_134_igarch_q stdu 0 15
+plb sec3_134_igarch_q2 stdusq 0 15
+parchlm sec3_134_igarch_archlm stdu 5
+regress stdusq L(1/3).stdu
+pex sec3_134_leverage_reg
+testparm L(1/3).stdu
+pnum sec3_134_leverage F r(F) p r(p)
+regress stdusq L.dsign
+pex sec3_134_signbias
+regress stdusq L.dsign L.dsignu L.dsignpu
+pex sec3_134_signbias3
 
 * pages 135-136: real GDP growth
 import delimited using "$csv/real.csv", clear asdouble
@@ -42,6 +77,13 @@ gen double e2 = e^2
 plb sec3_136_q e 4 4 8 12
 plb sec3_136_q2 e2 0 4 8 12
 parchlm sec3_136_archlm e 7
+* GARCH(1,1) and ARCH(3) with the subset ARMA mean (sp.garch(ar=2, ma=[1, 7]));
+* arch(1/2) stops at a lower local maximum, arch(1/2) garch(1) and
+* arch(1) garch(1/2) do not converge: not compared
+arch y, ar(1 2) ma(1 7) arch(1) garch(1) $tight
+parchll sec3_136_garch
+arch y, ar(1 2) ma(1 7) arch(1/3) $tight
+parchll sec3_136_arch3
 
 * pages 158-165: NYSE US 100
 import delimited using "$csv/nyse_returns.csv", clear asdouble

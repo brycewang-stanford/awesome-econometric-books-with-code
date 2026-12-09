@@ -38,9 +38,9 @@
 #
 # **Not covered.** Neural networks (`nnet`, `darch`), regression and
 # classification trees (`tree`, `prune.tree`, `cv.tree`), bagging and random
-# forests (`randomForest`): StatsPAI 1.47 has no CART, bagging-tree or neural
-# network regressor that reproduces these R packages, and their fits depend
-# on R's random draws. The Amazon/S&P 500 example (`Amzn.csv`, `GSPC.csv`)
+# forests (`randomForest`): StatsPAI 1.48.0 has no CART, bagging-tree or
+# neural network regressor that reproduces these R packages, Stata has none
+# either, and their fits depend on R's random draws. The Amazon/S&P 500 example (`Amzn.csv`, `GSPC.csv`)
 # uses files that are not among the book's data. Plots.
 #
 # Original code for this chapter:

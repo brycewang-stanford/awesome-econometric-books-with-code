@@ -30,7 +30,8 @@
 # **Not covered.** The book's other data sets in these chapters (the honey
 # and cough study, the teacher-incentive experiment) are not published;
 # the Fisher interval by inverting tests over a grid of constant effects is
-# left out (5,000 permutations per grid point); plots.
+# left out here (5,000 random permutations per grid point on each side);
+# chapter 10 computes it exactly with `sp.ri_test(null_effect=)`; plots.
 #
 # Original code for this chapter: none (the book's code is not published;
 # see [sources](original/README.md)).

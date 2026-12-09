@@ -12,7 +12,7 @@ estimate, a test or a number (1–11) is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 150 of 151 results identical, 1 within 1e-2.**
+**Parity with Stata (StatsPAI 1.48.0): 150 of 151 results identical, 1 within 1e-2.**
 Compared:
 - coefficients, standard errors and N of every regression;
 - t-tests, confidence intervals and power;

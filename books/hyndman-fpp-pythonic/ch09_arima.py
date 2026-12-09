@@ -24,14 +24,14 @@
 # | `AutoARIMA(...)` | — (the order it picks is fitted) | `sp.arima(y, auto=True, ...)` |
 # | `sf.forecast(h, level=[80, 95])` | `predict, y dynamic()` + ψ-weights | `.forecast(h)` |
 #
-# The book's `AutoARIMA` searches are run with `sp.arima(auto=True)`; they
-# pick the same orders as the book (Egypt ARIMA(2,0,1) with a mean, the
-# CAF search ARIMA(3,1,0), leisure ARIMA(2,1,0)(1,1,1)₁₂, cement
-# ARIMA(1,0,1)(2,1,1)₄ with drift), and those fixed orders are compared
-# with Stata's exact-ML `arima`. Stata's information criteria count the
-# observations left after differencing, so `lost` drops them from
-# StatsPAI's count. The forecast standard errors of the do-file come from
-# the ψ-weights of the fitted model.
+# The book's `AutoARIMA` searches are run with `sp.arima(auto=True)`, which
+# ranks the models by AICc as `AutoARIMA` does (`ic="aicc"`); they pick the
+# same orders as the book (Egypt ARIMA(2,0,1) with a mean, the CAF search
+# ARIMA(3,1,0), leisure ARIMA(2,1,0)(1,1,1)₁₂, cement ARIMA(1,0,1)(2,1,1)₄
+# with drift), and those fixed orders are compared with Stata's exact-ML
+# `arima`. Stata's N counts the observations left after differencing, which
+# is StatsPAI's `n_used`. The forecast standard errors of the do-file come
+# from the ψ-weights of the fitted model.
 #
 # **Left out.** The population example compares `AutoARIMA` with `AutoETS`
 # by cross-validation (ETS is not in Stata); the cement comparison with
@@ -120,10 +120,10 @@ fp_data.save("ch09_caf", caf.reset_index(drop=True))
 cy = caf["y"].to_numpy()
 print("stepwise:", sp.arima(cy, auto=True).order)
 caf_fits = {o: sp.arima(cy, order=o) for o in [(2, 1, 0), (0, 1, 3), (2, 1, 2), (3, 1, 0)]}
-sec9_7_caf_210 = arima_fit(caf_fits[(2, 1, 0)], lost=1)
-sec9_7_caf_013 = arima_fit(caf_fits[(0, 1, 3)], lost=1)
-sec9_7_caf_212 = arima_fit(caf_fits[(2, 1, 2)], lost=1)
-sec9_7_caf_310 = arima_fit(caf_fits[(3, 1, 0)], lost=1)
+sec9_7_caf_210 = arima_fit(caf_fits[(2, 1, 0)])
+sec9_7_caf_013 = arima_fit(caf_fits[(0, 1, 3)])
+sec9_7_caf_212 = arima_fit(caf_fits[(2, 1, 2)])
+sec9_7_caf_310 = arima_fit(caf_fits[(3, 1, 0)])
 sec9_7_caf_ic = join(*[ic_aicc(r).__class__(ic_aicc(r).params.add_prefix(f"m{''.join(map(str, o))}_"),
                                             ic_aicc(r).std_errors.add_prefix(f"m{''.join(map(str, o))}_"))
                        for o, r in caf_fits.items()])
@@ -147,9 +147,9 @@ ly = leisure["y"].to_numpy()
 lfits = {name: sp.arima(ly, order=o, seasonal_order=so + (12,))
          for name, o, so in [("012011", (0, 1, 2), (0, 1, 1)), ("210011", (2, 1, 0), (0, 1, 1)),
                              ("210111", (2, 1, 0), (1, 1, 1))]}
-sec9_9_leisure_012011 = arima_fit(lfits["012011"], lost=13)
-sec9_9_leisure_210011 = arima_fit(lfits["210011"], lost=13)
-sec9_9_leisure_210111 = arima_fit(lfits["210111"], lost=13)
+sec9_9_leisure_012011 = arima_fit(lfits["012011"])
+sec9_9_leisure_210011 = arima_fit(lfits["210011"])
+sec9_9_leisure_210111 = arima_fit(lfits["210111"])
 sec9_9_leisure_ic = join(*[scalars(**{f"m{k}_{n}": v for n, v in ic_aicc(r).params.items()})
                            for k, r in lfits.items()])
 sec9_9_leisure_lb = lb_fit(lfits["210111"].residuals[13:], 24, model_df=4)
@@ -183,7 +183,7 @@ def orders(code):
 
 h02_fits = {c: sp.arima(hy, order=orders(c)[0], seasonal_order=orders(c)[1]) for c in candidates[:9]}
 sec9_9_h02_aicc = scalars(**{f"m{c}": r.aicc for c, r in h02_fits.items()})
-sec9_9_h02_301012 = arima_fit(h02_fits["301012"], lost=12)
+sec9_9_h02_301012 = arima_fit(h02_fits["301012"])
 sec9_9_h02_lb = lb_fit(h02_fits["301012"].residuals[12:], 36, model_df=6)
 sec9_9_h02_fc = fcast_fit(h02_fits["301012"], 24)
 
@@ -224,7 +224,7 @@ print("auto:", cement_auto.order, cement_auto.seasonal_order)
 cement_fit = sp.arima(cy_train, order=(1, 0, 1), seasonal_order=(2, 1, 1, 4), trend="c")
 # Stata's constant is the mean of the seasonally differenced series, which
 # is 4 x StatsPAI's drift per quarter; the drift is put on that scale.
-sec9_10_cement = arima_fit(cement_fit, lost=4)
+sec9_10_cement = arima_fit(cement_fit)
 sec9_10_cement.params["const"] *= 4
 sec9_10_cement.std_errors["const"] *= 4
 sec9_10_cement_lb = lb_fit(cement_fit.residuals[4:], 16, model_df=5)
@@ -239,7 +239,8 @@ PARITY_NOTES = {
     "sec9_9_h02_rmse": "Training fits of ARIMA(3,0,3)(0,1,1), (2,1,3)(0,1,1) and (2,1,4)(0,1,1): "
                        "Stata stops at local maxima (e.g. 214011: log L 234.18 against StatsPAI's "
                        "237.78), so their test RMSE differ; the other thirteen agree.",
-    "sec9_10_cement_fc": "StatsPAI issue: with a drift and seasonal differencing the forecast standard "
-                         "errors are 0.08-0.14% larger than sigma*(sum psi^2)^(1/2) (h = 1: 102.868 vs "
-                         "sigma = 102.720); the point forecasts agree.",
+    "sec9_10_cement_fc": "Point forecasts agree; the forecast standard errors differ by 0.08-0.14% "
+                         "(h = 1: 102.868 vs sigma = 102.720). StatsPAI gives the exact finite-sample "
+                         "Kalman MSE (R predict.Arima is also above sigma), the do-file the asymptotic "
+                         "sigma*(sum psi^2)^(1/2): a convention, not an error.",
 }

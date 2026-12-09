@@ -11,6 +11,7 @@
 # | `lm(log.income ~ age + age.square)` | `sp.regress` | `regress` |
 # | `lcls(y, x, h)` (local constant) | `sp.lpoly(..., degree=0, kernel="gaussian")` | `lpoly y x, degree(0) kernel(gaussian) bwidth(h) at(x)` |
 # | `llls(y, x, h)` (local linear) | `sp.lpoly(..., degree=1, kernel="gaussian")` | `lpoly y x, degree(1) kernel(gaussian) bwidth(h) at(x)` |
+# | `llls.lscv(y, x)` (LSCV bandwidth, `bobyqa`) | `sp.lpoly(..., bandwidth="cv", degree=1, kernel="gaussian").bandwidth` | `npregress kernel y x, estimator(linear) kernel(gaussian)`, `e(bwidth)` |
 # | wild bootstrap of `llls`, B = 399 | loop over `sp.lpoly` | loop over `lpoly` on the same draws |
 #
 # **How these numbers compare with the book's.** Every kernel estimate is
@@ -22,9 +23,12 @@
 #   the CO₂ data), which is what StatsPAI and Stata compute.
 # - The bandwidth of the Anglin–Gençay fit is the least-squares
 #   cross-validation (LSCV) bandwidth of the local-linear estimator, which
-#   the authors find with `bobyqa`. StatsPAI has no LSCV bandwidth selector,
-#   so the criterion is translated to NumPy (`hpfit.llls_lscv_bw`) and the
-#   bandwidth is handed to both StatsPAI and Stata.
+#   the authors find with `bobyqa`. StatsPAI's `sp.lpoly(bandwidth="cv")`
+#   minimises the same leave-one-out criterion (the NumPy translation of the
+#   authors' code, `hpfit.llls_lscv_bw`, is printed next to it); Stata's
+#   `npregress kernel` minimises it too, with tight tolerances
+#   (its default stops at 0.2378). StatsPAI's bandwidth is then handed to
+#   both StatsPAI and Stata for the fit and the bootstrap.
 # - The wild-bootstrap multipliers (Mammen's two-point distribution) are
 #   drawn once with NumPy; Stata loops over the same draws. R's draws
 #   (`set.seed(123456)`) cannot be reproduced, so the bands differ from the
@@ -86,15 +90,20 @@ print(f"bandwidth {h_ullah:.6f}; fitted values at ages 21, 40, 65:",
 #
 # Local-linear fit at the LSCV bandwidth, then wild-bootstrap standard
 # errors of the fit (B = 399).
-# Stata: `lpoly sell lot, degree(1) kernel(gaussian) bwidth(h) at(lot)`, and
-# the same in a loop over the shared bootstrap samples.
+# Stata: `npregress kernel sell lot, estimator(linear) kernel(gaussian)
+# noderivatives tolerance(1e-10) ltolerance(1e-12) iterate(200)` for the
+# bandwidth; `lpoly sell lot, degree(1) kernel(gaussian) bwidth(h) at(lot)`,
+# and the same in a loop over the shared bootstrap samples.
 
 # %%
 ag = read("anglin.gencay.1996")
 ag = ag.iloc[np.argsort(ag["lot"].to_numpy(), kind="stable")].reset_index(drop=True)
 ag = pd.DataFrame({"sell": np.log(ag["sell"].to_numpy(float)), "lot": np.log(ag["lot"].to_numpy(float))})
-h_ag = llls_lscv_bw(ag["sell"], ag["lot"])
-print(f"rule of thumb {rot(ag['lot']):.6f}; LSCV bandwidth {h_ag:.6f}")
+h_ag = float(sp.lpoly(ag, "sell", "lot", bandwidth="cv", degree=1, kernel="gaussian",
+                      grid=ag["lot"].to_numpy(float), ci=False).bandwidth)
+sec1_3_lscv_bw = h_ag
+print(f"rule of thumb {rot(ag['lot']):.6f}; LSCV bandwidth: StatsPAI {h_ag:.8f}, "
+      f"authors' criterion in NumPy {llls_lscv_bw(ag['sell'], ag['lot']):.8f}")
 
 grid = ag["lot"].to_numpy(float)
 ll = sp.lpoly(ag, "sell", "lot", bandwidth=h_ag, degree=1, kernel="gaussian", grid=grid, ci=False)

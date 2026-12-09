@@ -24,6 +24,11 @@ simload ma1_4_s
 mom ma1_4_s
 pnum ex7_1_mom ma1_2 `m12' ma1_1 `m11' ma1_4 r(theta)
 
+* Exhibit 7.1 -- conditional sum of squares, MA(1) without a mean: R's
+* method="CSS" sets e_0 = 0 and uses every observation, as arima, condition
+arima ma1_4_s, ma(1) noconstant condition $tight
+parima ex7_1_css_ma1_4
+
 * Exhibits 7.2-7.5 -- Yule-Walker, OLS (demeaned), ML
 foreach s in ar1 ar1_2 ar2 color {
     local f = cond("`s'" == "color", "color", "`s'_s")
@@ -43,6 +48,10 @@ tsaload arma11_s
 arima arma11_s, ar(1) ma(1) $tight
 parima ex7_6_arma11
 
+* Exhibit 7.6 -- ARMA(1,1) by Stata's conditional likelihood
+arima arma11_s, ar(1) ma(1) condition $tight
+parima ex7_6_arma11_cond
+
 * Exhibit 7.8 -- hare AR(3)
 tsaload hare
 generate double sh = sqrt(hare)
@@ -54,5 +63,9 @@ tsaload oil_price
 generate double lo = ln(oil_price)
 arima D.lo, ma(1) noconstant $tight
 parima ex7_9_oil_ima
+
+* Exhibit 7.9 -- the same by conditional sum of squares
+arima D.lo, ma(1) noconstant condition $tight
+parima ex7_9_oil_css
 
 parity_close

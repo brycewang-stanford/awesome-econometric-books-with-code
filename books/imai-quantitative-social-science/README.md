@@ -11,10 +11,7 @@ produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 182 of 183 results identical, 1 within 1e-3.** The ⚠️
-is a sample size from `sp.power_two_proportions`, which rounds the total
-up where Stata rounds each group up (1,163 against 1,164; Chapter 7).
-Compared: means, proportions and tables, R's `summary()` and quantiles,
+**Parity with Stata: all 183 results identical.** Compared: means, proportions and tables, R's `summary()` and quantiles,
 t tests (Student, Welch, one-sample), z and proportion tests, Fisher's
 exact test, power and sample size, regression coefficients and standard
 errors (classical and clustered), predictions and their intervals,
@@ -25,7 +22,7 @@ report: [`parity/PARITY.md`](parity/PARITY.md).
 ## Run it
 
 ```bash
-pip install statspai jupytext scikit-learn
+pip install statspai jupytext
 python qss_data.py              # downloads the data once (about 55 MB)
 python ch04_prediction.py       # or open notebooks/ch04_prediction.ipynb
 ```
@@ -51,7 +48,7 @@ in [`original/`](original/).
 | 4 | [Prediction](ch04_prediction.py) | poll predictions, facial competence, regression towards the mean, Florida, women politicians, heterogeneous effects, RD for British MPs | [ipynb](notebooks/ch04_prediction.ipynb) | [do](stata/ch04.do) | 38/38 ✅ |
 | 5 | [Discovery](ch05_discovery.py) | *Federalist Papers* authorship and cross-validation, Florentine and Twitter networks: degree, closeness, betweenness, PageRank | [ipynb](notebooks/ch05_discovery.ipynb) | [do](stata/ch05.do) | 17/17 ✅ |
 | 6 | [Probability](ch06_probability.py) | birthday problem, Florida voters, Monty Hall, race from surname and residence (Bayes), distributions, electoral-college simulation, LLN, CLT | [ipynb](notebooks/ch06_probability.ipynb) | [do](stata/ch06.do) | 32/32 ✅ |
-| 7 | [Uncertainty](ch07_uncertainty.py) | sampling distributions, standard errors and CIs by simulation, polls, STAR, tea tasting and Fisher's test, z / t / proportion tests, power, regression inference | [ipynb](notebooks/ch07_uncertainty.ipynb) | [do](stata/ch07.do) | 38/39 ✅ · 1 ⚠️ |
+| 7 | [Uncertainty](ch07_uncertainty.py) | sampling distributions, standard errors and CIs by simulation, polls, STAR, tea tasting and Fisher's test, z / t / proportion tests, power, regression inference | [ipynb](notebooks/ch07_uncertainty.ipynb) | [do](stata/ch07.do) | 39/39 ✅ |
 
 **How the numbers compare with the book's.** The scripts follow the book's
 R code, and the Python results reproduce the book's printed numbers except
@@ -62,11 +59,14 @@ the chapter says so:
   `sp.sumstats(percentile_method="linear")` here, and the book-local
   [`pq7.ado`](stata/pq7.ado) / [`psumr.ado`](stata/psumr.ado) in Stata
   (whose `summarize, detail` uses another rule).
-- R's `prop.test()` applies a continuity correction by default; StatsPAI's
-  `sp.prtest` (like Stata's `prtest`) does not. The uncorrected test is
-  compared with `sp.prtest` and its Wilson interval with `sp.ci`; the
-  corrected statistic and interval are computed by R's formulas in both
-  programs (Chapter 7).
+- R's `prop.test()` applies a continuity correction by default; Stata's
+  `prtest` does not. The uncorrected test is compared with `sp.prtest` and
+  its Wilson interval with `sp.ci`; the corrected statistic and interval
+  are `sp.prtest(correct=True)`, against R's formulas in the do-file
+  (Chapter 7).
+- R's `power.prop.test()` gives the sample size per group. Solving for n,
+  `sp.power_two_proportions(rounding="groups")` rounds each group up, as
+  Stata's `power twoproportions` does (2 × 582 = 1,164).
 - igraph's `closeness()` is 1 / (sum of distances to the nodes reached);
   `sp.closeness_centrality` applies the Wasserman–Faust correction. The
   book's undirected betweenness of the Twitter network counts a mutual
@@ -74,8 +74,8 @@ the chapter says so:
   same quantities in Mata, and Chapter 5 shows how they relate to the
   book's.
 - k-means in R starts from random centers; both programs here start from
-  the first *k* observations (scikit-learn, as StatsPAI has no k-means;
-  Stata `cluster kmeans, start(firstk)`).
+  the first *k* observations (`sp.kmeans(start="firstk")`, Stata
+  `cluster kmeans, start(firstk)`).
 - **Simulations.** R's `sample()`, `rnorm()`, `rbinom()` cannot be
   reproduced in Python or Stata. Each simulation draws once in Python with
   a fixed seed and Stata reads the same draws, so the simulated numbers

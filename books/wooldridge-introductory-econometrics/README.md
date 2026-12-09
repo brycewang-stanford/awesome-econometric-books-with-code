@@ -13,7 +13,7 @@ are purely algebraic have no data and are not included.
 
 **Parity with Stata: 369 / 369 results identical** (coefficients, standard
 errors, N and test statistics, relative difference ≤ 1e-4, mostly ≤ 1e-10).
-Needs StatsPAI 1.47.0 or later. Full report:
+Checked with StatsPAI 1.48.0. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied

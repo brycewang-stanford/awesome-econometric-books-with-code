@@ -20,13 +20,16 @@
 # 24 rows, one per cell of class × age × sex × survival, and `freq` counts
 # the passengers in each cell: every command uses `[fweight=freq]`.
 #
-# * `sp.logit` / `sp.probit` take `weights="freq"` as frequency weights,
-#   and `sp.margins` uses them.
-# * `sp.regress`, `sp.sumstats`, `sp.pwcorr` and `sp.estat(...,
-#   "classification")` have no frequency weights. A frequency weight means
-#   "this row stands for `freq` identical observations", so for them the
-#   data are expanded to the 2,201 passengers (`expand freq` in Stata),
-#   which gives exactly the `[fweight=]` numbers.
+# * `sp.sumstats`, `sp.regress`, `sp.logit` and `sp.probit` take
+#   `weights="freq", weights_as="frequency"`: Stata's `[fweight=freq]`,
+#   robust standard errors and N = 2,201 included; `sp.margins` uses the
+#   weights.
+# * `sp.pwcorr` has no weights, `sp.estat(..., "classification")` refuses
+#   a weighted fit, and a weighted `sp.sumstats` does not summarize the
+#   weight variable itself. A frequency weight means "this row stands for
+#   `freq` identical observations", so for these the data are expanded
+#   to the 2,201 passengers (`expand freq` in Stata), which gives exactly
+#   the `[fweight=]` numbers.
 #
 # Original code for this chapter: [`Chapter_11.do`](original/Chapter_11.do)
 # ([sources and licence](original/README.md)).
@@ -54,12 +57,15 @@ print(len(d), "cells,", len(dx), "passengers")
 
 # %%
 cols = list(d.columns)
+# `sum [fweight=freq]` also summarizes `freq` itself, which a weighted
+# `sp.sumstats` leaves out: the expanded data give every row
 s = sp.sumstats(dx, vars=cols, stats=["n", "mean", "sd", "min", "max"], output="numeric")
 sec11_9_summ = scalars(**{f"{k}_{v}": s.loc[v, c] for v in cols
                           for k, c in (("mean", "Mean"), ("sd", "Std. Dev."), ("min", "Min"),
                                        ("max", "Max"), ("N", "N"))})
 for g in ["child", "female", "class1", "class2", "class3", "class4"]:
-    sg = sp.sumstats(dx[dx[g] == 1], vars=["survive"], stats=["n", "mean", "sd"], output="numeric")
+    sg = sp.sumstats(d[d[g] == 1], vars=["survive"], stats=["n", "mean", "sd"], output="numeric",
+                     weights="freq", weights_as="frequency")
     globals()[f"sec11_9_surv_{g}"] = scalars(mean=sg.loc["survive", "Mean"], sd=sg.loc["survive", "Std. Dev."],
                                              N=sg.loc["survive", "N"])
 print(s.round(4))
@@ -75,18 +81,17 @@ print(pd.Series({g: globals()[f"sec11_9_surv_{g}"].params["mean"]
 # logit survive child female class1 class2 class3 [fweight=freq], nolog r
 # logit survive child female class1 class2 class3 [fweight=freq], or nolog
 # ```
-# `sp.regress` refuses `weights_as="frequency"`, so the linear probability
-# model is fitted on the expanded data.
 
 # %%
 f = "survive ~ child + female + class1 + class2 + class3"
 X = ["child", "female", "class1", "class2", "class3"]
-sec11_9_lpm = sp.regress(f, data=dx, robust="hc1")
-sec11_9_logit = sp.logit(f, data=d, weights="freq")
+fw = dict(weights="freq", weights_as="frequency")
+sec11_9_lpm = sp.regress(f, data=d, robust="hc1", **fw)
+sec11_9_logit = sp.logit(f, data=d, **fw)
 mi = sec11_9_logit.model_info
 sec11_9_logit_fit = scalars(ll=mi["ll"], r2_p=mi["pseudo_r2"], chi2=mi["lr_chi2"])
-sec11_9_logit_r = sp.logit(f, data=d, weights="freq", robust="robust")
-lo = sp.logit(f, data=d, weights="freq", odds_ratio=True).model_info["odds_ratio"]
+sec11_9_logit_r = sp.logit(f, data=d, robust="robust", **fw)
+lo = sp.logit(f, data=d, odds_ratio=True, **fw).model_info["odds_ratio"]
 sec11_9_logit_or = scalars(**{f"{k}_{x}": lo.loc[x, c] for x in X for k, c in (("or", "OR"), ("se", "Std. Err."))})
 print(sec11_9_logit.summary())
 print(lo.round(4))
@@ -138,7 +143,7 @@ print(f"first-class woman {sec11_9_prob_c1_woman:.4f}, third-class man {sec11_9_
 # ```
 
 # %%
-sec11_9_probit = sp.probit(f, data=d, weights="freq")
+sec11_9_probit = sp.probit(f, data=d, **fw)
 mi = sec11_9_probit.model_info
 sec11_9_probit_fit = scalars(ll=mi["ll"], r2_p=mi["pseudo_r2"], chi2=mi["lr_chi2"])
 sec11_9_probit_ame = mg(sp.margins(sec11_9_probit, d))
@@ -148,13 +153,3 @@ c = sp.pwcorr(d.loc[d.index.repeat(d.freq.astype(int))], vars=["prob", "prob1"],
 sec11_9_corr = float(c.loc["prob", "prob1"])
 print(sec11_9_probit.summary())
 print(f"corr(prob, prob1) = {sec11_9_corr:.6f}")
-
-# %%
-PARITY_NOTES = {
-    "sec11_9_logit": "StatsPAI problem: with weights= (frequency weights) the coefficients and standard errors "
-                     "match, but nobs is 24 (rows) instead of 2,201 (the sum of the weights, Stata's e(N))",
-    "sec11_9_logit_r": "StatsPAI problem: robust standard errors with frequency weights are wrong (e.g. child "
-                       "1.41 vs Stata 0.277, also with weights_as='frequency'); on the expanded data sp.logit(robust='robust') gives Stata's "
-                       "numbers. nobs is also 24 instead of 2,201",
-    "sec11_9_probit": "StatsPAI problem: nobs is 24 rows instead of 2,201 (sum of frequency weights)",
-}

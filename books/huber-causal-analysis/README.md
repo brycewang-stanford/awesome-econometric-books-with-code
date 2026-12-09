@@ -122,12 +122,16 @@ to 1e-6 (−4.3e−7).
 ## Not covered
 
 - Example 5's gradient (`npreg(..., gradients = TRUE)`): `sp.lpoly` gives
-  no derivative.
+  no derivative, and `sp.lprobust(deriv=1)` is the slope of a local
+  polynomial of order ≥ 1, not the local-constant gradient.
 - Example 20: `sp.dose_response(method="dr")` refuses the book's data
   (shown in the script); Stata has no counterpart of `npcausal::ctseff`.
 - Examples 22–24: `dyntreatDML` and `medDML` (double machine learning for
   dynamic treatments and for mediation with several mediators).
-- Example 39: `didweight` (IPW difference-in-differences with covariates).
+- Example 39: `didweight` (IPW difference-in-differences with covariates,
+  one probit score per comparison cell). StatsPAI 1.48.0's
+  `sp.drdid(est_method="ipw")` is a different IPW estimator (one score of
+  the treatment group), and the author gives no Stata code.
 - Chapter 5, examples 36–37, 45 (`DCdensity`), 48 and 52 are run but not
   compared: random learners and sample splits, or no Stata counterpart.
 - `ATEbounds`' Bonferroni confidence intervals (example 49).

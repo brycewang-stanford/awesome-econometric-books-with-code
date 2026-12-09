@@ -34,10 +34,12 @@
 # `MED` as instruments); its three models are kept as `sec3_9_vig1`–`vig3`.
 #
 # The exercise also asks for efficient two-step GMM with Hansen's $J$,
-# LIML, and a test of whether schooling is predetermined. Here the $C$
-# statistic is the difference of the two $J$ statistics, each from its own
-# efficient GMM fit (Hayashi's version takes both from one estimate of
-# $S$; the two agree asymptotically).
+# LIML, and a test of whether schooling is predetermined. The $C$
+# statistic is computed two ways: as the difference of the two $J$
+# statistics, each from its own efficient GMM fit (`ex3_1_c`), and as
+# Hayashi defines it, both from the full model's estimate of $S$
+# (`ex3_1_c_orthog`, StatsPAI 1.48.0's `sp.c_statistic`, Stata's `ivreg2,
+# orthog()`); the two agree asymptotically.
 #
 # Original code for this chapter:
 # [`chapter-03.Rmd`](original/vignettes/chapter-03.Rmd)
@@ -113,6 +115,18 @@ ex3_1_gmm_s = sp.iv(f"log_wage ~ (education + iq_score ~ {Z}) + {X}", data=g,
                     method="gmm", small=False)
 ex3_1_c = ex3_1_j - float(ex3_1_gmm_s.diagnostics["Hansen J statistic"])
 ex3_1_c
+
+# %% [markdown]
+# Hayashi's own C statistic (Section 3.6) evaluates both J statistics with the
+# $\hat S$ of the full model, so it cannot be negative. StatsPAI 1.48.0 has it
+# as `sp.c_statistic` (`ivreg2 ..., orthog()`), here robust, with `education`
+# the instrument under test.
+# Stata: `ivreg2 log_wage education (iq_score = ...) ..., gmm2s robust orthog(education)`
+
+# %%
+cs = sp.c_statistic(ex3_1_2sls_robust, "education")
+ex3_1_c_orthog = cs.statistic
+cs.statistic, cs.df, cs.pvalue
 
 # %% [markdown]
 # ## The hayashir vignette's three models

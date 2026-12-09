@@ -96,6 +96,7 @@ gen lo = cond(share <= 0, ., share)
 gen hi = cond(share >= 1, ., share)
 intreg lo hi `X', het(networth age agesq female)
 pnum sec11_2_portfolio_het cst _b[model:_cons] uncert_mod _b[model:2.uncert] uncert_high _b[model:3.uncert] expinc_cst _b[model:2.expinc] expinc_decr _b[model:3.expinc] networth _b[model:networth] age _b[model:age] agesq _b[model:agesq] female _b[model:female] s_cst _b[lnsigma:_cons] s_networth _b[lnsigma:networth] s_age _b[lnsigma:age] s_agesq _b[lnsigma:agesq] s_female _b[lnsigma:female] lnl e(ll)
+pterms sec11_2_portfolio_het_se cst model:_cons uncert_mod model:2.uncert uncert_high model:3.uncert expinc_cst model:2.expinc expinc_decr model:3.expinc networth model:networth age model:age agesq model:agesq female model:female s_cst lnsigma:_cons s_networth lnsigma:networth s_age lnsigma:age s_agesq lnsigma:agesq s_female lnsigma:female
 
 * 11.3 trade protection
 use "$mx/trade_protection.dta", clear
@@ -109,13 +110,19 @@ foreach v in x1 x2 x3 x23 {
     quietly regress `v' `inst'
     predict rho_`v', resid
 }
+* tobit's test reports F = chi2 / df
 tobit y x1 x2 rho_x1 rho_x2, ll(0)
 pex sec11_3_gh
+test rho_x1 rho_x2
+scalar e_gh = r(F)*r(df)
 tobit y x1 x23 rho_x1 rho_x23, ll(0)
 pex sec11_3_short
+test rho_x1 rho_x23
+scalar e_short = r(F)*r(df)
 tobit y x1 x2 x3 rho_x1 rho_x2 rho_x3, ll(0)
 pex sec11_3_full
-* tobit's test reports F = chi2 / df
+test rho_x1 rho_x2 rho_x3
+pnum sec11_3_endog GH e_gh Short e_short Full r(F)*r(df)
 test x3 rho_x3
 scalar t1 = r(F)*r(df)
 test (x2 = x3) (rho_x2 = rho_x3)

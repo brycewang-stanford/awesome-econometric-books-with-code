@@ -103,10 +103,9 @@ print(f"constant {xt['cons']:.4f}, sigma_u {xt['sigma_u']:.4f}, sigma_e {xt['sig
 # xtserial ltvfo ltlan ... ngca, output
 # ```
 # With `output`, `xtserial` shows the first-difference regression
-# (no constant, clustered by province); `sp.xtserial` returns it too.
-# `sp.panel(method="fd")` should be the same regression but is not here:
-# `hrs` is missing in 1980, and `sp.panel` drops those rows first and then
-# differences 1981 against 1979 (420 vs 448 observations).
+# (no constant, clustered by province); `sp.xtserial` returns it too, and
+# `sp.panel(method="fd")` is the same regression. `hrs` is missing in 1980,
+# so 1980 and 1981 have no first difference (420 observations).
 
 # %%
 xsr = sp.xtserial(d, "ltvfo", X, **{"id": "province", "time": "year"})

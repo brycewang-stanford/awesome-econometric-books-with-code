@@ -40,20 +40,24 @@
 # `sp.varsoc`) the likelihood-based ones, so the criteria differ from the
 # book's by a constant per lag while choosing the same orders. For the UK
 # PPP/UIP data (8.1, 8.2) the book's model has centred seasonal dummies and
-# two oil-price dummies (`season=4, dumvar=`); `sp.johansen`,
-# `sp.johansen_lrtest` and `sp.vec` take neither, so the tests are run on
-# the same five series **without the dummies**. Those numbers are checked
-# against Stata but are not the book's. The same holds for the Danish money
-# demand data (8-7), run without its seasonal dummies.
+# two oil-price dummies (`season=4, dumvar=`). StatsPAI 1.48.0 takes them
+# (`season=4, exog=[...]`), and listing 8-1's trace and maximum-eigenvalue
+# tests are run with them (`ex8_1_trace_dum`); Stata enters the same
+# centred seasonal dummies and the oil dummies through `sindicators()`. The
+# restricted models of 8.2 and the Danish money demand data (8-7) are run
+# **without the dummies** on both sides: Stata's `vec, bconstraints()` is
+# fitted there without them, and `vecrank` refuses `sindicators()` with the
+# restricted constant of the Danish model. Those numbers are checked
+# against Stata but are not the book's.
 #
 # **Not covered.**
-# - The book's UK models with seasonal and oil dummies (`season=`,
-#   `dumvar=`): no exogenous terms in StatsPAI's Johansen functions.
+# - The book's restricted UK models (8.2) and the Danish model (8-7) with
+#   their dummies: see above.
 # - `bh6lrtest` (some cointegrating vectors known within a subspace) and the
 #   Lütkepohl–Saikkonen–Trenkler test (`cajolst`): no StatsPAI function.
 # - The multivariate portmanteau and ARCH-LM tests of the Canadian VARs
-#   (listing 8-11): no StatsPAI function in 1.47.0 (StatsPAI's main branch
-#   has `VARResult.portmanteau`, not yet released), no Stata built-in. The
+#   (listing 8-11): StatsPAI 1.48.0 has them (`VARResult.portmanteau`,
+#   `.arch_test`), but Stata has no built-in command to check them. The
 #   OLS-CUSUM stability plots: plots only; the statistic itself is compared
 #   for the VAR of chapter 2 (`sp.cusum_test(..., method="ols")`).
 # - The structural VECM (`SVEC`, listings 8-14 to 8-17) with its long-run
@@ -82,18 +86,12 @@ def jo_scalars(d, v, lags, trend):
                    **{f"lambda{r + 1}": s for r, s in enumerate(tr.eigenvalues)})
 
 
-PARITY_NOTES = {f"ex8_2_{k}": "StatsPAI difference: estimates match; sp.vec divides the residual covariance "
-                 "by T - 8 (the coefficients of one equation), Stata's vec by T - d with d = floor(nparms/K) = "
-                 "floor(46/5) = 9, which counts the 6 free elements of beta too: every standard error is "
-                 "sqrt(52/51) = 1.0098 times StatsPAI's" for k in ["beta", "p1", "p2", "e12", "i1", "i2"]}
-
-
 def lr(t) -> Fit:
     return scalars(chi2=t.statistic, df=t.df, p=t.pvalue)
 
 
 # %% [markdown]
-# ## 8.1 — Johansen's trace and maximum-eigenvalue tests, UK PPP/UIP (listing 8-1, without dummies)
+# ## 8.1 — Johansen's trace and maximum-eigenvalue tests, UK PPP/UIP (listing 8-1)
 #
 # UK and trade-weighted foreign prices, the exchange rate and the two
 # interest rates, 1972 Q1 – 1987 Q2, two lags in levels, an unrestricted
@@ -101,13 +99,24 @@ def lr(t) -> Fit:
 #
 # ```stata
 # vecrank p1 p2 e12 i1 i2, lags(2) max
+# vecrank p1 p2 e12 i1 i2, lags(2) sindicators(sd1 sd2 sd3 doilp0 doilp1) max
 # vec p1 p2 e12 i1 i2, lags(2) rank(2)
 # ```
+#
+# The VECM and the restrictions below are fitted without the dummies.
 
 # %%
 uk = read("UKpppuip")
 UKV = ["p1", "p2", "e12", "i1", "i2"]
 ex8_1_trace_nodum = jo_scalars(uk, UKV, 1, "c")
+# the book's model: centred seasonal dummies (urca's season=4) and the two oil-price dummies
+dum = dict(season=4, exog=["doilp0", "doilp1"])
+tr = sp.johansen(uk, UKV, lags=1, trend="c", test="trace", **dum)
+mx = sp.johansen(uk, UKV, lags=1, trend="c", test="maxeig", **dum)
+ex8_1_trace_dum = scalars(**{f"trace{r}": s for r, s in enumerate(tr.test_stats)},
+                          **{f"max{r}": s for r, s in enumerate(mx.test_stats)},
+                          **{f"lambda{r + 1}": s for r, s in enumerate(tr.eigenvalues)})
+print(tr.summary())
 print(sp.johansen(uk, UKV, lags=1, trend="c").summary())
 v2 = sp.vec(uk, UKV, lags=1, rank=2, trend="c")
 ex8_2_beta = vec_beta(v2)

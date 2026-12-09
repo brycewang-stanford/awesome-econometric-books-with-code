@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**145 ✅ · 3 ⚠️ · 0 ❌ · 33 🎲**
+**148 ✅ · 0 ⚠️ · 0 ❌ · 33 🎲**
 
 ## ch01_correlation_association_causation
 
@@ -163,8 +163,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec13_3_full` | Fit | 10 | 5.2e-14 | 0 |  | ✅ |  |
-| `sec13_3_trunc` | Fit | 10 | 1.3e-12 | 0 |  | ✅ |  |
+| `sec13_3_full` | Fit | 10 | 4.3e-11 | 0 |  | ✅ |  |
+| `sec13_3_trunc` | Fit | 10 | 7.2e-11 | 0 |  | ✅ |  |
 
 ## ch15_matching
 
@@ -234,8 +234,8 @@ relative differences over the terms of the example (constant included).
 | `sec20_1_sim2` | EconometricResults | 4 | 1.7e-13 | 4.6e-15 | 500 | ✅ |  |
 | `sec20_1_sim3` | EconometricResults | 4 | 1.1e-11 | 3.8e-15 | 500 | ✅ |  |
 | `sec20_1_sim4` | EconometricResults | 4 | 7.5e-14 | 3.6e-15 | 500 | ✅ |  |
-| `sec20_2_rdrobust` | Fit | 6 | 2.4e-03 | 0 |  | ⚠️ | rdrobust versions: Stata rdrobust 11.1.1 selects h = 0.13530, b = 0.23984; R rdrobust 4.0.0 (the book) and sp.rdrobust select h = 0.13563, b = 0.24017 and agree with each other to 1e-10 (estimate 0.063725, bias-corrected 0.059370, se 0.010958 / 0.012530). |
-| `sec20_2_rdrobust_fixed_h` | Fit | 4 | 2.1e-03 | 0 |  | ⚠️ | same h and b: the two point estimates agree to 1e-12; the nearest-neighbour standard errors differ by 0.2% (Stata 0.010935 / 0.012508, R and sp.rdrobust 0.010958 / 0.012530): Stata rdrobust 11.1.1 forms the nn residuals over mass points differently from R rdrobust 4.0.0, which StatsPAI follows. |
+| `sec20_2_rdrobust` | Fit | 6 | 5.2e-12 | 0 |  | ✅ |  |
+| `sec20_2_rdrobust_fixed_h` | Fit | 4 | 6.4e-14 | 0 |  | ✅ |  |
 | `sec20_2_local_est` | Fit | 96 | 1.6e-13 | 0 |  | ✅ |  |
 | `sec20_2_local_se` | Fit | 96 | 7.5e-14 | 0 |  | ✅ |  |
 
@@ -275,10 +275,10 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec24_3_india_est` | Fit | 71 | 1.8e-12 | 0 |  | ✅ |  |
 | `sec24_3_india_se` | Fit | 71 | 6.1e-12 | 0 |  | ✅ |  |
-| `sec24_3_india_rdrobust` | Fit | 5 | 3.1e-08 | 0 |  | ✅ |  |
+| `sec24_3_india_rdrobust` | Fit | 5 | 1.4e-10 | 0 |  | ✅ |  |
 | `sec24_3_italy_est` | Fit | 91 | 3.7e-13 | 0 |  | ✅ |  |
 | `sec24_3_italy_se` | Fit | 91 | 7.1e-13 | 0 |  | ✅ |  |
-| `sec24_3_italy_rdrobust` | Fit | 5 | 1.6e-04 | 0 |  | ⚠️ | rdrobust versions: Stata rdrobust 11.1.1 selects h = 0.280790, R rdrobust 4.0.0 (the book) and sp.rdrobust h = 0.280772 and agree with each other to 1e-9 (-0.148562 / -0.155331, se 0.100586 / 0.120549); Stata -0.148577 / -0.155356. |
+| `sec24_3_italy_rdrobust` | Fit | 5 | 1.9e-11 | 0 |  | ✅ |  |
 
 ## ch25_mendelian_randomization
 

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**207 ✅ · 0 ⚠️ · 0 ❌ · 5 🎲**
+**208 ✅ · 0 ⚠️ · 0 ❌ · 5 🎲**
 
 ## ch03_potential_outcomes
 
@@ -21,6 +21,7 @@ relative differences over the terms of the example (constant included).
 | `sec3_6_giffen_c4` | Fit | 4 | 1.5e-14 | 3.3e-15 | 513 | ✅ |  |
 | `sec3_7_ri` | Fit | 4 | 1.3e-16 | 0 |  | ✅ |  |
 | `sec3_7_ks` | Fit | 2 | 0 | 0 |  | ✅ |  |
+| `sec3_7_ks_exact` | Fit | 1 | 1.6e-13 | 0 |  | ✅ |  |
 | `sec3_7_thornton_sdo` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec3_7_thornton_p` | Monte Carlo | 1 | 1.0e-03 |  |  | 🎲 | StatsPAI 0 vs Stata 0.001; |Δ| 0.001 vs 3 MC s.e. 0.003 (R = 1000) |
 

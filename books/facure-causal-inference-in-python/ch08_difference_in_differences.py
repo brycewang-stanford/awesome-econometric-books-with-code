@@ -255,16 +255,12 @@ def saturated_effect(df, extra=""):
     dummy for each cohort × date cell of treated × post."""
     formula = f"downloads ~ treated:post:C(cohort):C(date) + C(city) + C(date){extra}"
     m = sp.regress(formula, data=df)
-    # Setting treated = 0 removes exactly the row's cohort × date coefficient,
-    # so Ŷ(0) = fitted value − that coefficient. (The book calls predict() on
-    # treated = 0 data; StatsPAI 1.47 drops the 190 all-zero cells at fit time
-    # and its predict() then refuses any data, the training data included.)
+    # As the book: predict on the data with treated = 0, which removes each
+    # row's cohort × date coefficient (the 190 all-zero cells are dropped at
+    # fit time).
     sel = ((df["post"] == 1) & (df["treated"] == 1)).to_numpy()
     cells = df[sel]
-    cell_b = np.array([m.params.get(f"treated:post:C(cohort)[{c}]:C(date)[{d}]", 0.0)
-                       for c, d in zip(cells["cohort"], cells["date"])])
-    fitted = df["downloads"].to_numpy() - np.asarray(m.residuals())
-    y0 = fitted[sel] - cell_b
+    y0 = np.asarray(m.predict(df.assign(treated=0)))[sel]
     return m, (cells["downloads"] - y0).mean(), cells["tau"].mean()
 
 

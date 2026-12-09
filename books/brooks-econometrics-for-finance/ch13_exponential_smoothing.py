@@ -7,14 +7,14 @@
 #
 # | Stata | Python |
 # |---|---|
-# | `tssmooth exponential sm = dhp` | `bf_smooth.exponential(dhp)` |
+# | `tssmooth exponential sm = dhp` | `sp.tssmooth(dhp, method="exponential")` |
 # | — | `sp.ets(dhp, model="ANN")` |
 #
 # Two versions of the same smoother. Stata's `tssmooth exponential` starts
 # the recursion from the mean of the first half of the sample and picks
 # the smoothing constant that minimises the sum of squared one-step errors;
-# `bf_smooth.py` writes that out in NumPy, and it is what the parity check
-# compares. The guide's statsmodels `ExponentialSmoothing` estimates the
+# `sp.tssmooth` (StatsPAI 1.48.0) follows the same rules, and it is what the
+# parity check compares. The guide's statsmodels `ExponentialSmoothing` estimates the
 # starting level together with the constant, which is the simple
 # exponential smoothing model of `sp.ets(model="ANN")` (fitted by maximum
 # likelihood); Stata has no command for that version, so it is shown but
@@ -31,17 +31,17 @@ import numpy as np
 import statspai as sp
 
 import bf_data
-import bf_smooth
 from bffit import scalars
 
 # %%
 data = bf_data.ukhp()
 insample = data["dhp"][:"2015-12-01"]
 outsample = data["dhp"]["2016-01-01":]
-path, info = bf_smooth.exponential(insample.to_numpy(), forecast=len(outsample))
-print(info)
-sec13_1_ses = scalars(a=info["alpha"], s0=info["s1_0"], rss=info["rss"], rmse=info["rmse"])
-sec13_1_forecast = path[len(insample)]
+ses = sp.tssmooth(insample, method="exponential", forecast=len(outsample))
+print(ses.summary())
+sec13_1_ses = scalars(a=ses.params["alpha"], s0=ses.initial["s1_0"], rss=ses.rss, rmse=ses.rmse)
+path = ses.smoothed
+sec13_1_forecast = float(path.iloc[len(insample)])
 print("forecast for 2016-01 onwards:", sec13_1_forecast)
 
 # %%
@@ -51,7 +51,7 @@ print(ann.summary())
 # %%
 plt.plot(insample.index, insample, label="in-sample")
 plt.plot(outsample.index, outsample, label="out-of-sample")
-plt.plot(data.index, path, label="simple exponential smoothing")
+plt.plot(path.index, path, label="simple exponential smoothing")
 plt.legend()
 plt.show()
 

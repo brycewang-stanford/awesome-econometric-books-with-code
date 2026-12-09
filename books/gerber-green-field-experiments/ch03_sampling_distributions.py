@@ -24,7 +24,7 @@
 # | loop of `sample(Z)` (100,000 draws) | `sp.ri_test(d, "Y", "Z", n_perms=200_000)`: the 184,756 assignments are enumerated | `mata` over every assignment |
 # | `genperms(Z, clustvar=)`, `gendist`, `dispdist` | `sp.ri_test(..., cluster="unit")` | `mata` over 100,000 cluster draws |
 # | `summary(lm(Z ~ covs))$fstatistic` | `sp.regress(...).diagnostics["F-statistic"]` | `regress` `e(F)` |
-# | `estate(Y, Z, prob, HT=TRUE)` | no StatsPAI function: NumPy | `total` |
+# | `estate(Y, Z, prob, HT=TRUE)` | `sp.ri_test(..., stat="ht")` (`["observed"]`) | `total` |
 #
 # **Book's numbers.** The R code draws 100,000 permutations with R's
 # generator (`set.seed(1234567)`), which Python cannot reproduce. Here the
@@ -218,21 +218,13 @@ print("2.5% and 97.5% quantiles:", ate + np.quantile(ri_ci["perm_distribution"],
 # %% [markdown]
 # ### Part (c): the Horvitz–Thompson difference in totals
 #
-# StatsPAI has no Horvitz–Thompson estimator: it is computed with NumPy,
-# with each voter's assignment probability 14/28, and its randomization
-# distribution comes from `sp.ri_test` with the same callable.
+# `sp.ri_test(stat="ht")` (R `estate(..., HT=TRUE)`): the difference in
+# totals divided by N, with each voter's assignment probability the share
+# of treated clusters, 14/28, and its randomization distribution.
 
 # %%
-N = len(kc)
-p = 14 / 28
-
-
-def ht(y, d):
-    return (np.sum(y * d) / p - np.sum(y * (1 - d)) / (1 - p)) / N
-
-
-ex3_6_arc_ht = ht(kc.vote03.to_numpy(float), kc.treatment.to_numpy(float))
-ri_ht = sp.ri_test(kc, "vote03", "treatment", stat=ht, cluster="unit", n_perms=100_000, seed=1234567)
+ri_ht = sp.ri_test(kc, "vote03", "treatment", stat="ht", cluster="unit", n_perms=100_000, seed=1234567)
+ex3_6_arc_ht = ri_ht["observed"]
 ex3_6_arc_ht_ri = ri_ht["p_value"]
 PARITY_MC["ex3_6_arc_ht_ri"] = 100_000
 print("HT estimate =", ex3_6_arc_ht, " two-tailed RI p =", ex3_6_arc_ht_ri)

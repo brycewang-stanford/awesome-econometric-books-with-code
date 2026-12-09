@@ -20,8 +20,10 @@
 # The contiguity matrix W is built from the shapefile as Stata's
 # `spmatrix create contiguity` does: counties that share a vertex are
 # neighbors, and the matrix is divided by its largest eigenvalue (it matches
-# Stata's to 3e-16). Left out: maps, `spdistance`, Conley's `x_ols` and
-# `spivregress`.
+# Stata's to 3e-16). Left out: maps, `spdistance` and Conley's `x_ols`
+# (`sp.conley` computes Conley standard errors, but `x_ols` is a user command
+# from Conley's site that this repository does not install, so there is no
+# Stata reference).
 #
 # Original code for this chapter:
 # [`mus226spatial.do`](original/mus226spatial.do)
@@ -73,9 +75,10 @@ print(lm)
 # spregress hrate ln_population poverty, ml dvarlag(W)
 # estat impact
 # ```
-# `sp.sar_gmm` does not use the spatial lag of the constant as an
-# instrument. With a W that is not row-normalized, W·1 is informative, and
-# Stata uses it: the same 2SLS with `sp.iv` reproduces Stata exactly.
+# With a W that is not row-normalized, the spatial lag of the constant W·1
+# is an informative instrument; Stata uses it and so does `sp.sar_gmm`. The
+# same 2SLS written out with `sp.iv` gives Stata's numbers too. Stata's
+# `ml` reports the observed-information variance: `vce="oim"`.
 
 # %%
 names = ["hrate_ln_population", "hrate_poverty", "hrate__cons", "W_hrate"]
@@ -95,7 +98,7 @@ for k, v in [("one", one), ("lnp", d.ln_population), ("pov", d.poverty)]:
     d[f"W1{k}"], d[f"W2{k}"] = W @ v, W @ (W @ v)
 iv = sp.iv(f + " + (Whrate ~ W1one + W1lnp + W1pov + W2one + W2lnp + W2pov)", data=d, robust="hc0", small=False)
 sec26_6_sar_iv = spat(iv, ("ln_population", "poverty", "Intercept", "Whrate"))
-ml = sp.sar(W, d, f, row_normalize=False)
+ml = sp.sar(W, d, f, row_normalize=False, vce="oim")
 print(ml.summary())
 sec26_6_sar_ml = Fit(pd.Series(np.r_[ml.params[["ln_population", "poverty", "const", "rho"]].to_numpy()], index=names),
                      pd.Series(ml.std_errors[["ln_population", "poverty", "const", "rho"]].to_numpy(), index=names),
@@ -108,27 +111,49 @@ sec26_6_impml_total_lnpop = float(imp.Total["ln_population"])
 
 # %% [markdown]
 # ## 26.7–26.8 — Spatial error and spatial Durbin–error models
+#
+# ```stata
+# spregress hrate ln_population poverty, gs2sls errorlag(W) heteroskedastic
+# spregress hrate ln_population poverty, ml errorlag(W)
+# spregress hrate ln_population poverty, gs2sls dvarlag(W) errorlag(W) ///
+#     ivarlag(W: ln_population poverty) heteroskedastic
+# ```
+# `method="gs2sls"` follows `spregress, gs2sls` (Stata's instruments and its
+# iterated GMM step for the error parameter); the default `"kp"` is the
+# Kelejian–Prucha estimator of R's `spatialreg`.
 
 # %%
 names_e = ["hrate_ln_population", "hrate_poverty", "hrate__cons", "W_e.hrate"]
-sec26_7_sem_gmm = spat(sp.sem_gmm(W, d, f, row_normalize=False, robust="het"),
+sec26_7_sem_gmm = spat(sp.sem_gmm(W, d, f, row_normalize=False, robust="het", method="gs2sls"),
                        ("ln_population", "poverty", "const", "lambda"), names_e)
-sec26_7_sem_ml = spat(sp.sem(W, d, f, row_normalize=False), ("ln_population", "poverty", "const", "lambda"), names_e)
+sec26_7_sem_ml = spat(sp.sem(W, d, f, row_normalize=False, vce="oim"), ("ln_population", "poverty", "const", "lambda"), names_e)
 d["W_ln_population"], d["W_poverty"] = W @ d.ln_population, W @ d.poverty
-sar = sp.sarar_gmm(W, d, f + " + W_ln_population + W_poverty", row_normalize=False, robust="het")
+sar = sp.sarar_gmm(W, d, f + " + W_ln_population + W_poverty", row_normalize=False, robust="het",
+                   method="gs2sls")
 sec26_8_sarar_durbin = spat(sar, ("ln_population", "poverty", "const", "W_ln_population", "W_poverty", "rho", "lambda"),
                             ["hrate_ln_population", "hrate_poverty", "hrate__cons", "W_ln_population", "W_poverty",
                              "W_hrate", "W_e.hrate"])
 
+# %% [markdown]
+# ## 26.8 — Spatial instrumental variables
+#
+# ```stata
+# spivregress hrate ln_population (poverty=gini), gs2sls dvarlag(W) heteroskedastic
+# ```
+# `sp.spatial_iv` is spatial 2SLS with W·y as a regressor. It instruments
+# with the spatial lags WX and W²X of the exogenous regressors only;
+# `spivregress` also uses the lags of the excluded instrument (gini) and, as
+# W is not row-normalized, of the constant. Those four columns are passed as
+# extra instruments, so both use the same instrument set.
+
 # %%
-_GMM = ("spregress gs2sls builds its instruments with the spatial lag of the constant and iterates its own "
-        "GMM moments; StatsPAI's GMM differs when W is not row-normalized")
-_ML = ("coefficients identical to 2e-7; standard errors 3-5% apart: sp.sar / sp.sem do not report "
-       "Stata's observed-information variance (they have no vce option)")
-PARITY_NOTES = {
-    "sec26_6_sar_ml": _ML,
-    "sec26_7_sem_ml": _ML,
-    "sec26_6_sar_gmm": _GMM + " (sec26_6_sar_iv reproduces Stata with sp.iv)",
-    "sec26_7_sem_gmm": _GMM + "; sp.sem_gmm reports no standard error for lambda",
-    "sec26_8_sarar_durbin": _GMM,
-}
+for k, v in [("one", one), ("gini", d.gini)]:
+    d[f"W1{k}"], d[f"W2{k}"] = W @ v, W @ (W @ v)
+spiv = sp.spatial_iv(d, "hrate", endog=["poverty"], exog=["ln_population"], W=W,
+                     instruments=["gini", "W1gini", "W2gini", "W1one", "W2one"])
+print(spiv.summary())
+c = spiv.coefficients.set_index("variable")
+src_iv = ["poverty", "ln_population", "(Intercept)", "rho (WY)"]
+names_iv = ["hrate_poverty", "hrate_ln_population", "hrate__cons", "W_hrate"]
+sec26_8_spiv = Fit(pd.Series(c.loc[src_iv, "coef"].to_numpy(), index=names_iv),
+                   pd.Series(c.loc[src_iv, "se"].to_numpy(), index=names_iv), nobs=spiv.n_obs)

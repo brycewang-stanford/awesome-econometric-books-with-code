@@ -16,8 +16,9 @@
 # reference: [`stata/ch10.do`](stata/ch10.do).
 #
 # Greene publishes no code for this chapter. The examples use the
-# Grunfeld investment data (Table F10.4) and Klein's Model I (F10.3); the
-# ids number the examples of this port, not Greene's.
+# Grunfeld investment data (Table F10.4), Klein's Model I (F10.3) and
+# Berndt and Wood's cost shares (F10.2); the ids number the examples of
+# this port, not Greene's.
 #
 # | Stata | StatsPAI |
 # |---|---|
@@ -26,11 +27,9 @@
 # | `ivregress 2sls C P1 (P W = ...), small` | `sp.ivreg("C ~ P1 + (P + W ~ ...)", data=df)` |
 # | `ivregress liml ..., small` | `sp.liml(...)` |
 # | `reg3 (C P P1 W) (I P P1 K1) (WP X X1 A), endog(P W X) exog(G T WG)` | `sp.three_sls({...}, data=df, instruments=[...])` |
+# | `sureg (K ...) (L ...) (E ...), constraints(1/3) isure` | `sp.sureg(..., method="iterative", constraints=[...])` |
 #
-# **Not covered.** Berndt and Wood's translog cost function with its share
-# equations (Table F10.2) needs the symmetry restrictions imposed across
-# equations; `sp.sureg` takes no cross-equation constraints (Stata:
-# `sureg, constraints()`). The Munnell data (F10.1) are used in Chapter 11.
+# **Not covered.** The Munnell data (F10.1) are used in Chapter 11.
 #
 # Original code: none for this chapter ([sources and licence](original/README.md)).
 
@@ -98,3 +97,27 @@ sec10_3 = system(sp.three_sls(
     {"C": ("C", ["P1"], ["P", "W"]), "I": ("I", ["P1", "K1"], ["P"]), "WP": ("WP", ["X1", "A"], ["X"])},
     kl, instruments=["G", "T", "WG", "A", "P1", "K1", "X1"]))
 print(sec10_3)
+
+# %% [markdown]
+# ## 10.4 — Berndt and Wood's translog cost shares (Table F10.2)
+#
+# U.S. manufacturing, 1947–1971. The cost shares of capital, labour and
+# energy on the log prices relative to materials (which imposes
+# homogeneity), the materials share dropped (the shares sum to one), and
+# the symmetry restrictions δᵢⱼ = δⱼᵢ imposed across the equations —
+# `constraints=` in `sp.sureg` (StatsPAI 1.48.0). Two-step and iterated SUR;
+# the iterated estimates are maximum likelihood, so they do not depend on
+# which share is dropped. Stata: `constraint 1 [K]lpl = [L]lpk` (and two
+# more), `sureg (K lpk lpl lpe) (L lpk lpl lpe) (E lpk lpl lpe),
+# constraints(1/3) [isure]`.
+
+# %%
+bw = read("F10.2")
+for p in ["k", "l", "e"]:
+    bw[f"lp{p}"] = np.log(bw[f"P{p}"] / bw["Pm"])
+share_eqs = {s: (s, ["lpk", "lpl", "lpe"]) for s in ["K", "L", "E"]}
+symmetry = ["[K]lpl = [L]lpk", "[K]lpe = [E]lpk", "[L]lpe = [E]lpl"]
+sec10_4_translog_sur = system(sp.sureg(share_eqs, bw, constraints=symmetry))
+sec10_4_translog_isur = system(sp.sureg(share_eqs, bw, method="iterative", constraints=symmetry,
+                                        tol=1e-12, maxiter=1000))
+print(sec10_4_translog_isur)

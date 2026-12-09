@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**90 ✅ · 4 ⚠️ · 1 ❌**
+**106 ✅ · 5 ⚠️ · 1 ❌**
 
 ## ch01_returns
 
@@ -38,8 +38,12 @@ relative differences over the terms of the example (constant included).
 | `sec2_4_vw_ar3` | Fit | 5 | 1.5e-06 | 3.0e-07 | 996 | ✅ |  |
 | `sec2_4_vw_ar3_phi0` | scalar | 1 | 3.1e-07 |  |  | ✅ |  |
 | `sec2_4_vw_ar3_lb` | Fit | 2 | 6.8e-07 | 0 |  | ✅ |  |
+| `sec2_4_vw_ar13` | Fit | 4 | 5.8e-07 | 2.6e-07 | 996 | ✅ |  |
+| `sec2_4_vw_ar13_lb` | Fit | 2 | 1.4e-07 | 0 |  | ✅ |  |
 | `sec2_5_ew_ma9` | Fit | 11 | 3.0e-06 | 2.3e-07 | 996 | ✅ |  |
 | `sec2_5_ew_ma9_lb` | Fit | 2 | 4.7e-07 | 0 |  | ✅ |  |
+| `sec2_5_ew_ma139` | Fit | 5 | 6.5e-07 | 8.8e-08 | 996 | ✅ |  |
+| `sec2_5_ew_ma139_lb` | Fit | 2 | 1.0e-06 | 0 |  | ✅ |  |
 | `sec2_7_adf_gdp` | scalar | 1 | 9.0e-14 |  |  | ✅ |  |
 | `sec2_7_adf_sp5_l2` | scalar | 1 | 1.2e-10 |  |  | ✅ |  |
 | `sec2_7_adf_sp5_l15` | scalar | 1 | 3.2e-11 |  |  | ✅ |  |
@@ -51,6 +55,10 @@ relative differences over the terms of the example (constant included).
 | `sec2_9_levels` | EconometricResults | 2 | 1.1e-15 | 6.8e-15 | 2467 | ✅ |  |
 | `sec2_9_changes` | EconometricResults | 1 | 8.4e-16 | 2.6e-15 | 2466 | ✅ |  |
 | `sec2_9_c3_ma1` | Fit | 3 | 5.7e-07 | 1.7e-07 | 2466 | ✅ |  |
+| `sec2_11_arfima_vw` | Fit | 3 | 9.2e-09 | 9.0e-07 | 9845 | ✅ |  |
+| `sec2_11_arfima_vw_ll` | Fit | 1 | 3.0e-10 | 0 |  | ✅ |  |
+| `sec2_11_arfima_ew` | Fit | 3 | 1.3e-08 | 3.2e-07 | 9845 | ✅ |  |
+| `sec2_11_arfima_ew_ll` | Fit | 1 | 3.5e-10 | 0 |  | ✅ |  |
 
 ## ch03_volatility
 
@@ -68,6 +76,8 @@ relative differences over the terms of the example (constant included).
 | `sec3_5_intc_garch` | Fit | 4 | 1.1e-06 | 8.1e-07 | 432 | ✅ |  |
 | `sec3_5_intc_garch_lb` | Fit | 4 | 5.9e-07 | 0 |  | ✅ |  |
 | `sec3_5_intc_garch_t` | Fit | 5 | 5.3e-06 | 7.0e-06 | 432 | ✅ |  |
+| `sec3_7_intc_igarch` | Fit | 4 | 1.2e-06 | 8.6e-07 | 432 | ✅ |  |
+| `sec3_7_intc_igarch_ll` | Fit | 1 | 1.0e-14 | 0 |  | ✅ |  |
 | `sec3_5_sp_ar3_garch` | Fit | 7 | 2.7e-06 | 4.9e-05 | 792 | ✅ | same log likelihood on both sides; the estimates agree to 3e-6, the observed-information standard errors (two numerical Hessians) to 3e-4 |
 | `sec3_5_sp_garch` | Fit | 4 | 2.3e-06 | 2.1e-06 | 792 | ✅ |  |
 | `sec3_5_sp_garch_lb` | Fit | 4 | 7.2e-07 | 0 |  | ✅ |  |
@@ -92,6 +102,13 @@ relative differences over the terms of the example (constant included).
 | `ex7_3_forecast` | Fit | 4 | 2.6e-06 | 0 |  | ✅ |  |
 | `ex7_3_garch_t` | Fit | 7 | 1.3e-04 | 1.3e-04 | 9190 | ⚠️ | estimates and observed-information standard errors agree with Stata to 1.3e-4 (relative); StatsPAI 1.48.0 fixed the standard errors when omega is small (about 3e-6 here) |
 | `ex7_3_forecast_t` | Fit | 4 | 3.5e-06 | 0 |  | ✅ |  |
+| `ex7_3_garch_lag2` | Fit | 5 | 3.1e-05 | 6.4e-05 | 9190 | ✅ |  |
+| `ex7_3_forecast_lag2` | Fit | 4 | 1.8e-06 | 0 |  | ✅ |  |
+| `ex7_3_garch_t5` | Fit | 5 | 5.8e-05 | 1.9e-04 | 9190 | ⚠️ | the same log likelihood on both sides (ex7_3_garch_t5_ll; StatsPAI's is 4e-8 higher); the likelihood is flat in omega (about 2.5e-6) and alpha, so the two optimizers stop at points that differ by up to 6e-5 (relative, omega) and the observed-information standard errors by up to 1.9e-4 |
+| `ex7_3_garch_t5_ll` | Fit | 1 | 1.6e-12 | 0 |  | ✅ |  |
+| `ex7_3_forecast_t5` | Fit | 4 | 3.6e-06 | 0 |  | ✅ |  |
+| `sec7_2_riskmetrics` | Fit | 2 | 6.2e-07 | 9.0e-08 | 9190 | ✅ |  |
+| `sec7_2_riskmetrics_forecast` | Fit | 4 | 7.9e-08 | 0 |  | ✅ |  |
 
 ## ch08_multivariate
 

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**179 ✅ · 0 ⚠️ · 1 ❌ · 2 🎲**
+**183 ✅ · 0 ⚠️ · 0 ❌ · 2 🎲**
 
 ## ch01_econometrics
 
@@ -107,6 +107,7 @@ relative differences over the terms of the example (constant included).
 | `sec7_2` | Fit | 2 | 1.7e-10 | 0 |  | ✅ |  |
 | `sec7_3_cd` | EconometricResults | 3 | 4.4e-15 | 1.7e-16 | 25 | ✅ |  |
 | `sec7_3_ces` | Fit | 4 | 1.9e-06 | 4.5e-06 | 25 | ✅ |  |
+| `sec7_3_zr` | Fit | 5 | 7.8e-09 | 3.3e-07 | 25 | ✅ |  |
 | `sec7_4` | _NLSResults | 5 | 4.3e-07 | 1.5e-06 | 4481 | ✅ |  |
 | `sec7_5_q10` | QuantileRegressionResult | 5 | 3.6e-14 | 4.5e-12 | 10499 | ✅ |  |
 | `sec7_5_q25` | QuantileRegressionResult | 5 | 7.6e-15 | 4.2e-12 | 10499 | ✅ |  |
@@ -162,6 +163,8 @@ relative differences over the terms of the example (constant included).
 | `sec10_2_i_liml` | EconometricResults | 4 | 1.3e-11 | 2.9e-12 | 21 | ✅ |  |
 | `sec10_2_w_liml` | EconometricResults | 4 | 8.9e-10 | 1.0e-08 | 21 | ✅ |  |
 | `sec10_3` | Fit | 12 | 4.0e-11 | 1.7e-13 | 21 | ✅ |  |
+| `sec10_4_translog_sur` | Fit | 12 | 1.7e-12 | 2.5e-14 | 25 | ✅ |  |
+| `sec10_4_translog_isur` | Fit | 12 | 1.3e-05 | 3.3e-08 | 25 | ✅ |  |
 
 ## ch11_panel_data
 
@@ -170,7 +173,7 @@ relative differences over the terms of the example (constant included).
 | `sec11_1_pooled` | EconometricResults | 13 | 3.9e-13 | 7.2e-13 | 4165 | ✅ |  |
 | `sec11_1_fe` | PanelResults | 9 | 1.5e-13 | 7.9e-13 | 4165 | ✅ |  |
 | `sec11_1_re` | PanelResults | 13 | 7.9e-12 | 4.5e-13 | 4165 | ✅ |  |
-| `sec11_1_be` | PanelResults | 13 | 1.1e-13 | 2.3e-13 | 595 ≠ Stata | ❌ | estimates and standard errors match; the between result's nobs is 595, the number of person means, Stata's e(N) the 4,165 observations (e(N_g) = 595) |
+| `sec11_1_be` | Fit | 13 | 1.1e-13 | 2.3e-13 | 4165 | ✅ |  |
 | `sec11_2` | PanelResults | 9 | 1.5e-13 | 3.1e-13 | 4165 | ✅ |  |
 | `sec11_3` | scalar | 1 | 1.3e-10 |  |  | ✅ |  |
 | `sec11_4` | PanelResults | 22 | 4.2e-11 | 3.1e-12 | 4165 | ✅ |  |

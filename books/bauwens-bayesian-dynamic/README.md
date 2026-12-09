@@ -11,7 +11,7 @@ are re-run in Python, with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) where it has the
 model, and checked against Stata 18, one number at a time.
 
-**Parity with Stata: 27 of 27 results identical (✅, relative difference
+**Parity with Stata (StatsPAI 1.48.0): 28 of 28 results identical (✅, relative difference
 ≤ 1e-4; most agree to 1e-10).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -20,8 +20,8 @@ unknown form, ARCH posteriors, the cointegration posterior), so most of the
 port is hand-coded NumPy written line by line from the GAUSS code, and the
 Stata reference computes the same thing in Mata. StatsPAI carries the parts
 it has: weighted and ordinary least squares, the F test, an unconstrained
-ARCH(3) and the Johansen estimates (`sp.regress`, `sp.test`, `sp.garch`,
-`sp.vec`, `sp.sumstats`).
+ARCH(3) and the Johansen estimates, with and without the seasonal dummies
+(`sp.regress`, `sp.test`, `sp.garch`, `sp.vec`, `sp.sumstats`).
 
 ## Run it
 
@@ -41,7 +41,7 @@ two samplers, the random numbers NumPy drew (`<cache>/csv/rand_*.csv`).
 |---:|---|---|---|:-:|
 | 7 | [Heteroskedasticity and ARCH](ch07_heteroskedasticity_arch.py): §7.2.4 electricity demand with variance ∝ DTOT^γ; §7.3 ARCH posteriors (formulas 7.43, 7.48, 7.49); Student-t GARCH ML (7.64); §7.6.3 heteroskedasticity test | [ipynb](notebooks/ch07_heteroskedasticity_arch.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
 | 8 | [The data of the applications](ch08_data.py): French consumption; Δ₄ of US GNP and IPI rebuilt from the raw series | [ipynb](notebooks/ch08_data.ipynb) | [do](stata/ch08.do) | 2/2 ✅ |
-| 9 | [Bayesian cointegration](ch09_cointegration.py): Belgian money demand (Tables 9.1, 9.2) and import demand (Tables 9.3, 9.4) | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 9/9 ✅ |
+| 9 | [Bayesian cointegration](ch09_cointegration.py): Belgian money demand (Tables 9.1, 9.2) and import demand (Tables 9.3, 9.4) | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 10/10 ✅ |
 
 The other chapters have no published code or data.
 
@@ -97,8 +97,6 @@ exact posterior mean of θ₁, 0.9358 (sd 0.1657), against the book's Gibbs
   (`GGARCHS.prg`): a six-dimensional grid is out of reach and the book's
   draws cannot be reproduced; its MLE is reproduced.
 - The BRP poly-t results of Table 9.1 (`Bmbook.out`): BRP is a DOS program.
-- The Johansen estimate of the imports model with its seasonal dummies:
-  `sp.vec` has no exogenous or seasonal terms, so the anchor drops them.
 - The random-number generators of Appendix B, the Chapter 8 models (no
   code published) and the graphs.
 

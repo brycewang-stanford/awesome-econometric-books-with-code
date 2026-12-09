@@ -243,12 +243,12 @@ relative differences over the terms of the example (constant included).
 | `sec12_1_s1` | EconometricResults | 2 | 1.0e-15 | 7.9e-15 | 48 | ✅ |  |
 | `sec12_1_s1_r2` | scalar | 1 | 4.7e-16 |  |  | ✅ |  |
 | `sec12_1_s2` | EconometricResults | 2 | 1.2e-15 | 4.2e-13 | 48 | ✅ |  |
-| `sec12_1_iv` | Fit | 2 | 5.3e-15 | 2.6e-13 | 48 | ✅ |  |
-| `sec12_2_iv2` | Fit | 3 | 3.7e-15 | 4.2e-13 | 48 | ✅ |  |
-| `sec12_2_iv3` | Fit | 3 | 4.0e-15 | 1.5e-12 | 48 | ✅ |  |
-| `sec12_4_diff1` | Fit | 3 | 8.3e-16 | 1.5e-14 | 48 | ✅ |  |
-| `sec12_4_diff2` | Fit | 3 | 1.4e-14 | 1.5e-14 | 48 | ✅ |  |
-| `sec12_4_diff3` | Fit | 3 | 6.9e-15 | 1.7e-14 | 48 | ✅ |  |
+| `sec12_1_iv` | EconometricResults | 2 | 5.3e-15 | 2.6e-13 | 48 | ✅ |  |
+| `sec12_2_iv2` | EconometricResults | 3 | 3.7e-15 | 4.2e-13 | 48 | ✅ |  |
+| `sec12_2_iv3` | EconometricResults | 3 | 4.0e-15 | 1.5e-12 | 48 | ✅ |  |
+| `sec12_4_diff1` | EconometricResults | 3 | 8.3e-16 | 1.5e-14 | 48 | ✅ |  |
+| `sec12_4_diff2` | EconometricResults | 3 | 1.4e-14 | 1.5e-14 | 48 | ✅ |  |
+| `sec12_4_diff3` | EconometricResults | 3 | 6.9e-15 | 1.7e-14 | 48 | ✅ |  |
 | `sec12_4_rel1` | EconometricResults | 3 | 1.8e-15 | 1.1e-14 | 48 | ✅ |  |
 | `sec12_4_rel2` | EconometricResults | 3 | 3.8e-15 | 1.4e-14 | 48 | ✅ |  |
 | `sec12_4_rel3` | EconometricResults | 4 | 1.1e-13 | 1.4e-14 | 48 | ✅ |  |
@@ -276,7 +276,7 @@ relative differences over the terms of the example (constant included).
 | `sec13_4_did_diff` | EconometricResults | 2 | 2.2e-16 | 2.5e-16 | 200 | ✅ |  |
 | `sec13_4_did_inter` | EconometricResults | 4 | 6.1e-15 | 1.9e-16 | 400 | ✅ |  |
 | `sec13_4_sharp` | EconometricResults | 3 | 1.2e-13 | 1.8e-14 | 1000 | ✅ |  |
-| `sec13_4_fuzzy` | Fit | 3 | 9.7e-13 | 1.3e-14 | 2000 | ✅ |  |
+| `sec13_4_fuzzy` | EconometricResults | 3 | 9.7e-13 | 1.3e-14 | 2000 | ✅ |  |
 | `sec13_4_fuzzy_sharp` | EconometricResults | 3 | 8.5e-14 | 2.9e-15 | 2000 | ✅ |  |
 
 ## ch14_time_series_forecasting
@@ -323,12 +323,12 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec15_1_SR` | Fit | 2 | 1.2e-16 | 7.4e-16 | 611 | ✅ |  |
-| `sec15_1_DLM` | Fit | 8 | 9.2e-15 | 1.4e-15 | 606 | ✅ |  |
-| `sec15_3_cum` | Fit | 8 | 7.7e-14 | 8.4e-15 | 606 | ✅ |  |
+| `sec15_1_SR` | EconometricResults | 2 | 1.2e-16 | 5.9e-16 | 611 | ✅ |  |
+| `sec15_1_DLM` | EconometricResults | 8 | 9.2e-15 | 1.2e-15 | 606 | ✅ |  |
+| `sec15_3_cum` | EconometricResults | 8 | 7.7e-14 | 7.8e-15 | 606 | ✅ |  |
 | `sec15_4_by_hand` | scalar | 1 | 3.2e-16 |  |  | ✅ |  |
 | `sec15_4_nw` | EconometricResults | 2 | 4.5e-15 | 1.8e-15 | 100 | ✅ |  |
-| `sec15_5_dlm` | EconometricResults | 3 | 1.3e-15 | 8.5e-16 | 499 | ✅ |  |
+| `sec15_5_dlm` | EconometricResults | 3 | 1.3e-15 | 1.1e-15 | 499 | ✅ |  |
 | `sec15_5_adl` | EconometricResults | 5 | 3.0e-15 | 1.0e-15 | 498 | ✅ |  |
 | `sec15_5_effects` | Fit | 2 | 1.0e-15 | 0 |  | ✅ |  |
 | `sec15_5_iGLS` | EconometricResults | 3 | 2.4e-15 | 4.7e-16 | 498 | ✅ |  |
@@ -368,8 +368,8 @@ relative differences over the terms of the example (constant included).
 | `sec16_3_eg_first` | EconometricResults | 2 | 5.4e-16 | 2.7e-16 | 204 | ✅ |  |
 | `sec16_3_eg_adf` | EconometricResults | 7 | 5.1e-15 | 1.2e-15 | 197 | ✅ |  |
 | `sec16_3_eg_tau` | Fit | 2 | 9.7e-16 | 0 |  | ✅ |  |
-| `sec16_3_vecm1` | EconometricResults | 6 | 1.3e-13 | 3.6e-15 | 201 | ✅ |  |
-| `sec16_3_vecm2` | EconometricResults | 6 | 3.3e-15 | 5.2e-15 | 201 | ✅ |  |
+| `sec16_3_vecm1` | EconometricResults | 6 | 1.3e-13 | 4.1e-15 | 201 | ✅ |  |
+| `sec16_3_vecm2` | EconometricResults | 6 | 3.3e-15 | 5.1e-15 | 201 | ✅ |  |
 | `sec16_4_garch` | Fit | 4 | 1.0e-05 | 0 |  | ✅ |  |
 | `sec16_4_garch_se` | Fit | 4 | 2.0e-05 | 0 |  | ✅ |  |
 

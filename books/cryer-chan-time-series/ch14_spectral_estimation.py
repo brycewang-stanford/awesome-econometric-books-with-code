@@ -19,6 +19,7 @@
 # |---|---|---|
 # | `spec(x, spans=c(7,7), taper=.1)` | Mata port of `spec.pgram` (`stata/tsa_mvspec.do`) | `sp.periodogram(x, method="smoothed", spans=[7, 7], taper=.1, detrend="mean", fast=True)` |
 # | `spec(x, taper=p)` | the same, no smoothing | `sp.periodogram(x, method="raw", taper=p, detrend="mean", fast=True)` |
+# | `spec(x, kernel=kernel("daniell", m))` | the same with the flat kernel (`pspec ..., daniell`) | `sp.periodogram(x, method="smoothed", spans=[2*m+1], kernel="daniell", ...)` |
 # | `spec(x, method="ar")` | Yule–Walker AR spectrum in Mata (`parspec`) | `sp.periodogram(x, method="ar")` |
 #
 # **TSA's `spec`.** Its defaults are not those of R's `spectrum()`: no
@@ -36,10 +37,13 @@
 # The simulated AR(1), AR(2) and ARMA(1,1) series (R draws) are drawn with
 # NumPy and written to the cache for Stata.
 #
-# Not covered: the flat Daniell kernel (`kernel("daniell", m)`, Exhibits
-# 14.2–14.3; `sp.periodogram` has the modified Daniell kernel only), the
-# kernels, windows and tapers drawn in Exhibits 14.4–14.7, the seasonal MA
-# simulation of Exhibits 14.15–14.19, and the plots.
+# **Flat Daniell kernel.** `kernel("daniell", m)` gives the $2m + 1$
+# ordinates the same weight, where `spans` (the modified Daniell kernel)
+# halves the two outer ones; `sp.periodogram(kernel="daniell", spans=[2m+1])`
+# is the flat one, and the Mata port takes the option `daniell`.
+#
+# Not covered: the kernels, windows and tapers drawn in Exhibits 14.3–14.7,
+# the seasonal MA simulation of Exhibits 14.15–14.19, and the plots.
 #
 # Original code for this chapter: [`chap14.R`](original/chap14.R)
 # ([sources and licence](original/README.md)).
@@ -82,6 +86,25 @@ y_arma = arma_sim(rng, 500, ar=[0.5], ma=[-0.8])
 pd.DataFrame({"y": y_ar1}).to_csv(sim_path("ch14_ar1"), index=False, float_format="%.17g")
 pd.DataFrame({"y": y_ar2}).to_csv(sim_path("ch14_ar2"), index=False, float_format="%.17g")
 pd.DataFrame({"y": y_arma}).to_csv(sim_path("ch14_arma"), index=False, float_format="%.17g")
+
+# %% [markdown]
+# ## Exhibits 14.1–14.2 — Simulated AR(1): smoothing with the flat Daniell kernel, $m = 5$ and $m = 15$
+#
+# ```r
+# set.seed(271435); y = arima.sim(model=list(ar=-0.6), n=200)
+# sp = spec(y, kernel=kernel('daniell', m=5)); sp = spec(y, kernel=kernel('daniell', m=15))
+# ```
+
+# %%
+def spec_daniell(x, m):
+    """TSA's spec(x, kernel=kernel("daniell", m)): the flat kernel of 2m + 1 ordinates."""
+    return sp.periodogram(np.asarray(x, float), method="smoothed", spans=[2 * m + 1], kernel="daniell",
+                          taper=0.0, detrend="mean", fast=True)
+
+
+ex14_1_daniell5 = spec_fit(spec_daniell(y_ar1, 5))
+ex14_2_daniell15 = spec_fit(spec_daniell(y_ar1, 15))
+print(ex14_1_daniell5.params[["df"]].to_dict(), ex14_2_daniell15.params[["df"]].to_dict())
 
 # %% [markdown]
 # ## Exhibit 14.9 — Tapered spectra of the variable star

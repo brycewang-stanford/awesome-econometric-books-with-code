@@ -48,7 +48,6 @@ import pandas as pd
 import statspai as sp
 from mwfit import Fit, lc
 from mwm_data import read
-from statspai.exceptions import MethodIncompatibility
 
 d = read("ch8_dynarski")
 d["offerxfatherdec"] = (d["offer"] * d["fatherdec"]).astype("float32").astype(float)
@@ -60,12 +59,6 @@ def design(data):
 
 
 des = design(d)
-
-PARITY_NOTES = {
-    "ex8_4_lincom": "StatsPAI problem: sp.lincom refuses a survey regression (SurveyResult stores no "
-                    "covariance matrix; MethodIncompatibility); fixed on StatsPAI main, which gives "
-                    ".2082378 (.0932458) as Stata. ex8_4_reparam gets the same number in 1.47.0",
-}
 
 # %% [markdown]
 # ## Example 8.1 — Share of students who attended college
@@ -109,13 +102,9 @@ print(ex8_3_f0.summary())
 # %%
 ex8_4 = sp.svyglm("coll ~ offer + fatherdec + offerxfatherdec", des)
 print(ex8_4.summary())
-try:
-    r = sp.lincom(ex8_4, "offer + offerxfatherdec")
-    print(r)
-    ex8_4_lincom = lc(r)
-except MethodIncompatibility as err:  # StatsPAI 1.47.0: no covariance matrix on SurveyResult
-    print("sp.lincom failed:", err)
-    ex8_4_lincom = float("nan")
+r = sp.lincom(ex8_4, "offer + offerxfatherdec")
+print(r)
+ex8_4_lincom = lc(r)
 
 # %% [markdown]
 # The same combination as one coefficient: with `offer_nf = offer*(1-fatherdec)`

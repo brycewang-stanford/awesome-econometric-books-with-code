@@ -155,7 +155,9 @@ expand 2, generate(interv)
 replace qsmk = interv
 predict pevent_k, pr
 gen psurv_k = 1 - pevent_k
-keep seqn time qsmk interv psurv_k
+predict double pevent_d, pr
+gen double psurv_d = 1 - pevent_d
+keep seqn time qsmk interv psurv_k psurv_d
 sort seqn interv time
 by seqn interv (time): gen double psurv = exp(sum(ln(psurv_k)))
 qui summarize psurv if time == 119 & interv == 0
@@ -164,6 +166,15 @@ psc ex17_4_s0 r(mean)
 qui summarize psurv if time == 119 & interv == 1
 psc ex17_4_s1 r(mean)
 psc ex17_4_diff r(mean) - `s0'
+* the same g-formula with the hazards in double precision (sp.gformula_survival)
+sort seqn interv time
+by seqn interv (time): gen double psurvd = exp(sum(ln(psurv_d)))
+qui summarize psurvd if time == 119 & interv == 0
+local s0 = r(mean)
+psc ex17_4_gf_s0 r(mean)
+qui summarize psurvd if time == 119 & interv == 1
+psc ex17_4_gf_s1 r(mean)
+psc ex17_4_gf_diff r(mean) - `s0'
 
 import delimited using "$wif/boot_ch17_gf.csv", clear
 rename i newseqn
@@ -249,6 +260,21 @@ for (lo = psi1; sumeef_est(lo, u) < 3.84; lo = lo - 0.0001) {}
 for (hi = psi1; sumeef_est(hi, u) < 3.84; hi = hi + 0.0001) {}
 st_numscalar("psilo", lo)
 st_numscalar("psihi", hi)
+// the exact limits (sp.snaft): bisection between the last grid points
+a = lo; b = lo + 0.0001
+for (k = 1; k <= 100; k++) {
+    m = (a + b)/2
+    if (sumeef_est(m, u) >= 3.84) a = m
+    else b = m
+}
+st_numscalar("cilo", b)
+a = hi - 0.0001; b = hi
+for (k = 1; k <= 100; k++) {
+    m = (a + b)/2
+    if (sumeef_est(m, u) >= 3.84) b = m
+    else a = m
+}
+st_numscalar("cihi", a)
 end
 psc ex17_5_psi scalar(psi1)
 psc ex17_5_obj scalar(obj)
@@ -257,5 +283,7 @@ forvalues j = 1/7 {
 }
 psc ex17_5_lo scalar(psilo)
 psc ex17_5_hi scalar(psihi)
+psc ex17_5_ci_lo scalar(cilo)
+psc ex17_5_ci_hi scalar(cihi)
 
 parity_close

@@ -15,9 +15,10 @@ pex ex9_1_fe
 quietly xtreg mv `x', re
 pex ex9_1_re
 pnum ex9_1_re_sig sigma_u e(sigma_u) sigma_e e(sigma_e)
-* Table 9.3 (xtreg, sa: Swamy-Arora with Baltagi and Chang's unbalanced
-* formulas) is not compared: StatsPAI has only Stata's default for
-* unbalanced panels (above)
+* Table 9.3: Swamy-Arora with Baltagi and Chang's unbalanced formulas
+quietly xtreg mv `x', sa
+pex ex9_3
+pnum ex9_3_sig sigma_u e(sigma_u) sigma_e e(sigma_e)
 quietly xtreg mv `x', mle
 pxall ex9_2
 psc ex9_2_ll e(ll)

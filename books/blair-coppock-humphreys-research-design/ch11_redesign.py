@@ -15,8 +15,10 @@
 #
 # **Differences from the book.**
 # * 11.1: R's `prop.test` applies Yates' continuity correction by default;
-#   `sp.prtest` and Stata's `prtest` have none, so the test here is the
-#   uncorrected score test (its power is a little higher than the book's).
+#   Stata's `prtest` has none, so the compared test is the uncorrected score
+#   test (its power is a little higher than the book's). The book's corrected
+#   test, `sp.prtest(..., correct=True)`, is shown beside it but has no Stata
+#   reference.
 # * 11.3: the book redesigns over N = 100, 125, …, 1000 and three
 #   assignment probabilities (111 designs); this port diagnoses N = 100, 500,
 #   1000 × probabilities 0.1, 0.3, 0.5 (9 designs, 200 simulations each).
@@ -59,6 +61,10 @@ t = sp.prtest(sims11_1[sims11_1.sim == 1], "Y", p=0.5)
 print(t)
 ex11_1 = {"statistic": float(t.statistic), "pvalue": float(t.pvalue)}
 ex11_1_power = float(np.mean([sp.prtest(d, "Y", p=0.5).pvalue <= 0.05 for _, d in sims11_1.groupby("sim")]))
+# The book's test (prop.test, continuity corrected); not compared
+power_corrected = float(np.mean([sp.prtest(d, "Y", p=0.5, correct=True).pvalue <= 0.05
+                                 for _, d in sims11_1.groupby("sim")]))
+print(f"power: uncorrected {ex11_1_power:.3f}, corrected (book) {power_corrected:.3f}")
 ex11_1_power
 
 # %% [markdown]

@@ -10,6 +10,9 @@ use "$mus/mus208psid", clear
 xtset id t
 xtivreg lwage exp exp2 (wks = ms), fe vce(robust)
 pex sec9_2_xtivreg
+xthtaylor lwage occ south smsa ind exp exp2 wks ms union fem blk ed, ///
+    endog(exp exp2 wks ms union ed) vce(robust)
+pex sec9_3_ht
 
 xtabond lwage, lags(2) vce(robust)
 pex sec9_4_ab1
@@ -44,6 +47,10 @@ qui xtpcse lnc lnp lny lnpmin year, corr(ind) independent nmk
 pex sec9_5_ols_iid
 xtscc lnc lnp lny lnpmin year, lag(4)
 pex sec9_5_ols_dk
+qui xtpcse lnc lnp lny lnpmin year, corr(ind)
+pex sec9_5_pcse_cor
+qui xtpcse lnc lnp lny lnpmin year, corr(ar1)
+pex sec9_5_pcse_ar1
 qui xtgls lnc lnp lny lnpmin year, corr(ar1) panels(iid)
 pex sec9_5_fgls_ar1
 qui xtgls lnc lnp lny lnpmin year, corr(ar1) panels(correlated)
@@ -56,6 +63,10 @@ qui xtreg lnc lnp lny lnpmin, fe
 pex sec9_6_fe
 qui xtreg lnc lnp lny lnpmin, re
 pex sec9_6_re
+qui xtregar lnc lnp lny lnpmin, fe
+pex sec9_6_fe_regar
+qui xtregar lnc lnp lny lnpmin, re
+pex sec9_6_re_regar
 qui xtscc lnc lnp lny lnpmin, fe lag(4)
 pex sec9_6_fe_dk
 

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**104 ✅ · 0 ⚠️ · 1 ❌**
+**105 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_climate
 
@@ -59,8 +59,8 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec5_1_lorenz` | Fit | 40 | 0 | 0 |  | ✅ |  |
 | `sec5_1_gini` | Fit | 4 | 0 | 0 |  | ✅ |  |
-| `sec5_1_gini_sp` | Fit | 4 | 1.1e-01 | 0 |  | ❌ | sp.inequality_index(index='gini') returns the bias-corrected Gini, the plug-in value times n/(n - 1) = 10/9 for ten deciles (China 1980: 0.3232 against 0.2909); the Stata reference is the plug-in Gini of the book and of `ineqdeco`. StatsPAI has no option for the plug-in version; the book's numbers (sec5_1_gini) come from gini_book and agree. |
-| `sec5_1_gini_describe` | Fit | 8 | 0 | 0 |  | ✅ |  |
+| `sec5_1_gini_sp` | Fit | 4 | 1.4e-15 | 0 |  | ✅ |  |
+| `sec5_1_gini_describe` | Fit | 8 | 3.5e-16 | 0 |  | ✅ |  |
 | `sec5_1_gini_extremes` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `sec5_2_medicines` | Fit | 5 | 2.4e-16 | 0 |  | ✅ |  |
 | `sec5_2_gender_gap` | Fit | 10 | 0 | 0 |  | ✅ |  |
@@ -150,7 +150,7 @@ relative differences over the terms of the example (constant included).
 | `sec11_1_corr_climate` | Fit | 9 | 6.0e-15 | 0 |  | ✅ |  |
 | `sec11_1_corr_gov_intervention` | Fit | 36 | 1.4e-14 | 0 |  | ✅ |  |
 | `sec11_1_corr_pro_environment` | Fit | 36 | 8.3e-15 | 0 |  | ✅ |  |
-| `sec11_1_alpha` | Fit | 3 | 1.7e-15 | 0 |  | ✅ |  |
+| `sec11_1_alpha` | Fit | 3 | 2.0e-15 | 0 |  | ✅ |  |
 | `sec11_1_balance_sex` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `sec11_1_balance_age` | Fit | 12 | 0 | 0 |  | ✅ |  |
 | `sec11_1_balance_kids_nr` | Fit | 10 | 0 | 0 |  | ✅ |  |
@@ -169,6 +169,6 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec12_1_shares` | Fit | 12 | 2.1e-16 | 0 |  | ✅ |  |
-| `sec12_1_gini` | Fit | 3 | 3.2e-16 | 0 |  | ✅ |  |
+| `sec12_1_gini` | Fit | 3 | 4.7e-15 | 0 |  | ✅ |  |
 | `sec12_1_real` | Fit | 40 | 0 | 0 |  | ✅ |  |
 

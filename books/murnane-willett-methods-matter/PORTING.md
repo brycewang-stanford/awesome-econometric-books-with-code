@@ -1,8 +1,8 @@
 # Porting plan: Murnane and Willett, *Methods Matter*
 
-Status: **done** (2026-12-08): 185 ✅ · 0 ⚠️ · 3 ❌ of 188 results (the 3 ❌ are two StatsPAI
-1.47.0 problems fixed on StatsPAI main: intercept-only `sp.panel(method="re")` and `sp.lincom` after
-`sp.svyglm`). Departures from this plan: `atts`'s bootstrap standard errors are compared exactly on 50
+Status: **done** (2026-12-08; refreshed with StatsPAI 1.48.0 on 2026-12-09): 188 ✅ · 0 ⚠️ · 0 ❌
+of 188 results (the intercept-only `sp.panel(method="re")` and `sp.lincom` after `sp.svyglm`, which
+failed in 1.47.0, work in 1.48.0). Departures from this plan: `atts`'s bootstrap standard errors are compared exactly on 50
 resamples drawn by NumPy and shared with Stata (not 🎲); `attnd` is reproduced exactly (its random draw
 only breaks ties between equally good forward and backward matches, and there are none);
 `attk` is not on the page; the per-cell t tests of 12 cells are compared as per-cell regression slopes;

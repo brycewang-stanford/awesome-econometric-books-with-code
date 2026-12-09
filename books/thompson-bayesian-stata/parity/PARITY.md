@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**41 ✅ · 0 ⚠️ · 0 ❌ · 8 🎲**
+**41 ✅ · 0 ⚠️ · 0 ❌ · 12 🎲**
 
 ## ch02_bayesian_calculations
 
@@ -27,6 +27,7 @@ relative differences over the terms of the example (constant included).
 | `sec3_3_mle` | EconometricResults | 1 | 1.8e-14 | 1.1e-14 | 1179 | ✅ |  |
 | `sec3_4_bayes` | MCMC | 1 | 6.3e-04 |  | 1179 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.67 (limit 3) |
 | `sec3_8_nbreg` | EconometricResults | 1 | 1.5e-15 | 7.9e-15 | 1179 | ✅ |  |
+| `sec3_8_gp_bayes` | MCMC | 2 | 3.8e-03 |  | 390 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 0.43 (limit 3) |
 
 ## ch04_gibbs_sampling
 
@@ -57,6 +58,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_6_q025` | Fit | 24 | 0 | 0 |  | ✅ |  |
 | `sec5_6_q50` | Fit | 24 | 0 | 0 |  | ✅ |  |
 | `sec5_6_q975` | Fit | 24 | 0 | 0 |  | ✅ |  |
+| `sec5_6_bayes` | MCMC | 23 | 1.4e-03 |  | 44 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 2.34 (limit 3) |
 
 ## ch06_ordinal
 
@@ -81,6 +83,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec8_3_nls` | Fit | 6 | 2.9e-05 | 0 |  | ✅ |  |
 | `sec8_3_rss` | Fit | 1 | 1.7e-11 | 0 |  | ✅ |  |
+| `sec8_3_bayes` | MCMC | 4 | 6.0e-04 |  | 27 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 0.50 (limit 3) |
 
 ## ch09_model_checking
 
@@ -89,6 +92,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_3_pois` | EconometricResults | 3 | 5.2e-08 | 6.8e-09 | 18 | ✅ |  |
 | `sec9_3_mepois` | Fit | 3 | 1.5e-07 | 2.8e-06 | 18 | ✅ |  |
 | `sec9_3_var` | Fit | 2 | 6.3e-05 | 0 |  | ✅ |  |
+| `sec9_3_bayes` | MCMC | 4 | 9.5e-04 |  | 18 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 0.46 (limit 3) |
 
 ## ch10_bayes_factors
 

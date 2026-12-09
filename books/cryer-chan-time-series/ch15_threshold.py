@@ -18,7 +18,9 @@
 # | R (TSA) | Stata | StatsPAI |
 # |---|---|---|
 # | `Keenan.test(x, order=m)` | three `regress` steps | three `sp.regress` steps (`keenan`, below) |
+# | `Tsay.test(x, order=m)` | `regress` on the lags and their products, `test` the products | `sp.tsay_test(x, order=m)` |
 # | `tar(y, p1=4, p2=4, d=3, a=.1, b=.9, method="CLS")` | `threshold y, regionvars(L(1/4).y) threshvar(L3.y) trim(20)` | `sp.threshold("y ~ L1 + L2 + L3 + L4", threshold="L3", trim=0.2, vce="ols")` |
+# | `tar(y, p1=1, p2=4, d=3, a=.1, b=.9, method="CLS")` | `regress` over the candidate thresholds | `sp.threshold("y ~ L1", threshold="L3", regime=["L1", "L2", "L3", "L4"], vce="ols")` |
 #
 # **Keenan's test.** TSA's `Keenan.test` regresses the series on its first
 # $m$ lags *without* an intercept, regresses the squared fitted values on the
@@ -26,7 +28,10 @@
 # the statistic is that regression's $F$ times $(n-2m-2)/(n-m-1)$. When the
 # order is not given it is `ar()`'s AIC choice; the orders here are those the
 # book uses for these series in its threshold likelihood ratio tests (5 for
-# the sunspots, 4 for the predator series).
+# the sunspots, 4 for the predator series). TSA's `Tsay.test` adds the
+# $m(m+1)/2$ products $Y_{t-i}Y_{t-j}$, $i \le j$, to the AR($m$) regression
+# with an intercept and tests them jointly with an $F$ test, the same orders
+# here; `sp.tsay_test` computes it, Stata runs the regression and `test`.
 #
 # **TAR by conditional least squares.** `tar(..., method="CLS")` searches the
 # threshold between the 10% and 90% quantiles of $Y_{t-3}$ and fits AR(4)
@@ -39,13 +44,21 @@
 # `sp.threshold` finds the same threshold, 4.6606 (the book's 4.661), with
 # 10%, 15% and 20%.
 #
-# Not covered (no StatsPAI function): Tsay's test, the threshold likelihood
-# ratio test (`tlrt`, Exhibits 15.10–15.11), the TAR fits with different
-# orders in the two regimes and the minimum-AIC order selection of `tar()`
+# Not covered (no StatsPAI function): the threshold likelihood ratio test
+# (`tlrt`, Exhibits 15.10–15.11), the minimum-AIC order selection of `tar()`
 # (Exhibits 15.11–15.12), the skeletons, simulations and forecasts of the
 # fitted TAR models (`tar.skeleton`, `tar.sim`, `predict`; Exhibits
 # 15.13–15.25), and the quadratic AR simulations and plots of
 # Exhibits 15.1–15.9.
+#
+# **Different orders in the two regimes.** `tar(..., p1=1, p2=4,
+# method="CLS")` is `sp.threshold("y ~ L1", regime=["L1", "L2", "L3", "L4"])`:
+# the lags that are not in the formula enter above the threshold only.
+# Stata's `threshold` has no such regressors, so the do-file searches the
+# threshold itself: one `regress` per sample value of $Y_{t-3}$ between its
+# 10% and 90% quantiles, keeping the smallest residual sum of squares, then
+# the regression at that threshold (homoskedastic standard errors, as
+# `vce="ols"`).
 #
 # Original code for this chapter: [`chap15.R`](original/chap15.R)
 # ([sources and licence](original/README.md)).
@@ -100,6 +113,23 @@ sec15_2_keenan_predator = keenan(predator, 4)
 print(sec15_2_keenan_spots.params.to_dict(), sec15_2_keenan_predator.params.to_dict())
 
 # %% [markdown]
+# ## Section 15.2 — Tsay's test for the sunspots and the predator series
+#
+# ```r
+# Tsay.test(sqrt(spots)); Tsay.test(log(predator.eq))
+# ```
+
+# %%
+def tsay(x, m):
+    t = sp.tsay_test(np.asarray(x, float), order=m)
+    return scalars(stat=t.statistic, p=t.pvalue)
+
+
+sec15_2_tsay_spots = tsay(spots, 5)
+sec15_2_tsay_predator = tsay(predator, 4)
+print(sec15_2_tsay_spots.params.to_dict(), sec15_2_tsay_predator.params.to_dict())
+
+# %% [markdown]
 # ## Exhibit 15.12 — TAR(2; 4, 4) for the predator series by conditional least squares
 #
 # ```r
@@ -122,3 +152,21 @@ ex15_12_tar = Fit(pd.Series(np.r_[reg.loc[rows, "below"], reg.loc[rows, "above"]
                   nobs=int(tar.nobs) if hasattr(tar, "nobs") else None)
 ex15_12_threshold = float(tar.model_info["threshold"])
 print(ex15_12_tar.summary(), ex15_12_threshold, sep="\n")
+
+# %% [markdown]
+# ## Exhibit 15.12 — TAR(2; 1, 4): AR(1) below the threshold, AR(4) above
+#
+# ```r
+# tar(y=log(predator.eq), p1=1, p2=4, d=3, a=.1, b=.9, print=T, method='CLS')
+# ```
+
+# %%
+tar14 = sp.threshold("y ~ L1", data=d, threshold="L3", regime=["L1", "L2", "L3", "L4"], trim=0.1, vce="ols")
+reg14 = tar14.model_info["regimes"]
+terms = [("r1_cons", "Intercept", "below"), ("r1_L1", "L1", "below"), ("r2_cons", "Intercept", "above")] \
+    + [(f"r2_L{j}", f"L{j}", "above") for j in range(1, 5)]
+ex15_12_tar14 = Fit(pd.Series([reg14.loc[r, c] for _, r, c in terms], index=[t for t, _, _ in terms]),
+                    pd.Series([reg14.loc[r, f"se_{c}"] for _, r, c in terms], index=[t for t, _, _ in terms]),
+                    nobs=len(d))
+ex15_12_tar14_threshold = float(tar14.model_info["threshold"])
+print(ex15_12_tar14.summary(), ex15_12_tar14_threshold, sep="\n")

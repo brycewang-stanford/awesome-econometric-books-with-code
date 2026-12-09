@@ -17,14 +17,13 @@ MatchIt's matching in [`stata/nnround.ado`](stata/nnround.ado), Crump et
 al.'s trimming in [`stata/crump.ado`](stata/crump.ado), `rsample::int_t` in
 [`stata/intt.ado`](stata/intt.ado)).
 
-**Parity with Stata: 139 of 146 results identical, 2 within 1e-2, and 5
-that differ, each explained in the report.** All seven come from
-`sp.match`: with `n_matches > 1` it matches each treated day's controls in
-one go where MatchIt (and the do-file) match in rounds (⚠️ Examples 8-5,
-8-6), and when two controls are tied it takes the first where MatchIt takes
-the last, which changes one matched pair of Chapter 11 (❌ 11-1, 11-9,
-11-10, 11-11). The fifth ❌ (6-8) is an exact fit whose coefficient is 0 in
-both programs up to rounding. Compared: logit, probit and OLS coefficients
+**Parity with Stata (StatsPAI 1.48.0): 142 of 147 results identical and 5 that differ, each
+explained in the report.** Four come from `sp.match`: when two controls are
+tied it takes the first where MatchIt takes the last, which changes one
+matched pair of Chapter 11 (❌ 11-1, 11-9, 11-10, 11-11). The fifth ❌ (6-8)
+is an exact fit whose coefficient is 0 in both programs up to rounding.
+MatchIt's 1:k matching in rounds is `sp.match(..., ratio_order="rounds")`
+(Chapter 8). Compared: logit, probit and OLS coefficients
 and standard errors, propensity-score weights (ATE, ATT, ATC, ATM, ATO,
 stabilized, truncated, trimmed), matched sets, effective sample sizes,
 weighted AUC and Kolmogorov–Smirnov distances, regression-implied weights
@@ -32,11 +31,6 @@ weighted AUC and Kolmogorov–Smirnov distances, regression-implied weights
 M-estimation (`teffects ipw`), g-computation with `margins`, bootstrap-t,
 percentile and BCa intervals on shared resamples, and tipping points. Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
-
-Along the way the port found a wrong number that the parity table does not
-show, because the script avoids it: `sp.avg_comparisons` on `newdata` that
-holds only exposed days compares exposure 2 with 1 instead of 1 with 0
-(Chapter 13; the scripts spell the contrast `{t: [0, 1]}`).
 
 ## Run it
 
@@ -71,12 +65,12 @@ The chapter scripts run without Stata and without R.
 | 5 | [Not just a statistical problem](ch05_not_just_stats.py) | Datasaurus correlations; causal quartet (collider, confounder, mediator, M-bias) | [ipynb](notebooks/ch05_not_just_stats.ipynb) | [do](stata/ch05.do) | 18/18 ✅ |
 | 6 | [Statistical models and confidence intervals](ch06_stats_models.py) | stratification, `ntile` bins, regression adjustment, cubic and natural splines, IPW with sandwich SE | [ipynb](notebooks/ch06_stats_models.ipynb) | [do](stata/ch06.do) | 12 ✅ · 1 ❌ |
 | 7 | [Preparing data](ch07_prep_data.py) | building `seven_dwarfs_9` from the raw waits; positivity checks | [ipynb](notebooks/ch07_prep_data.ipynb) | [do](stata/ch07.do) | 7/7 ✅ |
-| 8 | [Propensity scores](ch08_propensity_scores.py) | PS model, AUC, overlap, MatchIt 1:1, 1:4 and calipered 1:2, ATE / stabilized / truncated weights, adaptive trimming and refit | [ipynb](notebooks/ch08_propensity_scores.ipynb) | [do](stata/ch08.do) | 9 ✅ · 2 ⚠️ |
+| 8 | [Propensity scores](ch08_propensity_scores.py) | PS model, AUC, overlap, MatchIt 1:1, 1:4 and calipered 1:2, ATE / stabilized / truncated weights, adaptive trimming and refit | [ipynb](notebooks/ch08_propensity_scores.ipynb) | [do](stata/ch08.do) | 11/11 ✅ |
 | 9 | [Evaluating the PS model](ch09_evaluating_ps.py) | weighted AUC, ESS, KS, spline and interaction PS models, optweight/energy (shown), caliper matching | [ipynb](notebooks/ch09_evaluating_ps.ipynb) | [do](stata/ch09.do) | 6/6 ✅ |
 | 10 | [Causal estimands](ch10_estimands.py) | A/B test, finite-sample IPW bias, ATE/ATT/ATU/ATM/ATO populations, `lmw` implied weights | [ipynb](notebooks/ch10_estimands.ipynb) | [do](stata/ch10.do) | 11/11 ✅ |
 | 11 | [The outcome model](ch11_outcome_model.py) | matched and weighted outcome models, bootstrap, sandwich, HC3, `svyglm`, `ipw()`, cluster SE and cluster bootstrap, non-collapsibility | [ipynb](notebooks/ch11_outcome_model.ipynb) | [do](stata/ch11.do) | 13 ✅ · 4 ❌ |
 | 12 | [Continuous exposures](ch12_other_exposures.py) | normal-density stabilized weights for the 8 AM posted wait | [ipynb](notebooks/ch12_other_exposures.ipynb) | [do](stata/ch12.do) | 4/4 ✅ |
-| 13 | [G-computation](ch13_g_comp.py) | clone–predict–average, `avg_comparisons` ATE/ATT/ATU, binary outcome RD/RR/OR, continuous exposure with splines, misspecification | [ipynb](notebooks/ch13_g_comp.ipynb) | [do](stata/ch13.do) | 10/10 ✅ |
+| 13 | [G-computation](ch13_g_comp.py) | clone–predict–average, `avg_comparisons` ATE/ATT/ATU, binary outcome RD/RR/OR, continuous exposure with splines, misspecification | [ipynb](notebooks/ch13_g_comp.ipynb) | [do](stata/ch13.do) | 11/11 ✅ |
 | 14 | [Interaction](ch14_interaction.py) | effect modification by season: g-computation and ATE/ATT/ATC weights | [ipynb](notebooks/ch14_interaction.ipynb) | [do](stata/ch14.do) | 4/4 ✅ |
 | 15 | [Missingness and measurement](ch15_missingness_measurement.py) | measurement error, five missingness DAGs, regression calibration and imputation, MICE (shown) | [ipynb](notebooks/ch15_missingness_measurement.ipynb) | [do](stata/ch15.do) | 13/13 ✅ |
 | 16 | [Sensitivity analysis](ch16_sensitivity.py) | adjustment sets, negative-control exposure (lags 1–63) and outcomes, weekends and holidays, `tipr` | [ipynb](notebooks/ch16_sensitivity.ipynb) | [do](stata/ch16.do) | 9/9 ✅ |

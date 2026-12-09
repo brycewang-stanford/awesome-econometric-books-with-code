@@ -27,19 +27,19 @@
 # | `streg $x, d(lognormal)` / `d(loglogistic)` | `dist="lognormal"` / `"loglogistic"` |
 # | `estimates stats` | log likelihood of the log durations (`model_info["ll_log_time"]`), AIC, BIC |
 # | `predict, median time` / `mean time` | from the AFT coefficients and the scale (NumPy) |
+# | `stset lifespan, failure(death) enter(age)`; `streg ..., d(gompertz) nohr` | `sp.survreg("Surv(age, lifespan, death) ~ ...", d, dist="gompertz")` |
 #
 # Stata's ancillary parameters are functions of StatsPAI's `log(sigma)`:
 # Weibull `ln_p` = −log σ, log-normal `lnsigma` and log-logistic `lngamma` =
 # log σ. `sp.survreg`'s own log likelihood is that of the durations (as R's
-# `survreg`); `model_info["ll_log_time"]` is Stata's. Every number agrees with
-# Stata 18.
+# `survreg`); `model_info["ll_log_time"]` is Stata's. The Gompertz model is
+# fitted in the proportional-hazards metric, as Stata's (`nohr`), with its
+# ancillary `gamma`. The lifespan models use delayed entry: people enter the
+# risk set at their age at interview, `Surv(age, lifespan, death)` in StatsPAI
+# 1.48.0, `stset ..., enter(age)` in Stata.
 #
-# **Not covered.** The parametric models of lifespan: they need delayed entry
-# (`stset lifespan, failure(death) enter(age)`: people enter the risk set at
-# their age at interview) and `sp.survreg` has no entry time; the Gompertz
-# model (Tables 6.7–6.9) is not in `sp.survreg` either. The Kaplan–Meier
-# function of lifespan, which handles the delayed entry, is covered. Also not
-# covered: the Cox–Snell residual plots, the `stcurve` and `sts graph` figures.
+# **Not covered.** The Cox–Snell residual plots, the `stcurve` and `sts graph`
+# figures.
 #
 # Original code for this chapter: [`AHE_2ed_Ch_6.do`](original/AHE_2ed_Ch_6.do)
 # ([sources and licence](original/README.md)).
@@ -51,6 +51,15 @@ import statspai as sp
 from scipy.special import gamma as gamma_fn
 from ahefit import Fit, cons, km_at, only, scalars, summ
 from ahe_data import read
+
+PARITY_NOTES = {
+    "sec6_8_life_llog": "StatsPAI problem: sp.survreg(dist='loglogistic') with delayed entry stops short of the "
+                        "maximum and reports converged=True: its log likelihood is -8089.617, while its own "
+                        "likelihood at Stata's estimates is -7957.437; sick runs off to -4.11 (Stata -0.096) "
+                        "with a singular variance (SE NaN). The other four distributions agree with Stata",
+    "sec6_8_life_llog_aux": "inherits sec6_8_life_llog (Stata's log likelihood 643.578 against 511.397 here, "
+                            "lngamma -2.4615 against -2.2474)",
+}
 
 d = read("ch6")
 
@@ -107,16 +116,23 @@ xquit = ("sc12 sc45 lhqdg lhqhndA lhqnone lhqoth widow sepdiv single part unemp 
 ANC = {"weibull": -1.0, "lognormal": 1.0, "loglogistic": 1.0}  # Stata's ancillary = sign * log(sigma)
 
 
-def aft(duration, event, xs, data, dist):
-    """``streg`` in the AFT metric: the coefficients and the information criteria."""
-    s = data[(data[duration] > 0)].dropna(subset=[duration] + xs)
-    r = sp.survreg(f"{duration} ~ " + " + ".join(xs), s, event=event, dist=dist)
+def aft(duration, event, xs, data, dist, entry=None):
+    """``streg`` in the AFT metric (the Gompertz in the PH metric): the coefficients and the
+    information criteria. With ``entry``, delayed entry: ``stset ..., enter(entry)``."""
+    if entry is None:
+        s = data[(data[duration] > 0)].dropna(subset=[duration] + xs)
+        r = sp.survreg(f"{duration} ~ " + " + ".join(xs), s, event=event, dist=dist)
+    else:
+        s = data[data[duration] > data[entry]].dropna(subset=[duration, entry] + xs)
+        r = sp.survreg(f"Surv({entry}, {duration}, {event}) ~ " + " + ".join(xs), s, dist=dist)
     ll = r.model_info["ll_log_time"]
     k = len(r.params)
     aux = dict(ll=ll, aic=-2 * ll + 2 * k, bic=-2 * ll + np.log(r.nobs) * k)
     if dist in ANC:
         ls = [t for t in r.params.index if "sigma" in t.lower() or "scale" in t.lower()][0]
         aux.update(anc=ANC[dist] * r.params[ls], anc_se=r.std_errors[ls])
+    if dist == "gompertz":
+        aux.update(anc=r.params["gamma"], anc_se=r.std_errors["gamma"])
     return r, only(r, [cons(r.params)] + xs), scalars(**aux), s
 
 
@@ -187,3 +203,32 @@ life = d[d["lifespan"] > d["age"]]
 km = sp.kaplan_meier(life, duration="lifespan", event="death", start="age")
 sec6_8_km_life = scalars(**km_at(km, [50, 60, 70, 75, 80, 85, 90]))
 print(sec6_8_km_life.params.round(4).to_string())
+
+
+# %% [markdown]
+# ## Section 6.8 — Lifespan: parametric models with delayed entry (Tables 6.7–6.9)
+# Stata: `replace quit=0 if quit==.`; `stset lifespan, failure(death) enter(age)`;
+# `streg $xls, d(exp) time`, `d(w) time`, `d(lognormal)`, `d(loglogistic)`, `d(gompertz)`;
+# `estimates stats` (Table 6.7); `streg $xls, d(gompertz) nohr` (Table 6.8) and
+# `predict median_ls, median time` (Table 6.9). The median is computed from the Gompertz
+# survivor function from age 0, which is what `predict, median time` gives.
+
+# %%
+d["quit"] = d["quit"].fillna(0)
+xls = ("sc12 sc45 lhqdg lhqhndA lhqnone lhqoth part unemp sick retd keephse wkshft1 rural suburb "
+       "male lnage start quit").split()
+r, sec6_8_life_exp, sec6_8_life_exp_aux, s = aft("lifespan", "death", xls, d, "exponential", entry="age")
+r, sec6_8_life_weib, sec6_8_life_weib_aux, s = aft("lifespan", "death", xls, d, "weibull", entry="age")
+r, sec6_8_life_lnorm, sec6_8_life_lnorm_aux, s = aft("lifespan", "death", xls, d, "lognormal", entry="age")
+r, sec6_8_life_llog, sec6_8_life_llog_aux, s = aft("lifespan", "death", xls, d, "loglogistic", entry="age")
+r, sec6_8_life_gomp, sec6_8_life_gomp_aux, s = aft("lifespan", "death", xls, d, "gompertz", entry="age")
+print(pd.DataFrame({m: globals()[f"sec6_8_life_{m}_aux"].params[["ll", "aic", "bic"]]
+                    for m in ("exp", "weib", "lnorm", "llog", "gomp")}).round(2))
+print(r.summary())
+
+# %%
+# Gompertz median: S(t) = exp(-exp(xb) (exp(gamma t) - 1) / gamma) = 1/2
+xb = r.params[cons(r.params)] + s[xls].to_numpy(float) @ r.params[xls].to_numpy()
+gam = r.params["gamma"]
+sec6_8_life_gomp_pred = scalars(median=(np.log1p(gam * np.log(2) / np.exp(xb)) / gam).mean())
+print(sec6_8_life_gomp_pred.params.round(3).to_string())

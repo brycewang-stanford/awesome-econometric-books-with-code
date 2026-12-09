@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**499 ✅ · 9 ⚠️ · 0 ❌**
+**508 ✅ · 4 ⚠️ · 0 ❌**
 
 ## ch04_linear_models
 
@@ -163,10 +163,14 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_kdensity_6` | Fit | 18 | 2.1e-07 | 0 | 177 | ✅ |  |
 | `sec9_4_lpoly_deg0` | Fit | 11 | 1.6e-15 | 0 |  | ✅ |  |
 | `sec9_4_lpoly_deg1` | Fit | 11 | 1.1e-14 | 0 |  | ✅ |  |
+| `sec9_4_lowess_bw08` | Fit | 177 | 7.4e-15 | 0 |  | ✅ |  |
+| `sec9_4_lowess_bw04` | Fit | 177 | 2.0e-15 | 0 |  | ✅ |  |
+| `sec9_4_lowess_bw01` | Fit | 114 | 1.4e-15 | 0 |  | ✅ |  |
+| `sec9_4_knn` | Fit | 177 | 6.2e-16 | 0 |  | ✅ |  |
 | `sec9_4_cubic` | EconometricResults | 4 | 1.4e-13 | 1.9e-13 | 100 | ✅ |  |
 | `sec9_4_ma5` | Fit | 7 | 2.7e-16 | 0 |  | ✅ |  |
-| `sec9_5_lpoly_rectangle_deg0` | Fit | 10 | 2.4e-16 | 0 |  | ✅ | StatsPAI's uniform kernel includes |z| = 1, Stata's rectangle kernel does not; with integer x and h = 12 the points x = g ± 12 tie |
-| `sec9_5_lpoly_rectangle_deg1` | Fit | 10 | 6.3e-16 | 0 |  | ✅ | same boundary convention of the uniform kernel as the local constant fit |
+| `sec9_5_lpoly_rectangle_deg0` | Fit | 10 | 2.4e-16 | 0 |  | ✅ |  |
+| `sec9_5_lpoly_rectangle_deg1` | Fit | 10 | 6.3e-16 | 0 |  | ✅ |  |
 | `sec9_5_lpoly_epan2_deg0` | Fit | 10 | 4.4e-16 | 0 |  | ✅ |  |
 | `sec9_5_lpoly_epan2_deg1` | Fit | 10 | 7.1e-16 | 0 |  | ✅ |  |
 
@@ -324,9 +328,9 @@ relative differences over the terms of the example (constant included).
 | `ex17_11_weibull` | Fit | 41 | 1.6e-09 | 2.4e-11 | 3343 | ✅ |  |
 | `ex17_11_weibull_aux` | Fit | 2 | 8.1e-13 | 0 |  | ✅ |  |
 | `ex17_11_weibull_ll` | scalar | 1 | 1.7e-16 |  |  | ✅ |  |
-| `ex17_11_gompertz` | Fit | 41 | 2.0e-10 | 2.8e-12 | 3343 | ✅ |  |
-| `ex17_11_gompertz_aux` | Fit | 2 | 4.7e-11 | 0 |  | ✅ |  |
-| `ex17_11_gompertz_ll` | scalar | 1 | 6.7e-16 |  |  | ✅ |  |
+| `ex17_11_gompertz` | Fit | 41 | 2.0e-10 | 9.2e-11 | 3343 | ✅ |  |
+| `ex17_11_gompertz_aux` | Fit | 2 | 5.4e-11 | 0 |  | ✅ |  |
+| `ex17_11_gompertz_ll` | scalar | 1 | 3.4e-16 |  |  | ✅ |  |
 | `ex17_11_cox` | Fit | 40 | 1.3e-12 | 6.8e-13 | 3343 | ✅ |  |
 | `ex17_11_cox_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 
@@ -348,8 +352,8 @@ relative differences over the terms of the example (constant included).
 | `ex18_9_weibull_ll` | scalar | 1 | 1.7e-16 |  |  | ✅ |  |
 | `ex18_9_weibull_csnell` | Fit | 4 | 3.8e-12 | 0 |  | ✅ |  |
 | `ex18_9_weibull_csnell_cumhaz` | Fit | 4 | 0 | 0 |  | ✅ |  |
-| `ex18_9_weibull_ig` | Fit | 41 | 1.1e-09 | 7.8e-09 | 3343 | ✅ |  |
-| `ex18_9_weibull_ig_aux` | Fit | 4 | 7.1e-10 | 0 |  | ✅ |  |
+| `ex18_9_weibull_ig` | Fit | 41 | 1.1e-09 | 6.8e-11 | 3343 | ✅ |  |
+| `ex18_9_weibull_ig_aux` | Fit | 4 | 4.7e-10 | 0 |  | ✅ |  |
 | `ex18_9_weibull_ig_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex18_9_weibull_ig_csnell` | Fit | 4 | 2.0e-10 | 0 |  | ✅ |  |
 | `ex18_9_weibull_ig_csnell_cumhaz` | Fit | 4 | 0 | 0 |  | ✅ |  |
@@ -373,8 +377,8 @@ relative differences over the terms of the example (constant included).
 | `ex19_4_weibull_r3` | Fit | 41 | 2.1e-07 | 3.5e-07 | 3343 | ✅ |  |
 | `ex19_4_weibull_r3_aux` | Fit | 2 | 5.4e-10 | 0 |  | ✅ |  |
 | `ex19_4_weibull_r3_ll` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex19_4_weibull_ig_r1` | Fit | 41 | 1.1e-09 | 7.8e-09 | 3343 | ✅ |  |
-| `ex19_4_weibull_ig_r1_aux` | Fit | 4 | 7.1e-10 | 0 |  | ✅ |  |
+| `ex19_4_weibull_ig_r1` | Fit | 41 | 1.1e-09 | 6.8e-11 | 3343 | ✅ |  |
+| `ex19_4_weibull_ig_r1_aux` | Fit | 4 | 4.7e-10 | 0 |  | ✅ |  |
 | `ex19_4_weibull_ig_r1_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex19_4_weibull_ig_r2` | Fit | 41 | 2.0e-05 | 1.6e-06 | 3343 | ✅ |  |
 | `ex19_4_weibull_ig_r2_aux` | Fit | 4 | 3.4e-06 | 0 |  | ✅ |  |
@@ -461,11 +465,11 @@ relative differences over the terms of the example (constant included).
 | `sec21_5_corr_ufdiff` | Fit | 36 | 8.7e-14 | 0 |  | ✅ |  |
 | `sec21_5_tscorr` | Fit | 2 | 2.0e-16 | 0 |  | ✅ |  |
 | `sec21_5_gee_ind` | EconometricResults | 2 | 5.1e-12 | 5.9e-15 | 5320 | ✅ |  |
-| `sec21_5_gee_ind_robust` | EconometricResults | 2 | 5.1e-12 | 9.4e-04 | 5320 | ⚠️ | Stata's xtgee, vce(robust) multiplies the sandwich by G/(G-1) (sqrt(532/531) = 1.00094); sp.gee(vce='robust') does not |
+| `sec21_5_gee_ind_robust` | EconometricResults | 2 | 5.1e-12 | 7.0e-14 | 5320 | ✅ |  |
 | `sec21_5_gee_exch` | EconometricResults | 2 | 8.9e-09 | 2.4e-09 | 5320 | ✅ |  |
-| `sec21_5_gee_exch_robust` | EconometricResults | 2 | 8.9e-09 | 9.4e-04 | 5320 | ⚠️ | Stata's xtgee, vce(robust) multiplies the sandwich by G/(G-1) (sqrt(532/531) = 1.00094); sp.gee(vce='robust') does not |
+| `sec21_5_gee_exch_robust` | EconometricResults | 2 | 8.9e-09 | 1.4e-08 | 5320 | ✅ |  |
 | `sec21_5_gee_ar1` | EconometricResults | 2 | 7.5e-11 | 2.9e-11 | 5320 | ✅ |  |
-| `sec21_5_gee_ar1_robust` | EconometricResults | 2 | 7.5e-11 | 9.4e-04 | 5320 | ⚠️ | Stata's xtgee, vce(robust) multiplies the sandwich by G/(G-1) (sqrt(532/531) = 1.00094); sp.gee(vce='robust') does not |
+| `sec21_5_gee_ar1_robust` | EconometricResults | 2 | 7.5e-11 | 8.0e-11 | 5320 | ✅ |  |
 | `sec21_5_bootse_gee_ind` | Fit | 2 | 3.7e-13 | 0 |  | ✅ |  |
 | `sec21_5_bootse_gee_exch` | Fit | 2 | 1.1e-07 | 0 |  | ✅ |  |
 | `sec21_5_bootse_gee_ar1` | Fit | 2 | 2.3e-08 | 0 |  | ✅ |  |
@@ -509,18 +513,18 @@ relative differences over the terms of the example (constant included).
 | `sec23_3_poisson` | EconometricResults | 2 | 2.7e-13 | 1.5e-13 | 1730 | ✅ |  |
 | `sec23_3_poisson_het` | EconometricResults | 2 | 2.7e-13 | 3.3e-13 | 1730 | ✅ |  |
 | `sec23_3_poisson_panel` | EconometricResults | 2 | 2.7e-13 | 3.3e-13 | 1730 | ✅ |  |
-| `sec23_3_poisson_fe` | Fit | 1 | 3.1e-11 | 2.3e-14 | 1620 | ✅ |  |
+| `sec23_3_poisson_fe` | Fit | 1 | 1.1e-11 | 3.2e-10 | 1620 | ✅ |  |
 | `sec23_3_poisson_re_normal` | Fit | 2 | 2.1e-04 | 5.4e-04 | 1730 | ⚠️ | Stata's mepoisson stops 2e-4 short on a flat likelihood: Stata's own likelihood (12-point mean-variance adaptive quadrature) is higher at StatsPAI's estimates (-5554.0151420) than at its own (-5554.0151440) |
 | `sec23_3_poisson_re_normal_aux` | Fit | 3 | 2.3e-04 | 0 |  | ⚠️ | same estimates as above; the log likelihood StatsPAI reports (-5554.01604) differs from Stata's by 9e-4 because the two adaptive quadrature rules differ |
-| `sec23_3_poisson_re` | Fit | 2 | 8.3e-08 | 6.3e-08 | 1730 | ✅ |  |
+| `sec23_3_poisson_re` | Fit | 2 | 8.4e-08 | 6.4e-08 | 1730 | ✅ |  |
 | `sec23_3_poisson_re_aux` | Fit | 3 | 1.3e-08 | 0 |  | ✅ |  |
 | `sec23_3_poisson_pa` | EconometricResults | 2 | 1.4e-07 | 8.5e-08 | 1730 | ✅ |  |
-| `sec23_3_poisson_pa_panel` | EconometricResults | 2 | 1.4e-07 | 1.4e-03 | 1730 | ⚠️ | Stata's xtgee, vce(robust) multiplies the sandwich by G/(G-1) (sqrt(346/345) = 1.00145); sp.gee(vce='robust') does not |
+| `sec23_3_poisson_pa_panel` | EconometricResults | 2 | 1.4e-07 | 9.2e-08 | 1730 | ✅ |  |
 | `sec23_3_nls` | EconometricResults | 2 | 1.1e-08 | 9.8e-09 | 1730 | ✅ |  |
-| `sec23_3_nls_panel` | EconometricResults | 2 | 1.1e-08 | 1.4e-03 | 1730 | ⚠️ | the same G/(G-1) factor of Stata's xtgee, vce(robust) |
+| `sec23_3_nls_panel` | EconometricResults | 2 | 1.1e-08 | 2.7e-08 | 1730 | ✅ |  |
 | `sec23_3_bootse_poisson` | Fit | 2 | 2.0e-08 | 0 |  | ✅ |  |
 | `sec23_3_bootse_poisson_fe` | Fit | 1 | 2.1e-09 | 0 |  | ✅ |  |
-| `sec23_3_bootse_poisson_re` | Fit | 2 | 1.3e-07 | 0 |  | ✅ |  |
+| `sec23_3_bootse_poisson_re` | Fit | 2 | 9.5e-08 | 0 |  | ✅ |  |
 | `sec23_3_bootse_poisson_pa` | Fit | 2 | 3.9e-07 | 0 |  | ✅ |  |
 | `sec23_3_bootse_nls` | Fit | 2 | 2.4e-08 | 0 |  | ✅ |  |
 
@@ -543,8 +547,8 @@ relative differences over the terms of the example (constant included).
 | `sec24_7_pois` | EconometricResults | 11 | 5.2e-07 | 4.1e-08 | 27765 | ✅ |  |
 | `sec24_7_pois_het` | EconometricResults | 11 | 5.2e-07 | 7.2e-08 | 27765 | ✅ |  |
 | `sec24_7_pois_clust` | EconometricResults | 11 | 5.2e-07 | 6.9e-08 | 27765 | ✅ |  |
-| `sec24_7_pois_re` | Fit | 11 | 2.8e-09 | 2.4e-09 | 27765 | ✅ |  |
-| `sec24_7_pois_re_aux` | Fit | 3 | 5.9e-09 | 0 |  | ✅ |  |
+| `sec24_7_pois_re` | Fit | 11 | 2.8e-09 | 1.9e-09 | 27765 | ✅ |  |
+| `sec24_7_pois_re_aux` | Fit | 3 | 5.7e-09 | 0 |  | ✅ |  |
 | `sec24_7_pois_fe` | Fit | 10 | 3.9e-08 | 4.8e-09 | 27671 | ✅ |  |
 | `sec24_7_bootse_pois` | Fit | 11 | 2.6e-06 | 0 |  | ✅ |  |
 | `sec24_7_bootse_pois_fe` | Fit | 10 | 1.7e-06 | 0 |  | ✅ |  |

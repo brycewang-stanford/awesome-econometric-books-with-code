@@ -18,8 +18,8 @@
 # person (`sp.mixed`, Stata's `mixed`). The knot of the piecewise models,
 # day 30, is our choice (the book's do-files are not public). The
 # contrasts of slopes come from the random-intercept GLS fit (`xtreg, re`,
-# `sp.panel`), because `sp.lincom` and `sp.margins` refuse `sp.mixed`
-# results (they carry no coefficient covariance). Stata reference run:
+# `sp.panel`), in the do-file as here. (Since StatsPAI 1.48.0, `sp.lincom`
+# and `sp.margins` also accept `sp.mixed` results.) Stata reference run:
 # [`stata/ch16.do`](stata/ch16.do).
 #
 # | Stata | StatsPAI |

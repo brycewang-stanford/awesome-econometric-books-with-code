@@ -21,7 +21,7 @@
 # |---|---|---|
 # | `mlogit(choice ~ cost + time, Mo, probit = TRUE, R = 100, seed = 20)` (GHK) | `sp.mprobit(x=["cost", "time"], base="bus")` (numerical integration) | `cmmprobit chosen cost time, basealternative(bus)` (simulation) |
 # | `L1 %*% t(L1)` | `model_info["covariance"]` | `estat covariance` |
-# | `fitted(p1, outcome = FALSE)`, `predict(p1, newdata)` | `model_info["probabilities"]`; refit with the data changed and the estimates held | `predict` |
+# | `fitted(p1, outcome = FALSE)`, `predict(p1, newdata)` | `model_info["probabilities"]`, `.predict(newdata=...)` | `predict` |
 #
 # The data are `Mode`: 453 commuters choosing among car alone, carpool,
 # bus and rail, with the `cost` and `time` of each mode. The model has
@@ -49,9 +49,7 @@
 # the covariance parameters only roughly (see the notes at the end).
 #
 # **Not covered:** Exercise 4(b), the same model with seed 21 (it shows R's
-# simulation error; `sp.mprobit` does not simulate), and 4(d), the shares
-# after the car's cost doubles: `sp.mprobit` has no prediction for new
-# data (and no option to evaluate the model at given parameters).
+# simulation error; `sp.mprobit` does not simulate).
 #
 # Original code for this chapter: [`e4.mprobit.R`](original/mlogit/inst/doc/e4.mprobit.R)
 # ([sources and licence](original/README.md)).
@@ -104,6 +102,26 @@ P = ex5_1.model_info["probabilities"]
 ex5_3_share = scalars(**P.mean().to_dict())
 print(ex5_3_share.params, Mo.groupby("alt")["chosen"].mean(), sep="\n")
 
+# %% [markdown]
+# ## Exercise 4(d) — the shares when the car's cost doubles
+#
+# ```r
+# Mo2$cost[Mo2$id2 == 'car'] <- Mo2$cost[Mo2$id2 == 'car'] * 2
+# newShares <- apply(predict(p1, newdata = Mo2, shape = "wide"), 2, mean)
+# ```
+#
+# The estimates of 4(a) held, the probabilities on the changed data:
+# `.predict(newdata=...)`; Stata: `replace cost = 2*cost if alt == "car"`,
+# then `predict` after `cmmprobit`.
+
+# %%
+Mo2 = Mo.copy()
+Mo2.loc[Mo2["alt"] == "car", "cost"] *= 2
+P2 = ex5_1.predict(newdata=Mo2)
+ex5_4_share = scalars(**P2.mean().to_dict())
+pd.DataFrame({"original": Mo.groupby("alt")["chosen"].mean(), "new": P2.mean(),
+              "change %": (100 * (P2.mean() / Mo.groupby("alt")["chosen"].mean() - 1)).round()})
+
 # %%
 PARITY_NOTES = {
     "ex5_1": "cmmprobit simulates the probabilities (2,000 Hammersley points) and "
@@ -115,6 +133,7 @@ PARITY_NOTES = {
              "Hessian is singular where it stops (no standard error for lnl3_3), "
              "so its standard errors are not usable (cost .0919 against .1024).",
     "ex5_3_share": "mean predicted probabilities: Stata's simulation error (3e-4).",
+    "ex5_4_share": "mean predicted probabilities after the car's cost doubles, at the estimates of ex5_1: Stata's simulation error and its unconverged estimates (1.4e-3).",
     "ex5_1_cov": "the covariance of the error differences, from the covariance "
                  "parameters of ex5_1: Stata's simulation error.",
 }

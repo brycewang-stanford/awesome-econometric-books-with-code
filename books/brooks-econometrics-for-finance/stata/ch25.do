@@ -29,6 +29,12 @@ local xi = r(sum)/(`n' - 1)
 gen double vh = ret*(`N'/`n'*0.01)^(-`xi') if _n > 1
 quietly summarize vh, detail
 pnum sec25_3_hill n `n' xi `xi' first vh[2] median r(p50) last vh[_N]
+* Hill (1975) with k = n - 1: xi = mean(ln X(1..k)) - ln X(k+1), X = -ret sorted from the largest loss
+local k = `n' - 1
+gen double lx = ln(-ret) - ln(-ret[_N]) if _n <= `k'
+quietly summarize lx
+local xs = r(sum)/`k'
+pnum sec25_3_hill_std xi `xs' se `xs'/sqrt(`k') threshold -ret[_N]
 * GPD by maximum likelihood
 gen double y = -0.025 - ret
 mlexp (-ln({scale}) - (1 + 1/{shape})*ln(1 + {shape}*y/{scale})), from(scale=0.01 shape=0.2) ///
@@ -36,5 +42,6 @@ mlexp (-ln({scale}) - (1 + 1/{shape})*ln(1 + {shape}*y/{scale})), from(scale=0.0
 local sh = _b[/shape]
 local sc = _b[/scale]
 pnum sec25_4_gpd shape `sh' scale `sc' ll e(ll) var -0.025+`sc'/`sh'*((`N'/`n'*0.01)^`sh'-1)
+pnum sec25_4_gpd_se shape _se[/shape] scale _se[/scale]
 restore
 parity_close

@@ -21,14 +21,17 @@
 # | `tobit1(method = "ml")`, `AER::tobit()`, `censReg()` | `sp.tobit` | `tobit` |
 # | `tobit1(method = "twostep")` (Heckman's estimator for a censored sample) | `sp.probit` + `sp.regress`, numpy variance | `probit` + `regress`, Mata |
 # | `micsr::cmtest()` (normality, heteroscedasticity; Hessian and OPG forms) | `sp.cmtest` | Mata (no Stata command) |
-# | `crch::crch()` (heteroscedastic two-limit tobit) | scipy on the log-likelihood | `intreg, het()` |
+# | `crch::crch()` (heteroscedastic two-limit tobit) | `sp.intreg(het=)` | `intreg, het()` |
 # | `tobit1()` with instruments (control function) | `sp.regress` + `sp.tobit` | `regress` + `tobit` |
+# | `endogtest(model = "tobit")`, `waldtest()` | `sp.test` after `sp.tobit` | `test` |
 # | `sampleSelection::selection(method = "2step" / "ml")` | `sp.heckman` | `heckman, twostep` / `heckman` |
 #
 # Not compared: the simulated illustration of truncation and censoring,
-# the trimmed (SCLS) estimator and `endogtest()`. For the control-function tobit, the
-# book's standard errors are corrected for the first step; here the
-# second-step tobit is compared with its usual standard errors.
+# and the trimmed (SCLS) estimator: `sp.tobit(method="scls")` fits
+# Powell's estimator, but Stata 18 has no command to check it against.
+# For the control-function tobit, the book's standard errors are
+# corrected for the first step; here the second-step tobit is compared
+# with its usual standard errors.
 #
 # Original code for this chapter: [`tobit.qmd`](original/chapters/tobit.qmd)
 # ([sources and licence](original/README.md)).
@@ -37,7 +40,7 @@
 import numpy as np
 import pandas as pd
 import statspai as sp
-from scipy import optimize, stats
+from scipy import stats
 from mx_data import read_data
 from mxfit import Fit, scalars, resid, fitted, vc, dummies, subset
 
@@ -116,8 +119,9 @@ sec11_2_food_sigma = scalars(sig=food_tobit.params["sigma"])
 # %% [markdown]
 # Share of risky assets (`portfolio`): a two-limit tobit (0 and 1), then
 # the heteroscedastic version with $\ln\sigma$ linear in net worth, age
-# and sex (`crch`); StatsPAI has no heteroscedastic tobit, so its
-# log-likelihood is maximized with scipy.
+# and sex (`crch`). The heteroscedastic tobit is an interval regression
+# whose bounds are open at 0 and 1: `sp.intreg(het=)`, Stata
+# `intreg, het()`.
 
 # %%
 pf = read_data("portfolio")
@@ -128,32 +132,16 @@ prec_ml = sp.tobit(pf, "share", xp, ll=0, ul=1)
 sec11_2_portfolio = prec_ml
 sec11_2_portfolio_sigma = scalars(sig=prec_ml.params["sigma"])
 
-Xp = np.column_stack([np.ones(len(pf)), pf[xp]])
-Zh = np.column_stack([np.ones(len(pf)), pf[["networth", "age", "agesq", "female"]]])
-ys = pf.share.to_numpy()
-lo, hi = ys <= 0, ys >= 1
-mid = ~lo & ~hi
-
-
-def negll(t):
-    """Minus the log-likelihood and its gradient (two-limit tobit, ln sigma = z'g)."""
-    b, g = t[: Xp.shape[1]], t[Xp.shape[1]:]
-    mu, s = Xp @ b, np.exp(Zh @ g)
-    a_lo, a_hi, e = -mu / s, (mu - 1) / s, ys - mu
-    r_lo = np.exp(stats.norm.logpdf(a_lo) - stats.norm.logcdf(a_lo))
-    r_hi = np.exp(stats.norm.logpdf(a_hi) - stats.norm.logcdf(a_hi))
-    ll = np.where(lo, stats.norm.logcdf(a_lo), 0.0) + np.where(hi, stats.norm.logcdf(a_hi), 0.0) \
-        + np.where(mid, stats.norm.logpdf(e / s) - np.log(s), 0.0)
-    d_mu = np.where(lo, -r_lo / s, 0.0) + np.where(hi, r_hi / s, 0.0) + np.where(mid, e / s**2, 0.0)
-    d_ls = np.where(lo, r_lo * mu / s, 0.0) + np.where(hi, -r_hi * a_hi, 0.0) + np.where(mid, e**2 / s**2 - 1, 0.0)
-    return -ll.sum(), -np.r_[Xp.T @ d_mu, Zh.T @ d_ls]
-
-
-t0 = np.r_[prec_ml.params[["const"] + xp].to_numpy(), np.log(prec_ml.params["sigma"]), np.zeros(4)]
-opt = optimize.minimize(negll, t0, jac=True, method="BFGS", options={"gtol": 1e-9, "maxiter": 10000})
-nh = ["cst"] + xp + ["s_cst", "s_networth", "s_age", "s_agesq", "s_female"]
-sec11_2_portfolio_het = scalars(**dict(zip(nh, opt.x)), lnl=-opt.fun)
-sec11_2_portfolio_het.params
+pf["lo"] = pf.share.where(pf.share > 0)  # missing: left-censored at 0
+pf["hi"] = pf.share.where(pf.share < 1)  # missing: right-censored at 1
+zh = ["networth", "age", "agesq", "female"]
+prec_het = sp.intreg(pf, "lo", "hi", xp, het=zh)
+nh = ["cst"] + xp + ["s_cst"] + ["s_" + v for v in zh]
+th = ["Intercept"] + xp + ["lnsigma:Intercept"] + ["lnsigma:" + v for v in zh]
+sec11_2_portfolio_het = scalars(**dict(zip(nh, prec_het.params[th])), lnl=prec_het.model_info["log_likelihood"])
+sec11_2_portfolio_het_se = Fit(pd.Series(prec_het.params[th].to_numpy(), index=nh),
+                               pd.Series(prec_het.std_errors[th].to_numpy(), index=nh), len(pf))
+print(prec_het.summary())
 
 # %% [markdown]
 # ## 11.3 Endogeneity: trade protection
@@ -179,46 +167,16 @@ for v in ("x1", "x2", "x3", "x23"):
 models = {"GH": ["x1", "x2"], "Short": ["x1", "x23"], "Full": ["x1", "x2", "x3"]}
 cf = {k: sp.tobit(tp, "y", xs + ["rho_" + v for v in xs], ll=0) for k, xs in models.items()}
 sec11_3_gh, sec11_3_short, sec11_3_full = cf["GH"], cf["Short"], cf["Full"]
-# sp.tobit stores no covariance matrix, so sp.test() refuses joint tests: the
-# covariance of the coefficients is the inverse of the Hessian of the tobit
-# log-likelihood at sp.tobit's estimates (central differences of the score).
-def tobit_vcov(res, data, y, xs):
-    X = np.column_stack([np.ones(len(data)), data[xs]])
-    yy = data[y].to_numpy()
-    cen = yy <= 0
-
-    def score(t):
-        b, s = t[:-1], np.exp(t[-1])
-        xb = X @ b
-        c = -xb / s
-        r = np.exp(stats.norm.logpdf(c) - stats.norm.logcdf(c))
-        e = yy - xb
-        gb = np.where(cen, -r / s, e / s**2)[:, None] * X
-        gs = np.where(cen, r * xb / s, -1 + e**2 / s**2)
-        return np.r_[gb.sum(0), gs.sum()]
-
-    c = "Intercept" if "Intercept" in res.params.index else "const"  # const up to StatsPAI 1.47.0
-    t = np.r_[res.params[[c] + xs].to_numpy(), np.log(res.params["sigma"])]
-    h = 1e-6 * np.maximum(np.abs(t), 1e-3)
-    H = np.column_stack([(score(t + np.eye(len(t))[k] * h[k]) - score(t - np.eye(len(t))[k] * h[k])) / (2 * h[k])
-                         for k in range(len(t))])
-    V = np.linalg.inv(-(H + H.T) / 2)[:-1, :-1]
-    return pd.DataFrame(V, index=[c] + xs, columns=[c] + xs)
-
-
-def wald(res, V, R, q):
-    b = res.params[V.index].to_numpy()
-    d = R @ b - q
-    return float(d @ np.linalg.solve(R @ V.to_numpy() @ R.T, d))
-
-
-xf = models["Full"] + ["rho_x1", "rho_x2", "rho_x3"]
-Vf = tobit_vcov(cf["Full"], tp, "y", xf)
-R1 = np.zeros((2, 7)); R1[0, 3] = R1[1, 6] = 1
-R2 = np.zeros((2, 7)); R2[0, [2, 3]] = [1, -1]; R2[1, [5, 6]] = [1, -1]
-sec11_3_tests = scalars(full_vs_gh=wald(cf["Full"], Vf, R1, np.zeros(2)),
-                        x2_eq_x3=wald(cf["Full"], Vf, R2, np.zeros(2)))
-sec11_3_tests.params
+# Exogeneity tests (`endogtest()`, Smith and Blundell): the Wald test
+# that the coefficients of the first-stage residuals are zero, here with
+# the tobit's observed-information covariance (`endogtest` uses the
+# expected information, so the book's statistics differ slightly). Then
+# the Wald tests of the Full model against GH ($\beta_3 = \gamma_3 = 0$)
+# and of $\beta_2 = \beta_3$, $\gamma_2 = \gamma_3$.
+sec11_3_endog = scalars(**{k: sp.test(cf[k], [f"rho_{v} = 0" for v in xs])["chi2"] for k, xs in models.items()})
+sec11_3_tests = scalars(full_vs_gh=sp.test(cf["Full"], ["x3 = 0", "rho_x3 = 0"])["chi2"],
+                        x2_eq_x3=sp.test(cf["Full"], ["x2 = x3", "rho_x2 = rho_x3"])["chi2"])
+sec11_3_endog.params, sec11_3_tests.params
 
 # %% [markdown]
 # ## 11.4 Sample selection: traffic fines

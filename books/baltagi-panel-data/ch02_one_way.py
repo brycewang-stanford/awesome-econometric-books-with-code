@@ -33,8 +33,10 @@
 #
 # **Not covered.** The book's tables also list the Wallace–Hussain,
 # Amemiya and Nerlove estimators of the variance components and the
-# iterated (IWALHUS, IAMEMIYA, ...) versions. Stata has none of them and
-# `sp.panel(method="re")` has only Swamy–Arora (see the notes on StatsPAI).
+# iterated (IWALHUS, IAMEMIYA, ...) versions. Stata has none of them, so
+# there is no reference to check. StatsPAI 1.48.0 fits the first three
+# (`sp.panel(method="re", random_method="walhus" | "amemiya" | "nerlove")`,
+# plm's formulas), not the iterated versions.
 #
 # Original code for this chapter:
 # [`baltagi_panel_data_stata.txt`, lines 9–677](original/negash-stata/baltagi_panel_data_stata.txt#L9-L677)
@@ -46,7 +48,8 @@ import bal_data as bd
 from bal_fit import scalars, with_aux
 
 be_note = ("estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels "
-           "(the rows of the between regression), Stata's e(N) is the number of observations")
+           "(the rows of the between regression), Stata's e(N) is the number of observations; StatsPAI 1.48.0 "
+           "keeps that number in model_info['n_rows']")
 PARITY_NOTES = {f"ex2_{t}_be": be_note for t in (1, 5, 6)}
 
 

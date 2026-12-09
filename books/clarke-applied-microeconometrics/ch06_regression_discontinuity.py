@@ -19,10 +19,10 @@
 # default of `kdensity` and `lpoly`) is the unit-variance kernel, with
 # support ±√5; StatsPAI's `epanechnikov` has support ±1 (Stata's `epan2`).
 # The two give the same smooth when StatsPAI's bandwidth is √5 times
-# Stata's, which is how Stata's kernel is used below. And `lpoly` chooses
-# its default bandwidth by a rule of thumb StatsPAI does not have:
-# where the book leaves the bandwidth to `lpoly`, StatsPAI's own default is
-# used and the difference is shown.
+# Stata's, which is how Stata's kernel is used below. Where the book
+# leaves the bandwidth to `lpoly`, `sp.lpoly(bandwidth="rot")` gives
+# `lpoly`'s rule-of-thumb bandwidth (with `kernel="epan"`, Stata's
+# unit-variance kernel itself).
 #
 # Original code for this chapter: [`ch06.do`](original/ch06.do),
 # [`ch06.py`](original/ch06.py) and [`ch06.R`](original/ch06.R)
@@ -122,9 +122,8 @@ plt.show()
 # ## Nadaraya-Watson and local linear regression
 #
 # `lpoly`'s default degree is 0 (Nadaraya-Watson). With the bandwidth left
-# to `lpoly` (the first four fits) the curves follow StatsPAI's default
-# bandwidth; with the bandwidths the book sets (0.25 and 0.5) they are the
-# same smooth.
+# to `lpoly` (the first four fits) StatsPAI uses the same rule of thumb
+# (`bandwidth="rot"`); the book then sets the bandwidth (0.25 and 0.5).
 # ```stata
 # lpoly y x, kernel(triangle) gen(x_nw_t y_nw_t) nograph n(500)
 # lpoly y x, kernel(triangle) bwidth(0.25) degree(1) gen(x_ll025 y_ll025) nograph n(500)
@@ -133,11 +132,10 @@ plt.show()
 # %%
 def lp(d, kernel, degree, bandwidth=None):
     g = np.linspace(d.x.min(), d.x.max(), 500)
-    kw = {}
-    if kernel == "epan":
-        kernel = "epanechnikov"
-        if bandwidth is not None:
-            bandwidth = SQRT5 * bandwidth
+    if bandwidth is None:
+        bandwidth = "rot"            # lpoly's rule-of-thumb bandwidth
+    elif kernel == "epan":
+        kernel, bandwidth = "epanechnikov", SQRT5 * bandwidth
     r = sp.lpoly(d, y="y", x="x", kernel=kernel, degree=degree, bandwidth=bandwidth, grid=g, ci=False)
     return r
 
@@ -147,15 +145,6 @@ ex6_2_default = vec(np.column_stack([f32(f.fitted)[::STRIDE] for f in fits.value
 ex6_2_default_bw = vec([f.bandwidth for f in fits.values()], "h")
 fits_bw = {(b, p): lp(sim, "triangular", p, b) for p in (0, 1) for b in (0.25, 0.5)}
 ex6_2_bandwidths = vec(np.column_stack([f32(f.fitted)[::STRIDE] for f in fits_bw.values()]), "m")
-PARITY_NOTES = {
-    "ex6_2_default_bw": "lpoly's default bandwidth is a rule of thumb (a pilot global polynomial fit, kernel-"
-                        "specific constants) that StatsPAI does not have: sp.lpoly falls back to Silverman's "
-                        "rule, so the bandwidths differ (Stata 0.227 triangle, 0.0925 Epanechnikov)",
-    "ex6_2_default": "the four fits at lpoly's default bandwidth: different bandwidths (see ex6_2_default_bw); "
-                     "at the bandwidths the book sets (ex6_2_bandwidths) the curves are Stata's",
-    "ex6_3_sides": "the four one-sided fits at lpoly's default bandwidth (see ex6_2_default_bw); the "
-                   "Monte Carlo bands at bandwidth 0.25 (ex6_3_bands) are Stata's",
-}
 
 fig, ax = plt.subplots(figsize=(6, 4))
 ax.scatter(sim.x, sim.y, s=3, color="grey")

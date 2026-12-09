@@ -27,11 +27,10 @@
 # | `qreg y x, quantile(.25)` | `sp.qreg(df, "y ~ x", quantile=0.25)` |
 # | `kdensity x, at() bwidth() kernel(gaussian)` | `sp.kdensity(df, "x", bandwidth=h, grid=...)` |
 # | `lpoly y x, at() bwidth() degree(1)` | `sp.lpoly(df, "y", "x", bandwidth=h, grid=...)` |
+# | `mlexp (ln(1/y + {theta}) - ...)` | `sp.mle(loglik, start)` |
 #
-# **Not covered.** Zellner and Revankar's generalized production function
-# is fitted by maximum likelihood with a Jacobian term (Greene); here the
-# same data get a CES function by nonlinear least squares instead.
-# Plots of the kernel and local regression fits are not drawn.
+# **Not covered.** Plots of the kernel and local regression fits are not
+# drawn.
 #
 # Original code: none for this chapter ([sources and licence](original/README.md)).
 
@@ -67,11 +66,13 @@ sec7_2 = scalars(lam=bc.lambda_, loglik=bc.loglik)
 print(bc)
 
 # %% [markdown]
-# ## 7.3 — CES production function, transportation equipment (Table F7.2)
+# ## 7.3 — CES and generalized production functions, transportation equipment (Table F7.2)
 #
 # Per-firm value added, capital and labour by state: ln(V/N) =
 # β₀ + (ν/ρ) ln[δ (K/N)^ρ + (1 − δ)(L/N)^ρ] by nonlinear least squares, and
-# the Cobb–Douglas function it nests. Stata: `nl`, `regress`.
+# the Cobb–Douglas function it nests. Stata: `nl`, `regress`. Then
+# Zellner and Revankar's generalized production function by maximum
+# likelihood (`mlexp`).
 
 # %%
 tr = read("F7.2")
@@ -85,6 +86,35 @@ ces = sp.nls("lnv ~ {b0} + ({nu}/{rho})*ln({d}*k^{rho} + (1-{d})*l^{rho})", data
 # named as Stata's nl names them (tools/compare.py would set a term called rho aside)
 sec7_3_ces = named(ces, {p: f"{p}__cons" for p in ["b0", "nu", "rho", "d"]})
 print(sec7_3_cd.params, ces.summary(), sep="\n\n")
+
+# %% [markdown]
+# Zellner and Revankar's generalized production function on the same data,
+# ln y + θy = β₁ + β₂ ln k + β₃ ln l + ε (y = V/N), by maximum likelihood.
+# The transformation of y brings the Jacobian 1/y + θ into each
+# observation's log likelihood:
+#
+# ln(1/y + θ) − ½ ln 2π − ln σ − ½ [(ln y + θy − β₁ − β₂ ln k − β₃ ln l)/σ]².
+#
+# `sp.mle` (StatsPAI 1.48.0) maximises it from θ = 0, the Cobb–Douglas
+# coefficients and ln σ = 0. Stata: the same expression in `mlexp`.
+
+# %%
+y_zr = (tr["VALUEADD"] / tr["NFIRM"]).to_numpy(float)
+Z_zr = np.column_stack([np.ones(len(tr)), tr["lnk"], tr["lnl"]])
+
+
+def zr_loglik(t, data=None):
+    theta, lnsigma = t[0], t[1]
+    e = (np.log(y_zr) + theta * y_zr - Z_zr @ t[2:]) / np.exp(lnsigma)
+    return np.log(1 / y_zr + theta) - 0.5 * np.log(2 * np.pi) - lnsigma - 0.5 * e**2
+
+
+b_cd = sec7_3_cd.params
+zr = sp.mle(zr_loglik, {"theta": 0.0, "lnsigma": 0.0, "b1": b_cd["Intercept"],
+                        "b2": b_cd["lnk"], "b3": b_cd["lnl"]})
+# named as Stata's mlexp names them (tools/compare.py would set lnsigma aside)
+sec7_3_zr = named(zr, {p: f"{p}__cons" for p in ["theta", "lnsigma", "b1", "b2", "b3"]})
+print(zr.summary())
 
 # %% [markdown]
 # ## 7.4 — An exponential regression for household income (Table F7.1)

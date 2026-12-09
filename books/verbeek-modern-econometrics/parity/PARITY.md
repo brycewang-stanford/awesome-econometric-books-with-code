@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**123 ✅ · 1 ⚠️ · 1 ❌**
+**125 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch02_linear_regression
 
@@ -102,6 +102,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_2_probit` | EconometricResults | 20 | 7.4e-09 | 2.4e-10 | 4877 | ✅ |  |
 | `ex7_3` | Fit | 7 | 2.0e-15 | 0 |  | ✅ |  |
 | `ex7_5` | EconometricResults | 6 | 1.4e-09 | 5.9e-11 | 312 | ✅ |  |
+| `ex7_5_cuts` | EconometricResults | 3 | 8.0e-16 | 3.7e-15 | 312 | ✅ |  |
 | `ex7_6_poisson` | EconometricResults | 9 | 1.1e-11 | 7.4e-12 | 181 | ✅ |  |
 | `ex7_6_poisson_rob` | EconometricResults | 9 | 1.1e-11 | 6.3e-12 | 181 | ✅ |  |
 | `ex7_6_nb2` | EconometricResults | 9 | 2.4e-09 | 9.7e-11 | 181 | ✅ |  |
@@ -171,7 +172,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex10_2_be` | PanelResults | 9 | 2.5e-13 | 1.0e-13 | 545 ≠ Stata | ❌ | coefficients and standard errors identical; N: sp.panel(method='be') reports the 545 men (the observations of the between regression), xtreg, be the 4,360 person-years |
+| `ex10_2_be` | Fit | 9 | 2.5e-13 | 1.0e-13 | 4360 | ✅ | N is model_info['n_rows'] (4,360 person-years, Stata's e(N)); the result's nobs is the 545 men |
 | `ex10_2_fe` | PanelResults | 5 | 1.1e-14 | 2.0e-14 | 4360 | ✅ |  |
 | `ex10_2_ols` | EconometricResults | 9 | 7.0e-13 | 2.2e-14 | 4360 | ✅ |  |
 | `ex10_2_re` | PanelResults | 9 | 1.2e-12 | 3.3e-13 | 4360 | ✅ |  |

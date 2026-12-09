@@ -19,6 +19,17 @@ mata:
 end
 pnum ex4_11 ar_root1 r1 ar_root2 r2 ma_root m1
 
+* Examples 4.3, 4.12 and 4.19 -- psi- and pi-weights, ACF and PACF of given
+* ARMA models: arima with the coefficients fixed by constraints, then irf
+* (parmaw.ado)
+parmaw ex4_3_psi, ar(1.5 -.75) lags(50) what(psi)
+parmaw ex4_12_psi, ar(.8) ma(-.5) lags(10) what(psi)
+parmaw ex4_12_pi, ar(.8) ma(-.5) lags(10) what(pi)
+parmaw ex4_12_rw, ar(1) lags(20) what(psi)
+parmaw ex4_19_acf, ar(1.5 -.75) lags(24) what(acf) steps(1000)
+* beyond lag 2 the PACF of an AR(2) is zero (rounding noise on both sides)
+parmaw ex4_19_pacf, ar(1.5 -.75) lags(2) what(pacf) steps(1000)
+
 * Example 4.22 -- Recruitment ACF/PACF and AR(2) by OLS
 tsload soirec
 pacf ex4_22_acf rec 48 yw
@@ -81,7 +92,7 @@ keep if !missing(dlv)
 replace t = _n
 tsset t
 pacf ex4_28_acf dlv 36 yw
-* conditional sum of squares (the book's Gauss-Newton), then exact ML
+* conditional sum of squares (the book's Gauss-Newton; sp.arima method="condition"), then exact ML
 arima dlv, ma(1) noconstant condition technique(nr) nrtolerance(1e-10) tolerance(1e-12) iterate(300)
 pnum ex4_28_css theta _b[ARMA:L.ma]
 arima dlv, ma(1) noconstant $tight

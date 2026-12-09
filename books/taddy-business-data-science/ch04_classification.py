@@ -21,7 +21,7 @@
 # | `cv.gamlr(credx, default, family="binomial")` | `sp.glmnet(family="binomial")` on a fixed path with given folds | lassopack's `lassologit` ([`stata/cvlam.ado`](stata/cvlam.ado)) |
 # | misclassification rates at a cut-off | pandas on the fitted probabilities | `predict` and `count` |
 # | `roc()` (the book's `roc.R`) | `sp.roc_curve` | `roctab` |
-# | `knn(train, test, cl, k)` | – | (`discrim knn`) |
+# | `knn(train, test, cl, k)` | `sp.discrim(method="knn", k=k)`, `.predict()` | `discrim knn`, `predict` |
 # | `cv.glmnet(xfgl, gtype, family="multinomial")`, `dmr()` | – | – |
 #
 # **How the numbers compare with the book's.** The German credit data and
@@ -41,10 +41,12 @@
 # cross-validated deviance, fitted probabilities, error rates, ROC areas),
 # not the coefficients.
 #
+# The ten glass fragments that `glass.R` classifies by their nearest
+# neighbours are drawn with NumPy (the book's `sample()` has no seed) and
+# saved for Stata.
+#
 # **Not covered:**
 #
-# * k-nearest-neighbour classification of the forensic glass data
-#   (`class::knn`): StatsPAI has no kNN classifier (Stata: `discrim knn`).
 # * The multinomial logistic lasso (`cv.glmnet(..., family="multinomial")`)
 #   and distributed multinomial regression (`distrom::dmr`): `sp.glmnet`
 #   fits Gaussian and binomial outcomes only (Stata's `lasso` has no
@@ -169,3 +171,45 @@ for ax, r, p, y, title in [(axes[0], roc_in, pred, default, "in-sample"),
     ax.set_xlabel("1 - specificity")
     ax.set_ylabel("sensitivity")
 plt.show()
+
+# %% [markdown]
+# ## 4.1 Forensic glass: k nearest neighbours
+#
+# ```r
+# x <- scale(fgl[,1:9]) # column 10 is the class label
+# test <- sample(1:214,10)
+# nearest1 <- knn(train=x[-test,], test=x[test,], cl=fgl$type[-test], k=1)
+# nearest5 <- knn(train=x[-test,], test=x[test,], cl=fgl$type[-test], k=5)
+# ```
+#
+# `class::knn` classifies by a majority vote of the k nearest training rows
+# (Euclidean distance on the standardized chemistry). `sp.discrim` and
+# Stata's `discrim knn` give each group the posterior q_g k_g / n_g; with
+# the group shares as priors (`priors="proportional"`) that is the share of
+# the votes. A tied vote, which `knn` breaks at random, goes to the group of
+# the nearest tied neighbour (`ties="nearest"`, Stata `ties(nearest)`).
+# Compared: the class (1–6, groups in alphabetical order) of each test row
+# for k = 1 and k = 5, and the k = 5 posteriors.
+
+# %%
+fgl = read("fgl").reset_index(drop=True)
+chem = ["RI", "Na", "Mg", "Al", "Si", "K", "Ca", "Ba", "Fe"]
+glass = (fgl[chem] - fgl[chem].mean()) / fgl[chem].std()
+glass["type"] = fgl["type"].astype(str)
+gtest = np.zeros(len(glass), dtype=int)
+gtest[np.random.default_rng(214).choice(len(glass), 10, replace=False)] = 1
+glass["test"] = gtest
+save(glass, "fgl_knn")
+groups = sorted(glass["type"].unique())
+train_g, test_g = glass[glass.test == 0], glass[glass.test == 1]
+knn = {}
+for k in (1, 5):
+    fit = sp.discrim(train_g, "type", chem, method="knn", k=k, priors="proportional", ties="nearest")
+    knn[k] = (fit.predict(test_g, type="class"), fit.predict(test_g, type="posterior"))
+sec4_1_glass_knn = nums(**{f"k{k}_r{i + 1}": groups.index(c) + 1
+                           for k in (1, 5) for i, c in enumerate(knn[k][0])})
+post5 = knn[5][1]
+sec4_1_glass_knn5_post = nums(**{f"r{i + 1}_g{j + 1}": post5.iloc[i, j]
+                                 for i in range(len(test_g)) for j in range(len(groups))})
+pd.DataFrame({"true": test_g["type"].to_numpy(), "nearest1": np.asarray(knn[1][0]),
+              "nearest5": np.asarray(knn[5][0])})

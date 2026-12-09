@@ -136,9 +136,8 @@ sec10_6_titanic_margins = mg(tm)
 # %%
 d["men"] = (d["sex"] == 1).astype(float)
 pib = d[d["pib"].between(1, 6)]
-# base= is an index into the sorted outcome values in StatsPAI 1.47.0: base=0 is SPD (pib == 1),
-# Stata's baseoutcome(1). (StatsPAI's main branch adds base_value=1.)
-ml = sp.mlogit("pib ~ men + age + yedu", data=pib, base=0)
+# base_value=1 is SPD (pib == 1), Stata's baseoutcome(1).
+ml = sp.mlogit("pib ~ men + age + yedu", data=pib, base_value=1)
 print(ml.summary())
 for k in range(2, 7):
     names = [n for n in ml.params.index if n.startswith(f"[{k}.0]")]

@@ -211,11 +211,3 @@ _, sec10_5_gmm2_mult = ivp(["private", "medicaid"], XE2, "multiplicative", "ones
 print(pd.DataFrame({"Poisson CF": pd.Series(sec10_5_pcf2.params),
                     "GMM add": sec10_5_gmm2_add.params.set_axis(["private", "medicaid"] + XE2 + ["_cons"]),
                     "GMM mult": sec10_5_gmm2_mult.params.set_axis(["private", "medicaid"] + XE2 + ["_cons"])}).round(4))
-
-# %%
-PARITY_NOTES = {
-    "sec10_5_terza_nl": "StatsPAI difference: sp.nls (Levenberg-Marquardt) stops just short of the "
-                        "minimum along the flat age / age2 / constant direction: residual sum of squares "
-                        "136191.375505 against Stata's 136191.375495; age 0.28165 against 0.28162, "
-                        "constant -9.6174 against -9.6163. StatsPAI main reaches Stata's minimum",
-}

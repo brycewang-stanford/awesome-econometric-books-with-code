@@ -15,10 +15,10 @@
 # [StatsPAI](https://github.com/brycewang-stanford/StatsPAI).
 # Stata reference: [`stata/ch07.do`](stata/ch07.do).
 #
-# Every fit is `sp.regress` or `sp.logit`. The splines are terms of the
-# `sp.regress` formula: `bs()` for B-splines and `cr()` (with
-# `constraints='center'`) for natural cubic splines. Formulas have no
-# orthogonal `poly()`, so `islfit.py` builds those columns as ISLP does.
+# Every fit is `sp.regress` or `sp.logit`. The polynomials and splines are
+# terms of the formula: `poly()` for orthogonal polynomials and `ns()` for
+# natural cubic splines (both StatsPAI 1.48.0, R's `poly()` and `ns()`),
+# `bs()` for B-splines.
 #
 # Original code for this chapter:
 # [`Ch07-nonlin-lab.ipynb`](original/Ch07-nonlin-lab.ipynb)
@@ -30,7 +30,7 @@ import pandas as pd
 import statspai as sp
 import statsmodels.api as sm
 from isl_data import data
-from islfit import OrthoPoly, quantile7, scalars, vector
+from islfit import scalars, vector
 
 Wage = data("Wage")
 y, age = Wage.wage, Wage.age
@@ -52,8 +52,7 @@ def rss(res):
 # columns from `isl_poly()` in Mata, `regress`.
 
 # %%
-P4 = OrthoPoly(4).fit(age).frame(age, "age_p")
-sec7_8_1_poly4 = fit_on(P4)
+sec7_8_1_poly4 = sp.regress("wage ~ poly(age, 4)", data=Wage)
 print(sec7_8_1_poly4.summary())
 
 # %% [markdown]
@@ -68,14 +67,11 @@ def anova_F(fits):
     return [(rss(a) - rss(b)) / (a.df_resid - b.df_resid) / s2 for a, b in zip(fits[:-1], fits[1:])]
 
 
-P5 = OrthoPoly(5).fit(age).frame(age, "age_p")
-fits = [fit_on(P5.iloc[:, :d]) for d in range(1, 6)]
+fits = [sp.regress(f"wage ~ poly(age, {d})", data=Wage) for d in range(1, 6)]
 sec7_8_1_anova = vector("F", anova_F(fits))
 print(sec7_8_1_anova.params)
 
-E = pd.get_dummies(Wage.education, drop_first=True, dtype=float)
-E.columns = [f"educ{j + 2}" for j in range(E.shape[1])]
-fits = [fit_on(pd.concat([E, P5.iloc[:, :d]], axis=1)) for d in range(1, 4)]
+fits = [sp.regress(f"wage ~ C(education) + poly(age, {d})", data=Wage) for d in range(1, 4)]
 sec7_8_1_anova_educ = vector("F", anova_F(fits))
 print(sec7_8_1_anova_educ.params)
 
@@ -83,7 +79,7 @@ print(sec7_8_1_anova_educ.params)
 # Logistic regression of `wage > 250` on `poly(age, 4)`. Stata: `logit`.
 
 # %%
-sec7_8_1_logit = sp.logit("high ~ " + " + ".join(P4.columns), data=P4.assign(high=(y > 250).astype(float).to_numpy()))
+sec7_8_1_logit = sp.logit("high ~ poly(age, 4)", data=Wage.assign(high=(y > 250).astype(float)))
 print(sec7_8_1_logit.summary())
 
 # %% [markdown]
@@ -116,31 +112,22 @@ print(sec7_8_2_bs.params)
 # 51); a step function whose steps start at the knots.
 
 # %%
-q = quantile7(age, [0.25, 0.5, 0.75])
+q = sp.sample_quantile(age, [0.25, 0.5, 0.75], type=7)
 sec7_8_2_bs0 = sp.regress("wage ~ bs(age, df=3, degree=0)", data=Wage)
 print(q, sec7_8_2_bs0.params, sep="\n")
 
 # %% [markdown]
-# Natural cubic spline with `df=5`: interior knots at the 20/40/60/80%
-# quantiles of `age`, boundary knots at its range. The coefficients belong
-# to the basis (R's QR construction here); Stata's `mkspline ..., cubic`
-# spans the same space with another basis (restricted cubic splines with
-# knots at the minimum, the four quantiles and the maximum), and so does
-# the formula term `cr()`: its knots are given explicitly, since `cr(df=)`
-# places them at other quantiles than `ns(df=)`. So the comparison is on
-# what does not depend on the basis: R², and the fitted curve at ages 20,
-# 30, ..., 80.
+# Natural cubic spline with `df=5`, the formula term `ns(age, df=5)`:
+# interior knots at the 20/40/60/80% quantiles of `age`, boundary knots at
+# its range, and R's basis, so the coefficients are the lab's. Stata's
+# `mkspline ..., cubic` spans the same space with another basis (restricted
+# cubic splines with knots at the minimum, the four quantiles and the
+# maximum), so the comparison is on what does not depend on the basis: R²,
+# and the fitted curve at ages 20, 30, ..., 80.
 
 # %%
-def cr(v, knots, lo, hi):
-    """Formula term: natural cubic spline of ``v`` with these interior and
-    boundary knots, centred (the intercept is in the model)."""
-    ks = ", ".join(repr(float(k)) for k in knots)
-    return f"cr({v}, knots=({ks}), lower_bound={float(lo)!r}, upper_bound={float(hi)!r}, constraints='center')"
-
-
-knots = quantile7(age, [0.2, 0.4, 0.6, 0.8])
-M_ns = sp.regress("wage ~ " + cr("age", knots, age.min(), age.max()), data=Wage)
+print("knots:", sp.sample_quantile(age, [0.2, 0.4, 0.6, 0.8], type=7))
+M_ns = sp.regress("wage ~ ns(age, df=5)", data=Wage)
 print(M_ns.params)
 grid = np.arange(20, 81, 10)
 pred = np.asarray(M_ns.predict(data=pd.DataFrame({"age": grid.astype(float)})))
@@ -154,17 +141,14 @@ print(sec7_8_2_ns5.params)
 # ported (StatsPAI's `sp.gam` uses other smoothers, and Stata has no
 # equivalent). The unpenalized GAM fitted by least squares is: `ns(age,
 # df=4)`, `ns(year, df=5)` and one dummy per education level, no intercept;
-# here the same column space as an intercept, two centred `cr()` terms
+# here the same column space as an intercept, the same two `ns()` terms
 # and `C(education)`.
 # Compared: R², and the partial effect of `age` the lab plots (the fit
 # along 100 ages with the other columns at their means, centred), at its
 # two ends and its maximum.
 
 # %%
-ka = quantile7(age, [0.25, 0.5, 0.75])
-ky = quantile7(Wage.year, [0.2, 0.4, 0.6, 0.8])
-gam_bh = sp.regress("wage ~ " + cr("age", ka, age.min(), age.max()) + " + "
-                    + cr("year", ky, Wage.year.min(), Wage.year.max()) + " + C(education)", data=Wage)
+gam_bh = sp.regress("wage ~ ns(age, df=4) + ns(year, df=5) + C(education)", data=Wage)
 age_grid = np.linspace(age.min(), age.max(), 100)
 Xg = pd.DataFrame({"age": age_grid, "year": float(Wage.year.mean()), "education": Wage.education.iloc[0]})
 partial_age = np.asarray(gam_bh.predict(data=Xg))  # additive: the other terms only shift it

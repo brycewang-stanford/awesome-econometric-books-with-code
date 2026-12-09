@@ -8,13 +8,13 @@ Bernhard Pfaff, *Financial Risk Modelling and Portfolio Optimization with R*
 The book's R listings (shipped by the author in his CRAN package FRAPO) are
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time, wherever both can compute
-them: autocorrelations, t-GARCH, Kendall's tau, betas, descriptive
+them: autocorrelations, GEV and GPD fits, t-GARCH, Kendall's tau, betas, descriptive
 statistics, unit-root and cointegration tests, VECM and ARIMA forecasts.
 Most of the book is distribution fitting, copulas and portfolio
 optimisation, which neither StatsPAI nor Stata offers; those listings are
 listed below as not covered.
 
-**Parity with Stata: 61 of 68 results identical, 6 within 1e-2, 1 differs
+**Parity with Stata: 65 of 72 results identical, 6 within 1e-2, 1 differs
 (the rolling ARIMA forecasts: in 5 of 48 windows `sp.arima` stops at a lower
 local maximum, in 3 Stata's best point has an MA unit root).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -40,6 +40,7 @@ book-local `.ado` files of `stata/`.
 |---:|---|---|---|:-:|
 | 3 | [Financial market data (stylised facts)](ch03_financial_data.py) | [ipynb](notebooks/ch03_financial_data.ipynb) | [do](stata/ch03.do) | 12/12 ✅ |
 | 6 | [Suitable distributions for returns](ch06_return_distributions.py) | [ipynb](notebooks/ch06_return_distributions.ipynb) | [do](stata/ch06.do) | 7/7 ✅ |
+| 7 | [Extreme value theory](ch07_extreme_values.py) | [ipynb](notebooks/ch07_extreme_values.ipynb) | [do](stata/ch07.do) | 4/4 ✅ |
 | 8 | [Modelling volatility](ch08_volatility.py) | [ipynb](notebooks/ch08_volatility.ipynb) | [do](stata/ch08.do) | 4 ✅ · 1 ⚠️ |
 | 9 | [Modelling dependence](ch09_dependence.py) | [ipynb](notebooks/ch09_dependence.ipynb) | [do](stata/ch09.do) | 6 ✅ · 2 ⚠️ |
 | 10 | [Robust portfolio optimisation](ch10_robust_portfolios.py) | [ipynb](notebooks/ch10_robust_portfolios.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
@@ -47,7 +48,7 @@ book-local `.ado` files of `stata/`.
 | 13 | [Tactical asset allocation](ch13_tactical_allocation.py) | [ipynb](notebooks/ch13_tactical_allocation.ipynb) | [do](stata/ch13.do) | 17 ✅ · 1 ❌ |
 
 Chapter 2 only installs FRAPO, and Chapters 4 and 5 have no listings.
-Chapters 7, 12 and 14 have no result StatsPAI can compute (see below).
+Chapters 12 and 14 have no result StatsPAI can compute (see below).
 
 What the differences are:
 
@@ -99,8 +100,12 @@ Not covered (no StatsPAI counterpart, listed in the notes on StatsPAI):
 - Ch. 6: generalised hyperbolic, hyperbolic and NIG fits, their VaR/ES and
   shape triangle (`ghyp`); the generalised lambda distribution and its VaR
   (`lmomco`, `fBasics::gldFit`). Only the normal reference is ported.
-- Ch. 7: extreme value theory — GEV, r-largest order statistics, GPD and
-  peaks over threshold, point process (`evir`, `ismev`, `fExtremes`).
+- Ch. 7: the r-largest order statistics model (`rlarg.fit`), the
+  declustered point process, the probability-weighted-moments GEV fit, the
+  profile likelihoods and the 95% GPD risk measures (below the threshold,
+  which `sp.gpd_fit` refuses). The GEV and GPD maximum-likelihood fits
+  (`sp.gev_fit`, `sp.gpd_fit`, new in StatsPAI 1.48.0) are compared with
+  Stata's `mlexp`.
 - Ch. 9: the t copula fitted by Kendall's tau, its simulation and the
   portfolio ES; the Clayton–Gumbel mixture copula by ML.
 - Ch. 10: the robust covariance estimators (MCD, MVE, OGK, M, MM, S,

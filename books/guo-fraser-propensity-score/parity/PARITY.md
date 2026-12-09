@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**121 ✅ · 1 ⚠️ · 4 ❌**
+**134 ✅ · 2 ⚠️ · 6 ❌**
 
 ## ch03_selection_scenarios
 
@@ -58,6 +58,12 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_1_logit1` | EconometricResults | 27 | 2.7e-10 | 5.8e-11 | 2758 | ✅ |  |
 | `sec5_8_1_logit2` | EconometricResults | 31 | 5.8e-08 | 1.0e-08 | 2758 | ✅ |  |
 | `sec5_8_1_logit3` | EconometricResults | 30 | 8.6e-07 | 3.8e-08 | 2758 | ✅ |  |
+| `sec5_8_1_cal_s1` | Fit | 283 | 0 | 0 |  | ✅ |  |
+| `sec5_8_1_cal_s2` | Fit | 282 | 0 | 0 |  | ✅ |  |
+| `sec5_8_1_cal_s5` | Fit | 165 | 0 | 0 |  | ✅ |  |
+| `sec5_8_1_cal_s6` | Fit | 164 | 0 | 0 |  | ✅ |  |
+| `sec5_8_1_cal_s9` | Fit | 246 | 0 | 0 |  | ✅ |  |
+| `sec5_8_1_cal_s10` | Fit | 246 | 0 | 0 |  | ✅ |  |
 | `sec5_8_1_bal_pre` | Fit | 17 | 1.5e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_bal_svl` | Fit | 360 | 2.8e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_all` | Fit | 3 | 4.7e-15 | 0 |  | ✅ |  |
@@ -73,6 +79,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_1_km_s10` | Fit | 3 | 1.2e-15 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s11` | Fit | 3 | 2.8e-16 | 0 |  | ✅ |  |
 | `sec5_8_1_km_s12` | Fit | 3 | 1.8e-15 | 0 |  | ✅ |  |
+| `sec5_8_1_gehan` | Fit | 13 | 4.7e-16 | 0 |  | ✅ |  |
 | `sec5_8_2_tab` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `sec5_8_2_ranksum` | Fit | 6 | 0 | 0 |  | ✅ |  |
 | `sec5_8_2_ttest` | Fit | 14 | 4.6e-15 | 0 |  | ✅ |  |
@@ -80,6 +87,8 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_4_diffreg` | EconometricResults | 6 | 3.2e-07 | 1.6e-09 | 274 | ✅ |  |
 | `sec5_8_5_logit_sgl_pros` | EconometricResults | 11 | 1.4e-08 | 1.1e-09 | 554 | ✅ |  |
 | `sec5_8_5_logit_sch_pros` | EconometricResults | 3 | 2.6e-11 | 8.7e-12 | 12 | ✅ |  |
+| `sec5_8_5_psm_sgl_pros` | Fit | 100 | 0 | 0 |  | ✅ |  |
+| `sec5_8_5_psm_sch_pros` | Fit | 101 | 0 | 0 |  | ✅ |  |
 | `sec5_8_5_bal_pre_pros` | Fit | 15 | 1.9e-15 | 0 |  | ✅ |  |
 | `sec5_8_5_bal_post_pros` | Fit | 30 | 3.0e-14 | 0 |  | ✅ |  |
 | `sec5_8_5_icc_pros` | Fit | 4 | 1.6e-10 | 0 |  | ✅ |  |
@@ -89,6 +98,8 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_5_mixed_b_pros` | Fit | 14 | 6.1e-07 | 7.9e-08 |  | ✅ |  |
 | `sec5_8_5_logit_sgl_ragg` | EconometricResults | 11 | 3.2e-10 | 1.1e-12 | 587 | ✅ |  |
 | `sec5_8_5_logit_sch_ragg` | EconometricResults | 3 | 2.6e-11 | 8.7e-12 | 12 | ✅ |  |
+| `sec5_8_5_psm_sgl_ragg` | Fit | 130 | 0 | 0 |  | ✅ |  |
+| `sec5_8_5_psm_sch_ragg` | Fit | 128 | 0 | 0 |  | ✅ |  |
 | `sec5_8_5_bal_pre_ragg` | Fit | 15 | 7.4e-15 | 0 |  | ✅ |  |
 | `sec5_8_5_bal_post_ragg` | Fit | 30 | 9.0e-13 | 0 |  | ✅ |  |
 | `sec5_8_5_icc_ragg` | Fit | 4 | 8.1e-10 | 0 |  | ✅ |  |
@@ -96,6 +107,8 @@ relative differences over the terms of the example (constant included).
 | `sec5_8_5_mixed_orig_ragg` | Fit | 14 | 9.0e-07 | 3.2e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_a_ragg` | Fit | 14 | 5.3e-05 | 2.9e-07 |  | ✅ |  |
 | `sec5_8_5_mixed_b_ragg` | Fit | 14 | 7.0e-05 | 4.2e-06 |  | ✅ |  |
+| `sec5_8_5_ccrem_pros` | Fit | 15 | 1.8e-05 | 2.8e-07 |  | ✅ |  |
+| `sec5_8_5_ccrem_ragg` | Fit | 15 | 1.5e-06 | 2.4e-07 |  | ✅ |  |
 | `sec5_8_6_diffreg_gbm` | EconometricResults | 10 | 4.9e-08 | 4.2e-08 | 272 | ✅ |  |
 | `sec5_8_6_diffreg_boost` | EconometricResults | 10 | 2.4e-07 | 2.6e-08 | 273 | ✅ |  |
 
@@ -145,7 +158,7 @@ relative differences over the terms of the example (constant included).
 | `sec8_4_1_sate` | scalar | 1 | 6.5e-08 |  |  | ✅ |  |
 | `sec8_4_1_satt` | scalar | 1 | 3.9e-08 |  |  | ✅ |  |
 | `sec8_4_1_satc` | scalar | 1 | 5.8e-08 |  |  | ✅ |  |
-| `sec8_4_2_mi_nn` | Fit | 42 | 5.4e-04 | 6.4e-05 |  | ⚠️ | 39 of 42 pooled effects agree to 1e-14. The three high-dose designs hi_g4int (2.0%), hi_g4aca (0.5%) and hi_g5int (0.02%) differ in every imputation. In the g4 high-dose samples dccereg2, dccscom2 and dccpros2 are exactly collinear among the treated (rank 16 of 17); StatsPAI's bias-adjustment regression takes np.linalg.lstsq's minimum-norm solution without dropping a covariate, Stata omits one (suspected cause) |
+| `sec8_4_2_mi_nn` | Fit | 42 | 5.4e-04 | 6.4e-05 |  | ⚠️ | StatsPAI difference: 41 of 42 pooled effects agree to 1e-6; hi_g5int differs by 5e-4 because 2 of its 50 imputations differ (no. 15: 0.009069 against Stata's 0.010058; no. 37). There the controls used as matches are exactly collinear (rank 16 of 17) in the bias-adjustment regression; Stata omits a covariate, StatsPAI solves the regression without dropping one |
 | `sec8_4_2_n` | Fit | 42 | 0 | 0 |  | ✅ |  |
 
 ## ch09_kernel_matching_did
@@ -153,12 +166,15 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec9_4_1_logit` | EconometricResults | 29 | 5.0e-06 | 6.1e-08 | 1407 | ✅ |  |
-| `sec9_4_1_bw06` | Fit | 3 | 1.5e-06 | 5.2e-02 |  | ❌ | StatsPAI problem: as for bw .01; even at psmatch2's default bandwidth .06 some controls have no other control within the kernel window, and the ATT is NaN |
-| `sec9_4_1_bw01` | Fit | 3 | 1.6e-05 | 9.2e-02 |  | ❌ | StatsPAI problem: with bandwidth .01 lpoly has a single control in the window of 19 controls, so their smoothed outcome is missing; psmatch2 then drops the 29 treated matched to them, sp.psmatch2(llr_stata_compat=True) returns NaN for the ATT and its bootstrap replicates |
-| `sec9_4_1_bw05` | Fit | 3 | 7.0e-07 | 3.2e-02 |  | ❌ | StatsPAI problem: as for bw .01, a missing smoothed outcome makes the ATT NaN instead of being dropped as psmatch2 does |
+| `sec9_4_1_bw06` | Fit | 3 | 1.5e-06 | 5.2e-02 |  | ❌ | StatsPAI problem: as for bw .01 |
+| `sec9_4_1_bw01` | Fit | 3 | 1.6e-05 | 9.2e-02 |  | ❌ | StatsPAI problem: the ATT matches; the bootstrap SE differs: in some resamples the kernel window of a treated case holds one control drawn several times (rows at the same score); psmatch2's lpoly returns that control's outcome, sp.psmatch2(llr_stata_compat=True) leaves the treated case out, so those resamples give another ATT |
+| `sec9_4_1_bw05` | Fit | 3 | 7.0e-07 | 3.2e-02 |  | ❌ | StatsPAI problem: as for bw .01 |
 | `sec9_4_1_bw8` | Fit | 3 | 4.7e-08 | 1.3e-08 |  | ✅ |  |
+| `sec9_4_1_trim2` | Fit | 3 | 1.1e-06 | 3.7e-02 |  | ❌ | StatsPAI problem: as for bw .01 (bandwidth .06) |
+| `sec9_4_1_trim5` | Fit | 3 | 6.2e-07 | 2.3e-02 |  | ❌ | StatsPAI problem: as for bw .01 (bandwidth .06) |
+| `sec9_4_1_trim10` | Fit | 3 | 1.5e-07 | 9.9e-03 |  | ⚠️ | StatsPAI problem: as for bw .01 (bandwidth .06) |
 | `sec9_4_2_logit` | EconometricResults | 7 | 1.4e-08 | 3.2e-08 | 606 | ✅ |  |
-| `sec9_4_2_llr` | Fit | 1 | 2.4e-08 | 1.5e-01 |  | ❌ | StatsPAI problem: as in 9.4.1, the default bandwidth .06 leaves controls with a missing smoothed outcome and the ATT is NaN |
+| `sec9_4_2_llr` | Fit | 1 | 2.4e-08 | 1.5e-01 |  | ❌ | StatsPAI problem: as in 9.4.1 (the ATT matches; the bootstrap SE differs: in some resamples the kernel window of a treated case holds one control drawn several times (rows at the same score); psmatch2's lpoly returns that control's outcome, sp.psmatch2(llr_stata_compat=True) leaves the treated case out, so those resamples give another ATT; resample 50: -8.657 against -11.303) |
 
 ## ch10_dose_gps
 

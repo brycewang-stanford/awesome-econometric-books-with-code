@@ -141,6 +141,19 @@ ex17_4_s0, ex17_4_s1 = s[0, 119], s[1, 119]
 ex17_4_diff = ex17_4_s1 - ex17_4_s0
 print(f"standardized 10-year survival: {ex17_4_s0:.4f} vs {ex17_4_s1:.4f}")
 
+# %% [markdown]
+# The same g-formula in one call, `sp.gformula_survival` (StatsPAI 1.48.0).
+# It keeps the hazards in double precision, where the book's `predict`
+# stores them as floats, so it is compared with a `predict double` run of
+# the same model. Its delta-method standard errors have no counterpart in
+# the book (which bootstraps) and are not compared.
+
+# %%
+gfs = sp.gformula_survival(nhefs, duration="survtime", event="death", treat="qsmk", formula=gf, id="seqn")
+print(gfs)
+ex17_4_gf_s0, ex17_4_gf_s1 = gfs.survival[0], gfs.survival[1]
+ex17_4_gf_diff = ex17_4_gf_s1 - ex17_4_gf_s0
+
 # %%
 # the book's bootstrap program adds smkintensity82_71 to the hazard model
 gfb = gf + " + smkintensity82_71"
@@ -157,12 +170,14 @@ for v in boot:
 # %% [markdown]
 # ## Program 17.5 — A structural nested accelerated failure time model
 #
-# g-estimation among the subjects who died within 120 months. StatsPAI has no
-# structural nested AFT estimator, so the book's estimating function (written
-# in Mata) is written out here, with `sp.logit` for E[A | L]. The function
-# counts which subjects are artificially censored, so it is a step function of
-# ψ: its minimum is found on a fine grid and the 95% limits where it crosses
-# 3.84.
+# g-estimation among the subjects who died within 120 months, with `sp.logit`
+# for E[A | L] and `sp.snaft` (StatsPAI 1.48.0) for the book's estimating
+# function (written in Mata in the book). The function counts which subjects
+# are artificially censored, so it is a step function of ψ: `sp.snaft` finds
+# every jump, reports the interval where the function is minimal (and its
+# midpoint) and the 95% set where it stays below 3.84. The book searches the
+# limits on a grid of step 0.0001 from its optimum; that search is repeated
+# with `statistic()`, and the exact limits are compared too.
 
 # %%
 x5 = ("sex + race + age + I(age**2) + C(education) + smokeintensity + I(smokeintensity**2) + smokeyrs"
@@ -171,26 +186,11 @@ q = sp.logit(f"qsmk ~ {x5}", data=nhefs)
 dead = nhefs.assign(p_qsmk=np.asarray(q.predict(nhefs), float).astype("float32").astype(float))
 dead = dead[(dead.death == 1) & (dead.survtime <= 120)].sort_values("seqn")
 ex17_5_n = float(len(dead))
-a, pa, T = dead.qsmk.to_numpy(), dead.p_qsmk.to_numpy(), dead.survtime.to_numpy()
-th = np.log(120 / T)
-
-
-def eef(psi):
-    if psi >= 0:
-        keep = (a == 0) | ((a == 1) & (psi <= th))
-    else:
-        keep = (a == 1) | ((a == 0) & (psi > -th))
-    S = keep * (a - pa)
-    total = S.sum()
-    S = S - total / len(S)
-    sigma = float(S @ S) or 1e-16
-    return float(total ** 2 / sigma)
-
-
-grid = np.round(np.arange(-0.5, 0.5, 0.0001), 4)
-values = np.array([eef(v) for v in grid])
-ex17_5_psi = float(grid[values.argmin()])
-ex17_5_obj = float(values.min())
+sn = sp.snaft(dead, duration="survtime", event="death", treat="qsmk", horizon=120, propensity="p_qsmk")
+print(sn)
+eef = sn.statistic
+ex17_5_psi = float(sn.psi)
+ex17_5_obj = float(sn.objective)
 for j, v in enumerate([-0.2, -0.1, -0.05, 0, 0.05, 0.1, 0.2], start=1):
     globals()[f"ex17_5_grid{j}"] = eef(v)
 lo = ex17_5_psi
@@ -200,10 +200,12 @@ hi = ex17_5_psi
 while eef(hi) < 3.84:
     hi += 0.0001
 ex17_5_lo, ex17_5_hi = lo, hi
+ex17_5_ci_lo, ex17_5_ci_hi = sn.ci
 print(f"psi = {ex17_5_psi:.4f} (95% {lo:.4f} to {hi:.4f}); survival-time ratio exp(-psi) = "
       f"{np.exp(-ex17_5_psi):.4f}")
+grid = np.round(np.arange(-0.5, 0.5, 0.0001), 4)
 plt.figure(figsize=(7, 3.5))
-plt.plot(grid, values)
+plt.plot(grid, [eef(v) for v in grid])
 plt.axhline(3.84, color="firebrick", lw=0.8)
 plt.xlabel("psi")
 plt.ylabel("estimating function")
@@ -212,6 +214,6 @@ plt.show()
 # %%
 PARITY_NOTES = {
     "ex17_5_psi": "the estimating function is a step function: it equals its minimum 0.0021517 for every "
-                  "psi in [-0.0512, -0.0426]; Stata's optimizer stops at -0.0450, inside that interval "
-                  "(the script reports its lower end). The minimum value and both confidence limits agree",
+                  "psi in [-0.051293, -0.042560]; sp.snaft reports the midpoint -0.046926, Stata's optimizer "
+                  "stops at -0.045017 inside that interval. The minimum value and the confidence limits agree",
 }

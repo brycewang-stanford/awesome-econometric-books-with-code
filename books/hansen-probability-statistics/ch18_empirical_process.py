@@ -25,10 +25,10 @@
 # Compared: the extremes of $\nu_n$ on the book's grid, and the exact
 # Kolmogorov–Smirnov statistics $D^+ = \sup(F_n - F)$,
 # $D^- = \sup(F - F_n)$ and $D = \max(D^+, D^-)$ against Stata's one-sample
-# `ksmirnov u = u` and `ksmirnov z = normal(z)`. StatsPAI's `sp.ksmirnov` is
-# the two-sample test only (`by=`), so the one-sample statistics are
-# computed with NumPy. Figures 18.1–18.5 are drawings of formulas and are
-# not ported.
+# `ksmirnov u = u` and `ksmirnov z = normal(z)`. StatsPAI 1.48.0 runs the
+# one-sample test with `sp.ksmirnov(data, y, cdf=...)` and gives the EDF
+# with `sp.ecdf`. Figures 18.1–18.5 are drawings of formulas and are not
+# ported.
 #
 # Original code for this chapter: the figure programs
 # [`figure18_*.R`](original/) ([sources and licence](original/README.md)).
@@ -40,6 +40,7 @@ from statistics import NormalDist
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+import statspai as sp
 from hps_data import sim_draws
 from hpsfit import scalars
 
@@ -62,15 +63,16 @@ Phi = np.vectorize(NormalDist().cdf)
 
 
 # %%
-def process(e, grid, F):
-    Fn = np.searchsorted(np.sort(e), grid, side="right") / len(e)
-    return Fn, (Fn - F(grid)) * np.sqrt(len(e))
+def process(var, grid, F):
+    edf = sp.ecdf(sim, var)                       # value, freq, cum_freq, ecdf
+    Fn = np.r_[0.0, edf.ecdf.to_numpy()][np.searchsorted(edf.value.to_numpy(), grid, side="right")]
+    return Fn, (Fn - F(grid)) * np.sqrt(len(sim))
 
 
 a = np.arange(10001) / 10000
 xu, xz = a, a * 8 - 4
-Fu, vu = process(u, xu, lambda x: x)
-Fz, vz = process(z, xz, Phi)
+Fu, vu = process("u", xu, lambda x: x)
+Fz, vz = process("z", xz, Phi)
 ex18_6_process = scalars(max=vu.max(), min=vu.min(), argmax=xu[vu.argmax()], argmin=xu[vu.argmin()])
 ex18_7_process = scalars(max=vz.max(), min=vz.min(), argmax=xz[vz.argmax()], argmin=xz[vz.argmin()])
 print(ex18_6_process.params, ex18_7_process.params, sep="\n")
@@ -99,14 +101,11 @@ plt.show()
 
 
 # %%
-def ks(e, F):
-    Fx = F(np.sort(e))
-    i = np.arange(1, len(e) + 1)
-    dplus = np.max(i / len(e) - Fx)
-    dminus = np.max(Fx - (i - 1) / len(e))
-    return dict(D_plus=dplus, D_minus=dminus, D=max(dplus, dminus))
+def ks(var, cdf):
+    t = sp.ksmirnov(sim, var, cdf=cdf).table      # rows: var (D+), Cumulative (-D-), combined (D)
+    return dict(D_plus=t.loc[var, "D"], D_minus=abs(t.loc["Cumulative", "D"]), D=t.loc["combined", "D"])
 
 
-ex18_6_ks = scalars(**ks(u, lambda x: x))
-ex18_7_ks = scalars(**ks(z, Phi))
+ex18_6_ks = scalars(**ks("u", "uniform"))
+ex18_7_ks = scalars(**ks("z", "normal"))
 print(ex18_6_ks.params, ex18_7_ks.params, sep="\n")

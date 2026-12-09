@@ -46,12 +46,15 @@ poisson mdu $x, vce(cluster id)
 pex sec22_8_poisson
 xtpoisson mdu $x, pa corr(unstr) vce(robust)
 pex sec22_8_pa
-* (gamma random effects have no StatsPAI counterpart)
+xtpoisson mdu $x, re nolog
+pnz sec22_8_re_gamma
 xtpoisson mdu $x, re normal nolog          // sp.meglm has no robust vce
 pex sec22_8_re_normal, eq(mdu)
 psc sec22_8_sigma2 exp(_b[/lnsig2u])
 xtpoisson mdu $x, fe vce(robust)
 pex sec22_8_fe_rob
+xtpoisson mdu $x, fe nolog
+pex sec22_8_fe
 xtpoisson mdu $x, pa corr(exch) vce(robust)
 pex sec22_8_pa_exch
 xtnbreg mdu $x, pa corr(exch) vce(robust)

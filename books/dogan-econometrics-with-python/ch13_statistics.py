@@ -205,8 +205,7 @@ xz = pd.DataFrame({"z": Z})
 xz.to_csv(SIM / "ch13_xz.csv", index=False)
 xz["x"] = 1.5 + 0.5 * xz.z
 # Stata: correlate x z, covariance; correlate x z
-# sp.pwcorr has no covariance option; sp.stata runs Stata's own syntax.
-s_XZ = sp.stata("correlate x z, covariance", data=xz).loc["x", "z"]
+s_XZ = sp.pwcorr(xz, vars=["x", "z"], output="dataframe", covariance=True).loc["x", "z"]
 r_XZ = sp.pwcorr(xz, vars=["x", "z"], output="dataframe").loc["x", "z"]
 sec13_6_xz = scalars(cov=s_XZ, corr=r_XZ)
 print("Sample covariance between X and Z:", np.round(s_XZ, 4))

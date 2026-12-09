@@ -12,6 +12,7 @@ helpers in ``stata/`` write them:
   the degrees of freedom of the t distribution as ``ln(nu - 2)``);
 * ``gjr_fit``: ``sp.garch(model="gjr")`` as ``pgjr`` exports it;
 * ``summ``: ``sp.sumstats`` as ``psumd`` exports ``summarize, detail``;
+* ``named_fit``: chosen estimates under the names a do-file posts them with;
 * ``scalars``: several plain numbers as one example.
 """
 
@@ -141,27 +142,6 @@ def lb(x, lags, model_df=None) -> Fit:
     return scalars(**out)
 
 
-def sm_fit(res, exog_names=()) -> Fit:
-    """A statsmodels ``SARIMAX`` result (mean as a regressor on a column of
-    ones named ``const``) in ``parima``'s order and names: the stand-in for
-    subset ARMA models, which ``sp.arima`` cannot fit."""
-    p, s = res.params, res.bse
-    keys, names = [], []
-    for k in exog_names:
-        keys.append(k); names.append(k)
-    if "const" in p.index:
-        keys.append("const"); names.append("_cons")
-    for prefix, pre in (("ar.L", "ar"), ("ma.L", "ma"), ("ar.S.L", "sar"), ("ma.S.L", "sma")):
-        for k in p.index:
-            if k.startswith(prefix) and not (prefix in ("ar.L", "ma.L") and ".S." in k):
-                keys.append(k); names.append(pre + k.rsplit("L", 1)[1])
-    b = [float(p[k]) for k in keys]
-    se = [float(s[k]) for k in keys]
-    sig = float(np.sqrt(p["sigma2"]))
-    b.append(sig); se.append(float(s["sigma2"]) / (2 * sig)); names.append("sig")
-    return Fit(pd.Series(b, index=names), pd.Series(se, index=names), nobs=int(res.nobs))
-
-
 def fcast_fit(fc, alpha: float = 0.05) -> Fit:
     """An ``sp.arima(...).forecast(h)`` table as forecasts (``f1``, ...)
     with their standard errors, as ``pnum`` exports ``predict ..., y`` and
@@ -172,3 +152,15 @@ def fcast_fit(fc, alpha: float = 0.05) -> Fit:
     names = [f"f{j}" for j in range(1, len(fc) + 1)]
     return Fit(pd.Series(fc["forecast"].to_numpy(float), index=names),
                pd.Series(((fc["upper"] - fc["forecast"]) / z).to_numpy(float), index=names))
+
+
+def named_fit(r, terms: dict, nobs=None) -> Fit:
+    """Selected estimates of a StatsPAI result under the names the do-file
+    gives them (``terms`` maps StatsPAI's name to the Stata name), in that
+    order. Used for the models fitted in Stata by ``tsml_fit`` (``stata/tsml.do``)
+    or with constraints, where a parameter held fixed is left out."""
+    p, s = r.params, r.std_errors
+    names = list(terms.values())
+    return Fit(pd.Series([float(p[k]) for k in terms], index=names),
+               pd.Series([float(s[k]) for k in terms], index=names),
+               nobs=int(nobs if nobs is not None else getattr(r, "n_used", None) or r.n))

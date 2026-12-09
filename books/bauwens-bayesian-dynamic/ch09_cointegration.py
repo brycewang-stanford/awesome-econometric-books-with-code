@@ -44,10 +44,7 @@
 #
 # **Not covered.** The poly-t columns of Table 9.1 (`Bmbook.out`, computed
 # by the DOS program BRP, which cannot be run here); the marginal densities
-# of α (`univt` on 67 points, graphs only); the Johansen estimate of the
-# imports model with its seasonal dummies: `sp.vec` has no exogenous or
-# seasonal terms, so the anchor drops them (Stata's `sindicators()` would
-# keep them).
+# of α (`univt` on 67 points, graphs only).
 #
 # Original code for this chapter:
 # [`Ch9Money/CVAR.PRG`](original/Ch9Money/CVAR.PRG),
@@ -275,8 +272,9 @@ print(ex9_2_mode)
 
 # %% [markdown]
 # Johansen anchor: rank 2, three lagged differences (`lags(4)` in Stata),
-# unrestricted constant, **without** the seasonal dummies (no such option
-# in `sp.vec`). Both normalise β to the identity in its first two rows.
+# unrestricted constant, first without the seasonal dummies, then with
+# them, as the book's model has them (`exog=` in `sp.vec`, `sindicators()`
+# in Stata). Both normalise β to the identity in its first two rows.
 
 # %%
 jo2 = sp.vec(lvi, ["m", "y", "f", "x", "d"], lags=3, rank=2, trend="c")
@@ -288,6 +286,18 @@ for k, ce in enumerate(jo2.beta.columns, start=1):
     for v in jo2.alpha.index:
         vals[f"a{k}_{v}"] = jo2.alpha[ce][v]
 ex9_2_joh = scalars(**vals)
+
+# Stata: vec m y f x d, rank(2) lags(4) trend(constant) sindicators(q1 q2 q3)
+lvq = lvi.assign(**{q: im[q].to_numpy() for q in ("q1", "q2", "q3")})
+jo2s = sp.vec(lvq, ["m", "y", "f", "x", "d"], lags=3, rank=2, trend="c", exog=["q1", "q2", "q3"])
+print(jo2s.beta, jo2s.alpha, sep="\n")
+vals = {}
+for k, ce in enumerate(jo2s.beta.columns, start=1):
+    for v in ["f", "x", "d", "_cons"]:
+        vals[f"b{k}_{v.strip('_')}"] = jo2s.beta[ce][v]
+    for v in jo2s.alpha.index:
+        vals[f"a{k}_{v}"] = jo2s.alpha[ce][v]
+ex9_2_joh_s = scalars(ll=jo2s.log_likelihood, **vals)
 
 # %% [markdown]
 # **Tables 9.3 and 9.4: griddy-Gibbs.** As `CVAR.PRG`: 10,050 sweeps from

@@ -30,7 +30,7 @@ import pandas as pd
 import scipy.stats as stats
 import statspai as sp
 from hr_data import data, save_draws
-from hrfit import scalars
+from hrfit import Fit, scalars
 
 # %% [markdown]
 # ## 18.1 Infinite distributed lag models
@@ -71,6 +71,9 @@ print(ex18_1_lrp.params)
 # `tseries::adf.test(y, k=1)` and `urca::ur.df(y, type="trend", lags=1)`.
 # `sp.unitroot` gives the same statistic with MacKinnon's p-value (Stata's
 # `dfuller`); `adf.test` interpolates its p-value in a table, so it differs.
+# From StatsPAI 1.48.0 on `sp.unitroot` also returns its test regression
+# (`.regression`, Stata `dfuller, regress`; the trend counts from 0, so only
+# the constant differs from the regression above).
 #
 # Stata: `tsset year`, `generate trend = _n`, `regress D.lgdp L.lgdp LD.lgdp trend`,
 # `dfuller lgdp, trend lags(1)`.
@@ -90,6 +93,12 @@ ex18_4_adf = scalars(statistic=adf.statistic)
 ex18_4_adf_pval = adf.pvalue
 print(f"ADF = {adf.statistic:.4f} (regression t: {ex18_4.tvalues['lgdp_lag1']:.4f}), "
       f"p = {ex18_4_adf_pval:.4f}")
+# the regression table of sp.unitroot (rows L.y, LD.y, trend, const), in Stata's names
+reg = adf.regression
+names = ["L.lgdp", "LD.lgdp", "_trend", "_cons"]
+ex18_4_adf_reg = Fit(pd.Series(reg["coef"].to_numpy(), index=names),
+                     pd.Series(reg["se"].to_numpy(), index=names), int(adf.n_obs))
+reg
 
 # %% [markdown]
 # ## 18.3 Spurious regression

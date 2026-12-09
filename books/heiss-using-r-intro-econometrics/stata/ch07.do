@@ -36,6 +36,9 @@ testparm i.gen
 local Fg = r(F)
 testparm i.oc
 pnum sec7_2_anova F_education `Fe' F_experience `Fx' F_gender `Fg' F_occupation r(F)
+* the ANOVA table (partial sums of squares = type II without interactions)
+anova ln_wage c.education c.experience i.gen i.oc
+pnum sec7_2_anova_table ss_education e(ss_1) ss_experience e(ss_2) ss_gender e(ss_3) ss_occupation e(ss_4) F_education e(F_1) F_experience e(F_2) F_gender e(F_3) F_occupation e(F_4) ss_resid e(rss)
 
 use "$hd/lawsch85.dta", clear
 egen rc = cut(rank), at(0 11 26 41 61 101 176) icodes

@@ -36,7 +36,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from mma_data import read
-from mma_panel import boot_panel, xtpoisson_re
+from mma_panel import boot_panel, re_parts
 from mma_sim import boot_counts
 from mmafit import Fit, coefs, scalars
 
@@ -112,14 +112,11 @@ XPf = " + ".join(XP)
 sec24_7_pois = sp.poisson(f"PHARVIS ~ {XPf}", data=v2)
 sec24_7_pois_het = sp.poisson(f"PHARVIS ~ {XPf}", data=v2, robust="robust")
 sec24_7_pois_clust = sp.poisson(f"PHARVIS ~ {XPf}", data=v2, cluster="COMMUNE")
-pre = xtpoisson_re(v2, "PHARVIS", XP, "COMMUNE")
-sec24_7_pois_re, sec24_7_pois_re_aux = pre.fit, pre.aux
-# commune fixed effects as dummies: sp.fepois(vcov="iid") has the same
-# coefficients but scales the variance by (n - 1)/(n - K), K counting the
-# fixed effects (see Chapter 23)
-pos = v2[v2.groupby("COMMUNE").PHARVIS.transform("sum") > 0]
-fe = sp.poisson(f"PHARVIS ~ {XPf} + C(COMMUNE)", data=pos)
-sec24_7_pois_fe = Fit(fe.params[XP], fe.std_errors[XP], len(pos))
+pre = sp.xtpoisson(v2, "PHARVIS", XP, "COMMUNE")
+sec24_7_pois_re, sec24_7_pois_re_aux = re_parts(pre, XP)
+# commune fixed effects (xtpoisson, fe); Stata's variance (see Chapter 23)
+fe = sp.fepois(f"PHARVIS ~ {XPf} | COMMUNE", v2, vcov="iid", ssc=sp.ssc("xtpoisson"))
+sec24_7_pois_fe = Fit(fe.params[XP], fe.std_errors[XP], fe.nobs)
 print(pd.DataFrame({"Poisson": sec24_7_pois.params[XP], "RE (gamma)": sec24_7_pois_re.params[XP],
                     "FE": sec24_7_pois_fe.params[XP]}).round(4))
 
@@ -129,7 +126,7 @@ pc = XP + ["_cons"]
 BOOT = {
     "pois": lambda d: coefs(sp.poisson(f"PHARVIS ~ {XPf}", data=d), pc),
     "pois_fe": lambda d: sp.fepois(f"PHARVIS ~ {XPf} | COMMUNE", d, vcov="iid").params[XP].to_numpy(),
-    "pois_re": lambda d: xtpoisson_re(d, "PHARVIS", XP, "COMMUNE", start=pre.theta).theta[:-1],
+    "pois_re": lambda d: sp.xtpoisson(d, "PHARVIS", XP, "COMMUNE").params[pc].to_numpy(),
 }
 for k, f in BOOT.items():
     draws = np.array([f(boot_panel(v2, W2[c], id="COMMUNE")) for c in W2.columns])

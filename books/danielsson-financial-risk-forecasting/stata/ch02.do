@@ -31,8 +31,10 @@ scalar gg = -_b[ARCH:L.tarch]
 scalar sa = (sqrt(ag+gg) + sqrt(ag))/2
 pnum ex2_3_aparch_d2 a_aparch sa^2 g_aparch (sqrt(ag+gg)-sqrt(ag))/(sqrt(ag+gg)+sqrt(ag)) ll e(ll)
 
-* Listing 2.3, APARCH with delta estimated: no StatsPAI counterpart (shown,
-* not compared)
+* Listing 2.3, APARCH with delta estimated: shown, not compared. The log
+* likelihood arch reports (-6969.857) is not the sum of the normal log densities
+* at its own predicted variances (-6970.0118), so it is no reference for
+* sp.garch(model="aparch")
 capture noisily arch y, noconstant aparch(1) pgarch(1) technique(bhhh 20 nr 200) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) vce(oim)
 
 parity_close

@@ -17,10 +17,10 @@
 # `mus222pannonlin.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 # Doctor visits in the RAND Health Insurance Experiment panel.
 #
-# Left out: `logitfe` (bias-corrected fixed effects), gamma random-effects
-# Poisson, `xtheckman`, conditional fixed-effects Poisson with default
-# standard errors, and graphs. Where StatsPAI has no robust variance for a
-# random-effects model, both programs use the default one.
+# Left out: the community-contributed `logitfe` (bias-corrected fixed
+# effects), `xtheckman` (StatsPAI 1.48.0 has no panel selection model) and
+# graphs. Where StatsPAI has no robust variance for a random-effects model,
+# both programs use the default one.
 #
 # Original code for this chapter:
 # [`mus222pannonlin.do`](original/mus222pannonlin.do)
@@ -57,9 +57,9 @@ def pick(res, names, labels=None, src_se=None):
 # xtlogit dmdu $x, re vce(robust)
 # xtlogit dmdu $x, fe
 # ```
-# **By default `sp.panel_logit(method="re")` is inaccurate here.** It uses 12
-# Gauss–Hermite points placed at zero (Stata adapts them), and the
-# coefficients are up to 4% off. `n_quadrature=30` agrees with Stata to 6e-4.
+# `sp.panel_logit(method="re")` integrates the random effect with 12
+# adaptive Gauss–Hermite points (`intmethod="mvaghermite"`), as `xtlogit,
+# re` does; `model_info["quadrature_check"]` is Stata's `quadchk`.
 
 # %%
 sec22_4_logit = sp.logit(f"dmdu ~ {X}", data=rhie, cluster="id")
@@ -100,9 +100,10 @@ sec22_5_sigma2 = float(ol.variance_components["var(_cons)"])
 # %% [markdown]
 # ## 22.6 — Random-effects tobit for medical spending
 #
-# **`sp.xttobit` diverges on spending in dollars** (converged = False,
-# coefficients of order 10⁹). The model is therefore fitted for med/1000 and
-# scaled back, which gives Stata's numbers.
+# `sp.xttobit(rhie, "med", x, id="id", ll=0)` on spending in dollars gives
+# Stata's estimates, but takes about seven minutes. The same model fitted
+# for med/1000 and scaled back gives the same numbers in a fraction of that
+# time.
 
 # %%
 s = rhie.assign(med1000=rhie.med / 1000)
@@ -115,6 +116,14 @@ print(sec22_6_xttobit_scaled.params)
 
 # %% [markdown]
 # ## 22.8 — Counts: doctor visits
+#
+# ```stata
+# xtpoisson mdu $xlist, re            // gamma random effects
+# xtpoisson mdu $xlist, fe            // conditional fixed effects
+# ```
+# `sp.xtpoisson` is the gamma random-effects model (closed-form likelihood);
+# `sp.fepois(..., vcov="iid", ssc=sp.ssc("xtpoisson"))` is the conditional
+# fixed-effects Poisson with the default variance (no small-sample factor).
 
 # %%
 sec22_8_poisson = sp.poisson(f"mdu ~ {X}", data=rhie, cluster="id")
@@ -126,6 +135,11 @@ sec22_8_sigma2 = float(pn.variance_components["var(_cons)"])
 names_n = x + ["_cons"]
 sec22_8_re_normal = Fit(pd.Series(pn.params[x + ["_cons"]].to_numpy(), index=names_n),
                         pd.Series(pn.bse[x + ["_cons"]].to_numpy(), index=names_n), nobs=len(rhie))
+gre = sp.xtpoisson(rhie, "mdu", x, "id")
+print(gre.summary())
+sec22_8_re_gamma = pick(gre, x + ["_cons", "lnalpha"], [f"mdu_{v}" for v in x] + ["mdu__cons", "/_lnalpha"])
+sec22_8_fe = pick(sp.fepois("mdu ~ age + lfam + child | id", data=rhie, vcov="iid", ssc=sp.ssc("xtpoisson")),
+                  ["age", "lfam", "child"])
 fe = sp.ppmlhdfe("mdu ~ age + lfam + child", data=rhie, absorb="id", cluster="id")
 sec22_8_fe_rob = pick(fe, ["age", "lfam", "child"])
 sec22_8_pa_exch = sp.gee(f"mdu ~ {X}", data=rhie, id="id", family="poisson", corstr="exchangeable",
@@ -160,15 +174,13 @@ sec22_9_alphahat = summ(psid, ["alphahat_i"])
 
 # %%
 PARITY_NOTES = {
-    "sec22_4_re": "StatsPAI accuracy problem: the default 12 non-adaptive Gauss-Hermite points are off by up to 4% here (sigma_u = 1.85) with no warning; n_quadrature=30 agrees with Stata to 6e-4",
-    "sec22_4_cre": "the same default-quadrature error as sec22_4_re (up to 8%)",
+    "sec22_4_re": "adaptive quadrature with 12 points in both: coefficients 2e-6 apart; the robust standard "
+                  "errors differ by up to 2.4e-4, not by a common factor",
+    "sec22_4_cre": "as sec22_4_re: coefficients 2e-6 apart, robust standard errors up to 2.2e-4",
     "sec22_4_me_pa": "standard errors 2e-3 apart: margins after xtgee uses Stata's model-based variance",
     "sec22_8_pa": "unstructured working correlation: sp.gee and xtgee estimate the correlation matrix "
                   "differently (coefficients 2% apart)",
     "sec22_8_fe_rob": "conditional fixed-effects Poisson from sp.ppmlhdfe: cluster small-sample factor 1e-4 apart",
     "sec22_9_alphahat": "the mean of the individual effects is zero by construction (2 zeros compared "
                         "relatively); other statistics identical",
-    "sec22_6_xttobit_scaled": "fitted on med/1000 and scaled back: sp.xttobit on raw dollars does not "
-                              "converge and returns coefficients of order 1e9, warning only that some "
-                              "standard errors are not finite",
 }

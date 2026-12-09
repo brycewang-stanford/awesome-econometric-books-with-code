@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**427 ✅ · 2 ⚠️ · 1 ❌**
+**432 ✅ · 2 ⚠️ · 1 ❌**
 
 ## ch11_why_model
 
@@ -453,6 +453,9 @@ relative differences over the terms of the example (constant included).
 | `ex17_4_s0` | scalar | 1 | 3.9e-10 |  |  | ✅ |  |
 | `ex17_4_s1` | scalar | 1 | 2.6e-10 |  |  | ✅ |  |
 | `ex17_4_diff` | scalar | 1 | 5.6e-08 |  |  | ✅ |  |
+| `ex17_4_gf_s0` | scalar | 1 | 2.3e-10 |  |  | ✅ |  |
+| `ex17_4_gf_s1` | scalar | 1 | 2.6e-10 |  |  | ✅ |  |
+| `ex17_4_gf_diff` | scalar | 1 | 1.6e-08 |  |  | ✅ |  |
 | `ex17_4_boot_mean_a0` | scalar | 1 | 1.3e-09 |  |  | ✅ |  |
 | `ex17_4_boot_se_a0` | scalar | 1 | 3.2e-07 |  |  | ✅ |  |
 | `ex17_4_boot_mean_a1` | scalar | 1 | 5.2e-09 |  |  | ✅ |  |
@@ -460,7 +463,7 @@ relative differences over the terms of the example (constant included).
 | `ex17_4_boot_mean_diff` | scalar | 1 | 8.3e-08 |  |  | ✅ |  |
 | `ex17_4_boot_se_diff` | scalar | 1 | 3.8e-08 |  |  | ✅ |  |
 | `ex17_5_n` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex17_5_psi` | scalar | 1 | 1.4e-01 |  |  | ❌ | the estimating function is a step function: it equals its minimum 0.0021517 for every psi in [-0.0512, -0.0426]; Stata's optimizer stops at -0.0450, inside that interval (the script reports its lower end). The minimum value and both confidence limits agree |
+| `ex17_5_psi` | scalar | 1 | 4.2e-02 |  |  | ❌ | the estimating function is a step function: it equals its minimum 0.0021517 for every psi in [-0.051293, -0.042560]; sp.snaft reports the midpoint -0.046926, Stata's optimizer stops at -0.045017 inside that interval. The minimum value and the confidence limits agree |
 | `ex17_5_obj` | scalar | 1 | 4.0e-16 |  |  | ✅ |  |
 | `ex17_5_grid1` | scalar | 1 | 2.0e-16 |  |  | ✅ |  |
 | `ex17_5_grid2` | scalar | 1 | 2.4e-16 |  |  | ✅ |  |
@@ -469,6 +472,8 @@ relative differences over the terms of the example (constant included).
 | `ex17_5_grid5` | scalar | 1 | 4.8e-16 |  |  | ✅ |  |
 | `ex17_5_grid6` | scalar | 1 | 3.1e-16 |  |  | ✅ |  |
 | `ex17_5_grid7` | scalar | 1 | 6.6e-16 |  |  | ✅ |  |
-| `ex17_5_lo` | scalar | 1 | 7.6e-05 |  |  | ✅ |  |
-| `ex17_5_hi` | scalar | 1 | 5.1e-05 |  |  | ✅ |  |
+| `ex17_5_lo` | scalar | 1 | 4.3e-05 |  |  | ✅ |  |
+| `ex17_5_hi` | scalar | 1 | 2.9e-05 |  |  | ✅ |  |
+| `ex17_5_ci_lo` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
+| `ex17_5_ci_hi` | scalar | 1 | 0 |  |  | ✅ |  |
 

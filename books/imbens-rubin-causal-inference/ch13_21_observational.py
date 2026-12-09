@@ -12,10 +12,10 @@
 #
 # | Book's method | StatsPAI | Stata |
 # |---|---|---|
-# | Ch. 13: propensity score with the book's stepwise selection of linear terms (likelihood-ratio statistic > `C_lin` = 1) and second-order terms (> `C_qua` = 2.71) | loop of `sp.logit` | loop of `logit` |
-# | Ch. 14: normalized differences `(x̄1 − x̄0) / sqrt((s1² + s0²)/2)` and log ratios of standard deviations | `sp.bal_tab(binary="std", s_d_denom="pooled")` | `summarize` by group |
+# | Ch. 13: propensity score with the book's stepwise selection of linear terms (likelihood-ratio statistic > `C_lin` = 1) and second-order terms (> `C_qua` = 2.71) | `sp.ps_select(c_lin=1, c_qua=2.71)` | loop of `logit` |
+# | Ch. 14: normalized differences `(x̄1 − x̄0) / sqrt((s1² + s0²)/2)` and log ratios of standard deviations | `sp.bal_tab(binary="std_sample", s_d_denom="pooled")` | `summarize` by group |
 # | Ch. 16: optimal trimming (Crump, Hotz, Imbens and Mitnik) | `sp.trimming(method="crump", ps=...)` | the same rule in Mata |
-# | Ch. 17: subclassification on the propensity score | blocks by the book's splitting rule (NumPy), then `sp.difference_in_means(blocks=)` | by hand on the same blocks |
+# | Ch. 17: subclassification on the propensity score by the book's splitting rule, then the blocking estimator | `sp.ps_blocks`, then `sp.difference_in_means(blocks=)` | the splitting rule as a loop, then `summarize` by block |
 # | Ch. 18: bias-adjusted nearest-neighbour matching with replacement (Abadie–Imbens) | `sp.match(method="nnmatch", bias_adjust=True)` | `teffects nnmatch ..., biasadj()` |
 # | Ch. 19: weighting and doubly robust estimators | `sp.ipw(se_method="sandwich")`, `sp.aipw(cross_fit=False, se_method="sandwich")` | `teffects ipw`, `teffects aipw` |
 # | Ch. 21: pseudo-outcome test of unconfoundedness (the "effect" on 1975 earnings) | `sp.match(method="nnmatch")` on `re75` | `teffects nnmatch` on `re75` |
@@ -42,16 +42,11 @@
 # see [sources](original/README.md)).
 
 # %%
-import os
 import warnings
-from itertools import combinations
-from pathlib import Path
 
 import numpy as np
-import pandas as pd
 import statspai as sp
 
-from ir_data import CACHE
 from irfit import COVS, est, lalonde, scalars
 
 warnings.filterwarnings("ignore")
@@ -70,51 +65,17 @@ print(cps.groupby("treat")[COVS + ["re78"]].mean().T.round(3))
 # %%
 BASIC = ["re74", "re75", "u74", "u75"]
 CANDIDATES = ["age", "education", "black", "hispanic", "married", "nodegree"]
-CONTINUOUS = {"age", "education", "re74", "re75"}
-C_LIN, C_QUA = 1.0, 2.71
 
-
-def ll(d, terms):
-    return sp.logit("treat ~ " + " + ".join(terms), data=d).diagnostics["Log-Likelihood"]
-
-
-def select(d, current, candidates, threshold):
-    current = list(current)
-    base = ll(d, current)
-    while candidates:
-        lr = {c: 2 * (ll(d, current + [c]) - base) for c in candidates}
-        best = max(lr, key=lr.get)
-        if lr[best] <= threshold:
-            break
-        current.append(best)
-        candidates = [c for c in candidates if c != best]
-        base = ll(d, current)
-    return current
-
-
-def second_order(d, linear):
-    terms = []
-    for a in linear:
-        if a in CONTINUOUS:
-            d[f"{a}_sq"] = d[a] ** 2
-            terms.append(f"{a}_sq")
-    for a, b in combinations(linear, 2):
-        name = f"{a}_x_{b}"
-        d[name] = d[a] * d[b]
-        if d[name].std() > 0:
-            terms.append(name)
-    return terms
-
-
-linear = select(cps, BASIC, CANDIDATES, C_LIN)
-quad = select(cps, linear, second_order(cps, linear), C_QUA)
-ex13_1_ps = sp.logit("treat ~ " + " + ".join(quad), data=cps)
-print("linear:", linear)
-print("second order:", quad[len(linear):])
+sel = sp.ps_select(cps, "treat", basic=BASIC, candidates=CANDIDATES, c_lin=1.0, c_qua=2.71)
+quad = sel.terms
+ex13_1_ps = sel.model
+print(sel.path)
+print("linear:", sel.linear_terms)
+print("second order:", sel.quadratic_terms)
 print(ex13_1_ps.summary())
 
-cps["ps"] = ex13_1_ps.predict(cps)
-cps["lps"] = np.log(cps["ps"] / (1 - cps["ps"]))
+cps["ps"] = sel.pscore
+cps["lps"] = sel.lin_pscore
 
 # %% [markdown]
 # ## Chapter 14 — Assessing overlap
@@ -122,24 +83,18 @@ cps["lps"] = np.log(cps["ps"] / (1 - cps["ps"]))
 # Normalized differences (pooled standard deviation of the two groups) and
 # the log ratio of the standard deviations, for the continuous covariates
 # and the linearized propensity score, then for the binary covariates.
-# `sp.bal_tab` standardizes a binary covariate by `sqrt((p1(1−p1) +
-# p0(1−p0))/2)`, the population variance, where the book (and the Stata
-# reference) uses the sample variances.
+# `binary="std_sample"` standardizes a binary covariate by the sample
+# variances, as the book does (`binary="std"` would use the population
+# variances `p(1−p)`).
 
 # %%
 CONT = ["age", "education", "re74", "re75", "lps"]
 BIN = ["black", "hispanic", "married", "nodegree", "u74", "u75"]
-bt = sp.bal_tab(cps, "treat", CONT + BIN, binary="std", s_d_denom="pooled").table
+bt = sp.bal_tab(cps, "treat", CONT + BIN, binary="std_sample", s_d_denom="pooled").table
 ex14_1_normdiff = scalars(**{f"nd_{v}": bt.loc[v, "diff_un"] for v in CONT})
 ex14_2_logsd = scalars(**{f"lsd_{v}": 0.5 * np.log(bt.loc[v, "vr_un"]) for v in CONT})
 ex14_3_normdiff_bin = scalars(**{f"nd_{v}": bt.loc[v, "diff_un"] for v in BIN})
 print(bt)
-
-PARITY_NOTES = {
-    "ex14_3_normdiff_bin": "convention: sp.bal_tab standardizes a binary covariate by the "
-    "population variance p(1-p) of each group, the book and Stata reference by the sample "
-    "variance; with 185 treated units the two differ by about 0.2%",
-}
 
 # %% [markdown]
 # ## Chapter 16 — Trimming to improve overlap
@@ -148,7 +103,7 @@ PARITY_NOTES = {
 # propensity score: keep the units with `α ≤ e(x) ≤ 1 − α`.
 
 # %%
-trim = sp.trimming(cps, "treat", quad, method="crump", ps=cps["ps"])
+trim = sp.trimming(cps, "treat", sel.linear_terms, method="crump", ps=cps["ps"])
 ex16_1_trim = scalars(n=len(trim), n_treated=trim["treat"].sum(),
                       n_control=(1 - trim["treat"]).sum(),
                       ps_min=trim["ps"].min(), ps_max=trim["ps"].max())
@@ -157,44 +112,23 @@ print(ex16_1_trim)
 # %% [markdown]
 # ## Chapter 17 — Subclassification on the propensity score
 #
-# Blocks on the trimmed sample by the splitting rule above (NumPy: StatsPAI
-# has no implementation of this rule; `sp.pscore` blocks by Becker and
-# Ichino's rule), then the blocking estimator with Neyman's variance. The
-# blocks are written to the data cache for the Stata run.
+# Blocks on the trimmed sample by the splitting rule above (`sp.ps_blocks`:
+# split at the median of the linearized score while |t| > 1.96 and each half
+# keeps 3 treated, 3 controls and `K + 2` units, K = 14 terms of the score),
+# then the blocking estimator with Neyman's variance. Stata runs the same
+# splitting rule on its own score.
 
 # %%
-def ir_blocks(lps, w, k, t_max=1.96, n_min=3):
-    """Imbens-Rubin subclassification: block labels 0, 1, ... in score order."""
-    todo, done = [np.arange(len(lps))], []
-    while todo:
-        idx = todo.pop()
-        a, b = lps[idx][w[idx] == 1], lps[idx][w[idx] == 0]
-        t = (a.mean() - b.mean()) / np.sqrt(a.var(ddof=1) / len(a) + b.var(ddof=1) / len(b))
-        med = np.median(lps[idx])
-        lo, hi = idx[lps[idx] < med], idx[lps[idx] >= med]
-        ok = all((w[h] == 1).sum() >= n_min and (w[h] == 0).sum() >= n_min and len(h) >= k + 2
-                 for h in (lo, hi))
-        if abs(t) > t_max and ok:
-            todo += [lo, hi]
-        else:
-            done.append(idx)
-    done.sort(key=lambda h: lps[h].min())
-    out = np.empty(len(lps), dtype=int)
-    for j, h in enumerate(done):
-        out[h] = j
-    return out
-
-
 trim = trim.reset_index(drop=True)
-trim["block"] = ir_blocks(trim["lps"].to_numpy(), trim["treat"].to_numpy(), len(quad))
-print(trim.groupby("block")["treat"].agg(["size", "sum"]).T)
-blocks_out = Path(os.environ.get("IR_CACHE", CACHE)) / "derived"
-blocks_out.mkdir(parents=True, exist_ok=True)
-trim[["treat", "re78", "lps", "block"]].to_csv(blocks_out / "ch17_blocks.csv", index=False,
-                                                float_format="%.17g")
+blk = sp.ps_blocks(trim, "treat", "ps", t_max=1.96, n_min_treated=3, n_min_control=3,
+                   n_min=len(quad) + 2)
+trim["block"] = blk.blocks.to_numpy()
+print(blk.table)
 sub = sp.difference_in_means(trim, "re78", "treat", blocks="block")
 ex17_1_subclass = est(sub)
-ex17_2_nblocks = float(trim["block"].nunique())
+ex17_2_nblocks = float(blk.n_blocks)
+ex17_3_block_sizes = scalars(**{f"{k}_{j}": blk.table.loc[j, f"n_{k}"]
+                                for j in blk.table.index for k in ("treated", "control")})
 print(sub.summary())
 
 # %% [markdown]

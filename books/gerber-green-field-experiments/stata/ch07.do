@@ -58,6 +58,8 @@ foreach g in 1 0 {
     local nhi_`s' = `m1' * `w1' + `w2' + `w3'
 }
 pnum ex7_6_one lo_Tr `lo_Tr' hi_Tr `hi_Tr' lessnaive_Tr `ln_Tr' naive_lo_Tr `nlo_Tr' naive_hi_Tr `nhi_Tr' lo_Co `lo_Co' hi_Co `hi_Co' lessnaive_Co `ln_Co' naive_lo_Co `nlo_Co' naive_hi_Co `nhi_Co' ate_lo `lo_Tr'-`hi_Co' ate_hi `hi_Tr'-`lo_Co' ate_lessnaive `ln_Tr'-`ln_Co'
+* extreme-value (Manski) bounds on the first-round data: sp.attrition_bounds(method="manski")
+pnum ex7_6_manski lower `nlo_Tr'-`nhi_Co' upper `nhi_Tr'-`nlo_Co'
 gen double y1st = cond(m1 == 0, cond(tr == 1, y1, y0), .)
 leebounds y1st tr
 matrix b = e(b)

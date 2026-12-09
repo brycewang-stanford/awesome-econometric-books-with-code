@@ -24,6 +24,10 @@
 # | `garchM(y)` (book script) | `sp.garch(y, in_mean=True)` | `arch y, archm arch(1) garch(1)` |
 # | `Egarch(x)` (book script) | `sp.garch(x, model="egarch")` | `arch x, earch(1) egarch(1)` |
 # | `Tgarch11(x)` (book script) | `sp.garch(x, model="gjr")` | `arch x, arch(1) tarch(1) garch(1)` |
+# | `cond.dist="sstd"` | `dist="skewt"` | no skewed t: the likelihood maximised in Mata (`tsml_fit`) |
+# | `Igarch(x)` (book script) | `sp.garch(x, model="igarch", mean=False, fixed={"omega": 0})` | `arch x, noconstant arch(1) garch(1) constraints()` |
+# | `garchFit(~1+aparch(1,1))` | `sp.garch(x, model="aparch", presample="rugarch")` | the likelihood maximised in Mata (`tsml_fit`) |
+# | `Ngarch(x)` (book script) | `sp.garch(x, model="ngarch", presample="rugarch")` | the likelihood maximised in Mata (`tsml_fit`) |
 # | `archTest(x, m)` (book script) | `sp.regress` of the squared demeaned series on its lags | `regress` |
 #
 # **How the estimates compare with the book's.** fGarch starts the variance
@@ -38,10 +42,8 @@
 # Standard errors: the inverse of the observed information (the Hessian),
 # as fGarch reports them: `sp.garch(vce="oim")`, Stata `arch, vce(oim)`.
 #
-# **Not covered.** IGARCH (`Igarch.R`), APARCH and NGARCH, which `sp.garch`
-# does not fit; the skew-t GARCH (`cond.dist="sstd"`), which neither
-# `sp.garch` nor Stata has; the GARCH-M of the daily S&P 500 (`sp500.txt` is
-# not among the book's data files); `vold2m` (monthly volatility from daily
+# **Not covered.** The GARCH-M of the daily S&P 500 (`sp500.txt` is not
+# among the book's data files); `vold2m` (monthly volatility from daily
 # returns, a calculation without a model). Plots.
 #
 # Original code for this chapter:
@@ -53,14 +55,21 @@
 import numpy as np
 import pandas as pd
 import statspai as sp
+from scipy import stats
 from ts_data import read
-from tsfit import Fit, scalars, arch_fit, gjr_fit, arima_fit, ttest_fit, lb
+from tsfit import Fit, scalars, arch_fit, gjr_fit, arima_fit, ttest_fit, lb, named_fit
 
 PARITY_NOTES = {
     k: "same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates "
        "differ by up to 1e-4 (relative) and the numerical-Hessian standard errors by up to 7e-4"
     for k in ["sec4_7_garchm", "sec4_8_egarch", "sec4_9_gjr"]
 }
+PARITY_NOTES.update({
+    k: "same log likelihood to 1e-10 as the Mata maximisation; the likelihood is flat in beta and the asymmetry "
+       "term, so the estimates differ by up to 2e-5 (relative) and the standard errors, from two numerical "
+       "Hessians (StatsPAI's and Mata's optimize), by up to 4e-4"
+    for k in ["sec4_10_aparch", "sec4_10_aparch_d2", "sec4_10_ngarch"]
+})
 
 
 def arch_test(x, m) -> Fit:
@@ -165,6 +174,30 @@ sec4_6_garch_t = arch_fit(g11t)
 print(g11.summary(), g11t.summary(), sep="\n")
 
 # %% [markdown]
+# ### Skewed Student-t innovations
+#
+# ```r
+# m6=garchFit(~1+garch(1,1),data=intc,trace=F,cond.dist='sstd')
+# tt=(0.8717-1)/0.0629; pv=2*pnorm(tt)   # test of skew = 1
+# ```
+#
+# fGarch's `sstd` is the Fernández–Steel skewed t, rescaled to mean 0 and
+# variance 1: `sp.garch(dist="skewt")`, with fGarch's start of the variance
+# recursion (pre-sample ε² and σ² equal to the mean of ε², Stata's
+# convention). Stata's `arch` has no skewed t; the reference maximises the
+# same likelihood with Mata's `optimize()` (`tsml_fit` in
+# [`stata/tsml.do`](stata/tsml.do)). The test of symmetry is the book's
+# `(skew - 1) / se`.
+
+# %%
+g11s = sp.garch(intc, dist="skewt", vce="oim")
+sec4_6_garch_sstd = named_fit(g11s, {"mu": "mu", "omega": "omega", "alpha[1]": "alpha1", "beta[1]": "beta1",
+                                      "nu": "nu", "skew": "skew"})
+tt = (g11s.params["skew"] - 1) / g11s.std_errors["skew"]
+sec4_6_sstd_test = scalars(t=tt, p=2 * stats.norm.cdf(-abs(tt)))
+print(g11s.summary(), sec4_6_sstd_test, sep="\n")
+
+# %% [markdown]
 # Correlation of the two fitted volatility series and the persistence of the
 # Gaussian model.
 
@@ -184,6 +217,27 @@ print(sec4_6_vols)
 # %%
 sec4_6_twopass = arima_fit(sp.arima(y ** 2, order=(1, 0, 1), vce="oim"))
 print(sec4_6_twopass)
+
+# %% [markdown]
+# ### IGARCH(1,1): the book's `Igarch`
+#
+# ```r
+# source("Igarch.R"); mm=Igarch(intc)   # include.mean=F, volcnt=F
+# ```
+#
+# With its defaults `Igarch` fits `sigma2_t = beta sigma2_{t-1} + (1 - beta)
+# a2_{t-1}`: no mean and no constant in the variance, which is RiskMetrics
+# (Chapter 7). `sp.garch(model="igarch", mean=False, fixed={"omega": 0})`;
+# Stata: `arch intc, noconstant arch(1) garch(1)` with the constraints
+# `[ARCH]L.arch + [ARCH]L.garch = 1` and `[ARCH]_cons = 0`. Both start the
+# recursion at the mean of a² (the book's script does the same), so the
+# estimates are the book's.
+
+# %%
+ig = sp.garch(intc, model="igarch", mean=False, fixed={"omega": 0}, vce="oim")
+sec4_6_igarch = named_fit(ig, {"alpha[1]": "ARCH_arch1", "beta[1]": "ARCH_garch1"})
+sec4_6_igarch_ll = float(ig.log_likelihood)
+print(ig.summary())
 
 # %% [markdown]
 # ## 4.7 — GARCH-M: Intel returns in percent
@@ -242,6 +296,44 @@ q = lb(zg, [10, 20]).params
 q2 = lb(zg ** 2, [10, 20]).params
 sec4_9_gjr_lb = scalars(Q10=q["Q10"], Q20=q["Q20"], Qsq10=q2["Q10"], Qsq20=q2["Q20"])
 print(gjr.summary(), sec4_9_gjr_lb, sep="\n")
+
+# %% [markdown]
+# ## 4.10 — APARCH and NGARCH of the daily dollar–euro returns in percent
+#
+# ```r
+# m1=garchFit(~1+aparch(1,1),data=eu,trace=F)
+# m2=garchFit(~1+aparch(1,1),data=eu,delta=2,include.delta=F,trace=F)
+# source("Ngarch.R"); m1=Ngarch(eu)
+# ```
+#
+# APARCH: `sigma_t^delta = omega + alpha (|a| - gamma a)^delta + beta
+# sigma_{t-1}^delta`, `sp.garch(model="aparch")`, with the power fixed at 2
+# by `fixed={"delta": 2}`. NGARCH (Engle and Ng): `sigma2_t = omega + alpha
+# (a - theta sigma_{t-1})^2 + beta sigma2_{t-1}`, `sp.garch(model="ngarch")`.
+# Both start the recursion as rugarch does (`presample="rugarch"`: the first
+# `sigma^delta` is the mean of `|a|^delta`).
+#
+# Stata's `arch, aparch()` is not used: its reported log likelihood is not
+# the sum over its own predicted variances (StatsPAI's notes on `sp.garch`),
+# and Stata has no NGARCH. The reference maximises the same likelihoods with
+# Mata's `optimize()` (`tsml_fit` in [`stata/tsml.do`](stata/tsml.do)).
+#
+# How these compare with the book's: fGarch starts its APARCH recursion
+# differently, and the book's `Ngarch` script starts from the variance of
+# the first 40 returns, drops the first observation from the likelihood and
+# stops Nelder–Mead early, so the book's estimates differ in the second or
+# third digit.
+
+# %%
+ap = sp.garch(eu100, model="aparch", presample="rugarch", vce="oim")
+AP = {"mu": "mu", "omega": "omega", "alpha[1]": "alpha1", "gamma[1]": "gamma1", "beta[1]": "beta1"}
+sec4_10_aparch = named_fit(ap, {**AP, "delta": "delta"})
+ap2 = sp.garch(eu100, model="aparch", presample="rugarch", fixed={"delta": 2}, vce="oim")
+sec4_10_aparch_d2 = named_fit(ap2, AP)
+ng = sp.garch(eu100, model="ngarch", presample="rugarch", vce="oim")
+sec4_10_ngarch = named_fit(ng, {"mu": "mu", "omega": "omega", "alpha[1]": "alpha1", "beta[1]": "beta1",
+                                "theta[1]": "theta1"})
+print(ap.summary(), ap2.summary(), ng.summary(), sep="\n")
 
 # %% [markdown]
 # ## 4.11 — GARCH(1,1) of the monthly S&P 500 log returns (`m-sp56710.txt`)

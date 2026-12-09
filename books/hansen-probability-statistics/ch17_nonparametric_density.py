@@ -48,28 +48,29 @@ print(n)
 # hist(w, breaks=br1, freq=FALSE)
 # ```
 # R's `hist` uses right-closed bins (a, b], the first one closed on both
-# sides, and reports the density count / (n × width). The comparison covers
+# sides, and reports the density count / (n × width). StatsPAI 1.48.0 does the
+# same with `sp.histogram(bins=edges, closed="right")`. The comparison covers
 # the bins up to 60 (six of width 10, sixty of width 1); in Stata each is a
 # `count if wage > a & wage <= b`.
 
 
 # %%
-def hist_density(x, width, top=60):
-    edges = np.arange(0, top + width, width, dtype=float)
-    # right-closed bins: the count of x <= b minus the count of x <= a
-    cum = np.searchsorted(np.sort(x), edges, side="right")
-    cum[0] = 0  # the first bin also takes x == 0
-    return np.diff(cum) / (len(x) * width)
+def hist_density(width, top=60):
+    # right-closed bins (a, b], the first one closed on both sides, as R's hist;
+    # the edges must cover all the data, and the comparison keeps the bins up to `top`
+    edges = np.arange(0, np.ceil(w.max() / width) * width + width, width, dtype=float)
+    h = sp.histogram(d, "wage", bins=edges, closed="right")
+    return h.density[: int(top / width)]
 
 
-h10, h1 = hist_density(w, 10), hist_density(w, 1)
+h10, h1 = hist_density(10), hist_density(1)
 ex17_1_hist10 = series(h10, "f")
 ex17_1_hist1 = series(h1, "f")
 print(h10.round(5))
 
 fig, axes = plt.subplots(1, 2, figsize=(9, 3))
 for ax, width in zip(axes, (10, 1)):
-    ax.bar(np.arange(0, 60, width) + width / 2, hist_density(w, width), width=width, edgecolor="k")
+    ax.bar(np.arange(0, 60, width) + width / 2, hist_density(width), width=width, edgecolor="k")
     ax.set_xlabel("wage")
 plt.show()
 

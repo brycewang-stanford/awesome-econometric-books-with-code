@@ -23,19 +23,20 @@
 # bootstrap noise. (The authors' loop also skips the Cobb–Douglas refit in
 # draw 140 and reuses draw 139's estimate; that quirk is not copied.)
 #
-# The CES surface is extremely flat: its least-squares minimum (SSR 588.47)
-# is at δ = 1 − 2·10⁻⁸ and ρ ≈ 16.2, on the edge of the parameter space.
-# From the same start Stata's `nl` stops at a local minimum with ρ < 0
-# (SSR 930.64) and `sp.nls` stops on the ridge before the minimum (SSR
-# 591.40), so the CES row differs (❌) for reasons on both sides; see the
-# notes on StatsPAI.
+# The CES surface is extremely flat: its least-squares minimum (SSR
+# 588.469) is at δ = 1 − 2·10⁻⁸ and ρ ≈ 16.5, on the edge of the
+# parameter space, where ρ is barely determined. From the same start
+# StatsPAI 1.48.0's `sp.nls` gets to that minimum (SSR 588.469, ρ = 16.47)
+# and warns that it has not converged by R's criterion (relative offset
+# 7·10⁻⁴); Stata's `nl` stops at a local minimum with ρ < 0 (SSR 930.64).
+# The CES row therefore differs (❌) because of Stata.
 #
 # **Not covered:** the nonparametric regressions of the chapter
 # (local-constant, local-linear and local-quadratic least squares in two
 # regressors, with LSCV and AICc bandwidths, their gradients, shares,
 # returns to scale and bootstrap standard errors, Tables 5.4, 5.5 and 5.7)
-# — StatsPAI has no multivariate kernel regression and no LSCV/AICc
-# bandwidth selector; the counterfactual estimates (`*.counter`) for the
+# — StatsPAI has no kernel regression in several regressors (its
+# `sp.lpoly` CV and AICc bandwidths are for one regressor); the counterfactual estimates (`*.counter`) for the
 # same reason; the CES shares and their bootstrap (the CES fit is not
 # stable, see below); the figures.
 #
@@ -89,9 +90,9 @@ print("warnings:", [str(w.message)[:120] for w in caught])
 ex5_2_ces_ssr = float(ex5_2_ces.diagnostics["Residual SS"])
 print("residual sum of squares", ex5_2_ces_ssr)
 PARITY_NOTES["ex5_2_ces"] = (
-    "neither program reaches the least-squares minimum (SSR 588.47 at delta = 1 - 2e-8, rho = 16.19, "
-    "found with scipy least_squares): from the same start Stata's nl stops at a local minimum with "
-    "rho = -3.92 (SSR 930.64), sp.nls stops on the flat ridge at rho = 10.65 (SSR 591.40) without a warning")
+    "Stata stops short: from the same start Stata's nl stops at a local minimum with rho = -3.92 "
+    "(SSR 930.64); StatsPAI 1.48.0's sp.nls reaches the least-squares minimum on the flat ridge "
+    "(SSR 588.469, delta = 1 - 2e-8, rho = 16.47) and warns that it has not converged (relative offset 7e-4)")
 PARITY_NOTES["ex5_2_ces_ssr"] = PARITY_NOTES["ex5_2_ces"]
 
 # %% [markdown]

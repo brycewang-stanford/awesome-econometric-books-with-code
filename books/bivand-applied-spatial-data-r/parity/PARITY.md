@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**51 ✅ · 3 ⚠️ · 1 ❌ · 2 🎲**
+**63 ✅ · 3 ⚠️ · 1 ❌ · 2 🎲**
 
 ## ch04_import_export
 
@@ -54,6 +54,8 @@ relative differences over the terms of the example (constant included).
 | `ex9_12_lmmoran` | Fit | 2 | 3.7e-14 | 0 |  | ✅ |  |
 | `ex9_13_sar_B` | Fit | 4 | 3.7e-08 | 1.9e-08 | 281 | ✅ |  |
 | `ex9_13_sar_B_lambda` | Fit | 1 | 8.9e-08 | 1.3e-08 |  | ✅ |  |
+| `ex9_13_sar_B_oim` | Fit | 4 | 3.7e-08 | 7.0e-08 | 281 | ✅ |  |
+| `ex9_13_sar_B_oim_lambda` | Fit | 1 | 8.9e-08 | 3.7e-09 |  | ✅ |  |
 | `ex9_13b_lr` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |
 | `ex9_14_wols` | EconometricResults | 4 | 6.0e-15 | 1.9e-15 | 281 | ✅ |  |
 | `ex9_14b_lmmoranw` | Fit | 2 | 4.5e-14 | 0 |  | ✅ |  |
@@ -62,20 +64,30 @@ relative differences over the terms of the example (constant included).
 | `ex9_20_lmtests` | Fit | 5 | 6.3e-14 | 0 |  | ✅ |  |
 | `ex9_21_lag` | Fit | 4 | 3.5e-08 | 1.5e-09 | 281 | ✅ |  |
 | `ex9_21_lag_rho` | Fit | 1 | 9.9e-08 | 1.2e-08 |  | ✅ |  |
+| `ex9_21_lag_oim` | Fit | 4 | 3.5e-08 | 2.2e-08 | 281 | ✅ |  |
+| `ex9_21_lag_oim_rho` | Fit | 1 | 9.9e-08 | 9.7e-10 |  | ✅ |  |
 | `ex9_21b_bplag` | scalar | 1 | 1.8e-08 |  |  | ✅ |  |
 | `ex9_22_mixed` | Fit | 7 | 4.6e-07 | 9.4e-10 | 281 | ✅ |  |
 | `ex9_22_mixed_rho` | Fit | 1 | 6.5e-08 | 5.6e-09 |  | ✅ |  |
+| `ex9_22_mixed_oim` | Fit | 7 | 4.6e-07 | 6.5e-07 | 281 | ✅ |  |
+| `ex9_22_mixed_oim_rho` | Fit | 1 | 6.5e-08 | 7.2e-08 |  | ✅ |  |
 | `ex9_22b_lr` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_23_impacts` | Fit | 9 | 2.4e-08 | 0 |  | ✅ |  |
 | `ex9_24_err` | Fit | 4 | 7.2e-09 | 5.3e-09 | 281 | ✅ |  |
 | `ex9_24_err_lambda` | Fit | 1 | 2.4e-08 | 2.9e-09 |  | ✅ |  |
+| `ex9_24_err_oim` | Fit | 4 | 7.2e-09 | 9.4e-08 | 281 | ✅ |  |
+| `ex9_24_err_oim_lambda` | Fit | 1 | 2.4e-08 | 2.0e-09 |  | ✅ |  |
 | `ex9_24b_lr` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_25_emixed` | Fit | 7 | 6.8e-08 | 1.2e-07 | 281 | ✅ |  |
 | `ex9_25_emixed_lambda` | Fit | 1 | 1.3e-07 | 2.1e-08 |  | ✅ |  |
-| `ex9_26_gmlag` | Fit | 4 | 4.0e-14 | 9.0e-03 | 281 | ⚠️ | estimates identical; s.e. larger by sqrt(n/(n-k)) = sqrt(281/276) = 1.009: sp.sar_gmm divides sigma^2 by n - k, as spatialreg::stsls (the book: rho s.e. 0.16758), Stata's gs2sls by n |
-| `ex9_26_gmlag_rho` | Fit | 1 | 2.0e-15 | 9.0e-03 |  | ⚠️ | as ex9_26_gmlag: s.e. scaled by sqrt(n/(n-k)) |
-| `ex9_27_gmerr` | Fit | 4 | 7.9e-03 | 5.9e-03 | 281 | ⚠️ | different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM, spatialreg::GMerrorsar (the book; StatsPAI equals it to 1e-6: lambda 0.193913); Stata's gs2sls errorlag() is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040) |
-| `ex9_27_gmerr_lambda` | Fit | 1 | 1.2e-01 | 0 |  | ❌ | lambda 0.19391 (StatsPAI = GMerrorsar, the book) vs 0.22004 (Stata gs2sls); see ex9_27_gmerr. sp.sem_gmm 1.47.0 gives no s.e. for lambda (NaN), so none is compared |
+| `ex9_26_gmlag` | Fit | 4 | 4.0e-14 | 9.0e-03 | 281 | ⚠️ | estimates identical; s.e. larger by sqrt(n/(n-k)) = sqrt(281/276) = 1.009: sp.sar_gmm divides sigma^2 by n - k, as spatialreg::stsls (the book: rho s.e. 0.16758), Stata's gs2sls by n; with sig2n_k=False (ex9_26_gmlag_n) they match |
+| `ex9_26_gmlag_rho` | Fit | 1 | 2.0e-15 | 9.0e-03 |  | ⚠️ | as ex9_26_gmlag: s.e. scaled by sqrt(n/(n-k)); ex9_26_gmlag_n (sig2n_k=False) matches |
+| `ex9_26_gmlag_n` | Fit | 4 | 4.0e-14 | 1.4e-14 | 281 | ✅ |  |
+| `ex9_26_gmlag_n_rho` | Fit | 1 | 2.0e-15 | 0 |  | ✅ |  |
+| `ex9_27_gmerr` | Fit | 4 | 7.9e-03 | 5.9e-03 | 281 | ⚠️ | different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM, spatialreg::GMerrorsar (the book; StatsPAI equals it to 1e-6: lambda 0.193913); Stata's gs2sls errorlag() is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040), which sp.sem_gmm(method='gs2sls') reproduces in ex9_27_gs2sls |
+| `ex9_27_gmerr_lambda` | Fit | 1 | 1.2e-01 | 0 |  | ❌ | lambda 0.19391 (StatsPAI = GMerrorsar, the book) vs 0.22004 (Stata gs2sls); see ex9_27_gmerr; ex9_27_gs2sls_lambda, sp.sem_gmm(method='gs2sls'), matches Stata |
+| `ex9_27_gs2sls` | Fit | 4 | 2.3e-06 | 1.7e-06 | 281 | ✅ |  |
+| `ex9_27_gs2sls_lambda` | Fit | 1 | 1.8e-05 | 1.5e-06 |  | ✅ |  |
 | `ex9_30_pois` | GLMResults | 4 | 8.9e-10 | 1.4e-10 | 281 | ✅ |  |
 | `ex9_30b_dev` | Fit | 2 | 4.0e-16 | 0 |  | ✅ |  |
 

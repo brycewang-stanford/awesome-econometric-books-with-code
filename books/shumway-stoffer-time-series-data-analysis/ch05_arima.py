@@ -22,7 +22,8 @@
 # | `sarima(x, p,d,q, P,D,Q,S)` | `arima x, arima(p,d,q) sarima(P,D,Q,S)` | `sp.arima(x, order=..., seasonal_order=...)` |
 # | `sarima(y, p,0,q, xreg=X)` | `arima y X, arima(p,0,q)` | `sp.arima(y, order=..., exog=X)` |
 # | `sarima.for(x, h, ...)` | `predict, y dynamic()` and the $\psi$-weights | `.forecast(h)` |
-# | `HoltWinters(x, beta=FALSE, gamma=FALSE)` | `tssmooth exponential` | `sp.ets(x, "ANN")` |
+# | `HoltWinters(x, beta=FALSE, gamma=FALSE)` | `tssmooth exponential, s0(x1)` | `sp.tssmooth(x, method="exponential", s0=x1)` |
+# | `ARMAtoMA`, `ARMAacf(..., pacf=)` | `arima` with the coefficients fixed by `constraint`, then `irf` ([`stata/parmaw.ado`](stata/parmaw.ado), see Chapter 4) | `sp.arma_to_ma`, `sp.arma_acf` |
 # | `acf2(x, H)` | `corrgram`, `pac x, yw` | `sp.corrgram(x, lags=H, pac="yw")` |
 #
 # `sarima` includes a constant (a drift after one difference) unless
@@ -36,10 +37,7 @@
 # fitted model in the do-file (Stata's `predict, mse` gives the MSE of the
 # differenced series).
 #
-# **Not covered.** The $\psi$-weights printed with `ARMAtoMA` (Examples 5.3,
-# 5.4 and 5.6) and the theoretical seasonal ACF/PACF (`ARMAacf`, Examples
-# 5.11 and 5.12): StatsPAI 1.47 has no function for them. The STL "seasonal
-# persistence" picture (Stata has no STL).
+# **Not covered.** The STL "seasonal persistence" picture (Stata has no STL).
 #
 # Original code for this chapter:
 # [`Rcode.md`, Chapter 5](original/Rcode.md#L810-L1038)
@@ -55,9 +53,8 @@ from tsda_data import series, sim_path
 from tsdafit import Fit, acf_fit, arima_fit, scalars, vector
 
 PARITY_NOTES = {
-    "ex5_5": "different definitions: sp.ets estimates the initial level with alpha by maximum likelihood; "
-             "HoltWinters (and Stata's tssmooth exponential with s0 = x1) fix the initial level at x1 "
-             "and choose alpha by the one-step sum of squares; sp.ets cannot fix the initial level",
+    "ex5_5": "Stata's search for alpha stops at .3317292; sp.tssmooth's .3317013 is the minimiser of the "
+             "one-step sum of squares to 1e-8 (sum of squares 1.4e-7 lower), hence the 8e-5 difference",
 }
 
 
@@ -98,6 +95,28 @@ ex5_2 = arima_fit(sp.arima(lv, order=(0, 1, 1), trend="n"), lost=1)
 print(ex5_2.summary())
 
 # %% [markdown]
+# ## Example 5.3 — The ψ-weights of a random walk
+#
+# ```r
+# ARMAtoMA(ar=1, ma=0, 20) # psi-weights for rw
+# ```
+
+# %%
+ex5_3_psi = vector("psi", sp.arma_to_ma(ar=1, lag_max=20))
+print(ex5_3_psi.params.to_numpy())
+
+# %% [markdown]
+# ## Example 5.4 — ψ-weights of an AR(2) with a unit root ("ain't no AR(2)")
+#
+# ```r
+# round( ARMAtoMA(ar=c(1.9,-.9), ma=0, 60), 1 )
+# ```
+
+# %%
+ex5_4_psi = vector("psi", sp.arma_to_ma(ar=[1.9, -.9], lag_max=60))
+print(ex5_4_psi.params.round(1).to_numpy())
+
+# %% [markdown]
 # ## Example 5.4 — Forecasting an ARIMA(1,1,0)
 #
 # ```r
@@ -130,16 +149,19 @@ print(ex5_4.summary())
 # (x.ima = HoltWinters(x, beta=FALSE, gamma=FALSE))
 # ```
 # `HoltWinters` starts the level at $x_1$ and chooses $\alpha$ by the sum of
-# squared one-step errors; Stata's `tssmooth exponential` with `s0(x1)` does
-# the same. `sp.ets` estimates the initial level with $\alpha$ by maximum
-# likelihood and gives another $\alpha$ (see the notes).
+# squared one-step errors; `sp.tssmooth(method="exponential", s0=x1)` and
+# Stata's `tssmooth exponential` with `s0(x1)` do the same. (`sp.ets("ANN")`
+# would estimate the initial level with $\alpha$ by maximum likelihood, a
+# different estimator.)
 
 # %%
 rng = np.random.default_rng(666)
 e = rng.standard_normal(151)
 x55 = np.cumsum(e[1:] - .8 * e[:-1])[50:]
 save("ex5_5", x=x55)
-ex5_5 = scalars(a=sp.ets(x55, "ANN").params["alpha"])   # "alpha" is a name compare.py skips
+ewma = sp.tssmooth(x55, method="exponential", s0=x55[0])
+ex5_5 = scalars(a=ewma.params["alpha"])   # "alpha" is a name compare.py skips
+print(ewma.summary())
 print(ex5_5.params)
 
 # %% [markdown]
@@ -162,6 +184,54 @@ fit_ar1 = sp.arima(dlg, order=(1, 0, 0))
 ex5_6_ma2 = arima_fit(fit_ma2)
 ex5_6_ar1 = arima_fit(fit_ar1)
 print(ex5_6_ma2.summary(), ex5_6_ar1.summary(), sep="\n")
+
+# %% [markdown]
+# The ψ-weights of the AR(1) (the book rounds φ̂ to .35):
+#
+# ```r
+# round( ARMAtoMA(ar=.35, ma=0, 10), 3)
+# ```
+
+# %%
+ex5_6_psi = vector("psi", sp.arma_to_ma(ar=.35, lag_max=10))
+print(ex5_6_psi.params.round(3).to_numpy())
+
+# %% [markdown]
+# ## Example 5.11 — ACF and PACF of a seasonal AR(1)
+#
+# ```r
+# phi  = c(rep(0,11),.95)
+# ACF  = ARMAacf(ar=phi, ma=0, 100)
+# PACF = ARMAacf(ar=phi, ma=0, 100, pacf=TRUE)
+# ```
+# The PACF is .95 at lag 12 and zero elsewhere; beyond lag 23 the zeros come
+# out as rounding noise (1e-15 in StatsPAI, 5e-14 in Stata), so lags 1–23
+# are compared.
+
+# %%
+phi511 = [0] * 11 + [.95]
+ex5_11_acf = vector("acf", sp.arma_acf(ar=phi511, lag_max=100).iloc[1:])
+ex5_11_pacf = vector("pacf", sp.arma_acf(ar=phi511, lag_max=100, pacf=True).iloc[:23])
+print(ex5_11_acf.params[ex5_11_acf.params != 0].round(3).to_dict())
+
+# %% [markdown]
+# ## Example 5.12 — ACF and PACF of a mixed seasonal model
+#
+# ```r
+# phi = c(rep(0,11),.8)
+# ACF = ARMAacf(ar=phi, ma=-.5, 50)[-1]
+# PACF = ARMAacf(ar=phi, ma=-.5, 50, pacf=TRUE)
+# ```
+# The PACF halves at each lag and is below 4e-8 after lag 36; there the
+# two Durbin–Levinson recursions differ by rounding (6e-16, absolute), which
+# is a large relative difference, so lags 1–36 of the PACF are compared.
+
+# %%
+phi512 = [0] * 11 + [.8]
+ex5_12_model_acf = vector("acf", sp.arma_acf(ar=phi512, ma=-.5, lag_max=50).iloc[1:])
+pacf512 = sp.arma_acf(ar=phi512, ma=-.5, lag_max=50, pacf=True)
+ex5_12_model_pacf = vector("pacf", pacf512.iloc[:36])
+print(ex5_12_model_acf.params.round(3).head(14).to_dict())
 
 # %% [markdown]
 # ## Example 5.7 — Overfitting: MA(3) and AR(2)

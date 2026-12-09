@@ -1,7 +1,8 @@
 * Clarke, Applied Microeconometrics, Chapter 8 -- QTEs and MTEs (ch08.do)
-* The author's Stata code. Left out: graphs, the lprobust extrapolation
-* and the mtefe estimates (no StatsPAI counterpart), and the f(P|X)
-* surface; results are exported for tools/compare.py.
+* The author's Stata code. Left out: graphs, the mtefe estimates (no
+* StatsPAI counterpart) and the f(P|X) surface; results are exported for
+* tools/compare.py. Needs lprobust (nprobust, net install from
+* https://raw.githubusercontent.com/nppackages/nprobust/master/stata).
 clear all
 do cl_setup.do
 parity_open ch08
@@ -93,6 +94,55 @@ collapse (first) bin, by(cut)
 mkmat bin, matrix(BINS)
 pvec ex8_3_bins b BINS
 restore
+
+* -- extrapolating the effect away from the cut-off (lprobust)
+gen c0 = 40.75 in 1
+lprobust spadies_any sisben_score if sisben_area==3&sisben_score < 40.75, eval(c0)
+matrix R0 = e(Result)
+local mu_0_l_l = e(Result)[1,5]
+local v_0_l_l = e(Result)[1,8]^2
+gen c1 = 50 in 1
+lprobust spadies_any sisben_score if sisben_area==3&sisben_score >= 40.75, eval(c1)
+matrix R1 = e(Result)
+local mu_1_l_x = e(Result)[1,5]
+local v_1_l_x = e(Result)[1,8]^2
+generate c2 = 40.75 in 1
+replace  c2 = 50    in 2
+lprobust spadies_any sisben_score if sisben_area==1&sisben_score < 57.21, eval(c2) covgrid bwselect("mse-dpi")
+matrix R2 = e(Result)
+local mu_0_h_l = e(Result)[1,5]
+local mu_0_h_x = e(Result)[2,5]
+local v_0_h_l  = e(Result)[1,8]^2
+local v_0_h_x  = e(Result)[2,8]^2
+local cov      = e(cov_rb)[2,1]
+* h, N, tau_us, tau_bc, se_us, se_rb of each point, in the order of the Python table
+matrix LP = (R0[1,2..8] \ R1[1,2..8] \ R2[1..2,2..8])
+matrix LP = (LP[1...,1], LP[1...,3..7])
+pvec ex8_3_lprobust r LP
+local effect = `mu_1_l_x'-(`mu_0_h_x'+`mu_0_l_l'-`mu_0_h_l')
+local variance = `v_0_l_l'+`v_1_l_x'+`v_0_h_l'+`v_0_h_x'-2*`cov'
+pnum ex8_3_extrap50 effect `effect' variance `variance'
+local j = 0
+foreach num of numlist 41(0.8)57.2 {
+    qui lprobust spadies_any sisben_score if sisben_area==3&sisben_score < 40.75, eval(c0)
+    local mu_0_l_l = e(Result)[1,5]
+    local v_0_l_l = e(Result)[1,8]^2
+    qui replace c1 = `num' in 1
+    qui lprobust spadies_any sisben_score if sisben_area==3&sisben_score >= 40.75, eval(c1)
+    local mu_1_l_x = e(Result)[1,5]
+    local v_1_l_x = e(Result)[1,8]^2
+    qui replace  c2 = `num' in 2
+    qui lprobust spadies_any sisben_score if sisben_area==1&sisben_score < 57.21, eval(c2) covgrid bwselect("mse-dpi")
+    local mu_0_h_l = e(Result)[1,5]
+    local mu_0_h_x = e(Result)[2,5]
+    local v_0_h_l  = e(Result)[1,8]^2
+    local v_0_h_x  = e(Result)[2,8]^2
+    local cov      = e(cov_rb)[2,1]
+    local effect =  `mu_1_l_x'-(`mu_0_h_x'+`mu_0_l_l'-`mu_0_h_l')
+    local variance = `v_0_l_l'+`v_1_l_x'+`v_0_h_l'+`v_0_h_x'-2*`cov'
+    local ++j
+    file write pfile "ex8_3_extrap,x`j'," %21.0g (`effect') "," %21.0g (sqrt(`variance')) _n
+}
 
 * -- Carneiro et al. (2017)
 use "$cl/Carneiro_et_al_2017.dta", clear

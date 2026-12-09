@@ -26,7 +26,7 @@ import pandas as pd
 import scipy.stats as stats
 import statspai as sp
 from bm_data import webuse
-from bmfit import Fit, avg_elasticity, lc, mg, ordered, scalars, summ, test_dict, tst, vec
+from bmfit import Fit, lc, mg, ordered, scalars, summ, test_dict, tst, vec
 
 # Stata's varlist order of the main model: ttl_exp tenure grade i.(race south smsa union)
 MAIN = ["ttl_exp", "tenure", "grade", "C(race)", "C(south)", "C(smsa)", "C(union)"]
@@ -136,26 +136,14 @@ ex4_16 = test_dict(sp.test(m1, "grade = 10*tenure"))
 print(ex4_13.params.round(4).to_dict(), ex4_15.params.round(4).to_dict(), ex4_15_lc.params.to_dict())
 
 # %% [markdown]
-# **Constrained least squares.** StatsPAI has no `cnsreg`. A linear
-# constraint can be imposed by substitution: with `smsa = 0.7 - south`, the
-# model becomes the regression of `wage - 0.7 smsa` on `south - smsa` and the
-# other regressors, with the same residuals and degrees of freedom as
-# `cnsreg`. The coefficient of `smsa` is `0.7 - b[south]`, with the standard
-# error of `b[south]`.
+# **Constrained least squares.** `sp.cnsreg` imposes the linear constraint
+# `south + smsa = 0.7` (Stata `constraint` + `cnsreg`).
 
 # %%
 # Stata: constraint def 1 1.south + 1.smsa = 0.7; cnsreg wage ..., constraints(1)
-c = nlsw.copy()
-c["wage_c"] = c["wage"] - 0.7 * c["smsa"]
-c["south_smsa"] = c["south"] - c["smsa"]
-cns = sp.regress("wage_c ~ ttl_exp + tenure + grade + C(race) + south_smsa + C(union)", data=c)
-b, se = cns.params.copy(), cns.std_errors.copy()
-smsa_b = 0.7 - b["south_smsa"]
-names = ["ttl_exp", "tenure", "grade", "C(race)[T.2.0]", "C(race)[T.3.0]", "south_smsa",
-         "smsa", "C(union)[T.1.0]", "Intercept"]
-b["smsa"], se["smsa"] = smsa_b, se["south_smsa"]
-ex4_17 = Fit(b[names], se[names], int(cns.nobs))
-print(pd.DataFrame({"b": b[names], "se": se[names]}).rename(index={"south_smsa": "south"}))
+cns = sp.cnsreg(f_main, nlsw, "C(south)[T.1.0] + C(smsa)[T.1.0] = 0.7")
+ex4_17 = ordered(cns, *MAIN)
+print(cns.summary())
 
 # %%
 # Stata: test 2.race 3.race / testparm i.race / test (2.race 3.race) (grade = 10 * tenure)
@@ -173,35 +161,16 @@ print(ex4_20.params.to_dict(), ex4_21.params.to_dict(), nl["estimate"], nl["se"]
 # %% [markdown]
 # **Non-nested models.** The user-written `nnest` (Impavido) reports the
 # Davidson–MacKinnon J test and the Cox–Pesaran test of two non-nested
-# models. StatsPAI has neither; both are a few auxiliary regressions,
-# written out below as `nnest.ado` computes them on the common sample.
+# models on their common sample: `sp.nnest`.
 
 # %%
 # Stata: quietly regress wage ttl_exp tenure grade south smsa union; nnest hours tenure grade union
 x1 = ["ttl_exp", "tenure", "grade", "south", "smsa", "union"]
 x2 = ["hours", "tenure", "grade", "union"]
-nn = nlsw.dropna(subset=["wage"] + x1 + x2).copy()
-r1 = sp.regress("wage ~ " + " + ".join(x1), data=nn)
-r2 = sp.regress("wage ~ " + " + ".join(x2), data=nn)
-nn["yhat1"], nn["yhat2"] = r1.fitted_values(), r2.fitted_values()
-N = len(nn)
-s2m1, s2m2 = r1.data_info["rss"] / N, r2.data_info["rss"] / N
-J_m1 = sp.regress("wage ~ " + " + ".join(x1) + " + yhat2", data=nn).tvalues["yhat2"]
-J_m2 = sp.regress("wage ~ " + " + ".join(x2) + " + yhat1", data=nn).tvalues["yhat1"]
-
-
-def cox(yhat_own, x_own, x_other, s2_own, s2_other):
-    aux = sp.regress(f"{yhat_own} ~ " + " + ".join(x_other), data=nn)
-    s2_cross = s2_own + aux.data_info["rss"] / N
-    nn["_u"] = aux.residuals()
-    aux2 = sp.regress("_u ~ " + " + ".join(x_own), data=nn)
-    c12 = N / 2 * np.log(s2_other / s2_cross)
-    return c12 / np.sqrt(s2_own * aux2.data_info["rss"] / s2_cross ** 2)
-
-
-ex4_22 = scalars(J_m1=J_m1, J_m2=J_m2, cox_m1=cox("yhat1", x1, x2, s2m1, s2m2),
-                 cox_m2=cox("yhat2", x2, x1, s2m2, s2m1), n=N)
-print(ex4_22.params.round(4))
+nt = sp.nnest("wage ~ " + " + ".join(x1), "wage ~ " + " + ".join(x2), nlsw)
+st = nt["statistic"].to_numpy()
+ex4_22 = scalars(J_m1=st[0], J_m2=st[1], cox_m1=st[2], cox_m2=st[3], n=nt.attrs["n"])
+print(nt)
 
 # %% [markdown]
 # ## Prediction intervals
@@ -285,16 +254,14 @@ ex4_32_test = test_dict(sp.test(m3, "C(union)[T.1.0]:ttl_exp = 0"))
 print(over_u)
 
 # %% [markdown]
-# **Elasticities.** `sp.margins` has no `eyex()`. The average elasticity
-# is the mean over the sample of `(dŷ/dx) · x / ŷ`; its standard error
-# comes from the delta method with the gradient taken numerically, as
-# Stata's `margins` does (`avg_elasticity` in [`bmfit.py`](bmfit.py)).
+# **Elasticities.** `sp.margins(..., slope="eyex")`: the sample mean of
+# `(dŷ/dx) · x / ŷ`, with delta-method standard errors, as Stata's
+# `margins, eyex()`.
 
 # %%
 # Stata: margins, eyex(ttl_exp tenure grade)
-el = pd.DataFrame([avg_elasticity(m3, nlsw, v) for v in ["ttl_exp", "tenure", "grade"]],
-                  index=["ttl_exp", "tenure", "grade"], columns=["eyex", "se"])
-ex4_33 = mg(el, "eyex")
+el = sp.margins(m3, nlsw, variables=["ttl_exp", "tenure", "grade"], slope="eyex")
+ex4_33 = mg(el, "ey/ex")
 print(el)
 
 # %%
@@ -313,9 +280,6 @@ print(over_iu[["industry", "union", "dy/dx", "se"]].round(4).to_string(index=Fal
 
 # %%
 PARITY_NOTES = {
-    "ex4_17": "cnsreg by substitution (smsa = 0.7 - south); `south` is the coefficient of south - smsa",
     "ex4_21": "testnl as the Wald test of sp.nlcom(ttl_exp*grade - 0.1)",
-    "ex4_22": "nnest's J and Cox-Pesaran statistics from auxiliary sp.regress fits",
     "ex4_32_test": "test 0.union == 1.union after margins, post: the interaction coefficient's test",
-    "ex4_33": "margins, eyex(): delta method by hand (sp.margins has no elasticities)",
 }

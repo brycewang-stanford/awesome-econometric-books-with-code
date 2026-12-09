@@ -130,18 +130,19 @@ sec5_3_pois_ll = rd_pois.diagnostics["Log-Likelihood"]
 print(rd_pois.summary())
 
 # %% [markdown]
-# `dispersiontest()`: the Cameron–Trivedi auxiliary regressions of
-# `((y - mu)^2 - y) / mu` on a constant (`trafo = 1`) and on `mu` without a
-# constant (`trafo = 2`). `sp.poisson` reports the second.
+# `dispersiontest()`: the Cameron–Trivedi test, `sp.dispersiontest`
+# (R AER's). The default (`trafo = NULL`) is the auxiliary regression of
+# `((y - mu)^2 - y) / mu` on a constant; `trafo = 2` regresses it on `mu`
+# without a constant. Stata has no command for it: the same auxiliary
+# regressions with `regress`. `sp.poisson` also reports the second.
 
 # %%
 mu = np.asarray(rd_pois.predict())
-aux = pd.DataFrame({"z": ((rd["trips"] - mu) ** 2 - rd["trips"]) / mu, "mu": mu})
-# Stata: regress z ; regress z mu, noconstant
-ct1 = sp.regress("z ~ 1", data=aux)
-ct2 = sp.regress("z ~ 0 + mu", data=aux)
-sec5_3_disp1 = scalars(dispersion=1 + ct1.params.iloc[0], z=ct1.tvalues.iloc[0])
-sec5_3_disp2 = scalars(a=ct2.params.iloc[0], z=ct2.tvalues.iloc[0])
+# Stata: regress z ; regress z mu, noconstant   (z = ((trips - mu)^2 - trips) / mu)
+ct1 = sp.dispersiontest(rd_pois)
+ct2 = sp.dispersiontest(rd_pois, trafo=2)
+sec5_3_disp1 = scalars(dispersion=ct1["estimate"], z=ct1["statistic"])
+sec5_3_disp2 = scalars(a=ct2["estimate"], z=ct2["statistic"])
 print(sec5_3_disp1.params.to_dict(), sec5_3_disp2.params.to_dict())
 print(rd_pois.diagnostics["Overdispersion test (C-T)"], rd_pois.diagnostics["Overdispersion alpha (C-T)"])
 
@@ -156,21 +157,17 @@ print(rd_nb.summary())
 # **Sandwich standard errors.** `sandwich(rd_pois)` has no small-sample
 # factor; Stata's `vce(robust)` multiplies by n/(n - 1), and so does
 # `sp.poisson(robust="robust")`; `robust="hc0"` is the book's. The outer
-# product of gradients (`vcovOPG`) is computed from the scores, as
-# `sp.poisson` has no OPG option.
+# product of gradients (`vcovOPG`) is `sp.poisson(robust="opg")`, Stata's
+# `vce(opg)`.
 
 # %%
 # Stata: poisson ..., vce(robust)
 sec5_3_pois_robust = sp.poisson(f_rd, data=rd, robust="robust")
 sec5_3_pois_hc0 = sp.poisson(f_rd, data=rd, robust="hc0")
-Xm = np.column_stack([np.ones(len(rd)), rd[X].to_numpy()])
-g = Xm * (rd["trips"].to_numpy() - mu)[:, None]
-opg_se = np.sqrt(np.diag(np.linalg.inv(g.T @ g)))
-params = rd_pois.params.copy()
 # Stata: poisson ..., vce(opg)
-sec5_3_pois_opg = Fit(params, pd.Series(opg_se, index=params.index), nobs=rd_pois.nobs)
+sec5_3_pois_opg = sp.poisson(f_rd, data=rd, robust="opg")
 print(pd.DataFrame({"ML": rd_pois.std_errors, "sandwich": sec5_3_pois_hc0.std_errors,
-                    "OPG": opg_se}).round(3).T)
+                    "OPG": sec5_3_pois_opg.std_errors}).round(3).T)
 
 # %%
 # Observed and expected frequencies of 0, ..., 9 trips under the Poisson fit
@@ -196,12 +193,11 @@ sec5_3_zinb_ll = rd_zinb.diagnostics["Log-Likelihood"]
 # %% [markdown]
 # **Hurdle model.** The book's hurdle has a logit for zero versus positive
 # with `quality` and `income`, and a zero-truncated negative binomial for
-# the positive counts with all regressors. The likelihood separates, so the
-# zero hurdle is the logit below. `sp.hurdle` uses the same regressors in
-# both parts, and StatsPAI has no zero-truncated negative binomial of its
-# own, so the book's count part is not reproduced; `sp.hurdle` is checked
-# on the specification it supports, all regressors in both parts (Stata:
-# `logit` plus `tnbreg, ll(0)`).
+# the positive counts with all regressors (R: `hurdle(trips ~ . | quality +
+# income, dist = "negbin")`; StatsPAI: `sp.hurdle(zero=["quality",
+# "income"])`). Stata has no hurdle count command, but the likelihood
+# separates: the zero hurdle is `logit`, the count part `tnbreg, ll(0)` on
+# the positive counts. The logit is also fitted on its own with `sp.logit`.
 
 # %%
 rd["positive"] = (rd["trips"] > 0).astype(float)
@@ -209,6 +205,25 @@ rd["positive"] = (rd["trips"] > 0).astype(float)
 sec5_3_hurdle_zero = sp.logit("positive ~ quality + income", data=rd)
 print(sec5_3_hurdle_zero.params)
 
+# R: hurdle(trips ~ . | quality + income, dist = "negbin")
+rd_hurdle_book = sp.hurdle(data=rd, y="trips", x=X, zero=["quality", "income"], count_model="negbin")
+print(rd_hurdle_book.summary())
+hb, hbs = rd_hurdle_book.params, rd_hurdle_book.std_errors
+zer = ["hurdle_quality", "hurdle_income", "hurdle_const"]
+# Stata: logit positive quality income
+sec5_3_hurdle_book_zero = Fit(hb[zer].rename(lambda v: v.replace("hurdle_", "").replace("const", "_cons")),
+                              hbs[zer].rename(lambda v: v.replace("hurdle_", "").replace("const", "_cons")),
+                              nobs=len(rd))
+cnt = [f"count_{v}" for v in X] + ["count_const", "ln_alpha"]
+# Stata: tnbreg trips quality ... if trips > 0, ll(0)
+sec5_3_hurdle_book_count = Fit(hb[cnt].rename({"count_const": "cons"}), hbs[cnt].rename({"count_const": "cons"}),
+                               nobs=int((rd["trips"] > 0).sum()))
+
+# %% [markdown]
+# The same model with all regressors in both parts (`sp.hurdle` without
+# `zero=`).
+
+# %%
 rd_hurdle = sp.hurdle(data=rd, y="trips", x=X, count_model="negbin")
 print(rd_hurdle.summary())
 
@@ -220,7 +235,6 @@ print(rd_hurdle.summary())
 
 # %%
 hp, hs = rd_hurdle.params, rd_hurdle.std_errors
-cnt = [f"count_{v}" for v in X] + ["count_const", "ln_alpha"]
 # Stata: tnbreg trips quality ... if trips > 0, ll(0)
 sec5_3_hurdle_count = Fit(hp[cnt].rename({"count_const": "cons"}), hs[cnt].rename({"count_const": "cons"}),
                           nobs=int((rd["trips"] > 0).sum()))
@@ -247,16 +261,20 @@ print(sec5_4_tobit2.params)
 # `linearHypothesis(aff_tob, c("age = 0", "occupation = 0"), vcov =
 # sandwich)`: the Wald test with the sandwich covariance. `sandwich()` has
 # no small-sample factor; Stata's `tobit, vce(robust)` multiplies by
-# n/(n - 1), and so does `sp.tobit(vce="robust")`. The joint test is not
-# reproduced: an `sp.tobit` result stores only the standard errors, not
-# their covariance matrix, and `sp.test` refuses a hypothesis on two
-# coefficients without it. The robust standard errors are compared.
+# n/(n - 1), and so does `sp.tobit(vce="robust")`, so the Wald χ² below
+# is the book's times n/(n − 1). Stata's `test` after `tobit` reports
+# F = χ²/2.
 
 # %%
 # Stata: tobit ..., ll(0) vce(robust)
 aff_tob_rob = sp.tobit(Affairs, y="affairs", x=xa, ll=0, vce="robust")
 sec5_4_tobit_robust = aff_tob_rob
 print(aff_tob_rob.std_errors)
+# R: linearHypothesis(aff_tob, c("age = 0", "occupation = 0"), vcov = sandwich)
+# Stata: test age occupation
+lh = sp.test(aff_tob_rob, ["age = 0", "occupation = 0"])
+sec5_4_tobit_lh = scalars(chi2=lh["statistic"])
+print(lh)
 
 # %% [markdown]
 # ## 5.5 Extensions: multinomial and ordered responses
@@ -295,7 +313,8 @@ print(sec5_5_aic.params.to_dict())
 
 # %%
 PARITY_NOTES = {
-    "sec5_3_zinb": "sp.zinb reports converged=False (also with maxiter=2000, tol=1e-10) and stops on a flat "
-                   "ridge of the inflation equation: log likelihoods agree to 1e-9, inflate_quality is "
-                   "-8.39682 vs Stata's -8.39632 (6e-5), its standard error 4.1057 vs 4.1031 (6e-4)",
+    "sec5_3_zinb": "a flat ridge of the inflation equation: both programs report convergence and the log "
+                   "likelihoods agree to 1e-11 (StatsPAI's -721.9513913063 is 8e-9 above Stata's), but "
+                   "inflate_quality is -8.39682 vs Stata's -8.39632 (6e-5) and its standard error 4.1057 vs "
+                   "4.1031 (6e-4)",
 }

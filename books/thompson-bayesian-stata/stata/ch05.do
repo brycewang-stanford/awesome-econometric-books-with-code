@@ -73,4 +73,16 @@ foreach s in mean sd q025 q50 q975 {
     pnum sec5_6_`s' `c_`s''
 }
 
+* Section 5.6: the book's beta-blocker posterior, sampled by bayesmh on the
+* 44 trial arms (llf: binomial log likelihood, risk p_i in the control arm
+* and phi*p_i in the treated arm), one Metropolis block per parameter
+use "$bas/betablocker.dta", clear
+gen study = _n
+reshape long y n, i(study) j(t)
+bayesmh y, likelihood(llf(y*log({p:ibn.study, noconstant}*cond(t == 1, {phi}, 1)) ///
+    + (n-y)*log(1 - {p:}*cond(t == 1, {phi}, 1)))) ///
+    prior({p:}, beta(4, 36)) prior({phi}, gamma(2, 0.5)) block({p:}, split) block({phi}) ///
+    initial({p:} 0.1 {phi} 1) rseed(386719) mcmcsize(50000) burnin(5000)
+pmcmc sec5_6_bayes
+
 parity_close

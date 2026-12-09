@@ -1,6 +1,6 @@
 # Porting plan: Jones, Rice, Bago d'Uva and Balia, *Applied Health Economics* (2nd ed., 2013)
 
-Status: done (2026-12-08). Chapters 2, 3 + 12, 5, 6, 7, 8, 9 and 10 are ported (168 results: 151 ✅ · 6 ⚠️ · 11 ❌; see [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md)). Deviations from this plan: the scripts are named `ch03_costs.py`, `ch07_retirement.py`, `ch08_health_wages.py`, `ch09_panel_probit.py`; the Chapter 3/12 cross-validation has 100 folds (the book's code), not 10; the random-effects probits of Chapters 9 and 10 (`xtprobit`) are not covered (`sp.panel_probit` ran over an hour on one fit and takes no formula for `margins, predict(pu0)`); the sqrt-link gamma GLM does not converge in `sp.glm`. The plan below is kept as written.
+Status: done (2026-12-08; brought up to StatsPAI 1.48.0 on 2026-12-09). Chapters 2, 3 + 12, 5, 6, 7, 8, 9 and 10 are ported (209 results: 176 ✅ · 12 ⚠️ · 21 ❌; see [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md)). Deviations from this plan: the scripts are named `ch03_costs.py`, `ch07_retirement.py`, `ch08_health_wages.py`, `ch09_panel_probit.py`; the Chapter 3/12 cross-validation has 100 folds (the book's code), not 10. With StatsPAI 1.48.0 the random-effects probits (`xtprobit`), `xtcloglog, re` and the parametric lifespan models with delayed entry are compared too. The plan below is kept as written.
 
 **Decision (2026-12-08):** Chapters 4 (SHARE) and 11 (ECHP) are out of scope: their data are released only to registered users.
 

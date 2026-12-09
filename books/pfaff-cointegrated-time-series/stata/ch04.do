@@ -39,6 +39,17 @@ pbeta ex4_3_beta
 foreach x in y1 y2 y3 {
     pex ex4_3_vec_`x', eq(D_`x')
 }
+vecnorm, jbera skewness kurtosis
+foreach m in jb skewness kurtosis {
+    matrix N = r(`m')
+    local tn = cond("`m'"=="jb","jarque-bera","`m'")
+    local c = cond("`m'"=="jb", 1, colnumb(N, "chi2"))
+    local i = 0
+    foreach x in D_y1 D_y2 D_y3 ALL {
+        local ++i
+        pnum ex4_4_norm chi2_`tn'_`x' N[`i',`c']
+    }
+}
 
 * 4.4 forecasts, orthogonalised impulse responses, FEVD
 fcast compute F_, step(10)

@@ -25,15 +25,9 @@
 # | Book's code | StatsPAI | Stata |
 # |---|---|---|
 # | `reg y eligible_round round eligible, cl(locality_identifier)` | `sp.regress(..., cluster="locality_identifier")` | same |
-# | `xtreg y xtenrolled round, fe vce(cluster locality_identifier)` | `sp.panel(d, ..., entity="household_identifier", time=..., method="fe", cluster="locality_identifier")` | same |
+# | `xtreg y xtenrolled round, fe vce(cluster locality_identifier)` | `sp.panel(d, ..., entity="household_identifier", time="round", method="fe", cluster="locality_identifier")` | same |
 # | `reshape wide` + `reg dy dp, cl()` | pandas `pivot` + `sp.regress` | same |
 # | `lm_robust(y ~ round * enrolled, clusters=)` (R) | `sp.regress(..., cluster=..., vce="cr2")` | `regress ..., vce(hc2 clustvar)` |
-#
-# **A workaround.** `sp.panel(..., time="round")` fails ("The column label
-# 'round' is not unique") when the time variable is also a regressor, as
-# in the do-file's `xtreg health_expenditures xtenrolled round, fe`. A copy
-# of `round` named `period` is passed as the time index instead (see the
-# problem report).
 #
 # Original code for this chapter:
 # [`3. IEP Technical Companion Do File.do`, lines 88–119](original/stata/3.%20IEP%20Technical%20Companion%20Do%20File.do#L88-L119),
@@ -81,9 +75,8 @@ print(ex7_2.params["eligible_round"], ex7_2.std_errors["eligible_round"])
 
 # %%
 t["xtenrolled"] = ((t.enrolled == 1) & (t["round"] == 1)).astype(float)
-t["period"] = t["round"]
 ex7_3_fe = sp.panel(t, "health_expenditures ~ xtenrolled + round", entity="household_identifier",
-                    time="period", method="fe", cluster="locality_identifier")
+                    time="round", method="fe", cluster="locality_identifier")
 print(ex7_3_fe.params.to_dict(), ex7_3_fe.std_errors.to_dict(), ex7_3_fe.nobs)
 
 # %% [markdown]

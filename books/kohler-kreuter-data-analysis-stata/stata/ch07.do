@@ -51,6 +51,26 @@ forvalues j = 1/9 {
 mean income, over(sex)
 pex sec7_2_mean_over
 
+* histogram income: the bins, densities and counts of the default histogram
+* (twoway__histogram_gen fills one row per nonempty bin, at its midpoint hx;
+* an empty bin has no row and is 0)
+twoway__histogram_gen income, generate(hd hx) display
+local nb = r(bin)
+local st = r(start)
+local w = r(width)
+pnum sec7_3_hist_income bins `nb' start `st' width `w'
+generate int hbin = round((hx - `st')/`w' + 0.5) if !missing(hx)
+twoway__histogram_gen income, generate(hn hx2) frequency
+forvalues j = 1/`nb' {
+    quietly summarize hd if hbin == `j', meanonly
+    pnum sec7_3_hist_income d`j' cond(r(N)==0,0,r(mean))
+}
+forvalues j = 1/`nb' {
+    quietly summarize hn if hbin == `j', meanonly
+    pnum sec7_3_hist_income n`j' cond(r(N)==0,0,r(mean))
+}
+drop hd hx hn hx2 hbin
+
 * kdensity of log income by sex at a common grid (the authors' denscomp.do)
 generate linc = log(income)
 quietly summarize linc

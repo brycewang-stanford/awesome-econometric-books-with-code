@@ -17,12 +17,12 @@
 # fitted by maximum likelihood with `sp.mixed` (Stata's `mixed`), with
 # level-1 and level-2 predictors, cross-level interactions and random
 # slopes. `sp.mixed` takes a list of columns, not a formula, so dummies
-# and products are built first. Its result has no coefficient covariance
-# matrix, so `sp.lincom`, `sp.test` and `sp.margins` refuse it; the joint
-# tests use the result's own `wald_test`, and the simple slopes come from
-# the same random-intercept model fitted by GLS (`xtreg, re`,
-# `sp.panel(..., method="re")`), which those commands accept. Stata
-# reference run: [`stata/ch15.do`](stata/ch15.do).
+# and products are built first. The joint tests use the result's own
+# `wald_test`, and the simple slopes come from the same random-intercept
+# model fitted by GLS (`xtreg, re`, `sp.panel(..., method="re")`), in the
+# do-file as here. (Since StatsPAI 1.48.0, `sp.lincom`, `sp.test` and
+# `sp.margins` also accept `sp.mixed` results.) Stata reference run:
+# [`stata/ch15.do`](stata/ch15.do).
 #
 # | Stata | StatsPAI |
 # |---|---|
@@ -133,13 +133,11 @@ FLAT = ("the likelihood is nearly flat in the school-level variances (var(_cons)
 PARITY_NOTES = {
     "sec15_2_slope_vc": f"{FLAT}; both programs stop at the same log likelihood "
                         "(-17694.335370 Stata, -17694.335369 StatsPAI) with variances 0.01-0.1% apart.",
-    "sec15_3_mixed": "sp.mixed stops before the maximum: log likelihood -18136.293975 against Stata's "
-                     "-18136.293746 (a StatsPAI problem, see the problem report). Coefficients agree "
-                     "to 3e-4 relative, standard errors to 1e-3.",
-    "sec15_3_mixed_vc": f"{FLAT}; sp.mixed stops early (see sec15_3_mixed) at var(_cons) = 8.28 "
-                        "(Stata 4.92, s.e. 74). With tol=1e-12 it reaches log likelihood -18136.293752 "
-                        "and var(_cons) = 5.20.",
-    "sec15_3_mixed_test": "follows sec15_3_mixed: chi2 11.811 against 11.817.",
+    "sec15_3_mixed_vc": f"{FLAT}; Stata's mixed stops below the maximum (log likelihood -18136.293746, "
+                        "after a non-concave step); sp.mixed reaches -18136.293664 at the boundary where "
+                        "corr(_cons, ses) = 1, with var(_cons) = 3.91 (Stata 4.92, s.e. 74), and reports no "
+                        "standard errors there.",
+    "sec15_3_mixed_test": "follows sec15_3_mixed_vc: chi2 11.819 against 11.817.",
     "sec15_5_mixed_vc": f"{FLAT}; same log likelihood (-18418.816093 Stata, -18418.816091 StatsPAI), "
                         "var(_cons) 372.58 against 372.35 (s.e. 1230).",
 }

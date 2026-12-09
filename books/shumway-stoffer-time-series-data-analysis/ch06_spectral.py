@@ -21,6 +21,7 @@
 # | `lm(x ~ cbind(c1,s1,...))` | `regress x c1 s1 ...` | `sp.regress("x ~ c1 + s1 + ...", coef_only=True)` |
 # | `Mod(fft(x)/sqrt(n))^2` | Mata port of `mvspec` ([`stata/tsda_mvspec.do`](stata/tsda_mvspec.do)), no detrending | `sp.periodogram(x, method="raw", taper=0, detrend="none")` |
 # | `mvspec(x)` (astsa) | the same Mata port | `sp.periodogram(x, method="raw", taper=0, fast=True)` |
+# | `arma.spec(ar=, ma=)` (astsa) | `psdensity, pspectrum` after `arima` with the coefficients fixed by `constraint` ([`stata/parmaw.ado`](stata/parmaw.ado)) | `sp.arma_spectrum(ar=, ma=)` |
 #
 # Stata's `pergram` neither detrends nor pads, so the do-file uses a Mata
 # port of `mvspec` (linear detrending, split cosine taper, padding to a
@@ -28,8 +29,7 @@
 # written for the 5th-edition port. `mvspec`'s spectrum is divided by the
 # series' frequency; so is StatsPAI's here.
 #
-# **Not covered.** The theoretical ARMA spectra of Examples 6.7–6.10
-# (`arma.spec`): StatsPAI 1.47 has no ARMA spectral density. The filters of
+# **Not covered.** The filters of
 # Example 6.12: the 13-term seasonal moving average of the SOI is the one of
 # Example 3.18 (compared there), and its frequency response is a formula
 # with no StatsPAI or Stata function. The plots.
@@ -114,3 +114,23 @@ for c in cols:
     globals()[f"ex6_5_{c}"] = spec_fit(sp.periodogram(fmri1[c].to_numpy(float), method="raw", taper=0, fast=True))
 print({c: float(sp.periodogram(fmri1[c].to_numpy(float), method="raw", taper=0, fast=True)
                 .table.set_index("freq")["spectrum"].idxmax()) for c in cols})
+
+# %% [markdown]
+# ## Examples 6.7, 6.9 and 6.10 — Spectra of white noise, an MA(1) and an AR(2)
+#
+# ```r
+# arma.spec(main="White Noise")
+# arma.spec(ma=.5, main="Moving Average")
+# arma.spec(ar=c(1,-.9), main="Autoregression")
+# ```
+# `arma.spec` evaluates σ²|θ(e^(−2πiν))|² / |φ(e^(−2πiν))|² with σ² = 1 at
+# 500 frequencies ν from 0 to 1/2. Stata's `psdensity, pspectrum` gives
+# σ̂²/(2π) times the same ratio at ω = 2πν; the do-file fixes the ARMA
+# coefficients by `constraint`, multiplies by 2π and divides by σ̂².
+
+# %%
+ex6_7_wn = vector("spec", sp.arma_spectrum()["spectrum"])
+ex6_9_ma = vector("spec", sp.arma_spectrum(ma=.5)["spectrum"])
+spec610 = sp.arma_spectrum(ar=[1, -.9])
+ex6_10_ar = vector("spec", spec610["spectrum"])
+print(f"AR(2) spectrum peaks at frequency {spec610.loc[spec610.spectrum.idxmax(), 'freq']:.3f}")

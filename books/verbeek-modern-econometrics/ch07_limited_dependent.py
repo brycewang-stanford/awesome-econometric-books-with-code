@@ -42,10 +42,7 @@
 # the other ids number the examples in order.
 #
 # **Not covered.** The credit-rating models (the 5th edition's `credit`
-# data with no open copy). The intercept-only ordered probit of the
-# willingness-to-pay data: `sp.oprobit` refuses a model with no regressors
-# (see the notes on StatsPAI); its cut points are shown in closed form
-# below, not compared.
+# data with no open copy).
 #
 # Original code for this chapter:
 # [`negash-r/chapter07.R`](original/negash-r/chapter07.R)
@@ -107,14 +104,14 @@ print(ex7_5.summary())
 
 # %% [markdown]
 # Without regressors (R: `polr(wtp ~ 1, method="probit")`, Stata
-# `oprobit depvar`) the cut points are the normal quantiles of the
-# cumulative shares; `sp.oprobit("depvar ~ 1")` raises an error, so they
-# are computed here in closed form and not compared.
+# `oprobit depvar`) only the cut points are estimated; they are the normal
+# quantiles of the cumulative shares, shown next to the fit as a check.
 
 # %%
+ex7_5_cuts = sp.oprobit("depvar ~ 1", data=wtp)
 shares = wtp["depvar"].value_counts(normalize=True).sort_index().cumsum().iloc[:-1]
-wtp_cuts_closed_form = pd.Series(st.norm.ppf(shares), index=[f"cut{k}" for k in range(1, 4)])
-wtp_cuts_closed_form
+pd.DataFrame({"sp.oprobit": ex7_5_cuts.params.to_numpy(), "se": ex7_5_cuts.std_errors.to_numpy(),
+              "closed form": st.norm.ppf(shares)}, index=ex7_5_cuts.params.index)
 
 # %% [markdown]
 # ## Poisson and negative binomial models for patents

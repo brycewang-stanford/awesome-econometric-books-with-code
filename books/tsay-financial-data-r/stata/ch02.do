@@ -214,6 +214,33 @@ local s1 = r(sum)
 quietly summarize ressq
 psc sec2_9_rsq (`s1'-r(sum))/`s1'
 
+* 2.10 long memory of the absolute daily value-weighted returns: the GPH
+* regression (fracdiff's fdGPH) on the periodogram at the first n^0.5
+* Fourier frequencies, computed in Mata
+import delimited using "$csv/d-ibm3dx7008.csv", clear asdouble
+gen double ew = abs(vwretd)
+gen t = _n
+tsset t
+local n = _N
+local m = floor(sqrt(`n'))
+mata:
+    x = st_data(., "ew"); n = rows(x); m = strtoreal(st_local("m"))
+    tt = (1::n); I = J(m, 1, .); w = J(m, 1, .)
+    for (j = 1; j <= m; j++) {
+        w[j] = 2*pi()*j/n
+        I[j] = (sum(x:*cos(w[j]*tt))^2 + sum(x:*sin(w[j]*tt))^2)/(2*pi()*n)
+    }
+    st_matrix("GPH", (ln(I), ln(4*sin(w/2):^2)))
+end
+preserve
+clear
+svmat double GPH, names(g)
+regress g1 g2
+quietly summarize g2
+local sa = _pi/sqrt(6*r(Var)*(r(N)-1))
+pnum sec2_10_gph d -_b[g2] se_reg _se[g2] se_asy `sa' m e(N)
+restore
+
 * 2.11 back-testing AR(3) and seasonal AR(3) models of real GDP growth
 import delimited using "$csv/q-gdpc96.csv", clear asdouble
 gen double lg = ln(gdp)

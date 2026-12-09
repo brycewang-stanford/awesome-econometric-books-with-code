@@ -1,10 +1,10 @@
 """Stata's tssmooth smoothers, written out in NumPy.
 
-StatsPAI has no counterpart of tssmooth (its sp.ets fits exponential
-smoothing as a state-space model, with the initial states estimated by
-maximum likelihood, not set by Stata's rules). The functions below follow
-the formulas and the start-up rules of [TS] tssmooth; the parity check of
-chapters 3 and 4 compares them with Stata.
+The chapters use sp.tssmooth (StatsPAI 1.48.0), which follows the same
+formulas and start-up rules of [TS] tssmooth. Only `gdp-1.do` in Chapter 4
+still uses `hwinters` from here: on that series the sum of squared errors
+has two local minima in beta, and this bounded search stops at the one
+Stata reports, where sp.tssmooth finds the lower one.
 """
 from __future__ import annotations
 

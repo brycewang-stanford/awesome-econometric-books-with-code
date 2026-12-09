@@ -24,7 +24,7 @@
 # | `MCMCpack::MCMCmnl` (conditional logit) | `sp.clogit` (ML) | `clogit` |
 # | `MCMCpack::MCMCoprobit` | `sp.oprobit` (ML) | `oprobit` |
 # | `glm(family="poisson")` | `sp.poisson` | `poisson` |
-# | `AER::dispersiontest` | by hand from the fit | by hand |
+# | `AER::dispersiontest` | `sp.dispersiontest` | by hand |
 # | `AER::tobit` | `sp.tobit` | `tobit, ll(0)` |
 # | `sampleSelection::selection(method="ml")` | `sp.heckman(method="ml")` | `heckman` |
 #
@@ -201,19 +201,16 @@ print(pd.DataFrame({"P1": sec16_7_pr1.params.to_numpy(), "P2": sec16_7_pr2.param
 #
 # Poisson regression of the total medal count on log population and log
 # GDP, every country-year with data (1,254 observations), and the
-# overdispersion test of `AER::dispersiontest`: with
+# overdispersion test of `AER::dispersiontest` (`sp.dispersiontest`): with
 # `aux = ((y - μ)² - y)/μ`, `z = sqrt(n)·mean(aux)/sd(aux)` and the
-# estimated dispersion `1 + mean(aux)`.
+# estimated dispersion `1 + mean(aux)`; the do-file computes these by hand.
 
 # %%
 oly = read_data("olympics").dropna(subset=["medaltot", "pop", "gdp"]).copy()
 oly["lpop"], oly["lgdp"] = np.log(oly["pop"]), np.log(oly.gdp)
 sec16_8_poisson = sp.poisson("medaltot ~ lpop + lgdp", data=oly)
-bp = sec16_8_poisson.params
-mu = np.exp(cons(bp) + bp["lpop"] * oly.lpop + bp["lgdp"] * oly.lgdp)
-aux = ((oly.medaltot - mu) ** 2 - oly.medaltot) / mu
-z = np.sqrt(len(aux)) * aux.mean() / aux.std(ddof=1)
-sec16_8_disp = scalars(z=z, p=stats.norm.sf(z), dispersion=1 + aux.mean())
+disp = sp.dispersiontest(sec16_8_poisson)
+sec16_8_disp = scalars(z=disp["statistic"], p=disp["pvalue"], dispersion=disp["estimate"])
 print(sec16_8_poisson.summary())
 print(sec16_8_disp.params)
 

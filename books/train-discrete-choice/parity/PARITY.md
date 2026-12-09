@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**37 ✅ · 1 ⚠️ · 2 ❌**
+**37 ✅ · 2 ⚠️ · 2 ❌**
 
 ## ch03_logit
 
@@ -54,6 +54,7 @@ relative differences over the terms of the example (constant included).
 | `ex5_1_ll` | scalar | 1 | 2.5e-05 |  |  | ✅ |  |
 | `ex5_1_cov` | Fit | 6 | 1.2e-02 | 0 |  | ❌ | the covariance of the error differences, from the covariance parameters of ex5_1: Stata's simulation error. |
 | `ex5_3_share` | Fit | 4 | 3.3e-04 | 0 |  | ⚠️ | mean predicted probabilities: Stata's simulation error (3e-4). |
+| `ex5_4_share` | Fit | 4 | 1.4e-03 | 0 |  | ⚠️ | mean predicted probabilities after the car's cost doubles, at the estimates of ex5_1: Stata's simulation error and its unconverged estimates (1.4e-3). |
 
 ## ch06_mixed_logit
 

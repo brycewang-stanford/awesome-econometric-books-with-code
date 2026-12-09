@@ -76,7 +76,12 @@ about 2,700 numbers.
   (Chapter 10), MIDAS with Beta and exponential-Almon weights and the
   mixed-frequency VAR (Chapter 11), the stacked GVAR's generalised
   responses and the Panel VAR (Chapter 13, whose data are simulated inside
-  the script).
+  the script). StatsPAI 1.48.0 added `sp.tvar`, `sp.midas` and
+  `sp.panel_var`, but they are not the book's estimators: `sp.tvar`
+  searches the threshold over the observed values (the book uses a grid of
+  100 points), Stata 18 has no MIDAS command to check `sp.midas` against,
+  and `sp.panel_var` is a GMM panel VAR where the book uses a
+  within-transformation OLS.
 - **Figure scripts** (`Codes_Figures/`: simulated ARMA paths, spurious-
   regression Monte Carlo, prior densities, MCMC convergence plots, the
   Chapter 7 fan-chart companion) draw pictures of simulated processes.

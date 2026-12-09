@@ -11,10 +11,8 @@ The book's 51 R listings, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 109 of 116 results identical, 6 within 1e-2, 1
-differs (all explained; the 6 ⚠️ are one VECM's standard errors, scaled by
-a different small-sample divisor, and the ❌ is one cell of an ARMA AIC
-grid where `sp.arima` keeps the MA part invertible).** Full report:
+**Parity with Stata: 117 of 118 results identical, 1 differs (one cell of
+an ARMA AIC grid where `sp.arima` keeps the MA part invertible).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -37,11 +35,11 @@ read them. So run `python urca_data.py` and the chapter script before
 | 1 | [Univariate analysis of stationary time series](ch01_univariate_stationary.py) | [ipynb](notebooks/ch01_univariate_stationary.ipynb) | [do](stata/ch01.do) | 13 ✅ · 1 ❌ |
 | 2 | [Multivariate analysis of stationary time series (VAR, SVAR)](ch02_var_svar.py) | [ipynb](notebooks/ch02_var_svar.ipynb) | [do](stata/ch02.do) | 20/20 ✅ |
 | 3 | [Non-stationary time series, long memory](ch03_nonstationary.py) | [ipynb](notebooks/ch03_nonstationary.ipynb) | [do](stata/ch03.do) | 5/5 ✅ |
-| 4 | [Cointegration](ch04_cointegration.py) | [ipynb](notebooks/ch04_cointegration.ipynb) | [do](stata/ch04.do) | 14/14 ✅ |
+| 4 | [Cointegration](ch04_cointegration.py) | [ipynb](notebooks/ch04_cointegration.ipynb) | [do](stata/ch04.do) | 15/15 ✅ |
 | 5 | [Testing for the order of integration](ch05_unit_roots.py) | [ipynb](notebooks/ch05_unit_roots.ipynb) | [do](stata/ch05.do) | 13/13 ✅ |
 | 6 | [Further considerations: structural breaks, seasonal unit roots](ch06_breaks_seasonal.py) | [ipynb](notebooks/ch06_breaks_seasonal.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
 | 7 | [Single-equation methods (Engle–Granger)](ch07_single_equation.py) | [ipynb](notebooks/ch07_single_equation.ipynb) | [do](stata/ch07.do) | 9/9 ✅ |
-| 8 | [Multiple-equation methods (Johansen, VECM)](ch08_multiple_equation.py) | [ipynb](notebooks/ch08_multiple_equation.ipynb) | [do](stata/ch08.do) | 33 ✅ · 6 ⚠️ |
+| 8 | [Multiple-equation methods (Johansen, VECM)](ch08_multiple_equation.py) | [ipynb](notebooks/ch08_multiple_equation.ipynb) | [do](stata/ch08.do) | 40/40 ✅ |
 
 **Simulated data.** Listings 1-1, 1-2 and the whole of Chapters 2–4
 draw with R's random numbers, which NumPy cannot reproduce. Here NumPy draws
@@ -52,12 +50,6 @@ the book's.
 
 What the differences are:
 
-- ⚠️ `ex8_2_beta`, `ex8_2_p1`, `ex8_2_p2`, `ex8_2_e12`, `ex8_2_i1`,
-  `ex8_2_i2` (UK PPP/UIP VECM, rank 2): **StatsPAI difference** — estimates
-  and log likelihood match; `sp.vec` divides the residual covariance by
-  T − 8, Stata's `vec` by T − floor(46/5) = T − 9, so every standard error
-  is √(52/51) = 1.0098 times StatsPAI's. In the other VECMs (Canada,
-  Chapter 4) the two divisors happen to coincide.
 - ❌ `ex1_3_aic_p3q2` (AIC of ARMA(3,2) for US unemployment): **StatsPAI
   difference** — Stata's maximum has an MA root on the unit circle (log
   likelihood −44.03); `sp.arima` keeps the MA polynomial invertible and
@@ -66,10 +58,12 @@ What the differences are:
 
 Decisions taken in porting (also stated in each script):
 
-- **The book's UK and Danish models without their dummies.** `ca.jo` is
-  run there with centred seasonal dummies and oil-price dummies;
-  StatsPAI's Johansen functions take no exogenous terms, so Chapter 8 fits
-  the same models without them on both sides (the book's numbers differ).
+- **The book's dummies.** `ca.jo` is run with centred seasonal dummies
+  and oil-price dummies. StatsPAI 1.48.0 takes them (`season=4, exog=`),
+  and listing 8-1's tests are run with them, as in the book; Stata enters
+  the same dummies through `sindicators()`. The restricted UK models and
+  the Danish model are fitted without them on both sides (the book's
+  numbers differ there).
 - **Restricted cointegrating vectors.** Stata's `vec, bconstraints()`
   (switching algorithm) does not converge for two of the book's
   hypotheses (H3.2, H5.2) even after 20 000 iterations; the do-file checks
@@ -90,16 +84,20 @@ Decisions taken in porting (also stated in each script):
 - **auto.arima** (stepwise, AIC) is replaced by the full 16-model AIC grid;
   `sp.arima(auto=True)` picks by AICc and has no `ic=` option.
 
-Not covered (no StatsPAI counterpart; listed in the notes on StatsPAI):
-the ERS point-optimal test and the Schmidt–Phillips tests (Chapter 5);
-the HEGY seasonal unit-root tests (Chapter 6); the Phillips–Ouliaris tests
-(Chapter 7); seasonal and exogenous dummies in Johansen's procedure,
-`bh6lrtest`, the Lütkepohl–Saikkonen–Trenkler test and the structural VECM
-with its impulse responses and FEVD (Chapter 8); the multivariate
-portmanteau and ARCH-LM tests, the fluctuation test and the instantaneous
-causality test of VARs (Chapters 2, 4, 8); the multivariate normality
-test of a VECM in VAR form (Chapter 4); the rescaled-range and GPH
-estimators as functions (Chapter 3 computes them by hand). Also left out:
+Not covered, because Stata has no built-in command to check StatsPAI
+1.48.0 against: the ERS point-optimal test (`sp.unitroot(test="ers")`,
+Chapter 5); the Phillips–Ouliaris tests (`sp.phillips_ouliaris`, Chapter
+7); the multivariate portmanteau and ARCH-LM tests, the fluctuation test
+and the instantaneous causality test of VARs (Chapters 2, 4, 8); the GPH
+estimator (`sp.gph`, Chapter 3). Not covered because StatsPAI 1.48.0 has
+no counterpart: the Schmidt–Phillips tests (Chapter 5); the HEGY seasonal
+unit-root tests (Chapter 6); `bh6lrtest`, the Lütkepohl–Saikkonen–Trenkler
+test and the structural VECM with its impulse responses and FEVD (Chapter
+8); the rescaled-range estimator (Chapter 3 computes it by hand). The
+book's dummies are used for the Johansen tests of listing 8-1 only: the
+restricted UK models are fitted without them, and Stata's `vecrank`
+refuses seasonal indicators with the restricted constant of the Danish
+model. Also left out:
 all figures (series, correlograms, spectra, fan charts, stability and
 impulse-response plots) and R bookkeeping (`args`, `class`, `methods`,
 `slotNames`).

@@ -30,6 +30,8 @@ pnum ex7_3 ll e(ll) ll_0 e(ll_0) r2_p e(r2_p) n00 `n00' n01 `n01' n10 `n10' n11 
 use "$dta/wtp.dta", clear
 oprobit depvar age female income
 pall ex7_5
+oprobit depvar
+pall ex7_5_cuts
 
 * Table 7.6: patents
 use "$dta/patents.dta", clear

@@ -18,7 +18,7 @@ pacf ex3_17_acf rec 48 yw
 regress rec L.rec L2.rec
 pex ex3_17
 
-* Example 3.27 -- Yule-Walker AR(2): ar.yw's var.pred = c0 prod(1 - pacf^2) n/(n-p-1)
+* Example 3.27 -- Yule-Walker AR(2) (sp.ar_yw): ar.yw's var.pred = c0 prod(1 - pacf^2) n/(n-p-1)
 quietly corrgram rec, lags(2)
 matrix AC = r(AC)
 matrix PAC = r(PAC)
@@ -46,6 +46,45 @@ pnum ex3_27_var mean xbar var_pred vp
 * Example 3.30 -- AR(2) by maximum likelihood
 arima rec, ar(1/2) $tight
 parima ex3_30
+
+* Examples 3.8, 3.11, 3.12, 3.15 and 3.43 -- psi- and pi-weights, ACF and PACF
+* of given ARMA models: arima with the coefficients fixed by constraints, then
+* irf (parmaw.ado)
+parmaw ex3_8_psi, ar(.9) ma(.5) lags(10) what(psi)
+parmaw ex3_8_pi, ar(.9) ma(.5) lags(10) what(pi)
+parmaw ex3_8_rw, ar(1) lags(20) what(psi)
+parmaw ex3_11_psi, ar(.9) ma(.5) lags(50) what(psi)
+parmaw ex3_12_psi, ar(1.5 -.75) lags(50) what(psi)
+mata:
+    z = polyroots((1, -1.5, .75))
+    z1 = select(z, Im(z) :> 0)
+    a = arg(z1)
+    st_numscalar("z_re", Re(z1)); st_numscalar("z_im", Im(z1)); st_numscalar("z_arg", a)
+end
+pnum ex3_12_root re scalar(z_re) im scalar(z_im) arg scalar(z_arg) period 2*_pi/scalar(z_arg)
+parmaw ex3_15_acf, ar(1.5 -.75) lags(24) what(acf) steps(1000)
+* beyond lag 2 the PACF of an AR(2) is zero (rounding noise on both sides)
+parmaw ex3_15_pacf, ar(1.5 -.75) lags(2) what(pacf) steps(1000)
+parmaw ex3_43_acf, ar(0 0 0 0 0 0 0 0 0 0 0 .8) ma(-.5) lags(50) what(acf) steps(4000)
+* the PACF is below 4e-8 after lag 36, where rounding (6e-16) dominates
+parmaw ex3_43_pacf, ar(0 0 0 0 0 0 0 0 0 0 0 .8) ma(-.5) lags(36) what(pacf) steps(4000)
+
+* Example 3.38 -- EWMA (HoltWinters): level starts at x1, alpha by the one-step sum of squares
+import delimited using "$sim/ex3_38.csv", clear asdouble
+generate t = _n
+tsset t
+tssmooth exponential double s = x, s0(`=x[1]')
+pnum ex3_38 a r(alpha)
+
+* Example 3.32 -- conditional least squares (the book's Gauss-Newton) for an MA(1)
+ssload varve
+generate double lv = ln(varve)
+generate double dlv = D.lv
+keep if !missing(dlv)
+replace t = _n
+tsset t
+arima dlv, ma(1) noconstant condition technique(nr) nrtolerance(1e-10) tolerance(1e-12) iterate(300)
+pnum ex3_32_css theta _b[ARMA:L.ma]
 
 * Example 3.39 -- IMA(1,1) with drift and ARIMA(1,1,1) for log varve
 ssload varve

@@ -173,7 +173,7 @@ print(sec2_5_did_reg.summary())
 # R: the median version of the three comparisons, `summary()` of the wage
 # before and after in New Jersey, the interquartile range and the deciles
 # (R's type-7 quantiles; `sp.sumstats` has the quartiles, the deciles come
-# from the same rule in `qssfit.q7`).
+# from `sp.sample_quantile(type=7)` through `qssfit.q7`).
 
 # %%
 med = lambda x: q7(x, 0.5)

@@ -10,7 +10,7 @@ Every chapter with a Stata program in the author's
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata: 752 of 757 results identical, 4 within 1e-2, 1 differs.**
+**Parity with Stata: 753 of 758 results identical, 4 within 1e-2, 1 differs.**
 Compared: coefficients, standard errors, N, test statistics, information
 criteria, unit-root and cointegration statistics, VAR impulse responses and
 variance decompositions, principal components and factor loadings. Full
@@ -62,7 +62,7 @@ into `~/.cache/hansen-data` (or `$HANSEN_CACHE`). The do-files in
 | 23 | [Nonlinear least squares](ch23_nonlinear_least_squares.py) | Box–Cox, CES, regression kink | [ipynb](notebooks/ch23_nonlinear_least_squares.ipynb) | [do](stata/ch23.do) | 2 ✅ · 1 ❌ |
 | 24 | [Quantile regression](ch24_quantile_regression.py) | Tracking and the distribution of test scores | [ipynb](notebooks/ch24_quantile_regression.ipynb) | [do](stata/ch24.do) | 5/5 ✅ |
 | 25 | [Binary choice](ch25_binary_choice.py) | Logit, probit, average marginal effects | [ipynb](notebooks/ch25_binary_choice.ipynb) | [do](stata/ch25.do) | 4/4 ✅ |
-| 26 | [Multiple choice](ch26_multiple_choice.py) | Conditional and nested logit, multinomial probit | [ipynb](notebooks/ch26_multiple_choice.ipynb) | [do](stata/ch26.do) | 5 ✅ · 3 ⚠️ |
+| 26 | [Multiple choice](ch26_multiple_choice.py) | Conditional and nested logit, multinomial probit | [ipynb](notebooks/ch26_multiple_choice.ipynb) | [do](stata/ch26.do) | 6 ✅ · 3 ⚠️ |
 
 **Speed.** Chapter 26's two multinomial probits take about a minute in
 StatsPAI and about six minutes in Stata (simulation with 3,000 points).
@@ -73,9 +73,12 @@ Not covered:
   27–29): the archive has no Stata program for them.
 - **Bootstrap** (Chapters 10, 12, 24): Stata and NumPy resample differently;
   the StatsPAI bootstrap is shown but not compared.
-- **No StatsPAI counterpart:** marginal effects with respect to another
-  alternative after a choice model (Chapter 26), and the mixed logit is
-  simulated with different draws.
+- **Chapter 26, not compared:** the marginal effects after the multinomial
+  probits (StatsPAI 1.48.0's `sp.margins` does not take an `sp.mprobit`
+  result, and Stata simulates them), and the mixed logit (simulated
+  likelihood: the two programs use different draws). The marginal effects
+  after the conditional logit, own and cross alternatives, are compared
+  (`sp.margins` after `sp.clogit(alt=, case_vars=)`, StatsPAI 1.48.0).
 - Graphs, listings and the bootstrap bands of impulse responses.
 
 ## Where the StatsPAI code needed care
@@ -85,8 +88,8 @@ Not covered:
 | `i.qob#i.yob`, hundreds of instrument dummies | `C(qob):C(yob)` | with many separate 0/1 columns, `sp.regress` spends minutes to hours in its design checks (see the notes) |
 | `ivregress 2sls` (large-sample) | `sp.iv(..., small=False)`, `robust="hc1"` | `sp.iv` defaults to small-sample statistics |
 | `newey y x, lag(5)` | `sp.regress(..., robust="hac", hac_lags=5, hac_small=True)` | Stata's `newey` has the N/(N−K) factor |
-| `xtset store` without a time variable | `time=` a row number | `sp.panel` needs a time column, and fails if it is also a regressor |
+| `xtset store` without a time variable | `time=` a row number | `sp.panel` needs a time column with unique entity-period pairs |
 | `vec, lags(4)`, `vecrank, lags(4)` | `lags=3` | StatsPAI counts lagged differences |
 | `xtdpd ..., dgmmiv() lgmmiv() iv(i.year)` | `sp.xtabond(method="system", time_dummies=True, h=2, iv_equation="both")` | |
-| `cmclogit ..., casevars()` | `sp.clogit` with alternative dummies and interactions | no case-variable syntax |
+| `cmclogit ..., casevars()` | `sp.clogit(..., alt=, case_vars=, base=)` (StatsPAI 1.48.0) | the case variables get one coefficient per non-base alternative, named `alt:var` |
 | `gen` (float storage) | `.astype("float32")` | ill-conditioned or tied computations inherit the rounding |

@@ -185,6 +185,16 @@ foreach k in 1 2 {
     }
 }
 
+vec m y f x d, rank(2) lags(4) trend(constant) sindicators(q1 q2 q3)
+matrix Bt = e(beta)
+pnum ex9_2_joh_s ll e(ll)
+foreach k in 1 2 {
+    pnum ex9_2_joh_s b`k'_f Bt[1,"_ce`k':f"] b`k'_x Bt[1,"_ce`k':x"] b`k'_d Bt[1,"_ce`k':d"] b`k'_cons Bt[1,"_ce`k':_cons"]
+    foreach v in m y f x d {
+        pnum ex9_2_joh_s a`k'_D_`v' _b[D_`v':L._ce`k']
+    }
+}
+
 * the griddy-Gibbs sampler with the NumPy uniforms
 import delimited using "$csv/rand_imports.csv", clear asdouble
 mata:

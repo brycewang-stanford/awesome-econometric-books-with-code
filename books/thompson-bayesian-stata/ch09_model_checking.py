@@ -15,10 +15,9 @@
 # |---|---|---|
 # | Poisson regression without the extra effect | `sp.poisson` | `poisson` |
 # | the overdispersed model, maximum likelihood | `sp.multilevel.mepoisson` | `mepoisson ... || obs:` |
-# | the overdispersed model, posterior (WinBUGS) | — (`sp.bayes_mixed` refuses observation-level effects) | — |
+# | the overdispersed model, posterior (WinBUGS) | `sp.bayes_mixed(..., group="obs", family="poisson")` | `bayes: mepoisson ... || obs:` |
 #
-# **Not covered.** The posterior of the overdispersed model (priors
-# βₖ ~ N(0, 10⁶), σ² ~ inverse-gamma(0.001, 0.001)); the posterior predictive checks of Section 9.3
+# **Not covered.** The posterior predictive checks of Section 9.3
 # (`mcmccheck`: replicated counts, mixed predictive p-values), the
 # residual plots and the model without log(x + 10).
 #
@@ -61,20 +60,21 @@ sec9_3_var = re_variance(me, "var_obs")
 print(sec9_3_mepois, sec9_3_var, sep="\n")
 
 # %% [markdown]
-# ## Section 9.3 — the posterior (not run)
+# ## Section 9.3 — the posterior
 #
-# The book's model has one random effect per observation (an
-# observation-level effect for overdispersion). `sp.bayes_mixed` refuses
-# it for every family ("Every group has a single observation; the random
-# effects are not separable from the errors"), although with a Poisson
-# outcome the effect is identified (it is what `mepoisson` fits above).
-# The call is shown with the error it raises; the Bayesian fit is not
-# compared (see the problem file).
+# One random effect per plate, priors βₖ ~ N(0, 10⁶) and σ² ~
+# inverse-gamma(0.001, 0.001) (`re_prior=(0.002, 1)`: IG(df/2, df·scale/2)).
+# Stata: `bayes, prior({y:}, normal(0,1e6)) prior({U0:sigma2},
+# igamma(0.001,0.001)) rseed(9301) mcmcsize(50000) burnin(10000):
+# mepoisson y x1 x2 || obs:`. The posterior means are compared within three
+# Monte Carlo standard errors.
 
 # %%
-try:
-    sp.bayes_mixed("y ~ x1 + x2", data=salm, group="obs", family="poisson",
-                   prior_mean=0, prior_var=1e6, re_prior=(0.002, 1.0),
-                   draws=50000, burnin=10000, seed=9301)
-except Exception as e:
-    print(type(e).__name__, e)
+sec9_3_bayes = sp.bayes_mixed("y ~ x1 + x2", data=salm, group="obs", family="poisson",
+                              prior_mean=0, prior_var=1e6, re_prior=(0.002, 1.0),
+                              draws=50000, burnin=10000, seed=9301)
+print(sec9_3_bayes.summary())
+mcse9_3 = mcse(sec9_3_bayes)
+
+# %%
+PARITY_MCMC = {"sec9_3_bayes": mcse9_3}

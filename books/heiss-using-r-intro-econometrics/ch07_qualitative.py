@@ -17,10 +17,11 @@
 #
 # `sp.regress` reads patsy formulas, so `C(x)`,
 # `C(x, Treatment("ref"))`, `a*b` and boolean columns work as in the book.
-# The book's `car::Anova(reg)` (type II ANOVA table) has no StatsPAI
-# counterpart; for a model without interactions its F statistic of a term
-# is the joint F test of that term's coefficients, `sp.test` (Stata:
-# `testparm`).
+# The book's `car::Anova(reg)` (type II ANOVA table) is StatsPAI 1.48.0's
+# `sp.anova(fit, data, typ=2)` (Stata: `anova`, whose partial sums of
+# squares equal the type II ones in a model without interactions); for
+# such a model the F statistic of a term is also the joint F test of that
+# term's coefficients, `sp.test` (Stata: `testparm`).
 #
 # Original code for this chapter:
 # [`URfIE-downloads/07/`](original/URfIE-downloads/07/)
@@ -121,6 +122,19 @@ anova = {k: sp.test(sec7_2_anova_model, [f"{c} = 0" for c in v]) for k, v in ter
 sec7_2_anova = scalars(**{f"F_{k}": v["statistic"] for k, v in anova.items()})
 print(pd.DataFrame({k: {"df": v["df"][0], "F": v["statistic"], "PR(>F)": v["pvalue"]}
                     for k, v in anova.items()}).T)
+
+# %% [markdown]
+# The table itself, `sp.anova(..., typ=2)`: the sum of squares and F of each
+# term, and the residual sum of squares.
+#
+# Stata: `anova ln_wage c.education c.experience i.gen i.oc`.
+
+# %%
+tab = sp.anova(sec7_2_anova_model, data=CPS1985, typ=2)
+sec7_2_anova_table = scalars(**{f"ss_{k}": tab.loc[k, "sum_sq"] for k in terms},
+                             **{f"F_{k}": tab.loc[k, "F"] for k in terms},
+                             ss_resid=tab.loc["Residual", "sum_sq"])
+tab
 
 # %% [markdown]
 # ### `Example-7-8.R` — effects of law school rankings on starting salaries

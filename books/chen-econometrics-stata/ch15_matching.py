@@ -230,10 +230,9 @@ print(pd.DataFrame({"std diff raw": bd["smd_raw"], "std diff matched": bd["smd_w
 # gen pscore_match = pscore[match1]
 # sum pscore pscore_match if treat==1
 # ```
-# `matched_data["_n1"]` holds the row (`_id`) of a treated unit's match, as
-# Stata's `match1`. When a unit has more than four matches (ties at the
-# fourth distance) StatsPAI lists only four of them and not in order of
-# distance, so for 19 of the 185 trainees `_n1` is not the nearest match.
+# `matched_data["_n1"]` holds the row (`_id`) of a treated unit's nearest
+# match, as Stata's `match1` (the `_n1`, `_n2`, … columns are ordered by
+# distance and list every member of a tied match set).
 
 # %%
 by_id = pd.Series(pscore.to_numpy(), index=md["_id"].to_numpy())

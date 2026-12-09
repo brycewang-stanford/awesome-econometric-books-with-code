@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**182 ✅ · 1 ⚠️ · 0 ❌**
+**183 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_introduction
 
@@ -74,10 +74,10 @@ relative differences over the terms of the example (constant included).
 | `sec3_5_dem_median` | Fit | 33 | 0 | 0 |  | ✅ |  |
 | `sec3_5_rep_median` | Fit | 33 | 0 | 0 |  | ✅ |  |
 | `sec3_6_cor` | Fit | 1 | 0 | 0 |  | ✅ |  |
-| `sec3_7_k80_2` | Fit | 6 | 1.8e-15 | 0 |  | ✅ |  |
-| `sec3_7_k112_2` | Fit | 6 | 4.1e-15 | 0 |  | ✅ |  |
-| `sec3_7_k80_4` | Fit | 12 | 5.0e-15 | 0 |  | ✅ |  |
-| `sec3_7_k112_4` | Fit | 12 | 1.1e-15 | 0 |  | ✅ |  |
+| `sec3_7_k80_2` | Fit | 6 | 1.9e-16 | 0 |  | ✅ |  |
+| `sec3_7_k112_2` | Fit | 6 | 9.4e-16 | 0 |  | ✅ |  |
+| `sec3_7_k80_4` | Fit | 12 | 4.5e-15 | 0 |  | ✅ |  |
+| `sec3_7_k112_4` | Fit | 12 | 3.8e-16 | 0 |  | ✅ |  |
 
 ## ch04_prediction
 
@@ -204,15 +204,15 @@ relative differences over the terms of the example (constant included).
 | `sec7_2_fisher` | Fit | 2 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec7_2_ztest` | Fit | 9 | 1.3e-14 | 0 |  | ✅ |  |
 | `sec7_2_proptest` | Fit | 4 | 8.5e-16 | 0 |  | ✅ |  |
-| `sec7_2_proptest_cc` | Fit | 4 | 1.6e-15 | 0 |  | ✅ |  |
-| `sec7_2_proptest_cc99` | Fit | 4 | 1.6e-15 | 0 |  | ✅ |  |
+| `sec7_2_proptest_cc` | Fit | 4 | 9.4e-16 | 0 |  | ✅ |  |
+| `sec7_2_proptest_cc99` | Fit | 4 | 9.4e-16 | 0 |  | ✅ |  |
 | `sec7_2_ttest710` | Fit | 6 | 3.4e-16 | 2.1e-16 |  | ✅ |  |
 | `sec7_2_star_p` | Fit | 2 | 1.5e-16 | 0 |  | ✅ |  |
 | `sec7_2_resume` | Fit | 4 | 9.2e-15 | 0 |  | ✅ |  |
 | `sec7_2_resume_cc` | Fit | 2 | 2.9e-13 | 0 |  | ✅ |  |
 | `sec7_2_resume_nocc` | Fit | 2 | 1.9e-12 | 0 |  | ✅ |  |
 | `sec7_2_power_hand` | Fit | 2 | 1.1e-15 | 0 |  | ✅ |  |
-| `sec7_2_power_prop` | Fit | 2 | 8.6e-04 | 0 |  | ⚠️ | n: sp.power_two_proportions(power_target=0.9) rounds the fractional total sample size 1,162.16 up to 1,163, an odd total that cannot be split into two equal groups; Stata `power twoproportions` rounds each group up (2 x 582 = 1,164; 1,162.16 with nfractional). The power at n = 1,000 agrees (0.85228). |
+| `sec7_2_power_prop` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `sec7_2_power_t` | Fit | 5 | 6.0e-15 | 0 |  | ✅ |  |
 | `sec7_3_minwage` | EconometricResults | 7 | 6.5e-13 | 4.3e-15 | 358 | ✅ |  |
 | `sec7_3_minwage1` | EconometricResults | 7 | 1.8e-15 | 1.3e-15 | 358 | ✅ |  |

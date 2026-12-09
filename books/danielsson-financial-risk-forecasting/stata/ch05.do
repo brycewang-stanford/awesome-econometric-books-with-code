@@ -76,11 +76,18 @@ predict double h, variance
 scalar s2 = _b[ARCH:_cons] + _b[ARCH:L.arch]*y100[_N]^2 + _b[ARCH:L.garch]*h[_N]
 psc ex5_25_var -sqrt(s2)/100*invnormal(0.01)*1000
 
-* Listing 5.13, Student-t VaR: no StatsPAI counterpart (shown, not compared)
+* Listing 5.13: Student-t VaR from a maximum-likelihood fit of a
+* location-scale t (QRM::fit.st) to the returns in percent
 gen double sy = 100*ra
-capture noisily mlexp (lngamma((exp({lnnu})+1)/2) - lngamma(exp({lnnu})/2) - 0.5*ln(_pi*exp({lnnu})) - {lnsig} ///
-    - (exp({lnnu})+1)/2*ln(1 + ((sy-{mu})/exp({lnsig}))^2/exp({lnnu}))), from(lnnu=1.5 lnsig=-0.5 mu=0)
-capture noisily display "nu = " exp(_b[lnnu:_cons]) "  sigma = " exp(_b[lnsig:_cons])/100 ///
-    "  VaR = " -exp(_b[lnsig:_cons])/100*invt(exp(_b[lnnu:_cons]), 0.01)*1000
+mlexp (lngamma((exp({lnnu})+1)/2) - lngamma(exp({lnnu})/2) - 0.5*ln(_pi*exp({lnnu})) - {lnsig} ///
+    - (exp({lnnu})+1)/2*ln(1 + ((sy-{mu})/exp({lnsig}))^2/exp({lnnu}))), from(lnnu=1.5 lnsig=-0.5 mu=0) ///
+    technique(nr) nrtolerance(1e-10) tolerance(1e-12) ltolerance(1e-14) iterate(200)
+scalar nu5 = exp(_b[lnnu:_cons])
+scalar sig5 = exp(_b[lnsig:_cons])
+pnum ex5_13_t mu _b[mu:_cons]
+pnum ex5_13_t scale sig5/100
+pnum ex5_13_t nu nu5
+pnum ex5_13_t ll e(ll)
+pnum ex5_13_t VaR -sig5/100*invt(nu5,0.01)*1000
 
 parity_close

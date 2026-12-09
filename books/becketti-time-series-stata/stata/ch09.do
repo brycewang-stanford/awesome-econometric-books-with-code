@@ -1,8 +1,6 @@
 * Becketti, Introduction to Time Series Using Stata (rev. ed.), Chapter 9 --
 * nonstationary series: coint-1.do ... coint-4.do. The simulated draws are
-* NumPy draws written by ch09_cointegration.py (run it first). The
-* constrained VECMs (aconstraints/bconstraints) are run but not exported
-* (no StatsPAI counterpart).
+* NumPy draws written by ch09_cointegration.py (run it first).
 clear all
 do bk_setup.do
 parity_open ch09
@@ -25,6 +23,57 @@ program define pbeta
         }
     }
     file write pfile "`id',_N," %21.0g (e(N)) "," _n
+end
+
+* one equation of e(b) without the term fixed by a constraint
+capture program drop pexskip
+program define pexskip
+    args id eq skip
+    tempname b V
+    matrix `b' = e(b)
+    matrix `V' = e(V)
+    local names : colnames `b'
+    local eqs   : coleq `b'
+    forvalues j = 1/`=colsof(`b')' {
+        local nm : word `j' of `names'
+        local e  : word `j' of `eqs'
+        if "`e'" != "`eq'" | "`nm'" == "`skip'" continue
+        file write pfile "`id',`nm'," %21.0g (`b'[1,`j']) "," %21.0g (sqrt(`V'[`j',`j'])) _n
+    }
+    file write pfile "`id',_N," %21.0g (e(N)) "," _n
+end
+
+* vecnorm: chi2 and p of each test, then the skewness and kurtosis values
+capture program drop pvecnorm
+program define pvecnorm
+    args id
+    matrix J = r(jb)
+    matrix S = r(skewness)
+    matrix K = r(kurtosis)
+    local rn : rownames J
+    local k = 0
+    foreach r of local rn {
+        local ++k
+        pnum `id' jarque-bera_`r'_chi2 J[`k',1] jarque-bera_`r'_p J[`k',3]
+    }
+    local k = 0
+    foreach r of local rn {
+        local ++k
+        pnum `id' skewness_`r'_chi2 S[`k',2] skewness_`r'_p S[`k',4]
+    }
+    local k = 0
+    foreach r of local rn {
+        local ++k
+        pnum `id' kurtosis_`r'_chi2 K[`k',2] kurtosis_`r'_p K[`k',4]
+    }
+    forvalues k = 1/3 {
+        local r : word `k' of `rn'
+        pnum `id' skewness_`r' S[`k',1]
+    }
+    forvalues k = 1/3 {
+        local r : word `k' of `rn'
+        pnum `id' kurtosis_`r' K[`k',1]
+    }
 end
 
 capture program drop psoc
@@ -122,6 +171,13 @@ foreach tag in idx pc {
             pnum sec9_2_`tag'_`trend'`p' trace0 T[1,1] trace1 T[1,2] trace2 T[1,3]
             pnum sec9_2_`tag'_`trend'`p' max0 M[1,1] max1 M[1,2] max2 M[1,3]
             pnum sec9_2_`tag'_`trend'`p' lambda1 L[1,1] lambda2 L[1,2] lambda3 L[1,3]
+            matrix LL = e(ll)
+            matrix SB = e(sbic)
+            matrix HQ = e(hqic)
+            matrix AI = e(aic)
+            forvalues r = 0/3 {
+                pnum sec9_2_`tag'_`trend'_ic ll`r'_p`p' LL[1,`r'+1] sbic`r'_p`p' SB[1,`r'+1] hqic`r'_p`p' HQ[1,`r'+1] aic`r'_p`p' AI[1,`r'+1]
+            }
         }
     }
 }
@@ -142,6 +198,7 @@ foreach tag in idx pc {
         test [D_dcwage]_cons [D_mdwage]_cons [D_vawage]_cons
         pnum sec9_3_idx_test_cons chi2 r(chi2) p r(p)
         test [D_dcwage]_trend [D_mdwage]_trend [D_vawage]_trend [D_dcwage]_cons [D_mdwage]_cons [D_vawage]_cons
+        pnum sec9_3_idx_test_both chi2 r(chi2) p r(p)
     }
     foreach trend in rtrend constant rconstant none {
         vec dcwage mdwage vawage, rank(2) lags(3) trend(`trend')
@@ -190,15 +247,65 @@ foreach tag in idx pc {
             lrtest `a' `b'
             pnum sec9_3_pc_lr_`a'_`b' chi2 r(chi2) df r(df) p r(p)
         }
-        * the constrained final model of coint-3.do (not in StatsPAI)
+        * the constrained final model of coint-3.do
         constraint 1 [D_dcwage]L1._ce2=0
         constraint 2 [D_mdwage]L1._ce1=0
         vec dcwage mdwage vawage, rank(2) lags(3) trend(none) aconstraints(1/2)
+        matrix Bt = e(beta)
+        pnum sec9_3_pc_aconst ll e(ll) a_D_dcwage1 _b[D_dcwage:L._ce1] a_D_mdwage2 _b[D_mdwage:L._ce2] a_D_vawage1 _b[D_vawage:L._ce1] a_D_vawage2 _b[D_vawage:L._ce2]
+        foreach k in 1 2 {
+            pnum sec9_3_pc_aconst b`k'_dcwage Bt[1,"_ce`k':dcwage"] b`k'_mdwage Bt[1,"_ce`k':mdwage"] b`k'_vawage Bt[1,"_ce`k':vawage"]
+        }
         constraint 3 [_ce1]dcwage=1
         constraint 4 [_ce1]mdwage=0
         constraint 5 [_ce2]dcwage=0
         constraint 6 [_ce2]mdwage=1
         vec dcwage mdwage vawage, rank(2) lags(3) trend(none) aconstraints(1/2) bconstraints(3/6)
+        pexskip sec9_3_pc_final_dcwage D_dcwage L._ce2
+        pexskip sec9_3_pc_final_mdwage D_mdwage L._ce1
+        pexskip sec9_3_pc_final_vawage D_vawage none
+        pbeta sec9_3_pc_final_beta
+        local p = chi2tail(e(df_lr), e(chi2_res))
+        pnum sec9_3_pc_final_lr chi2 e(chi2_res) df e(df_lr) p `p' ll e(ll)
+        * 9.4 on this model: checks, IRFs and forecasts
+        vecstable
+        matrix M = r(Modulus)
+        forvalues i = 1/`=colsof(M)' {
+            pnum sec9_4_pc_vecstable mod`i' M[1,`i']
+        }
+        veclmar
+        matrix L = r(lm)
+        forvalues i = 1/2 {
+            pnum sec9_4_pc_veclmar chi2_`i' L[`i',2] p_`i' L[`i',4]
+        }
+        vecnorm
+        pvecnorm sec9_4_pc_vecnorm
+        capture erase ch09_irfpc.irf
+        irf create pcfinal, set(ch09_irfpc) step(20)
+        preserve
+        use ch09_irfpc.irf, clear
+        sort impulse response step
+        forvalues i = 1/`=_N' {
+            local s = step[`i']
+            if inlist(`s', 1, 2, 4, 8, 12, 20) {
+                pnum sec9_4_pc_oirf_`=impulse[`i']'_`=response[`i']' s`s' oirf[`i']
+            }
+        }
+        restore
+        capture erase ch09_irfpc.irf
+        fcast compute O_, step(8)
+        local T = _N - 8
+        foreach e in dcwage mdwage vawage {
+            forvalues h = 1/8 {
+                pnum sec9_4_pc_fcast `e'_`h' O_`e'[`T'+`h']
+            }
+        }
+        foreach e in dcwage mdwage vawage {
+            forvalues h = 1/8 {
+                pnum sec9_4_pc_fcast_se `e'_`h' O_`e'_se[`T'+`h']
+            }
+        }
+        drop O_*
         constraint drop _all
     }
 }
@@ -217,6 +324,7 @@ forvalues i = 1/2 {
     pnum sec9_4_veclmar chi2_`i' L[`i',2] p_`i' L[`i',4]
 }
 vecnorm
+pvecnorm sec9_4_vecnorm
 predict ce1, ce equation(_ce1)
 predict ce2, ce equation(_ce2)
 foreach v in ce1 ce2 {

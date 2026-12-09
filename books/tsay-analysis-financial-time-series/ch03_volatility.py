@@ -26,6 +26,7 @@
 # | GARCH-M | `sp.garch(x, in_mean=True)` | `arch x, archm arch(1) garch(1)` |
 # | EGARCH (book's own program) | `sp.garch(x, model="egarch")` | `arch x, earch(1) egarch(1)` |
 # | TGARCH / GJR | `sp.garch(x, model="gjr")` | `arch x, arch(1) tarch(1) garch(1)` |
+# | IGARCH(1,1) | `sp.garch(x, model="igarch")` | `arch x, arch(1) garch(1) constraints()` with α + β = 1 |
 #
 # **How these numbers compare with the book's.** fGarch and the RATS programs
 # start the variance recursion differently from Stata's `arch`, whose
@@ -37,10 +38,13 @@
 # constant reparametrised. Standard errors: the inverse of the observed
 # information, `sp.garch(vce="oim")`, Stata `arch, vce(oim)`.
 #
-# **Not covered.** IGARCH, CHARMA, random-coefficient AR and the
-# APARCH/NGARCH models, which `sp.garch` does not fit; the stochastic
-# volatility model, which StatsPAI fits by MCMC (`sp.stochvol`) and Stata does
-# not fit at all; the forecasts of the volatility. Plots.
+# **Not covered.** CHARMA and random-coefficient AR models, which StatsPAI
+# 1.48.0 does not fit. The APARCH and NGARCH models: `sp.garch(model="aparch")`
+# and `model="ngarch"` fit them, but Stata has no reference for them (Stata's
+# `arch, aparch` likelihood does not equal the sum over its own predicted
+# variances, and Stata has no NGARCH). The stochastic volatility model, which
+# StatsPAI fits by MCMC (`sp.stochvol`) and Stata does not fit at all; the
+# forecasts of the volatility. Plots.
 #
 # Chapter 3 has no code on the book's page; the data are listed there
 # ([sources and licence](original/README.md)).
@@ -130,6 +134,22 @@ sec3_5_intc_garch_lb = std_lb(g11)
 g11t = sp.garch(intc, dist="t", vce="oim")
 sec3_5_intc_garch_t = arch_fit(g11t)
 print(g11.summary(), g11t.summary(), sep="\n")
+
+# %% [markdown]
+# ## 3.7 — IGARCH(1,1) of the Intel returns
+#
+# The integrated GARCH model imposes α₁ + β₁ = 1:
+# `σ²_t = α₀ + β₁ σ²_{t−1} + (1 − β₁) a²_{t−1}`. Fitted here to the monthly
+# Intel log returns of Sections 3.4–3.5 (as Tsay's `Igarch` R function is
+# applied to them in his R book). `sp.garch(model="igarch")` (StatsPAI 1.48.0)
+# computes β₁ from the constraint, with a delta-method standard error; Stata
+# fits `arch` with the constraint `[ARCH]L.arch + [ARCH]L.garch = 1`.
+
+# %%
+ig = sp.garch(intc, model="igarch", vce="oim")
+sec3_7_intc_igarch = arch_fit(ig)
+sec3_7_intc_igarch_ll = scalars(ll=ig.log_likelihood)
+print(ig.summary())
 
 # %% [markdown]
 # ## 3.5 — S&P 500 monthly excess returns (Example 3.3)

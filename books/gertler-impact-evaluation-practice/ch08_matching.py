@@ -26,7 +26,7 @@
 # | `probit enrolled $X` | `sp.probit("enrolled ~ ...", w)` | same |
 # | `psmatch2 enrolled $X, out(health_expenditures1)` | `sp.psmatch2(w, treat="enrolled", covariates=X, outcome=..., ps_model="probit")` | `probit` + `psmatch2 enrolled, pscore(ps) out(...)` |
 # | `bootstrap r(att): psmatch2 ...` | `sp.psmatch2` on the same 50 resamples | the same resamples, read from CSV |
-# | `reg y enrolled [fweight=_weight]` | `sp.regress` on rows repeated `_weight` times | same |
+# | `reg y enrolled [fweight=_weight]` | `sp.regress(..., weights="_weight", weights_as="frequency")` | same |
 # | `pstest $X, both` | `result.pstest()` | `pstest` (per-variable numbers by its formulas) |
 # | `matchit(..., distance = "probit")` (R) | `sp.match(..., replace=False, m_order="largest", ps_model="probit")` | the same greedy rule in Mata |
 # | `lm_robust(..., weights=, clusters=)` (R) | `sp.regress(..., cluster=..., vce="cr2")` | `regress ..., vce(hc2 clustvar)` |
@@ -141,15 +141,14 @@ print(f"bootstrap SE of the ATT: {ex8_2_att_boot:.4f} ({len(boot_att)} replicati
 # reg health_expenditures1 enrolled [fweight=_weight]
 # ```
 #
-# `sp.regress` takes analytic weights only in StatsPAI 1.47.0 (frequency
-# weights come with `weights_as="frequency"` in the next release); a
-# frequency weight is the same as repeating each row `_weight` times.
+# `weights_as="frequency"` is Stata's `[fweight=]`: each row counts
+# `_weight` times.
 
 # %%
 md = m.matched_data
 matched = md[md["_weight"].notna()]
-rep = matched.loc[matched.index.repeat(matched["_weight"].astype(int))]
-ex8_2_att_reg = sp.regress("health_expenditures1 ~ enrolled", rep)
+ex8_2_att_reg = sp.regress("health_expenditures1 ~ enrolled", matched, weights="_weight",
+                           weights_as="frequency")
 print(ex8_2_att_reg.params.to_dict(), ex8_2_att_reg.std_errors.to_dict(), ex8_2_att_reg.nobs)
 
 # %% [markdown]
@@ -201,7 +200,7 @@ ex8_3_mdd = float(((tr.health_expenditures1 - tr.health_expenditures0).to_numpy(
 dd = md.assign(diff=md.health_expenditures1 - md.health_expenditures0)
 keep = (dd.enrolled == 1) | ((dd["_weight"] >= 1) & dd["_weight"].notna())
 dd = dd[keep & dd["_weight"].notna() & dd["diff"].notna()]
-ex8_3_reg = sp.regress("diff ~ enrolled", dd.loc[dd.index.repeat(dd["_weight"].astype(int))])
+ex8_3_reg = sp.regress("diff ~ enrolled", dd, weights="_weight", weights_as="frequency")
 print(f"matched DiD: {ex8_3_mdd:.4f}; regression {ex8_3_reg.params['enrolled']:.4f} ({ex8_3_reg.std_errors['enrolled']:.4f})")
 
 # %% [markdown]

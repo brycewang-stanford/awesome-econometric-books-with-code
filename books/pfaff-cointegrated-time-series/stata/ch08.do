@@ -1,5 +1,6 @@
 * Pfaff, Chapter 8 (listings 8-1 to 8-13): Johansen tests, restrictions and
-* VECMs (UK PPP/UIP and Danish data without their dummies; Canada).
+* VECMs (UK PPP/UIP tests with and without the book's dummies, the restricted
+* UK models and the Danish data without them; Canada).
 * The SVEC of listings 8-14 to 8-17 has no Stata command.
 clear all
 do pf_setup.do
@@ -10,6 +11,12 @@ import delimited using "$csv/UKpppuip.csv", clear asdouble
 tsset obs
 vecrank p1 p2 e12 i1 i2, lags(2) max
 pjo ex8_1_trace_nodum
+* the book's model: urca's centred seasonal dummies (from the first observation) and the oil dummies
+generate double sd1 = (mod(_n-1,4)==0) - 0.25
+generate double sd2 = (mod(_n-1,4)==1) - 0.25
+generate double sd3 = (mod(_n-1,4)==2) - 0.25
+vecrank p1 p2 e12 i1 i2, lags(2) sindicators(sd1 sd2 sd3 doilp0 doilp1) max
+pjo ex8_1_trace_dum
 vec p1 p2 e12 i1 i2, lags(2) rank(2)
 estimates store unres
 local llu = e(ll)

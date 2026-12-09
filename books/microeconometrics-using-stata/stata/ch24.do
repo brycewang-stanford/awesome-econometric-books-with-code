@@ -1,7 +1,7 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 24: treatment evaluation --
-* Stata reference run of mus224treat.do. teffects nnmatch/psmatch pscore
-* tables, tebalance, poparms, the multivalued-treatment examples, quantile
-* treatment effects and graphs are left out.
+* Stata reference run of mus224treat.do. The psmatch pscore tables,
+* tebalance, poparms, the multivalued-treatment examples, quantile treatment
+* effects and graphs are left out.
 clear all
 do mus_setup.do
 parity_open ch24
@@ -61,5 +61,10 @@ teffects ipwra ($y $xlist $zlist) (lottery $zlist), nolog
 pate sec24_6_ipwra nopom
 teffects psmatch ($y) (lottery $zlist)
 pate sec24_6_psmatch nopom
+generate dhhbig = dhhsize2 + dhhsize3
+teffects nnmatch ($y $wave) (lottery), ematch(dhhbig) metric(mahalanobis)
+pate sec24_6_nnm_mahal nopom
+teffects nnmatch ($y $zlist) (lottery), ematch(female_list) metric(euclidean)
+pate sec24_6_nnm_euclid nopom
 
 parity_close

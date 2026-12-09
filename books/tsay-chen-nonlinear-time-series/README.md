@@ -9,8 +9,8 @@ commands, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata: 44 of 46 results identical, 1 within 1e-2, 1 differs
-(the EGARCH standard errors of the mean and the variance constant).** Full
+**Parity with Stata: 48 of 49 results identical, 1 differs (the EGARCH
+standard errors of the mean and the variance constant).** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -35,8 +35,8 @@ that put StatsPAI's results in the shape of the Stata export are in
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 1 | [Why should we care about nonlinearity?](ch01_nonlinearity.py) | [ipynb](notebooks/ch01_nonlinearity.ipynb) | [do](stata/ch01.do) | 3/3 ✅ |
-| 2 | [Univariate parametric nonlinear models](ch02_parametric.py) | [ipynb](notebooks/ch02_parametric.ipynb) | [do](stata/ch02.do) | 17 ✅ · 1 ⚠️ |
-| 3 | [Univariate nonparametric models](ch03_nonparametric.py) | [ipynb](notebooks/ch03_nonparametric.ipynb) | [do](stata/ch03.do) | 8/8 ✅ |
+| 2 | [Univariate parametric nonlinear models](ch02_parametric.py) | [ipynb](notebooks/ch02_parametric.ipynb) | [do](stata/ch02.do) | 20/20 ✅ |
+| 3 | [Univariate nonparametric models](ch03_nonparametric.py) | [ipynb](notebooks/ch03_nonparametric.ipynb) | [do](stata/ch03.do) | 9/9 ✅ |
 | 4 | [Neural networks, deep learning and tree-based methods](ch04_ml_trees.py) | [ipynb](notebooks/ch04_ml_trees.ipynb) | [do](stata/ch04.do) | 7/7 ✅ |
 | 5 | [Analysis of non-Gaussian time series](ch05_nongaussian.py) | [ipynb](notebooks/ch05_nongaussian.ipynb) | [do](stata/ch05.do) | 5 ✅ · 1 ❌ |
 | 6 | [State space models](ch06_state_space.py) | [ipynb](notebooks/ch06_state_space.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
@@ -47,20 +47,20 @@ simulations driven by R's random numbers, and Stata has no particle filter.
 
 What the differences are:
 
-- ❌ `ex5_4_egarch`: **StatsPAI difference** — the EGARCH(1,1) estimates and
-  log likelihood are Stata's, but the standard errors of the mean (.0155
-  against .0190) and of the variance constant (.0035 against .0040) are
-  smaller. The likelihood has kinks in the mean (the |z| term), so its
-  numerical Hessian depends on the difference step; StatsPAI's step for the
-  mean is about 2e-6, and a step of 1e-4 gives Stata's numbers.
-- ⚠️ `ex2_11_lstar`: both reach the book's residual sum of squares (147.069)
-  of the logistic STAR model, but the surface is nearly flat in the
-  transition parameters and the estimates differ by up to 2e-4 relative.
+- ❌ `ex5_4_egarch`: the standard errors of the mean (.0155 against
+  .0190) and of the variance constant (.0035 against .0040) of the
+  EGARCH(1,1) are smaller in StatsPAI. The likelihood has kinks in the mean
+  (the |z| term), so its numerical Hessian depends on the difference step.
+  The estimates differ by up to 1.8e-3 because Stata stops early: StatsPAI's
+  log likelihood (−3599.9331788) is higher than Stata's (−3599.9331795), and
+  Stata's own likelihood gives StatsPAI's value at StatsPAI's estimates.
 
 How the comparisons are set up (details in each chapter's opening cell):
 
-- **Keenan and Tsay tests** are built from OLS as TSA builds them (Keenan's
-  AR has no constant and its F is rescaled). On the posted
+- **Keenan and Tsay tests**: `sp.keenan_test(constant=False)` and
+  `sp.tsay_test` are TSA's tests; Stata has no command for them, so the Stata
+  side builds them from OLS as TSA does (Keenan's AR has no constant and its
+  F is rescaled). On the posted
   `m-precipitationLondon.txt` Keenan's statistic is the book's (29.23); the
   book's unemployment-rate statistics come from a slightly different copy of
   the series.
@@ -81,6 +81,9 @@ How the comparisons are set up (details in each chapter's opening cell):
   Stata `method(dejong)`); `dlm`'s variance-1e7 start adds −0.5 ln(1e7).
 - **Local polynomials** are compared at five fixed points of the regressor
   (KernSmooth's `locpoly` bins the data; StatsPAI and Stata do not).
+- **Lowess** is compared in Stata's form (`sp.lowess`, Stata `lowess`) with
+  R's span of 2/3; R's `lowess` adds robustness iterations that Stata's
+  lacks, so R's fit is printed but not compared.
 - **GARCH models** are fitted to returns in percent; the book's SPY series
   differs slightly from the posted `SPY0717.txt` (fGarch's mean 6.04e-4 on
   the posted file against the book's 6.842e-4).
@@ -98,11 +101,17 @@ How the comparisons are set up (details in each chapter's opening cell):
   `faithful`, `Asthma`, `sundaydemand`), on data downloaded live
   (`quantmod` IBM and Microsoft returns, `Amzn.csv`, `GSPC.csv`, the GDP
   dynamic-factor data) or simulated with R's random numbers.
-- `lowess`, smoothing splines, wavelets, `bruto`, `gam` backfitting and
-  sliced inverse regression (Chapter 3).
+- R's robust `lowess` (iterations), smoothing splines, wavelets, `bruto`,
+  `gam` backfitting and sliced inverse regression (Chapter 3); `npreg`'s
+  cross-validated bandwidth (`sp.lpoly(bandwidth="cv")` has it, Stata's
+  `lpoly` does not), and `auto.arima`'s order search (Chapter 2; Stata has
+  none).
 - Neural networks, regression and classification trees, bagging and random
   forests (Chapter 4).
-- GLARMA and ACM count models, the skew-t and APARCH GARCH fits (Chapter 5).
+- GLARMA and ACM count models (Chapter 5). The skew-t GARCH fits (fGarch
+  `sstd`, with and without leverage, and rugarch's skew-t EGARCH):
+  StatsPAI 1.48.0 fits them, but Stata's `arch` has no skewed t
+  distribution.
 - The time-varying-beta `dlm` model (Chapter 6): `sp.statespace` can fit it,
   but Stata's `sspace` cannot put the regressors in the observation matrix;
   the mixed-frequency and dynamic-factor models.

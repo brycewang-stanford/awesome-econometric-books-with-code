@@ -24,16 +24,13 @@ use "$wcs/fertil2", clear
 reg children educ7 age agesq evermarr urban electric tv
 pex ex18_3_ols
 ivregress 2sls children (educ7 = frsthalf) age agesq evermarr urban electric tv, small
-endoglast
 pex ex18_3_iv
 probit educ7 frsthalf age agesq evermarr urban electric tv
 pex ex18_3_probit
 predict double propensity, p
 ivregress 2sls children (educ7 = propensity) age agesq evermarr urban electric tv, small
-endoglast
 pex ex18_3_ivp
 ivregress 2sls children (educ7 = propensity) age agesq evermarr urban electric tv, small vce(robust)
-endoglast
 pex ex18_3_ivp_robust
 
 parity_close

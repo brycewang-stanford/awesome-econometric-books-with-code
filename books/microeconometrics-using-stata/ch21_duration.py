@@ -17,9 +17,8 @@
 # `mus221duration.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 # Unemployment spells of McCall's (1996) displaced workers.
 #
-# Left out: graphs, `stdescribe` / `stvary`, Gompertz and inverse-Gaussian
-# frailty (`sp.survreg` has neither), `margins` after `streg`, and the model
-# with a randomly generated time-varying regressor.
+# Left out: graphs, `stdescribe` / `stvary`, `margins` after `streg`, and
+# the model with a randomly generated time-varying regressor.
 #
 # Original code for this chapter:
 # [`mus221duration.do`](original/mus221duration.do)
@@ -86,7 +85,14 @@ sec21_6_crr = Fit(pd.Series(np.asarray(fg.params), index=["ui", "logwage"]),
 #
 # `sp.survreg` fits the accelerated-failure-time form (Stata's `time`). For
 # the Weibull, the proportional-hazards coefficients are −β/σ with
-# ln p = −ln σ; their standard errors come from the delta method.
+# ln p = −ln σ; their standard errors come from the delta method. The
+# Gompertz model is proportional hazards already (`dist="gompertz"`), and
+# `frailty="invgaussian", metric="ph"` gives the Weibull with
+# inverse-Gaussian frailty in Stata's metric:
+# ```stata
+# streg ui logwage, dist(gompertz) nohr vce(robust)
+# streg ui logwage, dist(weibull) frailty(invgau) nohr vce(robust)
+# ```
 
 # %%
 X = ["ui", "logwage"]
@@ -145,6 +151,18 @@ mu = np.exp(wb.params["_cons"] + wb.params["ui"] * mc.ui + wb.params["logwage"] 
 sec21_7_mu = summ(pd.DataFrame({"muspell": gamma_fn(1 + sigma) * mu}), ["muspell"])
 for nm, m in [("exponential", ex), ("weibull", wb), ("loglogistic", ll_), ("lognormal", ln_)]:
     globals()[f"sec21_7_aic_{nm}"] = float(-2 * m.model_info["ll_log_time"] + 2 * len(m.params))
+# streg ui logwage, dist(gompertz) nohr vce(robust): proportional hazards with the ancillary gamma
+gz = surv("gompertz")
+sec21_7_gompertz = Fit(pd.Series(np.r_[gz.params[X + ["_cons"]].to_numpy(), gz.params["gamma"]],
+                                 index=[f"_t_{v}" for v in X + ["_cons"]] + ["/gamma"]),
+                       pd.Series(np.r_[gz.std_errors[X + ["_cons"]].to_numpy(), gz.std_errors["gamma"]],
+                                 index=[f"_t_{v}" for v in X + ["_cons"]] + ["/gamma"]), nobs=len(mc))
+# streg ui logwage, dist(weibull) frailty(invgau) nohr vce(robust)
+ig = surv("weibull", frailty="invgaussian", metric="ph")
+src_ig = X + ["_cons", "ln_p", "log(theta)"]
+names_ig = [f"_t_{v}" for v in X + ["_cons"]] + ["/ln_p", "/lntheta"]
+sec21_7_weibull_ig = Fit(pd.Series(ig.params[src_ig].to_numpy(), index=names_ig),
+                         pd.Series(ig.std_errors[src_ig].to_numpy(), index=names_ig), nobs=len(mc))
 fr = surv("lognormal", frailty="gamma")
 print(fr.summary())
 names_f = ["_t_ui", "_t_logwage", "_t__cons", "/lnsigma", "/lntheta"]
@@ -180,9 +198,3 @@ for tag, fn in [("cloglog", sp.cloglog), ("logit", sp.logit)]:
     m = fn("demploy ~ ui + logwage + C(t)", data=rec[used], cluster="id")
     globals()[f"sec21_8_{tag}_me"] = mg(sp.margins(m, rec[used], variables=["ui", "logwage"]))
 print(pd.DataFrame({"cloglog": sec21_8_cloglog.params, "logit": sec21_8_logit.params}))
-
-# %%
-_PH = ("after stcox, vce(robust), estat phtest scales the test with the robust variance; sp's ph_test "
-       "ignores it (same statistic for robust and default fits). With the default variance they agree "
-       "(sec21_5_phoim_*)")
-PARITY_NOTES = {f"sec21_5_ph_{v}": _PH for v in ["ui", "logwage", "global"]}

@@ -75,10 +75,38 @@ for ax, part in zip(axes, ["trend", "seasonal", "remainder"]):
 plt.show()
 
 # %% [markdown]
+# **Holt–Winters** with an additive seasonal, fitted up to December 1982
+# and forecast 24 months ahead (R: `HoltWinters(dd_past)`;
+# `predict(dd_hw, n.ahead = 24)`). StatsPAI's `sp.tssmooth(method=
+# "shwinters")` is Stata's `tssmooth shwinters`: the smoothing weights
+# minimise the in-sample sum of squared one-step errors from Stata's start
+# values. R starts the recursion from a decomposition of the first years and
+# minimises with `optim`, so its weights (and the book's forecasts) differ.
+# Both programs put β and γ at the boundary 0 (Stata stops at 6e-6), so α,
+# the sum of squares and the 24 forecasts are compared.
+
+# %%
+past = ukd["year"] < 1983
+# Stata: tssmooth shwinters hw = value if year < 1983, additive period(12) forecast(24)
+dd_hw = sp.tssmooth(ukd.loc[past, "value"].to_numpy(float), method="shwinters", period=12,
+                    seasonal="additive", forecast=24)
+print(dd_hw.params, dd_hw.rss)
+fc = np.asarray(dd_hw.smoothed)[past.sum():]
+sec6_1_hw = scalars(w_level=dd_hw.params["alpha"], rss=dd_hw.rss, **{f"f{j + 1}": v for j, v in enumerate(fc)})
+
+# %% [markdown]
 # Not reproduced: the rolling standard deviation and the moving-average
-# filter (graphs), `HoltWinters()` (StatsPAI has no exponential smoothing;
-# Stata's is `tssmooth shwinters`), and `ar()` on a simulated AR(1) series
-# (Yule–Walker order selection, which StatsPAI does not offer).
+# filter (graphs), and `ar()` on a simulated AR(1) series: StatsPAI 1.48.0's
+# `sp.ar_yw` is R's `ar.yw` (Yule–Walker, order by AIC), but Stata has no
+# Yule–Walker AR fit and R's random series cannot be redrawn. It is shown
+# on a NumPy draw of the same process.
+
+# %%
+x_ar = np.zeros(100)
+e_ar = np.random.default_rng(1234).standard_normal(100)
+for i in range(100):
+    x_ar[i] = (0.9 * x_ar[i - 1] if i else 0.0) + e_ar[i]
+print(sp.ar_yw(x_ar).summary())
 
 # %% [markdown]
 # ## 6.2 Classical model-based analysis
@@ -164,8 +192,10 @@ sec6_3_kpss = kp.statistic
 # Johansen's trace test, constant restricted to the cointegrating relation,
 # two lags in levels (R: `ca.jo(log(PepperPrice), ecdet = "const", type =
 # "trace")`; Stata: `vecrank lblack lwhite, lags(2) trend(rconstant)`).
-# The Phillips–Ouliaris test (`po.test`) has no counterpart in StatsPAI or
-# Stata and is not reproduced.
+# The Phillips–Ouliaris test (R: `po.test(log(PepperPrice))`) is
+# StatsPAI 1.48.0's `sp.phillips_ouliaris(test="Zalpha")`, which equals
+# `tseries::po.test`. Stata has no Phillips–Ouliaris test, so it is shown,
+# not compared.
 
 # %%
 jo = sp.johansen(pepper, variables=["lblack", "lwhite"], lags=1, trend="rc", test="trace")
@@ -173,6 +203,10 @@ print(jo.summary())
 ts = np.asarray(jo.test_stats)
 ev = np.asarray(jo.eigenvalues)
 sec6_3_johansen = scalars(trace_r0=ts[0], trace_r1=ts[1], ev1=ev[0], ev2=ev[1])
+
+# %%
+# R: po.test(log(PepperPrice)) (not compared: no Stata counterpart)
+print(sp.phillips_ouliaris(pepper, variables=["lblack", "lwhite"], test="Zalpha"))
 
 # %% [markdown]
 # ## 6.4 Time series regression and structural change
@@ -219,9 +253,26 @@ sec6_4_seg1, sec6_4_seg2, sec6_4_seg3 = seg_fits
 print(pd.DataFrame([f.params for f in seg_fits]))
 
 # %% [markdown]
+# **Basic structural model** of the log driver deaths (R:
+# `StructTS(log(UKDriverDeaths))`, a local linear trend plus a stochastic
+# seasonal): `sp.ucm(model="lltrend", seasonal=12)`, Stata's `ucm dd,
+# model(lltrend) seasonal(12)`. Both use exact maximum likelihood with a
+# diffuse prior on the states; R's `StructTS` starts from a large finite
+# prior variance, so the book's variances differ a little. The slope and
+# seasonal variances are zero at the maximum (Stata reports 2e-16 and
+# 3e-10, StatsPAI 5e-19 and 8e-17), so the log likelihood and the level and
+# irregular variances are compared.
+
+# %%
+# Stata: ucm dd, model(lltrend) seasonal(12)
+dd_struct = sp.ucm(ukd["dd"].to_numpy(float), model="lltrend", seasonal=12)
+print(dd_struct.params, dd_struct.log_likelihood)
+sec6_4_structts = scalars(ll=dd_struct.log_likelihood, var_level=dd_struct.params["sigma2.level"],
+                          var_irregular=dd_struct.params["sigma2.irregular"])
+
+# %% [markdown]
 # Not reproduced: the RE fluctuation test for German M1 money demand
-# (`efp(type = "RE")`) and the basic structural model (`StructTS`); neither
-# StatsPAI nor Stata has them.
+# (`efp(type = "RE")`); neither StatsPAI nor Stata has it.
 
 # %% [markdown]
 # ## 6.5 ARCH and GARCH models
@@ -245,4 +296,7 @@ PARITY_NOTES = {
                   "for the first StatsPAI's BIC is R's (-352.709 vs -352.705), Stata's arima stops at a lower "
                   "likelihood (-350.850); for the second StatsPAI finds a higher likelihood (BIC -351.746) than "
                   "R (-351.552) and Stata (-351.553). The other 34 agree; the chosen model is the same",
+    "sec6_4_structts": "Stata stops short: ucm reports 'convergence not achieved' with the slope and seasonal "
+                       "variances at the boundary 0; StatsPAI's log likelihood is higher (171.7018207 vs "
+                       "171.7018190), and the level variance differs by 1.3e-4 (0.00100094 vs 0.00100107)",
 }

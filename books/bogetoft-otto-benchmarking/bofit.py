@@ -64,17 +64,3 @@ def vector(values, prefix: str = "te") -> Fit:
     idx = [f"{prefix}{i}" for i in range(1, len(a) + 1)]
     return Fit(pd.Series(a, index=idx), pd.Series(0.0, index=idx))
 
-
-def mode_efficiency(r, data: pd.DataFrame, y: str, x: list[str], cost: bool = False) -> np.ndarray:
-    """exp(-M[u | e]), the conditional-mode efficiency of Jondrow et al. (1982)
-    (Benchmarking ``teMode.sfa``, Stata ``predict, m``), from StatsPAI's estimates
-    in plain NumPy: StatsPAI has no such option (only ``"bc"`` and ``"jlms"``).
-    Half-normal: M[u | e] = max(0, -s e sigma_u^2 / sigma^2), s = 1 for a
-    production frontier, -1 for a cost frontier."""
-    b = r.params
-    e = data[y].to_numpy(float) - b["_cons"] - data[x].to_numpy(float) @ b[x].to_numpy(float)
-    su2 = float(np.exp(2 * b["ln_sigma_u"]))
-    sv2 = float(np.exp(2 * b["ln_sigma_v"]))
-    sign = -1.0 if cost else 1.0
-    mode = np.maximum(0.0, -sign * e * su2 / (su2 + sv2))
-    return np.exp(-mode)

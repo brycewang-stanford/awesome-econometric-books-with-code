@@ -1,7 +1,6 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 10: introduction to
 * nonlinear regression -- Stata reference run of mus210nonlinintro.do.
-* Graphs and mlexp (a user-written likelihood; StatsPAI has no counterpart)
-* are left out.
+* Graphs are left out.
 clear all
 do mus_setup.do
 parity_open ch10
@@ -46,7 +45,10 @@ psum sec10_5_phat phatlogit
 qui correlate phatprobit phatlogit
 psc sec10_5_corr r(rho)
 
-* 10.6  Nonlinear least squares and GLM
+* 10.6  Maximum likelihood by hand, nonlinear least squares and GLM
+gen int q = 2*visit - 1
+mlexp (ln(normal(q*{xb: private chronic female income _cons}))), vce(robust)
+pex sec10_6_mlexp
 nl (visit = normal({xb: private chronic female income}+{b0})), vce(robust)
 pall sec10_6_nl
 glm visit private chronic female income, family(binomial) link(probit) vce(robust)

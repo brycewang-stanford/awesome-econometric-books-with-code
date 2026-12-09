@@ -187,10 +187,9 @@ print(sec14_5_cre2.summary())
 
 # %%
 crime4 = data("crime4")
-# `trend` is a copy of `year`: with `year` itself as a regressor the clustered fit fails
-# in StatsPAI 1.47.0 (duplicate column `year`, the time index and a regressor).
-crime4["trend"] = crime4["year"]
-f13_9 = ("np.log(crmrte) ~ trend + d83 + d84 + d85 + d86 + d87 + lprbarr + lprbconv + lprbpris + "
+# `year` is both the time index and a regressor (StatsPAI 1.47.0 failed on the
+# duplicate column; 1.48.0 fits it).
+f13_9 = ("np.log(crmrte) ~ year + d83 + d84 + d85 + d86 + d87 + lprbarr + lprbconv + lprbpris + "
          "lavgsen + lpolpc")
 ex13_9_default = sp.panel(crime4, f13_9, entity="county", time="year", method="fd")
 ex13_9_cluster = sp.panel(crime4, f13_9, entity="county", time="year", method="fd", cluster="county")

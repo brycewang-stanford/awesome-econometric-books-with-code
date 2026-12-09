@@ -38,9 +38,12 @@
 # APARCH α and γ follow from √α = (√(α_GJR + γ_GJR) + √α_GJR)/2 and
 # γ = (√(α_GJR + γ_GJR) − √α_GJR)/(√(α_GJR + γ_GJR) + √α_GJR), on both sides.
 #
-# **Not covered.** APARCH with δ estimated (Listing 2.3, `res4`): `sp.garch`
-# has no APARCH (Stata: `arch y, noconstant aparch(1) pgarch(1)`; its numbers
-# are in the notes on StatsPAI).
+# **Shown, not compared.** APARCH with δ estimated (Listing 2.3, `res4`):
+# `sp.garch(model="aparch")` fits it, but Stata gives no reference. Its
+# `arch y, noconstant aparch(1) pgarch(1)` reports a log likelihood of
+# −6969.857 at its estimates, while the sum of the normal log densities at
+# its own predicted variances is −6970.0118, so its maximum is not that of
+# the APARCH likelihood. `sp.garch`'s maximum is −6970.0116.
 #
 # Original code for this chapter: [`ch02.R`](original/ch02.R)
 # ([sources and licence](original/README.md)).
@@ -97,3 +100,19 @@ ex2_3_aparch_d2 = scalars(a_aparch=root ** 2,
                           ll=g5.log_likelihood)
 print(g5.summary())
 print(ex2_3_aparch_d2)
+
+# %% [markdown]
+# ## Listing 2.3 — APARCH(1,1) with δ estimated (`res4`; not compared)
+#
+# ```r
+# spec4 = ugarchspec(variance.model = list(model="apARCH", garchOrder = c(1, 1)),
+#   mean.model = list(armaOrder = c(0,0), include.mean = FALSE))
+# res4 = ugarchfit(spec = spec4, data = y)
+# ```
+#
+# rugarch writes the news term as (|ε| − γε)^δ. No Stata reference (see the
+# top of the chapter), so this fit is shown only.
+
+# %%
+g4 = sp.garch(y, mean=False, model="aparch", vce="oim")
+print(g4.summary())

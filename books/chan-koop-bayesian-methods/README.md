@@ -11,13 +11,13 @@ computational ones) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 37 results compared — 29 identical (✅), 8 MCMC or
+**Parity with Stata: 39 results compared — 29 identical (✅), 10 MCMC or
 Monte Carlo results within Monte Carlo error (🎲), none differ.** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
 Most of the book's exercises are MCMC samplers for Bayesian models that
 StatsPAI does not have (Bayesian ARCH/GARCH, Markov switching, TAR with an
-unknown threshold, Normal–Wishart VARs, ...). For those the
+unknown threshold, SSVS and TVP VARs, ...). For those the
 maximum-likelihood or OLS fit of the same model is compared instead (ids
 ending in `_mle`, `_ml`, `_ols`), and the Bayesian part is listed under
 *Not covered*.
@@ -50,7 +50,7 @@ repository root rebuilds the parity report.
 | 17 | [Univariate time series](ch17_univariate_ts.py) | [ipynb](notebooks/ch17_univariate_ts.ipynb) | [do](stata/ch17.do) | 5 ✅ · 2 🎲 |
 | 18 | [State space and Markov switching](ch18_state_space.py) | [ipynb](notebooks/ch18_state_space.ipynb) | [do](stata/ch18.do) | 3/3 ✅ |
 | 19 | [Time-varying volatility](ch19_volatility.py) | [ipynb](notebooks/ch19_volatility.ipynb) | [do](stata/ch19.do) | 2/2 ✅ |
-| 20 | [Multivariate time series (VAR)](ch20_var.py) | [ipynb](notebooks/ch20_var.ipynb) | [do](stata/ch20.do) | 1/1 ✅ |
+| 20 | [Multivariate time series (VAR)](ch20_var.py) | [ipynb](notebooks/ch20_var.ipynb) | [do](stata/ch20.do) | 1 ✅ · 2 🎲 |
 
 What is compared, and how:
 
@@ -60,8 +60,9 @@ What is compared, and how:
   tobit, frontier, FMM, `qreg`, `mixed`, `arima`, `threshold`, `ucm`,
   `mswitch`, `arch` and `var` against the Stata commands.
 - 🎲 MCMC: posterior means of `sp.bayes_regress` (normal, probit, tobit),
-  `sp.bayes_sur` and `sp.bayes_mixed` against `bayes:` / `bayesmh` with
-  the book's priors, within three Monte Carlo standard errors of the
+  `sp.bayes_sur`, `sp.bayes_mixed` and `sp.bvar` (Normal–Wishart and
+  Minnesota, StatsPAI 1.48.0) against `bayes:` / `bayesmh` with the book's
+  priors, within three Monte Carlo standard errors of the
   difference (StatsPAI's MCSE from `tidy()`, Stata's from
   `bayesstats summary`). 🎲 Monte Carlo: the probabilities of an
   explosive and an oscillating AR(3) (17.1), 200,000 posterior draws on
@@ -77,8 +78,11 @@ What is compared, and how:
   σ² ~ IG(ν0/2, ν0 s0²/2): `sigma2_prior=(ν0, ν0 s0²)` in StatsPAI,
   `igamma(ν0/2, ν0 s0²/2)` in Stata. Matlab's `invgamrnd(a, b)` is
   IG(a, 1/b).
-- **12.13** is run in its homoskedastic form (the book's
-  heteroskedasticity of known form has no StatsPAI sampler). **12.18**
+- **12.13** is run in its homoskedastic form. The book's
+  heteroskedasticity of known form has no StatsPAI sampler; it could be
+  written as a log posterior for `sp.bayes_custom` (StatsPAI 1.48.0) and
+  for `bayesmh, llf()`, but then both sides would run a hand-written
+  likelihood, not a StatsPAI estimator. **12.18**
   uses StatsPAI's default IW(3, 0.02 I) prior on Σ on both sides (the book
   is flat). **13.4** draws 50,000 in Stata against 20,000 in StatsPAI,
   because Stata's Metropolis–Hastings updates of the fixed effects mix
@@ -92,7 +96,12 @@ What is compared, and how:
   50,000 MC³ draws) but not compared: neither side reports a Monte Carlo
   error for an inclusion probability. They agree to about 0.01.
 - **20.1**: observations 5–195 as in `VAR.m` (the CSV ends in 24 empty
-  rows).
+  rows). The impulse responses are not computed.
+- **20.2**: the Minnesota prior of `bvar_minnesota.m` in `sp.bvar`'s and
+  Stata's parameters (λ₁ = λ₂ = √0.5, λ₃ = 1, λ₄ = 10/√0.5, prior mean 0).
+  Both fix Σ at the AR variances; the book's code puts the OLS covariance
+  of the VAR in the likelihood, so its printed numbers differ a little.
+  StatsPAI's posterior is exact, Stata's is sampled.
 
 ## Not covered
 
@@ -109,9 +118,8 @@ Bayesian stochastic frontier and the Bayesian two-part model
 selection (16.9); the TAR with an unknown threshold (17.2–17.3) and the
 Sims–Uhlig experiment; the UC output gap, the dynamic factor model and
 Bayesian Markov switching (18.2, 18.4, 18.5); UC-SV, SV-in-mean and
-Bayesian ARCH/GARCH (19.2, 19.4–19.5); the Normal–Wishart VAR, the
-Minnesota BVAR with a zero prior mean, SSVS-VAR, TVP-VAR and VAR-SV
-(20.1–20.7).
+Bayesian ARCH/GARCH (19.2, 19.4–19.5); SSVS-VAR, TVP-VAR and VAR-SV
+(20.5–20.7).
 
 StatsPAI runs it but Stata has no counterpart: the Bayesian ordered probit
 (14.5, cut-point priors differ), the multinomial probit (14.7), the normal

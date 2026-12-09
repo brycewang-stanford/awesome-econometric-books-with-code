@@ -32,6 +32,7 @@ plb ex12_31_gbox_abs za 0 5 10 15 20
 quietly swilk z
 pnum ex12_31_normality W r(W)
 pmom ex12_31_normality z
+* GARCH(1,2): Stata's arch does not restrict the signs (alpha1 < 0 here)
 arch r, noconstant arch(1/2) garch(1) $tight
 parch ex12_30_m2
 psc ex12_30_m2_ll e(ll)
@@ -47,8 +48,11 @@ arima xa, ar(1) ma(1) $tight
 parima ex12_22_abs_arma11
 arch x, noconstant arch(1) garch(1) $tight
 parch ex12_24_g11
-arch x, noconstant arch(1/2) garch(1/2) $tight
+* GARCH(2,2): Newton-Raphson from the default start does not converge (the
+* likelihood is not concave there); BFGS first reaches the maximum
+arch x, noconstant arch(1/2) garch(1/2) technique(bfgs 50 nr 200) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(300) vce(oim)
 parch ex12_23_g22
+psc ex12_23_g22_ll e(ll)
 
 * Exhibit 12.34 -- Hong Kong dollar
 tsaload usd_hkd
@@ -57,5 +61,12 @@ parima ex12_34_hk
 predict double e, residuals
 generate double e2 = e^2
 plb ex12_34_mcleodli e2 0 1/26
+
+* Exhibit 12.35 -- SAS proc autoreg: hkrate = outlier1 (no intercept), AR(1)
+* errors, GARCH(3,1) (SAS's p = 3 GARCH and q = 1 ARCH terms). Newton-Raphson
+* alone stops short; BFGS first converges
+arch hkrate outlier1, noconstant ar(1) arch(1) garch(1/3) technique(bfgs 50 nr 200) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(300) vce(oim)
+parch ex12_35_hk_garch
+psc ex12_35_hk_garch_ll e(ll)
 
 parity_close

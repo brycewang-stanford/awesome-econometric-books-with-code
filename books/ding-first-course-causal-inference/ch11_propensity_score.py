@@ -80,19 +80,13 @@ def ps_strata(score: np.ndarray, K: int) -> np.ndarray:
 strat = {}
 for K in (5, 10, 20, 50, 80):
     df["stratum"] = ps_strata(pscore, K)
-    try:
-        r = sp.difference_in_means(df, "y", "z", blocks="stratum")
-        strat[K] = (r.estimate, r.se)
-    except sp.exceptions.DataInsufficient as err:
-        # with K = 80 three strata hold a single treated or control unit: the
-        # estimate exists but Neyman's variance does not (R returns NA)
-        print(err)
-        g = df.groupby("stratum")
-        tau = g.apply(lambda d: d.y[d.z == 1].mean() - d.y[d.z == 0].mean())
-        strat[K] = ((tau * g.size() / n).sum(), np.nan)
-# With K = 80 the book (estimatr before 2.0.0) and the Stata run have no
-# standard error; StatsPAI after 1.47.0 pools the small blocks as estimatr
-# 2.0.0 does and gives one, which is printed but not compared.
+    r = sp.difference_in_means(df, "y", "z", blocks="stratum")
+    strat[K] = (r.estimate, r.se)
+# With K = 80 three strata hold a single treated or control unit, so Neyman's
+# variance does not exist there: the book (estimatr before 2.0.0) and the
+# Stata run have no standard error. StatsPAI 1.48.0 pools the small strata
+# for the variance as estimatr 2.0.0 does (design "Hybrid blocked") and gives
+# one, which is printed but not compared.
 sec11_1_strata = scalars(**{f"{s}{K}": v[i] for K, v in strat.items()
                             for i, s in enumerate(("est", "se"))
                             if not np.isnan(v[i]) and (K, s) != (80, "se")})

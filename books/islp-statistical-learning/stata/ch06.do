@@ -98,6 +98,35 @@ real colvector h_pcr_pred(real matrix X, real colvector y, real matrix Xt, real 
     b = qrsolve(Z, y)
     return((J(rows(Xt), 1, 1), B * V) * b)
 }
+// PLS1 with m components by NIPALS on the predictors standardized with the
+// mean and sd (divisor n - 1), as PLSRegression(scale=True) and plsr(scale =
+// TRUE): coefficients in the predictors' units (bout) and the intercept (aout)
+void h_pls(real matrix X, real colvector y, real scalar m, real colvector bout, real scalar aout)
+{
+    real rowvector mu, sd
+    real matrix E, W, P
+    real colvector f, w, t
+    real rowvector q
+    real scalar a, tt
+    mu = mean(X)
+    sd = sqrt(diagonal(variance(X)))'
+    E = (X :- mu) :/ sd
+    f = y :- mean(y)
+    W = J(cols(X), m, 0); P = W; q = J(1, m, 0)
+    for (a = 1; a <= m; a++) {
+        w = E' * f
+        w = w / norm(w)
+        t = E * w
+        tt = t' * t
+        W[., a] = w
+        P[., a] = E' * t / tt
+        q[a] = f' * t / tt
+        E = E - t * P[., a]'
+        f = f - t * q[a]
+    }
+    bout = (W * luinv(P' * W) * q') :/ sd'
+    aout = mean(y) - mu * bout
+}
 end
 
 use "$isl/Hitters.dta", clear
@@ -259,5 +288,32 @@ forvalues m = 1/19 {
 }
 pnum sec6_5_3_pcr_cv `args'
 psc sec6_5_3_null_cv nullcv
+
+* --- 6.5.3 partial least squares (no Stata command: NIPALS in Mata, h_pls)
+mata:
+b2 = .; a2 = .
+h_pls(X, y, 2, b2, a2)
+st_matrix("PB", (b2', a2))
+C = J(5, 19, .)
+for (k = 1; k <= 5; k++) {
+    tr = selectindex(fold :!= k); te = selectindex(fold :== k)
+    for (m = 1; m <= 19; m++) {
+        bm = .; am = .
+        h_pls(X[tr, .], y[tr], m, bm, am)
+        C[k, m] = mean(((y[te] - X[te, .] * bm) :- am):^2)
+    }
+}
+st_matrix("PLSCV", mean(C))
+end
+local args
+forvalues i = 1/19 {
+    local args `args' `: word `i' of `terms'' PB[1,`i']
+}
+pnum sec6_5_3_pls2 `args' intercept PB[1,20]
+local args
+forvalues m = 1/19 {
+    local args `args' m`m' PLSCV[1,`m']
+}
+pnum sec6_5_3_pls_cv `args'
 
 parity_close

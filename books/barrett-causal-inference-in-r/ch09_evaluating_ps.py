@@ -43,26 +43,22 @@ ps = np.asarray(fit.predict(d), float)
 w = np.asarray(sp.ps_weights(ps, t, "ATE"))
 
 
-def wauc(score, w):
-    """Weighted AUC: the weighted share of (exposed, unexposed) pairs in which
-    the exposed day has the higher score, ties counting one half."""
-    s1, s0, w1, w0 = score[t == 1], score[t == 0], w[t == 1], w[t == 0]
-    gt = (s1[:, None] > s0[None, :]) + 0.5 * (s1[:, None] == s0[None, :])
-    return float(w1 @ gt @ w0 / (w1.sum() * w0.sum()))
-
-
 # %% [markdown]
 # ## Weighted AUC and effective sample size
 #
 # `check_model_auc(..., .weights = w_ate)` and `halfmoon::ess()`; the ESS
-# again with the scores truncated at their 1st and 99th percentiles.
+# again with the scores truncated at their 1st and 99th percentiles. The
+# AUC is the (weighted) share of exposed–unexposed pairs in which the
+# exposed day has the higher score, ties counting one half:
+# `ps_auc_raw` and `ps_auc_weighted` of `sp.balance_diagnostics`.
 #
 # ```stata
 # * weighted AUC over all exposed-unexposed pairs (Mata); ESS = (sum w)^2 / sum w^2
 # ```
 
 # %%
-ex9_1 = scalars(observed=wauc(ps, np.ones_like(w)), weighted=wauc(ps, w))
+auc = sp.balance_diagnostics(d, "park_extra_magic_morning", cov, weights=w, ps=ps).summary_stats
+ex9_1 = scalars(observed=auc["ps_auc_raw"], weighted=auc["ps_auc_weighted"])
 ess_g = sp.ess(w, by=t)
 wt = np.asarray(sp.ps_weights(ps, t, "ATE", truncate=(0.01, 0.99), truncate_scale="quantile"))
 ex9_2 = scalars(all=sp.ess(w), unexposed=ess_g[0], exposed=ess_g[1], truncated=sp.ess(wt))
@@ -138,19 +134,18 @@ print(ex9_4.params.to_dict(), ex9_5.params.to_dict())
 # `WeightIt::weightit(method = "energy")` the weights that minimise the
 # energy distance. Neither has a Stata command, so they are shown, not
 # compared. R: optweight ESS 341.3 (one day gets weight 0), energy ESS 146.9
-# (weights 0.086–6.87). StatsPAI has no optweight; its stable balancing
-# weights `sp.sbw` solve a similar problem (balance each group to the pooled
-# means within 0.01 sd, minimum sum of squares) but normalise each group to
-# sum to one, so the ESS is computed after scaling them to the group sizes.
+# (weights 0.086–6.87). `sp.weightit(method="optweight", tols=0.01,
+# min_w=0)` is optweight; the ticket season enters as a factor, as in the
+# book, because both methods code every level of it.
 
 # %%
-sbw = sp.sbw(d, "park_extra_magic_morning", cov, estimand="ate", delta=0.01)
-wo = np.asarray(sbw.weights, float)
-wo = np.where(t == 1, wo * (t == 1).sum() / wo[t == 1].sum(), wo * (t == 0).sum() / wo[t == 0].sum())
-energy = sp.weightit(d, "park_extra_magic_morning", cov, method="energy", estimand="ATE")
+bw = ["park_ticket_season", "park_close", "park_temperature_high"]
+opt = sp.weightit(d, "park_extra_magic_morning", bw, method="optweight", estimand="ATE", tols=0.01, min_w=0)
+wo = np.asarray(opt.weights, float)
+energy = sp.weightit(d, "park_extra_magic_morning", bw, method="energy", estimand="ATE")
 we = np.asarray(energy.weights, float)
-print(f"sbw ESS {sp.ess(wo):.1f}, zero weights {(wo < 1e-8).sum()}; "
-      f"energy ESS {sp.ess(we):.1f}, range {we.min():.3f}-{we.max():.3f}")
+print(f"optweight ESS {sp.ess(wo):.4f}, zero weights {(wo < 1e-8).sum()}; "
+      f"energy ESS {sp.ess(we):.4f}, range {we.min():.3f}-{we.max():.3f}")
 
 # %% [markdown]
 # ## Matching with shrinking calipers

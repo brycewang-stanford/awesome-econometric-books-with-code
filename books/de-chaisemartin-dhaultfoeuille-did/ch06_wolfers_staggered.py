@@ -39,7 +39,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statspai as sp
-from scipy import stats
 
 from dd_data import read
 from ddfit import averages, coef, dcdh, placebo_condition, scalars, table, twfw
@@ -170,13 +169,14 @@ print(sa_es.round(4).to_string())
 # csdid div_rate [weight=stpop], ivar(state) time(year) gvar(cohort) notyet agg(event)
 # ```
 #
-# StatsPAI does not run the book's command: `sp.callaway_santanna` requires
-# a weight that is constant within state, and `stpop` changes every year.
+# StatsPAI does not run the book's command. `stpop` changes every year, and
 # `csdid` passes the yearly weight to `drdid` for each 2×2 comparison, which
 # rescales it over the base-period rows, so each ATT(g, t) is weighted by the
-# states' populations in its own base year. That convention has no
-# counterpart in StatsPAI, so the book's `ex6_7_cs` is not computed here
-# (see the problem report).
+# states' populations in its own base year. StatsPAI 1.48.0 has that rule,
+# `sp.callaway_santanna(weights_period="base")`, but only for a balanced
+# panel with a weight in every state-year; here 52 state-years have no
+# divorce rate (and no `stpop`), so it refuses, and the book's `ex6_7_cs` is
+# not computed here (see the problem report).
 #
 # The same estimator with each state's 1968 population (`stpop1968`, in the
 # data set), a weight that is constant within state, is computed by both
@@ -234,9 +234,10 @@ print("condition number", ex6_8_condition.params["cond"], " sup-t p", ex6_8_supt
 # ## 9. Borusyak, Jaravel and Spiess
 #
 # Effects 0 to 12 years after the law and 13 pre-trend coefficients.
-# StatsPAI reports the joint pre-trend test as a Wald χ²(13); `did_imputation`
-# reports it as an F statistic, the χ² divided by 13, with 48 (states minus
-# one) denominator degrees of freedom; the F p-value is computed from it below.
+# The joint pre-trend test: `did_imputation` reports an F statistic, the Wald
+# χ²(13) divided by 13, with 48 (states minus one) denominator degrees of
+# freedom; StatsPAI's `pretrend_test` reports both (`f_statistic`,
+# `f_pvalue`).
 #
 # ```stata
 # did_imputation div_rate state year cohort [aweight=stpop], horizons(0/12) autosample minn(0) pre(13)
@@ -253,9 +254,7 @@ ex6_9_bjs = table(bjs_es, "relative_time", list(range(13)) + list(range(-1, -14,
                   # did_imputation's e(N): untreated observations plus treated ones at horizons 0-12
                   nobs=int(bjs_es.loc[bjs_es["relative_time"] >= 0, "n_obs"].sum() + bjs.model_info["n_control_obs"]))
 pt = bjs.model_info["pretrend_test"]
-F = pt["statistic"] / pt["df"]
-# denominator degrees of freedom: the clusters (states) of the estimation sample, minus one
-ex6_9_pretest = scalars(F=F, p=stats.f.sf(F, pt["df"], bjs.model_info["n_units"] - 1))
+ex6_9_pretest = scalars(F=pt["f_statistic"], p=pt["f_pvalue"])
 print(bjs_es.round(4).to_string())
 
 # %% [markdown]
@@ -277,9 +276,10 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex6_7_cs": "not computed: the book weights csdid by the yearly population stpop; "
-    "sp.callaway_santanna refuses weights that vary within unit (csdid uses each 2x2's "
-    "base-period weight). ex6_7_cs_1968 runs both programs with the 1968 population",
+    "ex6_7_cs": "not computed: the book weights csdid by the yearly population stpop (each 2x2 weighted "
+    "by its base year); sp.callaway_santanna(weights_period='base') has that rule but needs a balanced panel "
+    "with a weight in every state-year, and 52 state-years have no divorce rate. ex6_7_cs_1968 runs both "
+    "programs with the 1968 population",
     "ex6_8_supt_crit": "sup-t critical value simulated on both sides (sotable: Genz-Bretz draws; "
     "sp.uniform_bands: 1,000,000 Gaussian draws)",
     "ex6_8_supt_p": "sup-t p-value simulated on both sides",

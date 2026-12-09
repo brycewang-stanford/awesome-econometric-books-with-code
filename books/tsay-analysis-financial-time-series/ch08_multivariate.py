@@ -31,9 +31,11 @@
 # `lags()` the order of the VAR in levels (p).
 #
 # **Not covered.** The VARMA(2,1) of the interest rates (Example 8.6) and the
-# VMA models, which StatsPAI does not fit; the multivariate Ljung–Box
-# statistics Q_k(m) and the sample cross-correlation matrices; the
-# threshold cointegration of the S&P 500 futures and spot prices. Plots.
+# VMA models, which StatsPAI 1.48.0 does not fit; the multivariate Ljung–Box
+# statistics Q_k(m) (`sp.mq` in StatsPAI 1.48.0, but Stata has no
+# multivariate portmanteau test to compare with) and the sample
+# cross-correlation matrices; the threshold cointegration of the S&P 500
+# futures and spot prices. Plots.
 #
 # Original code for this chapter: [`sca-ex-ch8.txt`](original/sca-ex-ch8.txt),
 # [`sca-ex8-6.txt`](original/sca-ex8-6.txt) and the Fortran program

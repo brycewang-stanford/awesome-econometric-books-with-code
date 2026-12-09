@@ -20,6 +20,7 @@
 # | `wp.t(d = 0.5, p = 0.8, type = "paired")` | `sp.power_ttest(delta=0.5, power=0.8, type="paired")` | `power onemean 0 0.5, sd(1) power(0.8)` |
 # | `wp.t(n1 = 20:100, d = 0.5, type = "paired")` | `sp.power_ttest(n=..., delta=0.5, type="paired")` | `power onemean 0 0.5, sd(1) n(20(1)100)` |
 # | `wp.regression(n = 100:300, p1 = 2, p2 = 1, f2 = 0.05)` | `sp.power_ols(n, effect_size=√f², n_covariates=1)` | `power rsquared 0 R², ncontrol(1)` |
+# | `wp.correlation(n = 50:150, r = 0.3)` | `sp.power_onecorrelation(n=..., effect_size=0.3)` | `power onecorrelation 0 0.3, n(50(1)150)` |
 #
 # A paired t test of a mean difference d (in standard deviations) is the
 # one-sample t test of the differences; all three use the noncentral t
@@ -28,21 +29,15 @@
 # with at least the target power (34), so that is what is compared,
 # with the power at 34.
 #
-# **Not covered.** `wp.correlation` (power of a test of a correlation)
-# and `wp.logistic` (power of a logistic regression slope) have no
-# StatsPAI design. The cluster-randomised, multisite and SEM power
-# functions are only named in the text.
+# **Not covered.** `wp.logistic` (power of a logistic regression slope)
+# has no StatsPAI design in 1.48.0. The cluster-randomised, multisite and
+# SEM power functions are only named in the text.
 #
 # Original code for this chapter:
 # [`power_tests.qmd`, lines 56–215](original/power_tests.qmd#L56-L215)
 # ([sources and licence](original/README.md)).
 
 # %%
-PARITY_NOTES = {
-    "ex11_5": "sp.power_ols uses a normal approximation (z critical value, ncp = √(n−k−1)·effect) "
-              "instead of the exact noncentral F of WebPower and Stata",
-}
-
 # %%
 import numpy as np
 
@@ -88,14 +83,27 @@ print(ex11_2, ex11_4, sep="\n")
 # with one other covariate and a standardised effect of √f². Stata:
 # `power rsquared 0 R²_f, ncontrol(1)` with R²_f = f²/(1 + f²).
 #
-# **⚠️ about 2e-4 apart.** Stata, like `wp.regression`, uses the exact
-# noncentral F(1, n − 3) distribution. `sp.power_ols` uses a normal
-# approximation (a z critical value and a noncentrality of
-# √(n − k − 1)·effect), which is close at these sample sizes but not
-# the same number.
+# StatsPAI, Stata and `wp.regression` all use the exact noncentral
+# F(1, n − 3) distribution.
 
 # %%
 ns = list(range(100, 301, 25))
 pw = sp.power_ols(n=ns, effect_size=np.sqrt(0.05), n_covariates=1).power
 ex11_5 = scalars(**{f"n{n}": p for n, p in zip(ns, np.atleast_1d(pw))})
 ex11_5
+
+# %% [markdown]
+# ## Power of a test of a correlation, r = 0.3, n = 50–150
+#
+# ```r
+# correl_powers <- WebPower::wp.correlation(n = 50:150, r = 0.3)
+# ```
+#
+# StatsPAI and Stata use Fisher's z transformation of r. The book only
+# plots WebPower's curve, so its numbers are not compared.
+
+# %%
+ns = list(range(50, 151))
+pw = sp.power_onecorrelation(n=ns, effect_size=0.3).power
+ex11_6 = scalars(**{f"n{n}": p for n, p in zip(ns, np.atleast_1d(pw))})
+print(ex11_6.params.iloc[[0, 50, 100]])

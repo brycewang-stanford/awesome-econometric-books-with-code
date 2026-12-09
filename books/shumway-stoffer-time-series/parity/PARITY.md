@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**84 ✅ · 0 ⚠️ · 0 ❌**
+**109 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_characteristics
 
@@ -44,6 +44,8 @@ relative differences over the terms of the example (constant included).
 | `ex2_10` | EconometricResults | 4 | 4.4e-14 | 4.7e-15 | 447 | ✅ |  |
 | `ex2_11` | EconometricResults | 2 | 1.3e-08 | 2.1e-09 | 500 | ✅ |  |
 | `ex2_12` | _NLSResults | 3 | 4.0e-08 | 3.0e-07 | 500 | ✅ |  |
+| `ex2_13` | Fit | 850 | 7.3e-15 | 0 |  | ✅ |  |
+| `ex2_14` | Fit | 862 | 6.1e-13 | 0 |  | ✅ |  |
 | `ex2_17_seasonal` | Fit | 4 | 2.3e-07 | 0 |  | ✅ |  |
 | `ex2_17_trend` | Fit | 52 | 4.4e-08 | 0 |  | ✅ |  |
 
@@ -52,11 +54,21 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex3_7` | Fit | 4 | 1.7e-06 | 2.6e-06 | 150 | ✅ |  |
+| `ex3_8_psi` | Fit | 10 | 0 | 0 |  | ✅ |  |
+| `ex3_8_pi` | Fit | 10 | 0 | 0 |  | ✅ |  |
+| `ex3_8_rw` | Fit | 20 | 0 | 0 |  | ✅ |  |
+| `ex3_11_psi` | Fit | 50 | 0 | 0 |  | ✅ |  |
+| `ex3_12_psi` | Fit | 50 | 0 | 0 |  | ✅ |  |
+| `ex3_12_root` | Fit | 4 | 0 | 0 |  | ✅ |  |
+| `ex3_15_acf` | Fit | 24 | 2.0e-15 | 0 |  | ✅ |  |
+| `ex3_15_pacf` | Fit | 2 | 4.0e-15 | 0 |  | ✅ |  |
 | `ex3_17_acf` | Fit | 96 | 3.2e-13 | 0 |  | ✅ |  |
 | `ex3_17` | EconometricResults | 3 | 7.3e-15 | 1.3e-15 | 451 | ✅ |  |
-| `ex3_27` | Fit | 2 | 5.0e-15 | 1.3e-15 |  | ✅ |  |
-| `ex3_27_var` | Fit | 2 | 2.5e-15 | 0 |  | ✅ |  |
+| `ex3_27` | Fit | 2 | 5.7e-15 | 4.9e-16 |  | ✅ |  |
+| `ex3_27_var` | Fit | 2 | 3.7e-15 | 0 |  | ✅ |  |
 | `ex3_30` | Fit | 4 | 2.4e-07 | 7.3e-07 | 453 | ✅ |  |
+| `ex3_32_css` | Fit | 1 | 7.2e-08 | 0 |  | ✅ |  |
+| `ex3_38` | Fit | 1 | 8.4e-05 | 0 |  | ✅ |  |
 | `ex3_39_ima` | Fit | 3 | 6.2e-06 | 8.0e-08 | 633 | ✅ |  |
 | `ex3_39_arima` | Fit | 3 | 6.7e-07 | 1.0e-06 | 633 | ✅ |  |
 | `ex3_40_acf` | Fit | 104 | 6.1e-12 | 0 |  | ✅ |  |
@@ -67,6 +79,8 @@ relative differences over the terms of the example (constant included).
 | `ex3_45_ima` | Fit | 3 | 3.6e-07 | 2.0e-07 | 768 | ✅ |  |
 | `ex3_45` | Fit | 4 | 4.9e-07 | 1.9e-07 | 768 | ✅ |  |
 | `ex3_45_fcast` | Fit | 60 | 1.1e-10 | 1.1e-07 |  | ✅ |  |
+| `ex3_43_acf` | Fit | 50 | 4.1e-16 | 0 |  | ✅ |  |
+| `ex3_43_pacf` | Fit | 36 | 1.3e-09 | 0 |  | ✅ |  |
 
 ## ch04_spectral
 
@@ -80,28 +94,39 @@ relative differences over the terms of the example (constant included).
 | `ex4_18` | Fit | 433 | 1.8e-13 | 0 |  | ✅ |  |
 | `ex4_19` | Fit | 433 | 1.7e-13 | 0 |  | ✅ |  |
 | `ex4_19_notaper` | Fit | 433 | 1.7e-13 | 0 |  | ✅ |  |
+| `ex4_16` | Fit | 433 | 2.1e-13 | 0 |  | ✅ |  |
 | `ex4_21_eq5` | Fit | 1025 | 5.5e-12 | 0 |  | ✅ |  |
 | `ex4_21_exp6` | Fit | 1025 | 5.8e-13 | 0 |  | ✅ |  |
 | `ex4_28_ols` | EconometricResults | 3 | 7.1e-15 | 2.5e-16 | 448 | ✅ |  |
 | `ex4_28` | Fit | 5 | 1.1e-07 | 1.2e-07 | 448 | ✅ |  |
+| `ex4_22_order` | Fit | 2 | 0 | 0 |  | ✅ |  |
+| `ex4_22_aic` | Fit | 500 | 8.5e-15 | 0 |  | ✅ |  |
+| `ex4_25` | Fit | 241 | 2.1e-13 | 0 |  | ✅ |  |
 
 ## ch05_additional_time_domain
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec5_1_acf` | Fit | 100 | 6.6e-16 | 0 |  | ✅ |  |
+| `ex5_1` | Fit | 3 | 4.7e-08 | 2.4e-07 | 634 | ✅ |  |
+| `ex5_1_ll` | Fit | 1 | 4.0e-09 | 0 |  | ✅ |  |
+| `ex5_2` | Fit | 4 | 4.3e-07 | 1.3e-06 | 634 | ✅ |  |
+| `ex5_2_ll` | Fit | 1 | 2.4e-09 | 0 |  | ✅ |  |
 | `ex5_3_gph` | EconometricResults | 2 | 3.4e-15 | 2.0e-15 | 174 | ✅ |  |
 | `ex5_4_df` | Fit | 1 | 9.4e-14 | 0 |  | ✅ |  |
 | `ex5_4_adf` | Fit | 1 | 1.8e-13 | 0 |  | ✅ |  |
 | `ex5_4_pp` | Fit | 2 | 5.5e-14 | 0 |  | ✅ |  |
 | `ex5_5_acf` | Fit | 56 | 1.6e-14 | 0 |  | ✅ |  |
-| `ex5_5` | Fit | 6 | 2.5e-06 | 5.8e-06 | 303 | ✅ | standard error of omega (6e-5) .15% off Stata's: StatsPAI's numerical Hessian on a tiny parameter (see ex5_7) |
+| `ex5_5` | Fit | 6 | 2.5e-06 | 5.8e-06 | 303 | ✅ |  |
 | `ex5_7_acf` | Fit | 122 | 4.3e-14 | 0 |  | ✅ |  |
 | `ex5_7_acf2` | Fit | 122 | 1.1e-12 | 0 |  | ✅ |  |
-| `ex5_7` | Fit | 6 | 2.3e-05 | 9.5e-06 | 2517 | ✅ | StatsPAI bug: with omega near 1.6e-6 the OIM standard errors break (omega's is 6e-14, Stata's 4.5e-7); estimates agree; returns in percent (ex5_7_pct) agree |
+| `ex5_7` | Fit | 6 | 2.3e-05 | 9.5e-06 | 2517 | ✅ |  |
 | `ex5_7_pct` | Fit | 6 | 8.6e-06 | 6.6e-06 | 2517 | ✅ |  |
 | `ex5_9_low` | EconometricResults | 5 | 8.3e-15 | 6.4e-15 | 110 | ✅ |  |
 | `ex5_9_high` | EconometricResults | 5 | 9.3e-16 | 3.6e-16 | 17 | ✅ |  |
+| `ex5_9_tar_low` | EconometricResults | 5 | 8.3e-15 | 6.4e-15 | 110 | ✅ |  |
+| `ex5_9_tar_high` | EconometricResults | 5 | 9.3e-16 | 3.6e-16 | 17 | ✅ |  |
+| `ex5_9_tar` | Fit | 2 | 2.0e-16 | 0 |  | ✅ |  |
 | `ex5_10` | Fit | 15 | 3.3e-14 | 2.0e-14 | 507 | ✅ |  |
 | `ex5_10_varsoc` | Fit | 44 | 3.6e-16 | 0 |  | ✅ |  |
 | `ex5_11` | Fit | 24 | 3.5e-14 | 5.9e-14 | 506 | ✅ |  |

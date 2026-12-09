@@ -9,15 +9,19 @@ The R listings of the book, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and Python and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata: 51 of 54 results identical, 2 within 1e-2, 1 differs (all three are the same StatsPAI GARCH constraint, in 13 of 94 rolling windows).** Full report:
+**Parity with Stata: all 55 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
-Most numbers in this book are arithmetic on returns (sorting, standard
-deviations, normal quantiles, EWMA recursions, backtest statistics).
-StatsPAI has no VaR, ES or backtesting functions, so these are a few lines
-of NumPy in the scripts, checked against the same arithmetic in Stata/Mata.
-StatsPAI does the descriptive statistics, autocorrelations, Ljung–Box tests,
-correlations and every GARCH fit (`sp.garch`).
+Most numbers in this book are VaR and ES forecasts and their backtests.
+StatsPAI 1.48.0 computes them: `sp.value_at_risk` (historical, normal,
+portfolio), `sp.fit_distribution` (the Student-t fit), `sp.rolling_var`
+(moving-window, EWMA and historical forecasts), `sp.var_backtest`
+(violation ratio, Kupiec and Christoffersen tests, normalised ES) and
+`sp.hill`. Stata has no such commands, so the do-files do the book's
+arithmetic in Stata/Mata. StatsPAI also does the descriptive statistics,
+the Jarque–Bera, autocorrelation and Ljung–Box tests, correlations and
+every GARCH fit (`sp.garch`). The option prices and the simulations of
+Chapters 6 and 7 and the EWMA correlations of Chapter 3 are NumPy.
 
 ## Run it
 
@@ -35,10 +39,10 @@ python ch05_implementing_risk_forecasts.py   # or open notebooks/ch05_implementi
 | 2 | [Univariate volatility modelling](ch02_univariate_volatility.py) | [ipynb](notebooks/ch02_univariate_volatility.ipynb) | [do](stata/ch02.do) | 8/8 ✅ |
 | 3 | [Multivariate volatility models](ch03_multivariate_volatility.py) | [ipynb](notebooks/ch03_multivariate_volatility.ipynb) | [do](stata/ch03.do) | 2/2 ✅ |
 | 4 | [Risk measures](ch04_risk_measures.py) | [ipynb](notebooks/ch04_risk_measures.ipynb) | [do](stata/ch04.do) | 1/1 ✅ |
-| 5 | [Implementing risk forecasts](ch05_implementing_risk_forecasts.py) | [ipynb](notebooks/ch05_implementing_risk_forecasts.ipynb) | [do](stata/ch05.do) | 13/13 ✅ |
+| 5 | [Implementing risk forecasts](ch05_implementing_risk_forecasts.py) | [ipynb](notebooks/ch05_implementing_risk_forecasts.ipynb) | [do](stata/ch05.do) | 14/14 ✅ |
 | 6 | [Analytical VaR for options and bonds](ch06_analytical_var_options.py) | [ipynb](notebooks/ch06_analytical_var_options.ipynb) | [do](stata/ch06.do) | 1/1 ✅ |
 | 7 | [Simulation methods for VaR](ch07_simulation_var.py) | [ipynb](notebooks/ch07_simulation_var.ipynb) | [do](stata/ch07.do) | 10/10 ✅ |
-| 8 | [Backtesting and stress testing](ch08_backtesting.py) | [ipynb](notebooks/ch08_backtesting.ipynb) | [do](stata/ch08.do) | 8 ✅ · 2 ⚠️ · 1 ❌ |
+| 8 | [Backtesting and stress testing](ch08_backtesting.py) | [ipynb](notebooks/ch08_backtesting.ipynb) | [do](stata/ch08.do) | 11/11 ✅ |
 | 9 | [Extreme value theory](ch09_extreme_value.py) | [ipynb](notebooks/ch09_extreme_value.ipynb) | [do](stata/ch09.do) | 1/1 ✅ |
 
 How these numbers relate to the book's:
@@ -51,35 +55,40 @@ How these numbers relate to the book's:
   on returns with a variance of about 1e-4); the VaR is converted back.
 - **APARCH with δ = 2** (Listing 2.3) is GJR-GARCH reparametrised; the GJR
   fit is compared and the APARCH α and γ are derived from it on both sides.
+- **APARCH with δ estimated** (Listing 2.3, `res4`) is fitted with
+  `sp.garch(model="aparch")` but not compared: Stata's `arch, aparch`
+  reports a log likelihood (−6969.857) that is not the sum of the normal
+  log densities at its own predicted variances (−6970.0118), so it is no
+  reference. StatsPAI's maximum is −6970.0116.
+- **Student-t VaR** (Listing 5.13): `sp.fit_distribution(dist="t")` and
+  Stata's `mlexp` maximise the same location-scale t likelihood.
 - **Simulations (Chapter 7).** R's random numbers cannot be reproduced in
   Python. The draws are made once with NumPy (`frf_data.draws`, fixed seeds)
   and Stata reads the same numbers, so both sides compute the same
   simulation; the book's printed numbers differ by simulation noise.
 - **Backtest (Chapter 8).** The rolling GARCH(1,1) is refitted on every 50th
   of the 4676 windows only (94 VaR forecasts, compared one by one):
-  `sp.garch` takes about 0.35 s per fit, half an hour for the full loop. The
+  `sp.garch` takes about 0.25 s per fit, some 20 minutes for the full loop. The
   GARCH violation ratio and coverage tests, which need every forecast, are
   therefore not computed; EWMA, MA and HS use all 4676 days. Stata fits each
   window on its own (`keep in t1/t2`), as the book does: `arch ... in t1/t2`
   on the full data starts the variance recursion differently.
-- ❌ `ex8_5_garch_var`, ⚠️ `ex8_5_garch_ll`, `ex8_5_garch_persist`: **StatsPAI
-  difference** — in 13 of the 94 GARCH windows (days 3201–3951) Stata's
-  maximum has α + β between 1.0002 and 1.0045; `sp.garch` keeps α + β < 1 and
-  stops on the boundary, with a log likelihood 0.001–0.40 lower and VaR
-  forecasts up to 3.2% apart. The other 81 windows match to 1e-6. rugarch,
-  the book's package, imposes the same stationarity constraint by default.
-  (Stata's Newton–Raphson from its default start stops at a lower local
-  maximum in one window; the do-file also fits with BHHH first and keeps the
-  higher likelihood.)
+- **The GARCH constraint (Chapter 8).** In 13 of the 94 windows (days
+  3201–3951) Stata's maximum has α + β between 1.0002 and 1.0045. By
+  default `sp.garch` keeps α + β < 1, as rugarch (the book's package)
+  does, and would stop on that boundary; the backtest uses
+  `constraints="positive_variance"`, which drops the stationarity
+  constraint as Stata's `arch` does, and all 94 windows match. (Stata's
+  Newton–Raphson from its default start stops at a lower local maximum in
+  one window; the do-file also fits with BHHH first and keeps the higher
+  likelihood.)
 - Listing 8.15 continues the EWMA variance from where the backtest loop of
   Listing 8.5 stopped, as the book's code does.
 
-Not covered (no StatsPAI counterpart, listed in the notes on StatsPAI):
-APARCH with δ estimated (Listing 2.3); GO-GARCH and DCC (Listings 3.5 and
-3.7); the Student-t VaR of Listing 5.13, which needs a maximum-likelihood fit
-of a location-scale t (`QRM::fit.st`; SciPy's fit is printed for reference
-but not compared). Also left out: the appendix (an introduction to R), plots,
-printing random numbers (Listing 7.3) and timing code.
+Not covered: GO-GARCH and DCC (Listings 3.5 and 3.7), because StatsPAI
+1.48.0 has no multivariate GARCH; APARCH with δ estimated is shown but not
+compared (see above). Also left out: the appendix (an introduction to R),
+plots, printing random numbers (Listing 7.3) and timing code.
 
 ## Data
 

@@ -39,21 +39,29 @@ pex sec9_2_mundlak_ape
 probit y $xvarm if allwavesm==1, robust cluster(pid)
 pex sec9_2_mundlak_bal
 
-* random-effects probits (xtprobit): not compared. sp.panel_probit needs more than 40 minutes
-* for one 24-point fit on this panel (Stata: a few minutes) and cannot give margins with
-* predict(pu0); see the book README. The book's commands, for reference:
-* xtprobit y $xvars_f
-* pex sec9_2_re12
-* margins, dydx(*) predict(pu0) post
-* pex sec9_2_re12_ape
-* xtprobit y $xvars if allwavesm==1, intp(24)
-* pex sec9_2_re_bal
-* xtprobit y $xvars if allwavesm==1, intp(24) intmethod(ghermite)
-* pex sec9_2_re_bal_gh
-* xtprobit y $xvarm, intp(24)
-* pex sec9_2_re_mundlak
-* xtprobit y $xvarm if allwavesm==1, intp(24)
-* pex sec9_2_re_mundlak_bal
+* random-effects probits; preaux <id>: log likelihood and /lnsig2u
+capture program drop preaux
+program define preaux
+    args id
+    pnum `id'_aux ll e(ll) lnsig2u _b[/lnsig2u] lnsig2u_se _se[/lnsig2u]
+end
+xtprobit y $xvars_f
+pex sec9_2_re12
+preaux sec9_2_re12
+margins, dydx(*) predict(pu0) post
+pex sec9_2_re12_ape
+xtprobit y $xvars if allwavesm==1, intp(24)
+pex sec9_2_re_bal
+preaux sec9_2_re_bal
+xtprobit y $xvars if allwavesm==1, intp(24) intmethod(ghermite)
+pex sec9_2_re_bal_gh
+preaux sec9_2_re_bal_gh
+xtprobit y $xvarm, intp(24)
+pex sec9_2_re_mundlak
+preaux sec9_2_re_mundlak
+xtprobit y $xvarm if allwavesm==1, intp(24)
+pex sec9_2_re_mundlak_bal
+preaux sec9_2_re_mundlak_bal
 
 * conditional (fixed effects) logit
 clogit y $xvars, group(pid)
@@ -77,17 +85,20 @@ pex sec9_3_wool_ape
 probit y $xvarw if allwavesm==1, robust cluster(pid)
 pex sec9_3_wool_bal
 
-* dynamic random-effects probits: not compared (see above)
-* xtprobit y $xvard, intp(24)
-* pex sec9_3_re_dyn
-* xtprobit y $xvard if allwavesm==1, intp(24)
-* pex sec9_3_re_dyn_bal
-* xtprobit y $xvarw_f, intp(24)
-* pex sec9_3_re_wool
-* margins, dydx(*) predict(pu0) post
-* pex sec9_3_re_wool_ape
-* xtprobit y $xvarw if allwavesm==1, intp(24)
-* pex sec9_3_re_wool_bal
-
+* dynamic random-effects probits
+xtprobit y $xvard, intp(24)
+pex sec9_3_re_dyn
+preaux sec9_3_re_dyn
+xtprobit y $xvard if allwavesm==1, intp(24)
+pex sec9_3_re_dyn_bal
+preaux sec9_3_re_dyn_bal
+xtprobit y $xvarw_f, intp(24)
+pex sec9_3_re_wool
+preaux sec9_3_re_wool
+margins, dydx(*) predict(pu0) post
+pex sec9_3_re_wool_ape
+xtprobit y $xvarw if allwavesm==1, intp(24)
+pex sec9_3_re_wool_bal
+preaux sec9_3_re_wool_bal
 
 parity_close

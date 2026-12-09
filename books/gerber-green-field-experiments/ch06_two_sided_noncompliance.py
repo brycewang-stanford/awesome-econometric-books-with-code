@@ -23,15 +23,14 @@
 # |---|---|---|
 # | `lm(D ~ Z)`, `lm(Y ~ Z)` | `sp.regress` | `regress` |
 # | `ivreg(Y ~ D \| Z)` | `sp.ivreg("Y ~ (D ~ Z)", d)` | `ivregress 2sls Y (D = Z)` |
-# | `reg d z [fw=wt]`, `ivregress 2sls y (d = z) [fweight = wt]` | `sp.regress` / `sp.ivreg` on the rows repeated `wt` times | the authors' do-file |
+# | `reg d z [fw=wt]`, `ivregress 2sls y (d = z) [fweight = wt]` | `sp.regress` / `sp.ivreg` with `weights="wt", weights_as="frequency"` | the authors' do-file |
 # | `rep(simdata$z, simdata$wt)`, `lm(Y ~ D + Z)` | idem | `regress y d z [fw=wt]` |
 # | `ersim(g0, y, x, z)`: 2SLS of `y − γ0 z` on `x` | `sp.ivreg` in a loop over γ0 | `forvalues` loop of `ivregress 2sls` |
 #
-# **Frequency weights.** `sp.regress` and `sp.ivreg` take analytic and
-# sampling weights but refuse frequency weights (`weights_as="frequency"`),
-# so the rows of the simulated data are repeated `wt` times; on the repeated
-# rows N, the degrees of freedom and every standard error are Stata's
-# `[fw=wt]` ones.
+# **Frequency weights.** `weights_as="frequency"` is Stata's `[fw=wt]`: N
+# is the sum of the weights and the degrees of freedom and standard errors
+# are those of the rows repeated `wt` times. The shares and means of the
+# subject types are computed on the repeated rows.
 #
 # **Standard errors of 2SLS.** R's `ivreg` and `sp.ivreg` divide the
 # residual variance by N − K, as Stata's `ivregress ..., small`; the
@@ -117,12 +116,12 @@ s4 = down.copy()
 s4["y"] = s4.y_0 * (1 - s4.d) + s4.y_1 * s4.d + 0.02 * s4.z
 sims["sim4"] = s4
 
+fw = dict(weights="wt", weights_as="frequency")
 for k, df in sims.items():
-    e = expand(df)
-    globals()[f"ex6_5_{k}_itt_d"] = sp.regress("d ~ z", e)
-    globals()[f"ex6_5_{k}_itt"] = sp.regress("y ~ z", e)
-    globals()[f"ex6_5_{k}_cace"] = sp.ivreg("y ~ (d ~ z)", e)
-    print(k, "N =", len(e), " ITT_D", globals()[f"ex6_5_{k}_itt_d"].params["z"],
+    globals()[f"ex6_5_{k}_itt_d"] = sp.regress("d ~ z", df, **fw)
+    globals()[f"ex6_5_{k}_itt"] = sp.regress("y ~ z", df, **fw)
+    globals()[f"ex6_5_{k}_cace"] = sp.ivreg("y ~ (d ~ z)", df, **fw)
+    print(k, "N =", int(df.wt.sum()), " ITT_D", globals()[f"ex6_5_{k}_itt_d"].params["z"],
           " ITT", globals()[f"ex6_5_{k}_itt"].params["z"],
           " CACE", globals()[f"ex6_5_{k}_cace"].params["d"])
 
@@ -133,7 +132,7 @@ for k, df in sims.items():
 # ## Box 6.6 — regressing the outcome on treatment and assignment
 
 # %%
-ex6_6_ols = sp.regress("y ~ d + z", expand(down))
+ex6_6_ols = sp.regress("y ~ d + z", down, **fw)
 print(ex6_6_ols.summary())
 
 # %% [markdown]

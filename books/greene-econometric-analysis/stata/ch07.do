@@ -26,6 +26,16 @@ regress lnv lnk lnl
 pex sec7_3_cd
 nl (lnv = {b0} + ({nu}/{rho})*ln({d}*k^{rho} + (1-{d})*l^{rho})), initial(b0 1 nu 1 rho -0.5 d 0.5)
 pall sec7_3_ces
+* Zellner and Revankar's generalized production function by ML:
+* ln y + theta*y = b1 + b2 ln k + b3 ln l + e, with the Jacobian 1/y + theta;
+* start: theta = 0, the Cobb-Douglas OLS fit, ln sigma = 0
+generate double y = VALUEADD/NFIRM
+quietly regress lnv lnk lnl
+matrix s = e(b)
+mlexp (ln(1/y + {theta=0}) - 0.5*ln(2*_pi) - {lnsigma=0} ///
+    - 0.5*((ln(y) + {theta}*y - {b1=`=s[1,3]'} - {b2=`=s[1,1]'}*lnk - {b3=`=s[1,2]'}*lnl)/exp({lnsigma}))^2), ///
+    tolerance(1e-12) ltolerance(1e-14) nrtolerance(1e-9)
+pall sec7_3_zr
 
 * 7.4 exponential regression for income, 1988
 grload F7.1

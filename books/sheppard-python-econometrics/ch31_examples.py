@@ -42,9 +42,7 @@
 #   `sandwich_weight="estimation"`. Both centre the moments (`center`), as the
 #   notes' `np.cov` does.
 #
-# **Not covered.** The J test of the 25 alphas in §31.2 (`sp.gmm` 1.47.0
-# does not store the covariance matrix that `sp.test` needs); §31.4, writing
-# the tables as LaTeX; the volatility plot.
+# **Not covered.** §31.4, writing the tables as LaTeX; the volatility plot.
 #
 # Original code for this chapter:
 # [`examples_basic.py`](original/code_from_notes/examples_basic.py) and the
@@ -124,11 +122,9 @@ sec31_2_cs.summary()
 # `sp.gmm` takes the moment function (103 parameters, 103 moments) and
 # returns the sandwich covariance.
 #
-# The notes' J test of the 25 alphas, the Wald statistic
-# `alpha @ inv(vcvAlpha) @ alpha.T`, needs the covariance matrix of the
-# estimates. `sp.gmm` 1.47.0 returns only the standard errors, so `sp.test`
-# refuses the joint test (main stores the covariance; see the CHANGELOG's
-# `[Unreleased]`); it is not compared here.
+# The notes' J test of the 25 alphas is the Wald statistic
+# `alpha @ inv(vcvAlpha) @ alpha.T` on the GMM covariance:
+# `sp.test(gmm, "a1 a2 ... a25")`, Stata's `test` after `gmm`.
 
 # %%
 f = factors.to_numpy()
@@ -155,6 +151,20 @@ theta0 = np.r_[np.column_stack([[ts[p].params[c] for p in excess.columns]
 sec31_2_gmm = sp.gmm(fm_moments, theta0, method="onestep", param_names=names, small=False)
 print(f"annualised risk premia {12 * sec31_2_gmm.params[-3:].to_numpy()}")
 sec31_2_gmm.params[-3:], sec31_2_gmm.std_errors[-3:]
+
+# %% [markdown]
+# The J test that the 25 alphas are zero:
+#
+# ```python
+# vcvAlpha = vcv[0:N * K + N:4, 0:N * K + N:4]
+# J = alpha @ inv(vcvAlpha) @ alpha.T
+# Jpval = 1 - chi2(25).cdf(J)
+# ```
+
+# %%
+jt = sp.test(sec31_2_gmm, " ".join(f"a{i}" for i in range(1, N + 1)))
+sec31_2_gmm_j = scalars(J=jt["statistic"], df=jt["df1"], p=jt["pvalue"])
+sec31_2_gmm_j
 
 # %% [markdown]
 # ## 31.3 — Risk premia by two-step GMM

@@ -21,6 +21,7 @@
 # | `arima(co2, order=c(0,1,1), seasonal=list(order=c(0,1,1), period=12))` | `arima co2, arima(0,1,1) sarima(0,1,1,12) noconstant` | `sp.arima(co2, order=(0, 1, 1), seasonal_order=(0, 1, 1, 12))` |
 # | `tsdiag(m1.co2, gof.lag=36)` | `wntestq e, lags(K)`, df $K - 2$ | `sp.ljungbox(e, lags=K, model_df=2)` |
 # | `plot(m1.co2, n.ahead=48)` | `predict f, y dynamic(tm(2005m1))` | `.forecast(48)` |
+# | `ARMAacf(ar=, ma=, lag.max=K)` | `estat acplot` after `arima` held at the parameters | `sp.arma_acf(ar=, ma=, lag_max=K)` |
 #
 # The residuals start in February 1995, after the 13 months that the regular
 # and the seasonal differences use up (the book's
@@ -29,20 +30,58 @@
 # differencing, Stata's `predict, mse` is the error variance of the
 # differenced series, not of the level.
 #
-# Not covered: the theoretical seasonal ACFs of Exhibits 10.1–10.8
-# (`ARMAacf`; no StatsPAI function in 1.47.0) and the plots.
+# **Theoretical ACFs.** `ARMAacf` takes the AR and MA polynomials multiplied
+# out (the seasonal MA $(1 + 0.5B)(1 + 0.8B^{12})$ is `ma=c(0.5, 0, ..., 0,
+# 0.8, 0.4)`), and so does `sp.arma_acf`. Stata computes the same ACF with
+# `estat acplot` after an `arima` with the multiplicative seasonal terms held
+# at the book's values (`from(..., copy) iterate(0)` on a dummy series;
+# `armaat` in [`stata/tsa_setup.do`](stata/tsa_setup.do)). `estat acplot`
+# saves the autocorrelations in float precision. For the seasonal ARMA of
+# Exhibit 10.4 the comparison is at the lags where the ACF is not zero (1,
+# 11–13, 23–25, ..., 59–61, the points the book marks): at the other lags
+# the ACF is exactly zero, and Stata returns rounding noise of about 1e-14
+# there, which the relative difference of `tools/compare.py` would count as
+# a difference of 1e-2.
+#
+# Not covered: the plots.
 #
 # Original code for this chapter: [`chap10.R`](original/chap10.R)
 # ([sources and licence](original/README.md)).
 
 # %%
 import numpy as np
+import pandas as pd
 import statspai as sp
 
 from tsa_data import series
-from tsafit import acf_fit, arima_fit, forecast_fit, lb_fit
+from tsafit import Fit, acf_fit, arima_fit, forecast_fit, lb_fit
 
 co2 = series("co2")
+
+# %% [markdown]
+# ## Exhibits 10.3–10.4 — Theoretical ACFs of seasonal MA and ARMA models
+#
+# ```r
+# ARMAacf(ma=c(0.5,rep(0,10),0.8,0.4), lag.max=13); ARMAacf(ma=c(-0.5,rep(0,10),0.8,-0.4), lag.max=13)
+# ARMAacf(ar=c(rep(0,11),0.75), ma=0.4, lag.max=61); ARMAacf(ar=c(rep(0,11),0.75), ma=-0.4, lag.max=61)
+# ```
+
+# %%
+def theo_acf(ar=None, ma=None, lags=13, keep=None):
+    """sp.arma_acf at lags 1..K (or the lags in keep), terms ac<k>."""
+    acf = sp.arma_acf(ar=ar, ma=ma, lag_max=lags)
+    keep = list(range(1, lags + 1)) if keep is None else keep
+    return Fit(pd.Series(acf.loc[keep].to_numpy(float), index=[f"ac{k}" for k in keep]),
+               pd.Series(0.0, index=[f"ac{k}" for k in keep]))
+
+
+z10 = [0.0] * 10
+nz = [1] + [k for s in range(12, 61, 12) for k in (s - 1, s, s + 1)]   # 1, 11-13, ..., 59-61
+ex10_3_acf_a = theo_acf(ma=[0.5] + z10 + [0.8, 0.4])
+ex10_3_acf_b = theo_acf(ma=[-0.5] + z10 + [0.8, -0.4])
+ex10_4_acf_a = theo_acf(ar=[0.0] * 11 + [0.75], ma=[0.4], lags=61, keep=nz)
+ex10_4_acf_b = theo_acf(ar=[0.0] * 11 + [0.75], ma=[-0.4], lags=61, keep=nz)
+print(ex10_3_acf_a.params.loc[["ac1", "ac11", "ac12", "ac13"]].round(4).to_dict())
 
 # %% [markdown]
 # ## Exhibits 10.10–10.13 — Sample ACFs of CO₂ levels and differences

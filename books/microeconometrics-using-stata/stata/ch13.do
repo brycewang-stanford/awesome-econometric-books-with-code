@@ -1,6 +1,6 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 13: nonlinear regression
-* methods -- Stata reference run of mus213nonlin.do. mlexp, the bootstrap,
-* vce(opg) and vce(unconditional) are left out.
+* methods -- Stata reference run of mus213nonlin.do. The bootstrap is left
+* out.
 clear all
 do mus_setup.do
 parity_open ch13
@@ -12,6 +12,8 @@ psum sec13_2_summ docvis private chronic female income
 * 13.2-13.4  Poisson, NLS, GLM, GMM
 poisson docvis private chronic female income, vce(robust)
 pex sec13_2_poisson
+mlexp (-exp({xb: private chronic female income _cons}) + docvis*{xb:} - lnfactorial(docvis)), vce(robust)
+pex sec13_3_mlexp
 nl (docvis = exp({private}*private + {chronic}*chronic + {female}*female + {income}*income + {intercept}))
 pall sec13_3_nl
 nl (docvis = exp({xb: private chronic female income} + {intercept})), vce(robust) nolog
@@ -41,6 +43,8 @@ use "$mus/mus210mepsdocvisyoung", clear
 keep if year02 == 1
 qui poisson docvis private chronic female income
 pex sec13_5_oim
+qui poisson docvis private chronic female income, vce(opg)
+pex sec13_5_opg
 qui poisson docvis private chronic female income, vce(robust)
 pex sec13_5_robust
 qui poisson docvis private chronic female income, vce(cluster age)
@@ -95,6 +99,9 @@ pmg sec13_7_mem_fv
 qui poisson docvis i.private i.chronic i.female income, vce(robust)
 margins, dydx(*) at(private=1 chronic=0 female=1 income=10) noatlegend
 pmg sec13_7_mer_fv
+qui poisson docvis i.private i.chronic i.female income, vce(robust)
+margins, dydx(*) vce(unconditional)
+pmg sec13_7_ame_fv_unc
 
 * Finite differences by hand
 qui poisson docvis private chronic female income, vce(robust)
@@ -158,5 +165,9 @@ qui glm docvis private chronic female income, family(poisson) vce(robust)
 predict double mu, mu
 generate double uraw = docvis - mu
 psum sec13_8_uraw uraw
+predict double upearson, pearson
+predict double udeviance, deviance
+predict double uanscombe, anscombe
+psum sec13_8_uother upearson udeviance uanscombe
 
 parity_close

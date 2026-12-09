@@ -35,15 +35,12 @@
 # and tight tolerances), with observed-information standard errors
 # (`vce="oim"`, Stata `vce(oim)`).
 #
-# **Subset ARMA models.** `sp.arima` 1.47 takes the orders as integers: an
-# AR with lags 1, 2 and 7 only, or an MA with lags 1 and 7, cannot be
-# fitted (Stata `ar(1 2 7)`, `ma(1 7)`). An MA at lag 12 (or 16) alone is a
-# seasonal MA(1) of period 12 and is fitted that way. The two other subset
-# models are fitted with statsmodels' `SARIMAX` (on which `sp.arima` runs)
-# and checked against Stata the same way.
+# **Subset ARMA models.** An AR with lags 1, 2 and 7 only, or an MA with
+# lags 1 and 7, is `sp.arima(order=([1, 2, 7], 0, 0), method="statespace")`
+# (Stata `ar(1 2 7)`, `ma(1 7)`). An MA at lag 12 (or 16) alone is a
+# seasonal MA(1) of period 12 and is fitted that way, as before.
 #
-# **Not covered.** Worksheet 2.1 (impulse responses of a given ARMA
-# polynomial; no estimation); the HEGY seasonal unit-root test (Chapter 4
+# **Not covered.** The HEGY seasonal unit-root test (Chapter 4
 # rebuilds its regression); the Chow test that uses RATS's conditional sum
 # of squares; the bootstrap threshold test `@threshtest` (Chapter 7 does the
 # threshold search by hand); the combination weights of the seven forecasts.
@@ -61,21 +58,16 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from aets_data import frame
-from aetsfit import Fit, arima_fit, corrgram_fit, lb, lagged, sarimax, scalars, sm_fit, test_fit
-
-PARITY_NOTES = {
-    "sec2_88_eval_arma": "the constant is 0.0026: an absolute difference of 5e-6, from the 50 forecasts of the "
-                         "subset ARMA(2,(1,7)) (statsmodels; sp.arima cannot fit it) and Stata's, which differ "
-                         "at the 1e-6 level; the slope matches to 1e-6",
-    "sec2_88_eval_arma_test": "the same 1e-6 differences in the subset-ARMA forecasts (statsmodels) move the "
-                              "small F (0.032) by 2e-4 (relative)",
-}
+from aetsfit import Fit, arima_fit, corrgram_fit, lb, lagged, scalars, test_fit
 
 
 def arma(y, p=0, q=0, mean=True, seasonal=None):
-    """Exact ML ARMA with observed-information standard errors."""
+    """Exact ML ARMA with observed-information standard errors; ``p`` or ``q``
+    may be a list of lags (a subset model, state-space ML)."""
+    subset = isinstance(p, (list, tuple)) or isinstance(q, (list, tuple))
     return sp.arima(np.asarray(y, float), order=(p, 0, q), seasonal_order=seasonal,
-                    trend="c" if mean else "n", vce="oim")
+                    trend="c" if mean else "n", vce="oim",
+                    **({"method": "statespace"} if subset else {}))
 
 
 def resid_q(r, lags, df):
@@ -83,6 +75,23 @@ def resid_q(r, lags, df):
     e = r.residuals if hasattr(r, "residuals") and not hasattr(r, "resid") else r.resid
     return lb(np.asarray(e, float), lags, model_df=df)
 
+
+# %% [markdown]
+# ## Page 56 — Worksheet 2.1: impulse responses of an ARMA(2, 1)
+#
+# ```
+# compute c=%polydiv(||1.0,0.5||,||1.0,-1.6,+.9||,49)
+# ```
+#
+# The MA(∞) weights of y_t = 1.6 y_{t−1} − 0.9 y_{t−2} + ε_t + 0.5 ε_{t−1},
+# the impulse responses the worksheet plots, by `sp.arma_to_ma` (R
+# `ARMAtoMA`). Stata has no command for a given polynomial; the do-file runs
+# the recursion ψ_j = θ_j + 1.6 ψ_{j−1} − 0.9 ψ_{j−2} in Mata.
+
+# %%
+psi = sp.arma_to_ma(ar=[1.6, -0.9], ma=[0.5], lag_max=49)
+sec2_56_psi = scalars(**{f"psi{k}": v for k, v in psi.items()})
+print(psi.head(10))
 
 # %% [markdown]
 # ## Pages 70–76 — Box–Jenkins models of simulated data (`sim_2`)
@@ -150,7 +159,7 @@ print(sec2_70_y3_ar2_ma16)
 # Seven models of the spread from 1961Q4 (observation 8) on, Table 2.4:
 # coefficients, log likelihood and the Ljung–Box Q of the residuals at 4, 8
 # and 12 lags. The AR(1, 2, 7) and the ARMA(2, (1, 7)) are subset models
-# (statsmodels, see above). Stata: `arima y if t >= 8, ar(1/7)`, ...,
+# (`sp.arima` with lag lists, see above). Stata: `arima y if t >= 8, ar(1/7)`, ...,
 # `arima y if t >= 8, ar(1 2) ma(1 7)`.
 
 # %%
@@ -165,12 +174,12 @@ for name, (p, qq) in {"ar7": (7, 0), "ar6": (6, 0), "ar2": (2, 0), "arma11": (1,
     globals()[f"sec2_88_{name}"] = arima_fit(m)
     globals()[f"sec2_88_{name}_q"] = resid_q(m, [4, 8, 12], p + qq)
 
-m = sarimax(ys, ar=[1, 2, 7])
-sec2_88_ar127 = sm_fit(m)
-sec2_88_ar127_q = lb(m.resid, [4, 8, 12], model_df=3)
-m = sarimax(ys, ar=[1, 2], ma=[1, 7])
-sec2_88_arma217 = sm_fit(m)
-sec2_88_arma217_q = lb(m.resid, [4, 8, 12], model_df=4)
+m = arma(ys, [1, 2, 7])
+sec2_88_ar127 = arima_fit(m)
+sec2_88_ar127_q = resid_q(m, [4, 8, 12], 3)
+m = arma(ys, [1, 2], [1, 7])
+sec2_88_arma217 = arima_fit(m)
+sec2_88_arma217_q = resid_q(m, [4, 8, 12], 4)
 print(sec2_88_ar7, sec2_88_arma217, sep="\n\n")
 
 # %% [markdown]
@@ -202,7 +211,7 @@ f_ar7, f_arma = np.empty(h), np.empty(h)
 for i in range(h):
     est = yfull[: n - h + i]
     f_ar7[i] = float(arma(est, 7).forecast(1)["forecast"].iloc[0])
-    f_arma[i] = float(sarimax(est, ar=[1, 2], ma=[1, 7]).forecast(1, exog=[[1.0]]).iloc[0])
+    f_arma[i] = float(arma(est, [1, 2], [1, 7]).forecast(1)["forecast"].iloc[0])
 fc = pd.DataFrame({"y": yfull[n - h:], "f_ar7": f_ar7, "f_arma": f_arma})
 fc["e_ar7"] = fc.y - fc.f_ar7
 fc["e_arma"] = fc.y - fc.f_arma

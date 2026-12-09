@@ -41,9 +41,8 @@
 #   below use that V (the book uses its nested V) for every state, as the
 #   book does with its V: the donor weights given V are the
 #   simplex-constrained least-squares fit on the V-weighted predictors
-#   scaled by their standard deviations (StatsPAI's inner solver
-#   `statspai.synth._core.solve_simplex_weights`, which `sp.synth` uses but
-#   does not expose with a user-supplied V; Stata's `synth, customV()`).
+#   scaled by their standard deviations, `sp.synth(..., custom_v=V)`
+#   (Stata's `synth, customV()`).
 # * The book's last section ("Chernozhukov et al. (2017)", a conformal
 #   p-value) uses variables it never defines (`u_hat_p`, `post.ind`) and is
 #   not run.
@@ -57,7 +56,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import statspai as sp
-from statspai.synth._core import solve_simplex_weights
 
 import gl_data
 from glfit import scalars, vec
@@ -166,12 +164,13 @@ print(pd.DataFrame({"California": X[ca][0], "Synthetic California": donors_w @ X
 ids = sm.State_ID.to_numpy()
 Y = sm[SMOKE].to_numpy(float)
 pre, post = np.array(YEARS) < 1989, np.array(YEARS) >= 1989
-scale = X.T.std(axis=1, ddof=1)
-sv = np.sqrt(v_reg)
 W, cf = {}, {}
 for r_i, i in enumerate(ids):
     others = np.arange(len(ids)) != r_i
-    W[i] = solve_simplex_weights(sv * X[r_i] / scale, sv[:, None] * (X[others] / scale).T)
+    # Stata: synth cigsale $pred, trunit(`i') trperiod(1989) customV(`vlist')
+    r = sp.synth(long, outcome="cigsale", unit="State_ID", time="year", treated_unit=i,
+                 treatment_time=1989, covariates=PRED, custom_v=v_reg, placebo=False)
+    W[i] = r.detail.set_index("unit")["weight"].reindex(ids[others]).fillna(0.0).to_numpy(float)
     cf[i] = Y[others].T @ W[i]
 assert np.allclose(W[3], donors_w, atol=1e-8)
 TE = {i: Y[ids == i][0] - cf[i] for i in ids}

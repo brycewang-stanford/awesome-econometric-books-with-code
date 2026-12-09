@@ -1,6 +1,6 @@
 * Microeconometrics Using Stata (2nd ed.), Chapter 17: binary outcome models
-* -- Stata reference run of mus217binary.do. Hosmer-Lemeshow, prvalue,
-* prchange, hetprobit, eprobit, locreg and graphs are left out.
+* -- Stata reference run of mus217binary.do. prvalue,
+* prchange, eprobit, locreg and graphs are left out.
 clear all
 do mus_setup.do
 parity_open ch17
@@ -50,6 +50,18 @@ psum sec17_5_pred ins plogit pprobit pols
 qui logit ins hhincome
 lroc, nograph
 psc sec17_5_auc r(area)
+qui logit ins retire $xlist
+estat gof, group(4)
+psc sec17_5_gof4 r(chi2)
+estat gof, group(10)
+psc sec17_5_gof10 r(chi2)
+
+* 17.8  Heteroskedastic probit
+* the likelihood is flat (Wald chi2 0.96): with the default tolerances Stata stops 1e-3 short
+hetprobit ins retire $xlist, het(age chronic) nolog vce(robust) ///
+    tolerance(1e-12) ltolerance(1e-14) nrtolerance(1e-12)
+pex sec17_8_hetprobit
+pex sec17_8_hetprobit_lnsigma, eq(lnsigma)
 
 * 17.6  Marginal effects
 qui logit ins retire $xlist, vce(robust)

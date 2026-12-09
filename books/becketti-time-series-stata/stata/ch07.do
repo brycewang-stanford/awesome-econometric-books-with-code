@@ -1,12 +1,14 @@
 * Becketti, Introduction to Time Series Using Stata (rev. ed.), Chapter 7 --
-* volatility: garch-1.do, garch-2.do, garch-3.do. The ARCH models with an
-* MA or ARMA mean equation, which sp.garch cannot fit, are run but not
-* exported.
+* volatility: garch-1.do, garch-2.do, garch-3.do.
 clear all
 do bk_setup.do
 parity_open ch07
 
 global tight technique(nr) nrtolerance(1e-12) tolerance(1e-14) ltolerance(1e-14) iterate(1000) vce(opg)
+* nrtolerance(1e-12) cannot be met for the MA and ARMA means (Stata backs up
+* until iterate()); 1e-7 reaches the same maximum. EGARCH starts with BHHH.
+global tight7 technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(300) vce(opg)
+global etight technique(bhhh 20 nr 300) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(600) difficult vce(opg)
 
 capture program drop parima
 program define parima
@@ -26,7 +28,8 @@ program define parima
     file write pfile "`id',_N," %21.0g (e(N)) "," _n
 end
 
-* arch estimates named mu, arK, alphaK, betaK, omega
+* arch estimates named mu, arK, maK, alphaK, betaK, thetaK (earch),
+* gammaK (earch_a), omega
 capture program drop parch
 program define parch
     args id
@@ -39,10 +42,15 @@ program define parch
         local nm : word `j' of `names'
         local e : word `j' of `eqs'
         local lag = cond(substr("`nm'",1,2)=="L.", "1", substr("`nm'",2,strpos("`nm'",".")-2))
+        local base = substr("`nm'", strpos("`nm'",".")+1, .)
         if "`e'" == "ARCH" & "`nm'" == "_cons" local t omega
-        else if "`e'" == "ARCH" local t alpha`lag'
+        else if "`e'" == "ARCH" & "`base'" == "arch" local t alpha`lag'
+        else if "`e'" == "ARCH" & "`base'" == "garch" local t beta`lag'
+        else if "`e'" == "ARCH" & "`base'" == "egarch" local t beta`lag'
+        else if "`e'" == "ARCH" & "`base'" == "earch" local t theta`lag'
+        else if "`e'" == "ARCH" & "`base'" == "earch_a" local t gamma`lag'
         else if "`e'" == "GARCH" local t beta`lag'
-        else if "`e'" == "ARMA" local t ar`lag'
+        else if "`e'" == "ARMA" local t `base'`lag'
         else local t mu
         file write pfile "`id',`t'," %21.0g (`b'[1,`j']) "," %21.0g (sqrt(`V'[`j',`j'])) _n
     }
@@ -110,9 +118,12 @@ arch growth, ar(1) arch(1 2 3) $tight
 parch sec7_2_arch3
 arima growth, ma(1 2) $tight
 parima sec7_2_arima_ma2
-arch growth, ma(1 2) arch(1) nolog
-arch growth, ma(1 2) arch(1 2) nolog
-arch growth, ma(1 2) arch(1 2 3) nolog
+arch growth, ma(1 2) arch(1) $tight7
+parch sec7_2_ma2_arch1
+arch growth, ma(1 2) arch(1 2) $tight7
+parch sec7_2_ma2_arch2
+arch growth, ma(1 2) arch(1 2 3) $tight7
+parch sec7_2_ma2_arch3
 arch growth, ar(1) arch(1 2) $tight
 predict variance, variance
 quietly summarize variance
@@ -136,5 +147,24 @@ estat archlm, lags(1,2,3,4)
 parchlm sec7_3_archlm
 arima inflation, arima(2,0,1) $tight
 parima sec7_3_arma21
+arch inflation, arima(2,0,1) arch(1 2 3) $tight7
+parch sec7_3_arch3
+predict avar, variance
+arch inflation, arima(2,0,1) arch(1) garch(1) $tight7
+parch sec7_3_garch11
+predict gvar, variance
+arch inflation, arima(2,0,1) arch(1 2) garch(1) $tight7
+parch sec7_3_garch21
+arch inflation, arima(2,0,1) arch(1) garch(1 2) $tight7
+parch sec7_3_garch12
+correlate gvar avar
+pnum sec7_3_corr r r(rho)
+arch inflation, arima(2,0,1) earch(1 2 3) $etight
+parch sec7_3_egarch3
+pnum sec7_3_egarch3_ll ll e(ll)
+test [ARCH]:L.earch L2.earch L3.earch
+pnum sec7_3_egarch3_test chi2 r(chi2) p r(p)
+arch inflation, arima(2,0,1) earch(1) egarch(1) $etight
+parch sec7_3_egarch11
 
 parity_close

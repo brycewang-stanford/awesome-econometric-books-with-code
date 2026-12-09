@@ -7,7 +7,7 @@ Christopher F. Baum, *An Introduction to Modern Econometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata: 357 of 366 results identical, 2 within 1e-2, 7 differ (each one explained; 3 of them are StatsPAI bugs, 1 a bug in the user-written `ivhettest`).** Full report:
+**Parity with Stata (StatsPAI 1.48.0): 362 of 368 results identical, 1 within 1e-2, 5 differ (each one explained; 1 of them is a bug in the user-written `ivhettest`).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -43,10 +43,10 @@ shown but not compared.
 | 4 | [Linear regression](ch04_linear_regression.py) | [ipynb](notebooks/ch04_linear_regression.ipynb) | [do](stata/ch04.do) | 43/43 ✅ |
 | 5 | [Specifying the functional form](ch05_functional_form.py) | [ipynb](notebooks/ch05_functional_form.ipynb) | [do](stata/ch05.do) | 16/16 ✅ |
 | 6 | [Regression with non-i.i.d. errors](ch06_non_iid_errors.py) | [ipynb](notebooks/ch06_non_iid_errors.ipynb) | [do](stata/ch06.do) | 29/29 ✅ |
-| 7 | [Regression with indicator variables](ch07_indicator_variables.py) | [ipynb](notebooks/ch07_indicator_variables.ipynb) | [do](stata/ch07.do) | 48 ✅ · 1 ⚠️ · 1 ❌ |
-| 8 | [Instrumental-variables estimators](ch08_instrumental_variables.py) | [ipynb](notebooks/ch08_instrumental_variables.ipynb) | [do](stata/ch08.do) | 38 ✅ · 1 ❌ |
+| 7 | [Regression with indicator variables](ch07_indicator_variables.py) | [ipynb](notebooks/ch07_indicator_variables.ipynb) | [do](stata/ch07.do) | 50/50 ✅ |
+| 8 | [Instrumental-variables estimators](ch08_instrumental_variables.py) | [ipynb](notebooks/ch08_instrumental_variables.ipynb) | [do](stata/ch08.do) | 40 ✅ · 1 ❌ |
 | 9 | [Panel-data models](ch09_panel_data.py) | [ipynb](notebooks/ch09_panel_data.ipynb) | [do](stata/ch09.do) | 32 ✅ · 2 ❌ |
-| 10 | [Models of discrete and limited dependent variables](ch10_limited_dependent.py) | [ipynb](notebooks/ch10_limited_dependent.ipynb) | [do](stata/ch10.do) | 57 ✅ · 1 ⚠️ · 2 ❌ |
+| 10 | [Models of discrete and limited dependent variables](ch10_limited_dependent.py) | [ipynb](notebooks/ch10_limited_dependent.ipynb) | [do](stata/ch10.do) | 58 ✅ · 1 ⚠️ · 1 ❌ |
 | A | [Getting data into Stata](ch11_appendix_a_reading_data.py) | [ipynb](notebooks/ch11_appendix_a_reading_data.ipynb) | [do](stata/ch11.do) | 8/8 ✅ |
 | B | [The basics of Stata programming](ch12_appendix_b_programming.py) | [ipynb](notebooks/ch12_appendix_b_programming.ipynb) | [do](stata/ch12.do) | 20/20 ✅ |
 
@@ -59,47 +59,37 @@ What the differences are:
 - `ex3_2b`: `bysort family_id` without a stable sort leaves the order of the
   two parents of a family arbitrary, so Stata and pandas keep different
   parents.
-- `ex7_32` (and its fitted values `ex7_32_hat`, ⚠️): **StatsPAI bug** —
-  `sp.regress` keeps all seven B-spline columns, which sum to one, and
-  returns coefficients near 4e11. `ex7_32_six` fits the six identified
-  columns and matches.
 - `ex8_10`: a bug in `ivhettest` with factor variables (not StatsPAI);
   `ex8_10_dummies` runs the same test with explicit dummies and matches.
 - `ex9_4`: `xtreg, be` coefficients match; StatsPAI reports `nobs` = 48
-  panel means, Stata 336 observations.
-- `ex9_10_td`: **StatsPAI bug** — system GMM with `time_dummies=True` leaves
-  out the 1983 dummy. `ex9_10` passes the dummies by hand and matches.
+  panel means, Stata 336 observations (StatsPAI keeps 336 in
+  `model_info["n_rows"]`).
+- `ex9_10_td`: `L.fatal` and `spircons` match; system GMM with
+  `time_dummies=True` leaves out the last year (1988), `xtabond2` with
+  `i.year` the 1984 dummy, so the year coefficients and the constant are
+  normalised differently. `ex9_10` passes Stata's dummies by hand and
+  matches.
 - `ex10_28_inflate` (and `ex10_28_alpha`, ⚠️): the inflation coefficient of
   `phylim` is not identified (it predicts the outcome perfectly), so both
   programs stop at an arbitrary large negative number.
-- `ex10_34_ll`: **StatsPAI bug** — `sp.tobit` reports a log likelihood of
-  −30282.9; at its own (correct) estimates the tobit log likelihood is
-  −3349.97, Stata's.
 
 Not compared: graphs (`marginsplot`, `xtline`, `tsline`, `histogram`,
 `scatter`; the scripts draw them with matplotlib), `list`, `describe`,
-`notes`, label commands and the `collect` table styling, and the
-Cumby–Huizinga test (`actest`) and the redundancy test (`ivreg2,
-redundant()`), which StatsPAI does not have.
+`notes`, label commands and the `collect` table styling, and the second
+Cumby–Huizinga test (`actest, robust bw(4) kernel(bartlett)`), whose HAC
+long-run covariance `sp.cumby_huizinga` does not offer.
 
 ## Where the StatsPAI code needed care
 
 | Stata | StatsPAI | Why |
 |---|---|---|
-| `margins, eyex(x)` / `eydx()` / `dyex()` | `bmfit.avg_elasticity` | `sp.margins` has no elasticities; delta method with numerical derivatives |
-| `margins, ... vce(unconditional)` | `bm_margins.unconditional` | `sp.margins` gives the delta-method SEs only; the unconditional ones are linearised from the model's log likelihood |
-| `ivreg2 ..., bw(#)` (HAC), Hansen J after robust 2SLS, `orthog()` (C statistic) | [`bm_iv.py`](bm_iv.py) | `sp.iv` has no kernel weights, reports no J after robust 2SLS and has no C statistic |
-| `ivhettest` (Pagan–Hall) | `bm_iv.pagan_hall` | no StatsPAI function |
+| `margins, ... predict(pr(0,.)) vce(unconditional)` after `tobit` | `bm_margins.unconditional` | `sp.margins(vce="unconditional")` works after the count models but not after `tobit`; the unconditional SEs are linearised from the model's log likelihood |
+| `ivreg2 ..., robust bw(#)` (HAC 2SLS) and its Hansen J | [`bm_iv.py`](bm_iv.py) | `sp.iv` offers HAC only as a GMM weight matrix (`wmatrix="hac"`), not as the variance of 2SLS |
+| `ivhettest` (Pagan–Hall) after `gmm2s` | `bm_iv.pagan_hall` | `sp.pagan_hall` takes a 2SLS fit only |
 | `ivreg2h` (Lewbel instruments) | pandas + `sp.iv` | the generated instruments are built by hand; for `GenExtInst` the first stage uses the `z()` variables only, as `ivreg2h` does |
-| `sureg ..., c(1 2 3)`, `test [eq1]x = [eq2]x` | GLS normal equations in NumPy | `sp.sureg` has no constraints, no cross-equation tests and no joint covariance matrix |
-| `sureg` Breusch–Pagan test | by hand from the OLS residuals | `sp.sureg` computes it from the SUR residuals (25.6 instead of 12.06) |
-| `xtabond2 ..., iv(i.year)` | `sp.xtabond` with the dummies as `x=` | `time_dummies=True` normalises the year effects differently, and drops a needed dummy in system GMM |
-| `xtsum ... state` | `sp.xtsum` without the panel variable | `sp.xtsum` fails when the `id` variable is in the list |
-| `xtreg, fe` `sigma_u`, `rho` | by hand | not returned by `sp.panel(method="fe")`, and `fixef()` does not work on it |
-| `fracreg probit ... c.x##c.x i.d` + `margins` | `sp.fracreg` for the fit; `sp.glm(family="binomial", link="probit", robust="robust")` for `margins` | `sp.fracreg` takes a list of columns, so `margins` cannot see the square or the factor |
-| `glm y ... [fw=w], family(binomial n)` | share with weight `n × w` | `sp.glm` refuses `cbind()` together with `weights=` |
+| `xtabond2 ..., iv(i.year)` | `sp.xtabond` with the dummies as `x=` | `time_dummies=True` normalises the year effects differently (it leaves out the last year) |
 | `regress, vce(cluster a b)` | `sp.twoway_cluster` | `sp.regress(cluster=[a, b])` uses a single small-sample factor |
-| `cnsreg`, `nnest`, `levpredict`, `makespline bspline` | substitution, by hand, `scipy` B-splines | no StatsPAI counterpart (`sp.cnsreg` exists but is not listed by `dir(sp)`) |
+| `makespline bspline` | `scipy` B-splines | no StatsPAI counterpart (`sp.mkspline` makes the linear spline) |
 | `estat sbknown, break()` | `sp.chow_test(break_point=[...], time=)` | identical (Wald χ², df, p) |
 | `prais` term `rho` | named `rho_ar1` | the parity tool drops terms called `rho` |
 | `generate` (float storage) | `bmfit.f32` | Stata stores new variables as floats unless `double` is asked for |

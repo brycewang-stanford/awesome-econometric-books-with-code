@@ -38,6 +38,11 @@ parima ex3_2_unempdur_ar1
 * Local-constant regression of dy(t) on dy(t-1), bandwidth 0.4163248
 gen double ldy = L.dy
 plp ex3_4_npreg dy ldy 0 0.4163248 -1 -0.5 0 0.5 1
+* Lowess of dy(t) on dy(t-1) with R's span 2/3 (Stata's lowess has no
+* robustness iterations); smoothed values at five rows and their mean
+lowess dy ldy, bwidth(`=2/3') generate(lw) nograph
+quietly summarize lw
+pnum ex3_3_lowess s3 lw[3] s72 lw[72] s141 lw[141] s210 lw[210] s278 lw[278] mean r(mean)
 
 * 3.2 Sunspot numbers: local polynomials of degree 0, 1, 2 on lag 2
 ldcsv SN_y_tot_V2_0

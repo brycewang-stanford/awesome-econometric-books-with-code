@@ -31,7 +31,9 @@
 # book's own code from these estimates (no StatsPAI or Stata GVAR
 # command). The Panel VAR of Section 13.7.1 (`empirical_example_PanelVAR.py`)
 # simulates its panel inside the script and estimates it with the book's
-# own within-transformation code; StatsPAI has no panel VAR.
+# own within-transformation code. StatsPAI 1.48.0's `sp.panel_var` is the
+# GMM panel VAR of R `panelvar`, a different estimator, and its Stata
+# counterpart (`pvar`, SSC) is not used in this repository.
 #
 # Original code for this chapter: [`Chapter_13/`](original/Chapter_13/)
 # ([sources and licence](original/README.md)).

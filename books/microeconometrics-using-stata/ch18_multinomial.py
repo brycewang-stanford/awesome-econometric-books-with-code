@@ -18,8 +18,8 @@
 # two. Choice of fishing mode, then ordered and bivariate health outcomes.
 #
 # Left out: `cmmprobit` and `cmmixlogit` (simulated likelihoods: the two
-# programs draw differently), `margins, alternative()` after `cmclogit`,
-# `hetoprobit` and `nlsur` (no StatsPAI counterpart).
+# programs draw differently), `hetoprobit` and `nlsur` (no StatsPAI
+# counterpart).
 #
 # Original code for this chapter:
 # [`mus218multinomial.do`](original/mus218multinomial.do)
@@ -102,6 +102,25 @@ cl0 = sp.clogit("d ~ " + " + ".join(inc_cols), data=long, group="id", cluster="i
 sec18_5_cl_income = pick(cl0, inc_cols, inc_terms)
 
 # %% [markdown]
+# ### Marginal effects of price
+#
+# ```stata
+# margins, dydx(p)
+# margins, dydx(p) alternative(private)
+# ```
+# `sp.clogit(alt=, case_vars=, base=)` is `cmclogit` itself, and
+# `sp.margins` after it gives the average dy/dx of each alternative's
+# probability with respect to each alternative's price.
+
+# %%
+cm = sp.clogit("d ~ p + q", data=long, group="id", alt="fishmode", case_vars=["income"], base="beach",
+               cluster="id")
+ame = sp.margins(cm, long, variables=["p"])
+print(ame)
+sec18_5_ame_p = mg(ame)
+sec18_5_ame_p_private = mg(ame[ame.alternative == "private"])
+
+# %% [markdown]
 # ## 18.6 — Nested logit: shore (pier, beach) against boat (private, charter)
 #
 # ```stata
@@ -121,6 +140,7 @@ src_nl = ["p", "q", "inc_charter", "_cons:charter", "inc_pier", "_cons:pier", "i
 names_nl = ["fishmode_p", "fishmode_q", "charter_income", "charter__cons", "pier_income", "pier__cons",
             "private_income", "private__cons", "/type_shore_tau", "/type_boat_tau"]
 sec18_6_nl = pick(nl, src_nl, names_nl)
+sec18_6_nl.nobs = int(nl.model_info["n_rows"])     # nlogit's N counts the rows (4,728), not the 1,182 choices
 
 # %% [markdown]
 # ## 18.7 — Multinomial probit with independent errors
@@ -197,7 +217,7 @@ sec18_10_sur = bi_fit(su, ["age", "linc"], xo)
 
 # %%
 PARITY_NOTES = {
-    "sec18_6_nl": "nlogit's N counts the 4,728 rows, sp.nlogit the 1,182 choices. The likelihood is very "
-                  "flat in the nest parameters (tau of 33 and 56 with standard errors above 80); the log "
-                  "likelihoods are equal (sec18_6_ll) and the estimates agree to 3 digits",
+    "sec18_6_nl": "the likelihood is very flat in the nest parameters (tau of 33 and 56 with standard "
+                  "errors above 80); the log likelihoods are equal (sec18_6_ll) and the estimates agree "
+                  "to 9e-4, the standard errors to 2e-3",
 }

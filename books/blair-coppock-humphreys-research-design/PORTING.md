@@ -1,6 +1,6 @@
 # Porting plan: Blair, Coppock and Humphreys, *Research Design in the Social Sciences* (2023)
 
-Status: done (2026-12-08, StatsPAI 1.47.0): 157 compared, 157 ✅, 0 ⚠️,
+Status: done (2026-12-09, StatsPAI 1.48.0): 162 compared, 162 ✅, 0 ⚠️,
 0 ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
 from the plan below: simulations are drawn once with NumPy (`rdss_sim.py`)
 and shared with Stata through CSV, so diagnosands are compared exactly;

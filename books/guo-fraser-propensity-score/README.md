@@ -8,7 +8,7 @@ Methods and Applications* (2nd ed., SAGE, 2015). Support site:
 is re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: 118 of 126 results identical, 8 differ, each one explained: 4 are NaN effects of `sp.psmatch2` local linear matching, 1 a Kaplan–Meier quantile on an exact tie, 1 a table of 42 pooled effects where 3 collinear designs differ, and 2 a variance on the zero boundary.** Full report:
+**Parity with Stata: 134 of 142 results identical, 2 within 1e-2, 6 differ, each one explained: 7 are bootstrap standard errors of `sp.psmatch2` local linear matching (the effects themselves agree), 1 a table of 42 pooled effects where one collinear design differs by 5e-4.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan with every example of the book is in [`PORTING.md`](PORTING.md).
 
@@ -30,11 +30,11 @@ the user-written commands `psmatch2`, `rbounds` and `nnmatch` (SSC / Stata Journ
 |---:|---|---|---|:-:|
 | 3 | [Counterfactual framework: five selection scenarios](ch03_selection_scenarios.py) | [ipynb](notebooks/ch03_selection_scenarios.ipynb) | [do](stata/ch03.do) | 20/20 ✅ |
 | 4 | [Sample selection and the treatment-effects model](ch04_treatment_effects_model.py) | [ipynb](notebooks/ch04_treatment_effects_model.ipynb) | [do](stata/ch04.do) | 14/14 ✅ |
-| 5 | [Propensity score matching and related models](ch05_matching.py) | [ipynb](notebooks/ch05_matching.ipynb) | [do](stata/ch05.do) | 40 ✅ · 3 ❌ |
+| 5 | [Propensity score matching and related models](ch05_matching.py) | [ipynb](notebooks/ch05_matching.ipynb) | [do](stata/ch05.do) | 56/56 ✅ |
 | 6 | [Propensity score subclassification](ch06_subclassification.py) | [ipynb](notebooks/ch06_subclassification.ipynb) | [do](stata/ch06.do) | 15/15 ✅ |
 | 7 | [Propensity score weighting](ch07_weighting.py) | [ipynb](notebooks/ch07_weighting.ipynb) | [do](stata/ch07.do) | 9/9 ✅ |
-| 8 | [Matching estimators](ch08_matching_estimators.py) | [ipynb](notebooks/ch08_matching_estimators.ipynb) | [do](stata/ch08.do) | 9 ✅ · 1 ❌ |
-| 9 | [Kernel and local linear matching, DiD](ch09_kernel_matching_did.py) | [ipynb](notebooks/ch09_kernel_matching_did.ipynb) | [do](stata/ch09.do) | 3 ✅ · 4 ❌ |
+| 8 | [Matching estimators](ch08_matching_estimators.py) | [ipynb](notebooks/ch08_matching_estimators.ipynb) | [do](stata/ch08.do) | 9 ✅ · 1 ⚠️ |
+| 9 | [Kernel and local linear matching, DiD](ch09_kernel_matching_did.py) | [ipynb](notebooks/ch09_kernel_matching_did.ipynb) | [do](stata/ch09.do) | 3 ✅ · 1 ⚠️ · 6 ❌ |
 | 10 | [Multiple doses](ch10_dose_gps.py) | [ipynb](notebooks/ch10_dose_gps.ipynb) | [do](stata/ch10.do) | 5/5 ✅ |
 | 11 | [Selection bias and sensitivity analysis](ch11_sensitivity.py) | [ipynb](notebooks/ch11_sensitivity.ipynb) | [do](stata/ch11.do) | 3/3 ✅ |
 
@@ -42,42 +42,43 @@ Where the book's procedure cannot be rerun, the book's own saved results are
 used downstream: the matched samples of chapter 5 (the greedy matches follow
 an unseeded random sort; the optimal matches come from R `optmatch`), the
 boosted scores (`boost` is a Windows plug-in), and the 50 imputations of
-chapters 4 and 8. Bootstrap standard errors (chapter 9) use 50 resamples
-drawn once in NumPy that both Stata and Python read, so they match each other
+chapters 4 and 8. The greedy matching itself (`psmatch2 …, noreplacement
+descending`) is rerun on a random sort order drawn once in NumPy that both
+Stata and Python read, and every pair agrees. Bootstrap standard errors
+(chapter 9) use 50 resamples drawn the same way, so they match each other
 but not the book.
 
 What the differences are:
 
-- ❌ `sec9_4_1_bw06`, `_bw05`, `_bw01`, `sec9_4_2_llr`: **StatsPAI problem** —
-  `sp.psmatch2(method="llr", llr_stata_compat=True)` returns NaN when a
-  control has no other control inside the kernel window (its `lpoly`
-  smoothed outcome is missing); psmatch2 leaves out the treated matched to it.
-  This happens even at the default bandwidth .06. With `bw(.8)` the two agree.
-- ❌ `sec8_4_2_mi_nn`: 39 of the 42 pooled effects agree to 1e-14; three
-  high-dose designs differ by 2.0%, 0.5% and 0.02%. Some bias-adjustment
-  covariates are exactly collinear there; StatsPAI takes a minimum-norm
-  least-squares solution where Stata drops a covariate (suspected).
-- ❌ `sec5_8_1_km_s5`: **StatsPAI problem** — the Kaplan–Meier estimate is
-  exactly 0.85 at t = 7.4487, but StatsPAI's product gives
-  0.8500000000000003, so its 15th percentile is the next time, 7.6456.
-- ❌ `sec5_8_5_icc0_pros`, `sec5_8_5_icc0_ragg`: an ICC on the boundary:
-  Stata reports 0, `sp.mixed` stops at 9e-10 and 1e-8.
+- ❌ `sec9_4_1_bw06`, `_bw05`, `_bw01`, `sec9_4_1_trim2`, `_trim5`,
+  `sec9_4_2_llr`, ⚠️ `sec9_4_1_trim10`: **StatsPAI problem** — the effects
+  of `sp.psmatch2(method="llr", llr_stata_compat=True)` agree with
+  psmatch2's, but the bootstrap standard errors differ by 1% to 15%. In some
+  resamples the kernel window of a treated case holds one control drawn
+  several times (rows at the same score): psmatch2's `lpoly` returns that
+  control's outcome, `sp.psmatch2` leaves the treated case out, so those
+  resamples give another effect. With `bw(.8)` the two agree.
+- ⚠️ `sec8_4_2_mi_nn`: **StatsPAI difference** — 41 of the 42 pooled
+  effects agree to 1e-6; the high-dose design `hi_g5int` differs by 5e-4
+  because two of its 50 imputations differ. There the controls used as
+  matches are exactly collinear in the bias-adjustment regression; Stata
+  omits a covariate, StatsPAI solves the regression without dropping one.
 - Sample standard errors of `nnmatch` (SATE, SATT, SATC) are not available
   in StatsPAI: chapter 8 compares the population ones, and the ATC is the ATT
   of the reversed treatment.
 
 **Not covered:**
 
-- the matching runs themselves in chapter 5 (`psmatch2 …, descending`
-  after an unseeded random sort; R `optmatch` full/variable matching on
-  rank distances; `boost`), Guo's `imbalance` and `hodgesl` programs, the
-  Gehan–Wilcoxon test (the log-rank test is reported instead) and the
-  cross-classified random-effects model;
+- the book's own matching runs in chapter 5: the greedy runs sort at random
+  without a seed (they are rerun on a shared order instead), the Mahalanobis
+  schemes (`psmatch2 …, mahal()`: `sp.psmatch2` has no `mahal()`), R
+  `optmatch` full/variable matching (no Stata counterpart), `boost`; Guo's
+  `imbalance` and `hodgesl` programs (no StatsPAI function);
 - the Mplus structural equation models of Sections 6.5.3 and 7.3.3
   (`sp.path_analysis` has no groups or weights);
-- `psmatch2 …, llr trim()` (Table 9.2);
 - the Hirano–Imbens `gpscore` / `doseresponse` of Sections 10.5 and 10.6.2;
-- the Monte Carlo study of Section 11.2 (`corr2data`, 10,000 replications);
+- the Monte Carlo study of Section 11.2 (10,000 replications of 14 designs
+  drawn with Stata's own random numbers by `corr2data`);
 - the SAS data generation of chapter 3, graphs and descriptive listings.
 
 ## Data

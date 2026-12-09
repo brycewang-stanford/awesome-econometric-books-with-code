@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**139 ✅ · 2 ⚠️ · 5 ❌**
+**142 ✅ · 0 ⚠️ · 5 ❌**
 
 ## ch02_whole_game
 
@@ -103,8 +103,8 @@ relative differences over the terms of the example (constant included).
 | `ex8_2` | Fit | 1 | 6.1e-09 | 0 |  | ✅ |  |
 | `ex8_3` | Fit | 8 | 1.1e-09 | 0 |  | ✅ |  |
 | `ex8_4` | Fit | 3 | 1.3e-12 | 0 |  | ✅ |  |
-| `ex8_5` | Fit | 3 | 3.5e-04 | 0 |  | ⚠️ | MatchIt with ratio = 4 matches in rounds: every treated day takes its first control, then every treated day its second, and so on (the do-file's nnround.ado, which reproduces R's 43.2365); sp.match(n_matches=4, replace=False) gives each treated day its four controls before moving on, so later treated days get other controls (StatsPAI-problems report) |
-| `ex8_6` | Fit | 3 | 2.9e-03 | 0 |  | ⚠️ | same cause as ex8_5 with ratio = 2 and a caliper: R and the do-file match 118 controls with propensity sum 23.6448, sp.match 118 controls with sum 23.5770 |
+| `ex8_5` | Fit | 3 | 3.4e-11 | 0 |  | ✅ |  |
+| `ex8_6` | Fit | 3 | 5.0e-12 | 0 |  | ✅ |  |
 | `ex8_7` | Fit | 11 | 1.1e-09 | 0 |  | ✅ |  |
 | `ex8_8` | Fit | 5 | 1.1e-09 | 0 |  | ✅ |  |
 | `ex8_9` | Fit | 1 | 0 | 0 |  | ✅ |  |
@@ -181,6 +181,7 @@ relative differences over the terms of the example (constant included).
 | `ex13_6` | Fit | 5 | 1.7e-11 | 0 |  | ✅ |  |
 | `ex13_7` | Fit | 4 | 1.8e-11 | 7.7e-12 |  | ✅ |  |
 | `ex13_8` | Fit | 1 | 1.3e-11 | 2.3e-11 |  | ✅ |  |
+| `ex13_8_lnor` | Fit | 1 | 2.3e-11 | 7.4e-12 |  | ✅ |  |
 | `ex13_9` | Fit | 4 | 2.3e-06 | 0 |  | ✅ |  |
 | `ex13_10` | Fit | 3 | 4.5e-08 | 0 |  | ✅ |  |
 

@@ -18,5 +18,7 @@ pex ex16_5_3sls_hours, eq(hours)
 pex ex16_5_3sls_wage, eq(logwage)
 * the book's systemfit divides the error covariance by sqrt((N-K1)(N-K2)): reg3, dfk
 reg3 (hours educ age kidslt6 nwifeinc logwage) (logwage educ exper ex_sq hours), dfk
+pex ex16_5_3sls_dfk_hours, eq(hours)
+pex ex16_5_3sls_dfk_wage, eq(logwage)
 
 parity_close

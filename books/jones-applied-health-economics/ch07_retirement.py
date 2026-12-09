@@ -26,11 +26,15 @@
 # | `sts graph, by(hlltyes0)` (Kaplan–Meier) | `sp.kaplan_meier(d, duration="t", event="_d", group="hlltyes0", start="t0")` |
 # | `cloglog _d ... age53-age64` ; `estat ic` | `sp.cloglog(f, d)` |
 # | `glm _d ..., f(bin) l(cloglog)` | `sp.glm(f, d, family="binomial", link="cloglog")` |
+# | `xtcloglog _d ..., re` | `sp.mecloglog(d, "_d", x, "pid", nAGQ=12)` |
 #
-# Every number agrees with Stata 18. The `eform` option only changes the display.
+# The `eform` option only changes the display. `xtcloglog, re` integrates the
+# random effect with 12 mean-variance adaptive quadrature points;
+# `sp.mecloglog(nAGQ=12)` uses 12 mode-curvature adaptive points (Stata's
+# `intmethod(aghermite)` in `mecloglog`). Each `sp.mecloglog` fit takes about
+# nine minutes.
 #
-# **Not covered.** `xtcloglog, re` (StatsPAI has no random-effects
-# complementary log-log), and Jenkins's `pgmhaz8` and `hshaz` (discrete-time
+# **Not covered.** Jenkins's `pgmhaz8` and `hshaz` (discrete-time
 # proportional hazards with gamma and with discrete-mixture heterogeneity: no
 # StatsPAI counterpart). The life tables of `ltable` and the plots are
 # replaced by the Kaplan–Meier survivor function at chosen durations.
@@ -42,8 +46,21 @@
 import numpy as np
 import pandas as pd
 import statspai as sp
-from ahefit import ic, km_at, only, scalars, summ
+from ahefit import Fit, ic, km_at, only, scalars, summ
 from ahe_data import read
+
+QUAD = ("the quadrature rule: xtcloglog, re uses 12 mean-variance adaptive points, sp.mecloglog(nAGQ=12) "
+        "12 mode-curvature points; Stata's mecloglog with intmethod(mcaghermite) intpoints(12) gives "
+        "StatsPAI's numbers")
+PARITY_NOTES = {
+    "sec7_5_xtcloglog": QUAD + " (log likelihood -457.4777809 in both; xtcloglog -457.4777757). The "
+                        "coefficients differ by up to 1.2e-4 (lHseMort -0.0102218 vs -0.0102206)",
+    "sec7_5_xtcloglog_aux": QUAD + "; lnsig2u -0.52987 vs -0.52977",
+    "sec7_5_xtcloglog_cond": QUAD + ". The log likelihood agrees to 2e-12; the largest difference is Scot, "
+                             "whose coefficient is near zero (0.002057 vs 0.002054)",
+    "sec7_5_xtcloglog_cond_aux": QUAD + " (lnsig2u -2.379139, Stata's mecloglog -2.379139, xtcloglog -2.378955; "
+                                 "the variance is close to zero, SE of lnsig2u 4.58)",
+}
 
 d = read("ch7")
 d = d[d["male"] == 1].copy()
@@ -126,9 +143,29 @@ sec7_5_cloglog_ic = ic(sec7_5_cloglog)
 sec7_5_glm = sp.glm("_d ~ " + " + ".join(rhs), risk, family="binomial", link="cloglog")
 print(sec7_5_cloglog.summary())
 
+
+# %% [markdown]
+# The random-effects complementary log-log (`xtcloglog _d ..., re`): coefficients, and the log
+# likelihood, AIC, BIC and the log variance of the random effect (Stata's `/lnsig2u`).
+
+
+# %%
+def xtcloglog(data, xs):
+    r = sp.mecloglog(data, "_d", xs, "pid", nAGQ=12)
+    b = pd.Series(r.params, dtype=float)[["_cons"] + xs]
+    se = pd.Series(r.std_errors, dtype=float)[b.index]
+    v, v_se = r.variance_components["var(_cons)"], r.variance_components_se["var(_cons)"]
+    aux = scalars(ll=r.log_likelihood, aic=r.aic, bic=r.bic, lnsig2u=np.log(v), lnsig2u_se=v_se / v)
+    return r, Fit(b, se, int(r.n_obs)), aux
+
+
+r, sec7_5_xtcloglog, sec7_5_xtcloglog_aux = xtcloglog(risk, rhs)
+print(r.summary())
+
 # %% [markdown]
 # ### Conditional on no health limitation at wave 1
-# Stata: `drop if hlltyes0 == 1`; `cloglog _d lhlltyes shlltyes $xvars age53-age64`
+# Stata: `drop if hlltyes0 == 1`; `cloglog _d lhlltyes shlltyes $xvars age53-age64`;
+# `xtcloglog _d lhlltyes shlltyes $xvars age53-age64, re`
 
 # %%
 cond = risk[risk["hlltyes0"] != 1]
@@ -136,3 +173,5 @@ rhs_c = ["lhlltyes", "shlltyes"] + xvars + ages
 sec7_5_cloglog_cond = sp.cloglog("_d ~ " + " + ".join(rhs_c), cond)
 sec7_5_cloglog_cond_ic = ic(sec7_5_cloglog_cond)
 print(sec7_5_cloglog_cond_ic.params.round(3).to_string())
+r, sec7_5_xtcloglog_cond, sec7_5_xtcloglog_cond_aux = xtcloglog(cond, rhs_c)
+print(sec7_5_xtcloglog_cond_aux.params.round(4).to_string())

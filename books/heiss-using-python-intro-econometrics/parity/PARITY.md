@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**285 ✅ · 0 ⚠️ · 0 ❌**
+**286 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_introduction
 
@@ -374,6 +374,7 @@ relative differences over the terms of the example (constant included).
 | `ex18_4` | EconometricResults | 4 | 4.3e-14 | 1.7e-14 | 35 | ✅ |  |
 | `ex18_4_adf` | Fit | 1 | 1.7e-12 | 0 |  | ✅ |  |
 | `ex18_4_adf_pval` | scalar | 1 | 5.8e-12 |  |  | ✅ |  |
+| `ex18_4_adf_reg` | Fit | 4 | 6.7e-14 | 3.3e-14 | 35 | ✅ |  |
 | `sec18_3_spurious1` | EconometricResults | 2 | 3.5e-16 | 1.5e-16 | 51 | ✅ |  |
 | `sec18_3_spurious2` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex18_8_m1` | EconometricResults | 2 | 5.7e-16 | 2.9e-16 | 48 | ✅ |  |

@@ -30,9 +30,12 @@
 # **Not covered.**
 # - Example 39: `causalweight::didweight` (inverse probability weighting
 #   DiD for repeated cross-sections with covariates, clustered bootstrap).
-#   StatsPAI's DiD estimators with covariates (`sp.drdid`,
-#   `sp.callaway_santanna(panel=False)`) are the doubly robust and
-#   regression versions, not this IPW estimator, so the example is left out.
+#   `didweight` reweights each of the three comparison cells (treated
+#   before, controls before and after) to the treated-after cell with its
+#   own probit score and drops scores beyond 0.05; StatsPAI 1.48.0 has no
+#   such estimator (`sp.drdid(est_method="ipw")` is the Abadie /
+#   Sant'Anna–Zhao IPW DiD with one logit score of the treatment group), and
+#   the author gives no Stata code, so the example is left out.
 # - Pictures (`ggdid`, `ggqte`) are drawn with matplotlib.
 #
 # Original code for this chapter: R

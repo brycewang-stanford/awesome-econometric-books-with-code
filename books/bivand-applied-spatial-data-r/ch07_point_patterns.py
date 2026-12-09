@@ -27,8 +27,10 @@
 #
 # **Not covered:** the chapter's point-pattern methods — K and G functions,
 # envelopes, kernel intensity and relative risk, `ppm`, the Diggle–Rowlingson
-# raised-incidence models of `splancs::tribble` — have no StatsPAI or Stata
-# counterpart; the GAM with `s(x1, x2)` (mgcv's thin-plate spline, and the
+# raised-incidence models of `splancs::tribble`. Stata 18 has none of them,
+# so there is no reference; StatsPAI 1.48.0 has `sp.ripley` (G, F, K, L),
+# but without the edge corrections of the book's spatstat estimates, and
+# nothing for the others. Also not covered: the GAM with `s(x1, x2)` (mgcv's thin-plate spline, and the
 # point coordinates are in the `.shp` geometry, which the data helper does
 # not read).
 #

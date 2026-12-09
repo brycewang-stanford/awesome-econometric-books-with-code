@@ -1,6 +1,7 @@
 *! parima.ado -- export an arima/arch estimation in e(b) order (book-local, from the Shumway-Stoffer port)
 * parima <id>: terms are the names of e(b), "." replaced by "_", sigma as "sig"
-* (arima's sigma is a standard deviation), seasonal terms prefixed by their
+* (arima's sigma is a standard deviation; with condition arima reports the
+* variance, exported as "sig2"), seasonal terms prefixed by their
 * equation (ARMA12_L_ma), then _N.
 program define parima
     args id
@@ -13,6 +14,7 @@ program define parima
         local nm : word `j' of `names'
         local e : word `j' of `eqs'
         if "`e'" == "sigma" local nm sig
+        else if inlist("`e'", "sigma2", "SIGMA2") local nm sig2
         else local nm = subinstr("`nm'", ".", "_", .)
         * seasonal terms (equations ARMA12, ...) would repeat the names
         if substr("`e'", 1, 4) == "ARMA" & "`e'" != "ARMA" local nm `e'_`nm'

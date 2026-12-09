@@ -211,6 +211,9 @@ pnum ex9_20_lmtests lm_err lm1 lm_lag lm2 rlm_err lm3 rlm_lag lm4 sarma lm5
 asdar_spmat B B
 spregress Z `xv', ml errorlag(B)
 psc ex9_13b_lr 2*(e(ll)-ll_ols)
+* Stata's own (OIM) standard errors, for sp.sem(vce="oim")
+pex ex9_13_sar_B_oim
+pexsp ex9_13_sar_B_oim_lambda B:e.Z
 matrix bb = (_b[PEXPOSURE], _b[PCTAGE65P], _b[PCTOWNHOME], _b[_cons], _b[B:e.Z])
 mata: bA = st_matrix("bb")'; VA = asdar_err_vce(y, Xs, B, bA[5], bA[1..4])
 pasy ex9_13_sar_B ex9_13_sar_B_lambda `xv' _cons
@@ -219,6 +222,8 @@ pasy ex9_13_sar_B ex9_13_sar_B_lambda `xv' _cons
 asdar_spmat W Wm
 spregress Z `xv', ml dvarlag(W)
 scalar ll_lag = e(ll)
+pex ex9_21_lag_oim
+pexsp ex9_21_lag_oim_rho W:Z
 matrix bb = (_b[PEXPOSURE], _b[PCTAGE65P], _b[PCTOWNHOME], _b[_cons], _b[W:Z])
 mata: bA = st_matrix("bb")'; VA = asdar_lag_vce(y, Xs, Wm, bA[5], bA[1..4])
 mata: el = y - bA[5] * Wm * y - Xs * bA[1..4]; e2 = el:^2
@@ -227,6 +232,8 @@ psc ex9_21b_bplag bpl
 pasy ex9_21_lag ex9_21_lag_rho `xv' _cons
 spregress Z `xv', ml dvarlag(W) ivarlag(W: `xv')
 scalar ll_mix = e(ll)
+pexd ex9_22_mixed_oim
+pexsp ex9_22_mixed_oim_rho W:Z
 psc ex9_22b_lr 2*(ll_mix-ll_lag)
 matrix bb = (_b[PEXPOSURE], _b[PCTAGE65P], _b[PCTOWNHOME], _b[W:PEXPOSURE], _b[W:PCTAGE65P], _b[W:PCTOWNHOME], _b[_cons], _b[W:Z])
 estat impact
@@ -239,6 +246,8 @@ mata: bA = st_matrix("bb")'; VA = asdar_lag_vce(y, Xd, Wm, bA[8], bA[1..7])
 pasy ex9_22_mixed ex9_22_mixed_rho `xv' W_PEXPOSURE W_PCTAGE65P W_PCTOWNHOME _cons
 spregress Z `xv', ml errorlag(W)
 psc ex9_24b_lr 2*(ll_mix-e(ll))
+pex ex9_24_err_oim
+pexsp ex9_24_err_oim_lambda W:e.Z
 matrix bb = (_b[PEXPOSURE], _b[PCTAGE65P], _b[PCTOWNHOME], _b[_cons], _b[W:e.Z])
 mata: bA = st_matrix("bb")'; VA = asdar_err_vce(y, Xs, Wm, bA[5], bA[1..4])
 pasy ex9_24_err ex9_24_err_lambda `xv' _cons
@@ -251,9 +260,15 @@ pexsp ex9_25_emixed_lambda W:e.Z
 spregress Z `xv', gs2sls dvarlag(W) impower(2)
 pex ex9_26_gmlag
 pexsp ex9_26_gmlag_rho W:Z
+* the same fit, for sp.sar_gmm(sig2n_k=False)
+pex ex9_26_gmlag_n
+pexsp ex9_26_gmlag_n_rho W:Z
 spregress Z `xv', gs2sls errorlag(W)
 pex ex9_27_gmerr
 pnum ex9_27_gmerr_lambda spatial _b[W:e.Z]
+* the same fit, for sp.sem_gmm(method="gs2sls")
+pex ex9_27_gs2sls
+pexsp ex9_27_gs2sls_lambda W:e.Z
 
 * 9.4.3 Poisson GLM of Cases with offset log(POP8)
 generate double lnPOP8 = ln(POP8)

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**396 ✅ · 2 ⚠️ · 7 ❌**
+**400 ✅ · 3 ⚠️ · 4 ❌**
 
 ## ch02_stata_basics
 
@@ -65,12 +65,12 @@ relative differences over the terms of the example (constant included).
 | `sec3_1_m_income` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec3_1_missing_logit` | EconometricResults | 5 | 7.8e-11 | 1.1e-11 | 4598 | ✅ |  |
 | `sec3_1_missing_degree` | Fit | 9 | 5.7e-09 | 1.4e-09 | 4584 | ✅ |  |
-| `sec3_1_svy` | Fit | 5 | 3.7e-08 | 1.1e-08 | 16862 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign refuses zero weights, so the design is declared on the 16,862 respondents with kwgtr > 0, the rows that carry Stata's estimates; Stata's svy keeps every zero-weight row in e(sample), even 34 with missing values, and reports e(N) = 18,375 |
-| `sec3_1_svy_wt` | Fit | 5 | 4.8e-08 | 2.5e-06 | 16862 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign refuses zero weights, so the design is declared on the 16,862 respondents with kwgtr > 0, the rows that carry Stata's estimates; Stata's svy keeps every zero-weight row in e(sample), even 34 with missing values, and reports e(N) = 18,375 |
+| `sec3_1_svy` | Fit | 5 | 3.7e-08 | 1.1e-08 | 18341 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes. |
+| `sec3_1_svy_wt` | Fit | 5 | 4.8e-08 | 6.0e-08 | 18341 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes. |
 | `sec3_1_pw` | Fit | 5 | 4.8e-08 | 9.6e-09 | 16862 | ✅ |  |
 | `sec3_1_svy_cl` | Fit | 5 | 5.0e-08 | 1.1e-07 | 18341 | ✅ |  |
 | `sec3_1_cluster` | Fit | 5 | 5.0e-08 | 1.1e-07 | 18341 | ✅ |  |
-| `sec3_1_svy_clwt` | Fit | 5 | 4.8e-08 | 2.5e-08 | 16862 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign refuses zero weights, so the design is declared on the 16,862 respondents with kwgtr > 0, the rows that carry Stata's estimates; Stata's svy keeps every zero-weight row in e(sample), even 34 with missing values, and reports e(N) = 18,375 |
+| `sec3_1_svy_clwt` | Fit | 5 | 4.8e-08 | 2.5e-08 | 18341 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes. |
 | `sec3_1_pw_cluster` | Fit | 5 | 4.8e-08 | 2.5e-08 | 16862 | ✅ |  |
 | `sec3_1_wc1` | EconometricResults | 2 | 1.6e-07 | 4.5e-08 | 212 | ✅ |  |
 | `sec3_1_wc1_summ` | Fit | 4 | 0 | 0 |  | ✅ |  |
@@ -261,6 +261,8 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec7_2_logit` | Fit | 9 | 1.2e-11 | 1.7e-12 | 753 | ✅ |  |
+| `sec7_2_ologit` | Fit | 8 | 1.2e-11 | 1.7e-12 | 753 | ✅ |  |
+| `sec7_2_ologit_cut` | Fit | 1 | 6.2e-12 | 1.2e-12 |  | ✅ |  |
 | `sec7_3_ologit` | Fit | 9 | 3.1e-07 | 8.7e-08 | 5620 | ✅ |  |
 | `sec7_3_ologit_cuts` | Fit | 3 | 1.3e-07 | 5.0e-08 |  | ✅ |  |
 | `sec7_3_oprobit` | Fit | 9 | 9.6e-09 | 3.7e-10 | 5620 | ✅ |  |
@@ -276,8 +278,8 @@ relative differences over the terms of the example (constant included).
 | `sec7_6_intercept` | Fit | 1 | 8.3e-10 | 1.7e-08 |  | ✅ |  |
 | `sec7_6_cut2` | Fit | 1 | 6.0e-09 | 6.6e-09 |  | ✅ |  |
 | `sec7_6_cut3` | Fit | 1 | 9.0e-08 | 1.8e-07 |  | ✅ |  |
-| `sec7_6_brant` | Fit | 9 | 1.4e-07 | 0 |  | ✅ | StatsPAI's result.brant_test is not Brant's test: it ignores the covariance between the binary-logit estimates. Brant's statistic computed by hand from three sp.logit fits (brant_by_hand) reproduces Stata exactly. |
-| `sec7_6_brant_all` | scalar | 1 | 6.1e-09 |  |  | ✅ | see sec7_6_brant; the omnibus is the sum of the per-variable statistics. |
+| `sec7_6_brant` | Fit | 9 | 1.4e-07 | 0 |  | ✅ |  |
+| `sec7_6_brant_all` | scalar | 1 | 6.1e-09 |  |  | ✅ |  |
 | `sec7_7_bstdx` | Fit | 9 | 3.1e-07 | 0 |  | ✅ |  |
 | `sec7_7_bstdy` | Fit | 9 | 2.9e-07 | 0 |  | ✅ |  |
 | `sec7_7_bstdxy` | Fit | 9 | 2.9e-07 | 0 |  | ✅ |  |
@@ -287,8 +289,8 @@ relative differences over the terms of the example (constant included).
 | `sec7_8_prworking` | Fit | 4 | 4.9e-07 | 0 |  | ✅ |  |
 | `sec7_8_prmiddle` | Fit | 4 | 1.1e-07 | 0 |  | ✅ |  |
 | `sec7_8_prupper` | Fit | 4 | 6.6e-07 | 0 |  | ✅ |  |
-| `sec7_9_income_marg` | Fit | 8 | 2.5e-07 | 0 |  | ✅ | estimates agree to 1e-7; the standard errors from sp.margins after ologit differ by up to 6e-4 (relative). The delta method on the same vcov (lffit.Ordinal) gives Stata's standard errors. |
-| `sec7_9_income` | Fit | 24 | 7.4e-07 | 0 |  | ✅ | the Marginal row: see sec7_9_income_marg; the +1 and +SD rows agree. |
+| `sec7_9_income_marg` | Fit | 8 | 2.5e-07 | 0 |  | ✅ |  |
+| `sec7_9_income` | Fit | 24 | 7.4e-07 | 0 |  | ✅ |  |
 | `sec7_9_income_d25` | Fit | 8 | 4.8e-07 | 0 |  | ✅ |  |
 | `sec7_9_income_range` | Fit | 8 | 6.9e-07 | 0 |  | ✅ |  |
 | `sec7_9_income_trim` | Fit | 8 | 6.9e-07 | 0 |  | ✅ |  |
@@ -313,8 +315,8 @@ relative differences over the terms of the example (constant included).
 | `sec7_13_sd_at0` | Fit | 3 | 1.6e-08 | 0 |  | ✅ |  |
 | `sec7_13_sd_at68` | Fit | 3 | 5.8e-08 | 0 |  | ✅ |  |
 | `sec7_13_sd_at200` | Fit | 3 | 5.1e-09 | 0 |  | ✅ |  |
-| `sec7_14_gologit` | EconometricResults | 30 | 3.4e-07 | 9.1e-08 | 5620 | ✅ | coefficients agree to 1e-7; standard errors of age, agesq and the constants differ by up to 2.7e-3. With agesq rescaled (agesq/100) sp.gologit gives Stata's standard errors exactly: its Hessian is inaccurate for a badly scaled regressor. |
-| `sec7_14_ideal12` | Fit | 8 | 6.9e-07 | 1.6e-06 |  | ✅ | standard errors inherit the sp.gologit covariance (see sec7_14_gologit). |
+| `sec7_14_gologit` | EconometricResults | 30 | 3.4e-07 | 9.1e-08 | 5620 | ✅ |  |
+| `sec7_14_ideal12` | Fit | 8 | 6.9e-07 | 1.6e-06 |  | ✅ |  |
 | `sec7_14_white` | Fit | 8 | 2.2e-07 | 0 |  | ✅ |  |
 | `sec7_14_y1996` | Fit | 8 | 1.5e-07 | 0 |  | ✅ |  |
 | `sec7_14_y2012` | Fit | 8 | 1.9e-07 | 0 |  | ✅ |  |
@@ -322,8 +324,6 @@ relative differences over the terms of the example (constant included).
 | `sec7_14_ydiff2` | Fit | 1 | 1.6e-08 | 1.7e-08 |  | ✅ |  |
 | `sec7_14_ydiff3` | Fit | 1 | 4.4e-08 | 2.6e-08 |  | ✅ |  |
 | `sec7_14_ydiff4` | Fit | 1 | 2.0e-07 | 1.5e-08 |  | ✅ |  |
-| `sec7_2_ologit` |  |  |  |  |  | ❌ | missing in StatsPAI script; sp.ologit refuses an outcome with two categories (J >= 3 required); Stata's ologit fits it and reproduces the logit. |
-| `sec7_2_ologit_cut` |  |  |  |  |  | ❌ | missing in StatsPAI script; see sec7_2_ologit: no StatsPAI fit. |
 
 ## ch08_nominal
 
@@ -382,11 +382,13 @@ relative differences over the terms of the example (constant included).
 | `sec8_9_asclogit_party` | Fit | 28 | 2.5e-08 | 3.8e-10 | 6910 | ✅ |  |
 | `sec8_10_probit` | Fit | 8 | 2.8e-07 | 1.3e-08 | 753 | ✅ |  |
 | `sec8_10_mprobit_bin_pp` | Fit | 8 | 1.2e-12 | 4.5e-12 |  | ✅ |  |
-| `sec8_10_mprobit_bin` | Fit | 8 | 1.2e-12 | 3.9e-12 |  | ✅ |  |
-| `sec8_10_mprobit_party` | Fit | 28 | 3.5e-06 | 2.7e-07 |  | ✅ | sp.mprobit maximizes a 500-point Halton simulated likelihood with five alternatives; with independent errors the probabilities are one-dimensional integrals (Stata: quadrature). Exact log likelihood: -1962.0988 at Stata's estimates, -1962.1004 at StatsPAI's (mnp_exact_ll). |
-| `sec8_10_mprobit_party_ll` | scalar | 1 | 7.1e-10 |  |  | ✅ | StatsPAI reports its simulated log likelihood (-1961.45); see sec8_10_mprobit_party. |
-| `sec8_10_asmprobit_ind` | Fit | 7 | 1.8e-04 | 1.5e-03 |  | ⚠️ | Stata's asmprobit maximizes a simulated likelihood (150 Hammersley points); sp.mprobit integrates by quadrature (32 points). Log likelihoods -94.0427 and -94.0405. |
+| `sec8_10_mprobit_bin` | Fit | 8 | 2.1e-11 | 1.8e-08 |  | ✅ |  |
+| `sec8_10_mprobit_party` | Fit | 28 | 3.5e-06 | 2.7e-07 |  | ✅ |  |
+| `sec8_10_mprobit_party_ll` | scalar | 1 | 7.1e-10 |  |  | ✅ |  |
+| `sec8_10_asmprobit_ind` | Fit | 7 | 1.8e-04 | 1.5e-03 |  | ⚠️ | Stata's asmprobit maximizes a simulated likelihood (Hammersley points); sp.mprobit integrates by quadrature (32 points). Log likelihoods -94.0427 (Stata) and -94.0405 (StatsPAI 1.48.0); estimates differ by up to 1.8e-4. |
 | `sec8_10_asmprobit_ind_ll` | scalar | 1 | 2.3e-05 |  |  | ✅ | see sec8_10_asmprobit_ind. |
+| `sec8_10_asmprobit` | Fit | 9 | 7.7e-03 | 5.0e-03 |  | ⚠️ | Stata's asmprobit maximizes a simulated likelihood (Hammersley points, ll -79.9023); sp.mprobit integrates by quadrature (ll -79.9054). The exact likelihood is -79.90538 at StatsPAI's estimates and -79.90540 at Stata's (asmprobit_exact_ll): StatsPAI is at the maximum. The covariance parameter l2_1 differs most (-1.454 against -1.466). |
+| `sec8_10_asmprobit_ll` | scalar | 1 | 3.8e-05 |  |  | ✅ | see sec8_10_asmprobit. |
 
 ## ch09_count
 
@@ -426,14 +428,14 @@ relative differences over the terms of the example (constant included).
 | `sec9_4_prm_pr07` | Fit | 8 | 3.1e-08 | 0 |  | ✅ |  |
 | `sec9_4_nb_pr07` | Fit | 8 | 5.4e-08 | 0 |  | ✅ |  |
 | `sec9_4_prm_pr0_mentor` | Fit | 11 | 2.2e-09 | 3.6e-08 |  | ✅ |  |
-| `sec9_4_nb_pr0_mentor` | Fit | 11 | 4.6e-08 | 2.2e-02 |  | ❌ | estimates agree to 5e-8. sp.nbreg stores the covariance of the coefficients only (and the standard error of ln alpha); the delta method here takes the covariance between the coefficients and ln alpha as zero, which Stata's full covariance matrix does not, so the standard errors of Pr(0) differ by up to 2%. |
+| `sec9_4_nb_pr0_mentor` | Fit | 11 | 4.6e-08 | 1.9e-08 |  | ✅ |  |
 | `sec9_4_nb_meanpred` | Fit | 10 | 2.3e-08 | 0 |  | ✅ |  |
 | `sec9_5_ztnb` | Fit | 6 | 2.1e-06 | 2.1e-07 | 640 | ✅ |  |
 | `sec9_6_hurdle_ztnb` | Fit | 6 | 2.1e-06 | 2.1e-07 | 640 | ✅ |  |
 | `sec9_6_hurdle_logit` | Fit | 6 | 4.6e-08 | 8.3e-09 | 915 | ✅ |  |
 | `sec9_5_ztnb_alpha` | Fit | 3 | 4.0e-07 | 0 |  | ✅ |  |
 | `sec9_6_hurdle_pred` | Fit | 2 | 1.7e-07 | 0 |  | ✅ |  |
-| `sec9_7_zip` | Fit | 12 | 1.6e-03 | 2.7e-05 |  | ⚠️ | the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI and Stata stop 2e-6 apart; every other estimate and standard error agrees to 1e-5 and the log likelihoods agree. |
+| `sec9_7_zip` | Fit | 12 | 1.6e-03 | 2.7e-05 |  | ⚠️ | the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI 1.48.0 and Stata stop 2e-6 apart (relative difference 1.6e-3); every other estimate and standard error agrees to 1e-5, and StatsPAI's log likelihood is 2e-9 higher. A tighter tol does not move it. |
 | `sec9_7_zinb` | Fit | 13 | 1.4e-06 | 1.7e-07 |  | ✅ |  |
 | `sec9_7_zip_ll` | scalar | 1 | 1.2e-12 |  |  | ✅ |  |
 | `sec9_7_zinb_ll` | scalar | 1 | 1.5e-16 |  |  | ✅ |  |

@@ -49,8 +49,12 @@ pex sec3_6_diff
 qui regress ltotexp suppins phylim actlim totchr age female income
 predict dfits, dfits
 psum sec3_7_dfits dfits
+rreg ltotexp suppins phylim actlim totchr age female income
+pex sec3_7_rreg
 qreg ltotexp suppins phylim actlim totchr age female income, vce(robust)
 pex sec3_7_qreg
+rreg totexp suppins phylim actlim totchr age female income if totexp > 0
+pex sec3_7_rreg_level
 qui regress ltotexp suppins phylim actlim totchr age female income, vce(robust)
 estat ovtest
 psc sec3_7_ovtest r(F)

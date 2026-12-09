@@ -49,6 +49,11 @@ predict double e, residuals
 quietly wntestq e, lags(10)
 pnum ex2_3_copper_lb Q10 r(stat) p10 chi2tail(5,r(stat))
 
+* 2.2 copper: AR with lags 1, 2, 6, 11, 12 and no constant (R's fixed = c1)
+arima copper, ar(1 2 6 11 12) noconstant $tight
+parima ex2_1_copper_subset
+psc ex2_1_copper_subset_ll e(ll)
+
 * 2.2 copper: TAR(2), threshold variable x(t-1)
 threshold copper, threshvar(L.copper) regionvars(L(1/2).copper)
 pthr ex2_4_copper_tar L1 L2 cons

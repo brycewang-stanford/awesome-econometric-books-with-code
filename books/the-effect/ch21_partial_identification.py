@@ -16,7 +16,7 @@
 # [`stata/ch21.do`](stata/ch21.do) runs the chapter's Stata code;
 # [`parity/PARITY.md`](parity/PARITY.md) compares.
 #
-# Not compared: `rmhbounds` (StatsPAI has no Mantel–Haenszel bounds) and
+# `rmhbounds` is `sp.mhbounds` on psmatch2's matched sample. Not compared:
 # `rbounds`, whose output for a binary outcome the book itself calls garbage.
 #
 # Original code for this chapter:
@@ -30,6 +30,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from effect_data import read_data
+from fxfit import _fit
 
 cc = read_data("ccdrug")
 groups = {"cul": "drgi_culpability", "cla": "drgi_class", "age": "age", "off": "offense", "pre": "prev_convictions"}
@@ -87,3 +88,25 @@ pm = sp.psmatch2(cc, treat="male", covariates=cols["cul"] + cols["cla"] + cols["
 print(pm.summary())
 ex21_4_att = float(pm.att)
 ex21_4_seatt = float(pm.se)
+
+# %% [markdown]
+# ## 21.2.3 — Mantel–Haenszel bounds on the matched sample
+#
+# ```stata
+# rmhbounds custody, gamma(1(.1)2)
+# ```
+#
+# `rmhbounds` reads psmatch2's `_treated`, `_weight` and `_support`: every
+# matched unit enters once, whatever its weight. On these 16,973 matched
+# units Stata's `rmhbounds` overflows for every Γ > 1 and prints missing
+# values (the book's run does too); `sp.mhbounds` returns finite numbers
+# for the whole grid, printed below. Compared: Γ = 1, the Mantel–Haenszel
+# statistic (Q⁺ = Q⁻) and its p-value.
+
+# %%
+gammas = [round(1 + g / 10, 1) for g in range(11)]
+mh = sp.mhbounds(pm.matched_data, "custody", "_treated", weights="_weight", support="_support", gamma=gammas)
+g1 = mh.detail.iloc[0]
+ex21_5_mhbounds = _fit([("q_plus", g1["Q_mh_plus"]), ("q_minus", g1["Q_mh_minus"]), ("p_plus", g1["p_mh_plus"]),
+                        ("p_minus", g1["p_mh_minus"])])
+mh.detail

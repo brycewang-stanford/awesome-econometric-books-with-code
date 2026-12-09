@@ -22,7 +22,7 @@
 # | `reg y i.D##i.X` + `margins, dydx(D)` | `sp.regress` + `sp.margins` | — |
 # | `cmed linear Y M D = C, nointer` | `sp.mediate(..., interaction=False, inference="delta")` | — |
 # | `cmed linear Y M D = C` | `sp.mediate(..., interaction=True, inference="robust")` | `mediate (Y C) (M C) (D)` |
-# | `cmed linear ..., m(0)` (CDE) | `sp.four_way_decomposition(..., m0=0).cde` | — |
+# | `cmed linear ..., m(0)` (CDE) | `sp.four_way_decomposition(..., m0=0).cde` (`interaction=False` with `nointer`) | — |
 # | `cmed sim ((regress) Y) ((logit) M) D = C, nointer` | `sp.mediate(..., mediator_model="logit", interaction=False, inference="robust")` | `mediate (Y C) (M C, logit) (D), nointeraction` |
 # | `cmed impute ((regress) Y) M D = C, m(0)` (CDE) | `sp.regress` + `sp.margins(at={M: 0})` | — |
 # | `cmed sim ((logit) Y) ((regress) M) D = C` | `sp.mediate(..., outcome_model="logit", mediator_model="linear", inference="robust")` | Gauss–Hermite integral in Mata (Stata's `mediate` refuses this pair) |
@@ -94,7 +94,7 @@ ate_fit = sp.regress("y ~ att22 * momcol", t31)
 ex3_1_ate = mfx(sp.margins(ate_fit, data=t31, variables=[D]))
 
 cde_fit = sp.regress("y ~ att22 * ever_unemp_age3539 * momcol", t31)
-ex3_1_cde = mfx(*(sp.margins(cde_fit, data=t31, variables=[D], at={M: m}) for m in (0, 1)))
+ex3_1_cde = mfx(sp.margins(cde_fit, data=t31, variables=[D], at={M: [0, 1]}))
 ex3_1_ate, ex3_1_cde
 
 # %% [markdown]
@@ -132,10 +132,8 @@ nl = nlsy(M)
 lin0 = sp.mediate(nl, "y", D, M, C, interaction=False, inference="delta")
 e = effects(lin0)
 ex3_2_lin_nointer = scalars(ATE=e["TE"], NDE=e["NDE"], NIE=e["NIE"])
-# sp.four_way_decomposition always includes D x M, so the CDE of the model
-# without it is the coefficient of D in that model
-cde0 = sp.regress(f"y ~ att22 + ever_unemp_age3539 + {' + '.join(C)}", nl)
-ex3_2_cde_nointer = scalars(CDE=cde0.params["att22"])
+# without D x M the CDE is the coefficient of D: interaction=False
+ex3_2_cde_nointer = scalars(CDE=sp.four_way_decomposition(nl, "y", D, M, C, m0=0, interaction=False).cde)
 ex3_2_lin_nointer, ex3_2_cde_nointer
 
 # %% [markdown]

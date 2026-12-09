@@ -10,7 +10,7 @@ The author's Stata do-files, chapter by chapter, are re-run with
 against Stata 18, one number at a time. Chapter 13, which has no do-file,
 follows the metricsAI Python notebook that the book's site links to.
 
-**Parity with Stata: 358 of 361 results identical, 1 within 1e-2, and 2
+**Parity with Stata: 359 of 362 results identical, 1 within 1e-2, and 2
 Bayesian posterior means within Monte Carlo error; none differ.** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is in [`PORTING.md`](PORTING.md).
@@ -36,7 +36,7 @@ scripts before their do-files.
 | 1–2 | [Univariate data summary](ch02_univariate_summary.py) | [ipynb](notebooks/ch02_univariate_summary.ipynb) | [do](stata/ch02.do) | 14/14 ✅ |
 | 3 | [The sample mean](ch03_sample_mean.py) | [ipynb](notebooks/ch03_sample_mean.ipynb) | [do](stata/ch03.do) | 5/5 ✅ |
 | 4 | [Statistical inference for the mean](ch04_inference_mean.py) | [ipynb](notebooks/ch04_inference_mean.ipynb) | [do](stata/ch04.do) | 12/12 ✅ |
-| 5 | [Bivariate data summary](ch05_bivariate_summary.py) | [ipynb](notebooks/ch05_bivariate_summary.ipynb) | [do](stata/ch05.do) | 19/19 ✅ |
+| 5 | [Bivariate data summary](ch05_bivariate_summary.py) | [ipynb](notebooks/ch05_bivariate_summary.ipynb) | [do](stata/ch05.do) | 20/20 ✅ |
 | 6 | [The least squares estimator](ch06_least_squares.py) | [ipynb](notebooks/ch06_least_squares.ipynb) | [do](stata/ch06.do) | 8/8 ✅ |
 | 7 | [Inference for bivariate regression](ch07_inference_bivariate.py) | [ipynb](notebooks/ch07_inference_bivariate.ipynb) | [do](stata/ch07.do) | 11/11 ✅ |
 | 8 | [Case studies for bivariate regression](ch08_case_studies_bivariate.py) | [ipynb](notebooks/ch08_case_studies_bivariate.ipynb) | [do](stata/ch08.do) | 29/29 ✅ |
@@ -71,16 +71,15 @@ How the port differs from the book:
   written from the notebook's pyfixest calls (HC1 → `vce(robust)`, NW →
   `newey`, CRV1 → `vce(cluster)`, IV HC1 → `ivregress 2sls, vce(robust)
   small`).
-- **Workarounds for StatsPAI 1.47.0** (both fixed on StatsPAI main, not
-  yet released): `sp.panel` refuses a time variable that is also a
-  regressor (`season` in Chapter 17), so a copy of it is passed as
-  `time=`; `sp.xtsum` fails when the panel id is among the variables, so
-  the id is summarized through a copy. Clustered standard errors after
-  `sp.panel` use `ssc="stata"` to get Stata's G/(G − 1) factor.
+- Clustered standard errors after `sp.panel` use `ssc="stata"` to get
+  Stata's G/(G − 1) factor.
+- **Lowess** (Figure 5.7): where several houses have the same size the
+  fit depends on their row order (Stata's `sort` puts ties in random
+  order), so both programs sort by size, then price.
 
-Not covered: `lowess` (Figure 5.7; StatsPAI has no LOWESS smoother), the
-figures and plots (box plots, histograms, `rvpplot`, `cprplot`, `avplot`;
-the numbers behind the diagnostic plots are compared), the tables of
+Not covered: the figures and plots (box plots, histograms, `rvpplot`,
+`cprplot`, `avplot`; the numbers behind the diagnostic plots and the
+lowess and local linear lines of Figure 5.7 are compared), the tables of
 critical values and approximations (`invttail`, `invFtail`, ln(1 + x) ≈ x),
 `xtdescribe`, and the exercises' data sets.
 

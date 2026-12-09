@@ -34,7 +34,7 @@ import pandas as pd
 import statspai as sp
 
 import lf_data
-from lffit import Fit, fitstat_binary, lr, order, ordered, scalars, test_dict, vec
+from lffit import Fit, fitstat, lr, order, ordered, scalars, test_dict, vec
 
 binlfp = lf_data.load("binlfp4")
 
@@ -156,23 +156,25 @@ nmiss.value_counts().sort_index()
 # ## 3.1.7 Weights and survey data
 #
 # `svyset secu [pweight=kwgtr], strata(stratum)` is `sp.svydesign(...)`.
-# `sp.svydesign` refuses zero weights (1,513 of the 18,467 respondents have
-# `kwgtr = 0`), so the design is declared on the respondents with a positive
-# weight; they are the ones Stata's estimates use. A point-estimate-only
-# survey (no PSUs) is each respondent its own PSU.
+# StatsPAI 1.48.0 accepts zero weights (1,513 of the 18,467 respondents have
+# `kwgtr = 0`), so the design is declared on every respondent with complete
+# data. Stata's `e(N)` also counts the 34 zero-weight respondents with a
+# missing outcome or education. A point-estimate-only survey (no PSUs) is
+# each respondent its own PSU. The `logit [pw=]` fits drop the zero weights,
+# as Stata does.
 
 # %%
 hrs = lf_data.load("svyhrs4")
 hrs = hrs.dropna(subset=["arthritis", "male", "ed3cat", "age"])
 pos = hrs[hrs["kwgtr"] > 0].copy()
-pos["one"] = np.arange(len(pos))
+hrs["one"] = np.arange(len(hrs))
 Xs = ["male", "C(ed3cat)", "age"]
 X3 = ["male", "C(ed3cat, Treatment(3))", "age"]
-m = sp.logit("arthritis ~ " + " + ".join(Xs), data=pos,
-             design=sp.svydesign(pos, weights="kwgtr", strata="stratum", cluster="secu"))
+m = sp.logit("arthritis ~ " + " + ".join(Xs), data=hrs,
+             design=sp.svydesign(hrs, weights="kwgtr", strata="stratum", cluster="secu"))
 sec3_1_svy = ordered(m, *Xs)
-m = sp.logit("arthritis ~ " + " + ".join(X3), data=pos,
-             design=sp.svydesign(pos, weights="kwgtr", cluster="one"))
+m = sp.logit("arthritis ~ " + " + ".join(X3), data=hrs,
+             design=sp.svydesign(hrs, weights="kwgtr", cluster="one"))
 sec3_1_svy_wt = ordered(m, *X3)
 m = sp.logit("arthritis ~ " + " + ".join(X3), data=pos, weights="kwgtr", weights_as="sampling", robust="robust")
 sec3_1_pw = ordered(m, *X3)
@@ -181,8 +183,8 @@ m = sp.logit("arthritis ~ " + " + ".join(X3), data=hrs, design=sp.svydesign(hrs,
 sec3_1_svy_cl = ordered(m, *X3)
 m = sp.logit("arthritis ~ " + " + ".join(X3), data=hrs, cluster="secu")
 sec3_1_cluster = ordered(m, *X3)
-m = sp.logit("arthritis ~ " + " + ".join(X3), data=pos,
-             design=sp.svydesign(pos, weights="kwgtr", cluster="secu"))
+m = sp.logit("arthritis ~ " + " + ".join(X3), data=hrs,
+             design=sp.svydesign(hrs, weights="kwgtr", cluster="secu"))
 sec3_1_svy_clwt = ordered(m, *X3)
 m = sp.logit("arthritis ~ " + " + ".join(X3), data=pos, weights="kwgtr", weights_as="sampling", cluster="secu")
 sec3_1_pw_cluster = ordered(m, *X3)
@@ -245,18 +247,17 @@ sec3_2_lr_kids.params
 # %% [markdown]
 # ## 3.3 Measures of fit
 #
-# SPost's `fitstat` (pseudo-R²s, count R², AIC, BIC, BIC'), computed from
-# the StatsPAI fits: their log likelihoods and linear predictions.
+# SPost's `fitstat` (pseudo-R²s, count R², AIC, BIC, BIC') is `sp.fitstat`
+# (StatsPAI 1.48.0); `lffit.fitstat` renames its keys as the do-file
+# exports them.
 
 # %%
-y = binlfp["lfp"].to_numpy(float)
-xb = base.predict(data=binlfp, pred_type="link")
-sec3_3_fit_base = fitstat_binary(base, y, xb)
+sec3_3_fit_base = fitstat(base)
 binlfp["kids"] = binlfp["k5"] + binlfp["k618"]
 Xk = ["kids", "C(agecat)", "C(wc)", "C(hc)", "lwg", "inc"]
 kids = sp.logit("lfp ~ " + " + ".join(Xk), data=binlfp)
 sec3_3_kids = ordered(kids, *Xk)
-sec3_3_fit_kids = fitstat_binary(kids, y, kids.predict(data=binlfp, pred_type="link"))
+sec3_3_fit_kids = fitstat(kids)
 pd.DataFrame({"base": sec3_3_fit_base.params, "kids": sec3_3_fit_kids.params}).round(4)
 
 # %% [markdown]
@@ -290,7 +291,7 @@ summ.describe().T
 
 # %%
 PARITY_NOTES = {
-    "sec3_1_svy": "N only (coefficients and SEs identical): sp.svydesign refuses zero weights, so the design is declared on the 16,862 respondents with kwgtr > 0, the rows that carry Stata's estimates; Stata's svy keeps every zero-weight row in e(sample), even 34 with missing values, and reports e(N) = 18,375",
-    "sec3_1_svy_wt": "N only (coefficients and SEs identical): sp.svydesign refuses zero weights, so the design is declared on the 16,862 respondents with kwgtr > 0, the rows that carry Stata's estimates; Stata's svy keeps every zero-weight row in e(sample), even 34 with missing values, and reports e(N) = 18,375",
-    "sec3_1_svy_clwt": "N only (coefficients and SEs identical): sp.svydesign refuses zero weights, so the design is declared on the 16,862 respondents with kwgtr > 0, the rows that carry Stata's estimates; Stata's svy keeps every zero-weight row in e(sample), even 34 with missing values, and reports e(N) = 18,375",
+    "sec3_1_svy": "N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
+    "sec3_1_svy_wt": "N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
+    "sec3_1_svy_clwt": "N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
 }

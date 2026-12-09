@@ -11,7 +11,7 @@ econometrics in it is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 356 of 368 results identical; 9 more are Monte Carlo coverage rates within Monte Carlo error of Stata's, and 3 differ by less than 1e-3 (two because an optimiser stops early in StatsPAI, one because Stata's does).** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.48.0): 357 of 368 results identical; 9 more are Monte Carlo coverage rates within Monte Carlo error of Stata's, and 2 differ by less than 1e-3 (one because StatsPAI's optimiser stops early, one because Stata's does).** Compared: coefficients, standard errors,
 N, R² and adjusted R², F, Wald and χ² tests, summary statistics,
 probabilities, marginal effects, forecasts and their standard errors,
 information criteria, unit-root, cointegration and break tests, VAR, VECM
@@ -69,7 +69,7 @@ do-file.
 | 21 | 11 | [Binary dependent variables](ch21_binary_dependent_variable.py) | HMDA: LPM, probit, logit, marginal effects, Table 21.9 | [ipynb](notebooks/ch21_binary_dependent_variable.ipynb) | [do](stata/ch21.do) | 44/44 ✅ |
 | 22 | 12 | [Instrumental variables](ch22_instrumental_variables.py) | cigarette demand, J tests, Acemoglu–Johnson–Robinson | [ipynb](notebooks/ch22_instrumental_variables.ipynb) | [do](stata/ch22.do) | 22/22 ✅ |
 | 23 | 13 | [Experiments and quasi-experiments](ch23_experiments.py) | Project STAR, Card–Krueger, an event study, sharp RD, Ludwig–Miller rdrobust | [ipynb](notebooks/ch23_experiments.ipynb) | [do](stata/ch23.do) | 21/21 ✅ |
-| 24 | 14 | [Prediction with many regressors](ch24_big_data.py) | ridge, lasso and principal components on the school data, cross-validation | [ipynb](notebooks/ch24_big_data.ipynb) | [do](stata/ch24.do), [do](stata/ch24_vl.do) | 18/20 ✅ · 2 ⚠️ |
+| 24 | 14 | [Prediction with many regressors](ch24_big_data.py) | ridge, lasso and principal components on the school data, cross-validation | [ipynb](notebooks/ch24_big_data.ipynb) | [do](stata/ch24.do), [do](stata/ch24_vl.do) | 19/20 ✅ · 1 ⚠️ |
 | 25 | 15 | [Time series regression and forecasting](ch25_time_series.py) | AR/ADL, ARIMA, lag selection, pseudo out-of-sample forecasts, QLR, ADF, three Monte Carlo studies | [ipynb](notebooks/ch25_time_series.ipynb) | [do](stata/ch25.do) | 50/50 ✅ |
 | 26 | 16 | [Dynamic causal effects](ch26_dynamic_causal_effects.py) | orange juice prices and freezes, HAC SEs, cumulative multipliers | [ipynb](notebooks/ch26_dynamic_causal_effects.ipynb) | [do](stata/ch26.do) | 9/9 ✅ |
 | 27 | 17 | [Additional time series topics](ch27_additional_time_series.py) | VAR, Granger causality, forecasts and IRFs, cointegration, VECM, GARCH | [ipynb](notebooks/ch27_additional_time_series.ipynb) | [do](stata/ch27.do) | 24/25 ✅ · 1 ⚠️ |
@@ -87,6 +87,15 @@ differences that recur:
   do the scripts (Chapters 22 and 25).
 - A few printed numbers in the book's text do not match its own data or
   code; the scripts give both and explain the difference.
+
+**What the differences are** (2 ⚠️, both below 1e-3):
+
+- `sec24_8_vlarge_lasso` (Ch. 24): Stata's final lasso fit with 2059
+  predictors stops short of the minimum (in-sample MSE 36.714317); the
+  same penalty solved to a duality gap of 1e-12 gives StatsPAI's 36.705352.
+- `sec27_14_garch_t` (Ch. 27): `sp.garch(dist="t")` stops at a gradient
+  norm of 2e-4; estimates differ from Stata's by up to 3e-5 and robust SEs
+  by up to 1.3e-4, while the log likelihoods agree to 1e-8.
 
 Not covered:
 

@@ -25,6 +25,7 @@
 # | `lm(read ~ vouch0, weights = 1/p, subset = observed)` | `sp.regress(..., weights="wt")` | `regress read vouch0 [aw=wt] if observed` |
 # | `lm(missing ~ age + sex + phone, subset = vouch0 == 0)` | `sp.regress` | `regress` |
 # | Manski bounds with double sampling (`manski2`) | no StatsPAI function: NumPy | `summarize` by cell |
+# | the naive (first-round) extreme-value bounds of `manski2` | `sp.attrition_bounds(method="manski", y_lower=0, y_upper=1)` | `summarize` by cell |
 # | (Lee bounds, for comparison) | `sp.lee_bounds(..., se_method="analytic", trimming="leebounds")` | `leebounds` (SSC) |
 #
 # **Table 7.6.** The authors simulate 10,000 data sets of 10,000 subjects
@@ -172,13 +173,13 @@ ex7_6_one = scalars(**manski2(one))
 print(ex7_6_one)
 
 # %% [markdown]
-# StatsPAI has no extreme-value bounds for missing outcomes:
+# StatsPAI has no double-sampling bounds (`sp.attrition_bounds` says so);
 # `sp.manski_bounds` bounds the effect of a treatment that was *not*
-# randomized (the outcome observed for everyone), and it drops the rows whose
-# outcome is missing without a word, so on these data it returns bounds of
-# width 1 around the naive comparison of the 7,457 observed subjects. What
-# StatsPAI has for attrition are Lee's (2009) trimming bounds, which assume
-# monotone attrition (here the treated are never missing):
+# randomized (the outcome observed for everyone). For attrition StatsPAI has
+# the extreme-value bounds on the first-round data, `manski2`'s naive bounds
+# on the effect (`sp.attrition_bounds(method="manski")`, the missing
+# outcomes set to 0 and to 1), and Lee's (2009) trimming bounds, which
+# assume monotone attrition (here the treated are never missing):
 
 # %%
 first = one.assign(y1st=np.where(one.M1 == 0, np.where(one.Tr == 1, one.Y1, one.Y0), np.nan))
@@ -187,6 +188,10 @@ print(lee.summary())
 ex7_6_lee = bse(["lower", "upper"], [lee.model_info["lower_bound"], lee.model_info["upper_bound"]],
                 [lee.model_info["se_lower"], lee.model_info["se_upper"]])
 print(ex7_6_lee)
+# Stata: the naive bounds of manski2, naive_lo_Tr - naive_hi_Co and naive_hi_Tr - naive_lo_Co
+mb = sp.attrition_bounds(first, "y1st", "Tr", method="manski", y_lower=0, y_upper=1)
+ex7_6_manski = scalars(lower=mb["lower_bound"], upper=mb["upper_bound"])
+print(ex7_6_manski)
 
 # %% [markdown]
 # ### The table (200 simulations per setting, NumPy draws)

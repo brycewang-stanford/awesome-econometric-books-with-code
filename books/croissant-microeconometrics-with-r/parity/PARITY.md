@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**289 ✅ · 4 ⚠️ · 0 ❌**
+**291 ✅ · 4 ⚠️ · 0 ❌**
 
 ## ch01_simple_regression
 
@@ -152,8 +152,8 @@ relative differences over the terms of the example (constant included).
 | `sec6_3_twins_cr0` | Fit | 4 | 2.4e-13 | 4.0e-13 | 428 | ✅ |  |
 | `sec6_4_wls_elec` | EconometricResults | 5 | 3.5e-14 | 1.6e-14 | 42 | ✅ |  |
 | `sec6_4_wls_elec2` | EconometricResults | 5 | 3.7e-14 | 6.7e-15 | 42 | ✅ |  |
-| `sec6_4_walhus` | Fit | 4 | 2.1e-15 | 0 |  | ✅ |  |
-| `sec6_4_gls_twins` | EconometricResults | 4 | 3.2e-13 | 9.2e-13 | 428 | ✅ |  |
+| `sec6_4_walhus` | Fit | 4 | 8.4e-16 | 0 |  | ✅ |  |
+| `sec6_4_gls_twins` | Fit | 4 | 2.8e-13 | 8.4e-13 | 428 | ✅ |  |
 | `sec6_4_ml_twins` | Fit | 7 | 3.9e-10 | 0 |  | ✅ |  |
 | `sec6_4_gls_q` | PanelResults | 2 | 6.3e-14 | 5.0e-14 | 6580 | ✅ |  |
 | `sec6_4_ercomp_q` | Fit | 3 | 1.5e-16 | 0 |  | ✅ |  |
@@ -282,10 +282,12 @@ relative differences over the terms of the example (constant included).
 | `sec11_2_portfolio` | LimitedDepResult | 9 | 1.2e-07 | 2.7e-07 | 9280 | ✅ |  |
 | `sec11_2_portfolio_sigma` | Fit | 1 | 2.6e-07 | 0 |  | ✅ |  |
 | `sec11_2_portfolio_het` | Fit | 15 | 1.0e-06 | 0 |  | ✅ |  |
+| `sec11_2_portfolio_het_se` | Fit | 14 | 1.0e-06 | 5.9e-07 | 9280 | ✅ |  |
 | `sec11_3_gh` | LimitedDepResult | 5 | 1.3e-07 | 1.8e-07 | 194 | ✅ |  |
 | `sec11_3_short` | LimitedDepResult | 5 | 3.1e-11 | 2.6e-09 | 194 | ✅ |  |
 | `sec11_3_full` | LimitedDepResult | 7 | 1.8e-09 | 4.9e-09 | 194 | ✅ |  |
-| `sec11_3_tests` | Fit | 2 | 7.2e-10 | 0 |  | ✅ |  |
+| `sec11_3_endog` | Fit | 3 | 2.6e-07 | 0 |  | ✅ |  |
+| `sec11_3_tests` | Fit | 2 | 4.7e-09 | 0 |  | ✅ |  |
 | `sec11_4_probit` | EconometricResults | 17 | 2.9e-10 | 2.5e-11 | 68357 | ✅ |  |
 | `sec11_4_lm` | EconometricResults | 16 | 1.2e-10 | 2.4e-12 | 31674 | ✅ |  |
 | `sec11_4_heck_hand` | EconometricResults | 17 | 4.8e-11 | 2.3e-12 | 31674 | ✅ |  |
@@ -330,8 +332,8 @@ relative differences over the terms of the example (constant included).
 | `sec12_3_zinb` | Fit | 20 | 2.1e-05 | 9.2e-07 | 577 | ✅ |  |
 | `sec12_3_aic` | Fit | 4 | 1.3e-09 | 0 |  | ✅ |  |
 | `sec12_4_qpois_cig` | Fit | 11 | 6.6e-07 | 3.2e-08 | 6160 | ✅ |  |
-| `sec12_4_iv_cig` | EconometricResults | 11 | 4.1e-04 | 8.5e-05 | 6160 | ⚠️ | sp.ivpoisson and Stata's ivpoisson gmm (multiplicative) converge to points that differ by up to 4e-4 (one-step) relative; both are unchanged when the instruments are rescaled, so it is not a convergence-tolerance issue; the cause (moment or weighting definition) is not identified (see the StatsPAI problems file) |
-| `sec12_4_gmm_cig` | EconometricResults | 11 | 1.2e-03 | 3.0e-04 | 6160 | ⚠️ | sp.ivpoisson and Stata's ivpoisson gmm (multiplicative) converge to points that differ by up to 1.2e-3 (two-step); Hansen J 7.4673 against 7.4677 relative; both are unchanged when the instruments are rescaled, so it is not a convergence-tolerance issue; the cause (moment or weighting definition) is not identified (see the StatsPAI problems file) |
+| `sec12_4_iv_cig` | EconometricResults | 11 | 4.1e-04 | 8.5e-05 | 6160 | ⚠️ | sp.ivpoisson and Stata's ivpoisson gmm (multiplicative) converge to points that differ by up to 4e-4 (one-step) relative; both are unchanged when the instruments are rescaled, so it is not a convergence-tolerance issue; the cause (moment or weighting definition) is not identified |
+| `sec12_4_gmm_cig` | EconometricResults | 11 | 1.2e-03 | 3.0e-04 | 6160 | ⚠️ | sp.ivpoisson and Stata's ivpoisson gmm (multiplicative) converge to points that differ by up to 1.2e-3 (two-step); Hansen J 7.4673 against 7.4677 relative; both are unchanged when the instruments are rescaled, so it is not a convergence-tolerance issue; the cause (moment or weighting definition) is not identified |
 | `sec12_4_kt_pois` | EconometricResults | 19 | 7.9e-09 | 1.4e-09 | 2467 | ✅ |  |
 
 ## ch13_duration

@@ -18,9 +18,6 @@
 # [`ch07-hotels-simple-reg.do`](original/ch07-hotels-simple-reg/ch07-hotels-simple-reg.do),
 # [`ch07-ols-simulation.do`](original/ch07-ols-simulation/ch07-ols-simulation.do).
 # Stata reference: [`stata/ch07.do`](stata/ch07.do).
-#
-# The lowess curve is drawn but not compared: Stata's `lowess` and
-# statsmodels' differ in how the bandwidth turns into a neighbourhood.
 
 # %%
 import matplotlib.pyplot as plt
@@ -63,6 +60,23 @@ hotels["dist7groups"] = cut_at(hotels["distance"], range(0, 8))
 ex7_2_dist7 = bystats(hotels, "distance", "dist7groups", "min", "max", "N")
 ex7_2_price7 = bystats(hotels, "price", "dist7groups", "mean")
 print(hotels.groupby("dist4groups")["price"].agg(["mean", "size"]))
+
+# %% [markdown]
+# ## Lowess (Figure 7.3)
+#
+# `sp.lowess` with Stata's convention (centred windows of 80% of the
+# observations, tricube weights, no robustness iterations). The smoothed
+# values are compared through their distribution.
+
+# %%
+# Stata: lowess price distance, bwidth(0.8) generate(price_lowess)
+lw = sp.lowess(hotels, "price", "distance", bwidth=0.8)
+ex7_2_lowess = stats(lw.fitted, "mean", "sd", "min", "p25", "p50", "p75", "max", "N")
+fig, ax = plt.subplots(figsize=(5, 3))
+ax.scatter(hotels["distance"], hotels["price"], s=8)
+ax.plot(lw.table["x"], lw.table["fitted"], color="green", lw=2)
+ax.set_xlabel("Distance to city center (miles)"); ax.set_ylabel("Price (US dollars)")
+plt.show()
 
 # %% [markdown]
 # ## The regression line

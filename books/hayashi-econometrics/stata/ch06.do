@@ -49,6 +49,9 @@ foreach c in yen dm pound {
         gen double flev = forward_30 - spot_rate
         regress dlev flev
         pex sec6_8_vig
+        * the vignette's vcovHAC(): quadratic-spectral kernel, Andrews bandwidth (qshac.ado)
+        qshac
+        pex sec6_8_vig_qs
     }
     newey ds fp, lag(4)
     pex sec6_8_`c'

@@ -6,10 +6,12 @@ parity_open ch06
 * Exhibits 6.5-6.16 -- ACF and PACF of the simulated series
 tsaload ma1_1_s
 pacf ex6_5_ma1_1 ma1_1_s 20
+pbartlett ex6_6_ma1_1_se ma1_1_s 20
 tsaload ma1_2_s
 pacf ex6_6_ma1_2 ma1_2_s 20
 tsaload ma2_s
 pacf ex6_8_ma2 ma2_s 20
+pbartlett ex6_9_ma2_se ma2_s 20
 tsaload ar1_s
 pacf ex6_9_ar1 ar1_s 20 yw
 tsaload ar2_s
@@ -40,6 +42,10 @@ drop in 1
 replace t = _n
 tsset t
 pacf ex6_21_drwalk d1 17
+pbartlett ex6_21_drwalk_se d1 17
+
+* Section 6.4 -- ar(diff(rwalk)): Yule-Walker, order by AIC
+pywaic sec6_4_ar_aic d1
 
 * Section 6.4 -- ADF tests
 tsaload rwalk
@@ -58,8 +64,12 @@ generate double ll = ln(larain)
 pacf ex6_26_larain ll 20
 tsaload color
 pacf ex6_28_color color 15 yw
+pbartlett ex6_25_color_se color 15
 tsaload hare
 generate double sh = sqrt(hare)
 pacf ex6_29_hare sh 12 yw
+
+* Exhibit 6.27 -- Box-Cox profile likelihood of the hare series (BoxCox.ar)
+pboxcox ex6_27_boxcox hare
 
 parity_close

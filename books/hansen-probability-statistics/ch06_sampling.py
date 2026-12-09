@@ -95,6 +95,6 @@ ex6_2 = est(["wage", "education"], ci["mean"], ci["se"])
 
 # %%
 print(sp.pwcorr(mbf, ["wage", "education"]))
-cov = np.cov(mbf.wage, mbf.education)[0, 1]
+cov = sp.pwcorr(mbf, ["wage", "education"], covariance=True, output="numeric").loc["wage", "education"]
 ex6_3 = scalars(cov=cov, corr=cov / st.loc["wage", "Std. Dev."] / st.loc["education", "Std. Dev."])
 print(ex6_3.params)

@@ -66,8 +66,8 @@ print(sp.regtable(iv1, iv2, model_labels=["hours", "log(wage)"]))
 # (`methodResidCov="geomean"`); `sp.three_sls` and Stata's `reg3` divide by
 # N. So the book's printed 3SLS numbers differ slightly from those below;
 # Stata's `reg3 ..., dfk` reproduces the book's (for example, `hours` on
-# `log(wage)`: 1781.933 with standard error 439.884). StatsPAI has no such
-# option, so the comparison is with `reg3`'s default.
+# `log(wage)`: 1781.933 with standard error 439.884), and so does StatsPAI
+# 1.48.0's `sp.three_sls(..., dfk=True)`; both variants are compared.
 #
 # Stata: `reg3 (hours educ age kidslt6 nwifeinc lwage) (lwage educ exper expersq hours)`.
 
@@ -89,3 +89,18 @@ def equation(res, eq):
 
 ex16_5_3sls_hours = equation(sys3, "hours")
 ex16_5_3sls_wage = equation(sys3, "logwage")
+
+# %% [markdown]
+# The book's `systemfit` numbers: the error covariance with the
+# degrees-of-freedom correction (`dfk=True`).
+#
+# Stata: `reg3 (...) (...), dfk`.
+
+# %%
+sys3_dfk = sp.three_sls(
+    equations={"hours": ("hours", ["educ", "age", "kidslt6", "nwifeinc"], ["logwage"]),
+               "logwage": ("logwage", ["educ", "exper", "expersq"], ["hours"])},
+    data=mroz, instruments=["educ", "age", "kidslt6", "nwifeinc", "exper", "expersq"], dfk=True)
+ex16_5_3sls_dfk_hours = equation(sys3_dfk, "hours")
+ex16_5_3sls_dfk_wage = equation(sys3_dfk, "logwage")
+ex16_5_3sls_dfk_hours.params

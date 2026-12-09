@@ -28,18 +28,15 @@ pex ex6_2_cf
 test er br
 psc ex6_2_f r(F)
 ivregress 2sls lwage (educ black_educ = nearc4 black_nearc4) black $xc, small
-endoglast
 pex ex6_2_iv
 
 * Example 6.3  Overidentification tests (ivreg2)
 use "$wcs/mroz", clear
 ivreg2 lwage exper expersq (educ = motheduc fatheduc huseduc)
-endoglast
 pex ex6_3_iv
 qui ivreg2 lwage exper expersq (educ = motheduc fatheduc huseduc)
 psc ex6_3_sargan e(sargan)
 ivreg2 lwage exper expersq (educ = motheduc fatheduc huseduc), robust
-endoglast
 pex ex6_3_robust
 qui ivreg2 lwage exper expersq (educ = motheduc fatheduc huseduc), robust
 psc ex6_3_hansen e(j)

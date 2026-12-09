@@ -34,8 +34,10 @@
 # quartiles are at $\pm b/4$: its standard deviation is $0.3706506\,b$.
 # StatsPAI and Stata take the standard deviation as the bandwidth.
 #
-# **Not covered.** The lowess trends of Example 3.20 (`trend(soi,
-# lowess=TRUE)`): StatsPAI has no lowess. The STL decomposition of
+# **Not covered.** The lowess trends of Examples 3.20 and 3.21 run with
+# `sp.lowess(convention="r")` below (R's `lowess`, with its three robustness
+# iterations) but are not compared: Stata's `lowess` has no robustness
+# iterations, so it computes another smoother. The STL decomposition of
 # Example 3.22 (`stl(x, s.window=15)`) runs with `sp.stl` below but is not
 # compared: Stata has no STL. The scatterplot matrices, lag plots and Q-Q
 # plots of Examples 3.6, 3.14 and 3.15 are graphics only.
@@ -258,13 +260,15 @@ print(ex3_17.summary())
 # w = c(.5, rep(1,11), .5)/12
 # soif = filter(soi, sides=2, filter=w)
 # ```
-# The symmetric filter is a data step (NumPy); the 441 filtered values are
-# compared with Stata's `tssmooth ma`.
+# `sp.tssmooth(method="ma", weights=..., center=6)` is Stata's
+# `tssmooth ma, weights(.5 1 ... <1> ... 1 .5)`; at the ends both average
+# the terms that exist, where `filter` gives NA, so the 441 values with the
+# full window are compared.
 
 # %%
 soi = series("soi")
-wts = np.r_[.5, np.ones(11), .5] / 12
-ex3_18 = vector("f", np.convolve(soi.to_numpy(), wts, mode="valid"))
+ma318 = sp.tssmooth(soi.to_numpy(), method="ma", weights=[.5] + [1] * 11 + [.5], center=6)
+ex3_18 = vector("f", np.asarray(ma318.smoothed)[6:-6])
 
 # %% [markdown]
 # ## Example 3.19 — Kernel smoothing of the SOI
@@ -282,6 +286,24 @@ ks = sp.lpoly(dsoi, y="soi", x="time", bandwidth=0.3706506, degree=0, kernel="ga
               grid=dsoi.time.to_numpy(), ci=False)
 ex3_19 = vector("k", np.asarray(ks.fitted))
 print(ex3_19.params.head())
+
+# %% [markdown]
+# ## Examples 3.20 and 3.21 — Lowess trends (not compared)
+#
+# ```r
+# trend(soi, lowess=TRUE)                  # trend (with default span)
+# lines(lowess(soi, f=.05), lwd=2, col=6)  # El Niño cycle
+# lines(lowess(tempr, cmort), col=6, lwd=2)
+# ```
+
+# %%
+soi_t = pd.DataFrame({"soi": series("soi").to_numpy()})
+soi_t["time"] = series("soi").index.to_numpy(float)
+lw_trend = sp.lowess(soi_t, "soi", "time", convention="r")
+lw_cycle = sp.lowess(soi_t, "soi", "time", convention="r", bwidth=.05)
+mort = pd.DataFrame({"cmort": series("cmort").to_numpy(), "tempr": series("tempr").to_numpy()})
+lw_mort = sp.lowess(mort, "cmort", "tempr", convention="r")
+print(lw_trend.fitted.iloc[[0, -1]].round(4).to_numpy(), lw_mort.table.iloc[[0, -1]])
 
 # %% [markdown]
 # ## Example 3.22 — Seasonal decomposition (not compared)

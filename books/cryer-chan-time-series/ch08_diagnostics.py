@@ -18,15 +18,14 @@
 # | R | Stata | StatsPAI |
 # |---|---|---|
 # | `arima(x, order=c(p,0,q))` | `arima x, arima(p,0,q)` | `sp.arima(x, order=(p, 0, q), vce="oim")` |
+# | `arima(x, order=c(3,0,0), fixed=c(NA,0,NA,NA))` | `arima x, ar(1 3)` | `sp.arima(x, order=([1, 3], 0, 0), vce="oim")` |
 # | `acf(residuals(m))` | `predict e, residuals`; `corrgram e` | `sp.corrgram(m.residuals)` |
 # | `tsdiag(m, gof=15)` (Ljung–Box, df $K - p - q$) | `wntestq e, lags(K)`, p-value with $K - p - q$ df | `sp.ljungbox(m.residuals, lags=K, model_df=p+q)` |
 #
 # The residuals of all three are the one-step prediction errors of the exact
 # likelihood (the first one is $Y_1 - \hat\mu$), as R's `residuals(arima)`.
 #
-# Not covered: the AR(3) of the hare series with $\phi_2$ fixed at zero
-# (`arima(..., fixed=c(NA,0,NA,NA))`, Exhibit 8.5): StatsPAI 1.47.0 cannot fit
-# subset ARMA models. The residual plots, QQ plots and histograms.
+# Not covered: the residual plots, QQ plots and histograms.
 #
 # Original code for this chapter: [`chap8.R`](original/chap8.R)
 # ([sources and licence](original/README.md)).
@@ -66,6 +65,17 @@ print(ex8_1_color_ar1.summary(), ex8_12_color_lb.params.round(4).to_dict(), sep=
 m_h2 = sp.arima(sh, order=(2, 0, 0), vce="oim")
 ex8_10_hare_ar2 = arima_fit(m_h2)
 ex8_10_hare_acf = acf_fit(m_h2.residuals, 14)
+
+# %% [markdown]
+# ## Exhibit 8.5 — AR(3) for the hare series with $\phi_2$ fixed at zero
+#
+# ```r
+# m2.hare = arima(sqrt(hare), order=c(3,0,0), fixed=c(NA,0,NA,NA))
+# ```
+
+# %%
+ex8_5_hare_ar13 = arima_fit(sp.arima(sh, order=([1, 3], 0, 0), vce="oim"))
+print(ex8_5_hare_ar13.summary())
 
 # %% [markdown]
 # ## Exhibit 8.3 — IMA(1,1) for the log oil price: Ljung–Box of the residuals

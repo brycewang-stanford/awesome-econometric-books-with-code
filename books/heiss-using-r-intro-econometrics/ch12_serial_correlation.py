@@ -125,15 +125,16 @@ print(ex12_4.summary())
 #
 # The book's `coeftest(reg, vcovHAC)` uses `sandwich::vcovHAC`: the
 # quadratic spectral kernel with Andrews' (1991) automatic bandwidth (2.28
-# here) and the factor n/(n − k). StatsPAI has the Newey–West (Bartlett
-# kernel) estimator only, and Stata has no built-in quadratic spectral HAC
-# either; so the comparison is Newey–West with two lags,
-# `sp.regress(..., robust="hac", hac_lags=2, hac_small=True)` against
-# Stata's `newey, lag(2)`. For reference, the book's `vcovHAC` standard
+# here) and the factor n/(n − k). StatsPAI 1.48.0 has it:
+# `sp.regress(..., robust="hac", hac_kernel="qs", hac_bandwidth="andrews",
+# hac_small=True)`; Stata has no built-in quadratic spectral HAC, so the
+# do-file computes it in Mata (`qshac.ado`). The book's `vcovHAC` standard
 # errors (from running `Example-12-7.R`) are 0.0461 for `log(mincov)`,
 # 0.1035 for `log(prgnp)`, 0.3109 for `log(usgnp)` and 0.0054 for the trend.
+# Newey–West with two lags, `sp.regress(..., robust="hac", hac_lags=2,
+# hac_small=True)` against Stata's `newey, lag(2)`, is compared too.
 #
-# Stata: `regress lprepop lmincov lprgnp lusgnp time`, `newey ..., lag(2)`.
+# Stata: `regress lprepop lmincov lprgnp lusgnp time`, then `qshac`; `newey ..., lag(2)`.
 
 # %%
 prminwge = data("prminwge")
@@ -141,7 +142,10 @@ prminwge["time"] = prminwge["year"] - 1949  # trend(tsdata): 1, 2, ...
 f12_7 = "np.log(prepop) ~ np.log(mincov) + np.log(prgnp) + np.log(usgnp) + time"
 ex12_7 = sp.regress(f12_7, data=prminwge)
 ex12_7_newey = sp.regress(f12_7, data=prminwge, robust="hac", hac_lags=2, hac_small=True)
-print(sp.regtable(ex12_7, ex12_7_newey, model_labels=["default", "Newey-West, 2 lags"]))
+ex12_7_vcovhac = sp.regress(f12_7, data=prminwge, robust="hac", hac_kernel="qs",
+                            hac_bandwidth="andrews", hac_small=True)
+print(sp.regtable(ex12_7, ex12_7_vcovhac, ex12_7_newey,
+                  model_labels=["default", "vcovHAC (QS, Andrews)", "Newey-West, 2 lags"]))
 
 # %% [markdown]
 # ## 12.4 Autoregressive conditional heteroskedasticity

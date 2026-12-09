@@ -47,5 +47,6 @@ sec3_7_ri,p_two, .8571428571428570953,0
 sec3_7_ri,n_assign,                   70,0
 sec3_7_ks,D, .4499999999999999556,0
 sec3_7_ks,p, .0348445650069706611,0
+sec3_7_ks_exact,p, .0335416594061411708,0
 sec3_7_thornton_sdo,_scalar, .4505518674850463867,
 sec3_7_thornton_p,_scalar,                 .001,

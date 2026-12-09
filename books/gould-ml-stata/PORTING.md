@@ -1,9 +1,11 @@
 # Porting plan: Pitblado, Poi and Gould, *Maximum Likelihood Estimation with Stata* (5th ed.)
 
-Status: **done** (2026-12-08): 21 ✅ · 0 ⚠️ · 0 ❌ — see [`README.md`](README.md) and
+Status: **done** (2026-12-09, StatsPAI 1.48.0): 29 ✅ · 1 ⚠️ · 0 ❌ — see [`README.md`](README.md) and
 [`parity/PARITY.md`](parity/PARITY.md). Departures from this plan: example ids are `exN_k`
-(the compare tool needs a number after the chapter); the nonlinear example and
-`vce(opg)` are not covered; `mysureg`'s OIM standard errors differ from `sureg, isure`, so
+(the compare tool needs a number after the chapter); the nonlinear example is not covered;
+StatsPAI 1.48.0's `sp.mle`, `sp.hetregress` and `sp.probit(robust="opg")` now cover the
+user-written likelihoods, the heteroskedastic normal, the bivariate Poisson, `vce(opg)` and
+`myrereghet_d0` (its ln σₑ regressor `lnQ` is this port's choice); `mysureg`'s OIM standard errors differ from `sureg, isure`, so
 SUR is compared with `sureg, isure`; five d1/d2 evaluators do not run in Stata 18; Chapter
 11's equations and Chapter 4–6's cluster variable are this port's choice.
 
@@ -132,7 +134,7 @@ use those. `tablef7-1` and `tablef13-1wide` are Greene's tables F7.1 and F13.1.
   ado-files to `stata/`), and `do ../original/make_lmybipoisson_mlib.do` before
   `mybipoisson`. Keep `version 18`.
 
-## StatsPAI gaps found while planning
+## StatsPAI gaps found while planning (all but the last closed by StatsPAI 1.48.0)
 
 - No generic maximum-likelihood interface (Stata `ml` / `mlexp`): users cannot supply their own
   log-likelihood. `statspai.regression._optim_helpers.ml_fit` exists but is private. This is the

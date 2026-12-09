@@ -213,3 +213,10 @@ sec14_5_lpoly,p50_yhatlpoly, 1.891148618490746447,0
 sec14_5_lpoly,p75_yhatlpoly, 2.867007370319734072,0
 sec14_5_lpoly,max_yhatlpoly, 10.84341735056087686,0
 sec14_5_lpoly,N_yhatlpoly,                  200,0
+sec14_5_lowess,mean_yhatlowess, 2.497702912172377498, 2.142187945423124518
+sec14_5_lowess,min_yhatlowess, .5313971102617448539,0
+sec14_5_lowess,p25_yhatlowess, .8601004892649312117,0
+sec14_5_lowess,p50_yhatlowess, 1.857108326451611058,0
+sec14_5_lowess,p75_yhatlowess, 3.012143910331088303,0
+sec14_5_lowess,max_yhatlowess,  10.9868768719828136,0
+sec14_5_lowess,N_yhatlowess,                  200,0

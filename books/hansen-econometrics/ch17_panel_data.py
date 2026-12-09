@@ -23,7 +23,6 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-import inspect
 import warnings
 
 import numpy as np
@@ -108,10 +107,9 @@ def gmm_keep(r, names):
 
 kw = dict(id="cusip", time="year", lags=2, gmm_lags=(2, 6), method="system", twostep=True,
           time_dummies=True, constant=True, h=2, iv_equation="both")
-# StatsPAI after 1.47.0 keeps the first level-period dummy by default, as
+# StatsPAI 1.48.0 keeps the first level-period dummy by default, as
 # xtabond2 does; time_dummy_rule="xtdpd" is the rule of Stata's xtdpd used here.
-if "time_dummy_rule" in inspect.signature(sp.xtabond).parameters:
-    kw["time_dummy_rule"] = "xtdpd"
+kw["time_dummy_rule"] = "xtdpd"
 g1 = sp.xtabond(inv, "inva", **kw)
 sec17_41_gmm1 = gmm_keep(g1, ["L.inva", "L2.inva"])
 g2 = sp.xtabond(inv, "inva", endogenous=["L(1/2).vala", "L(1/2).debta", "L(1/2).cfa"],

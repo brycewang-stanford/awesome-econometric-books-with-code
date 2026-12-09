@@ -33,8 +33,12 @@ poisson donuts `x'
 pex ex11_1_poisson_donuts
 poisson coffee `x'
 pex ex11_2_poisson_coffee
-* the bivariate model (no StatsPAI counterpart: reported, not compared)
-mybipoisson (donuts `x') (coffee `x')
+* the bivariate model (sp.mle with the book's likelihood)
+mybipoisson (donuts `x') (coffee `x'), $tight
 display "xi0 = " exp(_b[/ln_xi0]) "  ll = " e(ll)
+* /ln_xi0 is a free parameter (equation "/"): written out by hand
+file write pfile "ex11_3_bipoisson,ln_xi0," %21.0g (_b[/ln_xi0]) "," %21.0g (_se[/ln_xi0]) _n
+peqs ex11_3_bipoisson donuts coffee
+psc ex11_3_ll e(ll)
 
 parity_close

@@ -35,7 +35,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from mma_data import read
-from mma_duration import at_times, column_summary, hazard_form, sts_columns
+from mma_duration import at_times, column_summary, hazard_form, ph_parts, sts_columns
 from mmafit import Fit, scalars
 
 # %% [markdown]
@@ -78,11 +78,10 @@ toy = pd.DataFrame({"duration": np.array(dur, float), "failed": np.array(fail, f
 km_toy = sp.survival.kaplan_meier(toy, duration="duration", event="failed")
 tab = km_toy.survival_table.set_index("time")
 tab = tab[tab.n_event > 0]
-tab["na"] = (tab.n_event / tab.n_risk).cumsum()
 print(tab.round(4))
 sec17_5_toy_km = scalars(**{f"s{int(t)}": v for t, v in tab.survival.items()},
                          **{f"se{int(t)}": v for t, v in tab.std_err.items() if t < 50})  # S(50) = 0: no s.e.
-sec17_5_toy_na = scalars(**{f"h{int(t)}": v for t, v in tab.na.items()})
+sec17_5_toy_na = scalars(**{f"h{int(t)}": v for t, v in tab.cumhaz.items()})
 # stsum: time at risk, incidence rate and the median
 risk = toy.duration.sum()
 sec17_5_toy_stsum = scalars(time_at_risk=risk, incidence=toy.failed.sum() / risk,
@@ -140,10 +139,9 @@ print(pd.DataFrame({"S(t)": sec17_11_km_s_at.params.values, "H(t)": sec17_11_km_
 # coefficients are $\beta = -\gamma$; for the Weibull $\beta = -\gamma/\sigma$
 # with shape $p = 1/\sigma$, so the coefficients and the robust covariance
 # are transformed by the delta method (exact for the sandwich at the MLE).
-# StatsPAI has no Gompertz model, so its likelihood
-# $\sum_i d_i(x_i'\beta + \gamma t_i) - e^{x_i'\beta}(e^{\gamma t_i} - 1)/\gamma$
-# is maximized with scipy and given the same robust sandwich (with Stata's
-# $N/(N-1)$). Stata's `stcox` handles ties by Breslow's method.
+# The Gompertz model, hazard $e^{x'\beta + \gamma t}$, is
+# `sp.survreg(dist="gompertz")` (StatsPAI 1.48.0, proportional-hazard
+# metric). Stata's `stcox` handles ties by Breslow's method.
 
 # %%
 ema = ema.rename(columns={"reprate": "RR", "disrate": "DR", "ui": "UI", "logwage": "LOGWAGE"})
@@ -163,61 +161,11 @@ ex17_11_weibull_aux = scalars(ln_p=lnp, se_ln_p=lnp_se)
 ex17_11_weibull_ll = wei_aft.model_info["ll_log_time"]
 
 # %%
-Xg = np.column_stack([ema[XLIST].to_numpy(float), np.ones(n)])
-tg, dg = ema.spell.to_numpy(float), ema.censor1.to_numpy(float)
-
-
-def gompertz_parts(theta):
-    b, gm = theta[:-1], theta[-1]
-    mu = np.exp(Xg @ b)
-    e = np.exp(gm * tg)
-    G = (e - 1) / gm
-    G1 = tg * e / gm - (e - 1) / gm ** 2
-    G2 = tg ** 2 * e / gm - 2 * tg * e / gm ** 2 + 2 * (e - 1) / gm ** 3
-    return mu, G, G1, G2
-
-
-def gompertz_negll(theta):
-    mu, G, _, _ = gompertz_parts(theta)
-    return -np.sum(dg * (Xg @ theta[:-1] + theta[-1] * tg) - mu * G)
-
-
-def gompertz_scores(theta):
-    mu, G, G1, _ = gompertz_parts(theta)
-    return np.column_stack([Xg * (dg - mu * G)[:, None], dg * tg - mu * G1])
-
-
-def gompertz_hessian(theta):
-    mu, G, G1, G2 = gompertz_parts(theta)
-    k = Xg.shape[1]
-    H = np.zeros((k + 1, k + 1))
-    H[:k, :k] = -(Xg * (mu * G)[:, None]).T @ Xg
-    H[:k, k] = H[k, :k] = -(Xg * (mu * G1)[:, None]).sum(axis=0)
-    H[k, k] = -np.sum(mu * G2)
-    return H
-
-
-start = np.append(ex17_11_exponential.params[XLIST + ["_cons"]].to_numpy(), -0.01)
-# Newton-Raphson with step halving, as Stata's ml
-th = start.copy()
-for it in range(100):
-    g = gompertz_scores(th).sum(axis=0)
-    step = np.linalg.solve(-gompertz_hessian(th), g)
-    f0, lam = gompertz_negll(th), 1.0
-    while gompertz_negll(th + lam * step) > f0 and lam > 1e-8:
-        lam /= 2
-    th = th + lam * step
-    if abs(g @ step) < 1e-14:
-        break
-Hinv = np.linalg.inv(-gompertz_hessian(th))
-S = gompertz_scores(th)
-Vg = n / (n - 1) * Hinv @ (S.T @ S) @ Hinv
-names = XLIST + ["_cons"]
-ex17_11_gompertz = Fit(pd.Series(th[:-1], index=names), pd.Series(np.sqrt(np.diag(Vg))[:-1], index=names), n)
-ex17_11_gompertz_aux = scalars(gamma=th[-1], se_gamma=np.sqrt(Vg[-1, -1]))
-# the log likelihood of log t, as streg reports it: plus sum(d * log t)
-ex17_11_gompertz_ll = -gompertz_negll(th) + np.sum(dg * np.log(tg))
-print(f"Gompertz: {it} Newton steps, gamma = {th[-1]:.4f}")
+gom = sp.survreg(data=ema, duration="spell", event="censor1", x=XLIST, dist="gompertz", robust="robust")
+ex17_11_gompertz, _ = ph_parts(gom, XLIST, n)
+ex17_11_gompertz_aux = scalars(gamma=gom.params["gamma"], se_gamma=gom.std_errors["gamma"])
+ex17_11_gompertz_ll = gom.model_info["ll_log_time"]
+print(f"Gompertz: gamma = {gom.params['gamma']:.4f}")
 
 # %%
 cox = sp.cox(data=ema, duration="spell", event="censor1", x=XLIST, ties="breslow", robust="robust",

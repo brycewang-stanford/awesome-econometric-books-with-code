@@ -7,6 +7,14 @@ parity_open ch06
 use "$hh/claims", clear
 glm y i.pa i.cg i.va [fw=number], family(gamma) irls $irtight
 pglm ex6_2_irls, noll
+predict double anscombe, anscombe
+* the rows of the estimation sample, in data order (five rows have no claims)
+local k = 0
+forvalues i = 1/`=_N' {
+    if missing(anscombe[`i']) continue
+    local ++k
+    pnum ex6_2_anscombe m`k' anscombe[`i']
+}
 * 6.3 ML estimation
 glm y i.pa i.cg i.va [fw=number], family(gamma) nolog $tight
 pglm ex6_3, noll

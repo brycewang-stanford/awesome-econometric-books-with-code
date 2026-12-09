@@ -23,9 +23,9 @@
 # | `linearHypothesis(mod, h, vcov=...)` | `sp.test` on the robust fit | `test` after `vce(robust)` |
 # | `lm(..., weights=w)` | `sp.regress(..., weights="w")` | `[aweight=w]` |
 #
-# StatsPAI has no Goldfeld–Quandt function; the test is the ratio of the
-# error variances of two `sp.regress` fits, as the book computes it by
-# hand (`lmtest::gqtest` does the same after sorting).
+# The Goldfeld–Quandt test of the *cps2* data is the ratio of the error
+# variances of two `sp.regress` fits, as the book computes it by hand;
+# `lmtest::gqtest` on the *food* data is `sp.gqtest`.
 #
 # Original code for this chapter:
 # [`ch08_heteroskedasticity.R`](original/ch08_heteroskedasticity.R)
@@ -78,12 +78,9 @@ wg0 = sp.regress("wage ~ educ + exper", data=cps2[cps2.metro == 0])
 df1, df0 = wg1.df_resid, wg0.df_resid
 sec8_2_gq_cps2 = scalars(fstat=s2(wg1) / s2(wg0), Flc=stats.f.ppf(0.025, df1, df0), Fuc=stats.f.ppf(0.975, df1, df0),
                          Fc=stats.f.ppf(0.95, df1, df0))
-med = food.income.median()
-eqli = sp.regress("food_exp ~ income", data=food[food.income <= med])
-eqhi = sp.regress("food_exp ~ income", data=food[food.income >= med])
-fstat = s2(eqhi) / s2(eqli)
-sec8_2_gq_food = scalars(fstat=fstat, Fc=stats.f.ppf(0.95, eqhi.df_resid, eqli.df_resid),
-                         pval=1 - stats.f.cdf(fstat, eqhi.df_resid, eqli.df_resid))
+foodeq = sp.regress("food_exp ~ income", data=food)
+gq = sp.gqtest(foodeq, order_by="income", point=0.5, alternative="greater")
+sec8_2_gq_food = scalars(fstat=gq["statistic"], Fc=stats.f.ppf(0.95, gq["df1"], gq["df2"]), pval=gq["pvalue"])
 print(sec8_2_gq_cps2.params, sec8_2_gq_food.params)
 
 # %% [markdown]

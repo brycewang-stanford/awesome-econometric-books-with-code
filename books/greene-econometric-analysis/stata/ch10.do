@@ -50,4 +50,19 @@ pex sec10_2_w_liml
 reg3 (C P P1 W) (I P P1 K1) (WP X X1 A), endog(P W X) exog(G T WG)
 pall sec10_3
 
+* 10.4 Berndt and Wood's translog cost shares (Table F10.2): K, L and E
+* shares (M dropped; prices relative to Pm impose homogeneity) with the
+* symmetry restrictions across equations; two-step and iterated SUR
+grload F10.2
+foreach p in k l e {
+    generate double lp`p' = ln(P`p' / Pm)
+}
+constraint 1 [K]lpl = [L]lpk
+constraint 2 [K]lpe = [E]lpk
+constraint 3 [L]lpe = [E]lpl
+sureg (K lpk lpl lpe) (L lpk lpl lpe) (E lpk lpl lpe), constraints(1/3)
+pall sec10_4_translog_sur
+sureg (K lpk lpl lpe) (L lpk lpl lpe) (E lpk lpl lpe), constraints(1/3) isure tolerance(1e-13) iterate(10000)
+pall sec10_4_translog_isur
+
 parity_close

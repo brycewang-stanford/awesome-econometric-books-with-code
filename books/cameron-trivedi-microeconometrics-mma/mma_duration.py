@@ -5,15 +5,13 @@
   ``sp.survival.kaplan_meier``.
 * ``hazard_form``: the proportional-hazard coefficients of ``streg, nohr``
   from an ``sp.survreg`` (accelerated failure time) fit.
-* ``ph_ml``: exponential or Weibull proportional hazards, optionally with
-  inverse-Gaussian frailty, by maximum likelihood (``streg ...,
-  frailty(invgauss)``), with Stata's robust sandwich. StatsPAI's
-  ``survreg`` has gamma frailty only.
+* ``ph_parts``: an ``sp.survreg(metric="ph", frailty=...)`` fit as the
+  do-files export ``streg ..., nohr frailty()``: the coefficients, then
+  ln p and ln theta with their standard errors.
 """
 import numpy as np
 import pandas as pd
 import statspai as sp
-from scipy import optimize
 from mmafit import Fit, scalars
 
 
@@ -27,8 +25,8 @@ def sts_columns(data, duration, event, group=None):
         tab = km.survival_table.set_index("time")
         tab = tab[tab.index > 0]
         dn = tab.n_event / tab.n_risk
-        tab["na"] = dn.cumsum()
-        tab["na_se"] = np.sqrt((tab.n_event / tab.n_risk ** 2).cumsum())
+        tab["na"] = tab.cumhaz              # Nelson-Aalen and its Aalen s.e. (StatsPAI 1.48.0)
+        tab["na_se"] = tab.cumhaz_se
         tab["h"] = dn
         # step functions, carried forward to censoring times without failures
         # (and, as Stata does, past S = 0 for the confidence bounds); the
@@ -77,106 +75,13 @@ def hazard_form(aft, xlist, n, weibull):
             (-ls, aft.std_errors["log(sigma)"]))
 
 
-class PHFit:
-    """Result of ``ph_ml``: coefficients, ln p, ln theta, robust covariance."""
-
-    def __init__(self, names, theta, V, ll, n, weibull, frailty):
-        self.names, self.theta, self.V, self.ll, self.n = names, theta, V, ll, n
-        self.weibull, self.frailty = weibull, frailty
-        k = len(names)
-        self.fit = Fit(pd.Series(theta[:k], index=names), pd.Series(np.sqrt(np.diag(V))[:k], index=names), n)
-
-    def aux(self):
-        k, se = len(self.names), np.sqrt(np.diag(self.V))
-        out, j = {}, k
-        if self.weibull:
-            out.update(ln_p=self.theta[j], se_ln_p=se[j])
-            j += 1
-        if self.frailty:
-            out.update(ln_the=self.theta[j], se_ln_the=se[j])
-        return scalars(**out)
-
-
-def ph_ml(t, d, X, names, weibull=True, frailty=None, start=None):
-    """Weibull (or exponential) PH model, hazard exp(x'b) p t^(p-1), with
-    inverse-Gaussian frailty (frailty='invgauss') of mean 1 and variance
-    theta: S(t) = exp{(1 - sqrt(1 + 2 theta H0))/theta}. Parameters (b, ln p,
-    ln theta); BFGS from ``start``, then Newton-Raphson with the analytic
-    score and a numerical Hessian; the robust sandwich carries N/(N-1). The log likelihood is that
-    of log t, as streg reports it."""
-    t, d, X = np.asarray(t, float), np.asarray(d, float), np.asarray(X, float)
-    n, k = X.shape
-    logt = np.log(t)
-    ig = frailty == "invgauss"
-
-    def unpack(th):
-        b = th[:k]
-        j = k
-        lnp = th[j] if weibull else 0.0
-        j += weibull
-        lnth = th[j] if ig else None
-        return b, lnp, lnth
-
-    def ll_obs(th):
-        b, lnp, lnth = unpack(th)
-        p = np.exp(lnp)
-        xb = X @ b
-        u = np.exp(xb + p * logt)                       # H0(t)
-        lh0 = xb + lnp + (p - 1) * logt
-        if not ig:
-            return d * lh0 - u
-        tht = np.exp(lnth)
-        A = 1 + 2 * tht * u
-        return d * (lh0 - 0.5 * np.log(A)) + (1 - np.sqrt(A)) / tht
-
-    def scores(th):
-        b, lnp, lnth = unpack(th)
-        p = np.exp(lnp)
-        xb = X @ b
-        u = np.exp(xb + p * logt)
-        if ig:
-            tht = np.exp(lnth)
-            A = 1 + 2 * tht * u
-            dldu = -d * tht / A - 1 / np.sqrt(A)
-        else:
-            dldu = -np.ones(n)
-        cols = [X * (d + dldu * u)[:, None]]
-        if weibull:
-            cols.append((d * (1 + p * logt) + dldu * u * p * logt)[:, None])
-        if ig:
-            dth = -d * u / A - (1 - np.sqrt(A)) / tht ** 2 - u / (tht * np.sqrt(A))
-            cols.append((dth * tht)[:, None])
-        return np.hstack(cols)
-
-    def hessian(th, h=1e-6):
-        m = len(th)
-        H = np.zeros((m, m))
-        for j in range(m):
-            e = np.zeros(m)
-            e[j] = h * max(1.0, abs(th[j]))
-            H[:, j] = (scores(th + e).sum(0) - scores(th - e).sum(0)) / (2 * e[j])
-        return (H + H.T) / 2
-
-    m = k + weibull + ig
-    th = np.zeros(m) if start is None else np.asarray(start, float).copy()
-    if start is None:
-        th[k - 1] = np.log(d.sum() / t.sum())          # the constant is last in X
-    with np.errstate(over="ignore", invalid="ignore"):
-        opt = optimize.minimize(lambda x: -np.nan_to_num(ll_obs(x).sum(), nan=-1e300),
-                                th, jac=lambda x: -scores(x).sum(0), method="BFGS",
-                                options={"gtol": 1e-8, "maxiter": 5000})
-    th = opt.x
-    for _ in range(50):                                  # Newton polish
-        g = scores(th).sum(0)
-        step = np.linalg.solve(-hessian(th), g)
-        f0, lam = ll_obs(th).sum(), 1.0
-        while ll_obs(th + lam * step).sum() < f0 and lam > 1e-10:
-            lam /= 2
-        th = th + lam * step
-        if abs(g @ step) < 1e-12:
-            break
-    Hinv = np.linalg.inv(-hessian(th))
-    S = scores(th)
-    V = n / (n - 1) * Hinv @ (S.T @ S) @ Hinv
-    ll = ll_obs(th).sum() + np.sum(d * logt)
-    return PHFit(list(names), th, V, ll, n, weibull, ig)
+def ph_parts(res, xlist, n):
+    """Coefficients (``xlist`` and ``_cons``) and the ancillary parameters of a PH ``sp.survreg`` fit."""
+    p, se = _rename_cons(res.params), _rename_cons(res.std_errors)
+    cols = list(xlist) + ["_cons"]
+    aux = {}
+    if "ln_p" in p.index:
+        aux.update(ln_p=p["ln_p"], se_ln_p=se["ln_p"])
+    if "log(theta)" in p.index:
+        aux.update(ln_the=p["log(theta)"], se_ln_the=se["log(theta)"])
+    return Fit(p[cols], se[cols], n), scalars(**aux)

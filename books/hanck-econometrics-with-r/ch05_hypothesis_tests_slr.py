@@ -153,7 +153,7 @@ print(sp.sumstats(cps, vars=["age", "earnings", "education"]))
 sec5_4_labor = sp.regress("earnings ~ education", data=cps)
 print(sec5_4_labor.summary())
 ci = sec5_4_labor.conf_int()
-ser = np.sqrt(np.sum(sec5_4_labor.residuals() ** 2) / sec5_4_labor.df_resid)
+ser = sec5_4_labor.diagnostics["Root MSE"]
 V = (len(cps) - 1) * cps.education.var()
 sec5_4_labor_ci = scalars(lo_cons=ci.iloc[0, 0], hi_cons=ci.iloc[0, 1], lo_educ=ci.iloc[1, 0],
                           hi_educ=ci.iloc[1, 1], SER=ser, se_hand=np.sqrt(ser**2 / V))

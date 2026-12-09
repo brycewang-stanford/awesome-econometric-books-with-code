@@ -8,7 +8,7 @@ programs for Chapters 4–27 are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata: 497 of 508 results identical, 9 within 1e-2, 2 differ.** Every difference is explained in the
+**Parity with Stata: 508 of 512 results identical, 4 within 1e-2, none differ.** Every difference is explained in the
 report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **Some StatsPAI results in this book are wrong.** Do not use these without
@@ -17,9 +17,6 @@ the workaround:
 | Function | Problem | Chapter | Workaround |
 |---|---|:-:|---|
 | `sp.probit` | completely separated data: reports `converged=True` with huge finite coefficients (Stata stops, `r(2000)`) | 7 | check for separation before trusting a fit |
-| `sp.lpoly(kernel="uniform")` | the window includes \|z\| = 1; Stata's `rectangle` kernel does not | 9 | none (differs when data sit on the window edge) |
-| `sp.fepois(vcov="iid")` | the variance is scaled by (n−1)/(n−K) with the fixed effects in K: standard errors 11.8% above `xtpoisson, fe` in Chapter 23 | 23, 24 | Poisson with group dummies (`sp.poisson("y ~ x + C(id)")`) |
-| `CoxResult.baseline_hazard()` | the baseline survival is exp(−H₀), not Stata's Kalbfleisch–Prentice `basesurv()` | 19 | compute Kalbfleisch–Prentice by hand (as `ch19_competing_risks.py` does) |
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -56,9 +53,9 @@ scripts. Community Stata command used: `psmatch2` (Chapter 25).
 
 Shared helpers: [`mmafit.py`](mmafit.py) (results in the shape of the Stata
 export), [`mma_duration.py`](mma_duration.py) (Kaplan–Meier columns as
-`sts gen`, Weibull and inverse-Gaussian frailty by maximum likelihood),
-[`mma_panel.py`](mma_panel.py) (panel and cluster bootstrap resamples,
-gamma random-effects Poisson).
+`sts gen`, the proportional-hazard output of `sp.survreg`),
+[`mma_panel.py`](mma_panel.py) (panel and cluster bootstrap resamples, the
+output of `sp.xtpoisson`).
 
 ## Chapters
 
@@ -69,7 +66,7 @@ gamma random-effects Poisson).
 | 6 | [GMM and Systems Estimation: nonlinear 2SLS](ch06_gmm_and_systems.py) | [ipynb](notebooks/ch06_gmm_and_systems.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
 | 7 | [Hypothesis Tests](ch07_hypothesis_tests.py) | [ipynb](notebooks/ch07_hypothesis_tests.ipynb) | [do](stata/ch07.do) | 31/31 ✅ |
 | 8 | [Specification Tests and Model Selection](ch08_specification_tests.py) | [ipynb](notebooks/ch08_specification_tests.ipynb) | [do](stata/ch08.do) | 22 ✅ · 1 ⚠️ |
-| 9 | [Semiparametric Methods: kernel density and nonparametric regression](ch09_semiparametric.py) | [ipynb](notebooks/ch09_semiparametric.ipynb) | [do](stata/ch09.do) | 13 ✅ · 2 ❌ |
+| 9 | [Semiparametric Methods: kernel density and nonparametric regression](ch09_semiparametric.py) | [ipynb](notebooks/ch09_semiparametric.ipynb) | [do](stata/ch09.do) | 19/19 ✅ |
 | 10 | [Numerical Optimization: Newton–Raphson by hand](ch10_numerical_optimization.py) | [ipynb](notebooks/ch10_numerical_optimization.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Bootstrap Methods](ch11_bootstrap.py) | [ipynb](notebooks/ch11_bootstrap.ipynb) | [do](stata/ch11.do) | 5/5 ✅ |
 | 12 | [Simulation-Based Methods](ch12_simulation_methods.py) | [ipynb](notebooks/ch12_simulation_methods.ipynb) | [do](stata/ch12.do) | 13/13 ✅ |
@@ -81,9 +78,9 @@ gamma random-effects Poisson).
 | 18 | [Mixture Models and Unobserved Heterogeneity](ch18_duration_heterogeneity.py) | [ipynb](notebooks/ch18_duration_heterogeneity.ipynb) | [do](stata/ch18.do) | 19/19 ✅ |
 | 19 | [Models of Multiple Hazards: competing risks](ch19_competing_risks.py) | [ipynb](notebooks/ch19_competing_risks.ipynb) | [do](stata/ch19.do) | 36/36 ✅ |
 | 20 | [Models of Count Data](ch20_count_data.py) | [ipynb](notebooks/ch20_count_data.ipynb) | [do](stata/ch20.do) | 10/10 ✅ |
-| 21 | [Linear Panel Models: Basics](ch21_linear_panel.py) | [ipynb](notebooks/ch21_linear_panel.ipynb) | [do](stata/ch21.do) | 52 ✅ · 3 ⚠️ |
+| 21 | [Linear Panel Models: Basics](ch21_linear_panel.py) | [ipynb](notebooks/ch21_linear_panel.ipynb) | [do](stata/ch21.do) | 55/55 ✅ |
 | 22 | [Linear Panel Models: Extensions (panel GMM)](ch22_panel_gmm.py) | [ipynb](notebooks/ch22_panel_gmm.ipynb) | [do](stata/ch22.do) | 24/24 ✅ |
-| 23 | [Nonlinear Panel Models](ch23_nonlinear_panel.py) | [ipynb](notebooks/ch23_nonlinear_panel.ipynb) | [do](stata/ch23.do) | 16 ✅ · 4 ⚠️ |
+| 23 | [Nonlinear Panel Models](ch23_nonlinear_panel.py) | [ipynb](notebooks/ch23_nonlinear_panel.ipynb) | [do](stata/ch23.do) | 18 ✅ · 2 ⚠️ |
 | 24 | [Stratified and Clustered Samples](ch24_clustered_data.py) | [ipynb](notebooks/ch24_clustered_data.ipynb) | [do](stata/ch24.do) | 21/21 ✅ |
 | 25 | [Treatment Evaluation](ch25_treatment_evaluation.py) | [ipynb](notebooks/ch25_treatment_evaluation.ipynb) | [do](stata/ch25.do) | 38 ✅ · 1 ⚠️ |
 | 26 | [Measurement Error Models](ch26_measurement_error.py) | [ipynb](notebooks/ch26_measurement_error.ipynb) | [do](stata/ch26.do) | 7/7 ✅ |
@@ -100,8 +97,8 @@ gamma random-effects Poisson).
   replaced by `sp.mice` imputations pooled by both programs.
 - The CLAD estimates of Chapter 16 (user-written `clad`, bootstrap
   standard errors).
-- Lowess and k-nearest-neighbour smoothers of Chapter 9 (no StatsPAI
-  counterpart): the regression curves are compared as `lpoly` fits.
+- The user-written `knnreg` of Chapter 9: it is the running mean of
+  `lowess, mean noweight` (compared) without the end points.
 - Becker and Ichino's `attnd`/`attr`/`atts`/`attk` (Chapter 25) break ties
   at random and bootstrap their standard errors; they are replaced by
   deterministic nearest-neighbour (`teffects psmatch`), kernel and radius
@@ -117,14 +114,15 @@ gamma random-effects Poisson).
 | `estat hettest` | `sp.estat(res, "hettest", variables="fitted", version="normal")` | StatsPAI's default is Koenker's NR² on all regressors |
 | `vce(robust)` after likelihood estimators | `robust="robust"` | Stata scales by N/(N−1); `"hc1"` scales by N/(N−K) |
 | `streg, dist(weibull)` / `dist(exponential)` (PH metric) | `sp.survreg(dist=...)`, then −β/σ by the delta method | `sp.survreg` is AFT only |
-| `streg, dist(gompertz)`, `frailty(invgauss)` | maximum likelihood by hand (`mma_duration.ph_ml`) | not in `sp.survreg` |
+| `streg, dist(gompertz)`, `frailty(invgauss)` | `sp.survreg(dist="gompertz")`, `sp.survreg(metric="ph", frailty="invgaussian")` | StatsPAI 1.48.0 |
 | `streg, frailty(gamma)` log likelihood | `model_info["ll_log_time"]` | the log likelihood Stata reports |
 | `stcox, vce(robust)` | `sp.cox(..., robust="robust", ssc="stata")` | Stata's N/(N−1) |
-| `stcox, basesurv()` | Kalbfleisch–Prentice by hand | `baseline_hazard()` gives exp(−H₀) |
-| `sts gen na` | cumulative sum of d/n from `kaplan_meier().survival_table` | no Nelson–Aalen estimator |
-| `xtpoisson, re` | `mma_panel.xtpoisson_re` | no gamma random-effects Poisson |
-| `xtpoisson, fe` | `sp.poisson("y ~ x + C(id)")` without the all-zero panels | `sp.fepois(vcov="iid")` has the same coefficients, but its variance carries fixest's (n−1)/(n−K) with the fixed effects in K |
-| `xtgee, vce(robust)` | `sp.gee(vce="robust")` × sqrt(G/(G−1)) | Stata's G/(G−1) factor is not applied |
+| `stcox, basesurv()` | `baseline_hazard(survival="kp")` | the default is exp(−H₀) |
+| `sts gen na` | `kaplan_meier().survival_table.cumhaz` | |
+| `xtpoisson, re` | `sp.xtpoisson` | |
+| `xtpoisson, fe` | `sp.fepois(..., vcov="iid", ssc=sp.ssc("xtpoisson"))` | fixest's default scales the variance by (n−1)/(n−K) with the fixed effects in K |
+| `xtgee, vce(robust)` | `sp.gee(vce="robust", ssc="stata")` | Stata's G/(G−1) |
+| `lowess` | `sp.lowess` on data sorted by a full key | Stata's `sort` breaks ties in x at random, and lowess depends on the row order |
 | `xtpoisson, re normal` | `mepoisson ... , intpoints(12)` = `sp.mepoisson(nAGQ=12)` | Stata's `xtpoisson, re normal` fails on the patent data |
 | `xtgee` | `sp.gee(..., vce="model", dof_correction=False)` | |
 | `xtreg, be / fe / re / mle` | `sp.panel(method="be" / "fe" / "re" / "mle", ssc="stata")` | |
@@ -132,4 +130,4 @@ gamma random-effects Poisson).
 | `psmatch2, kernel` / `radius` | `sp.psmatch2(method="kernel", kernel="normal", bwidth=0.06)` / `method="radius"` | |
 | `mi estimate` | `sp.mi_estimate(sp.mice(...), estimator)` | the same imputed data sets give identical pooled results |
 | `bootstrap, cluster(id) idcluster()` | `mma_panel.boot_panel` with the shared weights | a panel drawn twice becomes two panels |
-| `ivregress 2sls` | `sp.ivreg("y ~ (x ~ z) + w")` | StatsPAI 1.47 lists the endogenous terms last |
+| `ivregress 2sls` | `sp.ivreg("y ~ (x ~ z) + w")` | StatsPAI lists the intercept first; the scripts reorder the terms as Stata (endogenous, exogenous, `_cons`) |

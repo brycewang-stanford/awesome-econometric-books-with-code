@@ -67,10 +67,14 @@ orders are compared.
 
 What the differences are:
 
-- ⚠️ `sec9_10_cement_fc`: **StatsPAI issue (minor)**. For ARIMA(1,0,1)(2,1,1)₄
-  with a drift, the estimates and point forecasts agree. StatsPAI's
-  forecast standard errors are 0.08–0.14% larger than σ·(Σψ²)^½. At h = 1
-  they are 102.868, against σ = 102.720.
+- ⚠️ `sec9_10_cement_fc`: **a convention, not an error**. For
+  ARIMA(1,0,1)(2,1,1)₄ with a drift, the estimates and point forecasts
+  agree. StatsPAI's forecast standard errors are 0.08–0.14% larger than the
+  do-file's σ·(Σψ²)^½ (h = 1: 102.868 against σ = 102.720). StatsPAI gives
+  the exact finite-sample mean squared error of the Kalman filter, which
+  with a seasonal MA near −0.9 and 80 observations has not yet settled to
+  σ²; R's `predict.Arima` is above σ too. The ψ-weight formula is the
+  large-sample one.
 - ⚠️ `sec9_9_h02_aicc`, ⚠️ `sec9_9_h02_rmse`, ❌ `sec10_5_cafe_k3`,
   ❌ `sec10_5_cafe_k3_ic`: **Stata stops at a local maximum**:
   - ARIMA(3,0,3)(0,1,1)₁₂ for H02, and three of its training-sample

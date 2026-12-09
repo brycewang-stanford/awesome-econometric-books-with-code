@@ -31,9 +31,8 @@
 # alternative), as Stata's `cmmprobit` does; with independent,
 # homoskedastic errors it is Stata's `mprobit`.
 #
-# Two places where StatsPAI asks for a different command: `sp.mlogit`
-# needs three or more outcomes (the two-outcome `mlogit` of Section 15.1.2
-# is the logit model, fitted here by `sp.logit`), and `sp.mprobit` needs
+# StatsPAI 1.48.0's `sp.mlogit` fits a two-outcome model too (the logit
+# model, Section 15.1.2). `sp.mprobit` needs
 # three or more alternatives (with two, Stata's `mprobit` is the probit
 # model with the coefficients multiplied by √2, the standard deviation of
 # the difference of two standard normal errors; `probitparam` gives the
@@ -65,7 +64,7 @@ from hhfit import allp, gfit, order, scalars, terms
 # %%
 heart = read("heart")
 f = "death ~ anterior + hcabg + kk2 + kk3 + age2 + age3 + age4"
-ex15_1_2_mlogit = allp(sp.logit(f, data=heart), f.split(" ~ ")[1].split(" + ") + ["Intercept"])
+ex15_1_2_mlogit = allp(sp.mlogit(f, data=heart), [f"[1]{v}" for v in f.split(" ~ ")[1].split(" + ")] + ["[1]_cons"])
 ex15_1_2_glm = gfit(sp.glm(f, data=heart, family="binomial"))
 ex15_1_2_mlogit.params
 
@@ -112,8 +111,9 @@ full.summary()
 partial = sp.mlogit("choice ~ hinc + psize", data=tm[(tm["choice"] != 0) & (tm["choice"] != 2)], base=2)
 ex15_1_6_partial = allp(partial, [e.format(f"{k}.0") for k in (1, 3) for e in eq])
 # StatsPAI 1.48.0 refuses constant=True here: its check looks for a term named
-# exactly `_cons` and misses the equation constants `[1.0]_cons`, ... (see the
-# 1.48.0 problem file). The test is then left empty and shows as a difference.
+# exactly `_cons` and misses the equation constants `[1.0]_cons`, ... The test
+# is then left empty and shows as a difference. StatsPAI's main branch
+# (unreleased) recognises them again.
 try:
     hm = sp.hausman(partial, full, constant=True)
     ex15_1_6_hausman = scalars(chi2=hm["statistic"], df=hm["df"])
@@ -122,8 +122,9 @@ except sp.exceptions.MethodIncompatibility as e:
     print(e)
     ex15_1_6_hausman = scalars(chi2=np.nan, df=np.nan)
 PARITY_NOTES = {"ex15_1_6_hausman": "StatsPAI 1.48.0 problem: sp.hausman(constant=True) does not recognise the "
-                                    "equation constants [k]_cons of an mlogit fit and raises; 1.47.0 gave Stata's "
-                                    "chi2 .2583050, df 6 (hausman, alleqs constant)"}
+                                    "equation constants [k]_cons of an mlogit fit and raises MethodIncompatibility, "
+                                    "so there is no number; Stata (hausman, alleqs constant) gives chi2 .2583050, "
+                                    "df 6, as StatsPAI 1.47.0 did. Fixed on StatsPAI main (unreleased)"}
 
 # %% [markdown]
 # ## 15.1.8–15.1.9 Medical admissions

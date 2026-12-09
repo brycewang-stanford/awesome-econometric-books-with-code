@@ -226,7 +226,7 @@ def read(name: str) -> pd.DataFrame:
 
 # data sets (and columns) the Stata reference runs read, written by write_csv()
 STATA_CSV = {
-    "siemens": None, "EuStockMarkets": None, "DowJones30": ["HWP"], "SP500": ["QCOM"],
+    "siemens": None, "EuStockMarkets": None, "DowJones30": ["HWP", "BA"], "SP500": ["QCOM"],
     "NYSESW": None, "DJ.df": ["GM", "UTX"], "StockIndex": None, "SPISECTOR": None,
     "INDTRACK6": None, "StockIndexAdjD": None, "ESCBFX": None,
 }

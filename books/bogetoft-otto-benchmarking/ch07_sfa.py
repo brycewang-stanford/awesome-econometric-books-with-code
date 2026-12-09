@@ -23,7 +23,8 @@
 # | `sfa(x, y, TRANSPOSE...)`, cost frontier | `sp.frontier(..., cost=True)` | `frontier ..., cost` |
 # | `te.sfa(o)`, `eff(o)`: E[exp(−u) \| ε] (Battese–Coelli, Eq. 7.21) | `res.efficiency("bc")` | `predict te, te` |
 # | `teJ.sfa(o)`: exp(−E[u \| ε]) (Jondrow et al.) | `res.efficiency("jlms")` | `predict u, u` → `exp(-u)` |
-# | `teMode.sfa(o)`: exp(−M[u \| ε]) (conditional mode) | none: NumPy formula on StatsPAI's estimates (`bofit.mode_efficiency`) | `predict m, m` → `exp(-m)` |
+# | `teMode.sfa(o)`: exp(−M[u \| ε]) (conditional mode) | `res.efficiency("mode")` | `predict m, m` → `exp(-m)` |
+# | (cost frontier) Stata's E[exp(u) \| ε] | `res.efficiency("bc_stata")` | `predict te, te` after `frontier ..., cost` |
 # | `sigma2.sfa(o)`, `lambda.sfa(o)` | from `ln_sigma_u`, `ln_sigma_v` | `e(sigma_u)`, `e(sigma_v)` |
 #
 # **How these numbers compare with the book's.** The help page simulates its
@@ -60,7 +61,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 
-from bofit import frontier_fit, frontier_sigma, mode_efficiency, vector
+from bofit import frontier_fit, frontier_sigma, vector
 from dea_data import read, sfa_sim
 
 # %% [markdown]
@@ -91,13 +92,13 @@ ex7_1_sigma
 # Three definitions (`sfa.Rd`, note): Battese–Coelli E[exp(−u) | ε]
 # (`te.sfa`, `eff(o)`, the book's Eq. 7.21; Stata `predict, te`),
 # exp(−E[u | ε]) (`teJ.sfa`; Stata `predict, u`) and exp(−M[u | ε]), the
-# conditional mode (`teMode.sfa`; Stata `predict, m`). StatsPAI has the
-# first two; the mode is computed with NumPy from StatsPAI's estimates.
+# conditional mode (`teMode.sfa`; Stata `predict, m`): `efficiency("bc")`,
+# `efficiency("jlms")` and `efficiency("mode")`.
 
 # %%
 ex7_1_te = vector(m7_1.efficiency("bc"))
 ex7_1_teJ = vector(m7_1.efficiency("jlms"))
-ex7_1_teMode = vector(mode_efficiency(m7_1, sim, "y", ["x1", "x2"]))
+ex7_1_teMode = vector(m7_1.efficiency("mode"))
 pd.DataFrame({"te": ex7_1_te.params.to_numpy(), "teMode": ex7_1_teMode.params.to_numpy(),
               "teJ": ex7_1_teJ.params.to_numpy()}).head(10)
 
@@ -127,8 +128,9 @@ ex7_2_milk_sigma
 # input prices, homogeneous of degree one in prices (cost and prices divided
 # by w6), on `pigdata`. Stata:
 # `frontier lc ly2 ly4 lw1 lw2 lw3 lw4 lw5, cost distribution(hnormal)`.
-# The efficiencies are E[exp(−u) | ε], Stata's `predict, te` after a cost
-# frontier.
+# Two efficiencies: E[exp(−u) | ε] (`efficiency("bc")`, the Farrell cost
+# efficiency, ≤ 1) and Stata's own `predict, te` after a cost frontier,
+# E[exp(u) | ε] ≥ 1 (`efficiency("bc_stata")`).
 
 # %%
 pig = read("pigdata")
@@ -143,6 +145,7 @@ print(m7_3.summary())
 ex7_3_pigcost = frontier_fit(m7_3)
 ex7_3_pigcost_sigma = frontier_sigma(m7_3)
 ex7_3_pigcost_te = vector(m7_3.efficiency("bc"))
+ex7_3_pigcost_testata = vector(m7_3.efficiency("bc_stata"))
 ex7_3_pigcost_sigma
 
 # %% [markdown]
@@ -150,13 +153,9 @@ ex7_3_pigcost_sigma
 
 # %%
 PARITY_NOTES = {
-    "ex7_1_teMode": (
-        "computed with NumPy from StatsPAI's estimates (bofit.mode_efficiency): "
-        "sp.frontier has no conditional-mode efficiency"
-    ),
     "ex7_3_pigcost_te": (
-        "Stata's predict, te after a cost frontier is E[exp(u)|e] >= 1; StatsPAI's "
-        "efficiency('bc') is E[exp(-u)|e] <= 1. The do-file computes E[exp(-u)|e] from "
-        "Stata's estimates with the Battese-Coelli formula"
+        "efficiency('bc') is E[exp(-u)|e] <= 1; Stata's predict, te after a cost frontier "
+        "is E[exp(u)|e] >= 1 (ex7_3_pigcost_testata, efficiency('bc_stata')). The do-file "
+        "computes E[exp(-u)|e] from Stata's estimates with the Battese-Coelli formula"
     ),
 }

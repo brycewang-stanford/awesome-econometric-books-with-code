@@ -1,9 +1,11 @@
 # Porting plan: Pfaff, *Analysis of Integrated and Cointegrated Time Series with R*
 
-Status: **done** (2026-12-08). 8 chapter scripts, 116 compared results: 109 ✅ · 6 ⚠️ · 1 ❌
+Status: **done** (2026-12-08; refreshed with StatsPAI 1.48.0 on 2026-12-09). 8 chapter scripts,
+118 compared results: 117 ✅ · 0 ⚠️ · 1 ❌
 (see [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md)). Deviations from the plan
 below: the simulated examples are exact comparisons on shared NumPy draws, not 🎲 (no Monte Carlo
-error); the UK and Danish Johansen models are fitted without their dummies on both sides; H3.2 and
+error); the restricted UK models and the Danish Johansen model are fitted without their dummies on both
+sides (listing 8-1's tests use them since StatsPAI 1.48.0); H3.2 and
 H5.2 are checked against a closed-form Mata solution because Stata's `vec, bconstraints()` does not
 converge; the SVAR A-model is started from a grid in Stata; Shapiro–Wilk uses `sp.swilk`, the OLS-CUSUM
 of Chapter 2 `sp.cusum_test(method="ols")`; ERS P-test, Schmidt–Phillips, HEGY, Phillips–Ouliaris,

@@ -1,7 +1,8 @@
 *! parch.ado -- export an arch fit in Stata's order (book-local parity helper)
 * parch <id>: every element of e(b), named <eq>_<kind><lag> (ARCH_arch1,
 * ARCH_garch1, ARMA_ar3, ARCHM_sigma2, lndfm2_cons, ...); the constant of
-* the mean equation is _cons.
+* the mean equation is _cons. Terms omitted by a constraint (b = 0, V = 0)
+* are left out.
 program define parch
     args id
     tempname b V
@@ -22,6 +23,8 @@ program define parch
         else local t `e'_`nm'
         local t = subinstr("`t'", "_cons", "cons", .)
         if "`t'" == "cons" local t _cons
+        * an omitted term (held at zero by a constraint) is not exported
+        if (`b'[1,`j'] == 0 & `V'[`j',`j'] == 0) continue
         file write pfile "`id',`t'," %21.0g (`b'[1,`j']) "," %21.0g (sqrt(`V'[`j',`j'])) _n
     }
     file write pfile "`id',_N," %21.0g (e(N)) "," _n

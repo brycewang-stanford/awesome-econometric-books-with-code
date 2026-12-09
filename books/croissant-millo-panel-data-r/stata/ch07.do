@@ -41,6 +41,14 @@ xtabond2 democracy L.democracy L.income yr3-yr10, gmm(democracy, lag(2 .)) gmm(i
 pgm ex7_7_sys2
 pnum ex7_9_sys2_tests ar2 e(ar2) hansen e(hansen) hansen_df e(hansen_df)
 
+* Examples 7-5, 7-10: the book's difference GMM, lag(income, 2) as one
+* IV-style instrument, lags from the whole panel
+xtabond2 democracy L.democracy L.income yr* if sample == 1, gmm(democracy, lag(2 .)) iv(L2.income) iv(yr*) noleveleq robust
+pgm ex7_5_pgmm_diff1
+xtabond2 democracy L.democracy L.income yr* if sample == 1, gmm(democracy, lag(2 .)) iv(L2.income) iv(yr*) noleveleq robust twostep
+pgm ex7_5_pgmm_diff2
+pnum ex7_10_pgmm_diff2_tests ar2 e(ar2) hansen e(hansen) hansen_df e(hansen_df)
+
 * Examples 7-5, 7-8, 7-10: difference GMM on the sample == 1 rows
 keep if sample == 1
 local GM gmm(democracy, lag(2 .)) gmm(income, lag(2 2)) iv(yr*) noleveleq

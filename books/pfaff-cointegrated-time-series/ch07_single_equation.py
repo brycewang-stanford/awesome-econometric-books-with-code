@@ -21,7 +21,7 @@
 # | `lm(lc ~ li + lw)` | `sp.regress("lc ~ li + lw", data)` | `regress lc li lw` |
 # | `ur.df(resid, lags=1, type="none")` | `sp.unitroot(e, test="adf", trend="n", lags=1)` | `dfuller e, noconstant lags(1)` |
 # | (the same, one call) | `sp.engle_granger(data, ["lc","li","lw"], lags=1)` | — |
-# | `tseries::jarque.bera.test(e)` | `scipy.stats.jarque_bera(e)` | from `summarize e, detail` |
+# | `tseries::jarque.bera.test(e)` | `sp.jarque_bera(e)` | from `summarize e, detail` |
 # | `lm(lc.d ~ error.ecm1 + lc.d1 + li.d1 + lw.d1)` | `sp.regress(...)` | `regress D.lc L.e LD.lc LD.li LD.lw` |
 #
 # **The book's numbers.** Same data (urca's `Raotbl3`) and the same window,
@@ -31,9 +31,8 @@
 # Engle–Granger values.
 #
 # **Not covered.** The Phillips–Ouliaris Pu and Pz tests (`ca.po`, listing
-# 7-3): StatsPAI has no Phillips–Ouliaris test and Stata no built-in
-# command. The Jarque–Bera statistic is plain SciPy: StatsPAI has no
-# single-series Jarque–Bera test.
+# 7-3): StatsPAI 1.48.0 has them (`sp.phillips_ouliaris`, urca's `ca.po`),
+# but Stata has no built-in command to check them against.
 #
 # Original code for this chapter: [`Rcode-7-1.R`](original/inst/book-ex/Rcode-7-1.R),
 # [`Rcode-7-2.R`](original/inst/book-ex/Rcode-7-2.R) and
@@ -44,7 +43,6 @@
 import numpy as np
 import pandas as pd
 import statspai as sp
-from scipy import stats
 from urca_data import read
 from pffit import reg, scalars
 
@@ -71,7 +69,7 @@ for y, xs in eqs.items():
     globals()[f"ex7_1_{y}"] = reg(r, xs)
     resid[y] = np.asarray(r.residuals(), float)
     adf = sp.unitroot(resid[y], test="adf", trend="n", lags=1)
-    jb = stats.jarque_bera(resid[y])
+    jb = sp.jarque_bera(resid[y])
     globals()[f"ex7_1_{y}_tests"] = scalars(tau=adf.statistic, jb=jb.statistic, N=adf.n_obs)
     print(r.summary() if y == "lc" else "", f"\n{y}: tau = {adf.statistic:.4f}, JB = {jb.statistic:.4f}")
 

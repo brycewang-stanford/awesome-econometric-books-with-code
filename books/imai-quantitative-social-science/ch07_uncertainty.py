@@ -150,8 +150,7 @@ star = qss("UNCERTAINTY", "STAR.csv")
 s12 = star[star.classtype.isin([1, 2])]
 g = sp.sumstats(s12, vars=["g4reading"], by="classtype", stats=["n", "mean", "sd"], output="numeric").loc["g4reading"]
 est, se_, nn = {}, {}, {}
-for c, lab in (("1.0", "small"), ("2.0", "regular")):
-    c = c if (c, "N") in g.index else float(c)  # a number after StatsPAI 1.47.0
+for c, lab in ((1.0, "small"), (2.0, "regular")):
     nn[lab], est[lab] = g[(c, "N")], g[(c, "Mean")]
     se_[lab] = g[(c, "Std. Dev.")] / np.sqrt(nn[lab])
 ate = est["small"] - est["regular"]
@@ -172,11 +171,10 @@ print(sec7_1_star.params, r, sep="\n")
 # (0, 2, 4, 6, 8), 1,000 random arrangements of the cups (shared), the
 # simulated distribution and its difference from the exact one; and
 # `fisher.test()` of the two 2 × 2 tables (one-sided, all correct; two-
-# sided, six correct). `sp.fisher_exact` is a randomization test of a
-# treatment effect; Fisher's exact test of a table comes with `sp.tab`
-# (`.attrs["test"]`, as Stata `tabulate, exact`; here `tabi ..., exact`).
-# Stata's one-sided p-value is in the direction of the observed table,
-# which for the all-correct table is R's `alternative = "greater"`.
+# sided, six correct): `sp.fisher_test` of each table (Stata
+# `tabi ..., exact`). Stata's one-sided p-value is in the direction of the
+# observed table, which for the all-correct table is R's
+# `alternative = "greater"`.
 
 # %%
 from math import comb
@@ -193,15 +191,9 @@ sec7_2_tea_sim = series(simp, "c")
 sec7_2_tea_diff = series(simp - true, "c")
 
 
-def cups_table(a, b, c, d):
-    """Eight cups as data: (truth, guess) for the 2 x 2 table [[a, b], [c, d]]."""
-    rows = [("M", "M")] * a + [("M", "T")] * b + [("T", "M")] * c + [("T", "T")] * d
-    return pd.DataFrame(rows, columns=["truth", "guess"])
-
-
-fx = sp.tab(cups_table(4, 0, 0, 4), "truth", "guess", output="dataframe").attrs["test"]
-fy = sp.tab(cups_table(3, 1, 1, 3), "truth", "guess", output="dataframe").attrs["test"]
-sec7_2_fisher = scalars(x_greater=fx["fisher_pvalue_1sided"], y_two=fy["fisher_pvalue"])
+fx = sp.fisher_test(np.array([[4, 0], [0, 4]]), alternative="greater")
+fy = sp.fisher_test(np.array([[3, 1], [1, 3]]))
+sec7_2_fisher = scalars(x_greater=fx.pvalue, y_two=fy.pvalue)
 print(pd.DataFrame({"exact": true, "simulated": simp}, index=[0, 2, 4, 6, 8]), sec7_2_fisher.params, sep="\n")
 
 # %% [markdown]
@@ -212,8 +204,9 @@ print(pd.DataFrame({"exact": true, "simulated": simp}, index=[0, 2, 4, 6, 8]), s
 # continuity correction (`sp.prtest`: X² = z², Wilson interval from
 # `sp.ci(stat="proportions", method="wilson")`, Stata `prtesti` and
 # `cii proportions, wilson`); `prop.test()` with R's default continuity
-# correction at 95% and 99%, which StatsPAI does not offer, by hand (R's
-# formulas); and `t.test()` of the reading scores against 710.
+# correction at 95% and 99% (`sp.prtest(correct=True)`; Stata's `prtest`
+# has no correction, so the do-file uses R's formulas); and `t.test()` of
+# the reading scores against 710.
 
 # %%
 nr, x = 1018, 550
@@ -232,16 +225,9 @@ sec7_2_proptest = scalars(chi2=r.statistic ** 2, p=r.pvalue, lo=wil.iloc[0]["ci_
 
 
 def prop_test_cc(x, n, p, level):
-    """R's prop.test(x, n, p) with the continuity correction: X², p, interval."""
-    est, yates = x / n, min(0.5, abs(x - n * p))
-    chi2 = (abs(x - n * p) - yates) ** 2 / (n * p * (1 - p))
-    z = stats.norm.ppf(1 - (1 - level) / 2)
-    z22n = z ** 2 / (2 * n)
-    pc = est + yates / n
-    hi = 1 if pc >= 1 else (pc + z22n + z * np.sqrt(pc * (1 - pc) / n + z22n / (2 * n))) / (1 + 2 * z22n)
-    pc = est - yates / n
-    lo = 0 if pc <= 0 else (pc + z22n - z * np.sqrt(pc * (1 - pc) / n + z22n / (2 * n))) / (1 + 2 * z22n)
-    return scalars(chi2=chi2, p=stats.chi2.sf(chi2, 1), lo=lo, hi=hi)
+    """R's prop.test(x, n, p): X², p and interval of sp.prtest(correct=True)."""
+    r = sp.prtest(n=n, proportion=x / n, p=p, correct=True, alpha=1 - level)
+    return scalars(chi2=r.statistic ** 2, p=r.pvalue, lo=r.ci[0], hi=r.ci[1])
 
 
 sec7_2_proptest_cc = prop_test_cc(x, nr, 0.5, 0.95)
@@ -256,7 +242,8 @@ print(sec7_2_proptest.params, sec7_2_proptest_cc.params, sec7_2_proptest_cc99.pa
 # `prop.test(table(race, call), alternative = "greater")` (the first column
 # of the table, no callback, is R's "success": the test asks whether black
 # applicants are more often not called back), with and without the
-# continuity correction; and the z test by hand: white minus black callback
+# continuity correction (`sp.prtest(by=, correct=True)`; Stata by R's
+# formula); and the z test by hand: white minus black callback
 # rate, pooled standard error, z, one-sided p (`sp.prtest(by=)`, Stata
 # `prtest, by()`; its z has the opposite sign, as it subtracts white from
 # black).
@@ -267,15 +254,8 @@ resume = qss("UNCERTAINTY", "resume.csv")
 r = sp.prtest(resume, "call", by="race")
 zstat = -r.statistic
 sec7_2_resume = scalars(est=-r.estimate, se=r.se_null, z=zstat, p=stats.norm.cdf(-abs(zstat)))
-n0, n1 = (resume.race == "black").sum(), (resume.race == "white").sum()
-nocall = np.array([((resume.race == g) & (resume.call == 0)).sum() for g in ("black", "white")])
-tot = np.array([n0, n1])
-delta = nocall[0] / n0 - nocall[1] / n1
-obs = np.column_stack([nocall, tot - nocall]).astype(float)
-E = np.outer(tot, obs.sum(axis=0)) / tot.sum()
-yates = min(0.5, abs(delta) / np.sum(1 / tot))
-chi2_cc = np.sum((np.abs(obs - E) - yates) ** 2 / E)
-sec7_2_resume_cc = scalars(chi2=chi2_cc, p=stats.norm.sf(np.sign(delta) * np.sqrt(chi2_cc)))
+rc = sp.prtest(resume, "call", by="race", correct=True)  # black minus white callback rate
+sec7_2_resume_cc = scalars(chi2=rc.statistic ** 2, p=stats.norm.sf(-rc.statistic))
 sec7_2_resume_nocc = scalars(chi2=zstat ** 2, p=stats.norm.sf(zstat))
 print(sec7_2_resume.params, sec7_2_resume_cc.params, sep="\n")
 
@@ -289,9 +269,8 @@ print(sec7_2_resume.params, sec7_2_resume_cc.params, sep="\n")
 # `power twomeans`, with `nfractional` for the sample sizes). StatsPAI's
 # and Stata's sample sizes are totals over both groups (R's are per group:
 # 578.0 and 274.8); R's `power.prop.test()` with n = 500 per group is
-# n = 1,000 here. Solving for n, `sp.power_two_proportions` returns 1,163,
-# the fractional total 1,162.16 rounded up as a whole; Stata rounds each
-# group up (582 + 582 = 1,164), which is what is compared (⚠️).
+# n = 1,000 here. Solving for n, `rounding="groups"` rounds each group up
+# as Stata does (582 + 582 = 1,164, from the fractional total 1,162.16).
 
 # %%
 cr = z975
@@ -302,19 +281,13 @@ se_p = np.sqrt(pbar * (1 - pbar) * (1 / 500 + 1 / 500))
 se_s2 = np.sqrt(0.05 * 0.95 / 500 + 0.1 * 0.9 / 500)
 pw2 = stats.norm.cdf(-cr * se_p, -0.05, se_s2) + stats.norm.sf(cr * se_p, -0.05, se_s2)
 sec7_2_power_hand = scalars(one=pw1, two=pw2)
-pp = sp.power_two_proportions(p1=0.05, p2=0.1, power_target=0.9)
+pp = sp.power_two_proportions(p1=0.05, p2=0.1, power_target=0.9, rounding="groups")
 sec7_2_power_prop = scalars(power=sp.power_two_proportions(n=1000, p1=0.05, p2=0.1).power, n=pp.n)
 p1 = sp.power_ttest(delta=0.25, sd=1, power=0.9, type="one-sample")
 p2 = sp.power_ttest(delta=0.25, sd=1, power=0.9, type="two-sample", alternative="greater")
 sec7_2_power_t = scalars(power=sp.power_ttest(n=100, delta=0.25, sd=1, type="one-sample").power,
                          n=p1.n, n_exact=p1.params["n_exact"], n2=p2.n, n2_exact=p2.params["n_exact"])
 print(pp, p1, p2, sep="\n")
-PARITY_NOTES = {
-    "sec7_2_power_prop": "n: sp.power_two_proportions(power_target=0.9) rounds the fractional total sample size "
-                         "1,162.16 up to 1,163, an odd total that cannot be split into two equal groups; Stata "
-                         "`power twoproportions` rounds each group up (2 x 582 = 1,164; 1,162.16 with "
-                         "nfractional). The power at n = 1,000 agrees (0.85228).",
-}
 print(sec7_2_power_hand.params, sec7_2_power_prop.params, sec7_2_power_t.params, sep="\n")
 
 # %% [markdown]

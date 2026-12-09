@@ -63,16 +63,15 @@ print(sec15_1_pdim.params)
 #
 # `plm(model="pooling")` is OLS. The book's cluster-robust standard errors,
 # `vcovHC(type="HC0", cluster="group")`, are the sandwich with no
-# small-sample factor. StatsPAI's clustered variance (and Stata's) carries
-# `G/(G-1) · (N-1)/(N-K)`, so both are multiplied by
-# `sqrt((G-1)/G · (N-K)/(N-1))` to reach the book's numbers.
+# small-sample factor: `sp.regress(vce="cr0", cluster=)`. Stata's
+# clustered variance carries `G/(G-1) · (N-1)/(N-K)`, so the do-file
+# multiplies its standard errors by `sqrt((G-1)/G · (N-K)/(N-1))`.
 
 # %%
 WAGE = "lwage ~ educ + exper + exper2 + tenure + tenure2 + black + south + union"
 sec15_2_pooled = sp.regress(WAGE, data=nls)
-cl = sp.regress(WAGE, data=nls, cluster="id")
-G, N, K = nls.id.nunique(), len(nls), len(cl.params)
-sec15_2_pooled_cr0 = Fit(cl.params, cl.std_errors * np.sqrt((G - 1) / G * (N - K) / (N - 1)), N)
+sec15_2_pooled_cr0 = sp.regress(WAGE, data=nls, vce="cr0", cluster="id")
+N = len(nls)
 print(pd.DataFrame({"b": sec15_2_pooled.params, "se": sec15_2_pooled.std_errors,
                     "se_CR0": sec15_2_pooled_cr0.std_errors}))
 
@@ -196,12 +195,13 @@ print(sec15_5_firm_sig2.params, sec15_5_pooltest.params)
 # %% [markdown]
 # `gqtest(grun.pool, point=0.5, alternative="two.sided", order.by=firm)`:
 # the Goldfeld–Quandt ratio of the second firm's error variance to the
-# first's, with a two-sided p-value. StatsPAI has no Goldfeld–Quandt
-# function, so the ratio comes from the two firm regressions.
+# first's, with a two-sided p-value: `sp.gqtest` on the pooled regression,
+# the data sorted by firm.
 
 # %%
-gq = (sse2 / 17) / (sse1 / 17)
-sec15_5_gqtest = scalars(GQ=gq, p=2 * min(stats.f.cdf(gq, 17, 17), stats.f.sf(gq, 17, 17)))
+grun_pool = sp.regress("inv ~ v + k", data=grun)
+gq = sp.gqtest(grun_pool, order_by=grun["firm"].to_numpy(), point=0.5, alternative="two-sided")
+sec15_5_gqtest = scalars(GQ=gq["statistic"], p=gq["pvalue"])
 print(sec15_5_gqtest.params)
 
 # %% [markdown]

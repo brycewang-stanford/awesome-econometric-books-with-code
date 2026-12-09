@@ -65,6 +65,14 @@ pnum ex8_5_adf stat r(Zt)
 pperron lv, trend lags(6)
 pnum ex8_5_pp stat r(Zt) z_rho r(Zrho)
 
+* Examples 8.6 and 8.7 -- ARFIMA(0,d,0) and ARFIMA(0,d,1) for the log varve series (exact ML)
+arfima lv
+pall ex8_6
+pnum ex8_6_ll ll e(ll)
+arfima lv, ma(1)
+pall ex8_7
+pnum ex8_7_ll ll e(ll)
+
 * Example 8.10 -- random walk with drift plus noise (astsa's ssm): the
 * Kalman filter likelihood in Mata, maximised by Newton-Raphson; the initial
 * state x0 ~ N(mean(y[1..5]), var(y[1..5]))

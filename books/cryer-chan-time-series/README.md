@@ -8,13 +8,13 @@ in R* (2nd ed., Springer, 2008).
 · R package [TSA](https://cran.r-project.org/package=TSA)
 
 The authors' R scripts (`chap3.R`, `chap6.R`–`chap15.R`) are re-run with
-[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 1.47.0 and checked
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 1.48.0 and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 111 of 113 results identical, 0 within 1e-2, 2 differ
-(both GARCH fits, each one explained: one is a StatsPAI constraint, the other
-a model that is not identified).** Full report:
-[`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata: 142 of 147 results identical, 2 within 1e-2, 3 differ
+(all three GARCH results, each one explained: a StatsPAI local maximum and
+its log likelihood, and one case where Stata's standard errors are off).**
+Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -36,26 +36,41 @@ drawn here with NumPy and written to `~/.cache/tsa-data/sim/` (or
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 3 | [Trends](ch03_trends.py) | [ipynb](notebooks/ch03_trends.ipynb) | [do](stata/ch03.do) | 6/6 ✅ |
-| 6 | [Model specification](ch06_specification.py) | [ipynb](notebooks/ch06_specification.ipynb) | [do](stata/ch06.do) | 18/18 ✅ |
-| 7 | [Parameter estimation](ch07_estimation.py) | [ipynb](notebooks/ch07_estimation.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
-| 8 | [Model diagnostics](ch08_diagnostics.py) | [ipynb](notebooks/ch08_diagnostics.ipynb) | [do](stata/ch08.do) | 9/9 ✅ |
+| 5 | [Models for nonstationary time series](ch05_nonstationary.py) | [ipynb](notebooks/ch05_nonstationary.ipynb) | [do](stata/ch05.do) | 1/1 ✅ |
+| 6 | [Model specification](ch06_specification.py) | [ipynb](notebooks/ch06_specification.ipynb) | [do](stata/ch06.do) | 24/24 ✅ |
+| 7 | [Parameter estimation](ch07_estimation.py) | [ipynb](notebooks/ch07_estimation.ipynb) | [do](stata/ch07.do) | 19/19 ✅ |
+| 8 | [Model diagnostics](ch08_diagnostics.py) | [ipynb](notebooks/ch08_diagnostics.ipynb) | [do](stata/ch08.do) | 10/10 ✅ |
 | 9 | [Forecasting](ch09_forecasting.py) | [ipynb](notebooks/ch09_forecasting.ipynb) | [do](stata/ch09.do) | 4/4 ✅ |
-| 10 | [Seasonal models](ch10_seasonal.py) | [ipynb](notebooks/ch10_seasonal.ipynb) | [do](stata/ch10.do) | 8/8 ✅ |
-| 11 | [Time series regression models](ch11_regression.py) | [ipynb](notebooks/ch11_regression.ipynb) | [do](stata/ch11.do) | 10/10 ✅ |
-| 12 | [Models of heteroscedasticity (GARCH)](ch12_garch.py) | [ipynb](notebooks/ch12_garch.ipynb) | [do](stata/ch12.do) | 18 ✅ · 2 ❌ |
-| 13 | [Introduction to spectral analysis](ch13_spectral.py) | [ipynb](notebooks/ch13_spectral.ipynb) | [do](stata/ch13.do) | 2/2 ✅ |
-| 14 | [Estimating the spectrum](ch14_spectral_estimation.py) | [ipynb](notebooks/ch14_spectral_estimation.ipynb) | [do](stata/ch14.do) | 16/16 ✅ |
-| 15 | [Threshold models](ch15_threshold.py) | [ipynb](notebooks/ch15_threshold.ipynb) | [do](stata/ch15.do) | 4/4 ✅ |
+| 10 | [Seasonal models](ch10_seasonal.py) | [ipynb](notebooks/ch10_seasonal.ipynb) | [do](stata/ch10.do) | 12/12 ✅ |
+| 11 | [Time series regression models](ch11_regression.py) | [ipynb](notebooks/ch11_regression.ipynb) | [do](stata/ch11.do) | 12 ✅ · 1 ⚠️ |
+| 12 | [Models of heteroscedasticity (GARCH)](ch12_garch.py) | [ipynb](notebooks/ch12_garch.ipynb) | [do](stata/ch12.do) | 19 ✅ · 1 ⚠️ · 3 ❌ |
+| 13 | [Introduction to spectral analysis](ch13_spectral.py) | [ipynb](notebooks/ch13_spectral.ipynb) | [do](stata/ch13.do) | 9/9 ✅ |
+| 14 | [Estimating the spectrum](ch14_spectral_estimation.py) | [ipynb](notebooks/ch14_spectral_estimation.ipynb) | [do](stata/ch14.do) | 18/18 ✅ |
+| 15 | [Threshold models](ch15_threshold.py) | [ipynb](notebooks/ch15_threshold.ipynb) | [do](stata/ch15.do) | 8/8 ✅ |
 
 What the differences are:
 
-- ❌ `ex12_30_m2`: **StatsPAI difference** — `sp.garch` keeps the ARCH and
-  GARCH coefficients non-negative. The GARCH(1,2) of the CREF returns stops
-  on that boundary (α₁ = 3e-14, log likelihood −481.8297, with a warning);
-  Stata's unconstrained maximum has α₁ = −0.0045 (−481.8246).
-- ❌ `ex12_23_g22`: **not identified** — a GARCH(2,2) fitted to a simulated
-  GARCH(1,1). `sp.garch` stops with β₂ = 0 on the boundary; Stata's `arch`
-  reports a non-concave likelihood and does not converge in 100 iterations.
+- ❌ `ex12_23_g22`, `ex12_23_g22_ll`: **StatsPAI problem** — a GARCH(2,2)
+  fitted to a simulated GARCH(1,1), close to not identified. Fitted like
+  Stata's `arch`, without sign restrictions (`constraints="positive_variance"`),
+  `sp.garch` stops at a local maximum: log likelihood −475.169 (β₁ = 1.662,
+  β₂ = −0.723). Stata (BFGS, then Newton–Raphson) converges to −467.837
+  (β₁ = −0.165, β₂ = 0.853), and `sp.garch`'s own likelihood is the same
+  there.
+- ❌ `ex12_35_hk_garch`: **Stata's standard errors are off** — the SAS
+  AR(1)–GARCH(3,1) of the Hong Kong dollar with the outlier in the mean.
+  Both programs reach the same maximum (log likelihood 1044.13033, estimates
+  within 1e-4), but the likelihood is flat (ω = 3.5e-5) and Stata's
+  numerical second derivatives give standard errors up to 25% larger, which
+  change again when Newton–Raphson is run once more from Stata's own
+  estimate. A finite-difference Hessian at Stata's estimate gives
+  `sp.garch`'s standard errors as the step shrinks.
+- ⚠️ `ex12_30_m2`: the GARCH(1,2) of the CREF returns. Same maximum (log
+  likelihood −481.8246452); α₁ = −0.00449 is close to zero, so a difference
+  of 5e-7 is 1.1e-4 relative.
+- ⚠️ `ex11_22_m2`: the boardings model with θ₁ = θ₂ = 0. Same log likelihood
+  (158.02343), estimates within 4e-6; the standard error of the MA(3)
+  coefficient differs by 1.5e-4 relative (numerical second derivatives).
 
 **Choices made in the port** (decided here, not by the book):
 
@@ -78,24 +93,36 @@ What the differences are:
   series.
 - The CREF GARCH fits have no mean, like tseries' `garch`; tseries starts the
   variance recursion differently and reports outer-product standard errors,
-  so the GARCH estimates here differ from the book's.
+  so the GARCH estimates here differ from the book's. tseries and
+  `sp.garch`'s default keep the coefficients non-negative; Stata's `arch`
+  does not. The GARCH(1,2), GARCH(2,2) and Hong Kong fits, where a
+  coefficient is negative, use `constraints="positive_variance"`, Stata's
+  rule.
+- Stata has no command for a few of the book's tools, so the do-files compute
+  them from Stata's own results: the Bartlett bands of the ACF from
+  `corrgram`, `ar()` from `pac, yw`, `BoxCox.ar` from a loop of `arima` fits,
+  the TAR with different orders in the two regimes from a loop of `regress`
+  fits, and the flat Daniell kernel in the Mata port of `spec.pgram`. The
+  theoretical ACFs and spectra come from `estat acplot` and `psdensity`
+  after an `arima` held at the book's parameters.
+- Conditional sum of squares: R's `CSS` and Stata's `arima, condition` are
+  the same estimator for the pure MA models without a mean (Chapter 7); for
+  the ARMA(1,1) with a mean they differ, and Stata's version
+  (`sp.arima(method="condition")`) is the one compared.
 
 ## Not covered
 
 - **Chapters 1, 2 and 4**: plots and simulated paths, no estimates.
-  **Chapter 5**: its only estimate is `BoxCox.ar` (no StatsPAI function).
-- **No StatsPAI function**: the extended ACF (`eacf`), best subset ARMA
-  (`armasubsets`), `ar()` with AIC order selection, conditional sum of
-  squares (`method="CSS"`), the model-based bootstrap (`arima.boot`),
-  theoretical ACFs and spectra (`ARMAacf`, `ARMAspec`), transfer-function
-  intervention models and outlier detection (`arimax`, `detectAO`,
-  `detectIO`), regressors in the GARCH mean equation, the flat Daniell
-  kernel, Tsay's test and `tlrt`, TAR models with different orders in the
-  two regimes, and TAR skeletons, simulation and forecasts.
-- **Subset ARMA** (`fixed=`; Exhibits 8.5, 11.18–11.19, 11.22): StatsPAI
-  1.47.0 cannot fit them (the next release can).
-- The Bartlett bands of the ACF (`sp.corrgram` does not return them), the
-  Monte Carlo studies of Chapters 11 and 13, and every plot.
+- **No StatsPAI function** in StatsPAI 1.48.0: best subset ARMA
+  (`armasubsets`), the model-based bootstrap (`arima.boot`),
+  transfer-function intervention models and outlier detection (`arimax`,
+  `detectAO`, `detectIO`), the threshold likelihood ratio test (`tlrt`), the
+  minimum-AIC order selection of `tar()`, and TAR skeletons, simulations and
+  forecasts.
+- **No Stata counterpart**: the extended ACF (`eacf`, Chapters 6, 11 and
+  12). StatsPAI 1.48.0 has `sp.eacf`, but there is nothing in Stata to check
+  it against.
+- The Monte Carlo studies of Chapters 11 and 13, and every plot.
 
 Each script lists what it leaves out at the top.
 

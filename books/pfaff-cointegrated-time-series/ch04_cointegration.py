@@ -34,12 +34,12 @@
 # `arima.sim` starts its AR(1) errors after a burn-in; here they start from
 # zero.
 #
-# **Not covered.** The diagnostic tests of listing 4-4 on the VAR form of
-# the VECM — the multivariate ARCH-LM test (`arch.test`), the portmanteau
-# test (`serial.test`) and the multivariate normality test
-# (`normality.test`): StatsPAI's VECM result has none of them (Stata has
-# `vecnorm`). The `ca.jo` summary objects (`class`, `slotNames`) are R
-# bookkeeping.
+# **Not covered.** Two diagnostic tests of listing 4-4 on the VAR form of
+# the VECM: the multivariate ARCH-LM test (`arch.test`) and the
+# portmanteau test (`serial.test`). StatsPAI 1.48.0 has both
+# (`.arch_test()`, and `.portmanteau()` on a VAR), but Stata has no
+# command for either to check them against. The `ca.jo` summary objects
+# (`class`, `slotNames`) are R bookkeeping.
 #
 # Original code for this chapter: [`Rcode-4-1.R`](original/inst/book-ex/Rcode-4-1.R),
 # [`Rcode-4-2.R`](original/inst/book-ex/Rcode-4-2.R),
@@ -52,7 +52,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from urca_data import sim_path
-from pffit import reg, scalars, vec_beta, vec_eq
+from pffit import reg, scalars, table_scalars, vec_beta, vec_eq
 
 # %% [markdown]
 # ## 4.1 — Spurious regression (listing 4-1)
@@ -174,3 +174,19 @@ fv = vm.fevd(10)
 fv = fv[fv.period.isin(H)]
 ex4_4_fevd = scalars(**{f"{r.shock}_{r.response}_{r.period}": r.fevd for r in fv.itertuples()})
 print(fv.pivot_table(index="period", columns=["shock", "response"], values="fevd").round(4))
+
+# %% [markdown]
+# ## 4.4b — Residual normality of the VECM (listing 4-4)
+#
+# `normality.test(vec2var(vecm, r=2))`. Stata's `vecnorm` uses the
+# residuals as they are; with the unrestricted constant of this model they
+# have mean zero, so R's centring changes nothing.
+#
+# ```stata
+# vecnorm, jbera skewness kurtosis
+# ```
+
+# %%
+nt = vm.normality_test()
+ex4_4_norm = table_scalars(nt, ["test", "equation"], ["chi2"])
+print(nt)

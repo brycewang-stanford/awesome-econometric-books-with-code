@@ -1,7 +1,7 @@
 * Becketti, Introduction to Time Series Using Stata (rev. ed.), Chapter 4 --
 * first forecasts: forecast-1.do, forecast-1a.do, and the Holt-Winters
-* forecasts of gdp-1.do and gdp-4.do. forecast-2b.do (shwinters) is not
-* exported.
+* forecasts of gdp-1.do and gdp-4.do, and the seasonal Holt-Winters forecasts
+* of forecast-2b.do.
 clear all
 do bk_setup.do
 parity_open ch04
@@ -105,6 +105,27 @@ pnum sec4_3_gdp4_parms a r(alpha) b r(beta)
 local T = r(N)
 foreach h in 1 4 8 20 40 {
     pnum sec4_3_gdp4 h`h' hw[`T'+`h']
+}
+
+* 4.2  forecast-2b.do: seasonal Holt-Winters, 52 weeks
+use "$ITSUS_DATA/currcomp", clear
+generate lcc = log(currcomp)
+generate wdate = wofd(date)
+drop if wdate==wdate[_n-1]
+tsset wdate, weekly
+tssmooth shwinters shw = lcc, forecast(104) $tight
+pnum sec4_2_shw_parms a r(alpha) b r(beta) g r(gamma)
+pnum sec4_2_shw_state s1_0 r(s1_0) s2_0 r(s2_0) level r(constant) slope r(linear) rmse r(rmse)
+local T = r(N)
+pnum sec4_2_shw t1 shw[1] t2 shw[2] tT shw[`T']
+foreach h in 1 26 52 104 {
+    pnum sec4_2_shw h`h' shw[`T'+`h']
+}
+tssmooth shwinters backtest = lcc if wdate<=tw(2000w17), forecast(500)
+pnum sec4_2_backtest_parms a r(alpha) b r(beta) g r(gamma)
+local T = r(N)
+foreach h in 1 100 250 500 {
+    pnum sec4_2_backtest h`h' backtest[`T'+`h']
 }
 
 parity_close

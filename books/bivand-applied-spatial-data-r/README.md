@@ -14,9 +14,9 @@ leukaemia tracts) and the few estimates of Chapters 4 and 7 — re-runs them
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checks
 them against Stata 18, one number at a time.
 
-**Parity with Stata: 50 of 57 results identical, 3 within 1e-2, 2 differ
-(both explained: a StatsPAI null-deviance problem and a different GM
-estimator), 2 Monte Carlo p-values within their simulation error.** Full
+**Parity with Stata (StatsPAI 1.48.0): 63 of 69 results identical, 3
+within 1e-2, 1 differs (explained: the book's GM error estimator is not
+Stata's), 2 Monte Carlo p-values within their simulation error.** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -30,8 +30,9 @@ python ch09_areal_data.py      # or open notebooks/ch09_areal_data.ipynb
 The scripts write the tables and weights matrices that the Stata reference
 runs read to `~/.cache/asdar-data/stata` (or `$ASDAR_CACHE/stata`): run a
 script before its do-file in [`stata/`](stata/) (`cd stata; stata -b do
-ch09.do`). [`asdarfit.py`](asdarfit.py) holds the small helpers: a GeoDa
-`.gal` reader, `subset.nb`, dense weights, spdep's S0/S1/S2.
+ch09.do`). [`asdarfit.py`](asdarfit.py) holds the small helpers: `subset.nb`,
+dense weights, spdep's S0/S1/S2 (the `.gal` file is read with
+`sp.read_gal`).
 
 ## Chapters
 
@@ -39,7 +40,7 @@ ch09.do`). [`asdarfit.py`](asdarfit.py) holds the small helpers: a GeoDa
 |---:|---|---|---|:-:|
 | 4 | [Import and export: the SMR of Scottish lip cancer](ch04_import_export.py) | [ipynb](notebooks/ch04_import_export.ipynb) | [do](stata/ch04.do) | 2/2 ✅ |
 | 7 | [Point patterns: the asthma logistic regressions](ch07_point_patterns.py) | [ipynb](notebooks/ch07_point_patterns.ipynb) | [do](stata/ch07.do) | 2/2 ✅ |
-| 9 | [Modelling areal data](ch09_areal_data.py) | [ipynb](notebooks/ch09_areal_data.ipynb) | [do](stata/ch09.do) | 46 ✅ · 3 ⚠️ · 2 ❌ · 2 🎲 |
+| 9 | [Modelling areal data](ch09_areal_data.py) | [ipynb](notebooks/ch09_areal_data.ipynb) | [do](stata/ch09.do) | 59 ✅ · 3 ⚠️ · 1 ❌ · 2 🎲 |
 
 Chapters 1–3, 5 and 6 (spatial classes, plotting, raster and vector
 operations, spatio-temporal classes) estimate nothing. Chapter 8
@@ -51,19 +52,16 @@ left out: it would have had no example).
 
 What the differences are:
 
-- ❌ `ex9_30b_dev`: **StatsPAI difference** — the residual deviance of the
-  Poisson GLM matches (353.3506), but `sp.glm` computes the null deviance
-  from `mean(y)` and ignores the offset `log(POP8)`: 544.146 against 428.255
-  in Stata and in R's `glm` (an intercept with the offset).
 - ❌ `ex9_27_gmerr_lambda`, ⚠️ `ex9_27_gmerr`: different estimators.
   `sp.sem_gmm` is the Kelejian–Prucha (1999) GM estimator of the book's
   `GMerrorsar` and equals it (λ = 0.19391, coefficients to 1e-6); Stata's
   `spregress, gs2sls errorlag()` is the Drukker–Prucha–Raciborski GS2SLS
-  (λ = 0.22004). StatsPAI 1.47.0 gives λ no standard error (NaN; fixed in
-  the unreleased version).
+  (λ = 0.22004). `sp.sem_gmm(method="gs2sls")` is Stata's estimator and
+  matches it (`ex9_27_gs2sls`, `ex9_27_gs2sls_lambda`).
 - ⚠️ `ex9_26_gmlag`, `ex9_26_gmlag_rho`: estimates identical; standard
   errors larger by √(n/(n−k)) = 1.009 because `sp.sar_gmm` divides σ² by
-  n − k, as the book's `stsls` does, and Stata by n.
+  n − k, as the book's `stsls` does, and Stata by n. With
+  `sig2n_k=False` they match (`ex9_26_gmlag_n`, `ex9_26_gmlag_n_rho`).
 - 🎲 `ex9_5_moran_mc`, `ex9_7_eb_moran_p`: permutation p-values; each
   program draws its own permutations.
 
@@ -71,12 +69,12 @@ How the check was made, where it needed care:
 
 | Book (R) | StatsPAI | Stata reference | Why |
 |---|---|---|---|
-| `read.gal("NY_nb.gal")` | `asdarfit.read_gal` → `sp.W(nb)` | the same weights as an edge list, `spmatrix spfrommata, normalize(none)` | StatsPAI has no `.gal` reader; Stata normalises spectrally by default |
-| `moran.test`, `sp.correlogram`, `localmoran`, `lm.morantest`, `lm.LMtests` | `sp.moran`, `sp.moran_local`, `sp.moran_residuals`, `sp.lm_tests` | Mata closed forms (Cliff–Ord moments, Anselin et al. 1996) in [`stata/asdar_setup.do`](stata/asdar_setup.do) | Stata has no Moran test on a given matrix besides `estat moran` after `regress` |
+| `read.gal("NY_nb.gal")` | `sp.read_gal(...).neighbors` → `sp.W(nb)` | the same weights as an edge list, `spmatrix spfrommata, normalize(none)` | Stata normalises spectrally by default |
+| `moran.test`, `sp.correlogram`, `localmoran`, `lm.morantest`, `lm.LMtests` | `sp.moran`, `sp.spatial_correlogram`, `sp.moran_local`, `sp.moran_residuals`, `sp.lm_tests` | Mata closed forms (Cliff–Ord moments, Anselin et al. 1996) in [`stata/asdar_setup.do`](stata/asdar_setup.do) | Stata has no Moran test on a given matrix besides `estat moran` after `regress` |
 | `localmoran` with `style="C"` | `sp.moran_local` with weights `n/S0` | Mata, spdep's scaling `n zᵢ(Wz)ᵢ / z'z` | esda scales by `n − 1`; with C weights the two agree |
-| `EBImoran.mc`, `sp.correlogram`, the constant-risk bootstrap and `I_CR` | Marshall's EB rates, lag orders by shortest path, `sp.moran` per draw | the same Poisson draws, read from CSV | StatsPAI has no EB rates, correlogram or constant-risk local Moran |
+| `EBImoran.mc`, the constant-risk bootstrap and `I_CR` | Marshall's EB rates, `sp.moran` per draw | the same Poisson draws, read from CSV | StatsPAI has no EB rates or constant-risk local Moran |
 | `vcovHC(type="HC4")` | `sp.regress(robust="hc4")` | Mata HC4 posted with `ereturn post` | Stata has no HC4 |
-| `spautolm`, `errorsarlm`, `lagsarlm`, `type="mixed"` | `sp.sem`, `sp.sar`, `sp.sdm` (`row_normalize=False`) | `spregress, ml`; standard errors from the analytical information matrix at Stata's estimates | Stata reports observed-information (OIM) standard errors, 1–6% away from the analytical ones the book and StatsPAI report (Stata's own are in the log) |
+| `spautolm`, `errorsarlm`, `lagsarlm`, `type="mixed"` | `sp.sem`, `sp.sar`, `sp.sdm` (`row_normalize=False`) | `spregress, ml`; standard errors from the analytical information matrix at Stata's estimates | Stata reports observed-information (OIM) standard errors, 1–6% away from the analytical ones the book and StatsPAI report; the `_oim` examples fit with `vce="oim"` and match Stata's own |
 | `errorsarlm(etype="emixed")` | `sp.sdem` | `spregress, ml errorlag() ivarlag()` | `sp.sdem` reports OIM standard errors, as Stata; the book's λ s.e. is the analytical 0.0875 (StatsPAI and Stata 0.0922) |
 | `bptest.Sarlm` | `n·R²` of the squared lag-model residuals on X, `sp.regress` | Mata | no StatsPAI function |
 
@@ -86,10 +84,10 @@ own, so the deterministic results reproduce the printed values (for example
 examples that draw random numbers (the simulated variables on Syracuse,
 permutation and bootstrap tests) use NumPy draws that Stata reads from CSV.
 The book's `spautolm` reports λ's standard error from a numerical Hessian
-(0.0172, as Stata's OIM); `sp.sem` and `errorsarlm` report the analytical
-0.0162.
+(0.0172, as Stata's OIM and `sp.sem(vce="oim")`); `sp.sem` and `errorsarlm`
+report the analytical 0.0162 by default.
 
-Not covered (no StatsPAI counterpart; listed in the notes on StatsPAI):
+Not covered (no StatsPAI counterpart, or no Stata reference where noted):
 the weighted SAR, CAR and SMA models of `spautolm`; the APLE statistic;
 saddlepoint and exact Moran tests; the GAMs with `s(x, y)`; McSpatial's
 `sarml` and `qregspiv`; `MCMCsamp`; `pgirmess::correlog`; the
@@ -97,7 +95,8 @@ empirical-Bayes smooth of Chapter 4 (`DCluster::empbaysmooth`; the SMR and
 the Poisson probability map are NumPy/SciPy, as StatsPAI has no
 disease-mapping function); the point-pattern methods of Chapter 7 (K and G
 functions, envelopes, kernel intensity and relative risk, `ppm`,
-`splancs::tribble`); all maps and plots. Chapter 7's second logit
+`splancs::tribble`: Stata 18 has none of them, and StatsPAI 1.48.0's
+`sp.ripley` has no edge correction); all maps and plots. Chapter 7's second logit
 (`ex7_2b_glm_param`) is not in the book: it is the parametric part of the
 book's GAM without `s(x1, x2)`, a check of the covariate recodes.
 

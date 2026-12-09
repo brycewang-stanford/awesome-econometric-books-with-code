@@ -18,8 +18,10 @@
 #
 # Left out: `eregress` (multivalued endogenous treatment), the synthetic
 # control example (`synth`'s nested predictor-weight optimization differs from
-# `sp.synth`'s; see the Mixtape folder for synthetic control), `ivqte`,
-# `cdeco` and graphs. Random draws (the simulated RD data, the fuzzy
+# `sp.synth`'s; see the Mixtape folder for synthetic control), the
+# conditional IV quantile effects of `ivqte, aai` (StatsPAI 1.48.0 has no
+# Abadie–Angrist–Imbens estimator), `cdeco` (not installed from its author's
+# site) and graphs. Random draws (the simulated RD data, the fuzzy
 # treatment and the 2,000-row subsample) are shared with Stata through
 # `mus_data.py`.
 #
@@ -162,3 +164,30 @@ sen["dtreat"] = (sen.margin > 0).astype(float)
 sen.loc[(u.u1.to_numpy() < 0.1) & (sen.margin < 0).to_numpy(), "dtreat"] = 1.0
 sen.loc[(u.u2.to_numpy() < 0.4) & (sen.margin > 0).to_numpy(), "dtreat"] = 0.0
 sec25_7_fuzzy = rd(sp.rdrobust(sen, y="vote", x="margin", c=0, fuzzy="dtreat"))
+
+# %% [markdown]
+# ## 25.12 — Unconditional quantile treatment effects
+#
+# ```stata
+# ivqte ltotexp (suppins), dummy(white female) continuous(totchr age) ///
+#    quantile(0.25(0.25)0.75) variance trim(0.1)
+# ```
+# Firpo's (2007) estimator with a logit propensity score; `trim_method="drop"`
+# drops the observations whose score lies outside [0.1, 0.9], as `ivqte,
+# trim()` does.
+
+# %%
+meps = read_data("mus203mepsmedexp").dropna(subset=["ltotexp"])
+uq = sp.qte(meps, y="ltotexp", treatment="suppins", quantiles=[0.25, 0.5, 0.75], method="firpo_qte",
+            controls=["totchr", "age", "white", "female"], trim=0.1, trim_method="drop", se="analytic")
+print(uq.detail)
+qn = ["Quantile_1", "Quantile_2", "Quantile_3"]
+sec25_12_uqte = Fit(pd.Series(uq.detail.qte.to_numpy(), index=qn), pd.Series(uq.detail.se.to_numpy(), index=qn),
+                    nobs=len(meps))
+
+# %%
+PARITY_NOTES = {
+    "sec25_12_uqte": "the effects are identical; the analytic standard errors treat the estimated propensity "
+                     "score as known and are 5-7% below ivqte's (0.0699 against 0.0748 at the first "
+                     "quartile)",
+}

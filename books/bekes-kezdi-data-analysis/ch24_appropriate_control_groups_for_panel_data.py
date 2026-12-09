@@ -239,6 +239,22 @@ gap_reg = wide[1] - wide[w_reg.index].mul(w_reg, axis=1).sum(axis=1)
 ex24_5_synth_reg_fit = scalars(rmspe=float(np.sqrt((gap_reg.loc[2004:2009] ** 2).mean())))
 print(pd.Series(ex24_5_synth_reg_fit.params), w_reg[w_reg > 1e-4].round(3).to_dict())
 
+# %% [markdown]
+# Not in the book either: V fixed by hand, equal weights on the eleven
+# predictors (Stata `customV()`, `custom_v=` in `sp.synth`; both scale the
+# predictors by their standard deviation first). With V given, the donor
+# weights solve a quadratic program and there is no search to stop early.
+
+# %%
+# Stata: synth ..., customV(1 1 1 1 1 1 1 1 1 1 1)
+syn_cv = sp.synth(syn_data, outcome="gdptb_us", unit="ccode", time="year", treated_unit=1, treatment_time=2010,
+                  special_predictors=predictors, custom_v=[1.0] * len(predictors), placebo=False)
+w_cv = syn_cv.model_info["weights"].set_index("unit")["weight"]
+ex24_6_synth_cv_w = scalars(**{f"w{int(u)}": w_cv.round(3).get(u, 0.0) for u in range(2, 24)})
+gap_cv = wide[1] - wide[w_cv.index].mul(w_cv, axis=1).sum(axis=1)
+ex24_6_synth_cv_fit = scalars(rmspe=float(np.sqrt((gap_cv.loc[2004:2009] ** 2).mean())))
+print(pd.Series(ex24_6_synth_cv_fit.params), w_cv[w_cv > 1e-4].round(3).to_dict())
+
 # %%
 _NESTED = ("`synth ..., nested` is a numerical search over the predictor weights V and stops at a "
            "local optimum: its donor weights (Togo 0.537, Cameroon 0.193, Burundi 0.178, Nicaragua 0.078, "

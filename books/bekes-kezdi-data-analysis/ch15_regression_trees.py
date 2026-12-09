@@ -20,10 +20,12 @@
 #
 # **What is ported.** The sample, the training/test split and the three
 # linear regressions the trees are compared with (their test-set RMSE).
-# **What is not.** The regression trees (`rpart`) and the lowess benchmark:
-# StatsPAI has neither a CART nor a lowess estimator, and Stata has no
-# built-in CART to check one against. The tree results of the book are not
-# reproduced here.
+# **What is not.** The regression trees (`rpart`) and the loess benchmark.
+# StatsPAI has no CART, and Stata has no built-in CART to check one
+# against. The benchmark is R's `loess` (local quadratic fits on a span
+# of 0.75, interpolated from a k-d tree), which is not `lowess`:
+# `sp.lowess` implements Stata's and R's `lowess`, and Stata has no
+# `loess`. The tree results of the book are not reproduced here.
 #
 # The split is random (R's `set.seed(20180122)`); it is drawn once in
 # `bk_sim.py` and shared with Stata, so the RMSEs differ from the book's.

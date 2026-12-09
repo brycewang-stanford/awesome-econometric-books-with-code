@@ -23,6 +23,7 @@
 # | `stats.spearmanr(x, y)` | `sp.spearman` | `spearman` |
 # | `stats.kendalltau(x, y)` | `sp.ktau` | `ktau` |
 # | `stats.linregress(x, y)` | `sp.regress("y ~ x")` | `regress` |
+# | `stats.kstest(x, 'norm')`, `kstest(x, 'gamma', (2,))` | `sp.ksmirnov(cdf=...)` | `ksmirnov x = normal(x)`, `ksmirnov g = gammap(2, g)` |
 #
 # The notes draw their data with `randn` and no seed, so their printed
 # numbers cannot be reproduced. Here the draws come from NumPy's
@@ -39,15 +40,16 @@
 # `spearmanr` and `sp.spearman` take the p-value from the t distribution,
 # Stata's `r(p_tdist)`; Stata 18 prints `r(p)`, from a beta distribution
 # fitted to four moments (0.5504 here, against 0.5563).
+# `stats.kstest` gives the exact p-value of the one-sample
+# Kolmogorov-Smirnov statistic for n = 100; Stata's `ksmirnov` and
+# `sp.ksmirnov` give the large-sample one (`sp.ksmirnov(exact=True)` adds the
+# exact p-value, printed beside it).
 #
 # **Not covered.**
 # * §19.2, the distribution objects of `scipy.stats` (pdf, cdf, ppf,
 #   moments of the gamma distribution) and `gamma.fit`: no StatsPAI
 #   counterpart (functions of distributions, maximum likelihood fits of a
 #   univariate distribution).
-# * §19.4, `stats.kstest`, the one-sample Kolmogorov-Smirnov test against
-#   the normal and the gamma distribution: `sp.ksmirnov` is the two-sample
-#   test only (Stata `ksmirnov x = normal(x)`).
 # * `histogram`, `stats.mode`, `corrcoef` of a whole matrix: NumPy
 #   bookkeeping.
 #
@@ -140,3 +142,30 @@ kt
 sec19_3_linregress = slope
 sec19_3_linregress_fit = scalars(r2=slope.r2, p=slope.pvalues["x10"])
 slope.summary()
+
+# %% [markdown]
+# ## 19.4 — One-sample Kolmogorov-Smirnov tests against the normal and the Gamma(2) distribution
+#
+# ```python
+# x = randn(100)
+# stat, pval = kstest(x, 'norm')
+# x = gamma.rvs(2, size = 100)
+# kstest(x, 'gamma', (2,)) # (2,) contains the shape parameter
+# ```
+#
+# The one-sided rows are D⁺ (the sample's distribution function above the
+# stated one) and D⁻ (below it, negative), as Stata prints them.
+
+# %%
+from scipy import stats
+
+for name, col, cdf in [("normal", "x100", "normal"), ("gamma", "g100", stats.gamma(2))]:
+    ks = sp.ksmirnov(d[[col]].dropna(), col, cdf=cdf, exact=True)
+    tab = ks.table
+    globals()[f"sec19_4_ks_{name}"] = scalars(
+        D=tab.loc["combined", "D"], p=tab.loc["combined", "pvalue"],
+        D_plus=tab.loc[col, "D"], p_plus=tab.loc[col, "pvalue"],
+        D_minus=tab.loc["Cumulative", "D"], p_minus=tab.loc["Cumulative", "pvalue"])
+    print(f"{name}: D = {ks.statistic:.6f}, large-sample p = {tab.loc['combined', 'pvalue']:.6f}, "
+          f"exact p = {ks.estimates['p_exact']:.6f}")
+sec19_4_ks_normal, sec19_4_ks_gamma

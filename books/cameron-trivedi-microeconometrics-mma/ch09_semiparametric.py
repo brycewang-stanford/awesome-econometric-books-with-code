@@ -19,10 +19,11 @@
 #
 # The chapter is mostly figures. They are compared through their numbers:
 # the densities and regression curves on fixed grids. The book smooths with
-# Stata's `lowess` (and the user-written `knnreg` and `kernreg`); StatsPAI
-# has no lowess or k-nearest-neighbour smoother, so the regressions are
-# compared as local-constant (Nadaraya–Watson) and local-linear `lpoly` fits
-# (`sp.lpoly`), which is what `kernreg` computes.
+# Stata's `lowess` (`sp.lowess`, StatsPAI 1.48.0), with the centred k-nearest
+# neighbour running mean `lowess, mean noweight`, and with the user-written
+# `knnreg` and `kernreg`; `kernreg` is compared as local-constant
+# (Nadaraya–Watson) and local-linear `lpoly` fits (`sp.lpoly`). `knnreg` is
+# the same running mean without the end points and is not repeated.
 #
 # Original code for this chapter: [`mma09p1np.do`](original/mma09p1np.do),
 # [`mma09p2npmore.do`](original/mma09p2npmore.do) and
@@ -83,6 +84,35 @@ print(pd.DataFrame({"local constant": sec9_4_lpoly_deg0.params.values,
                     "local linear": sec9_4_lpoly_deg1.params.values}, index=eg).round(4))
 
 # %% [markdown]
+# ## 9.4 Figure 9.3 — lowess with bandwidths 0.8, 0.4 and 0.1, and the centred kNN
+#
+# ```stata
+# lowess lnhwage educatn, bwidth(0.8)      // also 0.4 and 0.1
+# lowess lnhwage educatn, bwidth(0.3) mean noweight     // centred kNN running mean
+# ```
+# Schooling takes 14 values among 177 people. Lowess uses neighbourhoods of
+# a fixed number of points, so with ties the fit at a point depends on the
+# row order; both programs sort by schooling, then by the person's ids.
+# The fit at each person is compared. With bandwidth 0.1 the window of 63
+# people holds a single schooling value: Stata's running line is missing
+# there and `sp.lowess` returns the window mean, so those points are left
+# out on both sides.
+
+# %%
+ws = w.sort_values(["educatn", "intnum", "persnum"])
+xs = ws["educatn"].to_numpy()
+for tag, bwl in (("08", 0.8), ("04", 0.4), ("01", 0.1)):
+    v = pd.Series(np.asarray(sp.lowess(ws, "lnhwage", "educatn", bwidth=bwl).fitted, float),
+                  index=[f"m{i}" for i in range(1, n + 1)])
+    # rows whose window (i - k .. i + k, k = floor((N bwidth - 0.5) / 2)) holds one x value
+    k = int(np.floor((n * bwl - 0.5) / 2))
+    flat = np.array([np.ptp(xs[max(0, i - k):i + k + 1]) == 0 for i in range(n)])
+    globals()[f"sec9_4_lowess_bw{tag}"] = Fit(v[~flat], pd.Series(0.0, index=v.index[~flat]))
+v = np.asarray(sp.lowess(ws, "lnhwage", "educatn", bwidth=0.3, mean=True, noweight=True).fitted, float)
+sec9_4_knn = Fit(pd.Series(v, index=[f"m{i}" for i in range(1, n + 1)]),
+                 pd.Series(0.0, index=[f"m{i}" for i in range(1, n + 1)]))
+
+# %% [markdown]
 # ## 9.4–9.5 — generated data: cubic regression, moving average and kernel regression
 #
 # $y = 150 + 6.5x - 0.15x^2 + 0.001x^3 + u$, $x = 1, \dots, 100$.
@@ -108,21 +138,3 @@ for k, kname in [("rectangle", "uniform"), ("epan2", "epanechnikov")]:
 print(pd.DataFrame({k: globals()[k].params.values for k in
                     ["sec9_5_lpoly_rectangle_deg0", "sec9_5_lpoly_rectangle_deg1", "sec9_5_lpoly_epan2_deg1"]},
                    index=xg).round(3))
-
-# %% [markdown]
-# The uniform-kernel fits differ from Stata's at grid points whose distance
-# to some $x$ is exactly the bandwidth (here $x$ is an integer, the grid
-# points are multiples of 10 and $h = 12$): Stata's `rectangle` kernel is
-# $1/2$ for $|z| < 1$, `sp.lpoly`'s `"uniform"` for $|z| \le 1$, so the
-# observations at $x = g \pm 12$ enter StatsPAI's average and not Stata's.
-
-# %%
-x, yv = g.x.to_numpy(), g.y.to_numpy()
-print("local mean at x = 10, |z| < 1:", yv[np.abs(x - 10) / 12 < 1].mean(),
-      " |z| <= 1:", yv[np.abs(x - 10) / 12 <= 1].mean())
-
-PARITY_NOTES = {
-    "sec9_5_lpoly_rectangle_deg0": "StatsPAI's uniform kernel includes |z| = 1, Stata's rectangle kernel "
-                                   "does not; with integer x and h = 12 the points x = g ± 12 tie",
-    "sec9_5_lpoly_rectangle_deg1": "same boundary convention of the uniform kernel as the local constant fit",
-}

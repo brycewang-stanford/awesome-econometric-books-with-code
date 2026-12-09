@@ -20,9 +20,7 @@
 # `sp.qreg` has Stata's `qreg` standard errors (`vce="iid"` and
 # `vce="robust"`) and those of Santos Silva's `qreg2` (`vce="kernel"`, or
 # `"cluster"`). Left out: bootstrap standard errors (`bsqreg`, `sqreg`) and
-# the graphs (`qplot`, `grqreg`). The intercept-only quantile regressions
-# are also left out: `sp.qreg` stops with an `IndexError` when the formula
-# has no regressor.
+# the graphs (`qplot`, `grqreg`).
 #
 # Original code for this chapter:
 # [`mus215quantile.do`](original/mus215quantile.do)
@@ -50,7 +48,8 @@ def qfit(r):
 
 
 sec15_2_summ = summ(meps, ["ltotexp"] + xv)
-sec15_2_centile = float(np.percentile(meps.ltotexp, 25, method="weibull"))     # centile
+sec15_2_centile = float(np.ravel(sp.sample_quantile(meps.ltotexp, 0.25, type=6))[0])    # Stata's centile is type 6
+sec15_2_q25_cons = qfit(sp.qreg(meps, "ltotexp ~ 1", quantile=0.25))           # qreg ltotexp, quantile(.25)
 q25 = sp.qreg(meps, f, quantile=0.25)
 sec15_2_q25 = qfit(q25)
 b = sec15_2_q25.params
@@ -118,8 +117,8 @@ print(sec15_6_qte.params)
 
 # %%
 PARITY_NOTES = {
-    "sec15_4_levels_cluster": "the median regression in levels has several solutions (Stata notes "
-                              "'alternate solutions exist'): both programs' coefficients give the same "
-                              "check-function loss, 8,034,399.472; constant and white differ, and the "
-                              "standard errors follow the solution chosen",
+    "sec15_4_levels_cluster": "the median regression in levels has several solutions (both Stata and "
+                              "sp.qreg warn 'alternate solutions exist'): both programs' coefficients give "
+                              "the same check-function loss, 8,034,399.472; constant and white differ, and "
+                              "the standard errors follow the solution chosen",
 }

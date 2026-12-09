@@ -61,6 +61,14 @@ ssload varve
 generate double lv = log(varve)
 pacf sec5_1_acf lv 100
 
+* Examples 5.1 and 5.2 -- ARFIMA(0,d,0) and ARFIMA(0,d,1) for the log varves (exact ML)
+arfima lv
+pall ex5_1
+pnum ex5_1_ll ll e(ll)
+arfima lv, ma(1)
+pall ex5_2
+pnum ex5_2_ll ll e(ll)
+
 * Example 5.3 -- the log-periodogram regression (mvspec(lv, fast=FALSE, demean=TRUE))
 pspec lv, id(ex5_3) demean nofast noexport
 preserve
@@ -119,6 +127,21 @@ regress d L.d L2.d L3.d L4.d if L.d < .05
 pex ex5_9_low
 regress d L.d L2.d L3.d L4.d if L.d >= .05 & !missing(L.d)
 pex ex5_9_high
+* uTAR: the threshold of L.d by least squares (10% trimming), then each regime
+forvalues k = 1/4 {
+    generate double L`k' = L`k'.d
+}
+preserve
+keep if !missing(L4)
+threshold d, threshvar(L1) regionvars(L1 L2 L3 L4)
+matrix T = e(thresholds)
+scalar thr = T[1,2]
+pnum ex5_9_tar threshold thr ssr e(ssr)
+regress d L1 L2 L3 L4 if L1 <= thr
+pex ex5_9_tar_low
+regress d L1 L2 L3 L4 if L1 > thr
+pex ex5_9_tar_high
+restore
 
 * Examples 5.10 and 5.11 -- VAR(1), lag selection, VAR(2) and forecasts
 ssload mort

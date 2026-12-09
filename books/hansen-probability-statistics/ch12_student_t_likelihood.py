@@ -19,13 +19,14 @@
 # 0.500), and takes three Newton steps with the analytic gradient and
 # Hessian. Do-file [`stata/ch12.do`](stata/ch12.do).
 #
-# StatsPAI has no general maximum-likelihood routine. The book's grid search
-# and Newton steps are written in NumPy (and in Mata on the Stata side). The
-# maximum likelihood estimate is then obtained two ways: by Newton's method
-# to convergence with standard errors from the inverse Hessian, compared
-# with Stata's `mlexp`; and as the just-identified GMM problem whose moments
-# are the two scores, with `sp.gmm` (robust standard errors), compared with
-# Stata's `gmm` on the same moments.
+# The book's grid search and Newton steps are written in NumPy (and in Mata
+# on the Stata side). The maximum likelihood estimate is then obtained two
+# ways: with StatsPAI 1.48.0's `sp.mle` (the analogue of `mlexp`; the
+# per-observation log likelihood, the analytic scores, standard errors from
+# the observed information), compared with Stata's `mlexp`; and as the
+# just-identified GMM problem whose moments are the two scores, with
+# `sp.gmm` (robust standard errors), compared with Stata's `gmm` on the same
+# moments.
 #
 # Original code for this chapter: the figure programs
 # [`figure12_*.R`](original/) ([sources and licence](original/README.md)).
@@ -118,14 +119,26 @@ print(ex12_4_grid.params, ex12_4_newton.params, sep="\n")
 # ```
 
 # %%
-b = x3.copy()
-for _ in range(50):
-    step = np.linalg.solve(hess(b), grad(b))
-    b = b - step
-    if np.max(np.abs(step)) < 1e-14:
-        break
-ex12_4_mle = est(["r", "v"], b, np.sqrt(np.diag(np.linalg.inv(hess(b)))))
-print(ex12_4_mle.params.values, ex12_4_mle.std_errors.values)
+def scores(theta, data):
+    r, v = theta
+    y2 = data["y"].to_numpy() ** 2
+    q = 1 + y2 / (v * r)
+    sr = -1 / (2 * r) + 0.5 * digamma((r + 1) / 2) - 0.5 * digamma(r / 2) - 0.5 * np.log(q) \
+        + ((r + 1) / 2) * (y2 / (v * r ** 2)) / q
+    sv = -1 / (2 * v) + ((r + 1) / 2) * (y2 / (v ** 2 * r)) / q
+    return np.column_stack([sr, sv])
+
+
+def loglik(theta, data):
+    r, v = theta
+    y2 = data["y"].to_numpy() ** 2
+    return gammaln((r + 1) / 2) - gammaln(r / 2) - 0.5 * np.log(np.pi * v * r) \
+        - ((r + 1) / 2) * np.log(1 + y2 / (v * r))
+
+
+m = sp.mle(loglik, {"r": 4.0, "v": 0.2}, data=hisp, gradient=scores)
+ex12_4_mle = est(["r", "v"], m.params, m.std_errors)
+print(m.params.values, m.std_errors.values)
 
 # %% [markdown]
 # ## The same estimate as a GMM problem in the scores
@@ -138,16 +151,6 @@ print(ex12_4_mle.params.values, ex12_4_mle.std_errors.values)
 # ```
 
 # %%
-def scores(theta, data):
-    r, v = theta
-    y2 = data["y"].to_numpy() ** 2
-    q = 1 + y2 / (v * r)
-    sr = -1 / (2 * r) + 0.5 * digamma((r + 1) / 2) - 0.5 * digamma(r / 2) - 0.5 * np.log(q) \
-        + ((r + 1) / 2) * (y2 / (v * r ** 2)) / q
-    sv = -1 / (2 * v) + ((r + 1) / 2) * (y2 / (v ** 2 * r)) / q
-    return np.column_stack([sr, sv])
-
-
 g = sp.gmm(scores, x3, data=hisp, method="onestep", se="robust", param_names=["r", "v"])
 ex12_4_gmm = est(["r", "v"], g.params, g.std_errors)
 print(g.params.values, g.std_errors.values)

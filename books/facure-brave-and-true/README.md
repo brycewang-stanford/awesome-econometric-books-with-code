@@ -11,7 +11,7 @@ that computes an estimate, a test or a number is redone with
 against Stata 18, one number at a time: Part I (chapters 1–16), Part II
 (chapters 17–25) and the five appendix notebooks, numbered 26–30 here.
 
-**Parity with Stata: 200 of 204 results identical, 4 within 1e-2.** Compared: coefficients, standard errors
+**Parity with Stata (StatsPAI 1.48.0): 201 of 204 results identical, 3 within 1e-2.** Compared: coefficients, standard errors
 and N of every regression, t-tests and means, IV and LATE estimates,
 matching, IPW and doubly robust estimators, fixed effects, synthetic
 control weights and gaps, RD fits, DiD and SDID estimates and weights,
@@ -25,7 +25,6 @@ None of the differences is a wrong number in StatsPAI:
 | `sp.aipw` standard error from the influence function, `teffects aipw` from M-estimation (2e-4) | 1 ⚠️ | Chapter 12 |
 | Nearest-neighbour RD standard errors follow rdrobust 4.0.0 (R gives StatsPAI's numbers to 1e-11), Stata has rdrobust 11.1.1 | 1 ⚠️ | Chapter 16 |
 | `sp.dml` regresses residual on residual without an intercept (HC0), `ddml` with one (HC1): 1e-4 | 1 ⚠️ | Chapter 22 |
-| An effect that is exactly 0: `regress` gives 0, the closed-form slope −1e-16 | 1 ⚠️ | Chapter 23 |
 
 ## Run it
 
@@ -74,7 +73,7 @@ in [`original/`](original/).
 | 20 | [Plug-and-play estimators (transformed outcome)](ch20_plug_and_play_estimators.py) | [ipynb](notebooks/ch20_plug_and_play_estimators.ipynb) | [do](stata/ch20.do) | 12/12 ✅ |
 | 21 | [Meta learners (S, T, X)](ch21_meta_learners.py) | [ipynb](notebooks/ch21_meta_learners.ipynb) | [do](stata/ch21.do) | 8/8 ✅ |
 | 22 | [Debiased/orthogonal machine learning](ch22_debiased_orthogonal_ml.py) | [ipynb](notebooks/ch22_debiased_orthogonal_ml.ipynb) | [do](stata/ch22.do) | 8 ✅ · 1 ⚠️ |
-| 23 | [Effect heterogeneity and nonlinearity](ch23_effect_heterogeneity_nonlinearity.py) | [ipynb](notebooks/ch23_effect_heterogeneity_nonlinearity.ipynb) | [do](stata/ch23.do) | 19 ✅ · 1 ⚠️ |
+| 23 | [Effect heterogeneity and nonlinearity](ch23_effect_heterogeneity_nonlinearity.py) | [ipynb](notebooks/ch23_effect_heterogeneity_nonlinearity.ipynb) | [do](stata/ch23.do) | 20/20 ✅ |
 | 24 | [The difference-in-differences saga (staggered adoption)](ch24_diff_in_diff_saga.py) | [ipynb](notebooks/ch24_diff_in_diff_saga.ipynb) | [do](stata/ch24.do) | 9/9 ✅ |
 | 25 | [Synthetic difference-in-differences](ch25_synthetic_diff_in_diff.py) | [ipynb](notebooks/ch25_synthetic_diff_in_diff.ipynb) | [do](stata/ch25.do) | 8/8 ✅ |
 | 26 | [Appendix: debiasing with orthogonalization](ch26_debiasing_with_orthogonalization.py) | [ipynb](notebooks/ch26_debiasing_with_orthogonalization.ipynb) | [do](stata/ch26.do) | 5/5 ✅ |
@@ -151,9 +150,9 @@ Not compared, and why:
 |---|---|---|---|
 | `smf.ols` | `sp.regress` | `regress` | `C()` terms come first in StatsPAI, so the Stata varlist lists `i.` terms first |
 | `smf.wls(weights=)` | `sp.regress(weights=)` | `regress [aweight=]` | |
-| `IV2SLS(...).fit()` | `sp.ivreg(robust="hc0")` | `ivregress 2sls, vce(robust)` | StatsPAI lists the endogenous regressor last (`endoglast.ado`) |
+| `IV2SLS(...).fit()` | `sp.ivreg(robust="hc0")` | `ivregress 2sls, vce(robust)` | StatsPAI 1.48.0 lists the instrumented regressor after the constant; the script and `endoglast.ado` put it last on both sides |
 | `PanelOLS(entity_effects=True)` | `sp.panel(method="fe", cluster=)` | `xtreg, fe vce(cluster)` | |
-| `PanelOLS(entity_effects, time_effects)` | `sp.feols("y ~ x \| nr + year", vcov={"CL": "nr+year"})` | `reghdfe, absorb() vce(cluster nr year)` | `vcov="twoway"` needs pyfixest |
+| `PanelOLS(entity_effects, time_effects)` | `sp.feols("y ~ x \| nr + year", vcov="twoway")` | `reghdfe, absorb() vce(cluster nr year)` | clusters by both absorbed effects, as `vcov={"CL": "nr+year"}` |
 | hand-written matching | `sp.match(method="nnmatch", bias_adjust=)` | `teffects nnmatch` | |
 | hand-written IPW | `sp.ipw(normalize=False)`; `normalize=True, se_method="sandwich"` | `teffects ipw` | |
 | `doubly_robust()` | `sp.aipw(cross_fit=False, trim=0)` | `teffects aipw` | |

@@ -22,20 +22,22 @@
 # | `Acf(x, lag.max = 40)` / `corrgram x, lags(40)` | `sp.corrgram(x, lags=40)` |
 # | `newey y x, lag(4)` | `sp.regress("y ~ x", robust="hac", hac_lags=4, hac_small=True)` |
 # | `linearHypothesis(m, c(...), vcov = ...)` / `test (_cons = 0) (x = 1)` | `sp.test(m, ["Intercept = 0", "x = 1"])` |
-# | truncated-kernel $\hat S$ with 4 lags (Mata) | `sp.lrvar(x_t e_t, kernel="truncated", bandwidth=4, demean=False)` |
+# | truncated-kernel $\hat S$ with 4 lags (Mata) | `sp.regress(..., robust="hac", hac_kernel="truncated", hac_lags=4)` |
 #
 # **Variables.** $s$, $f$ and $s30$ are 100 times the logs of the spot
 # rate, the 30-day forward rate and the spot rate 30 days later (so the
 # differences are in percent). Under the null the forecast error
 # $s30 - f$ of weekly data on a 30-day horizon is MA(4), so Hayashi
-# estimates $S$ with the truncated kernel and 4 lags. `sp.regress` has
-# only the Bartlett (Newey–West) kernel, which is shown for all three
-# currencies; the truncated-kernel standard errors are built from
-# `sp.lrvar` of $x_t e_t$ and the OLS sandwich (no small-sample factor).
+# estimates $S$ with the truncated kernel and 4 lags: StatsPAI 1.48.0's
+# `sp.regress(robust="hac", hac_kernel="truncated", hac_lags=4)` (no
+# small-sample factor). The Bartlett (Newey–West) standard errors are shown
+# for all three currencies as well.
 #
 # The vignette's `vcovHAC(m, lag = 4, prewhite = FALSE)` ignores `lag`
 # (it is not an argument of `vcovHAC`) and uses the quadratic-spectral
-# kernel with Andrews' bandwidth; that variant is not compared. The
+# kernel with Andrews' bandwidth; StatsPAI 1.48.0 has it as
+# `sp.regress(robust="hac", hac_kernel="qs", hac_bandwidth="andrews",
+# hac_small=True)` (`sec6_8_vig_qs`; Stata: `qshac.ado`, Mata). The
 # vignette's plain OLS regression in levels is kept as `sec6_8_vig`.
 # The plots (Figures 6.1, 6.3–6.5) are not compared.
 #
@@ -45,11 +47,10 @@
 
 # %%
 import numpy as np
-import pandas as pd
 import statspai as sp
 
 from hy_data import read
-from hyfit import acf_q, coefs, summ
+from hyfit import acf_q, summ
 
 
 def prep(name):
@@ -107,21 +108,13 @@ print(sec6_8_yen.summary())
 # Stata: Mata, the same formula
 
 # %%
-def truncated(fit, x):
-    X = np.column_stack([np.ones(len(x)), x["fp"]])
-    e = np.asarray(fit.residuals(), float)
-    S = sp.lrvar(pd.DataFrame(X * e[:, None], columns=["c", "fp"]), kernel="truncated",
-                 bandwidth=4, demean=False).lrvar
-    Sxx_inv = np.linalg.inv(X.T @ X / len(x))
-    b = fit.params[["fp", "Intercept"]].to_numpy(float)
-    V = Sxx_inv @ S @ Sxx_inv / len(x)
-    V = V[np.ix_([1, 0], [1, 0])]
-    return coefs(["fp", "_cons"], b, V, nobs=len(x))
+def truncated(x):
+    return sp.regress("ds ~ fp", data=x, robust="hac", hac_kernel="truncated", hac_lags=4)
 
 
-sec6_8_yen_trunc = truncated(sec6_8_yen, yen)
-sec6_8_dm_trunc = truncated(sec6_8_dm, dm)
-sec6_8_pound_trunc = truncated(sec6_8_pound, pound)
+sec6_8_yen_trunc = truncated(yen)
+sec6_8_dm_trunc = truncated(dm)
+sec6_8_pound_trunc = truncated(pound)
 sec6_8_yen_trunc
 
 # %% [markdown]
@@ -132,3 +125,14 @@ sec6_8_yen_trunc
 yen["dlev"] = yen["spot_30"] - yen["spot_rate"]
 yen["flev"] = yen["forward_30"] - yen["spot_rate"]
 sec6_8_vig = sp.regress("dlev ~ flev", data=yen)
+
+# %% [markdown]
+# The vignette's `coeftest(m, vcov = vcovHAC(m, lag = 4, prewhite = FALSE))`:
+# the quadratic-spectral kernel with Andrews' AR(1) bandwidth and the factor
+# n/(n − k).
+# Stata: `regress dlev flev`, then `qshac` (Mata)
+
+# %%
+sec6_8_vig_qs = sp.regress("dlev ~ flev", data=yen, robust="hac", hac_kernel="qs",
+                           hac_bandwidth="andrews", hac_small=True)
+sec6_8_vig_qs.std_errors

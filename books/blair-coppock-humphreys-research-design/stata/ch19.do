@@ -48,6 +48,19 @@ void _metasims(string scalar name)
 }
 end
 
+* Declaration 19.2: structural bargaining model, maximum likelihood (mlexp, OIM s.e.)
+import delimited using "$sim/d19_2.csv", clear asdouble
+* the equilibrium offer m = z*d + (1-z)*(1-d); start values k = 2, d = 0.5, a = 0.5 as in the book
+local llf "ln({a=.5}*betaden({k=2}*.75,{k}*.25,y) + (1-{a})*betaden({k}*(z*{d=.5}+(1-z)*(1-{d})),{k}*(1-z*{d}-(1-z)*(1-{d})),y))"
+mlexp (`llf') if sim == 1, iterate(100)
+foreach p in k d a {
+    file write pfile "ex19_2,`p'," %21.0g (_b[/`p']) "," %21.0g (_se[/`p']) _n
+}
+file write pfile "ex19_2,_N," %21.0g (e(N)) "," _n
+foreach p in k d a {
+    pdiag ex19_2_`p'_diag, cmd(mlexp (`llf')) term(/`p') inq(inq_`p')
+}
+
 * Declaration 19.3: REML and fixed-effects meta-analysis of 200 studies
 foreach t in 0 1 {
     import delimited using "$sim/d19_3_tau`t'.csv", clear asdouble

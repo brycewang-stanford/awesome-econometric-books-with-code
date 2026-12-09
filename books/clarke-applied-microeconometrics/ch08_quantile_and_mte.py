@@ -13,10 +13,16 @@
 # 2017): the propensity score, common support, a parametric MTE and a
 # policy-relevant treatment effect.
 #
-# Not ported: the extrapolation of RD effects away from the cut-off, which
-# uses `lprobust` (local polynomial point estimates with robust bias
-# correction and their covariance across evaluation points), and the
-# `mtefe` estimates; StatsPAI has neither.
+# The extrapolation of the RD effect away from the cut-off uses
+# `sp.lprobust`, nprobust's `lprobust` (local polynomial estimates with
+# robust bias-corrected standard errors and their covariance across
+# evaluation points).
+#
+# Not ported: the `mtefe` estimates. `sp.mte` fits Brinch, Mogstad and
+# Wiswall's model (every covariate interacted with the polynomial in u,
+# each treatment state fitted separately); `mtefe, polynomial(3)` fits
+# the covariates once and the polynomial by local IV, and its
+# semiparametric model has no StatsPAI counterpart either.
 #
 # Original code for this chapter: [`ch08.do`](original/ch08.do),
 # [`ch08.py`](original/ch08.py) and [`ch08.R`](original/ch08.R)
@@ -159,15 +165,16 @@ for t in (25, 50, 75):
 # %% [markdown]
 # Firpo's unconditional QTE (`sp.qte(method="firpo_qte")`): each group's
 # quantile of earnings reweighted by the inverse of a logit propensity
-# score on the covariates (the `ivqte` default: no trimming beyond 0.001,
-# global logit).
+# score on the covariates. `ivqte`'s default `trim(0.001)` drops the
+# observations whose score lies outside [0.001, 0.999]; that is
+# `trim_method="drop"` (the default `"clip"` keeps them at the bounds).
 # ```stata
 # ivqte re78 (treat), quantiles(0.25 0.5 0.75 0.8) continuous(...) dummy(...) variance
 # ```
 
 # %%
 fq = sp.qte(obs, y="re78", treatment="treat", quantiles=[0.25, 0.5, 0.75, 0.8], method="firpo_qte",
-            controls=xvars, se="analytic")
+            controls=xvars, se="analytic", trim=0.001, trim_method="drop")
 print(fq.summary())
 print(pd.DataFrame({"quantile": fq.quantiles, "QTE": fq.effects, "se": fq.se}))
 ex8_2_firpo = vec(np.asarray(fq.effects, float), "q")
@@ -196,6 +203,74 @@ ex8_3_bins = vec(f32(bins.to_numpy()), "b")
 fig, ax = plt.subplots(figsize=(6, 4))
 ax.scatter(bins.index + 1, bins, color="black")
 ax.axvline(0, color="red")
+plt.show()
+
+# %% [markdown]
+# ## Extrapolating the effect away from the cut-off
+#
+# Rural students (`sisben_area==3`) are eligible below 40.75, urban ones
+# (`sisben_area==1`) below 57.21. Among urban students below 57.21 (none
+# of them treated by the rural cut-off) the outcome's change between 40.75
+# and a point x stands in for the untreated rural outcome's change. The
+# effect at x is the rural treated outcome at x minus the rural untreated
+# outcome at 40.75 shifted by that urban change. Each piece is an
+# `lprobust` local linear estimate (MSE-optimal bandwidth per point); the
+# variance adds the robust variances and subtracts twice the covariance of
+# the two urban estimates (`covgrid`). The evaluation points are float
+# variables in Stata (`gen c1 = 50`), hence `f32`.
+# ```stata
+# gen c0 = 40.75 in 1
+# lprobust spadies_any sisben_score if sisben_area==3&sisben_score < 40.75, eval(c0)
+# gen c1 = 50 in 1
+# lprobust spadies_any sisben_score if sisben_area==3&sisben_score >= 40.75, eval(c1)
+# generate c2 = 40.75 in 1
+# replace  c2 = 50    in 2
+# lprobust spadies_any sisben_score if sisben_area==1&sisben_score < 57.21, eval(c2) covgrid bwselect("mse-dpi")
+# local effect = `mu_1_l_x'-(`mu_0_h_x'+`mu_0_l_l'-`mu_0_h_l')
+# local variance = `v_0_l_l'+`v_1_l_x'+`v_0_h_l'+`v_0_h_x'-2*`cov'
+# ```
+
+# %%
+rural_below = lv[(lv.sisben_area == 3) & (lv.sisben_score < 40.75)]
+rural_above = lv[(lv.sisben_area == 3) & (lv.sisben_score >= 40.75)]
+urban_below = lv[(lv.sisben_area == 1) & (lv.sisben_score < 57.21)]
+
+
+def extrapolate(x):
+    """lprobust pieces of the effect at x: (effect, variance, the three fits)."""
+    r0 = sp.lprobust(rural_below, "spadies_any", "sisben_score", eval_points=40.75)
+    r1 = sp.lprobust(rural_above, "spadies_any", "sisben_score", eval_points=float(f32(x)))
+    r2 = sp.lprobust(urban_below, "spadies_any", "sisben_score", eval_points=[40.75, float(f32(x))],
+                     covgrid=True, bwselect="mse-dpi")
+    mu0, mu1, mu2 = r0.table.tau_us.to_numpy(), r1.table.tau_us.to_numpy(), r2.table.tau_us.to_numpy()
+    v0, v1, v2 = r0.table.se_rb.to_numpy() ** 2, r1.table.se_rb.to_numpy() ** 2, r2.table.se_rb.to_numpy() ** 2
+    effect = mu1[0] - (mu2[1] + mu0[0] - mu2[0])
+    variance = v0[0] + v1[0] + v2[0] + v2[1] - 2 * r2.cov_rb.to_numpy()[1, 0]
+    return effect, variance, (r0, r1, r2)
+
+
+eff50, var50, (lp0, lp1, lp2) = extrapolate(50)
+print(lp0.table, lp1.table, lp2.table, sep="\n")
+ex8_3_lprobust = vec(np.concatenate([np.column_stack([r.table.h, r.table.N, r.table.tau_us, r.table.tau_bc,
+                                                      r.table.se_us, r.table.se_rb]).ravel()
+                                     for r in (lp0, lp1, lp2)]), "r")
+ex8_3_extrap50 = scalars(effect=eff50, variance=var50)
+print(f"Effect at 50: {eff50:.4f} (s.e. {np.sqrt(var50):.4f})")
+
+# %% [markdown]
+# The same at x = 41, 41.8, ..., 57 (`foreach num of numlist 41(0.8)57.2`).
+
+# %%
+grid = 41 + 0.8 * np.arange(21)
+ext = np.array([extrapolate(x)[:2] for x in grid])
+ex8_3_extrap = bse(ext[:, 0], np.sqrt(ext[:, 1]), [f"x{j}" for j in range(1, 22)])
+fig, ax = plt.subplots(figsize=(6, 4))
+ax.fill_between(grid, ext[:, 0] + norm.ppf(0.025) * np.sqrt(ext[:, 1]),
+                ext[:, 0] + norm.ppf(0.975) * np.sqrt(ext[:, 1]), color="grey", alpha=0.3)
+ax.scatter(grid, ext[:, 0], color="black")
+ax.axhline(0, color="black", linestyle="--")
+ax.set_xlabel("Running variable")
+ax.set_ylabel("Extrapolated ATT")
 plt.show()
 
 # %% [markdown]
@@ -302,9 +377,8 @@ NONUNIQUE = ("the quantile-regression linear program has more than one solution 
 PARITY_NOTES = {
     "ex8_1_qreg80": NONUNIQUE + "; the book itself drops one observation so the percentiles are unique",
     "ex8_2_sqreg": NONUNIQUE, "ex8_2_cqte": NONUNIQUE, "ex8_2_ivqte_cond75": NONUNIQUE,
-    "ex8_2_firpo": "ivqte's trim(0.001) discards the 12,032 observations whose score lies outside [0.001, 0.999] "
-                   "(4,145 remain); sp.qte clips their scores to the bounds and keeps them, so it returns about "
-                   "the raw difference in quantiles. Dropping the same observations by hand gives 4040, -1302, "
-                   "-3566, -2801 against Stata's 4005, -1367, -3634, -2864; the rest is ivqte's weighted "
-                   "quantile rule (problem report)",
+    "ex8_2_firpo": "both drop the observations whose score lies outside [0.001, 0.999] (ivqte's trim(0.001), "
+                   "sp.qte(trim_method='drop')), but the quantiles still differ: 4040, -1302, -3566, -2801 "
+                   "against Stata's 4005, -1367, -3634, -2864. ivqte shifts its inverse-probability weights "
+                   "before the weighted quantile; StatsPAI keeps the unshifted weights by design (problem report)",
 }

@@ -22,7 +22,7 @@
 # | `sandwich::vcovHC(type = "HC0" / "HC3")` | `sp.regress(robust="hc0" / "hc3")` | `vce(robust)` rescaled / `vce(hc3)` |
 # | `vcovCL(type = "HC0", cadjust = FALSE)` | `sp.regress(cluster=)` rescaled to CR0 | `vce(cluster)` rescaled |
 # | `lm(weights = cust)` | `sp.regress(weights=)` | `regress [aw=cust]` |
-# | `plm(model = "random", random.method = "walhus")` | quasi-demeaning by hand + `sp.regress` | same by hand |
+# | `plm(model = "random", random.method = "walhus")` | `sp.panel(method="re", random_method="walhus")` | quasi-demeaning by hand (no Stata command) |
 # | `pglm(family = gaussian)` (ML random effects) | `sp.mixed(method="ml")` | `xtreg, mle` |
 # | `plm(model = "random")` (Swamy–Arora) | `sp.panel(method="re")` | `xtreg, re` |
 # | `systemfit(method = "SUR", restrict.matrix =)` | Cholesky transform + `sp.cnsreg` | same + `cnsreg` |
@@ -185,20 +185,19 @@ sec6_4_wls_elec2.params
 
 # %% [markdown]
 # Random effects for the twins: Wallace and Hussain's variance components
-# from the OLS residuals (between and within), $\theta$, and GLS as OLS on
-# the quasi-demeaned data.
+# (from the OLS residuals, between and within), $\theta$, and GLS.
+# `sp.panel(random_method="walhus")` is plm's estimator; Stata has no
+# Wallace–Hussain option, so the do-file computes the components by hand
+# and runs OLS on the quasi-demeaned data, as the book does.
 
 # %%
-twins["We"] = twins.e - twins.Be
-s2iota = np.sum(twins.Be**2) / N_tw
-s2nu = np.sum(twins.We**2) / (N_tw * (T_tw - 1))
-theta = 1 - np.sqrt(s2nu / s2iota)
-sec6_4_walhus = scalars(s2iota=s2iota, s2nu=s2nu, s2eta=(s2iota - s2nu) / T_tw, theta=theta)
-qd = pd.DataFrame({"one": np.full(len(twins), 1 - theta)})
-for v in ("lnearn", "age", "age2", "educ"):
-    qd[v] = twins[v] - theta * twins.groupby("family")[v].transform("mean")
-sec6_4_gls_twins = sp.regress("lnearn ~ one + age + age2 + educ - 1", data=qd)
-sec6_4_gls_twins.params
+re_wh = sp.panel(twins, "lnearn ~ age + age2 + educ", entity="family", time="twin", method="re",
+                 random_method="walhus")
+s2eta, s2nu = re_wh.model_info["sigma_u"] ** 2, re_wh.model_info["sigma_e"] ** 2
+sec6_4_walhus = scalars(s2iota=s2nu + T_tw * s2eta, s2nu=s2nu, s2eta=s2eta, theta=re_wh.model_info["theta"])
+nm_wh = {"Intercept": "one"}
+sec6_4_gls_twins = Fit(re_wh.params.rename(nm_wh), re_wh.std_errors.rename(nm_wh), int(re_wh.nobs))
+print(re_wh.summary())
 
 # %% [markdown]
 # Maximum-likelihood random effects (`pglm(family = gaussian)`): the

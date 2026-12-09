@@ -62,6 +62,11 @@ matrix S = r(S)
 pnum sec7_5_cloglog_ic ll S[1,3] aic S[1,5] bic S[1,6]
 glm _d lhlltyes hlltyes0 shlltyes $xvars age53-age64, f(bin) l(cloglog)
 pex sec7_5_glm
+xtcloglog _d lhlltyes hlltyes0 shlltyes $xvars age53-age64, re nolog
+pex sec7_5_xtcloglog
+estat ic
+matrix S = r(S)
+pnum sec7_5_xtcloglog_aux ll S[1,3] aic S[1,5] bic S[1,6] lnsig2u _b[/lnsig2u] lnsig2u_se _se[/lnsig2u]
 
 * conditional on no health limitation at wave 1
 drop if hlltyes0 == 1
@@ -70,5 +75,10 @@ pex sec7_5_cloglog_cond
 estat ic
 matrix S = r(S)
 pnum sec7_5_cloglog_cond_ic ll S[1,3] aic S[1,5] bic S[1,6]
+xtcloglog _d lhlltyes shlltyes $xvars age53-age64, re nolog
+pex sec7_5_xtcloglog_cond
+estat ic
+matrix S = r(S)
+pnum sec7_5_xtcloglog_cond_aux ll S[1,3] aic S[1,5] bic S[1,6] lnsig2u _b[/lnsig2u] lnsig2u_se _se[/lnsig2u]
 
 parity_close

@@ -21,10 +21,11 @@
 # | `acf(x)` | `sp.corrgram(x)` | `corrgram` |
 # | `bgtest(m, order, type, fill)` | `sp.estat(m, "bgodfrey", lags=, version=, fill=)` | `estat bgodfrey` / the auxiliary regression |
 # | `dwtest(m)` | `sp.estat(m, "dwatson")` | `estat dwatson` |
-# | `vcovHAC`, `NeweyWest`, `kernHAC` | `sp.lrvar` (see `rpfit.sandwich_hac`) | `rphac.ado` (Mata) |
+# | `vcovHAC`, `NeweyWest`, `kernHAC` | `sp.regress(robust="hac", hac_kernel=, hac_bandwidth=, hac_prewhite=)` | `rphac.ado` (Mata) |
 # | `nls(...)` | `sp.nls` | `nl` |
 # | `nlWaldtest(m, "b[4]=-b[2]*b[3]")` | `sp.nlcom` (Wald χ² = (est/se)²) | `testnl` |
 # | `forecast::ets(y)` | `sp.ets(y)` | — |
+# | `HoltWinters(y, beta=FALSE, gamma=FALSE)` | `sp.tssmooth(y, s0=y[0])` | `tssmooth exponential, s0()` |
 #
 # AIC and BIC follow Stata's convention (see Chapter 6): R's are larger by
 # 2 and by `log(N)`.
@@ -39,7 +40,7 @@ import pandas as pd
 import statspai as sp
 from scipy import stats
 from rp_data import read_data
-from rpfit import Fit, sandwich_hac, scalars
+from rpfit import scalars
 
 okun = read_data("okun")
 okun["du"] = okun.u.diff()
@@ -101,16 +102,18 @@ print(sec9_3_bg_f1_fill0, sec9_3_bg_f1_fillna, sec9_3_bg_chi4_fill0, sec9_3_bg_c
 # Standard errors of the Phillips curve: the usual ones, `vcovHAC`
 # (quadratic-spectral kernel, Andrews bandwidth), `NeweyWest` (Bartlett
 # kernel, Newey–West bandwidth, VAR(1) prewhitening) and `kernHAC`
-# (quadratic-spectral, prewhitened). StatsPAI's `sp.regress(robust="hac")`
-# is Stata's `newey` with a fixed lag; the sandwich estimators are built
-# from `sp.lrvar`, which has the kernels, prewhitening and fractional
-# bandwidths (`rpfit.sandwich_hac`).
+# (quadratic-spectral, prewhitened). `sp.regress(robust="hac")` takes the
+# kernel, the bandwidth rule (`"andrews"`; `hac_lags="nw1994"` is
+# `NeweyWest(lag=NULL)`), VAR(1) prewhitening and `hac_small=True` for
+# sandwich's `adjust=TRUE`. Stata has no such options; the do-file computes
+# the three estimators in Mata (`rphac.ado`).
 
 # %%
-X = pd.DataFrame({"Intercept": 1.0, "du": d.du})
-sec9_4_vcovhac = sandwich_hac(phill, X, "vcovHAC")
-sec9_4_neweywest = sandwich_hac(phill, X, "NeweyWest")
-sec9_4_kernhac = sandwich_hac(phill, X, "kernHAC")
+sec9_4_vcovhac = sp.regress("inf ~ du", data=d, robust="hac", hac_kernel="qs",
+                            hac_bandwidth="andrews", hac_small=True)
+sec9_4_neweywest = sp.regress("inf ~ du", data=d, robust="hac", hac_lags="nw1994", hac_prewhite=1)
+sec9_4_kernhac = sp.regress("inf ~ du", data=d, robust="hac", hac_kernel="qs",
+                            hac_bandwidth="andrews", hac_prewhite=1, hac_small=True)
 print(pd.DataFrame({"Incorrect": phill.std_errors, "vcovHAC": sec9_4_vcovhac.std_errors,
                     "NeweyWest": sec9_4_neweywest.std_errors, "kernHAC": sec9_4_kernhac.std_errors}))
 
@@ -173,11 +176,25 @@ print(sec9_8_fcst.params)
 # Exponential smoothing: `forecast::ets(y)` chooses ETS(A,N,N) with
 # `alpha` = 0.380 and an initial level of 1.53. `sp.ets` gives the same
 # model and likelihood (AIC 342.87, as R). Stata has no ETS estimator, so
-# this result is not part of the Stata comparison. The book's
-# `HoltWinters(y, beta=FALSE, gamma=FALSE)` (simple exponential smoothing
-# by least squares, starting from the first observation) has no StatsPAI
-# counterpart.
+# this result is not part of the Stata comparison.
 
 # %%
 okun_ets = sp.ets(okun.g.to_numpy())
 print(okun_ets)
+
+# %% [markdown]
+# `HoltWinters(y, beta=FALSE, gamma=FALSE)` is simple exponential smoothing
+# with `alpha` chosen by least squares and the level starting at the first
+# observation; `forecast(okun.HW, 1)` is the last level. `sp.tssmooth` is
+# Stata's `tssmooth exponential` (`s0=` the first observation).
+#
+# ```r
+# okun.HW <- HoltWinters(y, beta=FALSE, gamma=FALSE)
+# okunf.HW <- forecast(okun.HW,1)
+# ```
+
+# %%
+g = okun.g.to_numpy()
+hw = sp.tssmooth(g, method="exponential", s0=g[0], forecast=1)
+sec9_8_hw = scalars(a=hw.params["alpha"], sse=hw.rss, fc1=hw.final["level"])
+print(hw.summary())

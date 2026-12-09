@@ -21,14 +21,16 @@
 # reports a constant from an extra level moment, which StatsPAI does not
 # estimate).
 #
-# **The long panel does not.** `sp.panel_fgls` differs from `xtgls` for every
-# AR(1) specification, and with `panels="correlated"` it ignores the
-# cross-sectional correlation altogether (see the notes at the end). Those
-# results are shown here and marked ❌ in the parity report: do not use them.
+# **The long panel matches, with two exceptions.** `sp.panel_fgls`
+# reproduces `xtgls`, and
+# `sp.panel(robust="driscoll-kraay", dk_lags=4, ssc="stata")` is `xtscc,
+# lag(4)`. `sp.xtpcse` reproduces `xtpcse` except with `corr(ar1)`, where it
+# does not bound each panel's AR(1) coefficient; `sp.xtregar` reproduces
+# `xtregar` except the standard error of the fixed-effects constant.
+# Hausman–Taylor is `sp.xthtaylor`.
 #
-# Left out: Hausman–Taylor (`xthtaylor`), panel-corrected standard errors
-# (`xtpcse`), `xtregar` and the second `xtabond2` / `xtdpd` specifications
-# (custom instrument sets) — StatsPAI has no counterpart.
+# Left out: the `xtdpd` and second and third `xtabond2` specifications
+# (custom instrument sets and level-equation `ivstyle()` instruments).
 #
 # Original code for this chapter:
 # [`mus209panlinext.do`](original/mus209panlinext.do)
@@ -67,6 +69,20 @@ r = sp.iv("lwage ~ exp + exp2 + (wks ~ ms)", data=psid, absorb="id", cluster="id
 print(r.summary())
 order = ["wks", "exp", "exp2"]       # xtivreg lists the instrumented variable first
 sec9_2_xtivreg = Fit(r.params[order], r.std_errors[order], nobs=int(r.nobs))
+
+# %% [markdown]
+# ## 9.3 — Hausman–Taylor estimator
+#
+# ```stata
+# xthtaylor lwage occ south smsa ind exp exp2 wks ms union fem blk ed, ///
+#     endog(exp exp2 wks ms union ed) vce(robust)
+# ```
+
+# %%
+sec9_3_ht = sp.xthtaylor("lwage ~ occ + south + smsa + ind + exp + exp2 + wks + ms + union + fem + blk + ed",
+                         data=psid, id="id", time="t", endog=["exp", "exp2", "wks", "ms", "union", "ed"],
+                         vce="robust")
+print(sec9_3_ht.summary())
 
 # %% [markdown]
 # ## 9.4 — Arellano–Bond and Blundell–Bond
@@ -127,11 +143,13 @@ print(pd.DataFrame({"b": sec9_4_ab2_x.params, "se": sec9_4_ab2_x.std_errors}))
 # xtgls lnc lnp lny lnpmin year, panels(correlated) corr(psar1)
 # xtpcse lnc lnp lny lnpmin year, corr(ind) independent nmk     // classical OLS
 # xtscc  lnc lnp lny lnpmin year, lag(4)                       // Driscoll-Kraay
+# xtpcse lnc lnp lny lnpmin year, corr(ind)                   // panel-corrected SEs
+# xtpcse lnc lnp lny lnpmin year, corr(ar1)
 # xtgls  lnc lnp lny lnpmin year, corr(ar1) panels(iid)
 # xtgls  lnc lnp lny lnpmin year, corr(ar1) panels(correlated)
 # ```
-# In `sp.panel_fgls` the names are reversed: `corr="psar1"` is a common
-# AR(1) coefficient (Stata's `ar1`) and `corr="ar1"` a panel-specific one.
+# `sp.panel_fgls` takes `xtgls`'s names: `corr="ar1"` is a common AR(1)
+# coefficient and `corr="psar1"` a panel-specific one.
 
 # %%
 cig = read_data("mus209cigar")
@@ -139,12 +157,14 @@ sec9_5_summ = summ(cig, ["lnc", "lnp", "lny", "lnpmin"])
 xv = ["lnp", "lny", "lnpmin", "year"]
 f = "lnc ~ lnp + lny + lnpmin + year"
 fg = dict(y="lnc", x=xv, id="state", time="year")
-sec9_5_gls_cpsar = sp.panel_fgls(cig, panels="correlated", corr="ar1", **fg)
+sec9_5_gls_cpsar = sp.panel_fgls(cig, panels="correlated", corr="psar1", **fg)
 sec9_5_ols_iid = sp.regress(f, data=cig)
-# no lag option: sp.panel uses its default bandwidth, not lag(4)
-sec9_5_ols_dk = sp.panel(cig, f, entity="state", time="year", method="pooled", robust="driscoll-kraay")
-sec9_5_fgls_ar1 = sp.panel_fgls(cig, panels="homoskedastic", corr="psar1", **fg)
-sec9_5_fgls_car = sp.panel_fgls(cig, panels="correlated", corr="psar1", **fg)
+dk = dict(robust="driscoll-kraay", dk_lags=4, ssc="stata")
+sec9_5_ols_dk = sp.panel(cig, f, entity="state", time="year", method="pooled", **dk)
+sec9_5_pcse_cor = sp.xtpcse(cig, "lnc", xv, "state", "year", correlation="independent")
+sec9_5_pcse_ar1 = sp.xtpcse(cig, "lnc", xv, "state", "year", correlation="ar1")
+sec9_5_fgls_ar1 = sp.panel_fgls(cig, panels="iid", corr="ar1", **fg)
+sec9_5_fgls_car = sp.panel_fgls(cig, panels="correlated", corr="ar1", **fg)
 print(pd.DataFrame({"OLS": sec9_5_ols_iid.params, "FGLS AR1": sec9_5_fgls_ar1.params}).round(4))
 
 # %% [markdown]
@@ -154,15 +174,19 @@ print(pd.DataFrame({"OLS": sec9_5_ols_iid.params, "FGLS AR1": sec9_5_fgls_ar1.pa
 # xtscc lnc lnp lny lnpmin, lag(4)
 # xtreg lnc lnp lny lnpmin, fe
 # xtreg lnc lnp lny lnpmin, re
+# xtregar lnc lnp lny lnpmin, fe
+# xtregar lnc lnp lny lnpmin, re
 # xtscc lnc lnp lny lnpmin, fe lag(4)
 # ```
 
 # %%
 f3 = "lnc ~ lnp + lny + lnpmin"
-sec9_6_ols_dk = sp.panel(cig, f3, entity="state", time="year", method="pooled", robust="driscoll-kraay")
+sec9_6_ols_dk = sp.panel(cig, f3, entity="state", time="year", method="pooled", **dk)
 sec9_6_fe = sp.panel(cig, f3, entity="state", time="year", method="fe")
 sec9_6_re = sp.panel(cig, f3, entity="state", time="year", method="re")
-sec9_6_fe_dk = sp.panel(cig, f3, entity="state", time="year", method="fe", robust="driscoll-kraay")
+sec9_6_fe_regar = sp.xtregar(cig, "lnc", ["lnp", "lny", "lnpmin"], "state", "year", method="fe")
+sec9_6_re_regar = sp.xtregar(cig, "lnc", ["lnp", "lny", "lnpmin"], "state", "year", method="re")
+sec9_6_fe_dk = sp.panel(cig, f3, entity="state", time="year", method="fe", **dk)
 print(pd.DataFrame({"FE": sec9_6_fe.params, "FE DK se": sec9_6_fe_dk.std_errors,
                     "FE iid se": sec9_6_fe.std_errors}).round(4))
 
@@ -179,14 +203,10 @@ for s, g in cig.groupby("state"):
 print(pd.DataFrame({int(s): globals()[f"sec9_7_state{int(s)}"].params for s in cig.state.unique()}).T.round(3))
 
 # %%
-_FGLS = ("sp.panel_fgls differs from xtgls: with AR(1) errors it takes the panel variances from the "
-         "untransformed OLS residuals (xtgls uses the Prais-Winsten residuals) and does not bound rho")
 PARITY_NOTES = {
-    "sec9_5_gls_cpsar": "panels='correlated' is silently ignored (same output as 'heteroskedastic'); " + _FGLS,
-    "sec9_5_fgls_car": "panels='correlated' is silently ignored (same output as 'heteroskedastic'); " + _FGLS,
-    "sec9_5_fgls_ar1": "the coefficients are identical; the standard errors differ because " + _FGLS,
-    "sec9_5_ols_dk": "sp.panel's Driscoll-Kraay has no lag option (xtscc lag(4)) and scales differently: "
-                     "against xtscc lag(3) it still differs by 1.5%",
-    "sec9_6_ols_dk": "no lag option and a different small-sample scaling (see sec9_5_ols_dk)",
-    "sec9_6_fe_dk": "no lag option and a different small-sample scaling (see sec9_5_ols_dk)",
+    "sec9_5_pcse_ar1": "StatsPAI difference: xtpcse bounds each panel's AR(1) coefficient to [-1, 1] before "
+                       "averaging them (one panel has 1.0996); sp.xtpcse averages the unbounded ones, "
+                       "rho 0.95815 against Stata's 0.94820, so the Prais-Winsten estimates move by 2%",
+    "sec9_6_fe_regar": "slopes and their standard errors identical; the constant is identical but its "
+                       "standard error is not xtregar's (0.658 against 0.0362, which is computed as for xtreg, fe)",
 }

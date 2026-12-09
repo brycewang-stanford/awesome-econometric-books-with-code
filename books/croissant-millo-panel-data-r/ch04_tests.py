@@ -18,18 +18,16 @@
 #
 # `pcdtest` computes, for every pair of units, the correlation ρᵢⱼ of the
 # residuals (or of a series) over the periods both units are observed, and
-# Pesaran's CD = √(2 / (N(N−1))) Σ √Tᵢⱼ ρᵢⱼ, or the average ρ or |ρ|.
-# StatsPAI has `PanelResults.pesaran_cd_test()` for its own one-way fits but
-# no `pcdtest` for an arbitrary series, for unit-by-unit regressions or with
-# the average-correlation statistics, so those are computed from StatsPAI
-# residuals with [`cmfit.cd_stats`](cmfit.py). The Stata side uses the same
-# definition ([`pcd.ado`](stata/pcd.ado)).
+# Pesaran's CD = √(2 / (N(N−1))) Σ √Tᵢⱼ ρᵢⱼ, or the average ρ or |ρ|:
+# `sp.pcdtest` (`test="cd"`, `"rho"`, `"absrho"`; with `formula=` on the
+# residuals of one OLS regression per unit). `cortab` is `sp.cortab`. The
+# Stata side uses the same definition ([`pcd.ado`](stata/pcd.ado)).
 #
 # | R (`plm`) | StatsPAI | Stata |
 # |---|---|---|
-# | `pcdtest(formula, data)` (residuals of unit-by-unit OLS) | `sp.regress` per unit + `cd_stats` | `regress ... if id == i` + `pcd` |
-# | `pcdtest(plm within twoways, test = "cd"/"rho"/"absrho")` | `sp.feols(... \| id + year)` residuals + `cd_stats` | `xtreg ... i.year, fe` residuals + `pcd` |
-# | `pcdtest(series)`, `cortab(series, grouping)` | `cd_stats`, pairwise correlations | `pcd`, `corr` + Mata |
+# | `pcdtest(formula, data)` (residuals of unit-by-unit OLS) | `sp.pcdtest(formula=)` | `regress ... if id == i` + `pcd` |
+# | `pcdtest(plm within twoways, test = "cd"/"rho"/"absrho")` | `sp.feols(... \| id + year)` residuals + `sp.pcdtest` | `xtreg ... i.year, fe` residuals + `pcd` |
+# | `pcdtest(series)`, `cortab(series, grouping)` | `sp.pcdtest`, `sp.cortab` | `pcd`, `corr` + Mata |
 #
 # Original code for this chapter: [`Ch4.R`](original/Codes/Ch4.R)
 # ([sources and licence](original/README.md)).
@@ -39,17 +37,14 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from cm_data import read_data
-from cmfit import Fit, scalars, cd_stats
+from cmfit import scalars
 
 
-def unit_resid(data, formula, entity):
-    """Residuals of one sp.regress per unit, aligned with ``data``."""
-    out = pd.Series(np.nan, index=data.index)
-    for _, d in data.groupby(entity):
-        f = sp.regress(formula, data=d)
-        out.loc[f.sample_index if hasattr(f, "sample_index") and f.sample_index is not None
-                else d.dropna().index] = np.asarray(f.residuals(), float)
-    return out
+def cd_stats(data, variable=None, **kw):
+    """pcdtest's CD statistic and the average correlation and absolute
+    correlation, from sp.pcdtest."""
+    r = {t: sp.pcdtest(data, variable, test=t, **kw).statistic for t in ("cd", "rho", "absrho")}
+    return scalars(cd=r["cd"], mean_rho=r["rho"], mean_absrho=r["absrho"])
 
 
 rds = read_data("RDSpillovers")
@@ -63,12 +58,10 @@ rds = read_data("RDSpillovers")
 
 # %%
 FM = "lny ~ lnl + lnk + lnrd"
-e_unit = unit_resid(rds, FM, "id")
-ex4_10_cd_unit = Fit(pd.Series({"cd": cd_stats(e_unit, rds.id, rds.year).params["cd"]}),
-                     pd.Series({"cd": 0.0}))
+ex4_10_cd_unit = scalars(cd=sp.pcdtest(rds, id="id", time="year", formula=FM).statistic)
 fe2 = sp.feols("lny ~ lnl + lnk + lnrd | id + year", data=rds)
 ex4_10_2fe = fe2
-ex4_10_cd_2fe = cd_stats(np.asarray(fe2.residuals(), float), rds.id, rds.year)
+ex4_10_cd_2fe = cd_stats(rds, np.asarray(fe2.residuals(), float), id="id", time="year")
 print(ex4_10_cd_unit.params["cd"], ex4_10_cd_2fe.params, sep="\n")
 
 # %% [markdown]
@@ -81,7 +74,7 @@ print(ex4_10_cd_unit.params["cd"], ex4_10_cd_2fe.params, sep="\n")
 hp = read_data("HousePricesUS").sort_values(["state", "year"]).reset_index(drop=True)
 hp["lp"] = np.log(hp.price)
 hp["dlp"] = hp.groupby("state").lp.diff()
-ex4_11_cd_dlp = cd_stats(hp.dlp, hp.state, hp.year)
+ex4_11_cd_dlp = cd_stats(hp, "dlp", id="state", time="year")
 print(ex4_11_cd_dlp.params)
 
 # %% [markdown]
@@ -89,20 +82,10 @@ print(ex4_11_cd_dlp.params)
 # of two regions (diagonal: pairs of states within one region).
 
 # %%
-wide = hp.pivot(index="year", columns="state", values="dlp").dropna()
-C = wide.corr().to_numpy()
-reg = hp.groupby("state").region.first().reindex(wide.columns).to_numpy()
+tab = sp.cortab(hp, "dlp", id="state", time="year", group="region")
 names = ["New Engl", "Mideast", "Southeast", "Great Lks", "Plains", "Southwest", "Rocky Mnt", "Far West"]
-tab = pd.DataFrame(np.nan, index=names, columns=names)
-vals = {}
-for a in range(1, 9):
-    for b in range(1, a + 1):
-        ia, ib = np.where(reg == a)[0], np.where(reg == b)[0]
-        if a == b:
-            r = [C[i, j] for k, i in enumerate(ia) for j in ia[k + 1:]]
-        else:
-            r = [C[i, j] for i in ia for j in ib]
-        tab.iloc[a - 1, b - 1] = vals[f"r{a}{b}"] = np.mean(r)
+tab.index = tab.columns = names
+vals = {f"r{a}{b}": tab.iloc[a - 1, b - 1] for a in range(1, 9) for b in range(1, a + 1)}
 ex4_11_cortab = scalars(**vals)
 print(tab.round(2))
 
@@ -113,7 +96,5 @@ print(tab.round(2))
 # %%
 hp["dlp1"] = hp.groupby("state").dlp.shift(1)
 hp["dlp2"] = hp.groupby("state").dlp.shift(2)
-e_ar = unit_resid(hp, "dlp ~ dlp1 + dlp2", "state")
-ex4_11_cd_ar2 = Fit(pd.Series({"cd": cd_stats(e_ar, hp.state, hp.year).params["cd"]}),
-                    pd.Series({"cd": 0.0}))
+ex4_11_cd_ar2 = scalars(cd=sp.pcdtest(hp, id="state", time="year", formula="dlp ~ dlp1 + dlp2").statistic)
 print(ex4_11_cd_ar2.params["cd"])

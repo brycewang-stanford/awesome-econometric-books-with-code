@@ -17,10 +17,11 @@
 # reference run is [`stata/ch10.do`](stata/ch10.do). Results are numbered
 # `ex10_1`, `ex10_2`, ... in the order of the do-file.
 #
-# `sp.margins` gives delta-method standard errors. Where the book asks for
-# `margins, ..., vce(unconditional)`, the unconditional standard errors are
-# computed with `bm_margins.unconditional` from the model's log likelihood;
-# the do-file also exports the delta-method versions (`_delta`).
+# `sp.margins` gives delta-method standard errors by default and, after the
+# count models, `vce="unconditional"` as the book asks. After `tobit`,
+# StatsPAI 1.48.0 has no `vce="unconditional"`, so those standard errors are
+# computed with `bm_margins.unconditional` from the model's log likelihood.
+# The do-file also exports the delta-method versions (`_delta`).
 
 # %%
 import matplotlib.pyplot as plt
@@ -28,10 +29,9 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from scipy import stats
-from scipy.special import gammaln
 from bm_data import fetch, read, webuse
 from bm_margins import unconditional
-from bmfit import Fit, avg_elasticity, cons, f32, mg, ordered, scalars, summ, test_dict, vec
+from bmfit import Fit, cons, f32, mg, ordered, scalars, summ, test_dict, vec
 
 
 def mrows(table, names):
@@ -88,9 +88,7 @@ plt.show()
 # ## Grouped binomial data: the 2024 election
 #
 # `glm Harris ..., family(binomial Total)` is the R-style
-# `cbind(successes, failures)` outcome. With frequency weights as well,
-# `sp.glm` refuses the `cbind` form, so the weighted fit uses the vote share
-# with the weight `Total × EV`.
+# `cbind(successes, failures)` outcome; `[fw=EV]` is `weights="EV"`.
 
 # %%
 el = read("election2024")
@@ -105,12 +103,9 @@ el["Fail"] = el["Total"] - el["Harris"]
 ex10_9 = sp.glm("cbind(Harris, Fail) ~ Turnout_Change + Margin_Change", data=el, family="binomial")
 print(np.exp(ex10_9.params))
 # Stata: glm Harris Turnout_Change Margin_Change [fw=EV], family(binomial Total) link(logit) eform
-el["share"] = el["Harris"] / el["Total"]
-el["w_EV"] = el["Total"] * el["EV"]
-g10 = sp.glm("share ~ Turnout_Change + Margin_Change", data=el, family="binomial", weights="w_EV")
-# [fw=EV]: the number of observations is the sum of the weights
-ex10_10 = Fit(g10.params, g10.std_errors, int(el["EV"].sum()))
-print(np.exp(g10.params))
+ex10_10 = sp.glm("cbind(Harris, Fail) ~ Turnout_Change + Margin_Change", data=el, family="binomial",
+                 weights="EV")
+print(np.exp(ex10_10.params))
 
 # %% [markdown]
 # ## Logit
@@ -134,30 +129,28 @@ plt.show()
 # %% [markdown]
 # ## Fractional response: 401(k) participation rates
 #
-# `sp.fracreg` takes a list of regressors, not a formula, so the square of
-# `ltotemp` is its own column and `sole` is a number. For `margins`, the
-# same quasi-likelihood model is fitted with `sp.glm(family="binomial",
-# link="probit")` and a formula, so that the effects of `ltotemp` go
-# through its square and `sole` is a factor; with `robust="robust"` its
-# standard errors are `fracreg`'s.
+# `sp.fracreg(formula=...)` keeps `ltotemp` and its square together and
+# `sole` as a factor, so `sp.margins` handles them as Stata's `margins` does;
+# `slope="dyex"` is `margins, dyex()`.
 
 # %%
 k = webuse("401k")
 ex10_14 = summ(k, ["prate", "mrate", "totemp", "age", "sole", "ltotemp"])
-k["ltotemp2"] = k["ltotemp"] ** 2
+FRAC = "prate ~ mrate + ltotemp + I(ltotemp**2) + age + C(sole)"
+FTERMS = ("mrate", "ltotemp", "I(ltotemp", "age", "C(sole)")
 # Stata: fracreg probit prate mrate c.ltotemp##c.ltotemp c.age i.sole, vce(robust)
-ex10_15 = sp.fracreg(k, y="prate", x=["mrate", "ltotemp", "ltotemp2", "age", "sole"], link="probit")
-print(ex10_15.summary())
-fq = sp.glm("prate ~ mrate + ltotemp + I(ltotemp**2) + age + C(sole)", data=k, family="binomial",
-            link="probit", robust="robust")
+fq = sp.fracreg(k, formula=FRAC, link="probit")
+print(fq.summary())
+ex10_15 = ordered(fq, *FTERMS)
 # Stata: margins, dydx(mrate age sole)
 ex10_16 = mrows(sp.margins(fq, k, variables=["mrate", "age", "sole"]), ["mrate", "age", "1.sole"])
 # Stata: margins, dyex(ltotemp)
-ex10_17 = Fit(*[pd.Series([v], index=["m1"]) for v in avg_elasticity(fq, k, "ltotemp", kind="dyex")])
+ex10_17 = mg(sp.margins(fq, k, variables=["ltotemp"], slope="dyex"), col="dy/ex")
 print(ex10_16.params, ex10_17.params)
 # Stata: fracreg logit ..., or
-ex10_18 = sp.fracreg(k, y="prate", x=["mrate", "ltotemp", "ltotemp2", "age", "sole"], link="logit")
-print(np.exp(ex10_18.params))
+fl = sp.fracreg(k, formula=FRAC, link="logit")
+ex10_18 = ordered(fl, *FTERMS)
+print(np.exp(fl.params))
 
 # %% [markdown]
 # ## Ordered logit: bond ratings
@@ -190,34 +183,11 @@ ex10_22 = ordered(sp.poisson(fc, data=ww), *CNT)
 po = sp.poisson(fc, data=ww, robust="robust")
 ex10_23 = ordered(po, *CNT)
 
-y = ww["children"].to_numpy()
-wk, ma, ed = (ww[v].to_numpy() for v in ("work", "married", "education"))
-one = np.ones(len(y))
-
-
-def Xc(a, c, e):
-    a, c = a * one, c * one
-    return np.column_stack([a, c, a * c, e, one])
-
-
-def count_effects(b):
-    """Per-observation dydx of work and married (discrete changes) and of education."""
-    mu = lambda a, c, e: np.exp(Xc(a, c, e) @ b[:5])
-    return np.column_stack([mu(1, ma, ed) - mu(0, ma, ed), mu(wk, 1, ed) - mu(wk, 0, ed),
-                            b[3] * mu(wk, ma, ed)])
-
-
-def ll_poisson(b):
-    xb = Xc(wk, ma, ed) @ b[:5]
-    return y * xb - np.exp(xb) - gammaln(y + 1)
-
-
-b_po = po.params[CNT + [cons(po.params)]].to_numpy()
 # Stata: margins, dydx(*) vce(unconditional)
-m, se = unconditional(b_po, ll_poisson, count_effects)
-ex10_24 = Fit(pd.Series(m, index=["m1", "m2", "m3"]), pd.Series(se, index=["m1", "m2", "m3"]))
+ex10_24 = mrows(sp.margins(po, ww, vce="unconditional"), ["1.work", "1.married", "education"])
 ex10_24_delta = mrows(sp.margins(po, ww), ["1.work", "1.married", "education"])
-print(pd.DataFrame({"dydx": m, "unconditional": se, "delta": ex10_24_delta.std_errors.to_numpy()}))
+print(pd.DataFrame({"dydx": ex10_24.params, "unconditional": ex10_24.std_errors,
+                    "delta": ex10_24_delta.std_errors}))
 
 # %%
 # Stata: nbreg children i.work##i.married education, vce(robust)
@@ -226,16 +196,8 @@ ex10_25 = ordered(nb, *CNT)
 alpha = nb.model_info["dispersion"]
 ex10_25_alpha = scalars(lnalpha_nb=np.log(alpha), alpha_nb=alpha)
 
-
-def ll_nbreg(b):
-    mu, a = np.exp(Xc(wk, ma, ed) @ b[:5]), np.exp(b[5])
-    return (gammaln(y + 1 / a) - gammaln(1 / a) - gammaln(y + 1)
-            - (1 / a) * np.log1p(a * mu) + y * (np.log(a * mu) - np.log1p(a * mu)))
-
-
-m, se = unconditional(np.r_[nb.params[CNT + [cons(nb.params)]].to_numpy(), np.log(alpha)], ll_nbreg,
-                      count_effects)
-ex10_26 = Fit(pd.Series(m, index=["m1", "m2", "m3"]), pd.Series(se, index=["m1", "m2", "m3"]))
+# Stata: margins, dydx(*) vce(unconditional)
+ex10_26 = mrows(sp.margins(nb, ww, vce="unconditional"), ["1.work", "1.married", "education"])
 ex10_26_delta = mrows(sp.margins(nb, ww), ["1.work", "1.married", "education"])
 
 # %% [markdown]
@@ -292,7 +254,7 @@ ex10_34_sigma = scalars(sigma_tobit=tb.model_info["sigma"])
 ex10_34_ll = scalars(ll=tb.model_info["log_likelihood"])
 print(tb.detail)
 yl = ww["lwf"].to_numpy()
-XT = np.column_stack([ww[TX].to_numpy(), one])
+XT = np.column_stack([ww[TX].to_numpy(), np.ones(len(ww))])
 cens = yl <= 0
 
 
@@ -315,7 +277,7 @@ def tobit_e(b):
 
 
 b_tb = np.r_[tb.params[TX + [cons(tb.params)]].to_numpy(), tb.model_info["sigma"]]
-# The log likelihood at the estimates: model_info reports another number
+# The log likelihood at the estimates, by hand and from model_info
 print("log likelihood: by hand", ll_tobit(b_tb).sum(), "| model_info", tb.model_info["log_likelihood"])
 # Stata: margins, dydx(*) predict(pr(0,.)) vce(unconditional)
 m, se = unconditional(b_tb, ll_tobit, tobit_pr)

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**75 ✅ · 5 ⚠️ · 9 ❌ · 4 🎲**
+**76 ✅ · 5 ⚠️ · 8 ❌ · 4 🎲**
 
 ## ch03_moser_voena_classical
 
@@ -19,7 +19,7 @@ relative differences over the terms of the example (constant included).
 | `ex3_4_pretest` | Fit | 2 | 5.7e-10 | 0 |  | ✅ |  |
 | `ex3_4_condition` | Fit | 1 | 4.3e-10 | 0 |  | ✅ |  |
 | `ex3_4_supt_p` | Monte Carlo | 1 | 3.9e-05 |  |  | 🎲 | StatsPAI 0.06763 vs Stata 0.06767; |Δ| 3.9e-05 vs 3 MC s.e. 0.0238 (R = 2000); sup-t p-value simulated on both sides |
-| `ex3_4_supt_crit` | scalar | 1 | 3.6e-05 |  |  | ✅ | sup-t critical value simulated on both sides (sotable: t draws with e(df_r); sp.uniform_bands: 1,000,000 Gaussian draws) |
+| `ex3_4_supt_crit` | scalar | 1 | 3.6e-05 |  |  | ✅ |  |
 | `ex3_4_byhand` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex3_5_es_post` | Fit | 21 | 2.5e-10 | 2.0e-12 | 289920 | ✅ |  |
 | `ex3_5_bjs` | Fit | 21 | 6.4e-07 | 5.0e-08 | 289920 | ✅ |  |
@@ -85,7 +85,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_8_supt_crit` | scalar | 1 | 1.3e-03 |  |  | ⚠️ | sup-t critical value simulated on both sides (sotable: Genz-Bretz draws; sp.uniform_bands: 1,000,000 Gaussian draws) |
 | `ex6_9_bjs` | Fit | 26 | 1.1e-06 | 1.2e-07 | 1471 | ✅ |  |
 | `ex6_9_pretest` | Fit | 2 | 1.6e-06 | 0 |  | ✅ |  |
-| `ex6_7_cs` |  |  |  |  |  | ❌ | missing in StatsPAI script; not computed: the book weights csdid by the yearly population stpop; sp.callaway_santanna refuses weights that vary within unit (csdid uses each 2x2's base-period weight). ex6_7_cs_1968 runs both programs with the 1968 population |
+| `ex6_7_cs` |  |  |  |  |  | ❌ | missing in StatsPAI script; not computed: the book weights csdid by the yearly population stpop (each 2x2 weighted by its base year); sp.callaway_santanna(weights_period='base') has that rule but needs a balanced panel with a weight in every state-year, and 52 state-years have no divorce rate. ex6_7_cs_1968 runs both programs with the 1968 population |
 
 ## ch08_gentzkow_general_designs
 
@@ -103,13 +103,13 @@ relative differences over the terms of the example (constant included).
 | `ex8_4_tests` | Fit | 2 | 6.9e-02 | 0 |  | ❌ | p-values of the joint placebo and equal-effects tests; the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups (problem report) |
 | `ex8_5_same` | Fit | 3 | 3.5e-08 | 2.2e-08 |  | ✅ |  |
 | `ex8_5_tests` | Fit | 1 | 6.4e-08 | 0 |  | ✅ |  |
+| `ex8_6_stat` | Fit | 4 | 1.1e-02 | 3.0e-03 |  | ❌ | the stayers' mean outcome change at each previous treatment level: StatsPAI takes the cell mean; Stata regresses on a polynomial of degree 13-18 in the previous treatment (up to 45), `regress` omits near-collinear powers, and from 1888 on the fitted values are not the cell means (1888: AS 0.003831 with cell means, 0.003791 Stata). Same switchers and stayers in every period; the placebos agree to 1e-7 in absolute terms; the binary treatment of ex8_7_bin_stat agrees exactly (problem report: a Stata problem) |
 | `ex8_6_tab_first` | Fit | 13 | 0 | 0 |  | ✅ |  |
 | `ex8_6_tab_changes` | Fit | 36 | 0 | 0 |  | ✅ |  |
 | `ex8_7_bin_twfe` | Fit | 1 | 7.6e-13 | 3.4e-14 | 16872 | ✅ |  |
 | `ex8_7_bin_weights` | Fit | 7 | 3.5e-08 | 0 |  | ✅ |  |
 | `ex8_7_bin_fd` | Fit | 1 | 8.0e-14 | 8.1e-14 | 15627 | ✅ |  |
-| `ex8_6_stat` |  |  |  |  |  | ❌ | missing in StatsPAI script; not computed: StatsPAI has no did_multiplegt_stat (AS/WAS estimators) |
-| `ex8_7_bin_stat` |  |  |  |  |  | ❌ | missing in StatsPAI script; not computed: StatsPAI has no did_multiplegt_stat (AS/WAS estimators) |
+| `ex8_7_bin_stat` | Fit | 4 | 9.5e-08 | 4.7e-09 |  | ✅ |  |
 
 ## ch09_pierce_schott_had
 

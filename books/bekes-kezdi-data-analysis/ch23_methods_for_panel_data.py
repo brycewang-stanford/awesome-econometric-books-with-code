@@ -111,8 +111,10 @@ ex23_1_fd_year_s = fd(cum + " + C(year)", data=imm[imm["d_lngdppc"].notna()])
 # areg ..., absorb(c) cluster(c). areg counts the absorbed country effects in the
 # small-sample factor (N - 1) / (N - K); sp.feols(... | c) follows fixest, which
 # does not when the effects are nested in the clusters (standard errors 3.7%
-# smaller here). areg is the regression with country dummies, so that is what
-# is run; the dummies are left out of the comparison, as Stata does not report them.
+# smaller here). sp.feols(..., ssc={"k_fixef": "full"}) is areg's factor, but
+# ssc= needs the optional pyfixest engine. areg is the regression with country
+# dummies, so that is what is run; the dummies are left out of the comparison,
+# as Stata does not report them.
 r = sp.regress(f"d_surv ~ {cum} + {ctrl} + C(year) + C(c)", data=imm, weights="pop", cluster="c")
 # (areg's _cons is the average country effect, the dummy regression's the first
 # country's: the constant is not compared)

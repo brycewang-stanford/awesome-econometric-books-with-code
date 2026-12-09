@@ -19,7 +19,8 @@
 #
 # | Stata | StatsPAI |
 # |---|---|
-# | `xtpoisson y x, fe` | `sp.poisson("y ~ x + C(id)", data=d)` (or `sp.fepois("y ~ x \| id", data=d)`) |
+# | `xtpoisson y x, fe` | `sp.poisson("y ~ x + C(id)", data=d)` (or `sp.fepois("y ~ x \| id", data=d, vcov="iid", ssc=sp.ssc("xtpoisson"))`) |
+# | `xtpoisson y x, re` | `sp.xtpoisson(d, y, x, id)` |
 # | `xtnbreg y x, fe` | `sp.xtnbreg("y ~ x", data=d, entity=id, time=t, model="fe")` |
 # | `xtnbreg y x, re` | `sp.xtnbreg(..., model="re")` |
 #
@@ -31,13 +32,9 @@
 # and the Poisson likelihood with a dummy per firm give the same estimates
 # and the same standard errors; the firms with no patent in any year (22
 # firms, 110 observations) carry no information and are left out of both.
-# `sp.fepois(vcov="iid")` has the same estimates, but its standard errors
+# `sp.fepois(vcov="iid")` has the same estimates; its standard errors
 # carry fixest's small-sample factor (n − 1)/(n − K), K counting the 324
-# firm effects; they are shown as well.
-#
-# **Not covered.** Table 10.3 (Poisson with gamma-distributed random
-# effects, `xtpoisson, re`): StatsPAI has the Poisson with a normal random
-# effect (`sp.mepoisson`), not the gamma one.
+# firm effects, unless `ssc=sp.ssc("xtpoisson")` turns it off, as here.
 #
 # Original code for this chapter:
 # [`baltagi_panel_data_stata.txt`, lines 2435–2648](original/negash-stata/baltagi_panel_data_stata.txt#L2435-L2648)
@@ -46,12 +43,8 @@
 # %%
 import statspai as sp
 import bal_data as bd
-from bal_fit import keep, with_aux
+from bal_fit import keep, scalars, with_aux
 
-PARITY_NOTES = {"ex10_1_fepois": "same estimates; sp.fepois(vcov='iid') multiplies the variance by fixest's "
-                                 "(n - 1)/(n - K) with K = 334 (the 324 firm effects counted), so its standard "
-                                 "errors are sqrt(1619/1286) = 1.122 times Stata's; it has no way to turn the "
-                                 "factor off without pyfixest"}
 
 pat = bd.patents()
 x = ["LOGR", "LOGR1", "LOGR2", "LOGR3", "LOGR4", "LOGR5", "dyear2", "dyear3", "dyear4", "dyear5"]
@@ -69,7 +62,7 @@ fx = "PAT ~ " + " + ".join(x)
 informative = pat[pat.groupby("OBSNO")["PAT"].transform("sum") > 0]
 lsdv = sp.poisson(fx + " + C(OBSNO)", data=informative)
 ex10_1 = keep(lsdv, x)
-ex10_1_fepois = keep(sp.fepois(fx + " | OBSNO", data=pat, vcov="iid"), x)
+ex10_1_fepois = keep(sp.fepois(fx + " | OBSNO", data=pat, vcov="iid", ssc=sp.ssc("xtpoisson")), x)
 print(ex10_1)
 
 # %% [markdown]
@@ -83,6 +76,23 @@ print(ex10_1)
 ex10_2 = sp.xtnbreg(fx, data=pat, entity="OBSNO", time="YEAR", model="fe")
 ex10_2_ll = ex10_2.model_info["ll"]
 print(ex10_2.summary())
+
+# %% [markdown]
+# ## Table 10.3 — Poisson random effects
+#
+# The firm effect is gamma distributed (the negative binomial marginal of
+# Hausman, Hall and Griliches); the stock of capital and the science-sector
+# dummy enter as well. `lnalpha` is the log of the gamma variance.
+#
+# ```stata
+# xtpoisson pat `x' logk scisect, re
+# ```
+
+# %%
+ex10_3 = sp.xtpoisson(pat, "PAT", x + ["LOGK", "SCISECT"], "OBSNO")
+ex10_3_ll = ex10_3.model_info["ll"]
+ex10_3_lnalpha = scalars(ln_alpha=ex10_3.params["lnalpha"], ln_alpha_se=ex10_3.std_errors["lnalpha"])
+print(ex10_3.summary())
 
 # %% [markdown]
 # ## Table 10.4 — Negative binomial random effects

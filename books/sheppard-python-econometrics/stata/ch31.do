@@ -103,6 +103,13 @@ foreach nm of local pnames {
     local args `args' `nm' _b[`nm':_cons] _se[`nm':_cons]
 }
 pbse sec31_2_gmm `args'
+* the J test of the 25 alphas: Wald test on the GMM covariance
+local hyp
+forvalues i = 1/25 {
+    local hyp `hyp' [a`i']_cons
+}
+test `hyp'
+pnum sec31_2_gmm_j J r(chi2) df r(df) p r(p)
 
 * ---- 31.3 two-step GMM, every second portfolio ----
 global ports13 S1V1 S1V3 S1V5 S2V2 S2V4 S3V1 S3V3 S3V5 S4V2 S4V4 S5V1 S5V3 S5V5

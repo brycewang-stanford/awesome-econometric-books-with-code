@@ -175,13 +175,25 @@ def arch_fit(r) -> Fit:
 
 
 def march_q(a, lags: int = 10) -> Fit:
-    """The first statistic of MTS ``MarchTest``: the Ljung-Box Q(m) of
-    e_t = a_t' C0^{-1} a_t - k, where a_t is centred and C0 is the sample
-    covariance (divisor n - 1). Terms Q<m>, p<m> (Stata ``wntestq``)."""
+    """The first statistic of MTS ``MarchTest`` from ``sp.march_test``: the
+    Ljung-Box Q(m) of e_t = a_t' C0^{-1} a_t - k, where a_t is centred and C0
+    is the sample covariance (divisor n - 1). Terms Q<m>, p<m> (Stata
+    ``wntestq``)."""
     import statspai as sp
 
-    x = np.asarray(a, dtype=float)
-    xc = x - x.mean(0)
-    e = np.einsum("ij,jk,ik->i", xc, np.linalg.inv(np.cov(x, rowvar=False)), xc) - x.shape[1]
-    t = sp.ljungbox(e, lags=lags)
-    return scalars(**{f"Q{lags}": t["statistic"].iloc[0], f"p{lags}": t["p_value"].iloc[0]})
+    t = sp.march_test(np.asarray(a, dtype=float), lags=lags)
+    return scalars(**{f"Q{lags}": t.loc["Q(m)", "statistic"], f"p{lags}": t.loc["Q(m)", "p"]})
+
+
+def march_rest(a, lags: int = 10) -> Fit:
+    """The other three statistics of MTS ``MarchTest`` from ``sp.march_test``:
+    the rank-based test, Q_k(m) of the squared series and its robust version
+    (terms rank, rank_p, Qk, Qk_p, robust, robust_p; ``stata/pmq.ado``)."""
+    import statspai as sp
+
+    t = sp.march_test(np.asarray(a, dtype=float), lags=lags)
+    out = {}
+    for row, name in (("rank", "rank"), ("Q_k(m)", "Qk"), ("robust", "robust")):
+        out[name] = t.loc[row, "statistic"]
+        out[f"{name}_p"] = t.loc[row, "p"]
+    return scalars(**out)
