@@ -69,7 +69,7 @@ gds_spmat Wr Wr
 mata: mata drop X
 spregress log_price `vars', gs2sls errorlag(Wr) heteroskedastic
 pex sec11_5_m7
-pnum sec11_5_m7_lambda spatial _b[Wr:e.log_price]
+pex sec11_5_m7_lambda, eq(Wr)
 spregress log_price `vars', gs2sls dvarlag(Wr) impower(1)
 pex sec11_5_m8
 pex sec11_5_m8_rho, eq(Wr)

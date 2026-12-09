@@ -17,10 +17,10 @@
 # `chap08.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
 # Stata's `vce(robust)` is HC1 (`robust="hc1"`); `weights=` in `sp.regress`
-# are analytic weights, Stata's `[aweight=]`. StatsPAI has no `hetregress`
-# (the maximum-likelihood and two-step estimators of the multiplicative
-# heteroskedasticity model); the feasible GLS steps the book derives by hand
-# are below.
+# are analytic weights, Stata's `[aweight=]`. `sp.hetregress(het=,
+# method="twostep" | "ml")` is Stata's `hetregress`, the two-step and
+# maximum-likelihood estimators of the multiplicative heteroskedasticity
+# model; the feasible GLS steps the book derives by hand come first.
 #
 # Original code for this chapter: [`chap08.do`](original/chap08.do)
 # ([sources and licence](original/README.md)).
@@ -76,6 +76,33 @@ ex8_4_fgls = sp.regress("food_exp ~ income", data=food, weights="w_fgls")
 print(ex8_4_fgls.summary())
 
 # %% [markdown]
+# The same model with `hetregress`, two-step and maximum likelihood. Each
+# fit has two equations: the mean (`food_exp`) and `lnsigma2`, the log of
+# the error variance.
+#
+# ```stata
+# hetregress food_exp income, twostep het(z2)
+# hetregress food_exp income, het(z2)
+# ```
+
+# %%
+def het_eqs(r):
+    """The mean and lnsigma2 equations of an sp.hetregress fit, as two results."""
+    v = [t for t in r.params.index if t.startswith("lnsigma2:")]
+    m = [t for t in r.params.index if t not in v]
+    short = {t: t.split(":", 1)[1] for t in v}
+    return (Fit(r.params[m], r.std_errors[m], int(r.nobs)),
+            Fit(r.params[v].rename(short), r.std_errors[v].rename(short), int(r.nobs)))
+
+
+h2 = sp.hetregress(formula="food_exp ~ income", data=food, het="z2", method="twostep")
+hml = sp.hetregress(formula="food_exp ~ income", data=food, het="z2", method="ml")
+print(hml.summary())
+ex8_4_het2, ex8_4_het2_lnsig2 = het_eqs(h2)
+ex8_4_hetml, ex8_4_hetml_lnsig2 = het_eqs(hml)
+ex8_4_hetml_lr = hml.model_info["het_test"]["chi2"]
+
+# %% [markdown]
 # ## Example 8.5 — A heteroskedastic partition: metropolitan vs rural wages (Midwest)
 
 # %%
@@ -89,6 +116,20 @@ mw["w_h"] = 1 / mw.h
 ex8_5_fgls = sp.regress("wage ~ educ + exper + metro", data=mw, weights="w_h")
 ex8_5_fgls_robust = sp.regress("wage ~ educ + exper + metro", data=mw, weights="w_h", robust="hc1")
 print(sp.regtable(ex8_5_robust, ex8_5_fgls, ex8_5_fgls_robust))
+
+# %% [markdown]
+# ```stata
+# hetregress wage educ exper metro, twostep het(metro)
+# hetregress wage educ exper metro, het(metro)
+# ```
+
+# %%
+h2 = sp.hetregress(formula="wage ~ educ + exper + metro", data=mw, het="metro", method="twostep")
+hml = sp.hetregress(formula="wage ~ educ + exper + metro", data=mw, het="metro", method="ml")
+print(hml.summary())
+ex8_5_het2, ex8_5_het2_lnsig2 = het_eqs(h2)
+ex8_5_hetml, ex8_5_hetml_lnsig2 = het_eqs(hml)
+ex8_5_hetml_lr = hml.model_info["het_test"]["chi2"]
 
 # %% [markdown]
 # ## Examples 8.6–8.7 — Goldfeld–Quandt tests

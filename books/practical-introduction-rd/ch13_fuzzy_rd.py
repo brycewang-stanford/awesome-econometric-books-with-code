@@ -42,6 +42,10 @@ import statspai as sp
 from cit_data import read_data
 from rdfit import dens, plot, rd, ri, summ, ws
 
+# The bandwidth conventions of rdrobust 11.1.1, the Stata reference run
+# (StatsPAI's default is "4.0.0", whose bandwidths differ in the fifth digit).
+RDV = "4.1.1"
+
 df = read_data("fuzzy")
 covariates = ["icfes_female", "icfes_age", "icfes_urm", "icfes_stratum", "icfes_famsize"]
 W = 0.13000107  # the window the authors select with rdwinselect
@@ -70,7 +74,7 @@ fig, ax = sp.rdplot(df, y="D", x="X1", x_label="Distance to SABER 11 cutoff",
                     y_label="Received the loan")
 sec13_8_fig = plot(fig)
 plt.show()
-r8 = sp.rdrobust(df, y="D", x="X1")
+r8 = sp.rdrobust(df, y="D", x="X1", rdrobust_version=RDV)
 print(r8.summary())
 ex13_8 = rd(r8)
 
@@ -83,7 +87,7 @@ ex13_8 = rd(r8)
 # ```
 
 # %%
-ex13_9 = rd(sp.rdrobust(df, y="Y", x="X1"))
+ex13_9 = rd(sp.rdrobust(df, y="Y", x="X1", rdrobust_version=RDV))
 fig, ax = sp.rdplot(df, y="Y", x="X1", p=3, x_label="Distance to SABER 11 cutoff",
                     y_label="Enrolled in a high-quality college")
 sec13_9_fig = plot(fig)
@@ -99,7 +103,7 @@ plt.show()
 # ```
 
 # %%
-r10 = sp.rdrobust(df, y="Y", x="X1", fuzzy="D")
+r10 = sp.rdrobust(df, y="Y", x="X1", fuzzy="D", rdrobust_version=RDV)
 print(r10.summary())
 ex13_10 = rd(r10)
 
@@ -113,15 +117,15 @@ ex13_10 = rd(r10)
 # recommended window depends on where they first fall below 0.15, so it is
 # a Monte Carlo result too: the book reports 0.130, this Stata run 0.240.
 #
-# **The windows themselves differ.** The score has near-duplicate values
-# (−0.04000061 and −0.04000000 are the same 0.01-step score with float
-# noise). rdlocrand (Stata, R and Python 3.0 alike) grows the window one
-# group of tied values at a time, counting from the outer end of each group,
-# so it overshoots by a group: its first window is 0.0400006 with 14
-# observations on the left. `sp.rdwinselect` takes the smallest window with
-# 10 observations on each side, 0.04 with 11. From there the two sequences
-# part (StatsPAI's list does not contain the authors' 0.13000107), and so do
-# the counts and binomial p-values.
+# The windows, their counts and the binomial tests are identical: the score
+# has near-duplicate values (−0.04000061 and −0.04000000 are the same
+# 0.01-step score with float noise), and `sp.rdwinselect`, like rdlocrand,
+# takes whole runs of tied values. The balance p-values are not: each is the
+# smallest of five randomization p-values. StatsPAI computes
+# P(|T*| ≥ |T|); Stata's `rdwinselect` reads `permute`'s two-sided p-value,
+# which Stata 18 computes as 2·min(one-sided) (see
+# [ch12](ch12_local_randomization.py)). With binary and skewed covariates the
+# two differ by more than Monte Carlo error.
 
 # %%
 w11 = sp.rdwinselect(df, x="X1", covs=covariates, seed=666)
@@ -143,29 +147,19 @@ ex13_11_w = float("nan") if rec is None else rec[1]
 # rdrandinf Y X1, wl(-0.13000107) wr(0.13000107) fuzzy(D tsls)
 # ```
 # With `fuzzy(D tsls)` the statistic is the 2SLS estimate and inference is
-# large-sample only.
+# large-sample only. Stata's `rdrandinf` (and the Python `rdlocrand`) take
+# its standard error from `ivregress 2sls ..., robust`, i.e. HC0; R's
+# `rdlocrand` and StatsPAI's default use HC1. `vce="hc0"` gives Stata's.
 
 # %%
 ex13_12 = ri_mc("ex13_12", sp.rdrandinf(df, y="D", x="X1", wl=-W, wr=W, seed=666))
 ex13_13 = ri_mc("ex13_13", sp.rdrandinf(df, y="Y", x="X1", wl=-W, wr=W, seed=666))
-r14 = sp.rdrandinf(df, y="Y", x="X1", wl=-W, wr=W, fuzzy="D", fuzzy_stat="tsls", seed=666)
+r14 = sp.rdrandinf(df, y="Y", x="X1", wl=-W, wr=W, fuzzy="D", fuzzy_stat="tsls", vce="hc0",
+                   seed=666)
 print(r14.summary())
 ex13_14 = r14.estimate
 ex13_14_asy = r14.model_info["pvalue_asymptotic"]
-
-# %% [markdown]
-# The 2SLS estimate is identical; its large-sample p-value is not (StatsPAI
-# 0.0384, Stata 0.0367). Stata's `rdrandinf` (and the Python `rdlocrand`)
-# take the standard error from `ivregress 2sls ..., robust`, i.e. HC0; R's
-# `rdlocrand` uses `sandwich::vcovHC(type = "HC1")`, and so does StatsPAI.
-# `sp.iv` with HC0 gives Stata's number:
-
-# %%
 inwin = df[df.X1.abs() <= W]
-iv0 = sp.iv("Y ~ 1 + (D ~ T)", data=inwin, robust="hc0")
-from scipy import stats
-print("2SLS with HC0: estimate", round(iv0.params["D"], 6), " se", round(iv0.std_errors["D"], 6),
-      " p", round(2 * stats.norm.sf(abs(iv0.params["D"] / iv0.std_errors["D"])), 6))
 
 # %% [markdown]
 # ## Snippet 15 — Manipulation test
@@ -197,11 +191,11 @@ ex13_15_bino = d15.model_info["binomial_tests"].pvalue.iloc[0]
 # ```
 
 # %%
-ex13_16 = rd(sp.rdrobust(df, y="icfes_female", x="X1", bwselect="cerrd"))
+ex13_16 = rd(sp.rdrobust(df, y="icfes_female", x="X1", bwselect="cerrd", rdrobust_version=RDV))
 ex13_17 = ri_mc("ex13_17", sp.rdrandinf(df, y="icfes_female", x="X1", wl=-W, wr=W, seed=666))
 rows = []
 for y in covariates:
-    r = sp.rdrobust(df, y=y, x="X1", bwselect="cerrd")
+    r = sp.rdrobust(df, y=y, x="X1", bwselect="cerrd", rdrobust_version=RDV)
     globals()[f"sec13_4_tab_{y}"] = rd(r)
     tt = sp.ttest(inwin, y=y, by="T")
     globals()[f"sec13_5_tab_{y}_t"] = tt.statistic
@@ -213,9 +207,6 @@ for y in covariates:
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 
 PARITY_NOTES = {
-    **{k: "mass points: StatsPAI equals rdrobust 2.0.0 to 1e-10; rdrobust 2.1.1 / Stata 11.1.1 select a slightly different bandwidth (stdvars now on by default; bwcheck floor and pilot padded by 1 + sqrt(eps))" for k in ("ex13_8", "ex13_16", "sec13_4_tab_icfes_female", "sec13_4_tab_icfes_stratum")},
-    **{k: "window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ" for k in ["ex13_11", "ex13_11_w"] + [f"ex13_11_bal{j}" for j in range(1, 11)]},
-    "ex13_14_asy": "2SLS standard error: Stata's rdrandinf (and Python rdlocrand) use HC0 "
-                   "(ivregress, robust), R's rdlocrand and StatsPAI HC1; sp.iv(robust='hc0') "
-                   "reproduces Stata's p = 0.036737",
+    **{f"ex13_11_bal{j}": "randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12); window 2: StatsPAI 0.447 (icfes_urm), Stata 0.188" if j == 2 else "randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12)" for j in range(1, 11)},
+    "ex13_11_w": "the recommended window is the last before a balance p-value below 0.15: window 7 has StatsPAI p = 0.116, Stata 0.162 (the p-value definition above and Monte Carlo), so StatsPAI recommends 0.130 and Stata 0.240",
 }

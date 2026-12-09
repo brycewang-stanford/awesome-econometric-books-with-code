@@ -94,10 +94,9 @@ print(r.detail)
 # **The interval at Γ = 3.3 has no finite end.** With 12 pairs, even 12
 # positive differences give a one-sided bound of 0.046 at Γ = 3.3, above
 # 0.025, so no shift is rejected and the two-sided 95% interval is the whole
-# line; `rbounds` marks this with −99 and 99. `sp.rosenbaum_bounds` instead
-# returns the finite limits −5.84 and 10.68 without a warning (a StatsPAI
-# problem, see the report). These two numbers are left out of the
-# comparison.
+# line; `rbounds` marks this with −99 and 99, and `sp.rosenbaum_bounds`
+# (since StatsPAI 1.48.0) returns −inf and inf with a warning. These two
+# limits are left out of the comparison, since ±99 is only a marker.
 
 # %%
 ci33 = sp.rosenbaum_bounds(d[long_ex], np.zeros(long_ex.sum()), alternative="two-sided",

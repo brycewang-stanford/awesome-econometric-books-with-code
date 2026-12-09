@@ -108,8 +108,7 @@ cps["lwage"] = np.log(cps.wage)
 ex7_5 = sp.regress("lwage ~ educ + female", data=cps)
 ex7_6_female = nl(sp.nlcom(ex7_5, "100*(exp(female) - 1)"))
 ex7_6 = sp.regress("lwage ~ educ + exper + educ:exper", data=cps)
-# sp.lincom does not take parentheses around a sum, so 100*(exper + 16*educ:exper) is expanded
-ex7_6_exper16 = lc(sp.lincom(ex7_6, "100*exper + 1600*_b[educ:exper]"))
+ex7_6_exper16 = lc(sp.lincom(ex7_6, "100*(exper + 16*_b[educ:exper])"))
 ex7_6_exper16_exact = nl(sp.nlcom(ex7_6, "100*(exp(exper + _b[educ:exper]*16) - 1)"))
 print(f"wage gap of women: {ex7_6_female.params.iloc[0]:.3f}%")
 

@@ -27,9 +27,10 @@
 # | `mixed ... \|\| school: lrt, cov(un) mle` | `sp.mixed(..., x_random=["lrt"], method="ml")` |
 # | `lrtest ri rc` | `sp.lrtest(ri, rc)` |
 #
-# The book uses `vce(robust)`; `sp.mixed` has no sandwich estimator, so
-# the comparison uses model-based standard errors, and the robust Stata fit
-# of 4.9 is kept as a recorded difference.
+# | `mixed ..., mle vce(robust)` | `sp.mixed(..., method="ml", vce="robust")` |
+#
+# The book uses `vce(robust)`; the fits are compared both with model-based
+# and with robust standard errors.
 #
 # Original code for this chapter: [`ch4.do`](original/ch4.do)
 # ([sources and licence](original/README.md)).
@@ -74,6 +75,11 @@ sec4_5_rc_ll = scalars(ll=rc.log_likelihood)
 lr = sp.lrtest(ri, rc)
 print(lr)
 sec4_5_lrtest = scalars(chi2=lr.chi2, df=lr.df)
+# the book's vce(robust)
+fit = sp.mixed(df, "gcse", ["lrt"], "school", method="ml", vce="robust")
+sec4_5_ri_robust = fx(fit, ["lrt"])
+fit = sp.mixed(df, "gcse", ["lrt"], "school", x_random=["lrt"], method="ml", vce="robust")
+sec4_5_rc_robust = fx(fit, ["lrt"])
 
 # %% [markdown]
 # ## 4.8 REML estimates of the random-coefficient model
@@ -96,9 +102,5 @@ fit = sp.mixed(df, "gcse", T, "school", x_random=["lrt"], method="ml")
 print(fit.summary())
 sec4_9_schgend = fx(fit, T)
 sec4_9_schgend_vc = vc(fit)
-sec4_9_schgend_robust = sec4_9_schgend
-
-PARITY_NOTES = {
-    "sec4_9_schgend_robust": "the book's vce(robust): same estimates, but sp.mixed has no sandwich "
-                             "standard errors, so StatsPAI's are model-based",
-}
+fit = sp.mixed(df, "gcse", T, "school", x_random=["lrt"], method="ml", vce="robust")
+sec4_9_schgend_robust = fx(fit, T)

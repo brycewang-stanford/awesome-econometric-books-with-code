@@ -28,14 +28,16 @@
 # | `hausman fi ri` | `sp.hausman(fe, re)` |
 # | `regress D1.(y x), vce(robust)` | differences by panel + `sp.regress(..., robust="hc1")` |
 # | `mixed ... \|\| nr: exper, cov(un) mle` | `sp.mixed(..., x_random=["exper"], method="ml")` |
+# | `mixed ..., mle vce(robust)` | `sp.mixed(..., method="ml", vce="robust")` |
 # | `xthtaylor ..., endog(union educt)` | `sp.xthtaylor(f, df, id="nr", endog=[...])` |
 # | `xtivreg ..., fe` / `ec2sls` | `sp.xtivreg(..., method="fe")` / `method="re", ec2sls=True` |
 # | `ivregress 2sls` | `sp.ivreg` |
 # | `xtabond ..., twostep noconstant vce(robust)` | `sp.xtabond(..., twostep=True, robust=True)` |
 #
-# Not ported: the repeated-measures ANOVA of 5.4.2, the missing-data
-# simulation of 5.9 (random draws), and `vce(robust)` for `mixed` (both
-# sides use model-based standard errors).
+# The random-coefficient and random-intercept models of 5.5.1 are compared
+# with model-based standard errors (for the likelihood-ratio test) and with
+# the book's robust ones. Not ported: the repeated-measures ANOVA of 5.4.2
+# and the missing-data simulation of 5.9 (random draws).
 #
 # Original code for this chapter: [`ch5.do`](original/ch5.do)
 # ([sources and licence](original/README.md)).
@@ -110,6 +112,9 @@ sec5_5_rc_vc = vc(rc)
 ri = sp.mixed(df, "lwage", X, "nr", method="ml")
 lr = sp.lrtest(ri, rc)
 sec5_5_lrtest = scalars(chi2=lr.chi2, df=lr.df)
+# the book's vce(robust)
+sec5_5_rc_robust = fx(sp.mixed(df, "lwage", X, "nr", x_random=["exper"], method="ml", vce="robust"), X)
+sec5_5_ri_robust = fx(sp.mixed(df, "lwage", X, "nr", method="ml", vce="robust"), X)
 fd = df.dropna(subset=["D_lwage"])
 fit = sp.panel(fd, "D_lwage ~ D_union + D_married", entity="nr", time="year", method="fe", cluster="nr")
 sec5_5_fd_fe = fx(fit, ["D_union", "D_married"])

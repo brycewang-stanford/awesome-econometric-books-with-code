@@ -9,7 +9,7 @@ The R code printed in the book is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 74 results: 59 identical (✅), 13 posterior means within Monte Carlo error (🎲), 1 within 1e-3 (⚠️), 1 differs (❌, Stata's sampler, explained below).** Closed forms (conjugate posteriors,
+**Parity with Stata: 75 results: 60 identical (✅), 14 posterior means within Monte Carlo error (🎲), 1 differs (❌, Stata's sampler, explained below).** Closed forms (conjugate posteriors,
 marginal likelihoods, Bayes factors, BMA by enumeration) and the
 maximum-likelihood/OLS anchors are compared exactly; MCMC posterior means
 are compared within Monte Carlo error (🎲: the difference is below three
@@ -38,11 +38,11 @@ reads exactly the numbers Python uses (`$BST_CACHE` moves the cache).
 | 2 | [Bayesian and frequentist approaches](ch02_concepts.py) | [ipynb](notebooks/ch02_concepts.ipynb) | [do](stata/ch02.do) | 2/2 ✅ |
 | 3 | [Conjugate families](ch03_conjugate.py) | [ipynb](notebooks/ch03_conjugate.ipynb) | [do](stata/ch03.do) | 5/5 ✅ |
 | 4 | [Simulation methods](ch04_simulation.py) | [ipynb](notebooks/ch04_simulation.ipynb) | [do](stata/ch04.do) | 1/1 ✅ |
-| 6 | [Univariate models](ch06_univariate.py) | [ipynb](notebooks/ch06_univariate.ipynb) | [do](stata/ch06.do) | 13 ✅ · 6 🎲 · 1 ❌ |
+| 6 | [Univariate models](ch06_univariate.py) | [ipynb](notebooks/ch06_univariate.ipynb) | [do](stata/ch06.do) | 13 ✅ · 7 🎲 · 1 ❌ |
 | 7 | [Multivariate models](ch07_multivariate.py) | [ipynb](notebooks/ch07_multivariate.ipynb) | [do](stata/ch07.do) | 12 ✅ · 2 🎲 |
 | 8 | [Time series models](ch08_time_series.py) | [ipynb](notebooks/ch08_time_series.ipynb) | [do](stata/ch08.do) | 9/9 ✅ |
 | 9 | [Longitudinal/panel data models](ch09_longitudinal.py) | [ipynb](notebooks/ch09_longitudinal.ipynb) | [do](stata/ch09.do) | 4 ✅ · 2 🎲 |
-| 10 | [Bayesian model averaging](ch10_bma.py) | [ipynb](notebooks/ch10_bma.ipynb) | [do](stata/ch10.do) | 2 ✅ · 1 ⚠️ |
+| 10 | [Bayesian model averaging](ch10_bma.py) | [ipynb](notebooks/ch10_bma.ipynb) | [do](stata/ch10.do) | 3/3 ✅ |
 | 11 | [Semi-parametric and non-parametric models](ch11_semiparametric.py) | [ipynb](notebooks/ch11_semiparametric.ipynb) | [do](stata/ch11.do) | 2 ✅ · 1 🎲 |
 | 12 | [Machine learning](ch12_ml.py) | [ipynb](notebooks/ch12_ml.ipynb) | — | shown only |
 | 13 | [Causal inference](ch13_causal.py) | [ipynb](notebooks/ch13_causal.ipynb) | [do](stata/ch13.do) | 6 ✅ · 2 🎲 |
@@ -59,11 +59,6 @@ What the differences are:
   prior is on the cut points, flat here). The largest gap is 8.7 Monte
   Carlo standard errors; the maximum-likelihood fit (coefficients and cut
   points) matches ✅.
-- ⚠️ `ex10_2_enum`: BMA by enumeration under a g-prior. Posterior means,
-  inclusion probabilities and the slopes' posterior standard deviations
-  agree to 1e-11; the intercept's posterior standard deviation differs by
-  3.6e-4 (relative) from `bmaregress` — a degrees-of-freedom convention
-  for the intercept under its flat prior (notes, B1).
 
 **Where the Stata reference is not a built-in `bayes:` command.** Stata's
 adaptive Metropolis–Hastings did not mix well enough for a Monte Carlo
@@ -73,7 +68,7 @@ model of §9.1. There the Stata side runs the book's own Gibbs sampler
 written in Mata ([`stata/bh_gibbs.do`](stata/bh_gibbs.do); SUR inline in
 [`stata/ch07.do`](stata/ch07.do)), with Monte Carlo standard errors by
 batch means. The other 🎲 examples use `bayes:` (`regress` with `gibbs`,
-`logit`, `nbreg`, `tobit`, `mepoisson`) or `bayesmh`.
+`logit`, `clogit`, `nbreg`, `tobit`, `mepoisson`) or `bayesmh`.
 
 **Decisions taken in this port** (not in the book):
 
@@ -106,20 +101,20 @@ StatsPAI):
 - §3.2.1 tangency portfolio (live Yahoo prices via `quantmod`); the Monty
   Hall simulation of §1.1; plots throughout.
 - Ch. 4: the samplers themselves (Gibbs, MH, HMC by hand, importance
-  sampling, particle filter, Geweke's checks) — StatsPAI has no sampler
-  for user-written models; only the exact change-point posterior is
-  compared, and the Gibbs sampler is run in NumPy.
-- §6.5 Bayesian multinomial logit with alternative-specific attributes
-  (`bayes_regress(model="mlogit")` takes case-specific regressors only);
-  §6.9 Bayesian quantile regression (StatsPAI runs it; Stata's `bayes:`
+  sampling, particle filter, Geweke's checks) — the chapter teaches these
+  algorithms, and StatsPAI's sampler for user-written models
+  (`sp.bayes_custom`, random-walk Metropolis) is none of them; only the
+  exact change-point posterior is compared, and the Gibbs sampler is run
+  in NumPy.
+- §6.9 Bayesian quantile regression (StatsPAI runs it; Stata's `bayes:`
   has no `qreg`).
 - §7.4 Bayesian multivariate probit (`sp.bayes_mvprobit` runs; no Stata
-  counterpart); §7.1 conjugate multivariate regression is NumPy/Mata, not
-  StatsPAI.
+  counterpart).
 - §8.1 DLM (`sp.dlm` runs; Stata's `sspace` cannot multiply a state by
-  data); §8.2 Bayesian ARMA and §8.3 stochastic volatility (StatsPAI runs
-  them; `sp.stochvol` takes no regressors); §8.4 Bayesian VARs (`sp.bvar`
-  has only a fixed-Σ Minnesota prior).
+  data); §8.2 Bayesian ARMA and §8.3 stochastic volatility regression
+  (StatsPAI runs them; Stata has no `bayes:` ARMA or SV model); §8.4
+  Bayesian VARs (`sp.bvar` runs the book's independent normal–Wishart and
+  Minnesota priors; Stata's `bayes: var` has Minnesota-type priors only).
 - §9.1 panel with Student-t errors; §9.2 hierarchical logit (StatsPAI runs
   a short chain; `bayes: melogit` with 18,394 random effects was not run);
   the observation-level error of MCMCpack's `MCMChlogit`/`MCMChpoisson`.

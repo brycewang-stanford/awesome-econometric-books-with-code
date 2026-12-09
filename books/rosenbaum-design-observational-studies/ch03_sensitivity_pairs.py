@@ -24,7 +24,7 @@
 # | `senWilcox(d, gamma, conf.int=TRUE, alternative="twosided")` | `sp.rosenbaum_bounds(..., alternative="two-sided", estimates=True)` | `rbounds` (t-hat±, CI±) |
 # | `sensitivitymult::amplify(3, c(5, 5.8, 7))` | `sp.amplify(3, [5, 5.8, 7])` | closed form (ΓΛ − 1)/(Λ − Γ) |
 # | `wilcox.test(d, exact=FALSE, correct=FALSE)` | `sp.signrank` | `signrank` |
-# | `senWilcoxExact(d, gamma=2)` | — (gap) | — |
+# | `senWilcoxExact(d, gamma=2)` | `sp.rosenbaum_bounds(..., exact=True)` | Mata: the exact bound by convolution |
 #
 # **How the numbers compare with the book's.** `senWilcox` and `rbounds`
 # use the same large-sample bound, and both rank zero differences with the
@@ -34,12 +34,7 @@
 # StatsPAI report 10.25, the middle of the stretch of shifts over which the
 # statistic equals its target. The confidence limits agree.
 #
-# **Not covered.** The exact bound of Section 3.9 (`senWilcoxExact`) and the
-# one-sided interval of Table 3.3 obtained by inverting it: StatsPAI has
-# only the large-sample bound and Stata has no exact one. R gives, for the
-# record, 0.000637627 at Γ = 2, 3.1237e-7 at Γ = 1, and 0.048590 / 0.050555
-# for the shifts 0.0935 / 0.0936 at Γ = 3 (so the 95% one-sided interval at
-# Γ = 3 is [0.0935, ∞)).
+# **Not covered.** Nothing else in the help pages has code.
 #
 # Original code for this chapter: [`senWilcox.Rd`](original/man/senWilcox.Rd),
 # [`senWilcox.R`](original/R/senWilcox.R),
@@ -105,3 +100,23 @@ print(sr)
 ex3_5_g1_signrank = sr.statistic
 r, ex3_5_g1_hl = rbounds_table(d, [1])
 print(ex3_5_g1_hl)
+
+# %% [markdown]
+# ## Section 3.9 — the exact bound (`senWilcoxExact`)
+# Under the upper bound each pair is positive with probability Γ/(1 + Γ),
+# independently, so the null distribution of the signed-rank statistic is a
+# convolution, computed exactly (`exact=True`). Stata: the same convolution
+# in Mata. R `senWilcoxExact(d, gamma=2)` gives 0.000637627 and
+# 3.1237e-7 at Γ = 1.
+#
+# Inverting the exact test at Γ = 3 gives the one-sided 95% interval of
+# Table 3.3, [0.0935, ∞) in R (`estimates=True` with `alpha=0.10`, since
+# StatsPAI's limits are where the bound crosses α/2); shown, not compared.
+
+# %%
+ex = sp.rosenbaum_bounds(d, np.zeros(len(d)), gamma_grid=[1, 2, 3], exact=True)
+print(ex.detail)
+ex3_9_exact = scalars(g1=ex.detail["p_upper"].iloc[0], g2=ex.detail["p_upper"].iloc[1],
+                      g3=ex.detail["p_upper"].iloc[2])
+ci = sp.rosenbaum_bounds(d, np.zeros(len(d)), gamma_grid=[3], exact=True, estimates=True, alpha=0.10)
+print("one-sided 95% interval at Gamma = 3: [", ci.detail["ci_lower"].iloc[0], ", inf)")

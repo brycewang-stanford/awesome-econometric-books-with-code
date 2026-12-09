@@ -21,6 +21,7 @@
 # | R | StatsPAI | Stata |
 # |---|---|---|
 # | `table(is.na(mmercury), grp)` | `pd.crosstab` | `count if` |
+# | `tapply(y, grpL, function(y) huber(y)$mu)` | `sp.huber_location(y)` | `MASS::huber` in Mata |
 # | `tighten(dat, z, block, x, f, ncontrols=2)` | `sp.tighten_blocks(dat, "z", "block", covariates=, fine_balance=, ratio=2)` | — |
 #
 # **Tightening.** Each block of `aHDLt` has one daily drinker and three
@@ -31,10 +32,8 @@
 # (no command). Its counts are set against R's in the notes.
 #
 # **Not covered.** The informed sensitivity analysis of the mercury
-# outcome (package informedSen, not in `original/`); the Huber M-estimates
-# of location (`MASS::huber`) printed above the boxplots of `aHDLt`
-# (StatsPAI has no location M-estimate); the other `tighten` examples
-# (differential comparisons with `subset=`); boxplots.
+# outcome (package informedSen, not in `original/`); the other `tighten`
+# examples (differential comparisons with `subset=`); boxplots.
 #
 # Original code: [`aHDL.Rd`](original/iTOS/man/aHDL.Rd),
 # [`aHDLt.Rd`](original/tightenBlock/man/aHDLt.Rd),
@@ -60,10 +59,26 @@ ex12_1_mercury = scalars(**{f"{'miss' if na else 'obs'}_{g}": tb.loc[na, g]
                             for na in tb.index for g in tb.columns})
 
 # %% [markdown]
-# ## Tightening 1–3 blocks to 1–2 blocks to balance BMI
+# ## Huber M-estimates of location (`aHDLt`)
+# The help page of `aHDLt` prints `MASS::huber(y)$mu` of HDL cholesterol and
+# BMI in each group above its boxplots; `sp.huber_location` (StatsPAI
+# 1.48.0) is the same estimate, with the scale fixed at the MAD. Stata has
+# no command for it: the do-file runs R's iteration in Mata.
 
 # %%
 aHDLt = itos_data.read("aHDLt")
+hub = {}
+for v in ("hdl", "bmi"):
+    for g, y in aHDLt.groupby(aHDLt["grpL"].astype(str))[v]:
+        h = sp.huber_location(y.to_numpy(float))
+        hub[f"{v}_{g}_mu"], hub[f"{v}_{g}_s"] = h.mu, h.s
+ex12_2_huber = scalars(**hub)
+pd.DataFrame({v: [hub[f"{v}_{g}_mu"] for g in "DNRB"] for v in ("hdl", "bmi")}, index=list("DNRB")).round(1)
+
+# %% [markdown]
+# ## Tightening 1–3 blocks to 1–2 blocks to balance BMI
+
+# %%
 aHDLt["bmicat"] = (aHDLt["bmi"] > 22.5).astype(int) + (aHDLt["bmi"] > 27.5) + (aHDLt["bmi"] > 32.5)
 t = sp.tighten_blocks(aHDLt, "z", "block", covariates=["age", "education"],
                       fine_balance=["ibmi", "bmicat"], ratio=2)

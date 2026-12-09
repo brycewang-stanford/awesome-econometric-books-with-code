@@ -60,14 +60,12 @@ plt.show()
 # ```
 # `support(-100 100)` makes the bins run over the whole range a margin of
 # victory can take, so that each bin is 5 points wide on both sides.
-# `sp.rdplot` has no `support` option and always partitions the observed
-# range: on the left that is the same (the smallest margin is −100), on the
-# right the bins cover [0, 99.05], the largest observed margin, and are
-# 4.95 points wide. The left half of the table is identical; the right half
-# differs (see [`parity/PARITY.md`](parity/PARITY.md)).
+# `sp.rdplot(support=(-100, 100))` does the same; without it the right-hand
+# bins would cover only the observed range [0, 99.05].
 
 # %%
-fig, ax = sp.rdplot(df, y="Y", x="X", nbins=(20, 20), binselect="es")
+fig, ax = sp.rdplot(df, y="Y", x="X", nbins=(20, 20), binselect="es",
+                    support=(-100, 100))
 plt.close(fig)
 tab2 = pd.DataFrame(fig.rdplot_data["vars_bins"])
 print(tab2[["rdplot_min_bin", "rdplot_max_bin", "rdplot_N", "rdplot_mean_y"]].round(3).to_string())
@@ -119,8 +117,3 @@ for name, opts in specs.items():
     print(f"{name}: bins used {d['J']}, IMSE-optimal {d['J_IMSE']}, mimicking variance {d['J_MV']}")
     plt.show()
 ex3_2, ex3_3, ex3_4, ex3_5, ex3_6, ex3_7 = plots.values()
-
-PARITY_NOTES = {
-    "sec3_2_tab": "sp.rdplot has no support() option: the right-hand bins cover the observed "
-                  "range [0, 99.05] instead of [0, 100] (left half identical)",
-}

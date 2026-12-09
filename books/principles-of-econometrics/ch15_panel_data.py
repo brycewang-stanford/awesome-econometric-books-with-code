@@ -19,7 +19,8 @@
 # `sp.panel(data, formula, entity=, time=, method="fe" | "re" | "be")` is
 # `xtreg, fe / re / be`; `cluster=` is `vce(cluster)` (and Stata's
 # `xtreg, fe vce(robust)`, which clusters by panel). The random-effects
-# result carries theta, sigma_u and sigma_e in `model_info`. The
+# and fixed-effects results carry sigma_u and sigma_e in `model_info` (and
+# random effects theta). The
 # Hausman–Taylor estimator (`xthtaylor`) is `sp.xthtaylor`.
 #
 # Original code for this chapter: [`chap15.do`](original/chap15.do)
@@ -90,12 +91,8 @@ f = "lsales ~ lcapital + llabor"
 ex15_4 = sp.panel(chem2[chem2.year > 2004], f, entity="firm", time="year", method="fe")
 ex15_5 = sp.panel(chem2, f, entity="firm", time="year", method="fe")
 ex15_5_f_f = ex15_5.f_test_effects()["statistic"]
-s_e, _, _ = swamy_arora(chem2, f, "firm", "year")
-ex15_5_sigma_e = s_e
 # sigma_u of xtreg, fe: the standard deviation of the estimated firm effects
-g = chem2.groupby("firm")[["lsales", "lcapital", "llabor"]].mean()
-u = g.lsales - ex15_5.params["lcapital"] * g.lcapital - ex15_5.params["llabor"] * g.llabor
-ex15_5_sigma_u = float(u.std(ddof=1))
+ex15_5_sigma_u, ex15_5_sigma_e = ex15_5.model_info["sigma_u"], ex15_5.model_info["sigma_e"]
 ex15_6_lsdv = sp.regress("lsales ~ C(firm) + lcapital + llabor - 1", data=chem2)
 print(ex15_5.summary())
 
@@ -216,6 +213,6 @@ print(ex15_16.summary())
 # %%
 PARITY_NOTES = {
     "ex15_10_be": "coefficients and standard errors identical (1e-13); N differs by convention: "
-                  "Stata's xtreg, be reports the number of observations (3,580), sp.panel the "
-                  "number of groups in the between regression (716)",
+                  "Stata's xtreg, be reports the number of observations (3,580), sp.panel's nobs the "
+                  "number of groups in the between regression (716); model_info['n_rows'] has the 3,580",
 }

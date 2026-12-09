@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**115 ✅ · 4 ⚠️ · 3 ❌**
+**132 ✅ · 4 ⚠️ · 4 ❌**
 
 ## ch02_returns
 
@@ -38,10 +38,13 @@ relative differences over the terms of the example (constant included).
 | `ex9_3_f13` | scalar | 1 | 6.7e-14 |  |  | ✅ |  |
 | `ex9_3_f23` | scalar | 1 | 2.8e-14 |  |  | ✅ |  |
 | `ex9_3_vif` | Fit | 3 | 2.6e-08 | 0 |  | ✅ |  |
+| `ex9_3_subsets` | Fit | 9 | 1.9e-12 | 0 |  | ✅ |  |
 | `ex9_4_np` | EconometricResults | 7 | 3.3e-13 | 8.5e-13 | 61 | ✅ |  |
 | `ex9_4_vif` | Fit | 6 | 3.7e-08 | 0 |  | ✅ |  |
 | `ex9_4_cor` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_4_np2` | EconometricResults | 3 | 3.4e-15 | 5.6e-16 | 61 | ✅ |  |
+| `ex9_4_leaps` | Fit | 18 | 5.7e-15 | 0 |  | ✅ |  |
+| `ex9_4_step` | EconometricResults | 5 | 5.2e-14 | 1.9e-14 | 61 | ✅ |  |
 | `ex9_5_macro` | EconometricResults | 5 | 7.6e-15 | 3.5e-16 | 203 | ✅ |  |
 | `ex9_5_vif` | Fit | 4 | 4.4e-08 | 0 |  | ✅ |  |
 | `ex9_5_macro2` | EconometricResults | 3 | 1.3e-15 | 5.9e-16 | 203 | ✅ |  |
@@ -108,6 +111,10 @@ relative differences over the terms of the example (constant included).
 | `ex12_8_arima111` | Fit | 3 | 1.6e-06 | 2.2e-06 | 490 | ✅ |  |
 | `ex12_8_forecast` | Fit | 100 | 7.1e-05 | 9.0e-08 |  | ✅ |  |
 | `ex12_9_adf` | Fit | 6 | 1.7e-11 | 0 |  | ✅ |  |
+| `ex12_4_auto_aic` | Fit | 9 | 7.0e-07 | 1.3e-05 | 490 | ✅ |  |
+| `ex12_4_auto_bic` | Fit | 7 | 5.6e-07 | 2.3e-06 | 490 | ✅ |  |
+| `ex12_4_auto_ic` | Fit | 2 | 2.0e-15 | 0 |  | ✅ |  |
+| `ex12_8_bp` | Fit | 2 | 3.7e-06 | 0 |  | ✅ |  |
 
 ## ch13_ts_models_2
 
@@ -133,6 +140,11 @@ relative differences over the terms of the example (constant included).
 | `ex13_9_var_r` | Fit | 4 | 9.6e-16 | 4.1e-16 | 234 | ✅ |  |
 | `ex13_9_var_y` | Fit | 4 | 4.1e-14 | 7.1e-14 | 234 | ✅ |  |
 | `ex13_9_var_pi` | Fit | 4 | 2.4e-15 | 8.3e-16 | 234 | ✅ |  |
+| `ex13_3_auto_aic` | Fit | 4 | 4.2e-07 | 1.0e-07 | 880 | ✅ |  |
+| `ex13_3_auto_ic` | Fit | 3 | 9.8e-16 | 0 |  | ✅ |  |
+| `ex13_6_mq` | Fit | 10 | 4.8e-16 | 0 |  | ✅ |  |
+| `ex13_19_arfima` | Fit | 3 | 1.1e-08 | 1.5e-06 | 491 | ✅ |  |
+| `ex13_19_arfima_cpi` | Fit | 3 | 1.3e-07 | 8.3e-01 | 490 | ❌ | StatsPAI 1.48.0 problem: the estimates agree with Stata's arfima to 1e-7, but sp.arfima's standard errors depend on the scale of the data when the variance is small (sigma2 = 1.03e-4): SE(sigma2) 1.10e-6 against Stata's 6.56e-6 (= sigma2 sqrt(2/n)), SE(d) 0.030724 against 0.030696. With the series times 10 StatsPAI gives Stata's SEs; on the inflation rate (ex13_19_arfima) all agree. |
 
 ## ch14_garch
 
@@ -146,6 +158,9 @@ relative differences over the terms of the example (constant included).
 | `ex14_4_gpro` | Fit | 5 | 1.2e-05 | 4.2e-05 | 148 | ✅ |  |
 | `ex14_5_sp500` | Fit | 6 | 8.4e-05 | 1.2e-04 | 506 | ⚠️ | estimates agree with Stata to 8e-5 and the observed-information standard errors to 1.2e-4 (relative; StatsPAI 1.48.0, whose sp.garch standard errors with ar= or t errors are Stata's) |
 | `ex14_6_irates` | Fit | 6 | 1.5e+00 | 5.4e-01 | 530 | ❌ | StatsPAI difference: Stata's maximum (log likelihood 630.916) has alpha + beta = 1.065; sp.garch stops on the boundary alpha + beta = 1 (log likelihood 630.599) with standard errors of alpha and beta of 2e-12, and no warning |
+| `ex14_1_bmw_fitdistr` | Fit | 3 | 2.3e-06 | 2.1e-06 | 6146 | ✅ |  |
+| `ex14_2_np_auto` | Fit | 2 | 5.0e-08 | 2.1e-07 | 61 | ✅ |  |
+| `ex14_7_mq` | Fit | 5 | 1.6e-15 | 0 |  | ✅ |  |
 
 ## ch15_cointegration
 
@@ -157,6 +172,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_4_cokepepsi` | Fit | 6 | 9.1e-14 | 0 |  | ✅ |  |
 | `ex15_5_stocks` | Fit | 30 | 9.5e-14 | 0 |  | ✅ |  |
 | `ex15_5_stocks_k8` | Fit | 30 | 9.9e-14 | 0 |  | ✅ |  |
+| `ex15_1_po` | Fit | 8 | 2.0e-11 | 0 |  | ✅ |  |
 
 ## ch16_portfolios
 
@@ -198,4 +214,6 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex19_1_var` | Fit | 5 | 1.8e-16 | 0 |  | ✅ |  |
 | `ex19_2_garch_t` | Fit | 5 | 3.4e-05 | 7.3e-05 | 1000 | ✅ |  |
+| `ex19_3_fitdistr` | Fit | 3 | 1.0e-06 | 1.4e-06 | 1000 | ✅ |  |
+| `ex19_3_var_t` | Fit | 2 | 5.4e-07 | 0 |  | ✅ |  |
 

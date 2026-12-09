@@ -78,14 +78,14 @@ plt.show()
 # %% [markdown]
 # ### Gini and Theil indices
 #
-# `sp.inequality_index(y, "gini")` returns the bias-corrected Gini, the
-# plug-in Gini times $n/(n-1)$ (as `ineq::Gini(corr=TRUE)`); the book's
-# `inequality.gini.Gini` and the Stata reference report the plug-in Gini.
-# With 3,076 counties the factor is 1.000325.
+# `sp.inequality_index(y, "gini")` returns the bias-corrected Gini by
+# default, the plug-in Gini times $n/(n-1)$ (as `ineq::Gini(corr=TRUE)`);
+# the book's `inequality.gini.Gini` and the Stata reference report the
+# plug-in Gini, `gini="population"`.
 
 # %%
 inequalities = pd.DataFrame(index=years)
-inequalities["gini"] = [sp.inequality_index(pci_df[y].to_numpy(), "gini") for y in years]
+inequalities["gini"] = [sp.inequality_index(pci_df[y].to_numpy(), "gini", gini="population") for y in years]
 inequalities["theil"] = [sp.inequality_index(pci_df[y].to_numpy(), "theil_t") for y in years]
 sec9_2_gini = nums(**{f"y{y}": inequalities.loc[y, "gini"] for y in years})
 sec9_2_theil = nums(**{f"y{y}": inequalities.loc[y, "theil"] for y in years})
@@ -150,24 +150,17 @@ plt.show()
 #
 # Rey and Smith's (2013) spatial Gini splits the Gini's sum of absolute
 # differences into neighbouring pairs and the rest (`inequality.gini.Gini_Spatial`
-# with binary queen weights). StatsPAI has no spatial Gini, so the
-# deterministic part is computed with NumPy below and is not compared; the
-# book's permutation p-values are not reproduced.
+# with binary queen weights): `sp.spatial_gini` (StatsPAI 1.48.0). The
+# deterministic parts (the Gini and the neighbour share `near_diffs`) are
+# compared with the same sums in Mata; the book's permutation p-values are
+# Monte Carlo and are only shown.
 
 # %%
-A = gd.dense(wq)
-
-
-def gini_spatial(x):
-    x = np.asarray(x, dtype=float)
-    d = np.abs(x[:, None] - x[None, :])
-    denom = 2 * x.mean() * len(x) ** 2
-    return pd.Series({"gini": d.sum() / denom, "near_diffs": (A * d).sum() / denom,
-                      "far_diffs": ((1 - A) * d).sum() / denom})
-
-
-spatial_gini_results = pci_df[years].apply(gini_spatial).T
+sg = {y: sp.spatial_gini(pci_df[y].to_numpy(), wq_r, permutations=99, seed=12345) for y in years}
+spatial_gini_results = pd.DataFrame({y: {"gini": r.gini, "near_diffs": r.near_diffs, "far_diffs": r.far_diffs,
+                                         "p_sim": r.p_sim} for y, r in sg.items()}).T
 inequalities["near_diffs"] = spatial_gini_results["near_diffs"]
+sec9_5_spatial_gini_near = nums(**{f"y{y}": sg[y].near_diffs for y in years})
 spatial_gini_results.head()
 
 # %%
@@ -176,8 +169,3 @@ fig, ax = plt.subplots(figsize=(8, 3))
 plt.show()
 
 # %%
-PARITY_NOTES = {
-    "sec9_2_gini": "convention: sp.inequality_index('gini') is the bias-corrected Gini (plug-in x n/(n-1), "
-                   "documented); the book's inequality.gini.Gini and Stata report the plug-in Gini; "
-                   "n/(n-1) = 1.000325",
-}

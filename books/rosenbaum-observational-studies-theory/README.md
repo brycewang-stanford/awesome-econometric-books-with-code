@@ -14,9 +14,7 @@ sensitivity analyses: the reference is a Mata port of the author's R
 functions, [`stata/itos_setup.do`](stata/itos_setup.do), checked against R
 itself.
 
-**Parity with Stata: 43 of 47 examples identical, 4 differ (all four the
-conditional test `wgtRankC`: in blocks with ties at the extremes
-StatsPAI follows the author's other function, `gwgtRankC`).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata: all 48 examples identical (48 ✅ · 0 ⚠️ · 0 ❌).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -38,8 +36,8 @@ so run that script before it.
 | 4 | [An elementary match (Section 4.3, Table 4.3)](ch04_elementary_match.py) | [ipynb](notebooks/ch04_elementary_match.ipynb) | [do](stata/ch04.do) | 3/3 ✅ |
 | 5 | [Two distances: pairing and balancing (Section 5.4)](ch05_two_criteria_matching.py) | [ipynb](notebooks/ch05_two_criteria_matching.ipynb) | [do](stata/ch05.do) | 5/5 ✅ |
 | 6 | [Is the matched sample balanced? (`evalBal`)](ch06_balance.py) | [ipynb](notebooks/ch06_balance.ipynb) | [do](stata/ch06.do) | 4/4 ✅ |
-| 8 | [Weighted rank statistics (Table 8.1)](ch08_weighted_rank.py) | [ipynb](notebooks/ch08_weighted_rank.ipynb) | [do](stata/ch08.do) | 15 ✅ · 4 ❌ |
-| 12 | [An unaffected outcome; tightening blocks](ch12_negative_control.py) | [ipynb](notebooks/ch12_negative_control.ipynb) | [do](stata/ch12.do) | 1/1 ✅ |
+| 8 | [Weighted rank statistics (Table 8.1)](ch08_weighted_rank.py) | [ipynb](notebooks/ch08_weighted_rank.ipynb) | [do](stata/ch08.do) | 19/19 ✅ |
+| 12 | [An unaffected outcome; tightening blocks](ch12_negative_control.py) | [ipynb](notebooks/ch12_negative_control.ipynb) | [do](stata/ch12.do) | 2/2 ✅ |
 | 13 | [Two control groups, evidence factors (Tables 13.2–13.3)](ch13_evidence_factors.py) | [ipynb](notebooks/ch13_evidence_factors.ipynb) | [do](stata/ch13.do) | 15/15 ✅ |
 
 The help pages name the book's Section 4.3, Section 5.4, Table 8.1,
@@ -55,17 +53,14 @@ sums over blocks; the author's R functions report means (divided by the
 number of blocks I, the variance by I²). The do-files write StatsPAI's
 scale; the p-values and deviates do not depend on it.
 
-What the differences are:
+What to know about the comparisons:
 
-- ❌ `ex8_5_c665`, `ex8_5_c624`, `ex8_5_c528`, `ex8_5_c49`: **StatsPAI
-  difference (a convention)** — `sp.weighted_rank(..., conditional=True)`
-  against `wgtRankC`, the function of the book's example (p 0.0511 against
-  0.0500 for u878 at Γ = 6.65). `wgtRankC` scores the individuals at a
-  block's maximum and minimum by their within-block average ranks, so a
-  block whose extremes are tied counts for less; StatsPAI scores the
-  maximum 1 and the minimum 0, as the author's general function
-  `gwgtRankC` does (StatsPAI equals `gwgtRankC`: p 0.0511478). On the 665
-  blocks without ties at the extremes all agree (`ex8_5_notie` ✅).
+- **The conditional test `wgtRankC`** (`ex8_5_*`) scores the individuals
+  at a block's maximum and minimum by their within-block average ranks
+  when they are tied; the author's general function `gwgtRankC` scores them
+  1 and 0. `sp.weighted_rank(..., conditional=True)` gives `gwgtRankC` by
+  default and `wgtRankC` with `conditional_scores="rank"` (StatsPAI
+  1.48.0), which the examples use (p 0.0499859 for u878 at Γ = 6.65).
 
 Other choices:
 
@@ -86,8 +81,8 @@ Other choices:
 - **Wilcoxon signed-rank tests** (`aBP`) are compared with Stata's
   `signrank` (normal approximation without continuity correction);
   R's `wilcox.test` adds the correction.
-- **The distance matrices of Chapter 5** come from StatsPAI's internal
-  `rank_mahalanobis` and `_term_cost`: StatsPAI does not export them.
+- **The distance matrices of Chapter 5** come from `sp.match_distance`
+  (StatsPAI 1.48.0), with the same cost terms as `sp.two_criteria_match`.
 
 ## Not covered
 
@@ -100,8 +95,6 @@ Other choices:
   matching (`nbpMatching`; the input data are not downloaded).
 - The informed sensitivity analysis of the mercury outcome (package
   informedSen, not in `original/`).
-- Huber M-estimates of location (`MASS::huber`, help page of `aHDLt`):
-  StatsPAI has none.
 - The Hodges–Lehmann estimates and intervals of `wilcox.test(conf.int=TRUE)`
   on `aBP` are printed next to R's (`sp.rosenbaum_bounds(...,
   estimates=True)`), not compared: Stata has no command for them.

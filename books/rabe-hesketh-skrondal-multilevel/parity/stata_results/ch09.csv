@@ -1,0 +1,36 @@
+id,term,b,se
+sec9_3_crossed,F, .1100654059510285943, .0106035633514115994
+sec9_3_crossed,C, .3106316440691817005, .0174474483905708994
+sec9_3_crossed,_cons,-58.83708073772127278, 29.50686910869023905
+sec9_3_crossed,_N,                  200,
+sec9_3_crossed_vc,v_fn, 7407.765529624825831,0
+sec9_3_crossed_vc,v_yr,  29.1558311512272752,0
+sec9_3_crossed_vc,ve, 2752.728336834600668,0
+sec9_3_crossed_vc,ll,-1097.895139243146104,0
+sec9_3_kroger,df_F, 104.9952939447760798,0
+sec9_3_kroger,df_C, 89.89928639116222087,0
+sec9_3_kroger,df__cons, 10.76262038945656485,0
+sec9_3_kroger,se_F, .0112206641698628651,0
+sec9_3_kroger,se_C, .0180050676224677644,0
+sec9_3_kroger,se__cons, 29.73918337542335166,0
+sec9_3_icc,fn, .7269892243068821758,0
+sec9_6_additive,_cons, 5.501727018570848671, .1786809131721389943
+sec9_6_additive,_N,                 3435,
+sec9_6_additive_vc,v_sid, .3722272424871254093,0
+sec9_6_additive_vc,v_pid,  1.13002728273751929,0
+sec9_6_additive_vc,ve, 8.110684306190650616,0
+sec9_6_additive_vc,ll, -8575.37945741555086,0
+sec9_6_icc,sid, .0387214824742958541,0
+sec9_6_icc,pid, .1175527382994017433,0
+sec9_6_icc,both, .1562742207736975975,0
+sec9_7_interaction,_cons, 5.498750211664330756, .1731217603080454914
+sec9_7_interaction,_N,                 3435,
+sec9_7_interaction_vc,v_sid, .3384037113486523807,0
+sec9_7_interaction_vc,v_pid, .9146266268391125553,0
+sec9_7_interaction_vc,v_comb, .2334209283292105475,0
+sec9_7_interaction_vc,ve, 8.087216643770798186,0
+sec9_7_interaction_vc,ll,-8574.829418513845667,0
+sec9_7_lrtest,chi2, 1.100077803410385968,0
+sec9_7_lrtest,df,                    1,0
+sec9_7_lrtest_secondary,chi2, 183.1227528509734839,0
+sec9_7_lrtest_secondary,df,                    1,0

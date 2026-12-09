@@ -33,10 +33,12 @@
 # | `xtpoisson ..., fe` | `sp.poisson("y ~ X + C(id)")` (the book's `poisson ... i.id`) |
 # | `xtgee ..., family(poisson) vce(robust)` | `sp.gee(..., family="poisson", corstr="exchangeable")` |
 #
-# `sp.mepoisson` uses adaptive quadrature for one random effect only, so
-# the random-coefficient model (and the random-intercept model it is tested
-# against) is fitted by the Laplace approximation on both sides. Not
-# ported: `mepoisson, vce(robust)`, the `gllamm` fits, the simulation
+# The random-coefficient model (and the random-intercept model it is
+# tested against) is fitted by the Laplace approximation on both sides; the
+# book uses Stata's default 7-point quadrature there. StatsPAI 1.48.0 takes
+# adaptive quadrature with random slopes too, but that fit is not compared
+# yet. Not ported: `mepoisson, vce(robust)` (`sp.mepoisson` has no
+# sandwich estimator), the `gllamm` fits, the simulation
 # of 13.10 and the nonparametric maximum likelihood (`gllamm, ip(f)`) of the
 # lip-cancer data in 13.11.
 #
@@ -110,10 +112,10 @@ fe = df[(g.transform("sum") > 0) & (g.transform("count") > 1)]
 fit = sp.poisson("numvisit ~ " + " + ".join(XF) + " + C(id)", data=fe)
 sec13_8_xtpoisson_fe = fx(fit, XF)
 fit = sp.gee(f, df, id="id", family="poisson", corstr="exchangeable", tol=1e-12, maxiter=1000,
-             dof_correction=False)
+             dof_correction=False,
+             ssc="stata")
 sec13_9_gee = fx(fit, X)
 
 PARITY_NOTES = {
     "sec13_5_mepoisson_var": "variance identical to 1e-5; its SE differs by 1.8e-4 (numerical Hessian)",
-    "sec13_9_gee": "coefficients identical; sp.gee's robust SEs lack Stata's G/(G-1) factor (G = 1518)",
 }

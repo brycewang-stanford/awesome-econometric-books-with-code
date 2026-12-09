@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**60 ✅ · 0 ⚠️ · 1 ❌ · 13 🎲**
+**60 ✅ · 0 ⚠️ · 1 ❌ · 14 🎲**
 
 ## ch01_basics
 
@@ -26,8 +26,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex3_2` | Fit | 4 | 5.6e-05 | 0 |  | ✅ |  |
-| `ex3_2_pred` | Fit | 4 | 8.5e-07 | 0 |  | ✅ |  |
+| `ex3_2` | Fit | 4 | 6.5e-07 | 0 |  | ✅ |  |
+| `ex3_2_pred` | Fit | 4 | 3.9e-09 | 0 |  | ✅ |  |
 | `ex3_3` | BayesRegressResult | 10 | 1.7e-11 | 9.0e-12 | 1946 | ✅ |  |
 | `ex3_3_lml` | Fit | 21 | 1.7e-08 | 0 |  | ✅ |  |
 | `ex3_3_pred` | Fit | 3 | 6.4e-12 | 0 |  | ✅ |  |
@@ -49,6 +49,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_3_mle` | EconometricResults | 10 | 4.0e-08 | 1.7e-10 | 12975 | ✅ |  |
 | `ex6_3` | MCMC | 10 | 6.7e-03 |  | 12975 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.38 (limit 3) |
 | `ex6_5_mle` | EconometricResults | 7 | 2.1e-07 | 1.7e-07 | 3000 | ✅ |  |
+| `ex6_5` | MCMC | 7 | 2.9e-02 |  | 3000 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 2.33 (limit 3) |
 | `ex6_6_mle` | Fit | 13 | 1.1e-09 | 2.1e-11 | 12975 | ✅ |  |
 | `ex6_6_cuts` | Fit | 5 | 4.5e-10 | 5.3e-11 |  | ✅ |  |
 | `ex6_6` | MCMC | 13 | 5.1e-02 |  | 12975 | ❌ | posterior means: largest |Δ| / MCSE of the difference 8.67 (limit 3); Stata bayes: oprobit mixes very slowly (efficiency 0.0015 in 50,000 draws) and its cut-point prior differs (flat on the cut points; StatsPAI and bayesm: N(0, 1) on their log distances); the ML fit matches. Not evidence about StatsPAI. |
@@ -69,9 +70,9 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex7_1_ols_gdp` | EconometricResults | 5 | 1.3e-13 | 2.0e-13 | 64 | ✅ |  |
 | `ex7_1_ols_paer` | EconometricResults | 5 | 5.1e-14 | 2.3e-14 | 64 | ✅ |  |
-| `ex7_1_gdp` | Fit | 5 | 6.4e-14 | 3.9e-13 | 64 | ✅ |  |
-| `ex7_1_paer` | Fit | 5 | 3.0e-14 | 6.8e-14 | 64 | ✅ |  |
-| `ex7_1_sigma` | Fit | 4 | 7.8e-13 | 0 |  | ✅ |  |
+| `ex7_1_gdp` | Fit | 5 | 1.5e-13 | 4.4e-13 | 64 | ✅ |  |
+| `ex7_1_paer` | Fit | 5 | 2.1e-14 | 9.5e-14 | 64 | ✅ |  |
+| `ex7_1_sigma` | Fit | 4 | 8.8e-13 | 0 |  | ✅ |  |
 | `ex7_2_fgls_e` | Fit | 10 | 1.1e-11 | 8.1e-12 | 1574 | ✅ |  |
 | `ex7_2_fgls_w` | Fit | 8 | 1.5e-10 | 7.3e-12 | 1574 | ✅ |  |
 | `ex7_2_fgls_g` | Fit | 9 | 4.7e-10 | 7.4e-12 | 1574 | ✅ |  |
@@ -111,7 +112,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex10_2_enum` | Fit | 11 | 6.3e-13 | 1.4e-11 | 1000 | ✅ | means, PIPs and slope SDs agree to 1e-11; only the intercept's posterior SD differs (3.6e-4 relative), a degrees-of-freedom convention |
+| `ex10_2_enum` | Fit | 11 | 6.3e-13 | 1.4e-11 | 1000 | ✅ |  |
 | `ex10_2_pip` | Fit | 10 | 6.3e-13 | 0 |  | ✅ |  |
 | `ex10_4` | Fit | 4 | 6.8e-14 | 0 |  | ✅ |  |
 

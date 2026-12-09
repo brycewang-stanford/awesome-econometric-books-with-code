@@ -8,6 +8,17 @@ gen t = _n
 tsset t
 quietly arch bmw, ar(1) arch(1) garch(1) $tight
 parch ex14_1_bmw_norm
+* fitdistr(e, "t") of the standardized residuals: location-scale t by ML
+predict double eres, residuals
+predict double hvar, variance
+gen double z = eres/sqrt(hvar)
+quietly mlexp (lngamma(({df}+1)/2) - lngamma({df}/2) - 0.5*ln(_pi*{df}) - ln({s}) ///
+    - ({df}+1)/2*ln(1 + ((z - {m})/{s})^2/{df})), from(m=0 s=.7 df=4) ///
+    technique(nr) nrtolerance(1e-10) tolerance(1e-12) ltolerance(1e-14)
+foreach p in m s df {
+    file write pfile "ex14_1_bmw_fitdistr,`p'," %21.0g (_b[`p':_cons]) "," %21.0g (_se[`p':_cons]) _n
+}
+file write pfile "ex14_1_bmw_fitdistr,_N," %21.0g (e(N)) "," _n
 quietly arch bmw, ar(1) arch(1) garch(1) distribution(t) $tight
 parch ex14_1_bmw_t
 
@@ -22,6 +33,10 @@ gen t = _n
 tsset t
 quietly regress dlsp dlip dbnd
 pex ex14_2_np_lm
+* auto.arima(resid.lm1) selects MA(1) with zero mean
+predict double rlm, residuals
+quietly arima rlm, ma(1) noconstant $tight
+parima ex14_2_np_auto
 quietly arima dlsp dlip dbnd, ma(1) $tight
 parima ex14_2_np_ma1
 
@@ -52,5 +67,11 @@ gen t = _n
 tsset t
 quietly arch diffr, ar(1) arch(1) garch(1) distribution(t) $tight
 parch ex14_6_irates
+
+* Multivariate Ljung-Box test of IBM and CRSP daily returns, in percent
+import delimited using "$csv/CRSPday.csv", clear asdouble case(preserve)
+gen double ibm100 = 100*ibm
+gen double crsp100 = 100*crsp
+pmq ex14_7_mq 5 ibm100 crsp100
 
 parity_close

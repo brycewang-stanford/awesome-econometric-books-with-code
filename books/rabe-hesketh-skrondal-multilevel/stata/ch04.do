@@ -1,6 +1,6 @@
 * Chapter 4 -- Random-coefficient models (inner-London schools)
 * Reference run for ch04_random_coefficient.py; after the book's ch4.do.
-* The book fits mixed with vce(robust); here model-based (see the script).
+* The book fits mixed with vce(robust): run with and without it.
 do rh_setup
 parity_open ch04
 use "$ml/gcse", clear
@@ -29,6 +29,10 @@ pnum sec4_5_rc_ll ll e(ll)
 estimates store rc
 lrtest ri rc
 pnum sec4_5_lrtest chi2 r(chi2) df r(df)
+mixed gcse lrt || school:, mle vce(robust)
+pex sec4_5_ri_robust
+mixed gcse lrt || school: lrt, covariance(unstructured) mle vce(robust)
+pex sec4_5_rc_robust
 mixed gcse lrt || school: lrt, covariance(unstructured) reml
 pex sec4_8_rc_reml
 pvc sec4_8_rc_reml_vc

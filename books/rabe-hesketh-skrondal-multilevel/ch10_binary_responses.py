@@ -25,14 +25,26 @@
 # |---|---|
 # | `logit` / `probit` / `glm ..., family(binomial)` | `sp.logit` / `sp.probit` / `sp.glm(..., family="binomial")` |
 # | `logit ..., vce(cluster patient)` | `sp.logit(..., cluster="patient")` |
-# | `xtlogit` / `melogit ..., intpoints(30)` | `sp.melogit(df, y, X, "patient", nAGQ=30)` |
+# | `xtlogit ..., intpoints(30)` | `sp.panel_logit(df, y, X, id="patient", time="visit", method="re", n_quadrature=30)` |
+# | `melogit ..., intpoints(30)` | `sp.melogit(df, y, X, "patient", nAGQ=30)` |
+# | `lincom` after `melogit` | `sp.lincom(fit, "treatment + 20*trt_month")` |
 # | `melogit ..., intmethod(laplace)` | `sp.melogit(..., nAGQ=1)` |
 # | `estat icc` | `sp.icc(fit)` |
 # | `clogit ..., group(patient)` | `sp.clogit(..., group="patient")` |
 # | `xtgee ..., family(binomial) corr(exchangeable) vce(robust)` | `sp.gee(..., family="binomial", corstr="exchangeable")` |
 #
-# Not ported: `lincom` after `melogit` (10.9.1: `sp.lincom` refuses the
-# `MEGLMResult`, which has no `std_errors`), the median odds ratio
+# `nAGQ` is adaptive quadrature centred at the mode and scaled by the
+# curvature there, Stata's `intmethod(mcaghermite)`; the book's `melogit`
+# uses Stata's default, `mvaghermite` (mean and variance). With 30 points
+# the two rules still give slightly different log likelihoods on the
+# toenail data (-625.3971 against -625.3856), so the 30-point fit is
+# compared with both: the book's command and the same command with
+# `intmethod(mcaghermite)`. Against the latter StatsPAI's log likelihood
+# is 4e-5 higher, because Stata keeps the adaptive nodes fixed within
+# each Newton step. `xtlogit` uses `mvaghermite`, as
+# `sp.panel_logit(intmethod="mvaghermite")` does.
+#
+# Not ported: the median odds ratio
 # (arithmetic on the variance), empirical Bayes predictions and predicted
 # probabilities (10.11–10.12), and the `gllamm` fits.
 #
@@ -44,7 +56,7 @@
 import statspai as sp
 
 import rh_data
-from rhfit import fx, mevar, scalars
+from rhfit import fx, lc, mevar, scalars
 
 w = rh_data.load("womenlf").astype({"workstat": float, "husbinc": float, "chilpres": float})
 w["workstat"] = (w["workstat"] > 0).astype(float)
@@ -70,16 +82,23 @@ df["trt_month"] = (df["treatment"] * df["month"]).astype("float32").astype(float
 T = ["treatment", "month", "trt_month"]
 fit = sp.logit("outcome ~ treatment + month + trt_month", data=df, cluster="patient")
 sec10_5_logit_cluster = fx(fit, T)
+xl = sp.panel_logit(df, "outcome", T, id="patient", time="visit", method="re", n_quadrature=30)
+sec10_6_xtlogit = fx(xl, T)
+sec10_6_xtlogit_ll = scalars(ll=xl.model_info["log_likelihood"])
 m = sp.melogit(df, "outcome", T, "patient", nAGQ=30)
 print(m.summary())
-sec10_6_xtlogit = fx(m, T)
-sec10_6_xtlogit_ll = scalars(ll=m.log_likelihood)
 sec10_6_melogit = fx(m, T)
 sec10_6_melogit_var = mevar(m)
 sec10_6_melogit_ll = scalars(ll=m.log_likelihood)
+# 10.9.1 the treatment effect at month 20
+sec10_9_lincom = lc(sp.lincom(m, "treatment + 20*trt_month"))
 icc = sp.icc(m)
 print(icc)
 sec10_8_icc = scalars(icc=icc.estimate, se=icc.se)
+# The same fit against Stata's mode-curvature rule, intmethod(mcaghermite)
+sec10_6_melogit_mcag = fx(m, T)
+sec10_6_melogit_mcag_var = mevar(m)
+sec10_6_melogit_mcag_ll = scalars(ll=m.log_likelihood)
 m = sp.melogit(df, "outcome", T, "patient", nAGQ=1)
 sec10_10_laplace = fx(m, T)
 sec10_10_laplace_var = mevar(m)
@@ -93,25 +112,28 @@ fit = sp.clogit("outcome ~ month + trt_month", data=df, group="patient")
 print(fit.summary())
 sec10_13_clogit = fx(fit, ["month", "trt_month"])
 fit = sp.gee("outcome ~ treatment + month + trt_month", df, id="patient", family="binomial",
-             corstr="exchangeable", time="visit", tol=1e-12, maxiter=1000, dof_correction=False)
+             corstr="exchangeable", time="visit", tol=1e-12, maxiter=1000, dof_correction=False,
+             ssc="stata")
 print(fit.summary())
 sec10_13_gee = fx(fit, T)
 
-_aghq = ("StatsPAI problem: with nAGQ=30 sp.melogit stops at log likelihood -625.3971, below Stata's "
-         "-625.3856 (xtlogit and melogit agree), so the estimates differ by up to 2e-3 and the SEs by up to 1e-2; "
-         "nAGQ=12 gives -625.76, so the adaptive quadrature itself is inaccurate for this data (var(_cons) = 16)")
+_aghq = ("a different quadrature rule, not a different model: sp.melogit's nAGQ=30 is Stata's "
+         "intmethod(mcaghermite) (see sec10_6_melogit_mcag); with the book's default mvaghermite Stata's log "
+         "likelihood is -625.3856 against StatsPAI's -625.3971, and the estimates and SEs move in the third digit")
+_mcag = ("the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): "
+         "Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum "
+         "(see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to "
+         "2.8e-3 relative")
 PARITY_NOTES = {
     "sec10_5_logit_cluster": "the treatment coefficient is -0.00058; the relative difference 1.4e-4 is 8e-8 in "
                              "absolute terms (optimizer stopping point)",
-    "sec10_6_xtlogit": _aghq,
     "sec10_6_melogit": _aghq,
     "sec10_6_melogit_var": _aghq,
+    "sec10_6_melogit_mcag": _mcag,
+    "sec10_6_melogit_mcag_var": _mcag,
+    "sec10_9_lincom": "lincom after the 30-point melogit fit (see sec10_6_melogit)",
     "sec10_8_icc": "follows from var(_cons) of the 30-point fit (see sec10_6_melogit)",
     "sec10_10_laplace": "same Laplace log likelihood (-627.8089); estimates differ by 4e-5 (flat likelihood, "
                         "optimizer stopping points)",
     "sec10_10_laplace_var": "as sec10_10_laplace",
-    "sec10_13_clogit": "StatsPAI problem: sp.clogit keeps only groups with exactly one positive outcome (a "
-                       "discrete-choice likelihood) and silently drops the other 92 of the 115 informative patients; "
-                       "Stata's clogit uses every group with variation (767 observations)",
-    "sec10_13_gee": "coefficients identical; sp.gee's robust SEs lack Stata's G/(G-1) factor (G = 294)",
 }

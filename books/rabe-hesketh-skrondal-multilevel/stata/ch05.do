@@ -1,6 +1,6 @@
 * Chapter 5 -- Subject-specific effects and dynamic models
 * Reference run for ch05_subject_specific_effects.py; after the book's ch5.do.
-* mixed is run with model-based standard errors (sp.mixed has no vce(robust)).
+* mixed is run with model-based (for lrtest) and robust standard errors.
 do rh_setup
 parity_open ch05
 use "$ml/wagepan", clear
@@ -42,6 +42,10 @@ mixed lwage black hisp union married exper yeart educt || nr:, mle
 estimates store ri
 lrtest ri rc
 pnum sec5_5_lrtest chi2 r(chi2) df r(df)
+mixed lwage black hisp union married exper yeart educt || nr: exper, covariance(unstructured) mle vce(robust)
+pex sec5_5_rc_robust
+mixed lwage black hisp union married exper yeart educt || nr:, mle vce(robust)
+pex sec5_5_ri_robust
 * 5.5.2 Fixed-coefficient model
 xtreg D1.(lwage union married), fe vce(robust)
 pex sec5_5_fd_fe

@@ -8,10 +8,11 @@ authors' R scripts, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 115 of 122 results identical, 4
-within 1e-2, 3 differ. Each difference is explained: 2 are `sp.garch`
-stopping on the α + β = 1 boundary, and 1 is `sp.factor` stopping at a worse
-local maximum.** Full report:
+**Parity with Stata (StatsPAI 1.48.0): 132 of 140 results identical, 4
+within 1e-2, 4 differ. Each difference is explained: 2 are `sp.garch`
+stopping on the α + β = 1 boundary, 1 is `sp.factor` stopping at a worse
+local maximum, and 1 is `sp.arfima`'s standard errors on a series with a
+small variance.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -43,17 +44,17 @@ R script (`ex12_1`, `ex12_2`, ...), not the book's example numbers.
 | 2 | [Returns](ch02_returns.py) | [ipynb](notebooks/ch02_returns.ipynb) | [do](stata/ch02.do) | 1/1 ✅ |
 | 4 | [Exploratory data analysis](ch04_eda.py) | [ipynb](notebooks/ch04_eda.ipynb) | [do](stata/ch04.do) | 2 ⚠️ |
 | 7 | [Multivariate statistical models](ch07_multivariate.py) | [ipynb](notebooks/ch07_multivariate.ipynb) | [do](stata/ch07.do) | 2/2 ✅ |
-| 9 | [Regression: basics](ch09_regression_basics.py) | [ipynb](notebooks/ch09_regression_basics.ipynb) | [do](stata/ch09.do) | 15/15 ✅ |
+| 9 | [Regression: basics](ch09_regression_basics.py) | [ipynb](notebooks/ch09_regression_basics.ipynb) | [do](stata/ch09.do) | 18/18 ✅ |
 | 10 | [Regression: troubleshooting](ch10_regression_troubleshooting.py) | [ipynb](notebooks/ch10_regression_troubleshooting.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Regression: advanced topics](ch11_regression_advanced.py) | [ipynb](notebooks/ch11_regression_advanced.ipynb) | [do](stata/ch11.do) | 16/16 ✅ |
-| 12 | [Time series models: basics](ch12_univariate_ts.py) | [ipynb](notebooks/ch12_univariate_ts.ipynb) | [do](stata/ch12.do) | 24 ✅ · 1 ⚠️ |
-| 13 | [Time series models: further topics](ch13_ts_models_2.py) | [ipynb](notebooks/ch13_ts_models_2.ipynb) | [do](stata/ch13.do) | 20/20 ✅ |
-| 14 | [GARCH models](ch14_garch.py) | [ipynb](notebooks/ch14_garch.ipynb) | [do](stata/ch14.do) | 5 ✅ · 1 ⚠️ · 2 ❌ |
-| 15 | [Cointegration](ch15_cointegration.py) | [ipynb](notebooks/ch15_cointegration.ipynb) | [do](stata/ch15.do) | 6/6 ✅ |
+| 12 | [Time series models: basics](ch12_univariate_ts.py) | [ipynb](notebooks/ch12_univariate_ts.ipynb) | [do](stata/ch12.do) | 28 ✅ · 1 ⚠️ |
+| 13 | [Time series models: further topics](ch13_ts_models_2.py) | [ipynb](notebooks/ch13_ts_models_2.ipynb) | [do](stata/ch13.do) | 24 ✅ · 1 ❌ |
+| 14 | [GARCH models](ch14_garch.py) | [ipynb](notebooks/ch14_garch.ipynb) | [do](stata/ch14.do) | 8 ✅ · 1 ⚠️ · 2 ❌ |
+| 15 | [Cointegration](ch15_cointegration.py) | [ipynb](notebooks/ch15_cointegration.ipynb) | [do](stata/ch15.do) | 7/7 ✅ |
 | 16 | [Portfolio selection](ch16_portfolios.py) | [ipynb](notebooks/ch16_portfolios.ipynb) | [do](stata/ch16.do) | 1/1 ✅ |
 | 17 | [The capital asset pricing model](ch17_capm.py) | [ipynb](notebooks/ch17_capm.ipynb) | [do](stata/ch17.do) | 9/9 ✅ |
 | 18 | [Factor models and principal components](ch18_factor_models.py) | [ipynb](notebooks/ch18_factor_models.ipynb) | [do](stata/ch18.do) | 8 ✅ · 1 ❌ |
-| 19 | [Risk management](ch19_risk.py) | [ipynb](notebooks/ch19_risk.ipynb) | [do](stata/ch19.do) | 2/2 ✅ |
+| 19 | [Risk management](ch19_risk.py) | [ipynb](notebooks/ch19_risk.ipynb) | [do](stata/ch19.do) | 4/4 ✅ |
 
 What the differences are:
 
@@ -63,6 +64,12 @@ What the differences are:
   α + β < 1 and stops on the boundary (log likelihood −224.857 against
   −219.846, and 630.599 against 630.916) without a warning, reporting
   standard errors of 1e-12 for α and β.
+- ❌ `ex13_19_arfima_cpi`: **StatsPAI problem** — the ARFIMA(0, d, 0) fit
+  of the changes in √CPI (variance 1e-4): the estimates agree with Stata's
+  `arfima` to 1e-7, but `sp.arfima`'s standard errors depend on the scale
+  of the data (SE of σ² 1.10e-6 against 6.56e-6; with the series times 10
+  StatsPAI gives Stata's). On the inflation rate (`ex13_19_arfima`) all
+  agree.
 - ❌ `ex18_5_fa`: **StatsPAI difference** — the four-factor ML factor
   analysis of the equity funds has several local maxima with Heywood cases;
   `sp.factor` stops at one with discrepancy 0.01211, while a better one
@@ -81,15 +88,32 @@ What the differences are:
   `sp.garch` standard errors with an AR term or t errors, which were 10–40%
   too small in 1.47.0.
 
+New with StatsPAI 1.48.0: best subsets (`sp.best_subset`) and `stepAIC`
+(`sp.stepwise(criterion="aic")`) in chapter 9; `auto.arima`
+(`sp.arima(auto=True)`) and the Box–Pierce test in chapter 12;
+`auto.arima`, the multivariate Ljung–Box test (`sp.mq`) and ARFIMA
+(`sp.arfima`, for `fracdiff`) in chapter 13; the t fit of standardized
+residuals (`sp.fit_distribution`), `auto.arima` and `sp.mq` in chapter 14;
+`po.test` (`sp.phillips_ouliaris`) in chapter 15; the t fit with its VaR
+and ES and R's quantile (`sp.sample_quantile`) in chapter 19. Stata has no
+`auto.arima`, best-subset or AIC search: the do-files fit the selected
+models (and enumerate the subsets with `regress`). The APARCH model of
+Example 14.3 (`sp.garch(model="aparch")`) is shown with rugarch's numbers
+but not compared: Stata's `arch, aparch` is no reference (its likelihood
+does not equal the sum over its own predicted variances).
+
 Not covered: chapter 3 (bond arithmetic, no estimation); chapters 5 and 6
 (maximum likelihood fits of t, skewed-t and generalized error
-distributions, and their bootstrap: no t or skewed-t MLE in StatsPAI or
-Stata); chapter 8 (copulas); chapter 20 (Bayesian MCMC); chapter 21
-(nonparametric regression: the `locpoly`/`gam` smoothers have no common
-estimator); `stepAIC`/`regsubsets` searches, `auto.arima`, `po.test`,
-fractional differencing, the multivariate Ljung–Box and multivariate GARCH
-functions of `SDAFE2.R`, the APARCH model, the frontier without short sales
-(a quadratic program), everything drawn with R's random numbers, and plots.
+distributions, and their bootstrap): StatsPAI 1.48.0 now fits them
+(`sp.fit_distribution`, as chapters 14 and 19 use) and Stata can through
+`mlexp`, but the chapters are not ported yet; chapter 8 (copulas);
+chapter 20 (Bayesian MCMC); chapter 21 (nonparametric regression: the
+`locpoly`/`gam` smoothers have no common estimator); `stepAIC` on the logit
+models of chapter 11 (`sp.stepwise` searches OLS models only);
+`auto.arima` on a fractionally differenced series (no `diffseries` filter
+in StatsPAI); the multivariate GARCH functions of `SDAFE2.R` (DCC, DOC);
+the frontier without short sales (a quadratic program); everything drawn
+with R's random numbers; and plots.
 `WeekIntAllData.txt`, `MCD_PriceDaily.csv`, `FourStocks_Daily2013.csv`,
 `MacroVars.csv`, `IncomeUK` and `FrozenJuice` are not in the data archive
 (Chapter 10 uses `WeekInt.txt` instead).
@@ -111,4 +135,7 @@ functions of `SDAFE2.R`, the APARCH model, the frontier without short sales
 | `prcomp(X)` | `sp.pca(X, covariance=True)` | R's `prcomp` works on the covariance matrix |
 | `tseries::adf.test`, `pp.test`, `kpss.test` | `sp.unitroot` with the lags `tseries` picks; `.z_rho` for `pp.test` | `pp.test` reports Z(α); `kpss.test` uses `trunc(3 sqrt(n)/13)` lags |
 | `anova(fit1, fit3)` | `sp.test(fit, [...])` | nested F test |
-| `quantile(x, alpha)` | `numpy.quantile` | no StatsPAI quantile; Stata interpolates R's type 7 by hand |
+| `quantile(x, alpha)` | `sp.sample_quantile(x, alpha, type=7)` | Stata interpolates R's type 7 by hand |
+| `fitdistr(x, "t")` | `sp.fit_distribution(x, dist="t")` | `fitdistr` stops early (df 2.9837 against 2.9876 at the maximum); Stata `mlexp` reaches the maximum |
+| `fracdiff(x, nar=0, nma=0)` | `sp.arfima(x)` | `fracdiff` maximises an approximate likelihood; `sp.arfima` and Stata's `arfima` the exact one |
+| `auto.arima(x, ic=)` | `sp.arima(auto=True, ic=)` | the default criterion is AICc, as in `forecast` |

@@ -28,10 +28,14 @@
 # | `xtgee ..., corr(ar 1) vce(robust)` | `sp.gee(f, df, id="nr", corstr="ar1", time="year")` |
 # | `xtpcse y x [, correlation(ar1)]` | `sp.xtpcse(df, y, x, id=, time= [, correlation="ar1"])` |
 #
-# Not ported: `mixed ..., residuals(unstructured | ar 1 | ma 1 | banded |
-# toeplitz | independent, by())` (6.3.1, 6.3.4–6.3.6, 6.4): `sp.mixed` has
-# no residual covariance structures and no heteroskedastic level-1
-# residuals; and therefore the model comparisons of 6.5.
+# | `mixed ... \|\| nr:, noconstant residuals(unstructured \| exchangeable \| ar 1, t(yeart))` | `sp.mixed(..., noconstant=True, residuals="unstructured" \| "exchangeable" \| "ar1", residuals_time="yeart")` |
+# | `mixed ..., residuals(independent, by(g))` | `sp.mixed(..., residuals="independent", residuals_by="g")` |
+#
+# The marginal models of 6.3–6.4 are compared by their fixed effects and
+# log likelihoods. Not ported: the `ma 1`, `banded` and `toeplitz` residual
+# structures (6.3.5–6.3.6), which `sp.mixed` does not have; the model
+# comparison table of 6.5; and `mixed ..., residuals(ar 1) vce(robust)` in
+# 6.6 (`sp.mixed` takes `vce="robust"` only without a residual structure).
 #
 # Original code for this chapter: [`ch6.do`](original/ch6.do)
 # ([sources and licence](original/README.md)).
@@ -62,6 +66,38 @@ sec6_3_rc_vc = vc(fit)
 sec6_3_rc_ll = scalars(ll=fit.log_likelihood)
 
 # %% [markdown]
+# ## 6.3–6.4 Residual covariance structures
+#
+# ```stata
+# mixed lwage ... || nr:, noconstant residuals(unstructured, t(yeart)) mle
+# mixed lwage ... || nr:, noconstant residuals(exchangeable) mle
+# mixed lwage ... || nr:, noconstant residuals(ar 1, t(yeart)) mle
+# mixed lwage ... || nr:, residuals(ar 1, t(yeart)) mle
+# mixed lwage ... || nr: yeart, covariance(unstructured) residuals(independent, by(yeart)) mle
+# generate ethnic = black*1 + hisp*2
+# mixed lwage ... || nr:, residuals(independent, by(ethnic)) mle
+# mixed lwage ... || nr:, noconstant residuals(ar 1, t(yeart) by(ethnic)) mle
+# ```
+
+# %%
+df["ethnic"] = df["black"] + 2 * df["hisp"]
+structures = {
+    "sec6_3_un": dict(noconstant=True, residuals="unstructured", residuals_time="yeart"),
+    "sec6_3_exch": dict(noconstant=True, residuals="exchangeable"),
+    "sec6_3_ar1": dict(noconstant=True, residuals="ar1", residuals_time="yeart"),
+    "sec6_4_ri_ar1": dict(residuals="ar1", residuals_time="yeart"),
+    "sec6_4_rc_het": dict(x_random=["yeart"], residuals="independent", residuals_by="yeart"),
+    "sec6_4_ri_het": dict(residuals="independent", residuals_by="ethnic"),
+    "sec6_4_ar1_by": dict(noconstant=True, residuals="ar1", residuals_time="yeart",
+                          residuals_by="ethnic"),
+}
+for name, kw in structures.items():
+    fit = sp.mixed(df, "lwage", X, "nr", method="ml", **kw)
+    globals()[name] = fx(fit, X)
+    globals()[f"{name}_ll"] = scalars(ll=fit.log_likelihood)
+    print(f"{name}: log likelihood {fit.log_likelihood:.4f}")
+
+# %% [markdown]
 # ## 6.6 Generalized estimating equations
 
 # %%
@@ -70,11 +106,13 @@ f = "lwage ~ " + " + ".join(X)
 # 1e-12. Stata divides the scale and correlation moments by N (no `nmp`):
 # dof_correction=False.
 fit = sp.gee(f, df, id="nr", corstr="ar1", time="year", tol=1e-12, maxiter=1000,
-             dof_correction=False)
+             dof_correction=False,
+             ssc="stata")
 print(fit.summary())
 sec6_6_gee_ar1 = fx(fit, X)
 fit = sp.gee(f, df, id="nr", corstr="exchangeable", time="year", tol=1e-12, maxiter=1000,
-             dof_correction=False)
+             dof_correction=False,
+             ssc="stata")
 sec6_6_gee_exch = fx(fit, X)
 
 # %% [markdown]
@@ -90,8 +128,3 @@ sec6_7_pcse = fx(fit, Z)
 fit = sp.xtpcse(g, "gdp", Z, id="country", time="year", correlation="ar1")
 sec6_7_pcse_ar1 = fx(fit, Z)
 sec6_7_rho = scalars(ar1_rho=fit.model_info["rho"])
-
-_gee = ("coefficients identical; the robust standard errors are smaller by the constant factor "
-        "sqrt((G-1)/G) = 0.99908 (G = 545): Stata's xtgee vce(robust) multiplies the sandwich by G/(G-1), "
-        "sp.gee does not")
-PARITY_NOTES = {"sec6_6_gee_ar1": _gee, "sec6_6_gee_exch": _gee}

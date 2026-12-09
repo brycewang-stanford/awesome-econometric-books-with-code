@@ -18,13 +18,18 @@
 # |---|---|---|
 # | `ca.jo(X, K=2)` (`ecdet="none"`, `type="eigen"`) | `sp.johansen(X, lags=1, trend="c", test="maxeig")` | `vecrank X, lags(2) trend(constant) max` |
 # | `ca.jo(X, K=8)` | `lags=7` | `lags(8)` |
+# | `tseries::po.test(X)` | `sp.phillips_ouliaris(X, variables=, trend="c", test="Zalpha")` | the statistic in Mata |
 #
 # Each example gives the eigenvalues, the trace statistics and the maximum
 # eigenvalue statistics (the ones `ca.jo` prints by default), for
 # H0: rank <= r, r = 0, 1, ...
 #
-# **Not covered.** `po.test` (Phillips–Ouliaris; neither StatsPAI nor
-# Stata has it), the simulated cointegrated pair (R's random numbers),
+# **New in StatsPAI 1.48.0.** The Phillips–Ouliaris test `po.test`
+# (`sp.phillips_ouliaris(test="Zalpha")`, at the end). Stata has no
+# command for it; the do-file computes `tseries`' statistic from
+# `regress` and a Bartlett long-run variance in Mata.
+#
+# **Not covered.** The simulated cointegrated pair (R's random numbers),
 # plots.
 #
 # Original code for this chapter:
@@ -81,3 +86,23 @@ print(list(adj.columns))
 ex15_5_stocks = johansen(adj)
 ex15_5_stocks_k8 = johansen(adj, K=8)
 ex15_5_stocks, ex15_5_stocks_k8
+
+# %% [markdown]
+# ## Example 15.1: the Phillips–Ouliaris test of the yields
+#
+# ```r
+# res = residuals(lm(dat[,3]~dat[,1]+dat[,2]+dat[,4]+dat[,5]))
+# po.test(dat[,c(3,1,2,4,5)])
+# ```
+#
+# The 1-year yield on the other four, with a constant: R gives
+# Phillips-Ouliaris demeaned = −323.55, truncation lag 47, p-value below
+# 0.01 (the smallest in its table), so no cointegration is rejected.
+# StatsPAI does not give Zalpha a p-value (no critical values).
+
+# %%
+po = sp.phillips_ouliaris(ty, variables=["v1yr", "v3mo", "v6mo", "v2yr", "v3yr"], trend="c", test="Zalpha")
+print(po.summary())
+b_po = dict(zip(["b_cons", "b_v3mo", "b_v6mo", "b_v2yr", "b_v3yr"], po.coefficients))
+ex15_1_po = scalars(Zalpha=po.statistic, lags=po.lags, n_series=po.n_obs, **b_po)
+ex15_1_po

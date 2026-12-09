@@ -20,19 +20,16 @@
 #
 # | R | StatsPAI | Stata (Mata) |
 # |---|---|---|
-# | `addMahal(dist, z, x)` | `rank_mahalanobis(x, treated)` | ranks, `variance`, `pinv` |
+# | `addMahal(dist, z, x)` | `sp.match_distance(d, "z", {"type": "mahalanobis", "on": x})` | ranks, `variance`, `pinv` |
 # | `addNearExact(dist, z, x, penalty)` | `{"type": "near_exact", "on": x, "penalty": p}` | `(xt :!= xc') * p` |
 # | `addcaliper(dist, z, p, caliper, penalty, twostep)` | `{"type": "caliper", "on": p, "width": w, "penalty": p, "two_step": b}` | outer differences |
 # | `addinteger(dist, z, x, penalty)` | `{"type": "integer", ...}` | `abs(xt :- xc') * p` |
 # | `addquantile(dist, z, x, pct, penalty)` | `{"type": "quantile", "probs": pct, ...}` | R's type-7 quantiles |
 # | `makematch(dt, left, right)` | `sp.two_criteria_match(dt, "z", pair=[...], balance=[...])` | — |
 #
-# **StatsPAI's distance terms are not exported.** `sp.two_criteria_match`
-# takes the terms as dicts and builds the matrices inside; it does not
-# return them. To show the matrices of the help pages, this script calls
-# the functions that build them, `statspai.matching.two_criteria.
-# rank_mahalanobis` and the private `_term_cost` (listed as a gap in the
-# StatsPAI problems file).
+# **The distance matrices.** `sp.match_distance(data, treat, terms)`
+# (StatsPAI 1.48.0) returns the treated × control matrix that a list of
+# cost terms builds, the same terms `sp.two_criteria_match` takes.
 #
 # **Rebuilding `bingeM`.** The B–N half of the published matched sample
 # (`matchNever` on the help page of `makematch`) is rebuilt with the same
@@ -51,7 +48,6 @@
 import numpy as np
 import pandas as pd
 import statspai as sp
-from statspai.matching.two_criteria import _term_cost, rank_mahalanobis
 
 import itos_data
 from itfit import scalars
@@ -63,6 +59,11 @@ def cells(mat, prefix):
     """A treated-by-control matrix as named numbers prefix<i>_<j>."""
     mat = np.asarray(mat, dtype=float)
     return {f"{prefix}{i + 1}_{j + 1}": mat[i, j] for i in range(mat.shape[0]) for j in range(mat.shape[1])}
+
+
+def dist(term, d, tr):
+    """sp.match_distance on d with treated rows tr, as a NumPy matrix."""
+    return sp.match_distance(d.assign(z=tr.astype(int)), "z", term).to_numpy()
 
 
 def show(mat, d, tr):
@@ -78,7 +79,7 @@ d[["SEQN", "AlcGroup", "age", "female", "education"]]
 # ## Rank-based Mahalanobis distance on age and female
 
 # %%
-mah = rank_mahalanobis(d[["age", "female"]].to_numpy(float), tr)
+mah = dist({"type": "mahalanobis", "on": ["age", "female"]}, d, tr)
 ex5_4_mahal = scalars(**cells(mah, "d"))
 show(mah, d, tr)
 
@@ -87,9 +88,9 @@ show(mah, d, tr)
 
 # %%
 d["age40"], d["age60"] = (d["age"] < 40).astype(int), (d["age"] < 60).astype(int)
-ne1 = _term_cost({"type": "near_exact", "on": "female", "penalty": 1000}, d, tr)
-ne2 = _term_cost({"type": "near_exact", "on": "age40", "penalty": 10}, d, tr)
-ne3 = _term_cost({"type": "near_exact", "on": "age60", "penalty": 5}, d, tr)
+ne1 = dist({"type": "near_exact", "on": "female", "penalty": 1000}, d, tr)
+ne2 = dist({"type": "near_exact", "on": "age40", "penalty": 10}, d, tr)
+ne3 = dist({"type": "near_exact", "on": "age60", "penalty": 5}, d, tr)
 ex5_4_nearexact = scalars(**cells(ne1, "f"), **cells(ne2, "a40_"), **cells(ne1 + ne2 + ne3, "all"))
 show(ne1 + ne2 + ne3, d, tr)
 
@@ -99,10 +100,10 @@ show(ne1 + ne2 + ne3, d, tr)
 
 # %%
 cal = {
-    "c1_": _term_cost({"type": "caliper", "on": "age", "width": 10, "penalty": 1000, "two_step": False}, d, tr),
-    "c2_": _term_cost({"type": "caliper", "on": "age", "width": 10, "penalty": 1000}, d, tr),
-    "c3_": _term_cost({"type": "caliper", "on": "age", "width": (-10, 10), "penalty": 1000}, d, tr),
-    "c4_": _term_cost({"type": "caliper", "on": "age", "width": (-2, 10), "penalty": 1000}, d, tr),
+    "c1_": dist({"type": "caliper", "on": "age", "width": 10, "penalty": 1000, "two_step": False}, d, tr),
+    "c2_": dist({"type": "caliper", "on": "age", "width": 10, "penalty": 1000}, d, tr),
+    "c3_": dist({"type": "caliper", "on": "age", "width": (-10, 10), "penalty": 1000}, d, tr),
+    "c4_": dist({"type": "caliper", "on": "age", "width": (-2, 10), "penalty": 1000}, d, tr),
 }
 ex5_4_caliper = scalars(**{k2: v for k, m in cal.items() for k2, v in cells(m, k).items()})
 show(cal["c4_"], d, tr)
@@ -113,7 +114,7 @@ show(cal["c4_"], d, tr)
 # %%
 d6 = binge[binge["SEQN"].isin([109315, 109365, 109266, 109273, 109290, 109332])].reset_index(drop=True)
 tr6 = (d6["AlcGroup"] == "B").to_numpy()
-ig = _term_cost({"type": "integer", "on": "education", "penalty": 3}, d6, tr6)
+ig = dist({"type": "integer", "on": "education", "penalty": 3}, d6, tr6)
 ex5_4_integer = scalars(**cells(ig, "e"))
 show(ig, d6, tr6)
 
@@ -124,7 +125,7 @@ show(ig, d6, tr6)
 dq = binge[binge["AlcGroup"] != "N"].reset_index(drop=True)
 trq = (dq["AlcGroup"] == "B").to_numpy()
 print(np.quantile(dq["age"], [.25, .5, .75]))
-qc = _term_cost({"type": "quantile", "on": "age", "probs": (.25, .5, .75), "penalty": 5}, dq, trq)[:5, :7]
+qc = dist({"type": "quantile", "on": "age", "probs": (.25, .5, .75), "penalty": 5}, dq, trq)[:5, :7]
 ex5_4_quantile = scalars(**cells(qc, "q"))
 pd.DataFrame(qc, index=dq["SEQN"][trq][:5].to_numpy(), columns=dq["SEQN"][~trq][:7].to_numpy())
 
@@ -175,8 +176,8 @@ pd.DataFrame({"B": bingeM[bingeM.AlcGroup == "B"][covs].mean(),
 from scipy.optimize import linear_sum_assignment
 
 trN = dt["z"].to_numpy() == 1
-L = sum(_term_cost(t, dt, trN) for t in left)
-R = sum(_term_cost(t, dt, trN) for t in right)
+L = sum(dist(t, dt, trN) for t in left)
+R = sum(dist(t, dt, trN) for t in right)
 ti = {s: i for i, s in enumerate(dt["SEQN"][trN])}
 ci = {s: j for j, s in enumerate(dt["SEQN"][~trN])}
 

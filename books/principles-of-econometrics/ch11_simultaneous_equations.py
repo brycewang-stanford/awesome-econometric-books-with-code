@@ -16,11 +16,11 @@
 # The do-file [`stata/ch11.do`](stata/ch11.do) runs Adkins and Hill's
 # `chap11.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
-# `sp.liml(..., fuller=1)` is `ivreg2 ..., fuller(1)`. StatsPAI has no
-# `reg3`; `reg3 ..., 2sls` is two-stage least squares equation by equation
-# with every exogenous variable of the system as an instrument, so it is
-# `sp.iv` for each equation; `reg3, 2sls` divides the residual sum of squares
-# by N − K, so `small=True`.
+# `sp.liml(..., fuller=1)` is `ivreg2 ..., fuller(1)`, and
+# `sp.three_sls(..., method="2sls", dfk=True, small=True)` is
+# `reg3 ..., 2sls`: two-stage least squares equation by equation with every
+# exogenous variable of the system as an instrument, and the residual sum of
+# squares divided by N − K.
 #
 # Original code for this chapter: [`chap11.do`](original/chap11.do)
 # ([sources and licence](original/README.md)).
@@ -55,12 +55,14 @@ ex11_1_demand_f = sp.estat(ex11_1_demand_small, "firststage", print_results=Fals
 ex11_1_supply = sp.iv("q ~ pf + (p ~ ps + di)", data=tr, small=True)
 ex11_1_supply_f = sp.estat(ex11_1_supply, "firststage", print_results=False)["statistic"]
 print(sp.regtable(ex11_1_demand_small, ex11_1_supply, model_labels=["Demand", "Supply"]))
-d_eq = sp.iv("q ~ ps + di + (p ~ pf)", data=tr, small=True)
-s_eq = sp.iv("q ~ pf + (p ~ ps + di)", data=tr, small=True)
-order = [(d_eq, ["p", "ps", "di", "Intercept"]), (s_eq, ["p", "pf", "Intercept"])]
+# reg3, 2sls: Stata turns dfk and small on for it
+r3 = sp.three_sls({"demand": ("q", ["ps", "di"], ["p"]), "supply": ("q", ["pf"], ["p"])},
+                  data=tr, method="2sls", dfk=True, small=True)
+order = [("demand", ["p", "ps", "di", "Intercept"]), ("supply", ["p", "pf", "Intercept"])]
 names = [f"eq{k}_{n}" for k, (_, ns) in enumerate(order, start=1) for n in ns]
-ex11_1_reg3 = Fit(pd.Series([m.params[n] for m, ns in order for n in ns], index=names),
-                  pd.Series([m.std_errors[n] for m, ns in order for n in ns], index=names), nobs=len(tr))
+terms = [f"{e}:{n}" for e, ns in order for n in ns]
+ex11_1_reg3 = Fit(pd.Series(r3.params[terms].to_numpy(), index=names),
+                  pd.Series(r3.std_errors[terms].to_numpy(), index=names), nobs=len(tr))
 
 # %% [markdown]
 # ## Example 11.2 — The Fulton fish market
@@ -98,7 +100,7 @@ specs = ["educ + kidsl6 + nwifeinc + (mtr ~ exper)",
          "kidsl6 + nwifeinc + (mtr + educ ~ mothereduc + fathereduc)",
          "kidsl6 + nwifeinc + (mtr + educ ~ mothereduc + fathereduc + exper)",
          "kidsl6 + nwifeinc + (mtr + educ ~ mothereduc + fathereduc + exper + exper2)"]
-m0 = sp.liml(f"hours ~ {spec0}", data=mroz)
+m0 = sp.liml(f"hours ~ {spec0}", data=mroz, small=False)
 ex11_4_liml0, ex11_4_liml0_kappa = m0, m0.model_info.get("kappa")
 for k, s in enumerate(specs, start=1):
     m = sp.liml(f"hours ~ {s}", data=mroz)
@@ -153,8 +155,3 @@ sim = pd.DataFrame(rows)
 for v in sim:
     globals()[f"ex11a_1_{v}"] = Fit(pd.Series({"mean": sim[v].mean()}), pd.Series({"mean": sim[v].std(ddof=1)}))
 print(sim.mean().round(4))
-
-PARITY_NOTES = {
-    "ex11_4_liml0": "the only LIML without small: Stata's large-sample standard errors use N, "
-                    "sp.liml always N - K (the ratio is sqrt(428/423)); sp.liml has no small= option",
-}

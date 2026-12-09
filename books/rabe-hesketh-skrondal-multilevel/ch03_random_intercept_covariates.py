@@ -30,11 +30,13 @@
 # | `xtreg ..., be` / `fe` / `re` | `sp.panel(..., method="be"/"fe"/"re")` |
 # | `hausman fixed ml` | `sp.hausman(fe, mle)` |
 #
-# The book fits `xtreg, mle` and `mixed` with `vce(robust)`. Neither
-# `sp.mixed` nor `sp.panel(method="mle")` has the sandwich estimator (the
-# latter refuses `cluster=`), so both sides use model-based standard errors;
-# the estimates are the same. `dfmethod(kroger)` and `margins` after
-# `xtreg, mle` are not ported.
+# | `mixed ..., mle vce(robust)` | `sp.mixed(..., method="ml", vce="robust")` |
+# | `xtreg ..., mle vce(robust)` | `sp.panel(..., method="mle", robust="robust")` |
+# | `mixed ..., reml dfmethod(kroger)` | `sp.mixed(..., method="reml", dfmethod="kroger")` |
+#
+# The book fits `xtreg, mle` with `vce(robust)`; both the model-based and
+# the robust standard errors are compared. `margins` after `xtreg, mle` is
+# not ported.
 #
 # Original code for this chapter: [`ch3.do`](original/ch3.do)
 # ([sources and licence](original/README.md)).
@@ -61,19 +63,27 @@ def xt(cols, method="mle", **kw):
 fit = xt(X)
 print(fit.summary())
 sec3_4_xtreg_mle = fx(fit, X)
+# the book's vce(robust): the panel-score sandwich
+sec3_4_xtreg_robust = fx(xt(X, robust="robust"), X)
 mx = sp.mixed(df, "birwt", X, "momid", method="ml")
 print(mx.summary())
 sec3_4_mixed_ml = fx(mx, X)
 sec3_4_mixed_ml_vc = vc(mx)
 icc = sp.icc(mx)
 sec3_4_icc = scalars(icc=icc.estimate, se=icc.se)
+# the book's vce(robust)
+fit = sp.mixed(df, "birwt", X, "momid", method="ml", vce="robust")
+sec3_4_mixed_robust = fx(fit, X)
 R = ["hsgrad", "somecoll", "collgrad", "married", "black"]
 sec3_5_reduced = fx(xt(R), R)
+sec3_5_reduced_robust = fx(xt(R, robust="robust"), R)
 
 # %% [markdown]
 # ## 3.6 Hypothesis tests
 
 # %%
+fit = sp.mixed(df, "birwt", X, "momid", method="reml", dfmethod="kroger")
+sec3_6_kroger = scalars(**{f"df_{v}": fit.df[v] for v in X + ["_cons"]})
 fit = sp.mixed(df, "birwt", X, "momid", method="reml")
 sec3_6_reml = fx(fit, X)
 sec3_6_reml_vc = vc(fit)
@@ -109,6 +119,7 @@ WB = ["dev_smok", "mn_smok"] + X[1:]
 fit = xt(WB)
 print(fit.summary())
 sec3_7_within_between = fx(fit, WB)
+sec3_7_within_between_robust = fx(xt(WB, robust="robust"), WB)
 sec3_7_lincom = lc(sp.lincom(fit, "mn_smok - dev_smok"))
 M = ["mn_smok"]
 for v in ["male", "mage", "kessner2", "kessner3", "novisit", "pretri2", "pretri3"]:
@@ -116,9 +127,10 @@ for v in ["male", "mage", "kessner2", "kessner3", "novisit", "pretri2", "pretri3
     M.append("mn_" + v)
 fit = xt(X + M)
 sec3_7_mundlak = fx(fit, X + M)
+sec3_7_mundlak_robust = fx(xt(X + M, robust="robust"), X + M)
 sec3_7_mundlak_test = test_dict(sp.test(fit, M))
 
 PARITY_NOTES = {
-    "sec3_7_be": "estimates identical; sp.panel(method='be') reports the number of mothers (3,978) as nobs, "
-                 "Stata's e(N) is the number of births (8,604)",
+    "sec3_7_be": "estimates identical; N by convention: sp.panel(method='be') reports the number of mothers "
+                 "(3,978) as nobs (model_info['n_rows'] has the 8,604 births), Stata's e(N) is the number of births",
 }

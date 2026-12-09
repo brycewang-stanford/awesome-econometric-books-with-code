@@ -22,6 +22,8 @@
 # | `predict(fit, n.ahead, se.fit=TRUE)` | `.forecast(h)` | `predict, y dynamic()` and `mse` |
 # | `tseries::adf.test` | `sp.unitroot(test="adf", trend="ct", lags=)` | `dfuller, trend lags()` |
 # | `tseries::pp.test` (Z(alpha)) | `sp.unitroot(test="pp", trend="ct", lags=)`, `.z_rho` | `pperron, trend lags()`, Z(rho) |
+# | `auto.arima(x, max.p, max.q, d, ic)` | `sp.arima(auto=True, max_p=, max_q=, max_d=, ic=)` | `arima` at the selected order, `estat ic` |
+# | `Box.test(x, lag, fitdf)` (Box–Pierce) | `sp.ljungbox(x, lags=, model_df=, method="box-pierce")` | `corrgram`: n Σ r_k² |
 # | `tseries::kpss.test` | `sp.unitroot(test="kpss", trend="c", lags=)` | `kpss, notrend maxlag()` (SSC) |
 #
 # Every ARIMA model is fitted by exact maximum likelihood (R's default
@@ -32,10 +34,14 @@
 # `trunc((n - 1)^(1/3))` for `adf.test`, `trunc(4 (n/100)^(1/4))` for
 # `pp.test` and `trunc(3 sqrt(n) / 13)` for `kpss.test`.
 #
-# **Not covered.** `auto.arima` (its stepwise search is the
-# `forecast` package's own), `polyroot`, the Box–Pierce test on the
-# ARIMA(1,1,1) residuals (StatsPAI has only Ljung–Box), the simulated
-# forecast paths (R's random numbers), plots.
+# **New in StatsPAI 1.48.0.** `auto.arima` (`sp.arima(auto=True, ic=)`,
+# forecast's stepwise search; Stata has none and fits the selected model)
+# and the Box–Pierce test (`sp.ljungbox(method="box-pierce")`; Stata: n
+# times the sum of the squared autocorrelations from `corrgram`), at the
+# end.
+#
+# **Not covered.** `polyroot`, the simulated forecast paths (R's random
+# numbers), plots.
 #
 # Original code for this chapter: [`univTS.R`](original/univTS.R)
 # ([sources and licence](original/README.md)).
@@ -155,3 +161,41 @@ for v in ["r", "y", "pi"]:
                                         lags=int((len(x) - 1) ** (1 / 3))).statistic
 ex12_9_adf = scalars(**out)
 ex12_9_adf
+
+# %% [markdown]
+# ## Example 12.6: `auto.arima` for the changes in inflation
+#
+# ```r
+# auto.arima(diff(y), max.p = 20, max.q = 0, d = 0, ic = "aic")
+# auto.arima(diff(y), max.p = 20, max.q = 0, d = 0, ic = "bic")
+# ```
+#
+# R selects AR(8) by AIC (2460.4) and AR(6) by BIC (2494.69), both with
+# zero mean; so does StatsPAI.
+
+# %%
+auto = {ic: sp.arima(dy, auto=True, ic=ic, max_p=20, max_q=0, max_d=0, vce="oim") for ic in ("aic", "bic")}
+print({ic: m.order for ic, m in auto.items()})
+ex12_4_auto_aic = arima_fit(auto["aic"])
+ex12_4_auto_bic = arima_fit(auto["bic"])
+ex12_4_auto_ic = scalars(aic8=auto["aic"].aic, bic6=auto["bic"].bic)
+ex12_4_auto_aic, ex12_4_auto_bic, ex12_4_auto_ic
+
+# %% [markdown]
+# ## The Box–Pierce test on the ARIMA(1,1,1) residuals
+#
+# ```r
+# fitARIMA111 = arima(y, order = c(1,1,1))
+# Box.test(fitARIMA111$resid,lag=15,fitdf=2)
+# ```
+#
+# R gives X-squared = 14.442 (df 13, p 0.3435): R's residual series keeps
+# the first observation, whose residual is close to 0, so it has 491
+# terms; StatsPAI and Stata use the 490 residuals of the differenced
+# series (14.495, p 0.3399).
+
+# %%
+bp = sp.ljungbox(np.asarray(sp.arima(y, order=(1, 1, 1), vce="oim").residuals, float),
+                 lags=15, model_df=2, method="box-pierce")
+ex12_8_bp = scalars(Q15=bp["statistic"].iloc[0], p15=bp["p_value"].iloc[0])
+ex12_8_bp

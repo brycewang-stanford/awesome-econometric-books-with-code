@@ -17,7 +17,8 @@
 #
 # | R (book) | StatsPAI / Python | Stata |
 # |---|---|---|
-# | `sirt::dirichlet.mle` | `scipy.optimize` (no StatsPAI function) | Mata `optimize()` |
+# | `sirt::dirichlet.mle` | `sp.dirichlet_mle` | Mata `optimize()` |
+# | Dirichlet–multinomial posterior and predictive by hand | `sp.dirichlet_multinomial` | Mata closed form |
 # | conjugate regression by hand (`solve`, `rinvgamma`, `rmvt`) | `sp.bayes_regress(..., model="conjugate", prior_var=c0, sigma2_prior=(a0, d0))` | Mata closed form |
 # | `log_marginal_likelihood(X, c0)` | `res.log_marginal_likelihood()` | Mata closed form |
 #
@@ -49,7 +50,6 @@ import warnings
 
 import numpy as np
 import statspai as sp
-from scipy import optimize, special
 
 from bhfit import scalars
 from bst_data import read
@@ -63,39 +63,31 @@ warnings.filterwarnings("ignore")
 # by a Dirichlet distribution by maximum likelihood (the book's
 # `sirt::dirichlet.mle`). With that prior and the last five matches
 # y = (2, 2, 1) the posterior is Dirichlet(α₀ + y); the predictive
-# probability of y₀ = (2, 0, 3) is Dirichlet–multinomial. No StatsPAI
-# function: computed with `scipy`. Stata: the same likelihood maximised
-# with Mata `optimize()`.
+# probability of y₀ = (2, 0, 3) is Dirichlet–multinomial. StatsPAI:
+# `sp.dirichlet_mle` and `sp.dirichlet_multinomial`. Stata: the same
+# likelihood maximised with Mata `optimize()`.
+#
+# `sp.dirichlet_mle` runs Minka's fixed point, which converges slowly when
+# the Dirichlet is as concentrated as here (sum of α about 5,400): it needs
+# about 89,000 iterations, so `maxiter` is raised from the default 1,000.
 
 # %%
 odds = read("DataOddsLIVvsMAN")
 inv = 1 / odds[["home", "draw", "away"]].to_numpy()
 probs = inv / inv.sum(1, keepdims=True)
-mean_log = np.log(probs).mean(0)
-n_b = len(probs)
-
-
-def dir_nll(log_alpha):
-    a = np.exp(log_alpha)
-    return -n_b * (special.gammaln(a.sum()) - special.gammaln(a).sum() + ((a - 1) * mean_log).sum())
-
-
-fit = optimize.minimize(dir_nll, np.zeros(3), method="BFGS", options={"gtol": 1e-10})
-alpha0 = np.exp(fit.x)
-ex3_2 = scalars(a_liv=alpha0[0], a_draw=alpha0[1], a_man=alpha0[2], loglik=-fit.fun)
+fit = sp.dirichlet_mle(probs, names=["liv", "draw", "man"], maxiter=200_000)
+print(fit.summary())
+alpha0 = np.asarray(fit.alpha, dtype=float)
+ex3_2 = scalars(a_liv=alpha0[0], a_draw=alpha0[1], a_man=alpha0[2], loglik=fit.loglik)
 print(ex3_2)
 
 # %%
 y = np.array([2, 2, 1])
-alpha_n = alpha0 + y
 y0 = np.array([2, 0, 3])
-m0 = y0.sum()
-log_pred = (special.gammaln(m0 + 1) + special.gammaln(alpha_n.sum()) - special.gammaln(alpha_n.sum() + m0)
-            + (special.gammaln(alpha_n + y0) - special.gammaln(alpha_n) - special.gammaln(y0 + 1)).sum())
-log_ml = (special.gammaln(alpha0.sum()) - special.gammaln(alpha0.sum() + y.sum())
-          + (special.gammaln(alpha0 + y) - special.gammaln(alpha0)).sum())
-ex3_2_pred = scalars(post_mean_liv=alpha_n[0] / alpha_n.sum(), post_mean_draw=alpha_n[1] / alpha_n.sum(),
-                     log_ml=log_ml, pred_y0=np.exp(log_pred))
+dm = sp.dirichlet_multinomial(y, prior=alpha0, names=["liv", "draw", "man"])
+print(dm.summary())
+ex3_2_pred = scalars(post_mean_liv=dm.table["mean"]["liv"], post_mean_draw=dm.table["mean"]["draw"],
+                     log_ml=dm.log_marginal_likelihood, pred_y0=dm.predictive(y0))
 print(ex3_2_pred)
 
 # %% [markdown]

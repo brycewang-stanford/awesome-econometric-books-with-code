@@ -18,10 +18,8 @@
 # [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
 # Elasticities (`margins, eyex()`) come from `sp.slopes` and `sp.avg_slopes`
-# with `slope="eyex"`. `sp.margins` has no `expression()`, so marginal effects
-# of `exp(xb)` are written out for `sp.nlcom`, which gives the same
-# delta-method standard errors as Stata's `margins`; a sample average becomes
-# one long expression (`poefit.average_expr`).
+# with `slope="eyex"`; `margins, expression(exp(xb()))` is
+# `sp.margins(..., expression="exp(xb())")`.
 #
 # Original code for this chapter: [`chap02.do`](original/chap02.do)
 # ([sources and licence](original/README.md)).
@@ -32,7 +30,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from poe_data import read_data, mc_csv
-from poefit import Fit, average_expr, lc, mg, nl, sl, summ
+from poefit import Fit, lc, mg, nl, sl, summ
 
 food = read_data("food")
 
@@ -137,13 +135,16 @@ print(pd.DataFrame({"slope": ex2_6_slope.params.values, "elasticity": ex2_6_elas
 br["lprice"] = np.log(br.price)
 ex2_7 = sp.regress("lprice ~ sqft", data=br)
 print(ex2_7.summary())
-ex2_7_pred = nl(*(sp.nlcom(ex2_7, f"exp(_cons + sqft*{s})") for s in (2000, 4000)))
-ex2_7_slope = nl(*(sp.nlcom(ex2_7, f"sqft*exp(_cons + sqft*{s})") for s in (2000, 4000)))
-ex2_7_elas = nl(*(sp.nlcom(ex2_7, f"sqft*{s}") for s in (2000, 4000)))
+at = {"sqft": [2000, 4000]}
+ex2_7_pred = mg(sp.margins_at(ex2_7, data=br, expression="exp(xb())", at=at))
+ex2_7_slope = mg(sp.margins(ex2_7, data=br, expression="exp(xb())", variables=["sqft"], at=at))
+ex2_7_elas = mg(sp.margins(ex2_7, data=br, expression="exp(xb())", variables=["sqft"], at=at,
+                           slope="eyex"))
 bs = ex2_7.params
 ex2_7_me_sum = float((bs["sqft"] * np.exp(bs["Intercept"] + bs["sqft"] * br.sqft)).mean())
-ex2_7_me_avg = lc(sp.nlcom(ex2_7, average_expr(f"sqft*exp(_cons + sqft*{float(s)!r})" for s in br.sqft)))
-ex2_7_elas_avg = lc(sp.nlcom(ex2_7, f"sqft*{float(br.sqft.mean())!r}"))
+ex2_7_me_avg = mg(sp.margins(ex2_7, data=br, expression="exp(xb())", variables=["sqft"]))
+ex2_7_elas_avg = mg(sp.margins(ex2_7, data=br, expression="exp(xb())", variables=["sqft"],
+                               slope="eyex"))
 print("predicted price at 2000 and 4000 sqft:", ex2_7_pred.params.round(3).tolist())
 
 # %% [markdown]

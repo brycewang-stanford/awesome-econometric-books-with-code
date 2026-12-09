@@ -17,8 +17,10 @@
 #
 # The chapter teaches samplers by hand (Gibbs, Metropolis–Hastings,
 # Hamiltonian Monte Carlo, importance sampling, particle filtering, Geweke's
-# checks). StatsPAI has no general-purpose sampler for user-written
-# models, so the samplers are not ported (see Not covered in the README).
+# checks). These algorithms are what the chapter is about; StatsPAI's one
+# sampler for user-written models, `sp.bayes_custom` (random-walk
+# Metropolis, used in [ch06](ch06_univariate.py) §6.5), is not any of them,
+# so the samplers are not ported (see Not covered in the README).
 # What can be checked exactly is the posterior the §4.1.1 Gibbs sampler
 # targets: in the Poisson change-point model the rates integrate out, so
 # the posterior of the change point and the posterior means of the two

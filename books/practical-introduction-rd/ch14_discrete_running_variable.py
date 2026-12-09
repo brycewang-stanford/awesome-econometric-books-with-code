@@ -38,6 +38,10 @@ import statspai as sp
 from cit_data import read_data
 from rdfit import Fit, dens, plot, rd, ri, summ, ws
 
+# The bandwidth conventions of rdrobust 11.1.1, the Stata reference run
+# (StatsPAI's default is "4.0.0", whose bandwidths differ in the fifth digit).
+RDV = "4.1.1"
+
 df = read_data("discrete")
 covariates = ["hsgrade_pct", "totcredits_year1", "age_at_entry", "male", "bpl_north_america"]
 R = 1000
@@ -113,13 +117,13 @@ ex14_20 = dens(d20)
 # ```
 
 # %%
-ex14_20_cov = rd(sp.rdrobust(df, y="hsgrade_pct", x="X", bwselect="cerrd"))
+ex14_20_cov = rd(sp.rdrobust(df, y="hsgrade_pct", x="X", bwselect="cerrd", rdrobust_version=RDV))
 fig, ax = sp.rdplot(df, y="hsgrade_pct", x="X")
 ex14_20_plot = plot(fig)
 plt.close(fig)
 rows = []
 for y in covariates:
-    r = sp.rdrobust(df, y=y, x="X", bwselect="cerrd")
+    r = sp.rdrobust(df, y=y, x="X", bwselect="cerrd", rdrobust_version=RDV)
     globals()[f"sec14_7_tab_{y}"] = rd(r)
     mi = r.model_info
     rows.append({"covariate": y, "h": mi["bandwidth_h"], "estimate": mi["conventional"]["estimate"],
@@ -143,7 +147,7 @@ plt.close(fig)
 fig, ax = sp.rdplot(df, y="nextGPA", x="X", x_label="Running Variable", y_label="nextGPA")
 sec14_11_fig = plot(fig)
 plt.show()
-r21 = sp.rdrobust(df, y="nextGPA", x="X", kernel="triangular", p=1, bwselect="mserd")
+r21 = sp.rdrobust(df, y="nextGPA", x="X", kernel="triangular", p=1, bwselect="mserd", rdrobust_version=RDV)
 print(r21.summary())
 ex14_21 = ex14_22 = rd(r21)
 
@@ -160,9 +164,9 @@ ex14_21 = ex14_22 = rd(r21)
 # %%
 df["clustervar"] = df.X
 ex14_23 = rd(sp.rdrobust(df, y="nextGPA", x="X", kernel="triangular", p=1, bwselect="mserd",
-                         cluster="clustervar"))
+                         cluster="clustervar", rdrobust_version=RDV))
 collapsed = df.groupby("X", as_index=False).nextGPA.mean()
-r24 = sp.rdrobust(collapsed, y="nextGPA", x="X")
+r24 = sp.rdrobust(collapsed, y="nextGPA", x="X", rdrobust_version=RDV)
 print(r24.summary())
 ex14_24 = rd(r24)
 

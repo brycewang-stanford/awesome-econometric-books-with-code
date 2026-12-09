@@ -35,6 +35,36 @@ pjoh ex15_1_yields 2 v3mo v6mo v1yr v2yr v3yr
 matrix list e(lambda)
 matrix list e(trace)
 matrix list e(max)
+* tseries::po.test (demeaned): residuals z of v1yr on the others with a constant;
+* alpha from z_t on z_(t-1) without a constant, k its residuals, n = N - 1,
+* l = trunc(n/100), s2 = sum(k^2)/n, s2l = s2 + (2/n) sum_{i<=l} (1 - i/(l+1)) sum_t k_t k_(t-i),
+* Zalpha = n (alpha - 1) - n^2 (s2l - s2) / (2 sum z_(t-1)^2)
+quietly regress v1yr v3mo v6mo v2yr v3yr
+local npo = e(N)
+local bpo b_cons `=_b[_cons]'
+foreach v in v3mo v6mo v2yr v3yr {
+    local bpo `bpo' b_`v' `=_b[`v']'
+}
+predict double zpo, residuals
+quietly regress zpo L.zpo, noconstant
+local apo = _b[L.zpo]
+predict double kpo if e(sample), residuals
+gen double z1sq = L.zpo^2
+gen byte inpo = e(sample)
+mata:
+    k = st_data(., "kpo", "inpo")
+    z1 = st_data(., "z1sq", "inpo")
+    n = rows(k)
+    l = trunc(n/100)
+    s2 = sum(k:^2)/n
+    acc = 0
+    for (i = 1; i <= l; i++) acc = acc + (1 - i/(l+1)) * sum(k[(i+1)..n] :* k[1..(n-i)])
+    s2l = s2 + 2*acc/n
+    a = strtoreal(st_local("apo"))
+    st_numscalar("zpo_stat", n*(a - 1) - 0.5*n^2*(s2l - s2)/sum(z1))
+    st_numscalar("zpo_l", l)
+end
+pnum ex15_1_po Zalpha scalar(zpo_stat) lags scalar(zpo_l) n_series `npo' `bpo'
 
 import delimited using "$csv/midcapD.csv", clear asdouble case(preserve)
 foreach v in LSCC CSGS EC NYB ALTR APH CLS NET SBUX AYE {

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**38 ✅ · 0 ⚠️ · 0 ❌**
+**40 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_simple_regression
 
@@ -23,6 +23,8 @@ relative differences over the terms of the example (constant included).
 | `sec2_1` | EconometricResults | 1 | 1.3e-15 | 1.1e-14 | 3800 | ✅ |  |
 | `sec2_1_lambda` | Fit | 3 | 9.4e-16 | 0 |  | ✅ |  |
 | `sec2_2` | Fit | 4 | 1.8e-16 | 0 |  | ✅ |  |
+| `sec2_3` | Fit | 5 | 3.9e-07 | 0 |  | ✅ |  |
+| `sec2_3_mom` | Fit | 2 | 2.0e-16 | 0 |  | ✅ |  |
 
 ## ch03_ols
 

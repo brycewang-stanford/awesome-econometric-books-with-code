@@ -140,14 +140,32 @@ print(ex6_3_mle.params, ex6_3.summary(), sep="\n\n")
 # 0), N = 1000. In long form (one row per person and alternative) this is
 # a conditional logit. Stata: `clogit chosen a1 a2 a3 asc1 asc2 x4a1 x4a2, group(id)`.
 #
-# The book's Metropolis–Hastings sampler for this model has no StatsPAI
-# counterpart: `sp.bayes_regress(model="mlogit")` takes case-specific
-# regressors only (see Not covered in the README).
+# The book samples the posterior under β ~ N(0, 1000 I) with its own
+# Metropolis–Hastings code (`sec65.R`, an independence chain around the ML
+# estimate). `sp.bayes_regress(model="mlogit")` takes case-specific
+# regressors only, so the book's log posterior is handed to
+# `sp.bayes_custom` (random-walk Metropolis, StatsPAI 1.48.0). Stata:
+# `bayes, prior({chosen:}, normal(0, 1000)): clogit ...` (50,000 draws).
 
 # %%
 mnl = sim_mnl()
-ex6_5_mle = sp.clogit("chosen ~ a1 + a2 + a3 + asc1 + asc2 + x4a1 + x4a2", data=mnl, group="id")
+x65 = ["a1", "a2", "a3", "asc1", "asc2", "x4a1", "x4a2"]
+ex6_5_mle = sp.clogit("chosen ~ " + " + ".join(x65), data=mnl, group="id")
 print(ex6_5_mle.params)
+
+
+def mnl_logpost(beta, d):
+    """The book's log.L (conditional logit, three rows per person) plus the N(0, 1000 I) prior."""
+    v = (d[x65].to_numpy() @ beta).reshape(-1, 3)
+    chosen = d["chosen"].to_numpy().reshape(-1, 3)
+    ll = (v * chosen).sum() - np.log(np.exp(v).sum(axis=1)).sum()
+    return ll - beta @ beta / (2 * 1000)
+
+
+b65 = sp.bayes_custom(mnl_logpost, init=np.zeros(len(x65)), data=mnl, param_names=x65,
+                      draws=10000, burnin=2000, seed=SEED)
+ex6_5, mcse6_5 = mcmc_part(b65, x65)
+print(b65.summary())
 
 # %% [markdown]
 # ## 6.6 — The ordered probit model: preventive doctor visits
@@ -250,7 +268,7 @@ ex6_10_shared = Fit(m, pd.Series(mc), len(bs))
 print(ex6_10.summary(), ex6_10_shared, sep="\n\n")
 
 # %%
-PARITY_MCMC = {"ex6_1": True, "ex6_2": True, "ex6_3": True, "ex6_6": mcse6_6, "ex6_7": mcse6_7,
+PARITY_MCMC = {"ex6_1": True, "ex6_2": True, "ex6_3": True, "ex6_5": mcse6_5, "ex6_6": mcse6_6, "ex6_7": mcse6_7,
                "ex6_8": True, "ex6_10": True}
 PARITY_NOTES = {"ex6_6": "Stata bayes: oprobit mixes very slowly (efficiency 0.0015 in 50,000 draws) and its "
                          "cut-point prior differs (flat on the cut points; StatsPAI and bayesm: N(0, 1) on their "

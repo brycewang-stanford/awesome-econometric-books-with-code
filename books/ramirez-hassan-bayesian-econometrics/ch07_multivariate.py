@@ -18,7 +18,7 @@
 # | R (book) | StatsPAI / Python | Stata |
 # |---|---|---|
 # | `lm` per equation | `sp.regress` | `mvreg` |
-# | conjugate multivariate regression by hand (`rinvwishart`, `rmatrixnorm`) | NumPy closed form (no StatsPAI function) | Mata closed form |
+# | conjugate multivariate regression by hand (`rinvwishart`, `rmatrixnorm`) | `sp.conjugate_mvreg` | Mata closed form |
 # | SUR (FGLS anchor) | `sp.sureg` | `sureg` |
 # | `bayesm::rsurGibbs` | `sp.bayes_sur` | the same Gibbs sampler in Mata (`bayesmh` does not mix) |
 # | 2SLS (anchor) | `sp.ivreg` | `ivregress 2sls` |
@@ -67,8 +67,8 @@ def eq_fit(res, eq, n=None):
 # posterior is matrix-normal–inverse-Wishart with
 # V_n = (V₀⁻¹ + X'X)⁻¹, B_n = V_n X'Y, Ψ_n = Ψ₀ + S + B̂'X'XB̂ − B_n'V_n⁻¹B_n,
 # a_n = a₀ + N; the marginal posterior of B is matrix-t, with
-# Var(B_km) = V_n,kk Ψ_n,mm / (a_n − M − 1). No StatsPAI function (the
-# conjugate multivariate model is not in `bayes_regress`), so NumPy.
+# Var(B_km) = V_n,kk Ψ_n,mm / (a_n − M − 1). StatsPAI:
+# `sp.conjugate_mvreg` (`prior_var` is V₀, `prior_df` a₀, `prior_scale` Ψ₀).
 # Stata: `mvreg logpcGDP95 PAER = logMort Africa Asia Other` (anchor) and
 # Mata for the closed form.
 
@@ -78,22 +78,20 @@ xs1 = ["logMort", "Africa", "Asia", "Other"]
 ex7_1_ols_gdp = sp.regress("logpcGDP95 ~ " + " + ".join(xs1), data=inst)
 ex7_1_ols_paer = sp.regress("PAER ~ " + " + ".join(xs1), data=inst)
 
-X = np.column_stack([np.ones(len(inst)), inst[xs1].to_numpy()])
-Y = inst[["logpcGDP95", "PAER"]].to_numpy()
-N, K = X.shape
-M = Y.shape[1]
-V0i, Psi0, a0 = np.eye(K) / 100, 5 * np.eye(M), 5
-Bhat = np.linalg.solve(X.T @ X, X.T @ Y)
-S = (Y - X @ Bhat).T @ (Y - X @ Bhat)
-Vn = np.linalg.inv(V0i + X.T @ X)
-Bn = Vn @ (X.T @ X @ Bhat)
-Psin = Psi0 + S + Bhat.T @ X.T @ X @ Bhat - Bn.T @ np.linalg.inv(Vn) @ Bn
-an = a0 + N
-Sig_mean = Psin / (an - M - 1)
+cm = sp.conjugate_mvreg("logpcGDP95 + PAER ~ " + " + ".join(xs1), data=inst,
+                        prior_mean=0.0, prior_var=100.0, prior_df=5, prior_scale=5.0)
+print(cm.summary())
+N, an = cm.n_obs, cm.posterior["nun"]
 terms = ["_cons"] + xs1
-sdB = np.sqrt(np.outer(np.diag(Vn), np.diag(Sig_mean)))
-ex7_1_gdp = Fit(pd.Series(Bn[:, 0], terms), pd.Series(sdB[:, 0], terms), N)
-ex7_1_paer = Fit(pd.Series(Bn[:, 1], terms), pd.Series(sdB[:, 1], terms), N)
+
+
+def mv_eq(outcome):
+    t = cm.table.loc[[f"{outcome}:{v}" for v in ["Intercept"] + xs1]]
+    return Fit(pd.Series(t["mean"].to_numpy(), terms), pd.Series(t["sd"].to_numpy(), terms), N)
+
+
+ex7_1_gdp, ex7_1_paer = mv_eq("logpcGDP95"), mv_eq("PAER")
+Sig_mean = cm.sigma.to_numpy()
 ex7_1_sigma = scalars(s11=Sig_mean[0, 0], s12=Sig_mean[0, 1], s22=Sig_mean[1, 1], a_n=an)
 print(ex7_1_gdp, ex7_1_paer, ex7_1_sigma, sep="\n\n")
 
@@ -104,14 +102,8 @@ print(ex7_1_gdp, ex7_1_paer, ex7_1_sigma, sep="\n\n")
 # inverse-Wishart posterior, shown, not compared.
 
 # %%
-rng = np.random.default_rng(SEED)
-L = np.linalg.cholesky(Vn)
-ratios = []
-for _ in range(10_000):
-    W = rng.multivariate_normal(np.zeros(M), np.linalg.inv(Psin), size=an)
-    Sig = np.linalg.inv(W.T @ W)
-    Bdraw = Bn + L @ rng.standard_normal((K, M)) @ np.linalg.cholesky(Sig).T
-    ratios.append(Bdraw[1, 0] / Bdraw[1, 1])
+draws = cm.sample(draws=10_000, seed=SEED)
+ratios = draws["logpcGDP95:logMort"] / draws["PAER:logMort"]
 print("beta2 = B[logMort, GDP] / B[logMort, PAER]: median",
       np.round(np.median(ratios), 3), " 95% interval", np.round(np.quantile(ratios, [0.025, 0.975]), 3))
 

@@ -121,5 +121,3 @@ ex10_4 = scalars(lml_m2=m2.log_marginal_likelihood(), lml_m1=m1.log_marginal_lik
 print(ex10_4)
 
 # %%
-PARITY_NOTES = {"ex10_2_enum": "means, PIPs and slope SDs agree to 1e-11; only the intercept's posterior SD "
-                               "differs (3.6e-4 relative), a degrees-of-freedom convention"}

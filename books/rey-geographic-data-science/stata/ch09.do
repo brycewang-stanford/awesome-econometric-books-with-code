@@ -51,7 +51,18 @@ forvalues y = 1969/2017 {
     mata: st_numscalar("m`y'", gds_moran(st_data(., "y`y'"), Wq)[1])
     local moran `moran' y`y' m`y'
 }
+* Spatial Gini (Rey and Smith 2013): the share of the Gini's absolute differences
+* between queen neighbours, sum_ij w_ij |y_i - y_j| / (2 n^2 mean), binary weights
+gds_readw pcincome_queen `n' Wb
+mata: Wb = (Wb :> 0)
+local near
+forvalues y = 1969/2017 {
+    mata: x = st_data(., "y`y'"); X = x * J(1, rows(x), 1)
+    mata: st_numscalar("s`y'", sum(Wb :* abs(X - X')) / (2 * rows(x)^2 * mean(x)))
+    local near `near' y`y' s`y'
+}
 pnum sec9_2_gini `gini'
+pnum sec9_5_spatial_gini_near `near'
 pnum sec9_2_theil `theil'
 pnum sec9_3_moran `moran'
 pnum sec9_4_theil_between `between'

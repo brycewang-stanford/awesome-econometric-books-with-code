@@ -51,6 +51,14 @@ quietly newey aaa_dif cm10_dif cm30_dif, lag(0)
 pex ex13_4_nw0
 quietly newey aaa_dif cm10_dif cm30_dif, lag(3)
 pex ex13_4_nw3
+* auto.arima(resid, ic="aic") on the residuals of the differenced regression selects MA(3), zero mean
+quietly regress aaa_dif cm10_dif cm30_dif
+predict double rdif, residuals
+quietly arima rdif, ma(1/3) noconstant $tight
+parima ex13_3_auto_aic
+quietly estat ic
+matrix S = r(S)
+pnum ex13_3_auto_ic aic S[1,5] bic S[1,6] ll e(ll)
 quietly regress aaa cm10 cm30
 pex ex13_3_levels
 predict double res, residuals
@@ -89,6 +97,8 @@ gen double ip = D.lip
 quietly var cpi ip, lags(1)
 pex ex13_6_var_cpi, eq(cpi)
 pex ex13_6_var_ip, eq(ip)
+* Multivariate Ljung-Box (SDAFE2.R mq), see pmq.ado
+pmq ex13_6_mq 10 cpi ip
 
 * Mishkin
 import delimited using "$csv/Mishkin.csv", clear asdouble case(preserve)
@@ -98,6 +108,21 @@ gen double tb1_dif = D.tb1
 gen double tb3_dif = D.tb3
 quietly newey tb1_dif tb3_dif, lag(0)
 pex ex13_7_tb_nw0
+
+* ARFIMA(0,d,0) by exact maximum likelihood: inflation, and the changes of sqrt(cpi)
+capture program drop parf
+program define parf
+    args id y
+    file write pfile "`id',_cons," %21.0g (_b[`y':_cons]) "," %21.0g (_se[`y':_cons]) _n
+    file write pfile "`id',d," %21.0g (_b[ARFIMA:d]) "," %21.0g (_se[ARFIMA:d]) _n
+    file write pfile "`id',sigma2," %21.0g (_b[/sigma2]) "," %21.0g (_se[/sigma2]) _n
+    file write pfile "`id',_N," %21.0g (e(N)) "," _n
+end
+quietly arfima pai1, technique(nr) nrtolerance(1e-10) tolerance(1e-12) ltolerance(1e-14)
+parf ex13_19_arfima pai1
+gen double dsc = sqrt(cpi) - sqrt(L.cpi)
+quietly arfima dsc, technique(nr) nrtolerance(1e-10) tolerance(1e-12) ltolerance(1e-14)
+parf ex13_19_arfima_cpi dsc
 
 * USMacroG
 import delimited using "$csv/USMacroG.csv", clear asdouble case(preserve)

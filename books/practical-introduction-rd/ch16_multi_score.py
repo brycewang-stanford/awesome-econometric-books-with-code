@@ -47,6 +47,10 @@ import statspai as sp
 from cit_data import read_data
 from rdfit import mc, rd, summ
 
+# The bandwidth conventions of rdrobust 11.1.1, the Stata reference run
+# (StatsPAI's default is "4.0.0", whose bandwidths differ in the fifth digit).
+RDV = "4.1.1"
+
 ng = read_data("multiscore-nongeo")
 
 # %% [markdown]
@@ -78,7 +82,7 @@ plt.show()
 
 # %%
 m33 = sp.rdms(ng, y="spadies_any", x1="running_sisben", x2="running_saber11", treat="tr",
-              cutoff1=[0, 30, 0], cutoff2=[0, 0, 50])
+              cutoff1=[0, 30, 0], cutoff2=[0, 0, 50], rdrobust_version=RDV)
 print(m33.summary())
 ex16_33 = mc(m33)
 
@@ -93,7 +97,7 @@ ex16_33 = mc(m33)
 
 # %%
 ng["dist"] = np.sqrt((ng.running_sisben - 30) ** 2 + ng.running_saber11 ** 2) * (2 * ng.tr - 1)
-r34 = sp.rdrobust(ng, y="spadies_any", x="dist")
+r34 = sp.rdrobust(ng, y="spadies_any", x="dist", rdrobust_version=RDV)
 print(r34.summary())
 ex16_34 = rd(r34)
 
@@ -126,7 +130,7 @@ xnorm = np.where((s1 <= 0) & (s2 >= 0), a1, xnorm)
 xnorm = np.where((s1 >= 0) & (s2 <= 0), a2, xnorm)
 xnorm = np.where((s1 <= 0) & (s2 <= 0), np.sqrt(s1 ** 2 + s2 ** 2), xnorm)
 ng["xnorm"] = np.where(s1.isna() | s2.isna(), np.nan, xnorm * (2 * ng.tr - 1))
-r37 = sp.rdrobust(ng, y="spadies_any", x="xnorm")
+r37 = sp.rdrobust(ng, y="spadies_any", x="xnorm", rdrobust_version=RDV)
 print(r37.summary())
 ex16_37 = rd(r37)
 
@@ -146,7 +150,7 @@ ex16_37 = rd(r37)
 
 # %%
 m38 = sp.rdms(ng, y="spadies_any", x1="running_sisben", x2="running_saber11", treat="tr",
-              cutoff1=[0, 30, 0], cutoff2=[0, 0, 50], xnorm="xnorm")
+              cutoff1=[0, 30, 0], cutoff2=[0, 0, 50], xnorm="xnorm", rdrobust_version=RDV)
 print(m38.summary())
 pool = r37.model_info
 ex16_38 = mc(m38)
@@ -202,13 +206,13 @@ plt.show()
 # why Snippet 39 and the second point of Snippet 40 differ.
 
 # %%
-r39 = sp.rdrobust(geo, y="e2008g", x="dist2")
+r39 = sp.rdrobust(geo, y="e2008g", x="dist2", rdrobust_version=RDV)
 print(r39.summary())
 ex16_39 = rd(r39)
 m40 = sp.rdms(geo, y="e2008g", x1="latitude", x2="longitude", treat="treated",
-              cutoff1=b.lat_cutoff.tolist(), cutoff2=b.long_cutoff.tolist())
+              cutoff1=b.lat_cutoff.tolist(), cutoff2=b.long_cutoff.tolist(), rdrobust_version=RDV)
 print(m40.summary())
 ex16_40 = mc(m40)
-r41 = sp.rdrobust(geo, y="e2008g", x="perp_dist")
+r41 = sp.rdrobust(geo, y="e2008g", x="perp_dist", rdrobust_version=RDV)
 print(r41.summary())
 ex16_41 = rd(r41)

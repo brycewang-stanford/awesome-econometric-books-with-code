@@ -23,16 +23,14 @@
 # |---|---|
 # | `mixed w \|\| id: \|\| method:, reml` | `sp.mixed(df, "w", [], ["id", "id_method"], method="reml")` |
 # | `estat icc` (three levels) | `fit.variance_components["icc(id)"]`, `["icc(id+...)"]` |
-# | `mixed ... \|\| schoolid: \|\| id: relyear, cov(un)` | `sp.mixed(..., ["schoolid", "id"], x_random=["relyear"])` |
+# | `mixed ... \|\| schoolid: \|\| id: relyear, cov(un)` | `sp.mixed(..., ["schoolid", "id"], x_random={"id": ["relyear"]}, cov_type={"id": "unstructured"})` |
+# | `mixed ..., reml dfmethod(kroger)` | `sp.mixed(..., method="reml", dfmethod="kroger")`; `fit.df` |
 #
 # `sp.mixed` takes the levels as a list, outermost first; the inner level
 # must be identified across the outer one (here `id*10 + method`).
-# Three-level fits carry no standard errors for the variance components
-# (`variance_components_se` is empty), so the components are compared as
-# values. Not ported: `dfmethod(kroger)`, and the random-coefficient
-# models of 8.13: `sp.mixed` fits three-level models with random
-# intercepts only ("three-level models currently support random intercepts
-# only").
+# The variance components are compared as values. `dfmethod(kroger)` is
+# `sp.mixed(..., dfmethod="kroger")`; the random-coefficient models of 8.13
+# take `x_random` and `cov_type` as dictionaries by level.
 #
 # Original code for this chapter: [`ch8.do`](original/ch8.do)
 # ([sources and licence](original/README.md)).
@@ -68,6 +66,8 @@ sec8_6_three_vc = vc3(fit, "id", "id_method")
 sec8_6_three_ll = scalars(ll=fit.log_likelihood)
 v = fit.variance_components
 sec8_6_icc = scalars(id=v["icc(id)"], id_method=v["icc(id+id_method)"])
+kr = sp.mixed(df, "w", [], ["id", "id_method"], method="reml", dfmethod="kroger")
+sec8_6_kroger = scalars(df=kr.df["_cons"], p=kr.pvalues["_cons"])
 two = sp.mixed(df, "w", [], "id", method="reml")
 lr = sp.lrtest(two, fit)
 print(lr)
@@ -104,3 +104,45 @@ print(m1.summary())
 sec8_12_ri = fx(m1, X)
 sec8_12_ri_vc = vc3(m1, "schoolid", "id")
 sec8_12_ri_ll = scalars(ll=m1.log_likelihood)
+kr = sp.mixed(k, "ravens", X, ["schoolid", "id"], method="reml", dfmethod="kroger", tol=1e-13, maxiter=5000)
+sec8_12_kroger = scalars(**{f"df_{v}": kr.df[v] for v in X + ["_cons"]})
+
+# %% [markdown]
+# ## 8.13 Three-level random-coefficient models
+#
+# ```stata
+# mixed ravens ib4.treatment##c.relyear age_at_time0 i.boy || schoolid: || ///
+#     id: relyear, covariance(unstructured) reml dfmethod(kroger)
+# lrtest mod1 mod2
+# mixed ravens ib4.treatment##c.relyear age_at_time0 i.boy || ///
+#     schoolid: relyear, covariance(unstructured) || id: relyear, covariance(unstructured) reml
+# ```
+# `dfmethod(kroger)` changes only the degrees of freedom (compared in 8.12),
+# so these fits are compared without it.
+
+# %%
+m2 = sp.mixed(k, "ravens", X, ["schoolid", "id"], x_random={"id": ["relyear"]},
+              cov_type={"id": "unstructured"}, method="reml", tol=1e-13, maxiter=5000)
+print(m2.summary())
+sec8_13_rc = fx(m2, X)
+v = m2.variance_components
+sec8_13_rc_vc = scalars(v3=v["var(_cons|schoolid)"], v_slope=v["var(relyear|id)"],
+                        v_cons=v["var(_cons|id)"], cov=v["cov(_cons,relyear|id)"],
+                        ve=v["var(Residual)"])
+sec8_13_rc_ll = scalars(ll=m2.log_likelihood)
+lr = sp.lrtest(m1, m2)
+sec8_13_lrtest = scalars(chi2=lr.chi2)
+m3 = sp.mixed(k, "ravens", X, ["schoolid", "id"],
+              x_random={"schoolid": ["relyear"], "id": ["relyear"]},
+              cov_type={"schoolid": "unstructured", "id": "unstructured"},
+              method="reml", tol=1e-13, maxiter=5000)
+print(m3.summary())
+sec8_13_rc2 = fx(m3, X)
+sec8_13_rc2_ll = scalars(ll=m3.log_likelihood)
+
+
+PARITY_NOTES = {
+    "sec8_13_rc_vc": "the child-level covariance of intercept and slope is close to zero (-0.0039236 vs "
+                     "-0.0039224; correlation -0.003), so an absolute difference of 1.2e-6 is 3e-4 relative; "
+                     "the other components agree to 1e-5",
+}

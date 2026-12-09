@@ -20,7 +20,8 @@
 # episodes with log exposure as offset. Then exercise times to angina in a
 # crossover trial of nitrate (`angina8.dta`): Cox models with
 # cluster-robust standard errors, occasion strata, a shared gamma frailty
-# and subject strata. Stata reference run: [`stata/ch15.do`](stata/ch15.do).
+# and subject strata, and the log-normal AFT model with a shared gamma
+# frailty. Stata reference run: [`stata/ch15.do`](stata/ch15.do).
 #
 # | Stata | StatsPAI |
 # |---|---|
@@ -29,15 +30,17 @@
 # | `stsplit` + `streg ibn.interval, dist(exp)` | episodes split by hand + `sp.poisson(..., offset="lexposure")` |
 # | `stcox ..., vce(cluster subj)` / `strata()` | `sp.cox(..., cluster="subj")` / `strata=` |
 # | `stcox ..., shared(subj)` | `sp.cox_frailty("second + uncen ~ ...", df, cluster="subj", ties="breslow")` |
+# | `streg ..., distribution(lognormal) shared(subj) frailty(gamma)` | `sp.survreg(..., dist="lognormal", frailty="gamma", shared="subj")` |
 #
 # The piecewise exponential model and the Poisson model on the split data
 # have the same likelihood up to a constant, so the `streg` results are
 # compared with `sp.poisson`. Not ported: Cox regression as Poisson
 # regression on risk-set data (15.4.3) and with a spline baseline (15.4.4),
 # interval censoring (`stintreg`), time-varying covariates (15.6), the
-# `mepoisson` versions with orthogonal polynomials of time, the
-# log-normal shared frailty (`streg ..., shared()`) and `mestreg` (no
-# StatsPAI counterpart), and the hazard plots.
+# `mepoisson` versions with orthogonal polynomials of time (not yet
+# ported), `mestreg` with a log-normal shared frailty or a random
+# coefficient (15.10.2–15.10.3; no StatsPAI counterpart: `sp.survreg`'s
+# shared frailty is gamma or inverse-Gaussian), and the hazard plots.
 #
 # Original code for this chapter: [`ch15.do`](original/ch15.do)
 # ([sources and licence](original/README.md)).
@@ -102,7 +105,7 @@ sec15_4_pwexp = fx(fit, I + X, const=False)
 sec15_4_poisson = fx(fit, I + X, const=False)
 
 # %% [markdown]
-# ## 15.7–15.10 Angina: Cox models for recurrent times
+# ## 15.7–15.11 Angina: Cox models for recurrent times
 
 # %%
 a = rh_data.load("angina8").astype(float)
@@ -121,5 +124,21 @@ from rhfit import Fit  # noqa: E402
 
 sec15_9_frailty = Fit(pd.Series(fr.beta, index=A, dtype=float), pd.Series(fr.se, index=A, dtype=float), 168)
 sec15_9_theta = scalars(theta=fr.theta)
+
+# %% [markdown]
+# ### 15.10.1 Log-normal AFT model with a shared gamma frailty
+
+# %%
+fit = sp.survreg(data=a, duration="second", event="uncen", x=A, dist="lognormal", frailty="gamma", shared="subj")
+print(fit.summary())
+mi = fit.model_info
+sec15_10_lognormal_frailty = fx(fit, A)
+sec15_10_lognormal_frailty_par = scalars(scale=np.exp(fit.params["log(sigma)"]), theta=mi["theta"],
+                                         ll=mi["ll_log_time"], chi2_theta=mi["lr_theta_chi2"])
+
+# %% [markdown]
+# ### 15.11 Fixed effects: subject-specific baseline hazards
+
+# %%
 fit = sp.cox("second ~ " + " + ".join(A), data=a, event="uncen", ties="breslow", strata="subj")
 sec15_10_cox_strata_subj = fx(fit, A, const=False)

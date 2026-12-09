@@ -19,6 +19,30 @@ pex sec6_3_rc
 pvc sec6_3_rc_vc
 pnum sec6_3_rc_ll ll e(ll)
 
+* 6.3-6.4 Residual covariance structures
+mixed lwage `X' || nr:, noconstant residuals(unstructured, t(yeart)) mle
+pex sec6_3_un
+pnum sec6_3_un_ll ll e(ll)
+mixed lwage `X' || nr:, noconstant residuals(exchangeable) mle
+pex sec6_3_exch
+pnum sec6_3_exch_ll ll e(ll)
+mixed lwage `X' || nr:, noconstant residuals(ar 1, t(yeart)) mle
+pex sec6_3_ar1
+pnum sec6_3_ar1_ll ll e(ll)
+mixed lwage `X' || nr:, residuals(ar 1, t(yeart)) mle
+pex sec6_4_ri_ar1
+pnum sec6_4_ri_ar1_ll ll e(ll)
+mixed lwage `X' || nr: yeart, covariance(unstructured) residuals(independent, by(yeart)) mle
+pex sec6_4_rc_het
+pnum sec6_4_rc_het_ll ll e(ll)
+generate ethnic = black*1 + hisp*2
+mixed lwage `X' || nr:, residuals(independent, by(ethnic)) mle
+pex sec6_4_ri_het
+pnum sec6_4_ri_het_ll ll e(ll)
+mixed lwage `X' || nr:, noconstant residuals(ar 1, t(yeart) by(ethnic)) mle
+pex sec6_4_ar1_by
+pnum sec6_4_ar1_by_ll ll e(ll)
+
 * 6.6 GEE with AR(1) working correlation
 xtgee lwage `X', corr(ar 1) vce(robust) tolerance(1e-12) iterate(1000)
 pex sec6_6_gee_ar1

@@ -17,9 +17,8 @@
 # `chap16.do`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
 #
 # The alternative-specific conditional logit (`asclogit`) is `sp.clogit`
-# with a dummy for each non-base alternative. `sp.mlogit(base=k)` takes the
-# position of the base outcome among the sorted outcomes (Stata's
-# `baseoutcome()` takes its value).
+# with a dummy for each non-base alternative. `sp.mlogit(base_value=k)` is
+# Stata's `baseoutcome(k)`.
 #
 # Original code for this chapter: [`chap16.do`](original/chap16.do)
 # ([sources and licence](original/README.md)).
@@ -137,7 +136,7 @@ print(ivp.summary())
 
 # %%
 nels = read_data("nels_small")
-ml = sp.mlogit("psechoice ~ grades", data=nels, base=0)
+ml = sp.mlogit("psechoice ~ grades", data=nels, base_value=1)
 ex16_12_cc = sub(ml, ["[2.0]grades", "[2.0]_cons"], ["grades", "_cons"])
 ex16_12_coll = sub(ml, ["[3.0]grades", "[3.0]_cons"], ["grades", "_cons"])
 for g in (6.64, 2.635):

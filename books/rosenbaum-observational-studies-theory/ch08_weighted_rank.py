@@ -29,7 +29,7 @@
 # | `wgtRank(y, phifunc=brown)` | `phi=<callable>` | `phi "brown"` |
 # | `wgtRanktt(y, phi1, phi2, gamma)` | `phi=[phi1, phi2]` (`detail["pvalue_joint"]`, `diagnostics["correlation"]`) | `itos_wgtranktt` |
 # | `wgtRankCI(y, phi, gamma)` | `estimates=True` | — |
-# | `wgtRankC(y, phi, gamma)` | `conditional=True` | `itos_wgtrankc` |
+# | `wgtRankC(y, phi, gamma)` | `conditional=True, conditional_scores="rank"` | `itos_wgtrankc` |
 # | `amplify(gamma, lambda)` | `sp.amplify` | `(gamma*lambda-1)/(lambda-gamma)` |
 # | `noether(y, f, gamma)` | `sp.noether_test(y, f=, gamma=)` | `itos_noether` |
 #
@@ -38,12 +38,12 @@
 # by I, the variance by I²). The p-values and deviates are the same.
 # The do-file writes StatsPAI's scale.
 #
-# **Conditional test (`wgtRankC`).** StatsPAI and `wgtRankC` agree when no
-# block has a tie at its maximum or minimum. With ties at the extremes
-# `wgtRankC` scores the extreme individuals by their average ranks and
-# StatsPAI by 1 (maximum) or 0 (minimum), as the author's general function
-# `gwgtRankC` does (examples `ex8_5_*`; see `PARITY_NOTES` and the
-# StatsPAI problems file).
+# **Conditional test (`wgtRankC`).** With ties at a block's maximum or
+# minimum, `wgtRankC` scores the extreme individuals by their average ranks,
+# while the author's general function `gwgtRankC` scores them 1 (maximum)
+# or 0 (minimum). StatsPAI 1.48.0 has both: `conditional_scores="rank"` is
+# `wgtRankC` (used for examples `ex8_5_*`), the default `"indicator"` is
+# `gwgtRankC`.
 #
 # **Random numbers.** `noether`'s example draws `rnorm(1000) + 0.5` with
 # R's generator; here the draws come from NumPy (`itos_data.noether_draws`)
@@ -172,16 +172,19 @@ ye = blocks(itos_data.read("aHDLe")["hdl"], 4)[:, [0, 2, 1, 3]]
 
 
 def cond(yy, ph, g):
-    r = sp.weighted_rank(yy, gamma=g, phi=ph, conditional=True)
+    r = sp.weighted_rank(yy, gamma=g, phi=ph, conditional=True, conditional_scores="rank")
     d = r.diagnostics
     return scalars(pval=r.pvalue, dev=r.deviate, used=d["n_decisive"],
-                   tied=d["n_blocks_tied_extremes"])
+                   tied=d["n_decisive_tied_extremes"])
 
 
 ex8_5_c665 = cond(ye, "u878", 6.65)
 ex8_5_c624 = cond(ye, "u868", 6.24)
 ex8_5_c528 = cond(ye, "quade", 5.28)
 ex8_5_c49 = cond(ye, "wilcoxon", 4.9)
+# gwgtRankC's 1/0 scores (the default), shown: R gwgtRankC(ye, 1, gamma=6.65, m=8, m1=7, m2=8) = 0.0511478289
+print("indicator scores, u878 6.65: p =",
+      sp.weighted_rank(ye, gamma=6.65, phi="u878", conditional=True).pvalue)
 pd.DataFrame({"u878 6.65": ex8_5_c665.params, "u868 6.24": ex8_5_c624.params,
               "quade 5.28": ex8_5_c528.params, "wilc 4.9": ex8_5_c49.params})
 
@@ -243,15 +246,7 @@ PARITY_NOTES = {
                   "statistic 3.163793103 = 1284.5/406; identical.",
     "ex8_1_u878": "R: p 0.005047442, deviate 2.572562080; identical.",
     "ex8_5_c665": "R wgtRankC: p 0.049985886, deviate 1.644990, 450 blocks used, 43 with tied "
-                  "extremes; StatsPAI 0.0511 / 57, which is what R's gwgtRankC(ye, 1, gamma=6.65, "
-                  "m=8, m1=7, m2=8) gives (p 0.0511478289). wgtRankC scores tied extremes by "
-                  "average ranks, gwgtRankC and StatsPAI by 1/0; without ties they agree (ex8_5_notie).",
-    "ex8_5_c624": "R wgtRankC: p 0.048626964, deviate 1.658315; the same difference as ex8_5_c665 "
-                  "(43 blocks with tied extremes, scored by average ranks in wgtRankC, by 1/0 in "
-                  "gwgtRankC and StatsPAI).",
-    "ex8_5_c528": "R wgtRankC: p 0.049351377, deviate 1.651175; the same difference as ex8_5_c665 "
-                  "(43 blocks with tied extremes, scored by average ranks in wgtRankC, by 1/0 in "
-                  "gwgtRankC and StatsPAI).",
+                  "extremes; identical with conditional_scores=\"rank\".",
     "ex8_5_c49": "R: p 0.499007600, deviate 0.002487580.",
     "ex8_5_notie": "Blocks without ties at the extremes: R gives u878 p 0.05477028 and "
                    "Wilcoxon p 0.9021018, as StatsPAI and the Mata port.",

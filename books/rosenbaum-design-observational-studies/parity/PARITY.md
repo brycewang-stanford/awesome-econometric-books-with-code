@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**52 ✅ · 0 ⚠️ · 0 ❌**
+**59 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_nsw_experiment
 
@@ -27,6 +27,7 @@ relative differences over the terms of the example (constant included).
 | `ex3_43_lead_p2` | Fit | 2 | 5.4e-07 | 0 |  | ✅ |  |
 | `ex3_5_g1_signrank` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex3_5_g1_hl` | Fit | 6 | 3.1e-07 | 0 |  | ✅ |  |
+| `ex3_9_exact` | Fit | 3 | 1.0e-15 | 0 |  | ✅ |  |
 
 ## ch05_devices
 
@@ -73,6 +74,12 @@ relative differences over the terms of the example (constant included).
 | `ex19_2_lead_u858` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `ex19_2_lead_u545` | Fit | 1 | 9.9e-15 | 0 |  | ✅ |  |
 | `ex19_2_lead_u222` | Fit | 1 | 6.8e-15 | 0 |  | ✅ |  |
+| `ex19_2_u222_exact` | Fit | 2 | 3.5e-15 | 0 |  | ✅ |  |
+| `ex19_2_u555_exact` | Fit | 2 | 4.2e-15 | 0 |  | ✅ |  |
+| `ex19_2_u545_exact` | Fit | 1 | 2.5e-15 | 0 |  | ✅ |  |
+| `ex19_2_lead_u858_exact` | Fit | 1 | 2.8e-16 | 0 |  | ✅ |  |
+| `ex19_2_lead_u545_exact` | Fit | 1 | 3.2e-15 | 0 |  | ✅ |  |
+| `ex19_2_lead_u222_exact` | Fit | 1 | 4.4e-15 | 0 |  | ✅ |  |
 
 ## ch19_ustat_mstat
 

@@ -36,7 +36,10 @@ import pandas as pd
 import statspai as sp
 from cit_data import read_data
 from rdfit import bins, bw, dens, plot, rd, summ
-from statspai.rd._cct_bandwidth import cct_bandwidth
+
+# The bandwidth conventions of rdrobust 11.1.1, the Stata reference run
+# (StatsPAI's default is "4.0.0", whose bandwidths differ in the fifth digit).
+RDV = "4.1.1"
 
 df = read_data("senate").rename(columns={"demmv": "X", "demvoteshfor2": "Y"})
 df["T"] = (df.X >= 0).astype(float).where(df.X.notna())
@@ -68,11 +71,10 @@ sec6_1_tab = summ(df, sumvars)
 # %% [markdown]
 # ## Section 3 — Table 2, Figure 6, Snippets 2–7
 #
-# Table 2 again uses `support(-100 100)`, which `sp.rdplot` does not have;
-# the vote margins span [−100, 100] here, so the bins are the same.
+# Table 2 again uses `support(-100 100)`: `sp.rdplot(support=(-100, 100))`.
 
 # %%
-fig, ax = sp.rdplot(df, y="Y", x="X", nbins=(20, 20), binselect="es")
+fig, ax = sp.rdplot(df, y="Y", x="X", nbins=(20, 20), binselect="es", support=(-100, 100))
 plt.close(fig)
 sec6_2_tab = bins(fig)
 fig, ax = sp.rdplot(df, y="Y", x="X", nbins=(20, 20), binselect="esmv")
@@ -103,31 +105,28 @@ ex6_11_right = sp.regress("Y ~ X", data=df[(df.X >= 0) & (df.X <= 10)], weights=
 ex6_11 = ex6_11_right.params["Intercept"] - ex6_11_left.params["Intercept"]
 print(f"RD estimates by hand: {ex6_8:.4f} (uniform), {ex6_11:.4f} (triangular)")
 
-ex6_12 = rd(sp.rdrobust(df, y="Y", x="X", kernel="uniform", p=1, h=10))
-ex6_13 = rd(sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, h=10))
-ex6_14 = rd(sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=2, h=10))
-ex6_15 = bw(sp.rdbwselect(df, y="Y", x="X", bwselect="mserd"), ["mserd"], N)
-ex6_16 = bw(sp.rdbwselect(df, y="Y", x="X", bwselect="msetwo"), ["msetwo"], N)
-r17 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd")
+ex6_12 = rd(sp.rdrobust(df, y="Y", x="X", kernel="uniform", p=1, h=10, rdrobust_version=RDV))
+ex6_13 = rd(sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, h=10, rdrobust_version=RDV))
+ex6_14 = rd(sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=2, h=10, rdrobust_version=RDV))
+ex6_15 = bw(sp.rdbwselect(df, y="Y", x="X", bwselect="mserd", rdrobust_version=RDV), ["mserd"], N)
+ex6_16 = bw(sp.rdbwselect(df, y="Y", x="X", bwselect="msetwo", rdrobust_version=RDV), ["msetwo"], N)
+r17 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd", rdrobust_version=RDV)
 print(r17.summary())
 ex6_17 = ex6_18 = ex6_22 = rd(r17)
 h = r17.model_info["bandwidth_h"]
 fig, ax = sp.rdplot(df[df.X.abs() <= h], y="Y", x="X", p=1, h=h, kernel="triangular")
 ex6_19 = plot(fig)
 plt.show()
-ok = df[["X", "Y"]].notna().all(axis=1)
-bw20 = cct_bandwidth(df.Y[ok].to_numpy(), df.X[ok].to_numpy(), p=1, kernel="triangular",
-                     bwselect="mserd", scaleregul=0)
-ex6_20 = rd(sp.rdrobust(df, y="Y", x="X", p=1, h=(bw20["h_left"], bw20["h_right"]),
-                        b=(bw20["b_left"], bw20["b_right"])))
-ex6_23 = rd(sp.rdrobust(df, y="Y", x="X", bwselect="cerrd"))
-b24 = sp.rdbwselect(df, y="Y", x="X", all=True)
+ex6_20 = rd(sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd",
+                        scaleregul=0, rdrobust_version=RDV))
+ex6_23 = rd(sp.rdrobust(df, y="Y", x="X", bwselect="cerrd", rdrobust_version=RDV))
+b24 = sp.rdbwselect(df, y="Y", x="X", all=True, rdrobust_version=RDV)
 print(b24)
 ex6_24 = bw(b24, ["mserd", "msetwo", "msesum", "msecomb1", "msecomb2",
                   "cerrd", "certwo", "cersum", "cercomb1", "cercomb2"], N)
 N_covs = int(df[["X", "Y"] + covariates].notna().all(axis=1).sum())
-ex6_25 = bw(sp.rdbwselect(df, y="Y", x="X", covs=covariates, bwselect="mserd"), ["mserd"], N_covs)
-r26 = sp.rdrobust(df, y="Y", x="X", covs=covariates)
+ex6_25 = bw(sp.rdbwselect(df, y="Y", x="X", covs=covariates, bwselect="mserd", rdrobust_version=RDV), ["mserd"], N_covs)
+r26 = sp.rdrobust(df, y="Y", x="X", covs=covariates, rdrobust_version=RDV)
 print(r26.summary())
 ex6_26 = rd(r26)
 
@@ -139,23 +138,23 @@ for y in covariates:
     fig, ax = sp.rdplot(df, y=y, x="X", y_label=y)
     globals()[f"sec6_16_fig_{y}"] = plot(fig)
     plt.close(fig)
-ex6_29 = rd(sp.rdrobust(df, y="demvoteshlag1", x="X"))
+ex6_29 = rd(sp.rdrobust(df, y="demvoteshlag1", x="X", rdrobust_version=RDV))
 rows = []
 for y in covariates:
-    r = sp.rdrobust(df, y=y, x="X")
+    r = sp.rdrobust(df, y=y, x="X", rdrobust_version=RDV)
     globals()[f"sec6_4_tab_{y}"] = rd(r)
-    globals()[f"sec6_4_cer_{y}"] = rd(sp.rdrobust(df, y=y, x="X", bwselect="cerrd"))
+    globals()[f"sec6_4_cer_{y}"] = rd(sp.rdrobust(df, y=y, x="X", bwselect="cerrd", rdrobust_version=RDV))
     rows.append({"covariate": y, "h": r.model_info["bandwidth_h"],
                  "estimate": r.model_info["conventional"]["estimate"],
                  "robust p": r.model_info["robust"]["pvalue"]})
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 
-h = sp.rdrobust(df, y="demvoteshlag1", x="X").model_info["bandwidth_h"]
+h = sp.rdrobust(df, y="demvoteshlag1", x="X", rdrobust_version=RDV).model_info["bandwidth_h"]
 fig, ax = sp.rdplot(df[df.X.abs() <= h], y="demvoteshlag1", x="X", h=h, p=1, kernel="triangular")
 ex6_30 = plot(fig)
 plt.close(fig)
 for y in covariates:
-    h = sp.rdrobust(df, y=y, x="X").model_info["bandwidth_h"]
+    h = sp.rdrobust(df, y=y, x="X", rdrobust_version=RDV).model_info["bandwidth_h"]
     fig, ax = sp.rdplot(df[df.X.abs() <= h], y=y, x="X", p=1, kernel="triangular", y_label=y)
     globals()[f"sec6_17_fig_{y}"] = plot(fig)
     plt.close(fig)
@@ -165,24 +164,15 @@ d = sp.rddensity(df, x="X")
 print(d.summary())
 ex6_32 = dens(d)
 
-ex6_33 = rd(sp.rdrobust(df[df.X >= 0], y="Y", x="X", c=1))
+ex6_33 = rd(sp.rdrobust(df[df.X >= 0], y="Y", x="X", c=1, rdrobust_version=RDV))
 for c in range(-3, 4):
     sub = df[df.X >= 0] if c > 0 else (df[df.X < 0] if c < 0 else df)
-    globals()[f"sec6_5_tab_c{'m' + str(-c) if c < 0 else c}"] = rd(sp.rdrobust(sub, y="Y", x="X", c=c))
-ex6_34 = rd(sp.rdrobust(df[df.X.abs() >= 0.3], y="Y", x="X"))
+    globals()[f"sec6_5_tab_c{'m' + str(-c) if c < 0 else c}"] = rd(sp.rdrobust(sub, y="Y", x="X", c=c, rdrobust_version=RDV))
+ex6_34 = rd(sp.rdrobust(df[df.X.abs() >= 0.3], y="Y", x="X", rdrobust_version=RDV))
 for k in range(6):
-    r = sp.rdrobust(df[df.X.abs() >= k / 10], y="Y", x="X")
+    r = sp.rdrobust(df[df.X.abs() >= k / 10], y="Y", x="X", rdrobust_version=RDV)
     globals()[f"sec6_6_tab_d{k}"] = rd(r)
     globals()[f"sec6_6_tab_d{k}_nl"] = int(((df.X.abs() < k / 10) & (df.X < 0)).sum())
     globals()[f"sec6_6_tab_d{k}_nr"] = int(((df.X.abs() < k / 10) & (df.X >= 0)).sum())
     print(f"donut {k / 10:.1f}: estimate {r.model_info['conventional']['estimate']:.3f}, "
           f"robust p {r.model_info['robust']['pvalue']:.3f}")
-
-_iqr = ("pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = {} here); with type 2 StatsPAI gives Stata's numbers exactly")
-PARITY_NOTES = {
-    **{f"sec6_4_{t}_{y}": _iqr.format(n) for t in ("tab", "cer")
-       for y, n in (("demvoteshlag2", 1308), ("demwinprv2", 1308), ("dopen", 1380))},
-    "sec6_17_fig_demvoteshlag2": _iqr.format(1308) + " (the rdplot window is the rdrobust bandwidth)",
-    "ex6_34": _iqr.format(1288),
-    "sec6_6_tab_d3": _iqr.format(1288),
-}

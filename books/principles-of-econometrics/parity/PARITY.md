@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**1022 ✅ · 16 ⚠️ · 1 ❌**
+**1039 ✅ · 9 ⚠️ · 1 ❌**
 
 ## ch02_simple_linear_regression
 
@@ -323,10 +323,20 @@ relative differences over the terms of the example (constant included).
 | `ex8_3_wls_robust` | EconometricResults | 2 | 4.7e-15 | 4.0e-15 | 40 | ✅ |  |
 | `ex8_4_variance` | EconometricResults | 2 | 1.1e-07 | 2.9e-09 | 40 | ✅ |  |
 | `ex8_4_fgls` | EconometricResults | 2 | 9.3e-08 | 1.1e-07 | 40 | ✅ |  |
+| `ex8_4_het2` | Fit | 2 | 3.3e-08 | 6.2e-08 | 40 | ✅ |  |
+| `ex8_4_het2_lnsig2` | Fit | 2 | 7.4e-08 | 8.7e-09 | 40 | ✅ |  |
+| `ex8_4_hetml` | Fit | 2 | 4.5e-08 | 4.1e-08 | 40 | ✅ |  |
+| `ex8_4_hetml_lnsig2` | Fit | 2 | 3.8e-07 | 2.9e-09 | 40 | ✅ |  |
+| `ex8_4_hetml_lr` | scalar | 1 | 6.0e-08 |  |  | ✅ |  |
 | `ex8_5_robust` | EconometricResults | 4 | 2.3e-15 | 1.2e-14 | 297 | ✅ |  |
 | `ex8_5_variance` | EconometricResults | 2 | 2.8e-08 | 5.7e-09 | 297 | ✅ |  |
 | `ex8_5_fgls` | EconometricResults | 4 | 7.6e-15 | 1.4e-15 | 297 | ✅ |  |
 | `ex8_5_fgls_robust` | EconometricResults | 4 | 7.6e-15 | 3.1e-14 | 297 | ✅ |  |
+| `ex8_5_het2` | Fit | 4 | 1.6e-13 | 6.8e-14 | 297 | ✅ |  |
+| `ex8_5_het2_lnsig2` | Fit | 2 | 1.3e-15 | 3.9e-16 | 297 | ✅ |  |
+| `ex8_5_hetml` | Fit | 4 | 2.4e-10 | 5.8e-10 | 297 | ✅ |  |
+| `ex8_5_hetml_lnsig2` | Fit | 2 | 1.7e-09 | 9.5e-10 | 297 | ✅ |  |
+| `ex8_5_hetml_lr` | scalar | 1 | 1.5e-12 |  |  | ✅ |  |
 | `ex8_6_gq` | scalar | 1 | 3.4e-16 |  |  | ✅ |  |
 | `ex8_6_f975` | scalar | 1 | 9.1e-16 |  |  | ✅ |  |
 | `ex8_7_gq` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
@@ -681,13 +691,13 @@ relative differences over the terms of the example (constant included).
 | `ex11_1_demand_f` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex11_1_supply` | EconometricResults | 3 | 1.3e-15 | 1.1e-15 | 30 | ✅ |  |
 | `ex11_1_supply_f` | scalar | 1 | 5.1e-16 |  |  | ✅ |  |
-| `ex11_1_reg3` | Fit | 7 | 9.5e-14 | 2.0e-14 | 30 | ✅ |  |
+| `ex11_1_reg3` | Fit | 7 | 9.0e-14 | 1.9e-14 | 30 | ✅ |  |
 | `ex11_2_rf_q` | EconometricResults | 6 | 4.9e-15 | 2.8e-16 | 111 | ✅ |  |
 | `ex11_2_rf_p` | EconometricResults | 6 | 4.0e-15 | 4.0e-16 | 111 | ✅ |  |
 | `ex11_2_f` | scalar | 1 | 3.6e-16 |  |  | ✅ |  |
 | `ex11_2_iv` | EconometricResults | 6 | 1.5e-13 | 2.3e-15 | 111 | ✅ |  |
 | `ex11_2_fs_f` | scalar | 1 | 5.0e-16 |  |  | ✅ |  |
-| `ex11_4_liml0` | EconometricResults | 5 | 8.1e-08 | 5.9e-03 | 428 | ⚠️ | the only LIML without small: Stata's large-sample standard errors use N, sp.liml always N - K (the ratio is sqrt(428/423)); sp.liml has no small= option |
+| `ex11_4_liml0` | EconometricResults | 5 | 8.1e-08 | 4.7e-08 | 428 | ✅ |  |
 | `ex11_4_liml0_kappa` | scalar | 1 | 4.9e-11 |  |  | ✅ |  |
 | `ex11_4_liml1` | EconometricResults | 5 | 1.2e-07 | 5.0e-08 | 428 | ✅ |  |
 | `ex11_4_liml1_kappa` | scalar | 1 | 2.8e-12 |  |  | ✅ |  |
@@ -760,15 +770,15 @@ relative differences over the terms of the example (constant included).
 | `ex12_5_p` | scalar | 1 | 3.1e-13 |  |  | ✅ |  |
 | `ex12_6` | EconometricResults | 3 | 1.8e-08 | 9.3e-09 | 47 | ✅ |  |
 | `ex12_6_tau` | scalar | 1 | 2.2e-08 |  |  | ✅ |  |
-| `ex12_6_dfgls_ffr_lag1` | scalar | 1 | 3.7e-03 |  |  | ⚠️ | Stata's dfgls, maxlag(4) fits every lag order on the common sample of the longest (lag 4, which agrees); sp.unitroot fits each order on its own sample, and has no option for the common one (the GLS detrending uses the whole series, so trimming it is not the same) |
-| `ex12_6_dfgls_ffr_lag2` | scalar | 1 | 3.3e-03 |  |  | ⚠️ | Stata's dfgls, maxlag(4) fits every lag order on the common sample of the longest (lag 4, which agrees); sp.unitroot fits each order on its own sample, and has no option for the common one (the GLS detrending uses the whole series, so trimming it is not the same) |
-| `ex12_6_dfgls_ffr_lag3` | scalar | 1 | 2.2e-03 |  |  | ⚠️ | Stata's dfgls, maxlag(4) fits every lag order on the common sample of the longest (lag 4, which agrees); sp.unitroot fits each order on its own sample, and has no option for the common one (the GLS detrending uses the whole series, so trimming it is not the same) |
+| `ex12_6_dfgls_ffr_lag1` | scalar | 1 | 5.7e-15 |  |  | ✅ |  |
+| `ex12_6_dfgls_ffr_lag2` | scalar | 1 | 5.6e-15 |  |  | ✅ |  |
+| `ex12_6_dfgls_ffr_lag3` | scalar | 1 | 6.6e-15 |  |  | ✅ |  |
 | `ex12_6_dfgls_ffr_lag4` | scalar | 1 | 5.8e-15 |  |  | ✅ |  |
 | `ex12_6_pp_ffr_zt` | scalar | 1 | 1.2e-15 |  |  | ✅ |  |
 | `ex12_6_pp_ffr_zrho` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
-| `ex12_6_dfgls_br_lag1` | scalar | 1 | 2.5e-03 |  |  | ⚠️ | Stata's dfgls, maxlag(4) fits every lag order on the common sample of the longest (lag 4, which agrees); sp.unitroot fits each order on its own sample, and has no option for the common one (the GLS detrending uses the whole series, so trimming it is not the same) |
-| `ex12_6_dfgls_br_lag2` | scalar | 1 | 1.7e-03 |  |  | ⚠️ | Stata's dfgls, maxlag(4) fits every lag order on the common sample of the longest (lag 4, which agrees); sp.unitroot fits each order on its own sample, and has no option for the common one (the GLS detrending uses the whole series, so trimming it is not the same) |
-| `ex12_6_dfgls_br_lag3` | scalar | 1 | 1.1e-03 |  |  | ⚠️ | Stata's dfgls, maxlag(4) fits every lag order on the common sample of the longest (lag 4, which agrees); sp.unitroot fits each order on its own sample, and has no option for the common one (the GLS detrending uses the whole series, so trimming it is not the same) |
+| `ex12_6_dfgls_br_lag1` | scalar | 1 | 6.6e-15 |  |  | ✅ |  |
+| `ex12_6_dfgls_br_lag2` | scalar | 1 | 8.2e-15 |  |  | ✅ |  |
+| `ex12_6_dfgls_br_lag3` | scalar | 1 | 6.3e-15 |  |  | ✅ |  |
 | `ex12_6_dfgls_br_lag4` | scalar | 1 | 2.8e-15 |  |  | ✅ |  |
 | `ex12_6_pp_br_zt` | scalar | 1 | 2.9e-13 |  |  | ✅ |  |
 | `ex12_6_pp_br_zrho` | scalar | 1 | 2.8e-13 |  |  | ✅ |  |
@@ -982,8 +992,8 @@ relative differences over the terms of the example (constant included).
 | `ex15_4` | PanelResults | 2 | 2.0e-15 | 2.7e-16 | 400 | ✅ |  |
 | `ex15_5` | PanelResults | 2 | 1.2e-15 | 4.1e-16 | 600 | ✅ |  |
 | `ex15_5_f_f` | scalar | 1 | 3.1e-16 |  |  | ✅ |  |
-| `ex15_5_sigma_e` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex15_5_sigma_u` | scalar | 1 | 2.5e-16 |  |  | ✅ |  |
+| `ex15_5_sigma_u` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
+| `ex15_5_sigma_e` | scalar | 1 | 1.9e-16 |  |  | ✅ |  |
 | `ex15_6_lsdv` | EconometricResults | 202 | 4.3e-11 | 4.5e-13 | 600 | ✅ |  |
 | `ex15_7_ols` | EconometricResults | 3 | 4.4e-16 | 1.9e-15 | 600 | ✅ |  |
 | `ex15_7_robust` | EconometricResults | 3 | 4.4e-16 | 1.2e-14 | 600 | ✅ |  |
@@ -995,7 +1005,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_9_cluster` | PanelResults | 3 | 1.7e-13 | 4.3e-14 | 600 | ✅ |  |
 | `ex15_10_fe` | PanelResults | 6 | 1.4e-13 | 1.8e-13 | 3580 | ✅ |  |
 | `ex15_10_re` | PanelResults | 9 | 2.3e-12 | 2.0e-13 | 3580 | ✅ |  |
-| `ex15_10_be` | PanelResults | 9 | 5.7e-14 | 9.1e-14 | 716 ≠ Stata | ❌ | coefficients and standard errors identical (1e-13); N differs by convention: Stata's xtreg, be reports the number of observations (3,580), sp.panel the number of groups in the between regression (716) |
+| `ex15_10_be` | PanelResults | 9 | 5.7e-14 | 9.1e-14 | 716 ≠ Stata | ❌ | coefficients and standard errors identical (1e-13); N differs by convention: Stata's xtreg, be reports the number of observations (3,580), sp.panel's nobs the number of groups in the between regression (716); model_info['n_rows'] has the 3,580 |
 | `ex15_10_theta` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_10_theta_hand` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_10_gls` | EconometricResults | 9 | 7.9e-08 | 2.2e-08 | 3580 | ✅ |  |

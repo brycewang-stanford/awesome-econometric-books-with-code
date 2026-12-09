@@ -20,12 +20,21 @@
 # | `anova(fit1, fit3)` | `sp.test(fit, [...])` | `test` |
 # | `anova(fit)` (sequential sums of squares) | residual sums of squares of nested `sp.regress` fits | `e(rss)` of nested `regress` fits |
 # | `faraway::vif` | `sp.vif` | `estat vif` |
+# | `regsubsets(y ~ ., nbest=1)`, `leaps(x, y, nbest=1)` | `sp.best_subset(data, y, x, criterion=)` | every subset by `regress` |
 # | `AIC(fit1) - AIC(fit2)` | `sp.regress` log likelihoods | `e(ll)` |
 #
-# **Not covered.** `regsubsets` / `leaps` (best-subset search) and
-# `stepAIC`: Stata has no AIC-based search (its `stepwise` uses
-# p-values). The models `stepAIC` selects are fitted directly instead.
-# Component-residual plots.
+# **Best subsets.** `regsubsets` and `leaps` are `sp.best_subset`
+# (StatsPAI 1.48.0); Stata has no best-subset command, so the do-file
+# enumerates every subset with `regress`. Compared: for each size, the
+# smallest residual sum of squares, its adjusted R² and Mallows' Cp.
+# (`regsubsets`' BIC is n log(RSS/n) + p log(n); StatsPAI's BIC is the
+# likelihood one, which differs from it by a constant.)
+#
+# **`stepAIC`.** `sp.stepwise(criterion="aic")` makes the same choices
+# as `stepAIC` here; Stata has no AIC-based search (its `stepwise` uses
+# p-values), so the selected models are compared.
+#
+# **Not covered.** Component-residual plots.
 #
 # Original code for this chapter:
 # [`regression-basics.R`](original/regression-basics.R)
@@ -82,6 +91,33 @@ ex9_3_vif = scalars(**{f"vif_{k}": v[k] for k in ["cm10_dif", "cm30_dif", "ff_di
 ex9_3_anova, ex9_3_f13["statistic"], ex9_3_f23["statistic"], ex9_3_vif
 
 # %% [markdown]
+# ### Example 9.7: best subsets
+#
+# ```r
+# subsets = regsubsets(aaa_dif~.,
+#                      data=as.data.frame(cbind(cm10_dif,cm30_dif,ff_dif)),nbest=1)
+# b = summary(subsets)
+# ```
+#
+# R: the best models add `cm10_dif`, then `cm30_dif`, then `ff_dif`; Cp
+# 36.07, 2.61, 4.00; BIC −1193.35, −1221.47, −1215.30 (both pick the
+# two-variable model).
+
+
+# %%
+def subsets(res):
+    h = res.history.set_index("size")
+    out = {}
+    for p, row in h.iterrows():
+        out.update({f"rss{p}": row["rss"], f"adjr2_{p}": row["adj_r_squared"], f"cp{p}": row["cp"]})
+    return scalars(**out)
+
+
+bs = sp.best_subset(d, "aaa_dif", ["cm10_dif", "cm30_dif", "ff_dif"], criterion="bic")
+print(bs.history[["size", "variables", "rss", "adj_r_squared", "bic", "cp"]])
+ex9_3_subsets = subsets(bs)
+
+# %% [markdown]
 # ## Nelson–Plosser macroeconomic variables: S&P 500 log returns
 
 # %%
@@ -96,6 +132,39 @@ ex9_4_vif = scalars(**{f"vif_{k}": v[k] for k in xs})
 ex9_4_cor = float(sp.pwcorr(nd[["dgnp_r", "dgnp_pc"]], output="dataframe").iloc[0, 1])
 ex9_4_np2 = sp.regress("dlsp ~ dlip + dbnd", nd)
 ex9_4_np.summary(), ex9_4_vif, ex9_4_cor, ex9_4_np2.summary()
+
+# %% [markdown]
+# ### Example 9.8: Mallows' Cp with `leaps`
+#
+# ```r
+# leaps.fit = leaps(y = diff(log(sp)),x=x1,names=names_x1,nbest=1)
+# cbind(leaps.fit$which,leaps.fit$Cp)
+# ```
+#
+# The smallest Cp, 3.76, is that of `log(ip)` and `bnd`, the model
+# `ex9_4_np2`.
+
+# %%
+lp = sp.best_subset(nd, "dlsp", xs, criterion="cp")
+print(lp.history[["size", "variables", "cp"]])
+ex9_4_leaps = subsets(lp)
+
+# %% [markdown]
+# ### Example 9.8: `stepAIC`
+#
+# ```r
+# step_lm = stepAIC(fit_lm)
+# summary(lm(step_lm))
+# ```
+#
+# `stepAIC` drops `log(cpi)` and `emp`, keeping `gnp.r`, `gnp.pc`,
+# `log(ip)` and `bnd`; so does backward elimination by AIC in StatsPAI.
+
+# %%
+st9 = sp.stepwise(nd, "dlsp", xs, method="backward", criterion="aic", verbose=False)
+print("selected:", st9.selected)
+ex9_4_step = sp.regress("dlsp ~ " + " + ".join(st9.selected), nd)
+ex9_4_step.summary()
 
 # %% [markdown]
 # ## USMacroG: changes in consumption

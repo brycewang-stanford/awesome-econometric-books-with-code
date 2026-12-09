@@ -48,6 +48,7 @@ FILES = {
     "life_expectancy": "life-expectancy-vs-gdp-per-capita.csv",
     "epl_match_goals": "epl_match_goals.csv",
     "us_adult_heights": "us_adult_heights.csv",
+    "ames_house_prices": "ames_house_prices.csv",
     "maketable1": "maketable1.dta",
     "maketable2": "maketable2.dta",
     "maketable4": "maketable4.dta",
@@ -132,6 +133,7 @@ def write_csv() -> None:
         "life_expectancy": le,
         "epl_match_goals": read("epl_match_goals"),
         "us_adult_heights": read("us_adult_heights"),
+        "ames_house_prices": read("ames_house_prices")[["price"]],
         "hansen_singleton_1982": read("hansen_singleton_1982"),
     }
     frames.update({f"kalman_{k}": v for k, v in kalman_draws().items()})

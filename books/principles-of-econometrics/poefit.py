@@ -37,7 +37,7 @@ def nl(*results) -> Fit:
 
 
 def mg(table: pd.DataFrame) -> Fit:
-    col = next(c for c in ("margin", "dy/dx", "dydx", "estimate", "effect") if c in table.columns)
+    col = next(c for c in ("margin", "dy/dx", "dydx", "ey/ex", "estimate", "effect") if c in table.columns)
     idx = [f"m{j}" for j in range(1, len(table) + 1)]
     return Fit(pd.Series(table[col].to_numpy(dtype=float), index=idx),
                pd.Series(table["se"].to_numpy(dtype=float), index=idx))
@@ -47,21 +47,6 @@ def sl(table: pd.DataFrame) -> Fit:
     idx = [f"m{j}" for j in range(1, len(table) + 1)]
     return Fit(pd.Series(table["estimate"].to_numpy(dtype=float), index=idx),
                pd.Series(table["std_error"].to_numpy(dtype=float), index=idx))
-
-
-def average_expr(terms) -> str:
-    """The mean of ``terms`` as one ``sp.nlcom`` expression.
-
-    The sum is nested as a balanced tree, ``((t1 + t2) + (t3 + t4))``, so
-    that its depth grows with log2(n): ``sp.nlcom`` parses a flat sum of a
-    thousand terms recursively and exceeds Python's recursion limit.
-    """
-    terms = [f"({t})" for t in terms]
-    n = len(terms)
-    while len(terms) > 1:
-        terms = [f"({terms[i]} + {terms[i + 1]})" if i + 1 < len(terms) else terms[i]
-                 for i in range(0, len(terms), 2)]
-    return f"{terms[0]} / {n}"
 
 
 def summ(data: pd.DataFrame, variables) -> Fit:

@@ -23,6 +23,9 @@
 # | `sandwich::NeweyWest(fit, lag, prewhite=F)` | `sp.regress(vce="hac", hac_lags=, hac_small=True)` | `newey, lag()` |
 # | `arima(y, order, xreg=X)` | `sp.arima(exog=X)` | `arima y X, ar() / ma()` |
 # | `ar(X, order.max=1)` (Yule–Walker) | `sp.var(lags=1)` (OLS) | `var, lags(1)` (OLS) |
+# | `auto.arima(x, ic=)` (forecast) | `sp.arima(auto=True, ic=)` | `arima` at the selected order, `estat ic` |
+# | `mLjungBox(X, lag)` (`SDAFE2.R`) | `sp.mq(X, lags=)` | the statistic in Mata |
+# | `fracdiff(x, nar=0, nma=0)` | `sp.arfima(x)` (exact ML) | `arfima` |
 #
 # **HAC standard errors.** R's `NeweyWest` has no small-sample factor by
 # default; Stata's `newey` multiplies by n/(n - k). StatsPAI computes both
@@ -33,10 +36,18 @@
 # it by least squares, so the VAR(1) coefficients below are the OLS ones and
 # differ slightly from the book's.
 #
-# **Not covered.** `auto.arima`, the multivariate Ljung–Box test (the
-# book's own `mLjungBox`), fractional differencing (`fracdiff`), the
-# simulations (R's random numbers), `IncomeUK`, `FrozenJuice` and
-# `MacroVars.csv` (not in the data archive), plots.
+# **New in StatsPAI 1.48.0.** `auto.arima`, the multivariate Ljung–Box
+# test and the ARFIMA fit (sections at the end). Stata has no
+# `auto.arima`: the search is forecast's stepwise path, which StatsPAI
+# repeats (the same model as R); Stata fits the selected model. `fracdiff`
+# maximises an approximate likelihood (Haslett–Raftery); StatsPAI and
+# Stata's `arfima` maximise the exact Gaussian likelihood, so the book's
+# d differs in the third digit.
+#
+# **Not covered.** `auto.arima` on `diffseries(y, 0.378)` (no fractional
+# differencing filter in StatsPAI), the simulations (R's random numbers),
+# `IncomeUK`, `FrozenJuice` and `MacroVars.csv` (not in the data
+# archive), plots.
 #
 # Original code for this chapter: [`tsII.R`](original/tsII.R)
 # ([sources and licence](original/README.md)).
@@ -51,6 +62,14 @@ from sd_data import frame
 from sdfit import Fit, scalars, arima_fit, fcast_fit, lb
 
 warnings.filterwarnings("ignore")
+
+PARITY_NOTES = {
+    "ex13_19_arfima_cpi": "StatsPAI 1.48.0 problem: the estimates agree with Stata's arfima to 1e-7, but "
+                          "sp.arfima's standard errors depend on the scale of the data when the variance is "
+                          "small (sigma2 = 1.03e-4): SE(sigma2) 1.10e-6 against Stata's 6.56e-6 "
+                          "(= sigma2 sqrt(2/n)), SE(d) 0.030724 against 0.030696. With the series times 10 "
+                          "StatsPAI gives Stata's SEs; on the inflation rate (ex13_19_arfima) all agree.",
+}
 
 
 
@@ -131,3 +150,71 @@ tbd = frame("TbGdpPi").diff().dropna()
 var_tb = sp.var(tbd, lags=1)
 ex13_9_var_r, ex13_9_var_y, ex13_9_var_pi = (var_eq(var_tb, e) for e in ["r", "y", "pi"])
 ex13_7_tb_nw0.summary(), ex13_8_unemp, ex13_9_var_r, ex13_9_var_y, ex13_9_var_pi
+
+# %% [markdown]
+# ## Example 13.3: `auto.arima` on the residuals of the differenced regression
+#
+# ```r
+# fit = lm(aaa_dif~cm10_dif+cm30_dif)
+# resid = residuals(fit)
+# auto.arima(resid,ic="bic")
+# auto.arima(resid, ic="aic")
+# ```
+#
+# BIC selects white noise with zero mean, AIC an MA(3) with zero mean (R:
+# ma1 −0.0857, ma2 0.0770, ma3 0.0888, AIC −2337.09). StatsPAI picks the
+# same models; Stata fits the MA(3) and gives its AIC and BIC.
+
+# %%
+res13_3 = np.asarray(fit.residuals(), float)
+auto_bic = sp.arima(res13_3, auto=True, ic="bic", vce="oim")
+auto_aic = sp.arima(res13_3, auto=True, ic="aic", vce="oim")
+print("BIC:", auto_bic.order, " AIC:", auto_aic.order)
+ex13_3_auto_aic = arima_fit(auto_aic)
+ex13_3_auto_ic = scalars(aic=auto_aic.aic, bic=auto_aic.bic, ll=auto_aic.log_likelihood)
+ex13_3_auto_aic, ex13_3_auto_ic
+
+# %% [markdown]
+# ## Figure 13.13: the multivariate Ljung–Box test of the CPI and IP changes
+#
+# ```r
+# CPI_IP = cbind(cpi_diff1, ip_diff1)
+# source("SDAFE2.R")
+# mLjungBox(CPI_IP, lag = 10)
+# ```
+#
+# R prints Q(10) = 532.48 with 40 degrees of freedom. `sp.mq` gives
+# Q(m) for m = 1, ..., 10; Stata computes the same sums in Mata.
+
+# %%
+mq = sp.mq(ci, lags=10)
+ex13_6_mq = scalars(**{f"Q{m}": mq.loc[m, "Q"] for m in mq.index})
+mq
+
+# %% [markdown]
+# ## Example 13.19 and R lab 13.8.5: long memory (ARFIMA(0, d, 0))
+#
+# ```r
+# y = as.vector(Mishkin[,1])
+# fit.frac = fracdiff(y,nar=0,nma=0)
+# cpi = as.vector(Mishkin[,5])
+# DiffSqrtCpi = diff(sqrt(cpi))
+# fit.frac = fracdiff(DiffSqrtCpi,nar=0,nma=0)
+# ```
+#
+# `fracdiff` gives d = 0.3775 for the inflation rate and 0.4104 for the
+# differenced square root of the CPI (R 4, fracdiff 1.5); the exact
+# maximum likelihood estimates are 0.3769 and 0.4079.
+
+# %%
+def arfima_fit(r):
+    p, se = r.params, r.se
+    names = ["_cons", "d", "sigma2"]
+    return Fit(pd.Series([float(p[k]) for k in ("const", "d", "sigma2")], index=names),
+               pd.Series([float(se[k]) for k in ("const", "d", "sigma2")], index=names), nobs=int(r.n))
+
+
+infl = mk.pai1.to_numpy(float)
+ex13_19_arfima = arfima_fit(sp.arfima(infl))
+ex13_19_arfima_cpi = arfima_fit(sp.arfima(np.diff(np.sqrt(mk.cpi.to_numpy(float)))))
+ex13_19_arfima, ex13_19_arfima_cpi

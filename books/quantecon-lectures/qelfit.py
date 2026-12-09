@@ -43,8 +43,7 @@ def vector(prefix: str, values) -> dict:
 
 def const(params: pd.Series) -> float:
     """The constant of a fit, whichever name StatsPAI gives it (``Intercept``
-    for ``sp.regress``; ``_cons`` for ``sp.poisson`` in StatsPAI 1.47, which
-    the main branch renames to ``Intercept``)."""
+    since StatsPAI 1.48.0; ``_cons`` for ``sp.poisson`` before)."""
     for name in ("Intercept", "_cons", "const"):
         if name in params.index:
             return float(params[name])

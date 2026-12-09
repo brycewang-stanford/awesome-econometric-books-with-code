@@ -312,7 +312,7 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 | [Heiss, Brunner, *Using Julia for Introductory Econometrics*](books/heiss-using-julia-intro-econometrics/) | [plan](books/heiss-using-julia-intro-econometrics/PORTING.md) | 18 | 258 | 258 | S | done (260: 260 ✅ · 0 ⚠️ · 0 ❌) |
 | [Gould, Pitblado, Poi, *Maximum Likelihood Estimation with Stata*](books/gould-ml-stata/) | [plan](books/gould-ml-stata/PORTING.md) | 5 | ~35 | ~30 | M | done (30: 29 ✅ · 1 ⚠️ · 0 ❌) |
 | [Hardin, Hilbe, *Generalized Linear Models and Extensions*](books/hardin-hilbe-glm/) | [plan](books/hardin-hilbe-glm/PORTING.md) | 17 | ~210 | ~150 | L | done (180: 176 ✅ · 0 ⚠️ · 1 ❌ · 3 🎲) |
-| [Ramírez-Hassan, *Introduction to Bayesian Econometrics*](books/ramirez-hassan-bayesian-econometrics/) | [plan](books/ramirez-hassan-bayesian-econometrics/PORTING.md) | 13 | 83 | 42 | L | done (74: 60 ✅ · 0 ⚠️ · 1 ❌ · 13 🎲) |
+| [Ramírez-Hassan, *Introduction to Bayesian Econometrics*](books/ramirez-hassan-bayesian-econometrics/) | [plan](books/ramirez-hassan-bayesian-econometrics/PORTING.md) | 13 | 83 | 42 | L | done (75: 60 ✅ · 0 ⚠️ · 1 ❌ · 14 🎲) |
 | [Henderson, Parmeter, *Applied Nonparametric Econometrics*](books/henderson-parmeter-nonparametric/) | [plan](books/henderson-parmeter-nonparametric/PORTING.md) | 9 | ~46 | 17 | M | done (69: 67 ✅ · 0 ⚠️ · 2 ❌) |
 | [Thompson, *Bayesian Analysis with Stata*](books/thompson-bayesian-stata/) | [plan](books/thompson-bayesian-stata/PORTING.md) | 11 | ~70 | ~25 | L | done (53: 41 ✅ · 0 ⚠️ · 0 ❌ · 12 🎲) |
 | [Cameron, *Analysis of Economics Data*](books/cameron-analysis-economics-data/) | [plan](books/cameron-analysis-economics-data/PORTING.md) | 16 | ~230 | ~220 | M | done (362: 359 ✅ · 1 ⚠️ · 0 ❌ · 2 🎲) |
@@ -327,10 +327,10 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 |---|---|--:|--:|--:|:-:|---|
 | [Murnane, Willett, *Methods Matter*](books/murnane-willett-methods-matter/) | [plan](books/murnane-willett-methods-matter/PORTING.md) | 7 | ~105 | ~90 | M | done (188: 188 ✅ · 0 ⚠️ · 0 ❌) |
 | [Gerber, Green, *Field Experiments*](books/gerber-green-field-experiments/) | [plan](books/gerber-green-field-experiments/PORTING.md) | 11 | ~80 | ~73 | M | done (92: 81 ✅ · 1 ⚠️ · 0 ❌ · 10 🎲) |
-| [Rosenbaum, *An Introduction to the Theory of Observational Studies*](books/rosenbaum-observational-studies-theory/) | [plan](books/rosenbaum-observational-studies-theory/PORTING.md) | 7 | ~60 | ~17 | M | done (47: 43 ✅ · 0 ⚠️ · 4 ❌) |
+| [Rosenbaum, *An Introduction to the Theory of Observational Studies*](books/rosenbaum-observational-studies-theory/) | [plan](books/rosenbaum-observational-studies-theory/PORTING.md) | 7 | ~60 | ~17 | M | done (48: 48 ✅ · 0 ⚠️ · 0 ❌) |
 | [Guo, Fraser, *Propensity Score Analysis*](books/guo-fraser-propensity-score/) | [plan](books/guo-fraser-propensity-score/PORTING.md) | 9 | ~183 | ~130 | L | done (142: 134 ✅ · 2 ⚠️ · 6 ❌) |
 | [Wodtke, Zhou, *Causal Mediation Analysis*](books/wodtke-zhou-causal-mediation/) | [plan](books/wodtke-zhou-causal-mediation/PORTING.md) | 4 | ~87 | ~38 | M | done (44: 44 ✅ · 0 ⚠️ · 0 ❌) |
-| [Rosenbaum, *Design of Observational Studies*](books/rosenbaum-design-observational-studies/) | [plan](books/rosenbaum-design-observational-studies/PORTING.md) | 8 | ~75 | ~30 | M | done (52: 52 ✅ · 0 ⚠️ · 0 ❌) |
+| [Rosenbaum, *Design of Observational Studies*](books/rosenbaum-design-observational-studies/) | [plan](books/rosenbaum-design-observational-studies/PORTING.md) | 8 | ~75 | ~30 | M | done (59: 59 ✅ · 0 ⚠️ · 0 ❌) |
 | [Imbens, Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences*](books/imbens-rubin-causal-inference/) | [plan](books/imbens-rubin-causal-inference/PORTING.md) | 6 | ~45 | ~30 | L | done (47: 42 ✅ · 0 ⚠️ · 0 ❌ · 5 🎲) |
 | [Khandker, Koolwal, Samad, *Handbook on Impact Evaluation*](books/khandker-impact-evaluation-handbook/) | [plan](books/khandker-impact-evaluation-handbook/PORTING.md) | 5 | ~60 | ~50 | S–M | code ready; waits for the World Bank data (see the book's README) |
 | [Blair, Coppock, Humphreys, *Research Design in the Social Sciences*](books/blair-coppock-humphreys-research-design/) | [plan](books/blair-coppock-humphreys-research-design/PORTING.md) | 14 | ~140 | ~120 | L | done (162: 162 ✅ · 0 ⚠️ · 0 ❌) |

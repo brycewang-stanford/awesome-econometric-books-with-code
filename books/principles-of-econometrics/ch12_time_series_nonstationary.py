@@ -144,7 +144,9 @@ ex12_6_tau = adf(toody.l_y, "ct", 0).statistic
 for v in ("ffr", "br"):
     s = us[v]
     for k in range(1, 5):
-        globals()[f"ex12_6_dfgls_{v}_lag{k}"] = sp.unitroot(s, test="dfgls", trend="ct", lags=k).statistic
+        # maxlag(4): every lag order on the sample of the longest
+        r = sp.unitroot(s, test="dfgls", trend="ct", lags=k, max_lags=4, common_sample=True)
+        globals()[f"ex12_6_dfgls_{v}_lag{k}"] = r.statistic
     pp = sp.unitroot(s, test="pp", trend="c")
     globals()[f"ex12_6_pp_{v}_zt"], globals()[f"ex12_6_pp_{v}_zrho"] = pp.statistic, pp.z_rho
     print(f"{v}: DF-GLS tau(1..4) =", [round(globals()[f"ex12_6_dfgls_{v}_lag{k}"], 3) for k in range(1, 5)],
@@ -208,8 +210,3 @@ for v in ("cons", "y"):
     globals()[f"ex12_10_d{v}_tau"] = adf(ci[f"d{v}"], "c", 0).statistic
 ex12_10_diff = sp.regress("dcons ~ dy + dcons_1", data=ci)
 print(f"Engle-Granger tau for consumption and income: {ex12_10_eg_tau:.4f}")
-
-_gls = ("Stata's dfgls, maxlag(4) fits every lag order on the common sample of the longest "
-        "(lag 4, which agrees); sp.unitroot fits each order on its own sample, and has no option "
-        "for the common one (the GLS detrending uses the whole series, so trimming it is not the same)")
-PARITY_NOTES = {f"ex12_6_dfgls_{v}_lag{k}": _gls for v in ("ffr", "br") for k in (1, 2, 3)}

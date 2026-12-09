@@ -21,6 +21,23 @@ pnum sec2_5_mixed_reml_ll ll e(ll)
 estat icc
 pnum sec2_5_icc icc r(icc2) se r(se2)
 
+* 2.6 Hypothesis tests
+mixed wm || id:, reml dfmethod(kroger)
+matrix D = e(df)
+pnum sec2_6_kroger df el(D,1,1) p 2*ttail(el(D,1,1),abs(_b[_cons]/_se[_cons]))
+quietly mixed wm || id:, reml
+pnum sec2_6_lrtest chi2 e(chi2_c) p e(p_c)
+estimates store ri
+quietly mixed wm, reml
+lrtest ri .
+pnum sec2_6_lrtest_chi2 chi2 r(chi2) df r(df) p r(p)
+xtreg wm, re
+pex sec2_6_xtreg_re
+xttest0
+pnum sec2_6_xttest0 lm r(lm) df r(df) p r(p)
+xtreg wm, fe
+pnum sec2_6_xtreg_fe cons _b[_cons] se _se[_cons] sigma_u e(sigma_u) F e(F_f) df1 e(df_a) df2 e(df_r)
+
 * 2.9 Crossed versus nested effects: occasion as a fixed effect
 generate occ2 = occasion==2
 mixed wm occ2 || id:, reml
@@ -28,7 +45,7 @@ pex sec2_9_occ2
 pvc sec2_9_occ2_vc
 xtreg wm occ2, re
 pex sec2_9_occ2_re
-* the book's xttest0 follows xtreg wm, re (no regressor), which sp.panel cannot fit
+* xttest0 after the model with occ2 (the book's, without occ2, is in 2.6)
 xttest0
 pnum sec2_9_xttest0 lm r(lm) df r(df) p r(p)
 xtreg wm occ2, fe

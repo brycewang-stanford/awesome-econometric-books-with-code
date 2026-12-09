@@ -170,8 +170,3 @@ print("Getis & Ord G: %.3f | Pseudo P-value: %.3f" % (gao.value, gao.p_sim))
 
 # %%
 PARITY_MC = {"sec6_4_moran_psim": 999}
-PARITY_NOTES = {
-    "sec6_5_getis_var": "sp.getis_ord_g reports the variance of its permutation draws (and a z built on it) "
-                        "as `variance`/`z_score`; Stata computes the analytic variance of Getis and Ord (1992), "
-                        "as esda's VG/z_norm; G and E[G] agree (sec6_5_getis)",
-}

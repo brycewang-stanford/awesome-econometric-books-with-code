@@ -20,6 +20,10 @@
 # | `distribution.model="std"` | `dist="t"` | `distribution(t)` |
 # | `archm=TRUE, archpow=1` | `in_mean="sd"` | `archm archmexp(sqrt(X))` |
 # | `arima(y, order=c(0,0,1), xreg=X)` | `sp.arima(exog=X)` | `arima y X, ma(1)` |
+# | `fitdistr(e, "t")` (MASS) | `sp.fit_distribution(e, dist="t")` | `mlexp` with the t log density |
+# | `auto.arima(x)` (forecast) | `sp.arima(auto=True)` | `arima` at the selected order |
+# | `mLjungBox(Y, lag)` (`SDAFE2.R`) | `sp.mq(Y, lags=)` | [`pmq.ado`](stata/pmq.ado) (Mata) |
+# | `variance.model=list(model="apARCH")` | `sp.garch(model="aparch")` | — |
 #
 # Both StatsPAI and Stata start the variance recursion at the sample
 # variance of the residuals (`presample="stata"`); rugarch starts it at
@@ -29,12 +33,18 @@
 # t distribution's degrees of freedom are compared as Stata reports them,
 # ln(nu - 2).
 #
+# **New in StatsPAI 1.48.0.** The t fit of the standardized residuals
+# (`sp.fit_distribution`), `auto.arima` (`sp.arima(auto=True)`), the
+# multivariate Ljung–Box test (`sp.mq`) and the APARCH model
+# (`sp.garch(model="aparch")`), at the end. The APARCH fit is shown, not
+# compared: Stata's `arch, aparch` maximises a likelihood that does not
+# equal the sum over its own predicted variances (StatsPAI's notes), so it
+# is no reference; the book's rugarch numbers are quoted.
+#
 # **Not covered.** The simulated ARCH and GARCH paths (R's random
-# numbers), the APARCH model (`sp.garch` has GARCH, EGARCH, GJR and
-# TGARCH, Stata's `arch` has no APARCH with a t distribution of rugarch's
-# form), `fitdistr` of the standardized residuals (no t maximum
-# likelihood in StatsPAI), the multivariate GARCH functions of the book's
-# `SDAFE2.R` (DCC, DOC), forecasts and plots.
+# numbers), the Ljung–Box test of the VAR(1) residuals (R's `ar()` fits by
+# Yule–Walker), the multivariate GARCH functions of the book's `SDAFE2.R`
+# (DCC, DOC), forecasts and plots.
 #
 # Original code for this chapter: [`garch.R`](original/garch.R)
 # ([sources and licence](original/README.md)).
@@ -46,7 +56,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from sd_data import frame
-from sdfit import arima_fit, arch_fit
+from sdfit import Fit, arima_fit, arch_fit, scalars
 
 warnings.filterwarnings("ignore")
 
@@ -110,3 +120,76 @@ ex14_5_sp500 = arch_fit(sp.garch(x, ar=1, dist="t"))
 r = np.log(frame("Irates").r2.to_numpy(float))
 ex14_6_irates = arch_fit(sp.garch(np.diff(r), ar=1, dist="t"))
 ex14_5_sp500, ex14_6_irates
+
+# %% [markdown]
+# ## Example 14.2: a t distribution for the standardized residuals
+#
+# ```r
+# e = residuals(bmw.garch.norm, standardize=TRUE)
+# fitdistr(e,"t")
+# ```
+#
+# The residuals are those of the AR(1)-GARCH(1,1) fit with normal errors
+# above (StatsPAI's and Stata's; rugarch's start the variance recursion
+# differently, so the book's m, s, df differ in the later digits).
+
+# %%
+e14 = np.asarray(sp.garch(bmw, ar=1).std_residuals, float)
+fd = sp.fit_distribution(e14, dist="t")
+ex14_1_bmw_fitdistr = Fit(fd.params.rename(None), fd.se.rename(None), nobs=fd.n)
+ex14_1_bmw_fitdistr
+
+# %% [markdown]
+# ## Example 14.3: AR(1)-APARCH(1,1) with t errors (shown, not compared)
+#
+# ```r
+# arma.aparch.t = ugarchspec(mean.model=list(armaOrder=c(1,0)),
+#                 variance.model=list(model="apARCH", garchOrder=c(1,1)),
+#                 distribution.model = "std")
+# bmw.aparch.t = ugarchfit(data=bmw, spec=arma.aparch.t,solver="hybrid")
+# ```
+#
+# rugarch: mu 0.000048, ar1 0.063665, omega 0.000050, alpha1 0.098818,
+# beta1 0.899538, gamma1 0.121969, delta 1.476563, shape 4.073497, log
+# likelihood 18160.99. `presample="rugarch"` starts the recursion as
+# rugarch does; StatsPAI reaches a log likelihood a little higher.
+
+# %%
+ap = sp.garch(bmw, ar=1, model="aparch", dist="t", presample="rugarch")
+print(ap.params.round(6), "\nlog likelihood", round(ap.log_likelihood, 3))
+
+# %% [markdown]
+# ## Example 14.4: `auto.arima` on the regression residuals
+#
+# ```r
+# fit.lm1 = lm(diff(log(sp)) ~ diff(log(ip)) + diff(bnd))
+# resid.lm1 = resid(fit.lm1)
+# auto.arima(resid.lm1)
+# ```
+#
+# R selects MA(1) with zero mean (ma1 0.3892, AICc −64.49), the error
+# model of `ex14_2_np_ma1`; so does StatsPAI, and Stata fits it.
+
+# %%
+np_auto = sp.arima(np.asarray(ex14_2_np_lm.residuals(), float), auto=True, vce="oim")
+print(np_auto.order)
+ex14_2_np_auto = arima_fit(np_auto)
+ex14_2_np_auto
+
+# %% [markdown]
+# ## Figure 14.11: the multivariate Ljung–Box test of IBM and CRSP returns
+#
+# ```r
+# ibm   = CRSPday[,5] * 100
+# crsp  = CRSPday[,7] * 100
+# Y = cbind(ibm, crsp)
+# mLjungBox(Y, 5)
+# ```
+#
+# R prints Q(5) = 50.15 with 20 degrees of freedom.
+
+# %%
+Y14 = 100 * frame("CRSPday")[["ibm", "crsp"]]
+mq14 = sp.mq(Y14, lags=5)
+ex14_7_mq = scalars(**{f"Q{m}": mq14.loc[m, "Q"] for m in mq14.index})
+mq14

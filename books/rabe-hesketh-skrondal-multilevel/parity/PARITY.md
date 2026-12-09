@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**172 ✅ · 15 ⚠️ · 7 ❌**
+**240 ✅ · 19 ⚠️ · 8 ❌**
 
 ## ch01_linear_regression
 
@@ -51,10 +51,16 @@ relative differences over the terms of the example (constant included).
 | `sec2_5_mixed_reml_vc` | Fit | 2 | 5.2e-07 | 7.5e-07 |  | ✅ |  |
 | `sec2_5_mixed_reml_ll` | Fit | 1 | 1.1e-14 | 0 |  | ✅ |  |
 | `sec2_5_icc` | Fit | 2 | 9.5e-07 | 0 |  | ✅ |  |
+| `sec2_6_kroger` | Fit | 2 | 3.8e-06 | 0 |  | ✅ |  |
+| `sec2_6_lrtest` | Fit | 2 | 2.0e-12 | 0 |  | ✅ |  |
+| `sec2_6_lrtest_chi2` | Fit | 3 | 7.8e+00 | 0 |  | ❌ | StatsPAI problem: same LR statistic, but sp.lrtest(ols, mixed, boundary=False) counts 2 degrees of freedom (Stata's lrtest 1: only var(_cons) is restricted), so its p-value is the chi2(2) tail |
+| `sec2_6_xtreg_re` | Fit | 1 | 0 | 0 | 34 | ✅ |  |
+| `sec2_6_xttest0` | Fit | 3 | 1.6e-14 | 0 |  | ✅ |  |
+| `sec2_6_xtreg_fe` | Fit | 6 | 3.2e-15 | 0 |  | ✅ |  |
 | `sec2_9_occ2` | Fit | 2 | 1.3e-14 | 2.4e-07 | 34 | ✅ |  |
 | `sec2_9_occ2_vc` | Fit | 2 | 4.9e-07 | 7.5e-07 |  | ✅ |  |
 | `sec2_9_occ2_re` | Fit | 2 | 1.0e-14 | 1.3e-16 | 34 | ✅ |  |
-| `sec2_9_xttest0` | Fit | 3 | 1.0e+00 | 0 |  | ❌ | same LM statistic; Stata halves the p-value (the null is on the boundary, chibar2(01)), sp.panel(...).bp_lm_test() reports the chi2(1) tail |
+| `sec2_9_xttest0` | Fit | 3 | 6.1e-15 | 0 |  | ✅ |  |
 | `sec2_9_occ2_fe` | Fit | 1 | 3.1e-16 | 1.3e-16 | 34 | ✅ |  |
 | `sec2_10_ols` | Fit | 1 | 1.3e-16 | 0 | 34 | ✅ |  |
 | `sec2_10_cluster` | Fit | 1 | 1.3e-16 | 1.3e-16 | 34 | ✅ |  |
@@ -64,22 +70,28 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec3_4_xtreg_mle` | Fit | 14 | 6.7e-08 | 8.9e-07 | 8604 | ✅ |  |
+| `sec3_4_xtreg_robust` | Fit | 14 | 6.7e-08 | 1.7e-06 | 8604 | ✅ |  |
 | `sec3_4_mixed_ml` | Fit | 14 | 1.0e-06 | 8.0e-07 | 8604 | ✅ |  |
 | `sec3_4_mixed_ml_vc` | Fit | 2 | 3.3e-06 | 2.4e-06 |  | ✅ |  |
 | `sec3_4_icc` | Fit | 2 | 2.5e-06 | 0 |  | ✅ |  |
+| `sec3_4_mixed_robust` | Fit | 14 | 1.0e-06 | 1.1e-07 | 8604 | ✅ |  |
 | `sec3_5_reduced` | Fit | 6 | 4.1e-08 | 2.0e-05 | 8604 | ✅ |  |
+| `sec3_5_reduced_robust` | Fit | 6 | 4.1e-08 | 4.0e-05 | 8604 | ✅ |  |
+| `sec3_6_kroger` | Fit | 14 | 8.9e-07 | 0 |  | ✅ |  |
 | `sec3_6_reml` | Fit | 14 | 1.0e-06 | 8.0e-07 | 8604 | ✅ |  |
 | `sec3_6_reml_vc` | Fit | 2 | 3.3e-06 | 2.4e-06 |  | ✅ |  |
 | `sec3_6_testparm` | Fit | 3 | 2.6e-06 | 0 |  | ✅ |  |
 | `sec3_6_lrtest` | Fit | 3 | 5.8e-11 | 0 |  | ✅ |  |
-| `sec3_7_be` | Fit | 14 | 1.4e-13 | 2.7e-14 | 3978 ≠ Stata | ❌ | estimates identical; sp.panel(method='be') reports the number of mothers (3,978) as nobs, Stata's e(N) is the number of births (8,604) |
+| `sec3_7_be` | Fit | 14 | 1.4e-13 | 2.7e-14 | 3978 ≠ Stata | ❌ | estimates identical; N by convention: sp.panel(method='be') reports the number of mothers (3,978) as nobs (model_info['n_rows'] has the 8,604 births), Stata's e(N) is the number of births |
 | `sec3_7_fe_robust` | Fit | 8 | 3.2e-13 | 2.7e-14 | 8604 | ✅ |  |
 | `sec3_7_fe` | Fit | 8 | 3.2e-13 | 3.1e-15 | 8604 | ✅ |  |
 | `sec3_7_hausman` | Fit | 3 | 1.6e-05 | 0 |  | ✅ |  |
 | `sec3_7_hausman_re` | Fit | 3 | 3.5e-11 | 0 |  | ✅ |  |
 | `sec3_7_within_between` | Fit | 15 | 1.1e-07 | 1.5e-07 | 8604 | ✅ |  |
+| `sec3_7_within_between_robust` | Fit | 15 | 1.1e-07 | 2.9e-07 | 8604 | ✅ |  |
 | `sec3_7_lincom` | Fit | 1 | 4.4e-10 | 1.1e-07 |  | ✅ |  |
 | `sec3_7_mundlak` | Fit | 22 | 3.6e-07 | 4.2e-07 | 8604 | ✅ |  |
+| `sec3_7_mundlak_robust` | Fit | 22 | 3.6e-07 | 1.4e-08 | 8604 | ✅ |  |
 | `sec3_7_mundlak_test` | Fit | 3 | 6.6e-06 | 0 |  | ✅ |  |
 
 ## ch04_random_coefficient
@@ -95,11 +107,13 @@ relative differences over the terms of the example (constant included).
 | `sec4_5_rc_vc` | Fit | 4 | 1.6e-05 | 1.0e-05 |  | ✅ |  |
 | `sec4_5_rc_ll` | Fit | 1 | 1.4e-13 | 0 |  | ✅ |  |
 | `sec4_5_lrtest` | Fit | 2 | 9.8e-11 | 0 |  | ✅ |  |
+| `sec4_5_ri_robust` | Fit | 2 | 2.1e-07 | 9.5e-09 | 4059 | ✅ |  |
+| `sec4_5_rc_robust` | Fit | 2 | 6.2e-06 | 3.1e-07 | 4059 | ✅ |  |
 | `sec4_8_rc_reml` | Fit | 2 | 5.6e-06 | 4.1e-06 | 4059 | ✅ |  |
 | `sec4_8_rc_reml_vc` | Fit | 4 | 1.4e-05 | 9.0e-06 |  | ✅ |  |
 | `sec4_9_schgend` | Fit | 6 | 7.0e-06 | 1.1e-05 | 4059 | ✅ |  |
 | `sec4_9_schgend_vc` | Fit | 4 | 3.7e-05 | 2.4e-05 |  | ✅ |  |
-| `sec4_9_schgend_robust` | Fit | 6 | 7.0e-06 | 1.5e-01 | 4059 | ❌ | the book's vce(robust): same estimates, but sp.mixed has no sandwich standard errors, so StatsPAI's are model-based |
+| `sec4_9_schgend_robust` | Fit | 6 | 7.0e-06 | 1.5e-06 | 4059 | ✅ |  |
 
 ## ch05_subject_specific_effects
 
@@ -114,6 +128,8 @@ relative differences over the terms of the example (constant included).
 | `sec5_5_rc` | Fit | 8 | 6.6e-08 | 6.1e-08 | 4360 | ✅ |  |
 | `sec5_5_rc_vc` | Fit | 4 | 3.1e-07 | 3.3e-07 |  | ✅ |  |
 | `sec5_5_lrtest` | Fit | 2 | 1.6e-13 | 0 |  | ✅ |  |
+| `sec5_5_rc_robust` | Fit | 8 | 6.6e-08 | 1.1e-08 | 4360 | ✅ |  |
+| `sec5_5_ri_robust` | Fit | 8 | 2.4e-08 | 3.2e-08 | 4360 | ✅ |  |
 | `sec5_5_fd_fe` | Fit | 2 | 1.9e-08 | 5.0e-09 | 3815 | ✅ |  |
 | `sec5_6_ht` | Fit | 7 | 6.1e-13 | 4.5e-14 | 4360 | ✅ |  |
 | `sec5_4_did` | Fit | 2 | 1.5e-15 | 1.0e-15 | 794 | ✅ |  |
@@ -135,8 +151,22 @@ relative differences over the terms of the example (constant included).
 | `sec6_3_rc` | Fit | 8 | 2.3e-07 | 6.3e-08 | 4360 | ✅ |  |
 | `sec6_3_rc_vc` | Fit | 4 | 6.3e-07 | 5.8e-07 |  | ✅ |  |
 | `sec6_3_rc_ll` | Fit | 1 | 9.6e-15 | 0 |  | ✅ |  |
-| `sec6_6_gee_ar1` | Fit | 8 | 3.9e-12 | 9.2e-04 | 4360 | ⚠️ | coefficients identical; the robust standard errors are smaller by the constant factor sqrt((G-1)/G) = 0.99908 (G = 545): Stata's xtgee vce(robust) multiplies the sandwich by G/(G-1), sp.gee does not |
-| `sec6_6_gee_exch` | Fit | 8 | 5.2e-12 | 9.2e-04 | 4360 | ⚠️ | coefficients identical; the robust standard errors are smaller by the constant factor sqrt((G-1)/G) = 0.99908 (G = 545): Stata's xtgee vce(robust) multiplies the sandwich by G/(G-1), sp.gee does not |
+| `sec6_3_un` | Fit | 8 | 9.6e-07 | 2.0e-07 | 4360 | ✅ |  |
+| `sec6_3_un_ll` | Fit | 1 | 6.2e-14 | 0 |  | ✅ |  |
+| `sec6_3_exch` | Fit | 8 | 1.9e-07 | 4.0e-07 | 4360 | ✅ |  |
+| `sec6_3_exch_ll` | Fit | 1 | 4.3e-14 | 0 |  | ✅ |  |
+| `sec6_3_ar1` | Fit | 8 | 7.8e-09 | 7.2e-09 | 4360 | ✅ |  |
+| `sec6_3_ar1_ll` | Fit | 1 | 3.0e-15 | 0 |  | ✅ |  |
+| `sec6_4_ri_ar1` | Fit | 8 | 9.7e-08 | 1.7e-07 | 4360 | ✅ |  |
+| `sec6_4_ri_ar1_ll` | Fit | 1 | 7.5e-15 | 0 |  | ✅ |  |
+| `sec6_4_rc_het` | Fit | 8 | 2.9e-08 | 5.5e-08 | 4360 | ✅ |  |
+| `sec6_4_rc_het_ll` | Fit | 1 | 3.2e-15 | 0 |  | ✅ |  |
+| `sec6_4_ri_het` | Fit | 8 | 1.5e-08 | 5.0e-08 | 4360 | ✅ |  |
+| `sec6_4_ri_het_ll` | Fit | 1 | 8.2e-16 | 0 |  | ✅ |  |
+| `sec6_4_ar1_by` | Fit | 8 | 6.9e-08 | 6.0e-08 | 4360 | ✅ |  |
+| `sec6_4_ar1_by_ll` | Fit | 1 | 3.5e-15 | 0 |  | ✅ |  |
+| `sec6_6_gee_ar1` | Fit | 8 | 3.9e-12 | 3.4e-13 | 4360 | ✅ |  |
+| `sec6_6_gee_exch` | Fit | 8 | 5.2e-12 | 2.3e-12 | 4360 | ✅ |  |
 | `sec6_7_pcse` | Fit | 6 | 9.5e-14 | 7.9e-13 | 350 | ✅ |  |
 | `sec6_7_pcse_ar1` | Fit | 6 | 8.4e-13 | 7.2e-13 | 350 | ✅ |  |
 | `sec6_7_rho` | Fit | 1 | 3.8e-16 | 0 |  | ✅ |  |
@@ -148,12 +178,19 @@ relative differences over the terms of the example (constant included).
 | `sec7_3_quad` | Fit | 4 | 5.2e-08 | 8.7e-08 | 198 | ✅ |  |
 | `sec7_3_quad_vc` | Fit | 4 | 2.0e-06 | 5.0e-07 |  | ✅ |  |
 | `sec7_3_quad_ll` | Fit | 1 | 6.7e-15 | 0 |  | ✅ |  |
+| `sec7_3_quad_robust` | Fit | 4 | 5.2e-08 | 4.5e-08 | 198 | ✅ |  |
 | `sec7_3_quad_rc2` | Fit | 4 | 1.9e-07 | 5.5e-07 | 198 | ✅ |  |
 | `sec7_3_quad_rc2_ll` | Fit | 1 | 2.2e-13 | 0 |  | ✅ |  |
+| `sec7_3_quad_rc2_robust` | Fit | 4 | 1.9e-07 | 2.0e-07 | 198 | ✅ |  |
 | `sec7_3_spline` | Fit | 6 | 2.3e-08 | 6.4e-08 | 198 | ✅ |  |
 | `sec7_3_spline_vc` | Fit | 4 | 3.1e-06 | 2.2e-07 |  | ✅ |  |
+| `sec7_3_spline_robust` | Fit | 6 | 2.3e-08 | 6.5e-08 | 198 | ✅ |  |
 | `sec7_4_inter` | Fit | 5 | 1.5e-07 | 3.9e-07 | 198 | ✅ |  |
 | `sec7_4_inter_vc` | Fit | 4 | 8.2e-06 | 1.8e-06 |  | ✅ |  |
+| `sec7_4_inter_robust` | Fit | 5 | 1.5e-07 | 1.8e-07 | 198 | ✅ |  |
+| `sec7_5_het` | Fit | 4 | 3.4e-08 | 3.2e-08 | 198 | ✅ |  |
+| `sec7_5_het_vc` | Fit | 3 | 2.2e-07 | 0 |  | ✅ |  |
+| `sec7_5_het_lrtest` | Fit | 2 | 5.4e-13 | 0 |  | ✅ |  |
 
 ## ch08_three_level
 
@@ -163,12 +200,36 @@ relative differences over the terms of the example (constant included).
 | `sec8_6_three_vc` | Fit | 3 | 1.0e-06 | 0 |  | ✅ |  |
 | `sec8_6_three_ll` | Fit | 1 | 1.9e-14 | 0 |  | ✅ |  |
 | `sec8_6_icc` | Fit | 2 | 5.3e-08 | 0 |  | ✅ |  |
+| `sec8_6_kroger` | Fit | 2 | 7.8e-06 | 0 |  | ✅ |  |
 | `sec8_8_lrtest` | Fit | 1 | 2.6e-13 | 0 |  | ✅ |  |
 | `sec8_9_method` | Fit | 2 | 2.9e-15 | 4.8e-07 | 68 | ✅ |  |
 | `sec8_9_method_vc` | Fit | 3 | 9.9e-07 | 0 |  | ✅ |  |
 | `sec8_12_ri` | Fit | 10 | 7.3e-06 | 1.4e-05 | 2593 | ✅ |  |
 | `sec8_12_ri_vc` | Fit | 3 | 4.9e-05 | 0 |  | ✅ |  |
 | `sec8_12_ri_ll` | Fit | 1 | 2.5e-13 | 0 |  | ✅ |  |
+| `sec8_12_kroger` | Fit | 10 | 2.8e-05 | 0 |  | ✅ |  |
+| `sec8_13_rc` | Fit | 10 | 7.8e-06 | 1.8e-05 | 2593 | ✅ |  |
+| `sec8_13_rc_vc` | Fit | 5 | 3.1e-04 | 0 |  | ⚠️ | the child-level covariance of intercept and slope is close to zero (-0.0039236 vs -0.0039224; correlation -0.003), so an absolute difference of 1.2e-6 is 3e-4 relative; the other components agree to 1e-5 |
+| `sec8_13_rc_ll` | Fit | 1 | 3.8e-13 | 0 |  | ✅ |  |
+| `sec8_13_lrtest` | Fit | 1 | 5.5e-11 | 0 |  | ✅ |  |
+| `sec8_13_rc2` | Fit | 10 | 2.4e-05 | 2.1e-05 | 2593 | ✅ |  |
+| `sec8_13_rc2_ll` | Fit | 1 | 1.4e-10 | 0 |  | ✅ |  |
+
+## ch09_crossed
+
+| Example | Result | Terms | Δb | Δse | N | Status | Note |
+|---|---|---:|---:|---:|---:|:-:|---|
+| `sec9_3_crossed` | Fit | 3 | 1.6e-06 | 1.7e-06 | 200 | ✅ |  |
+| `sec9_3_crossed_vc` | Fit | 4 | 1.0e-04 | 0 |  | ⚠️ | the REML likelihood is flat in the year variance: the log likelihoods agree to 3e-10 (StatsPAI's is the higher), var(yr) is 29.1589 vs Stata's 29.1558 (1.0e-4 relative), the other components agree to 5e-6 |
+| `sec9_3_icc` | Fit | 1 | 1.3e-06 | 0 |  | ✅ |  |
+| `sec9_3_kroger` | Fit | 6 | 8.0e-06 | 0 |  | ✅ |  |
+| `sec9_6_additive` | Fit | 1 | 8.5e-08 | 4.0e-06 | 3435 | ✅ |  |
+| `sec9_6_additive_vc` | Fit | 4 | 1.1e-05 | 0 |  | ✅ |  |
+| `sec9_6_icc` | Fit | 3 | 1.0e-05 | 0 |  | ✅ |  |
+| `sec9_7_interaction` | Fit | 1 | 4.4e-07 | 2.4e-05 | 3435 | ✅ |  |
+| `sec9_7_interaction_vc` | Fit | 5 | 1.2e-04 | 0 |  | ⚠️ | a flat REML likelihood: StatsPAI's log likelihood is 7e-8 higher than Stata's (-8574.82941845 vs -8574.82941851), and the variances move by up to 1.2e-4 relative (var(pid) 0.91453 vs 0.91463, var(sid#pid) 0.233450 vs 0.233421) |
+| `sec9_7_lrtest` | Fit | 2 | 1.2e-07 | 0 |  | ✅ |  |
+| `sec9_7_lrtest_secondary` | Fit | 2 | 4.8e-12 | 0 |  | ✅ |  |
 
 ## ch10_binary_responses
 
@@ -179,17 +240,21 @@ relative differences over the terms of the example (constant included).
 | `sec10_2_glm` | Fit | 3 | 4.2e-16 | 1.2e-14 | 263 | ✅ |  |
 | `sec10_2_probit` | Fit | 3 | 4.9e-08 | 2.5e-09 | 263 | ✅ |  |
 | `sec10_5_logit_cluster` | Fit | 4 | 1.4e-04 | 2.4e-07 | 1908 | ⚠️ | the treatment coefficient is -0.00058; the relative difference 1.4e-4 is 8e-8 in absolute terms (optimizer stopping point) |
-| `sec10_6_xtlogit` | Fit | 4 | 2.1e-03 | 1.0e-02 | 1908 | ❌ | StatsPAI problem: with nAGQ=30 sp.melogit stops at log likelihood -625.3971, below Stata's -625.3856 (xtlogit and melogit agree), so the estimates differ by up to 2e-3 and the SEs by up to 1e-2; nAGQ=12 gives -625.76, so the adaptive quadrature itself is inaccurate for this data (var(_cons) = 16) |
-| `sec10_6_xtlogit_ll` | Fit | 1 | 1.8e-05 | 0 |  | ✅ |  |
-| `sec10_6_melogit` | Fit | 4 | 8.6e-04 | 6.9e-03 | 1908 | ⚠️ | StatsPAI problem: with nAGQ=30 sp.melogit stops at log likelihood -625.3971, below Stata's -625.3856 (xtlogit and melogit agree), so the estimates differ by up to 2e-3 and the SEs by up to 1e-2; nAGQ=12 gives -625.76, so the adaptive quadrature itself is inaccurate for this data (var(_cons) = 16) |
-| `sec10_6_melogit_var` | Fit | 1 | 1.2e-03 | 1.7e-03 |  | ⚠️ | StatsPAI problem: with nAGQ=30 sp.melogit stops at log likelihood -625.3971, below Stata's -625.3856 (xtlogit and melogit agree), so the estimates differ by up to 2e-3 and the SEs by up to 1e-2; nAGQ=12 gives -625.76, so the adaptive quadrature itself is inaccurate for this data (var(_cons) = 16) |
+| `sec10_6_xtlogit` | Fit | 4 | 1.4e-05 | 3.1e-05 | 1908 | ✅ |  |
+| `sec10_6_xtlogit_ll` | Fit | 1 | 8.5e-08 | 0 |  | ✅ |  |
+| `sec10_6_melogit` | Fit | 4 | 8.6e-04 | 6.9e-03 | 1908 | ⚠️ | a different quadrature rule, not a different model: sp.melogit's nAGQ=30 is Stata's intmethod(mcaghermite) (see sec10_6_melogit_mcag); with the book's default mvaghermite Stata's log likelihood is -625.3856 against StatsPAI's -625.3971, and the estimates and SEs move in the third digit |
+| `sec10_6_melogit_var` | Fit | 1 | 1.2e-03 | 1.7e-03 |  | ⚠️ | a different quadrature rule, not a different model: sp.melogit's nAGQ=30 is Stata's intmethod(mcaghermite) (see sec10_6_melogit_mcag); with the book's default mvaghermite Stata's log likelihood is -625.3856 against StatsPAI's -625.3971, and the estimates and SEs move in the third digit |
 | `sec10_6_melogit_ll` | Fit | 1 | 1.8e-05 | 0 |  | ✅ |  |
+| `sec10_9_lincom` | Fit | 1 | 1.3e-04 | 2.6e-04 |  | ⚠️ | lincom after the 30-point melogit fit (see sec10_6_melogit) |
 | `sec10_8_icc` | Fit | 2 | 2.1e-04 | 0 |  | ⚠️ | follows from var(_cons) of the 30-point fit (see sec10_6_melogit) |
+| `sec10_6_melogit_mcag` | Fit | 4 | 2.8e-03 | 2.4e-03 | 1908 | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to 2.8e-3 relative |
+| `sec10_6_melogit_mcag_var` | Fit | 1 | 6.4e-04 | 3.8e-03 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to 2.8e-3 relative |
+| `sec10_6_melogit_mcag_ll` | Fit | 1 | 6.3e-08 | 0 |  | ✅ |  |
 | `sec10_10_laplace` | Fit | 4 | 4.0e-05 | 1.1e-04 | 1908 | ⚠️ | same Laplace log likelihood (-627.8089); estimates differ by 4e-5 (flat likelihood, optimizer stopping points) |
 | `sec10_10_laplace_var` | Fit | 1 | 5.1e-05 | 1.6e-04 |  | ⚠️ | as sec10_10_laplace |
 | `sec10_10_laplace_ll` | Fit | 1 | 1.2e-10 | 0 |  | ✅ |  |
-| `sec10_13_clogit` | Fit | 2 | 1.3e-08 | 1.7e-09 | 767 | ✅ | StatsPAI problem: sp.clogit keeps only groups with exactly one positive outcome (a discrete-choice likelihood) and silently drops the other 92 of the 115 informative patients; Stata's clogit uses every group with variation (767 observations) |
-| `sec10_13_gee` | Fit | 4 | 6.3e-13 | 1.7e-03 | 1908 | ⚠️ | coefficients identical; sp.gee's robust SEs lack Stata's G/(G-1) factor (G = 294) |
+| `sec10_13_clogit` | Fit | 2 | 1.3e-08 | 1.7e-09 | 767 | ✅ |  |
+| `sec10_13_gee` | Fit | 4 | 6.3e-13 | 3.7e-15 | 1908 | ✅ |  |
 
 ## ch11_ordinal_responses
 
@@ -198,15 +263,23 @@ relative differences over the terms of the example (constant included).
 | `sec11_5_ologit` | Fit | 3 | 1.5e-08 | 3.3e-11 | 1603 | ✅ |  |
 | `sec11_5_ologit_cuts` | Fit | 3 | 5.2e-11 | 4.3e-11 |  | ✅ |  |
 | `sec11_5_lincom` | Fit | 1 | 3.2e-11 | 3.9e-11 |  | ✅ |  |
-| `sec11_6_meologit` | Fit | 3 | 3.1e-02 | 8.2e-05 | 1603 | ❌ | StatsPAI problem: with nAGQ=7 sp.meologit stops at log likelihood -1701.3871, below Stata's -1701.3811 (7-point mvaghermite), as sp.melogit does in Chapter 10; the near-zero treatment coefficient (-0.058 vs -0.060) shows the largest relative difference |
-| `sec11_6_meologit_cuts` | Fit | 3 | 2.7e-03 | 9.3e-04 |  | ⚠️ | StatsPAI problem: with nAGQ=7 sp.meologit stops at log likelihood -1701.3871, below Stata's -1701.3811 (7-point mvaghermite), as sp.melogit does in Chapter 10; the near-zero treatment coefficient (-0.058 vs -0.060) shows the largest relative difference |
-| `sec11_6_meologit_var` | Fit | 1 | 3.5e-04 | 4.3e-04 |  | ⚠️ | var(_cons) 3.7724 vs 3.7737 (see sec11_6_meologit); sp.meologit gives no standard error for it (variance_components_se is empty), so only the estimate is compared |
+| `sec11_6_meologit` | Fit | 3 | 3.1e-02 | 8.2e-05 | 1603 | ❌ | a different quadrature rule, not a different model: sp.meologit's nAGQ=7 is Stata's intmethod(mcaghermite) (see sec11_6_meologit_mcag); with the book's default mvaghermite Stata's log likelihood is -1701.3811 against StatsPAI's -1701.3871; the near-zero treatment coefficient (-0.058 vs -0.060, SE 0.31) shows the largest relative difference |
+| `sec11_6_meologit_cuts` | Fit | 3 | 2.7e-03 | 9.3e-04 |  | ⚠️ | a different quadrature rule, not a different model: sp.meologit's nAGQ=7 is Stata's intmethod(mcaghermite) (see sec11_6_meologit_mcag); with the book's default mvaghermite Stata's log likelihood is -1701.3811 against StatsPAI's -1701.3871; the near-zero treatment coefficient (-0.058 vs -0.060, SE 0.31) shows the largest relative difference |
+| `sec11_6_meologit_var` | Fit | 1 | 3.5e-04 | 4.3e-04 |  | ⚠️ | var(_cons) 3.7724 (SE 0.4648) vs 3.7737 (0.4650) (see sec11_6_meologit) |
 | `sec11_6_meologit_ll` | Fit | 1 | 3.5e-06 | 0 |  | ✅ |  |
 | `sec11_6_icc` | Fit | 2 | 1.6e-04 | 0 |  | ⚠️ | follows from var(_cons) (see sec11_6_meologit) |
+| `sec11_6_meologit_mcag` | Fit | 3 | 1.5e-02 | 5.3e-04 | 1603 | ❌ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
+| `sec11_6_meologit_mcag_cuts` | Fit | 3 | 1.3e-03 | 8.0e-04 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
+| `sec11_6_meologit_mcag_var` | Fit | 1 | 3.1e-04 | 2.5e-04 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
+| `sec11_6_meologit_mcag_ll` | Fit | 1 | 6.6e-09 | 0 |  | ✅ |  |
 | `sec11_7_ri_laplace_ll` | Fit | 1 | 4.8e-10 | 0 |  | ✅ |  |
 | `sec11_7_rc` | Fit | 3 | 1.2e-02 | 6.5e-02 | 1603 | ❌ | same Laplace log likelihood (-1679.30616 on both sides) and LR statistic, but the surface is non-concave near the optimum (Stata needs `difficult` and RI starting values to get there): the near-zero treatment coefficient differs by 1.2e-2 relative (0.0382 vs 0.0377) and the numerical-Hessian SEs by up to 6.5% |
 | `sec11_7_rc_ll` | Fit | 1 | 1.5e-09 | 0 |  | ✅ |  |
 | `sec11_7_lrtest` | Fit | 2 | 5.6e-08 | 0 |  | ✅ |  |
+| `sec11_10_meoprobit` | Fit | 4 | 2.7e-07 | 6.5e-08 | 990 | ✅ |  |
+| `sec11_10_meoprobit_cuts` | Fit | 7 | 1.0e-06 | 4.7e-06 |  | ✅ |  |
+| `sec11_10_meoprobit_var` | Fit | 1 | 4.7e-06 | 1.0e-05 |  | ✅ |  |
+| `sec11_10_meoprobit_ll` | Fit | 1 | 2.8e-08 | 0 |  | ✅ |  |
 
 ## ch12_nominal_responses
 
@@ -241,7 +314,7 @@ relative differences over the terms of the example (constant included).
 | `sec13_7_menbreg` | Fit | 8 | 1.7e-05 | 4.1e-05 | 2227 | ✅ |  |
 | `sec13_7_menbreg_ll` | Fit | 1 | 2.7e-08 | 0 |  | ✅ |  |
 | `sec13_8_xtpoisson_fe` | Fit | 6 | 5.8e-10 | 4.6e-11 | 1228 | ✅ |  |
-| `sec13_9_gee` | Fit | 8 | 3.5e-13 | 3.3e-04 | 2227 | ⚠️ | coefficients identical; sp.gee's robust SEs lack Stata's G/(G-1) factor (G = 1518) |
+| `sec13_9_gee` | Fit | 8 | 3.5e-13 | 3.2e-12 | 2227 | ✅ |  |
 
 ## ch14_discrete_time_survival
 
@@ -254,6 +327,9 @@ relative differences over the terms of the example (constant included).
 | `sec14_2_mlogit_2` | Fit | 16 | 5.4e-01 | 7.4e+01 | 1634 | ❌ | no one changed jobs in year 1, so the year-1 coefficient of the job-change equation goes to minus infinity (quasi-separation): Stata stops at -16.1 (SE 590), StatsPAI at -24.7 (SE 44,216); the other coefficients agree to 1e-4 |
 | `sec14_6_cloglog_base` | Fit | 5 | 4.3e-09 | 7.1e-09 | 13854 | ✅ |  |
 | `sec14_6_cloglog_cov` | Fit | 16 | 5.9e-06 | 8.1e-06 | 13854 | ✅ |  |
+| `sec14_7_mecloglog` | Fit | 16 | 2.5e-03 | 1.2e-01 | 13854 | ❌ | StatsPAI problem: the log likelihoods agree (-1782.7021), but at the optimum sp.mecloglog's observed-information Hessian is not positive definite (RuntimeWarning), so it falls back to the conditional information: the fixed-effect SEs differ from Stata's by -12% to +3.5% (pdead 0.1573 vs 0.1794, int2 0.1466 vs 0.1417) and var(_cons) gets no SE; the coefficients agree to 2.5e-3 relative and var(_cons) 0.18782 vs 0.18784 (the likelihood is flat in the small frailty variance) |
+| `sec14_7_mecloglog_var` | Fit | 1 | 9.3e-05 | NaN on one side |  | ❌ | StatsPAI problem: the log likelihoods agree (-1782.7021), but at the optimum sp.mecloglog's observed-information Hessian is not positive definite (RuntimeWarning), so it falls back to the conditional information: the fixed-effect SEs differ from Stata's by -12% to +3.5% (pdead 0.1573 vs 0.1794, int2 0.1466 vs 0.1417) and var(_cons) gets no SE; the coefficients agree to 2.5e-3 relative and var(_cons) 0.18782 vs 0.18784 (the likelihood is flat in the small frailty variance) |
+| `sec14_7_mecloglog_ll` | Fit | 1 | 1.3e-09 | 0 |  | ✅ |  |
 
 ## ch15_continuous_time_survival
 
@@ -269,5 +345,7 @@ relative differences over the terms of the example (constant included).
 | `sec15_8_cox_strata` | Fit | 1 | 4.0e-10 | 7.2e-11 | 168 | ✅ |  |
 | `sec15_9_frailty` | Fit | 4 | 1.3e-09 | 2.0e-10 | 168 | ✅ |  |
 | `sec15_9_theta` | Fit | 1 | 9.7e-09 | 0 |  | ✅ |  |
+| `sec15_10_lognormal_frailty` | Fit | 5 | 7.0e-12 | 1.1e-11 | 168 | ✅ |  |
+| `sec15_10_lognormal_frailty_par` | Fit | 4 | 1.2e-11 | 0 |  | ✅ |  |
 | `sec15_10_cox_strata_subj` | Fit | 4 | 5.0e-15 | 3.2e-10 | 168 | ✅ |  |
 

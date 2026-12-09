@@ -35,6 +35,10 @@ import statspai as sp
 from cit_data import read_data
 from rdfit import bw, plot, rd
 
+# The bandwidth conventions of rdrobust 11.1.1, the Stata reference run
+# (StatsPAI's default is "4.0.0", whose bandwidths differ in the fifth digit).
+RDV = "4.1.1"
+
 df = read_data("polecon")
 N = len(df)
 
@@ -88,9 +92,9 @@ print(f"The RD estimator is {ex4_11:.6f}")
 # ```
 
 # %%
-r12 = sp.rdrobust(df, y="Y", x="X", kernel="uniform", p=1, h=20)
-r13 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, h=20)
-r14 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=2, h=20)
+r12 = sp.rdrobust(df, y="Y", x="X", kernel="uniform", p=1, h=20, rdrobust_version=RDV)
+r13 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, h=20, rdrobust_version=RDV)
+r14 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=2, h=20, rdrobust_version=RDV)
 print(r13.summary())
 ex4_12, ex4_13, ex4_14 = rd(r12), rd(r13), rd(r14)
 
@@ -103,8 +107,8 @@ ex4_12, ex4_13, ex4_14 = rd(r12), rd(r13), rd(r14)
 # ```
 
 # %%
-b15 = sp.rdbwselect(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd")
-b16 = sp.rdbwselect(df, y="Y", x="X", kernel="triangular", p=1, bwselect="msetwo")
+b15 = sp.rdbwselect(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd", rdrobust_version=RDV)
+b16 = sp.rdbwselect(df, y="Y", x="X", kernel="triangular", p=1, bwselect="msetwo", rdrobust_version=RDV)
 print(b15, b16, sep="\n")
 ex4_15 = bw(b15, ["mserd"], N)
 ex4_16 = bw(b16, ["msetwo"], N)
@@ -124,8 +128,8 @@ ex4_16 = bw(b16, ["msetwo"], N)
 # `model_info` the rest of what Stata leaves in `e()`.
 
 # %%
-r17 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd")
-r18 = sp.rdrobust(df, y="Y", x="X")
+r17 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd", rdrobust_version=RDV)
+r18 = sp.rdrobust(df, y="Y", x="X", rdrobust_version=RDV)
 print(r17.summary())
 print({k: r18.model_info[k] for k in ("bandwidth_h", "bandwidth_b", "n_effective_left",
                                       "n_effective_right", "conventional", "robust")})
@@ -153,19 +157,10 @@ plt.show()
 # ```stata
 # rdrobust Y X, kernel(triangular) p(1) bwselect(mserd) scaleregul(0)
 # ```
-# `sp.rdrobust` and `sp.rdbwselect` do not take `scaleregul`. The bandwidth
-# selector inside StatsPAI does (`statspai.rd._cct_bandwidth.cct_bandwidth`),
-# so the bandwidths without the regularization term are computed there and
-# passed to `sp.rdrobust` as `h` and `b`.
 
 # %%
-from statspai.rd._cct_bandwidth import cct_bandwidth
-
-bw20 = cct_bandwidth(df.Y.to_numpy(), df.X.to_numpy(), p=1, kernel="triangular",
-                     bwselect="mserd", scaleregul=0)
-print(bw20)
-r20 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1,
-                  h=(bw20["h_left"], bw20["h_right"]), b=(bw20["b_left"], bw20["b_right"]))
+r20 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd",
+                  scaleregul=0, rdrobust_version=RDV)
 print(r20.summary())
 ex4_20 = rd(r20)
 
@@ -178,9 +173,9 @@ ex4_20 = rd(r20)
 # ```
 
 # %%
-r23 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="cerrd")
+r23 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="cerrd", rdrobust_version=RDV)
 ex4_23 = rd(r23)
-b24 = sp.rdbwselect(df, y="Y", x="X", kernel="triangular", p=1, all=True)
+b24 = sp.rdbwselect(df, y="Y", x="X", kernel="triangular", p=1, all=True, rdrobust_version=RDV)
 print(b24)
 ex4_24 = bw(b24, ["mserd", "msetwo", "msesum", "msecomb1", "msecomb2",
                   "cerrd", "certwo", "cersum", "cercomb1", "cercomb2"], N)
@@ -196,9 +191,9 @@ ex4_24 = bw(b24, ["mserd", "msetwo", "msesum", "msecomb1", "msecomb2",
 
 # %%
 covariates = ["vshr_islam1994", "partycount", "lpop1994", "merkezi", "merkezp", "subbuyuk", "buyuk"]
-b25 = sp.rdbwselect(df, y="Y", x="X", covs=covariates, p=1, kernel="triangular", bwselect="mserd")
+b25 = sp.rdbwselect(df, y="Y", x="X", covs=covariates, p=1, kernel="triangular", bwselect="mserd", rdrobust_version=RDV)
 ex4_25 = bw(b25, ["mserd"], N)
-r26 = sp.rdrobust(df, y="Y", x="X", covs=covariates, p=1, kernel="triangular", bwselect="mserd")
+r26 = sp.rdrobust(df, y="Y", x="X", covs=covariates, p=1, kernel="triangular", bwselect="mserd", rdrobust_version=RDV)
 print(r26.summary())
 ex4_26 = rd(r26)
 
@@ -216,8 +211,8 @@ ex4_26 = rd(r26)
 # the same estimator. The numbers therefore differ slightly from the book's.
 
 # %%
-r27 = sp.rdrobust(df, y="Y", x="X", p=1, kernel="triangular", bwselect="mserd", cluster="prov_num")
+r27 = sp.rdrobust(df, y="Y", x="X", p=1, kernel="triangular", bwselect="mserd", cluster="prov_num", rdrobust_version=RDV)
 r28 = sp.rdrobust(df, y="Y", x="X", covs=covariates, p=1, kernel="triangular",
-                  bwselect="mserd", cluster="prov_num")
+                  bwselect="mserd", cluster="prov_num", rdrobust_version=RDV)
 print(r28.summary())
 ex4_27, ex4_28 = rd(r27), rd(r28)

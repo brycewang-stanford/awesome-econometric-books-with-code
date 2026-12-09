@@ -10,7 +10,7 @@ which reproduce the book's tables) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: all 52 compared results identical (52 ✅ · 0 ⚠️ · 0 ❌).** Full report:
+**Parity with Stata: all 59 compared results identical (59 ✅ · 0 ⚠️ · 0 ❌).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is in [`PORTING.md`](PORTING.md).
 
@@ -39,11 +39,11 @@ run `python dos_data.py` first. They need `rbounds` (SSC) and the repository's
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [The NSW experiment: signed-rank test, Hodges–Lehmann estimate](ch02_nsw_experiment.py) | [ipynb](notebooks/ch02_nsw_experiment.ipynb) | [do](stata/ch02.do) | 5/5 ✅ |
-| 3 | [Sensitivity analysis for matched pairs; amplification](ch03_sensitivity_pairs.py) | [ipynb](notebooks/ch03_sensitivity_pairs.ipynb) | [do](stata/ch03.do) | 6/6 ✅ |
+| 3 | [Sensitivity analysis for matched pairs; amplification](ch03_sensitivity_pairs.py) | [ipynb](notebooks/ch03_sensitivity_pairs.ipynb) | [do](stata/ch03.do) | 7/7 ✅ |
 | 5 | [Design devices: Maimonides' rule, doses, coherence](ch05_devices.py) | [ipynb](notebooks/ch05_devices.ipynb) | [do](stata/ch05.do) | 4/4 ✅ |
 | 9, 11 | [Distance matrices: Mahalanobis, rank-based, calipers, almost-exact, fine balance](ch09_distance.py) | [ipynb](notebooks/ch09_distance.ipynb) | [do](stata/ch09.do) | 8/8 ✅ |
 | 14 | [A matched comparison: Dynarski's college aid](ch14_dynarski.py) | [ipynb](notebooks/ch14_dynarski.ipynb) | [do](stata/ch14.do) | 4/4 ✅ |
-| 17, 19.2 | [DNA adducts (schoket), lead; U-statistics](ch17_schoket_lead.py) | [ipynb](notebooks/ch17_schoket_lead.ipynb) | [do](stata/ch17.do) | 10/10 ✅ |
+| 17, 19.2 | [DNA adducts (schoket), lead; U-statistics](ch17_schoket_lead.py) | [ipynb](notebooks/ch17_schoket_lead.ipynb) | [do](stata/ch17.do) | 16/16 ✅ |
 | 19.2 | [U-statistics in large studies: homocysteine, periodontal disease](ch19_ustat_mstat.py) | [ipynb](notebooks/ch19_ustat_mstat.ipynb) | [do](stata/ch19.do) | 9/9 ✅ |
 | 20 | [Evidence factors: tannery workers, antineoplastic drugs](ch20_evidence_factors.py) | [ipynb](notebooks/ch20_evidence_factors.ipynb) | [do](stata/ch20.do) | 6/6 ✅ |
 
@@ -59,15 +59,13 @@ What to know about the comparisons:
   large-sample scores, equal to R `senU(exact=FALSE)` to 1e-15, which is
   what R uses for more than 50 pairs (hcyst, periodontal: the book's
   numbers). For the small studies (schoket, 25 pairs; lead, 33) the book
-  prints R's exact-score values, which StatsPAI cannot compute; the
-  comparison there is with the large-sample formula in Mata, and the
-  book's values are listed next to StatsPAI's in the notes (**StatsPAI
-  problem**, a missing option).
+  prints R's exact-score values; `sp.weighted_rank(..., exact=True)`
+  (StatsPAI 1.48.0) computes them, and both versions are compared with the
+  same formulas in Mata ([`psenu.ado`](stata/psenu.ado), option `exact`).
 - **Unbounded intervals.** For the 12 long-exposure pairs of Table 5.5 no
   shift is rejected at Γ = 3.3, so the 95% interval is the whole line;
-  `rbounds` writes ±99, while `sp.rosenbaum_bounds` returns finite limits
-  −5.84 and 10.68 without a warning (**StatsPAI problem**). Those two
-  numbers are not compared.
+  `rbounds` writes ±99 and `sp.rosenbaum_bounds` returns ±inf with a
+  warning. Those two limits are not compared.
 - **`rbounds` precision.** `rbounds` ranks |d| stored as float for its test
   statistic, which ties two pairs of distinct differences in the
   periodontal data and moves its bound at Γ = 2.76 to 0.049280 (R and
@@ -83,13 +81,16 @@ What to know about the comparisons:
 
 **Not covered:**
 
-- the exact signed-rank bound `senWilcoxExact` and its interval (Section
-  3.9, Table 3.3), and the exact-score U-statistics (R values quoted);
+- the interval from the exact signed-rank bound (Table 3.3), shown with
+  `sp.rosenbaum_bounds(exact=True, estimates=True)` but not compared; the
+  exact bound itself is compared (`ex3_9_exact`);
 - coherence with chosen weights and the Scheffé correction (`cohere`,
   Table 5.3); `planScheffe` is shown in SciPy only;
 - the optimal matches themselves (`optmatch::pairmatch` / `fullmatch` on
   these distance matrices, Sections 9.5, 14.6, Table 14.5):
-  `sp.optimal_match` takes covariates, not a distance matrix;
+  `sp.optimal_match(distance=)` and `sp.full_match(distance=)` take a
+  distance matrix in StatsPAI 1.48.0, but Stata has no optimal matching to
+  compare them with;
 - Huber M-statistics (`senm`, `senmCI`, `senmv`; hcyst, periodontal,
   tannery, frontseat), the cross-cut test (`crosscut`), the Taylor bounds
   of `senstrat` at Γ > 1 (printed, no Stata counterpart);

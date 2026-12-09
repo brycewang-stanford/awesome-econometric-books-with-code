@@ -27,12 +27,20 @@ pex sec10_6_xtlogit
 pnum sec10_6_xtlogit_ll ll e(ll)
 melogit outcome treatment month trt_month || patient:, intpoints(30)
 pex sec10_6_melogit
+lincom treatment + trt_month*20
+plc sec10_9_lincom
 nlcom (_b[/var(_cons[patient])])
 pmg sec10_6_melogit_var
 pnum sec10_6_melogit_ll ll e(ll)
 * 10.8.1 Intraclass correlation of the latent responses
 estat icc
 pnum sec10_8_icc icc r(icc2) se r(se2)
+* The same model with the mode-curvature rule that sp.melogit's nAGQ uses
+melogit outcome treatment month trt_month || patient:, intpoints(30) intmethod(mcaghermite)
+pex sec10_6_melogit_mcag
+nlcom (_b[/var(_cons[patient])])
+pmg sec10_6_melogit_mcag_var
+pnum sec10_6_melogit_mcag_ll ll e(ll)
 * 10.10.2 Laplace approximation
 melogit outcome treatment month trt_month || patient:, intmethod(laplace)
 pex sec10_10_laplace

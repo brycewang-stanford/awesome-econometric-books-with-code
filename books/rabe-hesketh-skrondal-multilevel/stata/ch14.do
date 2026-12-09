@@ -57,4 +57,11 @@ generate comp24l = 2.nextbirth*5.interval
 cloglog y ibn.interval mage mage2 border i.prevbirth i.pdead comp12 comp24e comp24l, noconstant vce(cluster momid)
 pex sec14_6_cloglog_cov
 
+* 14.7 Random-intercept cloglog (a constant in place of the first interval dummy)
+mecloglog y i.interval mage mage2 border i.prevbirth i.pdead comp12 comp24e comp24l || momid:
+pex sec14_7_mecloglog
+pnum sec14_7_mecloglog_ll ll e(ll)
+nlcom (_b[/var(_cons[momid])])
+pmg sec14_7_mecloglog_var
+
 parity_close

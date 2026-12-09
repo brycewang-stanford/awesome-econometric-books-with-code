@@ -17,8 +17,8 @@ mepoisson numvisit `X' || id:, intpoints(12)
 pex sec13_5_mepoisson
 nlcom (_b[/var(_cons[id])])
 pmg sec13_5_mepoisson_var
-* 13.6 Random coefficient of reform (Laplace on both sides; sp.mepoisson uses
-* adaptive quadrature for one random effect only)
+* 13.6 Random coefficient of reform (Laplace on both sides; the adaptive
+* quadrature fit with a random slope is not compared yet)
 mepoisson numvisit `X' || id:, intmethod(laplace)
 pnum sec13_6_ri_laplace_ll ll e(ll)
 estimates store meri

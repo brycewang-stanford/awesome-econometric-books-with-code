@@ -30,14 +30,14 @@
 # the one behind the book's numbers here, a pair whose |d| has rank i gets
 # the exact U-statistic score Σₗ C(i−1, l−1) C(n−i, m−l) / C(n, m). With
 # `exact=FALSE` it gets the large-sample score
-# Σₗ l·C(m, l)·p^(l−1)·(1−p)^(m−l) evaluated at p = i/n. `sp.weighted_rank` uses only the
-# large-sample scores: it reproduces `senU(..., exact=FALSE)` to 1e-15
-# (and therefore the book's numbers for the large studies of the next
-# script), but not the printed numbers for these two small studies. So the
-# comparison below is with the large-sample scores, computed in Mata; the
-# book's exact-score values are listed for the record:
+# Σₗ l·C(m, l)·p^(l−1)·(1−p)^(m−l) evaluated at p = i/n. `sp.weighted_rank`
+# reproduces `senU(..., exact=FALSE)` to 1e-15 (the book's numbers for the
+# large studies of the next script), and since StatsPAI 1.48.0 the exact
+# scores with `exact=True`, the book's printed numbers for these two small
+# studies. Both versions are compared below with the same formulas in Mata
+# ([`psenu.ado`](stata/psenu.ado), with the option `exact`):
 #
-# | Data, (m, m1, m2) | Γ | book (`exact=TRUE`) | `exact=FALSE` = StatsPAI |
+# | Data, (m, m1, m2) | Γ | book (`exact=TRUE`) | `exact=FALSE` |
 # |---|---:|---:|---:|
 # | schoket, (2, 2, 2) | 1 / 1.8 | 0.0075766 / 0.10446 | 0.0092748 / 0.12441 |
 # | schoket, (5, 5, 5) | 1 / 1.8 | 0.0077561 / 0.047648 | 0.0062412 / 0.044312 |
@@ -49,8 +49,7 @@
 # With (m, m1, m2) = (1, 1, 1) the U-statistic is the sign test and both
 # versions agree (0.158655 at Γ = 1).
 #
-# **Not covered.** The exact-score U-statistic (`senU(exact=TRUE)`, a
-# StatsPAI gap) and the quantile–quantile plot and boxplot.
+# **Not covered.** The quantile–quantile plot and boxplot.
 #
 # Original code for this chapter: [`schoket.Rd`](original/man/schoket.Rd),
 # [`senU.Rd`](original/man/senU.Rd), [`senU.R`](original/R/senU.R),
@@ -69,10 +68,10 @@ d = (schoket["adductsw"] - schoket["adductsc"]).to_numpy()
 lead = read("lead")["dif"].to_numpy(dtype=float)
 
 
-def senu(dif, phi, gammas):
-    """sp.weighted_rank on pairs (treated, control) = (d, 0): senU(exact=FALSE)."""
+def senu(dif, phi, gammas, exact=False):
+    """sp.weighted_rank on pairs (treated, control) = (d, 0): senU(exact=FALSE), or exact=TRUE."""
     y = np.column_stack([dif, np.zeros(len(dif))])
-    res = sp.weighted_rank(y, gamma=list(gammas), phi=phi)
+    res = sp.weighted_rank(y, gamma=list(gammas), phi=phi, exact=exact)
     print(res.detail)
     return scalars(**{f"g{k + 1}": p for k, p in enumerate(res.detail["pvalue"])})
 
@@ -117,3 +116,16 @@ print(r.detail)
 ex19_2_lead_u858 = senu(lead, (8, 5, 8), [5.8])
 ex19_2_lead_u545 = senu(lead, (5, 4, 5), [5])
 ex19_2_lead_u222 = senu(lead, (2, 2, 2), [5])
+
+# %% [markdown]
+# ## The book's numbers: exact U-statistic scores
+# `senU(..., exact=TRUE)`, R's default for 50 pairs or fewer (the table
+# above). Stata: `psenu ..., exact` in Mata.
+
+# %%
+ex19_2_u222_exact = senu(d, (2, 2, 2), [1, 1.8], exact=True)
+ex19_2_u555_exact = senu(d, (5, 5, 5), [1, 1.8], exact=True)
+ex19_2_u545_exact = senu(d, (5, 4, 5), [1.8], exact=True)
+ex19_2_lead_u858_exact = senu(lead, (8, 5, 8), [5.8], exact=True)
+ex19_2_lead_u545_exact = senu(lead, (5, 4, 5), [5], exact=True)
+ex19_2_lead_u222_exact = senu(lead, (2, 2, 2), [5], exact=True)

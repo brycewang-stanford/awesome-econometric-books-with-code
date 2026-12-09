@@ -207,21 +207,28 @@ pred_s = m6.params["Intercept"] + scenario[names] @ m6.params[names]
 # `spregress, gs2sls dvarlag(W) impower(1)`. The regressors are compared
 # here and the spatial parameter separately, because Stata keeps it in its
 # own equation.
+#
+# StatsPAI 1.48.0 options used: `sp.sem_gmm(robust="het", method="gs2sls")`
+# is the Arraiz et al. (2010) two-step estimator; `sp.sar_gmm(sig2n_k=False)`
+# divides σ² by n, as Stata and `spreg` do; `vce="oim"` on `sp.sar` and
+# `sp.sem` gives the information-matrix standard errors of `spregress, ml`.
 
 # %%
-m7 = sp.sem_gmm(knn, data=db, formula=f"log_price ~ {rhs}", row_normalize=True, robust="het")
+m7 = sp.sem_gmm(knn, data=db, formula=f"log_price ~ {rhs}", row_normalize=True, robust="het",
+               method="gs2sls")
 m7.summary()
 
 # %%
-m8 = sp.sar_gmm(knn, data=db, formula=f"log_price ~ {rhs}", row_normalize=True, w_lags=1)
+m8 = sp.sar_gmm(knn, data=db, formula=f"log_price ~ {rhs}", row_normalize=True, w_lags=1,
+               sig2n_k=False)
 m8.summary()
 
 # %% [markdown]
 # Maximum likelihood (Stata: `spregress, ml`).
 
 # %%
-m9 = sp.sar(knn, data=db, formula=f"log_price ~ {rhs}", row_normalize=True)
-m10 = sp.sem(knn, data=db, formula=f"log_price ~ {rhs}", row_normalize=True)
+m9 = sp.sar(knn, data=db, formula=f"log_price ~ {rhs}", row_normalize=True, vce="oim")
+m10 = sp.sem(knn, data=db, formula=f"log_price ~ {rhs}", row_normalize=True, vce="oim")
 m9.summary()
 m10.summary()
 
@@ -236,7 +243,7 @@ def spatial(res, name):
 
 
 sec11_5_m7 = sub(m7, coef, nobs=len(db))
-sec11_5_m7_lambda = nums(spatial=m7.params["lambda"])     # sp.sem_gmm reports no s.e.
+sec11_5_m7_lambda = spatial(m7, "lambda")
 sec11_5_m8 = sub(m8, coef, nobs=len(db))
 sec11_5_m8_rho = spatial(m8, "rho")
 sec11_6_sar_ml = sub(m9, coef, nobs=len(db))
@@ -245,23 +252,3 @@ sec11_6_sem_ml = sub(m10, coef, nobs=len(db))
 sec11_6_sem_ml_lambda = spatial(m10, "lambda")
 pd.DataFrame({"GMM": [m7.params["lambda"], m8.params["rho"]],
               "ML": [m10.params["lambda"], m9.params["rho"]]}, index=["lambda (error)", "rho (lag)"])
-
-# %%
-PARITY_NOTES = {
-    "sec11_5_m7": "sp.sem_gmm(robust='het') estimates lambda from Kelejian-Prucha (1999) homoskedastic moments "
-                  "on OLS residuals in one unweighted step and only makes the beta covariance HC0; Stata's "
-                  "gs2sls heteroskedastic (and spreg.GM_Error_Het) use the Arraiz et al. (2010) "
-                  "heteroskedasticity-robust moments and a second step on GS2SLS residuals",
-    "sec11_5_m7_lambda": "lambda 0.5647 (StatsPAI) vs 0.6435 (Stata, het) and 0.6397 (Stata, homoskedastic); "
-                         "see sec11_5_m7; sp.sem_gmm reports no s.e. for lambda",
-    "sec11_5_m8": "estimates identical (1.5e-10); s.e. larger by sqrt(n/(n-k)) = 1.00098: sp.sar_gmm divides "
-                  "sigma^2 by n - k, Stata's gs2sls (and spreg.GM_Lag's default) by n",
-    "sec11_5_m8_rho": "as sec11_5_m8: s.e. scaled by sqrt(n/(n-k))",
-    "sec11_6_sar_ml": "n = 6110 > 5000: sp.sar replaces the exact log-determinant by a stochastic Barry-Pace "
-                      "approximation (no warning), so rho is 0.36232 against the exact MLE 0.36207 (Stata; also "
-                      "a sparse-LU check), and the large-n path has no information-matrix s.e. "
-                      "(constant s.e. 0.0152 vs 0.0651)",
-    "sec11_6_sar_ml_rho": "approximate log-determinant (see sec11_6_sar_ml); s.e. of rho 0.0011 vs 0.0132",
-    "sec11_6_sem_ml": "n > 5000: approximate log-determinant in sp.sem; lambda 0.64321 vs exact 0.64142",
-    "sec11_6_sem_ml_lambda": "approximate log-determinant (see sec11_6_sem_ml); s.e. 0.0210 vs 0.0202",
-}

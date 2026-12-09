@@ -42,7 +42,11 @@ pex sec15_8_cox_strata
 stcox i.occ treat, shared(subj)
 pex sec15_9_frailty
 pnum sec15_9_theta theta e(theta)
-* 15.10 Fixed effects: subject-specific baseline hazards
+* 15.10.1 Log-normal AFT model with a shared gamma frailty
+streg i.occ treat, distribution(lognormal) shared(subj) frailty(gamma)
+pex sec15_10_lognormal_frailty
+pnum sec15_10_lognormal_frailty_par scale e(sigma) theta e(theta) ll e(ll) chi2_theta e(chi2_c)
+* 15.11 Fixed effects: subject-specific baseline hazards
 stcox i.occ treat, strata(subj)
 pex sec15_10_cox_strata_subj
 

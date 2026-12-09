@@ -102,15 +102,15 @@ print(a2.params, bar2.summary(), sep="\n\n")
 #
 # A regression whose log variance follows a stationary AR(1)
 # (μ = −10, φ = 0.95, σ = 0.3), with the book's priors μ ~ N(0, 100),
-# (φ + 1)/2 ~ Beta(5, 1.5), σ² ~ Gamma(1/2, 1/2). `sp.stochvol` takes no
-# regressors, so it is run on the residuals of the OLS fit (the book's
-# `svsample` estimates the coefficients jointly); shown, not compared.
+# (φ + 1)/2 ~ Beta(5, 1.5), σ² ~ Gamma(1/2, 1/2) and β ~ N(0, 10⁴), the
+# coefficients estimated jointly with the volatility (the book's
+# `svsample(designmatrix = X)`, no constant; `sp.stochvol(covariates=)`).
+# Stata has no stochastic-volatility command: shown, not compared.
 
 # %%
 sv = sim_sv()
-resid = sp.regress("y ~ x1 + x2", data=sv).residuals()
-svfit = sp.stochvol(np.asarray(resid), mu_prior=(0.0, 100.0), phi_prior=(5.0, 1.5), sigma_prior=1.0, draws=3000,
-                    burnin=1000, seed=SEED)
+svfit = sp.stochvol("y", data=sv, covariates=["x1", "x2"], beta_prior=(0.0, 10_000.0), mu_prior=(0.0, 100.0),
+                    phi_prior=(5.0, 1.5), sigma_prior=1.0, draws=3000, burnin=1000, seed=SEED)
 print(svfit.summary())
 
 # %% [markdown]
@@ -121,8 +121,11 @@ print(svfit.summary())
 # in the book; VAR(1) with a constant by OLS (Stata `var dttr dgs dgdp if
 # t <= 302, lags(1)`). The book's Bayesian VARs (`bvartools`, an
 # independent normal–Wishart prior and a Minnesota prior) and their impulse
-# responses are shown with `sp.bvar`, whose Minnesota prior fixes Σ (no
-# Stata or `bvartools` counterpart with the same hyperparameters).
+# responses are shown with `sp.bvar`: the book's independent
+# normal–Wishart prior (b₀ = 0, c₀ = 100, a₀ = 3, scale V₀/a₀ with
+# V₀ = 1/5, in `bvartools`' arguments) by Gibbs sampling, and the Minnesota
+# prior, whose Σ StatsPAI fixes. Shown, not compared: Stata's `bayes: var`
+# has Minnesota-type priors only.
 
 # %%
 fis = read("18USAfiscal")
@@ -141,5 +144,8 @@ ex8_4_ttr, ex8_4_gs, ex8_4_gdp = (var_eq(v1, e) for e in ["dttr", "dgs", "dgdp"]
 print(v1.summary())
 
 # %%
-bv = sp.bvar(dfis, lags=1)
-print(bv.summary() if hasattr(bv, "summary") else bv)
+bv = sp.bvar(dfis, lags=1, prior="normal-wishart", prior_mean=0.0, coef_prior_var=100.0, sigma_df=3,
+             sigma_scale=(1 / 5) / 3, draws=10_000, burnin=1000, seed=SEED)
+print(bv.summary())
+bv_minn = sp.bvar(dfis, lags=1)
+print(bv_minn.summary())

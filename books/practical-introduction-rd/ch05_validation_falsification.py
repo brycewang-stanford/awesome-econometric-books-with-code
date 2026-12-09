@@ -32,6 +32,10 @@ import statspai as sp
 from cit_data import read_data
 from rdfit import dens, plot, rd
 
+# The bandwidth conventions of rdrobust 11.1.1, the Stata reference run
+# (StatsPAI's default is "4.0.0", whose bandwidths differ in the fifth digit).
+RDV = "4.1.1"
+
 df = read_data("polecon")
 
 # %% [markdown]
@@ -67,13 +71,13 @@ for y in fig16:
 # in the authors' code but not in the text.
 
 # %%
-ex5_29 = rd(sp.rdrobust(df, y="lpop1994", x="X"))
+ex5_29 = rd(sp.rdrobust(df, y="lpop1994", x="X", rdrobust_version=RDV))
 
 covariates = ["hischshr1520m", "i89", "vshr_islam1994", "partycount", "lpop1994",
               "merkezi", "merkezp", "subbuyuk", "buyuk"]
 rows = []
 for y in covariates:
-    r = sp.rdrobust(df, y=y, x="X")
+    r = sp.rdrobust(df, y=y, x="X", rdrobust_version=RDV)
     globals()[f"sec5_4_tab_{y}"] = rd(r)
     mi = r.model_info
     rows.append({"covariate": y, "h": mi["bandwidth_h"], "estimate": mi["conventional"]["estimate"],
@@ -81,7 +85,7 @@ for y in covariates:
                  "N": mi["n_effective_left"] + mi["n_effective_right"]})
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 for y in covariates:
-    globals()[f"sec5_4_cer_{y}"] = rd(sp.rdrobust(df, y=y, x="X", bwselect="cerrd"))
+    globals()[f"sec5_4_cer_{y}"] = rd(sp.rdrobust(df, y=y, x="X", bwselect="cerrd", rdrobust_version=RDV))
 
 # %% [markdown]
 # ## Snippet 30 and Figure 17 — Local linear fits of covariates
@@ -101,13 +105,13 @@ for y in covariates:
 # triangular kernel, over the whole of the restricted sample on each side.
 
 # %%
-h = sp.rdrobust(df, y="lpop1994", x="X").model_info["bandwidth_h"]
+h = sp.rdrobust(df, y="lpop1994", x="X", rdrobust_version=RDV).model_info["bandwidth_h"]
 fig, ax = sp.rdplot(df[df.X.abs() <= h], y="lpop1994", x="X", h=h, p=1, kernel="triangular")
 ex5_30 = plot(fig)
 plt.close(fig)
 
 for y in ["lpop1994", "partycount", "vshr_islam1994", "i89"]:
-    h = sp.rdrobust(df, y=y, x="X").model_info["bandwidth_h"]
+    h = sp.rdrobust(df, y=y, x="X", rdrobust_version=RDV).model_info["bandwidth_h"]
     fig, ax = sp.rdplot(df[df.X.abs() <= h], y=y, x="X", p=1, kernel="triangular",
                         x_label="Score", y_label=y)
     globals()[f"sec5_17_fig_{y}"] = plot(fig)
@@ -162,11 +166,11 @@ plt.show()
 # ```
 
 # %%
-ex5_33 = rd(sp.rdrobust(df[df.X >= 0], y="Y", x="X", c=1))
+ex5_33 = rd(sp.rdrobust(df[df.X >= 0], y="Y", x="X", c=1, rdrobust_version=RDV))
 rows = []
 for c in range(-3, 4):
     sub = df[df.X >= 0] if c > 0 else (df[df.X < 0] if c < 0 else df)
-    r = sp.rdrobust(sub, y="Y", x="X", c=c)
+    r = sp.rdrobust(sub, y="Y", x="X", c=c, rdrobust_version=RDV)
     globals()[f"sec5_5_tab_c{'m' + str(-c) if c < 0 else c}"] = rd(r)
     mi = r.model_info
     rows.append({"cutoff": c, "estimate": mi["conventional"]["estimate"],
@@ -192,9 +196,9 @@ plt.show()
 # ```
 
 # %%
-ex5_34 = rd(sp.rdrobust(df[df.X.abs() >= 0.3], y="Y", x="X"))
+ex5_34 = rd(sp.rdrobust(df[df.X.abs() >= 0.3], y="Y", x="X", rdrobust_version=RDV))
 for k in range(6):
-    r = sp.rdrobust(df[df.X.abs() >= k / 10], y="Y", x="X")
+    r = sp.rdrobust(df[df.X.abs() >= k / 10], y="Y", x="X", rdrobust_version=RDV)
     globals()[f"sec5_6_tab_d{k}"] = rd(r)
     print(f"donut {k / 10:.1f}: estimate {r.model_info['conventional']['estimate']:.3f}, "
           f"robust p {r.model_info['robust']['pvalue']:.3f}, N = {r.n_obs}")
@@ -212,7 +216,7 @@ for k in range(6):
 # %%
 rows = []
 for i, hh in enumerate([17.239, 34.478, 11.629, 23.258], start=1):
-    r = sp.rdrobust(df, y="Y", x="X", h=hh)
+    r = sp.rdrobust(df, y="Y", x="X", h=hh, rdrobust_version=RDV)
     globals()[f"sec5_22_fig_h{i}"] = rd(r)
     mi = r.model_info
     rows.append({"h": hh, "estimate": mi["conventional"]["estimate"],
@@ -224,9 +228,3 @@ ax.errorbar(fig22.h, fig22.estimate,
 ax.axhline(0, ls="--", color="black")
 ax.set(xlabel="Bandwidth", ylabel="RD Treatment Effect")
 plt.show()
-
-PARITY_NOTES = {
-    "ex5_29": "bandwidth: rdrobust 11.1.1 (Stata) / 2.1.1 (Python) pad the first pilot bandwidth (the range of each side) by 1 + sqrt(eps), so the farthest observation keeps a positive kernel weight; StatsPAI does not, and equals rdrobust 2.0.0 (h = 13.320048 vs 13.320403); with the padding StatsPAI gives Stata's numbers exactly; tau_bc is 0.0004, so the 3e-5 bandwidth gap shows as 2%" ,
-    "sec5_4_tab_lpop1994": "bandwidth: rdrobust 11.1.1 (Stata) / 2.1.1 (Python) pad the first pilot bandwidth (the range of each side) by 1 + sqrt(eps), so the farthest observation keeps a positive kernel weight; StatsPAI does not, and equals rdrobust 2.0.0 (h = 13.320048 vs 13.320403); with the padding StatsPAI gives Stata's numbers exactly; tau_bc is 0.0004, so the 3e-5 bandwidth gap shows as 2%",
-    "ex5_30": "the rdrobust bandwidth of ex5_29",
-}

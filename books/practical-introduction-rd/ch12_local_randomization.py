@@ -44,6 +44,10 @@ import statspai as sp
 from cit_data import read_data
 from rdfit import plot, rd, ri, summ, ws
 
+# The bandwidth conventions of rdrobust 11.1.1, the Stata reference run
+# (StatsPAI's default is "4.0.0", whose bandwidths differ in the fifth digit).
+RDV = "4.1.1"
+
 df = read_data("locrand")
 covs = ["presdemvoteshlag1", "demvoteshlag1", "demvoteshlag2", "demwinprv1",
         "demwinprv2", "dmidterm", "dpresdem", "dopen"]
@@ -80,7 +84,7 @@ plt.show()
 # ```
 
 # %%
-r1 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd")
+r1 = sp.rdrobust(df, y="Y", x="X", kernel="triangular", p=1, bwselect="mserd", rdrobust_version=RDV)
 print(r1.summary())
 ex12_1 = rd(r1)
 

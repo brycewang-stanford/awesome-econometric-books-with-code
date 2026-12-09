@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**43 ✅ · 0 ⚠️ · 4 ❌**
+**48 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch04_elementary_match
 
@@ -49,10 +49,10 @@ relative differences over the terms of the example (constant included).
 | `ex8_3_tt1` | Fit | 4 | 7.6e-13 | 0 |  | ✅ |  |
 | `ex8_3_tt2` | Fit | 4 | 3.3e-14 | 0 |  | ✅ |  |
 | `ex8_3_tt3` | Fit | 4 | 2.8e-13 | 0 |  | ✅ |  |
-| `ex8_5_c665` | Fit | 4 | 3.3e-01 | 0 |  | ❌ | R wgtRankC: p 0.049985886, deviate 1.644990, 450 blocks used, 43 with tied extremes; StatsPAI 0.0511 / 57, which is what R's gwgtRankC(ye, 1, gamma=6.65, m=8, m1=7, m2=8) gives (p 0.0511478289). wgtRankC scores tied extremes by average ranks, gwgtRankC and StatsPAI by 1/0; without ties they agree (ex8_5_notie). |
-| `ex8_5_c624` | Fit | 4 | 3.3e-01 | 0 |  | ❌ | R wgtRankC: p 0.048626964, deviate 1.658315; the same difference as ex8_5_c665 (43 blocks with tied extremes, scored by average ranks in wgtRankC, by 1/0 in gwgtRankC and StatsPAI). |
-| `ex8_5_c528` | Fit | 4 | 3.3e-01 | 0 |  | ❌ | R wgtRankC: p 0.049351377, deviate 1.651175; the same difference as ex8_5_c665 (43 blocks with tied extremes, scored by average ranks in wgtRankC, by 1/0 in gwgtRankC and StatsPAI). |
-| `ex8_5_c49` | Fit | 4 | 9.1e+01 | 0 |  | ❌ | R: p 0.499007600, deviate 0.002487580. |
+| `ex8_5_c665` | Fit | 4 | 7.0e-14 | 0 |  | ✅ | R wgtRankC: p 0.049985886, deviate 1.644990, 450 blocks used, 43 with tied extremes; identical with conditional_scores="rank". |
+| `ex8_5_c624` | Fit | 4 | 3.4e-13 | 0 |  | ✅ |  |
+| `ex8_5_c528` | Fit | 4 | 6.5e-14 | 0 |  | ✅ |  |
+| `ex8_5_c49` | Fit | 4 | 1.9e-10 | 0 |  | ✅ | R: p 0.499007600, deviate 0.002487580. |
 | `ex8_5_notie` | Fit | 4 | 3.5e-13 | 0 |  | ✅ | Blocks without ties at the extremes: R gives u878 p 0.05477028 and Wilcoxon p 0.9021018, as StatsPAI and the Mata port. |
 | `ex8_6_noether` | Fit | 6 | 2.6e-15 | 0 |  | ✅ | Draws from NumPy, read by Stata. With R's draws (set.seed(1)) R gives f=2/3: 334 pairs, 274 positive, p 0.0013552. |
 | `ex8_7_peri_w` | Fit | 3 | 6.4e-14 | 0 |  | ✅ |  |
@@ -63,6 +63,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex12_1_mercury` | Fit | 8 | 0 | 0 |  | ✅ | R: table(is.na(aHDL$mmercury), aHDL$grp). |
+| `ex12_2_huber` | Fit | 16 | 1.8e-15 | 0 |  | ✅ |  |
 
 ## ch13_evidence_factors
 

@@ -60,6 +60,27 @@ quietly kpss y, notrend maxlag(5)
 psc ex12_8_kpss r(kpss5)
 quietly arima y, arima(1,1,1) noconstant $tight
 parima ex12_8_arima111
+* Box-Pierce on its residuals: n sum_{k<=15} r_k^2, 15 - 2 degrees of freedom
+predict double r111, residuals
+quietly corrgram r111, lags(15)
+local bp = 0
+forvalues k = 1/15 {
+    local bp = `bp' + el(r(AC),1,`k')^2
+}
+quietly count if !missing(r111)
+local bp = r(N)*`bp'
+pnum ex12_8_bp Q15 `bp' p15 chi2tail(13,`bp')
+* auto.arima(diff(y), max.p=20, max.q=0, d=0, ic="aic"/"bic") selects AR(8) / AR(6) with zero mean
+quietly arima dy, ar(1/8) noconstant $tight
+parima ex12_4_auto_aic
+quietly estat ic
+matrix S = r(S)
+local aic8 = S[1,5]
+quietly arima dy, ar(1/6) noconstant $tight
+parima ex12_4_auto_bic
+quietly estat ic
+matrix S = r(S)
+pnum ex12_4_auto_ic aic8 `aic8' bic6 S[1,6]
 * 100-step forecasts of the changes from the MA(3)
 quietly arima dy, ma(1/3) $tight
 tsappend, add(100)

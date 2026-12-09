@@ -66,6 +66,8 @@ pmcmc ex6_6, params({MedVisPrevOr:})
 import delimited using "$sim/mnl.csv", clear asdouble
 clogit chosen a1 a2 a3 asc1 asc2 x4a1 x4a2, group(id)
 pex ex6_5_mle
+bayes, prior({chosen:}, normal(0, 1000)) `mclong': clogit chosen a1 a2 a3 asc1 asc2 x4a1 x4a2, group(id)
+pmcmc ex6_5, params({chosen:})
 
 * 6.7 negative binomial (simulated)
 import delimited using "$sim/negbin.csv", clear asdouble

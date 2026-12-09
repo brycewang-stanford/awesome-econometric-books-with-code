@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**298 ✅ · 6 ⚠️ · 15 ❌ · 46 🎲**
+**308 ✅ · 0 ⚠️ · 11 ❌ · 46 🎲**
 
 ## ch02_sharp_rd_design
 
@@ -19,7 +19,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec3_2_tab` | Fit | 99 | 5.0e-01 | 1.0e+00 |  | ❌ | sp.rdplot has no support() option: the right-hand bins cover the observed range [0, 99.05] instead of [0, 100] (left half identical) |
+| `sec3_2_tab` | Fit | 99 | 1.0e-10 | 1.0e-10 |  | ✅ |  |
 | `sec3_6_fig` | Fit | 12 | 2.8e-10 | 0 | 2629 | ✅ |  |
 | `ex3_2` | Fit | 12 | 2.8e-10 | 0 | 2629 | ✅ |  |
 | `ex3_3` | Fit | 12 | 2.8e-10 | 0 | 2629 | ✅ |  |
@@ -42,19 +42,19 @@ relative differences over the terms of the example (constant included).
 | `ex4_12` | Fit | 8 | 1.3e-13 | 2.4e-14 | 2629 | ✅ |  |
 | `ex4_13` | Fit | 8 | 9.9e-14 | 7.9e-15 | 2629 | ✅ |  |
 | `ex4_14` | Fit | 8 | 3.2e-12 | 2.8e-13 | 2629 | ✅ |  |
-| `ex4_15` | Fit | 4 | 6.5e-07 | 0 | 2629 | ✅ |  |
-| `ex4_16` | Fit | 4 | 4.0e-07 | 0 | 2629 | ✅ |  |
-| `ex4_17` | Fit | 8 | 6.5e-07 | 2.5e-07 | 2629 | ✅ |  |
-| `ex4_18` | Fit | 8 | 6.5e-07 | 2.5e-07 | 2629 | ✅ |  |
-| `ex4_22` | Fit | 8 | 6.5e-07 | 2.5e-07 | 2629 | ✅ |  |
-| `ex4_19` | Fit | 6 | 2.2e-07 | 0 | 795 | ✅ |  |
-| `ex4_20` | Fit | 8 | 9.5e-07 | 5.8e-07 | 2629 | ✅ |  |
-| `ex4_23` | Fit | 8 | 6.5e-07 | 2.5e-07 | 2629 | ✅ |  |
-| `ex4_24` | Fit | 40 | 6.5e-07 | 0 | 2629 | ✅ |  |
-| `ex4_25` | Fit | 4 | 9.4e-06 | 0 | 2629 | ✅ |  |
-| `ex4_26` | Fit | 8 | 9.4e-06 | 3.6e-06 | 2629 | ✅ |  |
-| `ex4_27` | Fit | 8 | 3.0e-07 | 6.9e-08 | 2629 | ✅ |  |
-| `ex4_28` | Fit | 8 | 1.3e-05 | 3.3e-06 | 2629 | ✅ |  |
+| `ex4_15` | Fit | 4 | 1.8e-12 | 0 | 2629 | ✅ |  |
+| `ex4_16` | Fit | 4 | 3.6e-12 | 0 | 2629 | ✅ |  |
+| `ex4_17` | Fit | 8 | 1.8e-12 | 6.9e-13 | 2629 | ✅ |  |
+| `ex4_18` | Fit | 8 | 1.8e-12 | 6.9e-13 | 2629 | ✅ |  |
+| `ex4_22` | Fit | 8 | 1.8e-12 | 6.9e-13 | 2629 | ✅ |  |
+| `ex4_19` | Fit | 6 | 2.4e-10 | 0 | 795 | ✅ |  |
+| `ex4_20` | Fit | 8 | 3.6e-12 | 2.2e-12 | 2629 | ✅ |  |
+| `ex4_23` | Fit | 8 | 1.8e-12 | 7.0e-13 | 2629 | ✅ |  |
+| `ex4_24` | Fit | 40 | 3.6e-12 | 0 | 2629 | ✅ |  |
+| `ex4_25` | Fit | 4 | 5.5e-13 | 0 | 2629 | ✅ |  |
+| `ex4_26` | Fit | 8 | 5.5e-13 | 2.3e-13 | 2629 | ✅ |  |
+| `ex4_27` | Fit | 8 | 8.4e-13 | 2.0e-13 | 2629 | ✅ |  |
+| `ex4_28` | Fit | 8 | 6.3e-13 | 1.7e-13 | 2629 | ✅ |  |
 
 ## ch05_validation_falsification
 
@@ -66,47 +66,47 @@ relative differences over the terms of the example (constant included).
 | `sec5_16_fig_i89` | Fit | 12 | 7.8e-10 | 0 | 1908 | ✅ |  |
 | `sec5_16_fig_merkezp` | Fit | 12 | 3.5e-10 | 0 | 2629 | ✅ |  |
 | `sec5_16_fig_merkezi` | Fit | 12 | 1.6e-10 | 0 | 2629 | ✅ |  |
-| `ex5_29` | Fit | 8 | 2.2e-02 | 1.3e-05 | 2629 | ❌ | bandwidth: rdrobust 11.1.1 (Stata) / 2.1.1 (Python) pad the first pilot bandwidth (the range of each side) by 1 + sqrt(eps), so the farthest observation keeps a positive kernel weight; StatsPAI does not, and equals rdrobust 2.0.0 (h = 13.320048 vs 13.320403); with the padding StatsPAI gives Stata's numbers exactly; tau_bc is 0.0004, so the 3e-5 bandwidth gap shows as 2% |
-| `sec5_4_tab_hischshr1520m` | Fit | 8 | 9.7e-06 | 2.1e-06 | 2629 | ✅ |  |
-| `sec5_4_tab_i89` | Fit | 8 | 2.2e-08 | 9.3e-09 | 1908 | ✅ |  |
-| `sec5_4_tab_vshr_islam1994` | Fit | 8 | 3.2e-05 | 3.5e-06 | 2629 | ✅ |  |
-| `sec5_4_tab_partycount` | Fit | 8 | 7.0e-06 | 1.1e-06 | 2629 | ✅ |  |
-| `sec5_4_tab_lpop1994` | Fit | 8 | 2.2e-02 | 1.3e-05 | 2629 | ❌ | bandwidth: rdrobust 11.1.1 (Stata) / 2.1.1 (Python) pad the first pilot bandwidth (the range of each side) by 1 + sqrt(eps), so the farthest observation keeps a positive kernel weight; StatsPAI does not, and equals rdrobust 2.0.0 (h = 13.320048 vs 13.320403); with the padding StatsPAI gives Stata's numbers exactly; tau_bc is 0.0004, so the 3e-5 bandwidth gap shows as 2% |
-| `sec5_4_tab_merkezi` | Fit | 8 | 2.5e-05 | 5.0e-06 | 2629 | ✅ |  |
-| `sec5_4_tab_merkezp` | Fit | 8 | 1.1e-05 | 2.5e-06 | 2629 | ✅ |  |
-| `sec5_4_tab_subbuyuk` | Fit | 8 | 1.2e-05 | 2.8e-06 | 2629 | ✅ |  |
-| `sec5_4_tab_buyuk` | Fit | 8 | 8.1e-05 | 1.7e-05 | 2629 | ✅ |  |
-| `sec5_4_cer_hischshr1520m` | Fit | 8 | 4.4e-06 | 2.4e-06 | 2629 | ✅ |  |
-| `sec5_4_cer_i89` | Fit | 8 | 2.4e-08 | 6.2e-09 | 1908 | ✅ |  |
-| `sec5_4_cer_vshr_islam1994` | Fit | 8 | 1.4e-05 | 3.6e-06 | 2629 | ✅ |  |
-| `sec5_4_cer_partycount` | Fit | 8 | 2.2e-06 | 1.2e-06 | 2629 | ✅ |  |
-| `sec5_4_cer_lpop1994` | Fit | 8 | 2.8e-05 | 1.6e-05 | 2629 | ✅ |  |
-| `sec5_4_cer_merkezi` | Fit | 8 | 1.1e-05 | 5.9e-06 | 2629 | ✅ |  |
-| `sec5_4_cer_merkezp` | Fit | 8 | 6.1e-05 | 2.7e-06 | 2629 | ✅ |  |
-| `sec5_4_cer_subbuyuk` | Fit | 8 | 5.6e-06 | 2.6e-06 | 2629 | ✅ |  |
-| `sec5_4_cer_buyuk` | Fit | 8 | 8.2e-05 | 2.4e-05 | 2629 | ✅ |  |
-| `ex5_30` | Fit | 6 | 1.4e-04 | 0 | 633 | ⚠️ | the rdrobust bandwidth of ex5_29 |
+| `ex5_29` | Fit | 8 | 2.1e-09 | 1.3e-12 | 2629 | ✅ |  |
+| `sec5_4_tab_hischshr1520m` | Fit | 8 | 1.0e-13 | 3.5e-14 | 2629 | ✅ |  |
+| `sec5_4_tab_i89` | Fit | 8 | 3.1e-13 | 1.3e-13 | 1908 | ✅ |  |
+| `sec5_4_tab_vshr_islam1994` | Fit | 8 | 9.1e-12 | 9.8e-13 | 2629 | ✅ |  |
+| `sec5_4_tab_partycount` | Fit | 8 | 9.5e-14 | 5.1e-15 | 2629 | ✅ |  |
+| `sec5_4_tab_lpop1994` | Fit | 8 | 2.1e-09 | 1.3e-12 | 2629 | ✅ |  |
+| `sec5_4_tab_merkezi` | Fit | 8 | 2.9e-12 | 6.1e-13 | 2629 | ✅ |  |
+| `sec5_4_tab_merkezp` | Fit | 8 | 1.9e-13 | 4.1e-14 | 2629 | ✅ |  |
+| `sec5_4_tab_subbuyuk` | Fit | 8 | 1.2e-13 | 2.6e-14 | 2629 | ✅ |  |
+| `sec5_4_tab_buyuk` | Fit | 8 | 1.0e-12 | 2.1e-13 | 2629 | ✅ |  |
+| `sec5_4_cer_hischshr1520m` | Fit | 8 | 1.1e-13 | 4.0e-14 | 2629 | ✅ |  |
+| `sec5_4_cer_i89` | Fit | 8 | 3.4e-13 | 8.9e-14 | 1908 | ✅ |  |
+| `sec5_4_cer_vshr_islam1994` | Fit | 8 | 4.1e-12 | 1.0e-12 | 2629 | ✅ |  |
+| `sec5_4_cer_partycount` | Fit | 8 | 2.7e-14 | 3.3e-15 | 2629 | ✅ |  |
+| `sec5_4_cer_lpop1994` | Fit | 8 | 2.7e-12 | 1.6e-12 | 2629 | ✅ |  |
+| `sec5_4_cer_merkezi` | Fit | 8 | 1.4e-12 | 7.1e-13 | 2629 | ✅ |  |
+| `sec5_4_cer_merkezp` | Fit | 8 | 1.1e-12 | 4.8e-14 | 2629 | ✅ |  |
+| `sec5_4_cer_subbuyuk` | Fit | 8 | 6.3e-14 | 2.9e-14 | 2629 | ✅ |  |
+| `sec5_4_cer_buyuk` | Fit | 8 | 1.0e-12 | 3.0e-13 | 2629 | ✅ |  |
+| `ex5_30` | Fit | 6 | 4.0e-09 | 0 | 633 | ✅ |  |
 | `sec5_17_fig_lpop1994` | Fit | 6 | 4.1e-09 | 0 | 633 | ✅ |  |
 | `sec5_17_fig_partycount` | Fit | 6 | 3.1e-09 | 0 | 596 | ✅ |  |
 | `sec5_17_fig_vshr_islam1994` | Fit | 6 | 5.2e-10 | 0 | 668 | ✅ |  |
 | `sec5_17_fig_i89` | Fit | 6 | 5.7e-09 | 0 | 418 | ✅ |  |
 | `ex5_31` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex5_32` | Fit | 8 | 5.6e-09 | 3.1e-10 |  | ✅ |  |
-| `ex5_33` | Fit | 8 | 7.4e-09 | 3.9e-10 | 315 | ✅ |  |
-| `sec5_5_tab_cm3` | Fit | 8 | 2.8e-09 | 3.1e-10 | 2314 | ✅ |  |
-| `sec5_5_tab_cm2` | Fit | 8 | 1.8e-08 | 4.1e-11 | 2314 | ✅ |  |
-| `sec5_5_tab_cm1` | Fit | 8 | 9.0e-09 | 5.9e-12 | 2314 | ✅ |  |
-| `sec5_5_tab_c0` | Fit | 8 | 6.5e-07 | 2.5e-07 | 2629 | ✅ |  |
-| `sec5_5_tab_c1` | Fit | 8 | 7.4e-09 | 3.9e-10 | 315 | ✅ |  |
-| `sec5_5_tab_c2` | Fit | 8 | 3.9e-09 | 1.1e-10 | 315 | ✅ |  |
-| `sec5_5_tab_c3` | Fit | 8 | 1.4e-08 | 3.0e-09 | 315 | ✅ |  |
-| `ex5_34` | Fit | 8 | 1.8e-06 | 8.5e-07 | 2616 | ✅ |  |
-| `sec5_6_tab_d0` | Fit | 8 | 6.5e-07 | 2.5e-07 | 2629 | ✅ |  |
-| `sec5_6_tab_d1` | Fit | 8 | 7.7e-07 | 2.8e-07 | 2627 | ✅ |  |
-| `sec5_6_tab_d2` | Fit | 8 | 4.7e-07 | 2.1e-07 | 2620 | ✅ |  |
-| `sec5_6_tab_d3` | Fit | 8 | 1.8e-06 | 8.5e-07 | 2616 | ✅ |  |
-| `sec5_6_tab_d4` | Fit | 8 | 6.9e-07 | 2.7e-07 | 2611 | ✅ |  |
-| `sec5_6_tab_d5` | Fit | 8 | 9.8e-07 | 4.5e-07 | 2602 | ✅ |  |
+| `ex5_33` | Fit | 8 | 6.7e-13 | 2.5e-14 | 315 | ✅ |  |
+| `sec5_5_tab_cm3` | Fit | 8 | 2.4e-13 | 6.5e-14 | 2314 | ✅ |  |
+| `sec5_5_tab_cm2` | Fit | 8 | 5.8e-12 | 8.9e-15 | 2314 | ✅ |  |
+| `sec5_5_tab_cm1` | Fit | 8 | 2.7e-11 | 1.8e-14 | 2314 | ✅ |  |
+| `sec5_5_tab_c0` | Fit | 8 | 1.8e-12 | 6.9e-13 | 2629 | ✅ |  |
+| `sec5_5_tab_c1` | Fit | 8 | 6.7e-13 | 2.5e-14 | 315 | ✅ |  |
+| `sec5_5_tab_c2` | Fit | 8 | 1.3e-12 | 3.8e-14 | 315 | ✅ |  |
+| `sec5_5_tab_c3` | Fit | 8 | 5.7e-13 | 1.3e-13 | 315 | ✅ |  |
+| `ex5_34` | Fit | 8 | 8.5e-13 | 4.1e-13 | 2616 | ✅ |  |
+| `sec5_6_tab_d0` | Fit | 8 | 1.8e-12 | 6.9e-13 | 2629 | ✅ |  |
+| `sec5_6_tab_d1` | Fit | 8 | 9.4e-13 | 3.5e-13 | 2627 | ✅ |  |
+| `sec5_6_tab_d2` | Fit | 8 | 4.9e-13 | 2.2e-13 | 2620 | ✅ |  |
+| `sec5_6_tab_d3` | Fit | 8 | 8.5e-13 | 4.1e-13 | 2616 | ✅ |  |
+| `sec5_6_tab_d4` | Fit | 8 | 1.3e-12 | 5.4e-13 | 2611 | ✅ |  |
+| `sec5_6_tab_d5` | Fit | 8 | 6.7e-13 | 3.1e-13 | 2602 | ✅ |  |
 | `sec5_22_fig_h1` | Fit | 8 | 3.7e-14 | 1.2e-14 | 2629 | ✅ |  |
 | `sec5_22_fig_h2` | Fit | 8 | 1.3e-14 | 1.3e-14 | 2629 | ✅ |  |
 | `sec5_22_fig_h3` | Fit | 8 | 1.4e-13 | 1.9e-14 | 2629 | ✅ |  |
@@ -137,17 +137,17 @@ relative differences over the terms of the example (constant included).
 | `ex6_12` | Fit | 8 | 6.7e-14 | 8.6e-14 | 1297 | ✅ |  |
 | `ex6_13` | Fit | 8 | 1.2e-13 | 2.9e-14 | 1297 | ✅ |  |
 | `ex6_14` | Fit | 8 | 1.8e-13 | 1.3e-13 | 1297 | ✅ |  |
-| `ex6_15` | Fit | 4 | 5.5e-08 | 0 | 1297 | ✅ |  |
-| `ex6_16` | Fit | 4 | 3.7e-07 | 0 | 1297 | ✅ |  |
-| `ex6_17` | Fit | 8 | 5.5e-08 | 2.4e-08 | 1297 | ✅ |  |
-| `ex6_18` | Fit | 8 | 5.5e-08 | 2.4e-08 | 1297 | ✅ |  |
-| `ex6_22` | Fit | 8 | 5.5e-08 | 2.4e-08 | 1297 | ✅ |  |
-| `ex6_19` | Fit | 6 | 7.9e-08 | 0 | 683 | ✅ |  |
+| `ex6_15` | Fit | 4 | 8.9e-13 | 0 | 1297 | ✅ |  |
+| `ex6_16` | Fit | 4 | 2.4e-12 | 0 | 1297 | ✅ |  |
+| `ex6_17` | Fit | 8 | 8.9e-13 | 3.9e-13 | 1297 | ✅ |  |
+| `ex6_18` | Fit | 8 | 8.9e-13 | 3.9e-13 | 1297 | ✅ |  |
+| `ex6_22` | Fit | 8 | 8.9e-13 | 3.9e-13 | 1297 | ✅ |  |
+| `ex6_19` | Fit | 6 | 8.0e-10 | 0 | 683 | ✅ |  |
 | `ex6_20` | Fit | 8 | 8.9e-13 | 1.3e-13 | 1297 | ✅ |  |
-| `ex6_23` | Fit | 8 | 5.5e-08 | 2.2e-08 | 1297 | ✅ |  |
-| `ex6_24` | Fit | 40 | 5.5e-07 | 0 | 1297 | ✅ |  |
-| `ex6_25` | Fit | 4 | 8.1e-08 | 0 | 1205 | ✅ |  |
-| `ex6_26` | Fit | 8 | 8.1e-08 | 3.7e-08 | 1205 | ✅ |  |
+| `ex6_23` | Fit | 8 | 8.9e-13 | 3.7e-13 | 1297 | ✅ |  |
+| `ex6_24` | Fit | 40 | 2.4e-12 | 0 | 1297 | ✅ |  |
+| `ex6_25` | Fit | 4 | 1.2e-12 | 0 | 1205 | ✅ |  |
+| `ex6_26` | Fit | 8 | 1.2e-12 | 5.3e-13 | 1205 | ✅ |  |
 | `sec6_16_fig_presdemvoteshlag1` | Fit | 12 | 3.7e-10 | 0 | 1387 | ✅ |  |
 | `sec6_16_fig_demvoteshlag1` | Fit | 12 | 2.9e-10 | 0 | 1349 | ✅ |  |
 | `sec6_16_fig_demvoteshlag2` | Fit | 12 | 5.6e-10 | 0 | 1308 | ✅ |  |
@@ -156,27 +156,27 @@ relative differences over the terms of the example (constant included).
 | `sec6_16_fig_dmidterm` | Fit | 12 | 2.3e-10 | 0 | 1390 | ✅ |  |
 | `sec6_16_fig_dpresdem` | Fit | 12 | 2.5e-10 | 0 | 1390 | ✅ |  |
 | `sec6_16_fig_dopen` | Fit | 12 | 1.2e-10 | 0 | 1380 | ✅ |  |
-| `ex6_29` | Fit | 8 | 2.7e-07 | 1.1e-07 | 1349 | ✅ |  |
-| `sec6_4_tab_presdemvoteshlag1` | Fit | 8 | 9.1e-08 | 3.4e-08 | 1387 | ✅ |  |
-| `sec6_4_cer_presdemvoteshlag1` | Fit | 8 | 3.5e-07 | 3.7e-08 | 1387 | ✅ |  |
-| `sec6_4_tab_demvoteshlag1` | Fit | 8 | 2.7e-07 | 1.1e-07 | 1349 | ✅ |  |
-| `sec6_4_cer_demvoteshlag1` | Fit | 8 | 2.7e-07 | 8.3e-08 | 1349 | ✅ |  |
-| `sec6_4_tab_demvoteshlag2` | Fit | 8 | 2.7e-08 | 9.1e-09 | 1308 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1308 here); with type 2 StatsPAI gives Stata's numbers exactly |
-| `sec6_4_cer_demvoteshlag2` | Fit | 8 | 2.6e-08 | 7.2e-09 | 1308 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1308 here); with type 2 StatsPAI gives Stata's numbers exactly |
-| `sec6_4_tab_demwinprv1` | Fit | 8 | 2.2e-08 | 9.9e-09 | 1349 | ✅ |  |
-| `sec6_4_cer_demwinprv1` | Fit | 8 | 5.8e-08 | 1.0e-08 | 1349 | ✅ |  |
-| `sec6_4_tab_demwinprv2` | Fit | 8 | 6.8e-08 | 2.2e-08 | 1308 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1308 here); with type 2 StatsPAI gives Stata's numbers exactly |
-| `sec6_4_cer_demwinprv2` | Fit | 8 | 1.1e-07 | 1.9e-08 | 1308 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1308 here); with type 2 StatsPAI gives Stata's numbers exactly |
-| `sec6_4_tab_dmidterm` | Fit | 8 | 3.9e-07 | 1.2e-07 | 1390 | ✅ |  |
-| `sec6_4_cer_dmidterm` | Fit | 8 | 3.9e-07 | 1.0e-07 | 1390 | ✅ |  |
-| `sec6_4_tab_dpresdem` | Fit | 8 | 1.3e-08 | 6.3e-09 | 1390 | ✅ |  |
-| `sec6_4_cer_dpresdem` | Fit | 8 | 2.3e-08 | 6.2e-09 | 1390 | ✅ |  |
-| `sec6_4_tab_dopen` | Fit | 8 | 1.4e-08 | 5.4e-09 | 1380 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1380 here); with type 2 StatsPAI gives Stata's numbers exactly |
-| `sec6_4_cer_dopen` | Fit | 8 | 1.4e-08 | 4.7e-09 | 1380 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1380 here); with type 2 StatsPAI gives Stata's numbers exactly |
-| `ex6_30` | Fit | 6 | 3.2e-06 | 0 | 762 | ✅ |  |
+| `ex6_29` | Fit | 8 | 3.1e-12 | 1.2e-12 | 1349 | ✅ |  |
+| `sec6_4_tab_presdemvoteshlag1` | Fit | 8 | 1.0e-12 | 3.8e-13 | 1387 | ✅ |  |
+| `sec6_4_cer_presdemvoteshlag1` | Fit | 8 | 4.0e-12 | 4.1e-13 | 1387 | ✅ |  |
+| `sec6_4_tab_demvoteshlag1` | Fit | 8 | 3.1e-12 | 1.2e-12 | 1349 | ✅ |  |
+| `sec6_4_cer_demvoteshlag1` | Fit | 8 | 3.1e-12 | 9.3e-13 | 1349 | ✅ |  |
+| `sec6_4_tab_demvoteshlag2` | Fit | 8 | 1.2e-12 | 3.1e-13 | 1308 | ✅ |  |
+| `sec6_4_cer_demvoteshlag2` | Fit | 8 | 9.2e-13 | 2.4e-13 | 1308 | ✅ |  |
+| `sec6_4_tab_demwinprv1` | Fit | 8 | 3.4e-13 | 1.5e-13 | 1349 | ✅ |  |
+| `sec6_4_cer_demwinprv1` | Fit | 8 | 9.0e-13 | 1.6e-13 | 1349 | ✅ |  |
+| `sec6_4_tab_demwinprv2` | Fit | 8 | 1.7e-13 | 4.3e-14 | 1308 | ✅ |  |
+| `sec6_4_cer_demwinprv2` | Fit | 8 | 3.3e-13 | 3.7e-14 | 1308 | ✅ |  |
+| `sec6_4_tab_dmidterm` | Fit | 8 | 3.7e-13 | 1.1e-13 | 1390 | ✅ |  |
+| `sec6_4_cer_dmidterm` | Fit | 8 | 3.7e-13 | 9.6e-14 | 1390 | ✅ |  |
+| `sec6_4_tab_dpresdem` | Fit | 8 | 8.9e-13 | 4.1e-13 | 1390 | ✅ |  |
+| `sec6_4_cer_dpresdem` | Fit | 8 | 1.5e-12 | 4.1e-13 | 1390 | ✅ |  |
+| `sec6_4_tab_dopen` | Fit | 8 | 4.2e-13 | 1.6e-13 | 1380 | ✅ |  |
+| `sec6_4_cer_dopen` | Fit | 8 | 4.2e-13 | 1.4e-13 | 1380 | ✅ |  |
+| `ex6_30` | Fit | 6 | 1.5e-08 | 0 | 762 | ✅ |  |
 | `sec6_17_fig_presdemvoteshlag1` | Fit | 6 | 1.8e-09 | 0 | 732 | ✅ |  |
 | `sec6_17_fig_demvoteshlag1` | Fit | 6 | 1.8e-08 | 0 | 762 | ✅ |  |
-| `sec6_17_fig_demvoteshlag2` | Fit | 6 | 1.1e-09 | 0 | 639 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1308 here); with type 2 StatsPAI gives Stata's numbers exactly (the rdplot window is the rdrobust bandwidth) |
+| `sec6_17_fig_demvoteshlag2` | Fit | 6 | 1.1e-09 | 0 | 639 | ✅ |  |
 | `sec6_17_fig_demwinprv1` | Fit | 6 | 1.0e-09 | 0 | 766 | ✅ |  |
 | `sec6_17_fig_demwinprv2` | Fit | 6 | 1.1e-10 | 0 | 808 | ✅ |  |
 | `sec6_17_fig_dmidterm` | Fit | 6 | 1.2e-09 | 0 | 845 | ✅ |  |
@@ -184,31 +184,31 @@ relative differences over the terms of the example (constant included).
 | `sec6_17_fig_dopen` | Fit | 6 | 5.0e-09 | 0 | 777 | ✅ |  |
 | `ex6_31` | scalar | 1 | 8.4e-16 |  |  | ✅ |  |
 | `ex6_32` | Fit | 8 | 6.1e-11 | 2.6e-12 |  | ✅ |  |
-| `ex6_33` | Fit | 8 | 2.2e-10 | 2.0e-11 | 702 | ✅ |  |
-| `sec6_5_tab_cm3` | Fit | 8 | 7.7e-09 | 3.9e-10 | 595 | ✅ |  |
-| `sec6_5_tab_cm2` | Fit | 8 | 2.2e-10 | 7.9e-12 | 595 | ✅ |  |
-| `sec6_5_tab_cm1` | Fit | 8 | 7.6e-10 | 4.0e-11 | 595 | ✅ |  |
-| `sec6_5_tab_c0` | Fit | 8 | 5.5e-08 | 2.4e-08 | 1297 | ✅ |  |
-| `sec6_5_tab_c1` | Fit | 8 | 2.2e-10 | 2.0e-11 | 702 | ✅ |  |
-| `sec6_5_tab_c2` | Fit | 8 | 1.8e-09 | 2.9e-10 | 702 | ✅ |  |
-| `sec6_5_tab_c3` | Fit | 8 | 1.4e-10 | 8.5e-12 | 702 | ✅ |  |
-| `ex6_34` | Fit | 8 | 6.2e-08 | 2.9e-08 | 1288 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1288 here); with type 2 StatsPAI gives Stata's numbers exactly |
-| `sec6_6_tab_d0` | Fit | 8 | 5.5e-08 | 2.4e-08 | 1297 | ✅ |  |
+| `ex6_33` | Fit | 8 | 8.2e-14 | 1.4e-14 | 702 | ✅ |  |
+| `sec6_5_tab_cm3` | Fit | 8 | 2.9e-13 | 8.7e-15 | 595 | ✅ |  |
+| `sec6_5_tab_cm2` | Fit | 8 | 1.7e-13 | 1.3e-14 | 595 | ✅ |  |
+| `sec6_5_tab_cm1` | Fit | 8 | 5.6e-14 | 6.5e-15 | 595 | ✅ |  |
+| `sec6_5_tab_c0` | Fit | 8 | 8.9e-13 | 3.9e-13 | 1297 | ✅ |  |
+| `sec6_5_tab_c1` | Fit | 8 | 8.2e-14 | 1.4e-14 | 702 | ✅ |  |
+| `sec6_5_tab_c2` | Fit | 8 | 7.8e-14 | 5.4e-14 | 702 | ✅ |  |
+| `sec6_5_tab_c3` | Fit | 8 | 3.6e-14 | 1.6e-14 | 702 | ✅ |  |
+| `ex6_34` | Fit | 8 | 1.1e-12 | 5.1e-13 | 1288 | ✅ |  |
+| `sec6_6_tab_d0` | Fit | 8 | 8.9e-13 | 3.9e-13 | 1297 | ✅ |  |
 | `sec6_6_tab_d0_nl` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec6_6_tab_d0_nr` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec6_6_tab_d1` | Fit | 8 | 5.5e-08 | 2.4e-08 | 1293 | ✅ |  |
+| `sec6_6_tab_d1` | Fit | 8 | 1.2e-12 | 5.3e-13 | 1293 | ✅ |  |
 | `sec6_6_tab_d1_nl` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec6_6_tab_d1_nr` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec6_6_tab_d2` | Fit | 8 | 7.2e-08 | 3.2e-08 | 1290 | ✅ |  |
+| `sec6_6_tab_d2` | Fit | 8 | 1.5e-12 | 6.7e-13 | 1290 | ✅ |  |
 | `sec6_6_tab_d2_nl` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec6_6_tab_d2_nr` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec6_6_tab_d3` | Fit | 8 | 6.2e-08 | 2.9e-08 | 1288 | ✅ | pilot bandwidth: StatsPAI takes the IQR with type-1 quantiles (inverted_cdf), rdrobust with type 2 (quantile_type2: the mean of two order statistics when N/4 is an integer, as N = 1288 here); with type 2 StatsPAI gives Stata's numbers exactly |
+| `sec6_6_tab_d3` | Fit | 8 | 1.1e-12 | 5.1e-13 | 1288 | ✅ |  |
 | `sec6_6_tab_d3_nl` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec6_6_tab_d3_nr` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec6_6_tab_d4` | Fit | 8 | 9.0e-08 | 3.7e-08 | 1282 | ✅ |  |
+| `sec6_6_tab_d4` | Fit | 8 | 2.1e-12 | 8.6e-13 | 1282 | ✅ |  |
 | `sec6_6_tab_d4_nl` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec6_6_tab_d4_nr` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec6_6_tab_d5` | Fit | 8 | 4.4e-08 | 1.8e-08 | 1274 | ✅ |  |
+| `sec6_6_tab_d5` | Fit | 8 | 1.3e-12 | 5.1e-13 | 1274 | ✅ |  |
 | `sec6_6_tab_d5_nl` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec6_6_tab_d5_nr` | scalar | 1 | 0 |  |  | ✅ |  |
 
@@ -218,7 +218,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec12_0_tab` | Fit | 77 | 0 | 2.0e-16 |  | ✅ |  |
 | `sec12_4_fig` | Fit | 10 | 6.6e-12 | 0 | 1297 | ✅ |  |
-| `ex12_1` | Fit | 8 | 5.5e-08 | 2.4e-08 | 1297 | ✅ |  |
+| `ex12_1` | Fit | 8 | 8.9e-13 | 3.9e-13 | 1297 | ✅ |  |
 | `ex12_2_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
 | `ex12_2` | Fit | 4 | 2.7e-12 | 0 |  | ✅ |  |
 | `ex12_3_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
@@ -281,50 +281,50 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec13_0_tab` | Fit | 63 | 0 | 1.8e-16 |  | ✅ |  |
 | `sec13_8_fig` | Fit | 12 | 1.3e-10 | 0 | 23132 | ✅ |  |
-| `ex13_8` | Fit | 8 | 7.6e-04 | 6.7e-05 | 23132 | ⚠️ | mass points: StatsPAI equals rdrobust 2.0.0 to 1e-10; rdrobust 2.1.1 / Stata 11.1.1 select a slightly different bandwidth (stdvars now on by default; bwcheck floor and pilot padded by 1 + sqrt(eps)) |
-| `ex13_9` | Fit | 8 | 5.8e-06 | 6.8e-05 | 23132 | ✅ |  |
+| `ex13_8` | Fit | 8 | 4.2e-06 | 2.1e-06 | 23132 | ✅ |  |
+| `ex13_9` | Fit | 8 | 9.9e-06 | 5.0e-06 | 23132 | ✅ |  |
 | `sec13_9_fig` | Fit | 10 | 5.5e-11 | 0 | 23132 | ✅ |  |
-| `ex13_10` | Fit | 8 | 5.8e-06 | 2.7e-05 | 23132 | ✅ |  |
-| `ex13_11` | Fit | 30 | 3.4e-15 | 0 |  | ✅ | window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal1` | Monte Carlo | 1 | 6.3e-02 |  |  | ❌ | StatsPAI 0.207 vs Stata 0.27; |Δ| 0.063 vs 3 MC s.e. 0.0572 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal2` | Monte Carlo | 1 | 2.6e-01 |  |  | ❌ | StatsPAI 0.447 vs Stata 0.188; |Δ| 0.259 vs 3 MC s.e. 0.0625 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal3` | Monte Carlo | 1 | 6.0e-02 |  |  | 🎲 | StatsPAI 0.344 vs Stata 0.404; |Δ| 0.06 vs 3 MC s.e. 0.0649 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal4` | Monte Carlo | 1 | 7.0e-02 |  |  | ❌ | StatsPAI 0.284 vs Stata 0.354; |Δ| 0.07 vs 3 MC s.e. 0.0625 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal5` | Monte Carlo | 1 | 8.9e-02 |  |  | ❌ | StatsPAI 0.365 vs Stata 0.454; |Δ| 0.089 vs 3 MC s.e. 0.066 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal6` | Monte Carlo | 1 | 1.7e-02 |  |  | 🎲 | StatsPAI 0.207 vs Stata 0.224; |Δ| 0.017 vs 3 MC s.e. 0.0552 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal7` | Monte Carlo | 1 | 4.6e-02 |  |  | 🎲 | StatsPAI 0.116 vs Stata 0.162; |Δ| 0.046 vs 3 MC s.e. 0.0464 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal8` | Monte Carlo | 1 | 1.4e-02 |  |  | 🎲 | StatsPAI 0.576 vs Stata 0.562; |Δ| 0.014 vs 3 MC s.e. 0.0664 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal9` | Monte Carlo | 1 | 7.7e-02 |  |  | ❌ | StatsPAI 0.373 vs Stata 0.45; |Δ| 0.077 vs 3 MC s.e. 0.066 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_bal10` | Monte Carlo | 1 | 8.0e-03 |  |  | 🎲 | StatsPAI 0.258 vs Stata 0.266; |Δ| 0.008 vs 3 MC s.e. 0.059 (R = 1000); window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
-| `ex13_11_w` | scalar | 1 | 4.6e-01 |  |  | ❌ | window list: rdlocrand (Stata, R, Python 3.0) grows windows one group of tied scores at a time and overshoots by a group (first window 0.0400006, 14 obs left); sp.rdwinselect takes the smallest window with 10 obs per side (0.04, 11 obs), so the windows, counts and balance tests differ |
+| `ex13_10` | Fit | 8 | 9.9e-06 | 4.7e-06 | 23132 | ✅ |  |
+| `ex13_11` | Fit | 30 | 3.4e-15 | 0 |  | ✅ |  |
+| `ex13_11_bal1` | Monte Carlo | 1 | 6.3e-02 |  |  | ❌ | StatsPAI 0.207 vs Stata 0.27; |Δ| 0.063 vs 3 MC s.e. 0.0572 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_bal2` | Monte Carlo | 1 | 2.6e-01 |  |  | ❌ | StatsPAI 0.447 vs Stata 0.188; |Δ| 0.259 vs 3 MC s.e. 0.0625 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12); window 2: StatsPAI 0.447 (icfes_urm), Stata 0.188 |
+| `ex13_11_bal3` | Monte Carlo | 1 | 6.0e-02 |  |  | 🎲 | StatsPAI 0.344 vs Stata 0.404; |Δ| 0.06 vs 3 MC s.e. 0.0649 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_bal4` | Monte Carlo | 1 | 7.0e-02 |  |  | ❌ | StatsPAI 0.284 vs Stata 0.354; |Δ| 0.07 vs 3 MC s.e. 0.0625 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_bal5` | Monte Carlo | 1 | 8.9e-02 |  |  | ❌ | StatsPAI 0.365 vs Stata 0.454; |Δ| 0.089 vs 3 MC s.e. 0.066 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_bal6` | Monte Carlo | 1 | 1.7e-02 |  |  | 🎲 | StatsPAI 0.207 vs Stata 0.224; |Δ| 0.017 vs 3 MC s.e. 0.0552 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_bal7` | Monte Carlo | 1 | 4.6e-02 |  |  | 🎲 | StatsPAI 0.116 vs Stata 0.162; |Δ| 0.046 vs 3 MC s.e. 0.0464 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_bal8` | Monte Carlo | 1 | 1.4e-02 |  |  | 🎲 | StatsPAI 0.576 vs Stata 0.562; |Δ| 0.014 vs 3 MC s.e. 0.0664 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_bal9` | Monte Carlo | 1 | 7.7e-02 |  |  | ❌ | StatsPAI 0.373 vs Stata 0.45; |Δ| 0.077 vs 3 MC s.e. 0.066 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_bal10` | Monte Carlo | 1 | 8.0e-03 |  |  | 🎲 | StatsPAI 0.258 vs Stata 0.266; |Δ| 0.008 vs 3 MC s.e. 0.059 (R = 1000); randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12) |
+| `ex13_11_w` | scalar | 1 | 4.6e-01 |  |  | ❌ | the recommended window is the last before a balance p-value below 0.15: window 7 has StatsPAI p = 0.116, Stata 0.162 (the p-value definition above and Monte Carlo), so StatsPAI recommends 0.130 and Stata 0.240 |
 | `ex13_12_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
 | `ex13_12` | Fit | 4 | 1.6e-15 | 0 |  | ✅ |  |
 | `ex13_13_rp` | Monte Carlo | 1 | 2.3e-02 |  |  | 🎲 | StatsPAI 0.059 vs Stata 0.082; |Δ| 0.023 vs 3 MC s.e. 0.0343 (R = 1000) |
 | `ex13_13` | Fit | 4 | 2.0e-15 | 0 |  | ✅ |  |
 | `ex13_14` | scalar | 1 | 3.7e-16 |  |  | ✅ |  |
-| `ex13_14_asy` | scalar | 1 | 4.4e-02 |  |  | ❌ | 2SLS standard error: Stata's rdrandinf (and Python rdlocrand) use HC0 (ivregress, robust), R's rdlocrand and StatsPAI HC1; sp.iv(robust='hc0') reproduces Stata's p = 0.036737 |
+| `ex13_14_asy` | scalar | 1 | 7.0e-15 |  |  | ✅ |  |
 | `ex13_15` | Fit | 8 | 5.3e-10 | 5.2e-11 |  | ✅ |  |
 | `ex13_15_bino` | scalar | 1 | 1.9e-16 |  |  | ✅ |  |
-| `ex13_16` | Fit | 8 | 9.0e-05 | 2.3e-04 | 23132 | ⚠️ | mass points: StatsPAI equals rdrobust 2.0.0 to 1e-10; rdrobust 2.1.1 / Stata 11.1.1 select a slightly different bandwidth (stdvars now on by default; bwcheck floor and pilot padded by 1 + sqrt(eps)) |
+| `ex13_16` | Fit | 8 | 4.5e-06 | 1.7e-06 | 23132 | ✅ |  |
 | `ex13_17_rp` | Monte Carlo | 1 | 1.7e-02 |  |  | 🎲 | StatsPAI 0.197 vs Stata 0.214; |Δ| 0.017 vs 3 MC s.e. 0.0542 (R = 1000) |
 | `ex13_17` | Fit | 4 | 5.5e-16 | 0 |  | ✅ |  |
-| `sec13_4_tab_icfes_female` | Fit | 8 | 9.0e-05 | 2.3e-04 | 23132 | ⚠️ | mass points: StatsPAI equals rdrobust 2.0.0 to 1e-10; rdrobust 2.1.1 / Stata 11.1.1 select a slightly different bandwidth (stdvars now on by default; bwcheck floor and pilot padded by 1 + sqrt(eps)) |
+| `sec13_4_tab_icfes_female` | Fit | 8 | 4.5e-06 | 1.7e-06 | 23132 | ✅ |  |
 | `sec13_5_tab_icfes_female_t` | scalar | 1 | 1.6e-16 |  |  | ✅ |  |
 | `sec13_5_tab_icfes_female_rp` | Monte Carlo | 1 | 1.7e-02 |  |  | 🎲 | StatsPAI 0.197 vs Stata 0.214; |Δ| 0.017 vs 3 MC s.e. 0.0542 (R = 1000) |
 | `sec13_5_tab_icfes_female` | Fit | 4 | 5.5e-16 | 0 |  | ✅ |  |
-| `sec13_4_tab_icfes_age` | Fit | 8 | 1.0e-05 | 8.4e-06 | 23072 | ✅ |  |
+| `sec13_4_tab_icfes_age` | Fit | 8 | 7.3e-06 | 9.3e-07 | 23072 | ✅ |  |
 | `sec13_5_tab_icfes_age_t` | scalar | 1 | 7.5e-15 |  |  | ✅ |  |
 | `sec13_5_tab_icfes_age_rp` | Monte Carlo | 1 | 2.0e-02 |  |  | 🎲 | StatsPAI 0.576 vs Stata 0.556; |Δ| 0.02 vs 3 MC s.e. 0.0665 (R = 1000) |
 | `sec13_5_tab_icfes_age` | Fit | 4 | 8.1e-16 | 0 |  | ✅ |  |
-| `sec13_4_tab_icfes_urm` | Fit | 8 | 3.4e-05 | 2.2e-05 | 23132 | ✅ |  |
+| `sec13_4_tab_icfes_urm` | Fit | 8 | 1.3e-05 | 2.3e-06 | 23132 | ✅ |  |
 | `sec13_5_tab_icfes_urm_t` | scalar | 1 | 9.3e-15 |  |  | ✅ |  |
 | `sec13_5_tab_icfes_urm_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 1 vs Stata 1; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
 | `sec13_5_tab_icfes_urm` | Fit | 4 | 8.1e-15 | 0 |  | ✅ |  |
-| `sec13_4_tab_icfes_stratum` | Fit | 8 | 4.3e-05 | 1.0e-04 | 23073 | ⚠️ | mass points: StatsPAI equals rdrobust 2.0.0 to 1e-10; rdrobust 2.1.1 / Stata 11.1.1 select a slightly different bandwidth (stdvars now on by default; bwcheck floor and pilot padded by 1 + sqrt(eps)) |
+| `sec13_4_tab_icfes_stratum` | Fit | 8 | 5.0e-06 | 2.3e-06 | 23073 | ✅ |  |
 | `sec13_5_tab_icfes_stratum_t` | scalar | 1 | 5.7e-15 |  |  | ✅ |  |
 | `sec13_5_tab_icfes_stratum_rp` | Monte Carlo | 1 | 1.2e-02 |  |  | 🎲 | StatsPAI 0.654 vs Stata 0.666; |Δ| 0.012 vs 3 MC s.e. 0.0636 (R = 1000) |
 | `sec13_5_tab_icfes_stratum` | Fit | 4 | 2.3e-15 | 0 |  | ✅ |  |
-| `sec13_4_tab_icfes_famsize` | Fit | 8 | 4.4e-05 | 5.4e-05 | 23073 | ✅ |  |
+| `sec13_4_tab_icfes_famsize` | Fit | 8 | 3.6e-06 | 1.3e-06 | 23073 | ✅ |  |
 | `sec13_5_tab_icfes_famsize_t` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
 | `sec13_5_tab_icfes_famsize_rp` | Monte Carlo | 1 | 1.4e-02 |  |  | 🎲 | StatsPAI 0.886 vs Stata 0.9; |Δ| 0.014 vs 3 MC s.e. 0.0415 (R = 1000) |
 | `sec13_5_tab_icfes_famsize` | Fit | 4 | 3.3e-15 | 0 |  | ✅ |  |
@@ -340,18 +340,18 @@ relative differences over the terms of the example (constant included).
 | `sec14_6_tab_campus2` | Fit | 7 | 0 | 0 |  | ✅ |  |
 | `sec14_6_tab_campus3` | Fit | 7 | 0 | 0 |  | ✅ |  |
 | `ex14_20` | Fit | 8 | 4.2e-08 | 4.8e-09 |  | ✅ |  |
-| `ex14_20_cov` | Fit | 8 | 8.1e-08 | 2.6e-08 | 40582 | ✅ |  |
+| `ex14_20_cov` | Fit | 8 | 1.2e-10 | 3.7e-11 | 40582 | ✅ |  |
 | `ex14_20_plot` | Fit | 12 | 3.5e-09 | 0 | 40582 | ✅ |  |
-| `sec14_7_tab_hsgrade_pct` | Fit | 8 | 8.1e-08 | 2.6e-08 | 40582 | ✅ |  |
-| `sec14_7_tab_totcredits_year1` | Fit | 8 | 1.8e-07 | 1.3e-07 | 40582 | ✅ |  |
-| `sec14_7_tab_age_at_entry` | Fit | 8 | 5.1e-07 | 2.7e-08 | 40582 | ✅ |  |
-| `sec14_7_tab_male` | Fit | 8 | 1.7e-07 | 8.9e-08 | 40582 | ✅ |  |
-| `sec14_7_tab_bpl_north_america` | Fit | 8 | 2.1e-07 | 3.2e-08 | 40582 | ✅ |  |
+| `sec14_7_tab_hsgrade_pct` | Fit | 8 | 1.2e-10 | 3.7e-11 | 40582 | ✅ |  |
+| `sec14_7_tab_totcredits_year1` | Fit | 8 | 3.3e-10 | 2.3e-10 | 40582 | ✅ |  |
+| `sec14_7_tab_age_at_entry` | Fit | 8 | 5.0e-09 | 2.6e-10 | 40582 | ✅ |  |
+| `sec14_7_tab_male` | Fit | 8 | 4.7e-11 | 2.5e-11 | 40582 | ✅ |  |
+| `sec14_7_tab_bpl_north_america` | Fit | 8 | 2.7e-10 | 4.2e-11 | 40582 | ✅ |  |
 | `ex14_20_out` | Fit | 12 | 4.3e-09 | 0 | 40582 | ✅ |  |
 | `sec14_11_fig` | Fit | 12 | 4.3e-09 | 0 | 40582 | ✅ |  |
-| `ex14_21` | Fit | 8 | 9.1e-08 | 3.9e-08 | 40582 | ✅ |  |
-| `ex14_22` | Fit | 8 | 9.1e-08 | 3.9e-08 | 40582 | ✅ |  |
-| `ex14_23` | Fit | 8 | 9.3e-08 | 2.6e-08 | 40582 | ✅ |  |
+| `ex14_21` | Fit | 8 | 6.7e-11 | 2.9e-11 | 40582 | ✅ |  |
+| `ex14_22` | Fit | 8 | 6.7e-11 | 2.9e-11 | 40582 | ✅ |  |
+| `ex14_23` | Fit | 8 | 8.5e-11 | 2.5e-11 | 40582 | ✅ |  |
 | `ex14_24` | Fit | 8 | 1.1e-07 | 2.5e-07 | 429 | ✅ |  |
 | `ex14_24_bin` | Fit | 3 | 4.6e-21 | 0 |  | ✅ |  |
 | `ex14_25` | scalar | 1 | 2.9e-20 |  |  | ✅ |  |
@@ -398,27 +398,27 @@ relative differences over the terms of the example (constant included).
 | `sec15_15_figb_nb2` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec15_15_figb_c3` | Fit | 6 | 2.6e-13 | 0 | 1841 | ✅ |  |
 | `sec15_15_figb_nb3` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex15_28` | Fit | 8 | 2.5e-05 | 5.1e-05 | 11238 | ✅ |  |
-| `ex15_29` | Fit | 20 | 7.8e-05 | 6.8e-05 |  | ✅ |  |
+| `ex15_28` | Fit | 8 | 5.6e-13 | 2.3e-13 | 11238 | ✅ |  |
+| `ex15_29` | Fit | 20 | 9.9e-06 | 4.2e-06 |  | ✅ |  |
 | `ex15_31_w1` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_31_w2` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_31_w3` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex15_31` | scalar | 1 | 9.7e-06 |  |  | ✅ |  |
-| `ex15_30` | Fit | 8 | 5.8e-06 | 6.8e-05 | 23132 | ✅ |  |
-| `ex15_32` | scalar | 1 | 1.0e-05 |  |  | ✅ |  |
-| `ex15_32_se` | scalar | 1 | 4.9e-05 |  |  | ✅ |  |
-| `ex15_32_p` | scalar | 1 | 2.8e-04 |  |  | ⚠️ | the p-value magnifies the 1e-5 differences of the cutoff-specific estimates (rdrobust 11.1.1 bandwidth changes, see ch05 and ch13) |
+| `ex15_31` | scalar | 1 | 3.6e-13 |  |  | ✅ |  |
+| `ex15_30` | Fit | 8 | 9.9e-06 | 5.0e-06 | 23132 | ✅ |  |
+| `ex15_32` | scalar | 1 | 8.9e-13 |  |  | ✅ |  |
+| `ex15_32_se` | scalar | 1 | 1.3e-12 |  |  | ✅ |  |
+| `ex15_32_p` | scalar | 1 | 2.7e-12 |  |  | ✅ |  |
 
 ## ch16_multi_score
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex16_33` | Fit | 12 | 1.4e-07 | 3.6e-07 |  | ✅ |  |
-| `ex16_34` | Fit | 8 | 6.4e-07 | 3.6e-07 | 363096 | ✅ |  |
-| `ex16_37` | Fit | 8 | 7.0e-09 | 2.1e-09 | 363096 | ✅ |  |
-| `ex16_38` | Fit | 16 | 1.4e-07 | 3.6e-07 |  | ✅ |  |
+| `ex16_33` | Fit | 12 | 1.4e-07 | 3.7e-07 |  | ✅ |  |
+| `ex16_34` | Fit | 8 | 6.5e-07 | 3.7e-07 | 363096 | ✅ |  |
+| `ex16_37` | Fit | 8 | 7.9e-11 | 2.4e-11 | 363096 | ✅ |  |
+| `ex16_38` | Fit | 16 | 1.4e-07 | 3.7e-07 |  | ✅ |  |
 | `sec16_11_tab` | Fit | 91 | 1.7e-16 | 1.6e-16 |  | ✅ |  |
-| `ex16_39` | Fit | 8 | 5.1e-07 | 4.9e-09 | 24461 | ✅ |  |
-| `ex16_40` | Fit | 12 | 3.7e-07 | 4.0e-08 |  | ✅ |  |
-| `ex16_41` | Fit | 8 | 3.7e-09 | 1.6e-09 | 24461 | ✅ |  |
+| `ex16_39` | Fit | 8 | 3.9e-10 | 3.8e-12 | 24461 | ✅ |  |
+| `ex16_40` | Fit | 12 | 1.2e-08 | 1.3e-09 |  | ✅ |  |
+| `ex16_41` | Fit | 8 | 2.0e-11 | 9.2e-12 | 24461 | ✅ |  |
 

@@ -27,8 +27,9 @@
 # estimator `nls(..., weights = w)` computes; `sp.nls` takes no
 # weights, so both sides fit the transformed model.
 #
-# **Not covered.** `stepAIC` on the logit models (no AIC search in
-# Stata), the simulated data of the Box–Cox illustration, and plots.
+# **Not covered.** `stepAIC` on the logit models (`sp.stepwise` searches
+# OLS models only, and Stata has no AIC search), the simulated data of the
+# Box–Cox illustration, and plots.
 #
 # Original code for this chapter:
 # [`regression-AdvancedTopics.R`](original/regression-AdvancedTopics.R)

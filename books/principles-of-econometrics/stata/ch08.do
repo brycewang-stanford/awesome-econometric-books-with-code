@@ -30,6 +30,13 @@ predict sighat, xb
 gen wt = exp(sighat)
 regress food_exp income [aweight=(1/wt)]
 pex ex8_4_fgls
+hetregress food_exp income, twostep het(z2)
+pex ex8_4_het2
+pex ex8_4_het2_lnsig2, eq(lnsigma2)
+hetregress food_exp income, het(z2)
+pex ex8_4_hetml
+pex ex8_4_hetml_lnsig2, eq(lnsigma2)
+psc ex8_4_hetml_lr e(chi2_c)
 
 * Example 8.5  A heteroskedastic partition: metropolitan and rural wages
 use "$poe/cps5_small", clear
@@ -45,6 +52,13 @@ regress wage educ exper metro [aweight=1/h]
 pex ex8_5_fgls
 regress wage educ exper metro [aweight=1/h], vce(robust)
 pex ex8_5_fgls_robust
+hetregress wage educ exper metro, twostep het(metro)
+pex ex8_5_het2
+pex ex8_5_het2_lnsig2, eq(lnsigma2)
+hetregress wage educ exper metro, het(metro)
+pex ex8_5_hetml
+pex ex8_5_hetml_lnsig2, eq(lnsigma2)
+psc ex8_5_hetml_lr e(chi2_c)
 
 * Examples 8.6-8.7  Goldfeld-Quandt tests
 regress wage educ exper if metro == 0

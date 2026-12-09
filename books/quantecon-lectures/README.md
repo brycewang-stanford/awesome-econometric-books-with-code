@@ -10,7 +10,7 @@ The series is mostly economic modelling; the lectures that **estimate something*
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata: 38 of 38 results identical (✅).** Full report:
+**Parity with Stata: 40 of 40 results identical (✅).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -35,7 +35,7 @@ Sources: `QuantEcon/lecture-python-intro` at commit `7646400` and
 | Ch. | Lecture (series) | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
 | 1 | Simple Linear Regression Model (intro) | [OLS by formula and `sp.regress`](ch01_simple_regression.py) | [ipynb](notebooks/ch01_simple_regression.ipynb) | [do](stata/ch01.do) | 4/4 ✅ |
-| 2 | Maximum Likelihood Estimation (intro) | [Poisson and normal MLE](ch02_mle_intro.py) | [ipynb](notebooks/ch02_mle_intro.ipynb) | [do](stata/ch02.do) | 3/3 ✅ |
+| 2 | Maximum Likelihood Estimation (intro) | [Poisson, normal and gamma MLE](ch02_mle_intro.py) | [ipynb](notebooks/ch02_mle_intro.ipynb) | [do](stata/ch02.do) | 5/5 ✅ |
 | 3 | Linear Regression in Python (intermediate) | [AJR (2001): OLS, 2SLS, Wu–Hausman](ch03_ols.py) | [ipynb](notebooks/ch03_ols.ipynb) | [do](stata/ch03.do) | 11/11 ✅ |
 | 4 | Maximum Likelihood Estimation (intermediate) | [Poisson regression (Treisman 2016), probit](ch04_mle.py) | [ipynb](notebooks/ch04_mle.ipynb) | [do](stata/ch04.do) | 7/7 ✅ |
 | 5 | Hansen and Singleton (1982) (intermediate) | [Two-step GMM of the Euler equation](ch05_gmm.py) | [ipynb](notebooks/ch05_gmm.ipynb) | [do](stata/ch05.do) | 9/9 ✅ |
@@ -70,9 +70,10 @@ command, and what it leaves out.
   nothing a regression package does.
 - Lectures that estimate with tools StatsPAI and Stata do not share: the Bayesian AR(1) lectures
   (`ar1_bayes`, `ar1_turningpts`: PyMC/NumPyro with uniform and half-normal priors), the
-  likelihood-ratio and specification-test lectures (closed-form theory on simulated draws),
-  `fitting_distributions` (moment and ML fits of distributions; the gamma ML fit of Ch. 2's
-  lecture, too).
+  likelihood-ratio and specification-test lectures (closed-form theory on simulated draws).
+- `fitting_distributions` (moment fits, Q-Q plots and KS statistics of several distributions):
+  not ported. Its ML fits could be checked as Ch. 2's gamma fit is, with `sp.mle` (StatsPAI
+  1.48.0) against Stata's `mlexp`.
 - Within the ported lectures: the simulation study and HAC variant of Hansen–Singleton, the
   Monte Carlo sampling distributions of the intro MLE lecture, the Amazon-return fits (Yahoo
   Finance data through `yfinance`, not pinned), and all plots.
@@ -91,7 +92,7 @@ df4 = read("maketable4")     # AJR (2001), Table 4 data
 | Name | File (QuantEcon/data-lectures) | Used in |
 |---|---|---|
 | `life_expectancy` | `life-expectancy-vs-gdp-per-capita.csv` (Our World in Data) | Ch. 1 |
-| `epl_match_goals`, `us_adult_heights` | `epl_match_goals.csv`, `us_adult_heights.csv` | Ch. 2 |
+| `epl_match_goals`, `us_adult_heights`, `ames_house_prices` | `epl_match_goals.csv`, `us_adult_heights.csv`, `ames_house_prices.csv` | Ch. 2 |
 | `maketable1`, `maketable2`, `maketable4` | AJR's `.dta` files | Ch. 3 |
 | `fp` | Treisman (2016), `fp.dta` | Ch. 4 |
 | `hansen_singleton_1982` | `hansen_singleton_1982_data.csv` (FRED, Ken French library) | Ch. 5 |

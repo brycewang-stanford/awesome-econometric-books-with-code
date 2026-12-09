@@ -28,9 +28,9 @@
 # | `mlogit yy ib6.year ...` | `sp.mlogit(..., base=0)` |
 # | `cloglog y ibn.interval ..., noconstant vce(cluster momid)` | `sp.cloglog("y ~ 0 + ...", cluster="momid")` |
 #
-# Not ported: the random-intercept complementary log-log model of 14.7
-# (`mecloglog`): StatsPAI has no `mecloglog` and `sp.meglm` takes no link
-# argument; and the survival-curve predictions.
+# | `mecloglog y ... \|\| momid:` | `sp.mecloglog(d, "y", X, "momid", nAGQ=7)` |
+#
+# Not ported: the survival-curve predictions.
 #
 # Original code for this chapter: [`ch14.do`](original/ch14.do)
 # ([sources and licence](original/README.md)).
@@ -41,7 +41,7 @@ import pandas as pd
 import statspai as sp
 
 import rh_data
-from rhfit import Fit, f32, fx
+from rhfit import Fit, f32, fx, mevar, scalars
 
 pr = rh_data.load("promotion").astype(float)
 
@@ -148,7 +148,34 @@ fit = sp.cloglog("y ~ 0 + " + " + ".join(T), data=d, cluster="momid")
 print(fit.summary())
 sec14_6_cloglog_cov = fx(fit, T, const=False)
 
+# %% [markdown]
+# ## 14.7 A random intercept for the mother: `mecloglog`
+#
+# ```stata
+# mecloglog y ibn.interval mage c.mage#c.mage border i.prevbirth i.pdead ///
+#    1.nextbirth#4.interval 1.nextbirth#5.interval 2.nextbirth#5.interval, ///
+#    noconstant || momid:, eform
+# ```
+# `sp.mecloglog` always adds a constant, so both sides fit the same model
+# with a constant in place of the first interval dummy (`i.interval`). The
+# fit uses Stata's default 7-point adaptive quadrature; it takes several
+# minutes in StatsPAI (seconds in Stata).
+
+# %%
+X = [t for t in T if t != "int1"]
+me = sp.mecloglog(d, "y", X, "momid", nAGQ=7)
+print(me.summary())
+sec14_7_mecloglog = fx(me, X)
+sec14_7_mecloglog_var = mevar(me)
+sec14_7_mecloglog_ll = scalars(ll=me.log_likelihood)
+
 _sep = ("no one changed jobs in year 1, so the year-1 coefficient of the job-change equation goes to "
         "minus infinity (quasi-separation): Stata stops at -16.1 (SE 590), StatsPAI at -24.7 (SE 44,216); "
         "the other coefficients agree to 1e-4")
-PARITY_NOTES = {"sec14_2_mlogit_1": _sep, "sec14_2_mlogit_2": _sep}
+_hess = ("StatsPAI problem: the log likelihoods agree (-1782.7021), but at the optimum sp.mecloglog's observed-"
+         "information Hessian is not positive definite (RuntimeWarning), so it falls back to the conditional "
+         "information: the fixed-effect SEs differ from Stata's by -12% to +3.5% (pdead 0.1573 vs 0.1794, int2 "
+         "0.1466 vs 0.1417) and var(_cons) gets no SE; the coefficients agree to 2.5e-3 relative and var(_cons) 0.18782 vs 0.18784 "
+         "(the likelihood is flat in the small frailty variance)")
+PARITY_NOTES = {"sec14_2_mlogit_1": _sep, "sec14_2_mlogit_2": _sep,
+                "sec14_7_mecloglog": _hess, "sec14_7_mecloglog_var": _hess}

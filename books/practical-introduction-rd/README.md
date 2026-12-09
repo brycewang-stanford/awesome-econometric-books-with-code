@@ -12,24 +12,20 @@ Introduction to Regression Discontinuity Designs*, Cambridge Elements:
 code is re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: 288 of 365 examples identical, 44 more agree within
-Monte Carlo error, 33 differ.** Each `rdrobust` example compares 8 numbers:
+**Parity with Stata: 308 of 365 examples identical, 46 more agree within
+Monte Carlo error, 11 differ.** Each `rdrobust` example compares 8 numbers:
 the conventional and bias-corrected estimates, their standard errors, the
-bandwidths `h` and `b` on each side, and the effective N on each side. Every
-difference is traced to its cause in the full report,
-[`parity/PARITY.md`](parity/PARITY.md):
+bandwidths `h` and `b` on each side, and the effective N on each side. The
+scripts call `sp.rdrobust`, `sp.rdbwselect`, `sp.rdmc` and `sp.rdms` with
+`rdrobust_version="4.1.1"`, the numerical conventions of rdrobust 11.1.1,
+the Stata reference run (StatsPAI's default, `"4.0.0"`, selects bandwidths
+that differ in the fifth digit). All 11 differences are randomization
+p-values, explained in the full report, [`parity/PARITY.md`](parity/PARITY.md):
 
-| Cause | ⚠️ / ❌ | Where |
+| Cause | ❌ | Where |
 |---|:-:|---|
-| StatsPAI's bandwidth selector follows rdrobust 2.0.0; rdrobust 11.1.1 (Stata) / 2.1.1 (Python), October 2026, pads the first pilot bandwidth and turns `stdvars` on by default | 8 | Foundations §5 (`lpop1994`); Extensions §3 and §5 (mass points) |
-| StatsPAI computes the IQR of the pilot bandwidth with type-1 quantiles, rdrobust with type-2 | 9 | Senate data (where N/4 is an integer) |
-| `sp.rdwinselect` builds its windows differently from rdlocrand when the score has ties | 9 | Extensions §3, Snippet 11 |
-| `sp.rdplot` has no `support()` option | 1 | Foundations Table 2 (right half) |
-| The 2SLS standard error of `rdrandinf, fuzzy(tsls)`: HC1 in StatsPAI (as R's rdlocrand), HC0 in Stata (and Python's rdlocrand) | 1 | Extensions Snippet 14 |
 | **Stata's side**: Stata 18's `permute` returns its two-sided p-value as 2·min(one-sided), not rdlocrand's P(\|T\*\| ≥ \|T\|); StatsPAI computes the latter | 5 | Randomization p-values for binary covariates (Extensions Tables 2 and 8) |
-
-With the two bandwidth fixes applied in memory (pilot padding and type-2
-IQR), 300 examples are identical.
+| The same p-value definition inside Stata's `rdwinselect`, which reads `permute`'s two-sided p-value; the windows, counts and binomial tests are identical | 6 | Extensions §3, Snippet 11: five balance p-values and the recommended window (StatsPAI 0.130, Stata 0.240) |
 
 **🎲 Monte Carlo numbers.** `rdrandinf` and `rdwinselect` compute
 permutation p-values from 1,000 random re-assignments of treatment, and the
@@ -84,14 +80,14 @@ Table or Figure *n*.
 | File | Topic | Data | Snippets, tables and figures | Notebook | Stata | Parity |
 |---|---|---|---|---|---|:-:|
 | [ch02](ch02_sharp_rd_design.py) | *Foundations* §2: the sharp RD design | Meyersson (2014) | Figure 3, Table 1 | [ipynb](notebooks/ch02_sharp_rd_design.ipynb) | [do](stata/ch02.do) | 3/3 ✅ |
-| [ch03](ch03_rd_plots.py) | §3: RD plots | Meyersson | Snippets 1–7, Table 2, Figures 5–11 | [ipynb](notebooks/ch03_rd_plots.ipynb) | [do](stata/ch03.do) | 7 ✅ · 1 ❌ |
+| [ch03](ch03_rd_plots.py) | §3: RD plots | Meyersson | Snippets 1–7, Table 2, Figures 5–11 | [ipynb](notebooks/ch03_rd_plots.ipynb) | [do](stata/ch03.do) | 8/8 ✅ |
 | [ch04](ch04_continuity_based_approach.py) | §4: the continuity-based approach | Meyersson | Snippets 8–28, Figure 15 | [ipynb](notebooks/ch04_continuity_based_approach.ipynb) | [do](stata/ch04.do) | 23/23 ✅ |
-| [ch05](ch05_validation_falsification.py) | §5: validation and falsification | Meyersson | Snippets 29–34, Tables 4–6, Figures 16–22 | [ipynb](notebooks/ch05_validation_falsification.ipynb) | [do](stata/ch05.do) | 48 ✅ · 1 ⚠️ · 2 ❌ |
-| [ch06](ch06_senate_application.py) | §2–§5 on the Senate data | Cattaneo, Frandsen, Titiunik (2015) | the same snippets and tables | [ipynb](notebooks/ch06_senate_application.ipynb) | [do](stata/ch06.do) | 86 ✅ · 8 ⚠️ · 1 ❌ |
+| [ch05](ch05_validation_falsification.py) | §5: validation and falsification | Meyersson | Snippets 29–34, Tables 4–6, Figures 16–22 | [ipynb](notebooks/ch05_validation_falsification.ipynb) | [do](stata/ch05.do) | 51/51 ✅ |
+| [ch06](ch06_senate_application.py) | §2–§5 on the Senate data | Cattaneo, Frandsen, Titiunik (2015) | the same snippets and tables | [ipynb](notebooks/ch06_senate_application.ipynb) | [do](stata/ch06.do) | 95/95 ✅ |
 | [ch12](ch12_local_randomization.py) | *Extensions* §2: local randomization | Senate | Snippets 1–7, Tables 2–3, Figures 4, 6 | [ipynb](notebooks/ch12_local_randomization.ipynb) | [do](stata/ch12.do) | 37 ✅ · 18 🎲 · 3 ❌ |
-| [ch13](ch13_fuzzy_rd.py) | §3: the fuzzy RD design | Ser Pilo Paga | Snippets 8–17, Tables 4–5, Figures 8–9 | [ipynb](notebooks/ch13_fuzzy_rd.ipynb) | [do](stata/ch13.do) | 24 ✅ · 11 🎲 · 4 ⚠️ · 10 ❌ |
+| [ch13](ch13_fuzzy_rd.py) | §3: the fuzzy RD design | Ser Pilo Paga | Snippets 8–17, Tables 4–5, Figures 8–9 | [ipynb](notebooks/ch13_fuzzy_rd.ipynb) | [do](stata/ch13.do) | 30 ✅ · 13 🎲 · 6 ❌ |
 | [ch14](ch14_discrete_running_variable.py) | §4: discrete running variables | Lindo, Sanders, Oreopoulos (2010) | Snippets 18–27, Tables 6–8, Figures 10–11 | [ipynb](notebooks/ch14_discrete_running_variable.ipynb) | [do](stata/ch14.do) | 36 ✅ · 15 🎲 · 2 ❌ |
-| [ch15](ch15_multi_cutoff.py) | §5: multiple cutoffs | Ser Pilo Paga | Snippets 28–32, Figure 15 | [ipynb](notebooks/ch15_multi_cutoff.ipynb) | [do](stata/ch15.do) | 16 ✅ · 1 ⚠️ |
+| [ch15](ch15_multi_cutoff.py) | §5: multiple cutoffs | Ser Pilo Paga | Snippets 28–32, Figure 15 | [ipynb](notebooks/ch15_multi_cutoff.ipynb) | [do](stata/ch15.do) | 17/17 ✅ |
 | [ch16](ch16_multi_score.py) | §5: multiple scores, geographic RD | Ser Pilo Paga; Keele and Titiunik (2015) | Snippets 33–41, Table 11, Figures 17–18 | [ipynb](notebooks/ch16_multi_score.ipynb) | [do](stata/ch16.do) | 8/8 ✅ |
 
 Not covered: the histograms of Figures 10 and 19 are drawn but not compared,
@@ -121,11 +117,12 @@ ones. Where the book used them, Stata and StatsPAI make the same changes:
 | Stata | StatsPAI | Why |
 |---|---|---|
 | `rdplot ..., genvars` / `e(J_star_l)` | `fig, ax = sp.rdplot(...)`; `fig.rdplot_data` | The numbers ride on the figure: `J`, `J_IMSE`, `J_MV`, `coef`, `vars_bins` |
-| `rdrobust ..., scaleregul(0)` | `statspai.rd._cct_bandwidth.cct_bandwidth(..., scaleregul=0)`, then `sp.rdrobust(h=, b=)` | `sp.rdrobust` and `sp.rdbwselect` have no `scaleregul` |
+| `rdrobust` (rdrobust 11.1.1) | `sp.rdrobust(..., rdrobust_version="4.1.1")` | StatsPAI's default bandwidth conventions are rdrobust 4.0.0's (no padding of the pilot bandwidth) |
+| `rdplot ..., support(-100 100)` | `sp.rdplot(..., support=(-100, 100))` | Without it the bins cover only the observed range |
 | `e(tau_cl)`, `e(tau_bc)`, `e(se_tau_rb)` | `model_info["conventional"]`, `model_info["robust"]` | The headline `estimate` of an `sp.rdrobust` result is the *bias-corrected* one, while Stata's table shows the conventional estimate |
 | `rdmc`'s `e(b)` | `cutoff_results[j]["estimate_robust"]` | `e(b)` holds the bias-corrected estimates; `e(coefs)` and StatsPAI's `estimate` the conventional ones |
 | `rdms ..., xnorm(x)` (4th column) | `m.pooled_estimate`, `m.pooled_se`; bandwidth and N from `sp.rdrobust(df, y, x="xnorm")` | `sp.rdms` returns the pooled estimate but not its bandwidth or effective N |
 | `rdwinselect` `r(results)`, window | `window_right - c` | StatsPAI gives the window end on the score's scale; Stata gives its length from the cutoff |
 | `gen aux1 = abs(running_sisben)` | `.astype("float32")` | The authors' helper variables are floats; the perpendicular distance inherits their rounding |
 | `running_saber11^2` | `read_data` returns float64 | The score is stored as `int16`; squaring it in NumPy overflows (Stata computes in double) |
-| `rdrandinf, fuzzy(D tsls)` | `sp.rdrandinf(..., fuzzy="D", fuzzy_stat="tsls")` | `vce=` does not change the 2SLS standard error (HC1) |
+| `rdrandinf, fuzzy(D tsls)` | `sp.rdrandinf(..., fuzzy="D", fuzzy_stat="tsls", vce="hc0")` | Stata's 2SLS standard error is HC0 (`ivregress, robust`); StatsPAI's default is HC1, as R's rdlocrand |

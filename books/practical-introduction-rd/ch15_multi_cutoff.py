@@ -40,6 +40,10 @@ from cit_data import read_data
 from rdfit import mc, plot, rd
 from scipy import stats
 
+# The bandwidth conventions of rdrobust 11.1.1, the Stata reference run
+# (StatsPAI's default is "4.0.0", whose bandwidths differ in the fifth digit).
+RDV = "4.1.1"
+
 df = read_data("multicutoff")
 cutoffs = [-57.21, -56.32, -40.75]
 
@@ -93,7 +97,7 @@ plt.show()
 # ```
 
 # %%
-r28 = sp.rdrobust(df[df.cutoff == -57.21], y="spadies_any", x="sisben_score", c=-57.21)
+r28 = sp.rdrobust(df[df.cutoff == -57.21], y="spadies_any", x="sisben_score", c=-57.21, rdrobust_version=RDV)
 print(r28.summary())
 ex15_28 = rd(r28)
 
@@ -110,7 +114,7 @@ ex15_28 = rd(r28)
 # is `rdrobust` on the normalized score (Snippet 30).
 
 # %%
-m29 = sp.rdmc(df, y="spadies_any", x="sisben_score", cutoff_var="cutoff")
+m29 = sp.rdmc(df, y="spadies_any", x="sisben_score", cutoff_var="cutoff", rdrobust_version=RDV)
 print(m29.summary())
 ex15_29 = mc(m29, pooled=True)
 for j, c in enumerate(m29.cutoff_results, start=1):
@@ -129,7 +133,7 @@ print("weights:", [round(c["weight"], 4) for c in m29.cutoff_results], " weighte
 # %%
 shift = {1: 57.21, 2: 56.32, 3: 40.75}
 df["xnorm"] = df.sisben_score + df.sisben_area.map(shift)
-r30 = sp.rdrobust(df, y="spadies_any", x="xnorm", c=0)
+r30 = sp.rdrobust(df, y="spadies_any", x="xnorm", c=0, rdrobust_version=RDV)
 print(r30.summary())
 ex15_30 = rd(r30)
 
@@ -152,8 +156,3 @@ ex15_32 = c1["estimate_robust"] - c2["estimate_robust"]
 ex15_32_se = np.sqrt(c1["se_robust"] ** 2 + c2["se_robust"] ** 2)
 ex15_32_p = 2 * stats.norm.sf(abs(ex15_32 / ex15_32_se))
 print(f"difference {ex15_32:.4f} (s.e. {ex15_32_se:.4f}), p = {ex15_32_p:.4f}")
-
-PARITY_NOTES = {
-    "ex15_32_p": "the p-value magnifies the 1e-5 differences of the cutoff-specific estimates "
-                 "(rdrobust 11.1.1 bandwidth changes, see ch05 and ch13)",
-}
