@@ -77,7 +77,7 @@ The script reports Welch's test (`ttest, unequal`) and prints the notes' number 
 | `SARIMAX(..., seasonal_order=(0,1,0,13))` | `sp.arima(order=(1, 0, 0), seasonal_order=(0, 1, 0, 13))` | `n_used` is Stata's `e(N)`; `n` also counts the 13 years lost to differencing |
 | `arch_model`-style GJR by `fmin_slsqp` | `sp.garch(model="gjr", vce="robust")` | parameters renamed `alpha1`, `gamma1`, `beta1` |
 | `alpha @ inv(vcvAlpha) @ alpha.T` | `sp.test(gmm, "a1 a2 ... a25")` | Stata's `test` after `gmm` |
-| the Fama-MacBeth GMM covariance, two-step GMM | `sp.gmm(moment_fn, theta0, method=..., small=False)` | `small=False` for Stata's z statistics; `sp.gmm` reports `converged=False` in §31.3 although it is at the minimum; Stata needs `conv_ptol(1e-10) conv_vtol(1e-14)` to get there (problem report E1) |
+| the Fama-MacBeth GMM covariance, two-step GMM | `sp.gmm(moment_fn, theta0, method=..., small=False)` | `small=False` for Stata's z statistics; `sp.gmm` reports `converged=False` in §31.3 although it is at the minimum; Stata needs `conv_ptol(1e-10) conv_vtol(1e-14)` to get there |
 
 ## Not covered
 

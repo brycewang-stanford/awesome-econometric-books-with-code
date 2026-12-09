@@ -38,7 +38,7 @@
 # **Not covered.** The density plot, the scatter plots and the do-file's
 # `graph7` of the fitted values (figures only); the binomial tests that
 # `rddensity` prints beside the density test (StatsPAI picks other windows
-# by default, see the problem report).
+# by default).
 #
 # Original code for this chapter:
 # [`3. IEP Technical Companion Do File.do`, lines 121–142](original/stata/3.%20IEP%20Technical%20Companion%20Do%20File.do#L121-L142),

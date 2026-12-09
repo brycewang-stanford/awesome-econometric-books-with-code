@@ -45,7 +45,7 @@
 #   Stata has no counterpart. `sp.dose_response(method="dr")` computes the
 #   same estimator with other learners, but on these data it stops with
 #   `NumericalInstability` (the normal treatment density is numerically zero
-#   for 8 games); see the problem report.
+#   for 8 games).
 # - Examples 22–23 (`causalweight::dyntreatDML`, doubly robust effects of
 #   sequences of treatments) and 24 (`medDML`, double machine learning
 #   mediation with several mediators): StatsPAI has neither estimator.
@@ -213,8 +213,7 @@ print(f"just-identified CBPS: {cbx.estimate:.2f} (HC3 SE {ex4_13_exact.std_error
 # Only the point estimate is compared: `sp.g_estimation` bootstraps its
 # standard error, `drgee` and `drglm` use the sandwich. (With 999 resamples
 # the bootstrap stops with a `LinAlgError` when a resample makes the logit
-# design singular; 200 resamples with this seed run through. See the
-# problem report.)
+# design singular; 200 resamples with this seed run through.)
 
 # %%
 ge = sp.g_estimation(lbw, y="bwt", treatments=["smoke"], covariates_by_stage=[XL],
@@ -307,7 +306,7 @@ games["action"] = (games["genre"] == "Action").astype(float)
 try:
     dr = sp.dose_response(games, y="sales", treat="metascore",
                           covariates=["year", "userscore", "action"], method="dr", random_state=1)
-except sp.exceptions.NumericalInstability as err:  # see the problem report
+except sp.exceptions.NumericalInstability as err:
     dr = None
     print(f"sp.dose_response refuses the book's data: {err}")
 if dr is not None:

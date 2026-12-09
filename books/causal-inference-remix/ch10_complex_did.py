@@ -30,7 +30,7 @@
 # `did::att_gt` with the same options and gives the same ATT(g, t).
 # `estat event` also prints `Pre_avg`, the average of the pre-treatment
 # event-time estimates; `sp.aggte` has no such summary, so it is not
-# compared (see the problem report).
+# compared.
 #
 # **Not covered.** Section 10.2, the triple-difference event-study
 # regression: the book prints the code but does not distribute the data it

@@ -24,7 +24,7 @@
 #
 # StatsPAI has no portfolio functions (global minimum variance, efficient
 # and tangency portfolios, frontier), so this chapter is NumPy against
-# Mata; the gap is in the problem file.
+# Mata.
 #
 # **How the book's numbers compare.** Same inputs, same closed forms
 # (IntroCompFinR 1.0 with `shorts=TRUE`). The book's code uses a tangency

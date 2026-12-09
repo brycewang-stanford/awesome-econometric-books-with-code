@@ -248,7 +248,7 @@ print(f"{len(All['viol'])} candidate controls")
 
 # %%
 # With all the controls `sp.regress(..., cluster=)` stops with a TypeError
-# (problem report): there are more regressors than states and some are
+# because there are more regressors than states and some are
 # collinear. The OLS is done here as Stata does it: collinear regressors
 # dropped in order, CR1 standard errors with the rank as K.
 def ols_cluster(df, y, xs, cl, term):

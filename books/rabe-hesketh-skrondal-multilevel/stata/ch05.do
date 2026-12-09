@@ -71,7 +71,7 @@ pex sec5_7_fe2sls
 quietly xtivreg lcrmrte lprbconv lprbpris lavgsen ldensity i.year (lprbarr lpolpc = ltaxpc lmix), fe
 estimates store fe2sls
 * not compared: xtivreg ..., ec2sls and hausman fe2sls ec2sls (sp.xtivreg fails
-* with the year dummies, whose panel means do not vary; see the problem report)
+* with the year dummies, whose panel means do not vary)
 xtivreg lcrmrte lprbconv lprbpris lavgsen ldensity lpctmin i.year (lprbarr lpolpc = ltaxpc lmix), ec2sls vce(robust)
 
 * 5.8 Dynamic models

@@ -8,7 +8,7 @@
   ``rbounds`` (sig+, sig-, t-hat+, t-hat-, CI+, CI-), one term per cell.
 * ``mahal``, ``addcaliper``, ``addalmostexact``, ``fine``: the distance
   builders of the DOS2 package (``original/R/``), written in NumPy because
-  StatsPAI does not export them (see the problem report). The rank-based
+  StatsPAI does not export them. The rank-based
   Mahalanobis distance ``smahal`` is StatsPAI's own
   ``statspai.matching.two_criteria.rank_mahalanobis``.
 """

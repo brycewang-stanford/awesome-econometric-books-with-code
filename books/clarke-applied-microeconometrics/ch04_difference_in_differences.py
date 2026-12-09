@@ -398,5 +398,5 @@ PARITY_NOTES = {
                           "its own rounding noise; the other seven weights agree to float precision",
     "ex4_5_synth_w": "Stata's synth chooses the predictor weights V by its own nested optimiser (starting from "
                      "a regression-based V); sp.synth reaches a different V, and the donor weights differ by "
-                     "up to 0.013 (problem report)",
+                     "up to 0.013",
 }

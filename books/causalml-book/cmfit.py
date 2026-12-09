@@ -122,7 +122,7 @@ def ls_rankdef(y, X, hc: str = "hc0"):
     The minimum-norm solution (statsmodels' ``pinv``); a coefficient that is
     identified is the same whatever the generalised inverse, and Stata's
     ``regress`` (which drops collinear columns) gives it too. Used where
-    ``sp.regress`` stops on such a design (see the problem report).
+    ``sp.regress`` stops on such a design.
     """
     X = np.asarray(X, float)
     y = np.asarray(y, float)

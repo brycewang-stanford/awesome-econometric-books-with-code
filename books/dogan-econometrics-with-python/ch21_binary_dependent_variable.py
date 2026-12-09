@@ -198,8 +198,7 @@ sp.sumstats(df, vars=allvars, percentile_method="stata")
 #
 # The book writes model 5's credit-history indicators as `I(mhist==3)` and
 # so on; here they are columns of their own, `mhist3` … `chist6`, as Stata's
-# varlist has them (and as `sp.margins_at` can then set them; see the
-# problems file).
+# varlist has them (and as `sp.margins_at` can then set them).
 
 # %%
 for v, ks in (("mhist", (3, 4)), ("chist", (3, 4, 5, 6))):

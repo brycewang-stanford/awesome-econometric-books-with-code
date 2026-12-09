@@ -142,7 +142,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex11_1` | EconometricResults | 2 | 2.9e-02 | 1.7e-03 | 120 | ❌ | two control days (2018-02-12 and 2018-11-12) have the same covariates and so the same score; MatchIt gives the treated day the later of them (R: estimate 7.871, cluster se 2.729, as the do-file's nnround.ado), sp.match the earlier one, so one matched control and its outcome differ (StatsPAI-problems report) |
+| `ex11_1` | EconometricResults | 2 | 2.9e-02 | 1.7e-03 | 120 | ❌ | two control days (2018-02-12 and 2018-11-12) have the same covariates and so the same score; MatchIt gives the treated day the later of them (R: estimate 7.871, cluster se 2.729, as the do-file's nnround.ado), sp.match the earlier one, so one matched control and its outcome differ |
 | `ex11_2` | EconometricResults | 2 | 7.0e-11 | 3.2e-11 | 354 | ✅ |  |
 | `ex11_3` | Fit | 2 | 6.3e-12 | 0 |  | ✅ |  |
 | `ex11_4` | Fit | 3 | 7.2e-09 | 0 |  | ✅ |  |
@@ -150,8 +150,8 @@ relative differences over the terms of the example (constant included).
 | `ex11_6` | Fit | 2 | 7.0e-11 | 0 |  | ✅ |  |
 | `ex11_7` | EconometricResults | 2 | 7.0e-11 | 1.3e-10 | 354 | ✅ |  |
 | `ex11_8` | Fit | 2 | 6.4e-10 | 0 |  | ✅ |  |
-| `ex11_9` | EconometricResults | 2 | 2.9e-02 | 4.9e-03 | 120 | ❌ | two control days (2018-02-12 and 2018-11-12) have the same covariates and so the same score; MatchIt gives the treated day the later of them (R: estimate 7.871, cluster se 2.729, as the do-file's nnround.ado), sp.match the earlier one, so one matched control and its outcome differ (StatsPAI-problems report) |
-| `ex11_10` | Fit | 2 | 2.9e-02 | 0 |  | ❌ | two control days (2018-02-12 and 2018-11-12) have the same covariates and so the same score; MatchIt gives the treated day the later of them (R: estimate 7.871, cluster se 2.729, as the do-file's nnround.ado), sp.match the earlier one, so one matched control and its outcome differ (StatsPAI-problems report) |
+| `ex11_9` | EconometricResults | 2 | 2.9e-02 | 4.9e-03 | 120 | ❌ | two control days (2018-02-12 and 2018-11-12) have the same covariates and so the same score; MatchIt gives the treated day the later of them (R: estimate 7.871, cluster se 2.729, as the do-file's nnround.ado), sp.match the earlier one, so one matched control and its outcome differ |
+| `ex11_10` | Fit | 2 | 2.9e-02 | 0 |  | ❌ | two control days (2018-02-12 and 2018-11-12) have the same covariates and so the same score; MatchIt gives the treated day the later of them (R: estimate 7.871, cluster se 2.729, as the do-file's nnround.ado), sp.match the earlier one, so one matched control and its outcome differ |
 | `ex11_11` | Fit | 3 | 1.1e-01 | 0 |  | ❌ | the matched pairs differ by one control (see ex11_1), so the resampled pairs differ too |
 | `ex11_12` | Fit | 6 | 4.0e-16 | 0 |  | ✅ |  |
 | `ex11_13` | EconometricResults | 2 | 8.4e-08 | 1.2e-08 | 10000 | ✅ |  |

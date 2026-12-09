@@ -81,7 +81,7 @@ relative differences over the terms of the example (constant included).
 | `ex4_4_dcdh` | Fit | 22 | 9.3e-06 | 3.6e-08 |  | ✅ |  |
 | `ex4_4_cs` | Fit | 22 | 2.8e-15 | 6.7e-16 |  | ✅ |  |
 | `ex4_4_bjs` | Fit | 22 | 4.3e-05 | 1.9e-07 |  | ✅ |  |
-| `ex4_5_synth_w` | Fit | 38 | 1.3e-02 | 0 |  | ❌ | Stata's synth chooses the predictor weights V by its own nested optimiser (starting from a regression-based V); sp.synth reaches a different V, and the donor weights differ by up to 0.013 (problem report) |
+| `ex4_5_synth_w` | Fit | 38 | 1.3e-02 | 0 |  | ❌ | Stata's synth chooses the predictor weights V by its own nested optimiser (starting from a regression-based V); sp.synth reaches a different V, and the donor weights differ by up to 0.013 |
 | `ex4_5_synth_rmspe` | scalar | 1 | 1.3e-07 |  |  | ✅ |  |
 | `ex4_5_sdid` | Fit | 3 | 1.8e-07 | 0 |  | ✅ |  |
 
@@ -233,7 +233,7 @@ relative differences over the terms of the example (constant included).
 | `ex8_2_ivqte_cond25` | Fit | 1 | 2.4e-13 | 0 |  | ✅ |  |
 | `ex8_2_ivqte_cond50` | Fit | 1 | 7.6e-15 | 0 |  | ✅ |  |
 | `ex8_2_ivqte_cond75` | Fit | 1 | 7.0e-03 | 0 |  | ⚠️ | the quantile-regression linear program has more than one solution here: the check-function objective at StatsPAI's and at Stata's coefficients is the same to 1e-6 (checked for sqreg at 0.25-0.8), and the two solvers return different vertices |
-| `ex8_2_firpo` | Fit | 4 | 4.8e-02 | 0 |  | ❌ | both drop the observations whose score lies outside [0.001, 0.999] (ivqte's trim(0.001), sp.qte(trim_method='drop')), but the quantiles still differ: 4040, -1302, -3566, -2801 against Stata's 4005, -1367, -3634, -2864. ivqte shifts its inverse-probability weights before the weighted quantile; StatsPAI keeps the unshifted weights by design (problem report) |
+| `ex8_2_firpo` | Fit | 4 | 4.8e-02 | 0 |  | ❌ | both drop the observations whose score lies outside [0.001, 0.999] (ivqte's trim(0.001), sp.qte(trim_method='drop')), but the quantiles still differ: 4040, -1302, -3566, -2801 against Stata's 4005, -1367, -3634, -2864. ivqte shifts its inverse-probability weights before the weighted quantile; StatsPAI keeps the unshifted weights by design |
 | `ex8_3_bins` | Fit | 47 | 0 | 0 |  | ✅ |  |
 | `ex8_3_lprobust` | Fit | 24 | 3.3e-13 | 0 |  | ✅ |  |
 | `ex8_3_extrap50` | Fit | 2 | 2.9e-13 | 0 |  | ✅ |  |

@@ -380,5 +380,5 @@ PARITY_NOTES = {
     "ex8_2_firpo": "both drop the observations whose score lies outside [0.001, 0.999] (ivqte's trim(0.001), "
                    "sp.qte(trim_method='drop')), but the quantiles still differ: 4040, -1302, -3566, -2801 "
                    "against Stata's 4005, -1367, -3634, -2864. ivqte shifts its inverse-probability weights "
-                   "before the weighted quantile; StatsPAI keeps the unshifted weights by design (problem report)",
+                   "before the weighted quantile; StatsPAI keeps the unshifted weights by design",
 }

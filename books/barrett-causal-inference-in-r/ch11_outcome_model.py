@@ -39,7 +39,7 @@ from cirfit import boot_draws, int_t, scalars, seven_dwarfs
 warnings.filterwarnings("ignore")
 _TIE = ("two control days (2018-02-12 and 2018-11-12) have the same covariates and so the same score; MatchIt "
         "gives the treated day the later of them (R: estimate 7.871, cluster se 2.729, as the do-file's nnround.ado), "
-        "sp.match the earlier one, so one matched control and its outcome differ (StatsPAI-problems report)")
+        "sp.match the earlier one, so one matched control and its outcome differ")
 PARITY_NOTES = {
     "ex11_1": _TIE,
     "ex11_9": _TIE,

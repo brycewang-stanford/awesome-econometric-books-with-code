@@ -172,7 +172,7 @@ relative differences over the terms of the example (constant included).
 | `ex16_4_mva` | EconometricResults | 4 | 2.6e-14 | 4.5e-16 | 24 | ✅ |  |
 | `ex16_4_suicide` | EconometricResults | 4 | 2.5e-14 | 5.3e-16 | 24 | ✅ |  |
 | `ex16_4_pct` | Fit | 3 | 2.8e-14 | 0 |  | ✅ |  |
-| `ex16_5` | Fit | 4 | 2.5e-03 | 0 |  | ⚠️ | estimates identical; the nearest-neighbour standard errors follow rdrobust 4.0.0 (R rdrobust 4.0.0 gives StatsPAI's 2.394330 and 3.682623 to 1e-11), Stata's rdrobust 11.1.1 gives 2.393801 and 3.673425 (see the problem report) |
+| `ex16_5` | Fit | 4 | 2.5e-03 | 0 |  | ⚠️ | estimates identical; the nearest-neighbour standard errors follow rdrobust 4.0.0 (R rdrobust 4.0.0 gives StatsPAI's 2.394330 and 3.682623 to 1e-11), Stata's rdrobust 11.1.1 gives 2.393801 and 3.673425 |
 | `ex16_6` | EconometricResults | 4 | 2.8e-13 | 6.6e-16 | 29 | ✅ |  |
 | `ex16_7` | EconometricResults | 4 | 8.6e-15 | 1.7e-15 | 29 | ✅ |  |
 | `ex16_8` | Fit | 1 | 2.9e-13 | 0 |  | ✅ |  |

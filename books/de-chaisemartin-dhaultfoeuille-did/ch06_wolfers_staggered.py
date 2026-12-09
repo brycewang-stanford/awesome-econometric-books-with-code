@@ -176,7 +176,7 @@ print(sa_es.round(4).to_string())
 # `sp.callaway_santanna(weights_period="base")`, but only for a balanced
 # panel with a weight in every state-year; here 52 state-years have no
 # divorce rate (and no `stpop`), so it refuses, and the book's `ex6_7_cs` is
-# not computed here (see the problem report).
+# not computed here.
 #
 # The same estimator with each state's 1968 population (`stpop1968`, in the
 # data set), a weight that is constant within state, is computed by both

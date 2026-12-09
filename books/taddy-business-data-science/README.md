@@ -120,7 +120,7 @@ cross-fits with lassopack's `rlasso` on the same folds.
 
 ## Not covered
 
-Missing in StatsPAI 1.48.0 (recorded in the problem report, not built
+Missing in StatsPAI 1.48.0 (not built
 here):
 
 - AICc / AIC / BIC selection along a lasso path (`gamlr`'s default, used

@@ -25,7 +25,7 @@
 #
 # **How the numbers compare with the book's.**
 # - Example 49: the bounds are compared; `ATEbounds`' Bonferroni confidence
-#   intervals (`bonf.ci`) are not in StatsPAI (see the problem report).
+#   intervals (`bonf.ci`) are not in StatsPAI.
 # - Example 50: Lee bounds with `leebounds`' trimming of the observations
 #   tied at the trimming quantile (`trimming="leebounds"`); Lee's
 #   sample-quantile rule (`trimming="quantile"`) trims whole observations,

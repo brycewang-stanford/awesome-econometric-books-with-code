@@ -104,7 +104,7 @@ print(ex8_1_ps.summary())
 wu = match_order(w)
 # the household without a baseline row has no covariates and is not matched;
 # it is dropped here because result.pstest() fails on a frame that keeps it
-# (see the problem report); the matches are the same either way
+# (the matches are the same either way)
 m = sp.psmatch2(wu[wu.age_hh.notna()].reset_index(drop=True), treat="enrolled", covariates=CONTROLS,
                 outcome="health_expenditures1", ps_model="probit")
 ex8_2_att = Fit(pd.Series({"att": m.att}), pd.Series({"att": float(m.result.se)}))

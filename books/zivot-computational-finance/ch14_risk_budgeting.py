@@ -23,7 +23,7 @@
 #
 # StatsPAI has no risk-budgeting functions (marginal, component and
 # percent contributions to volatility or VaR); the arithmetic is NumPy
-# against Mata, and the gap is in the problem file.
+# against Mata.
 #
 # Inputs: the three-asset example of Chapters 11–12 (MSFT, NORD, SBUX),
 # equal weights, W0 = $100,000, α = 0.05.

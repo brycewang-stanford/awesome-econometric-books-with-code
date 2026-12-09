@@ -43,7 +43,7 @@ from fbfit import scalars
 PARITY_NOTES = {
     "ex16_5": "estimates identical; the nearest-neighbour standard errors follow rdrobust 4.0.0 "
               "(R rdrobust 4.0.0 gives StatsPAI's 2.394330 and 3.682623 to 1e-11), Stata's rdrobust "
-              "11.1.1 gives 2.393801 and 3.673425 (see the problem report)",
+              "11.1.1 gives 2.393801 and 3.673425",
 }
 
 # %%

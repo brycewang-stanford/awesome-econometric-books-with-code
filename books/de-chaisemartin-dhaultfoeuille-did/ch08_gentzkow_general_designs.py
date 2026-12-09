@@ -263,7 +263,7 @@ for ax, res, title in [(axes[0], dyn, "Non-normalized"), (axes[1], nrm, "Normali
 plt.show()
 
 # %%
-LATE = ("the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups (problem report)")
+LATE = ("the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups")
 PARITY_NOTES = {
     "ex8_2_dcdh": LATE,
     "ex8_2_tests": "p-values of the joint placebo and equal-effects tests; " + LATE,
@@ -275,5 +275,5 @@ PARITY_NOTES = {
                    "`regress` omits near-collinear powers, and from 1888 on the fitted values are not the cell "
                    "means (1888: AS 0.003831 with cell means, 0.003791 Stata). Same switchers and stayers in "
                    "every period; the placebos agree to 1e-7 in absolute terms; the binary treatment of ex8_7_bin_stat agrees "
-                   "exactly (problem report: a Stata problem)"),
+                   "exactly (a Stata problem)"),
 }

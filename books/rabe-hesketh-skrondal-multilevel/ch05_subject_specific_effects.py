@@ -158,7 +158,7 @@ sec5_7_fe2sls = fx(fit, END + EX + YR)
 # IV estimators are not compared: sp.xtivreg(method="re", ec2sls=True)
 # stops with "fewer independent instruments than regressors" because the
 # panel means of the year dummies do not vary (Stata drops them from the
-# between regression); see the problem report.
+# between regression).
 
 # %% [markdown]
 # ## 5.8 Dynamic models

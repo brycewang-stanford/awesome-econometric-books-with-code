@@ -203,7 +203,7 @@ IFE = ("fect's EM is stopped by a tolerance long before the IFE problem is solve
        "at its default max_iter=1000 (unconverged), 0.131 when its tol=1e-4 criterion is met (2,580 "
        "iterations) and 0.036 after 20,000 iterations at tol=1e-6; Stata fect's tol(1e-4) rule stops at "
        "0.297. The two programs measure convergence differently, so the reported estimate depends on the "
-       "stopping rule (problem report)")
+       "stopping rule")
 GRID = ("honestdid's relative-magnitude interval is found on a 1,000-point grid (step 0.0018); the two "
         "end points differ by about one grid step. Stata also passes the zero reltimeminus0 (1918, the "
         "reference year) as a 19th pre-period coefficient with zero variance")

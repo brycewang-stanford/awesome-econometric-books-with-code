@@ -52,7 +52,7 @@
 # **Not covered:**
 #
 # * AICc, AIC and BIC selection along a `gamlr` path (no information
-#   criteria on `sp.glmnet`'s path; see the problem report);
+#   criteria on `sp.glmnet`'s path);
 # * the gamma lasso (`gamma > 0`, `gamma = Inf` forward stepwise path):
 #   StatsPAI's lasso is the convex L1 penalty only;
 # * the hockey player model (`hockey.R`): a sparse 69,449 × 2,632 design

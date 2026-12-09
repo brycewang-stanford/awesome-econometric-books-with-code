@@ -278,7 +278,7 @@ def ols_hc3(cols):
         r = sp.regress(f"{yv} ~ {d}", data=usedata, robust="hc3")
         return est(r.params[d], r.std_errors[d])
     # the designs with controls are rank deficient; sp.regress stops on them
-    # (TypeError in _flag_nonfinite_se, see the problem report)
+    # (a TypeError in _flag_nonfinite_se)
     Xm = np.column_stack([np.ones(len(usedata)), usedata[cols].to_numpy(float)])
     b, se = ls_rankdef(usedata[yv], Xm, "hc3")
     return est(b[1], se[1])

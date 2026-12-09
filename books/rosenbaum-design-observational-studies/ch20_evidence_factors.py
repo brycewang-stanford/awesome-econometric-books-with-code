@@ -40,7 +40,7 @@
 # 0.017733 and 0.045436; R `senstrat` gives 0.0177326 and 0.0454355 (it
 # computes the moments with BiasedUrn at precision 1e-7, StatsPAI exactly).
 # StatsPAI's own `score="aligned_rank"` removes the stratum *mean*, not
-# the median, so the ranks are built here (see the problem report).
+# the median, so the ranks are built here.
 #
 # Example ids: `ex20_1_*` is the tannery study and `ex20_2_*` the
 # antineoplastic one (our numbering, not the book's sections).
