@@ -44,10 +44,10 @@ Econometrics is taught mostly in Stata and R. The question examined here is
 whether a textbook worked through in Python from start to finish yields the
 same numerical results as the original. Of the 19,757 results compared
 in the 99 books checked so far,
-19,138 (96.9%) agree with Stata to a relative difference of
+19,145 (96.9%) agree with Stata to a relative difference of
 10⁻⁴ or less; counting results within 10⁻² and simulated results that agree
 within Monte Carlo error, the share is 99.0%. The cause of each of
-the remaining 195 differences is documented; the [roadmap](#roadmap) sets out
+the remaining 188 differences is documented; the [roadmap](#roadmap) sets out
 how to remove them.
 
 ```python
@@ -129,7 +129,7 @@ book's `parity/PARITY.md`.
 | [Hernán and Robins, *Causal Inference: What If* (2020)](books/causal-inference-what-if/) | 435 | 432 | 2 | 1 | – |
 | [Cattaneo, Idrobo and Titiunik, *A Practical Introduction to Regression Discontinuity Designs* (2020, 2024)](books/practical-introduction-rd/) | 365 | 308 | 0 | 11 | 46 |
 | [Chernozhukov, Hansen, Kallus, Spindler and Syrgkanis, *Applied Causal Inference Powered by ML and AI* (2024)](books/causalml-book/) | 121 | 102 | 14 | 5 | – |
-| [Barrett, D'Agostino McGowan and Gerke, *Causal Inference in R*](books/barrett-causal-inference-in-r/) | 147 | 142 | 0 | 5 | – |
+| [Barrett, D'Agostino McGowan and Gerke, *Causal Inference in R*](books/barrett-causal-inference-in-r/) | 147 | 143 | 0 | 4 | – |
 | [Ding, *A First Course in Causal Inference* (2024)](books/ding-first-course-causal-inference/) | 181 | 148 | 0 | 0 | 33 |
 | [de Chaisemartin and D'Haultfœuille, *Causal Inference with Differences-in-Differences* (2026)](books/de-chaisemartin-dhaultfoeuille-did/) | 93 | 76 | 5 | 8 | 4 |
 | [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | 62 | 56 | 1 | 5 | – |
@@ -147,8 +147,8 @@ book's `parity/PARITY.md`.
 | [Cunningham, *Causal Inference: The Remix* (2026)](books/causal-inference-remix/) | 213 | 208 | 0 | 0 | 5 |
 | [Huber, *Causal Analysis: Impact Evaluation and Causal Machine Learning with Applications in R* (2023)](books/huber-causal-analysis/) | 48 | 39 | 4 | 4 | 1 |
 | ***Microeconometrics and panel data*** | | | | | |
-| [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 962 | 927 | 17 | 17 | 1 |
-| [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 121 | 0 | 1 | – |
+| [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 962 | 929 | 17 | 15 | 1 |
+| [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 122 | 0 | 0 | – |
 | [Cameron and Trivedi, *Microeconometrics: Methods and Applications* (2005)](books/cameron-trivedi-microeconometrics-mma/) | 512 | 508 | 4 | 0 | – |
 | [Croissant and Millo, *Panel Data Econometrics with R* (2018)](books/croissant-millo-panel-data-r/) | 138 | 134 | 0 | 4 | – |
 | [Long and Freese, *Regression Models for Categorical Dependent Variables Using Stata*, 3rd ed. (2014)](books/long-freese-categorical-dependent-variables/) | 407 | 400 | 3 | 4 | – |
@@ -157,7 +157,7 @@ book's `parity/PARITY.md`.
 | [Clarke, *Applied Microeconometrics* (2026)](books/clarke-applied-microeconometrics/) | 226 | 180 | 5 | 16 | 25 |
 | [Croissant, *Microeconometrics with R* (2025)](books/croissant-microeconometrics-with-r/) | 295 | 291 | 4 | 0 | – |
 | [Bogetoft and Otto, *Benchmarking with DEA, SFA, and R* (2011)](books/bogetoft-otto-benchmarking/) | 12 | 12 | 0 | 0 | – |
-| [Jones, Rice, Bago d’Uva and Balia, *Applied Health Economics*, 2nd ed. (2012)](books/jones-applied-health-economics/) | 209 | 176 | 12 | 21 | – |
+| [Jones, Rice, Bago d’Uva and Balia, *Applied Health Economics*, 2nd ed. (2012)](books/jones-applied-health-economics/) | 209 | 179 | 12 | 18 | – |
 | [Rossi, Allenby and McCulloch, *Bayesian Statistics and Marketing* (2005)](books/rossi-allenby-bayesian-marketing/) | 34 | 27 | 0 | 0 | 7 |
 | [Cameron and Trivedi, *Regression Analysis of Count Data*, 2nd ed. (2013)](books/cameron-trivedi-count-data/) | 311 | 306 | 3 | 1 | 1 |
 | [Baltagi, *Econometric Analysis of Panel Data*, 6th ed. (2021)](books/baltagi-panel-data/) | 97 | 89 | 1 | 7 | – |
@@ -195,7 +195,7 @@ book's `parity/PARITY.md`.
 | [Gelman, Hill and Vehtari, *Regression and Other Stories* (2020)](books/gelman-hill-vehtari-ros/) | 85 | 80 | 0 | 0 | 5 |
 | [Sheppard, *Introduction to Python for Econometrics, Statistics and Data Analysis*, 5th ed. (2021)](books/sheppard-python-econometrics/) | 62 | 61 | 1 | 0 | – |
 | [Taddy, *Business Data Science* (2019)](books/taddy-business-data-science/) | 140 | 136 | 2 | 2 | – |
-| **Total (99 books)** | **19,757** | **19,138** | **210** | **195** | **214** |
+| **Total (99 books)** | **19,757** | **19,145** | **210** | **188** | **214** |
 
 Each book folder holds one Python script per chapter, the executed notebooks,
 the matching Stata do-files, the book's own code (`original/`) and the full
@@ -225,22 +225,22 @@ from WRDS (a subscription), so it is not replicated for now.
 
 ## Roadmap
 
-As of December 2026 (StatsPAI 1.48.0), of the 19,757 results compared in 99 books, 19,138 (96.9%) agree,
-210 are close, 214 agree within Monte Carlo error and 195 differ. Reading the note on each
-difference in the books' `parity/PARITY.md` sorts the 195 differences into five causes:
+As of December 2026 (StatsPAI 1.48.0), of the 19,757 results compared in 99 books, 19,145 (96.9%) agree,
+210 are close, 214 agree within Monte Carlo error and 188 differ. Reading the note on each
+difference in the books' `parity/PARITY.md` sorts the 188 differences into five causes:
 
 | Cause | Count | Remedy | Where |
 |---|--:|---|---|
 | A StatsPAI bug or missing feature | 47 | fix it | StatsPAI |
 | A different convention: the same quantity defined or reported differently (13 of them only count N differently) | 43 | add a Stata-compatible option to StatsPAI and use it in the checks | StatsPAI, this repository |
 | Stata's optimizer stops at a local optimum, or a quirk of the Stata command | 48 | rerun the do-files from several starting values with tighter convergence, so both programs reach the same optimum; for a quirk of a Stata command, say so and compare with the book or R | this repository |
-| No unique solution, or a numerically ill-posed problem (near collinearity, quantities that are zero by construction, non-identification, several quantile-regression solutions, synthetic-control weights, ties in matching) | 46 | compare what is identified (the objective value, the fitted values); use an absolute tolerance for quantities that are zero by construction | this repository |
+| No unique solution, or a numerically ill-posed problem (near collinearity, non-identification, several quantile-regression solutions, synthetic-control weights, ties in matching) | 39 | compare what is identified (the objective value, the fitted values) | this repository |
 | Not yet explained | 11 | investigate one by one | this repository |
 
 The milestones follow these causes; each says how many differences remain
 once it is done.
 
-### Milestone 1: fix StatsPAI (47; at most 148 differences left)
+### Milestone 1: fix StatsPAI (47; at most 141 differences left)
 
 - [ ] Dynamic random-effects probit (12, Jones Chapters 9 and 10): `sp.panel_probit` does not fit the random-effects probit with a lagged dependent variable; Newton stops after 200 iterations far from the maximum, with NaN standard errors
 - [ ] Marginal effects and predictions (8): `'sd'`, `'iqr'` and `'minmax'` in `sp.comparisons` take their statistics from newdata, not from the estimation sample, and a grid with one factor level raises an error; after `sp.oprobit`, `sp.avg_comparisons` ignores the size of the change; `sp.predictions` returns the linear predictor, not the probability, after `sp.melogit`; after `sp.svyglm(family="binomial")`, `sp.margins` works on the linear index; after `sp.truncreg`, `predict(what='e')` returns inf
@@ -251,7 +251,7 @@ once it is done.
 - [ ] Count and survival models (3): `sp.survreg(dist='loglogistic')` with delayed entry stops short of the maximum and reports convergence; the negative binomial likelihood of `sp.hurdle` loses precision as ln α runs off to minus infinity (fixed on StatsPAI main, unreleased)
 - [ ] Other (5): `sp.hausman` does not recognise the equation constants of mlogit (fixed on StatsPAI main, unreleased); the variance formula of `sp.rreg`; the standard error of the constant in AR(1) fixed-effects regression; the unstructured GEE correlation; `sp.factor` stops at a worse Heywood local optimum
 
-### Milestone 2: align conventions, rerun Stata (91; at most 57 differences left)
+### Milestone 2: align conventions, rerun Stata (91; at most 50 differences left)
 
 - [ ] Add Stata-compatible options to StatsPAI for the convention differences (43): how N is counted (between regressions, subpopulations, zero-weight rows, rounded iweights; 13); the two-sided permutation p-value (Stata 18's `permute` reports twice the smaller one-sided p-value; 11); the divisor of the error variance in the Sargan statistic (4); the GARCH stationarity and MA invertibility constraints (3); the GMM objective of over-identified CBPS and the weight shift of `ivqte` (3); other conventions (9: the scaling of CCE standard errors, `xtpcse` bounding ρ, the base year of the year dummies, the spatial GMM estimator, the quadrature rule, the Heywood bound, the polynomial of `did_multiplegt_stat`, the Spearman p-value, the bin edges of binned scatter plots)
 - [ ] Rerun from several starting values the synthetic-control examples where `synth, nested` stops at a worse local optimum (16), and report the objective value of both programs
@@ -260,9 +260,10 @@ once it is done.
 - [ ] Nonparametric bandwidth searches and a lasso path that stops early (4): report the cross-validation criterion of both programs
 - [ ] Quirks of Stata commands (7: `veclmar` and `vecnorm` use rows before the estimation sample, `ivhettest` mishandles factor variables, `estat ovtest, rhs` rescales the regressors, `xthtaylor, amacurdy`, the mean reported by `cic`, the numerical Hessian of `arch`): say so and compare with the book or R
 
-### Milestone 3: examples without a unique answer (57; only documented exceptions left)
+### Milestone 3: examples without a unique answer (50; only documented exceptions left)
 
-- [ ] Compare what is identified in the examples with no unique solution or an ill-posed problem (46), with a new "same objective" status in `tools/compare.py`: near collinearity (9), quantities that are zero by construction (7; use an absolute tolerance), non-identification or perfect separation (6), several quantile-regression solutions (5), non-unique synthetic-control weights (4), ties in matching (4), other (11: kinks in the EGARCH likelihood, the EM of interactive fixed effects that does not converge, step-shaped objectives, a tie in a cross-validation curve, a non-differentiable threshold, a non-concave likelihood, an MA root on the unit circle, an unstable sort)
+- [x] Compare quantities that are zero by construction (7) on a declared scale (`PARITY_ZERO` in `tools/compare.py`); all 7 now agree (December 2026)
+- [ ] Compare what is identified in the examples with no unique solution or an ill-posed problem (39), with a new "same objective" status in `tools/compare.py`: near collinearity (9), non-identification or perfect separation (6), several quantile-regression solutions (5), non-unique synthetic-control weights (4), ties in matching (4), other (11: kinks in the EGARCH likelihood, the EM of interactive fixed effects that does not converge, step-shaped objectives, a tie in a cross-validation curve, a non-differentiable threshold, a non-concave likelihood, an MA root on the unit circle, an unstable sort)
 - [ ] Resolve the 11 open cases: the lasso selection of Clarke's Chapter 9 (8), the Amemiya–MaCurdy estimator of Jones's Chapter 8 (2), and the LM test of a restricted VECM in Becketti's Chapter 9 (1)
 
 ### Milestone 4: keep checking, add books
@@ -418,7 +419,7 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | Python, R, Stata, SAS: [code and data](https://miguelhernan.org/whatifbook) | yes | [432 / 435](books/causal-inference-what-if/) |
 | *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | Python, R, Stata code: [2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | yes | [308 / 365](books/practical-introduction-rd/) |
 | [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | Python, R: [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | yes | [102 / 121](books/causalml-book/) |
-| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | R: [code](https://github.com/r-causal/causal-inference-in-R) | yes | [142 / 147](books/barrett-causal-inference-in-r/) |
+| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | R: [code](https://github.com/r-causal/causal-inference-in-R) | yes | [143 / 147](books/barrett-causal-inference-in-r/) |
 | [*A First Course in Causal Inference*](https://arxiv.org/abs/2305.18793) (2024) | Ding | R: [code and data](https://doi.org/10.7910/DVN/ZX3VEV) | yes | [148 / 181](books/ding-first-course-causal-inference/) |
 | [*Causal Analysis: Impact Evaluation and Causal Machine Learning with Applications in R*](https://mitpress.mit.edu/9780262545914/causal-analysis/) (2023) | Huber | R: [MIT Press R examples](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/14934/Causal_Analysis_R_examples.pdf); data in [causalweight](https://cran.r-project.org/package=causalweight) |  | [39 / 48](books/huber-causal-analysis/) |
 | [*Causal Inference with Differences-in-Differences*](https://press.princeton.edu/isbn/9780691264172) (due December 2026) | de Chaisemartin, D'Haultfœuille | R, Stata: `ssc install cc_xd_didtextbook` |  | [76 / 93](books/de-chaisemartin-dhaultfoeuille-did/) |
@@ -429,13 +430,13 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | Book | Authors | Code | Free online | StatsPAI replication (identical / compared) |
 |---|---|---|:-:|:-:|
 | [*Benchmarking with DEA, SFA, and R*](https://link.springer.com/book/10.1007/978-1-4419-7961-2) (2011) | Bogetoft, Otto | [Authors’ R package, worked efficiency examples and datasets including milkProd](https://cran.r-project.org/package=Benchmarking) |  | [12 / 12](books/bogetoft-otto-benchmarking/) |
-| [*Applied Health Economics*](https://www.stata.com/bookstore/applied-health-economics/) (2e, 2012) | Jones, Rice, Bago d’Uva, Balia | [Authors’ chapter do-files and datasets, including BHPS and HALS extracts](https://www.york.ac.uk/economics/hedg/software/) |  | [176 / 209](books/jones-applied-health-economics/) |
+| [*Applied Health Economics*](https://www.stata.com/bookstore/applied-health-economics/) (2e, 2012) | Jones, Rice, Bago d’Uva, Balia | [Authors’ chapter do-files and datasets, including BHPS and HALS extracts](https://www.york.ac.uk/economics/hedg/software/) |  | [179 / 209](books/jones-applied-health-economics/) |
 | [*Bayesian Statistics and Marketing*](https://onlinelibrary.wiley.com/book/10.1002/0470863692) (1e, 2005) | Rossi, Allenby, McCulloch | [Authors’ bayesm R package with models and consumer datasets](https://cran.r-project.org/package=bayesm) |  | [27 / 34](books/rossi-allenby-bayesian-marketing/) |
 | [*Regression Analysis of Count Data*](https://cameron.econ.ucdavis.edu/racd/count.html) (2e, 2013) | Cameron, Trivedi | [Authors’ chapter data and Stata programs, with selected R examples](https://cameron.econ.ucdavis.edu/racd2/RACD2programs.html) |  | [306 / 311](books/cameron-trivedi-count-data/) |
 | [*Econometric Analysis of Panel Data*](https://link.springer.com/book/10.1007/978-3-030-53953-5) (6e, 2021) | Baltagi | [Springer datasets (ZIP)](https://extras.springer.com/downloads/sgw-extras/2021/978-3-030-53953-5) · [Stata replications by Negash](https://solomonegash.com/econometrics/baltagi/baltagi_panel_data_stata_code.html) |  | [89 / 97](books/baltagi-panel-data/) |
 | [*Discrete Choice Methods with Simulation*](https://eml.berkeley.edu/books/choice2.html) (2e, 2009) | Train | [Author’s mixed logit MATLAB code, sample data and output](https://eml.berkeley.edu/Software/abstracts/train1006mxlmsl.html) | yes | [37 / 41](books/train-discrete-choice/) |
-| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 2 vols) | Cameron, Trivedi | Stata: [do-files and data](https://www.stata-press.com/data/mus2.html) |  | [927 / 962](books/microeconometrics-using-stata/) |
-| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | Stata: [data](https://www.stata.com/texts/eacsap/), [UCLA examples](https://stats.oarc.ucla.edu/stata/examples/eacspd/) |  | [121 / 122](books/wooldridge-cross-section-panel/) |
+| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 2 vols) | Cameron, Trivedi | Stata: [do-files and data](https://www.stata-press.com/data/mus2.html) |  | [929 / 962](books/microeconometrics-using-stata/) |
+| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | Stata: [data](https://www.stata.com/texts/eacsap/), [UCLA examples](https://stats.oarc.ucla.edu/stata/examples/eacspd/) |  | [122 / 122](books/wooldridge-cross-section-panel/) |
 | [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | Stata: [programs](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) |  | [508 / 512](books/cameron-trivedi-microeconometrics-mma/) |
 | [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | R: [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) |  | [134 / 138](books/croissant-millo-panel-data-r/) |
 | [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | Stata: SPost13 |  | [400 / 407](books/long-freese-categorical-dependent-variables/) |

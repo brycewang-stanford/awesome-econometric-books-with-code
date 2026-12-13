@@ -17,11 +17,12 @@ MatchIt's matching in [`stata/nnround.ado`](stata/nnround.ado), Crump et
 al.'s trimming in [`stata/crump.ado`](stata/crump.ado), `rsample::int_t` in
 [`stata/intt.ado`](stata/intt.ado)).
 
-**Parity with Stata (StatsPAI 1.48.0): 142 of 147 results identical and 5 that differ, each
-explained in the report.** Four come from `sp.match`: when two controls are
+**Parity with Stata (StatsPAI 1.48.0): 143 of 147 results identical and 4 that differ, each
+explained in the report.** All four come from `sp.match`: when two controls are
 tied it takes the first where MatchIt takes the last, which changes one
-matched pair of Chapter 11 (❌ 11-1, 11-9, 11-10, 11-11). The fifth ❌ (6-8)
-is an exact fit whose coefficient is 0 in both programs up to rounding.
+matched pair of Chapter 11 (❌ 11-1, 11-9, 11-10, 11-11). Example 6-8 is
+an exact fit whose coefficient is 0 in both programs up to rounding, so its
+difference is taken on an absolute scale.
 MatchIt's 1:k matching in rounds is `sp.match(..., ratio_order="rounds")`
 (Chapter 8). Compared: logit, probit and OLS coefficients
 and standard errors, propensity-score weights (ATE, ATT, ATC, ATM, ATO,
@@ -63,7 +64,7 @@ The chapter scripts run without Stata and without R.
 | 3 | [Potential outcomes](ch03_potential_outcomes.py) | ice-cream potential outcomes: exchangeability, positivity, consistency, interference | [ipynb](notebooks/ch03_potential_outcomes.ipynb) | [do](stata/ch03.do) | 8/8 ✅ |
 | 4 | [DAGs](ch04_dags.py) | podcast and exam: unadjusted and adjusted regressions on data simulated from the DAG | [ipynb](notebooks/ch04_dags.ipynb) | [do](stata/ch04.do) | 3/3 ✅ |
 | 5 | [Not just a statistical problem](ch05_not_just_stats.py) | Datasaurus correlations; causal quartet (collider, confounder, mediator, M-bias) | [ipynb](notebooks/ch05_not_just_stats.ipynb) | [do](stata/ch05.do) | 18/18 ✅ |
-| 6 | [Statistical models and confidence intervals](ch06_stats_models.py) | stratification, `ntile` bins, regression adjustment, cubic and natural splines, IPW with sandwich SE | [ipynb](notebooks/ch06_stats_models.ipynb) | [do](stata/ch06.do) | 12 ✅ · 1 ❌ |
+| 6 | [Statistical models and confidence intervals](ch06_stats_models.py) | stratification, `ntile` bins, regression adjustment, cubic and natural splines, IPW with sandwich SE | [ipynb](notebooks/ch06_stats_models.ipynb) | [do](stata/ch06.do) | 13/13 ✅ |
 | 7 | [Preparing data](ch07_prep_data.py) | building `seven_dwarfs_9` from the raw waits; positivity checks | [ipynb](notebooks/ch07_prep_data.ipynb) | [do](stata/ch07.do) | 7/7 ✅ |
 | 8 | [Propensity scores](ch08_propensity_scores.py) | PS model, AUC, overlap, MatchIt 1:1, 1:4 and calipered 1:2, ATE / stabilized / truncated weights, adaptive trimming and refit | [ipynb](notebooks/ch08_propensity_scores.ipynb) | [do](stata/ch08.do) | 11/11 ✅ |
 | 9 | [Evaluating the PS model](ch09_evaluating_ps.py) | weighted AUC, ESS, KS, spline and interaction PS models, optweight/energy (shown), caliper matching | [ipynb](notebooks/ch09_evaluating_ps.ipynb) | [do](stata/ch09.do) | 6/6 ✅ |

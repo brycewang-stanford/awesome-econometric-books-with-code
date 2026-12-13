@@ -17,15 +17,12 @@ and the data are Stata Press's
 numbering. Chapters for which UCLA publishes no code (theory chapters, and the
 GMM, M-estimation and maximum-likelihood chapters) are not covered.
 
-**Parity with Stata: 121 of 122 results identical, 1 differs** (a constant
-that is zero by construction). Compared: coefficients, standard errors, N,
+**Parity with Stata: 122 of 122 results identical.** One constant (Example
+10.6, the regression of residuals on their lag) is zero by construction and is
+compared on the scale of its standard error. Compared: coefficients, standard errors, N,
 F, χ², LM, Sargan/Hansen and Hausman statistics, log likelihoods and shares
 of correctly predicted outcomes. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
-
-| Cause | ⚠️ / ❌ | Where |
-|---|:-:|---|
-| The constant of a regression of residuals on their lag is zero up to rounding (8e-10 in Stata, 4e-17 in StatsPAI), so their relative difference means nothing; slope and standard errors identical | 1 ❌ | Example 10.6, serial-correlation regression |
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -52,7 +49,7 @@ Chapters 6 and 9 need `ivreg2` (`ssc install ivreg2`, `ssc install ranktest`).
 | 6 | [Additional single-equation topics](ch06_single_equation.py) | 6.1–6.5 (control function, Sargan/Hansen, RESET, DiD) | [ipynb](notebooks/ch06_single_equation.ipynb) | [do](stata/ch06.do) | 12/12 ✅ |
 | 7 | [Systems by OLS and GLS](ch07_systems.py) | 7.3, 7.7–7.9 (SUR, panel GLS, serial correlation) | [ipynb](notebooks/ch07_systems.ipynb) | [do](stata/ch07.do) | 7/7 ✅ |
 | 9 | [Simultaneous equations](ch09_simultaneous.py) | 9.5, 9.6 | [ipynb](notebooks/ch09_simultaneous.ipynb) | [do](stata/ch09.do) | 11/11 ✅ |
-| 10 | [Unobserved effects panel models](ch10_panel_basic.py) | 10.4–10.6 (RE, FE, FD, robust errors, Hausman) | [ipynb](notebooks/ch10_panel_basic.ipynb) | [do](stata/ch10.do) | 13 ✅ · 1 ❌ |
+| 10 | [Unobserved effects panel models](ch10_panel_basic.py) | 10.4–10.6 (RE, FE, FD, robust errors, Hausman) | [ipynb](notebooks/ch10_panel_basic.ipynb) | [do](stata/ch10.do) | 14/14 ✅ |
 | 11 | [More panel topics](ch11_panel_more.py) | 11.3 (first-difference IV) | [ipynb](notebooks/ch11_panel_more.ipynb) | [do](stata/ch11.do) | 3/3 ✅ |
 | 15 | [Discrete response](ch15_discrete.py) | 15.1–15.5 (LPM, logit, probit, mlogit, ordered probit) | [ipynb](notebooks/ch15_discrete.ipynb) | [do](stata/ch15.do) | 19/19 ✅ |
 | 16 | [Corner solutions](ch16_corner.py) | 16.3 (Tobit) | [ipynb](notebooks/ch16_corner.ipynb) | [do](stata/ch16.do) | 9/9 ✅ |

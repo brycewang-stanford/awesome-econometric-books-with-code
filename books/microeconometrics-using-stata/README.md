@@ -8,7 +8,7 @@ A. Colin Cameron and Pravin K. Trivedi, *Microeconometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 927 of 962 results identical, 17 within 1e-2, 17 differ, and 1 Monte Carlo p-value agrees within its error.** Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.48.0): 929 of 962 results identical, 17 within 1e-2, 15 differ, and 1 Monte Carlo p-value agrees within its error.** Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **Some StatsPAI results in this book are wrong.** Do not use these without the
 workaround:
@@ -59,7 +59,7 @@ Community Stata commands used: `ivreg2`, `ranktest`, `weakivtest`, `weakiv`,
 | 10 | [Introduction to nonlinear regression](ch10_nonlinear_intro.py) | [ipynb](notebooks/ch10_nonlinear_intro.ipynb) | [do](stata/ch10.do) | 17/17 ✅ |
 | 11 | [Hypothesis tests and power](ch11_hypothesis_tests.py) | [ipynb](notebooks/ch11_hypothesis_tests.ipynb) | [do](stata/ch11.do) | 50/50 ✅ |
 | 12 | [Bootstrap](ch12_bootstrap.py) | [ipynb](notebooks/ch12_bootstrap.ipynb) | [do](stata/ch12.do) | 18 ✅ · 1 ⚠️ · 1 ❌ · 1 🎲 |
-| 13 | [Nonlinear regression methods](ch13_nonlinear.py) | [ipynb](notebooks/ch13_nonlinear.ipynb) | [do](stata/ch13.do) | 40 ✅ · 2 ❌ |
+| 13 | [Nonlinear regression methods](ch13_nonlinear.py) | [ipynb](notebooks/ch13_nonlinear.ipynb) | [do](stata/ch13.do) | 42/42 ✅ |
 | 14 | [Flexible regression](ch14_flexible_regression.py) | [ipynb](notebooks/ch14_flexible_regression.ipynb) | [do](stata/ch14.do) | 35 ✅ · 1 ⚠️ · 1 ❌ |
 | 15 | [Quantile regression](ch15_quantile.py) | [ipynb](notebooks/ch15_quantile.ipynb) | [do](stata/ch15.do) | 38 ✅ · 1 ❌ |
 | 16 | [Nonlinear optimization methods](ch16_ml_methods.py) | [ipynb](notebooks/ch16_ml_methods.ipynb) | [do](stata/ch16.do) | 5/5 ✅ |

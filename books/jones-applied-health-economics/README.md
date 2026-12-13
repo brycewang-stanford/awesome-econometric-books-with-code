@@ -8,11 +8,10 @@ The authors' Stata do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 176 of 209 results identical, 12 within 1e-2, 21 differ.**
+**Parity with Stata (StatsPAI 1.48.0): 179 of 209 results identical, 12 within 1e-2, 18 differ.**
 Fifteen of the differences come from StatsPAI (the dynamic random-effects probits, a log-logistic
-model with delayed entry, the Amemiya–MaCurdy estimator), three are a mean prediction error that is
-zero by construction on both sides, two are a coefficient that neither program can identify, and one
-is a set of partial effects left uncomputed after a fit that does not converge; each one is explained
+model with delayed entry, the Amemiya–MaCurdy estimator), two are a coefficient that neither program
+can identify, and one is a set of partial effects left uncomputed after a fit that does not converge; each one is explained
 below. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -37,7 +36,7 @@ observations); the Stata runs of Chapters 9 and 10 take longer still.
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [The dynamics of self-assessed health](ch02_health_dynamics.py) | [ipynb](notebooks/ch02_health_dynamics.ipynb) | [do](stata/ch02.do) | 12/12 ✅ |
-| 3, 12 | [Health care costs: models and their evaluation](ch03_costs.py) | [ipynb](notebooks/ch03_costs.ipynb) | [do](stata/ch03.do) | 22 ✅ · 5 ⚠️ · 3 ❌ |
+| 3, 12 | [Health care costs: models and their evaluation](ch03_costs.py) | [ipynb](notebooks/ch03_costs.ipynb) | [do](stata/ch03.do) | 25 ✅ · 5 ⚠️ |
 | 5 | [Health and lifestyles](ch05_health_lifestyles.py) | [ipynb](notebooks/ch05_health_lifestyles.ipynb) | [do](stata/ch05.do) | 35/35 ✅ |
 | 6 | [Smoking and mortality: duration models](ch06_smoking_duration.py) | [ipynb](notebooks/ch06_smoking_duration.ipynb) | [do](stata/ch06.do) | 40 ✅ · 2 ❌ |
 | 7 | [Health and retirement: discrete-time hazards](ch07_retirement.py) | [ipynb](notebooks/ch07_retirement.ipynb) | [do](stata/ch07.do) | 12 ✅ · 4 ⚠️ |
@@ -69,9 +68,9 @@ What the differences are:
   one person whose `armed` changes has no health limitation while in the armed forces), so each
   program stops at a different large negative value. Every other coefficient agrees to 1.2e-3,
   the standard errors to 2e-6.
-- ❌ `sec12_1_ols`, `sec12_1_poisson`, `sec12_1_logpoisson`: only the mean prediction error
-  differs, and it is zero by construction (OLS with a constant, the Poisson score): 1e-12 to
-  4e-6 in Stata, 1e-12 here. Every other statistic of these rows agrees to 1e-8.
+- ✅ `sec12_1_ols`, `sec12_1_poisson`, `sec12_1_logpoisson`: the mean prediction error is zero by
+  construction (OLS with a constant, the Poisson score): 1e-12 to 4e-6 in Stata, 1e-12 here. It is
+  compared on the scale of the RMSE.
 - ⚠️ `sec12_1_sqrtgamma`, `sec12_1_loggamma`, `sec12_2_loggamma`, `sec12_1_lognormal`,
   `sec12_2_lognormal`: Stata's `glm` stops at its default convergence tolerance. With
   `ltolerance(1e-14) tolerance(1e-12)` Stata moves to `sp.glm`'s values; the test statistics

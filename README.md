@@ -38,9 +38,9 @@ Stata 18 的输出逐个数字比较，比较对象包括系数、标准误、�
 计量经济学教学以 Stata 和 R 为主。本仓库检验的问题是：用 Python 完整地重做
 一本教材，能否得到与原书相同的数值结果。在已完成核对的 99 本教材的
 19,757 个比较结果中，
-19,138 个（96.9%）与 Stata 的相对误差不超过 10⁻⁴；若计入相对误差
+19,145 个（96.9%）与 Stata 的相对误差不超过 10⁻⁴；若计入相对误差
 不超过 10⁻² 的结果和蒙特卡洛误差范围内一致的模拟结果，这一比例为
-99.0%。其余 195 个差异逐一记录了原因，消除这些差异的计划见[路线图](#路线图)。
+99.0%。其余 188 个差异逐一记录了原因，消除这些差异的计划见[路线图](#路线图)。
 
 ```python
 import statspai as sp
@@ -119,7 +119,7 @@ print(ex15_1.summary())
 | [Hernán and Robins, *Causal Inference: What If* (2020)](books/causal-inference-what-if/) | 435 | 432 | 2 | 1 | – |
 | [Cattaneo, Idrobo and Titiunik, *A Practical Introduction to Regression Discontinuity Designs* (2020, 2024)](books/practical-introduction-rd/) | 365 | 308 | 0 | 11 | 46 |
 | [Chernozhukov, Hansen, Kallus, Spindler and Syrgkanis, *Applied Causal Inference Powered by ML and AI* (2024)](books/causalml-book/) | 121 | 102 | 14 | 5 | – |
-| [Barrett, D'Agostino McGowan and Gerke, *Causal Inference in R*](books/barrett-causal-inference-in-r/) | 147 | 142 | 0 | 5 | – |
+| [Barrett, D'Agostino McGowan and Gerke, *Causal Inference in R*](books/barrett-causal-inference-in-r/) | 147 | 143 | 0 | 4 | – |
 | [Ding, *A First Course in Causal Inference* (2024)](books/ding-first-course-causal-inference/) | 181 | 148 | 0 | 0 | 33 |
 | [de Chaisemartin and D'Haultfœuille, *Causal Inference with Differences-in-Differences* (2026)](books/de-chaisemartin-dhaultfoeuille-did/) | 93 | 76 | 5 | 8 | 4 |
 | [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | 62 | 56 | 1 | 5 | – |
@@ -137,8 +137,8 @@ print(ex15_1.summary())
 | [Cunningham, *Causal Inference: The Remix* (2026)](books/causal-inference-remix/) | 213 | 208 | 0 | 0 | 5 |
 | [Huber, *Causal Analysis: Impact Evaluation and Causal Machine Learning with Applications in R* (2023)](books/huber-causal-analysis/) | 48 | 39 | 4 | 4 | 1 |
 | ***微观计量与面板数据*** | | | | | |
-| [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 962 | 927 | 17 | 17 | 1 |
-| [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 121 | 0 | 1 | – |
+| [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 962 | 929 | 17 | 15 | 1 |
+| [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 122 | 0 | 0 | – |
 | [Cameron and Trivedi, *Microeconometrics: Methods and Applications* (2005)](books/cameron-trivedi-microeconometrics-mma/) | 512 | 508 | 4 | 0 | – |
 | [Croissant and Millo, *Panel Data Econometrics with R* (2018)](books/croissant-millo-panel-data-r/) | 138 | 134 | 0 | 4 | – |
 | [Long and Freese, *Regression Models for Categorical Dependent Variables Using Stata*, 3rd ed. (2014)](books/long-freese-categorical-dependent-variables/) | 407 | 400 | 3 | 4 | – |
@@ -147,7 +147,7 @@ print(ex15_1.summary())
 | [Clarke, *Applied Microeconometrics* (2026)](books/clarke-applied-microeconometrics/) | 226 | 180 | 5 | 16 | 25 |
 | [Croissant, *Microeconometrics with R* (2025)](books/croissant-microeconometrics-with-r/) | 295 | 291 | 4 | 0 | – |
 | [Bogetoft and Otto, *Benchmarking with DEA, SFA, and R* (2011)](books/bogetoft-otto-benchmarking/) | 12 | 12 | 0 | 0 | – |
-| [Jones, Rice, Bago d’Uva and Balia, *Applied Health Economics*, 2nd ed. (2012)](books/jones-applied-health-economics/) | 209 | 176 | 12 | 21 | – |
+| [Jones, Rice, Bago d’Uva and Balia, *Applied Health Economics*, 2nd ed. (2012)](books/jones-applied-health-economics/) | 209 | 179 | 12 | 18 | – |
 | [Rossi, Allenby and McCulloch, *Bayesian Statistics and Marketing* (2005)](books/rossi-allenby-bayesian-marketing/) | 34 | 27 | 0 | 0 | 7 |
 | [Cameron and Trivedi, *Regression Analysis of Count Data*, 2nd ed. (2013)](books/cameron-trivedi-count-data/) | 311 | 306 | 3 | 1 | 1 |
 | [Baltagi, *Econometric Analysis of Panel Data*, 6th ed. (2021)](books/baltagi-panel-data/) | 97 | 89 | 1 | 7 | – |
@@ -185,7 +185,7 @@ print(ex15_1.summary())
 | [Gelman, Hill and Vehtari, *Regression and Other Stories* (2020)](books/gelman-hill-vehtari-ros/) | 85 | 80 | 0 | 0 | 5 |
 | [Sheppard, *Introduction to Python for Econometrics, Statistics and Data Analysis*, 5th ed. (2021)](books/sheppard-python-econometrics/) | 62 | 61 | 1 | 0 | – |
 | [Taddy, *Business Data Science* (2019)](books/taddy-business-data-science/) | 140 | 136 | 2 | 2 | – |
-| **合计（99 本）** | **19,757** | **19,138** | **210** | **195** | **214** |
+| **合计（99 本）** | **19,757** | **19,145** | **210** | **188** | **214** |
 
 每本书的目录下有逐章的 Python 脚本、已运行的 notebook、对应的 Stata do 文件、
 原书自带的代码（`original/`）和完整的一致性报告（`parity/PARITY.md`）。
@@ -210,20 +210,20 @@ print(ex15_1.summary())
 
 ## 路线图
 
-截至 2026 年 12 月（StatsPAI 1.48.0），99 本教材的 19,757 个比较结果中"一致" 19,138 个（96.9%），"接近" 210 个，
-蒙特卡洛 214 个，"不同" 195 个。逐项阅读各书 `parity/PARITY.md` 的说明后，195 个"不同"按原因分为五类：
+截至 2026 年 12 月（StatsPAI 1.48.0），99 本教材的 19,757 个比较结果中"一致" 19,145 个（96.9%），"接近" 210 个，
+蒙特卡洛 214 个，"不同" 188 个。逐项阅读各书 `parity/PARITY.md` 的说明后，188 个"不同"按原因分为五类：
 
 | 原因 | 个数 | 办法 | 在哪里改 |
 |---|--:|---|---|
 | StatsPAI 的错误或缺少的功能 | 47 | 修复、补齐 | StatsPAI |
 | 口径不同：同一个量的定义或报告方式不同（其中 13 个只是 N 的计法不同） | 43 | StatsPAI 增加与 Stata 一致的选项，核对时使用 | StatsPAI、本仓库 |
 | Stata 的优化停在局部最优，或 Stata 命令本身的问题 | 48 | do-file 改用多组初值和更严的收敛标准，使两边到达同一最优点；Stata 命令本身的问题注明后以原书或 R 的结果为准 | 本仓库 |
-| 解不唯一或数值病态（近似共线、按构造为零的量、不可识别、分位数回归的多重解、合成控制的权重、匹配中的并列） | 46 | 改为比较可识别的量（目标函数值、拟合值）；按构造为零的量改用绝对误差 | 本仓库 |
+| 解不唯一或数值病态（近似共线、不可识别、分位数回归的多重解、合成控制的权重、匹配中的并列） | 39 | 改为比较可识别的量（目标函数值、拟合值） | 本仓库 |
 | 原因尚未查明 | 11 | 逐项排查 | 本仓库 |
 
 下面的里程碑按这五类排列，每一步都写明完成后"不同"还剩多少。
 
-### 里程碑 1：修复 StatsPAI（47 个，"不同"降到 148 个以内）
+### 里程碑 1：修复 StatsPAI（47 个，"不同"降到 141 个以内）
 
 - [ ] 动态随机效应 probit（12 个，Jones 第 9、10 章）：`sp.panel_probit` 拟合含滞后因变量的随机效应 probit 时，Newton 迭代 200 次仍不收敛，离最大值很远，标准误为 NaN
 - [ ] 边际效应与预测（8 个）：`sp.comparisons` 的 `'sd'`、`'iqr'`、`'minmax'` 取 newdata 而不是估计样本的统计量，单个因子水平的网格报错；`sp.oprobit` 之后 `sp.avg_comparisons` 忽略变化的幅度；`sp.predictions` 对 `sp.melogit` 返回线性预测而不是概率；`sp.svyglm(family="binomial")` 之后 `sp.margins` 作用于线性指数；`sp.truncreg` 之后 `predict(what='e')` 返回 inf
@@ -234,7 +234,7 @@ print(ex15_1.summary())
 - [ ] 计数与生存模型（3 个）：`sp.survreg(dist='loglogistic')` 带延迟进入时提前停止却报告已收敛；`sp.hurdle` 的负二项似然在 ln α 趋于负无穷时损失精度（StatsPAI main 已修复，未发布）
 - [ ] 其他（5 个）：`sp.hausman` 不认 mlogit 各方程的常数（StatsPAI main 已修复，未发布）；`sp.rreg` 的方差公式；AR(1) 固定效应回归常数项的标准误；GEE 的非结构化相关矩阵；`sp.factor` 停在较差的 Heywood 局部最优
 
-### 里程碑 2：统一口径，重跑 Stata（91 个，"不同"降到 57 个以内）
+### 里程碑 2：统一口径，重跑 Stata（91 个，"不同"降到 50 个以内）
 
 - [ ] 为口径差异在 StatsPAI 中增加与 Stata 一致的选项（43 个）：N 的计法（between 回归、子总体、零权重的行、iweights 取整，13 个）；置换检验 p 值的双侧定义（Stata 18 的 `permute` 报告单侧 p 值较小者的两倍，11 个）；Sargan 统计量中方差的除数（4 个）；GARCH 的平稳性约束与 MA 的可逆约束（3 个）；过度识别 CBPS 的 GMM 目标函数和 `ivqte` 的权重平移（3 个）；其他约定（9 个：CCE 标准误的缩放、`xtpcse` 截断 ρ、年份虚拟变量的基准、空间 GMM 的估计方法、积分规则、Heywood 下界、`did_multiplegt_stat` 的多项式、Spearman 检验的 p 值、分箱散点图的分箱边界）
 - [ ] 合成控制（`synth, nested`）停在较差的局部最优的例子（16 个），在 do-file 中用多组初值重跑，并在报告中同时列出两边的目标函数值
@@ -243,9 +243,10 @@ print(ex15_1.summary())
 - [ ] 非参数带宽的搜索与 lasso 路径提前停止（4 个）：报告两边的交叉验证准则值
 - [ ] Stata 命令本身的问题（7 个：`veclmar`、`vecnorm` 用到估计样本之前的行，`ivhettest` 处理因子变量的错误，`estat ovtest, rhs` 的重新缩放，`xthtaylor, amacurdy`，`cic` 的均值，`arch` 的数值 Hessian），注明后以原书或 R 的结果为准
 
-### 里程碑 3：处理没有唯一答案的例子（57 个，"不同"只剩逐项说明的个例）
+### 里程碑 3：处理没有唯一答案的例子（50 个，"不同"只剩逐项说明的个例）
 
-- [ ] 解不唯一或数值病态的例子（46 个）改比可识别的量，`tools/compare.py` 新增"目标函数一致"一类：近似共线（9 个）、按构造为零的量（7 个，改用绝对误差）、不可识别或完全分离（6 个）、分位数回归的多重解（5 个）、合成控制的权重不唯一（4 个）、匹配中的并列（4 个）、其他（11 个：EGARCH 似然的折点、交互固定效应的 EM 不收敛、阶梯形的目标函数、交叉验证曲线的并列、不可微的门限点、非凹的似然面、单位圆上的 MA 根、不稳定的排序）
+- [x] 按构造为零的量（7 个）改用事先声明的尺度比较（`tools/compare.py` 的 `PARITY_ZERO`），7 个都已变为"一致"（2026 年 12 月）
+- [ ] 解不唯一或数值病态的例子（39 个）改比可识别的量，`tools/compare.py` 新增"目标函数一致"一类：近似共线（9 个）、不可识别或完全分离（6 个）、分位数回归的多重解（5 个）、合成控制的权重不唯一（4 个）、匹配中的并列（4 个）、其他（11 个：EGARCH 似然的折点、交互固定效应的 EM 不收敛、阶梯形的目标函数、交叉验证曲线的并列、不可微的门限点、非凹的似然面、单位圆上的 MA 根、不稳定的排序）
 - [ ] 查清尚未解决的 11 个：Clarke 第 9 章 lasso 的变量选择（8 个）、Jones 第 8 章的 Amemiya–MaCurdy 估计量（2 个）、Becketti 第 9 章受限 VECM 的 LM 检验（1 个）
 
 ### 里程碑 4：持续核对与扩展
@@ -385,7 +386,7 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | Python, R, Stata, SAS: [代码与数据](https://miguelhernan.org/whatifbook) | 是 | [432 / 435](books/causal-inference-what-if/) |
 | *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | Python, R, Stata 代码：[2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | 是 | [308 / 365](books/practical-introduction-rd/) |
 | [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | Python, R: [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | 是 | [102 / 121](books/causalml-book/) |
-| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | R: [代码](https://github.com/r-causal/causal-inference-in-R) | 是 | [142 / 147](books/barrett-causal-inference-in-r/) |
+| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | R: [代码](https://github.com/r-causal/causal-inference-in-R) | 是 | [143 / 147](books/barrett-causal-inference-in-r/) |
 | [*A First Course in Causal Inference*](https://arxiv.org/abs/2305.18793) (2024) | Ding | R: [代码与数据](https://doi.org/10.7910/DVN/ZX3VEV) | 是 | [148 / 181](books/ding-first-course-causal-inference/) |
 | [*Causal Analysis: Impact Evaluation and Causal Machine Learning with Applications in R*](https://mitpress.mit.edu/9780262545914/causal-analysis/) (2023) | Huber | R: [MIT Press 的 R 示例](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/14934/Causal_Analysis_R_examples.pdf)，数据在 [causalweight](https://cran.r-project.org/package=causalweight) |  | [39 / 48](books/huber-causal-analysis/) |
 | [*Causal Inference with Differences-in-Differences*](https://press.princeton.edu/isbn/9780691264172) (2026 年 12 月出版) | de Chaisemartin, D'Haultfœuille | R, Stata：`ssc install cc_xd_didtextbook` |  | [76 / 93](books/de-chaisemartin-dhaultfoeuille-did/) |
@@ -396,13 +397,13 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | 书名 | 作者 | 代码 | 免费在线 | StatsPAI 复现（一致 / 比较数） |
 |---|---|---|:-:|:-:|
 | [*Benchmarking with DEA, SFA, and R*](https://link.springer.com/book/10.1007/978-1-4419-7961-2) (2011) | Bogetoft, Otto | [作者的 R 包，含效率分析例题与 milkProd 等数据](https://cran.r-project.org/package=Benchmarking) |  | [12 / 12](books/bogetoft-otto-benchmarking/) |
-| [*Applied Health Economics*](https://www.stata.com/bookstore/applied-health-economics/) (2e, 2012) | Jones, Rice, Bago d’Uva, Balia | [作者的分章 Stata 程序与数据，含 BHPS、HALS 调查子样本](https://www.york.ac.uk/economics/hedg/software/) |  | [176 / 209](books/jones-applied-health-economics/) |
+| [*Applied Health Economics*](https://www.stata.com/bookstore/applied-health-economics/) (2e, 2012) | Jones, Rice, Bago d’Uva, Balia | [作者的分章 Stata 程序与数据，含 BHPS、HALS 调查子样本](https://www.york.ac.uk/economics/hedg/software/) |  | [179 / 209](books/jones-applied-health-economics/) |
 | [*Bayesian Statistics and Marketing*](https://onlinelibrary.wiley.com/book/10.1002/0470863692) (1e, 2005) | Rossi, Allenby, McCulloch | [作者的 bayesm 包：R 模型代码与消费者数据集](https://cran.r-project.org/package=bayesm) |  | [27 / 34](books/rossi-allenby-bayesian-marketing/) |
 | [*Regression Analysis of Count Data*](https://cameron.econ.ucdavis.edu/racd/count.html) (2e, 2013) | Cameron, Trivedi | [作者的分章数据与 Stata 程序，另含部分 R 示例](https://cameron.econ.ucdavis.edu/racd2/RACD2programs.html) |  | [306 / 311](books/cameron-trivedi-count-data/) |
 | [*Econometric Analysis of Panel Data*](https://link.springer.com/book/10.1007/978-3-030-53953-5) (6e, 2021) | Baltagi | [Springer 配套数据（ZIP）](https://extras.springer.com/downloads/sgw-extras/2021/978-3-030-53953-5) · [Negash 的 Stata 复现](https://solomonegash.com/econometrics/baltagi/baltagi_panel_data_stata_code.html) |  | [89 / 97](books/baltagi-panel-data/) |
 | [*Discrete Choice Methods with Simulation*](https://eml.berkeley.edu/books/choice2.html) (2e, 2009) | Train | [作者的混合 Logit 示例：MATLAB 程序、数据与输出](https://eml.berkeley.edu/Software/abstracts/train1006mxlmsl.html) | 是 | [37 / 41](books/train-discrete-choice/) |
-| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 共 2 卷) | Cameron, Trivedi | Stata: [do 文件与数据](https://www.stata-press.com/data/mus2.html) |  | [927 / 962](books/microeconometrics-using-stata/) |
-| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | Stata: [数据](https://www.stata.com/texts/eacsap/), [UCLA 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/) |  | [121 / 122](books/wooldridge-cross-section-panel/) |
+| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 共 2 卷) | Cameron, Trivedi | Stata: [do 文件与数据](https://www.stata-press.com/data/mus2.html) |  | [929 / 962](books/microeconometrics-using-stata/) |
+| [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | Stata: [数据](https://www.stata.com/texts/eacsap/), [UCLA 例题](https://stats.oarc.ucla.edu/stata/examples/eacspd/) |  | [122 / 122](books/wooldridge-cross-section-panel/) |
 | [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | Stata: [程序](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) |  | [508 / 512](books/cameron-trivedi-microeconometrics-mma/) |
 | [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | R: [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) |  | [134 / 138](books/croissant-millo-panel-data-r/) |
 | [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | Stata：SPost13 |  | [400 / 407](books/long-freese-categorical-dependent-variables/) |

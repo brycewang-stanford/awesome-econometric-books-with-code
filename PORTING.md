@@ -354,7 +354,7 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 | Book | Plan | Scripts | Examples | Checkable | Effort | Status |
 |---|---|--:|--:|--:|:-:|---|
 | [Bogetoft, Otto, *Benchmarking with DEA, SFA, and R*](books/bogetoft-otto-benchmarking/) | [plan](books/bogetoft-otto-benchmarking/PORTING.md) | 1 | ~25 | 6 | S | done (12: 12 ✅ · 0 ⚠️ · 0 ❌) |
-| [Jones et al., *Applied Health Economics*](books/jones-applied-health-economics/) | [plan](books/jones-applied-health-economics/PORTING.md) | 8 | ~150 | ~110 | M | done (209: 176 ✅ · 12 ⚠️ · 21 ❌) |
+| [Jones et al., *Applied Health Economics*](books/jones-applied-health-economics/) | [plan](books/jones-applied-health-economics/PORTING.md) | 8 | ~150 | ~110 | M | done (209: 179 ✅ · 12 ⚠️ · 18 ❌) |
 | [Rossi, Allenby, McCulloch, *Bayesian Statistics and Marketing*](books/rossi-allenby-bayesian-marketing/) | [plan](books/rossi-allenby-bayesian-marketing/PORTING.md) | 5 | 35 | 19 | M–L | done (34: 27 ✅ · 0 ⚠️ · 0 ❌ · 7 🎲) |
 | [Cameron, Trivedi, *Regression Analysis of Count Data*](books/cameron-trivedi-count-data/) | [plan](books/cameron-trivedi-count-data/PORTING.md) | 12 | – (Ch. 6–13: ~150) | – (Ch. 6–13: ~85) | L | done (311: 306 ✅ · 3 ⚠️ · 1 ❌ · 1 🎲) |
 | [Baltagi, *Econometric Analysis of Panel Data*](books/baltagi-panel-data/) | [plan](books/baltagi-panel-data/PORTING.md) | 9 | ~43 | 34 | M | done (97: 89 ✅ · 1 ⚠️ · 7 ❌) |
