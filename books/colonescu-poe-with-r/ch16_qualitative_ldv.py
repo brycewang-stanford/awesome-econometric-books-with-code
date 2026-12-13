@@ -244,8 +244,8 @@ mroz["kids"] = mroz.kids618 + mroz.kidsl6
 mroz["lwage"] = np.log(mroz.wage.where(mroz.wage > 0))
 hk = sp.heckman(mroz, y="lwage", x=["educ", "exper"], select="lfp",
                 z=["age", "educ", "kids", "mtr"], method="ml")
-order = ["educ", "exper", "const", "select:age", "select:educ", "select:kids", "select:mtr",
-         "select:const", "athrho", "lnsigma"]
+order = ["educ", "exper", "Intercept", "select:age", "select:educ", "select:kids", "select:mtr",
+         "select:Intercept", "athrho", "lnsigma"]
 names = ["educ", "exper", "cons", "s_age", "s_educ", "s_kids", "s_mtr", "s_cons", "athrho1", "lnsig"]
 sec16_10_heckit = Fit(pd.Series(hk.params[order].to_numpy(), index=names),
                       pd.Series(hk.std_errors[order].to_numpy(), index=names))

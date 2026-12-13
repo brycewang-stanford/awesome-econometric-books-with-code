@@ -108,8 +108,9 @@ bp = sp.biprobit(bur, "GNDRECON", "WOMSTUD", x1, x2)
 print(bp.params, bp.std_errors)
 # Stata reports atanh(rho); sp.biprobit reports rho: compare atanh(rho), with
 # its standard error by the delta method, se(rho) / (1 - rho^2)
-b = {k.replace("eq1.", "GNDRECON_").replace("eq2.", "WOMSTUD_"): v for k, v in bp.params.items() if k != "rho"}
-se = {k.replace("eq1.", "GNDRECON_").replace("eq2.", "WOMSTUD_"): v for k, v in bp.std_errors.items() if k != "rho"}
+bpname = lambda k: k.replace("eq1:", "GNDRECON_").replace("eq2:", "WOMSTUD_").replace("Intercept", "_cons")
+b = {bpname(k): v for k, v in bp.params.items() if k != "rho"}
+se = {bpname(k): v for k, v in bp.std_errors.items() if k != "rho"}
 rho, se_rho = float(bp.params["rho"]), float(bp.std_errors["rho"])
 b["/_athrho"], se["/_athrho"] = np.arctanh(rho), se_rho / (1 - rho ** 2)
 sec17_4 = table(b, se, int(bp.nobs))

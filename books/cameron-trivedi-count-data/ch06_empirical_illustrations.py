@@ -70,12 +70,12 @@ def hurdle_parts(h, y, xs, alpha=True):
     """The logit and zero-truncated parts of ``sp.hurdle`` named as Stata's
     ``logit`` (``pex``) and ``tnbreg`` / ``tpoisson`` (``pnz`` / ``pex``)."""
     xc = xs + ["_cons"]
-    lg = relabel(h, xc, [f"hurdle_{v}" for v in xs] + ["hurdle_const"])
+    lg = relabel(h, xc, [f"hurdle:{v}" for v in xs] + ["hurdle:_cons"])
     if alpha:
         tr = relabel(h, [f"{y}_{v}" for v in xc] + ["/_lnalpha"],
-                     [f"count_{v}" for v in xs] + ["count_const", "ln_alpha"])
+                     [f"count:{v}" for v in xs] + ["count:_cons", "ln_alpha"])
     else:
-        tr = relabel(h, xc, [f"count_{v}" for v in xs] + ["count_const"])
+        tr = relabel(h, xc, [f"count:{v}" for v in xs] + ["count:_cons"])
     tr.nobs = None  # sp.hurdle counts every observation, tnbreg / tpoisson the positives
     return lg, tr
 
@@ -237,7 +237,7 @@ sec6_4_hurdle_logit, sec6_4_hurdle_ztnb = hurdle_parts(hr, "TRIPS", XR)
 # sp.hurdle keeps it (63.5, standard error 3.5e6) without a warning. The other
 # coefficients are the same either way: they are compared, FC3 is not.
 XRnf = [v for v in XR if v != "FC3"]
-sec6_4_hurdle_logit = relabel(hr, XRnf + ["_cons"], [f"hurdle_{v}" for v in XRnf] + ["hurdle_const"])
+sec6_4_hurdle_logit = relabel(hr, XRnf + ["_cons"], [f"hurdle:{v}" for v in XRnf] + ["hurdle:_cons"])
 sec6_4_hurdle_logit.nobs = None
 # In the zero-inflated models some inflation coefficients run off to
 # +-infinity (flat likelihood; both programs stop at arbitrary large values):
@@ -245,14 +245,14 @@ sec6_4_hurdle_logit.nobs = None
 zp = sp.zip_model(fR, data=rt, inflate=XR, robust="robust")
 XRi = [v for v in XR if v != "FC3"]
 sec6_4_zip = relabel(zp, [f"TRIPS_{v}" for v in XRC] + [f"inflate_{v}" for v in XRi] + ["inflate__cons"],
-                     XR + ["const"] + [f"inflate_{v}" for v in XRi] + ["inflate_const"])
+                     XR + ["_cons"] + [f"inflate:{v}" for v in XRi] + ["inflate:_cons"])
 sec6_4_zip_ll = zp.model_info["ll"]
 zc = sp.zinb(fR, data=rt, inflate=[], robust="robust")
-sec6_4_zinb_int = relabel(zc, [f"TRIPS_{v}" for v in XRC] + ["/_lnalpha"], XR + ["const", "ln_alpha"])
+sec6_4_zinb_int = relabel(zc, [f"TRIPS_{v}" for v in XRC] + ["/_lnalpha"], XR + ["_cons", "ln_alpha"])
 zn = sp.zinb(fR, data=rt, inflate=XR, robust="robust")
 XRz = ["I", "C1", "C3", "C4"]
 sec6_4_zinb = relabel(zn, [f"TRIPS_{v}" for v in XRC] + [f"inflate_{v}" for v in XRz] + ["/_lnalpha"],
-                      XR + ["const"] + [f"inflate_{v}" for v in XRz] + ["ln_alpha"])
+                      XR + ["_cons"] + [f"inflate:{v}" for v in XRz] + ["ln_alpha"])
 sec6_4_zinb_ll = zn.model_info["ll"]
 sec6_4_zinb_vuong = sp.vuong(zn, nb2r)["statistic"]
 print(zn.summary())
@@ -277,7 +277,7 @@ swiss = read("racd06data3fertilityswiss").astype(float)
 brit = read("racd06data4fertilitybritish").astype(float)
 for tag, df in (("swiss", swiss), ("british", brit)):
     m = sp.nbreg("children ~ 1", data=df)
-    a, mm = m.model_info["dispersion"], float(np.exp(m.params["_cons"]))
+    a, mm = m.model_info["dispersion"], float(np.exp(m.params["Intercept"]))
     globals()[f"sec6_5_{tag}_nbfit"] = vec({f"nbfit{i}": nb2_pmf(i, mm, a) for i in range(13)})
 sec6_5_poisson = sp.poisson("children ~ 1", data=swiss, robust="robust")
 sec6_5_nb = nbfull(sp.nbreg("children ~ 1", data=swiss, robust="robust"), "children", ["_cons"])
@@ -290,11 +290,11 @@ sec6_5_hp_ll = hp.model_info["ll"]
 hn = sp.hurdle("children ~ 1", data=swiss, count_model="negbin", robust="robust")
 sec6_5_hnb_logit, _ = hurdle_parts(hn, "children", [])
 # underdispersed positives: ln(alpha) runs off to -infinity in both programs
-sec6_5_hnb_ztnb = relabel(hn, ["children__cons"], ["count_const"])
+sec6_5_hnb_ztnb = relabel(hn, ["children__cons"], ["count:_cons"])
 sec6_5_hnb_ztnb.nobs = None
 sec6_5_hnb_ll = hn.model_info["ll"]
 zs = sp.zip_model("children ~ 1", data=swiss, inflate=[], robust="robust")
-sec6_5_zip = relabel(zs, ["children__cons", "inflate__cons"], ["const", "inflate_const"])
+sec6_5_zip = relabel(zs, ["children__cons", "inflate__cons"], ["_cons", "inflate:_cons"])
 sec6_5_zip_ll = zs.model_info["ll"]
 swiss["childrange"] = swiss["children"].clip(upper=6)
 op = sp.oprobit("childrange ~ 1", data=swiss, robust="robust")
@@ -320,7 +320,7 @@ fS = "children ~ " + " + ".join(XS)
 sec6_5_poisson_x = sp.poisson(fS, data=swiss, robust="robust")
 zx = sp.zip_model(fS, data=swiss, inflate=XS, robust="robust")
 sec6_5_zip_x = relabel(zx, [f"children_{v}" for v in XS + ["_cons"]] + [f"inflate_{v}" for v in XS + ["_cons"]],
-                       XS + ["const"] + [f"inflate_{v}" for v in XS] + ["inflate_const"])
+                       XS + ["_cons"] + [f"inflate:{v}" for v in XS] + ["inflate:_cons"])
 sec6_5_zip_x_ll = zx.model_info["ll"]
 
 # %% [markdown]

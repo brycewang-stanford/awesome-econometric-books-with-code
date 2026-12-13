@@ -217,17 +217,17 @@ plt.show()
 
 # %%
 hur = sp.hurdle(F, data=art, count_model="negbin")
-pick = lambda prefix: Fit(hur.params[[f"{prefix}_{c}" for c in X] + [f"{prefix}_const"]]
+pick = lambda prefix: Fit(hur.params[[f"{prefix}:{c}" for c in X] + [f"{prefix}:Intercept"]]
                           .set_axis(X + ["Intercept"]),
-                          hur.std_errors[[f"{prefix}_{c}" for c in X] + [f"{prefix}_const"]]
+                          hur.std_errors[[f"{prefix}:{c}" for c in X] + [f"{prefix}:Intercept"]]
                           .set_axis(X + ["Intercept"]), int((art["art"] > 0).sum()))
 ztnb = sp.tnbreg(art[art["art"] > 0], y="art", x=X, ll=0)
 ztfit = order(ztnb, X)
 sec9_5_ztnb = Fit(ztfit.params.drop("lnalpha"), ztfit.std_errors.drop("lnalpha"), ztfit.nobs)
 sec9_6_hurdle_ztnb = pick("count")
 sec9_6_hurdle_logit = Fit(*[s.set_axis(X + ["Intercept"]) for s in
-                            (hur.params[[f"hurdle_{c}" for c in X] + ["hurdle_const"]],
-                             hur.std_errors[[f"hurdle_{c}" for c in X] + ["hurdle_const"]])], len(art))
+                            (hur.params[[f"hurdle:{c}" for c in X] + ["hurdle:Intercept"]],
+                             hur.std_errors[[f"hurdle:{c}" for c in X] + ["hurdle:Intercept"]])], len(art))
 sec9_5_ztnb_alpha = scalars(disp=ztnb.model_info["dispersion"], lndisp=ztnb.params["lnalpha"],
                             ll=ztnb.diagnostics["log_likelihood"])
 H = Count(hur, X, "hurdle")
@@ -244,7 +244,7 @@ pd.DataFrame({"logit": sec9_6_hurdle_logit.params, "ZTNB (hurdle)": sec9_6_hurdl
 # %%
 zip_ = sp.zip_model(F, data=art, inflate=X)
 zinb = sp.zinb(F, data=art, inflate=X)
-ZN = X + ["const"] + [f"inflate_{c}" for c in X] + ["inflate_const"]
+ZN = X + ["Intercept"] + [f"inflate:{c}" for c in X] + ["inflate:Intercept"]
 zfit = lambda m, names: mfit(m.params[names].to_numpy(), m.std_errors[names].to_numpy())
 sec9_7_zip = zfit(zip_, ZN)
 sec9_7_zinb = zfit(zinb, ZN + ["ln_alpha"])
@@ -256,8 +256,8 @@ lr_zz = sp.lrtest(zip_, zinb, force=True)
 sec9_7_lr_zip_zinb = scalars(stat=lr_zz.chi2, df=lr_zz.df)
 sec9_7_zinb_robust = zfit(sp.zinb(F, data=art, inflate=X, robust="robust"), ZN + ["ln_alpha"])
 sec9_7_prm_meanpred = sec9_2_meanpred
-pd.DataFrame({"count": zinb.params[X + ["const"]].to_numpy(),
-              "inflate": zinb.params[[f"inflate_{c}" for c in X] + ["inflate_const"]].to_numpy()},
+pd.DataFrame({"count": zinb.params[X + ["Intercept"]].to_numpy(),
+              "inflate": zinb.params[[f"inflate:{c}" for c in X] + ["inflate:Intercept"]].to_numpy()},
              index=X + ["_cons"]).round(3)
 
 # %% [markdown]

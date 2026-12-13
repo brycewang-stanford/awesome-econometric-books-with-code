@@ -360,5 +360,5 @@ mroz["expersq"] = mroz["exper"] ** 2
 heck = sp.heckman(mroz, y="lwage", x=["educ", "exper", "expersq"], select="inlf",
                   z=["educ", "exper", "expersq", "nwifeinc", "age", "kidslt6", "kidsge6"])
 print(heck.summary())
-ex17_5_heckman = without(heck, "lambda (IMR)")
-ex17_5_heckman_lambda = term(heck, "lambda (IMR)", "lambda_hat")
+ex17_5_heckman = without(heck, "mills:lambda")
+ex17_5_heckman_lambda = term(heck, "mills:lambda", "lambda_hat")

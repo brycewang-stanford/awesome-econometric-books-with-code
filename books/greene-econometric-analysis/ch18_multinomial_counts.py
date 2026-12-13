@@ -145,8 +145,8 @@ fdv = "DOCVIS ~ " + " + ".join(xs)
 sec18_6_nb2 = sp.nbreg(fdv, data=gh)
 zx = ["AGE", "HHNINC"]
 zinb = sp.zinb(fdv, data=g88, inflate=zx)
-zmap = {"const": "DOCVIS__cons", **{x: f"DOCVIS_{x}" for x in xs},
-        "inflate_const": "inflate__cons", **{f"inflate_{x}": f"inflate_{x}" for x in zx}, "ln_alpha": "/_lnalpha"}
+zmap = {"Intercept": "DOCVIS__cons", **{x: f"DOCVIS_{x}" for x in xs},
+        "inflate:Intercept": "inflate__cons", **{f"inflate:{x}": f"inflate_{x}" for x in zx}, "ln_alpha": "/_lnalpha"}
 sec18_6_zinb = named(zinb, zmap)
 fe = sp.fepois("DOCVIS ~ AGE + HHNINC + HHKIDS | ID", data=gh, vcov="iid")
 df_fe = fe.data_info["df_resid"]   # n - G - k = 23,653 - 5,179 - 3

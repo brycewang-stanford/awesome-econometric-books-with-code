@@ -75,8 +75,9 @@ def nbfull(m, y: str, order) -> Fit:
     lab = "/_lndelta" if nb1 else "/_lnalpha"
     se_l = info["se_lndelta"] if nb1 else info["se_lnalpha"]
     names = [f"{y}_{v}" for v in order] + [lab]
-    b = np.r_[m.params[order].to_numpy(), np.log(info["dispersion"])]
-    s = np.r_[m.std_errors[order].to_numpy(), se_l]
+    src = ["Intercept" if v == "_cons" else v for v in order]
+    b = np.r_[m.params[src].to_numpy(), np.log(info["dispersion"])]
+    s = np.r_[m.std_errors[src].to_numpy(), se_l]
     return Fit(pd.Series(b, index=names), pd.Series(s, index=names), nobs=int(m.nobs))
 
 

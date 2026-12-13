@@ -103,12 +103,12 @@ ex14_2_trnc_poisson.params
 # %%
 zsim = data("zip_sim")
 zip_fit = sp.zip_model("yz ~ x1 + x2", data=zsim, inflate=["x1", "x2"])
-ex14_3_zip = allp(zip_fit, ["x1", "x2", "const", "inflate_x1", "inflate_x2", "inflate_const"])
+ex14_3_zip = allp(zip_fit, ["x1", "x2", "Intercept", "inflate:x1", "inflate:x2", "inflate:Intercept"])
 ex14_3_zip_ll = zip_fit.model_info["ll"]
 zsmall = data("zip_small")
 ex14_3_zip_small = allp(
     sp.zip_model("y ~ x1 + x2", data=zsmall, inflate=["x1", "x3"]),
-    ["x1", "x2", "const", "inflate_x1", "inflate_x3", "inflate_const"],
+    ["x1", "x2", "Intercept", "inflate:x1", "inflate:x3", "inflate:Intercept"],
 )
 zip_fit.summary()
 
@@ -124,7 +124,7 @@ zip_fit.summary()
 hd = data("hurdle")
 hfit = sp.hurdle("yz ~ x1 + x2", data=hd)
 b, se = hfit.params, hfit.std_errors
-names = ["count_x1", "count_x2", "count_const", "hurdle_x1", "hurdle_x2", "hurdle_const"]
+names = ["count:x1", "count:x2", "count:Intercept", "hurdle:x1", "hurdle:x2", "hurdle:Intercept"]
 sign = [1, 1, 1, -1, -1, -1]
 ex14_5_hurdle = Fit(
     pd.Series([s * b[t] for s, t in zip(sign, names)], index=[f"m{j}" for j in range(1, 7)]),
@@ -142,7 +142,7 @@ hfit.summary()
 
 # %%
 h2 = sp.hurdle("yh ~ x1 + x2", data=hd, zero=["z1", "z2"])
-names2 = ["count_x1", "count_x2", "count_const", "hurdle_z1", "hurdle_z2", "hurdle_const"]
+names2 = ["count:x1", "count:x2", "count:Intercept", "hurdle:z1", "hurdle:z2", "hurdle:Intercept"]
 ex14_5_hurdle2 = Fit(
     pd.Series([s * h2.params[t] for s, t in zip(sign, names2)], index=[f"m{j}" for j in range(1, 7)]),
     pd.Series([h2.std_errors[t] for t in names2], index=[f"m{j}" for j in range(1, 7)]),

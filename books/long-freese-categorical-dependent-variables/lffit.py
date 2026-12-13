@@ -411,8 +411,8 @@ class Count(Ordinal):
     kind: ``poisson`` / ``nbreg`` (parameters ``Intercept``, regressors; for
     ``nbreg`` ln(alpha) is appended, with the joint covariance that StatsPAI
     1.48.0 stores in ``data_info["var_cov_full"]``), ``zip`` /
-    ``zinb`` (``const``, regressors, ``inflate_*``, ``ln_alpha``) or
-    ``hurdle`` (``hurdle_*`` a logit for a positive count, ``count_*`` a
+    ``zinb`` (``Intercept``, regressors, ``inflate:*``, ``ln_alpha``) or
+    ``hurdle`` (``hurdle:*`` a logit for a positive count, ``count:*`` a
     zero-truncated negative binomial, ``ln_alpha``)."""
 
     def __init__(self, model, cols, kind, inflate=None):
@@ -433,11 +433,11 @@ class Count(Ordinal):
         if kind in ("poisson", "nbreg"):
             self.mu_idx = ix(["Intercept"] + self.cols)
         elif kind in ("zip", "zinb"):
-            self.mu_idx = ix(["const"] + self.cols)
-            self.g_idx = ix(["inflate_const"] + [f"inflate_{c}" for c in icols])
+            self.mu_idx = ix(["Intercept"] + self.cols)
+            self.g_idx = ix(["inflate:Intercept"] + [f"inflate:{c}" for c in icols])
         else:
-            self.mu_idx = ix(["count_const"] + [f"count_{c}" for c in self.cols])
-            self.g_idx = ix(["hurdle_const"] + [f"hurdle_{c}" for c in icols])
+            self.mu_idx = ix(["count:Intercept"] + [f"count:{c}" for c in self.cols])
+            self.g_idx = ix(["hurdle:Intercept"] + [f"hurdle:{c}" for c in icols])
         self.icols = icols
         a = {"nbreg": "lnalpha", "zinb": "ln_alpha", "hurdle": "ln_alpha"}.get(kind)
         self.a_idx = self.names.index(a) if a else None

@@ -49,7 +49,7 @@ def coef(res, terms=xl, prefix="", nobs=None):
 
 def tcoef(res, terms=xl):
     d = res.detail.set_index("variable")
-    src = list(terms) + ["Intercept" if "Intercept" in d.index else "const"]  # const up to 1.47.0
+    src = list(terms) + ["Intercept"]
     names = list(terms) + ["_cons"]
     return Fit(pd.Series(d.coefficient[src].to_numpy(), index=names), pd.Series(d.se[src].to_numpy(), index=names),
                nobs=int(len(amb)))
@@ -72,7 +72,7 @@ tob = sp.tobit(amb, formula=f"ambexp ~ {X}", ll=0, vce="robust")
 print(tob.summary())
 sec19_3_tobit = tcoef(tob)
 sec19_3_sigma = float(tob.model_info["sigma"])
-amb["yhatlin"] = tob.params["const"] + sum(tob.params[v] * amb[v] for v in xl)
+amb["yhatlin"] = tob.params["Intercept"] + sum(tob.params[v] * amb[v] for v in xl)
 sec19_3_yhatlin = summ(amb, ["yhatlin"])
 fv = sp.tobit(amb, formula="ambexp ~ age + C(female) + educ + C(blhisp) + totchr + C(ins)", ll=0, vce="robust")
 sec19_3_me_e = mg(sp.margins(fv, amb, variables=xl, method="mem", predict="e(0,.)"))
@@ -110,7 +110,7 @@ print(pd.DataFrame({"Tobit": sec19_4_tobit_log.params, "OLS": sec19_4_ols_log.pa
 # N·R² of a regression of 1 on the scores and the extra moment terms.
 
 # %%
-xb = tl.params["const"] + sum(tl.params[v] * d[v] for v in xl)
+xb = tl.params["Intercept"] + sum(tl.params[v] * d[v] for v in xl)
 sigma = float(tl.model_info["sigma"])
 thr = (gamma - xb) / sigma
 lam = norm.pdf(thr) / norm.cdf(thr)
@@ -172,17 +172,17 @@ for tag, extra in [("", []), ("_inc", ["income"])]:
     ml = sp.heckman(d, y="lny", x=xl, select="dy", z=zl, method="ml", vce="robust")
     tab = Fit(ml.params, ml.std_errors) if hasattr(ml, "std_errors") else None
     t = ml.detail.set_index("variable")
-    globals()[f"sec19_6_ml{tag}"] = Fit(t.coefficient[xl + ["const"]].set_axis(xl + ["_cons"]),
-                                        t.se[xl + ["const"]].set_axis(xl + ["_cons"]))
-    sel = [f"select:{v}" for v in zl + ["const"]]
+    globals()[f"sec19_6_ml{tag}"] = Fit(t.coefficient[xl + ["Intercept"]].set_axis(xl + ["_cons"]),
+                                        t.se[xl + ["Intercept"]].set_axis(xl + ["_cons"]))
+    sel = [f"select:{v}" for v in zl + ["Intercept"]]
     globals()[f"sec19_6_ml_sel{tag}"] = Fit(t.coefficient[sel].set_axis(zl + ["_cons"]),
                                             t.se[sel].set_axis(zl + ["_cons"]))
     globals()[f"sec19_6_ml_rho{tag}"] = float(ml.model_info["rho"])
     globals()[f"sec19_6_ml_sigma{tag}"] = float(ml.model_info["sigma"])
     two = sp.heckman(d, y="lny", x=xl, select="dy", z=zl, method="twostep")
     t2 = two.detail.set_index("variable")
-    globals()[f"sec19_6_2s{tag}"] = Fit(t2.coefficient[xl + ["const"]].set_axis(xl + ["_cons"]),
-                                        t2.se[xl + ["const"]].set_axis(xl + ["_cons"]))
+    globals()[f"sec19_6_2s{tag}"] = Fit(t2.coefficient[xl + ["Intercept"]].set_axis(xl + ["_cons"]),
+                                        t2.se[xl + ["Intercept"]].set_axis(xl + ["_cons"]))
     globals()[f"sec19_6_2s_lambda{tag}"] = float(two.model_info["lambda_coef"])
     print(ml.summary())
 
@@ -190,7 +190,7 @@ for tag, extra in [("", []), ("_inc", ["income"])]:
 # ## 19.7 — Predicting expenditures in levels
 
 # %%
-xb = tl.params["const"] + sum(tl.params[v] * d[v] for v in xl)
+xb = tl.params["Intercept"] + sum(tl.params[v] * d[v] for v in xl)
 thr = (gamma - xb) / sigma
 d["yhat"] = np.exp(xb + 0.5 * sigma ** 2) * (1 - norm.cdf((gamma - xb - sigma ** 2) / sigma))
 d["ytrunchat"] = (d.yhat / (1 - norm.cdf(thr))).where(d.dy == 1)
@@ -203,8 +203,8 @@ d["yhat2step"] = d.dyhat * np.exp(xbpos + 0.5 * s_rmse ** 2)
 sec19_7_twopart = summ(d, ["yhat2step"])
 h = sp.heckman(d, y="lny", x=xl, select="dy", z=xl, method="ml", vce="robust")
 th = h.detail.set_index("variable").coefficient
-x1b1 = th["select:const"] + sum(th[f"select:{v}"] * d[v] for v in xl)
-x2b2 = th["const"] + sum(th[v] * d[v] for v in xl)
+x1b1 = th["select:Intercept"] + sum(th[f"select:{v}"] * d[v] for v in xl)
+x2b2 = th["Intercept"] + sum(th[v] * d[v] for v in xl)
 sig2 = h.model_info["sigma"] ** 2
 sig12 = h.model_info["rho"] * h.model_info["sigma"] ** 2
 d["probpos"] = norm.cdf(x1b1)
@@ -329,7 +329,7 @@ def heck(rows, y, sel, **kw):
 
 def outcome(m, n):
     t = m.detail.set_index("variable")
-    return Fit(t.coefficient[xd + ["const"]].set_axis(xd + ["_cons"]), t.se[xd + ["const"]].set_axis(xd + ["_cons"]),
+    return Fit(t.coefficient[xd + ["Intercept"]].set_axis(xd + ["_cons"]), t.se[xd + ["Intercept"]].set_axis(xd + ["_cons"]),
                nobs=n)
 
 
@@ -341,7 +341,7 @@ for w, sel in [(2, "s2"), (3, "s3")]:
     globals()[f"sec19_10_heck{w}"] = outcome(m, len(q))
     g = m.detail.set_index("variable").coefficient
     rows = p[p.wave == w].dropna(subset=aug)
-    zg = g["select:const"] + sum(g[f"select:{v}"] * rows[v] for v in aug)
+    zg = g["select:Intercept"] + sum(g[f"select:{v}"] * rows[v] for v in aug)
     mills.loc[rows.index] = norm.pdf(zg) / norm.cdf(zg)
 p["millsp"] = mills
 p["m2"] = p.millsp * (p.wave == 2)

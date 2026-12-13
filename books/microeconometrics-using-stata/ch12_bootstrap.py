@@ -80,7 +80,7 @@ sec12_4_hand2step = Fit(pd.Series(two.params[order + ["Intercept"]].to_numpy(), 
 heck = sp.heckman(amb, y="lny", x=xlist, select="dy", z=xlist, method="twostep")
 print(heck.summary())
 tab = heck.detail.set_index("variable")
-names = [v for v in xlist] + ["const"]
+names = [v for v in xlist] + ["Intercept"]
 sec12_4_heckman = Fit(pd.Series(tab.coefficient[names].to_numpy(), index=xlist + ["_cons"]),
                       pd.Series(tab.se[names].to_numpy(), index=xlist + ["_cons"]))
 

@@ -120,9 +120,9 @@ hm = sp.heckman(mroz, "lnw", wx, select="LFP", z=sz, method="mle")
 print(h2.params, h2.std_errors, hm.params, hm.std_errors, sep="\n\n")
 # two-step: the wage equation and the coefficient of the inverse Mills ratio
 # (sp.heckman's two-step result does not report the first-step probit)
-m2 = {"const": "lnw__cons", **{x: f"lnw_{x}" for x in wx}, "lambda (IMR)": "/mills_lambda"}
+m2 = {"Intercept": "lnw__cons", **{x: f"lnw_{x}" for x in wx}, "mills:lambda": "/mills_lambda"}
 sec19_3_twostep = named(h2, m2)
-mml = {"const": "lnw__cons", **{x: f"lnw_{x}" for x in wx}, "select:const": "LFP__cons",
+mml = {"Intercept": "lnw__cons", **{x: f"lnw_{x}" for x in wx}, "select:Intercept": "LFP__cons",
        **{f"select:{z}": f"LFP_{z}" for z in sz}, "athrho": "/_athrho", "lnsigma": "/_lnsigma"}
 sec19_3_ml = named(hm, mml)
 

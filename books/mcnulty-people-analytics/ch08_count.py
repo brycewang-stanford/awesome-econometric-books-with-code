@@ -205,9 +205,9 @@ def equations(res):
     """Count and inflation equations of a StatsPAI zero-inflated result."""
     print(res.summary())
     par, se = res.params, res.std_errors
-    infl = par.index.str.startswith("inflate_")
+    infl = par.index.str.startswith("inflate:")
     count = ~infl & (par.index != "ln_alpha")
-    clean = lambda t: t.removeprefix("inflate_")
+    clean = lambda t: t.removeprefix("inflate:")
     return (Fit(par[count].rename(clean), se[count].rename(clean)),
             Fit(par[infl].rename(clean), se[infl].rename(clean)))
 

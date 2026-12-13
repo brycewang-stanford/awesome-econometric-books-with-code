@@ -69,7 +69,7 @@ class RLasso(RegressorMixin, BaseEstimator):
 
 class Logit(ClassifierMixin, BaseEstimator):
     def fit(self, X, y):
-        self.m_ = LogisticRegression(penalty=None, solver="newton-cholesky", tol=1e-12,
+        self.m_ = LogisticRegression(C=np.inf, solver="newton-cholesky", tol=1e-12,
                                      max_iter=1000).fit(np.asarray(X, float), np.asarray(y))
         self.classes_ = self.m_.classes_
         return self

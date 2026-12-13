@@ -64,7 +64,7 @@ hk = sp.heckman(g, y="ytrunc", x=["lnwage"], z=["lnwage"], method="twostep")
 print(hk.summary())
 
 # %%
-sec16_2_heckman_twostep = hk          # outcome equation; lambda (IMR) is reported apart
+sec16_2_heckman_twostep = hk          # outcome equation; mills:lambda is reported apart
 sec16_2_heckman_twostep_lambda = hk.model_info["lambda_coef"]
 sec16_2_heckman_twostep_rho = hk.model_info["rho"]
 print("lambda", round(sec16_2_heckman_twostep_lambda, 2), "rho", round(sec16_2_heckman_twostep_rho, 4))
@@ -117,9 +117,9 @@ def pick(res, terms, n):
 
 
 n_all = len(r)
-ex16_6_heckman_ml = pick(hml, XLIST + ["const"], n_all)
-ex16_6_heckman_ml_select = pick(hml, [f"select:{v}" for v in XLIST] + ["select:const"], n_all)
-ex16_6_heckman_ml_select.params.index = ex16_6_heckman_ml_select.std_errors.index = XLIST + ["const"]
+ex16_6_heckman_ml = pick(hml, XLIST + ["Intercept"], n_all)
+ex16_6_heckman_ml_select = pick(hml, [f"select:{v}" for v in XLIST] + ["select:Intercept"], n_all)
+ex16_6_heckman_ml_select.params.index = ex16_6_heckman_ml_select.std_errors.index = XLIST + ["Intercept"]
 ex16_6_heckman_ml_aux = scalars(rho_hat=hml.params["rho"], sigma_hat=hml.params["sigma"], lambda_hat=hml.params["lambda"],
                                 ll=hml.model_info.get("log_likelihood", hml.model_info.get("ll", np.nan)))
 h2s = sp.heckman(r, y="LNMED", x=XLIST, select="DMED", z=XLIST, method="twostep")

@@ -157,15 +157,15 @@ print(f"Chi-square GOF test {sec5_3_cgof:.3f}")
 p = sp.poisson(f, data=d)
 sec5_4_poisson_aic, sec5_4_poisson_bic = p.model_info["aic"], p.model_info["bic"]
 h = sp.hurdle(f, data=d, count_model="poisson")
-sec5_4_hurdle_logit = relabel(h, XC, [f"hurdle_{v}" for v in X] + ["hurdle_const"])
-sec5_4_hurdle_tpoisson = relabel(h, XC, [f"count_{v}" for v in X] + ["count_const"])
+sec5_4_hurdle_logit = relabel(h, XC, [f"hurdle:{v}" for v in X] + ["hurdle:_cons"])
+sec5_4_hurdle_tpoisson = relabel(h, XC, [f"count:{v}" for v in X] + ["count:_cons"])
 sec5_4_hurdle_tpoisson.nobs = None  # sp.hurdle counts all 126 firms; tpoisson the positives
 sec5_4_hurdle_ll = h.model_info["ll"]
 sec5_4_hurdle_aic, sec5_4_hurdle_bic = h.model_info["aic"], h.model_info["bic"]
 z = sp.zip_model(f, data=d, inflate=X)
 # the inflation part runs off to minus infinity (no excess zeros): Stata stops at
 # _cons -76.9 (SE 531,109), StatsPAI at -238.8; only the count part is compared
-sec5_4_zip = relabel(z, XC, X + ["const"])
+sec5_4_zip = relabel(z, XC, X + ["_cons"])
 sec5_4_zip_aic, sec5_4_zip_bic = z.model_info["aic"], z.model_info["bic"]
 sec5_4_zip_ll = z.model_info["ll"]
 sec5_4_vuong = sp.vuong(z, p)["statistic"]

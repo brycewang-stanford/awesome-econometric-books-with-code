@@ -48,13 +48,13 @@ ex17_6_ols = sp.regress("lwage ~ educ + exper + expersq", data=mroz)
 
 def parts(h, xs, sel):
     d = h.detail.set_index("variable")
-    out = Fit(pd.Series(d.coefficient[xs + ["const"]].to_numpy(), index=xs + ["_cons"]),
-              pd.Series(d.se[xs + ["const"]].to_numpy(), index=xs + ["_cons"]))
+    out = Fit(pd.Series(d.coefficient[xs + ["Intercept"]].to_numpy(), index=xs + ["_cons"]),
+              pd.Series(d.se[xs + ["Intercept"]].to_numpy(), index=xs + ["_cons"]))
     if sel is None:
         return out
     tab = h.model_info["selection_equation"].set_index("variable")
-    s = Fit(pd.Series(tab.coefficient[sel + ["const"]].to_numpy(), index=sel + ["_cons"]),
-            pd.Series(tab.se[sel + ["const"]].to_numpy(), index=sel + ["_cons"]))
+    s = Fit(pd.Series(tab.coefficient[sel + ["Intercept"]].to_numpy(), index=sel + ["_cons"]),
+            pd.Series(tab.se[sel + ["Intercept"]].to_numpy(), index=sel + ["_cons"]))
     return out, s
 
 

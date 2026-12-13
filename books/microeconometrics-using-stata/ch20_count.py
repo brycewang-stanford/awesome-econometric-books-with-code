@@ -88,8 +88,8 @@ order_nb = xl + ["_cons"]
 b, s = nb.params, nb.std_errors
 se_lna = float(nb.model_info["se_lnalpha"])
 nb_names = [f"docvis_{v}" for v in order_nb] + ["/_lnalpha"]
-sec20_4_nbreg = Fit(pd.Series(np.r_[b[order_nb].to_numpy(), np.log(alpha)], index=nb_names),
-                    pd.Series(np.r_[s[order_nb].to_numpy(), se_lna], index=nb_names),
+sec20_4_nbreg = Fit(pd.Series(np.r_[b[xl + ["Intercept"]].to_numpy(), np.log(alpha)], index=nb_names),
+                    pd.Series(np.r_[s[xl + ["Intercept"]].to_numpy(), se_lna], index=nb_names),
                     nobs=int(nb.nobs))
 sec20_4_alpha = alpha
 meps["ynbhat"] = np.asarray(nb.predict(meps))
@@ -114,7 +114,7 @@ sec20_4_nls = Fit(pd.Series(nlfit.params.to_numpy(), index=names_nls),
 sec20_5_logit = sp.logit(f, data=meps.assign(docvis=(meps.docvis > 0).astype(float)), robust="robust")
 h = sp.hurdle(f, data=meps, count_model="negbin", robust="robust")
 print(h.summary())
-src = [f"hurdle_{v}" for v in xl + ["const"]] + [f"count_{v}" for v in xl + ["const"]] + ["ln_alpha"]
+src = [f"hurdle:{v}" for v in xl + ["Intercept"]] + [f"count:{v}" for v in xl + ["Intercept"]] + ["ln_alpha"]
 names_h = [f"logit_{v}" for v in xl + ["_cons"]] + [f"negbinomial_{v}" for v in xl + ["_cons"]] + ["lnalpha__cons"]
 sign = np.r_[-np.ones(len(xl) + 1), np.ones(len(xl) + 2)]
 sec20_5_hurdle = Fit(pd.Series(sign * h.params[src].to_numpy(), index=names_h),
@@ -183,29 +183,14 @@ order_e = xe + ["_cons"]
 def nbfit(m):
     a = float(m.model_info["dispersion"])
     names = [f"er_{v}" for v in order_e] + ["/_lnalpha"]
-    return Fit(pd.Series(np.r_[m.params[order_e].to_numpy(), np.log(a)], index=names),
-               pd.Series(np.r_[m.std_errors[order_e].to_numpy(), m.model_info["se_lnalpha"]], index=names),
+    return Fit(pd.Series(np.r_[m.params[xe + ["Intercept"]].to_numpy(), np.log(a)], index=names),
+               pd.Series(np.r_[m.std_errors[xe + ["Intercept"]].to_numpy(), m.model_info["se_lnalpha"]], index=names),
                nobs=int(m.nobs))
 
 
 sec20_7_nbreg = nbfit(nb_er)
-idx = list(zi.params.index)
-cnt = [t for t in idx if not t.startswith("inflate") and "alpha" not in t]
 names_z = [f"er_{v}" for v in order_e] + [f"inflate_{v}" for v in order_e] + ["/_lnalpha"]
-
-
-def zpick(prefix, v):
-    cands = ["_cons", "const"] if v == "_cons" else [v]
-    for c in cands:
-        if prefix + c in idx:
-            return prefix + c
-    raise KeyError(prefix + v)
-
-
-cpref = "count_" if any(t.startswith("count_") for t in idx) else ""
-ipref = "inflate_" if any(t.startswith("inflate_") for t in idx) else "inflate:"
-lna = next(t for t in idx if "alpha" in t)
-src_z = [zpick(cpref, v) for v in order_e] + [zpick(ipref, v) for v in order_e] + [lna]
+src_z = xe + ["Intercept"] + [f"inflate:{v}" for v in xe + ["Intercept"]] + ["ln_alpha"]
 sec20_7_zinb = Fit(pd.Series(zi.params[src_z].to_numpy(), index=names_z),
                    pd.Series(zi.std_errors[src_z].to_numpy(), index=names_z), nobs=int(zi.nobs))
 nb0 = sp.nbreg(fe, data=er)

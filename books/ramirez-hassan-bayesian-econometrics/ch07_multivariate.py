@@ -185,14 +185,14 @@ bp = sp.biprobit(wide, y1="y1", y2="y2", x1=xv)
 print(bp.params)
 
 
-def dot_eq(res, eq, n):
-    keep = [t for t in res.params.index if t.startswith(eq + ".")]
-    return Fit(res.params[keep].rename(lambda t: t.split(".", 1)[1]).astype(float),
-               res.std_errors[keep].rename(lambda t: t.split(".", 1)[1]).astype(float), n)
+def eq_terms(res, eq, n):
+    keep = [t for t in res.params.index if t.startswith(eq + ":")]
+    return Fit(res.params[keep].rename(lambda t: t.split(":", 1)[1]).astype(float),
+               res.std_errors[keep].rename(lambda t: t.split(":", 1)[1]).astype(float), n)
 
 
-ex7_4_mle_y1 = dot_eq(bp, "eq1", len(wide))
-ex7_4_mle_y2 = dot_eq(bp, "eq2", len(wide))
+ex7_4_mle_y1 = eq_terms(bp, "eq1", len(wide))
+ex7_4_mle_y2 = eq_terms(bp, "eq2", len(wide))
 ex7_4_rho = scalars(rho_errors=bp.params["rho"])  # 'rho' itself is skipped by tools/compare.py
 
 # %% [markdown]

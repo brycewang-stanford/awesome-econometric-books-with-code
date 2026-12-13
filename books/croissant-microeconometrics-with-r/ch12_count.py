@@ -148,17 +148,17 @@ sec12_3_hurdle_zero = keep(zero_part, ("workschl",))
 hp = sp.hurdle(ft, data=tr, count_model="poisson")
 hn = sp.hurdle(ft, data=tr, count_model="negbin")
 npos = int((tr.trips > 0).sum())
-sec12_3_hurdle_count = subset(hp, [t for t in hp.params.index if t.startswith("count_")], nobs=npos)
-sec12_3_hurdle_nb_count = subset(hn, [t for t in hn.params.index if t.startswith("count_")] + ["ln_alpha"], nobs=npos)
+sec12_3_hurdle_count = subset(hp, [t for t in hp.params.index if t.startswith("count:")], nobs=npos)
+sec12_3_hurdle_nb_count = subset(hn, [t for t in hn.params.index if t.startswith("count:")] + ["ln_alpha"], nobs=npos)
 zip_ = sp.zip_model(ft, data=tr, inflate=xt)
 zinb_ = sp.zinb(ft, data=tr, inflate=xt)
-sec12_3_zip = keep(zip_, ("inflate_workschl",))
-sec12_3_zinb = keep(zinb_, ("inflate_workschl",))
+sec12_3_zip = keep(zip_, ("inflate:workschl",))
+sec12_3_zinb = keep(zinb_, ("inflate:workschl",))
 
 # log-likelihood of the zero-truncated Poisson part, for the hurdle's AIC
 from scipy.special import gammaln
 Xt = np.column_stack([np.ones(len(tr)), tr[xt]])
-bc = hp.params[[t for t in hp.params.index if t.startswith("count_")]].to_numpy()
+bc = hp.params[[t for t in hp.params.index if t.startswith("count:")]].to_numpy()
 m_ = np.exp(Xt @ bc)
 p_ = tr.trips.to_numpy() > 0
 ll_tp = np.sum((yy * np.log(m_) - m_ - gammaln(yy + 1) - np.log1p(-np.exp(-m_)))[p_])

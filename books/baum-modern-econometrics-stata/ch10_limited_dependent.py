@@ -218,8 +218,8 @@ print(pd.crosstab(meps["phylim"], meps["er"] > 0))
 zi = sp.zinb("er ~ medicaid + actlim + totchr", data=meps, inflate=["phylim"], robust="robust")
 ZI = ["medicaid", "actlim", "totchr", cons(zi.params)]
 ex10_28 = Fit(zi.params[ZI], zi.std_errors[ZI], int(zi.nobs))
-ex10_28_inflate = Fit(zi.params[["inflate_phylim", "inflate_const"]].rename(lambda s: s[8:]),
-                      zi.std_errors[["inflate_phylim", "inflate_const"]].rename(lambda s: s[8:]),
+ex10_28_inflate = Fit(zi.params[["inflate:phylim", "inflate:Intercept"]].rename(lambda s: s[8:]),
+                      zi.std_errors[["inflate:phylim", "inflate:Intercept"]].rename(lambda s: s[8:]),
                       int(zi.nobs))
 ex10_28_alpha = scalars(lnalpha_zinb=zi.params["ln_alpha"], ll=zi.model_info["ll"])
 print(zi.summary())
@@ -298,8 +298,8 @@ HX, HZ = ["education", "age", "children"], ["age", "married", "children", "educa
 # Stata: heckman lw education age children, select(age married children education)
 hk = sp.heckman(ww, y="lw", x=HX, select="work", z=HZ, method="mle")
 t = hk.detail.set_index("variable")
-ex10_37 = Fit(t.loc[HX + ["const"], "coefficient"], t.loc[HX + ["const"], "se"], 2000)
-sel = [f"select:{v}" for v in HZ + ["const"]]
+ex10_37 = Fit(t.loc[HX + ["Intercept"], "coefficient"], t.loc[HX + ["Intercept"], "se"], 2000)
+sel = [f"select:{v}" for v in HZ + ["Intercept"]]
 ex10_37_select = Fit(t.loc[sel, "coefficient"].rename(lambda s: s[7:]),
                      t.loc[sel, "se"].rename(lambda s: s[7:]), 2000)
 ex10_37_aux = scalars(rho_sel=hk.model_info["rho"], sigma_sel=hk.model_info["sigma"],
@@ -310,7 +310,7 @@ print(hk.detail)
 # Stata: heckman ..., twostep
 h2 = sp.heckman(ww, y="lw", x=HX, select="work", z=HZ, method="twostep")
 t = h2.detail.set_index("variable")
-ex10_38 = Fit(t.loc[HX + ["const"], "coefficient"], t.loc[HX + ["const"], "se"], 2000)
+ex10_38 = Fit(t.loc[HX + ["Intercept"], "coefficient"], t.loc[HX + ["Intercept"], "se"], 2000)
 # The first step is the probit of work on the selection variables
 ex10_38_select = sp.probit("work ~ " + " + ".join(HZ), data=ww)
 ex10_38_aux = scalars(rho_sel=h2.model_info["rho"], sigma_sel=h2.model_info["sigma"],
@@ -330,8 +330,8 @@ ex10_39 = summ(hm, HV)
 PX, PZ = ["loanamt", "vacancy", "med_income", "appr_value"], ["black", "appl_income", "debt_inc_r"]
 hp = sp.heckprobit(hm, y="fanfred", x=PX, select="approve", z=PZ)
 t = hp.detail.set_index("variable")
-ex10_40 = Fit(t.loc[PX + ["const"], "coefficient"], t.loc[PX + ["const"], "se"], 2380)
-sel = [f"select:{v}" for v in PZ + ["const"]]
+ex10_40 = Fit(t.loc[PX + ["Intercept"], "coefficient"], t.loc[PX + ["Intercept"], "se"], 2380)
+sel = [f"select:{v}" for v in PZ + ["Intercept"]]
 ex10_40_select = Fit(t.loc[sel, "coefficient"].rename(lambda s: s[7:]),
                      t.loc[sel, "se"].rename(lambda s: s[7:]), 2380)
 ex10_40_aux = scalars(rho_sel=hp.model_info["rho"], ll=hp.model_info["log_likelihood"])

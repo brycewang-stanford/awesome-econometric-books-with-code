@@ -119,7 +119,7 @@ mroz["vhat"] = np.asarray(ex16_9_first.residuals()).astype("float32").astype(flo
 ex16_9_iv = sp.iv(f"lfp ~ {x9} + (educ ~ mothereduc)", data=mroz, small=True, robust="hc1")
 ex16_9_cf = sp.regress(f"lfp ~ educ + {x9} + vhat", data=mroz, robust="hc1")
 ivp = sp.ivprobit(mroz, y="lfp", x=["exper", "exper2", "kidsl6", "age"], endog="educ", instruments="mothereduc")
-ex16_9_ivprobit = sub(ivp, [f"lfp:{v}" for v in ("educ", "exper", "exper2", "kidsl6", "age", "_cons")],
+ex16_9_ivprobit = sub(ivp, [f"lfp:{v}" for v in ("educ", "exper", "exper2", "kidsl6", "age", "Intercept")],
                       ["educ", "exper", "exper2", "kidsl6", "age", "_cons"])
 print(ivp.summary())
 
@@ -211,8 +211,8 @@ rwm = read_data("rwm88_small")
 ps = sp.poisson("docvis ~ age + female + public", data=rwm)
 ex16_15 = ps
 for a in (30, 50, 70):
-    globals()[f"ex16_15_me_age{a}"] = nl(sp.nlcom(ps, f"exp(_cons + age*{a} + female + public)*age"))
-    globals()[f"ex16_15_public{a}"] = nl(sp.nlcom(ps, f"exp(_cons + age*{a} + female + public) - exp(_cons + age*{a} + female)"))
+    globals()[f"ex16_15_me_age{a}"] = nl(sp.nlcom(ps, f"exp(Intercept + age*{a} + female + public)*age"))
+    globals()[f"ex16_15_public{a}"] = nl(sp.nlcom(ps, f"exp(Intercept + age*{a} + female + public) - exp(Intercept + age*{a} + female)"))
 ex16_15_margins_age = mg(pd.concat([sp.margins(ps, rwm, variables=["age"], at={"age": a, "female": 1, "public": 1})
                                     for a in (30, 50, 70)]))
 b = ps.params
@@ -236,7 +236,7 @@ fh = "hours ~ educ + exper + age + kidsl6"
 ex16_16_ols = sp.regress(fh, data=mroz)
 ex16_16_ols_pos = sp.regress(fh, data=mroz[mroz.hours > 0])
 tb = sp.tobit(mroz, formula=fh, ll=0)
-ex16_16_tobit = sub(tb, ["educ", "exper", "age", "kidsl6", "const"], ["educ", "exper", "age", "kidsl6", "_cons"])
+ex16_16_tobit = sub(tb, ["educ", "exper", "age", "kidsl6", "Intercept"], ["educ", "exper", "age", "kidsl6", "_cons"])
 ex16_16_sigma = float(tb.params["sigma"])
 ex16_16_me_ystar = mg(sp.margins(tb, mroz, variables=["educ"], method="mem", at={"kidsl6": 1}, predict="ystar(0,.)"))
 ex16_16_me_e = mg(sp.margins(tb, mroz, variables=["educ"], method="mem", at={"kidsl6": 1}, predict="e(0,.)"))
@@ -263,8 +263,8 @@ mroz["imr"] = (stats.norm.pdf(w) / stats.norm.cdf(w)).astype("float32").astype(f
 ex16_17_imr = sp.regress("lwage ~ educ + exper + imr", data=mroz)
 for tag, method in (("heckit", "twostep"), ("ml", "ml")):
     h = sp.heckman(mroz, y="lwage", x=["educ", "exper"], select="lfp", z=["age", "educ", "kids", "mtr"], method=method)
-    globals()[f"ex16_17_{tag}"] = sub(h, ["educ", "exper", "const"], ["educ", "exper", "_cons"])
-    zs = ["age", "educ", "kids", "mtr", "const"]
+    globals()[f"ex16_17_{tag}"] = sub(h, ["educ", "exper", "Intercept"], ["educ", "exper", "_cons"])
+    zs = ["age", "educ", "kids", "mtr", "Intercept"]
     if method == "twostep":           # the probit of the first step, as a table
         se_tab = h.model_info["selection_equation"].set_index("variable")
         sb, ss = se_tab.coefficient[zs], se_tab.se[zs]
@@ -295,7 +295,7 @@ for _, d in mc.groupby("rep"):
     l, p, u = (sp.regress("ystar ~ x", data=d), sp.regress("y ~ x", data=d[d.y > 0]), sp.regress("y ~ x", data=d))
     t = sp.tobit(d, formula="y ~ x", ll=0)
     rows.append({"b1": l.params["Intercept"], "b2": l.params["x"], "b1p": p.params["Intercept"], "b2p": p.params["x"],
-                 "b1u": u.params["Intercept"], "b2u": u.params["x"], "b1t": t.params["const"], "b2t": t.params["x"],
+                 "b1u": u.params["Intercept"], "b2u": u.params["x"], "b1t": t.params["Intercept"], "b2t": t.params["x"],
                  "se2t": t.std_errors["x"]})
 sim = pd.DataFrame(rows)
 for v in sim:

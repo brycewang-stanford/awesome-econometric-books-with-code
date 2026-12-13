@@ -186,8 +186,8 @@ rd_zinb = sp.zinb(data=rd, y="trips", x=X, inflate=["quality", "income"])
 print(rd_zinb.summary())
 zp = rd_zinb.params
 zs = rd_zinb.std_errors
-order = X + ["const", "inflate_quality", "inflate_income", "inflate_const", "ln_alpha"]
-sec5_3_zinb = Fit(zp[order].rename({"const": "cons"}), zs[order].rename({"const": "cons"}), nobs=len(rd))
+order = X + ["Intercept", "inflate:quality", "inflate:income", "inflate:Intercept", "ln_alpha"]
+sec5_3_zinb = Fit(zp[order].rename({"Intercept": "cons"}), zs[order].rename({"Intercept": "cons"}), nobs=len(rd))
 sec5_3_zinb_ll = rd_zinb.diagnostics["Log-Likelihood"]
 
 # %% [markdown]
@@ -209,14 +209,14 @@ print(sec5_3_hurdle_zero.params)
 rd_hurdle_book = sp.hurdle(data=rd, y="trips", x=X, zero=["quality", "income"], count_model="negbin")
 print(rd_hurdle_book.summary())
 hb, hbs = rd_hurdle_book.params, rd_hurdle_book.std_errors
-zer = ["hurdle_quality", "hurdle_income", "hurdle_const"]
+zer = ["hurdle:quality", "hurdle:income", "hurdle:Intercept"]
 # Stata: logit positive quality income
-sec5_3_hurdle_book_zero = Fit(hb[zer].rename(lambda v: v.replace("hurdle_", "").replace("const", "_cons")),
-                              hbs[zer].rename(lambda v: v.replace("hurdle_", "").replace("const", "_cons")),
+sec5_3_hurdle_book_zero = Fit(hb[zer].rename(lambda v: v.replace("hurdle:", "").replace("Intercept", "_cons")),
+                              hbs[zer].rename(lambda v: v.replace("hurdle:", "").replace("Intercept", "_cons")),
                               nobs=len(rd))
-cnt = [f"count_{v}" for v in X] + ["count_const", "ln_alpha"]
+cnt = [f"count:{v}" for v in X] + ["count:Intercept", "ln_alpha"]
 # Stata: tnbreg trips quality ... if trips > 0, ll(0)
-sec5_3_hurdle_book_count = Fit(hb[cnt].rename({"count_const": "cons"}), hbs[cnt].rename({"count_const": "cons"}),
+sec5_3_hurdle_book_count = Fit(hb[cnt].rename({"count:Intercept": "cons"}), hbs[cnt].rename({"count:Intercept": "cons"}),
                                nobs=int((rd["trips"] > 0).sum()))
 
 # %% [markdown]
@@ -236,7 +236,7 @@ print(rd_hurdle.summary())
 # %%
 hp, hs = rd_hurdle.params, rd_hurdle.std_errors
 # Stata: tnbreg trips quality ... if trips > 0, ll(0)
-sec5_3_hurdle_count = Fit(hp[cnt].rename({"count_const": "cons"}), hs[cnt].rename({"count_const": "cons"}),
+sec5_3_hurdle_count = Fit(hp[cnt].rename({"count:Intercept": "cons"}), hs[cnt].rename({"count:Intercept": "cons"}),
                           nobs=int((rd["trips"] > 0).sum()))
 
 # %% [markdown]

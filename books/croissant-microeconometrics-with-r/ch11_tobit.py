@@ -207,7 +207,7 @@ sec11_4_heck_hand = sp.regress("lamount ~ " + " + ".join(xo + ["mls"]), data=tc)
 tcs = tc.assign(lamount=tc.lamount.where(tc.fine == 1))
 sec11_4_heckit = sp.heckman(tcs, "lamount", xo, select="fine", z=xs, method="twostep")
 heck_ml = sp.heckman(tcs, "lamount", xo, select="fine", z=xs, method="ml")
-sec11_4_ml = subset(heck_ml, ["const"] + xo)  # the outcome equation
+sec11_4_ml = subset(heck_ml, ["Intercept"] + xo)  # the outcome equation
 print(heck_ml.summary())
 
 # %%

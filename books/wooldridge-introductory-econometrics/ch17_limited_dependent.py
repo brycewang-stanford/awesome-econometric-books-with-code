@@ -221,8 +221,8 @@ ex17_5 = sp.heckman(
     z=["nwifeinc", "educ", "exper", "expersq", "age", "kidslt6", "kidsge6"],
 )
 print(ex17_5.summary())
-ex17_5_lambda = ex17_5.params["lambda (IMR)"]
-ex17_5_lambda_se = ex17_5.std_errors["lambda (IMR)"]
+ex17_5_lambda = ex17_5.params["mills:lambda"]
+ex17_5_lambda_se = ex17_5.std_errors["mills:lambda"]
 
 # %% [markdown]
 # The coefficient on $\lambda$ is small and insignificant ($t \approx 0.24$):

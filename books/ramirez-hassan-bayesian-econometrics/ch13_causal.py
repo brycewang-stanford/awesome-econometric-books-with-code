@@ -98,10 +98,10 @@ print(ex13_4_2sls.params, biv.summary(), sep="\n\n")
 # %%
 hk = sim_heckman()
 h = sp.heckman(hk, y="y", x=["x1", "w1"], select="s", z=["z1", "w1"], method="mle")
-out = ["const", "x1", "w1"]
-ex13_7_out = Fit(h.params[out].rename({"const": "_cons"}), h.std_errors[out].rename({"const": "_cons"}), len(hk))
-sel = ["select:const", "select:z1", "select:w1"]
-nm = {"select:const": "_cons", "select:z1": "z1", "select:w1": "w1"}
+out = ["Intercept", "x1", "w1"]
+ex13_7_out = Fit(h.params[out].rename({"Intercept": "_cons"}), h.std_errors[out].rename({"Intercept": "_cons"}), len(hk))
+sel = ["select:Intercept", "select:z1", "select:w1"]
+nm = {"select:Intercept": "_cons", "select:z1": "z1", "select:w1": "w1"}
 ex13_7_sel = Fit(h.params[sel].rename(nm), h.std_errors[sel].rename(nm), len(hk))
 ex13_7_aux = Fit(pd.Series({"athrho_e": h.params["athrho"], "lnsigma_e": h.params["lnsigma"]}),
                  pd.Series({"athrho_e": h.std_errors["athrho"], "lnsigma_e": h.std_errors["lnsigma"]}))

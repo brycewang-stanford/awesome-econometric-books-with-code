@@ -357,8 +357,8 @@ d = obs["treated"].to_numpy(int)
 cvgroup = obs["fold"].to_numpy()
 
 learners = {
-    "ridge cv": (LogisticRegressionCV(max_iter=5_000, penalty="l2"), RidgeCV()),
-    "lasso cv": (LogisticRegressionCV(max_iter=5_000, penalty="l1", solver="liblinear"), LassoCV(max_iter=5_000)),
+    "ridge cv": (LogisticRegressionCV(max_iter=5_000), RidgeCV()),
+    "lasso cv": (LogisticRegressionCV(max_iter=5_000, l1_ratios=(1,), solver="liblinear"), LassoCV(max_iter=5_000)),
     "random forest": (RandomForestRegressor(n_estimators=500, min_samples_split=5, random_state=0, n_jobs=-1),
                       RandomForestRegressor(n_estimators=500, min_samples_split=5, random_state=0, n_jobs=-1)),
     "gradient boosting": (GradientBoostingRegressor(n_estimators=500, min_samples_split=5, random_state=0),
