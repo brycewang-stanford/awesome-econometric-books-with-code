@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**27 ✅ · 0 ⚠️ · 0 ❌ · 7 🎲**
+**27 ✅ · 0 ⚠️ · 1 ❌ · 7 🎲**
 
 ## ch02_regression
 
@@ -27,7 +27,8 @@ relative differences over the terms of the example (constant included).
 | `ex3_2` | Fit | 262 | 8.9e-15 | 1.5e-15 |  | ✅ | all 88 retailers, intercept, DISP and log price (DISP dropped where it does not vary) |
 | `ex3_2_nodisp` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex3_3` | MCMC | 10 | 3.8e-02 |  | 5555 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.82 (limit 3); common error variance (not bayesm's unit-specific τᵢ); same priors on both sides |
-| `ex3_4_mle` | EconometricResults | 28 | 1.9e-06 | 3.6e-08 | 44700 | ✅ | the MLE at the centre of rmnlIndepMetrop's proposal; the Bayesian MNL is not ported |
+| `ex3_4_mle` | EconometricResults | 28 | 1.9e-06 | 3.6e-08 | 44700 | ✅ | the MLE at the centre of rmnlIndepMetrop's proposal |
+| `ex3_4` | MCMC | 28 | 4.7e-01 |  |  | ❌ | posterior means: largest |Δ| / MCSE of the difference 23.35 (limit 3) |
 | `ex3_5` | MCMC | 3 | 7.9e-03 |  | 200 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 0.78 (limit 3); simulated data drawn with NumPy and shared with Stata |
 | `ex3_6` | MCMC | 8 | 6.6e-03 |  | 100 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.61 (limit 3); simulated data drawn with NumPy and shared with Stata |
 
@@ -53,7 +54,7 @@ relative differences over the terms of the example (constant included).
 | `ex5_6_tab` | Fit | 77 | 0 | 0 |  | ✅ |  |
 | `ex5_6_demo` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `ex5_6_mle` | EconometricResults | 3 | 4.8e-08 | 7.1e-08 | 23000 | ✅ |  |
-| `ex5_6_bayes` | MCMC | 3 | 5.3e-04 |  | 23000 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.47 (limit 3); pooled NB (rhierNegbinRw has no StatsPAI counterpart); coefficients only |
+| `ex5_6_bayes` | MCMC | 3 | 5.3e-04 |  | 23000 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.47 (limit 3); pooled NB (the hierarchical fit is shown, not compared); coefficients only |
 | `ex5_7_tab` | Fit | 100 | 0 | 0 |  | ✅ |  |
 
 ## ch07_simultaneity

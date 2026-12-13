@@ -80,6 +80,10 @@ forvalues k = 2/10 {
 }
 clogit chosen price a2-a10 inc_a2-inc_a10 fs_a2-fs_a10, group(obs)
 pex ex3_4_mle
+* 3.4 the Bayesian MNL (rmnlIndepMetrop) is not compared: bayes: clogit with
+* the 28 coefficients in one block did not converge in 200,000 draws (means up
+* to one posterior s.d. from the MLE, efficiency 0.001), and a blocked sampler
+* (price; each alternative's three coefficients) ran at about 0.1 s per draw.
 
 * 3.5 binary probit (simulated in Python), prior N(0, 100)
 import delimited using "$csv/sim_ch03_probit.csv", clear asdouble case(preserve)

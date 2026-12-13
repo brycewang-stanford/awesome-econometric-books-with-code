@@ -67,6 +67,12 @@ log marginal likelihood, is compared in Chapter 2 (`ex2_2_lml`, exact).
   price coefficient 4.3 MCSEs from StatsPAI's (StatsPAI −2.199, REML
   −2.195, Stata −2.254); keeping every 5th of 50,000 draws gives −2.175 and
   agreement (🎲).
+- **The Bayesian MNL** (`rmnlIndepMetrop`): `sp.bayes_custom` (StatsPAI
+  1.48.0, random-walk Metropolis on the MNL log posterior) is shown, not
+  compared. Stata's `bayes: clogit` with the 28 coefficients in one block did
+  not converge in 200,000 draws (means up to one posterior s.d. from the
+  MLE, efficiency 0.001), and a blocked sampler ran at about 0.1 s per draw.
+  The MLE at the centre of bayesm's proposal is compared (✅).
 - **Classical anchors** where the Bayesian model has no counterpart on one
   side: the MNL maximum likelihood (`sp.clogit` = `clogit`) for
   `rmnlIndepMetrop`; the 21 intercept-only probits for `rmvpGibbs`; per-unit
@@ -78,6 +84,10 @@ log marginal likelihood, is compared in Chapter 2 (`ex2_2_lml`, exact).
   interest-rate attributes): Stata's `bayes: melogit` of the same model mixed
   too slowly in 10,000 draws to judge (smallest efficiency 0.0018; its means
   5–7 of its MCSEs from StatsPAI's) and the Laplace ML fit did not converge.
+  The detailing `rhierNegbinRw`, fitted by `sp.bayes_mixed(family="negbin")`
+  (StatsPAI 1.48.0) with the demographics as cross-level interactions:
+  Stata's `bayes: menbreg` with three random coefficients for 1,000 doctors
+  took 52 seconds for 300 draws with its fixed effects not yet moved.
   The orangeJuice `rhierLinearModel` with all 14 coefficients random: Stata's
   `bayes: mixed` with a 14 × 14 covariance had not finished after 80 minutes.
   bayesm's IW(17, 17 I) prior dominates its variance components (StatsPAI
@@ -88,12 +98,10 @@ log marginal likelihood, is compared in Chapter 2 (`ex2_2_lml`, exact).
 
 ## Not covered
 
-No StatsPAI counterpart (listed in the notes on StatsPAI): the Bayesian
-conditional logit (`rmnlIndepMetrop`); the multinomial probit with
+No StatsPAI counterpart (StatsPAI 1.48.0): the multinomial probit with
 alternative-specific regressors (`rmnpGibbs`); the hierarchical MNL with a
 mixture-of-normals or Dirichlet-process heterogeneity and sign constraints
-(`rhierMnlRwMixture`, `rhierMnlDP`, margarine and camera); the hierarchical
-negative binomial (`rhierNegbinRw`); unit-specific error variances
+(`rhierMnlRwMixture`, `rhierMnlDP`, margarine and camera); unit-specific error variances
 (`rhierLinearModel`, `rhierLinearMixture`); mixtures of multivariate normals
 (`rnmixGibbs`, `rDPGibbs`); the scale-usage model (`rscaleUsage`); the
 nonhomothetic logit (`llnhlogit`); IV with a Dirichlet-process error

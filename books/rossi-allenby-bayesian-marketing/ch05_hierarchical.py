@@ -26,7 +26,7 @@
 # | `rhierBinLogit` (bank) | `sp.bayes_mixed(family="logit")`, reduced model (shown) | (`bayes: melogit` did not mix in the time available) |
 # | per-store `lsfit` (orangeJuice) | `sp.regress` per store | `regress` per store |
 # | `rhierLinearModel` (orangeJuice) | `sp.bayes_mixed`, 14 random coefficients (shown) | (`bayes: mixed` did not finish) |
-# | `rhierNegbinRw` (detailing) | — (no hierarchical NB); pooled `sp.nbreg` and `sp.bayes_regress(model="negbin")` | `nbreg`, `bayes: nbreg` |
+# | `rhierNegbinRw` (detailing) | `sp.bayes_mixed(family="negbin")` (shown); pooled `sp.nbreg` and `sp.bayes_regress(model="negbin")` | `nbreg`, `bayes: nbreg` (`bayes: menbreg` did not mix) |
 # | `rscaleUsage` (customerSat) | — | — |
 #
 # **Priors.** bayesm's defaults wherever both sides can take them: N(0, 100)
@@ -50,8 +50,14 @@
 #   demographics Z left out. **Not compared with Stata**: `bayes: mixed` with
 #   a 14 × 14 unstructured covariance had not finished after 80 minutes. The
 #   per-store regressions are compared (✅).
-# - `rhierNegbinRw` (hierarchical NB) has no StatsPAI counterpart; the pooled
-#   negative binomial, by maximum likelihood and by MCMC, is compared.
+# - `rhierNegbinRw` (hierarchical NB): StatsPAI 1.48.0 fits it with
+#   `sp.bayes_mixed(family="negbin")`, the demographics entering as
+#   cross-level interactions (shown). **Not compared with Stata**: `bayes:
+#   menbreg` with three random coefficients for 1,000 doctors took 52 seconds
+#   for 300 draws and its fixed effects had not moved from their starting
+#   values (acceptance 0), so 10,000 draws would neither finish in reasonable
+#   time nor mix. The pooled negative binomial, by maximum likelihood and by
+#   MCMC, is compared.
 # - The examples sit in `if(0)` blocks; `orangeJuice.Rd` leaves `R` unset.
 #
 # Original code for this chapter:
@@ -193,10 +199,41 @@ ex5_6_demo = vec(ddemo.iloc[:, 1:4].mean())
 print(cnt["scripts"].describe().round(3).to_dict())
 
 # %% [markdown]
-# `rhierNegbinRw` (detailing.Rd:48-95) has no StatsPAI counterpart
-# (`bayes_mixed` has no negative binomial family). The pooled negative
-# binomial of scripts on detailing and lagged scripts, by maximum likelihood
-# and by MCMC, is the part that can be compared.
+# ## The hierarchical negative binomial (`rhierNegbinRw`, detailing.Rd:48-95)
+#
+# ```r
+# Z[,2:4] = Z[,2:4] - column means;  X = cbind(1, detailing, lagged_scripts) per doctor
+# Prior = list(deltabar=0, Vdelta=0.01*diag(nz), nu=nvar+3, V=0.01*diag(nvar), a=0.5, b=0.1)
+# out = rhierNegbinRw(Data, Prior, Mcmc=list(R=10000, ...))
+# ```
+#
+# Each doctor's coefficients βᵢ on (1, detailing, lagged scripts) are
+# normal around Δ'zᵢ, zᵢ the centred demographics. Written as a mixed
+# model, the demographics and their products with the two regressors are
+# fixed effects and the three coefficients are random. `sp.bayes_mixed(...,
+# family="negbin")` (StatsPAI 1.48.0) with bayesm's priors where it can take
+# them: V_β ~ IW(6, 0.01 I) (`re_prior=(6, 0.01 / 6)`), Gamma(0.5, rate 0.1)
+# on the size; N(0, 100) on the fixed effects instead of bayesm's prior on Δ
+# scaled by V_β. Shown, not compared (see above).
+
+# %%
+cz = ddemo.copy()
+for v in ["generalphys", "specialist", "mean_samples"]:
+    cz[v] = cz[v] - cz[v].mean()
+cnz = cnt.merge(cz, on="id")
+xz = []
+for v in ["generalphys", "specialist", "mean_samples"]:
+    for x in ["detailing", "lagged_scripts"]:
+        cnz[f"{x}_{v}"] = cnz[x] * cnz[v]
+        xz.append(f"{x}_{v}")
+fit_hnb = sp.bayes_mixed("scripts ~ detailing + lagged_scripts + generalphys + specialist + mean_samples + "
+                         + " + ".join(xz), data=cnz, group="id", random=["detailing", "lagged_scripts"],
+                         family="negbin", prior_mean=0.0, prior_var=100.0, re_prior=(6, 0.01 / 6),
+                         size_prior=(0.5, 0.1), draws=5000, burnin=1000, seed=66)
+print(fit_hnb.tidy().set_index("term")[["estimate", "std_error"]].round(4))
+
+# %% [markdown]
+# ## The pooled negative binomial
 #
 # The MCMC prior: N(0, 100) on the coefficients and Gamma(0.5, rate 0.1) on
 # the size 1/α (StatsPAI's `size_prior`). For Stata's `{lnalpha}` this is
@@ -230,5 +267,5 @@ print(cs.apply(lambda s: s.value_counts().sort_index()).fillna(0).astype(int))
 PARITY_MCMC = {"ex5_6_bayes": _mcse6}
 PARITY_NOTES = {
     "ex5_5_ols": "83 stores × 14 coefficients",
-    "ex5_6_bayes": "pooled NB (rhierNegbinRw has no StatsPAI counterpart); coefficients only",
+    "ex5_6_bayes": "pooled NB (the hierarchical fit is shown, not compared); coefficients only",
 }

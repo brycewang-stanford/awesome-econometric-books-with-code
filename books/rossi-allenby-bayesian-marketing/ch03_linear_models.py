@@ -27,7 +27,7 @@
 # | `lsfit` per retailer | `sp.regress` per retailer | `regress` per retailer |
 # | `rhierLinearModel` | `sp.bayes_mixed(..., random=["DISP", "lprice"])` (one common error variance) | `bayes: mixed ... \|\| RETAILER: DISP lprice, covariance(unstructured)` |
 # | MNL likelihood (`llmnl`), its maximum | `sp.clogit` on long data | `clogit ..., group(obs)` |
-# | `rmnlIndepMetrop` | — (no Bayesian conditional logit) | (`bayes: clogit` exists) |
+# | `rmnlIndepMetrop` | `sp.bayes_custom` on the MNL log posterior (shown) | (`bayes: clogit` did not converge) |
 # | `rbprobitGibbs` | `sp.bayes_regress(model="probit")` | `bayes: probit` |
 # | `rsurGibbs` | `sp.bayes_sur` | `bayesmh` with a bivariate normal likelihood |
 # | `rnmixGibbs` | — (no multivariate normal mixture) | — |
@@ -44,8 +44,15 @@
 #   so both fit the common-variance model with independent N(0, 100) priors
 #   on the fixed effects and σ² ~ IG(1.5, 1.5 var(y)); the comparison is
 #   StatsPAI against Stata, not against bayesm.
-# - `rmnlIndepMetrop` (the Bayesian MNL) has no StatsPAI counterpart; its
-#   posterior sits on the MLE, which is compared instead (✅).
+# - `rmnlIndepMetrop` samples the MNL posterior with an independence
+#   Metropolis chain (a t proposal centred at the MLE). StatsPAI 1.48.0's
+#   `sp.bayes_custom` samples the same posterior by random-walk Metropolis
+#   (shown). **Not compared with Stata**: `bayes: clogit` with the 28
+#   coefficients in one block did not converge in 200,000 draws (means up to
+#   one posterior s.d. from the MLE, e.g. a10 −5.82 against −6.35;
+#   efficiency 0.001), and a blocked sampler (price; each alternative's
+#   three coefficients) ran at about 0.1 s per draw, too slow for a usable
+#   reference. The MLE, at the centre of bayesm's proposal, is compared (✅).
 # - `rnmixGibbs` (mixture of multivariate normals) has no StatsPAI or Stata
 #   counterpart (⛔).
 # - The simulated examples are redrawn with NumPy (R's `set.seed(66)` cannot
@@ -163,12 +170,36 @@ ex3_4_mle = sp.clogit("chosen ~ " + " + ".join(terms), data=long, group="obs")
 print(ex3_4_mle.summary())
 
 # %% [markdown]
-# `rmnlIndepMetrop` draws from the posterior by an independence Metropolis
-# chain whose proposal is centred at this MLE; with 4,470 choices and the
-# N(0, 100) prior, the posterior mean of the price coefficient is the MLE up
-# to Monte Carlo error. StatsPAI has no Bayesian conditional logit
-# (`bayes_regress(model="mlogit")` takes case-specific regressors only), so
-# the Bayesian fit is not ported.
+# ## The Bayesian MNL (`rmnlIndepMetrop`, Overview vignette, lines 520-535)
+#
+# ```r
+# X <- cbind(X1, X2[,10:ncol(X2)])
+# out <- rmnlIndepMetrop(Data = list(y=y, X=X, p=10),
+#                        Mcmc = list(R=1e4, nprint=1e3))
+# summary.bayesm.mat(out$betadraw[,10], names = "Price")
+# ```
+#
+# bayesm's default prior, β ~ N(0, 100 I) (A = 0.01 I). `sp.bayes_custom`
+# (StatsPAI 1.48.0) runs random-walk Metropolis on the MNL log posterior,
+# started at the MLE. Stata's `bayes: clogit` did not give a usable reference (see the top of the script), so
+# StatsPAI's posterior is shown, not compared; its means sit on the MLE, as
+# bayesm's vignette says they should with 4,470 choices.
+
+# %%
+Xm = long[terms].to_numpy(float).reshape(-1, 10, len(terms))
+cm = long["chosen"].to_numpy().reshape(-1, 10).argmax(1)
+
+
+def mnl_logpost(b):
+    v = Xm @ b
+    vmax = v.max(1)
+    ll = (v[np.arange(len(v)), cm] - vmax - np.log(np.exp(v - vmax[:, None]).sum(1))).sum()
+    return ll - 0.5 * (b @ b) / 100.0
+
+
+fit_mnl = sp.bayes_custom(mnl_logpost, init=np.asarray(ex3_4_mle.params[terms], float),
+                          param_names=terms, draws=20_000, burnin=5_000, seed=66)
+print(pd.DataFrame({"posterior mean": fit_mnl.params[terms], "MLE": ex3_4_mle.params[terms]}).head(10).round(4))
 
 # %% [markdown]
 # ## Binary probit by Gibbs sampling (rbprobitGibbs.Rd:60-86)
@@ -219,7 +250,6 @@ sim_s.to_csv(simfile("sim_ch03_sur"), index=False, float_format="%.17g")
 # %% [markdown]
 # ## Not ported
 #
-# - `rmnlIndepMetrop` (ex3_4): no Bayesian conditional logit in StatsPAI.
 # - `rnmixGibbs` (ex3_7): mixtures of multivariate normals; `sp.bayes_mixture`
 #   is a univariate regression mixture.
 
@@ -228,7 +258,7 @@ PARITY_MCMC = {"ex3_3": _mcse3, "ex3_5": _mcse5, "ex3_6": _mcse6}
 PARITY_NOTES = {
     "ex3_2": "all 88 retailers, intercept, DISP and log price (DISP dropped where it does not vary)",
     "ex3_3": "common error variance (not bayesm's unit-specific τᵢ); same priors on both sides",
-    "ex3_4_mle": "the MLE at the centre of rmnlIndepMetrop's proposal; the Bayesian MNL is not ported",
+    "ex3_4_mle": "the MLE at the centre of rmnlIndepMetrop's proposal",
     "ex3_5": "simulated data drawn with NumPy and shared with Stata",
     "ex3_6": "simulated data drawn with NumPy and shared with Stata",
 }
