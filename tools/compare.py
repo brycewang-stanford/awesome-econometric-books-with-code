@@ -42,6 +42,16 @@ difference, 3 * sqrt(MCSE_StatsPAI^2 + MCSE_Stata^2). StatsPAI's MCSEs are
 read from ``result.tidy()["mcse"]``; a dict ``{"term": mcse}`` in place of
 ``True`` gives them directly. Such results get 🎲 or ❌, never ✅.
 
+A term that is zero by construction (the constant of a regression of
+residuals on their lag, the mean of Poisson score residuals) is rounding
+noise on both sides, and its relative difference means nothing.
+``PARITY_ZERO = {"ex10_6_ar1": {"_cons": "se"}}`` lists such terms by their
+Stata name, each with the scale its difference (coefficient and standard
+error) is divided by instead of the Stata value: a number, ``"se"`` (the
+term's own Stata standard error) or the name of another term of the example
+(that term's Stata value, e.g. ``"rmse"``). The other terms are compared as
+usual.
+
 The report goes to ``parity/PARITY.md``. The exit code is 1 when any example
 fails (❌) or a chapter script stops with an error; a chapter that stops is
 reported and the other chapters still run, but ``PARITY.md`` is then left as it
@@ -138,10 +148,18 @@ def run_chapter(script: Path) -> dict:
     finally:
         os.chdir(old)
     examples = {k: v for k, v in ns.items() if EX_ID.match(k)}
-    return examples, ns.get("PARITY_NOTES", {}), ns.get("PARITY_MC", {}), ns.get("PARITY_MCMC", {})
+    return (examples, ns.get("PARITY_NOTES", {}), ns.get("PARITY_MC", {}), ns.get("PARITY_MCMC", {}),
+            ns.get("PARITY_ZERO", {}))
 
 
-def compare_model(eid: str, model, st: pd.DataFrame) -> dict:
+def _scaled(a: float, b: float, scale: float) -> float:
+    """Difference of a zero-by-construction term on a declared scale."""
+    if math.isnan(a) or math.isnan(b):
+        return _rel(a, b)
+    return abs(a - b) / abs(scale)
+
+
+def compare_model(eid: str, model, st: pd.DataFrame, zero: dict | None = None) -> dict:
     rows = st[~st["term"].isin(["_N", "_scalar"])]
     s_terms = [t for t in rows["term"] if t != "_cons"]
     s_b = dict(zip(rows["term"], rows["b"]))
@@ -170,8 +188,21 @@ def compare_model(eid: str, model, st: pd.DataFrame) -> dict:
         pairs = list(zip(p_terms, s_terms))
     if p_const is not None and "_cons" in s_b:
         pairs.append((p_const, "_cons"))
-    db = max(_rel(p_b[p], s_b[s]) for p, s in pairs)
-    dse = max(_rel(p_se[p], s_se[s]) for p, s in pairs)
+    zero = zero or {}
+    unknown = set(zero) - {s for _, s in pairs}
+    if unknown:
+        out.update(status="❌", note=f"PARITY_ZERO names terms Stata does not report: {', '.join(sorted(unknown))}")
+        return out
+
+    def scale(s):
+        z = zero[s]
+        return s_se[s] if z == "se" else (abs(s_b[z]) if isinstance(z, str) else float(z))
+
+    def diff(a, b, s):
+        return _scaled(a, b, scale(s)) if s in zero else _rel(a, b)
+
+    db = max(diff(p_b[p], s_b[s], s) for p, s in pairs)
+    dse = max(diff(p_se[p], s_se[s], s) for p, s in pairs)
 
     n_st = st.loc[st["term"] == "_N", "b"]
     n_ok = True
@@ -300,6 +331,7 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
     ]
     header_len = len(lines)
     total = {"✅": 0, "⚠️": 0, "❌": 0, "🎲": 0}
+    used_zero = False
     for script in sorted(book.glob("ch[0-9][0-9]_*.py")):
         chapter = script.name[:4]
         if only and chapter not in only:
@@ -310,7 +342,7 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
             continue
         stata = pd.read_csv(csv)
         try:
-            examples, notes, mc, mcmc = run_chapter(script)
+            examples, notes, mc, mcmc, zero = run_chapter(script)
         except BaseException as exc:  # noqa: BLE001 - report it and go on with the next chapter
             if isinstance(exc, KeyboardInterrupt):
                 raise
@@ -329,7 +361,8 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                 rows.append(compare_mcmc(eid, model, mcmc[eid], st))
                 continue
             if model is not None:
-                rows.append(compare_model(eid, model, st))
+                used_zero |= eid in zero
+                rows.append(compare_model(eid, model, st, zero.get(eid)))
                 continue
             val = _as_scalar(obj)
             if val is not None and eid in mc:
@@ -371,6 +404,11 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                                   " three grid steps, or MCMC posterior means within three Monte Carlo"
                                   " standard errors of the difference (Δb is then the absolute"
                                   " difference).")
+    if used_zero:
+        lines[header_len - 2] += (" A term that is zero by construction (listed in the chapter's"
+                                  " `PARITY_ZERO`) has its differences divided by a declared scale"
+                                  " (a standard error, a standard deviation, an RMSE) instead of by"
+                                  " its own Stata value, which is rounding noise.")
     lines.insert(header_len, summary + "\n")
     if only:
         print("\n".join(l for l in lines if l.startswith("| `") and "✅" not in l))

@@ -57,17 +57,18 @@ from scipy.stats import f as f_dist
 from ahefit import Fit, detail, scalars, summ
 from ahe_data import read
 
+PARITY_ZERO = {k: {"mpe": "rmse"} for k in ("sec12_1_ols", "sec12_1_poisson", "sec12_1_logpoisson")}
 PARITY_NOTES = {
     "sec12_1_sqrtgamma": "Stata's glm stops at its default tolerance in the link test (glm y p p2, "
                          "link(power 0.5)): with ltolerance(1e-14) tolerance(1e-12) its chi2 moves from "
                          "0.1759589 to 0.1759817 and the mean prediction error from -25.86898 to -25.86926, "
                          "sp.glm's values",
-    "sec12_1_ols": "only the mean prediction error differs: it is zero by construction (OLS with a "
-                   "constant), 1.5e-12 in Stata and 6.3e-13 here; every other statistic matches to 1e-9",
-    "sec12_1_poisson": "only the mean prediction error differs: zero by construction (the Poisson score), "
-                       "-1.1e-07 in Stata (its convergence tolerance) and 3.8e-12 here",
-    "sec12_1_logpoisson": "only the mean prediction error differs: zero by construction, -3.7e-06 in "
-                          "Stata's glm and -6.6e-12 here; everything else agrees to 1e-8",
+    "sec12_1_ols": "the mean prediction error is zero by construction (OLS with a constant): 1.5e-12 in "
+                   "Stata and 6.3e-13 here, compared on the scale of the RMSE",
+    "sec12_1_poisson": "the mean prediction error is zero by construction (the Poisson score): -1.1e-07 in "
+                       "Stata (its convergence tolerance) and 3.8e-12 here, compared on the scale of the RMSE",
+    "sec12_1_logpoisson": "the mean prediction error is zero by construction: -3.7e-06 in Stata's glm (its "
+                          "convergence tolerance) and -6.6e-12 here, compared on the scale of the RMSE",
     "sec12_1_loggamma": "Stata's glm stops at its default tolerance: with ltolerance(1e-14) tolerance(1e-12) "
                         "its _cons moves from 8.374659 to 8.37466, which is sp.glm's 8.3746601; the "
                         "statistics computed from the predictions differ by up to 6e-4 (link chi2)",

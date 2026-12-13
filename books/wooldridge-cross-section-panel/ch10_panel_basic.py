@@ -87,6 +87,6 @@ ex10_6_ar1 = sp.regress("u ~ L_u", data=p)
 # %%
 PARITY_NOTES = {
     "ex10_6_ar1": "the constant of a regression of residuals on their lag is zero up to rounding: "
-                  "8.1e-10 in Stata, 4e-17 in StatsPAI (a relative difference of two zeros); the slope "
-                  "and both standard errors are identical",
+                  "8.1e-10 in Stata, 4e-17 in StatsPAI, compared on the scale of its standard error",
 }
+PARITY_ZERO = {"ex10_6_ar1": {"_cons": "se"}}

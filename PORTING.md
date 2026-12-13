@@ -174,6 +174,17 @@ and ❌ otherwise; never ✅. For this to mean anything:
 Posterior standard deviations and credible intervals are not compared this
 way; mention them in a `PARITY_NOTES` entry if the book reports them.
 
+A term that is zero by construction (the constant of a regression of
+residuals on their lag, the mean of OLS or Poisson score residuals) is
+rounding noise on both sides, so its relative difference means nothing. List
+it in `PARITY_ZERO = {"ex10_6_ar1": {"_cons": "se"}}` under its Stata name,
+with the scale its difference is divided by in place of its own Stata value:
+a number (e.g. 1 for a standardised outcome), `"se"` (the term's own Stata
+standard error; for `summarize` output, the standard deviation) or the name
+of another term of the example (e.g. `"rmse"`). Say in the `PARITY_NOTES`
+entry why the term is zero and which scale is used. Use it only for what is
+zero in exact arithmetic, never for a small estimate.
+
 ### 5. Compare
 
 ```bash

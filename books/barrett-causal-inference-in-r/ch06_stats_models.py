@@ -40,8 +40,9 @@ warnings.filterwarnings("ignore")
 PARITY_NOTES = {
     "ex6_8": "exact fit: satisfaction is the cubic itself (the book's data have no noise term), so the "
     "coefficient of update_frequency is 0; both programs return rounding noise (StatsPAI about 5e-15, "
-    "Stata -1.5e-13 with se 0), which the relative difference cannot compare",
+    "Stata -1.5e-13 with se 0); satisfaction is standardised, so the difference is taken on a scale of 1",
 }
+PARITY_ZERO = {"ex6_8": {"update_frequency": 1}}
 rng = np.random.default_rng(1)
 n = 10_000
 

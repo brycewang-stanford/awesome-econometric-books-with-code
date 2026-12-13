@@ -288,6 +288,6 @@ sec13_8_uother = summ(d, ["upearson", "udeviance", "uanscombe"])
 
 # %%
 _ZERO = ("the mean of Poisson score residuals is zero by the first-order conditions: StatsPAI gives "
-         "it to 1e-10 or better, Stata about -4e-8; relative differences of two zeros. All other "
-         "statistics are identical")
+         "it to 1e-10 or better, Stata about -4e-8; compared on the scale of their standard deviation")
 PARITY_NOTES = {"sec13_6_resid": _ZERO, "sec13_8_uraw": _ZERO}
+PARITY_ZERO = {"sec13_6_resid": {"mean_resid": "se"}, "sec13_8_uraw": {"mean_uraw": "se"}}
