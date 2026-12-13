@@ -61,10 +61,6 @@ from sdfit import Fit, arima_fit, arch_fit, scalars
 warnings.filterwarnings("ignore")
 
 PARITY_NOTES = {
-    "ex14_5_sp500": "estimates agree with Stata to 8e-5 and the observed-information standard errors to 1.2e-4 "
-                    "(relative; StatsPAI 1.48.0, whose sp.garch standard errors with ar= or t errors are Stata's)",
-}
-PARITY_NOTES.update({
     "ex14_3_tbill": "StatsPAI difference: Stata's maximum (log likelihood -219.846) has alpha + beta = 1.245 and a "
                     "negative omega, outside the region alpha + beta < 1 that sp.garch (like rugarch) enforces; "
                     "sp.garch stops on the boundary alpha + beta = 1 (log likelihood -224.857) with standard errors "
@@ -72,7 +68,7 @@ PARITY_NOTES.update({
     "ex14_6_irates": "StatsPAI difference: Stata's maximum (log likelihood 630.916) has alpha + beta = 1.065; "
                      "sp.garch stops on the boundary alpha + beta = 1 (log likelihood 630.599) with standard "
                      "errors of alpha and beta of 2e-12, and no warning",
-})
+}
 
 # %% [markdown]
 # ## BMW daily log returns: AR(1)-GARCH(1,1) with normal and t errors

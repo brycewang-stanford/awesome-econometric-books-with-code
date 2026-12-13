@@ -61,27 +61,10 @@ PARITY_NOTES = {
 RE12 = ("12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the "
         "integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 "
         "nodes the static models below agree to 1e-4")
-DYN = ("StatsPAI problem: sp.panel_probit does not fit the dynamic random-effects probit (lagged hprobt_1): "
-       "Newton stops after 200 iterations with a warning, far from the maximum (unbalanced panel: log "
-       "likelihood -14531.57 against Stata's -14391.14, hprobt_1 1.32 against 1.067, lnsig2u -1.28 against "
-       "-0.042), and the SE of hprobt_1 is NaN. The static random-effects probits on the same panel agree")
 PARITY_NOTES.update({
     "sec9_2_re12": RE12 + "; the largest difference is hhsize, near zero (-0.0020333 vs -0.0020348)",
     "sec9_2_re12_aux": RE12,
     "sec9_2_re12_ape": RE12,
-    "sec9_3_re_dyn": DYN,
-    "sec9_3_re_dyn_aux": DYN,
-    "sec9_3_re_dyn_bal": "the same sp.panel_probit failure on the balanced panel (Stata: hprobt_1 0.9322, log "
-                         "likelihood -11014.40)",
-    "sec9_3_re_dyn_bal_aux": "see sec9_3_re_dyn_bal",
-    "sec9_3_re_wool": "the same sp.panel_probit failure with Wooldridge's initial conditions (Stata: hprobt_1 "
-                      "0.6974, hprobt1 1.8043, log likelihood -13548.21)",
-    "sec9_3_re_wool_aux": "see sec9_3_re_wool",
-    "sec9_3_re_wool_ape": "not computed: sp.margins refuses the fit of sec9_3_re_wool, whose covariance is not "
-                          "finite",
-    "sec9_3_re_wool_bal": "the same sp.panel_probit failure on the balanced panel (Stata: hprobt_1 0.7149, "
-                          "log likelihood -10413.85)",
-    "sec9_3_re_wool_bal_aux": "see sec9_3_re_wool_bal",
 })
 
 d = panel(XV)

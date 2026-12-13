@@ -266,7 +266,7 @@ relative differences over the terms of the example (constant included).
 | `sec15_4_random` | PanelResults | 9 | 2.4e-12 | 2.0e-13 | 3580 | ✅ |  |
 | `sec15_4_random_comp` | Fit | 3 | 1.7e-16 | 0 |  | ✅ |  |
 | `sec15_4_hausman` | scalar | 1 | 1.2e-12 |  |  | ✅ |  |
-| `sec15_4_ht` | EconometricResults | 9 | 3.7e-11 | 3.9e-11 | 3580 | ✅ |  |
+| `sec15_4_ht` | EconometricResults | 9 | 3.7e-11 | 2.5e-11 | 3580 | ✅ |  |
 | `sec15_5_pool` | EconometricResults | 3 | 1.4e-15 | 3.2e-15 | 40 | ✅ |  |
 | `sec15_5_pool_sig2` | Fit | 2 | 2.2e-16 | 0 |  | ✅ |  |
 | `sec15_5_fe` | EconometricResults | 6 | 3.1e-14 | 2.6e-15 | 40 | ✅ |  |
@@ -295,16 +295,16 @@ relative differences over the terms of the example (constant included).
 | `sec16_5_mlogit` | Fit | 4 | 2.1e-08 | 6.5e-09 |  | ✅ |  |
 | `sec16_5_pr1` | Fit | 2 | 3.3e-08 | 2.5e-08 |  | ✅ |  |
 | `sec16_5_pr2` | Fit | 2 | 1.6e-09 | 1.5e-09 |  | ✅ |  |
-| `sec16_5_pr3` | Fit | 2 | 2.3e-09 | 1.4e-09 |  | ✅ |  |
+| `sec16_5_pr3` | Fit | 2 | 2.3e-09 | 1.3e-09 |  | ✅ |  |
 | `sec16_6_clogit` | EconometricResults | 3 | 1.2e-09 | 3.7e-10 | 5466 | ✅ |  |
 | `sec16_6_probs` | Fit | 3 | 6.3e-10 | 3.9e-10 |  | ✅ |  |
 | `sec16_7_oprobit` | EconometricResults | 3 | 1.2e-08 | 2.9e-09 | 1000 | ✅ |  |
 | `sec16_7_pr1` | Fit | 2 | 4.4e-08 | 3.5e-08 |  | ✅ |  |
 | `sec16_7_pr2` | Fit | 2 | 2.7e-08 | 1.4e-08 |  | ✅ |  |
-| `sec16_7_pr3` | Fit | 2 | 3.3e-09 | 1.9e-08 |  | ✅ |  |
+| `sec16_7_pr3` | Fit | 2 | 3.3e-09 | 1.8e-08 |  | ✅ |  |
 | `sec16_7_me1` | Fit | 2 | 2.7e-08 | 1.1e-08 |  | ✅ |  |
-| `sec16_7_me2` | Fit | 2 | 1.8e-08 | 1.1e-08 |  | ✅ |  |
-| `sec16_7_me3` | Fit | 2 | 1.1e-08 | 2.4e-08 |  | ✅ |  |
+| `sec16_7_me2` | Fit | 2 | 1.8e-08 | 1.0e-08 |  | ✅ |  |
+| `sec16_7_me3` | Fit | 2 | 1.1e-08 | 1.7e-08 |  | ✅ |  |
 | `sec16_8_poisson` | EconometricResults | 3 | 7.7e-12 | 1.5e-12 | 1254 | ✅ |  |
 | `sec16_8_disp` | Fit | 3 | 1.0e-11 | 0 |  | ✅ |  |
 | `sec16_9_tobit` | Fit | 5 | 2.4e-06 | 2.6e-06 | 753 | ✅ |  |

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**132 ✅ · 4 ⚠️ · 4 ❌**
+**134 ✅ · 3 ⚠️ · 3 ❌**
 
 ## ch02_returns
 
@@ -143,20 +143,20 @@ relative differences over the terms of the example (constant included).
 | `ex13_3_auto_aic` | Fit | 4 | 4.2e-07 | 1.0e-07 | 880 | ✅ |  |
 | `ex13_3_auto_ic` | Fit | 3 | 9.8e-16 | 0 |  | ✅ |  |
 | `ex13_6_mq` | Fit | 10 | 4.8e-16 | 0 |  | ✅ |  |
-| `ex13_19_arfima` | Fit | 3 | 1.1e-08 | 1.5e-06 | 491 | ✅ |  |
-| `ex13_19_arfima_cpi` | Fit | 3 | 1.3e-07 | 8.3e-01 | 490 | ❌ | StatsPAI 1.48.0 problem: the estimates agree with Stata's arfima to 1e-7, but sp.arfima's standard errors depend on the scale of the data when the variance is small (sigma2 = 1.03e-4): SE(sigma2) 1.10e-6 against Stata's 6.56e-6 (= sigma2 sqrt(2/n)), SE(d) 0.030724 against 0.030696. With the series times 10 StatsPAI gives Stata's SEs; on the inflation rate (ex13_19_arfima) all agree. |
+| `ex13_19_arfima` | Fit | 3 | 1.8e-08 | 1.5e-06 | 491 | ✅ |  |
+| `ex13_19_arfima_cpi` | Fit | 3 | 9.1e-08 | 1.9e-06 | 490 | ✅ |  |
 
 ## ch14_garch
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex14_1_bmw_norm` | Fit | 5 | 1.7e-05 | 1.2e-05 | 6146 | ✅ |  |
-| `ex14_1_bmw_t` | Fit | 6 | 4.0e-05 | 6.0e-05 | 6146 | ✅ |  |
+| `ex14_1_bmw_norm` | Fit | 5 | 1.7e-05 | 1.3e-05 | 6146 | ✅ |  |
+| `ex14_1_bmw_t` | Fit | 6 | 4.0e-05 | 7.9e-05 | 6146 | ✅ |  |
 | `ex14_2_np_lm` | EconometricResults | 3 | 3.4e-15 | 5.6e-16 | 61 | ✅ |  |
 | `ex14_2_np_ma1` | Fit | 5 | 2.2e-07 | 3.7e-08 | 61 | ✅ |  |
 | `ex14_3_tbill` | Fit | 5 | 2.7e+02 | 2.6e+01 | 236 | ❌ | StatsPAI difference: Stata's maximum (log likelihood -219.846) has alpha + beta = 1.245 and a negative omega, outside the region alpha + beta < 1 that sp.garch (like rugarch) enforces; sp.garch stops on the boundary alpha + beta = 1 (log likelihood -224.857) with standard errors of alpha and beta of 3e-12, and no warning |
-| `ex14_4_gpro` | Fit | 5 | 1.2e-05 | 4.2e-05 | 148 | ✅ |  |
-| `ex14_5_sp500` | Fit | 6 | 8.4e-05 | 1.2e-04 | 506 | ⚠️ | estimates agree with Stata to 8e-5 and the observed-information standard errors to 1.2e-4 (relative; StatsPAI 1.48.0, whose sp.garch standard errors with ar= or t errors are Stata's) |
+| `ex14_4_gpro` | Fit | 5 | 1.2e-05 | 4.9e-05 | 148 | ✅ |  |
+| `ex14_5_sp500` | Fit | 6 | 8.4e-05 | 9.3e-05 | 506 | ✅ |  |
 | `ex14_6_irates` | Fit | 6 | 1.5e+00 | 5.4e-01 | 530 | ❌ | StatsPAI difference: Stata's maximum (log likelihood 630.916) has alpha + beta = 1.065; sp.garch stops on the boundary alpha + beta = 1 (log likelihood 630.599) with standard errors of alpha and beta of 2e-12, and no warning |
 | `ex14_1_bmw_fitdistr` | Fit | 3 | 2.3e-06 | 2.1e-06 | 6146 | ✅ |  |
 | `ex14_2_np_auto` | Fit | 2 | 5.0e-08 | 2.1e-07 | 61 | ✅ |  |
@@ -213,7 +213,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex19_1_var` | Fit | 5 | 1.8e-16 | 0 |  | ✅ |  |
-| `ex19_2_garch_t` | Fit | 5 | 3.4e-05 | 7.3e-05 | 1000 | ✅ |  |
+| `ex19_2_garch_t` | Fit | 5 | 3.4e-05 | 9.2e-06 | 1000 | ✅ |  |
 | `ex19_3_fitdistr` | Fit | 3 | 1.0e-06 | 1.4e-06 | 1000 | ✅ |  |
 | `ex19_3_var_t` | Fit | 2 | 5.4e-07 | 0 |  | ✅ |  |
 

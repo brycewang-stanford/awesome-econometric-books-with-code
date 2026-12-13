@@ -41,10 +41,8 @@ import pandas as pd
 
 import statspai as sp
 
-PARITY_NOTES = {k: "RMSEA: StatsPAI divides by N, as lavaan does; Stata by N − 1 (ratio √(N/(N−1)) = 1.000237)"
-                for k in ("ex9_4", "ex9_5", "ex9_6")}
-PARITY_NOTES["ex9_6_paths"] = ("the eight structural coefficients agree to about 3e-7 in absolute terms; "
-                                "the 1.2e-4 relative difference is on a coefficient near zero (optimizer tolerance)")
+PARITY_NOTES = {"ex9_6_paths": "the eight structural coefficients agree to about 3e-7 in absolute terms; "
+                               "the 1.2e-4 relative difference is on a coefficient near zero (optimizer tolerance)"}
 from hrpa_data import read
 from mpfit import Fit, scalars, table
 
@@ -122,9 +120,9 @@ print(ex9_3.params, ex9_3_mixed, ex9_3_mixed_var, sep="\n")
 # ```
 #
 # Each example holds the χ² test against the saturated model and the
-# four fit indices the book reads. The RMSEA is ⚠️ by definition:
-# StatsPAI, like lavaan, divides by N, Stata by N − 1, so Stata's is
-# larger by √(N/(N − 1)) = 1.000237; the other measures agree.
+# four fit indices the book reads. lavaan divides the RMSEA by N, Stata by
+# N − 1, so Stata's is larger by √(N/(N − 1)) = 1.000237;
+# `rmsea_divisor="n-1"` gives Stata's (the default is lavaan's).
 
 # %%
 politics_survey = read("politics_survey")
@@ -145,7 +143,7 @@ Pers =~ Pers1 + Pers2 + Pers3
 Nat =~ Nat1 + Nat2 + Nat3
 Eco =~ Eco1 + Eco2
 """
-ex9_4 = fit_measures(sp.path_analysis(measurement_model, data=politics_survey))
+ex9_4 = fit_measures(sp.path_analysis(measurement_model, data=politics_survey, rmsea_divisor="n-1"))
 ex9_4
 
 # %% [markdown]
@@ -167,7 +165,7 @@ Pers =~ Pers2 + Pers3
 Nat =~ Nat1 + Nat2
 Eco =~ Eco1 + Eco2
 """
-ex9_5 = fit_measures(sp.path_analysis(revised, data=politics_survey))
+ex9_5 = fit_measures(sp.path_analysis(revised, data=politics_survey, rmsea_divisor="n-1"))
 ex9_5
 
 # %% [markdown]
@@ -185,7 +183,8 @@ ex9_5
 # matrix as in lavaan (`vce(eim)` in Stata).
 
 # %%
-full = sp.path_analysis(revised + "Overall ~ Pol + Hab + Loc + Env + Int + Pers + Nat + Eco", data=politics_survey)
+full = sp.path_analysis(revised + "Overall ~ Pol + Hab + Loc + Env + Int + Pers + Nat + Eco", data=politics_survey,
+                        rmsea_divisor="n-1")
 ex9_6 = fit_measures(full)
 p = full.params
 p = p[(p.lhs == "Overall") & (p.op == "~")].set_index("rhs")

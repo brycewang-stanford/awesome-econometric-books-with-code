@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**380 ✅ · 7 ⚠️ · 4 ❌**
+**381 ✅ · 7 ⚠️ · 3 ❌**
 
 ## ch01_just_enough_stata
 
@@ -402,11 +402,11 @@ relative differences over the terms of the example (constant included).
 | `sec9_3_pc_lr_constant3_rconstant3` | Fit | 3 | 1.1e-11 | 0 |  | ✅ |  |
 | `sec9_3_pc_lr_rconstant3_none3` | Fit | 3 | 6.0e-13 | 0 |  | ✅ |  |
 | `sec9_3_pc_lr_none3_none2` | Fit | 3 | 2.7e-12 | 0 |  | ✅ |  |
-| `sec9_3_pc_aconst` | Fit | 11 | 7.3e-05 | 0 |  | ✅ |  |
-| `sec9_3_pc_final_dcwage` | Fit | 7 | 9.2e-09 | 1.5e-09 | 82 | ✅ |  |
-| `sec9_3_pc_final_mdwage` | Fit | 7 | 5.8e-09 | 4.0e-09 | 82 | ✅ |  |
-| `sec9_3_pc_final_vawage` | Fit | 8 | 3.5e-08 | 5.3e-09 | 82 | ✅ |  |
-| `sec9_3_pc_final_beta` | Fit | 2 | 7.8e-10 | 3.0e-08 | 82 | ✅ |  |
+| `sec9_3_pc_aconst` | Fit | 11 | 7.2e-05 | 0 |  | ✅ |  |
+| `sec9_3_pc_final_dcwage` | Fit | 7 | 2.3e-09 | 3.9e-10 | 82 | ✅ |  |
+| `sec9_3_pc_final_mdwage` | Fit | 7 | 1.7e-09 | 1.1e-09 | 82 | ✅ |  |
+| `sec9_3_pc_final_vawage` | Fit | 8 | 9.3e-09 | 1.4e-09 | 82 | ✅ |  |
+| `sec9_3_pc_final_beta` | Fit | 2 | 2.2e-10 | 1.8e-09 | 82 | ✅ |  |
 | `sec9_3_pc_final_lr` | Fit | 4 | 2.3e-13 | 0 |  | ✅ |  |
 | `sec9_4_vecstable` | Fit | 3 | 1.5e-14 | 0 |  | ✅ |  |
 | `sec9_4_veclmar` | Fit | 4 | 2.6e+00 | 0 |  | ❌ | for a VECM with no lagged differences (lags(1)) .lm_test() and veclmar differ: Stata's veclmar uses two rows before the estimation sample (a difference StatsPAI 1.48.0 documents); with lagged differences they agree (sec9_4_veclmar_rtrend3) |
@@ -427,19 +427,19 @@ relative differences over the terms of the example (constant included).
 | `sec9_4_growth` | Fit | 4 | 4.3e-12 | 0 |  | ✅ |  |
 | `sec9_4_dyn_w` | Fit | 15 | 3.6e-14 | 0 |  | ✅ |  |
 | `sec9_4_dyn_W` | Fit | 12 | 3.8e-14 | 0 |  | ✅ |  |
-| `sec9_4_pc_vecstable` | Fit | 9 | 2.2e-09 | 0 |  | ✅ |  |
-| `sec9_4_pc_veclmar` | Fit | 4 | 3.7e-01 | 0 |  | ❌ | after the VECM with restrictions on alpha and beta, .lm_test() gives 6.795 and 9.929 where veclmar gives 5.288 and 7.674; without the restrictions (the none3 model) the two agree (3.0259, 6.5265); the cause is not identified |
+| `sec9_4_pc_vecstable` | Fit | 9 | 7.4e-10 | 0 |  | ✅ |  |
+| `sec9_4_pc_veclmar` | Fit | 4 | 3.9e-08 | 0 |  | ✅ |  |
 | `sec9_4_pc_vecnorm` | Fit | 30 | 2.8e-06 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_dcwage_dcwage` | Fit | 6 | 2.5e-08 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_dcwage_mdwage` | Fit | 6 | 5.4e-08 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_dcwage_vawage` | Fit | 6 | 7.0e-07 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_mdwage_dcwage` | Fit | 6 | 2.1e-07 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_mdwage_mdwage` | Fit | 6 | 4.4e-08 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_mdwage_vawage` | Fit | 6 | 5.6e-08 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_vawage_dcwage` | Fit | 6 | 1.2e-09 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_vawage_mdwage` | Fit | 6 | 4.5e-09 | 0 |  | ✅ |  |
-| `sec9_4_pc_oirf_vawage_vawage` | Fit | 6 | 3.4e-09 | 0 |  | ✅ |  |
-| `sec9_4_pc_fcast` | Fit | 24 | 2.6e-09 | 0 |  | ✅ |  |
-| `sec9_4_pc_fcast_se` | Fit | 24 | 3.4e-09 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_dcwage_dcwage` | Fit | 6 | 1.3e-08 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_dcwage_mdwage` | Fit | 6 | 4.9e-08 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_dcwage_vawage` | Fit | 6 | 4.0e-07 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_mdwage_dcwage` | Fit | 6 | 1.6e-07 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_mdwage_mdwage` | Fit | 6 | 2.0e-08 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_mdwage_vawage` | Fit | 6 | 2.6e-08 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_vawage_dcwage` | Fit | 6 | 4.9e-10 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_vawage_mdwage` | Fit | 6 | 1.4e-09 | 0 |  | ✅ |  |
+| `sec9_4_pc_oirf_vawage_vawage` | Fit | 6 | 1.0e-09 | 0 |  | ✅ |  |
+| `sec9_4_pc_fcast` | Fit | 24 | 6.9e-10 | 0 |  | ✅ |  |
+| `sec9_4_pc_fcast_se` | Fit | 24 | 1.1e-09 | 0 |  | ✅ |  |
 | `sec9_5_spurious` | EconometricResults | 2 | 1.4e-15 | 1.2e-15 | 2000 | ✅ |  |
 

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**357 ✅ · 2 ⚠️ · 0 ❌ · 9 🎲**
+**358 ✅ · 1 ⚠️ · 0 ❌ · 9 🎲**
 
 ## ch11_economic_questions
 
@@ -126,11 +126,11 @@ relative differences over the terms of the example (constant included).
 | `sec18_1_inc` | EconometricResults | 2 | 1.2e-16 | 3.1e-15 | 420 | ✅ |  |
 | `sec18_2_linear` | EconometricResults | 2 | 1.2e-16 | 3.1e-15 | 420 | ✅ |  |
 | `sec18_2_quadratic` | EconometricResults | 3 | 1.3e-14 | 6.1e-14 | 420 | ✅ |  |
-| `sec18_2_cubic` | EconometricResults | 4 | 2.8e-13 | 4.5e-13 | 420 | ✅ |  |
+| `sec18_2_cubic` | EconometricResults | 4 | 2.8e-13 | 1.2e-13 | 420 | ✅ |  |
 | `sec18_2_linear_fit` | Fit | 2 | 6.6e-16 | 0 |  | ✅ |  |
 | `sec18_2_quadratic_fit` | Fit | 2 | 8.0e-16 | 0 |  | ✅ |  |
 | `sec18_2_cubic_fit` | Fit | 2 | 2.0e-16 | 0 |  | ✅ |  |
-| `sec18_2_cubic_F` | Fit | 2 | 3.1e-12 | 0 |  | ✅ |  |
+| `sec18_2_cubic_F` | Fit | 2 | 3.0e-12 | 0 |  | ✅ |  |
 | `sec18_3_linlog` | EconometricResults | 2 | 5.9e-16 | 3.1e-15 | 420 | ✅ |  |
 | `sec18_3_loglin` | EconometricResults | 2 | 7.6e-15 | 1.2e-13 | 420 | ✅ |  |
 | `sec18_3_loglog` | EconometricResults | 2 | 1.3e-16 | 3.7e-14 | 420 | ✅ |  |
@@ -156,13 +156,13 @@ relative differences over the terms of the example (constant included).
 | `sec18_5_m3_fit` | Fit | 2 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec18_5_m4` | EconometricResults | 6 | 9.7e-13 | 3.4e-13 | 420 | ✅ |  |
 | `sec18_5_m4_fit` | Fit | 2 | 2.8e-16 | 0 |  | ✅ |  |
-| `sec18_5_m5` | EconometricResults | 7 | 4.9e-11 | 4.5e-10 | 420 | ✅ |  |
+| `sec18_5_m5` | EconometricResults | 7 | 4.9e-11 | 9.5e-11 | 420 | ✅ |  |
 | `sec18_5_m5_fit` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `sec18_5_m6` | EconometricResults | 10 | 2.2e-08 | 1.4e-08 | 420 | ✅ |  |
+| `sec18_5_m6` | EconometricResults | 10 | 2.2e-08 | 1.7e-08 | 420 | ✅ |  |
 | `sec18_5_m6_fit` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `sec18_5_m7` | EconometricResults | 7 | 5.1e-11 | 2.0e-09 | 420 | ✅ |  |
+| `sec18_5_m7` | EconometricResults | 7 | 5.1e-11 | 1.2e-09 | 420 | ✅ |  |
 | `sec18_5_m7_fit` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `sec18_5_m5_F` | Fit | 2 | 3.5e-08 | 0 |  | ✅ |  |
+| `sec18_5_m5_F` | Fit | 2 | 3.6e-08 | 0 |  | ✅ |  |
 | `sec18_5_m6_F` | Fit | 2 | 1.6e-05 | 0 |  | ✅ |  |
 | `sec18_5_m2_effect` | Fit | 1 | 6.5e-15 | 4.7e-14 |  | ✅ |  |
 | `sec18_5_m5_effect` | Fit | 1 | 1.1e-11 | 4.8e-07 |  | ✅ |  |
@@ -185,17 +185,17 @@ relative differences over the terms of the example (constant included).
 | `sec19_5_m1_fit` | Fit | 2 | 7.1e-15 | 0 |  | ✅ |  |
 | `sec19_5_m2` | EconometricResults | 5 | 8.0e-15 | 1.4e-14 | 220 | ✅ |  |
 | `sec19_5_m2_fit` | Fit | 2 | 3.3e-16 | 0 |  | ✅ |  |
-| `sec19_5_m3` | EconometricResults | 7 | 1.2e-12 | 2.4e-12 | 220 | ✅ |  |
+| `sec19_5_m3` | EconometricResults | 7 | 1.2e-12 | 5.6e-13 | 220 | ✅ |  |
 | `sec19_5_m3_fit` | Fit | 2 | 4.9e-16 | 0 |  | ✅ |  |
-| `sec19_5_m4` | EconometricResults | 9 | 9.5e-12 | 9.9e-11 | 220 | ✅ |  |
+| `sec19_5_m4` | EconometricResults | 9 | 9.5e-12 | 7.0e-12 | 220 | ✅ |  |
 | `sec19_5_m4_fit` | Fit | 2 | 6.6e-16 | 0 |  | ✅ |  |
-| `sec19_5_m5` | EconometricResults | 8 | 8.9e-13 | 5.4e-12 | 220 | ✅ |  |
+| `sec19_5_m5` | EconometricResults | 8 | 8.9e-13 | 1.2e-12 | 220 | ✅ |  |
 | `sec19_5_m5_fit` | Fit | 2 | 6.5e-16 | 0 |  | ✅ |  |
-| `sec19_5_m6` | EconometricResults | 6 | 1.0e-12 | 4.7e-12 | 220 | ✅ |  |
+| `sec19_5_m6` | EconometricResults | 6 | 1.0e-12 | 9.0e-13 | 220 | ✅ |  |
 | `sec19_5_m6_fit` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `sec19_5_m3_F` | Fit | 2 | 1.1e-10 | 0 |  | ✅ |  |
-| `sec19_5_m4_F` | Fit | 2 | 6.1e-12 | 0 |  | ✅ |  |
-| `sec19_5_m5_F` | Fit | 2 | 3.8e-13 | 0 |  | ✅ |  |
+| `sec19_5_m3_F` | Fit | 2 | 8.3e-11 | 0 |  | ✅ |  |
+| `sec19_5_m4_F` | Fit | 2 | 7.7e-11 | 0 |  | ✅ |  |
+| `sec19_5_m5_F` | Fit | 2 | 6.7e-13 | 0 |  | ✅ |  |
 
 ## ch20_panel_data
 
@@ -446,7 +446,7 @@ relative differences over the terms of the example (constant included).
 | `sec27_12_garch` | Fit | 4 | 8.7e-06 | 7.0e-05 | 7055 | ✅ |  |
 | `sec27_13_forecast` | Fit | 5 | 2.5e-06 | 0 |  | ✅ |  |
 | `sec27_13_jb` | Fit | 3 | 6.2e-06 | 0 |  | ✅ |  |
-| `sec27_14_garch_t` | Fit | 5 | 2.7e-05 | 1.3e-04 | 7055 | ⚠️ | sp.garch(dist='t') stops at a gradient norm of 2e-4 (1.6e-11 with normal errors): estimates differ from Stata's (tight tolerances) by up to 3e-5, robust SEs by up to 1.3e-4; the two log likelihoods agree to 1e-8 |
+| `sec27_14_garch_t` | Fit | 5 | 2.7e-05 | 7.7e-05 | 7055 | ✅ |  |
 
 ## ch28_regression_theory
 

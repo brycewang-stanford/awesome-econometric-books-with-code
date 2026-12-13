@@ -1024,8 +1024,8 @@ relative differences over the terms of the example (constant included).
 | `ex15_13_wage_chi2` | scalar | 1 | 6.7e-09 |  |  | ✅ |  |
 | `ex15_13_wage_cluster` | PanelResults | 15 | 6.8e-07 | 6.9e-08 | 3580 | ✅ |  |
 | `ex15_13_wage_cluster_chi2` | scalar | 1 | 3.6e-08 |  |  | ✅ |  |
-| `ex15_16` | EconometricResults | 9 | 3.7e-11 | 3.9e-11 | 3580 | ✅ |  |
-| `ex15_16_sigma_u` | scalar | 1 | 2.3e-14 |  |  | ✅ |  |
+| `ex15_16` | EconometricResults | 9 | 3.7e-11 | 2.5e-11 | 3580 | ✅ |  |
+| `ex15_16_sigma_u` | scalar | 1 | 3.3e-14 |  |  | ✅ |  |
 | `ex15_16_sigma_e` | scalar | 1 | 0 |  |  | ✅ |  |
 
 ## ch16_qualitative_limited_dv
@@ -1078,8 +1078,8 @@ relative differences over the terms of the example (constant included).
 | `ex16_12_p_6p64` | Fit | 3 | 5.4e-08 | 1.4e-08 |  | ✅ |  |
 | `ex16_12_me_6p64` | Fit | 3 | 4.8e-08 | 6.9e-08 |  | ✅ |  |
 | `ex16_12_p_2p635` | Fit | 3 | 2.6e-08 | 2.1e-08 |  | ✅ |  |
-| `ex16_12_me_2p635` | Fit | 3 | 1.8e-08 | 9.6e-09 |  | ✅ |  |
-| `ex16_12_ame` | Fit | 3 | 1.3e-08 | 3.1e-09 |  | ✅ |  |
+| `ex16_12_me_2p635` | Fit | 3 | 1.8e-08 | 8.1e-09 |  | ✅ |  |
+| `ex16_12_ame` | Fit | 3 | 1.3e-08 | 2.1e-09 |  | ✅ |  |
 | `ex16_13` | EconometricResults | 3 | 1.2e-09 | 3.7e-10 | 5466 | ✅ |  |
 | `ex16_13_ll` | scalar | 1 | 1.7e-15 |  |  | ✅ |  |
 | `ex16_13_mean_pr_pepsi` | scalar | 1 | 9.7e-11 |  |  | ✅ |  |
@@ -1095,8 +1095,8 @@ relative differences over the terms of the example (constant included).
 | `ex16_13_at_pr_coke` | scalar | 1 | 2.0e-10 |  |  | ✅ |  |
 | `ex16_13_at_mfx_coke` | Fit | 3 | 1.4e-09 | 3.9e-09 |  | ✅ |  |
 | `ex16_14` | Fit | 3 | 1.2e-08 | 2.9e-09 | 1000 | ✅ |  |
-| `ex16_14_me_6p64` | Fit | 3 | 4.8e-08 | 5.5e-08 |  | ✅ |  |
-| `ex16_14_me_2p635` | Fit | 3 | 2.1e-08 | 1.7e-08 |  | ✅ |  |
+| `ex16_14_me_6p64` | Fit | 3 | 4.8e-08 | 5.2e-08 |  | ✅ |  |
+| `ex16_14_me_2p635` | Fit | 3 | 2.1e-08 | 1.5e-08 |  | ✅ |  |
 | `ex16_15` | EconometricResults | 4 | 9.7e-08 | 1.4e-10 | 1200 | ✅ |  |
 | `ex16_15_me_age30` | Fit | 1 | 1.3e-13 | 1.9e-09 |  | ✅ |  |
 | `ex16_15_public30` | Fit | 1 | 3.8e-10 | 9.6e-11 |  | ✅ |  |
@@ -1111,7 +1111,7 @@ relative differences over the terms of the example (constant included).
 | `ex16_16_tobit` | Fit | 5 | 2.4e-06 | 2.6e-06 | 753 | ✅ |  |
 | `ex16_16_sigma` | scalar | 1 | 2.2e-06 |  |  | ✅ |  |
 | `ex16_16_me_ystar` | Fit | 1 | 4.5e-07 | 5.0e-07 |  | ✅ |  |
-| `ex16_16_me_e` | Fit | 1 | 1.2e-06 | 1.3e-06 |  | ✅ |  |
+| `ex16_16_me_e` | Fit | 1 | 1.2e-06 | 1.2e-06 |  | ✅ |  |
 | `ex16_17_ols` | EconometricResults | 3 | 1.8e-08 | 2.8e-09 | 428 | ✅ |  |
 | `ex16_17_probit` | EconometricResults | 5 | 1.5e-08 | 5.6e-10 | 753 | ✅ |  |
 | `ex16_17_imr` | EconometricResults | 4 | 5.2e-08 | 1.7e-08 | 428 | ✅ |  |

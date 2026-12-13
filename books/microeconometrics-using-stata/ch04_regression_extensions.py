@@ -152,9 +152,9 @@ print(f"women minus men, predictive margins: {sec4_5_pw:.1f} (se {sec4_5_pw_se:.
 # ```
 # `eydx(*)` is compared for the continuous regressors. For the factor
 # variables (`i.suppins`, `i.phylim`, `i.actlim`, `i.female`) Stata reports
-# the discrete change ln y(1) − ln y(0); `sp.margins(slope="eydx")` refuses
-# factor variables (and on 0/1 numeric columns gives the derivative
-# (dy/dx)/y instead).
+# the discrete change ln y(1) − ln y(0); so does `sp.margins(slope="eydx")`
+# for `C()` terms (StatsPAI 1.50 on), while the 0/1 numeric columns used
+# here give the derivative (dy/dx)/y.
 
 # %%
 v7 = ["suppins", "phylim", "actlim", "totchr", "age", "female", "income"]

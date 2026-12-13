@@ -8,12 +8,12 @@ in R* (2nd ed., Springer, 2008).
 · R package [TSA](https://cran.r-project.org/package=TSA)
 
 The authors' R scripts (`chap3.R`, `chap6.R`–`chap15.R`) are re-run with
-[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 1.48.0 and checked
+[StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 1.51.1 and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 142 of 147 results identical, 2 within 1e-2, 3 differ
-(all three GARCH results, each one explained: a StatsPAI local maximum and
-its log likelihood, and one case where Stata's standard errors are off).**
+**Parity with Stata (StatsPAI 1.51.1): 143 of 147 results identical, 2 within 1e-2, 2 differ
+(both GARCH fits whose standard errors come from a flat likelihood, each
+one explained).**
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -43,20 +43,17 @@ drawn here with NumPy and written to `~/.cache/tsa-data/sim/` (or
 | 9 | [Forecasting](ch09_forecasting.py) | [ipynb](notebooks/ch09_forecasting.ipynb) | [do](stata/ch09.do) | 4/4 ✅ |
 | 10 | [Seasonal models](ch10_seasonal.py) | [ipynb](notebooks/ch10_seasonal.ipynb) | [do](stata/ch10.do) | 12/12 ✅ |
 | 11 | [Time series regression models](ch11_regression.py) | [ipynb](notebooks/ch11_regression.ipynb) | [do](stata/ch11.do) | 12 ✅ · 1 ⚠️ |
-| 12 | [Models of heteroscedasticity (GARCH)](ch12_garch.py) | [ipynb](notebooks/ch12_garch.ipynb) | [do](stata/ch12.do) | 19 ✅ · 1 ⚠️ · 3 ❌ |
+| 12 | [Models of heteroscedasticity (GARCH)](ch12_garch.py) | [ipynb](notebooks/ch12_garch.ipynb) | [do](stata/ch12.do) | 20 ✅ · 1 ⚠️ · 2 ❌ |
 | 13 | [Introduction to spectral analysis](ch13_spectral.py) | [ipynb](notebooks/ch13_spectral.ipynb) | [do](stata/ch13.do) | 9/9 ✅ |
 | 14 | [Estimating the spectrum](ch14_spectral_estimation.py) | [ipynb](notebooks/ch14_spectral_estimation.ipynb) | [do](stata/ch14.do) | 18/18 ✅ |
 | 15 | [Threshold models](ch15_threshold.py) | [ipynb](notebooks/ch15_threshold.ipynb) | [do](stata/ch15.do) | 8/8 ✅ |
 
 What the differences are:
 
-- ❌ `ex12_23_g22`, `ex12_23_g22_ll`: **StatsPAI problem** — a GARCH(2,2)
-  fitted to a simulated GARCH(1,1), close to not identified. Fitted like
-  Stata's `arch`, without sign restrictions (`constraints="positive_variance"`),
-  `sp.garch` stops at a local maximum: log likelihood −475.169 (β₁ = 1.662,
-  β₂ = −0.723). Stata (BFGS, then Newton–Raphson) converges to −467.837
-  (β₁ = −0.165, β₂ = 0.853), and `sp.garch`'s own likelihood is the same
-  there.
+- ❌ `ex12_23_g22`: a GARCH(2,2) fitted to a simulated GARCH(1,1), close to
+  not identified. Both programs reach the same maximum (log likelihood
+  −467.837, estimates within 1.1e-4), but the standard errors from the two
+  numerical Hessians differ by up to 26%.
 - ❌ `ex12_35_hk_garch`: **Stata's standard errors are off** — the SAS
   AR(1)–GARCH(3,1) of the Hong Kong dollar with the outlier in the mean.
   Both programs reach the same maximum (log likelihood 1044.13033, estimates

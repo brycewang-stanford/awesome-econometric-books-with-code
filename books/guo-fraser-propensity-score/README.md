@@ -8,7 +8,7 @@ Methods and Applications* (2nd ed., SAGE, 2015). Support site:
 is re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: 134 of 142 results identical, 2 within 1e-2, 6 differ, each one explained: 7 are bootstrap standard errors of `sp.psmatch2` local linear matching (the effects themselves agree), 1 a table of 42 pooled effects where one collinear design differs by 5e-4.** Full report:
+**Parity with Stata (StatsPAI 1.51.1): all 142 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan with every example of the book is in [`PORTING.md`](PORTING.md).
 
@@ -33,8 +33,8 @@ the user-written commands `psmatch2`, `rbounds` and `nnmatch` (SSC / Stata Journ
 | 5 | [Propensity score matching and related models](ch05_matching.py) | [ipynb](notebooks/ch05_matching.ipynb) | [do](stata/ch05.do) | 56/56 ✅ |
 | 6 | [Propensity score subclassification](ch06_subclassification.py) | [ipynb](notebooks/ch06_subclassification.ipynb) | [do](stata/ch06.do) | 15/15 ✅ |
 | 7 | [Propensity score weighting](ch07_weighting.py) | [ipynb](notebooks/ch07_weighting.ipynb) | [do](stata/ch07.do) | 9/9 ✅ |
-| 8 | [Matching estimators](ch08_matching_estimators.py) | [ipynb](notebooks/ch08_matching_estimators.ipynb) | [do](stata/ch08.do) | 9 ✅ · 1 ⚠️ |
-| 9 | [Kernel and local linear matching, DiD](ch09_kernel_matching_did.py) | [ipynb](notebooks/ch09_kernel_matching_did.ipynb) | [do](stata/ch09.do) | 3 ✅ · 1 ⚠️ · 6 ❌ |
+| 8 | [Matching estimators](ch08_matching_estimators.py) | [ipynb](notebooks/ch08_matching_estimators.ipynb) | [do](stata/ch08.do) | 10/10 ✅ |
+| 9 | [Kernel and local linear matching, DiD](ch09_kernel_matching_did.py) | [ipynb](notebooks/ch09_kernel_matching_did.ipynb) | [do](stata/ch09.do) | 10/10 ✅ |
 | 10 | [Multiple doses](ch10_dose_gps.py) | [ipynb](notebooks/ch10_dose_gps.ipynb) | [do](stata/ch10.do) | 5/5 ✅ |
 | 11 | [Selection bias and sensitivity analysis](ch11_sensitivity.py) | [ipynb](notebooks/ch11_sensitivity.ipynb) | [do](stata/ch11.do) | 3/3 ✅ |
 
@@ -50,19 +50,6 @@ but not the book.
 
 What the differences are:
 
-- ❌ `sec9_4_1_bw06`, `_bw05`, `_bw01`, `sec9_4_1_trim2`, `_trim5`,
-  `sec9_4_2_llr`, ⚠️ `sec9_4_1_trim10`: **StatsPAI problem** — the effects
-  of `sp.psmatch2(method="llr", llr_stata_compat=True)` agree with
-  psmatch2's, but the bootstrap standard errors differ by 1% to 15%. In some
-  resamples the kernel window of a treated case holds one control drawn
-  several times (rows at the same score): psmatch2's `lpoly` returns that
-  control's outcome, `sp.psmatch2` leaves the treated case out, so those
-  resamples give another effect. With `bw(.8)` the two agree.
-- ⚠️ `sec8_4_2_mi_nn`: **StatsPAI difference** — 41 of the 42 pooled
-  effects agree to 1e-6; the high-dose design `hi_g5int` differs by 5e-4
-  because two of its 50 imputations differ. There the controls used as
-  matches are exactly collinear in the bias-adjustment regression; Stata
-  omits a covariate, StatsPAI solves the regression without dropping one.
 - Sample standard errors of `nnmatch` (SATE, SATT, SATC) are not available
   in StatsPAI: chapter 8 compares the population ones, and the ATC is the ATT
   of the reversed treatment.

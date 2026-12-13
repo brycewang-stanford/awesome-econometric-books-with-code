@@ -13,7 +13,7 @@ model is refitted here with
 one number at a time, against the book's own evaluators run in Stata 18
 (and, in the do-files, against Stata's built-in command for the model).
 
-**Parity with Stata (StatsPAI 1.48.0): 29 of 30 results identical, 1 within 1e-2, none differ.** Full report:
+**Parity with Stata (StatsPAI 1.51.1): all 30 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -32,7 +32,7 @@ the same cached `.dta` files.
 
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
-| 2 | [Introduction to `ml`: normal, probit, Weibull, heteroskedastic normal](ch02_introduction_to_ml.py) | [ipynb](notebooks/ch02_introduction_to_ml.ipynb) | [do](stata/ch02.do) | 9/10 ✅ · 1 ⚠️ |
+| 2 | [Introduction to `ml`: normal, probit, Weibull, heteroskedastic normal](ch02_introduction_to_ml.py) | [ipynb](notebooks/ch02_introduction_to_ml.ipynb) | [do](stata/ch02.do) | 10/10 ✅ |
 | 4–6 | [Methods lf, lf0–lf2, d0–d2: logit, robust, cluster-robust and OPG variances](ch05_methods.py) | [ipynb](notebooks/ch05_methods.ipynb) | [do](stata/ch05.do) | 8/8 ✅ |
 | 11 | [Mata evaluators: bivariate Poisson](ch11_mata_evaluators.py) | [ipynb](notebooks/ch11_mata_evaluators.ipynb) | [do](stata/ch11.do) | 4/4 ✅ |
 | 15 | [Other examples: Cox, random-effects regression (also heteroskedastic), SUR](ch15_other_examples.py) | [ipynb](notebooks/ch15_other_examples.ipynb) | [do](stata/ch15.do) | 8/8 ✅ |
@@ -78,16 +78,6 @@ evaluators (`mylogit_d2`, `myprobit_d1`, `mynormal_d1`, `mynormal_d2`,
 `myweibull_d2`) stop with "varlist required" in Stata 18: they declare
 score variables that `ml` does not pass to these methods.
 
-## What the differences are
-
-- `ex2_6_hetnormal` (⚠️, standard errors to 1.0e-4): the heteroskedastic
-  normal model with ln σ = γ·price + γ₀. The estimates agree to 2e-8; the
-  Hessian is a numerical difference on both sides (of the scores in
-  `sp.mle`, of the log likelihood in `ml`'s method lf), and the standard
-  error of the ln σ constant is 0.198954 against 0.198967. Without the
-  scores (`gradient=`), `sp.mle` stops short of the maximum here (log
-  likelihood −195.13918 against −195.13887; `price` is in the thousands
-  and γ of order 1e-5) and still reports convergence.
 
 ## Data
 

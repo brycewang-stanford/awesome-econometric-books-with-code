@@ -141,12 +141,12 @@ relative differences over the terms of the example (constant included).
 | `sec6_2_dres` | EconometricResults | 2 | 9.0e-06 | 7.0e-08 | 624 | ✅ |  |
 | `sec6_2_ddhat` | EconometricResults | 3 | 2.3e-05 | 7.1e-08 | 624 | ✅ |  |
 | `sec6_2_causal` | Fit | 5 | 1.7e-05 | 0 |  | ✅ |  |
-| `sec6_2_dml` | Fit | 1 | 9.4e-05 | 6.2e-06 | 624 | ✅ |  |
+| `sec6_2_dml` | Fit | 1 | 2.2e-11 | 4.1e-12 | 624 | ✅ |  |
 | `sec6_3_hte` | Fit | 5 | 4.8e-02 | 0 |  | ❌ | The cross-validation curve is flat at its minimum: StatsPAI's CV errors at the 82nd and 83rd penalties (0.0022441, 0.0021421) differ by 2.4e-8, less than the 2e-6 by which the fold fits of the two programs differ, so StatsPAI picks the 82nd and Stata the 83rd. lambda_1se is identical and the CV error at the minimum agrees to 2.2e-6; at Stata's penalty StatsPAI's average effect is 0.0561512 (Stata 0.0561544, 5.8e-5). A tie between neighbouring penalties, not a StatsPAI error. |
 | `sec6_4_marg` | EconometricResults | 2 | 7.3e-15 | 4.0e-15 | 5000 | ✅ |  |
 | `sec6_4_fe` | Fit | 2 | 5.3e-14 | 0 |  | ✅ |  |
 | `sec6_4_naive` | Fit | 5 | 3.5e-05 | 0 |  | ✅ |  |
-| `sec6_4_dml` | Fit | 1 | 1.1e-05 | 1.2e-05 | 5000 | ✅ |  |
+| `sec6_4_dml` | Fit | 1 | 1.1e-05 | 1.4e-05 | 5000 | ✅ |  |
 | `sec6_5_basque` | Fit | 9 | 3.6e-05 | 0 |  | ✅ |  |
 | `sec6_5_placebo` | Fit | 17 | 6.1e-01 | 0 |  | ❌ | 16 of the 17 regions agree to 5e-5. Madrid (r14) differs: in one leave-one-out training set Stata's lasso stops at the 67th of the 87 penalties (also with dtolerance(1e-13)), so cvlam has no CV error below that penalty and picks the 64th, a local minimum (CV error 0.0055121; StatsPAI 0.0055120 there, and the same gap, -0.86268). StatsPAI fits all 87 penalties, and its CV error keeps falling to the end of the path (0.0027725), so its gap is -1.3899. Not a StatsPAI error. |
 

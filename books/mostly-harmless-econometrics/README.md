@@ -8,7 +8,7 @@ and figures for which the data are public are re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 1,376 of 1,379 results identical.** The other 3 are
+**Parity with Stata (StatsPAI 1.51.1): 1,376 of 1,379 results identical.** The other 3 are
 quantile regressions with no unique solution, where Stata and StatsPAI pick
 different minimizers with the same objective value (see below). Results
 compared: coefficients, standard errors, N, test statistics, means, counts

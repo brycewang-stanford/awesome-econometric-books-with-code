@@ -349,9 +349,9 @@ relative differences over the terms of the example (constant included).
 | `sec13_3_oil_exp` | EconometricResults | 3 | 4.5e-09 | 1.4e-09 | 53 | ✅ |  |
 | `sec13_3_oil_lm` | EconometricResults | 3 | 8.6e-16 | 6.5e-16 | 53 | ✅ |  |
 | `sec13_3_un_exp` | EconometricResults | 4 | 2.9e-10 | 7.1e-11 | 2124 | ✅ |  |
-| `sec13_3_un_wei` | EconometricResults | 5 | 3.1e-10 | 5.4e-11 | 2124 | ✅ |  |
+| `sec13_3_un_wei` | EconometricResults | 5 | 3.1e-10 | 5.3e-11 | 2124 | ✅ |  |
 | `sec13_3_un_lnorm` | EconometricResults | 5 | 6.4e-09 | 3.3e-11 | 2124 | ✅ |  |
-| `sec13_3_un_llog` | EconometricResults | 5 | 5.6e-10 | 8.8e-11 | 2124 | ✅ |  |
+| `sec13_3_un_llog` | EconometricResults | 5 | 5.6e-10 | 8.7e-11 | 2124 | ✅ |  |
 | `sec13_3_hazard_par` | Fit | 6 | 1.3e-10 | 0 |  | ✅ |  |
 | `sec13_3_weib_ph` | Fit | 5 | 3.1e-10 | 0 |  | ✅ |  |
 | `sec13_3_cox` | CoxResult | 3 | 5.4e-11 | 6.7e-14 | 2124 | ✅ |  |

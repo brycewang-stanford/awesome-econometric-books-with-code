@@ -125,9 +125,9 @@ print(ex14_9_mle.params, ex14_9.summary(), sep="\n\n")
 # %%
 fr = sp.frontier(table("stochfront"), y="y", x=["x1", "x2"], dist="exponential")
 p, se = fr.params, fr.std_errors
-ex14_14_mle = Est({"y:x1": p["x1"], "y:x2": p["x2"], "y:_cons": p["_cons"],
+ex14_14_mle = Est({"y:x1": p["x1"], "y:x2": p["x2"], "y:_cons": p["Intercept"],
                    "lnsig2v:_cons": 2 * p["ln_sigma_v"], "lnsig2u:_cons": 2 * p["ln_sigma_u"]},
-                  {"y:x1": se["x1"], "y:x2": se["x2"], "y:_cons": se["_cons"],
+                  {"y:x1": se["x1"], "y:x2": se["x2"], "y:_cons": se["Intercept"],
                    "lnsig2v:_cons": 2 * se["ln_sigma_v"], "lnsig2u:_cons": 2 * se["ln_sigma_u"]}, nobs=500)
 print(ex14_14_mle)
 

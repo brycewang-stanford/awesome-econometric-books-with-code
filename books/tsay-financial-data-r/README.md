@@ -7,7 +7,7 @@ Ruey S. Tsay, *An Introduction to Analysis of Financial Data with R*
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 120 of 133 results identical, 13
+**Parity with Stata (StatsPAI 1.51.1): 125 of 133 results identical, 8
 within 1e-2, none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -35,7 +35,7 @@ kept unchanged in [`original/`](original/).
 |---:|---|---|---|:-:|
 | 1 | [Financial data and their properties](ch01_financial_data.py) | [ipynb](notebooks/ch01_financial_data.ipynb) | [do](stata/ch01.do) | 7/7 ✅ |
 | 2 | [Linear models for financial time series](ch02_linear_models.py) | [ipynb](notebooks/ch02_linear_models.ipynb) | [do](stata/ch02.do) | 40 ✅ · 2 ⚠️ |
-| 4 | [Asset volatility and volatility models](ch04_volatility.py) | [ipynb](notebooks/ch04_volatility.ipynb) | [do](stata/ch04.do) | 27 ✅ · 6 ⚠️ |
+| 4 | [Asset volatility and volatility models](ch04_volatility.py) | [ipynb](notebooks/ch04_volatility.ipynb) | [do](stata/ch04.do) | 32 ✅ · 1 ⚠️ |
 | 5 | [Applications of volatility models](ch05_correlation_portfolio.py) | [ipynb](notebooks/ch05_correlation_portfolio.ipynb) | [do](stata/ch05.do) | 16 ✅ · 2 ⚠️ |
 | 6 | [High-frequency financial data](ch06_high_frequency.py) | [ipynb](notebooks/ch06_high_frequency.ipynb) | [do](stata/ch06.do) | 8 ✅ · 3 ⚠️ |
 | 7 | [Value at risk and expected shortfall](ch07_risk.py) | [ipynb](notebooks/ch07_risk.ipynb) | [do](stata/ch07.do) | 22/22 ✅ |
@@ -46,12 +46,11 @@ author's page and is not covered.
 What the differences are:
 
 - ⚠️ `sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`, `sec4_7_garchm`,
-  `sec4_8_egarch`, `sec4_9_gjr`, `sec5_2_cor`: GARCH and seasonal ARIMA fits
+  `sec5_2_cor`: GARCH and seasonal ARIMA fits
   with the same log likelihood on both sides, where the likelihood is flat;
   estimates differ by at most 1.4e-4 and numerical-Hessian standard errors
   by at most 1e-3 (relative).
-- ⚠️ `sec4_10_aparch`, `sec4_10_aparch_d2`, `sec4_10_ngarch`,
-  `sec5_4_ar1_garch_sstd`, `sec6_8_acd_exp`, `sec6_8_acd_weibull`,
+- ⚠️ `sec5_4_ar1_garch_sstd`, `sec6_8_acd_exp`, `sec6_8_acd_weibull`,
   `sec6_8_acd12_weibull`: models Stata has no command for, checked against
   the same likelihood maximised in Mata (`tsml_fit` in
   [`stata/tsml.do`](stata/tsml.do)). The log likelihoods agree to 1e-10;
@@ -82,9 +81,9 @@ Mata.
 
 Not covered: `eacf` (StatsPAI 1.48.0 has `sp.eacf`, but Stata has no
 extended ACF to check it against); the ARFIMA(1,d,1) of `fracdiff`
-(`sp.arfima` is Stata's exact-likelihood `arfima`, but on the 9,845 daily
-returns its Python Durbin–Levinson loop takes 0.34 s per likelihood
-evaluation and gave no result in an hour); the `quantmod` downloads of Chapter 1
+(`sp.arfima(x, ar=1, ma=1)`, like Stata's `arfima` an exact-likelihood
+fit, takes a few minutes on the 9,845 daily returns, too long for a chapter
+script; it gives d = 0.487); the `quantmod` downloads of Chapter 1
 (Yahoo, FRED and Google series that are revised or no longer served); the
 simulated 15-day VaR (`SimGarcht.R`, R's random numbers); the riskmeasures
 of two GPD fits the script uses without fitting; examples whose data are

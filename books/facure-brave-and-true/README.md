@@ -11,7 +11,7 @@ that computes an estimate, a test or a number is redone with
 against Stata 18, one number at a time: Part I (chapters 1–16), Part II
 (chapters 17–25) and the five appendix notebooks, numbered 26–30 here.
 
-**Parity with Stata (StatsPAI 1.48.0): 201 of 204 results identical, 3 within 1e-2.** Compared: coefficients, standard errors
+**Parity with Stata (StatsPAI 1.51.1): 202 of 204 results identical, 2 within 1e-2.** Compared: coefficients, standard errors
 and N of every regression, t-tests and means, IV and LATE estimates,
 matching, IPW and doubly robust estimators, fixed effects, synthetic
 control weights and gaps, RD fits, DiD and SDID estimates and weights,
@@ -22,7 +22,6 @@ None of the differences is a wrong number in StatsPAI:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
-| `sp.aipw` standard error from the influence function, `teffects aipw` from M-estimation (2e-4) | 1 ⚠️ | Chapter 12 |
 | Nearest-neighbour RD standard errors follow rdrobust 4.0.0 (R gives StatsPAI's numbers to 1e-11), Stata has rdrobust 11.1.1 | 1 ⚠️ | Chapter 16 |
 | `sp.dml` regresses residual on residual without an intercept (HC0), `ddml` with one (HC1): 1e-4 | 1 ⚠️ | Chapter 22 |
 
@@ -62,7 +61,7 @@ in [`original/`](original/).
 | 9 | [Non-compliance and LATE](ch09_noncompliance_and_late.py) | [ipynb](notebooks/ch09_noncompliance_and_late.ipynb) | [do](stata/ch09.do) | 4/4 ✅ |
 | 10 | [Matching (nearest neighbour, bias correction)](ch10_matching.py) | [ipynb](notebooks/ch10_matching.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Propensity score (IPW, matching on the score)](ch11_propensity_score.py) | [ipynb](notebooks/ch11_propensity_score.ipynb) | [do](stata/ch11.do) | 7/7 ✅ |
-| 12 | [Doubly robust estimation](ch12_doubly_robust_estimation.py) | [ipynb](notebooks/ch12_doubly_robust_estimation.ipynb) | [do](stata/ch12.do) | 1 ✅ · 1 ⚠️ |
+| 12 | [Doubly robust estimation](ch12_doubly_robust_estimation.py) | [ipynb](notebooks/ch12_doubly_robust_estimation.ipynb) | [do](stata/ch12.do) | 2/2 ✅ |
 | 13 | [Difference-in-differences](ch13_difference_in_differences.py) | [ipynb](notebooks/ch13_difference_in_differences.ipynb) | [do](stata/ch13.do) | 3/3 ✅ |
 | 14 | [Panel data and fixed effects](ch14_panel_data_and_fixed_effects.py) | [ipynb](notebooks/ch14_panel_data_and_fixed_effects.ipynb) | [do](stata/ch14.do) | 7/7 ✅ |
 | 15 | [Synthetic control (placebo inference)](ch15_synthetic_control.py) | [ipynb](notebooks/ch15_synthetic_control.ipynb) | [do](stata/ch15.do) | 5/5 ✅ |
@@ -155,7 +154,7 @@ Not compared, and why:
 | `PanelOLS(entity_effects, time_effects)` | `sp.feols("y ~ x \| nr + year", vcov="twoway")` | `reghdfe, absorb() vce(cluster nr year)` | clusters by both absorbed effects, as `vcov={"CL": "nr+year"}` |
 | hand-written matching | `sp.match(method="nnmatch", bias_adjust=)` | `teffects nnmatch` | |
 | hand-written IPW | `sp.ipw(normalize=False)`; `normalize=True, se_method="sandwich"` | `teffects ipw` | |
-| `doubly_robust()` | `sp.aipw(cross_fit=False, trim=0)` | `teffects aipw` | |
+| `doubly_robust()` | `sp.aipw(cross_fit=False, trim=0, se_method="sandwich")` | `teffects aipw` | |
 | `fmin_slsqp` / `cvxpy` synthetic control | `sp.synth(special_predictors=..., v_method="equal", standardize_predictors=False)` | `synth ..., customV()` | `customV()` = predictor variances undoes `synth`'s scaling |
 | kernel-weighted RD | `sp.rdrobust(h=)` | `rdrobust, h()` | conventional estimate in `model_info["conventional"]` |
 | `cumulative_gain` | `sp.cate_gain_curve(normalize=False)` | `gaincurve.ado` | 100 equal steps; tied scores enter with fractional weights |

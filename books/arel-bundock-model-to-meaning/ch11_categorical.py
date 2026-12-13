@@ -103,21 +103,9 @@ print(h)
 cmp = sp.avg_comparisons(mod, {"yearsmarried": 5})
 sec11_2_years5 = tab(cmp)
 print(cmp[["contrast", "group", "estimate", "std_error"]])
-# the same contrast from two counterfactual average predictions
-d5 = sp.avg_predictions(mod, newdata=dat.assign(yearsmarried=dat["yearsmarried"] + 5))
-d0 = sp.avg_predictions(mod)
-print((d5["estimate"] - d0["estimate"]).round(5).tolist())
 
 cmp = sp.avg_comparisons(mod, "gender")
 sec11_2_gender = tab(cmp)
 print(cmp[["contrast", "group", "estimate", "std_error"]])
 
 # %%
-PARITY_NOTES = {
-    "sec11_2_years5": (
-        "StatsPAI problem: after sp.oprobit, sp.avg_comparisons(mod, {'yearsmarried': 5}) "
-        "ignores the size of the change and returns the +1 contrast (label '+1'; the same for "
-        "5, (0, 10) or 'sd'), without a warning. Stata (yearsmarried + 5): Pr(0) changes by "
-        "-0.0562 (0.0194); the difference of the two counterfactual sp.avg_predictions gives "
-        "the same -0.0562."),
-}

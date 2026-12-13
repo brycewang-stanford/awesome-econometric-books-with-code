@@ -106,7 +106,7 @@ print(ex25_2.summary())
 # %%
 sc_res = sp.sdid(data, outcome="cigsale", unit="state", time="year", treated_unit=3,
                  treatment_time=1989, method="sc", se_method="noinference")
-sc_weights = sc_res.model_info["unit_weights"].iloc[:, 0].rename("sc_w")
+sc_weights = sc_res.model_info["unit_weights"].set_index("unit")["weight"].rename("sc_w")
 sc_weights.index = sc_weights.index.astype(int)
 print("SC ATT: ", round(sc_res.estimate, 4))
 ex25_3 = scalars(att=sc_res.estimate, **{f"w{u}": w for u, w in sc_weights.items()})
@@ -149,9 +149,9 @@ print(ex25_4.summary())
 # %%
 sdid = sp.sdid(data, outcome="cigsale", unit="state", time="year", treated_unit=3,
                treatment_time=1989, se_method="noinference")
-unit_weights = sdid.model_info["unit_weights"].iloc[:, 0].rename("unit_weights")
+unit_weights = sdid.model_info["unit_weights"].set_index("unit")["weight"].rename("unit_weights")
 unit_weights.index = unit_weights.index.astype(int)
-time_weights = sdid.model_info["time_weights"].iloc[:, 0].rename("time_weights")
+time_weights = sdid.model_info["time_weights"].rename("time_weights")
 time_weights.index = time_weights.index.astype(int)
 print("SDID ATT:", sdid.estimate)
 print(time_weights.round(3).tail())

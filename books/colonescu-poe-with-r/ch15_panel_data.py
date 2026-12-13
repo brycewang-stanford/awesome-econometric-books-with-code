@@ -217,7 +217,7 @@ wide = grun.pivot(index="year", columns="firm", values=["inv", "v", "k"])
 wide.columns = [f"{a}{b}" for a, b in wide.columns]
 wide = wide.reset_index()
 sur = sp.sureg({"GE": ("inv1", ["v1", "k1"]), "WE": ("inv2", ["v2", "k2"])}, wide)
-order = ["GE:v1", "GE:k1", "GE:_cons", "WE:v2", "WE:k2", "WE:_cons"]
+order = ["GE:v1", "GE:k1", "GE:Intercept", "WE:v2", "WE:k2", "WE:Intercept"]
 names = ["inv1_v1", "inv1_k1", "inv1_cons", "inv2_v2", "inv2_k2", "inv2_cons"]
 sec15_5_sur = Fit(pd.Series(sur.params[order].to_numpy(), index=names),
                   pd.Series(sur.std_errors[order].to_numpy(), index=names))

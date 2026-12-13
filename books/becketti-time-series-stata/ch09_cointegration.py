@@ -106,9 +106,6 @@ PARITY_NOTES = {
                       "residuals (equal to Stata's predict, residuals); Stata's vecnorm does not, its statistics change "
                       "with the rows kept before the estimation sample (JB for D_dcwage 1.848 with them, 1.584 after "
                       "keep if date>=tq(1990:3)); for the lags(3) model of coint-3.do they agree (sec9_4_pc_vecnorm)",
-    "sec9_4_pc_veclmar": "after the VECM with restrictions on alpha and beta, .lm_test() gives 6.795 and 9.929 where "
-                         "veclmar gives 5.288 and 7.674; without the restrictions (the none3 model) the two agree "
-                         "(3.0259, 6.5265); the cause is not identified",
 }
 sec9_1_dfgls = scalars(**{f"k{k}": dfgls.lag_table.loc[k, "statistic"] for k in (3, 2, 1)})
 print(dfgls.lag_table)

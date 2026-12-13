@@ -9,7 +9,7 @@ R code ([`textRcode.md`](original/textRcode.md), from
 by example, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): all 109 results identical (✅).** Full report:
+**Parity with Stata (StatsPAI 1.51.1): all 109 results identical (✅).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

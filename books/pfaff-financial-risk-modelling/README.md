@@ -14,7 +14,7 @@ Most of the book is distribution fitting, copulas and portfolio
 optimisation, which neither StatsPAI nor Stata offers; those listings are
 listed below as not covered.
 
-**Parity with Stata: 65 of 72 results identical, 6 within 1e-2, 1 differs
+**Parity with Stata (StatsPAI 1.51.1): 66 of 72 results identical, 5 within 1e-2, 1 differs
 (the rolling ARIMA forecasts: in 5 of 48 windows `sp.arima` stops at a lower
 local maximum, in 3 Stata's best point has an MA unit root).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -42,7 +42,7 @@ book-local `.ado` files of `stata/`.
 | 6 | [Suitable distributions for returns](ch06_return_distributions.py) | [ipynb](notebooks/ch06_return_distributions.ipynb) | [do](stata/ch06.do) | 7/7 ✅ |
 | 7 | [Extreme value theory](ch07_extreme_values.py) | [ipynb](notebooks/ch07_extreme_values.ipynb) | [do](stata/ch07.do) | 4/4 ✅ |
 | 8 | [Modelling volatility](ch08_volatility.py) | [ipynb](notebooks/ch08_volatility.ipynb) | [do](stata/ch08.do) | 4 ✅ · 1 ⚠️ |
-| 9 | [Modelling dependence](ch09_dependence.py) | [ipynb](notebooks/ch09_dependence.ipynb) | [do](stata/ch09.do) | 6 ✅ · 2 ⚠️ |
+| 9 | [Modelling dependence](ch09_dependence.py) | [ipynb](notebooks/ch09_dependence.ipynb) | [do](stata/ch09.do) | 7 ✅ · 1 ⚠️ |
 | 10 | [Robust portfolio optimisation](ch10_robust_portfolios.py) | [ipynb](notebooks/ch10_robust_portfolios.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Diversification reconsidered](ch11_diversification.py) | [ipynb](notebooks/ch11_diversification.ipynb) | [do](stata/ch11.do) | 9 ✅ · 3 ⚠️ |
 | 13 | [Tactical asset allocation](ch13_tactical_allocation.py) | [ipynb](notebooks/ch13_tactical_allocation.ipynb) | [do](stata/ch13.do) | 17 ✅ · 1 ❌ |
@@ -62,7 +62,7 @@ What the differences are:
   and R exclude. The reverse also happens: in the first Nikkei window
   Stata's default start and R stop at 473.82, `sp.arima` at 474.49; the
   do-file therefore tries a 3 × 3 grid of starts in every window.
-- ⚠️ `ex8_1_roll_nu`, `ex9_1_garch_cac`, `ex9_1_garch_ftse`: t-GARCH fits
+- ⚠️ `ex8_1_roll_nu`, `ex9_1_garch_cac`: t-GARCH fits
   with the same log likelihood on both sides (to 1e-8), where the
   likelihood is flat; ν or the GARCH terms differ by at most 3e-4.
 - ⚠️ `ex11_3_tau`, `ex11_3_lambda`, `ex11_3_wtd`: **Stata difference** —

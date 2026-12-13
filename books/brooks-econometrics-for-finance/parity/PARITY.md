@@ -193,7 +193,7 @@ relative differences over the terms of the example (constant included).
 | `sec19_2_garch_ll` | scalar | 1 | 5.5e-14 |  |  | ✅ |  |
 | `sec19_2_egarch` | Fit | 5 | 9.6e-06 | 1.1e-02 | 7141 | ❌ | estimates and log likelihood agree (1e-5); the robust standard error of the mean differs by 1%: the EGARCH likelihood has a kink in |z|, and the numerical Hessians differ (Stata's own robust SE of the mean moves from 0.00533 to 0.00562 when it recomputes the VCE at its final estimates); the OPG matrices agree to 1e-6 |
 | `sec19_2_egarch_ll` | scalar | 1 | 5.3e-14 |  |  | ✅ |  |
-| `sec19_2_gjr` | Fit | 5 | 6.5e-06 | 3.9e-04 | 7141 | ⚠️ | estimates agree (1e-5); robust standard errors 4e-4 apart: numerical Hessians of a likelihood with a kink (the threshold term) |
+| `sec19_2_gjr` | Fit | 5 | 6.5e-06 | 1.4e-04 | 7141 | ⚠️ | estimates agree (1e-5); robust standard errors 4e-4 apart: numerical Hessians of a likelihood with a kink (the threshold term) |
 | `sec19_2_gjr_ll` | scalar | 1 | 2.5e-13 |  |  | ✅ |  |
 | `sec19_3_insample` | Fit | 4 | 1.3e-05 | 8.3e-05 | 6441 | ✅ |  |
 | `sec19_3_static` | Fit | 10 | 2.6e-06 | 0 |  | ✅ |  |
@@ -205,7 +205,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec20_1_jandum` | EconometricResults | 11 | 1.3e-14 | 2.7e-15 | 383 | ✅ |  |
 | `sec20_2_mswitch` | Fit | 6 | 1.4e-06 | 2.0e-06 | 326 | ✅ |  |
-| `sec20_2_mswitch_ll` | scalar | 1 | 8.6e-15 |  |  | ✅ |  |
+| `sec20_2_mswitch_ll` | scalar | 1 | 8.3e-15 |  |  | ✅ |  |
 | `sec20_2_duration` | Fit | 2 | 3.2e-06 | 0 |  | ✅ |  |
 
 ## ch21_panel_data

@@ -189,7 +189,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec11_3_ereg` | EconometricResults | 3 | 6.0e-10 | 1.8e-11 | 50 | ✅ |  |
+| `sec11_3_ereg` | EconometricResults | 3 | 6.0e-10 | 1.7e-11 | 50 | ✅ |  |
 | `sec11_3_boot_se` | Fit | 3 | 2.2e-08 | 0 |  | ✅ |  |
 | `sec11_3_percentile_ci_z` | Fit | 2 | 1.4e-11 | 0 |  | ✅ |  |
 | `sec11_3_percentile_t_z` | Fit | 4 | 3.1e-08 | 0 |  | ✅ |  |
@@ -249,7 +249,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_2_mlogit` | Fit | 6 | 2.7e-10 | 3.5e-11 | 1182 | ✅ |  |
 | `ex15_2_mlogit_ll` | scalar | 1 | 1.5e-16 |  |  | ✅ |  |
 | `sec15_2_mlogit_pbar` | Fit | 4 | 3.3e-11 | 0 |  | ✅ |  |
-| `sec15_2_mlogit_mem` | Fit | 4 | 6.5e-09 | 7.8e-09 |  | ✅ |  |
+| `sec15_2_mlogit_mem` | Fit | 4 | 6.5e-09 | 3.7e-10 |  | ✅ |  |
 | `sec15_2_mlogit_ame_fd` | Fit | 4 | 3.4e-09 | 0 |  | ✅ |  |
 | `ex15_2_mlogit_beach_pier` | EconometricResults | 2 | 1.7e-10 | 1.2e-11 | 312 | ✅ |  |
 | `ex15_2_clogit_q` | EconometricResults | 1 | 1.6e-09 | 5.8e-11 | 4728 | ✅ |  |
@@ -323,13 +323,13 @@ relative differences over the terms of the example (constant included).
 | `sec17_11_km_ui0_na_at` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `sec17_11_km_ui1_s_at` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `sec17_11_km_ui1_na_at` | Fit | 8 | 0 | 0 |  | ✅ |  |
-| `ex17_11_exponential` | Fit | 41 | 4.8e-10 | 2.4e-11 | 3343 | ✅ |  |
-| `ex17_11_exponential_ll` | scalar | 1 | 6.7e-16 |  |  | ✅ |  |
-| `ex17_11_weibull` | Fit | 41 | 1.6e-09 | 2.4e-11 | 3343 | ✅ |  |
+| `ex17_11_exponential` | Fit | 41 | 4.8e-10 | 3.0e-11 | 3343 | ✅ |  |
+| `ex17_11_exponential_ll` | scalar | 1 | 8.4e-16 |  |  | ✅ |  |
+| `ex17_11_weibull` | Fit | 41 | 1.6e-09 | 4.8e-11 | 3343 | ✅ |  |
 | `ex17_11_weibull_aux` | Fit | 2 | 8.1e-13 | 0 |  | ✅ |  |
-| `ex17_11_weibull_ll` | scalar | 1 | 1.7e-16 |  |  | ✅ |  |
-| `ex17_11_gompertz` | Fit | 41 | 2.0e-10 | 9.2e-11 | 3343 | ✅ |  |
-| `ex17_11_gompertz_aux` | Fit | 2 | 5.4e-11 | 0 |  | ✅ |  |
+| `ex17_11_weibull_ll` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex17_11_gompertz` | Fit | 41 | 2.0e-10 | 1.5e-11 | 3343 | ✅ |  |
+| `ex17_11_gompertz_aux` | Fit | 2 | 3.4e-11 | 0 |  | ✅ |  |
 | `ex17_11_gompertz_ll` | scalar | 1 | 3.4e-16 |  |  | ✅ |  |
 | `ex17_11_cox` | Fit | 40 | 1.3e-12 | 6.8e-13 | 3343 | ✅ |  |
 | `ex17_11_cox_ll` | scalar | 1 | 0 |  |  | ✅ |  |
@@ -338,8 +338,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex18_9_exponential` | Fit | 41 | 4.8e-10 | 2.4e-11 | 3343 | ✅ |  |
-| `ex18_9_exponential_ll` | scalar | 1 | 6.7e-16 |  |  | ✅ |  |
+| `ex18_9_exponential` | Fit | 41 | 4.8e-10 | 3.0e-11 | 3343 | ✅ |  |
+| `ex18_9_exponential_ll` | scalar | 1 | 8.4e-16 |  |  | ✅ |  |
 | `ex18_9_exponential_csnell` | Fit | 4 | 3.9e-12 | 0 |  | ✅ |  |
 | `ex18_9_exponential_csnell_cumhaz` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex18_9_exponential_gamma` | Fit | 41 | 2.4e-07 | 1.4e-09 | 3343 | ✅ |  |
@@ -347,9 +347,9 @@ relative differences over the terms of the example (constant included).
 | `ex18_9_exponential_gamma_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex18_9_exponential_gamma_csnell` | Fit | 4 | 8.3e-09 | 0 |  | ✅ |  |
 | `ex18_9_exponential_gamma_csnell_cumhaz` | Fit | 4 | 1.7e-16 | 0 |  | ✅ |  |
-| `ex18_9_weibull` | Fit | 41 | 1.6e-09 | 2.4e-11 | 3343 | ✅ |  |
+| `ex18_9_weibull` | Fit | 41 | 1.6e-09 | 4.8e-11 | 3343 | ✅ |  |
 | `ex18_9_weibull_aux` | Fit | 2 | 8.1e-13 | 0 |  | ✅ |  |
-| `ex18_9_weibull_ll` | scalar | 1 | 1.7e-16 |  |  | ✅ |  |
+| `ex18_9_weibull_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex18_9_weibull_csnell` | Fit | 4 | 3.8e-12 | 0 |  | ✅ |  |
 | `ex18_9_weibull_csnell_cumhaz` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex18_9_weibull_ig` | Fit | 41 | 1.1e-09 | 6.8e-11 | 3343 | ✅ |  |
@@ -362,16 +362,16 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex19_4_exponential_r1` | Fit | 41 | 4.8e-10 | 2.4e-11 | 3343 | ✅ |  |
-| `ex19_4_exponential_r1_ll` | scalar | 1 | 6.7e-16 |  |  | ✅ |  |
-| `ex19_4_weibull_r1` | Fit | 41 | 1.6e-09 | 2.4e-11 | 3343 | ✅ |  |
+| `ex19_4_exponential_r1` | Fit | 41 | 4.8e-10 | 3.0e-11 | 3343 | ✅ |  |
+| `ex19_4_exponential_r1_ll` | scalar | 1 | 8.4e-16 |  |  | ✅ |  |
+| `ex19_4_weibull_r1` | Fit | 41 | 1.6e-09 | 4.8e-11 | 3343 | ✅ |  |
 | `ex19_4_weibull_r1_aux` | Fit | 2 | 8.1e-13 | 0 |  | ✅ |  |
-| `ex19_4_weibull_r1_ll` | scalar | 1 | 1.7e-16 |  |  | ✅ |  |
-| `ex19_4_exponential_r2` | Fit | 41 | 2.4e-11 | 8.9e-11 | 3343 | ✅ |  |
-| `ex19_4_exponential_r2_ll` | scalar | 1 | 1.8e-16 |  |  | ✅ |  |
-| `ex19_4_weibull_r2` | Fit | 41 | 8.0e-10 | 7.0e-11 | 3343 | ✅ |  |
-| `ex19_4_weibull_r2_aux` | Fit | 2 | 2.1e-12 | 0 |  | ✅ |  |
-| `ex19_4_weibull_r2_ll` | scalar | 1 | 1.8e-16 |  |  | ✅ |  |
+| `ex19_4_weibull_r1_ll` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex19_4_exponential_r2` | Fit | 41 | 2.4e-11 | 8.6e-11 | 3343 | ✅ |  |
+| `ex19_4_exponential_r2_ll` | scalar | 1 | 3.6e-16 |  |  | ✅ |  |
+| `ex19_4_weibull_r2` | Fit | 41 | 8.0e-10 | 2.8e-11 | 3343 | ✅ |  |
+| `ex19_4_weibull_r2_aux` | Fit | 2 | 4.3e-13 | 0 |  | ✅ |  |
+| `ex19_4_weibull_r2_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex19_4_exponential_r3` | Fit | 41 | 1.9e-07 | 3.1e-07 | 3343 | ✅ |  |
 | `ex19_4_exponential_r3_ll` | scalar | 1 | 2.6e-16 |  |  | ✅ |  |
 | `ex19_4_weibull_r3` | Fit | 41 | 2.1e-07 | 3.5e-07 | 3343 | ✅ |  |
@@ -561,7 +561,7 @@ relative differences over the terms of the example (constant included).
 | `sec25_8_treatcontrol` | EconometricResults | 2 | 7.4e-15 | 8.9e-15 | 2675 | ✅ |  |
 | `sec25_8_treatcontrol_robust` | EconometricResults | 2 | 7.4e-15 | 1.9e-14 | 2675 | ✅ |  |
 | `sec25_8_controlfunction` | EconometricResults | 10 | 2.4e-12 | 1.2e-13 | 2675 | ✅ |  |
-| `sec25_8_controlfunction_robust` | EconometricResults | 10 | 2.4e-12 | 1.7e-12 | 2675 | ✅ |  |
+| `sec25_8_controlfunction_robust` | EconometricResults | 10 | 2.4e-12 | 3.2e-13 | 2675 | ✅ |  |
 | `sec25_8_interacted` | EconometricResults | 18 | 1.9e-10 | 7.4e-11 | 2675 | ✅ |  |
 | `sec25_8_did` | EconometricResults | 4 | 1.7e-13 | 1.9e-13 | 5350 | ✅ |  |
 | `sec25_8_did_robust` | EconometricResults | 4 | 1.7e-13 | 3.8e-13 | 5350 | ✅ |  |

@@ -32,7 +32,7 @@
 # | `testparm` after `mixed` | `fit.wald_test([...])` |
 # | `xtreg ..., re` | `sp.panel(df, formula, entity="schoolid", time="stuid", method="re")` |
 # | `regress ..., vce(cluster schoolid)` | `sp.regress(..., cluster="schoolid")` |
-# | `lincom` after `xtreg` | `sp.lincom` (named `schtype[2]`, `ses:schtype[2]` in `sp.panel`) |
+# | `lincom` after `xtreg` | `sp.lincom` (named `C(schtype)[T.2]`, `ses:C(schtype)[T.2]` in `sp.panel`) |
 
 # %%
 import statspai as sp
@@ -91,9 +91,9 @@ sec15_3_mixed = order(fit, X)
 sec15_3_mixed_vc = vc(fit)
 sec15_3_mixed_test = wald(fit, ["ses_st2", "ses_st3"])
 fit = re(d, "read ~ ses * C(schtype)")
-sec15_3_re = order(fit, ["ses", "schtype[2]", "schtype[3]", "ses:schtype[2]", "ses:schtype[3]"])
-sec15_3_slopes = lcs(fit, ["ses", "ses + ses:schtype[2]", "ses + ses:schtype[3]"])
-sec15_3_test = test_dict(sp.test(fit, ["ses:schtype[2] = 0", "ses:schtype[3] = 0"]))
+sec15_3_re = order(fit, ["ses", "C(schtype)[T.2]", "C(schtype)[T.3]", "ses:C(schtype)[T.2]", "ses:C(schtype)[T.3]"])
+sec15_3_slopes = lcs(fit, ["ses", "ses + ses:C(schtype)[T.2]", "ses + ses:C(schtype)[T.3]"])
+sec15_3_test = test_dict(sp.test(fit, ["ses:C(schtype)[T.2] = 0", "ses:C(schtype)[T.3] = 0"]))
 
 # %% [markdown]
 # ## 15.4 Categorical by categorical: gender by school size
@@ -109,9 +109,9 @@ sec15_4_mixed = order(fit, X)
 sec15_4_mixed_vc = vc(fit)
 sec15_4_mixed_test = wald(fit, ["g_sz2", "g_sz3"])
 fit = re(d, "science ~ C(gender) * C(schsize)")
-sec15_4_re = order(fit, ["gender[1]", "schsize[2]", "schsize[3]", "gender[1]:schsize[2]", "gender[1]:schsize[3]"])
-sec15_4_gender_gap = lcs(fit, ["gender[1]", "gender[1] + gender[1]:schsize[2]", "gender[1] + gender[1]:schsize[3]"])
-sec15_4_test = test_dict(sp.test(fit, ["gender[1]:schsize[2] = 0", "gender[1]:schsize[3] = 0"]))
+sec15_4_re = order(fit, ["C(gender)[T.1]", "C(schsize)[T.2]", "C(schsize)[T.3]", "C(gender)[T.1]:C(schsize)[T.2]", "C(gender)[T.1]:C(schsize)[T.3]"])
+sec15_4_gender_gap = lcs(fit, ["C(gender)[T.1]", "C(gender)[T.1] + C(gender)[T.1]:C(schsize)[T.2]", "C(gender)[T.1] + C(gender)[T.1]:C(schsize)[T.3]"])
+sec15_4_test = test_dict(sp.test(fit, ["C(gender)[T.1]:C(schsize)[T.2] = 0", "C(gender)[T.1]:C(schsize)[T.3] = 0"]))
 
 # %% [markdown]
 # ## 15.5 Continuous by continuous: SES by computers per student

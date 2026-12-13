@@ -90,8 +90,8 @@ relative differences over the terms of the example (constant included).
 | `sec7_6_weakiv` | Fit | 2 | 5.2e-08 | 0 |  | ✅ |  |
 | `sec7_6_ar_lo` | Monte Carlo | 1 | 5.4e-04 |  |  | 🎲 | StatsPAI 0.1435 vs Stata 0.1441; |Δ| 0.000536 vs 3 grid steps 0.0155; Stata's twostepweakiv reports the outermost of 100 grid points inside the AR set |
 | `sec7_6_ar_hi` | Monte Carlo | 1 | 3.5e-03 |  |  | 🎲 | StatsPAI 0.2511 vs Stata 0.2476; |Δ| 0.0035 vs 3 grid steps 0.0155; Stata's twostepweakiv reports the outermost of 100 grid points inside the AR set |
-| `sec7_7_ols_min` | EconometricResults | 11 | 3.4e-10 | 1.5e-09 | 331971 | ✅ | t1 listed last so StatsPAI drops the same collinear dummy as Stata |
-| `sec7_7_ols_max` | EconometricResults | 37 | 2.1e-09 | 3.9e-10 | 331971 | ✅ | t1 listed last so StatsPAI drops the same collinear dummy as Stata |
+| `sec7_7_ols_min` | EconometricResults | 11 | 3.4e-10 | 9.1e-10 | 331971 | ✅ | t1 listed last so StatsPAI drops the same collinear dummy as Stata |
+| `sec7_7_ols_max` | EconometricResults | 37 | 2.1e-09 | 1.8e-10 | 331971 | ✅ | t1 listed last so StatsPAI drops the same collinear dummy as Stata |
 | `sec7_7_2sls_min` | EconometricResults | 11 | 1.4e-09 | 1.7e-09 | 331971 | ✅ |  |
 | `sec7_7_2sls_max` | EconometricResults | 37 | 5.8e-07 | 1.6e-10 | 331971 | ✅ |  |
 | `sec7_7_jive_min` | EconometricResults | 11 | 1.1e-08 | 1.9e-09 | 331971 | ✅ |  |
@@ -106,7 +106,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec8_1_pooled` | EconometricResults | 26 | 6.6e-13 | 1.2e-12 | 1028 | ✅ |  |
+| `sec8_1_pooled` | EconometricResults | 26 | 6.6e-13 | 5.4e-13 | 1028 | ✅ |  |
 | `sec8_1_fe` | PanelResults | 13 | 1.0e-12 | 6.3e-14 | 1028 | ✅ |  |
 | `sec8_1_demeaned` | Fit | 13 | 1.4e-12 | 4.9e-14 | 1028 | ✅ | slopes only: the intercept is zero by construction (float rounding noise of different sizes) |
 

@@ -72,7 +72,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex5_4_garch_norm` | Fit | 4 | 4.9e-06 | 3.0e-06 | 2640 | ✅ |  |
 | `ex5_4_garch_norm_ll` | scalar | 1 | 1.3e-13 |  |  | ✅ |  |
-| `ex5_4_garch_t` | Fit | 5 | 7.6e-06 | 5.8e-06 | 2640 | ✅ |  |
+| `ex5_4_garch_t` | Fit | 5 | 7.6e-06 | 3.1e-06 | 2640 | ✅ |  |
 | `ex5_4_garch_t_ll` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
 | `ex5_4_egarch` | Fit | 5 | 1.8e-03 | 1.8e-01 | 2640 | ❌ | Stata's iterations stop at log likelihood -3599.9331795; StatsPAI reaches -3599.9331788, which Stata's own likelihood gives at StatsPAI's estimates, so the estimates differ by up to 1.8e-3 (variance constant .001819 against .001822). The standard errors of mu and of the variance constant differ by up to 18% (StatsPAI .0155 and .0035, Stata .0190 and .0040; Stata at StatsPAI's estimates .0182 and .0039): the |z| term puts kinks in the likelihood near mu, and the numerical Hessian depends on the difference step. |
 | `ex5_4_egarch_ll` | scalar | 1 | 2.0e-10 |  |  | ✅ |  |

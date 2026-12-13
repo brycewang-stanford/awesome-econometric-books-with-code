@@ -12,7 +12,7 @@ EconML, LightGBM, gCastle, causal-learn, CausalPy) are re-run here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and, wherever a
 number has a Stata counterpart, checked against Stata 18.
 
-**Parity with Stata: all 43 comparable results identical (43 ✅).** Most of
+**Parity with Stata (StatsPAI 1.51.1): all 43 comparable results identical (43 ✅).** Most of
 the book has no Stata counterpart: causal discovery (Chapters 13–14), the
 LightGBM meta-learners and uplift models (Chapters 9–10) and the deep-learning
 estimators (Chapter 11). Those parts are run with StatsPAI and shown, not

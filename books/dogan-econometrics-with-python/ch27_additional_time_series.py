@@ -352,8 +352,3 @@ print(garch_t.summary())
 sec27_14_garch_t = garch_fit(garch_t)
 
 # %%
-PARITY_NOTES = {
-    "sec27_14_garch_t": "sp.garch(dist='t') stops at a gradient norm of 2e-4 (1.6e-11 with normal errors): "
-                        "estimates differ from Stata's (tight tolerances) by up to 3e-5, robust SEs by up to 1.3e-4; "
-                        "the two log likelihoods agree to 1e-8",
-}

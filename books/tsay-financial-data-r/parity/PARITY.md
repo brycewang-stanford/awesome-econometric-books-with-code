@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**120 ✅ · 13 ⚠️ · 0 ❌**
+**125 ✅ · 8 ⚠️ · 0 ❌**
 
 ## ch01_financial_data
 
@@ -83,47 +83,47 @@ relative differences over the terms of the example (constant included).
 | `sec4_5_arch3` | Fit | 5 | 2.3e-06 | 1.2e-06 | 444 | ✅ |  |
 | `sec4_5_arch1` | Fit | 3 | 1.6e-07 | 4.9e-07 | 444 | ✅ |  |
 | `sec4_5_arch1_lb` | Fit | 4 | 6.4e-08 | 0 |  | ✅ |  |
-| `sec4_5_arch1_t` | Fit | 4 | 1.0e-06 | 7.9e-07 | 444 | ✅ |  |
+| `sec4_5_arch1_t` | Fit | 4 | 1.0e-06 | 8.9e-07 | 444 | ✅ |  |
 | `sec4_5_eu_arch11` | Fit | 13 | 8.8e-05 | 1.1e-05 | 2929 | ✅ |  |
 | `sec4_6_garch` | Fit | 4 | 3.7e-06 | 2.8e-06 | 444 | ✅ |  |
-| `sec4_6_garch_t` | Fit | 5 | 1.2e-06 | 1.4e-06 | 444 | ✅ |  |
-| `sec4_6_garch_sstd` | Fit | 6 | 1.5e-06 | 3.9e-06 | 444 | ✅ |  |
-| `sec4_6_sstd_test` | Fit | 2 | 3.5e-06 | 0 |  | ✅ |  |
+| `sec4_6_garch_t` | Fit | 5 | 1.2e-06 | 3.7e-06 | 444 | ✅ |  |
+| `sec4_6_garch_sstd` | Fit | 6 | 1.5e-06 | 7.6e-07 | 444 | ✅ |  |
+| `sec4_6_sstd_test` | Fit | 2 | 2.7e-06 | 0 |  | ✅ |  |
 | `sec4_6_vols` | Fit | 5 | 2.2e-07 | 0 |  | ✅ |  |
 | `sec4_6_twopass` | Fit | 4 | 1.1e-06 | 1.4e-05 | 444 | ✅ |  |
-| `sec4_6_igarch` | Fit | 2 | 1.2e-07 | 8.2e-08 | 444 | ✅ |  |
+| `sec4_6_igarch` | Fit | 2 | 1.2e-07 | 7.7e-08 | 444 | ✅ |  |
 | `sec4_6_igarch_ll` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec4_7_garchm` | Fit | 5 | 9.1e-05 | 2.2e-04 | 444 | ⚠️ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 1e-4 (relative) and the numerical-Hessian standard errors by up to 7e-4 |
+| `sec4_7_garchm` | Fit | 5 | 9.1e-05 | 2.5e-04 | 444 | ⚠️ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 1e-4 (relative) and the numerical-Hessian standard errors by up to 7e-4 |
 | `sec4_8_lb` | Fit | 2 | 1.2e-16 | 0 |  | ✅ |  |
-| `sec4_8_egarch` | Fit | 5 | 1.3e-05 | 6.4e-04 | 516 | ⚠️ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 1e-4 (relative) and the numerical-Hessian standard errors by up to 7e-4 |
+| `sec4_8_egarch` | Fit | 5 | 1.3e-05 | 4.8e-05 | 516 | ✅ |  |
 | `sec4_8_egarch_lb` | Fit | 4 | 4.8e-06 | 0 |  | ✅ |  |
-| `sec4_9_gjr` | Fit | 5 | 8.7e-06 | 2.7e-04 | 2929 | ⚠️ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 1e-4 (relative) and the numerical-Hessian standard errors by up to 7e-4 |
+| `sec4_9_gjr` | Fit | 5 | 8.7e-06 | 1.5e-05 | 2929 | ✅ |  |
 | `sec4_9_gjr_lb` | Fit | 4 | 1.2e-06 | 0 |  | ✅ |  |
-| `sec4_10_aparch` | Fit | 6 | 4.6e-06 | 4.1e-04 | 2929 | ⚠️ | same log likelihood to 1e-10 as the Mata maximisation; the likelihood is flat in beta and the asymmetry term, so the estimates differ by up to 2e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), by up to 4e-4 |
-| `sec4_10_aparch_d2` | Fit | 5 | 1.2e-05 | 2.7e-04 | 2929 | ⚠️ | same log likelihood to 1e-10 as the Mata maximisation; the likelihood is flat in beta and the asymmetry term, so the estimates differ by up to 2e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), by up to 4e-4 |
-| `sec4_10_ngarch` | Fit | 5 | 2.1e-05 | 2.6e-04 | 2929 | ⚠️ | same log likelihood to 1e-10 as the Mata maximisation; the likelihood is flat in beta and the asymmetry term, so the estimates differ by up to 2e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), by up to 4e-4 |
+| `sec4_10_aparch` | Fit | 6 | 4.6e-06 | 2.6e-05 | 2929 | ✅ |  |
+| `sec4_10_aparch_d2` | Fit | 5 | 1.2e-05 | 1.3e-05 | 2929 | ✅ |  |
+| `sec4_10_ngarch` | Fit | 5 | 2.1e-05 | 1.1e-05 | 2929 | ✅ |  |
 | `sec4_11_sp_garch` | Fit | 4 | 9.0e-06 | 1.7e-05 | 524 | ✅ |  |
 
 ## ch05_correlation_portfolio
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec5_2_csco` | Fit | 4 | 4.2e-05 | 4.8e-05 | 2515 | ✅ |  |
-| `sec5_2_cat` | Fit | 4 | 6.6e-06 | 3.1e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
+| `sec5_2_csco` | Fit | 4 | 4.2e-05 | 4.7e-05 | 2515 | ✅ |  |
+| `sec5_2_cat` | Fit | 4 | 6.6e-06 | 3.2e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
 | `sec5_2_xp` | Fit | 4 | 5.3e-06 | 3.2e-05 | 2515 | ✅ |  |
-| `sec5_2_xm` | Fit | 4 | 1.9e-05 | 1.5e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
+| `sec5_2_xm` | Fit | 4 | 1.9e-05 | 1.3e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
 | `sec5_2_cor` | Fit | 5 | 1.4e-04 | 0 |  | ⚠️ | built from the GARCH volatilities of CSCO, CAT, their sum and their difference, each fitted on a flat likelihood with the same log likelihood on both sides; their small differences add up to 1.4e-4 (relative) in the correlations |
 | `sec5_3_xp` | Fit | 4 | 4.7e-06 | 2.1e-05 | 2515 | ✅ |  |
-| `sec5_3_xm` | Fit | 4 | 9.3e-06 | 7.9e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
+| `sec5_3_xm` | Fit | 4 | 9.3e-06 | 8.2e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
 | `sec5_3_sp5` | Fit | 4 | 2.5e-05 | 8.4e-06 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
 | `sec5_3_beta` | Fit | 4 | 5.4e-06 | 0 |  | ✅ |  |
 | `sec5_3_capm` | EconometricResults | 2 | 5.2e-14 | 9.8e-14 | 2515 | ✅ |  |
 | `sec5_4_sar` | Fit | 7 | 1.1e-05 | 1.1e-06 | 716 | ✅ |  |
 | `sec5_4_sar_nomean` | Fit | 6 | 1.5e-06 | 1.9e-06 | 716 | ✅ |  |
 | `sec5_4_sar_only` | Fit | 3 | 1.2e-07 | 7.3e-07 | 716 | ✅ |  |
-| `sec5_4_ar3_garch` | Fit | 6 | 4.6e-06 | 1.2e-05 | 706 | ✅ |  |
-| `sec5_4_ar3_garch_t` | Fit | 7 | 1.1e-05 | 7.8e-06 | 706 | ✅ |  |
-| `sec5_4_ar1_garch_sstd` | Fit | 6 | 1.0e-05 | 6.6e-04 | 706 | ⚠️ | same log likelihood as the Mata maximisation (to 1e-12); estimates agree to 1e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), differ by up to 7e-4 |
+| `sec5_4_ar3_garch` | Fit | 6 | 4.6e-06 | 4.2e-06 | 706 | ✅ |  |
+| `sec5_4_ar3_garch_t` | Fit | 7 | 1.1e-05 | 3.7e-06 | 706 | ✅ |  |
+| `sec5_4_ar1_garch_sstd` | Fit | 6 | 1.0e-05 | 7.6e-04 | 706 | ⚠️ | same log likelihood as the Mata maximisation (to 1e-12); estimates agree to 1e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), differ by up to 7e-4 |
 | `sec5_4_backtest` | Fit | 4 | 1.8e-08 | 0 |  | ✅ |  |
 | `sec5_4_backtest_sstd` | Fit | 4 | 2.3e-08 | 0 |  | ✅ |  |
 
@@ -149,13 +149,13 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec7_2_rm_ibm` | Fit | 2 | 5.1e-06 | 1.2e-06 | 2515 | ✅ |  |
 | `sec7_2_rm_ibm_risk` | Fit | 7 | 1.7e-06 | 0 |  | ✅ |  |
-| `sec7_2_rm_eu` | Fit | 2 | 7.9e-06 | 2.9e-06 | 2721 | ✅ |  |
+| `sec7_2_rm_eu` | Fit | 2 | 7.9e-06 | 2.8e-06 | 2721 | ✅ |  |
 | `sec7_2_rm_eu_risk` | Fit | 7 | 8.8e-07 | 0 |  | ✅ |  |
 | `sec7_3_garch` | Fit | 4 | 4.0e-05 | 2.0e-05 | 2515 | ✅ |  |
 | `sec7_3_forecast` | Fit | 3 | 2.0e-06 | 0 |  | ✅ |  |
 | `sec7_3_risk` | Fit | 4 | 2.2e-06 | 0 |  | ✅ |  |
 | `sec7_3_var_sp` | Fit | 2 | 2.2e-06 | 0 |  | ✅ |  |
-| `sec7_3_garch_t` | Fit | 5 | 3.2e-05 | 9.3e-05 | 2515 | ✅ |  |
+| `sec7_3_garch_t` | Fit | 5 | 3.2e-05 | 1.4e-05 | 2515 | ✅ |  |
 | `sec7_3_forecast_t` | Fit | 3 | 2.8e-06 | 0 |  | ✅ |  |
 | `sec7_3_risk_t` | Fit | 4 | 3.7e-06 | 0 |  | ✅ |  |
 | `sec7_3_15day` | Fit | 7 | 8.5e-06 | 0 |  | ✅ |  |

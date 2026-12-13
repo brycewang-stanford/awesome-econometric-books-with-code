@@ -8,7 +8,7 @@ The author's do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18.
 
-**Parity with Stata: 53 results; the 41 deterministic ones are identical
+**Parity with Stata (StatsPAI 1.51.1): 53 results; the 41 deterministic ones are identical
 (within 1e-4) and the 12 MCMC posterior means agree within Monte Carlo
 error (🎲); none differ.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

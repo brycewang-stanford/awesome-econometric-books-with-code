@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**225 ✅ · 3 ⚠️ · 3 ❌**
+**227 ✅ · 3 ⚠️ · 1 ❌**
 
 ## ch02_continuous_linear
 
@@ -307,11 +307,11 @@ relative differences over the terms of the example (constant included).
 | `sec18_3_eq3` | Fit | 4 | 4.2e-08 | 1.8e-08 |  | ✅ |  |
 | `sec18_3_pr1` | Fit | 4 | 1.6e-07 | 6.7e-08 |  | ✅ |  |
 | `sec18_3_pr3` | Fit | 4 | 3.2e-08 | 5.5e-09 |  | ✅ |  |
-| `sec18_3_ame` | Fit | 3 | 8.0e-07 | 3.6e-08 |  | ✅ |  |
+| `sec18_3_ame` | Fit | 3 | 8.0e-07 | 4.3e-08 |  | ✅ |  |
 | `sec18_4_ologit` | Fit | 3 | 1.8e-11 | 5.7e-12 |  | ✅ |  |
 | `sec18_4_cuts` | Fit | 3 | 3.0e-11 | 7.2e-12 |  | ✅ |  |
-| `sec18_4_pr4` | Fit | 4 | 1.9e-11 | 1.0e-11 |  | ✅ |  |
-| `sec18_4_ame` | Fit | 4 | 4.2e-11 | 8.7e-09 |  | ✅ |  |
+| `sec18_4_pr4` | Fit | 4 | 1.9e-11 | 2.5e-11 |  | ✅ |  |
+| `sec18_4_ame` | Fit | 4 | 4.2e-11 | 1.8e-10 |  | ✅ |  |
 | `sec18_5_poisson` | Fit | 4 | 9.6e-13 | 8.4e-14 | 54600 | ✅ |  |
 | `sec18_5_margins` | Fit | 4 | 2.0e-13 | 2.3e-13 |  | ✅ |  |
 | `sec18_5_ame` | Fit | 1 | 7.4e-13 | 1.2e-13 |  | ✅ |  |
@@ -322,9 +322,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec19_2_svyreg` | Fit | 4 | 1.6e-14 | 3.3e-14 | 10351 | ✅ |  |
-| `sec19_2_slopes` | Fit | 2 | 1.5e-14 | 1.5e-14 |  | ✅ |  |
-| `sec19_2_at` | Fit | 4 | 1.1e-15 | 7.5e-14 |  | ✅ |  |
-| `sec19_2_subpop` | Fit | 2 | 9.6e-16 | 2.4e-15 | 5436 ≠ Stata | ❌ | StatsPAI 1.48.0 difference: coefficients and standard errors agree, but sp.svyglm(subpop=) sets nobs to the 5436 rows of the subpopulation, while Stata's e(N) is the 10351 rows of the design (e(N_sub) holds 5436) |
+| `sec19_2_slopes` | Fit | 2 | 1.6e-14 | 1.6e-14 |  | ✅ |  |
+| `sec19_2_at` | Fit | 4 | 1.1e-15 | 7.6e-14 |  | ✅ |  |
+| `sec19_2_subpop` | Fit | 2 | 9.6e-16 | 2.4e-15 | 10351 | ✅ |  |
 | `sec19_3_svylogit` | Fit | 4 | 1.5e-09 | 2.8e-10 | 10351 | ✅ |  |
-| `sec19_3_slopes` | Fit | 2 | 4.8e+00 | 5.9e+00 |  | ❌ | StatsPAI problem: sp.margins after sp.svyglm(family="binomial") works on the linear index, not the probability, and says nothing: dy/dx of age is 0.0370 for men (the logit coefficient) against Stata's 0.00839; the coefficients themselves agree (sec19_3_svylogit) |
+| `sec19_3_slopes` | Fit | 2 | 3.0e-10 | 2.3e-10 |  | ✅ |  |
 

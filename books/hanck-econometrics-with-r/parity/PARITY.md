@@ -126,7 +126,7 @@ relative differences over the terms of the example (constant included).
 | `sec8_1_linear` | EconometricResults | 2 | 3.5e-16 | 3.1e-16 | 420 | ✅ |  |
 | `sec8_1_quadratic` | EconometricResults | 3 | 1.1e-14 | 3.4e-14 | 420 | ✅ |  |
 | `sec8_2_cubic` | EconometricResults | 4 | 2.0e-13 | 4.7e-14 | 420 | ✅ |  |
-| `sec8_2_cubic_hc1` | EconometricResults | 4 | 2.0e-13 | 5.2e-13 | 420 | ✅ |  |
+| `sec8_2_cubic_hc1` | EconometricResults | 4 | 2.0e-13 | 2.2e-13 | 420 | ✅ |  |
 | `sec8_2_cubic_F` | scalar | 1 | 7.0e-12 |  |  | ✅ |  |
 | `sec8_2_cubic_F_p` | scalar | 1 | 2.0e-13 |  |  | ✅ |  |
 | `sec8_2_quad_change` | Fit | 2 | 1.6e-13 | 0 |  | ✅ |  |
@@ -152,10 +152,10 @@ relative differences over the terms of the example (constant included).
 | `sec8_4_TS2` | EconometricResults | 5 | 1.5e-14 | 1.2e-13 | 420 | ✅ |  |
 | `sec8_4_TS3` | EconometricResults | 4 | 6.4e-13 | 2.5e-13 | 420 | ✅ |  |
 | `sec8_4_TS4` | EconometricResults | 6 | 8.6e-13 | 3.3e-13 | 420 | ✅ |  |
-| `sec8_4_TS5` | EconometricResults | 7 | 5.9e-12 | 3.7e-09 | 420 | ✅ |  |
-| `sec8_4_TS6` | EconometricResults | 10 | 2.1e-08 | 1.5e-08 | 420 | ✅ |  |
-| `sec8_4_TS7` | EconometricResults | 7 | 6.3e-12 | 5.2e-10 | 420 | ✅ |  |
-| `sec8_4_TS6_F` | scalar | 1 | 2.2e-06 |  |  | ✅ |  |
+| `sec8_4_TS5` | EconometricResults | 7 | 5.9e-12 | 1.9e-09 | 420 | ✅ |  |
+| `sec8_4_TS6` | EconometricResults | 10 | 2.1e-08 | 1.7e-08 | 420 | ✅ |  |
+| `sec8_4_TS7` | EconometricResults | 7 | 6.3e-12 | 5.7e-10 | 420 | ✅ |  |
+| `sec8_4_TS6_F` | scalar | 1 | 2.0e-06 |  |  | ✅ |  |
 
 ## ch09_assessing_studies
 
@@ -174,18 +174,18 @@ relative differences over the terms of the example (constant included).
 | `sec9_4_MA_cubic` | EconometricResults | 4 | 9.7e-13 | 2.6e-13 | 220 | ✅ |  |
 | `sec9_4_TSMA1` | EconometricResults | 2 | 1.3e-16 | 3.3e-15 | 220 | ✅ |  |
 | `sec9_4_TSMA2` | EconometricResults | 5 | 1.1e-14 | 8.1e-14 | 220 | ✅ |  |
-| `sec9_4_TSMA3` | EconometricResults | 7 | 1.4e-12 | 2.8e-12 | 220 | ✅ |  |
-| `sec9_4_TSMA4` | EconometricResults | 9 | 7.7e-12 | 3.6e-11 | 220 | ✅ |  |
-| `sec9_4_TSMA5` | EconometricResults | 8 | 7.5e-13 | 3.4e-12 | 220 | ✅ |  |
-| `sec9_4_TSMA6` | EconometricResults | 6 | 1.6e-12 | 3.6e-12 | 220 | ✅ |  |
-| `sec9_4_F3_inc` | scalar | 1 | 8.6e-11 |  |  | ✅ |  |
-| `sec9_4_F4_str` | scalar | 1 | 6.2e-08 |  |  | ✅ |  |
-| `sec9_4_F4_str23` | scalar | 1 | 3.2e-10 |  |  | ✅ |  |
-| `sec9_4_F4_inc` | scalar | 1 | 4.6e-11 |  |  | ✅ |  |
-| `sec9_4_F5_str` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
-| `sec9_4_F5_inc` | scalar | 1 | 2.8e-11 |  |  | ✅ |  |
-| `sec9_4_F5_hiel` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
-| `sec9_4_F6_inc` | scalar | 1 | 1.9e-11 |  |  | ✅ |  |
+| `sec9_4_TSMA3` | EconometricResults | 7 | 1.4e-12 | 2.1e-12 | 220 | ✅ |  |
+| `sec9_4_TSMA4` | EconometricResults | 9 | 7.7e-12 | 3.1e-11 | 220 | ✅ |  |
+| `sec9_4_TSMA5` | EconometricResults | 8 | 7.5e-13 | 1.1e-12 | 220 | ✅ |  |
+| `sec9_4_TSMA6` | EconometricResults | 6 | 1.6e-12 | 6.0e-13 | 220 | ✅ |  |
+| `sec9_4_F3_inc` | scalar | 1 | 8.1e-11 |  |  | ✅ |  |
+| `sec9_4_F4_str` | scalar | 1 | 6.1e-08 |  |  | ✅ |  |
+| `sec9_4_F4_str23` | scalar | 1 | 2.2e-10 |  |  | ✅ |  |
+| `sec9_4_F4_inc` | scalar | 1 | 5.7e-11 |  |  | ✅ |  |
+| `sec9_4_F5_str` | scalar | 1 | 1.4e-13 |  |  | ✅ |  |
+| `sec9_4_F5_inc` | scalar | 1 | 1.1e-11 |  |  | ✅ |  |
+| `sec9_4_F5_hiel` | scalar | 1 | 1.4e-13 |  |  | ✅ |  |
+| `sec9_4_F6_inc` | scalar | 1 | 2.0e-11 |  |  | ✅ |  |
 | `sec9_4_effect` | Fit | 2 | 5.3e-14 | 0 |  | ✅ |  |
 
 ## ch10_panel_data

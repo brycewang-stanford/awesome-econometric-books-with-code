@@ -261,27 +261,3 @@ axes[1].legend()
 plt.show()
 
 # %%
-PARITY_NOTES = {
-    "sec6_2_1_2_agecat": (
-        "StatsPAI problem: sp.comparisons(mod, 'agecat', newdata=grid) raises "
-        "'ValueError: need at least one array to concatenate' when the grid's agecat column "
-        "holds a single value (here the book's one-row grid), although the fitted factor has "
-        "three levels: the levels are taken from newdata, not from the model (with two "
-        "levels in the grid it runs, but contrasts them with the grid's first level instead "
-        "of the reference '<18'). Stata: "
-        "margins, dydx(agecat) at(...) gives 0.0036 (0.0294) and 0.0359 (0.0294)."),
-    "sec6_2_1_3_sd": (
-        "StatsPAI problem: variables={'distance': 'sd'} takes the mean and standard deviation "
-        "from newdata, not from the estimation sample as marginaleffects does; on the book's "
-        "one-row grid the standard deviation is NaN and so is the estimate. Stata (mean +/- "
-        "sd/2 of the estimation sample, 2.0145 +/- 0.6341): -0.03508 (0.00867)."),
-    "sec6_2_1_3_iqr": (
-        "StatsPAI problem: 'iqr' takes the quartiles of newdata, not of the estimation "
-        "sample; on a one-row grid both quartiles are the grid's value and StatsPAI returns "
-        "0 with standard error 0, without a warning. Stata (quartiles of the estimation "
-        "sample, R's type 7): -0.04834 (0.01184)."),
-    "sec6_2_1_3_minmax": (
-        "StatsPAI problem: 'minmax' takes the range of newdata, not of the estimation "
-        "sample; on a one-row grid it returns 0 with standard error 0, without a warning. "
-        "Stata (0.0329 to 5.1916): -0.15001 (0.03864)."),
-}

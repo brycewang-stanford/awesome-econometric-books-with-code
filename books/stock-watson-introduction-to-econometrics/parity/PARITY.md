@@ -162,9 +162,9 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_col6_t` | Fit | 2 | 2.6e-05 | 0 |  | ✅ |  |
 | `sec9_3_summ` | Fit | 35 | 0 | 1.2e-16 |  | ✅ |  |
 | `sec9_4_col2` | EconometricResults | 5 | 1.1e-14 | 4.2e-14 | 420 | ✅ |  |
-| `sec9_4_col7` | EconometricResults | 7 | 7.0e-11 | 4.0e-10 | 420 | ✅ |  |
-| `sec9_5_diff1` | Fit | 1 | 1.5e-11 | 2.6e-08 |  | ✅ |  |
-| `sec9_5_diff1_t` | Fit | 2 | 4.6e-07 | 0 |  | ✅ |  |
+| `sec9_4_col7` | EconometricResults | 7 | 7.0e-11 | 5.8e-10 | 420 | ✅ |  |
+| `sec9_5_diff1` | Fit | 1 | 1.5e-11 | 2.7e-08 |  | ✅ |  |
+| `sec9_5_diff1_t` | Fit | 2 | 4.8e-07 | 0 |  | ✅ |  |
 | `sec9_5_diff2` | Fit | 1 | 2.0e-11 | 2.8e-07 |  | ✅ |  |
 | `sec9_5_diff2_t` | Fit | 2 | 2.3e-06 | 0 |  | ✅ |  |
 

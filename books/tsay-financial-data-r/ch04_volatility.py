@@ -60,16 +60,9 @@ from ts_data import read
 from tsfit import Fit, scalars, arch_fit, gjr_fit, arima_fit, ttest_fit, lb, named_fit
 
 PARITY_NOTES = {
-    k: "same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates "
-       "differ by up to 1e-4 (relative) and the numerical-Hessian standard errors by up to 7e-4"
-    for k in ["sec4_7_garchm", "sec4_8_egarch", "sec4_9_gjr"]
+    "sec4_7_garchm": "same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the "
+                     "estimates differ by up to 1e-4 (relative) and the numerical-Hessian standard errors by up to 7e-4",
 }
-PARITY_NOTES.update({
-    k: "same log likelihood to 1e-10 as the Mata maximisation; the likelihood is flat in beta and the asymmetry "
-       "term, so the estimates differ by up to 2e-5 (relative) and the standard errors, from two numerical "
-       "Hessians (StatsPAI's and Mata's optimize), by up to 4e-4"
-    for k in ["sec4_10_aparch", "sec4_10_aparch_d2", "sec4_10_ngarch"]
-})
 
 
 def arch_test(x, m) -> Fit:

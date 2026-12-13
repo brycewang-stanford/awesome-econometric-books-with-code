@@ -179,7 +179,7 @@ def terza(c, data):
 
 
 p0 = sp.poisson("docvis ~ " + " + ".join(XT), data=d)
-start = {**{v: float(p0.params[v]) for v in XT}, "b0": float(p0.params["_cons"]), "theta": 0.0}
+start = {**{v: float(p0.params[v]) for v in XT}, "b0": float(p0.params["Intercept"]), "theta": 0.0}
 tz = sp.nls(terza, d, y="docvis", start=start)
 sec10_5_terza_nl = relabel(tz, [f"xb_{v}__cons" for v in XT] + ["b0__cons", "theta__cons"], XT + ["b0", "theta"])
 print(tz.summary())

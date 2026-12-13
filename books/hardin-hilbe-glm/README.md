@@ -8,8 +8,8 @@ The authors' do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata: 176 of 180 results identical, 1 differs (a StatsPAI 1.48.0 problem,
-explained below), 3 Bayesian posterior means within Monte Carlo error.** Full report:
+**Parity with Stata (StatsPAI 1.51.1): 177 of 180 results identical, 3 Bayesian posterior
+means within Monte Carlo error.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -41,7 +41,7 @@ by sampling noise, but StatsPAI and Stata see identical data.
 | 12 | [The Poisson family](ch12_poisson.py) | [ipynb](notebooks/ch12_poisson.ipynb) | [do](stata/ch12.do) | 13/13 ✅ |
 | 13 | [The negative binomial family](ch13_negative_binomial.py) | [ipynb](notebooks/ch13_negative_binomial.ipynb) | [do](stata/ch13.do) | 11/11 ✅ |
 | 14 | [Other count-data models](ch14_other_count_models.py) | [ipynb](notebooks/ch14_other_count_models.ipynb) | [do](stata/ch14.do) | 30/30 ✅ |
-| 15 | [Unordered-response family](ch15_unordered.py) | [ipynb](notebooks/ch15_unordered.ipynb) | [do](stata/ch15.do) | 16 ✅ · 1 ❌ |
+| 15 | [Unordered-response family](ch15_unordered.py) | [ipynb](notebooks/ch15_unordered.ipynb) | [do](stata/ch15.do) | 17/17 ✅ |
 | 16 | [The ordered-response family](ch16_ordered.py) | [ipynb](notebooks/ch16_ordered.ipynb) | [do](stata/ch16.do) | 14/14 ✅ |
 | 17 | [Extending the likelihood (quasi-likelihood)](ch17_quasi_likelihood.py) | [ipynb](notebooks/ch17_quasi_likelihood.ipynb) | [do](stata/ch17.do) | 4/4 ✅ |
 | 18 | [Clustered data](ch18_clustered.py) | [ipynb](notebooks/ch18_clustered.ipynb) | [do](stata/ch18.do) | 12/12 ✅ |
@@ -54,10 +54,6 @@ Chapters 1, 3 (estimation algorithms), 8 (the binomial family, introduction) and
 
 What the differences are:
 
-- ❌ `ex15_1_6_hausman`: **StatsPAI 1.48.0 problem** — `sp.hausman(constant=True)` does not
-  recognise the equation constants `[k]_cons` of an `sp.mlogit` fit and raises, so the IIA test
-  has no number (Stata `hausman, alleqs constant`: χ² 0.2583, 6 df, which StatsPAI 1.47.0
-  gave). Fixed on StatsPAI's main branch (unreleased).
 - 🎲 `ex20_*`: StatsPAI's and Stata's samplers draw different numbers; posterior means agree
   within three Monte Carlo standard errors of their difference.
 

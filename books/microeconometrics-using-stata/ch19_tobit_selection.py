@@ -359,8 +359,6 @@ PARITY_NOTES = {
     "sec19_3_truncreg": "both at the same maximum (log likelihood -23,265.70426; StatsPAI's 4e-8 higher); "
                         "the likelihood is flat (sigma 17,536, Wald chi2 7.55), Stata cannot converge "
                         "tighter (r(430)), and the coefficients stop 4e-5 apart",
-    "sec19_3_truncreg_me": "StatsPAI problem: after sp.truncreg on expenditures in dollars, "
-                           "predict(what='e') returns inf (xb/sigma is about -12 here, and the "
-                           "denominator of the inverse Mills ratio rounds to zero), so sp.margins(predict='e(0,.)') gives NaN without "
-                           "an error; Stata: age 184.01 (SE 27.36)",
+    "sec19_3_truncreg_me": "marginal effects of sec19_3_truncreg, whose coefficients stop 4e-5 apart on a flat "
+                           "likelihood: the effects agree to 7e-6, the standard errors to 1.1e-4",
 }

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**306 ✅ · 3 ⚠️ · 1 ❌ · 1 🎲**
+**307 ✅ · 3 ⚠️ · 0 ❌ · 1 🎲**
 
 ## ch01_introduction
 
@@ -34,8 +34,8 @@ relative differences over the terms of the example (constant included).
 | `sec3_2_poisson_nb2se` | Fit | 13 | 4.3e-11 | 6.0e-12 | 5190 | ✅ |  |
 | `sec3_3_nb2` | Fit | 14 | 1.1e-07 | 4.3e-09 | 5190 | ✅ |  |
 | `sec3_3_nb2_rob` | Fit | 14 | 1.1e-07 | 7.7e-09 | 5190 | ✅ |  |
-| `sec3_3_nb1` | Fit | 14 | 2.0e-07 | 4.9e-08 | 5190 | ✅ |  |
-| `sec3_3_nb1_rob` | Fit | 14 | 2.0e-07 | 9.6e-08 | 5190 | ✅ |  |
+| `sec3_3_nb1` | Fit | 14 | 2.0e-07 | 3.9e-08 | 5190 | ✅ |  |
+| `sec3_3_nb1_rob` | Fit | 14 | 2.0e-07 | 7.6e-08 | 5190 | ✅ |  |
 | `sec3_3_nb2_opg` | Fit | 14 | 1.1e-07 | 3.7e-09 | 5190 | ✅ |  |
 | `sec3_3_qgpmle` | GLMResults | 13 | 2.7e-07 | 1.1e-08 | 5190 | ✅ |  |
 | `sec3_3_qgpmle_rob` | GLMResults | 13 | 2.7e-07 | 2.7e-08 | 5190 | ✅ |  |
@@ -45,15 +45,15 @@ relative differences over the terms of the example (constant included).
 | `sec3_3_sim_p_yNB2` | EconometricResults | 2 | 1.7e-11 | 3.7e-13 | 10000 | ✅ |  |
 | `sec3_3_sim_nb2def_yNB1` | Fit | 3 | 9.1e-09 | 1.1e-10 | 10000 | ✅ |  |
 | `sec3_3_sim_nb2rob_yNB1` | Fit | 3 | 9.1e-09 | 8.2e-11 | 10000 | ✅ |  |
-| `sec3_3_sim_nb1def_yNB1` | Fit | 3 | 4.2e-08 | 4.7e-10 | 10000 | ✅ |  |
+| `sec3_3_sim_nb1def_yNB1` | Fit | 3 | 4.2e-08 | 4.6e-10 | 10000 | ✅ |  |
 | `sec3_3_sim_nb1rob_yNB1` | Fit | 3 | 4.2e-08 | 3.4e-10 | 10000 | ✅ |  |
 | `sec3_3_sim_nb2def_yNB2` | Fit | 3 | 3.8e-10 | 9.7e-12 | 10000 | ✅ |  |
 | `sec3_3_sim_nb2rob_yNB2` | Fit | 3 | 3.8e-10 | 2.3e-12 | 10000 | ✅ |  |
-| `sec3_3_sim_nb1def_yNB2` | Fit | 3 | 1.4e-10 | 6.4e-11 | 10000 | ✅ |  |
-| `sec3_3_sim_nb1rob_yNB2` | Fit | 3 | 1.4e-10 | 1.2e-10 | 10000 | ✅ |  |
+| `sec3_3_sim_nb1def_yNB2` | Fit | 3 | 1.4e-10 | 2.9e-11 | 10000 | ✅ |  |
+| `sec3_3_sim_nb1rob_yNB2` | Fit | 3 | 1.4e-10 | 4.9e-11 | 10000 | ✅ |  |
 | `sec3_4_varmean` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec3_4_lr_nb2` | scalar | 1 | 5.8e-15 |  |  | ✅ |  |
-| `sec3_4_lr_nb1` | scalar | 1 | 3.5e-15 |  |  | ✅ |  |
+| `sec3_4_lr_nb2` | scalar | 1 | 2.9e-15 |  |  | ✅ |  |
+| `sec3_4_lr_nb1` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec3_4_lm_nb2` | EconometricResults | 1 | 9.7e-12 | 8.3e-12 | 5190 | ✅ |  |
 | `sec3_4_lm_nb2_rob` | EconometricResults | 1 | 9.7e-12 | 1.3e-11 | 5190 | ✅ |  |
 | `sec3_4_lm_nb1` | EconometricResults | 1 | 2.1e-12 | 2.0e-12 | 5190 | ✅ |  |
@@ -133,11 +133,11 @@ relative differences over the terms of the example (constant included).
 | `sec6_3_poisson` | EconometricResults | 17 | 3.1e-10 | 6.8e-11 | 4406 | ✅ |  |
 | `sec6_3_nb1` | Fit | 18 | 6.5e-06 | 6.7e-08 | 4406 | ✅ |  |
 | `sec6_3_nb2` | Fit | 18 | 1.1e-05 | 2.7e-08 | 4406 | ✅ |  |
-| `sec6_3_nb1_ll` | scalar | 1 | 1.5e-16 |  |  | ✅ |  |
-| `sec6_3_nb2_ll` | scalar | 1 | 1.0e-15 |  |  | ✅ |  |
+| `sec6_3_nb1_ll` | scalar | 1 | 0 |  |  | ✅ |  |
+| `sec6_3_nb2_ll` | scalar | 1 | 7.5e-16 |  |  | ✅ |  |
 | `sec6_3_hurdle_logit` | Fit | 17 | 9.5e-08 | 3.7e-08 | 4406 | ✅ |  |
 | `sec6_3_hurdle_ztnb` | Fit | 18 | 1.2e-05 | 2.1e-05 |  | ✅ |  |
-| `sec6_3_hurdle_ll` | scalar | 1 | 6.6e-15 |  |  | ✅ |  |
+| `sec6_3_hurdle_ll` | scalar | 1 | 6.5e-15 |  |  | ✅ |  |
 | `sec6_4_summ` | Fit | 56 | 0 | 1.2e-16 |  | ✅ |  |
 | `sec6_4_poisson` | EconometricResults | 8 | 5.7e-09 | 3.7e-10 | 659 | ✅ |  |
 | `sec6_4_poisson_rob` | EconometricResults | 8 | 5.7e-09 | 3.1e-10 | 659 | ✅ |  |
@@ -158,25 +158,25 @@ relative differences over the terms of the example (constant included).
 | `sec6_4_nb2_quad` | Fit | 15 | 8.7e-07 | 9.9e-08 | 659 | ✅ |  |
 | `sec6_4_fmm` | Fit | 17 | 5.9e-14 | 1.3e-13 | 659 | ✅ |  |
 | `sec6_4_fmm_ll` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
-| `sec6_4_hurdle_logit` | Fit | 7 | 5.3e-11 | 1.5e-05 |  | ✅ |  |
+| `sec6_4_hurdle_logit` | Fit | 7 | 5.2e-11 | 1.5e-05 |  | ✅ |  |
 | `sec6_4_hurdle_ztnb` | Fit | 9 | 3.0e-09 | 1.3e-03 |  | ⚠️ | Convention: tnbreg, vce(robust) on the 242 positive counts scales the sandwich by 242/241; sp.hurdle fits both parts on all 659 observations and scales by 659/658, so its robust standard errors are 0.13% smaller. Coefficients agree to 3e-9 |
 | `sec6_4_zip` | Fit | 15 | 4.0e-05 | 1.3e-05 | 659 | ✅ |  |
 | `sec6_4_zip_ll` | scalar | 1 | 2.2e-12 |  |  | ✅ |  |
-| `sec6_4_zinb_int` | Fit | 9 | 9.6e-12 | 1.6e-10 | 659 | ✅ |  |
-| `sec6_4_zinb` | Fit | 13 | 4.9e-04 | 6.8e-04 | 659 | ⚠️ | Flat likelihood: four inflation coefficients run off to infinity (left out), and the two programs stop at different points along those directions (inflate SO -135 against -38.6), which moves the other estimates by up to 5e-4 and their standard errors by up to 7e-4 (relative); the log likelihoods agree (-719.36934 and -719.36934) |
-| `sec6_4_zinb_ll` | scalar | 1 | 8.5e-10 |  |  | ✅ |  |
+| `sec6_4_zinb_int` | Fit | 9 | 9.6e-12 | 4.4e-11 | 659 | ✅ |  |
+| `sec6_4_zinb` | Fit | 13 | 4.9e-04 | 2.3e-04 | 659 | ⚠️ | Flat likelihood: four inflation coefficients run off to infinity (left out), and the two programs stop at different points along those directions (inflate SO -135 against -38.6), which moves the other estimates by up to 5e-4 and their standard errors by up to 7e-4 (relative); the log likelihoods agree (-719.36934 and -719.36934) |
+| `sec6_4_zinb_ll` | scalar | 1 | 1.9e-09 |  |  | ✅ |  |
 | `sec6_4_zinb_vuong` | scalar | 1 | 6.3e-05 |  |  | ✅ |  |
-| `sec6_5_swiss_nbfit` | Fit | 13 | 2.8e-11 | 0 |  | ✅ |  |
+| `sec6_5_swiss_nbfit` | Fit | 13 | 2.6e-11 | 0 |  | ✅ |  |
 | `sec6_5_british_nbfit` | Fit | 13 | 3.8e-11 | 0 |  | ✅ |  |
 | `sec6_5_poisson` | EconometricResults | 1 | 6.7e-16 | 1.1e-14 | 1878 | ✅ |  |
-| `sec6_5_nb` | Fit | 2 | 6.7e-12 | 4.1e-11 | 1878 | ✅ |  |
+| `sec6_5_nb` | Fit | 2 | 6.4e-12 | 3.9e-11 | 1878 | ✅ |  |
 | `sec6_5_fmm_ll` | scalar | 1 | 8.8e-14 |  |  | ✅ |  |
 | `sec6_5_hp_logit` | Fit | 1 | 1.6e-16 | 9.2e-13 | 1878 | ✅ |  |
 | `sec6_5_hp_tpoisson` | Fit | 1 | 2.1e-10 | 6.7e-05 |  | ✅ |  |
 | `sec6_5_hp_ll` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
-| `sec6_5_hnb_logit` | Fit | 1 | 0 | 6.0e-13 | 1878 | ✅ |  |
-| `sec6_5_hnb_ztnb` | Fit | 1 | 4.4e-05 | 8.5e-02 |  | ❌ | StatsPAI 1.48.0 problem: with ln(alpha) running off to -infinity, sp.hurdle's NB likelihood loses precision (lgamma cancellation) and stops at ln(alpha) = -17.5; the standard error of the count constant is .019469 against Stata's .017950. StatsPAI 1.47.0 and StatsPAI main (stable NB likelihood, unreleased) give .017949 |
-| `sec6_5_hnb_ll` | scalar | 1 | 4.1e-07 |  |  | ✅ |  |
+| `sec6_5_hnb_logit` | Fit | 1 | 1.6e-16 | 2.2e-14 | 1878 | ✅ |  |
+| `sec6_5_hnb_ztnb` | Fit | 1 | 3.4e-08 | 6.7e-05 |  | ✅ |  |
+| `sec6_5_hnb_ll` | scalar | 1 | 4.5e-07 |  |  | ✅ |  |
 | `sec6_5_zip` | Fit | 2 | 2.9e-16 | 8.9e-13 | 1878 | ✅ |  |
 | `sec6_5_zip_ll` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
 | `sec6_5_oprobit` | Fit | 6 | 2.3e-15 | 1.6e-14 | 1878 | ✅ |  |
@@ -250,21 +250,21 @@ relative differences over the terms of the example (constant included).
 | `sec8_9_nb2_EMR` | EconometricResults | 17 | 1.0e-11 | 9.4e-13 | 4406 | ✅ |  |
 | `sec8_9_nls_HOSP` | Fit | 17 | 3.6e-06 | 2.4e-06 | 4406 | ✅ |  |
 | `sec8_9_poisson_HOSP` | EconometricResults | 17 | 9.6e-13 | 7.0e-13 | 4406 | ✅ |  |
-| `sec8_9_nb2_HOSP` | EconometricResults | 17 | 2.1e-10 | 7.1e-13 | 4406 | ✅ |  |
+| `sec8_9_nb2_HOSP` | EconometricResults | 17 | 2.0e-10 | 6.9e-13 | 4406 | ✅ |  |
 
 ## ch09_panel
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec9_3_xtsum` | Fit | 70 | 5.6e-05 | 0 |  | ✅ |  |
+| `sec9_3_xtsum` | Fit | 70 | 2.2e-16 | 0 |  | ✅ |  |
 | `sec9_4_pcs` | EconometricResults | 13 | 1.3e-07 | 1.1e-09 | 1730 | ✅ |  |
 | `sec9_4_pcs_rob` | EconometricResults | 13 | 1.3e-07 | 2.0e-09 | 1730 | ✅ |  |
 | `sec9_4_pcs_clu` | EconometricResults | 13 | 1.3e-07 | 2.8e-09 | 1730 | ✅ |  |
 | `sec9_4_pcs_clu_sum` | Fit | 1 | 1.4e-09 | 3.7e-10 |  | ✅ |  |
 | `sec9_4_nbcs` | Fit | 14 | 3.7e-10 | 3.0e-12 | 1730 | ✅ |  |
-| `sec9_4_nbcs_rob` | Fit | 14 | 3.7e-10 | 3.1e-12 | 1730 | ✅ |  |
-| `sec9_4_nbcs_clu` | Fit | 14 | 3.7e-10 | 4.7e-12 | 1730 | ✅ |  |
-| `sec9_4_nbcs_clu_sum` | Fit | 1 | 4.8e-12 | 2.3e-12 |  | ✅ |  |
+| `sec9_4_nbcs_rob` | Fit | 14 | 3.7e-10 | 3.0e-12 | 1730 | ✅ |  |
+| `sec9_4_nbcs_clu` | Fit | 14 | 3.7e-10 | 4.8e-12 | 1730 | ✅ |  |
+| `sec9_4_nbcs_clu_sum` | Fit | 1 | 4.8e-12 | 2.4e-12 |  | ✅ |  |
 | `sec9_4_nb_alpha` | scalar | 1 | 5.3e-12 |  |  | ✅ |  |
 | `sec9_4_gee_exch` | EconometricResults | 13 | 4.7e-07 | 3.0e-08 | 1730 | ✅ |  |
 | `sec9_4_gee_exch_rob` | EconometricResults | 13 | 4.7e-07 | 1.2e-08 | 1730 | ✅ |  |
@@ -310,8 +310,8 @@ relative differences over the terms of the example (constant included).
 | `sec10_5_summ` | Fit | 70 | 0 | 1.2e-16 |  | ✅ |  |
 | `sec10_5_poisson` | EconometricResults | 8 | 8.5e-11 | 3.2e-10 | 3629 | ✅ |  |
 | `sec10_5_poisson_ll` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
-| `sec10_5_nb2` | Fit | 9 | 1.5e-12 | 6.0e-10 | 3629 | ✅ |  |
-| `sec10_5_nb2_ll` | scalar | 1 | 0 |  |  | ✅ |  |
+| `sec10_5_nb2` | Fit | 9 | 1.5e-12 | 5.8e-10 | 3629 | ✅ |  |
+| `sec10_5_nb2_ll` | scalar | 1 | 3.5e-16 |  |  | ✅ |  |
 | `sec10_5_first` | EconometricResults | 9 | 5.6e-12 | 1.1e-11 | 3629 | ✅ |  |
 | `sec10_5_pcf` | EconometricResults | 9 | 8.4e-08 | 6.6e-09 | 3629 | ✅ |  |
 | `sec10_5_nbcf` | Fit | 10 | 2.0e-08 | 5.7e-09 | 3629 | ✅ |  |
@@ -337,7 +337,7 @@ relative differences over the terms of the example (constant included).
 | `sec11_3_poisson_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec11_3_nb_int` | Fit | 2 | 5.5e-08 | 1.5e-08 | 346 | ✅ |  |
 | `sec11_3_nb2` | Fit | 5 | 4.3e-12 | 3.5e-13 | 346 | ✅ |  |
-| `sec11_3_nb2_ll` | scalar | 1 | 1.6e-15 |  |  | ✅ |  |
+| `sec11_3_nb2_ll` | scalar | 1 | 2.0e-16 |  |  | ✅ |  |
 | `sec11_3_cum_actual` | Fit | 10 | 0 | 0 |  | ✅ |  |
 | `sec11_3_cum_poisson` | Fit | 10 | 2.2e-09 | 0 |  | ✅ |  |
 | `sec11_3_cum_nb_int` | Fit | 10 | 7.4e-08 | 0 |  | ✅ |  |

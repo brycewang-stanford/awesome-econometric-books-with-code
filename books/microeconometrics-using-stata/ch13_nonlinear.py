@@ -90,7 +90,7 @@ Xg = np.column_stack([g[xs].to_numpy(float), np.ones(len(g))])
 Zg = np.column_stack([g[["firmsize", "chronic", "female", "income"]].to_numpy(float), np.ones(len(g))])
 y = g.docvis.to_numpy(float)
 # start from the Poisson fit
-b0 = sec13_2_poisson.params[["private", "chronic", "female", "income", "_cons"]].to_numpy()
+b0 = sec13_2_poisson.params[["private", "chronic", "female", "income", "Intercept"]].to_numpy()
 gm = sp.gmm(lambda th, _d: Zg * (y - np.exp(Xg @ th))[:, None], b0, method="onestep",
             W=np.linalg.inv(Zg.T @ Zg / len(g)), small=False, param_names=xs + ["_cons"])
 print(gm.summary())
@@ -184,7 +184,7 @@ y01["muhatyear01"] = np.asarray(m.predict(y01))
 sec13_6_year01 = summ(y01, ["docvis", "muhatyear01"])
 d["muhatpeq1"] = np.asarray(m.predict(d.assign(private=1)))
 sec13_6_peq1 = summ(d, ["muhatpeq1"])
-at_values = "_cons + private*1 + chronic*0 + female*1 + income*10"
+at_values = "Intercept + private*1 + chronic*0 + female*1 + income*10"
 sec13_6_nlcom = nl(sp.nlcom(m, f"exp({at_values})"))
 idx = sp.lincom(m, at_values)
 sec13_6_lincom_eform = lc({"estimate": float(np.exp(idx["estimate"])), "se": float(np.exp(idx["estimate"]) * idx["se"])})
@@ -248,7 +248,7 @@ sec13_7_poly_margins = mg(sp.margins(poly, d, variables=["income"]))
 inter = sp.poisson("docvis ~ private + chronic + C(female) + income + C(female):income",
                    data=d, robust="robust")
 fem = next(t for t in inter.params.index if t.startswith("C(female)") and ":" not in t)
-order = ["private", "chronic", fem, "income", f"{fem}:income", "_cons"]
+order = ["private", "chronic", fem, "income", f"{fem}:income", "Intercept"]
 sec13_7_inter = Fit(inter.params[order], inter.std_errors[order], nobs=int(inter.nobs))
 sec13_7_inter_margins = mg(sp.margins(inter, d, variables=["female", "income"]))
 
@@ -259,7 +259,7 @@ sec13_7_inter_margins = mg(sp.margins(inter, d, variables=["female", "income"]))
 
 # %%
 means = d[xs].astype(float).mean()
-xb = "(_cons + " + " + ".join(f"{v}*{float(means[v])!r}" for v in xs) + ")"
+xb = "(Intercept + " + " + ".join(f"{v}*{float(means[v])!r}" for v in xs) + ")"
 inc_bar = float(means["income"])
 sec13_7_dydx_mean = mg(sp.margins(m, d, variables=["income"], method="mem"))
 sec13_7_eyex_mean = nl(sp.nlcom(m, f"income*{inc_bar!r}"))

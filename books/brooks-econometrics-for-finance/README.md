@@ -10,7 +10,7 @@ example of the guide that produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 122 of 129 results identical; 3 more differ by less
+**Parity with Stata (StatsPAI 1.51.1): 122 of 129 results identical; 3 more differ by less
 than 1e-2 and 4 by more, all for reasons outside StatsPAI's arithmetic:
 the likelihoods of the larger ARMA models have several maxima, and
 StatsPAI stops at the higher one in all 14 models where the two

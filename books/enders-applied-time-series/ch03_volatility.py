@@ -72,8 +72,6 @@ PARITY_NOTES = {
                        "against Stata's",
     "sec3_134_tarch": "log likelihoods equal; estimates within 1.4e-5, standard errors within 1.3e-4 "
                       "(numerical Hessians)",
-    "sec3_134_egarch": "log likelihoods equal; estimates within 1.4e-5, standard errors within 1.7e-4 "
-                       "(numerical Hessians)",
     "sec3_134_signbias3": "regression on the IGARCH standardised residuals, which differ at the 1e-6 level; "
                           "the largest relative difference (1.1e-4) is in a coefficient of -0.0075",
     "sec3_158_tarch_t": "with constraints='positive_variance' sp.garch reaches Stata's maximum (alpha = -0.022, "

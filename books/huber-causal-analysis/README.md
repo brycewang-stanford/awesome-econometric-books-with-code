@@ -7,7 +7,7 @@ chapters 3–11 are re-run with
 against the author's own Stata version of them, run in Stata 18, one number
 at a time.
 
-**Parity with Stata: 39 of 48 results identical, 4 close (⚠️), 4 differ
+**Parity with Stata (StatsPAI 1.51.1): 39 of 48 results identical, 4 close (⚠️), 4 differ
 (❌, all explained below; none is a StatsPAI error), 1 within its search
 accuracy (🎲).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

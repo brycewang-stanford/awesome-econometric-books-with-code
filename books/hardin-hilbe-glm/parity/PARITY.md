@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**176 ✅ · 0 ⚠️ · 1 ❌ · 3 🎲**
+**177 ✅ · 0 ⚠️ · 0 ❌ · 3 🎲**
 
 ## ch02_glms
 
@@ -124,7 +124,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_4_z` | EconometricResults | 1 | 1.2e-11 | 4.2e-11 | 1495 | ✅ |  |
 | `ex12_4_lm` | scalar | 1 | 2.4e-11 |  |  | ✅ |  |
 | `ex12_5` | Fit | 7 | 1.9e-13 | 1.3e-13 | 48 | ✅ |  |
-| `ex12_5_streg` | Fit | 4 | 3.2e-13 | 1.3e-12 | 48 | ✅ |  |
+| `ex12_5_streg` | Fit | 4 | 3.2e-13 | 3.2e-12 | 48 | ✅ |  |
 | `ex12_6_test` | scalar | 1 | 3.6e-14 |  |  | ✅ |  |
 | `ex12_6_offset` | Fit | 5 | 1.8e-13 | 1.3e-13 | 48 | ✅ |  |
 | `ex12_6_lr` | scalar | 1 | 0 |  |  | ✅ |  |
@@ -135,7 +135,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex13_4_nbreg` | Fit | 5 | 1.0e-09 | 7.1e-11 | 1495 | ✅ |  |
 | `ex13_4_nbreg_alpha` | scalar | 1 | 5.1e-11 |  |  | ✅ |  |
-| `ex13_4_glm` | Fit | 8 | 1.3e-10 | 8.8e-12 | 1495 | ✅ |  |
+| `ex13_4_glm` | Fit | 8 | 1.3e-10 | 6.5e-12 | 1495 | ✅ |  |
 | `ex13_4_glm_alpha` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
 | `ex13_4_doll` | Fit | 9 | 1.6e-11 | 9.8e-12 | 10 | ✅ |  |
 | `ex13_4_sim` | Fit | 6 | 1.8e-10 | 9.6e-11 | 10000 | ✅ |  |
@@ -161,8 +161,8 @@ relative differences over the terms of the example (constant included).
 | `ex14_5_logit` | Fit | 3 | 5.7e-07 | 1.2e-07 | 50000 | ✅ |  |
 | `ex14_5_tpois` | Fit | 3 | 2.6e-14 | 5.0e-13 | 22875 | ✅ |  |
 | `ex14_5_hurdle2` | Fit | 6 | 3.6e-08 | 9.9e-09 | 50000 | ✅ |  |
-| `ex14_6_nb1` | Fit | 3 | 4.6e-14 | 2.1e-10 | 50000 | ✅ |  |
-| `ex14_6_nb1_delta` | scalar | 1 | 2.4e-13 |  |  | ✅ |  |
+| `ex14_6_nb1` | Fit | 3 | 4.9e-14 | 2.4e-10 | 50000 | ✅ |  |
+| `ex14_6_nb1_delta` | scalar | 1 | 2.5e-13 |  |  | ✅ |  |
 | `ex14_6_nb2` | Fit | 3 | 2.0e-13 | 1.1e-13 | 50000 | ✅ |  |
 | `ex14_6_nb2_alpha` | scalar | 1 | 6.9e-13 |  |  | ✅ |  |
 | `ex14_6_rwm_nb1` | Fit | 6 | 5.9e-09 | 8.4e-08 | 8000 | ✅ |  |
@@ -190,7 +190,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_1_3_mlogit` | Fit | 9 | 3.6e-09 | 5.2e-10 | 210 | ✅ |  |
 | `ex15_1_4_clogit` | Fit | 6 | 2.0e-10 | 5.9e-11 | 840 | ✅ |  |
 | `ex15_1_6_partial` | Fit | 6 | 4.8e-08 | 2.7e-08 | 147 | ✅ |  |
-| `ex15_1_6_hausman` | Fit | 2 | NaN on one side | 0 |  | ❌ | StatsPAI 1.48.0 problem: sp.hausman(constant=True) does not recognise the equation constants [k]_cons of an mlogit fit and raises MethodIncompatibility, so there is no number; Stata (hausman, alleqs constant) gives chi2 .2583050, df 6, as StatsPAI 1.47.0 did. Fixed on StatsPAI main (unreleased) |
+| `ex15_1_6_hausman` | Fit | 2 | 1.1e-06 | 0 |  | ✅ |  |
 | `ex15_1_8` | Fit | 4 | 1.2e-12 | 1.8e-13 | 1495 | ✅ |  |
 | `ex15_1_8_base2` | Fit | 4 | 2.9e-12 | 1.8e-13 | 1495 | ✅ |  |
 | `ex15_1_9` | Fit | 6 | 2.9e-11 | 6.2e-12 | 1495 | ✅ |  |
@@ -237,7 +237,7 @@ relative differences over the terms of the example (constant included).
 | `ex18_2_cluster` | Fit | 8 | 3.6e-09 | 3.5e-08 | 34 | ✅ |  |
 | `ex18_3_dummies` | Fit | 12 | 1.2e-14 | 2.1e-15 | 34 | ✅ |  |
 | `ex18_3_fe` | Fit | 4 | 3.5e-14 | 2.8e-15 | 34 | ✅ |  |
-| `ex18_4_re_normal` | Fit | 6 | 5.8e-10 | 9.1e-09 | 34 | ✅ |  |
+| `ex18_4_re_normal` | Fit | 6 | 5.6e-10 | 1.1e-08 | 34 | ✅ |  |
 | `ex18_4_re_normal_ll` | scalar | 1 | 1.9e-12 |  |  | ✅ |  |
 | `ex18_4_re_gamma` | Fit | 6 | 3.0e-11 | 1.5e-09 | 34 | ✅ |  |
 | `ex18_4_re_gamma_ll` | scalar | 1 | 9.5e-16 |  |  | ✅ |  |

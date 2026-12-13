@@ -49,9 +49,6 @@ PARITY_NOTES = {
     "ex9_1_garch_cac": "the same maximum: log likelihood -2752.5164541568 in StatsPAI, "
                        "-2752.5164541708 in Stata; the likelihood is flat in the GARCH terms, so the "
                        "two optimisers stop 1e-4 apart",
-    "ex9_1_garch_ftse": "the same maximum: log likelihood -2109.3449450624 in StatsPAI, "
-                        "-2109.3449450630 in Stata; the t degrees of freedom are poorly "
-                        "determined, and the standard errors differ in the fourth decimal",
 }
 
 # %% [markdown]

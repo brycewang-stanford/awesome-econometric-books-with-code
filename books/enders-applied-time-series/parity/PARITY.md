@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**282 ✅ · 7 ⚠️ · 0 ❌**
+**283 ✅ · 6 ⚠️ · 0 ❌**
 
 ## ch02_stationary_models
 
@@ -79,12 +79,12 @@ relative differences over the terms of the example (constant included).
 | `sec3_134_ma13_q` | Fit | 4 | 9.8e-07 | 0 |  | ✅ |  |
 | `sec3_134_archlm` | Fit | 2 | 3.4e-07 | 0 |  | ✅ |  |
 | `sec3_134_archlm_reg` | EconometricResults | 5 | 3.2e-07 | 2.5e-08 | 1374 | ✅ |  |
-| `sec3_134_garch` | Fit | 6 | 2.0e-05 | 1.9e-05 | 1378 | ✅ |  |
-| `sec3_134_garch_t` | Fit | 7 | 1.6e-05 | 1.3e-05 | 1378 | ✅ |  |
-| `sec3_134_igarch` | Fit | 6 | 9.4e-06 | 1.2e-05 | 1378 | ✅ |  |
-| `sec3_134_garchm` | Fit | 7 | 2.1e-05 | 5.1e-04 | 1378 | ⚠️ | log likelihoods equal; estimates within 2e-5 (relative, the mean constant 0.0256), standard errors within 5e-4: sp.garch's numerical Hessian (MA mean, ARCH in mean) against Stata's |
-| `sec3_134_tarch` | Fit | 7 | 1.4e-05 | 1.3e-04 | 1378 | ⚠️ | log likelihoods equal; estimates within 1.4e-5, standard errors within 1.3e-4 (numerical Hessians) |
-| `sec3_134_egarch` | Fit | 7 | 1.4e-05 | 1.7e-04 | 1378 | ⚠️ | log likelihoods equal; estimates within 1.4e-5, standard errors within 1.7e-4 (numerical Hessians) |
+| `sec3_134_garch` | Fit | 6 | 2.0e-05 | 1.5e-05 | 1378 | ✅ |  |
+| `sec3_134_garch_t` | Fit | 7 | 1.6e-05 | 7.6e-06 | 1378 | ✅ |  |
+| `sec3_134_igarch` | Fit | 6 | 9.4e-06 | 1.5e-05 | 1378 | ✅ |  |
+| `sec3_134_garchm` | Fit | 7 | 2.1e-05 | 6.6e-04 | 1378 | ⚠️ | log likelihoods equal; estimates within 2e-5 (relative, the mean constant 0.0256), standard errors within 5e-4: sp.garch's numerical Hessian (MA mean, ARCH in mean) against Stata's |
+| `sec3_134_tarch` | Fit | 7 | 1.4e-05 | 1.5e-04 | 1378 | ⚠️ | log likelihoods equal; estimates within 1.4e-5, standard errors within 1.3e-4 (numerical Hessians) |
+| `sec3_134_egarch` | Fit | 7 | 1.4e-05 | 3.3e-05 | 1378 | ✅ |  |
 | `sec3_134_igarch_q` | Fit | 2 | 4.3e-07 | 0 |  | ✅ |  |
 | `sec3_134_igarch_q2` | Fit | 2 | 3.3e-06 | 0 |  | ✅ |  |
 | `sec3_134_igarch_archlm_reg` | EconometricResults | 6 | 8.8e-05 | 2.3e-07 | 1373 | ✅ |  |
@@ -101,8 +101,8 @@ relative differences over the terms of the example (constant included).
 | `sec3_136_q2` | Fit | 6 | 4.3e-06 | 0 |  | ✅ |  |
 | `sec3_136_archlm_reg` | EconometricResults | 8 | 4.3e-07 | 2.7e-08 | 205 | ✅ |  |
 | `sec3_136_archlm` | Fit | 2 | 1.7e-06 | 0 |  | ✅ |  |
-| `sec3_136_garch` | Fit | 9 | 1.6e-06 | 2.5e-06 | 212 | ✅ |  |
-| `sec3_136_arch3` | Fit | 10 | 1.0e-06 | 1.2e-06 | 212 | ✅ |  |
+| `sec3_136_garch` | Fit | 9 | 1.6e-06 | 2.3e-06 | 212 | ✅ |  |
+| `sec3_136_arch3` | Fit | 10 | 1.0e-06 | 1.3e-06 | 212 | ✅ |  |
 | `sec3_158_stats` | Fit | 7 | 2.6e-15 | 0 |  | ✅ |  |
 | `sec3_158_acf` | Fit | 25 | 6.1e-15 | 0 |  | ✅ |  |
 | `sec3_158_acf_q` | Fit | 10 | 1.7e-14 | 0 |  | ✅ |  |
@@ -116,11 +116,11 @@ relative differences over the terms of the example (constant included).
 | `sec3_158_archlm5` | Fit | 2 | 1.3e-08 | 0 |  | ✅ |  |
 | `sec3_158_archlm1_reg` | EconometricResults | 2 | 1.9e-08 | 2.4e-08 | 3269 | ✅ |  |
 | `sec3_158_archlm1` | Fit | 2 | 3.9e-08 | 0 |  | ✅ |  |
-| `sec3_158_garch` | Fit | 7 | 3.9e-06 | 1.5e-05 | 3270 | ✅ |  |
-| `sec3_158_garch_t` | Fit | 8 | 2.5e-06 | 9.3e-06 | 3270 | ✅ |  |
-| `sec3_158_tarch_t` | Fit | 9 | 7.0e-06 | 1.3e-04 | 3270 | ⚠️ | with constraints='positive_variance' sp.garch reaches Stata's maximum (alpha = -0.022, log likelihood -4524.62, equal to 1e-12); estimates within 7e-6, standard errors within 1.3e-4 (numerical Hessians) |
+| `sec3_158_garch` | Fit | 7 | 3.9e-06 | 1.3e-05 | 3270 | ✅ |  |
+| `sec3_158_garch_t` | Fit | 8 | 2.5e-06 | 9.2e-06 | 3270 | ✅ |  |
+| `sec3_158_tarch_t` | Fit | 9 | 7.0e-06 | 1.2e-04 | 3270 | ⚠️ | with constraints='positive_variance' sp.garch reaches Stata's maximum (alpha = -0.022, log likelihood -4524.62, equal to 1e-12); estimates within 7e-6, standard errors within 1.3e-4 (numerical Hessians) |
 | `sec3_158_egarch_t` | Fit | 9 | 1.6e-05 | 3.7e-03 | 3270 | ⚠️ | estimates and log likelihood match; standard errors from two numerical Hessians differ by up to 4e-3 (relative) |
-| `sec3_158_arch12` | Fit | 17 | 7.2e-04 | 7.2e-06 | 3270 | ⚠️ | log likelihoods equal to 1e-12; the largest relative difference (7e-4) is in alpha1 = 0.00026, near zero, which the likelihood hardly pins down |
+| `sec3_158_arch12` | Fit | 17 | 7.2e-04 | 1.3e-05 | 3270 | ⚠️ | log likelihoods equal to 1e-12; the largest relative difference (7e-4) is in alpha1 = 0.00026, near zero, which the likelihood hardly pins down |
 | `sec3_169_euro_q` | Fit | 6 | 2.3e-15 | 0 |  | ✅ |  |
 | `sec3_169_euro_archlm_reg` | EconometricResults | 6 | 1.3e-12 | 1.5e-12 | 3344 | ✅ |  |
 | `sec3_169_euro_archlm` | Fit | 2 | 2.2e-15 | 0 |  | ✅ |  |
@@ -128,11 +128,11 @@ relative differences over the terms of the example (constant included).
 | `sec3_169_pound_q` | Fit | 6 | 1.6e-15 | 0 |  | ✅ |  |
 | `sec3_169_pound_archlm_reg` | EconometricResults | 6 | 1.2e-13 | 2.5e-12 | 3344 | ✅ |  |
 | `sec3_169_pound_archlm` | Fit | 2 | 1.7e-16 | 0 |  | ✅ |  |
-| `sec3_169_pound_garch` | Fit | 5 | 6.3e-06 | 9.8e-06 | 3349 | ✅ |  |
+| `sec3_169_pound_garch` | Fit | 5 | 6.3e-06 | 1.0e-05 | 3349 | ✅ |  |
 | `sec3_169_franc_q` | Fit | 6 | 3.8e-15 | 0 |  | ✅ |  |
 | `sec3_169_franc_archlm_reg` | EconometricResults | 6 | 3.3e-14 | 4.4e-13 | 3344 | ✅ |  |
 | `sec3_169_franc_archlm` | Fit | 2 | 1.4e-14 | 0 |  | ✅ |  |
-| `sec3_169_franc_garch` | Fit | 5 | 4.9e-05 | 2.7e-05 | 3349 | ✅ |  |
+| `sec3_169_franc_garch` | Fit | 5 | 4.9e-05 | 2.6e-05 | 3349 | ✅ |  |
 
 ## ch04_trends_unit_roots
 

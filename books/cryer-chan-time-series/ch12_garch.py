@@ -67,11 +67,9 @@ from tsafit import acf_fit, arch_fit, arima_fit, join, lb_fit, moments, scalars
 r = 100 * np.diff(np.log(series("CREF")))
 
 PARITY_NOTES = {
-    "ex12_23_g22": "StatsPAI problem: a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified. With "
-                   "constraints='positive_variance' sp.garch stops at a local maximum, log likelihood -475.169 "
-                   "(beta1 1.662, beta2 -0.723); Stata's arch (BFGS, then Newton-Raphson) converges to "
-                   "-467.837 (beta1 -0.165, beta2 0.853), where sp.garch's own likelihood is the same",
-    "ex12_23_g22_ll": "see ex12_23_g22: sp.garch stops at a lower local maximum",
+    "ex12_23_g22": "a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified: the same maximum (log "
+                   "likelihood -467.837), estimates within 1.1e-4, but the standard errors from the two "
+                   "numerical Hessians differ by up to 26%",
     "ex12_30_m2": "same maximum (log likelihood -481.8246452, within 5e-10); alpha1 = -0.00449 is close to "
                   "zero, so an absolute difference of 5e-7 is 1.1e-4 relative",
     "ex12_35_hk_garch": "Stata's standard errors are off: same maximum (log likelihood 1044.13033; "

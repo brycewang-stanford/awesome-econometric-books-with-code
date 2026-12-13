@@ -132,8 +132,3 @@ fit = sp.regress("wm ~ 1", data=df, cluster="id")
 sec2_10_cluster = fx(fit, [])
 
 
-PARITY_NOTES = {
-    "sec2_6_lrtest_chi2": "StatsPAI problem: same LR statistic, but sp.lrtest(ols, mixed, boundary=False) "
-                          "counts 2 degrees of freedom (Stata's lrtest 1: only var(_cons) is restricted), "
-                          "so its p-value is the chi2(2) tail",
-}

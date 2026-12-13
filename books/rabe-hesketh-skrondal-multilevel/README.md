@@ -13,18 +13,17 @@ Here the book is worked through with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI), chapter by
 chapter, and every number is checked against Stata 18.
 
-**Parity with Stata: 240 of 267 results identical, 19 within 1e-2, 8 differ (each one explained in the report).** Full report:
+**Parity with Stata (StatsPAI 1.51.1): 242 of 267 results identical, 20 within 1e-2, 5 differ (each one explained in the report).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
-Where the 27 differences come from:
+Where the 25 differences come from:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
 | StatsPAI's `nAGQ` is Stata's `intmethod(mcaghermite)`; the book uses the default `mvaghermite`. Against `mcaghermite` StatsPAI's log likelihood is slightly higher, because Stata keeps the adaptive nodes fixed within each Newton step | 11 ⚠️ · 2 ❌ | 10.6–10.9, 11.6 |
 | Flat likelihoods: the log likelihoods agree, the estimates differ in the 4th–5th digit (Laplace fit, crossed and three-level variance components, a near-zero logit coefficient) | 6 ⚠️ | 8.13, 9.3, 9.7, 10.5, 10.10 |
 | The ordinal random-coefficient model (Laplace): same log likelihood, a non-concave surface near the optimum | 1 ❌ | 11.7 |
-| StatsPAI problem: `sp.mecloglog`'s Hessian is not positive definite at the optimum, so its standard errors fall back to the conditional information (the estimates and log likelihood agree) | 2 ❌ | 14.7 |
-| StatsPAI problem: `sp.lrtest(..., boundary=False)` against a model without random effects counts 2 degrees of freedom, Stata 1 (same statistic) | 1 ❌ | 2.6 |
+| A flat likelihood in a small frailty variance: the same log likelihood, coefficients 1e-4 apart | 1 ⚠️ | 14.7 |
 | Quasi-separation in `mlogit` (no job changes in year 1) | 1 ⚠️ · 1 ❌ | 14.2 |
 | N by convention: `xtreg, be` reports the births, StatsPAI the mothers (estimates identical) | 1 ❌ | 3.7 |
 | A numerical-Hessian SE of a variance (1.8e-4) | 1 ⚠️ | 13.5 |
@@ -87,7 +86,7 @@ exports (`fx` for coefficients, `vc` / `mevar` for variance components,
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 1 | [Review of linear regression](ch01_linear_regression.py) | [ipynb](notebooks/ch01_linear_regression.ipynb) | [do](stata/ch01.do) | 27/27 ✅ |
-| 2 | [Variance-components models](ch02_variance_components.py) | [ipynb](notebooks/ch02_variance_components.ipynb) | [do](stata/ch02.do) | 20 ✅ · 1 ❌ |
+| 2 | [Variance-components models](ch02_variance_components.py) | [ipynb](notebooks/ch02_variance_components.ipynb) | [do](stata/ch02.do) | 21/21 ✅ |
 | 3 | [Random-intercept models with covariates](ch03_random_intercept_covariates.py) | [ipynb](notebooks/ch03_random_intercept_covariates.ipynb) | [do](stata/ch03.do) | 23 ✅ · 1 ❌ |
 | 4 | [Random-coefficient models](ch04_random_coefficient.py) | [ipynb](notebooks/ch04_random_coefficient.ipynb) | [do](stata/ch04.do) | 16/16 ✅ |
 | 5 | [Subject-specific effects and dynamic models](ch05_subject_specific_effects.py) | [ipynb](notebooks/ch05_subject_specific_effects.ipynb) | [do](stata/ch05.do) | 21/21 ✅ |
@@ -99,7 +98,7 @@ exports (`fx` for coefficients, `vc` / `mevar` for variance components,
 | 11 | [Ordinal responses](ch11_ordinal_responses.py) | [ipynb](notebooks/ch11_ordinal_responses.ipynb) | [do](stata/ch11.do) | 12 ✅ · 5 ⚠️ · 3 ❌ |
 | 12 | [Nominal responses and discrete choice](ch12_nominal_responses.py) | [ipynb](notebooks/ch12_nominal_responses.ipynb) | [do](stata/ch12.do) | 8/8 ✅ |
 | 13 | [Counts](ch13_counts.py) | [ipynb](notebooks/ch13_counts.ipynb) | [do](stata/ch13.do) | 16 ✅ · 1 ⚠️ |
-| 14 | [Discrete-time survival](ch14_discrete_time_survival.py) | [ipynb](notebooks/ch14_discrete_time_survival.ipynb) | [do](stata/ch14.do) | 6 ✅ · 1 ⚠️ · 3 ❌ |
+| 14 | [Discrete-time survival](ch14_discrete_time_survival.py) | [ipynb](notebooks/ch14_discrete_time_survival.ipynb) | [do](stata/ch14.do) | 7 ✅ · 2 ⚠️ · 1 ❌ |
 | 15 | [Continuous-time survival](ch15_continuous_time_survival.py) | [ipynb](notebooks/ch15_continuous_time_survival.ipynb) | [do](stata/ch15.do) | 13/13 ✅ |
 | 16 | Higher-level and crossed models for categorical responses | — | — | not ported |
 

@@ -172,10 +172,6 @@ sec14_7_mecloglog_ll = scalars(ll=me.log_likelihood)
 _sep = ("no one changed jobs in year 1, so the year-1 coefficient of the job-change equation goes to "
         "minus infinity (quasi-separation): Stata stops at -16.1 (SE 590), StatsPAI at -24.7 (SE 44,216); "
         "the other coefficients agree to 1e-4")
-_hess = ("StatsPAI problem: the log likelihoods agree (-1782.7021), but at the optimum sp.mecloglog's observed-"
-         "information Hessian is not positive definite (RuntimeWarning), so it falls back to the conditional "
-         "information: the fixed-effect SEs differ from Stata's by -12% to +3.5% (pdead 0.1573 vs 0.1794, int2 "
-         "0.1466 vs 0.1417) and var(_cons) gets no SE; the coefficients agree to 2.5e-3 relative and var(_cons) 0.18782 vs 0.18784 "
-         "(the likelihood is flat in the small frailty variance)")
 PARITY_NOTES = {"sec14_2_mlogit_1": _sep, "sec14_2_mlogit_2": _sep,
-                "sec14_7_mecloglog": _hess, "sec14_7_mecloglog_var": _hess}
+                "sec14_7_mecloglog": "the same maximum (log likelihood -1782.7021); the likelihood is flat in the small "
+                                     "frailty variance, and the coefficients stop 1e-4 apart"}

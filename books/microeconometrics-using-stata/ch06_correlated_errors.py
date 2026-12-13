@@ -81,8 +81,10 @@ sec6_4_cluster_commune = sp.regress(f, data=v, cluster="commune")
 lw = lambda d, y: sp.loneway(d, y, "commune").to_dict()["estimates"]["icc"]
 sec6_4_rho_x = lw(v, "lnhhexp")
 sec6_4_rho_u = lw(v.assign(uhat=f32(sec6_4_ols.residuals())), "uhat")
-sec6_4_twoway = sp.regress(f, data=v, cluster=["commune", "illdays"])
-sec6_4_twoway_min = sec6_4_twoway   # vcemway's vmcfactor(minimum): G_min/(G_min - 1) on every term
+# vcemway's default gives each of the three terms its own G/(G - 1); with
+# vmcfactor(minimum), sp.regress's default, all take G_min/(G_min - 1)
+sec6_4_twoway = sp.regress(f, data=v, cluster=["commune", "illdays"], cluster_df="per_term")
+sec6_4_twoway_min = sp.regress(f, data=v, cluster=["commune", "illdays"])
 print(sp.regtable(sec6_4_ols, sec6_4_robust, sec6_4_cluster_hh, sec6_4_cluster_commune, sec6_4_twoway,
                   model_labels=["default", "robust", "hh", "commune", "two-way"]))
 print(f"intraclass correlations within communes: lnhhexp {sec6_4_rho_x:.3f}, residual {sec6_4_rho_u:.3f}")
@@ -216,9 +218,3 @@ nh["uniqpsu"] = 2 * nh.strata + nh.psu
 sec6_8_cluster = sp.regress("hgb ~ age + female", data=nh, weights="finalwgt", weights_as="sampling", cluster="uniqpsu")
 sec6_8_ols = sp.regress("hgb ~ age + female", data=nh)
 
-PARITY_NOTES = {
-    "sec6_4_twoway": "two-way clustering: vcemway's default gives each of the three terms its own "
-                     "G/(G-1); sp.regress uses G_min/(G_min-1) on all of them, which is vcemway's "
-                     "vmcfactor(minimum) (sec6_4_twoway_min, identical); sp.regress has no option "
-                     "for the per-term factor (sp.suest has cluster_df='per_term')",
-}

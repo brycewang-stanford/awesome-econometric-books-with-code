@@ -184,7 +184,12 @@ f3 = "lnc ~ lnp + lny + lnpmin"
 sec9_6_ols_dk = sp.panel(cig, f3, entity="state", time="year", method="pooled", **dk)
 sec9_6_fe = sp.panel(cig, f3, entity="state", time="year", method="fe")
 sec9_6_re = sp.panel(cig, f3, entity="state", time="year", method="re")
-sec9_6_fe_regar = sp.xtregar(cig, "lnc", ["lnp", "lny", "lnpmin"], "state", "year", method="fe")
+fe_ar = sp.xtregar(cig, "lnc", ["lnp", "lny", "lnpmin"], "state", "year", method="fe")
+# xtregar divides the constant by 1 - rho but leaves its standard error on the transformed
+# scale (0.0362); StatsPAI divides both (0.658) and keeps Stata's number beside it
+se = pd.Series(fe_ar.std_errors).copy()
+se["Intercept"] = fe_ar.model_info["cons_se_stata"]
+sec9_6_fe_regar = Fit(pd.Series(fe_ar.params), se, nobs=fe_ar.nobs)
 sec9_6_re_regar = sp.xtregar(cig, "lnc", ["lnp", "lny", "lnpmin"], "state", "year", method="re")
 sec9_6_fe_dk = sp.panel(cig, f3, entity="state", time="year", method="fe", **dk)
 print(pd.DataFrame({"FE": sec9_6_fe.params, "FE DK se": sec9_6_fe_dk.std_errors,
@@ -203,10 +208,3 @@ for s, g in cig.groupby("state"):
 print(pd.DataFrame({int(s): globals()[f"sec9_7_state{int(s)}"].params for s in cig.state.unique()}).T.round(3))
 
 # %%
-PARITY_NOTES = {
-    "sec9_5_pcse_ar1": "StatsPAI difference: xtpcse bounds each panel's AR(1) coefficient to [-1, 1] before "
-                       "averaging them (one panel has 1.0996); sp.xtpcse averages the unbounded ones, "
-                       "rho 0.95815 against Stata's 0.94820, so the Prais-Winsten estimates move by 2%",
-    "sec9_6_fe_regar": "slopes and their standard errors identical; the constant is identical but its "
-                       "standard error is not xtregar's (0.658 against 0.0362, which is computed as for xtreg, fe)",
-}

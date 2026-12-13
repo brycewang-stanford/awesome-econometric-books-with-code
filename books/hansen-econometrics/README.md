@@ -10,7 +10,7 @@ Every chapter with a Stata program in the author's
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata: 753 of 758 results identical, 4 within 1e-2, 1 differs.**
+**Parity with Stata (StatsPAI 1.51.1): 753 of 758 results identical, 4 within 1e-2, 1 differs.**
 Compared: coefficients, standard errors, N, test statistics, information
 criteria, unit-root and cointegration statistics, VAR impulse responses and
 variance decompositions, principal components and factor loadings. Full

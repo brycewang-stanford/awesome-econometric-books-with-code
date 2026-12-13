@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**134 ✅ · 2 ⚠️ · 6 ❌**
+**142 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch03_selection_scenarios
 
@@ -158,7 +158,7 @@ relative differences over the terms of the example (constant included).
 | `sec8_4_1_sate` | scalar | 1 | 6.5e-08 |  |  | ✅ |  |
 | `sec8_4_1_satt` | scalar | 1 | 3.9e-08 |  |  | ✅ |  |
 | `sec8_4_1_satc` | scalar | 1 | 5.8e-08 |  |  | ✅ |  |
-| `sec8_4_2_mi_nn` | Fit | 42 | 5.4e-04 | 6.4e-05 |  | ⚠️ | StatsPAI difference: 41 of 42 pooled effects agree to 1e-6; hi_g5int differs by 5e-4 because 2 of its 50 imputations differ (no. 15: 0.009069 against Stata's 0.010058; no. 37). There the controls used as matches are exactly collinear (rank 16 of 17) in the bias-adjustment regression; Stata omits a covariate, StatsPAI solves the regression without dropping one |
+| `sec8_4_2_mi_nn` | Fit | 42 | 1.0e-13 | 1.7e-14 |  | ✅ |  |
 | `sec8_4_2_n` | Fit | 42 | 0 | 0 |  | ✅ |  |
 
 ## ch09_kernel_matching_did
@@ -166,15 +166,15 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec9_4_1_logit` | EconometricResults | 29 | 5.0e-06 | 6.1e-08 | 1407 | ✅ |  |
-| `sec9_4_1_bw06` | Fit | 3 | 1.5e-06 | 5.2e-02 |  | ❌ | StatsPAI problem: as for bw .01 |
-| `sec9_4_1_bw01` | Fit | 3 | 1.6e-05 | 9.2e-02 |  | ❌ | StatsPAI problem: the ATT matches; the bootstrap SE differs: in some resamples the kernel window of a treated case holds one control drawn several times (rows at the same score); psmatch2's lpoly returns that control's outcome, sp.psmatch2(llr_stata_compat=True) leaves the treated case out, so those resamples give another ATT |
-| `sec9_4_1_bw05` | Fit | 3 | 7.0e-07 | 3.2e-02 |  | ❌ | StatsPAI problem: as for bw .01 |
+| `sec9_4_1_bw06` | Fit | 3 | 1.5e-06 | 8.5e-08 |  | ✅ |  |
+| `sec9_4_1_bw01` | Fit | 3 | 1.6e-05 | 3.5e-07 |  | ✅ |  |
+| `sec9_4_1_bw05` | Fit | 3 | 7.0e-07 | 1.9e-07 |  | ✅ |  |
 | `sec9_4_1_bw8` | Fit | 3 | 4.7e-08 | 1.3e-08 |  | ✅ |  |
-| `sec9_4_1_trim2` | Fit | 3 | 1.1e-06 | 3.7e-02 |  | ❌ | StatsPAI problem: as for bw .01 (bandwidth .06) |
-| `sec9_4_1_trim5` | Fit | 3 | 6.2e-07 | 2.3e-02 |  | ❌ | StatsPAI problem: as for bw .01 (bandwidth .06) |
-| `sec9_4_1_trim10` | Fit | 3 | 1.5e-07 | 9.9e-03 |  | ⚠️ | StatsPAI problem: as for bw .01 (bandwidth .06) |
+| `sec9_4_1_trim2` | Fit | 3 | 1.1e-06 | 9.6e-08 |  | ✅ |  |
+| `sec9_4_1_trim5` | Fit | 3 | 6.2e-07 | 1.3e-07 |  | ✅ |  |
+| `sec9_4_1_trim10` | Fit | 3 | 1.5e-07 | 1.2e-07 |  | ✅ |  |
 | `sec9_4_2_logit` | EconometricResults | 7 | 1.4e-08 | 3.2e-08 | 606 | ✅ |  |
-| `sec9_4_2_llr` | Fit | 1 | 2.4e-08 | 1.5e-01 |  | ❌ | StatsPAI problem: as in 9.4.1 (the ATT matches; the bootstrap SE differs: in some resamples the kernel window of a treated case holds one control drawn several times (rows at the same score); psmatch2's lpoly returns that control's outcome, sp.psmatch2(llr_stata_compat=True) leaves the treated case out, so those resamples give another ATT; resample 50: -8.657 against -11.303) |
+| `sec9_4_2_llr` | Fit | 1 | 2.4e-08 | 3.5e-09 |  | ✅ |  |
 
 ## ch10_dose_gps
 

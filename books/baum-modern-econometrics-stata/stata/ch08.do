@@ -1,8 +1,8 @@
 * Baum, IMEUS 2e, Chapter 8 -- instrumental-variables estimators (author's ch8.do).
 * Numbered ex8_1, ex8_2, ... in the order of the do-file. Uses ivreg2, ivreg2h
 * and ivhettest (Baum, Schaffer, Stillman; SSC).
-* Uses actest (Baum, Schaffer; SSC) for the Cumby-Huizinga test. Not compared:
-* actest with a HAC covariance; cfregress (Stata 19) is replaced by its two steps.
+* Uses actest (Baum, Schaffer; SSC) for the Cumby-Huizinga test. cfregress
+* (Stata 19) is replaced by its two steps.
 clear all
 do bm_setup.do
 parity_open ch08
@@ -54,6 +54,8 @@ pex ex8_11
 pnum ex8_11_stats j e(j) jdf e(jdf)
 actest, lags(8)
 pnum ex8_11_ac chi2 r(chi2) df r(df)
+actest, lags(8) robust bw(4) kernel(bartlett)
+pnum ex8_11_ac_hac chi2 r(chi2) df r(df)
 
 use "$im/griliches", clear
 ivreg2 lw s expr tenure rns smsa i.year (iq = age mrt), ffirst redundant(mrt)

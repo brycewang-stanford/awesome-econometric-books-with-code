@@ -75,11 +75,11 @@ for tag, h, degree in [("llcv", h_cv, 1), ("ll243", 243.0, 1), ("lc243", 243.0, 
 # ```
 # Stata's cross-validation chooses 3 knots; `sp.series` chooses none (a plain
 # cubic), so the number of knots is compared on its own and the fit is
-# computed with Stata's 3 knots, placed at the quartiles.
+# computed with Stata's 3 knots, placed by Stata's rule (`knots="pctile"`).
 
 # %%
 sec27_4_series_knots = float(sp.series("earnings ~ 1", d, "hours", basis="spline").model_info["order"])
-ser = sp.series("earnings ~ 1", d, "hours", basis="spline", order=3, grid=np.array([1000.0, 2000.0, 3000.0]))
+ser = sp.series("earnings ~ 1", d, "hours", basis="spline", order=3, knots="pctile", grid=np.array([1000.0, 2000.0, 3000.0]))
 sec27_4_series_fit = summ(pd.DataFrame({"yhatnpseries": ser.fitted_values()}), ["yhatnpseries"])
 fn = ser.model_info["function"]
 sec27_4_series_at = Fit(pd.Series(fn.fit.to_numpy(), index=["m1", "m2", "m3"]),
@@ -108,9 +108,4 @@ PARITY_NOTES = {
     "sec27_4_series_knots": "sp.series evaluates 0 to 8 knots and the leave-one-out criterion is lowest at 0 "
                             "(a cubic polynomial; mean 3.735e8); Stata's search stops at 3 knots (3.76e8, "
                             "the value sp.series also gives for 3 knots)",
-    "sec27_4_series_fit": "the same 3-knot cubic spline; the fitted values agree to 2e-3 (the largest gap at "
-                          "the minimum): Stata does not report where it puts the knots, sp.series puts them "
-                          "at the quartiles",
-    "sec27_4_series_at": "see sec27_4_series_fit: margins at 1,000-3,000 hours agree to 6e-4, their standard "
-                         "errors to 1e-3",
 }

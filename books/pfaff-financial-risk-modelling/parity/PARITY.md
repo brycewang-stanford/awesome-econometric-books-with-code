@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**65 ✅ · 6 ⚠️ · 1 ❌**
+**66 ✅ · 5 ⚠️ · 1 ❌**
 
 ## ch03_financial_data
 
@@ -49,7 +49,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_1_tgarch` | Fit | 5 | 2.1e-05 | 8.2e-05 | 4002 | ✅ |  |
+| `ex8_1_tgarch` | Fit | 5 | 2.1e-05 | 6.2e-06 | 4002 | ✅ |  |
 | `ex8_1_es` | Fit | 3 | 2.1e-06 | 0 |  | ✅ |  |
 | `ex8_1_roll_sigma` | Fit | 13 | 4.8e-06 | 0 |  | ✅ |  |
 | `ex8_1_roll_nu` | Fit | 13 | 3.1e-04 | 0 |  | ⚠️ | window 3001: the likelihood is almost flat in the degrees of freedom (nu = 89.760 in StatsPAI, 89.789 in Stata, log likelihood -1270.60299629 in both to 8 decimals); both optimisers stop on the same plateau |
@@ -59,10 +59,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex9_1_garch_dax` | Fit | 5 | 1.4e-05 | 3.0e-05 | 1859 | ✅ |  |
-| `ex9_1_garch_smi` | Fit | 5 | 1.8e-05 | 1.5e-05 | 1859 | ✅ |  |
-| `ex9_1_garch_cac` | Fit | 5 | 1.1e-04 | 1.8e-04 | 1859 | ⚠️ | the same maximum: log likelihood -2752.5164541568 in StatsPAI, -2752.5164541708 in Stata; the likelihood is flat in the GARCH terms, so the two optimisers stop 1e-4 apart |
-| `ex9_1_garch_ftse` | Fit | 5 | 1.8e-05 | 4.0e-04 | 1859 | ⚠️ | the same maximum: log likelihood -2109.3449450624 in StatsPAI, -2109.3449450630 in Stata; the t degrees of freedom are poorly determined, and the standard errors differ in the fourth decimal |
+| `ex9_1_garch_dax` | Fit | 5 | 1.4e-05 | 4.6e-06 | 1859 | ✅ |  |
+| `ex9_1_garch_smi` | Fit | 5 | 1.8e-05 | 8.4e-06 | 1859 | ✅ |  |
+| `ex9_1_garch_cac` | Fit | 5 | 1.1e-04 | 9.4e-05 | 1859 | ⚠️ | the same maximum: log likelihood -2752.5164541568 in StatsPAI, -2752.5164541708 in Stata; the likelihood is flat in the GARCH terms, so the two optimisers stop 1e-4 apart |
+| `ex9_1_garch_ftse` | Fit | 5 | 1.8e-05 | 1.6e-05 | 1859 | ✅ |  |
 | `ex9_1_fcst` | Fit | 8 | 3.9e-06 | 0 |  | ✅ |  |
 | `ex9_1_resid` | Fit | 20 | 1.0e-05 | 0 |  | ✅ |  |
 | `ex9_2_tau` | Fit | 2 | 0 | 0 |  | ✅ |  |
@@ -109,12 +109,12 @@ relative differences over the terms of the example (constant included).
 | `ex13_2_se` | Fit | 108 | 7.9e-15 | 0 |  | ✅ |  |
 | `ex13_2_re` | Fit | 108 | 6.8e-13 | 0 |  | ✅ |  |
 | `ex13_11_garch_aud` | Fit | 4 | 5.9e-05 | 4.0e-05 | 520 | ✅ |  |
-| `ex13_11_garch_cad` | Fit | 4 | 6.3e-05 | 2.5e-05 | 520 | ✅ |  |
+| `ex13_11_garch_cad` | Fit | 4 | 6.3e-05 | 2.4e-05 | 520 | ✅ |  |
 | `ex13_11_garch_chf` | Fit | 4 | 4.5e-06 | 2.1e-06 | 520 | ✅ |  |
-| `ex13_11_garch_gbp` | Fit | 4 | 1.6e-05 | 5.3e-06 | 520 | ✅ |  |
+| `ex13_11_garch_gbp` | Fit | 4 | 1.6e-05 | 5.4e-06 | 520 | ✅ |  |
 | `ex13_11_garch_hkd` | Fit | 4 | 9.9e-06 | 6.9e-06 | 520 | ✅ |  |
 | `ex13_11_garch_jpy` | Fit | 4 | 2.4e-05 | 9.2e-06 | 520 | ✅ |  |
-| `ex13_11_garch_usd` | Fit | 4 | 6.4e-06 | 5.4e-06 | 520 | ✅ |  |
+| `ex13_11_garch_usd` | Fit | 4 | 6.4e-06 | 5.5e-06 | 520 | ✅ |  |
 | `ex13_11_fcst` | Fit | 7 | 1.1e-05 | 0 |  | ✅ |  |
 | `ex13_14_weekly` | Fit | 19 | 2.8e-16 | 0 |  | ✅ |  |
 | `ex13_15_arima` | Fit | 48 | 5.4e+00 | 0 |  | ❌ | 40 of 48 forecasts agree. StatsPAI difference in 5 windows (HSI_201, SP500_251, GDAX_251, SP500_301, SP500_351): sp.arima stops at a lower local maximum of the ARIMA(1,1,1) likelihood (by 0.13-0.88 log-likelihood units) than Stata's multi-start search, which finds one near phi = -theta, with abs(phi) 0.95-0.997; R's arima stops low too. In 3 windows (HSI_51, FTSE100_301, CAC40_351) Stata's best point has theta = 1 (MA unit root), outside the invertible region sp.arima and R keep to |

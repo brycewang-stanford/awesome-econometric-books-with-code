@@ -140,17 +140,15 @@ sec26_8_sarar_durbin = spat(sar, ("ln_population", "poverty", "const", "W_ln_pop
 # ```stata
 # spivregress hrate ln_population (poverty=gini), gs2sls dvarlag(W) heteroskedastic
 # ```
-# `sp.spatial_iv` is spatial 2SLS with W·y as a regressor. It instruments
-# with the spatial lags WX and W²X of the exogenous regressors only;
-# `spivregress` also uses the lags of the excluded instrument (gini) and, as
-# W is not row-normalized, of the constant. Those four columns are passed as
-# extra instruments, so both use the same instrument set.
+# `sp.spatial_iv` is spatial 2SLS with W·y as a regressor. By default it
+# instruments with the spatial lags WX and W²X of the exogenous regressors;
+# `lag_instruments=True` adds the lags of the excluded instrument (gini) and
+# `lag_constant=True` those of the constant (W is not row-normalized), which
+# is the instrument set of `spivregress`.
 
 # %%
-for k, v in [("one", one), ("gini", d.gini)]:
-    d[f"W1{k}"], d[f"W2{k}"] = W @ v, W @ (W @ v)
 spiv = sp.spatial_iv(d, "hrate", endog=["poverty"], exog=["ln_population"], W=W,
-                     instruments=["gini", "W1gini", "W2gini", "W1one", "W2one"])
+                     instruments=["gini"], lag_instruments=True, lag_constant=True)
 print(spiv.summary())
 c = spiv.coefficients.set_index("variable")
 src_iv = ["poverty", "ln_population", "(Intercept)", "rho (WY)"]

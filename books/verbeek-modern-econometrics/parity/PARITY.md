@@ -106,9 +106,9 @@ relative differences over the terms of the example (constant included).
 | `ex7_6_poisson` | EconometricResults | 9 | 1.1e-11 | 7.4e-12 | 181 | ✅ |  |
 | `ex7_6_poisson_rob` | EconometricResults | 9 | 1.1e-11 | 6.3e-12 | 181 | ✅ |  |
 | `ex7_6_nb2` | EconometricResults | 9 | 2.4e-09 | 9.7e-11 | 181 | ✅ |  |
-| `ex7_6_nb1` | EconometricResults | 9 | 3.4e-08 | 7.2e-09 | 181 | ✅ |  |
+| `ex7_6_nb1` | EconometricResults | 9 | 3.4e-08 | 7.1e-09 | 181 | ✅ |  |
 | `ex7_6_nb2_lnalpha` | Fit | 1 | 2.8e-10 | 1.9e-11 |  | ✅ |  |
-| `ex7_6_nb1_lndelta` | Fit | 1 | 5.7e-10 | 1.1e-09 |  | ✅ |  |
+| `ex7_6_nb1_lndelta` | Fit | 1 | 5.7e-10 | 7.6e-10 |  | ✅ |  |
 | `ex7_9_alc` | LimitedDepResult | 8 | 4.9e-07 | 4.1e-08 | 2724 | ✅ |  |
 | `ex7_9_tob` | LimitedDepResult | 8 | 1.3e-05 | 2.3e-08 | 2724 | ✅ |  |
 | `ex7_10_alc_ols` | EconometricResults | 8 | 7.8e-07 | 3.0e-08 | 2258 | ✅ |  |
@@ -135,9 +135,9 @@ relative differences over the terms of the example (constant included).
 | `ex8_9_r12` | EconometricResults | 2 | 2.4e-15 | 8.4e-16 | 254 | ✅ |  |
 | `ex8_9_r60` | EconometricResults | 2 | 5.3e-16 | 8.7e-16 | 254 | ✅ |  |
 | `ex8_6_arch6` | Fit | 8 | 1.6e-06 | 1.7e-06 | 1866 | ✅ |  |
-| `ex8_6_garch` | Fit | 4 | 4.4e-06 | 4.1e-06 | 1866 | ✅ |  |
-| `ex8_7_garch_t` | Fit | 5 | 8.9e-06 | 1.0e-05 | 1866 | ✅ |  |
-| `ex8_7_egarch` | Fit | 5 | 5.2e-04 | 8.5e-05 | 1866 | ⚠️ | the EGARCH likelihood is flat at its maximum: StatsPAI's log likelihood -2065.1259299 is 7e-7 above Stata's -2065.1259306 (Stata's Newton-Raphson backs up for ever with nrtolerance(1e-7) and stops at 1e-5); estimates differ by up to 5e-4 (relative), standard errors by 9e-5 |
+| `ex8_6_garch` | Fit | 4 | 4.4e-06 | 4.2e-06 | 1866 | ✅ |  |
+| `ex8_7_garch_t` | Fit | 5 | 8.9e-06 | 3.6e-06 | 1866 | ✅ |  |
+| `ex8_7_egarch` | Fit | 5 | 5.2e-04 | 8.1e-05 | 1866 | ⚠️ | the EGARCH likelihood is flat at its maximum: StatsPAI's log likelihood -2065.1259299 is 7e-7 above Stata's -2065.1259306 (Stata's Newton-Raphson backs up for ever with nrtolerance(1e-7) and stops at 1e-5); estimates differ by up to 5e-4 (relative), standard errors by 9e-5 |
 
 ## ch09_multivariate_time_series
 

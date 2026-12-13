@@ -19,8 +19,9 @@
 # The book's `doubly_robust` function — a logit propensity score, one OLS
 # outcome model per treatment arm, and the augmented IPW formula — is
 # `sp.aipw(..., cross_fit=False, trim=0)`, and Stata's
-# `teffects aipw (y x) (t x, logit)`. `sp.aipw` also reports the
-# influence-function standard error, which the book replaces by a bootstrap.
+# `teffects aipw (y x) (t x, logit)`. With `se_method="sandwich"` `sp.aipw`
+# also reports Stata's M-estimation standard error (the default is the
+# influence-function one, 2e-4 apart here); the book uses a bootstrap.
 #
 # Original code for this chapter:
 # [`12-Doubly-Robust-Estimation.ipynb`](original/causal-inference-for-the-brave-and-true/12-Doubly-Robust-Estimation.ipynb)
@@ -32,12 +33,6 @@ import pandas as pd
 import statspai as sp
 from fb_data import read, save_sim
 from fbfit import effect, scalars
-
-PARITY_NOTES = {
-    "ex12_1": "same estimate; the standard error differs by 2e-4 (relative): sp.aipw uses the "
-              "influence function with the nuisance models taken as known, teffects aipw the "
-              "M-estimation (GMM) variance that accounts for fitting them",
-}
 
 # %%
 data = read("learning_mindset.csv")
@@ -62,18 +57,17 @@ X = [c for c in data_with_categ.columns if c not in ("schoolid", T, Y)]
 # ```
 
 # %%
-dr = sp.aipw(data_with_categ, Y, T, X, cross_fit=False, trim=0)
+dr = sp.aipw(data_with_categ, Y, T, X, cross_fit=False, trim=0, se_method="sandwich")
 print(dr.summary())
 ex12_1 = effect(dr)
 
 # %% [markdown]
 # The book bootstraps the estimate 1,000 times for a 95% interval. The
-# bootstrap draws of Stata and NumPy differ, so here the influence-function
-# interval of `sp.aipw` (Stata's `teffects aipw` standard error) is the one
-# compared.
+# bootstrap draws of Stata and NumPy differ, so here the analytic interval
+# (the standard error of Stata's `teffects aipw`) is the one compared.
 
 # %%
-print("ATE 95% CI (influence function):", dr.ci)
+print("ATE 95% CI (sandwich):", dr.ci)
 
 # %% [markdown]
 # ## Keeping the doubly robust estimator honest

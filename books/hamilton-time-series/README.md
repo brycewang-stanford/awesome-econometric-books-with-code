@@ -9,8 +9,7 @@ The book's examples that RcompHam94, its R companion, reproduces are re-run
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 111 of 112 results identical, 1 within 1e-3 (a robust
-ARCH standard error).** Full report:
+**Parity with Stata (StatsPAI 1.51.1): all 112 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -39,16 +38,8 @@ ch14_gmm.py` before `stata/ch14.do` (it writes the simulated draws).
 | 17 | [Unit roots: Dickey–Fuller and Phillips–Perron tests](ch17_unit_roots.py) (p. 489) | [ipynb](notebooks/ch17_unit_roots.ipynb) | [do](stata/ch17.do) | 22/22 ✅ |
 | 19 | [Cointegration: PPP, consumption and income, dynamic OLS](ch19_cointegration.py) (p. 582) | [ipynb](notebooks/ch19_cointegration.ipynb) | [do](stata/ch19.do) | 31/31 ✅ |
 | 20 | [Johansen's test and restrictions on the cointegrating vector](ch20_johansen.py) (p. 647) | [ipynb](notebooks/ch20_johansen.ipynb) | [do](stata/ch20.do) | 8/8 ✅ |
-| 21 | [ARCH: the federal funds rate](ch21_arch.py) (p. 660) | [ipynb](notebooks/ch21_arch.ipynb) | [do](stata/ch21.do) | 12 ✅ · 1 ⚠️ |
+| 21 | [ARCH: the federal funds rate](ch21_arch.py) (p. 660) | [ipynb](notebooks/ch21_arch.ipynb) | [do](stata/ch21.do) | 13/13 ✅ |
 | 22 | [Markov switching in GNP growth](ch22_markov_switching.py) (p. 697) | [ipynb](notebooks/ch22_markov_switching.ipynb) | [do](stata/ch22.do) | 5/5 ✅ |
-
-What the differences are:
-
-- ⚠️ `ex21_660_arch2_reg_robust`: the ARCH(2) model with the regression mean
-  (`arch y L.y, arch(1/2)`): estimates and log likelihood agree to 2e-7, the
-  observed-information standard errors to 5e-5, but the robust standard
-  errors of the two mean coefficients differ by 1.2e-4. Not traced further;
-  the AR(1)-disturbance form agrees to 3e-5.
 
 Also worth knowing: the ARCH(2) maximum of the federal funds rate has
 α₁ + α₂ > 1, so Chapter 21 fits it with `sp.garch(...,

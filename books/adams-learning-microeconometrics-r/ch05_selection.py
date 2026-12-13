@@ -48,9 +48,9 @@ rng = np.random.default_rng(50505)
 
 def heck(res, x, z):
     """Outcome and selection equations of an ML Heckman fit, Stata's term names."""
-    out = Fit(res.params[x + ["const"]], res.std_errors[x + ["const"]])
-    sel_terms = [f"select:{v}" for v in z + ["const"]]
-    sel = Fit(res.params[sel_terms].set_axis(z + ["const"]), res.std_errors[sel_terms].set_axis(z + ["const"]))
+    out = Fit(res.params[x + ["Intercept"]], res.std_errors[x + ["Intercept"]])
+    sel_terms = [f"select:{v}" for v in z + ["Intercept"]]
+    sel = Fit(res.params[sel_terms].set_axis(z + ["Intercept"]), res.std_errors[sel_terms].set_axis(z + ["Intercept"]))
     aux = scalars(rho_ml=res.params["rho"], sig_ml=res.params["sigma"])
     return out, sel, aux
 

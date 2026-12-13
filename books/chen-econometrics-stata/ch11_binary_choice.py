@@ -24,12 +24,13 @@
 #   `weights="freq", weights_as="frequency"`: Stata's `[fweight=freq]`,
 #   robust standard errors and N = 2,201 included; `sp.margins` uses the
 #   weights.
-# * `sp.pwcorr` has no weights, `sp.estat(..., "classification")` refuses
-#   a weighted fit, and a weighted `sp.sumstats` does not summarize the
-#   weight variable itself. A frequency weight means "this row stands for
-#   `freq` identical observations", so for these the data are expanded
-#   to the 2,201 passengers (`expand freq` in Stata), which gives exactly
-#   the `[fweight=]` numbers.
+# * `sp.estat(..., "classification")` of such a fit counts every row
+#   `freq` times, as `estat clas` does.
+# * `sp.pwcorr` has no weights and a weighted `sp.sumstats` does not
+#   summarize the weight variable itself. A frequency weight means "this row
+#   stands for `freq` identical observations", so for these the data are
+#   expanded to the 2,201 passengers (`expand freq` in Stata), which gives
+#   exactly the `[fweight=]` numbers.
 #
 # Original code for this chapter: [`Chapter_11.do`](original/Chapter_11.do)
 # ([sources and licence](original/README.md)).
@@ -107,9 +108,6 @@ print(lo.round(4))
 # list prob survive freq if class1==1 & child==0 & female==1
 # list prob survive freq if class3==1 & child==0 & female==0
 # ```
-# `sp.estat(..., "classification")` refuses a weighted fit, so the table is
-# computed from the same logit fitted on the expanded data (identical
-# coefficients).
 
 # %%
 sec11_9_logit_ame = mg(sp.margins(sec11_9_logit, d))
@@ -123,7 +121,7 @@ def clas(result) -> Fit:
                    spec=100 * c["specificity"], ppv=100 * c["ppv"], npv=100 * c["npv"])
 
 
-sec11_9_logit_clas = clas(sp.logit(f, data=dx))
+sec11_9_logit_clas = clas(sec11_9_logit)
 print(sec11_9_logit_clas.params.round(2))
 
 d["prob"] = f32(sec11_9_logit.predict(d))      # predict creates a float variable
@@ -147,7 +145,7 @@ sec11_9_probit = sp.probit(f, data=d, **fw)
 mi = sec11_9_probit.model_info
 sec11_9_probit_fit = scalars(ll=mi["ll"], r2_p=mi["pseudo_r2"], chi2=mi["lr_chi2"])
 sec11_9_probit_ame = mg(sp.margins(sec11_9_probit, d))
-sec11_9_probit_clas = clas(sp.probit(f, data=dx))
+sec11_9_probit_clas = clas(sec11_9_probit)
 d["prob1"] = f32(sec11_9_probit.predict(d))
 c = sp.pwcorr(d.loc[d.index.repeat(d.freq.astype(int))], vars=["prob", "prob1"], output="dataframe", stars=False)
 sec11_9_corr = float(c.loc["prob", "prob1"])

@@ -26,7 +26,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex3_2` | Fit | 4 | 6.5e-07 | 0 |  | ✅ |  |
+| `ex3_2` | Fit | 4 | 6.6e-07 | 0 |  | ✅ |  |
 | `ex3_2_pred` | Fit | 4 | 3.9e-09 | 0 |  | ✅ |  |
 | `ex3_3` | BayesRegressResult | 10 | 1.7e-11 | 9.0e-12 | 1946 | ✅ |  |
 | `ex3_3_lml` | Fit | 21 | 1.7e-08 | 0 |  | ✅ |  |

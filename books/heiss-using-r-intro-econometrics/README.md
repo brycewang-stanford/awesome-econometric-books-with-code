@@ -13,7 +13,7 @@ produces a number is redone in Python with
 against Stata 18, one number at a time. The Python edition of the same book
 is in [`../heiss-using-python-intro-econometrics`](../heiss-using-python-intro-econometrics/).
 
-**Parity with Stata: all 275 results identical (✅ ≤ 1e-4 relative).**
+**Parity with Stata (StatsPAI 1.51.1): all 275 results identical (✅ ≤ 1e-4 relative).**
 The comparisons cover:
 
 - coefficients, standard errors (classical, HC0, HC3, Newey–West, clustered) and N;

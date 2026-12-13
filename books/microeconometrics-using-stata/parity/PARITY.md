@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference). A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise.
 
-**929 ✅ · 17 ⚠️ · 15 ❌ · 1 🎲**
+**937 ✅ · 13 ⚠️ · 11 ❌ · 1 🎲**
 
 ## ch03_linear_regression
 
@@ -27,9 +27,9 @@ relative differences over the terms of the example (constant included).
 | `sec3_6_ttest_unequal` | scalar | 1 | 1.8e-16 |  |  | ✅ |  |
 | `sec3_6_diff` | EconometricResults | 2 | 8.7e-15 | 5.7e-15 | 3064 | ✅ |  |
 | `sec3_7_dfits` | Fit | 7 | 2.2e-16 | 0 |  | ✅ |  |
-| `sec3_7_rreg` | EconometricResults | 8 | 2.3e-14 | 2.4e-04 | 2955 | ⚠️ | coefficients identical; standard errors 2e-4 apart: sp.rreg approximates rreg's pseudovalue variance (StatsPAI documents agreement to about 2e-3) |
+| `sec3_7_rreg` | EconometricResults | 8 | 2.3e-14 | 2.4e-14 | 2955 | ✅ |  |
 | `sec3_7_qreg` | QuantileRegressionResult | 8 | 4.0e-14 | 6.3e-13 | 2955 | ✅ |  |
-| `sec3_7_rreg_level` | EconometricResults | 8 | 2.0e-05 | 3.4e-02 | 2955 | ❌ | coefficients agree to 2e-5 (rreg's weight tolerance 0.01); every standard error is 3.4% below Stata's (suppins 111.26 against 115.18), one common factor: sp.rreg's variance formula is not Stata's on these heavy-tailed levels |
+| `sec3_7_rreg_level` | EconometricResults | 8 | 1.6e-12 | 3.8e-14 | 2955 | ✅ |  |
 | `sec3_7_ovtest` | scalar | 1 | 2.8e-08 |  |  | ✅ |  |
 | `sec3_7_hettest_fitted` | scalar | 1 | 8.0e-14 |  |  | ✅ |  |
 | `sec3_7_hettest_x` | scalar | 1 | 2.1e-14 |  |  | ✅ |  |
@@ -83,7 +83,7 @@ relative differences over the terms of the example (constant included).
 | `sec4_8_badiff` | scalar | 1 | 1.2e-09 |  |  | ✅ |  |
 | `sec4_8_diff` | EconometricResults | 2 | 2.5e-15 | 3.6e-15 | 2675 | ✅ |  |
 | `sec4_8_did` | EconometricResults | 4 | 8.1e-14 | 2.6e-14 | 5350 | ✅ |  |
-| `sec4_8_did_x` | EconometricResults | 19 | 1.0e-11 | 3.0e-12 | 5350 | ✅ |  |
+| `sec4_8_did_x` | EconometricResults | 19 | 1.0e-11 | 2.9e-12 | 5350 | ✅ |  |
 | `sec4_8_xtdid` | scalar | 1 | 9.8e-16 |  |  | ✅ |  |
 | `sec4_8_xtdid_se` | scalar | 1 | 1.8e-16 |  |  | ✅ |  |
 
@@ -125,7 +125,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_4_cluster_commune` | EconometricResults | 3 | 2.5e-12 | 2.1e-13 | 27753 | ✅ |  |
 | `sec6_4_rho_x` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec6_4_rho_u` | scalar | 1 | 1.7e-15 |  |  | ✅ |  |
-| `sec6_4_twoway` | EconometricResults | 3 | 2.5e-12 | 5.3e-03 | 27753 | ⚠️ | two-way clustering: vcemway's default gives each of the three terms its own G/(G-1); sp.regress uses G_min/(G_min-1) on all of them, which is vcemway's vmcfactor(minimum) (sec6_4_twoway_min, identical); sp.regress has no option for the per-term factor (sp.suest has cluster_df='per_term') |
+| `sec6_4_twoway` | EconometricResults | 3 | 2.5e-12 | 9.5e-13 | 27753 | ✅ |  |
 | `sec6_4_twoway_min` | EconometricResults | 3 | 2.5e-12 | 9.8e-13 | 27753 | ✅ |  |
 | `sec6_5_pa` | EconometricResults | 3 | 1.0e-05 | 9.1e-05 | 27753 | ✅ |  |
 | `sec6_5_re` | PanelResults | 3 | 5.7e-13 | 1.6e-13 | 27753 | ✅ |  |
@@ -311,8 +311,8 @@ relative differences over the terms of the example (constant included).
 | `sec8_3_ac1_year6` | scalar | 1 | 2.5e-16 |  |  | ✅ |  |
 | `sec8_3_ac1_year7` | scalar | 1 | 8.7e-16 |  |  | ✅ |  |
 | `sec8_5_fe_cluster` | PanelResults | 3 | 3.9e-14 | 3.9e-14 | 4165 | ✅ |  |
-| `sec8_5_lsdv` | Fit | 4 | 5.1e-12 | 2.2e-12 | 4165 | ✅ |  |
-| `sec8_5_areg` | Fit | 3 | 1.9e-13 | 3.9e-14 | 4165 | ✅ |  |
+| `sec8_5_lsdv` | Fit | 4 | 5.1e-12 | 2.6e-12 | 4165 | ✅ |  |
+| `sec8_5_areg` | Fit | 3 | 1.9e-13 | 2.8e-14 | 4165 | ✅ |  |
 | `sec8_5_twoway` | Fit | 2 | 4.1e-15 | 3.3e-13 | 4165 | ✅ |  |
 | `sec8_6_be` | Fit | 5 | 9.8e-14 | 1.6e-13 | 4165 | ✅ |  |
 | `sec8_6_re_cluster` | PanelResults | 5 | 8.4e-12 | 1.2e-12 | 4165 | ✅ |  |
@@ -349,7 +349,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec9_2_xtivreg` | Fit | 3 | 8.2e-13 | 8.2e-13 | 4165 | ✅ |  |
-| `sec9_3_ht` | EconometricResults | 13 | 1.5e-12 | 3.6e-12 | 4165 | ✅ |  |
+| `sec9_3_ht` | EconometricResults | 13 | 8.7e-13 | 3.8e-12 | 4165 | ✅ |  |
 | `sec9_4_ab1` | Fit | 2 | 1.1e-12 | 2.2e-12 | 2380 | ✅ |  |
 | `sec9_4_ab2` | Fit | 2 | 1.1e-12 | 6.6e-13 | 2380 | ✅ |  |
 | `sec9_4_ab_max1` | Fit | 2 | 4.6e-11 | 3.8e-11 | 2380 | ✅ |  |
@@ -364,13 +364,13 @@ relative differences over the terms of the example (constant included).
 | `sec9_5_ols_iid` | EconometricResults | 5 | 7.5e-14 | 5.2e-12 | 300 | ✅ |  |
 | `sec9_5_ols_dk` | PanelResults | 5 | 1.9e-10 | 5.0e-11 | 300 | ✅ |  |
 | `sec9_5_pcse_cor` | EconometricResults | 5 | 2.2e-11 | 1.1e-11 | 300 | ✅ |  |
-| `sec9_5_pcse_ar1` | EconometricResults | 5 | 2.3e-02 | 2.7e-02 | 300 | ❌ | StatsPAI difference: xtpcse bounds each panel's AR(1) coefficient to [-1, 1] before averaging them (one panel has 1.0996); sp.xtpcse averages the unbounded ones, rho 0.95815 against Stata's 0.94820, so the Prais-Winsten estimates move by 2% |
+| `sec9_5_pcse_ar1` | EconometricResults | 5 | 3.0e-12 | 4.4e-13 | 300 | ✅ |  |
 | `sec9_5_fgls_ar1` | EconometricResults | 5 | 3.0e-12 | 3.4e-13 | 300 | ✅ |  |
 | `sec9_5_fgls_car` | EconometricResults | 5 | 4.3e-12 | 4.6e-13 | 300 | ✅ |  |
 | `sec9_6_ols_dk` | PanelResults | 4 | 1.8e-11 | 1.5e-11 | 300 | ✅ |  |
 | `sec9_6_fe` | PanelResults | 3 | 1.2e-15 | 1.5e-15 | 300 | ✅ |  |
 | `sec9_6_re` | PanelResults | 4 | 3.2e-13 | 4.9e-14 | 300 | ✅ |  |
-| `sec9_6_fe_regar` | EconometricResults | 4 | 2.1e-06 | 1.7e+01 | 290 | ❌ | slopes and their standard errors identical; the constant is identical but its standard error is not xtregar's (0.658 against 0.0362, which is computed as for xtreg, fe) |
+| `sec9_6_fe_regar` | Fit | 4 | 2.1e-06 | 4.3e-08 | 290 | ✅ |  |
 | `sec9_6_re_regar` | EconometricResults | 4 | 1.3e-05 | 5.6e-08 | 300 | ✅ |  |
 | `sec9_6_fe_dk` | PanelResults | 3 | 4.2e-11 | 1.3e-11 | 300 | ✅ |  |
 | `sec9_7_state1` | EconometricResults | 5 | 1.3e-11 | 8.1e-14 | 30 | ✅ |  |
@@ -426,7 +426,7 @@ relative differences over the terms of the example (constant included).
 | `sec11_4_nbreg` | EconometricResults | 5 | 1.0e-09 | 1.6e-10 | 4412 | ✅ |  |
 | `sec11_4_lr` | scalar | 1 | 4.5e-15 |  |  | ✅ |  |
 | `sec11_4_wald` | scalar | 1 | 3.3e-10 |  |  | ✅ |  |
-| `sec11_4_lr_alpha` | scalar | 1 | 1.5e-15 |  |  | ✅ |  |
+| `sec11_4_lr_alpha` | scalar | 1 | 1.7e-15 |  |  | ✅ |  |
 | `sec11_6_p1` | scalar | 1 | 8.7e-08 |  |  | ✅ |  |
 | `sec11_6_bonf1` | scalar | 1 | 8.7e-08 |  |  | ✅ |  |
 | `sec11_6_sidak1` | scalar | 1 | 8.7e-08 |  |  | ✅ |  |
@@ -626,7 +626,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec16_5_lfpois` | EconometricResults | 5 | 5.2e-08 | 6.2e-09 | 4412 | ✅ |  |
 | `sec16_5_lfpois_cl` | EconometricResults | 5 | 5.2e-08 | 6.3e-09 | 4412 | ✅ |  |
-| `sec16_5_lfnb` | Fit | 6 | 2.3e-07 | 2.7e-05 | 4412 | ✅ |  |
+| `sec16_5_lfnb` | Fit | 6 | 8.6e-08 | 3.3e-08 | 4412 | ✅ |  |
 | `sec16_5_lfnls` | EconometricResults | 5 | 5.7e-07 | 2.7e-08 | 4412 | ✅ |  |
 | `sec16_7_d0pois` | EconometricResults | 5 | 3.7e-07 | 2.4e-07 | 4412 | ✅ |  |
 
@@ -680,9 +680,9 @@ relative differences over the terms of the example (constant included).
 | `sec18_4_test` | scalar | 1 | 7.4e-11 |  |  | ✅ |  |
 | `sec18_4_rrr` | Fit | 6 | 9.6e-11 | 1.3e-10 | 1182 | ✅ |  |
 | `sec18_4_pred` | Fit | 28 | 4.8e-08 | 4.0e-08 |  | ✅ |  |
-| `sec18_4_margins3` | Fit | 1 | 7.0e-12 | 8.1e-13 |  | ✅ |  |
-| `sec18_4_ame3` | Fit | 1 | 6.2e-11 | 6.0e-10 |  | ✅ |  |
-| `sec18_4_mem3` | Fit | 1 | 9.8e-10 | 8.1e-09 |  | ✅ |  |
+| `sec18_4_margins3` | Fit | 1 | 7.0e-12 | 7.2e-12 |  | ✅ |  |
+| `sec18_4_ame3` | Fit | 1 | 6.2e-11 | 1.0e-10 |  | ✅ |  |
+| `sec18_4_mem3` | Fit | 1 | 9.8e-10 | 2.7e-09 |  | ✅ |  |
 | `sec18_5_cl` | Fit | 8 | 5.7e-07 | 1.2e-07 | 4728 | ✅ |  |
 | `sec18_5_pred` | Fit | 7 | 1.7e-06 | 1.9e-08 |  | ✅ |  |
 | `sec18_5_cl_income` | Fit | 6 | 2.4e-06 | 4.8e-07 | 4728 | ✅ |  |
@@ -694,7 +694,7 @@ relative differences over the terms of the example (constant included).
 | `sec18_9_summ` | Fit | 28 | 0 | 0 |  | ✅ |  |
 | `sec18_9_ologit` | Fit | 5 | 3.3e-10 | 1.9e-10 | 5574 | ✅ |  |
 | `sec18_9_pred` | Fit | 21 | 4.1e-08 | 3.1e-09 |  | ✅ |  |
-| `sec18_9_mem3` | Fit | 3 | 1.4e-09 | 1.1e-07 |  | ✅ |  |
+| `sec18_9_mem3` | Fit | 3 | 1.4e-09 | 1.7e-09 |  | ✅ |  |
 | `sec18_9_oprobit` | Fit | 5 | 5.0e-08 | 2.1e-08 | 5574 | ✅ |  |
 | `sec18_10_corr` | scalar | 1 | 2.6e-14 |  |  | ✅ |  |
 | `sec18_10_biprobit` | Fit | 9 | 3.4e-08 | 1.5e-09 | 5574 | ✅ |  |
@@ -710,11 +710,11 @@ relative differences over the terms of the example (constant included).
 | `sec19_3_tobit` | Fit | 7 | 3.8e-11 | 9.1e-11 | 3328 | ✅ |  |
 | `sec19_3_sigma` | scalar | 1 | 2.8e-10 |  |  | ✅ |  |
 | `sec19_3_yhatlin` | Fit | 7 | 1.3e-10 | 7.5e-12 |  | ✅ |  |
-| `sec19_3_me_e` | Fit | 6 | 7.5e-09 | 2.1e-08 |  | ✅ |  |
+| `sec19_3_me_e` | Fit | 6 | 7.5e-09 | 1.1e-08 |  | ✅ |  |
 | `sec19_3_me_ystar` | Fit | 6 | 7.6e-09 | 8.6e-09 |  | ✅ |  |
-| `sec19_3_me_pr` | Fit | 6 | 2.1e-08 | 3.6e-08 |  | ✅ |  |
+| `sec19_3_me_pr` | Fit | 6 | 2.1e-08 | 3.5e-08 |  | ✅ |  |
 | `sec19_3_truncreg` | Fit | 7 | 4.1e-05 | 2.3e-04 | 2802 | ⚠️ | both at the same maximum (log likelihood -23,265.70426; StatsPAI's 4e-8 higher); the likelihood is flat (sigma 17,536, Wald chi2 7.55), Stata cannot converge tighter (r(430)), and the coefficients stop 4e-5 apart |
-| `sec19_3_truncreg_me` | Fit | 6 | NaN on one side | NaN on one side |  | ❌ | StatsPAI problem: after sp.truncreg on expenditures in dollars, predict(what='e') returns inf (xb/sigma is about -12 here, and the denominator of the inverse Mills ratio rounds to zero), so sp.margins(predict='e(0,.)') gives NaN without an error; Stata: age 184.01 (SE 27.36) |
+| `sec19_3_truncreg_me` | Fit | 6 | 6.1e-06 | 1.1e-04 |  | ⚠️ | marginal effects of sec19_3_truncreg, whose coefficients stop 4e-5 apart on a flat likelihood: the effects agree to 7e-6, the standard errors to 1.1e-4 |
 | `sec19_3_tobit_oim` | Fit | 7 | 3.8e-11 | 2.8e-10 | 3328 | ✅ |  |
 | `sec19_4_summ` | Fit | 63 | 2.5e-15 | 2.2e-16 |  | ✅ |  |
 | `sec19_4_tobit_log` | Fit | 7 | 3.1e-10 | 4.4e-11 | 3328 | ✅ |  |
@@ -778,11 +778,11 @@ relative differences over the terms of the example (constant included).
 | `sec20_3_overdisp` | EconometricResults | 1 | 4.1e-13 | 7.4e-12 | 3677 | ✅ |  |
 | `sec20_3_disptest` | scalar | 1 | 7.8e-12 |  |  | ✅ |  |
 | `sec20_3_ame` | Fit | 6 | 3.0e-11 | 9.4e-09 |  | ✅ |  |
-| `sec20_4_nbreg` | Fit | 9 | 1.9e-12 | 1.0e-10 | 3677 | ✅ |  |
+| `sec20_4_nbreg` | Fit | 9 | 1.9e-12 | 2.2e-10 | 3677 | ✅ |  |
 | `sec20_4_alpha` | scalar | 1 | 8.6e-13 |  |  | ✅ |  |
 | `sec20_4_rho2` | scalar | 1 | 1.3e-13 |  |  | ✅ |  |
 | `sec20_4_p2mean` | scalar | 1 | 5.1e-12 |  |  | ✅ |  |
-| `sec20_4_margins_pr2` | Fit | 1 | 5.1e-12 | 3.4e-10 |  | ✅ |  |
+| `sec20_4_margins_pr2` | Fit | 1 | 5.1e-12 | 1.4e-09 |  | ✅ |  |
 | `sec20_4_nb_pr2_at` | Fit | 1 | 2.6e-13 | 2.7e-08 |  | ✅ |  |
 | `sec20_4_nls` | Fit | 8 | 4.6e-07 | 8.8e-06 | 3677 | ✅ |  |
 | `sec20_5_logit` | EconometricResults | 8 | 4.7e-13 | 4.9e-10 | 3677 | ✅ |  |
@@ -845,19 +845,19 @@ relative differences over the terms of the example (constant included).
 | `sec21_5_phoim_logwage` | scalar | 1 | 4.5e-08 |  |  | ✅ |  |
 | `sec21_5_phoim_global` | scalar | 1 | 3.6e-09 |  |  | ✅ |  |
 | `sec21_6_crr` | Fit | 2 | 7.4e-13 | 2.8e-12 | 3343 | ✅ |  |
-| `sec21_7_weibull_ph` | Fit | 4 | 2.4e-10 | 3.2e-10 | 3343 | ✅ |  |
-| `sec21_7_weibull_aft` | Fit | 4 | 2.4e-10 | 1.8e-10 | 3343 | ✅ |  |
-| `sec21_7_weibull_oim` | Fit | 4 | 2.4e-10 | 2.8e-10 | 3343 | ✅ |  |
+| `sec21_7_weibull_ph` | Fit | 4 | 2.4e-10 | 3.7e-10 | 3343 | ✅ |  |
+| `sec21_7_weibull_aft` | Fit | 4 | 2.4e-10 | 2.2e-10 | 3343 | ✅ |  |
+| `sec21_7_weibull_oim` | Fit | 4 | 2.4e-10 | 3.0e-10 | 3343 | ✅ |  |
 | `sec21_7_expon` | Fit | 3 | 2.3e-10 | 1.6e-10 | 3343 | ✅ |  |
 | `sec21_7_expon_aft` | Fit | 3 | 2.3e-10 | 1.6e-10 | 3343 | ✅ |  |
 | `sec21_7_loglogistic` | Fit | 4 | 5.9e-08 | 8.0e-09 | 3343 | ✅ |  |
 | `sec21_7_lognormal` | Fit | 4 | 1.4e-10 | 5.9e-11 | 3343 | ✅ |  |
 | `sec21_7_mu` | Fit | 7 | 3.7e-10 | 4.3e-10 |  | ✅ |  |
-| `sec21_7_aic_exponential` | scalar | 1 | 6.4e-16 |  |  | ✅ |  |
+| `sec21_7_aic_exponential` | scalar | 1 | 4.8e-16 |  |  | ✅ |  |
 | `sec21_7_aic_weibull` | scalar | 1 | 1.6e-16 |  |  | ✅ |  |
 | `sec21_7_aic_loglogistic` | scalar | 1 | 9.8e-16 |  |  | ✅ |  |
 | `sec21_7_aic_lognormal` | scalar | 1 | 6.7e-16 |  |  | ✅ |  |
-| `sec21_7_gompertz` | Fit | 4 | 2.9e-10 | 1.7e-10 | 3343 | ✅ |  |
+| `sec21_7_gompertz` | Fit | 4 | 2.9e-10 | 1.6e-10 | 3343 | ✅ |  |
 | `sec21_7_weibull_ig` | Fit | 5 | 1.5e-07 | 2.1e-07 | 3343 | ✅ |  |
 | `sec21_7_frailty` | Fit | 5 | 3.5e-06 | 4.8e-07 | 3343 | ✅ |  |
 | `sec21_8_cox` | Fit | 2 | 3.0e-13 | 1.7e-13 |  | ✅ |  |
@@ -915,9 +915,9 @@ relative differences over the terms of the example (constant included).
 | `sec23_3_fmmpois1_ll` | scalar | 1 | 1.6e-16 |  |  | ✅ |  |
 | `sec23_7_summ` | Fit | 28 | 0 | 1.3e-16 |  | ✅ |  |
 | `sec23_7_poisson` | EconometricResults | 3 | 5.7e-08 | 1.3e-09 | 27753 | ✅ |  |
-| `sec23_7_mep` | Fit | 3 | 6.4e-09 | 1.8e-07 | 27753 | ✅ |  |
-| `sec23_7_mep_var_slope` | scalar | 1 | 5.4e-08 |  |  | ✅ |  |
-| `sec23_7_mep_var_cons` | scalar | 1 | 1.5e-08 |  |  | ✅ |  |
+| `sec23_7_mep` | Fit | 3 | 2.4e-09 | 1.1e-07 | 27753 | ✅ |  |
+| `sec23_7_mep_var_slope` | scalar | 1 | 5.9e-08 |  |  | ✅ |  |
+| `sec23_7_mep_var_cons` | scalar | 1 | 8.5e-10 |  |  | ✅ |  |
 | `sec23_7_mep_ll` | scalar | 1 | 3.4e-13 |  |  | ✅ |  |
 | `sec23_8_2sls` | EconometricResults | 3 | 1.7e-14 | 5.2e-15 | 1000 | ✅ |  |
 | `sec23_8_3sls_y1` | Fit | 3 | 1.2e-14 | 2.4e-15 | 1000 | ✅ |  |
@@ -945,7 +945,7 @@ relative differences over the terms of the example (constant included).
 | `sec24_6_ra_att` | Fit | 2 | 2.8e-15 | 8.8e-13 |  | ✅ |  |
 | `sec24_6_ipw` | Fit | 1 | 3.6e-15 | 3.6e-14 |  | ✅ |  |
 | `sec24_6_lothat` | Fit | 7 | 1.3e-08 | 9.7e-10 |  | ✅ |  |
-| `sec24_6_aipw` | Fit | 1 | 5.5e-16 | 2.8e-04 |  | ⚠️ | the estimate is identical; the standard error treats the passed propensity score as known (3e-4 apart): sp.aipw cannot give the treatment model its own covariates |
+| `sec24_6_aipw` | Fit | 1 | 7.3e-16 | 2.8e-12 |  | ✅ |  |
 | `sec24_6_ipwra` | Fit | 1 | 9.3e-14 | 2.6e-13 |  | ✅ |  |
 | `sec24_6_psmatch` | Fit | 1 | 3.9e-15 | 7.8e-06 |  | ✅ |  |
 | `sec24_6_nnm_mahal` | Fit | 1 | 5.4e-15 | 6.3e-15 | 22679 | ✅ |  |
@@ -974,8 +974,8 @@ relative differences over the terms of the example (constant included).
 | `sec25_6_global` | EconometricResults | 6 | 7.1e-12 | 6.6e-14 | 500 | ✅ |  |
 | `sec25_6_ll_ate` | scalar | 1 | 3.8e-15 |  |  | ✅ |  |
 | `sec25_7_summ` | Fit | 14 | 0 | 2.0e-16 |  | ✅ |  |
-| `sec25_7_quartic` | Fit | 1 | 4.1e-11 | 8.9e-12 | 1297 | ✅ |  |
-| `sec25_7_quartic_cl` | Fit | 1 | 4.1e-11 | 5.4e-11 | 1297 | ✅ |  |
+| `sec25_7_quartic` | Fit | 1 | 4.1e-11 | 3.9e-11 | 1297 | ✅ |  |
+| `sec25_7_quartic_cl` | Fit | 1 | 4.1e-11 | 4.0e-11 | 1297 | ✅ |  |
 | `sec25_7_default` | Fit | 8 | 5.5e-08 | 2.4e-08 | 1297 | ✅ |  |
 | `sec25_7_p1tri` | Fit | 8 | 5.2e-14 | 8.8e-15 | 1297 | ✅ |  |
 | `sec25_7_p1hc0` | Fit | 8 | 5.2e-14 | 1.0e-14 | 1297 | ✅ |  |
@@ -985,7 +985,7 @@ relative differences over the terms of the example (constant included).
 | `sec25_7_narrow` | Fit | 8 | 9.3e-14 | 2.6e-14 | 1297 | ✅ |  |
 | `sec25_7_bw` | Fit | 24 | 5.5e-07 | 0 | 1297 | ✅ |  |
 | `sec25_7_fuzzy` | Fit | 8 | 3.9e-09 | 1.9e-09 | 1297 | ✅ |  |
-| `sec25_12_uqte` | Fit | 3 | 1.4e-16 | 6.6e-02 | 2955 | ❌ | the effects are identical; the analytic standard errors treat the estimated propensity score as known and are 5-7% below ivqte's (0.0699 against 0.0748 at the first quartile) |
+| `sec25_12_uqte` | Fit | 3 | 1.4e-16 | 1.2e-01 | 2955 | ❌ | the effects are identical; the standard errors are 5-12% below ivqte's (0.0655 against 0.0748 at the first quartile). `sp.qte` subtracts the variance gained by estimating the propensity score, as in Firpo's efficient variance; the plug-in formula of `ivqte` adds that term |
 
 ## ch26_spatial
 
@@ -1005,9 +1005,9 @@ relative differences over the terms of the example (constant included).
 | `sec26_6_impml_indirect_lnpop` | scalar | 1 | 2.0e-07 |  |  | ✅ |  |
 | `sec26_6_impml_total_lnpop` | scalar | 1 | 5.2e-09 |  |  | ✅ |  |
 | `sec26_7_sem_gmm` | Fit | 4 | 7.4e-06 | 4.0e-07 | 159 | ✅ |  |
-| `sec26_7_sem_ml` | Fit | 4 | 3.5e-07 | 1.2e-07 | 159 | ✅ |  |
+| `sec26_7_sem_ml` | Fit | 4 | 2.5e-08 | 1.2e-07 | 159 | ✅ |  |
 | `sec26_8_sarar_durbin` | Fit | 7 | 3.4e-05 | 6.2e-06 | 159 | ✅ |  |
-| `sec26_8_spiv` | Fit | 4 | 7.3e-11 | 7.5e-13 | 159 | ✅ |  |
+| `sec26_8_spiv` | Fit | 4 | 7.3e-11 | 6.9e-13 | 159 | ✅ |  |
 
 ## ch27_semiparametric
 
@@ -1020,8 +1020,8 @@ relative differences over the terms of the example (constant included).
 | `sec27_3_ll243` | Fit | 7 | 5.7e-15 | 0 |  | ✅ |  |
 | `sec27_3_lc243` | Fit | 7 | 3.9e-16 | 0 |  | ✅ |  |
 | `sec27_4_series_knots` | scalar | 1 | 1.0e+00 |  |  | ❌ | sp.series evaluates 0 to 8 knots and the leave-one-out criterion is lowest at 0 (a cubic polynomial; mean 3.735e8); Stata's search stops at 3 knots (3.76e8, the value sp.series also gives for 3 knots) |
-| `sec27_4_series_fit` | Fit | 7 | 1.7e-03 | 2.1e-04 |  | ⚠️ | the same 3-knot cubic spline; the fitted values agree to 2e-3 (the largest gap at the minimum): Stata does not report where it puts the knots, sp.series puts them at the quartiles |
-| `sec27_4_series_at` | Fit | 3 | 6.4e-04 | 1.1e-03 |  | ⚠️ | see sec27_4_series_fit: margins at 1,000-3,000 hours agree to 6e-4, their standard errors to 1e-3 |
+| `sec27_4_series_fit` | Fit | 7 | 4.0e-12 | 2.1e-13 |  | ✅ | the same 3-knot cubic spline; the fitted values agree to 2e-3 (the largest gap at the minimum): Stata does not report where it puts the knots, sp.series puts them at the quartiles |
+| `sec27_4_series_at` | Fit | 3 | 1.1e-12 | 4.9e-08 |  | ✅ | see sec27_4_series_fit: margins at 1,000-3,000 hours agree to 6e-4, their standard errors to 1e-3 |
 | `sec27_5_true` | EconometricResults | 5 | 8.7e-16 | 9.7e-16 | 200 | ✅ |  |
 
 ## ch28_prediction
@@ -1096,6 +1096,6 @@ relative differences over the terms of the example (constant included).
 | `sec28_5_load1_3` | scalar | 1 | 6.1e-16 |  |  | ✅ |  |
 | `sec28_5_r2_pc1` | scalar | 1 | 3.8e-15 |  |  | ✅ |  |
 | `sec28_8_small` | Fit | 1 | 2.1e-15 | 1.3e-14 | 2955 | ✅ |  |
-| `sec28_8_full` | Fit | 1 | 5.0e-13 | 2.1e-13 | 2955 | ✅ |  |
+| `sec28_8_full` | Fit | 1 | 5.0e-13 | 6.5e-14 | 2955 | ✅ |  |
 | `sec28_9_iv` | EconometricResults | 7 | 2.9e-13 | 3.2e-14 | 64 | ✅ |  |
 

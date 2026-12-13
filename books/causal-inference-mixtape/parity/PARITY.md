@@ -100,10 +100,10 @@ relative differences over the terms of the example (constant included).
 | `ex7_1_2sls` | EconometricResults | 7 | 2.6e-13 | 1.2e-11 | 3003 | ✅ |  |
 | `ex7_1_first` | EconometricResults | 7 | 3.1e-14 | 8.7e-15 | 3003 | ✅ |  |
 | `ex7_1_first_f` | scalar | 1 | 2.9e-15 |  |  | ✅ |  |
-| `ex7_2_ols_min` | EconometricResults | 11 | 3.4e-10 | 1.5e-09 | 331971 | ✅ | t1 listed last so StatsPAI drops the same collinear dummy as Stata |
-| `ex7_2_ols_max` | EconometricResults | 37 | 2.1e-09 | 3.9e-10 | 331971 | ✅ | t1 listed last so StatsPAI drops the same collinear dummy as Stata |
-| `ex7_2_first_min` | EconometricResults | 17 | 2.1e-09 | 4.0e-09 | 331971 | ✅ | judge_pre_2 and t1 listed last (Stata's choice of collinear dummies) |
-| `ex7_2_first_min_f` | scalar | 1 | 5.0e-12 |  |  | ✅ |  |
+| `ex7_2_ols_min` | EconometricResults | 11 | 3.4e-10 | 9.1e-10 | 331971 | ✅ | t1 listed last so StatsPAI drops the same collinear dummy as Stata |
+| `ex7_2_ols_max` | EconometricResults | 37 | 2.1e-09 | 1.8e-10 | 331971 | ✅ | t1 listed last so StatsPAI drops the same collinear dummy as Stata |
+| `ex7_2_first_min` | EconometricResults | 17 | 2.1e-09 | 2.9e-10 | 331971 | ✅ | judge_pre_2 and t1 listed last (Stata's choice of collinear dummies) |
+| `ex7_2_first_min_f` | scalar | 1 | 4.0e-12 |  |  | ✅ |  |
 | `ex7_2_2sls_min` | EconometricResults | 11 | 1.4e-09 | 1.7e-09 | 331971 | ✅ |  |
 | `ex7_2_2sls_max` | EconometricResults | 37 | 5.8e-07 | 1.6e-10 | 331971 | ✅ |  |
 | `ex7_2_jive_min` | EconometricResults | 11 | 1.1e-08 | 1.9e-09 | 331971 | ✅ |  |
@@ -113,7 +113,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_1_pooled` | EconometricResults | 26 | 6.6e-13 | 1.2e-12 | 1028 | ✅ |  |
+| `ex8_1_pooled` | EconometricResults | 26 | 6.6e-13 | 5.4e-13 | 1028 | ✅ |  |
 | `ex8_1_fe` | PanelResults | 13 | 1.0e-12 | 6.3e-14 | 1028 | ✅ |  |
 | `ex8_1_demeaned` | SimpleNamespace | 13 | 1.4e-12 | 4.9e-14 | 1028 | ✅ | slopes only: the intercept is zero by construction (3.4e-9 StatsPAI vs 3.8e-9 Stata, float rounding noise) |
 
@@ -161,128 +161,128 @@ relative differences over the terms of the example (constant included).
 | `ex9_3_timing_beta` | scalar | 1 | 4.8e-09 |  |  | ✅ |  |
 | `ex9_4_n` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_4_dd_1986` | scalar | 1 | 1.2e-13 |  |  | ✅ |  |
-| `ex9_4_dd_1986_se` | scalar | 1 | 1.0e-13 |  |  | ✅ |  |
+| `ex9_4_dd_1986_se` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
 | `ex9_4_dd_1987` | scalar | 1 | 8.0e-14 |  |  | ✅ |  |
-| `ex9_4_dd_1987_se` | scalar | 1 | 5.4e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1987_se` | scalar | 1 | 5.0e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1988` | scalar | 1 | 4.1e-14 |  |  | ✅ |  |
-| `ex9_4_dd_1988_se` | scalar | 1 | 7.3e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1988_se` | scalar | 1 | 6.6e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1989` | scalar | 1 | 4.1e-14 |  |  | ✅ |  |
-| `ex9_4_dd_1989_se` | scalar | 1 | 7.3e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1989_se` | scalar | 1 | 7.2e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1990` | scalar | 1 | 5.1e-14 |  |  | ✅ |  |
-| `ex9_4_dd_1990_se` | scalar | 1 | 5.8e-15 |  |  | ✅ |  |
+| `ex9_4_dd_1990_se` | scalar | 1 | 6.8e-15 |  |  | ✅ |  |
 | `ex9_4_dd_1991` | scalar | 1 | 7.5e-14 |  |  | ✅ |  |
-| `ex9_4_dd_1991_se` | scalar | 1 | 6.0e-15 |  |  | ✅ |  |
+| `ex9_4_dd_1991_se` | scalar | 1 | 8.0e-15 |  |  | ✅ |  |
 | `ex9_4_dd_1992` | scalar | 1 | 9.1e-14 |  |  | ✅ |  |
-| `ex9_4_dd_1992_se` | scalar | 1 | 1.4e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1992_se` | scalar | 1 | 1.0e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1993` | scalar | 1 | 1.7e-13 |  |  | ✅ |  |
-| `ex9_4_dd_1993_se` | scalar | 1 | 3.3e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1993_se` | scalar | 1 | 3.5e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1994` | scalar | 1 | 4.8e-13 |  |  | ✅ |  |
-| `ex9_4_dd_1994_se` | scalar | 1 | 5.3e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1994_se` | scalar | 1 | 5.7e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1995` | scalar | 1 | 2.4e-12 |  |  | ✅ |  |
-| `ex9_4_dd_1995_se` | scalar | 1 | 5.3e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1995_se` | scalar | 1 | 5.1e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1996` | scalar | 1 | 4.3e-13 |  |  | ✅ |  |
 | `ex9_4_dd_1996_se` | scalar | 1 | 7.8e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1997` | scalar | 1 | 2.4e-12 |  |  | ✅ |  |
-| `ex9_4_dd_1997_se` | scalar | 1 | 8.0e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1997_se` | scalar | 1 | 7.9e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1998` | scalar | 1 | 1.5e-12 |  |  | ✅ |  |
-| `ex9_4_dd_1998_se` | scalar | 1 | 6.0e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1998_se` | scalar | 1 | 5.9e-14 |  |  | ✅ |  |
 | `ex9_4_dd_1999` | scalar | 1 | 3.2e-12 |  |  | ✅ |  |
-| `ex9_4_dd_1999_se` | scalar | 1 | 5.7e-14 |  |  | ✅ |  |
+| `ex9_4_dd_1999_se` | scalar | 1 | 5.5e-14 |  |  | ✅ |  |
 | `ex9_4_dd_2000` | scalar | 1 | 1.2e-12 |  |  | ✅ |  |
-| `ex9_4_dd_2000_se` | scalar | 1 | 4.8e-14 |  |  | ✅ |  |
+| `ex9_4_dd_2000_se` | scalar | 1 | 4.5e-14 |  |  | ✅ |  |
 | `ex9_5_n` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_5_ddd_1986` | scalar | 1 | 1.8e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1986_se` | scalar | 1 | 9.8e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1986_se` | scalar | 1 | 8.6e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1987` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1987_se` | scalar | 1 | 6.6e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1987_se` | scalar | 1 | 7.3e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1988` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1988_se` | scalar | 1 | 7.2e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1988_se` | scalar | 1 | 8.4e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1989` | scalar | 1 | 1.9e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1989_se` | scalar | 1 | 6.0e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1989_se` | scalar | 1 | 6.8e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1990` | scalar | 1 | 1.3e-12 |  |  | ✅ |  |
-| `ex9_5_ddd_1990_se` | scalar | 1 | 5.3e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1990_se` | scalar | 1 | 4.6e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1991` | scalar | 1 | 6.3e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1991_se` | scalar | 1 | 5.4e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1991_se` | scalar | 1 | 5.2e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1992` | scalar | 1 | 5.1e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1992_se` | scalar | 1 | 6.8e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1992_se` | scalar | 1 | 5.2e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1993` | scalar | 1 | 4.0e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1993_se` | scalar | 1 | 2.9e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1993_se` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1994` | scalar | 1 | 2.6e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1994_se` | scalar | 1 | 3.7e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1994_se` | scalar | 1 | 2.4e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1995` | scalar | 1 | 3.6e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1995_se` | scalar | 1 | 7.4e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1995_se` | scalar | 1 | 5.7e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1996` | scalar | 1 | 3.5e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1996_se` | scalar | 1 | 8.9e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1996_se` | scalar | 1 | 6.8e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1997` | scalar | 1 | 1.4e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1997_se` | scalar | 1 | 4.0e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1997_se` | scalar | 1 | 3.7e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1998` | scalar | 1 | 5.9e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1998_se` | scalar | 1 | 7.2e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1998_se` | scalar | 1 | 2.7e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_1999` | scalar | 1 | 6.2e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_1999_se` | scalar | 1 | 3.3e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_1999_se` | scalar | 1 | 3.0e-14 |  |  | ✅ |  |
 | `ex9_5_ddd_2000` | scalar | 1 | 7.7e-13 |  |  | ✅ |  |
-| `ex9_5_ddd_2000_se` | scalar | 1 | 7.9e-14 |  |  | ✅ |  |
+| `ex9_5_ddd_2000_se` | scalar | 1 | 6.5e-14 |  |  | ✅ |  |
 | `ex9_6_n` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_6_dd_1986` | scalar | 1 | 3.6e-14 |  |  | ✅ |  |
-| `ex9_6_dd_1986_se` | scalar | 1 | 1.4e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1986_se` | scalar | 1 | 9.1e-15 |  |  | ✅ |  |
 | `ex9_6_dd_1987` | scalar | 1 | 4.1e-15 |  |  | ✅ |  |
-| `ex9_6_dd_1987_se` | scalar | 1 | 6.8e-15 |  |  | ✅ |  |
+| `ex9_6_dd_1987_se` | scalar | 1 | 1.1e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1988` | scalar | 1 | 4.1e-15 |  |  | ✅ |  |
-| `ex9_6_dd_1988_se` | scalar | 1 | 1.6e-15 |  |  | ✅ |  |
+| `ex9_6_dd_1988_se` | scalar | 1 | 3.7e-15 |  |  | ✅ |  |
 | `ex9_6_dd_1989` | scalar | 1 | 7.7e-15 |  |  | ✅ |  |
 | `ex9_6_dd_1989_se` | scalar | 1 | 1.9e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1990` | scalar | 1 | 1.8e-14 |  |  | ✅ |  |
-| `ex9_6_dd_1990_se` | scalar | 1 | 7.3e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1990_se` | scalar | 1 | 7.4e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1991` | scalar | 1 | 1.4e-14 |  |  | ✅ |  |
-| `ex9_6_dd_1991_se` | scalar | 1 | 9.2e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1991_se` | scalar | 1 | 8.7e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1992` | scalar | 1 | 1.7e-14 |  |  | ✅ |  |
-| `ex9_6_dd_1992_se` | scalar | 1 | 3.3e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1992_se` | scalar | 1 | 3.7e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1993` | scalar | 1 | 2.4e-14 |  |  | ✅ |  |
-| `ex9_6_dd_1993_se` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
+| `ex9_6_dd_1993_se` | scalar | 1 | 1.0e-13 |  |  | ✅ |  |
 | `ex9_6_dd_1994` | scalar | 1 | 2.9e-14 |  |  | ✅ |  |
-| `ex9_6_dd_1994_se` | scalar | 1 | 1.2e-13 |  |  | ✅ |  |
+| `ex9_6_dd_1994_se` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
 | `ex9_6_dd_1995` | scalar | 1 | 4.0e-13 |  |  | ✅ |  |
 | `ex9_6_dd_1995_se` | scalar | 1 | 1.9e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1996` | scalar | 1 | 7.4e-14 |  |  | ✅ |  |
-| `ex9_6_dd_1996_se` | scalar | 1 | 7.1e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1996_se` | scalar | 1 | 6.3e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1997` | scalar | 1 | 9.5e-14 |  |  | ✅ |  |
-| `ex9_6_dd_1997_se` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1997_se` | scalar | 1 | 1.9e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1998` | scalar | 1 | 1.6e-13 |  |  | ✅ |  |
-| `ex9_6_dd_1998_se` | scalar | 1 | 2.8e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1998_se` | scalar | 1 | 2.5e-14 |  |  | ✅ |  |
 | `ex9_6_dd_1999` | scalar | 1 | 5.2e-13 |  |  | ✅ |  |
-| `ex9_6_dd_1999_se` | scalar | 1 | 2.4e-14 |  |  | ✅ |  |
+| `ex9_6_dd_1999_se` | scalar | 1 | 2.1e-14 |  |  | ✅ |  |
 | `ex9_6_dd_2000` | scalar | 1 | 5.2e-13 |  |  | ✅ |  |
-| `ex9_6_dd_2000_se` | scalar | 1 | 1.9e-14 |  |  | ✅ |  |
+| `ex9_6_dd_2000_se` | scalar | 1 | 1.6e-14 |  |  | ✅ |  |
 | `ex9_7_n` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_7_ddd_1986` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1986_se` | scalar | 1 | 9.6e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1986_se` | scalar | 1 | 2.9e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1987` | scalar | 1 | 1.8e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1987_se` | scalar | 1 | 1.6e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1987_se` | scalar | 1 | 2.8e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1988` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1988_se` | scalar | 1 | 3.1e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1988_se` | scalar | 1 | 5.8e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1989` | scalar | 1 | 1.9e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1989_se` | scalar | 1 | 2.9e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1989_se` | scalar | 1 | 3.8e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1990` | scalar | 1 | 4.3e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1990_se` | scalar | 1 | 1.7e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1990_se` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1991` | scalar | 1 | 2.6e-12 |  |  | ✅ |  |
 | `ex9_7_ddd_1991_se` | scalar | 1 | 2.4e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1992` | scalar | 1 | 4.9e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1992_se` | scalar | 1 | 3.6e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1992_se` | scalar | 1 | 1.8e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1993` | scalar | 1 | 1.0e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1993_se` | scalar | 1 | 4.8e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1993_se` | scalar | 1 | 8.4e-15 |  |  | ✅ |  |
 | `ex9_7_ddd_1994` | scalar | 1 | 1.4e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1994_se` | scalar | 1 | 2.1e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1994_se` | scalar | 1 | 1.6e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1995` | scalar | 1 | 2.5e-12 |  |  | ✅ |  |
-| `ex9_7_ddd_1995_se` | scalar | 1 | 2.6e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1995_se` | scalar | 1 | 2.1e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_1996` | scalar | 1 | 2.0e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1996_se` | scalar | 1 | 1.0e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1996_se` | scalar | 1 | 1.6e-15 |  |  | ✅ |  |
 | `ex9_7_ddd_1997` | scalar | 1 | 1.7e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1997_se` | scalar | 1 | 8.5e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_1997_se` | scalar | 1 | 1.4e-15 |  |  | ✅ |  |
 | `ex9_7_ddd_1998` | scalar | 1 | 7.7e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1998_se` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
+| `ex9_7_ddd_1998_se` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
 | `ex9_7_ddd_1999` | scalar | 1 | 3.6e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_1999_se` | scalar | 1 | 2.8e-14 |  |  | ✅ |  |
+| `ex9_7_ddd_1999_se` | scalar | 1 | 2.7e-14 |  |  | ✅ |  |
 | `ex9_7_ddd_2000` | scalar | 1 | 8.1e-13 |  |  | ✅ |  |
-| `ex9_7_ddd_2000_se` | scalar | 1 | 5.5e-15 |  |  | ✅ |  |
+| `ex9_7_ddd_2000_se` | scalar | 1 | 6.7e-15 |  |  | ✅ |  |
 
 ## ch10_synthetic_control
 

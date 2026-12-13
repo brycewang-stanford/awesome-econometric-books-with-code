@@ -9,7 +9,7 @@ Stata companion to the 6th edition, re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 97 results compared, 89 identical, 1 within 1e-3,
+**Parity with Stata (StatsPAI 1.51.1): 97 results compared, 89 identical, 1 within 1e-3,
 7 differ (each one explained).** The 7 are two conventions of StatsPAI: the
 Sargan statistic's divisor (4) and the N that the between estimator
 reports (3).

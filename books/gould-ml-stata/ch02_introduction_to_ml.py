@@ -189,12 +189,6 @@ start_het = {**{k: v for k, v in start.items() if k != "lnsigma__cons"},
 ex2_6_hetnormal = sp.mle(mynormal_het_lf, start_het, gradient=mynormal_het_scores)
 print(ex2_6_hetnormal.summary())
 
-PARITY_NOTES = {
-    "ex2_6_hetnormal": "Same estimates (to 2e-8). The standard errors differ by up to 1.0e-4 "
-                       "(relative; se of lnsigma:_cons 0.198954 against 0.198967): both sides "
-                       "take the Hessian by numerical differences, sp.mle of the scores and "
-                       "ml (method lf) of the log likelihood.",
-}
 
 # %% [markdown]
 # Stata's `hetregress` (and `sp.hetregress`) model ln σ² = 2 ln σ: the

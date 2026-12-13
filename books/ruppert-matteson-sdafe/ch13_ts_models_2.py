@@ -63,13 +63,6 @@ from sdfit import Fit, scalars, arima_fit, fcast_fit, lb
 
 warnings.filterwarnings("ignore")
 
-PARITY_NOTES = {
-    "ex13_19_arfima_cpi": "StatsPAI 1.48.0 problem: the estimates agree with Stata's arfima to 1e-7, but "
-                          "sp.arfima's standard errors depend on the scale of the data when the variance is "
-                          "small (sigma2 = 1.03e-4): SE(sigma2) 1.10e-6 against Stata's 6.56e-6 "
-                          "(= sigma2 sqrt(2/n)), SE(d) 0.030724 against 0.030696. With the series times 10 "
-                          "StatsPAI gives Stata's SEs; on the inflation rate (ex13_19_arfima) all agree.",
-}
 
 
 

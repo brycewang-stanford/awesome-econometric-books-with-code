@@ -113,10 +113,8 @@ lz = sp.logit("lottery ~ " + " + ".join(z), data=d, cluster="household_id")
 lz_d = d.assign(lothat=np.asarray(lz.predict(d)))
 sec24_6_lothat = summ(lz_d.dropna(subset=["lothat"]), ["lothat"])
 sa = d.dropna(subset=["oop", "lottery"] + x + z)
-# the outcome model uses xlist and the treatment model zlist: sp.aipw takes one
-# covariate list, so the logit propensity score from zlist is passed in
-ps = np.asarray(sp.logit("lottery ~ " + " + ".join(z), data=sa).predict(sa))
-aipw = sp.aipw(sa.assign(ps=ps), "oop", "lottery", x, cross_fit=False, trim=0, propensity="ps")
+# the outcome model uses xlist and the treatment model zlist
+aipw = sp.aipw(sa, "oop", "lottery", x, ps_covariates=z, cross_fit=False, trim=0, se_method="sandwich")
 print(aipw.summary())
 sec24_6_aipw = Fit(pd.Series({"ATE": aipw.estimate}), pd.Series({"ATE": aipw.se}))
 wr = sp.g_computation(sa, "oop", "lottery", x + z, by_arm=True, ps_covariates=z, se_method="analytic")
@@ -150,7 +148,3 @@ for tag, cov, ex, metric in [("mahal", wave, "dhhbig", "mahalanobis"), ("euclid"
 print(sec24_6_nnm_mahal.params, sec24_6_nnm_euclid.params)
 
 # %%
-PARITY_NOTES = {
-    "sec24_6_aipw": "the estimate is identical; the standard error treats the passed propensity score as "
-                    "known (3e-4 apart): sp.aipw cannot give the treatment model its own covariates",
-}

@@ -9,7 +9,7 @@ The book's R examples, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 103 results; 83 identical, 5 within 1e-2, 13 MCMC
+**Parity with Stata (StatsPAI 1.51.1): 103 results; 86 identical, 2 within 1e-2, 13 MCMC
 posteriors within Monte Carlo error, 2 differ (both are Stata MCMC chains
 that do not mix).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -39,7 +39,7 @@ small helpers shared by the chapters (several numbers as one example).
 | 6 | [Multinomial logistic regression](ch06_multinomial.py) | [ipynb](notebooks/ch06_multinomial.ipynb) | [do](stata/ch06.do) | 8/8 ✅ |
 | 7 | [Proportional odds logistic regression](ch07_ordinal.py) | [ipynb](notebooks/ch07_ordinal.ipynb) | [do](stata/ch07.do) | 8/8 ✅ |
 | 8 | [Count outcomes: Poisson, negative binomial, zero-inflated](ch08_count.py) | [ipynb](notebooks/ch08_count.ipynb) | [do](stata/ch08.do) | 13 ✅ · 1 ⚠️ |
-| 9 | [Explicit and latent hierarchy: mixed models, CFA and SEM](ch09_hierarchical.py) | [ipynb](notebooks/ch09_hierarchical.ipynb) | [do](stata/ch09.do) | 6 ✅ · 4 ⚠️ |
+| 9 | [Explicit and latent hierarchy: mixed models, CFA and SEM](ch09_hierarchical.py) | [ipynb](notebooks/ch09_hierarchical.ipynb) | [do](stata/ch09.do) | 9 ✅ · 1 ⚠️ |
 | 10 | [Survival analysis](ch10_survival.py) | [ipynb](notebooks/ch10_survival.ipynb) | [do](stata/ch10.do) | 4/4 ✅ |
 | 11 | [Power analysis](ch11_power.py) | [ipynb](notebooks/ch11_power.ipynb) | [do](stata/ch11.do) | 6/6 ✅ |
 | 12 | [Bayesian inference](ch12_bayesian_inference.py) | [ipynb](notebooks/ch12_bayesian_inference.ipynb) | [do](stata/ch12.do) | 1/1 ✅ |
@@ -61,9 +61,6 @@ What the differences are:
   `bayes: melogit`'s random-intercept variance stays near 0.04 although
   the ML estimate is 3.25. StatsPAI's posteriors sit next to the ML fits;
   the other parameters of both models agree within Monte Carlo error.
-- ⚠️ `ex9_4`, `ex9_5`, `ex9_6`: by definition — StatsPAI's RMSEA, like
-  lavaan's, divides by N, Stata's by N − 1 (a factor of 1.000237); χ²,
-  CFI, TLI and SRMR agree.
 - ⚠️ `ex9_6_paths`: the eight structural coefficients agree to about 3e-7
   in absolute terms; the relative gap of 1.2e-4 is on the near-zero `Eco`
   path (0.0018), at the optimisers' tolerance.

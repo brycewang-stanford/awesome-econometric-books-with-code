@@ -193,7 +193,7 @@ print(bi.summary())
 
 def bi_fit(m, x1, x2):
     names = [f"hlthe_{v}" for v in x1 + ["_cons"]] + [f"dmdu_{v}" for v in x2 + ["_cons"]] + ["/athrho"]
-    src = [f"eq1.{v}" for v in x1 + ["_cons"]] + [f"eq2.{v}" for v in x2 + ["_cons"]]
+    src = [f"eq1:{v}" for v in x1 + ["Intercept"]] + [f"eq2:{v}" for v in x2 + ["Intercept"]]
     rho = float(m.model_info["rho"])
     se_rho = float(m.std_errors["rho"])
     b = np.r_[m.params[src].to_numpy(), np.arctanh(rho)]
@@ -205,8 +205,8 @@ sec18_10_biprobit = bi_fit(bi, xo, xo)
 sec18_10_rho = float(bi.model_info["rho"])
 from scipy.stats import multivariate_normal, norm
 
-xb1 = bi.params["eq1._cons"] + sum(bi.params[f"eq1.{v}"] * r[v] for v in xo)
-xb2 = bi.params["eq2._cons"] + sum(bi.params[f"eq2.{v}"] * r[v] for v in xo)
+xb1 = bi.params["eq1:Intercept"] + sum(bi.params[f"eq1:{v}"] * r[v] for v in xo)
+xb2 = bi.params["eq2:Intercept"] + sum(bi.params[f"eq2:{v}"] * r[v] for v in xo)
 p11 = np.array(multivariate_normal(mean=[0, 0], cov=[[1, sec18_10_rho], [sec18_10_rho, 1]])
                .cdf(np.column_stack([xb1, xb2]), rng=np.random.default_rng(0)))
 pred = pd.DataFrame({"biprob1": norm.cdf(xb1), "biprob2": norm.cdf(xb2), "biprob11": p11,

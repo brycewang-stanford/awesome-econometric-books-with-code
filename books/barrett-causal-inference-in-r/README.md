@@ -17,7 +17,7 @@ MatchIt's matching in [`stata/nnround.ado`](stata/nnround.ado), Crump et
 al.'s trimming in [`stata/crump.ado`](stata/crump.ado), `rsample::int_t` in
 [`stata/intt.ado`](stata/intt.ado)).
 
-**Parity with Stata (StatsPAI 1.48.0): 143 of 147 results identical and 4 that differ, each
+**Parity with Stata (StatsPAI 1.51.1): 143 of 147 results identical and 4 that differ, each
 explained in the report.** All four come from `sp.match`: when two controls are
 tied it takes the first where MatchIt takes the last, which changes one
 matched pair of Chapter 11 (❌ 11-1, 11-9, 11-10, 11-11). Example 6-8 is

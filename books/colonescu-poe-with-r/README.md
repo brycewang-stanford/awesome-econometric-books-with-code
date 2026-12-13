@@ -12,7 +12,7 @@ produces an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: all 230 results identical.** Compared: coefficients, standard errors, N, F, Wald, χ² and LM
+**Parity with Stata (StatsPAI 1.51.1): all 230 results identical.** Compared: coefficients, standard errors, N, F, Wald, χ² and LM
 tests, `lincom`/`nlcom`/`margins` results, predictions and their standard
 errors, HAC standard errors, exponential smoothing, unit-root, KPSS and
 cointegration statistics (Engle–Granger and Phillips–Ouliaris),

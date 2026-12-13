@@ -200,5 +200,4 @@ for k, eqs in systems.items():
     res = sp.three_sls(eqs, data=d, instruments=allz)
     globals()[f"ex10_9_3sls_{k}"] = zap(res)
     globals()[f"ex10_9_sigma_{k}"] = sigma(res)
-    # StatsPAI 1.48.0: params.filter(like=...) raises
-    print(f"system ({k}):", res.params[res.params.index.str.startswith("register:")].round(4).to_dict())
+    print(f"system ({k}):", res.params.filter(like="register:").round(4).to_dict())

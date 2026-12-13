@@ -158,7 +158,7 @@ relative differences over the terms of the example (constant included).
 | `ex20_1_bin28` | scalar | 1 | 2.3e-08 |  |  | ✅ |  |
 | `ex20_1_bin29` | scalar | 1 | 7.5e-09 |  |  | ✅ |  |
 | `ex20_1_bin30` | scalar | 1 | 1.1e-08 |  |  | ✅ |  |
-| `ex20_2_quad` | EconometricResults | 6 | 1.4e-12 | 3.2e-13 | 1948 | ✅ |  |
+| `ex20_2_quad` | EconometricResults | 6 | 1.4e-12 | 2.3e-13 | 1948 | ✅ |  |
 | `ex20_3_kernel` | EconometricResults | 4 | 1.8e-14 | 1.9e-14 | 937 | ✅ |  |
 | `ex20_4_rdrobust` | Fit | 8 | 9.9e-14 | 4.9e-14 | 1948 | ✅ |  |
 | `ex20_5_ivreghdfe` | Fit | 4 | 2.3e-13 | 2.0e-12 | 56901 | ✅ |  |

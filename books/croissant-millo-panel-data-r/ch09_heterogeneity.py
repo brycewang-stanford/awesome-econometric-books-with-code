@@ -266,8 +266,4 @@ PARITY_NOTES = {
     "sum X'MX by 1/N_obs and the dispersion by 1/min(T_i)^2 on this unbalanced panel (se of lnl "
     "0.08808), xtdcce2 scales each unit by its own T_i (0.04281); ex9_7_ccep_unit "
     "(cce_scaling='unit') matches; a convention, not a StatsPAI problem",
-    "ex9_9_cips_ccep": "the pooled CCE residuals average to zero in every period, so the four "
-    "period-mean regressors of the CADF regressions are rounding noise (about 1e-14): Stata's "
-    "regress drops them (-2.862), sp.cips keeps them, as R's lm, and gives a number set by the "
-    "noise (-2.618; the book's R: -2.234)",
 }

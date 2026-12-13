@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**124 ✅ · 1 ⚠️ · 7 ❌**
+**129 ✅ · 2 ⚠️ · 1 ❌**
 
 ## ch04_hypothesis
 
@@ -58,12 +58,13 @@ relative differences over the terms of the example (constant included).
 | `sec6_1_2_lift` | Fit | 1 | 2.5e-11 | 1.6e-11 |  | ✅ |  |
 | `sec6_1_2_lnor` | Fit | 1 | 7.6e-12 | 3.7e-11 |  | ✅ |  |
 | `sec6_2_1_1_rev` | Fit | 1 | 1.0e-11 | 2.4e-12 |  | ✅ |  |
+| `sec6_2_1_2_agecat` | Fit | 2 | 4.4e-12 | 9.6e-14 |  | ✅ |  |
 | `sec6_2_1_3_distance` | Fit | 1 | 1.3e-12 | 1.7e-13 |  | ✅ |  |
 | `sec6_2_1_3_d5` | Fit | 1 | 1.5e-12 | 3.3e-13 |  | ✅ |  |
-| `sec6_2_1_3_sd` | Fit | 1 | NaN on one side | NaN on one side |  | ❌ | StatsPAI problem: variables={'distance': 'sd'} takes the mean and standard deviation from newdata, not from the estimation sample as marginaleffects does; on the book's one-row grid the standard deviation is NaN and so is the estimate. Stata (mean +/- sd/2 of the estimation sample, 2.0145 +/- 0.6341): -0.03508 (0.00867). |
+| `sec6_2_1_3_sd` | Fit | 1 | 6.1e-08 | 6.3e-08 |  | ✅ |  |
 | `sec6_2_1_3_0to3` | Fit | 1 | 1.2e-12 | 6.2e-14 |  | ✅ |  |
-| `sec6_2_1_3_iqr` | Fit | 1 | 1.0e+00 | 1.0e+00 |  | ❌ | StatsPAI problem: 'iqr' takes the quartiles of newdata, not of the estimation sample; on a one-row grid both quartiles are the grid's value and StatsPAI returns 0 with standard error 0, without a warning. Stata (quartiles of the estimation sample, R's type 7): -0.04834 (0.01184). |
-| `sec6_2_1_3_minmax` | Fit | 1 | 1.0e+00 | 1.0e+00 |  | ❌ | StatsPAI problem: 'minmax' takes the range of newdata, not of the estimation sample; on a one-row grid it returns 0 with standard error 0, without a warning. Stata (0.0329 to 5.1916): -0.15001 (0.03864). |
+| `sec6_2_1_3_iqr` | Fit | 1 | 1.3e-12 | 4.5e-14 |  | ✅ |  |
+| `sec6_2_1_3_minmax` | Fit | 1 | 1.3e-12 | 1.7e-13 |  | ✅ |  |
 | `sec6_2_1_4_cross` | Fit | 1 | 1.1e-11 | 2.2e-12 |  | ✅ |  |
 | `sec6_2_2_1_unit` | Fit | 4 | 2.0e-11 | 1.4e-11 |  | ✅ |  |
 | `sec6_2_2_2_grid` | Fit | 3 | 4.5e-09 | 4.1e-09 |  | ✅ |  |
@@ -78,7 +79,6 @@ relative differences over the terms of the example (constant included).
 | `sec6_3_1_seq` | Fit | 2 | 5.8e-14 | 3.2e-14 |  | ✅ |  |
 | `sec6_4_cluster` | Fit | 4 | 4.8e-11 | 9.0e-12 |  | ✅ |  |
 | `sec6_5_test` | Fit | 1 | 1.0e-10 | 4.4e-12 |  | ✅ |  |
-| `sec6_2_1_2_agecat` |  |  |  |  |  | ❌ | missing in StatsPAI script; StatsPAI problem: sp.comparisons(mod, 'agecat', newdata=grid) raises 'ValueError: need at least one array to concatenate' when the grid's agecat column holds a single value (here the book's one-row grid), although the fitted factor has three levels: the levels are taken from newdata, not from the model (with two levels in the grid it runs, but contrasts them with the grid's first level instead of the reference '<18'). Stata: margins, dydx(agecat) at(...) gives 0.0036 (0.0294) and 0.0359 (0.0294). |
 
 ## ch07_slopes
 
@@ -165,7 +165,7 @@ relative differences over the terms of the example (constant included).
 | `sec11_1_avg` | Fit | 6 | 5.8e-09 | 5.3e-09 |  | ✅ |  |
 | `sec11_1_by_children` | Fit | 12 | 3.4e-08 | 2.5e-08 |  | ✅ |  |
 | `sec11_1_collapse` | Fit | 4 | 2.5e-08 | 1.4e-08 |  | ✅ |  |
-| `sec11_2_years5` | Fit | 6 | 8.2e-01 | 8.3e-01 |  | ❌ | StatsPAI problem: after sp.oprobit, sp.avg_comparisons(mod, {'yearsmarried': 5}) ignores the size of the change and returns the +1 contrast (label '+1'; the same for 5, (0, 10) or 'sd'), without a warning. Stata (yearsmarried + 5): Pr(0) changes by -0.0562 (0.0194); the difference of the two counterfactual sp.avg_predictions gives the same -0.0562. |
+| `sec11_2_years5` | Fit | 6 | 4.3e-09 | 2.9e-09 |  | ✅ |  |
 | `sec11_2_gender` | Fit | 6 | 2.3e-08 | 3.2e-09 |  | ✅ |  |
 
 ## ch12_mrp
@@ -174,7 +174,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec12_2_melogit` | MEGLMResult | 13 | 1.8e-02 | 1.3e-02 | 3000 | ❌ | Not a StatsPAI problem. Fixed effects only (the variance components sit at the boundary, correlation ~1). sp.melogit (tol=1e-12) reaches ll -1895.32720 and the book's glmmTMB estimates and SEs (e.g. woman 0.168063 (0.081465); book 0.1680639 (0.0814649)). Stata does not reach the maximum from its own starting values (r(430) at ll -1908.58; from neutral starts it stops at -1895.4284); started at the logit coefficients and the glmmTMB variance components it stays at ll -1895.3272 without declaring convergence (iterate(20)). Its coefficients agree to 3e-4 relative (military, a coefficient of 0.0003, to 6e-6), but its SEs come from a Hessian that is singular in the variance direction and are up to 1.3% smaller (woman 0.0804). |
 | `sec12_2_pred` | Fit | 2 | 6.9e-04 | 0 |  | ⚠️ | State effects at their posterior modes; the variance components on the flat likelihood differ slightly between the two programs, so the modes differ in the fourth decimal (CA 0.37201 v 0.37227, AL 0.35325 v 0.35324). |
-| `sec12_2_pred_fixed` | Fit | 2 | 2.7e+00 | 3.4e+00 |  | ❌ | StatsPAI problem: sp.predictions(melogit_result, newdata=...) returns the linear predictor of the fixed part (-0.6036 for both rows) with type='response' (the default), without a warning; the probability is invlogit(-0.6036) = 0.3535 (Stata margins, predict(mu fixedonly): 0.3535, SE 0.0300). sp.avg_comparisons after sp.melogit is on the same link scale: the 'effect' of woman is the coefficient 0.168. |
+| `sec12_2_pred_fixed` | Fit | 2 | 4.8e-05 | 3.7e-03 |  | ⚠️ | The probabilities agree to 5e-5; the standard error inherits Stata's singular Hessian (see sec12_2_melogit), 0.4% apart. |
 
 ## ch14_uncertainty
 

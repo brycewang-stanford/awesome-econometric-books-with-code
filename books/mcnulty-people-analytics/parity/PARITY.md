@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference).
 
-**83 ✅ · 5 ⚠️ · 2 ❌ · 13 🎲**
+**86 ✅ · 2 ⚠️ · 2 ❌ · 13 🎲**
 
 ## ch02_basics
 
@@ -89,7 +89,7 @@ relative differences over the terms of the example (constant included).
 | `ex8_2` | GLMResults | 4 | 4.6e-09 | 1.5e-10 | 865 | ✅ |  |
 | `ex8_3` | EconometricResults | 4 | 7.9e-11 | 7.1e-12 | 865 | ✅ |  |
 | `ex8_3_theta` | Fit | 2 | 1.0e-11 | 0 |  | ✅ |  |
-| `ex8_4` | Fit | 3 | 2.8e-15 | 0 |  | ✅ |  |
+| `ex8_4` | Fit | 3 | 2.2e-15 | 0 |  | ✅ |  |
 | `ex8_5` | Fit | 3 | 7.4e-12 | 0 |  | ✅ |  |
 | `ex8_6_zicheck_poisson` | Fit | 3 | 3.3e-07 | 0 |  | ✅ |  |
 | `ex8_6_zicheck_nb` | Fit | 3 | 9.2e-12 | 0 |  | ✅ |  |
@@ -104,14 +104,14 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex9_1` | EconometricResults | 6 | 1.1e-09 | 3.6e-10 | 7789 | ✅ |  |
-| `ex9_2` | Fit | 6 | 7.2e-09 | 5.7e-08 | 7789 | ✅ |  |
-| `ex9_2_var` | Fit | 1 | 4.5e-08 | 5.6e-08 |  | ✅ |  |
+| `ex9_2` | Fit | 6 | 8.2e-09 | 9.4e-09 | 7789 | ✅ |  |
+| `ex9_2_var` | Fit | 1 | 4.6e-08 | 7.5e-08 |  | ✅ |  |
 | `ex9_3` | EconometricResults | 3 | 8.1e-11 | 7.2e-11 | 63 | ✅ |  |
-| `ex9_3_mixed` | Fit | 3 | 1.3e-07 | 1.8e-07 | 63 | ✅ |  |
-| `ex9_3_mixed_var` | Fit | 1 | 2.6e-07 | 3.1e-07 |  | ✅ |  |
-| `ex9_4` | Fit | 6 | 2.4e-04 | 0 |  | ⚠️ | RMSEA: StatsPAI divides by N, as lavaan does; Stata by N − 1 (ratio √(N/(N−1)) = 1.000237) |
-| `ex9_5` | Fit | 6 | 2.4e-04 | 0 |  | ⚠️ | RMSEA: StatsPAI divides by N, as lavaan does; Stata by N − 1 (ratio √(N/(N−1)) = 1.000237) |
-| `ex9_6` | Fit | 6 | 2.4e-04 | 0 |  | ⚠️ | RMSEA: StatsPAI divides by N, as lavaan does; Stata by N − 1 (ratio √(N/(N−1)) = 1.000237) |
+| `ex9_3_mixed` | Fit | 3 | 1.3e-07 | 1.5e-07 | 63 | ✅ |  |
+| `ex9_3_mixed_var` | Fit | 1 | 2.6e-07 | 3.0e-07 |  | ✅ |  |
+| `ex9_4` | Fit | 6 | 2.6e-11 | 0 |  | ✅ |  |
+| `ex9_5` | Fit | 6 | 3.1e-12 | 0 |  | ✅ |  |
+| `ex9_6` | Fit | 6 | 1.0e-06 | 0 |  | ✅ |  |
 | `ex9_6_paths` | Fit | 8 | 1.2e-04 | 1.4e-07 |  | ⚠️ | the eight structural coefficients agree to about 3e-7 in absolute terms; the 1.2e-4 relative difference is on a coefficient near zero (optimizer tolerance) |
 
 ## ch10_survival

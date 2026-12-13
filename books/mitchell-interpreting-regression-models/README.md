@@ -12,12 +12,10 @@ it is worked through with
 chapter, and every coefficient, margin, contrast and standard error is
 checked against Stata 18.
 
-**Parity with Stata: 225 of 231 results identical, 3 within 1e-2, 3
-differ. Four are in the random-slope models of Chapter 15, where the
-likelihood is nearly flat in a school-level variance (in one of them Stata
-stops below the maximum); two are in the survey chapter: a StatsPAI
-problem with `margins` after a survey logit, and the N reported for a
-subpopulation.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.51.1): 227 of 231 results identical, 3 within
+1e-2, 1 differs. All four are in the random-slope models of Chapter 15, where
+the likelihood is nearly flat in a school-level variance (in one of them Stata
+stops below the maximum).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -95,7 +93,7 @@ variables enter the model, not the order written inside `at()`, so some
 | 16 | [Time as a continuous predictor](ch16_time_continuous.py) | [ipynb](notebooks/ch16_time_continuous.ipynb) | [do](stata/ch16.do) | 21/21 ✅ |
 | 17 | [Time as a categorical predictor](ch17_time_categorical.py) | [ipynb](notebooks/ch17_time_categorical.ipynb) | [do](stata/ch17.do) | 24/24 ✅ |
 | 18 | [Nonlinear models](ch18_nonlinear.py) | [ipynb](notebooks/ch18_nonlinear.ipynb) | [do](stata/ch18.do) | 21/21 ✅ |
-| 19 | [Complex survey data](ch19_survey.py) | [ipynb](notebooks/ch19_survey.ipynb) | [do](stata/ch19.do) | 4 ✅ · 2 ❌ |
+| 19 | [Complex survey data](ch19_survey.py) | [ipynb](notebooks/ch19_survey.ipynb) | [do](stata/ch19.do) | 6/6 ✅ |
 
 Chapter 1 has no code. The appendices on `margins`, `marginsplot`, factor
 variables and customizing output have no new models. The graphs
@@ -120,21 +118,13 @@ What the differences are:
 - `sec15_3_mixed_vc` (❌), `sec15_3_mixed_test` (⚠️): the school-level
   intercept variance is barely identified (Stata 4.92, s.e. 74). Stata's
   `mixed` stops below the maximum, at log likelihood −18136.293746 after a
-  non-concave step; StatsPAI 1.48.0 reaches −18136.293664 on the boundary
+  non-concave step; StatsPAI reaches −18136.293664 on the boundary
   where the intercept and slope are perfectly correlated, with an intercept
   variance of 3.91 and no standard errors there. The coefficients agree to
   1e-4 (`sec15_3_mixed`, ✅).
 - `sec15_2_slope_vc`, `sec15_5_mixed_vc` (⚠️): both programs reach the
   same log likelihood (to 1e-9), but the likelihood is flat in the
   intercept variance, so the variances differ by 0.01–0.1%.
-- `sec19_3_slopes` (❌): **StatsPAI problem.** `sp.margins` after
-  `sp.svyglm(family="binomial")` returns the slope of the linear index (the
-  logit coefficient, 0.0370) instead of the slope of the probability
-  (Stata 0.00839), without a warning. The survey logit itself agrees
-  (`sec19_3_svylogit`, ✅).
-- `sec19_2_subpop` (❌): the coefficients and standard errors agree, but
-  `sp.svyglm(subpop=)` reports N = 5,436 (the subpopulation) where Stata's
-  `e(N)` is the 10,351 rows of the design.
 
 The book's random-slope models of Chapter 16 and the random-intercept
 models of Chapters 15–17 match Stata's `mixed` to 1e-6.

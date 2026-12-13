@@ -8,11 +8,10 @@ authors' R scripts, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 132 of 140 results identical, 4
-within 1e-2, 4 differ. Each difference is explained: 2 are `sp.garch`
-stopping on the α + β = 1 boundary, 1 is `sp.factor` stopping at a worse
-local maximum, and 1 is `sp.arfima`'s standard errors on a series with a
-small variance.** Full report:
+**Parity with Stata (StatsPAI 1.51.1): 134 of 140 results identical, 3
+within 1e-2, 3 differ. Each difference is explained: 2 are `sp.garch`
+stopping on the α + β = 1 boundary and 1 is `sp.factor` stopping at a worse
+local maximum.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -48,8 +47,8 @@ R script (`ex12_1`, `ex12_2`, ...), not the book's example numbers.
 | 10 | [Regression: troubleshooting](ch10_regression_troubleshooting.py) | [ipynb](notebooks/ch10_regression_troubleshooting.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Regression: advanced topics](ch11_regression_advanced.py) | [ipynb](notebooks/ch11_regression_advanced.ipynb) | [do](stata/ch11.do) | 16/16 ✅ |
 | 12 | [Time series models: basics](ch12_univariate_ts.py) | [ipynb](notebooks/ch12_univariate_ts.ipynb) | [do](stata/ch12.do) | 28 ✅ · 1 ⚠️ |
-| 13 | [Time series models: further topics](ch13_ts_models_2.py) | [ipynb](notebooks/ch13_ts_models_2.ipynb) | [do](stata/ch13.do) | 24 ✅ · 1 ❌ |
-| 14 | [GARCH models](ch14_garch.py) | [ipynb](notebooks/ch14_garch.ipynb) | [do](stata/ch14.do) | 8 ✅ · 1 ⚠️ · 2 ❌ |
+| 13 | [Time series models: further topics](ch13_ts_models_2.py) | [ipynb](notebooks/ch13_ts_models_2.ipynb) | [do](stata/ch13.do) | 25/25 ✅ |
+| 14 | [GARCH models](ch14_garch.py) | [ipynb](notebooks/ch14_garch.ipynb) | [do](stata/ch14.do) | 9 ✅ · 2 ❌ |
 | 15 | [Cointegration](ch15_cointegration.py) | [ipynb](notebooks/ch15_cointegration.ipynb) | [do](stata/ch15.do) | 7/7 ✅ |
 | 16 | [Portfolio selection](ch16_portfolios.py) | [ipynb](notebooks/ch16_portfolios.ipynb) | [do](stata/ch16.do) | 1/1 ✅ |
 | 17 | [The capital asset pricing model](ch17_capm.py) | [ipynb](notebooks/ch17_capm.ipynb) | [do](stata/ch17.do) | 9/9 ✅ |
@@ -64,12 +63,6 @@ What the differences are:
   α + β < 1 and stops on the boundary (log likelihood −224.857 against
   −219.846, and 630.599 against 630.916) without a warning, reporting
   standard errors of 1e-12 for α and β.
-- ❌ `ex13_19_arfima_cpi`: **StatsPAI problem** — the ARFIMA(0, d, 0) fit
-  of the changes in √CPI (variance 1e-4): the estimates agree with Stata's
-  `arfima` to 1e-7, but `sp.arfima`'s standard errors depend on the scale
-  of the data (SE of σ² 1.10e-6 against 6.56e-6; with the series times 10
-  StatsPAI gives Stata's). On the inflation rate (`ex13_19_arfima`) all
-  agree.
 - ❌ `ex18_5_fa`: **StatsPAI difference** — the four-factor ML factor
   analysis of the equity funds has several local maxima with Heywood cases;
   `sp.factor` stops at one with discrepancy 0.01211, while a better one
@@ -83,10 +76,6 @@ What the differences are:
   of the risk-free rate. The likelihoods have several maxima; for ARMA(1,2)
   and ARMA(2,2) `sp.arima` reaches a higher one than Stata's `arima`
   (647.689 against 647.663, 649.178 against 648.557). The other six agree.
-- ⚠️ `ex14_5_sp500`: estimates agree to 8e-5 and the observed-information
-  standard errors to 1.2e-4 (relative). StatsPAI 1.48.0 fixed the
-  `sp.garch` standard errors with an AR term or t errors, which were 10–40%
-  too small in 1.47.0.
 
 New with StatsPAI 1.48.0: best subsets (`sp.best_subset`) and `stepAIC`
 (`sp.stepwise(criterion="aic")`) in chapter 9; `auto.arima`

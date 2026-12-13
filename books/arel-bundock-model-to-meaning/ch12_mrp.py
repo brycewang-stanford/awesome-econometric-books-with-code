@@ -43,12 +43,10 @@
 #
 # **Not covered.**
 #
-# - `avg_comparisons(mod, variables = "age")`: the marginaleffects functions
-#   of StatsPAI do not handle `sp.melogit` results correctly. They return
-#   numbers on the logit (link) scale as if they were probabilities and
-#   leave out the state effects (see `sec12_2_pred_fixed`), and `sp.melogit`
-#   takes indicator columns, so the contrast of the factor `age` cannot be
-#   formed.
+# - `avg_comparisons(mod, variables = "age")`: `sp.melogit` takes indicator
+#   columns, so the contrast of the factor `age` cannot be formed. (After
+#   `sp.melogit` the marginal-effects functions give probabilities with the
+#   state effects at zero, see `sec12_2_pred_fixed`.)
 # - Section 12.3, the Bayesian model (`brms::brm` with prior predictive
 #   checks, `get_draws`) and Section 12.4, poststratification of its
 #   posterior draws with `wts = "percent"`: StatsPAI has no Bayesian mixed
@@ -115,11 +113,9 @@ sec12_2_pred = nums(CA=pr.iloc[0], AL=pr.iloc[1])
 print(pr)
 
 # %% [markdown]
-# `sp.predictions` accepts the `sp.melogit` result, but what it returns is
-# the linear predictor of the fixed part (here about -0.60 for both states),
-# labelled as a probability; the probability without the state effects is
-# about 0.35. Compared with Stata's `margins, predict(mu fixedonly)` below
-# (❌, see the note).
+# `sp.predictions` after `sp.melogit` gives the probability with the state
+# effects at zero (about 0.35 for both states), Stata's `margins,
+# predict(mu fixedonly)`.
 
 # %%
 p = sp.predictions(mod, newdata=G)
@@ -144,9 +140,6 @@ PARITY_NOTES = {
         "likelihood differ slightly between the two programs, so the modes differ in the "
         "fourth decimal (CA 0.37201 v 0.37227, AL 0.35325 v 0.35324)."),
     "sec12_2_pred_fixed": (
-        "StatsPAI problem: sp.predictions(melogit_result, newdata=...) returns the linear "
-        "predictor of the fixed part (-0.6036 for both rows) with type='response' (the "
-        "default), without a warning; the probability is invlogit(-0.6036) = 0.3535 (Stata "
-        "margins, predict(mu fixedonly): 0.3535, SE 0.0300). sp.avg_comparisons after sp.melogit is on "
-        "the same link scale: the 'effect' of woman is the coefficient 0.168."),
+        "The probabilities agree to 5e-5; the standard error inherits Stata's singular Hessian "
+        "(see sec12_2_melogit), 0.4% apart."),
 }

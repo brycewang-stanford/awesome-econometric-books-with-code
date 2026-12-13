@@ -10,7 +10,7 @@ The authors' Stata programs, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata: 306 of 311 results identical, 3 within 1e-2, 1 differs, 1 within Monte Carlo error (each difference explained; the ❌ is a StatsPAI 1.48.0 standard-error problem that StatsPAI main already fixes).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.51.1): 307 of 311 results identical, 3 within 1e-2, 1 within Monte Carlo error (each difference explained).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -34,7 +34,7 @@ Python-side counterparts in [`racdfit.py`](racdfit.py).
 | 3 | [Basic count regression: doctor visits](ch03_poisson_negbin.py) | [ipynb](notebooks/ch03_poisson_negbin.ipynb) | [do](stata/ch03.do) | 52/52 ✅ |
 | 4 | [Generalized count regression: patents](ch04_generalized_models.py) | [ipynb](notebooks/ch04_generalized_models.ipynb) | [do](stata/ch04.do) | 13/13 ✅ |
 | 5 | [Model evaluation and testing: takeover bids](ch05_model_evaluation.py) | [ipynb](notebooks/ch05_model_evaluation.ipynb) | [do](stata/ch05.do) | 27/27 ✅ |
-| 6 | [Empirical illustrations: visits, trips, fertility, simulations](ch06_empirical_illustrations.py) | [ipynb](notebooks/ch06_empirical_illustrations.ipynb) | [do](stata/ch06.do) | 56 ✅ · 2 ⚠️ · 1 ❌ |
+| 6 | [Empirical illustrations: visits, trips, fertility, simulations](ch06_empirical_illustrations.py) | [ipynb](notebooks/ch06_empirical_illustrations.ipynb) | [do](stata/ch06.do) | 57 ✅ · 2 ⚠️ |
 | 7 | [Time series: strikes and stock trades](ch07_time_series.py) | [ipynb](notebooks/ch07_time_series.ipynb) | [do](stata/ch07.do) | 36/36 ✅ |
 | 8 | [Multivariate counts: copulas, emergency and hospital visits](ch08_multivariate.py) | [ipynb](notebooks/ch08_multivariate.ipynb) | [do](stata/ch08.do) | 17/17 ✅ |
 | 9 | [Longitudinal data: patents and R&D](ch09_panel.py) | [ipynb](notebooks/ch09_panel.ipynb) | [do](stata/ch09.do) | 45 ✅ · 1 ⚠️ |
@@ -45,13 +45,8 @@ Python-side counterparts in [`racdfit.py`](racdfit.py).
 
 Chapter 2 (model specification and estimation) has no program.
 
-What the differences are (StatsPAI 1.48.0):
+What the differences are:
 
-- ❌ `sec6_5_hnb_ztnb`: **StatsPAI 1.48.0 problem** — in the intercept-only hurdle negative
-  binomial of the Swiss fertility data the positive counts are underdispersed and ln(α) runs
-  off to −∞; `sp.hurdle`'s NB likelihood loses precision there and the standard error of the
-  count constant is .019469 against Stata's .017950. StatsPAI 1.47.0 gave .017949, and
-  StatsPAI main (a numerically stable NB likelihood, not yet released) gives it again.
 - ⚠️ `sec6_4_zinb`: flat likelihood — four inflation coefficients run off to infinity (left out)
   and the two programs stop at different points along them (estimates up to 5e-4 apart,
   standard errors 7e-4); the log likelihoods agree.

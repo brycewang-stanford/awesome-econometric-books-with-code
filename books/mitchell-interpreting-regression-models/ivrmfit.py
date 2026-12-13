@@ -19,7 +19,6 @@ them (terms ``m1, m2, ...`` follow the row order of Stata's table):
 
 from __future__ import annotations
 
-import re
 from dataclasses import dataclass
 from typing import Optional
 
@@ -113,11 +112,6 @@ def order(model, terms) -> Fit:
     the order of the varlist). The constant is matched by name."""
     params = pd.Series(model.params, dtype=float)
     se = pd.Series(model.std_errors, dtype=float).reindex(params.index)
-    # sp.panel names a dummy schtype[2] up to StatsPAI 1.47.0 and patsy's
-    # C(schtype)[T.2] after it: read the new labels under the old names
-    patsy = {re.sub(r"(\w+)\[(\w+)\]", r"C(\1)[T.\2]", t): t for t in terms}
-    params = params.rename(lambda k: patsy.get(k, k))
-    se = se.rename(lambda k: patsy.get(k, k))
     missing = [t for t in terms if t not in params.index]
     if missing:
         raise KeyError(missing)

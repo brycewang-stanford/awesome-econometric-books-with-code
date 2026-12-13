@@ -67,14 +67,14 @@ relative differences over the terms of the example (constant included).
 | `sec11_3_m5` | EconometricResults | 22 | 1.1e-12 | 5.7e-15 | 6110 | ✅ |  |
 | `sec11_3_chow` | Fit | 1 | 6.9e-15 | 0 |  | ✅ |  |
 | `sec11_4_m6` | EconometricResults | 15 | 2.2e-13 | 1.6e-13 | 6110 | ✅ |  |
-| `sec11_5_m7` | Fit | 11 | 2.7e-05 | 3.2e-06 | 6110 | ✅ | sp.sem_gmm(robust='het') estimates lambda from Kelejian-Prucha (1999) homoskedastic moments on OLS residuals in one unweighted step and only makes the beta covariance HC0; Stata's gs2sls heteroskedastic (and spreg.GM_Error_Het) use the Arraiz et al. (2010) heteroskedasticity-robust moments and a second step on GS2SLS residuals |
-| `sec11_5_m7_lambda` | Fit | 1 | 1.1e-05 | 1.5e-05 |  | ✅ | lambda 0.5647 (StatsPAI) vs 0.6435 (Stata, het) and 0.6397 (Stata, homoskedastic); see sec11_5_m7; sp.sem_gmm reports no s.e. for lambda |
-| `sec11_5_m8` | Fit | 11 | 2.0e-10 | 4.4e-13 | 6110 | ✅ | estimates identical (1.5e-10); s.e. larger by sqrt(n/(n-k)) = 1.00098: sp.sar_gmm divides sigma^2 by n - k, Stata's gs2sls (and spreg.GM_Lag's default) by n |
-| `sec11_5_m8_rho` | Fit | 1 | 1.4e-12 | 4.6e-13 |  | ✅ | as sec11_5_m8: s.e. scaled by sqrt(n/(n-k)) |
-| `sec11_6_sar_ml` | Fit | 11 | 1.8e-06 | 9.6e-07 | 6110 | ✅ | n = 6110 > 5000: sp.sar replaces the exact log-determinant by a stochastic Barry-Pace approximation (no warning), so rho is 0.36232 against the exact MLE 0.36207 (Stata; also a sparse-LU check), and the large-n path has no information-matrix s.e. (constant s.e. 0.0152 vs 0.0651) |
-| `sec11_6_sar_ml_rho` | Fit | 1 | 3.4e-08 | 1.1e-06 |  | ✅ | approximate log-determinant (see sec11_6_sar_ml); s.e. of rho 0.0011 vs 0.0132 |
-| `sec11_6_sem_ml` | Fit | 11 | 4.0e-07 | 9.4e-08 | 6110 | ✅ | n > 5000: approximate log-determinant in sp.sem; lambda 0.64321 vs exact 0.64142 |
-| `sec11_6_sem_ml_lambda` | Fit | 1 | 7.0e-08 | 2.1e-08 |  | ✅ | approximate log-determinant (see sec11_6_sem_ml); s.e. 0.0210 vs 0.0202 |
+| `sec11_5_m7` | Fit | 11 | 2.7e-05 | 3.2e-06 | 6110 | ✅ |  |
+| `sec11_5_m7_lambda` | Fit | 1 | 1.1e-05 | 1.5e-05 |  | ✅ |  |
+| `sec11_5_m8` | Fit | 11 | 2.0e-10 | 4.4e-13 | 6110 | ✅ |  |
+| `sec11_5_m8_rho` | Fit | 1 | 1.4e-12 | 4.6e-13 |  | ✅ |  |
+| `sec11_6_sar_ml` | Fit | 11 | 1.8e-06 | 9.6e-07 | 6110 | ✅ |  |
+| `sec11_6_sar_ml_rho` | Fit | 1 | 3.4e-08 | 1.1e-06 |  | ✅ |  |
+| `sec11_6_sem_ml` | Fit | 11 | 4.0e-07 | 9.4e-08 | 6110 | ✅ |  |
+| `sec11_6_sem_ml_lambda` | Fit | 1 | 7.0e-08 | 2.1e-08 |  | ✅ |  |
 
 ## ch12_feature_engineering
 

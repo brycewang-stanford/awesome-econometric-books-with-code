@@ -63,9 +63,6 @@ from affit import arch_fit, scalars
 PARITY_NOTES = {
     "ex7_3_garch_t": "estimates and observed-information standard errors agree with Stata to 1.3e-4 (relative); "
                      "StatsPAI 1.48.0 fixed the standard errors when omega is small (about 3e-6 here)",
-    "ex7_3_garch_t5": "the same log likelihood on both sides (ex7_3_garch_t5_ll; StatsPAI's is 4e-8 higher); the likelihood is flat in omega "
-                      "(about 2.5e-6) and alpha, so the two optimizers stop at points that differ by up to 6e-5 "
-                      "(relative, omega) and the observed-information standard errors by up to 1.9e-4",
 }
 
 # %% [markdown]

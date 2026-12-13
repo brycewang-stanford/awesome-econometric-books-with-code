@@ -161,7 +161,9 @@ order = ["linc"] + x2 + ["_cons"]
 
 
 def iv_block(r, prefix="ins:"):
-    names = [prefix + v for v in order] if prefix + "linc" in r.params.index else order
+    names = order[:-1] + ["Intercept"]
+    if prefix + "linc" in r.params.index:
+        names = [prefix + v for v in names]
     return Fit(pd.Series(r.params[names].to_numpy(), index=order),
                pd.Series(r.std_errors[names].to_numpy(), index=order), nobs=int(r.nobs))
 

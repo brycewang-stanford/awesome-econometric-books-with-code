@@ -15,7 +15,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Optional
 
-import numpy as np
 import pandas as pd
 
 
@@ -79,13 +78,3 @@ def scalars(**values) -> Fit:
     """Several numbers as one example: term name -> value (no standard errors)."""
     s = pd.Series({k: float(v) for k, v in values.items()})
     return Fit(s, pd.Series(0.0, index=s.index))
-
-
-def stata_pctile(x, p: int) -> float:
-    """Stata's ``_pctile`` / ``pctile`` rule for an integer percentile ``p``:
-    with n p / 100 an integer i, the mean of the i-th and (i+1)-th order
-    statistics, otherwise the order statistic above it (integer arithmetic, so
-    that 420 x 55 / 100 is exactly 231)."""
-    s = np.sort(np.asarray(pd.Series(x).dropna(), float))
-    i, rem = divmod(len(s) * int(p), 100)
-    return float((s[i - 1] + s[i]) / 2) if rem == 0 else float(s[i])

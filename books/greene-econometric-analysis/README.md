@@ -13,7 +13,7 @@ and checked against Stata 18, one number at a time. Chapters 1, 2, 3 and
 other chapters' specifications are written from the book's examples.
 The ids (`sec4_3`, …) number the examples of this port, not Greene's.
 
-**Parity with Stata (StatsPAI 1.48.0): 183 of 185 results identical, none differ, 2 Bayesian results within Monte Carlo error.** Full report:
+**Parity with Stata (StatsPAI 1.51.1): 183 of 185 results identical, none differ, 2 Bayesian results within Monte Carlo error.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

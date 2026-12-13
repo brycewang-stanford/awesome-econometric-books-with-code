@@ -27,7 +27,7 @@
 # | `mixed sleep obsday \|\| id: obsday, cov(un)` | `sp.mixed(df, "sleep", ["obsday"], "id", x_random=["obsday"], method="ml")` |
 # | `testparm` after `mixed` | `fit.wald_test([...])` |
 # | `xtreg sleep obsday, re` | `sp.panel(df, "sleep ~ obsday", entity="id", time="t", method="re")` |
-# | `lincom` after `xtreg` | `sp.lincom(fit, "obsday + group[2]:obsday")` |
+# | `lincom` after `xtreg` | `sp.lincom(fit, "obsday + C(group)[T.2]:obsday")` |
 #
 # `sp.panel` fails when the time variable is also a regressor (a
 # duplicated column), so `t`, a copy of `obsday`, is the time index.
@@ -72,7 +72,7 @@ sec16_2_mixed = order(fit, ["obsday"])
 sec16_2_mixed_vc = vc(fit)
 fit = re(d, "sleep ~ obsday")
 sec16_2_re = order(fit, ["obsday"])
-sec16_2_means = lcs(fit, [f"const + {x}*obsday" for x in (1, 15, 30, 45)])
+sec16_2_means = lcs(fit, [f"Intercept + {x}*obsday" for x in (1, 15, 30, 45)])
 
 # %% [markdown]
 # ## 16.3 Piecewise effect of time, knot at day 30
@@ -97,10 +97,10 @@ sec16_4_mixed = order(fit, X)
 sec16_4_mixed_vc = vc(fit)
 sec16_4_mixed_test = wald(fit, ["g2_obsday", "g3_obsday"])
 fit = re(d, "sleep ~ C(group) * obsday")
-sec16_4_re = order(fit, ["group[2]", "group[3]", "obsday", "group[2]:obsday", "group[3]:obsday"])
-sec16_4_slopes = lcs(fit, ["obsday", "obsday + group[2]:obsday", "obsday + group[3]:obsday"])
-sec16_4_test = test_dict(sp.test(fit, ["group[2]:obsday = 0", "group[3]:obsday = 0"]))
-sec16_4_gaps = lcs(fit, [f"group[{g}] + {x}*group[{g}]:obsday" for x in (1, 45) for g in (2, 3)])
+sec16_4_re = order(fit, ["C(group)[T.2]", "C(group)[T.3]", "obsday", "C(group)[T.2]:obsday", "C(group)[T.3]:obsday"])
+sec16_4_slopes = lcs(fit, ["obsday", "obsday + C(group)[T.2]:obsday", "obsday + C(group)[T.3]:obsday"])
+sec16_4_test = test_dict(sp.test(fit, ["C(group)[T.2]:obsday = 0", "C(group)[T.3]:obsday = 0"]))
+sec16_4_gaps = lcs(fit, [f"C(group)[T.{g}] + {x}*C(group)[T.{g}]:obsday" for x in (1, 45) for g in (2, 3)])
 
 # %% [markdown]
 # ## 16.5 Time by group: piecewise
@@ -113,7 +113,7 @@ sec16_5_mixed = order(fit, X)
 sec16_5_mixed_vc = vc(fit)
 sec16_5_mixed_test = wald(fit, ["g2_day1", "g3_day1", "g2_day2", "g3_day2"])
 fit = re(d, "sleep ~ C(group) * (day1 + day2)")
-sec16_5_re = order(fit, ["group[2]", "group[3]", "day1", "day2", "group[2]:day1", "group[3]:day1",
-                         "group[2]:day2", "group[3]:day2"])
-sec16_5_slopes = lcs(fit, [f"{v} + group[{g}]:{v}" for v in ("day1", "day2") for g in (2, 3)])
-sec16_5_test = test_dict(sp.test(fit, [f"group[{g}]:{v} = 0" for v in ("day1", "day2") for g in (2, 3)]))
+sec16_5_re = order(fit, ["C(group)[T.2]", "C(group)[T.3]", "day1", "day2", "C(group)[T.2]:day1", "C(group)[T.3]:day1",
+                         "C(group)[T.2]:day2", "C(group)[T.3]:day2"])
+sec16_5_slopes = lcs(fit, [f"{v} + C(group)[T.{g}]:{v}" for v in ("day1", "day2") for g in (2, 3)])
+sec16_5_test = test_dict(sp.test(fit, [f"C(group)[T.{g}]:{v} = 0" for v in ("day1", "day2") for g in (2, 3)]))

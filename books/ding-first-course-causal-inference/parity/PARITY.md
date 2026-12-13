@@ -171,8 +171,8 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec15_5_nsw_neyman` | Fit | 2 | 3.2e-15 | 0 |  | ✅ |  |
-| `sec15_5_nsw_fisher` | Fit | 2 | 9.5e-16 | 0 |  | ✅ |  |
-| `sec15_5_nsw_lin` | Fit | 2 | 1.7e-15 | 0 |  | ✅ |  |
+| `sec15_5_nsw_fisher` | Fit | 2 | 1.8e-15 | 0 |  | ✅ |  |
+| `sec15_5_nsw_lin` | Fit | 2 | 2.3e-15 | 0 |  | ✅ |  |
 | `sec15_5_nsw_match` | Fit | 3 | 7.9e-14 | 0 |  | ✅ |  |
 | `sec15_5_cps_neyman` | Fit | 2 | 2.7e-13 | 0 |  | ✅ |  |
 | `sec15_5_cps_fisher` | Fit | 2 | 3.1e-12 | 0 |  | ✅ |  |

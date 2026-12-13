@@ -106,10 +106,10 @@ print(sec8_4_1_pate, sec8_4_1_patt, sec8_4_1_patc, sep="\n")
 #
 # The book's standard errors are the sample ones (see above); here both
 # sides use the population standard error, so the pooled standard errors
-# differ from the book's Table 8.7 while the pooled effects agree. One
-# high-dose design differs from Stata by 5e-4: in two of its imputations the
-# matched controls are exactly collinear and the two programs resolve the
-# bias-adjustment regression differently (see the notes on StatsPAI).
+# differ from the book's Table 8.7 while the pooled effects agree. In two
+# imputations of one high-dose design the matched controls are exactly
+# collinear; both programs then omit the same covariate from the
+# bias-adjustment regression.
 
 # %%
 BASE = "ageyc fmale blck whit hisp pcedu ipovl pcemft fthr tchange".split()
@@ -142,11 +142,4 @@ for g in ("g4", "g5"):
             n[key] = np.mean([len(x[[y, "treat"] + BASE + extra.split()].dropna()) for x in data])
 sec8_4_2_mi_nn = Fit(pd.Series(q), pd.Series(s))
 sec8_4_2_n = scalars(**{f"n_{k}": v for k, v in n.items()})
-PARITY_NOTES = {
-    "sec8_4_2_mi_nn": "StatsPAI difference: 41 of 42 pooled effects agree to 1e-6; hi_g5int differs by 5e-4 "
-                      "because 2 of its 50 imputations differ (no. 15: 0.009069 against Stata's 0.010058; "
-                      "no. 37). There the controls used as matches are exactly collinear (rank 16 of 17) in "
-                      "the bias-adjustment regression; Stata omits a covariate, StatsPAI solves the "
-                      "regression without dropping one",
-}
 print(pd.DataFrame({"effect": q, "se": s, "average N": n}).round(4))

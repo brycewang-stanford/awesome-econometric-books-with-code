@@ -107,11 +107,11 @@ CUTS = [0, 1, 2, 5, 10, 20, 50, 100, 300, 500]
 
 
 def xb(m):
-    return m.params["_cons"] + d[X].to_numpy() @ m.params[X].to_numpy()
+    return m.params["Intercept"] + d[X].to_numpy() @ m.params[X].to_numpy()
 
 
 mu_p = np.exp(xb(p))
-mu_i = np.full(len(d), np.exp(nbi.params["_cons"]))
+mu_i = np.full(len(d), np.exp(nbi.params["Intercept"]))
 mu_nb = np.exp(xb(nb))
 a_i, a_nb = nbi.model_info["dispersion"], nb.model_info["dispersion"]
 

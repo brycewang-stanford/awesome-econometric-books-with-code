@@ -7,7 +7,7 @@ Christopher F. Baum, *An Introduction to Modern Econometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 362 of 368 results identical, 1 within 1e-2, 5 differ (each one explained; 1 of them is a bug in the user-written `ivhettest`).** Full report:
+**Parity with Stata (StatsPAI 1.51.1): 363 of 369 results identical, 1 within 1e-2, 5 differ (each one explained; 1 of them is a bug in the user-written `ivhettest`).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -44,7 +44,7 @@ shown but not compared.
 | 5 | [Specifying the functional form](ch05_functional_form.py) | [ipynb](notebooks/ch05_functional_form.ipynb) | [do](stata/ch05.do) | 16/16 ✅ |
 | 6 | [Regression with non-i.i.d. errors](ch06_non_iid_errors.py) | [ipynb](notebooks/ch06_non_iid_errors.ipynb) | [do](stata/ch06.do) | 29/29 ✅ |
 | 7 | [Regression with indicator variables](ch07_indicator_variables.py) | [ipynb](notebooks/ch07_indicator_variables.ipynb) | [do](stata/ch07.do) | 50/50 ✅ |
-| 8 | [Instrumental-variables estimators](ch08_instrumental_variables.py) | [ipynb](notebooks/ch08_instrumental_variables.ipynb) | [do](stata/ch08.do) | 40 ✅ · 1 ❌ |
+| 8 | [Instrumental-variables estimators](ch08_instrumental_variables.py) | [ipynb](notebooks/ch08_instrumental_variables.ipynb) | [do](stata/ch08.do) | 41 ✅ · 1 ❌ |
 | 9 | [Panel-data models](ch09_panel_data.py) | [ipynb](notebooks/ch09_panel_data.ipynb) | [do](stata/ch09.do) | 32 ✅ · 2 ❌ |
 | 10 | [Models of discrete and limited dependent variables](ch10_limited_dependent.py) | [ipynb](notebooks/ch10_limited_dependent.ipynb) | [do](stata/ch10.do) | 58 ✅ · 1 ⚠️ · 1 ❌ |
 | A | [Getting data into Stata](ch11_appendix_a_reading_data.py) | [ipynb](notebooks/ch11_appendix_a_reading_data.ipynb) | [do](stata/ch11.do) | 8/8 ✅ |
@@ -75,20 +75,18 @@ What the differences are:
 
 Not compared: graphs (`marginsplot`, `xtline`, `tsline`, `histogram`,
 `scatter`; the scripts draw them with matplotlib), `list`, `describe`,
-`notes`, label commands and the `collect` table styling, and the second
-Cumby–Huizinga test (`actest, robust bw(4) kernel(bartlett)`), whose HAC
-long-run covariance `sp.cumby_huizinga` does not offer.
+`notes`, label commands and the `collect` table styling.
 
 ## Where the StatsPAI code needed care
 
 | Stata | StatsPAI | Why |
 |---|---|---|
-| `margins, ... predict(pr(0,.)) vce(unconditional)` after `tobit` | `bm_margins.unconditional` | `sp.margins(vce="unconditional")` works after the count models but not after `tobit`; the unconditional SEs are linearised from the model's log likelihood |
-| `ivreg2 ..., robust bw(#)` (HAC 2SLS) and its Hansen J | [`bm_iv.py`](bm_iv.py) | `sp.iv` offers HAC only as a GMM weight matrix (`wmatrix="hac"`), not as the variance of 2SLS |
-| `ivhettest` (Pagan–Hall) after `gmm2s` | `bm_iv.pagan_hall` | `sp.pagan_hall` takes a 2SLS fit only |
+| `margins, ... predict(pr(0,.)) vce(unconditional)` after `tobit` | `sp.margins(tb, data, predict="pr(0,.)", vce="unconditional")` | delta-method standard errors are the default |
+| `ivreg2 ..., robust bw(#)` (HAC 2SLS) and its Hansen J | `sp.iv(..., robust="hac", hac_lags=# - 1)` | `hac_lags` counts lags, Stata's bandwidth is one more |
+| `actest, robust bw(#) kernel(bartlett)` after `ivreg2` | `sp.cumby_huizinga(..., kernel="bartlett", bw=#, d_weight="efficient")` | `d_weight="efficient"` is the weight matrix `actest` uses |
 | `ivreg2h` (Lewbel instruments) | pandas + `sp.iv` | the generated instruments are built by hand; for `GenExtInst` the first stage uses the `z()` variables only, as `ivreg2h` does |
 | `xtabond2 ..., iv(i.year)` | `sp.xtabond` with the dummies as `x=` | `time_dummies=True` normalises the year effects differently (it leaves out the last year) |
-| `regress, vce(cluster a b)` | `sp.twoway_cluster` | `sp.regress(cluster=[a, b])` uses a single small-sample factor |
+| `regress, vce(cluster a b)` | `sp.twoway_cluster` | `sp.regress(cluster=[a, b])` uses a single small-sample factor (`cluster_df="per_term"` gives Stata 18's) |
 | `makespline bspline` | `scipy` B-splines | no StatsPAI counterpart (`sp.mkspline` makes the linear spline) |
 | `estat sbknown, break()` | `sp.chow_test(break_point=[...], time=)` | identical (Wald χ², df, p) |
 | `prais` term `rho` | named `rho_ar1` | the parity tool drops terms called `rho` |

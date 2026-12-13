@@ -9,7 +9,7 @@ against Stata 18, one number at a time. This is not the same book as Tsay's
 *An Introduction to Analysis of Financial Data with R* (2012), which is in
 [`../tsay-financial-data-r/`](../tsay-financial-data-r/).
 
-**Parity with Stata (StatsPAI 1.48.0): 106 of 112 results identical, 5
+**Parity with Stata (StatsPAI 1.51.1): 107 of 112 results identical, 4
 within 1e-2, 1 differs: a Heywood case where StatsPAI follows R's bound.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -40,7 +40,7 @@ programs from the same page are kept unchanged in [`original/`](original/).
 | 2 | [Linear time series analysis and its applications](ch02_linear.py) | [ipynb](notebooks/ch02_linear.ipynb) | [do](stata/ch02.do) | 30 ✅ · 2 ⚠️ |
 | 3 | [Conditional heteroscedastic models](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 21 ✅ · 1 ⚠️ |
 | 6 | [Continuous-time models (estimating μ and σ)](ch06_continuous.py) | [ipynb](notebooks/ch06_continuous.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
-| 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 9 ✅ · 2 ⚠️ |
+| 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 10 ✅ · 1 ⚠️ |
 | 8 | [Multivariate time series analysis](ch08_multivariate.py) | [ipynb](notebooks/ch08_multivariate.ipynb) | [do](stata/ch08.do) | 12/12 ✅ |
 | 9 | [Principal component analysis and factor models](ch09_factor.py) | [ipynb](notebooks/ch09_factor.ipynb) | [do](stata/ch09.do) | 18 ✅ · 1 ❌ |
 | 11 | [State-space models and the Kalman filter](ch11_state_space.py) | [ipynb](notebooks/ch11_state_space.ipynb) | [do](stata/ch11.do) | 3/3 ✅ |
@@ -66,13 +66,8 @@ What the differences are:
   about 1e-3.
 - ⚠️ `ex7_3_garch_t`: estimates and standard errors agree to 1.3e-4
   (relative).
-- ⚠️ `ex7_3_garch_t5` (the book's model: lag 2 only, ν = 5): the log
-  likelihoods agree (StatsPAI's is 4e-8 higher), but the likelihood is flat
-  in ω and α, so the estimates differ by up to 6e-5 and the standard errors
-  by up to 1.9e-4 (relative).
 
-StatsPAI 1.48.0 also made 17 new comparisons possible, all ✅ but
-`ex7_3_garch_t5`: the subset AR and MA models of Sections 2.4–2.5
+StatsPAI 1.48.0 also made 17 new comparisons possible, all ✅: the subset AR and MA models of Sections 2.4–2.5
 (`sp.arima` with lag lists), ARFIMA(0, d, 0) of the absolute daily index
 returns (Section 2.11, `sp.arfima`; a few minutes per series on each side), an
 IGARCH(1,1) (Section 3.7), RiskMetrics (Section 7.2) and the RATS models of

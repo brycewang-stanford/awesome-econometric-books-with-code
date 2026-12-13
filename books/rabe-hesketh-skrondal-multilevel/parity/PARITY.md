@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**240 ✅ · 19 ⚠️ · 8 ❌**
+**242 ✅ · 20 ⚠️ · 5 ❌**
 
 ## ch01_linear_regression
 
@@ -53,7 +53,7 @@ relative differences over the terms of the example (constant included).
 | `sec2_5_icc` | Fit | 2 | 9.5e-07 | 0 |  | ✅ |  |
 | `sec2_6_kroger` | Fit | 2 | 3.8e-06 | 0 |  | ✅ |  |
 | `sec2_6_lrtest` | Fit | 2 | 2.0e-12 | 0 |  | ✅ |  |
-| `sec2_6_lrtest_chi2` | Fit | 3 | 7.8e+00 | 0 |  | ❌ | StatsPAI problem: same LR statistic, but sp.lrtest(ols, mixed, boundary=False) counts 2 degrees of freedom (Stata's lrtest 1: only var(_cons) is restricted), so its p-value is the chi2(2) tail |
+| `sec2_6_lrtest_chi2` | Fit | 3 | 2.0e-12 | 0 |  | ✅ |  |
 | `sec2_6_xtreg_re` | Fit | 1 | 0 | 0 | 34 | ✅ |  |
 | `sec2_6_xttest0` | Fit | 3 | 1.6e-14 | 0 |  | ✅ |  |
 | `sec2_6_xtreg_fe` | Fit | 6 | 3.2e-15 | 0 |  | ✅ |  |
@@ -131,7 +131,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_5_rc_robust` | Fit | 8 | 6.6e-08 | 1.1e-08 | 4360 | ✅ |  |
 | `sec5_5_ri_robust` | Fit | 8 | 2.4e-08 | 3.2e-08 | 4360 | ✅ |  |
 | `sec5_5_fd_fe` | Fit | 2 | 1.9e-08 | 5.0e-09 | 3815 | ✅ |  |
-| `sec5_6_ht` | Fit | 7 | 6.1e-13 | 4.5e-14 | 4360 | ✅ |  |
+| `sec5_6_ht` | Fit | 7 | 8.0e-13 | 1.0e-13 | 4360 | ✅ |  |
 | `sec5_4_did` | Fit | 2 | 1.5e-15 | 1.0e-15 | 794 | ✅ |  |
 | `sec5_7_fe` | Fit | 12 | 1.1e-13 | 7.5e-14 | 630 | ✅ |  |
 | `sec5_7_fe2sls` | Fit | 13 | 1.5e-09 | 5.2e-10 | 630 | ✅ |  |
@@ -304,7 +304,7 @@ relative differences over the terms of the example (constant included).
 | `sec13_5_mepoisson` | Fit | 8 | 3.0e-05 | 4.8e-05 | 2227 | ✅ |  |
 | `sec13_5_mepoisson_var` | Fit | 1 | 8.1e-06 | 1.8e-04 |  | ⚠️ | variance identical to 1e-5; its SE differs by 1.8e-4 (numerical Hessian) |
 | `sec13_6_ri_laplace_ll` | Fit | 1 | 1.3e-10 | 0 |  | ✅ |  |
-| `sec13_6_rc` | Fit | 8 | 1.4e-06 | 2.2e-06 | 2227 | ✅ |  |
+| `sec13_6_rc` | Fit | 8 | 1.4e-06 | 2.8e-06 | 2227 | ✅ |  |
 | `sec13_6_rc_ll` | Fit | 1 | 8.3e-10 | 0 |  | ✅ |  |
 | `sec13_6_lrtest` | Fit | 1 | 2.4e-08 | 0 |  | ✅ |  |
 | `sec13_7_nb2` | Fit | 8 | 6.5e-06 | 1.3e-07 | 2227 | ✅ |  |
@@ -327,17 +327,17 @@ relative differences over the terms of the example (constant included).
 | `sec14_2_mlogit_2` | Fit | 16 | 5.4e-01 | 7.4e+01 | 1634 | ❌ | no one changed jobs in year 1, so the year-1 coefficient of the job-change equation goes to minus infinity (quasi-separation): Stata stops at -16.1 (SE 590), StatsPAI at -24.7 (SE 44,216); the other coefficients agree to 1e-4 |
 | `sec14_6_cloglog_base` | Fit | 5 | 4.3e-09 | 7.1e-09 | 13854 | ✅ |  |
 | `sec14_6_cloglog_cov` | Fit | 16 | 5.9e-06 | 8.1e-06 | 13854 | ✅ |  |
-| `sec14_7_mecloglog` | Fit | 16 | 2.5e-03 | 1.2e-01 | 13854 | ❌ | StatsPAI problem: the log likelihoods agree (-1782.7021), but at the optimum sp.mecloglog's observed-information Hessian is not positive definite (RuntimeWarning), so it falls back to the conditional information: the fixed-effect SEs differ from Stata's by -12% to +3.5% (pdead 0.1573 vs 0.1794, int2 0.1466 vs 0.1417) and var(_cons) gets no SE; the coefficients agree to 2.5e-3 relative and var(_cons) 0.18782 vs 0.18784 (the likelihood is flat in the small frailty variance) |
-| `sec14_7_mecloglog_var` | Fit | 1 | 9.3e-05 | NaN on one side |  | ❌ | StatsPAI problem: the log likelihoods agree (-1782.7021), but at the optimum sp.mecloglog's observed-information Hessian is not positive definite (RuntimeWarning), so it falls back to the conditional information: the fixed-effect SEs differ from Stata's by -12% to +3.5% (pdead 0.1573 vs 0.1794, int2 0.1466 vs 0.1417) and var(_cons) gets no SE; the coefficients agree to 2.5e-3 relative and var(_cons) 0.18782 vs 0.18784 (the likelihood is flat in the small frailty variance) |
-| `sec14_7_mecloglog_ll` | Fit | 1 | 1.3e-09 | 0 |  | ✅ |  |
+| `sec14_7_mecloglog` | Fit | 16 | 1.0e-04 | 2.9e-06 | 13854 | ⚠️ | the same maximum (log likelihood -1782.7021); the likelihood is flat in the small frailty variance, and the coefficients stop 1e-4 apart |
+| `sec14_7_mecloglog_var` | Fit | 1 | 4.5e-05 | 1.6e-05 |  | ✅ |  |
+| `sec14_7_mecloglog_ll` | Fit | 1 | 2.7e-09 | 0 |  | ✅ |  |
 
 ## ch15_continuous_time_survival
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec15_4_cox` | Fit | 6 | 2.2e-10 | 1.3e-14 | 3371 | ✅ |  |
-| `sec15_5_lognormal` | Fit | 7 | 3.6e-11 | 7.3e-12 | 3371 | ✅ |  |
-| `sec15_5_lognormal_ll` | Fit | 1 | 0 | 0 |  | ✅ |  |
+| `sec15_5_lognormal` | Fit | 7 | 3.6e-11 | 7.8e-12 | 3371 | ✅ |  |
+| `sec15_5_lognormal_ll` | Fit | 1 | 3.0e-16 | 0 |  | ✅ |  |
 | `sec15_4_pwexp_base` | Fit | 6 | 3.5e-09 | 8.9e-09 | 14125 | ✅ |  |
 | `sec15_4_pwexp` | Fit | 12 | 8.4e-09 | 1.9e-08 | 14125 | ✅ |  |
 | `sec15_4_poisson` | Fit | 12 | 1.2e-08 | 1.6e-09 | 14125 | ✅ |  |
@@ -345,7 +345,7 @@ relative differences over the terms of the example (constant included).
 | `sec15_8_cox_strata` | Fit | 1 | 4.0e-10 | 7.2e-11 | 168 | ✅ |  |
 | `sec15_9_frailty` | Fit | 4 | 1.3e-09 | 2.0e-10 | 168 | ✅ |  |
 | `sec15_9_theta` | Fit | 1 | 9.7e-09 | 0 |  | ✅ |  |
-| `sec15_10_lognormal_frailty` | Fit | 5 | 7.0e-12 | 1.1e-11 | 168 | ✅ |  |
+| `sec15_10_lognormal_frailty` | Fit | 5 | 7.0e-12 | 4.2e-12 | 168 | ✅ |  |
 | `sec15_10_lognormal_frailty_par` | Fit | 4 | 1.2e-11 | 0 |  | ✅ |  |
 | `sec15_10_cox_strata_subj` | Fit | 4 | 5.0e-15 | 3.2e-10 | 168 | ✅ |  |
 

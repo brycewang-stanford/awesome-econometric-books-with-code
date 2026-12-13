@@ -18,10 +18,8 @@
 # `ex10_1`, `ex10_2`, ... in the order of the do-file.
 #
 # `sp.margins` gives delta-method standard errors by default and, after the
-# count models, `vce="unconditional"` as the book asks. After `tobit`,
-# StatsPAI 1.48.0 has no `vce="unconditional"`, so those standard errors are
-# computed with `bm_margins.unconditional` from the model's log likelihood.
-# The do-file also exports the delta-method versions (`_delta`).
+# count models and `tobit`, `vce="unconditional"` as the book asks. The
+# do-file also exports the delta-method versions (`_delta`).
 
 # %%
 import matplotlib.pyplot as plt
@@ -30,7 +28,6 @@ import pandas as pd
 import statspai as sp
 from scipy import stats
 from bm_data import fetch, read, webuse
-from bm_margins import unconditional
 from bmfit import Fit, cons, f32, mg, ordered, scalars, summ, test_dict, vec
 
 
@@ -253,39 +250,18 @@ ex10_34 = detail_fit(tb, drop=["sigma"])
 ex10_34_sigma = scalars(sigma_tobit=tb.model_info["sigma"])
 ex10_34_ll = scalars(ll=tb.model_info["log_likelihood"])
 print(tb.detail)
-yl = ww["lwf"].to_numpy()
-XT = np.column_stack([ww[TX].to_numpy(), np.ones(len(ww))])
-cens = yl <= 0
-
-
-def ll_tobit(b):
-    xb, s = XT @ b[:5], b[5]
-    return np.where(cens, stats.norm.logcdf(-xb / s), stats.norm.logpdf((yl - xb) / s) - np.log(s))
-
-
-def tobit_pr(b):
-    """dPr(y > 0)/dx_j = φ(xb/σ) b_j / σ"""
-    z = XT @ b[:5] / b[5]
-    return stats.norm.pdf(z)[:, None] * b[:4] / b[5]
-
-
-def tobit_e(b):
-    """dE(y | y > 0)/dx_j = b_j (1 − λ(z)(z + λ(z))), λ = φ/Φ"""
-    z = XT @ b[:5] / b[5]
-    lam = np.exp(stats.norm.logpdf(z) - stats.norm.logcdf(z))
-    return (1 - lam * (z + lam))[:, None] * b[:4]
-
-
-b_tb = np.r_[tb.params[TX + [cons(tb.params)]].to_numpy(), tb.model_info["sigma"]]
-# The log likelihood at the estimates, by hand and from model_info
-print("log likelihood: by hand", ll_tobit(b_tb).sum(), "| model_info", tb.model_info["log_likelihood"])
-# Stata: margins, dydx(*) predict(pr(0,.)) vce(unconditional)
-m, se = unconditional(b_tb, ll_tobit, tobit_pr)
 idx = ["m1", "m2", "m3", "m4"]
-ex10_35 = Fit(pd.Series(m, index=idx), pd.Series(se, index=idx))
+
+
+def uncond(predict):
+    t = sp.margins(tb, ww, predict=predict, vce="unconditional").set_index("variable").loc[TX]
+    return Fit(pd.Series(t["dy/dx"].to_numpy(), index=idx), pd.Series(t["se"].to_numpy(), index=idx))
+
+
+# Stata: margins, dydx(*) predict(pr(0,.)) vce(unconditional)
+ex10_35 = uncond("pr(0,.)")
 # Stata: margins, dydx(*) predict(e(0,.)) vce(unconditional)
-m, se = unconditional(b_tb, ll_tobit, tobit_e)
-ex10_36 = Fit(pd.Series(m, index=idx), pd.Series(se, index=idx))
+ex10_36 = uncond("e(0,.)")
 ex10_35_delta = mrows(sp.margins(tb, ww, predict="pr(0,.)"), TX)
 ex10_36_delta = mrows(sp.margins(tb, ww, predict="e(0,.)"), TX)
 print(pd.DataFrame({"Pr(y>0)": ex10_35.params, "E(y|y>0)": ex10_36.params}, index=idx).set_axis(TX))

@@ -36,11 +36,9 @@
 # is missing; psmatch2 then leaves out the treated matched to that control,
 # and so does `sp.psmatch2`: the ATTs agree at every bandwidth. In a
 # bootstrap resample a control can be drawn several times, so the window
-# may hold one control on several rows at the same score. psmatch2's
-# `lpoly` then returns that control's outcome; `sp.psmatch2` treats the
-# window as empty and leaves the treated case out. Some resamples therefore
-# give a different ATT, and the bootstrap standard errors differ at
-# bandwidths .01, .05 and .06 (see the notes on StatsPAI).
+# may hold one control on several rows at the same score; `lpoly` then
+# returns that control's outcome, and so does `sp.psmatch2` (StatsPAI 1.50
+# on), so the bootstrap standard errors agree too.
 #
 # **The score.** The authors match on `log((1 − p)/p)`, the logit with the
 # sign reversed; nearest-neighbour distances are the same, and the
@@ -129,19 +127,6 @@ for k in (2, 5, 10):
     globals()[f"sec9_4_1_trim{k}"] = llr_table(d, "aodserv", OUTS, 0.06, B1, trim=k)
 print(pd.DataFrame({f"trim {k}": globals()[f"sec9_4_1_trim{k}"].params for k in (2, 5, 10)}))
 
-SE_NOTE = ("the ATT matches; the bootstrap SE differs: in some resamples the kernel window of a treated "
-           "case holds one control drawn several times (rows at the same score); psmatch2's lpoly returns "
-           "that control's outcome, sp.psmatch2(llr_stata_compat=True) leaves the treated case out, so "
-           "those resamples give another ATT")
-PARITY_NOTES = {
-    "sec9_4_1_bw01": "StatsPAI problem: " + SE_NOTE,
-    "sec9_4_1_bw05": "StatsPAI problem: as for bw .01",
-    "sec9_4_1_bw06": "StatsPAI problem: as for bw .01",
-    "sec9_4_1_trim2": "StatsPAI problem: as for bw .01 (bandwidth .06)",
-    "sec9_4_1_trim5": "StatsPAI problem: as for bw .01 (bandwidth .06)",
-    "sec9_4_1_trim10": "StatsPAI problem: as for bw .01 (bandwidth .06)",
-    "sec9_4_2_llr": "StatsPAI problem: as in 9.4.1 (" + SE_NOTE + "; resample 50: -8.657 against -11.303)",
-}
 
 # %% [markdown]
 # ## 9.4.2 — One-point data: passage comprehension (PSID-CDS, Table 9.3)

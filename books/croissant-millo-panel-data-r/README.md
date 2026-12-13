@@ -14,8 +14,8 @@ produces an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 134 of 138 results identical,
-and 4 that differ, each explained in the report.** None of the four is a
+**Parity with Stata (StatsPAI 1.51.1): 135 of 138 results identical,
+and 3 that differ, each explained in the report.** None of the three is a
 wrong number from StatsPAI. Compared: coefficients, standard errors, N,
 variance components (Swamy–Arora, Amemiya, Nerlove, one-way and
 two-way), F, χ² and overidentification tests, `nlcom` results, fixed
@@ -26,7 +26,7 @@ Hansen tests, Swamy, mean-group and CCE estimators, CD tests, panel unit
 root and CIPS tests, and a pooled spatial-error model. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
-The four ❌:
+The three ❌:
 
 - **Example 2-1, between estimator:** the N. `sp.panel(method="be")`
   reports the 188 firms (as R's `plm`) and Stata the 6,580 rows; the
@@ -37,11 +37,6 @@ The four ❌:
   identical. On this unbalanced panel `sp.xtmg`'s default follows `plm`,
   and Stata's `xtdcce2` scales the variance differently;
   `cce_scaling="unit"` gives `xtdcce2`'s scaling, and matches.
-- **Example 9-9, CIPS of the pooled CCE residuals:** these residuals
-  average to zero in every period, so four regressors of each CADF
-  regression are rounding noise. Stata drops them (−2.862); `sp.cips`
-  keeps them, as R does, and the statistic is set by the noise (−2.618;
-  the book: −2.234).
 
 ## Run it
 
@@ -79,7 +74,7 @@ run without Stata. The do-files also need `xtabond2`, `ivreg2`, `xtoverid`,
 | 6 | [Endogeneity](ch06_endogeneity.py) | 6-1 to 6-3 (SeatBelt IV with fixed effects, ForeignTrade within and EC2SLS IV with long-run elasticities, Hausman–Taylor and Amemiya–MaCurdy) | [ipynb](notebooks/ch06_endogeneity.ipynb) | [do](stata/ch06.do) | 15 ✅ · 1 ❌ |
 | 7 | [Estimation of a dynamic model](ch07_dynamic_models.py) | 7-2 to 7-10 (Anderson–Hsiao, one- and two-step difference GMM, also as the book writes it, system GMM, Windmeijer and conventional standard errors, AR(2) and Hansen tests, instrument proliferation) | [ipynb](notebooks/ch07_dynamic_models.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
 | 8 | [Panel models for limited dependent variables](ch08_binomial_count.py) | 8-1, 8-3, 8-5, 8-6 (logit/probit with random effects, conditional logit, random-effects tobit, fixed-effects negative binomial) | [ipynb](notebooks/ch08_binomial_count.ipynb) | [do](stata/ch08.do) | 17/17 ✅ |
-| 9 | [Panel time series](ch09_heterogeneity.py) | 9-1 to 9-9 (Swamy, mean group, `pooltest`, CCE mean group and pooled, spurious-regression simulation, LLC/Maddala–Wu/IPS, CD of ADF residuals, CIPS) | [ipynb](notebooks/ch09_heterogeneity.ipynb) | [do](stata/ch09.do) | 30 ✅ · 2 ❌ |
+| 9 | [Panel time series](ch09_heterogeneity.py) | 9-1 to 9-9 (Swamy, mean group, `pooltest`, CCE mean group and pooled, spurious-regression simulation, LLC/Maddala–Wu/IPS, CD of ADF residuals, CIPS) | [ipynb](notebooks/ch09_heterogeneity.ipynb) | [do](stata/ch09.do) | 31 ✅ · 1 ❌ |
 | 10 | [Spatial panels](ch10_spatial.py) | 10-2, 10-14 (local CD tests, pooled OLS and spatial-error model) | [ipynb](notebooks/ch10_spatial.ipynb) | [do](stata/ch10.do) | 4/4 ✅ |
 
 ## How the numbers compare with the book's

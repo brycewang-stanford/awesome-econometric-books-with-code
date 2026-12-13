@@ -337,7 +337,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_3_first2_cl7` | scalar | 1 | 2.1e-07 |  |  | ✅ |  |
 | `ex6_3_first2_cl7_se` | scalar | 1 | 3.3e-09 |  |  | ✅ |  |
 | `ex6_3_first2_cl8` | scalar | 1 | 1.2e-07 |  |  | ✅ |  |
-| `ex6_3_first2_cl8_se` | scalar | 1 | 2.7e-09 |  |  | ✅ |  |
+| `ex6_3_first2_cl8_se` | scalar | 1 | 2.8e-09 |  |  | ✅ |  |
 | `ex6_3_first2_cl9` | scalar | 1 | 4.5e-07 |  |  | ✅ |  |
 | `ex6_3_first2_cl9_se` | scalar | 1 | 2.8e-09 |  |  | ✅ |  |
 | `ex6_3_first2_f` | scalar | 1 | 3.5e-08 |  |  | ✅ |  |
@@ -350,7 +350,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_3_reduced2_f` | scalar | 1 | 3.0e-08 |  |  | ✅ |  |
 | `ex6_3_first2_n` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex6_3_ols2` | scalar | 1 | 5.7e-11 |  |  | ✅ |  |
-| `ex6_3_ols2_se` | scalar | 1 | 6.9e-11 |  |  | ✅ |  |
+| `ex6_3_ols2_se` | scalar | 1 | 6.8e-11 |  |  | ✅ |  |
 | `ex6_3_iv2` | scalar | 1 | 3.0e-04 |  |  | ⚠️ | Stata's ivregress loses precision on this ill-conditioned design (0.399472); Stata's own two-step and FWL runs give 0.399353, as StatsPAI does (see ex6_3_iv2_fwl). |
 | `ex6_3_iv2_se` | scalar | 1 | 5.7e-04 |  |  | ⚠️ | Same cause: the FWL run in Stata gives 0.360385, as StatsPAI does (ex6_3_iv2_fwl_se). |
 | `ex6_3_iv2_n` | scalar | 1 | 0 |  |  | ✅ |  |

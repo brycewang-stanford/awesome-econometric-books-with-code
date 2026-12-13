@@ -15,7 +15,7 @@ difference-in-differences designs) and is not yet replicated here. Its R and
 Stata code is printed in the chapters and reads the same
 [scunning1975/mixtape](https://github.com/scunning1975/mixtape) data.
 
-**Parity with Stata: 312 / 312 results identical.** The comparison covers
+**Parity with Stata (StatsPAI 1.51.1): 312 / 312 results identical.** The comparison covers
 coefficients, standard errors, N, test statistics, synthetic-control weights,
 RMSPEs and placebo p-values. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).

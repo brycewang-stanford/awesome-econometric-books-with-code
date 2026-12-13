@@ -8,11 +8,9 @@ The authors' Stata do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 179 of 209 results identical, 12 within 1e-2, 18 differ.**
-Fifteen of the differences come from StatsPAI (the dynamic random-effects probits, a log-logistic
-model with delayed entry, the Amemiya–MaCurdy estimator), two are a coefficient that neither program
-can identify, and one is a set of partial effects left uncomputed after a fit that does not converge; each one is explained
-below. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.51.1): 195 of 209 results identical, 12 within 1e-2, 2 differ.**
+The two differences are a coefficient of the conditional logit that the data do not identify, so
+neither program can estimate it; each one is explained below. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -38,32 +36,17 @@ observations); the Stata runs of Chapters 9 and 10 take longer still.
 | 2 | [The dynamics of self-assessed health](ch02_health_dynamics.py) | [ipynb](notebooks/ch02_health_dynamics.ipynb) | [do](stata/ch02.do) | 12/12 ✅ |
 | 3, 12 | [Health care costs: models and their evaluation](ch03_costs.py) | [ipynb](notebooks/ch03_costs.ipynb) | [do](stata/ch03.do) | 25 ✅ · 5 ⚠️ |
 | 5 | [Health and lifestyles](ch05_health_lifestyles.py) | [ipynb](notebooks/ch05_health_lifestyles.ipynb) | [do](stata/ch05.do) | 35/35 ✅ |
-| 6 | [Smoking and mortality: duration models](ch06_smoking_duration.py) | [ipynb](notebooks/ch06_smoking_duration.ipynb) | [do](stata/ch06.do) | 40 ✅ · 2 ❌ |
+| 6 | [Smoking and mortality: duration models](ch06_smoking_duration.py) | [ipynb](notebooks/ch06_smoking_duration.ipynb) | [do](stata/ch06.do) | 42/42 ✅ |
 | 7 | [Health and retirement: discrete-time hazards](ch07_retirement.py) | [ipynb](notebooks/ch07_retirement.ipynb) | [do](stata/ch07.do) | 12 ✅ · 4 ⚠️ |
-| 8 | [Health and wages: panel estimators](ch08_health_wages.py) | [ipynb](notebooks/ch08_health_wages.ipynb) | [do](stata/ch08.do) | 9 ✅ · 2 ❌ |
-| 9 | [Static and dynamic panel probits](ch09_panel_probit.py) | [ipynb](notebooks/ch09_panel_probit.ipynb) | [do](stata/ch09.do) | 24 ✅ · 3 ⚠️ · 11 ❌ |
-| 10 | [Non-response and attrition](ch10_attrition.py) | [ipynb](notebooks/ch10_attrition.ipynb) | [do](stata/ch10.do) | 22 ✅ · 3 ❌ |
+| 8 | [Health and wages: panel estimators](ch08_health_wages.py) | [ipynb](notebooks/ch08_health_wages.ipynb) | [do](stata/ch08.do) | 11/11 ✅ |
+| 9 | [Static and dynamic panel probits](ch09_panel_probit.py) | [ipynb](notebooks/ch09_panel_probit.ipynb) | [do](stata/ch09.do) | 33 ✅ · 3 ⚠️ · 2 ❌ |
+| 10 | [Non-response and attrition](ch10_attrition.py) | [ipynb](notebooks/ch10_attrition.ipynb) | [do](stata/ch10.do) | 25/25 ✅ |
 
 Chapters 4 (SHARE anchoring vignettes) and 11 (ECHP count data) are not covered: their data are
 not published with the code (see Gaps). Chapter 1 has no code.
 
 What the differences are:
 
-- ❌ `sec9_3_re_dyn`, `sec9_3_re_dyn_bal`, `sec9_3_re_wool`, `sec9_3_re_wool_bal` and their `_aux`
-  rows, `sec9_3_re_wool_ape`; ❌ `sec10_2_ti_re_w`, `sec10_2_all_re_w`, `sec10_2_next_re_w`:
-  **StatsPAI problem** — `sp.panel_probit` does not fit the dynamic random-effects probits (with the
-  lagged health problem): Newton stops after 200 iterations with a warning, far from the maximum
-  (log likelihood −14531.57 against Stata's −14391.14 on the unbalanced panel), and the standard
-  error of the lag is NaN. So the partial effects of `sec9_3_re_wool_ape` and the three Wald tests
-  of Chapter 10 cannot be computed. The static random-effects probits on the same panel agree with
-  Stata.
-- ❌ `sec6_8_life_llog`, `sec6_8_life_llog_aux`: **StatsPAI problem** — `sp.survreg(dist="loglogistic")`
-  with delayed entry stops short of the maximum and reports convergence: its log likelihood is
-  132 below its own likelihood at Stata's estimates, and `sick` runs off to −4.11 (Stata −0.096).
-  The exponential, Weibull, log-normal and Gompertz lifespan models agree with Stata.
-- ❌ `sec8_4_am`, `sec8_4_am_hausman`: **StatsPAI difference** — `sp.xthtaylor(method="amacurdy")`
-  has Stata's variance components but coefficients 0.02% to 2% apart (15% on London, whose
-  coefficient is near zero); not resolved.
 - ❌ `sec9_2_clogit`, `sec9_2_clogit_bal`: `armed` is not identified in the conditional logit (the
   one person whose `armed` changes has no health limitation while in the armed forces), so each
   program stops at a different large negative value. Every other coefficient agrees to 1.2e-3,

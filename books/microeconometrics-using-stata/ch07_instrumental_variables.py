@@ -163,11 +163,11 @@ et = sp.etregress(meps.dropna(subset=["linc"]), "ldrugexp", x2list, "hi_empunion
                   ["ssiratio"] + x2list, robust="robust")
 print(et.summary())
 out = list(x2list) + ["hi_empunion"]
-sec7_4_etreg = Fit(pd.Series(et.params[out + ["_cons"]].to_numpy(), index=out + ["_cons"]),
-                   pd.Series(et.std_errors[out + ["_cons"]].to_numpy(), index=out + ["_cons"]))
+sec7_4_etreg = Fit(pd.Series(et.params[out + ["Intercept"]].to_numpy(), index=out + ["_cons"]),
+                   pd.Series(et.std_errors[out + ["Intercept"]].to_numpy(), index=out + ["_cons"]))
 tr = ["hi_empunion:" + v for v in ["ssiratio"] + x2list]
-sec7_4_etreg_treat = Fit(pd.Series(et.params[tr + ["hi_empunion:_cons"]].to_numpy(), index=["ssiratio"] + x2list + ["_cons"]),
-                         pd.Series(et.std_errors[tr + ["hi_empunion:_cons"]].to_numpy(), index=["ssiratio"] + x2list + ["_cons"]))
+sec7_4_etreg_treat = Fit(pd.Series(et.params[tr + ["hi_empunion:Intercept"]].to_numpy(), index=["ssiratio"] + x2list + ["_cons"]),
+                         pd.Series(et.std_errors[tr + ["hi_empunion:Intercept"]].to_numpy(), index=["ssiratio"] + x2list + ["_cons"]))
 sec7_4_etreg_rho, sec7_4_etreg_sigma = et.model_info["rho"], et.model_info["sigma"]
 
 # %% [markdown]

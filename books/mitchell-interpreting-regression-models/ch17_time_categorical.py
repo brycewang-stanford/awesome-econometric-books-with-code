@@ -68,10 +68,10 @@ sec17_2_mixed = order(fit, ["m2", "m3"])
 sec17_2_mixed_vc = vc(fit)
 sec17_2_mixed_test = wald(fit, ["m2", "m3"])
 fit = re(d, "sleep ~ C(month)")
-sec17_2_re = order(fit, ["month[2]", "month[3]"])
-sec17_2_means = lcs(fit, ["const", "const + month[2]", "const + month[3]"])
-sec17_2_ar = lcs(fit, ["month[2]", "month[3] - month[2]"])
-sec17_2_test = test_dict(sp.test(fit, ["month[2] = 0", "month[3] = 0"]))
+sec17_2_re = order(fit, ["C(month)[T.2]", "C(month)[T.3]"])
+sec17_2_means = lcs(fit, ["Intercept", "Intercept + C(month)[T.2]", "Intercept + C(month)[T.3]"])
+sec17_2_ar = lcs(fit, ["C(month)[T.2]", "C(month)[T.3] - C(month)[T.2]"])
+sec17_2_test = test_dict(sp.test(fit, ["C(month)[T.2] = 0", "C(month)[T.3] = 0"]))
 
 # %% [markdown]
 # The same means with the residual covariance modelled directly:
@@ -96,9 +96,9 @@ sec17_3_mixed = order(fit, X)
 sec17_3_mixed_vc = vc(fit)
 sec17_3_mixed_test = wald(fit, ["g2m2", "g2m3"])
 fit = re(d, "sleep ~ C(group) * C(month)")
-sec17_3_re = order(fit, ["group[2]", "month[2]", "month[3]", "group[2]:month[2]", "group[2]:month[3]"])
-sec17_3_simple = lcs(fit, ["group[2]", "group[2] + group[2]:month[2]", "group[2] + group[2]:month[3]"])
-sec17_3_test = test_dict(sp.test(fit, ["group[2]:month[2] = 0", "group[2]:month[3] = 0"]))
+sec17_3_re = order(fit, ["C(group)[T.2]", "C(month)[T.2]", "C(month)[T.3]", "C(group)[T.2]:C(month)[T.2]", "C(group)[T.2]:C(month)[T.3]"])
+sec17_3_simple = lcs(fit, ["C(group)[T.2]", "C(group)[T.2] + C(group)[T.2]:C(month)[T.2]", "C(group)[T.2] + C(group)[T.2]:C(month)[T.3]"])
+sec17_3_test = test_dict(sp.test(fit, ["C(group)[T.2]:C(month)[T.2] = 0", "C(group)[T.2]:C(month)[T.3] = 0"]))
 
 # %% [markdown]
 # ## 17.4 Time by a three-level group
@@ -111,8 +111,8 @@ sec17_4_mixed = order(fit, X)
 sec17_4_mixed_vc = vc(fit)
 sec17_4_mixed_test = wald(fit, ["g2m2", "g2m3", "g3m2", "g3m3"])
 fit = re(d, "sleep ~ C(group) * C(month)")
-INT = [f"group[{g}]:month[{m}]" for g in (2, 3) for m in (2, 3)]
-sec17_4_re = order(fit, ["group[2]", "group[3]", "month[2]", "month[3]"] + INT)
+INT = [f"C(group)[T.{g}]:C(month)[T.{m}]" for g in (2, 3) for m in (2, 3)]
+sec17_4_re = order(fit, ["C(group)[T.2]", "C(group)[T.3]", "C(month)[T.2]", "C(month)[T.3]"] + INT)
 sec17_4_inter = lcs(fit, INT)
 sec17_4_test = test_dict(sp.test(fit, [f"{t} = 0" for t in INT]))
-sec17_4_simple_m3 = lcs(fit, [f"group[{g}] + group[{g}]:month[3]" for g in (2, 3)])
+sec17_4_simple_m3 = lcs(fit, [f"C(group)[T.{g}] + C(group)[T.{g}]:C(month)[T.3]" for g in (2, 3)])

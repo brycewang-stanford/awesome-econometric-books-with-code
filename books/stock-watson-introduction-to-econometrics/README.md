@@ -8,7 +8,7 @@ RATS for Chapter 15) and data are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: all 287 results identical.** Compared: coefficients,
+**Parity with Stata (StatsPAI 1.51.1): all 287 results identical.** Compared: coefficients,
 standard errors, N, R² and adjusted R², F and χ² tests, t tests with their
 group statistics, predicted probabilities, percentiles, pseudo out-of-sample
 forecast errors, information criteria and the QLR break statistic. Full
@@ -70,7 +70,7 @@ Not covered:
 | RATS `linreg(robust)` | `sp.regress(..., robust="hc0")` | RATS applies no N/(N−K) correction; the do-file rescales Stata's matrix the same way (`stata/hc0.ado`) |
 | `ivreg y x2 (x1 = z), r` | `sp.iv("y ~ x2 + (x1 ~ z)", robust="hc1", small=True)` | the old `ivreg` uses small-sample statistics; StatsPAI lists the instrumented variable last |
 | `areg y x, absorb(state)`, `e(r2_a)` | `sp.regress("y ~ x + C(state)").r2_adj` | the "overall" adjusted R² of Table 10.1 |
-| `pctile ..., nq(20)` | `swfit.stata_pctile` | `sp.sumstats` offers a fixed list of percentiles only. `sp.sample_quantile(type=2)` (StatsPAI 1.48.0) forms n·p in floating point, as R does: 420 × .55 is not exactly 231, so its 55th percentile is one order statistic, where Stata takes the mean of two. The helper uses integer arithmetic |
+| `pctile ..., nq(20)` | `sp.sample_quantile(type=2)` | `sp.sumstats` offers a fixed list of percentiles only; type 2 is Stata's rule (the mean of two order statistics when n·p is an integer) |
 | `estat sbsingle` / the RATS QLR loop | `sp.structural_break(method="sup-f", break_vars=[...], vce="hc1")` | the same statistic, with only the intercept and the spread lags allowed to break |
 | `gen` (float storage) | `.astype("float32")` | powers and ratios are rounded to float in the authors' programs, which matters in the cubic regressions |
 | `jailcom = (jaild + comserd) > 0` | missing treated as larger than any number | Stata's rule for comparisons with missing values |

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**134 ✅ · 0 ⚠️ · 4 ❌**
+**135 ✅ · 0 ⚠️ · 3 ❌**
 
 ## ch01_introduction
 
@@ -102,8 +102,8 @@ relative differences over the terms of the example (constant included).
 | `ex6_3_fe` | PanelResults | 6 | 6.0e-14 | 4.5e-15 | 3822 | ✅ |  |
 | `ex6_3_re` | PanelResults | 10 | 2.6e-11 | 2.2e-12 | 3822 | ✅ |  |
 | `ex6_3_hausman` | Fit | 1 | 7.8e-11 | 0 |  | ✅ |  |
-| `ex6_3_ht1` | EconometricResults | 10 | 3.0e-11 | 6.4e-12 | 3822 | ✅ |  |
-| `ex6_3_ht2` | EconometricResults | 10 | 1.9e-10 | 2.8e-11 | 3822 | ✅ |  |
+| `ex6_3_ht1` | EconometricResults | 10 | 3.0e-11 | 1.9e-11 | 3822 | ✅ |  |
+| `ex6_3_ht2` | EconometricResults | 10 | 1.9e-10 | 2.9e-11 | 3822 | ✅ |  |
 | `ex6_3_ht2am` | EconometricResults | 10 | 1.5e-02 | 5.0e-02 | 3822 | ❌ | Stata's xthtaylor, amacurdy differs from plm's inst.method='am': StatsPAI reproduces the book (plm 2.6) to all digits (_cons -13.99526, se 1.132913; lan 0.429520, se 0.238585), Stata gives -13.98622 (1.139292) and 0.423113 (0.251144); not a StatsPAI problem |
 
 ## ch07_dynamic_models
@@ -184,7 +184,7 @@ relative differences over the terms of the example (constant included).
 | `ex9_9_cips_lp` | Fit | 1 | 1.6e-12 | 0 |  | ✅ |  |
 | `ex9_9_cips_dlp` | Fit | 1 | 4.9e-16 | 0 |  | ✅ |  |
 | `ex9_9_cips_ccemg` | Fit | 1 | 2.2e-13 | 0 |  | ✅ |  |
-| `ex9_9_cips_ccep` | Fit | 1 | 8.5e-02 | 0 |  | ❌ | the pooled CCE residuals average to zero in every period, so the four period-mean regressors of the CADF regressions are rounding noise (about 1e-14): Stata's regress drops them (-2.862), sp.cips keeps them, as R's lm, and gives a number set by the noise (-2.618; the book's R: -2.234) |
+| `ex9_9_cips_ccep` | Fit | 1 | 4.7e-12 | 0 |  | ✅ |  |
 
 ## ch10_spatial
 
@@ -193,5 +193,5 @@ relative differences over the terms of the example (constant included).
 | `ex10_2_lcd_price` | Fit | 3 | 1.9e-16 | 0 |  | ✅ |  |
 | `ex10_2_lcd_ccemg` | Fit | 3 | 2.9e-12 | 0 |  | ✅ |  |
 | `ex10_14_pooling` | EconometricResults | 13 | 4.3e-13 | 4.2e-14 | 430 | ✅ |  |
-| `ex10_14_sem` | Fit | 13 | 6.5e-08 | 2.6e-07 | 430 | ✅ |  |
+| `ex10_14_sem` | Fit | 13 | 8.4e-08 | 3.4e-07 | 430 | ✅ |  |
 

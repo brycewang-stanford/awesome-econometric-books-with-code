@@ -64,11 +64,6 @@ d = pd.DataFrame({"y": y})
 d["L_y"] = lag(y)
 print(len(y))
 
-PARITY_NOTES = {
-    "ex21_660_arch2_reg_robust": "estimates and log likelihood agree to 2e-7 and the OIM standard errors to 5e-5; "
-                                 "the robust (sandwich) standard errors of the two mean coefficients differ by "
-                                 "1.2e-4 (the AR(1)-disturbance form agrees to 3e-5); not traced further",
-}
 
 # %% [markdown]
 # ## AR(1) for the federal funds rate and the test for ARCH effects (p. 664)

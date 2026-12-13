@@ -14,7 +14,7 @@ and linearmodels through PyCall. Here every script that produces a number
 is redone with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: all 260 results identical (✅ ≤ 1e-4 relative).**
+**Parity with Stata (StatsPAI 1.51.1): all 260 results identical (✅ ≤ 1e-4 relative).**
 The comparisons cover coefficients, standard errors (classical, HC0, HAC)
 and N; t, F, LM and LR tests, Breusch–Pagan, White, Durbin–Watson,
 Breusch–Godfrey (by hand) and RESET; confidence and prediction intervals

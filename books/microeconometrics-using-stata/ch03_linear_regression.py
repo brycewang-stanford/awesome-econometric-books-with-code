@@ -175,10 +175,3 @@ print(f"weighted mean {sec3_8_mean:.2f} (se {sec3_8_mean_se:.2f})")
 # %%
 sec3_9_mata = sp.regress(f"ltotexp ~ {x}", data=df[df.totexp > 0], robust="hc1")
 
-PARITY_NOTES = {
-    "sec3_7_rreg": "coefficients identical; standard errors 2e-4 apart: sp.rreg approximates rreg's "
-                   "pseudovalue variance (StatsPAI documents agreement to about 2e-3)",
-    "sec3_7_rreg_level": "coefficients agree to 2e-5 (rreg's weight tolerance 0.01); every standard error "
-                         "is 3.4% below Stata's (suppins 111.26 against 115.18), one common factor: "
-                         "sp.rreg's variance formula is not Stata's on these heavy-tailed levels",
-}

@@ -19,15 +19,13 @@
 #
 # The chapter uses `ivregress` and the user-written `ivreg2`, `ivreg2h` and
 # `ivhettest`. `sp.iv` covers 2SLS and two-step GMM with classical and
-# robust variances (and a HAC weight matrix for GMM), the Sargan, Basmann
+# robust variances, HAC standard errors and a HAC weight matrix, the Sargan, Basmann
 # and Hansen J tests, the Kleibergen–Paap and Cragg–Donald statistics, the
 # Anderson–Rubin test and the Durbin endogeneity test; `sp.c_statistic`
 # (`orthog()`), `sp.iv_redundancy` (`redundant()`), `sp.cumby_huizinga`
-# (`actest`) and `sp.pagan_hall` (`ivhettest`) take a 2SLS fit. Two things
-# are written out in NumPy in [`bm_iv.py`](bm_iv.py) with `ivreg2`'s
-# formulas: the large-sample HAC variance of 2SLS (`ivreg2, robust bw()`)
-# and the Pagan–Hall test on the residuals of two-step GMM, which is where
-# the book runs `ivhettest`.
+# (`actest`) and `sp.pagan_hall` (`ivhettest`) take a 2SLS or a two-step GMM
+# fit. Through StatsPAI 1.49 the HAC variance of 2SLS (`ivreg2, robust bw()`)
+# and the Pagan–Hall test after GMM were written out here in NumPy.
 #
 # `ivreg2` reports large-sample statistics (no `N-K`, HC0, z); in StatsPAI
 # that is `small=False`.
@@ -38,7 +36,6 @@ import pandas as pd
 import statspai as sp
 from bm_data import read, webuse
 from bmfit import Fit, ordered, scalars, summ
-import bm_iv
 
 g = read("griliches")
 YEARS = [f"_Iyear_{y}" for y in (67, 68, 69, 70, 71, 73)]   # i.year (1966 is the base)
@@ -135,50 +132,48 @@ ex8_8_stats = scalars(j=gmm2.diagnostics["Hansen J statistic"], jdf=gmm2.diagnos
 # computed here.
 #
 # The book runs `ivhettest` after two-step GMM, so the statistics use the
-# GMM residuals. `sp.pagan_hall` takes a 2SLS fit (its residuals), so here
-# they are computed in [`bm_iv.py`](bm_iv.py) on the GMM fit.
+# GMM residuals.
 
 # %%
-yy, XX, ZZ, nn, _ = bm_iv.design(g, "lw", EXOG + YEARS, ["iq"], ["med", "kww"])
-fit2 = bm_iv.fit(yy, XX, ZZ, nn, robust=True, gmm2s=True)
-Xhat = ZZ @ np.linalg.lstsq(ZZ, XX, rcond=None)[0]
-# Stata: ivhettest, all
-ph_lev = bm_iv.pagan_hall(fit2.resid, XX, Xhat, ZZ[:, :-1])
-ex8_9 = scalars(**ph_lev)
-# Stata: ivhettest, fitsq all
-yhat = Xhat @ fit2.params.to_numpy()
-ph_fit = bm_iv.pagan_hall(fit2.resid, XX, Xhat, np.c_[yhat, yhat ** 2])
-ex8_10 = scalars(**ph_fit)
-ex8_10_dummies = scalars(**ph_fit)
-print(pd.DataFrame([ph_lev, ph_fit], index=["levels of IVs", "fitted value & square"]))
+def pagan_hall(fit, indicators) -> Fit:
+    r = sp.pagan_hall(fit, indicators)
+    return scalars(ph=r["statistic"], phnorm=r["ph_normal"], nr2=r["white_koenker"],
+                   bpg=r["breusch_pagan"], df=r["df"])
+
+
+ex8_9 = pagan_hall(gmm2, "ivlev")           # Stata: ivhettest, all
+ex8_10 = pagan_hall(gmm2, "fitsq")          # Stata: ivhettest, fitsq all
+ex8_10_dummies = pagan_hall(gmm2, "fitsq")
+print(pd.DataFrame([ex8_9.params, ex8_10.params], index=["levels of IVs", "fitted value & square"]))
 
 # %% [markdown]
 # ## 2SLS with HAC standard errors
 #
 # `ivreg2 investment (income = L(1/2).income), robust bw(5)`: 2SLS with
-# large-sample HAC standard errors (Bartlett, bandwidth 5), computed in
-# `bm_iv.fit`; `sp.iv` offers a HAC weight matrix for GMM, not this
-# variance for 2SLS. The book follows it with `actest, lags(8)`, the
-# Cumby–Huizinga test that the error is not autocorrelated at lags 1–8,
+# large-sample HAC standard errors: the Bartlett kernel with bandwidth 5 is
+# `robust="hac", hac_lags=4`. The book follows it with `actest, lags(8)`,
+# the Cumby–Huizinga test that the error is not autocorrelated at lags 1–8,
 # under conditional homoskedasticity: `sp.cumby_huizinga(q=0, s=8,
-# vce="iid")` on the 2SLS fit. Its second call, `actest, lags(8) robust
-# bw(4) kernel(bartlett)`, uses a HAC long-run covariance that
-# `sp.cumby_huizinga` does not offer, and is not covered.
+# vce="iid")`. Its second call, `actest, lags(8) robust bw(4)
+# kernel(bartlett)`, uses a HAC long-run covariance (`kernel=`, `bw=`) and,
+# as `actest` after any IV fit, the influence function of efficient GMM
+# (`d_weight="efficient"`).
 
 # %%
 lu = webuse("lutkepohl").sort_values("qtr").reset_index(drop=True)
 lu["L1_income"], lu["L2_income"] = lu["income"].shift(1), lu["income"].shift(2)
-y, X, Z, names, _ = bm_iv.design(lu, "investment", [], ["income"], ["L1_income", "L2_income"])
-hac2 = bm_iv.fit(y, X, Z, names, robust=True, bw=5)
-ex8_11 = hac2
-ex8_11_stats = scalars(j=hac2.j, jdf=hac2.jdf)
-print(pd.DataFrame({"b": hac2.params, "se": hac2.std_errors}))
-# Stata: actest, lags(8)
 lus = lu.dropna(subset=["investment", "income", "L1_income", "L2_income"])
-iv11 = sp.iv("investment ~ (income ~ L1_income + L2_income)", data=lus, robust="hc1", small=False)
-ac = sp.cumby_huizinga(iv11, q=0, s=8, vce="iid")
+ex8_11 = sp.iv("investment ~ (income ~ L1_income + L2_income)", data=lus, robust="hac", hac_lags=4, small=False)
+ex8_11_stats = scalars(j=ex8_11.diagnostics["Hansen J statistic"], jdf=ex8_11.diagnostics["Hansen J df"])
+print(ex8_11.summary())
+# Stata: actest, lags(8)
+ac = sp.cumby_huizinga(ex8_11, q=0, s=8, vce="iid")
 ex8_11_ac = scalars(chi2=ac["statistic"], df=ac["df"])
-print(ac["statistic"], ac["pvalue"])
+# Stata: actest, lags(8) robust bw(4) kernel(bartlett)
+ac_hac = sp.cumby_huizinga(ex8_11, q=0, s=8, kernel="bartlett", bw=4, d_weight="efficient")
+ex8_11_ac_hac = scalars(chi2=ac_hac["statistic"], df=ac_hac["df"])
+print("Cumby-Huizinga, i.i.d.:", ac["statistic"], ac["pvalue"])
+print("Cumby-Huizinga, HAC:   ", ac_hac["statistic"], ac_hac["pvalue"])
 
 # %% [markdown]
 # ## Weak instruments
@@ -301,11 +296,8 @@ print(cf.summary())
 
 # %%
 PARITY_NOTES = {
-    "ex8_9": "Pagan-Hall on the two-step GMM residuals in bm_iv.py (sp.pagan_hall takes a 2SLS fit)",
     "ex8_10": "ivhettest bug with factor variables (not StatsPAI): with i.year it multiplies each year "
               "dummy from 1967 on by the coefficient of the year before; ex8_10_dummies is the same test "
               "run with the data set's _Iyear_* dummies",
-    "ex8_10_dummies": "Pagan-Hall on the two-step GMM residuals in bm_iv.py",
-    "ex8_11": "large-sample HAC 2SLS (Bartlett, bw 5) in bm_iv.py: sp.iv's HAC option is the GMM weight matrix",
     "ex8_19": "cfregress (Stata 19): point estimates of the two-step control function only",
 }

@@ -130,7 +130,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_disp1` | Fit | 2 | 3.4e-10 | 0 |  | ✅ |  |
 | `sec5_3_disp2` | Fit | 2 | 6.0e-10 | 0 |  | ✅ |  |
 | `sec5_3_nb` | EconometricResults | 8 | 2.0e-07 | 3.2e-08 | 659 | ✅ |  |
-| `sec5_3_nb_ll` | scalar | 1 | 2.8e-16 |  |  | ✅ |  |
+| `sec5_3_nb_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec5_3_pois_robust` | EconometricResults | 8 | 5.7e-09 | 3.1e-10 | 659 | ✅ |  |
 | `sec5_3_pois_hc0` | EconometricResults | 8 | 5.7e-09 | 3.1e-10 | 659 | ✅ |  |
 | `sec5_3_pois_opg` | EconometricResults | 8 | 5.7e-09 | 2.9e-10 | 659 | ✅ |  |

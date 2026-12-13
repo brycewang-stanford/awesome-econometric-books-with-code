@@ -62,11 +62,11 @@ for q in QS:
     r = sp.qreg(d, FORMULA, quantile=q)
     fits[q] = r
     p, s = r.params, r.std_errors
-    globals()[f"ex12_2_q{int(q * 100):02d}"] = Fit(pd.Series(p[X + ["const"]].to_numpy(), index=X + ["const"]),
-                                                   pd.Series(s[X + ["const"]].to_numpy(), index=X + ["const"]),
+    globals()[f"ex12_2_q{int(q * 100):02d}"] = Fit(pd.Series(p[X + ["Intercept"]].to_numpy(), index=X + ["const"]),
+                                                   pd.Series(s[X + ["Intercept"]].to_numpy(), index=X + ["const"]),
                                                    nobs=len(d))
 ex12_2_ols = ols_fit(sp.regress(FORMULA, data=d), X)
-print(pd.DataFrame({f"tau={q}": fits[q].params[["const"] + X] for q in QS}).round(3))
+print(pd.DataFrame({f"tau={q}": fits[q].params[["Intercept"] + X] for q in QS}).round(3))
 
 # %% [markdown]
 # Table 12.4: the share of quarters in which growth fell below the fitted
@@ -80,7 +80,7 @@ print(pd.DataFrame({f"tau={q}": fits[q].params[["const"] + X] for q in QS}).roun
 Xm = np.column_stack([np.ones(len(d)), d[X].to_numpy()])
 cov, last = {}, {}
 for q in QS:
-    b = fits[q].params[["const"] + X].to_numpy()
+    b = fits[q].params[["Intercept"] + X].to_numpy()
     fit = Xm @ b
     cov[f"below_{int(q * 100):02d}"] = np.mean(d.gdp_forward < fit - 1e-8)
     last[f"gar_{int(q * 100):02d}"] = fit[-1]

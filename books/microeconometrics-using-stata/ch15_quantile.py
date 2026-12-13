@@ -86,7 +86,7 @@ sec15_4_hettest = sp.estat(ols, "hettest", variables=xv, version="iid", print_re
 sq = sp.sqreg(meps, "ltotexp", xv, quantiles=[0.25, 0.5, 0.75], reps=20, seed=10101)
 for q in (25, 50, 75):
     for v in xv + ["_cons"]:
-        globals()[f"sec15_4_sq_{q}_{v}"] = float(sq.params[f"q{q}:{v}"])
+        globals()[f"sec15_4_sq_{q}_{v}"] = float(sq.params[f"q{q}:{'Intercept' if v == '_cons' else v}"])
 
 # %% [markdown]
 # ## 15.5 — Simulated heteroskedastic data

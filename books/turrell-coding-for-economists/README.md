@@ -13,7 +13,7 @@ econometric numbers are ported here. Each number is redone with
 pyfixest, statsmodels, arch, pingouin and scikit-learn's linear models,
 and checked against Stata 18.
 
-**Parity with Stata: 99 of 102 results identical, 1 close (⚠️), 2
+**Parity with Stata (StatsPAI 1.51.1): 99 of 102 results identical, 1 close (⚠️), 2
 different (❌).** None of the three is a wrong estimate; each is a
 convention:
 

@@ -184,7 +184,7 @@ print(f"Hausman (sigmamore) = {sec8_7_hausman:.2f}, robust F = {sec8_7_hausman_r
 # %%
 psid["xbols"] = sec8_3_ols_cluster.params["Intercept"] + sum(sec8_3_ols_cluster.params[v] * psid[v]
                                                              for v in ["exp", "exp2", "wks", "ed"])
-psid["xbre"] = sec8_7_re.params["const"] + sum(sec8_7_re.params[v] * psid[v] for v in ["exp", "exp2", "wks", "ed"])
+psid["xbre"] = sec8_7_re.params["Intercept"] + sum(sec8_7_re.params[v] * psid[v] for v in ["exp", "exp2", "wks", "ed"])
 sec8_8_pred = summ(psid, ["xbols", "xbre"])
 sec8_8_corr_ols = psid[["lwage", "xbols"]].corr().iloc[0, 1]
 sec8_8_corr_re = psid[["lwage", "xbre"]].corr().iloc[0, 1]

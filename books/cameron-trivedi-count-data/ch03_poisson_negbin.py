@@ -154,7 +154,7 @@ def qgp_moments(theta, data):
 
 
 gm = sp.gmm(qgp_moments, np.r_[nb2.params[["SEX", "AGE"]].to_numpy(), nb2.params[cols[2:]].to_numpy(),
-                               nb2.params["_cons"]],
+                               nb2.params["Intercept"]],
             W=np.linalg.inv(Z.T @ Z / n), method="onestep", se="robust", small=False,
             param_names=[f"b{j}" for j in range(1, 12)] + ["b0"])
 sec3_3_qgpmle_gmm = gm

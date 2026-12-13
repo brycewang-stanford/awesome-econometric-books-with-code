@@ -52,14 +52,6 @@ from scipy.special import gamma as gamma_fn
 from ahefit import Fit, cons, km_at, only, scalars, summ
 from ahe_data import read
 
-PARITY_NOTES = {
-    "sec6_8_life_llog": "StatsPAI problem: sp.survreg(dist='loglogistic') with delayed entry stops short of the "
-                        "maximum and reports converged=True: its log likelihood is -8089.617, while its own "
-                        "likelihood at Stata's estimates is -7957.437; sick runs off to -4.11 (Stata -0.096) "
-                        "with a singular variance (SE NaN). The other four distributions agree with Stata",
-    "sec6_8_life_llog_aux": "inherits sec6_8_life_llog (Stata's log likelihood 643.578 against 511.397 here, "
-                            "lngamma -2.4615 against -2.2474)",
-}
 
 d = read("ch6")
 

@@ -18,18 +18,18 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex2_1_ridge_m4` | Fit | 11 | 3.9e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_m3` | Fit | 11 | 4.0e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_m2` | Fit | 11 | 4.1e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_m1` | Fit | 11 | 3.7e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_0` | Fit | 11 | 3.6e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_1` | Fit | 11 | 4.2e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_2` | Fit | 11 | 1.5e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_3` | Fit | 11 | 1.0e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_4` | Fit | 11 | 2.0e-13 | 0 |  | ✅ |  |
-| `ex2_1_ridge_5` | Fit | 11 | 3.2e-14 | 0 |  | ✅ |  |
-| `ex2_2_ols` | Fit | 10 | 1.2e-13 | 1.7e-14 | 1000 | ✅ |  |
-| `ex2_2_sv` | Fit | 10 | 2.0e-15 | 0 |  | ✅ |  |
+| `ex2_1_ridge_m4` | Fit | 11 | 4.7e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_m3` | Fit | 11 | 4.9e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_m2` | Fit | 11 | 4.9e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_m1` | Fit | 11 | 4.9e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_0` | Fit | 11 | 4.7e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_1` | Fit | 11 | 5.5e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_2` | Fit | 11 | 1.1e-13 | 0 |  | ✅ |  |
+| `ex2_1_ridge_3` | Fit | 11 | 1.7e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_4` | Fit | 11 | 3.5e-13 | 0 |  | ✅ |  |
+| `ex2_1_ridge_5` | Fit | 11 | 3.9e-14 | 0 |  | ✅ |  |
+| `ex2_2_ols` | Fit | 10 | 1.0e-13 | 1.7e-14 | 1000 | ✅ |  |
+| `ex2_2_sv` | Fit | 10 | 1.9e-15 | 0 |  | ✅ |  |
 
 ## ch04_variable_selection
 
@@ -84,7 +84,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_1_lasso_treated` | Fit | 3 | 1.3e-06 | 0 |  | ✅ |  |
+| `ex8_1_lasso_treated` | Fit | 3 | 1.8e-11 | 0 |  | ✅ |  |
 | `ex8_1_lasso_untreated` | Fit | 3 | 1.6e-15 | 0 |  | ✅ |  |
 | `ex8_2_ols_female` | Fit | 1 | 7.0e-15 | 5.1e-16 | 6102 | ✅ |  |
 | `ex8_2_iv_female` | Fit | 1 | 2.7e-14 | 6.1e-14 | 6102 | ✅ |  |

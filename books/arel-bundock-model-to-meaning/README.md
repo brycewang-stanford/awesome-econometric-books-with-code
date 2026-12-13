@@ -13,11 +13,9 @@ package. Its examples are re-run with
 `avg_` versions, and every number is checked against Stata 18's `margins`,
 `lincom` and `nlcom`.
 
-**Parity with Stata (StatsPAI 1.48.0): 124 of 132 results identical, 1 close (⚠️), 7 differ
-(❌).** Six of the ❌ are StatsPAI problems (wrong numbers or an error in
-`sp.comparisons` on a one-row grid, after `sp.oprobit` and after
-`sp.melogit`); one is Stata's: its `melogit` cannot declare convergence on
-the Chapter 12 model. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.51.1): 129 of 132 results identical, 2 close (⚠️), 1 differs
+(❌).** All three are in Chapter 12, whose model Stata's `melogit` cannot
+declare converged. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -58,12 +56,12 @@ and the Python code printed in the online edition are kept unchanged in
 |---:|---|---|---|:-:|
 | 4 | [Hypothesis and equivalence tests](ch04_hypothesis.py) | [ipynb](notebooks/ch04_hypothesis.ipynb) | [do](stata/ch04.do) | 8/8 ✅ |
 | 5 | [Predictions](ch05_predictions.py) | [ipynb](notebooks/ch05_predictions.ipynb) | [do](stata/ch05.do) | 23/23 ✅ |
-| 6 | [Counterfactual comparisons](ch06_comparisons.py) | [ipynb](notebooks/ch06_comparisons.ipynb) | [do](stata/ch06.do) | 23 ✅ · 4 ❌ |
+| 6 | [Counterfactual comparisons](ch06_comparisons.py) | [ipynb](notebooks/ch06_comparisons.ipynb) | [do](stata/ch06.do) | 27/27 ✅ |
 | 7 | [Slopes](ch07_slopes.py) | [ipynb](notebooks/ch07_slopes.ipynb) | [do](stata/ch07.do) | 11/11 ✅ |
 | 8 | [Causal inference with G-computation](ch08_gcomputation.py) | [ipynb](notebooks/ch08_gcomputation.ipynb) | [do](stata/ch08.do) | 8/8 ✅ |
 | 9 | [Experiments](ch09_experiments.py) | [ipynb](notebooks/ch09_experiments.ipynb) | [do](stata/ch09.do) | 10/10 ✅ |
 | 10 | [Interactions and polynomials](ch10_interactions.py) | [ipynb](notebooks/ch10_interactions.ipynb) | [do](stata/ch10.do) | 27/27 ✅ |
-| 11 | [Categorical and ordinal outcomes](ch11_categorical.py) | [ipynb](notebooks/ch11_categorical.ipynb) | [do](stata/ch11.do) | 6 ✅ · 1 ❌ |
+| 11 | [Categorical and ordinal outcomes](ch11_categorical.py) | [ipynb](notebooks/ch11_categorical.ipynb) | [do](stata/ch11.do) | 7/7 ✅ |
 | 12 | [Multilevel regression with poststratification](ch12_mrp.py) | [ipynb](notebooks/ch12_mrp.ipynb) | [do](stata/ch12.do) | 1 ⚠️ · 2 ❌ |
 | 14 | [Uncertainty](ch14_uncertainty.py) | [ipynb](notebooks/ch14_uncertainty.ipynb) | [do](stata/ch14.do) | 8/8 ✅ |
 
@@ -90,21 +88,14 @@ section 6.2.1.3).
 
 ## What the differences are
 
-- ❌ `sec6_2_1_3_sd`, `sec6_2_1_3_iqr`, `sec6_2_1_3_minmax`:
-  `sp.comparisons` takes the standard deviation, quartiles and range of
-  `newdata` (the book's one-row grid), not of the estimation sample as
-  `marginaleffects` does: NaN, or 0 with standard error 0.
-- ❌ `sec6_2_1_2_agecat`: `sp.comparisons(mod, "agecat", newdata=grid)`
-  raises `ValueError` when the grid holds one level of the factor.
-- ❌ `sec11_2_years5`: after `sp.oprobit`, `variables={"yearsmarried": 5}`
-  is ignored; the +1 contrast is returned.
-- ❌ `sec12_2_pred_fixed`: after `sp.melogit`, `sp.predictions` returns the
-  linear predictor labelled as a probability.
 - ❌ `sec12_2_melogit`: not a StatsPAI problem. `sp.melogit` reproduces
   the book's `glmmTMB` estimates and standard errors; Stata's `melogit`
   reaches the same maximum only from starting values and cannot declare
   convergence (the two state effects are almost perfectly correlated), and
   its standard errors, from a singular Hessian, are up to 1.3% smaller.
+- ⚠️ `sec12_2_pred_fixed`: the probabilities with the state effects at zero
+  agree to 5e-5; their standard errors inherit Stata's singular Hessian
+  (0.4% apart).
 - ⚠️ `sec12_2_pred`: the predicted probabilities with the state effects
   differ in the fourth decimal, because the near-singular variance
   components differ slightly.
@@ -126,8 +117,7 @@ the two states.
   (written out as `"b2 - b1 = 0"` etc.); `cross = TRUE` and
   `comparison = "lift"` (computed from predictions with `sp.hypotheses`);
   specific and sequential contrasts of a factor's levels.
-- Chapter 12: `avg_comparisons()` after the mixed model (StatsPAI returns
-  link-scale numbers), the Bayesian model with `brms` and the
+- Chapter 12: `avg_comparisons()` after the mixed model, the Bayesian model with `brms` and the
   poststratification of its draws (12.3–12.4).
 - Chapter 13: machine-learning models (`tidymodels`, `mlr3`, `xgboost`).
 - Pictures (`plot_predictions`, `plot_comparisons`, `plot_slopes`) are drawn

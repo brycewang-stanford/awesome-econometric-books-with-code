@@ -124,7 +124,7 @@ relative differences over the terms of the example (constant included).
 | `sec4_4_ologit` | Fit | 8 | 1.1e-07 | 4.7e-08 | 5620 | ✅ |  |
 | `sec4_4_ologit_cuts` | Fit | 3 | 6.1e-08 | 5.4e-08 |  | ✅ |  |
 | `sec4_4_ol_pr2` | Fit | 1 | 3.2e-09 | 9.5e-10 |  | ✅ |  |
-| `sec4_4_ol_1m` | Fit | 1 | 3.8e-11 | 1.6e-09 |  | ✅ |  |
+| `sec4_4_ol_1m` | Fit | 1 | 3.8e-11 | 1.5e-09 |  | ✅ |  |
 | `sec4_4_ol_d14` | Fit | 1 | 2.0e-07 | 3.3e-08 |  | ✅ |  |
 | `sec4_4_expr_1mp` | Fit | 1 | 5.9e-13 | 8.5e-10 |  | ✅ |  |
 | `sec4_4_expr_half` | Fit | 1 | 3.7e-12 | 2.9e-10 |  | ✅ |  |

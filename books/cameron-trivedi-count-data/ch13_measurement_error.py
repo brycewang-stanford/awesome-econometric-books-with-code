@@ -81,8 +81,8 @@ def nl2sls(d):
 
 def table(true, naive, nl):
     """Table 13.1 layout: the coefficient of the true or mismeasured x1, of x2, and the constant."""
-    return pd.DataFrame({"true": true.params[["x1star", "x2", "_cons"]].to_numpy(),
-                         "naive": naive.params[["x1", "x2", "_cons"]].to_numpy(),
+    return pd.DataFrame({"true": true.params[["x1star", "x2", "Intercept"]].to_numpy(),
+                         "naive": naive.params[["x1", "x2", "Intercept"]].to_numpy(),
                          "NL2SLS": nl.params.to_numpy()}, index=["x1 (x1*)", "x2", "_cons"]).round(3)
 
 

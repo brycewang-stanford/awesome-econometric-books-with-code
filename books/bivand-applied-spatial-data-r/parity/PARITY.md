@@ -52,31 +52,31 @@ relative differences over the terms of the example (constant included).
 | `ex9_10_cr_local_p` | Fit | 11 | 2.3e-16 | 0 |  | ✅ |  |
 | `ex9_11_ols` | EconometricResults | 4 | 7.1e-16 | 4.0e-16 | 281 | ✅ |  |
 | `ex9_12_lmmoran` | Fit | 2 | 3.7e-14 | 0 |  | ✅ |  |
-| `ex9_13_sar_B` | Fit | 4 | 3.7e-08 | 1.9e-08 | 281 | ✅ |  |
-| `ex9_13_sar_B_lambda` | Fit | 1 | 8.9e-08 | 1.3e-08 |  | ✅ |  |
-| `ex9_13_sar_B_oim` | Fit | 4 | 3.7e-08 | 7.0e-08 | 281 | ✅ |  |
-| `ex9_13_sar_B_oim_lambda` | Fit | 1 | 8.9e-08 | 3.7e-09 |  | ✅ |  |
-| `ex9_13b_lr` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |
+| `ex9_13_sar_B` | Fit | 4 | 1.3e-08 | 6.5e-09 | 281 | ✅ |  |
+| `ex9_13_sar_B_lambda` | Fit | 1 | 3.1e-08 | 4.6e-09 |  | ✅ |  |
+| `ex9_13_sar_B_oim` | Fit | 4 | 1.3e-08 | 6.2e-08 | 281 | ✅ |  |
+| `ex9_13_sar_B_oim_lambda` | Fit | 1 | 3.1e-08 | 1.9e-09 |  | ✅ |  |
+| `ex9_13b_lr` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_14_wols` | EconometricResults | 4 | 6.0e-15 | 1.9e-15 | 281 | ✅ |  |
 | `ex9_14b_lmmoranw` | Fit | 2 | 4.5e-14 | 0 |  | ✅ |  |
 | `ex9_18_bp` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `ex9_19_hc4` | EconometricResults | 4 | 1.8e-14 | 7.4e-15 | 281 | ✅ |  |
 | `ex9_20_lmtests` | Fit | 5 | 6.3e-14 | 0 |  | ✅ |  |
-| `ex9_21_lag` | Fit | 4 | 3.5e-08 | 1.5e-09 | 281 | ✅ |  |
-| `ex9_21_lag_rho` | Fit | 1 | 9.9e-08 | 1.2e-08 |  | ✅ |  |
-| `ex9_21_lag_oim` | Fit | 4 | 3.5e-08 | 2.2e-08 | 281 | ✅ |  |
-| `ex9_21_lag_oim_rho` | Fit | 1 | 9.9e-08 | 9.7e-10 |  | ✅ |  |
-| `ex9_21b_bplag` | scalar | 1 | 1.8e-08 |  |  | ✅ |  |
-| `ex9_22_mixed` | Fit | 7 | 4.6e-07 | 9.4e-10 | 281 | ✅ |  |
+| `ex9_21_lag` | Fit | 4 | 1.8e-08 | 7.7e-10 | 281 | ✅ |  |
+| `ex9_21_lag_rho` | Fit | 1 | 5.0e-08 | 6.0e-09 |  | ✅ |  |
+| `ex9_21_lag_oim` | Fit | 4 | 1.8e-08 | 2.2e-08 | 281 | ✅ |  |
+| `ex9_21_lag_oim_rho` | Fit | 1 | 5.0e-08 | 2.6e-09 |  | ✅ |  |
+| `ex9_21b_bplag` | scalar | 1 | 9.0e-09 |  |  | ✅ |  |
+| `ex9_22_mixed` | Fit | 7 | 4.6e-07 | 9.5e-10 | 281 | ✅ |  |
 | `ex9_22_mixed_rho` | Fit | 1 | 6.5e-08 | 5.6e-09 |  | ✅ |  |
 | `ex9_22_mixed_oim` | Fit | 7 | 4.6e-07 | 6.5e-07 | 281 | ✅ |  |
 | `ex9_22_mixed_oim_rho` | Fit | 1 | 6.5e-08 | 7.2e-08 |  | ✅ |  |
 | `ex9_22b_lr` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_23_impacts` | Fit | 9 | 2.4e-08 | 0 |  | ✅ |  |
-| `ex9_24_err` | Fit | 4 | 7.2e-09 | 5.3e-09 | 281 | ✅ |  |
-| `ex9_24_err_lambda` | Fit | 1 | 2.4e-08 | 2.9e-09 |  | ✅ |  |
-| `ex9_24_err_oim` | Fit | 4 | 7.2e-09 | 9.4e-08 | 281 | ✅ |  |
-| `ex9_24_err_oim_lambda` | Fit | 1 | 2.4e-08 | 2.0e-09 |  | ✅ |  |
+| `ex9_24_err` | Fit | 4 | 1.5e-08 | 1.1e-08 | 281 | ✅ |  |
+| `ex9_24_err_lambda` | Fit | 1 | 5.0e-08 | 5.9e-09 |  | ✅ |  |
+| `ex9_24_err_oim` | Fit | 4 | 1.5e-08 | 9.7e-08 | 281 | ✅ |  |
+| `ex9_24_err_oim_lambda` | Fit | 1 | 5.0e-08 | 4.2e-09 |  | ✅ |  |
 | `ex9_24b_lr` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex9_25_emixed` | Fit | 7 | 6.8e-08 | 1.2e-07 | 281 | ✅ |  |
 | `ex9_25_emixed_lambda` | Fit | 1 | 1.3e-07 | 2.1e-08 |  | ✅ |  |

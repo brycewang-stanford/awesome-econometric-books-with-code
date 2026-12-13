@@ -127,7 +127,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_2_response` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_3` | EconometricResults | 1 | 2.2e-16 | 7.6e-16 | 5000 | ✅ |  |
 | `ex15_3_diag` | Fit | 6 | 2.8e-13 | 0 |  | ✅ |  |
-| `ex15_4` | Fit | 2 | 6.5e-07 | 4.3e-07 | 2000 | ✅ |  |
+| `ex15_4` | Fit | 2 | 6.5e-07 | 4.4e-07 | 2000 | ✅ |  |
 | `ex15_4_partial` | Fit | 2 | 4.0e-05 | 0 |  | ✅ |  |
 | `ex15_5_none` | Fit | 2 | 1.2e-13 | 0 |  | ✅ |  |
 | `ex15_5_full` | Fit | 2 | 6.8e-16 | 0 |  | ✅ |  |
@@ -218,9 +218,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex19_2` | EconometricResults | 3 | 1.8e-08 | 5.1e-08 | 200 | ✅ |  |
-| `ex19_2_k_diag` | Fit | 6 | 3.5e-07 | 0 |  | ✅ |  |
-| `ex19_2_d_diag` | Fit | 6 | 2.1e-06 | 0 |  | ✅ |  |
-| `ex19_2_a_diag` | Fit | 6 | 4.1e-07 | 0 |  | ✅ |  |
+| `ex19_2_k_diag` | Fit | 6 | 3.6e-07 | 0 |  | ✅ |  |
+| `ex19_2_d_diag` | Fit | 6 | 2.2e-06 | 0 |  | ✅ |  |
+| `ex19_2_a_diag` | Fit | 6 | 4.2e-07 | 0 |  | ✅ |  |
 | `ex19_3_tau0_reml` | Fit | 7 | 6.7e-05 | 0 |  | ✅ |  |
 | `ex19_3_tau0_fe` | Fit | 7 | 2.7e-15 | 0 |  | ✅ |  |
 | `ex19_3_tau1_reml` | Fit | 7 | 1.4e-08 | 0 |  | ✅ |  |

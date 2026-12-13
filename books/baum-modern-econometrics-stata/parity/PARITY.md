@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**362 ✅ · 1 ⚠️ · 5 ❌**
+**363 ✅ · 1 ⚠️ · 5 ❌**
 
 ## ch02_data_management
 
@@ -72,9 +72,9 @@ relative differences over the terms of the example (constant included).
 | `ex3_14_r` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `ex3_14_a` | Fit | 12 | 0 | 0 |  | ✅ |  |
 | `ex3_14_e` | Fit | 8 | 0 | 0 |  | ✅ |  |
-| `ex3_15` | EconometricResults | 6 | 1.1e-13 | 2.8e-13 | 13851 | ✅ |  |
-| `ex3_16` | EconometricResults | 6 | 4.3e-13 | 7.2e-14 | 14421 | ✅ |  |
-| `ex3_17` | EconometricResults | 6 | 4.6e-12 | 2.8e-13 | 14421 | ✅ |  |
+| `ex3_15` | EconometricResults | 6 | 1.1e-13 | 1.8e-13 | 13851 | ✅ |  |
+| `ex3_16` | EconometricResults | 6 | 4.3e-13 | 7.5e-14 | 14421 | ✅ |  |
+| `ex3_17` | EconometricResults | 6 | 4.6e-12 | 2.7e-13 | 14421 | ✅ |  |
 | `ex3_18` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex3_19` | Fit | 9 | 0 | 0 |  | ✅ |  |
 | `ex3_20` | Fit | 16 | 1.8e-16 | 0 |  | ✅ |  |
@@ -163,7 +163,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_3` | EconometricResults | 4 | 1.7e-14 | 1.4e-13 | 3213 | ✅ |  |
 | `ex6_4` | EconometricResults | 4 | 1.7e-14 | 4.5e-14 | 3213 | ✅ |  |
 | `ex6_5` | EconometricResults | 4 | 1.7e-14 | 3.6e-13 | 3213 | ✅ |  |
-| `ex6_6` | EconometricResults | 4 | 1.7e-14 | 4.8e-14 | 3213 | ✅ |  |
+| `ex6_6` | EconometricResults | 4 | 1.7e-14 | 4.3e-14 | 3213 | ✅ |  |
 | `ex6_7` | EconometricResults | 4 | 1.7e-14 | 2.0e-13 | 3213 | ✅ |  |
 | `ex6_7_corr` | scalar | 1 | 9.4e-15 |  |  | ✅ |  |
 | `ex6_8` | Fit | 8 | 0 | 1.2e-16 |  | ✅ |  |
@@ -261,12 +261,13 @@ relative differences over the terms of the example (constant included).
 | `ex8_7_c` | Fit | 3 | 3.9e-13 | 0 |  | ✅ |  |
 | `ex8_8` | Fit | 13 | 3.2e-09 | 6.8e-13 | 758 | ✅ |  |
 | `ex8_8_stats` | Fit | 2 | 8.1e-14 | 0 |  | ✅ |  |
-| `ex8_9` | Fit | 5 | 3.9e-12 | 0 |  | ✅ | Pagan-Hall on the two-step GMM residuals in bm_iv.py (sp.pagan_hall takes a 2SLS fit) |
+| `ex8_9` | Fit | 5 | 2.6e-11 | 0 |  | ✅ |  |
 | `ex8_10` | Fit | 5 | 6.5e-01 | 0 |  | ❌ | ivhettest bug with factor variables (not StatsPAI): with i.year it multiplies each year dummy from 1967 on by the coefficient of the year before; ex8_10_dummies is the same test run with the data set's _Iyear_* dummies |
-| `ex8_10_dummies` | Fit | 5 | 4.0e-11 | 0 |  | ✅ | Pagan-Hall on the two-step GMM residuals in bm_iv.py |
-| `ex8_11` | GMM | 2 | 6.4e-12 | 4.5e-12 | 90 | ✅ | large-sample HAC 2SLS (Bartlett, bw 5) in bm_iv.py: sp.iv's HAC option is the GMM weight matrix |
-| `ex8_11_stats` | Fit | 2 | 2.6e-12 | 0 |  | ✅ |  |
-| `ex8_11_ac` | Fit | 2 | 1.4e-15 | 0 |  | ✅ |  |
+| `ex8_10_dummies` | Fit | 5 | 1.0e-10 | 0 |  | ✅ |  |
+| `ex8_11` | EconometricResults | 2 | 2.9e-15 | 1.1e-12 | 90 | ✅ |  |
+| `ex8_11_stats` | Fit | 2 | 4.8e-12 | 0 |  | ✅ |  |
+| `ex8_11_ac` | Fit | 2 | 1.6e-15 | 0 |  | ✅ |  |
+| `ex8_11_ac_hac` | Fit | 2 | 3.6e-13 | 0 |  | ✅ |  |
 | `ex8_12` | Fit | 13 | 4.4e-12 | 2.2e-12 | 758 | ✅ |  |
 | `ex8_12_stats` | Fit | 5 | 3.8e-13 | 0 |  | ✅ |  |
 | `ex8_12_red` | Fit | 2 | 3.1e-15 | 0 |  | ✅ |  |
@@ -360,12 +361,12 @@ relative differences over the terms of the example (constant included).
 | `ex10_24` | Fit | 3 | 9.1e-09 | 7.7e-11 |  | ✅ |  |
 | `ex10_24_delta` | Fit | 3 | 9.1e-09 | 8.2e-11 |  | ✅ |  |
 | `ex10_25` | Fit | 5 | 5.2e-09 | 1.7e-09 | 2000 | ✅ |  |
-| `ex10_25_alpha` | Fit | 2 | 6.6e-07 | 0 |  | ✅ |  |
-| `ex10_26` | Fit | 3 | 7.0e-09 | 4.3e-08 |  | ✅ |  |
+| `ex10_25_alpha` | Fit | 2 | 6.5e-07 | 0 |  | ✅ |  |
+| `ex10_26` | Fit | 3 | 7.0e-09 | 3.3e-08 |  | ✅ |  |
 | `ex10_26_delta` | Fit | 3 | 7.0e-09 | 2.6e-09 |  | ✅ |  |
 | `ex10_27` | Fit | 20 | 0 | 1.5e-16 |  | ✅ |  |
 | `ex10_28` | Fit | 4 | 1.3e-05 | 5.3e-06 | 3677 | ✅ |  |
-| `ex10_28_inflate` | Fit | 2 | 1.2e+00 | 5.0e+00 | 3677 | ❌ | not identified: phylim = 1 predicts er > 0 perfectly, so the inflation coefficient diverges; Stata stops at -15.5, StatsPAI at -63 |
+| `ex10_28_inflate` | Fit | 2 | 1.2e+00 | 2.4e+00 | 3677 | ❌ | not identified: phylim = 1 predicts er > 0 perfectly, so the inflation coefficient diverges; Stata stops at -15.5, StatsPAI at -63 |
 | `ex10_28_alpha` | Fit | 2 | 1.1e-04 | 0 |  | ⚠️ | lnalpha differs by 3e-5: the two programs stop the diverging inflation coefficient at different points (-15.5 vs -63), which moves the other estimates slightly |
 | `ex10_29` | Fit | 20 | 0 | 1.6e-16 |  | ✅ |  |
 | `ex10_30` | EconometricResults | 5 | 1.3e-15 | 4.5e-16 | 150 | ✅ |  |
@@ -376,10 +377,10 @@ relative differences over the terms of the example (constant included).
 | `ex10_34` | Fit | 5 | 4.7e-12 | 4.3e-12 | 2000 | ✅ |  |
 | `ex10_34_sigma` | Fit | 1 | 6.1e-12 | 0 |  | ✅ |  |
 | `ex10_34_ll` | Fit | 1 | 0 | 0 |  | ✅ |  |
-| `ex10_35` | Fit | 4 | 1.1e-09 | 1.8e-06 |  | ✅ |  |
-| `ex10_36` | Fit | 4 | 2.3e-11 | 1.7e-06 |  | ✅ |  |
-| `ex10_35_delta` | Fit | 4 | 1.1e-09 | 4.3e-09 |  | ✅ |  |
-| `ex10_36_delta` | Fit | 4 | 2.3e-11 | 6.6e-09 |  | ✅ |  |
+| `ex10_35` | Fit | 4 | 1.1e-09 | 2.6e-09 |  | ✅ |  |
+| `ex10_36` | Fit | 4 | 2.3e-11 | 9.7e-10 |  | ✅ |  |
+| `ex10_35_delta` | Fit | 4 | 1.1e-09 | 2.3e-09 |  | ✅ |  |
+| `ex10_36_delta` | Fit | 4 | 2.3e-11 | 1.8e-10 |  | ✅ |  |
 | `ex10_37` | Fit | 4 | 5.9e-07 | 3.3e-07 | 2000 | ✅ |  |
 | `ex10_37_select` | Fit | 5 | 3.5e-08 | 2.8e-08 | 2000 | ✅ |  |
 | `ex10_37_aux` | Fit | 4 | 7.4e-07 | 0 |  | ✅ |  |

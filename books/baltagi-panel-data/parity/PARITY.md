@@ -91,8 +91,8 @@ relative differences over the terms of the example (constant included).
 | `ex7_3` | EconometricResults | 27 | 7.9e-09 | 1.7e-09 | 630 | ✅ |  |
 | `ex7_5_gls` | PanelResults | 13 | 8.0e-12 | 4.5e-13 | 4165 | ✅ |  |
 | `ex7_5_within` | PanelResults | 9 | 1.5e-13 | 7.9e-13 | 4165 | ✅ |  |
-| `ex7_6` | EconometricResults | 13 | 3.4e-12 | 1.9e-12 | 4165 | ✅ |  |
-| `ex7_7` | EconometricResults | 13 | 2.9e-12 | 9.2e-13 | 4165 | ✅ |  |
+| `ex7_6` | EconometricResults | 13 | 2.1e-12 | 1.6e-12 | 4165 | ✅ |  |
+| `ex7_7` | EconometricResults | 13 | 5.1e-12 | 1.1e-12 | 4165 | ✅ |  |
 
 ## ch08_dynamic
 
@@ -144,8 +144,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex11_3` | Fit | 18 | 3.0e-07 | 2.4e-08 | 3815 | ✅ |  |
-| `ex11_3_ll` | scalar | 1 | 7.4e-12 |  |  | ✅ |  |
+| `ex11_3` | Fit | 18 | 2.7e-07 | 2.3e-08 | 3815 | ✅ |  |
+| `ex11_3_ll` | scalar | 1 | 4.6e-12 |  |  | ✅ |  |
 | `ex11_3_gh` | Fit | 18 | 1.1e-05 | 3.3e-07 | 3815 | ✅ |  |
 | `ex11_3_gh_ll` | scalar | 1 | 1.3e-14 |  |  | ✅ |  |
 

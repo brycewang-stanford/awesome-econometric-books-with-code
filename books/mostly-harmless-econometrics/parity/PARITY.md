@@ -1254,7 +1254,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_1_1_80_q50` | QuantileRegressionResult | 5 | 1.9e-14 | 3.8e-10 | 65023 | ✅ |  |
 | `ex7_1_1_80_q75` | QuantileRegressionResult | 5 | 1.6e-13 | 1.3e-09 | 65023 | ✅ |  |
 | `ex7_1_1_80_q90` | QuantileRegressionResult | 5 | 2.3e-14 | 4.4e-10 | 65023 | ✅ |  |
-| `ex7_1_1_80_ols` | EconometricResults | 5 | 1.4e-12 | 4.8e-11 | 65023 | ✅ |  |
+| `ex7_1_1_80_ols` | EconometricResults | 5 | 1.4e-12 | 1.2e-11 | 65023 | ✅ |  |
 | `ex7_1_1_80_rmse` | scalar | 1 | 2.6e-08 |  |  | ✅ |  |
 | `ex7_1_1_90_n` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex7_1_1_90_mean` | scalar | 1 | 4.2e-08 |  |  | ✅ |  |
@@ -1274,7 +1274,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_1_1_00_q50` | QuantileRegressionResult | 5 | 7.8e-13 | 3.0e-11 | 97397 | ✅ |  |
 | `ex7_1_1_00_q75` | QuantileRegressionResult | 5 | 3.6e-14 | 2.7e-10 | 97397 | ✅ |  |
 | `ex7_1_1_00_q90` | QuantileRegressionResult | 5 | 1.0e-14 | 4.6e-10 | 97397 | ✅ |  |
-| `ex7_1_1_00_ols` | EconometricResults | 5 | 1.1e-11 | 1.8e-11 | 97397 | ✅ |  |
+| `ex7_1_1_00_ols` | EconometricResults | 5 | 1.1e-11 | 1.3e-11 | 97397 | ✅ |  |
 | `ex7_1_1_00_rmse` | scalar | 1 | 3.0e-10 |  |  | ✅ |  |
 | `ex7_2_1_ols` | EconometricResults | 15 | 5.8e-09 | 2.2e-10 | 5102 | ✅ |  |
 | `ex7_2_1_q15` | QuantileRegressionResult | 15 | 2.1e-07 | 3.3e-10 | 5102 | ✅ |  |

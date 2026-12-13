@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**305 ✅ · 8 ⚠️ · 13 ❌**
+**306 ✅ · 7 ⚠️ · 13 ❌**
 
 ## ch02_stata_basics
 
@@ -154,8 +154,8 @@ relative differences over the terms of the example (constant included).
 | `sec9_9_dummies_test` | Fit | 3 | 6.5e-14 | 0 |  | ✅ |  |
 | `sec9_9_white` | Fit | 2 | 2.0e-08 | 0 |  | ✅ |  |
 | `sec9_9_bg` | Fit | 2 | 1.3e-16 | 0 |  | ✅ |  |
-| `sec9_9_newey` | EconometricResults | 4 | 8.5e-12 | 1.3e-10 | 36 | ✅ |  |
-| `sec9_9_newey_test` | Fit | 3 | 2.0e-10 | 0 |  | ✅ |  |
+| `sec9_9_newey` | EconometricResults | 4 | 8.5e-12 | 3.7e-10 | 36 | ✅ |  |
+| `sec9_9_newey_test` | Fit | 3 | 3.3e-10 | 0 |  | ✅ |  |
 | `sec9_10_ipolate` | Fit | 8 | 0 | 0 |  | ✅ |  |
 
 ## ch10_instrumental_variables
@@ -212,7 +212,7 @@ relative differences over the terms of the example (constant included).
 | `sec12_13_xtsum_ltfer` | Fit | 10 | 2.0e-16 | 0 |  | ✅ |  |
 | `sec12_13_xtsum_hrs` | Fit | 10 | 0 | 0 |  | ✅ |  |
 | `sec12_13_xtsum_mipric1` | Fit | 10 | 1.1e-16 | 0 |  | ✅ |  |
-| `sec12_13_xtsum_giprice` | Fit | 10 | 9.0e-04 | 0 |  | ⚠️ | giprice is a national price, the same in every province: Stata's between sd is exactly 0, StatsPAI's 9e-16 (rounding); every other number is identical |
+| `sec12_13_xtsum_giprice` | Fit | 10 | 1.2e-16 | 0 |  | ✅ |  |
 | `sec12_13_xtsum_mci` | Fit | 10 | 1.1e-16 | 0 |  | ✅ |  |
 | `sec12_13_xtsum_ngca` | Fit | 10 | 0 | 0 |  | ✅ |  |
 | `sec12_13_ols_cluster` | EconometricResults | 10 | 7.9e-14 | 9.0e-13 | 476 | ✅ |  |
@@ -330,11 +330,11 @@ relative differences over the terms of the example (constant included).
 | `sec15_6_tabsd_exp2` | Fit | 8 | 1.9e-16 | 0 |  | ✅ |  |
 | `sec15_6_logit_exp` | EconometricResults | 9 | 2.0e-07 | 3.7e-08 | 445 | ✅ |  |
 | `sec15_6_ols_exp` | EconometricResults | 2 | 6.3e-16 | 3.8e-15 | 445 | ✅ |  |
-| `sec15_6_olsx_exp` | EconometricResults | 10 | 1.1e-13 | 7.4e-14 | 445 | ✅ |  |
+| `sec15_6_olsx_exp` | EconometricResults | 10 | 1.1e-13 | 2.2e-14 | 445 | ✅ |  |
 | `sec15_6_tab_cps1` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `sec15_6_tab_cps2` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `sec15_6_ols_cps` | EconometricResults | 2 | 1.1e-13 | 6.0e-14 | 16177 | ✅ |  |
-| `sec15_6_olsx_cps` | EconometricResults | 10 | 3.4e-12 | 7.2e-13 | 16177 | ✅ |  |
+| `sec15_6_olsx_cps` | EconometricResults | 10 | 3.4e-12 | 3.1e-13 | 16177 | ✅ |  |
 | `sec15_6_psm1` | Fit | 3 | 2.4e-07 | 0 |  | ✅ |  |
 | `sec15_6_psm4` | Fit | 3 | 2.9e-07 | 0 |  | ✅ |  |
 | `sec15_6_pscore` | Fit | 5 | 1.3e-06 | 0 |  | ✅ |  |

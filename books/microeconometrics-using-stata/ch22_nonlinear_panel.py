@@ -109,7 +109,7 @@ sec22_5_sigma2 = float(ol.variance_components["var(_cons)"])
 s = rhie.assign(med1000=rhie.med / 1000)
 tb = sp.xttobit(s, "med1000", x, id="id", ll=0)
 names_t = [f"med_{v}" for v in x] + ["med__cons", "/_sigma_u", "/_sigma_e"]
-src_t = x + ["_cons", "sigma_u", "sigma_e"]
+src_t = x + ["Intercept", "sigma_u", "sigma_e"]
 sec22_6_xttobit_scaled = Fit(pd.Series(1000 * tb.params[src_t].to_numpy(), index=names_t),
                              pd.Series(1000 * tb.std_errors[src_t].to_numpy(), index=names_t), nobs=len(rhie))
 print(sec22_6_xttobit_scaled.params)
@@ -148,7 +148,7 @@ sec22_8_nbpa = sp.gee(f"mdu ~ {X}", data=rhie, id="id", family="negative_binomia
                       corstr="exchangeable", dof_correction=False)
 nbre = sp.xtnbreg(data=rhie, y="mdu", x=x, entity="id", model="re")
 print(nbre.summary())
-sec22_8_nbre = pick(nbre, x + ["_cons", "/ln_r", "/ln_s"], [f"mdu_{v}" for v in x] + ["mdu__cons", "/_ln_r", "/_ln_s"])
+sec22_8_nbre = pick(nbre, x + ["Intercept", "/ln_r", "/ln_s"], [f"mdu_{v}" for v in x] + ["mdu__cons", "/_ln_r", "/_ln_s"])
 
 # %% [markdown]
 # ## 22.9 — Quantile regression on the PSID wage panel

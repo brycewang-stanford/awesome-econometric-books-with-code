@@ -185,20 +185,20 @@ relative differences over the terms of the example (constant included).
 | `ex10_1_reg2` | EconometricResults | 3 | 1.0e-14 | 4.4e-14 | 18241 | ✅ |  |
 | `ex10_1_reg3` | EconometricResults | 2 | 1.2e-14 | 2.5e-14 | 18241 | ✅ |  |
 | `ex10_2_quad` | EconometricResults | 4 | 3.7e-12 | 5.5e-12 | 18241 | ✅ |  |
-| `ex10_2_quartic` | EconometricResults | 6 | 2.4e-09 | 1.7e-08 | 18241 | ✅ |  |
+| `ex10_2_quartic` | EconometricResults | 6 | 2.4e-09 | 3.5e-08 | 18241 | ✅ |  |
 | `ex10_2_educ` | EconometricResults | 4 | 1.3e-13 | 1.4e-13 | 18241 | ✅ |  |
 | `ex10_2_educ2` | EconometricResults | 4 | 1.3e-12 | 2.6e-13 | 18241 | ✅ |  |
 | `ex10_3_women` | EconometricResults | 2 | 2.7e-14 | 7.6e-14 | 9685 | ✅ |  |
 | `ex10_3_men` | EconometricResults | 2 | 3.5e-15 | 2.9e-14 | 8556 | ✅ |  |
 | `ex10_3_pooled` | EconometricResults | 4 | 1.2e-11 | 4.3e-12 | 18241 | ✅ |  |
-| `ex10_3_women4` | EconometricResults | 5 | 3.7e-08 | 6.0e-08 | 9685 | ✅ |  |
-| `ex10_3_men4` | EconometricResults | 5 | 2.8e-08 | 2.1e-08 | 8556 | ✅ |  |
-| `ex10_3_pooled4` | EconometricResults | 10 | 2.9e-07 | 1.6e-07 | 18241 | ✅ |  |
+| `ex10_3_women4` | EconometricResults | 5 | 3.7e-08 | 4.4e-08 | 9685 | ✅ |  |
+| `ex10_3_men4` | EconometricResults | 5 | 2.8e-08 | 3.2e-08 | 8556 | ✅ |  |
+| `ex10_3_pooled4` | EconometricResults | 10 | 2.9e-07 | 2.1e-07 | 18241 | ✅ |  |
 | `ex10_4_union` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex10_4_m1` | EconometricResults | 2 | 4.2e-14 | 4.4e-14 | 9816 | ✅ |  |
 | `ex10_4_m2` | EconometricResults | 5 | 2.1e-13 | 4.9e-14 | 9816 | ✅ |  |
 | `ex10_4_m3` | Fit | 162 | 5.8e-11 | 1.0e-12 | 9816 | ✅ |  |
-| `ex10_4_m4` | Fit | 168 | 8.0e-06 | 1.8e-05 | 9816 | ✅ |  |
+| `ex10_4_m4` | Fit | 168 | 8.0e-06 | 1.2e-05 | 9816 | ✅ |  |
 | `ex10_5_tabstat` | Fit | 24 | 1.9e-16 | 0 |  | ✅ |  |
 | `ex10_5_distance` | EconometricResults | 2 | 6.3e-16 | 1.6e-15 | 207 | ✅ |  |
 | `ex10_5_rating` | EconometricResults | 2 | 1.8e-15 | 3.1e-14 | 207 | ✅ |  |
@@ -278,7 +278,7 @@ relative differences over the terms of the example (constant included).
 | `ex13_2_m2` | EconometricResults | 4 | 1.6e-15 | 6.0e-14 | 281 | ✅ |  |
 | `ex13_2_m3` | EconometricResults | 9 | 3.9e-13 | 2.0e-13 | 281 | ✅ |  |
 | `ex13_2_m4` | EconometricResults | 13 | 3.9e-13 | 1.6e-13 | 281 | ✅ |  |
-| `ex13_2_m5` | EconometricResults | 23 | 4.1e-13 | 4.1e-13 | 281 | ✅ |  |
+| `ex13_2_m5` | EconometricResults | 23 | 4.1e-13 | 1.6e-13 | 281 | ✅ |  |
 | `ex13_2_fit` | Fit | 15 | 5.3e-16 | 0 |  | ✅ |  |
 | `ex13_3_pred_m1` | Fit | 6 | 5.9e-16 | 0 |  | ✅ |  |
 | `ex13_3_pred_m3` | Fit | 6 | 1.9e-15 | 0 |  | ✅ |  |

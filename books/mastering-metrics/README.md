@@ -9,7 +9,7 @@ for which the authors publish data and Stata code
 is re-estimated with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata: 425 / 427 results identical, and the other 2 are a Stata precision problem, not a StatsPAI one** (coefficients,
+**Parity with Stata (StatsPAI 1.51.1): 425 / 427 results identical, and the other 2 are a Stata precision problem, not a StatsPAI one** (coefficients,
 standard errors, N, test statistics, weighted means and counts; relative
 difference ≤ 1e-4, mostly ≤ 1e-10). Full report:
 [`parity/PARITY.md`](parity/PARITY.md).

@@ -12,7 +12,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex3_1_a` | EconometricResults | 2 | 5.9e-14 | 2.2e-14 | 5929 | ✅ |  |
-| `ex3_1_b` | EconometricResults | 13 | 2.1e-12 | 5.0e-14 | 5929 | ✅ |  |
+| `ex3_1_b` | EconometricResults | 13 | 2.1e-12 | 5.3e-14 | 5929 | ✅ |  |
 | `ex3_2_a` | EconometricResults | 2 | 2.4e-14 | 2.0e-14 | 4960 | ✅ |  |
 | `ex3_2_b` | EconometricResults | 13 | 1.5e-13 | 2.2e-13 | 4960 | ✅ |  |
 
@@ -57,7 +57,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex6_1` | EconometricResults | 4 | 1.0e-13 | 1.9e-14 | 4960 | ✅ |  |
 | `ex6_2_lin` | EconometricResults | 15 | 5.1e-13 | 1.0e-13 | 4960 | ✅ |  |
-| `ex6_2_cubic` | EconometricResults | 19 | 2.4e-11 | 6.3e-12 | 4960 | ✅ |  |
+| `ex6_2_cubic` | EconometricResults | 19 | 2.4e-11 | 6.0e-12 | 4960 | ✅ |  |
 | `ex6_2_window` | EconometricResults | 15 | 1.7e-13 | 2.4e-14 | 1879 | ✅ |  |
 | `ex6_3_density` | Fit | 9 | 1.0e-09 | 0 |  | ✅ |  |
 | `ex6_4_rdrobust` | Fit | 8 | 1.6e-08 | 0 |  | ✅ |  |
@@ -71,7 +71,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_3_fe` | PanelResults | 2 | 4.4e-14 | 4.0e-15 | 9919 | ✅ |  |
 | `ex7_4_fd` | EconometricResults | 2 | 5.5e-09 | 1.5e-09 | 4959 | ✅ |  |
 | `ex7_5_r` | EconometricResults | 4 | 6.1e-13 | 1.1e-13 | 9919 | ✅ |  |
-| `ex7_5_r_cov` | EconometricResults | 15 | 3.9e-12 | 1.1e-13 | 9919 | ✅ |  |
+| `ex7_5_r_cov` | EconometricResults | 15 | 3.9e-12 | 1.2e-13 | 9919 | ✅ |  |
 
 ## ch08_matching
 

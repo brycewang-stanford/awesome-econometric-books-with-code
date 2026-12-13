@@ -42,15 +42,6 @@ from ahefit import scalars
 from ahe_panel import XV10, XVARD, XVARW, Z1, ape, factor_formula, panel
 
 XV = XV10                       # Chapter 10: lninc last
-WOOL_RE = ("StatsPAI problem: sp.panel_probit does not fit the random-effects version of Wooldridge's "
-           "dynamic probit (24 points): Newton stops after 200 iterations without converging (with Ti: log "
-           "likelihood -13810.59), the standard errors of hprobt_1 and hprobt1 are NaN and sp.test returns NaN; "
-           "Stata's xtprobit converges")
-PARITY_NOTES = {
-    "sec10_2_ti_re_w": WOOL_RE + " (chi2 2.5904)",
-    "sec10_2_all_re_w": WOOL_RE + " (chi2 5.3190)",
-    "sec10_2_next_re_w": WOOL_RE + " (chi2 18.9203)",
-}
 d = panel(XV)
 
 # %% [markdown]

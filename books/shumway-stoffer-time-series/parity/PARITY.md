@@ -108,20 +108,20 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec5_1_acf` | Fit | 100 | 6.6e-16 | 0 |  | ✅ |  |
-| `ex5_1` | Fit | 3 | 4.7e-08 | 2.4e-07 | 634 | ✅ |  |
+| `ex5_1` | Fit | 3 | 8.0e-08 | 3.2e-07 | 634 | ✅ |  |
 | `ex5_1_ll` | Fit | 1 | 4.0e-09 | 0 |  | ✅ |  |
-| `ex5_2` | Fit | 4 | 4.3e-07 | 1.3e-06 | 634 | ✅ |  |
+| `ex5_2` | Fit | 4 | 5.4e-07 | 1.2e-06 | 634 | ✅ |  |
 | `ex5_2_ll` | Fit | 1 | 2.4e-09 | 0 |  | ✅ |  |
 | `ex5_3_gph` | EconometricResults | 2 | 3.4e-15 | 2.0e-15 | 174 | ✅ |  |
 | `ex5_4_df` | Fit | 1 | 9.4e-14 | 0 |  | ✅ |  |
 | `ex5_4_adf` | Fit | 1 | 1.8e-13 | 0 |  | ✅ |  |
 | `ex5_4_pp` | Fit | 2 | 5.5e-14 | 0 |  | ✅ |  |
 | `ex5_5_acf` | Fit | 56 | 1.6e-14 | 0 |  | ✅ |  |
-| `ex5_5` | Fit | 6 | 2.5e-06 | 5.8e-06 | 303 | ✅ |  |
+| `ex5_5` | Fit | 6 | 2.5e-06 | 5.4e-06 | 303 | ✅ |  |
 | `ex5_7_acf` | Fit | 122 | 4.3e-14 | 0 |  | ✅ |  |
 | `ex5_7_acf2` | Fit | 122 | 1.1e-12 | 0 |  | ✅ |  |
-| `ex5_7` | Fit | 6 | 2.3e-05 | 9.5e-06 | 2517 | ✅ |  |
-| `ex5_7_pct` | Fit | 6 | 8.6e-06 | 6.6e-06 | 2517 | ✅ |  |
+| `ex5_7` | Fit | 6 | 2.3e-05 | 9.8e-06 | 2517 | ✅ |  |
+| `ex5_7_pct` | Fit | 6 | 8.6e-06 | 3.9e-06 | 2517 | ✅ |  |
 | `ex5_9_low` | EconometricResults | 5 | 8.3e-15 | 6.4e-15 | 110 | ✅ |  |
 | `ex5_9_high` | EconometricResults | 5 | 9.3e-16 | 3.6e-16 | 17 | ✅ |  |
 | `ex5_9_tar_low` | EconometricResults | 5 | 8.3e-15 | 6.4e-15 | 110 | ✅ |  |

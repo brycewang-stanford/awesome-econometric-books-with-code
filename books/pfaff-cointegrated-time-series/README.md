@@ -11,7 +11,7 @@ The book's 51 R listings, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: 117 of 118 results identical, 1 differs (one cell of
+**Parity with Stata (StatsPAI 1.51.1): 117 of 118 results identical, 1 differs (one cell of
 an ARMA AIC grid where `sp.arima` keeps the MA part invertible).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

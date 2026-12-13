@@ -12,7 +12,7 @@ copied to [`original/`](original/)); where a case study has only R or Python
 code (most of Chapters 15–17), the do-file in [`stata/`](stata/) was written
 for this port.
 
-**Parity with Stata (StatsPAI 1.48.0): 391 of 396 results identical, 2 within 1e-2, 3 differ (all in Chapter 24's synthetic control: Stata's `synth, nested` stops at a worse optimum of the same objective; with V from a regression or fixed by `customV()`, the weights agree).** Full report:
+**Parity with Stata (StatsPAI 1.51.1): 391 of 396 results identical, 2 within 1e-2, 3 differ (all in Chapter 24's synthetic control: Stata's `synth, nested` stops at a worse optimum of the same objective; with V from a regression or fixed by `customV()`, the weights agree).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

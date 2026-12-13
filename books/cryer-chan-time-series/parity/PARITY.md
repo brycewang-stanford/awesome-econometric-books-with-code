@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**142 ✅ · 2 ⚠️ · 3 ❌**
+**143 ✅ · 2 ⚠️ · 2 ❌**
 
 ## ch03_trends
 
@@ -149,10 +149,10 @@ relative differences over the terms of the example (constant included).
 | `ex12_15_sim_abs` | Fit | 52 | 1.1e-15 | 0 |  | ✅ |  |
 | `ex12_17_sim_sq` | Fit | 52 | 3.8e-15 | 0 |  | ✅ |  |
 | `ex12_22_abs_arma11` | Fit | 4 | 7.8e-07 | 1.6e-05 | 500 | ✅ |  |
-| `ex12_24_g11` | Fit | 3 | 1.4e-05 | 6.1e-06 | 500 | ✅ |  |
-| `ex12_23_g22` | Fit | 5 | 1.1e+01 | 1.1e+00 | 500 | ❌ | StatsPAI problem: a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified. With constraints='positive_variance' sp.garch stops at a local maximum, log likelihood -475.169 (beta1 1.662, beta2 -0.723); Stata's arch (BFGS, then Newton-Raphson) converges to -467.837 (beta1 -0.165, beta2 0.853), where sp.garch's own likelihood is the same |
-| `ex12_23_g22_ll` | scalar | 1 | 1.6e-02 |  |  | ❌ | see ex12_23_g22: sp.garch stops at a lower local maximum |
-| `ex12_25_m1` | Fit | 3 | 1.1e-05 | 6.1e-06 | 500 | ✅ |  |
+| `ex12_24_g11` | Fit | 3 | 1.4e-05 | 6.0e-06 | 500 | ✅ |  |
+| `ex12_23_g22` | Fit | 5 | 1.1e-04 | 2.6e-01 | 500 | ❌ | a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified: the same maximum (log likelihood -467.837), estimates within 1.1e-4, but the standard errors from the two numerical Hessians differ by up to 26% |
+| `ex12_23_g22_ll` | scalar | 1 | 3.9e-11 |  |  | ✅ |  |
+| `ex12_25_m1` | Fit | 3 | 1.1e-05 | 5.9e-06 | 500 | ✅ |  |
 | `ex12_25_m1_ll` | scalar | 1 | 3.1e-13 |  |  | ✅ |  |
 | `ex12_30_m2` | Fit | 4 | 1.1e-04 | 1.3e-04 | 500 | ⚠️ | same maximum (log likelihood -481.8246452, within 5e-10); alpha1 = -0.00449 is close to zero, so an absolute difference of 5e-7 is 1.1e-4 relative |
 | `ex12_30_m2_ll` | scalar | 1 | 9.5e-13 |  |  | ✅ |  |
@@ -161,7 +161,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_31_normality` | Fit | 4 | 1.2e-05 | 0 |  | ✅ |  |
 | `ex12_34_hk` | Fit | 4 | 8.2e-07 | 1.4e-07 | 431 | ✅ |  |
 | `ex12_34_mcleodli` | Fit | 52 | 9.6e-07 | 0 |  | ✅ |  |
-| `ex12_35_hk_garch` | Fit | 7 | 9.7e-05 | 2.7e-01 | 431 | ❌ | Stata's standard errors are off: same maximum (log likelihood 1044.13033; estimates within 1e-4), but Stata's numerical Hessian of this flat likelihood (omega is 3.5e-5) gives standard errors up to 25% larger, and different ones after one more Newton-Raphson run from its own estimate (alpha1 .0954, then .0909); sp.garch's (.0762) are those of a finite-difference Hessian at Stata's estimate as the step shrinks |
+| `ex12_35_hk_garch` | Fit | 7 | 9.8e-05 | 2.7e-01 | 431 | ❌ | Stata's standard errors are off: same maximum (log likelihood 1044.13033; estimates within 1e-4), but Stata's numerical Hessian of this flat likelihood (omega is 3.5e-5) gives standard errors up to 25% larger, and different ones after one more Newton-Raphson run from its own estimate (alpha1 .0954, then .0909); sp.garch's (.0762) are those of a finite-difference Hessian at Stata's estimate as the step shrinks |
 | `ex12_35_hk_garch_ll` | scalar | 1 | 1.4e-10 |  |  | ✅ |  |
 
 ## ch13_spectral

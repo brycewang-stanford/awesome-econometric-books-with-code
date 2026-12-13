@@ -7,8 +7,8 @@ Sean Becketti, *Introduction to Time Series Using Stata*, revised edition
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.48.0): 380 of 391 results identical, 7
-within 1e-2, 4 differ (each one explained).** Full report:
+**Parity with Stata (StatsPAI 1.51.1): 381 of 391 results identical, 7
+within 1e-2, 3 differ (each one explained).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -47,7 +47,7 @@ with the data and are used as they are.
 | 6 | [Univariate time-series models](ch06_univariate_models.py) | bj-1, gdp-1..4 | [ipynb](notebooks/ch06_univariate_models.ipynb) | [do](stata/ch06.do) | 36/36 ✅ |
 | 7 | [Modeling time-series volatility](ch07_volatility.py) | garch-1..3 | [ipynb](notebooks/ch07_volatility.ipynb) | [do](stata/ch07.do) | 26 ✅ · 2 ⚠️ |
 | 8 | [Vector autoregressions](ch08_vector_autoregressions.py) | var-1..9, fig95 | [ipynb](notebooks/ch08_vector_autoregressions.ipynb) | [do](stata/ch08.do) | 78/78 ✅ |
-| 9 | [Models of nonstationary time series](ch09_cointegration.py) | coint-1..4 | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 133 ✅ · 3 ❌ |
+| 9 | [Models of nonstationary time series](ch09_cointegration.py) | coint-1..4 | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 134 ✅ · 2 ❌ |
 
 The Holt–Winters forecasts of `gdp-1.do` and `gdp-4.do` (Chapter 6) sit
 with the other smoothers in Chapter 4. `extra.do` is marked "DON'T RERUN"
@@ -75,15 +75,12 @@ What the differences are:
 - ❌ `sec9_4_veclmar`: for the final VECM, which has no lagged differences
   (`lags(1)`), `.lm_test()` gives 12.56 and 9.23 where `veclmar` gives
   3.47 and 7.66: Stata's `veclmar` uses two rows before the estimation
-  sample (a difference StatsPAI 1.48.0 documents); for the `lags(3)` model
+  sample (a difference StatsPAI documents); for the `lags(3)` model
   the two agree (`sec9_4_veclmar_rtrend3`).
 - ❌ `sec9_4_vecnorm`: on the same `lags(1)` model `vecnorm` does not use
   the estimation residuals (its statistics change with the rows kept
   before the sample); `.normality_test()` agrees with `vecnorm` on the
   `lags(3)` model (`sec9_4_pc_vecnorm`).
-- ❌ `sec9_4_pc_veclmar`: after the VECM with restrictions on α and β,
-  `.lm_test()` (6.80, 9.93) and `veclmar` (5.29, 7.67) differ; without the
-  restrictions they agree.
 
 Not covered: the 3RSSH smoother (`sp.tssmooth` has no splitting step);
 the Taylor-rule SVAR on the quarters after 2002q1 (`var-8.do`; Stata's

@@ -178,7 +178,7 @@ relative differences over the terms of the example (constant included).
 | `sec11_3` | scalar | 1 | 1.3e-10 |  |  | ✅ |  |
 | `sec11_4` | PanelResults | 22 | 4.2e-11 | 3.1e-12 | 4165 | ✅ |  |
 | `sec11_4_test` | scalar | 1 | 3.0e-13 |  |  | ✅ |  |
-| `sec11_5` | EconometricResults | 13 | 3.4e-12 | 1.9e-12 | 4165 | ✅ |  |
+| `sec11_5` | EconometricResults | 13 | 2.1e-12 | 1.6e-12 | 4165 | ✅ |  |
 | `sec11_6_fe` | PanelResults | 17 | 5.9e-13 | 5.4e-13 | 90 | ✅ |  |
 | `sec11_6_re` | PanelResults | 18 | 1.4e-11 | 1.5e-12 | 90 | ✅ |  |
 | `sec11_7_ols` | EconometricResults | 5 | 5.7e-14 | 3.4e-14 | 816 | ✅ |  |
@@ -258,7 +258,7 @@ relative differences over the terms of the example (constant included).
 | `sec19_3_ml` | Fit | 13 | 2.1e-07 | 1.3e-07 | 753 | ✅ |  |
 | `sec19_4` | Fit | 5 | 5.2e-07 | 2.5e-06 | 605 | ✅ |  |
 | `sec19_4_sigma` | Fit | 2 | 5.6e-07 | 0 |  | ✅ |  |
-| `sec19_5_weibull` | Fit | 3 | 5.0e-10 | 2.7e-12 | 62 | ✅ |  |
+| `sec19_5_weibull` | Fit | 3 | 5.0e-10 | 2.3e-12 | 62 | ✅ |  |
 | `sec19_5_exponential` | Fit | 2 | 7.5e-11 | 1.6e-11 | 62 | ✅ |  |
 | `sec19_5_lognormal` | Fit | 3 | 4.4e-10 | 8.5e-11 | 62 | ✅ |  |
 | `sec19_6_pscore` | EconometricResults | 13 | 1.4e-07 | 1.2e-07 | 2675 | ✅ |  |

@@ -8,7 +8,7 @@ package Benchmarking are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata: all 12 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.51.1): all 12 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **Scope: stochastic frontier analysis only.** Most of the book is data envelopment
 analysis (DEA), a linear program per firm. StatsPAI 1.48.0 has no DEA function, so

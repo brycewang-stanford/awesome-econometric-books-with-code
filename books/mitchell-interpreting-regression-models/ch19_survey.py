@@ -57,11 +57,13 @@ sec19_2_at = mg(points(fit, d, grid(age=[30, 50], female=[0, 1])))
 
 # %% [markdown]
 # The same model for women only, as a subpopulation (the design keeps all
-# the PSUs for the variance).
+# the PSUs for the variance). Stata's `e(N)` counts the rows of the design,
+# which StatsPAI gives as `nobs_design`; `nobs` is Stata's `e(N_sub)`.
 
 # %%
 fit = sp.svyglm("bpsystol ~ age", design, subpop=d["female"] == 1)
 sec19_2_subpop = order(fit, ["age"])
+sec19_2_subpop.nobs = fit.nobs_design
 
 # %% [markdown]
 # ## 19.3 Logistic regression with survey data
@@ -75,20 +77,8 @@ sec19_3_svylogit = order(fit, T)
 fit.tidy()
 
 # %% [markdown]
-# **`sp.margins` after a binomial `sp.svyglm` is on the wrong scale.** It
-# returns the slope of the linear index (the logit coefficient), not of the
-# probability, without a warning; see the parity notes.
+# `sp.margins` after a binomial `sp.svyglm` gives the slope of the
+# probability (StatsPAI 1.50 on), as Stata's `margins` after `svy: logit`.
 
 # %%
 sec19_3_slopes = mg(slopes(fit, d, "age", grid(female=[0, 1])))
-
-# %%
-PARITY_NOTES = {
-    "sec19_2_subpop": "StatsPAI 1.48.0 difference: coefficients and standard errors agree, but "
-                      "sp.svyglm(subpop=) sets nobs to the 5436 rows of the subpopulation, while "
-                      "Stata's e(N) is the 10351 rows of the design (e(N_sub) holds 5436)",
-    "sec19_3_slopes": "StatsPAI problem: sp.margins after sp.svyglm(family=\"binomial\") works on the linear "
-                      "index, not the probability, and says nothing: dy/dx of age is 0.0370 for men (the "
-                      "logit coefficient) against Stata's 0.00839; the coefficients themselves agree "
-                      "(sec19_3_svylogit)",
-}

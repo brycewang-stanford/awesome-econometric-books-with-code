@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise.
 
-**179 ✅ · 12 ⚠️ · 18 ❌**
+**195 ✅ · 12 ⚠️ · 2 ❌**
 
 ## ch02_health_dynamics
 
@@ -105,46 +105,46 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec6_5_summ` | Fit | 32 | 2.2e-16 | 1.1e-16 |  | ✅ |  |
 | `sec6_6_km_start` | Fit | 7 | 1.5e-16 | 0 |  | ✅ |  |
-| `sec6_6_start_exp` | Fit | 15 | 1.7e-09 | 1.4e-10 | 4646 | ✅ |  |
+| `sec6_6_start_exp` | Fit | 15 | 1.7e-09 | 1.3e-10 | 4646 | ✅ |  |
 | `sec6_6_start_exp_aux` | Fit | 3 | 2.9e-14 | 0 |  | ✅ |  |
 | `sec6_6_start_weib` | Fit | 15 | 2.3e-09 | 1.2e-10 | 4646 | ✅ |  |
-| `sec6_6_start_weib_aux` | Fit | 5 | 6.6e-11 | 0 |  | ✅ |  |
+| `sec6_6_start_weib_aux` | Fit | 5 | 6.7e-11 | 0 |  | ✅ |  |
 | `sec6_6_start_lnorm` | Fit | 15 | 4.1e-09 | 1.4e-09 | 4646 | ✅ |  |
 | `sec6_6_start_lnorm_aux` | Fit | 5 | 8.7e-09 | 0 |  | ✅ |  |
-| `sec6_6_start_llog` | Fit | 15 | 2.0e-09 | 2.3e-10 | 4646 | ✅ |  |
+| `sec6_6_start_llog` | Fit | 15 | 2.0e-09 | 2.7e-10 | 4646 | ✅ |  |
 | `sec6_6_start_llog_aux` | Fit | 5 | 4.3e-10 | 0 |  | ✅ |  |
 | `sec6_6_start_llog_pred` | Fit | 2 | 2.4e-10 | 0 |  | ✅ |  |
 | `sec6_6_starters_exp` | Fit | 15 | 9.2e-08 | 9.0e-10 | 2901 | ✅ |  |
 | `sec6_6_starters_exp_aux` | Fit | 3 | 5.6e-14 | 0 |  | ✅ |  |
-| `sec6_6_starters_weib` | Fit | 15 | 1.2e-09 | 1.9e-10 | 2901 | ✅ |  |
+| `sec6_6_starters_weib` | Fit | 15 | 1.2e-09 | 1.2e-10 | 2901 | ✅ |  |
 | `sec6_6_starters_weib_aux` | Fit | 5 | 1.3e-10 | 0 |  | ✅ |  |
-| `sec6_6_starters_lnorm` | Fit | 15 | 2.7e-13 | 2.2e-11 | 2901 | ✅ |  |
-| `sec6_6_starters_lnorm_aux` | Fit | 5 | 4.1e-13 | 0 |  | ✅ |  |
+| `sec6_6_starters_lnorm` | Fit | 15 | 1.8e-13 | 3.4e-11 | 2901 | ✅ |  |
+| `sec6_6_starters_lnorm_aux` | Fit | 5 | 5.4e-13 | 0 |  | ✅ |  |
 | `sec6_6_starters_llog` | Fit | 15 | 1.3e-08 | 9.2e-10 | 2901 | ✅ |  |
 | `sec6_6_starters_llog_aux` | Fit | 5 | 6.4e-10 | 0 |  | ✅ |  |
 | `sec6_6_starters_llog_pred` | Fit | 2 | 1.4e-10 | 0 |  | ✅ |  |
 | `sec6_7_km_quit` | Fit | 6 | 1.5e-16 | 0 |  | ✅ |  |
-| `sec6_7_quit_exp` | Fit | 27 | 1.4e-09 | 3.4e-10 | 2901 | ✅ |  |
-| `sec6_7_quit_exp_aux` | Fit | 3 | 9.5e-16 | 0 |  | ✅ |  |
+| `sec6_7_quit_exp` | Fit | 27 | 1.4e-09 | 7.0e-10 | 2901 | ✅ |  |
+| `sec6_7_quit_exp_aux` | Fit | 3 | 1.3e-15 | 0 |  | ✅ |  |
 | `sec6_7_quit_weib` | Fit | 27 | 4.2e-08 | 1.3e-09 | 2901 | ✅ |  |
-| `sec6_7_quit_weib_aux` | Fit | 5 | 2.5e-10 | 0 |  | ✅ |  |
+| `sec6_7_quit_weib_aux` | Fit | 5 | 2.6e-10 | 0 |  | ✅ |  |
 | `sec6_7_quit_weib_pred` | Fit | 2 | 3.3e-10 | 0 |  | ✅ |  |
-| `sec6_7_quit_lnorm` | Fit | 27 | 3.3e-08 | 2.8e-09 | 2901 | ✅ |  |
+| `sec6_7_quit_lnorm` | Fit | 27 | 3.3e-08 | 2.9e-09 | 2901 | ✅ |  |
 | `sec6_7_quit_lnorm_aux` | Fit | 5 | 1.6e-08 | 0 |  | ✅ |  |
 | `sec6_7_quit_llog` | Fit | 27 | 6.3e-06 | 4.3e-07 | 2901 | ✅ |  |
 | `sec6_7_quit_llog_aux` | Fit | 5 | 2.9e-07 | 0 |  | ✅ |  |
 | `sec6_8_km_life` | Fit | 7 | 0 | 0 |  | ✅ |  |
-| `sec6_8_life_exp` | Fit | 19 | 7.9e-09 | 6.1e-11 | 4646 | ✅ |  |
+| `sec6_8_life_exp` | Fit | 19 | 7.9e-09 | 3.9e-11 | 4646 | ✅ |  |
 | `sec6_8_life_exp_aux` | Fit | 3 | 4.7e-14 | 0 |  | ✅ |  |
-| `sec6_8_life_weib` | Fit | 19 | 9.5e-11 | 2.2e-10 | 4646 | ✅ |  |
-| `sec6_8_life_weib_aux` | Fit | 5 | 1.3e-10 | 0 |  | ✅ |  |
+| `sec6_8_life_weib` | Fit | 19 | 9.5e-11 | 1.3e-10 | 4646 | ✅ |  |
+| `sec6_8_life_weib_aux` | Fit | 5 | 7.1e-11 | 0 |  | ✅ |  |
 | `sec6_8_life_lnorm` | Fit | 19 | 8.2e-08 | 1.3e-08 | 4646 | ✅ |  |
 | `sec6_8_life_lnorm_aux` | Fit | 5 | 1.1e-08 | 0 |  | ✅ |  |
-| `sec6_8_life_llog` | Fit | 19 | 4.2e+01 | NaN on one side | 4646 | ❌ | StatsPAI problem: sp.survreg(dist='loglogistic') with delayed entry stops short of the maximum and reports converged=True: its log likelihood is -8089.617, while its own likelihood at Stata's estimates is -7957.437; sick runs off to -4.11 (Stata -0.096) with a singular variance (SE NaN). The other four distributions agree with Stata |
-| `sec6_8_life_llog_aux` | Fit | 5 | 1.0e+00 | 0 |  | ❌ | inherits sec6_8_life_llog (Stata's log likelihood 643.578 against 511.397 here, lngamma -2.4615 against -2.2474) |
-| `sec6_8_life_gomp` | Fit | 19 | 1.8e-12 | 5.9e-11 | 4646 | ✅ |  |
-| `sec6_8_life_gomp_aux` | Fit | 5 | 5.0e-11 | 0 |  | ✅ |  |
-| `sec6_8_life_gomp_pred` | Fit | 1 | 5.2e-15 | 0 |  | ✅ |  |
+| `sec6_8_life_llog` | Fit | 19 | 2.3e-10 | 1.4e-11 | 4646 | ✅ |  |
+| `sec6_8_life_llog_aux` | Fit | 5 | 2.7e-12 | 0 |  | ✅ |  |
+| `sec6_8_life_gomp` | Fit | 19 | 1.8e-12 | 7.0e-11 | 4646 | ✅ |  |
+| `sec6_8_life_gomp_aux` | Fit | 5 | 4.3e-11 | 0 |  | ✅ |  |
+| `sec6_8_life_gomp_pred` | Fit | 1 | 5.1e-15 | 0 |  | ✅ |  |
 
 ## ch07_retirement
 
@@ -179,9 +179,9 @@ relative differences over the terms of the example (constant included).
 | `sec8_3_aux` | PanelResults | 53 | 1.8e-10 | 1.1e-12 | 4165 | ✅ |  |
 | `sec8_3_hausman_alt` | scalar | 1 | 1.6e-14 |  |  | ✅ |  |
 | `sec8_4_ht` | EconometricResults | 34 | 4.0e-09 | 1.0e-10 | 4165 | ✅ |  |
-| `sec8_4_ht_hausman` | scalar | 1 | 1.1e-09 |  |  | ✅ |  |
-| `sec8_4_am` | EconometricResults | 34 | 1.5e-01 | 1.6e-02 | 4165 | ❌ | StatsPAI 1.48.0 difference: same variance components as Stata (sigma_u 0.86751), coefficients 0.02% to 2% apart (age 0.050228 vs 0.050191, deg 0.72428 vs 0.73924) and 15% on London, whose coefficient is near zero (0.0020250 vs 0.0017627); deg's SE 1.6% apart. sp.xthtaylor(method='amacurdy') uses each period's value of the exogenous time-varying regressors as instruments; Stata's xthtaylor, amacurdy gives another answer with the same data, also without the year dummies. Not resolved |
-| `sec8_4_am_hausman` | scalar | 1 | 2.1e-02 |  |  | ❌ | inherits the difference of sec8_4_am (Stata 6.5437) |
+| `sec8_4_ht_hausman` | scalar | 1 | 1.2e-09 |  |  | ✅ |  |
+| `sec8_4_am` | EconometricResults | 34 | 3.9e-07 | 8.4e-09 | 4165 | ✅ |  |
+| `sec8_4_am_hausman` | scalar | 1 | 8.0e-08 |  |  | ✅ |  |
 
 ## ch09_panel_probit
 
@@ -197,17 +197,17 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_mundlak` | EconometricResults | 24 | 1.8e-08 | 1.8e-08 | 63918 | ✅ |  |
 | `sec9_2_mundlak_ape` | Fit | 21 | 1.8e-08 | 1.4e-09 |  | ✅ |  |
 | `sec9_2_mundlak_bal` | EconometricResults | 23 | 5.9e-08 | 4.6e-10 | 48540 | ✅ |  |
-| `sec9_2_re12` | Fit | 23 | 7.2e-04 | 1.3e-04 | 63918 | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4; the largest difference is hhsize, near zero (-0.0020333 vs -0.0020348) |
-| `sec9_2_re12_aux` | Fit | 3 | 2.3e-04 | 0 |  | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4 |
-| `sec9_2_re12_ape` | Fit | 20 | 6.6e-04 | 1.5e-04 |  | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4 |
-| `sec9_2_re_bal` | Fit | 22 | 8.4e-06 | 3.8e-06 | 48540 | ✅ |  |
-| `sec9_2_re_bal_aux` | Fit | 3 | 4.3e-06 | 0 |  | ✅ |  |
+| `sec9_2_re12` | Fit | 23 | 7.4e-04 | 1.4e-04 | 63918 | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4; the largest difference is hhsize, near zero (-0.0020333 vs -0.0020348) |
+| `sec9_2_re12_aux` | Fit | 3 | 2.4e-04 | 0 |  | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4 |
+| `sec9_2_re12_ape` | Fit | 20 | 6.8e-04 | 1.7e-04 |  | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4 |
+| `sec9_2_re_bal` | Fit | 22 | 6.8e-06 | 3.1e-06 | 48540 | ✅ |  |
+| `sec9_2_re_bal_aux` | Fit | 3 | 3.5e-06 | 0 |  | ✅ |  |
 | `sec9_2_re_bal_gh` | Fit | 22 | 2.6e-07 | 3.8e-08 | 48540 | ✅ |  |
 | `sec9_2_re_bal_gh_aux` | Fit | 3 | 3.0e-08 | 0 |  | ✅ |  |
-| `sec9_2_re_mundlak` | Fit | 24 | 2.0e-05 | 2.6e-06 | 63918 | ✅ |  |
-| `sec9_2_re_mundlak_aux` | Fit | 3 | 7.5e-06 | 0 |  | ✅ |  |
-| `sec9_2_re_mundlak_bal` | Fit | 23 | 3.2e-06 | 1.1e-06 | 48540 | ✅ |  |
-| `sec9_2_re_mundlak_bal_aux` | Fit | 3 | 1.4e-06 | 0 |  | ✅ |  |
+| `sec9_2_re_mundlak` | Fit | 24 | 1.8e-05 | 2.2e-06 | 63918 | ✅ |  |
+| `sec9_2_re_mundlak_aux` | Fit | 3 | 6.5e-06 | 0 |  | ✅ |  |
+| `sec9_2_re_mundlak_bal` | Fit | 23 | 4.2e-07 | 1.4e-07 | 48540 | ✅ |  |
+| `sec9_2_re_mundlak_bal_aux` | Fit | 3 | 2.0e-07 | 0 |  | ✅ |  |
 | `sec9_2_clogit` | EconometricResults | 17 | 4.9e-01 | 8.5e+01 | 18715 | ❌ | armed is not identified: in the people whose limitation changes, armed = 1 only with y = 0, so its coefficient runs off to minus infinity and each program stops somewhere (-18.27, SE 8574 in Stata; -27.17, SE 7.4e5 here, without a warning). Every other coefficient agrees to 1.2e-3 (age2) or better, the SEs to 2e-6 |
 | `sec9_2_clogit_bal` | EconometricResults | 17 | 3.2e-01 | 1.8e+01 | 14736 | ❌ | the same non-identified armed coefficient on the balanced panel (-18.25 in Stata, -24.17 here); the other coefficients agree to 3e-4, the SEs to 2e-6 |
 | `sec9_3_dyn` | EconometricResults | 24 | 1.3e-05 | 1.6e-05 | 52904 | ✅ |  |
@@ -216,15 +216,15 @@ relative differences over the terms of the example (constant included).
 | `sec9_3_wool` | EconometricResults | 26 | 5.3e-05 | 7.1e-05 | 52873 | ✅ |  |
 | `sec9_3_wool_ape` | Fit | 23 | 3.7e-05 | 3.4e-05 |  | ✅ |  |
 | `sec9_3_wool_bal` | EconometricResults | 25 | 1.0e-08 | 5.9e-09 | 42475 | ✅ |  |
-| `sec9_3_re_dyn` | Fit | 24 | 5.3e+00 | NaN on one side | 52904 | ❌ | StatsPAI problem: sp.panel_probit does not fit the dynamic random-effects probit (lagged hprobt_1): Newton stops after 200 iterations with a warning, far from the maximum (unbalanced panel: log likelihood -14531.57 against Stata's -14391.14, hprobt_1 1.32 against 1.067, lnsig2u -1.28 against -0.042), and the SE of hprobt_1 is NaN. The static random-effects probits on the same panel agree |
-| `sec9_3_re_dyn_aux` | Fit | 3 | NaN on one side | 0 |  | ❌ | StatsPAI problem: sp.panel_probit does not fit the dynamic random-effects probit (lagged hprobt_1): Newton stops after 200 iterations with a warning, far from the maximum (unbalanced panel: log likelihood -14531.57 against Stata's -14391.14, hprobt_1 1.32 against 1.067, lnsig2u -1.28 against -0.042), and the SE of hprobt_1 is NaN. The static random-effects probits on the same panel agree |
-| `sec9_3_re_dyn_bal` | Fit | 23 | 2.5e+00 | NaN on one side | 42475 | ❌ | the same sp.panel_probit failure on the balanced panel (Stata: hprobt_1 0.9322, log likelihood -11014.40) |
-| `sec9_3_re_dyn_bal_aux` | Fit | 3 | NaN on one side | 0 |  | ❌ | see sec9_3_re_dyn_bal |
-| `sec9_3_re_wool` | Fit | 26 | 3.4e+00 | NaN on one side | 52873 | ❌ | the same sp.panel_probit failure with Wooldridge's initial conditions (Stata: hprobt_1 0.6974, hprobt1 1.8043, log likelihood -13548.21) |
-| `sec9_3_re_wool_aux` | Fit | 3 | NaN on one side | 0 |  | ❌ | see sec9_3_re_wool |
-| `sec9_3_re_wool_ape` | Fit | 23 | NaN on one side | NaN on one side |  | ❌ | not computed: sp.margins refuses the fit of sec9_3_re_wool, whose covariance is not finite |
-| `sec9_3_re_wool_bal` | Fit | 25 | 1.9e+00 | NaN on one side | 42475 | ❌ | the same sp.panel_probit failure on the balanced panel (Stata: hprobt_1 0.7149, log likelihood -10413.85) |
-| `sec9_3_re_wool_bal_aux` | Fit | 3 | NaN on one side | 0 |  | ❌ | see sec9_3_re_wool_bal |
+| `sec9_3_re_dyn` | Fit | 24 | 8.2e-10 | 9.1e-11 | 52904 | ✅ |  |
+| `sec9_3_re_dyn_aux` | Fit | 3 | 1.3e-09 | 0 |  | ✅ |  |
+| `sec9_3_re_dyn_bal` | Fit | 23 | 1.4e-06 | 1.9e-07 | 42475 | ✅ |  |
+| `sec9_3_re_dyn_bal_aux` | Fit | 3 | 2.2e-06 | 0 |  | ✅ |  |
+| `sec9_3_re_wool` | Fit | 26 | 4.0e-07 | 6.5e-08 | 52873 | ✅ |  |
+| `sec9_3_re_wool_aux` | Fit | 3 | 3.3e-05 | 0 |  | ✅ |  |
+| `sec9_3_re_wool_ape` | Fit | 23 | 4.7e-07 | 8.5e-06 |  | ✅ |  |
+| `sec9_3_re_wool_bal` | Fit | 25 | 2.8e-08 | 4.2e-09 | 42475 | ✅ |  |
+| `sec9_3_re_wool_bal_aux` | Fit | 3 | 3.9e-07 | 0 |  | ✅ |  |
 
 ## ch10_attrition
 
@@ -232,17 +232,17 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec10_1_attrition` | Fit | 49 | 0 | 0 |  | ✅ |  |
 | `sec10_2_ti_pooled` | scalar | 1 | 1.4e-07 |  |  | ✅ |  |
-| `sec10_2_ti_re` | scalar | 1 | 1.7e-05 |  |  | ✅ |  |
+| `sec10_2_ti_re` | scalar | 1 | 1.3e-05 |  |  | ✅ |  |
 | `sec10_2_all_pooled` | scalar | 1 | 1.1e-10 |  |  | ✅ |  |
-| `sec10_2_all_re` | scalar | 1 | 1.0e-05 |  |  | ✅ |  |
+| `sec10_2_all_re` | scalar | 1 | 8.1e-06 |  |  | ✅ |  |
 | `sec10_2_next_pooled` | scalar | 1 | 2.1e-10 |  |  | ✅ |  |
-| `sec10_2_next_re` | scalar | 1 | 1.0e-05 |  |  | ✅ |  |
+| `sec10_2_next_re` | scalar | 1 | 9.5e-06 |  |  | ✅ |  |
 | `sec10_2_ti_pooled_w` | scalar | 1 | 7.5e-07 |  |  | ✅ |  |
-| `sec10_2_ti_re_w` | scalar | 1 | NaN on one side |  |  | ❌ | StatsPAI problem: sp.panel_probit does not fit the random-effects version of Wooldridge's dynamic probit (24 points): Newton stops after 200 iterations without converging (with Ti: log likelihood -13810.59), the standard errors of hprobt_1 and hprobt1 are NaN and sp.test returns NaN; Stata's xtprobit converges (chi2 2.5904) |
+| `sec10_2_ti_re_w` | scalar | 1 | 2.1e-07 |  |  | ✅ |  |
 | `sec10_2_all_pooled_w` | scalar | 1 | 2.3e-07 |  |  | ✅ |  |
-| `sec10_2_all_re_w` | scalar | 1 | NaN on one side |  |  | ❌ | StatsPAI problem: sp.panel_probit does not fit the random-effects version of Wooldridge's dynamic probit (24 points): Newton stops after 200 iterations without converging (with Ti: log likelihood -13810.59), the standard errors of hprobt_1 and hprobt1 are NaN and sp.test returns NaN; Stata's xtprobit converges (chi2 5.3190) |
+| `sec10_2_all_re_w` | scalar | 1 | 5.4e-08 |  |  | ✅ |  |
 | `sec10_2_next_pooled_w` | scalar | 1 | 5.7e-08 |  |  | ✅ |  |
-| `sec10_2_next_re_w` | scalar | 1 | NaN on one side |  |  | ❌ | StatsPAI problem: sp.panel_probit does not fit the random-effects version of Wooldridge's dynamic probit (24 points): Newton stops after 200 iterations without converging (with Ti: log likelihood -13810.59), the standard errors of hprobt_1 and hprobt1 are NaN and sp.test returns NaN; Stata's xtprobit converges (chi2 18.9203) |
+| `sec10_2_next_re_w` | scalar | 1 | 3.6e-11 |  |  | ✅ |  |
 | `sec10_3_resp2` | EconometricResults | 36 | 7.9e-12 | 2.7e-11 | 9889 | ✅ |  |
 | `sec10_3_resp3` | EconometricResults | 36 | 3.3e-06 | 1.7e-07 | 9889 | ✅ |  |
 | `sec10_3_resp4` | EconometricResults | 36 | 5.2e-13 | 1.7e-11 | 9889 | ✅ |  |

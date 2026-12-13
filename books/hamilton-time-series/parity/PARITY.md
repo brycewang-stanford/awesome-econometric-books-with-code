@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**111 ✅ · 1 ⚠️ · 0 ❌**
+**112 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_difference_equations
 
@@ -62,7 +62,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex14_410_ml` | Fit | 1 | 6.6e-07 | 8.7e-07 | 500 | ✅ |  |
+| `ex14_410_ml` | Fit | 1 | 6.6e-07 | 8.6e-07 | 500 | ✅ |  |
 | `ex14_410_mom` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex14_410_gmm` | Fit | 1 | 3.2e-08 | 1.7e-07 | 500 | ✅ |  |
 | `ex14_410_gmm_J` | scalar | 1 | 9.6e-14 |  |  | ✅ |  |
@@ -160,11 +160,11 @@ relative differences over the terms of the example (constant included).
 | `ex21_660_F34` | scalar | 1 | 9.7e-15 |  |  | ✅ |  |
 | `ex21_660_F234` | scalar | 1 | 8.2e-15 |  |  | ✅ |  |
 | `ex21_660_TR2` | scalar | 1 | 5.9e-15 |  |  | ✅ |  |
-| `ex21_660_arch2_reg` | Fit | 5 | 1.7e-07 | 5.3e-05 | 551 | ✅ |  |
-| `ex21_660_arch2_reg_robust` | Fit | 5 | 1.7e-07 | 1.2e-04 | 551 | ⚠️ | estimates and log likelihood agree to 2e-7 and the OIM standard errors to 5e-5; the robust (sandwich) standard errors of the two mean coefficients differ by 1.2e-4 (the AR(1)-disturbance form agrees to 3e-5); not traced further |
+| `ex21_660_arch2_reg` | Fit | 5 | 1.7e-07 | 1.8e-07 | 551 | ✅ |  |
+| `ex21_660_arch2_reg_robust` | Fit | 5 | 1.7e-07 | 3.9e-07 | 551 | ✅ |  |
 | `ex21_660_arch2_reg_ll` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
-| `ex21_660_arch2` | Fit | 5 | 1.2e-07 | 1.3e-05 | 552 | ✅ |  |
-| `ex21_660_arch2_robust` | Fit | 5 | 1.2e-07 | 2.7e-05 | 552 | ✅ |  |
+| `ex21_660_arch2` | Fit | 5 | 1.2e-07 | 1.9e-07 | 552 | ✅ |  |
+| `ex21_660_arch2_robust` | Fit | 5 | 1.2e-07 | 4.1e-07 | 552 | ✅ |  |
 | `ex21_660_arch2_ll` | scalar | 1 | 5.1e-15 |  |  | ✅ |  |
 | `ex21_660_arch2_boundary` | Fit | 6 | 2.4e-07 | 0 |  | ✅ |  |
 | `ex21_660_gmm` | Fit | 5 | 6.9e-16 | 2.2e-10 | 549 | ✅ |  |

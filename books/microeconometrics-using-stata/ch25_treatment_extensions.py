@@ -19,7 +19,7 @@
 # Left out: `eregress` (multivalued endogenous treatment), the synthetic
 # control example (`synth`'s nested predictor-weight optimization differs from
 # `sp.synth`'s; see the Mixtape folder for synthetic control), the
-# conditional IV quantile effects of `ivqte, aai` (StatsPAI 1.48.0 has no
+# conditional IV quantile effects of `ivqte, aai` (StatsPAI 1.51.1 has no
 # Abadie–Angrist–Imbens estimator), `cdeco` (not installed from its author's
 # site) and graphs. Random draws (the simulated RD data, the fuzzy
 # treatment and the 2,000-row subsample) are shared with Stata through
@@ -51,7 +51,7 @@ rx = read_data("mus207mepspresdrugs").dropna(subset=["linc"])
 x2 = ["totchr", "age", "female", "blhisp", "linc"]
 et = sp.etregress(rx, "ldrugexp", x2, "hi_empunion", x2 + ["ssiratio"], robust="robust")
 print(et.summary())
-names = x2 + ["hi_empunion", "_cons"]
+names = x2 + ["hi_empunion", "Intercept"]
 sec25_3_etreg = Fit(pd.Series(et.params[names].to_numpy(), index=names),
                     pd.Series(et.std_errors[names].to_numpy(), index=names), nobs=len(rx))
 sec25_3_etreg_rho = float(et.model_info["rho"])
@@ -187,7 +187,8 @@ sec25_12_uqte = Fit(pd.Series(uq.detail.qte.to_numpy(), index=qn), pd.Series(uq.
 
 # %%
 PARITY_NOTES = {
-    "sec25_12_uqte": "the effects are identical; the analytic standard errors treat the estimated propensity "
-                     "score as known and are 5-7% below ivqte's (0.0699 against 0.0748 at the first "
-                     "quartile)",
+    "sec25_12_uqte": "the effects are identical; the standard errors are 5-12% below ivqte's (0.0655 "
+                     "against 0.0748 at the first quartile). `sp.qte` subtracts the variance gained by "
+                     "estimating the propensity score, as in Firpo's efficient variance; the plug-in formula "
+                     "of `ivqte` adds that term",
 }

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**201 ✅ · 3 ⚠️ · 0 ❌**
+**202 ✅ · 2 ⚠️ · 0 ❌**
 
 ## ch01_introduction_to_causality
 
@@ -125,7 +125,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex12_1` | Fit | 1 | 1.5e-14 | 1.9e-04 |  | ⚠️ | same estimate; the standard error differs by 2e-4 (relative): sp.aipw uses the influence function with the nuisance models taken as known, teffects aipw the M-estimation (GMM) variance that accounts for fitting them |
+| `ex12_1` | Fit | 1 | 1.5e-14 | 2.0e-16 |  | ✅ |  |
 | `ex12_2` | Fit | 2 | 6.6e-10 | 0 |  | ✅ |  |
 
 ## ch13_difference_in_differences

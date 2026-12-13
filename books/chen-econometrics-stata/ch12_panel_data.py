@@ -195,8 +195,6 @@ print(sec12_13_be.summary())
 
 # %%
 PARITY_NOTES = {
-    "sec12_13_xtsum_giprice": "giprice is a national price, the same in every province: Stata's between sd is "
-                              "exactly 0, StatsPAI's 9e-16 (rounding); every other number is identical",
     "sec12_13_be": "N reported differently: xtreg, be reports the 476 observations, sp.panel the 28 provinces; "
                    "coefficients and standard errors are identical",
 }

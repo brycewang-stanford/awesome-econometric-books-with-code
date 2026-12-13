@@ -192,5 +192,5 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex20_5` | Fit | 11 | 1.3e-09 | 1.4e-10 | 1445 | ✅ |  |
 | `ex20_5_p` | scalar | 1 | 9.0e-13 |  |  | ✅ |  |
-| `ex20_5_ll` | scalar | 1 | 2.8e-16 |  |  | ✅ |  |
+| `ex20_5_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 

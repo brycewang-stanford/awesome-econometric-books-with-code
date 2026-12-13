@@ -136,7 +136,7 @@ obs["edure74"] = f32(obs.education * obs.re74)
 xvars = ["age", "age2", "age3", "education", "educ2", "black", "hispanic", "married", "re74", "re75", "u74", "u75", "edure74"]
 rhs = "treat + " + " + ".join(xvars)
 sq = {t: sp.qreg(obs, f"re78 ~ {rhs}", quantile=t) for t in (0.25, 0.5, 0.75, 0.8)}
-ex8_2_sqreg = vec(np.concatenate([sq[t].params[["treat"] + xvars + ["const"]].to_numpy() for t in sq]), "b")
+ex8_2_sqreg = vec(np.concatenate([sq[t].params[["treat"] + xvars + ["Intercept"]].to_numpy() for t in sq]), "b")
 
 rows = []
 for qq in range(20, 96):

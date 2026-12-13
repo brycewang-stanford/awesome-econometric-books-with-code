@@ -45,10 +45,9 @@
 # **Not covered.** `eacf` (package TSA): StatsPAI 1.48.0 has it
 # (`sp.eacf`), but Stata has no extended ACF to check it against. The
 # ARFIMA(1,d,1) of the long-memory section (`fracdiff(ew,nar=1,nma=1)`):
-# `sp.arfima(x, ar=1, ma=1)` is Stata's exact-likelihood `arfima`, but on
-# these 9,845 returns its Durbin–Levinson recursion (a Python loop, 0.34 s
-# per likelihood evaluation) gave no result in an hour, too long for a
-# chapter script. Plots.
+# `sp.arfima(x, ar=1, ma=1)`, like Stata's `arfima` an exact-likelihood
+# fit, takes a few minutes on these 9,845 returns, too long for a chapter
+# script; it gives d = 0.487. Plots.
 #
 # Original code for this chapter: [`backtest.r`](original/backtest.r) and
 # [`ch2rscripts.txt`](original/ch2rscripts.txt)

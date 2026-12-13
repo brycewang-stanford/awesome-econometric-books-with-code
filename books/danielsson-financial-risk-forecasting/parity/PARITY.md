@@ -23,13 +23,13 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex2_1_garch` | Fit | 3 | 1.4e-06 | 2.5e-06 | 5676 | ✅ |  |
+| `ex2_1_garch` | Fit | 3 | 1.4e-06 | 2.6e-06 | 5676 | ✅ |  |
 | `ex2_1_garch_ll` | scalar | 1 | 3.1e-14 |  |  | ✅ |  |
 | `ex2_1_arch` | Fit | 2 | 3.7e-07 | 3.0e-07 | 5676 | ✅ |  |
 | `ex2_1_arch_ll` | scalar | 1 | 3.3e-15 |  |  | ✅ |  |
-| `ex2_1_garch_t` | Fit | 4 | 1.1e-05 | 1.9e-05 | 5676 | ✅ |  |
+| `ex2_1_garch_t` | Fit | 4 | 1.1e-05 | 3.1e-06 | 5676 | ✅ |  |
 | `ex2_1_garch_t_ll` | scalar | 1 | 4.8e-13 |  |  | ✅ |  |
-| `ex2_3_gjr` | Fit | 4 | 6.2e-06 | 1.8e-05 | 5676 | ✅ |  |
+| `ex2_3_gjr` | Fit | 4 | 6.2e-06 | 1.9e-05 | 5676 | ✅ |  |
 | `ex2_3_aparch_d2` | Fit | 3 | 4.8e-06 | 0 |  | ✅ |  |
 
 ## ch03_multivariate_volatility
@@ -60,7 +60,7 @@ relative differences over the terms of the example (constant included).
 | `ex5_19_ma` | Fit | 6 | 0 | 0 |  | ✅ |  |
 | `ex5_21_ewma` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex5_23_ewma_port` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex5_25_garch` | Fit | 3 | 5.4e-06 | 3.9e-06 | 5676 | ✅ |  |
+| `ex5_25_garch` | Fit | 3 | 5.4e-06 | 3.7e-06 | 5676 | ✅ |  |
 | `ex5_25_garch_ll` | scalar | 1 | 1.2e-13 |  |  | ✅ |  |
 | `ex5_25_var` | scalar | 1 | 2.6e-07 |  |  | ✅ |  |
 
