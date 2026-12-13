@@ -17,7 +17,9 @@ data sets, or from web pages. This module downloads the same data once into
 * ``jtpa``: the JTPA data of Abadie, Angrist and Imbens (2002), ``jtpa.raw``
   of Angrist's data archive (the book reads MATLAB copies of it);
 * ``nsw``: LaLonde's NSW treated and control groups and the PSID comparison
-  group, Dehejia's NBER pages;
+  group, Dehejia's NBER pages (users.nber.org does not answer GitHub's
+  runners, so the Wayback Machine copies, checked against the SHA-256 of the
+  NBER files, are tried first);
 * ``smoking``: Abadie, Diamond and Hainmueller (2010), ``MLAB_data.txt`` of
   Hainmueller's Synth for MATLAB (the URL in the book's ``synth_setup.sh``
   is gone; the Wayback Machine copy of 16 April 2021 is used).
@@ -28,6 +30,8 @@ do-files, which read the same files.
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 import io
 import os
 import time
@@ -44,6 +48,7 @@ HDM = "https://raw.githubusercontent.com/cran/hdm/82e5d709a5887ee593f720c27076fd
 PLM = "https://raw.githubusercontent.com/cran/plm/d9b431acb4efefa0144c4e7eb55e963a5b83f629/data/"
 MIT = "https://economics.mit.edu/sites/default/files/publications/"
 NBER = "https://users.nber.org/~rdehejia/data/"
+WAYBACK = "http://web.archive.org/web/{}id_/" + NBER
 SYNTH = ("http://web.archive.org/web/20210416123700if_/"
          "https://web.stanford.edu/~jhain/Synth_Matlab/Synth_MATLAB.zip")
 
@@ -52,10 +57,19 @@ FILES = {
     "Crime.rda": PLM + "Crime.rda",
     "asciiqob.zip": MIT + "asciiqob.zip",
     "jtpa.raw": MIT + "jtpa.raw",
-    "nswre74_treated.txt": NBER + "nswre74_treated.txt",
-    "nswre74_control.txt": NBER + "nswre74_control.txt",
-    "psid_controls.txt": NBER + "psid_controls.txt",
+    "nswre74_treated.txt": [WAYBACK.format(20260506130152) + "nswre74_treated.txt",
+                            NBER + "nswre74_treated.txt"],
+    "nswre74_control.txt": [WAYBACK.format(20260506130152) + "nswre74_control.txt",
+                            NBER + "nswre74_control.txt"],
+    "psid_controls.txt": [WAYBACK.format(20260609020534) + "psid_controls.txt",
+                          NBER + "psid_controls.txt"],
     "Synth_MATLAB.zip": SYNTH,
+}
+# files with more than one source: the copy must be the NBER file
+SHA256 = {
+    "nswre74_treated.txt": "e7b742fe0ff07a0f45e129b4ff108bb9611cd83d53604732c48a8a0a3e20eda3",
+    "nswre74_control.txt": "a1364cea459d953dc691a667d99194b4ad335d6d550354fe23a5d2dc58d729b5",
+    "psid_controls.txt": "73ffcdd8feb7f965f8e1de9bfdb80a095542c7a95ce7f56b2e2b2a9716e858cc",
 }
 
 JTPA = ["id", "earnings", "assignmt", "training", "male", "hsorged", "black", "hispanic",
@@ -77,18 +91,28 @@ def _fetch(name: str) -> Path:
     if path.exists():
         return path
     tmp = path.with_name(name + ".part")
-    req = urllib.request.Request(FILES[name], headers={"User-Agent": "Mozilla/5.0"})
-    for attempt in range(4):
-        try:
-            with urllib.request.urlopen(req, timeout=300) as r, open(tmp, "wb") as f:
-                f.write(r.read())
+    urls = FILES[name] if isinstance(FILES[name], list) else [FILES[name]]
+    for url in urls:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(req, timeout=300) as r:
+                    data = r.read()
+                    # the Wayback Machine replays the gzip encoding NBER served
+                    if r.headers.get("Content-Encoding") == "gzip":
+                        data = gzip.decompress(data)
+                break
+            except OSError:
+                if attempt == 3 or url != urls[-1] and attempt == 1:
+                    data = None
+                    break
+                time.sleep(2 * (attempt + 1))
+        if data is not None and (name not in SHA256
+                                 or hashlib.sha256(data).hexdigest() == SHA256[name]):
+            tmp.write_bytes(data)
             tmp.replace(path)
             return path
-        except OSError:
-            if attempt == 3:
-                raise
-            time.sleep(2 * (attempt + 1))
-    return path
+    raise RuntimeError(f"{name}: no source gave the file ({', '.join(urls)})")
 
 
 def _rda(name: str, obj: str) -> pd.DataFrame:

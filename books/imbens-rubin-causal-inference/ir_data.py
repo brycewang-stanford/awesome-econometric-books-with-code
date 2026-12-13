@@ -17,6 +17,8 @@ The authors publish no data or code for the book. Two open sources are used:
    PSID comparison groups (``dehejia_cps_controls``, ``dehejia_psid_controls``)
    behind the book's observational Lalonde examples. The book's own extracts
    may differ from these in details (sample, variable coding).
+   users.nber.org does not answer GitHub's runners, so the Wayback Machine
+   copies, checked against the SHA-256 of the NBER files, are tried first.
 
 Files are downloaded once into ``~/.cache/ir-data`` (override with
 ``IR_CACHE``).
@@ -29,6 +31,8 @@ Files are downloaded once into ``~/.cache/ir-data`` (override with
 
 from __future__ import annotations
 
+import gzip
+import hashlib
 import os
 import time
 import urllib.request
@@ -40,6 +44,7 @@ COMMIT = "98b8b3bef5cdeba432966a7e3ffe962ec9dd613c"
 MATSUURA = (f"https://raw.githubusercontent.com/MatsuuraKentaro/reproducing_references/"
             f"{COMMIT}/Imbens_and_Rubin_2015/")
 DEHEJIA = "https://users.nber.org/~rdehejia/data/"
+WAYBACK = "http://web.archive.org/web/{}id_/" + DEHEJIA
 CACHE = Path(os.environ.get("IR_CACHE", Path.home() / ".cache" / "ir-data"))
 
 # data set -> (URL, file name in the cache, what it is)
@@ -54,12 +59,21 @@ DATASETS = {
                                 "Ch. 10: Electric Company paired experiment (Matsuura)"),
     "flu": (MATSUURA + "chap25/input/flu.csv", "flu.csv",
             "Ch. 25: influenza-vaccine encouragement experiment (Matsuura)"),
-    "dehejia_nsw_dw": (DEHEJIA + "nsw_dw.dta", "dehejia_nsw_dw.dta",
+    "dehejia_nsw_dw": ([WAYBACK.format(20260506140343) + "nsw_dw.dta", DEHEJIA + "nsw_dw.dta"],
+                       "dehejia_nsw_dw.dta",
                        "Lalonde NSW experimental sample, Dehejia-Wahba subset (Dehejia)"),
-    "dehejia_cps_controls": (DEHEJIA + "cps_controls.dta", "dehejia_cps_controls.dta",
+    "dehejia_cps_controls": ([WAYBACK.format(20250501192235) + "cps_controls.dta",
+                              DEHEJIA + "cps_controls.dta"], "dehejia_cps_controls.dta",
                              "Lalonde CPS comparison group (Dehejia)"),
-    "dehejia_psid_controls": (DEHEJIA + "psid_controls.dta", "dehejia_psid_controls.dta",
+    "dehejia_psid_controls": ([WAYBACK.format(20260506130152) + "psid_controls.dta",
+                               DEHEJIA + "psid_controls.dta"], "dehejia_psid_controls.dta",
                               "Lalonde PSID comparison group (Dehejia)"),
+}
+# data sets with more than one source: the copy must be the NBER file
+SHA256 = {
+    "dehejia_nsw_dw": "d1bd2680a1c6f799f1c6d2455bf29633fdf19be01cb19490621c20a560b4e072",
+    "dehejia_cps_controls": "80f0123eaf723870bd060ba9f8569617a7cb519a462dc20badbfb3443cd8374b",
+    "dehejia_psid_controls": "7beebae8928035d6abf662b994ce77a4fbea7ae6575037ff94e92fe099b43e14",
 }
 
 
@@ -68,7 +82,11 @@ def _download(url: str, tries: int = 4) -> bytes:
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(request, timeout=600) as r:
-                return r.read()
+                data = r.read()
+                # the Wayback Machine replays the gzip encoding NBER served
+                if r.headers.get("Content-Encoding") == "gzip":
+                    data = gzip.decompress(data)
+                return data
         except OSError:
             if attempt == tries - 1:
                 raise
@@ -87,7 +105,19 @@ def path(name: str) -> Path:
     p = CACHE / file
     if not p.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
-        p.write_bytes(_download(url))
+        urls = url if isinstance(url, list) else [url]
+        for i, u in enumerate(urls):
+            last = i == len(urls) - 1
+            try:
+                data = _download(u, tries=4 if last else 2)
+            except OSError:
+                if last:
+                    raise
+                continue
+            if name not in SHA256 or hashlib.sha256(data).hexdigest() == SHA256[name]:
+                p.write_bytes(data)
+                return p
+        raise RuntimeError(f"{name}: no source gave the NBER file ({', '.join(urls)})")
     return p
 
 
