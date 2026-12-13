@@ -1020,8 +1020,8 @@ relative differences over the terms of the example (constant included).
 | `sec27_3_ll243` | Fit | 7 | 5.7e-15 | 0 |  | ✅ |  |
 | `sec27_3_lc243` | Fit | 7 | 3.9e-16 | 0 |  | ✅ |  |
 | `sec27_4_series_knots` | scalar | 1 | 1.0e+00 |  |  | ❌ | sp.series evaluates 0 to 8 knots and the leave-one-out criterion is lowest at 0 (a cubic polynomial; mean 3.735e8); Stata's search stops at 3 knots (3.76e8, the value sp.series also gives for 3 knots) |
-| `sec27_4_series_fit` | Fit | 7 | 4.0e-12 | 2.1e-13 |  | ✅ | the same 3-knot cubic spline; the fitted values agree to 2e-3 (the largest gap at the minimum): Stata does not report where it puts the knots, sp.series puts them at the quartiles |
-| `sec27_4_series_at` | Fit | 3 | 1.1e-12 | 4.9e-08 |  | ✅ | see sec27_4_series_fit: margins at 1,000-3,000 hours agree to 6e-4, their standard errors to 1e-3 |
+| `sec27_4_series_fit` | Fit | 7 | 4.0e-12 | 2.1e-13 |  | ✅ |  |
+| `sec27_4_series_at` | Fit | 3 | 1.1e-12 | 4.9e-08 |  | ✅ |  |
 | `sec27_5_true` | EconometricResults | 5 | 8.7e-16 | 9.7e-16 | 200 | ✅ |  |
 
 ## ch28_prediction
