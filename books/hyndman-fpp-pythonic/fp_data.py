@@ -4,8 +4,14 @@ Olivares, *Forecasting: Principles and Practice, the Pythonic Way* (2025).
 The book publishes every data set it uses as one archive,
 <https://otexts.com/fpppy/data/fpppy_data.zip>. This module downloads it once
 into ``~/.cache/fpppy-data`` (override with ``FPPPY_CACHE``), checks it
-against the SHA-256 of the copy the scripts were written against, and unpacks
+against the SHA-256 of the copies the scripts were written against, and unpacks
 it. ``read(name)`` returns ``data/<name>.csv`` as a DataFrame.
+
+otexts.com sometimes answers a script with a captcha page instead of the zip
+(it did to GitHub's runners on 2026-12-15). That page is treated as a failed
+download (``URLError``), so ``tools/compare.py`` reports the book as NO DATA
+instead of a crash. The Wayback Machine has no usable copy: its newest
+snapshot is the captcha page and the older ones hold different data.
 
 ``save(name, frame)`` writes the series of one example to
 ``<cache>/csv/<name>.csv`` for the do-files in ``stata/``, so that both
@@ -16,8 +22,10 @@ do-file.
 from __future__ import annotations
 
 import hashlib
+import io
 import os
 import time
+import urllib.error
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -25,7 +33,9 @@ from pathlib import Path
 import pandas as pd
 
 URL = "https://otexts.com/fpppy/data/fpppy_data.zip"
-SHA256 = "1fb8e13d1bae48fabc5261a48cd2b6e2da22609746e6c655b53b2aa3f8bcc9b1"
+# the archive was re-packed on 2026-12-03; both copies hold the same files
+SHA256 = {"1fb8e13d1bae48fabc5261a48cd2b6e2da22609746e6c655b53b2aa3f8bcc9b1",
+          "ccf639faff4cd2d9cc989273ed78d9cda604421b95a6f4787765189787466e36"}
 CACHE = Path(os.environ.get("FPPPY_CACHE", Path.home() / ".cache" / "fpppy-data"))
 CSV = CACHE / "csv"
 
@@ -36,7 +46,12 @@ def _download(url: str, tries: int = 4) -> bytes:
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=600) as r:
-                return r.read()
+                blob = r.read()
+            if not zipfile.is_zipfile(io.BytesIO(blob)):
+                raise urllib.error.URLError(
+                    f"{url} answered with {len(blob)} bytes that are not a zip "
+                    f"(a captcha page?): {blob[:120]!r}")
+            return blob
         except OSError:
             if attempt == tries - 1:
                 raise
@@ -51,7 +66,7 @@ def ensure() -> Path:
     CACHE.mkdir(parents=True, exist_ok=True)
     blob = _download(URL)
     digest = hashlib.sha256(blob).hexdigest()
-    if digest != SHA256:
+    if digest not in SHA256:
         print(f"warning: {URL} has changed since these scripts were written "
               f"(sha256 {digest}); numbers may differ")
     (CACHE / "fpppy_data.zip").write_bytes(blob)
