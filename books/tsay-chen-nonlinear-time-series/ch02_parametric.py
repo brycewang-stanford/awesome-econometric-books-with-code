@@ -74,8 +74,13 @@ PARITY_NOTES = {
     "ex2_8_ms_gdp3": "Two transition probabilities are on the boundary (about 1e-7). Stata runs only with "
                      "their parameters held at StatsPAI's values (constraints) and then reports no standard "
                      "errors for the transition probabilities, so those are not compared; every other "
-                     "estimate and its standard error is.",
+                     "estimate and its standard error is. p11 and p32 are zero at the optimum and the "
+                     "likelihood is flat there: their values (1e-7 on one machine, 3e-8 on another) are "
+                     "rounding noise, so they are compared as absolute differences of probabilities "
+                     "(`PARITY_ZERO`).",
 }
+# The two transition probabilities on the boundary: compared on the probability scale.
+PARITY_ZERO = {"ex2_8_ms_gdp3": {"p11": 1, "p32": 1}}
 
 # %% [markdown]
 # ## 2.2 AR(12) and ARMA(3,2) for the annual copper prices, 1800–1996
