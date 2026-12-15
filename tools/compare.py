@@ -52,6 +52,30 @@ term's own Stata standard error) or the name of another term of the example
 (that term's Stata value, e.g. ``"rmse"``). The other terms are compared as
 usual.
 
+Some examples have no unique answer: near-collinear regressors, a quantile
+regression with several solutions, synthetic-control weights, a likelihood
+that is flat in some direction. Two programs can then stop at different
+coefficients with the same value of the objective. ``PARITY_OBJECTIVE =
+{"ex9_3": "ex9_3_ll"}`` names, for such a fitted example, a scalar example of
+the same chapter that holds the objective at the optimum (log likelihood,
+sum of squared residuals, check function, pre-treatment MSPE). When the
+coefficients differ (❌) but the objective is ✅ and N agrees, the example gets
+🎯 (same optimum, coefficients not identified) instead of ❌. 🎯 is counted
+apart from ✅; Δb and Δse still show the coefficient differences.
+
+When the Stata command itself is wrong for an example (a documented bug, a
+formula Stata gets wrong), ``PARITY_REF = {"ex4_2": "r"}`` compares it with
+``parity/r_results/chNN.csv`` instead (same columns as the Stata file,
+written by the R scripts in ``r/``). The report names the reference in the
+note; a chapter's notes should say why Stata is not used.
+
+A chapter that stops because the network failed (a download timed out, a
+server refused the connection or answered 5xx/429) is run again up to twice,
+after 30 s and 120 s. If it still cannot download its data it is reported as
+``NO DATA`` and ``PARITY.md`` is left as it was; under ``--new-only`` this
+does not fail the run (CI prints a warning instead), since it says nothing
+about StatsPAI.
+
 The report goes to ``parity/PARITY.md``. The exit code is 1 when any example
 fails (❌) or a chapter script stops with an error; a chapter that stops is
 reported and the other chapters still run, but ``PARITY.md`` is then left as it
@@ -72,8 +96,12 @@ import re
 import contextlib
 import io
 import runpy
+import socket
 import sys
+import time
 import traceback
+import urllib.error
+import http.client
 import warnings
 from pathlib import Path
 
@@ -149,7 +177,31 @@ def run_chapter(script: Path) -> dict:
         os.chdir(old)
     examples = {k: v for k, v in ns.items() if EX_ID.match(k)}
     return (examples, ns.get("PARITY_NOTES", {}), ns.get("PARITY_MC", {}), ns.get("PARITY_MCMC", {}),
-            ns.get("PARITY_ZERO", {}))
+            ns.get("PARITY_ZERO", {}), ns.get("PARITY_OBJECTIVE", {}), ns.get("PARITY_REF", {}))
+
+
+REF_NAME = {"r": "R"}
+NET_RETRY = (30, 120)  # seconds to wait before running a chapter again after a network error
+
+
+def _network_error(exc: BaseException) -> bool:
+    """True when the exception (or one it was raised from) is a failed download:
+    a timeout, a refused or reset connection, a DNS failure, or an HTTP 5xx / 429.
+    An HTTP 404 or 403 is not: the file has moved and the data module must change."""
+    seen = set()
+    while exc is not None and id(exc) not in seen:
+        seen.add(id(exc))
+        if isinstance(exc, urllib.error.HTTPError):
+            return exc.code >= 500 or exc.code == 429
+        if isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError, socket.timeout,
+                            socket.gaierror, http.client.IncompleteRead,
+                            http.client.RemoteDisconnected)):
+            return True
+        if type(exc).__module__.startswith(("requests", "urllib3")) and any(
+                k in type(exc).__name__ for k in ("Connection", "Timeout", "ReadTimeout")):
+            return True
+        exc = exc.__cause__ or exc.__context__
+    return False
 
 
 def _scaled(a: float, b: float, scale: float) -> float:
@@ -330,8 +382,9 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
         "",
     ]
     header_len = len(lines)
-    total = {"✅": 0, "⚠️": 0, "❌": 0, "🎲": 0}
-    used_zero = False
+    total = {"✅": 0, "⚠️": 0, "❌": 0, "🎲": 0, "🎯": 0}
+    used_zero = used_obj = used_ref = False
+    no_data = []
     for script in sorted(book.glob("ch[0-9][0-9]_*.py")):
         chapter = script.name[:4]
         if only and chapter not in only:
@@ -341,18 +394,42 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
             print(f"[skip] {script.name}: no Stata results ({csv.name})")
             continue
         stata = pd.read_csv(csv)
-        try:
-            examples, notes, mc, mcmc, zero = run_chapter(script)
-        except BaseException as exc:  # noqa: BLE001 - report it and go on with the next chapter
-            if isinstance(exc, KeyboardInterrupt):
-                raise
-            traceback.print_exc()
-            print(f"{script.name}: stopped with {type(exc).__name__}: {exc}")
-            crashed.append(script.name)
+        for attempt in range(len(NET_RETRY) + 1):
+            try:
+                examples, notes, mc, mcmc, zero, objective, ref = run_chapter(script)
+                err = None
+                break
+            except BaseException as exc:  # noqa: BLE001 - report it and go on with the next chapter
+                if isinstance(exc, KeyboardInterrupt):
+                    raise
+                err = exc
+                if not _network_error(exc) or attempt == len(NET_RETRY):
+                    break
+                print(f"{script.name}: network error ({type(exc).__name__}: {exc});"
+                      f" running it again in {NET_RETRY[attempt]} s")
+                time.sleep(NET_RETRY[attempt])
+        if err is not None:
+            traceback.print_exception(err)
+            print(f"{script.name}: stopped with {type(err).__name__}: {err}")
+            (no_data if _network_error(err) else crashed).append(script.name)
             continue
+        ref_tables = {}
+        for eid, src in ref.items():
+            path = book / "parity" / f"{src}_results" / f"{chapter}.csv"
+            if src not in ref_tables:
+                ref_tables[src] = pd.read_csv(path) if path.exists() else None
         rows = []
         for eid, obj in examples.items():
-            st = stata[stata["id"] == eid]
+            src = ref.get(eid)
+            if src is not None:
+                used_ref = True
+                table = ref_tables[src]
+                st = pd.DataFrame(columns=stata.columns) if table is None else table[table["id"] == eid]
+                if st.empty:
+                    rows.append({"id": eid, "status": "❌", "note": f"missing in {src}_results/{chapter}.csv"})
+                    continue
+            else:
+                st = stata[stata["id"] == eid]
             if st.empty:
                 rows.append({"id": eid, "status": "❌", "note": "missing in Stata run"})
                 continue
@@ -373,6 +450,21 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                 rows.append({"id": eid, "status": "❌", "note": f"cannot read {type(obj).__name__}"})
         for eid in sorted(set(stata["id"]) - set(examples)):
             rows.append({"id": eid, "status": "❌", "note": "missing in StatsPAI script"})
+        by_id = {r["id"]: r for r in rows}
+        for eid, obj_id in objective.items():
+            r, o = by_id.get(eid), by_id.get(obj_id)
+            if r is None:
+                continue
+            used_obj = True
+            if o is None:
+                r.update(status="❌", note=f"PARITY_OBJECTIVE names `{obj_id}`, which the chapter does not compare")
+            elif r["status"] == "❌" and o["status"] == "✅" and r.get("n_ok", True) and "db" in r:
+                r.update(status="🎯", note=f"same optimum: objective `{obj_id}` agrees (Δ {_fmt(o.get('db'))});"
+                                          " the coefficients are not identified")
+        for eid, src in ref.items():
+            if eid in by_id:
+                by_id[eid]["note"] = "; ".join(
+                    x for x in (f"compared with {REF_NAME.get(src, src)}, not Stata", by_id[eid].get("note")) if x)
 
         lines += [f"## {script.stem}", "",
                   "| Example | Result | Terms | Δb | Δse | N | Status | Note |",
@@ -398,6 +490,8 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
     summary = f"**{total['✅']} ✅ · {total['⚠️']} ⚠️ · {total['❌']} ❌**"
     if total["🎲"]:
         summary = summary[:-2] + f" · {total['🎲']} 🎲**"
+    if total["🎯"]:
+        summary = summary[:-2] + f" · {total['🎯']} 🎯**"
         lines[header_len - 2] += (" 🎲: a Monte Carlo number within Monte Carlo error of Stata's:"
                                   " a permutation p-value within three Monte Carlo standard errors,"
                                   " or the end point of a test-inversion confidence interval within"
@@ -409,16 +503,27 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                                   " `PARITY_ZERO`) has its differences divided by a declared scale"
                                   " (a standard error, a standard deviation, an RMSE) instead of by"
                                   " its own Stata value, which is rounding noise.")
+    if used_obj:
+        lines[header_len - 2] += (" 🎯: the coefficients have no unique value (near-collinear"
+                                  " regressors, several solutions, a flat likelihood) and the two"
+                                  " programs stop at different ones, but at the same optimum: the"
+                                  " objective named in the chapter's `PARITY_OBJECTIVE` is ✅.")
+    if used_ref:
+        lines[header_len - 2] += (" Where the Stata command itself is wrong (see the note), the"
+                                  " example is compared with R instead (`parity/r_results/`, listed"
+                                  " in the chapter's `PARITY_REF`).")
     lines.insert(header_len, summary + "\n")
     if only:
         print("\n".join(l for l in lines if l.startswith("| `") and "✅" not in l))
-    elif crashed:
-        print(f"PARITY.md not rewritten: {len(crashed)} chapter(s) stopped with an error")
+    elif crashed or no_data:
+        print(f"PARITY.md not rewritten: {len(crashed) + len(no_data)} chapter(s) stopped with an error")
     else:
         report.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(summary)
     for name in crashed:
         print(f"STOPPED: {name}")
+    for name in no_data:
+        print(f"NO DATA: {name} (download failed after {len(NET_RETRY)} retries)")
     for item in new_fail:
         print(f"NEW ❌: {item}")
     for item in fixed:
@@ -427,6 +532,8 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
         return 1
     if new_only:
         return 1 if new_fail else 0
+    if no_data:
+        return 1
     return 1 if total["❌"] else 0
 
 

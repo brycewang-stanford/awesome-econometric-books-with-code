@@ -34,7 +34,8 @@ jobs:
         # two at a time, printing each book's log when it finishes. The step
         # fails at the end if a book has a ❌ that its committed PARITY.md does
         # not already record (a regression), or if a chapter script stops with
-        # an error. Known StatsPAI ≠ Stata differences do not fail it.
+        # an error. Known StatsPAI ≠ Stata differences do not fail it, nor
+        # does a download that still fails after compare.py's retries.
         run: |
           mkdir -p parity-logs
           i=0
@@ -49,6 +50,9 @@ jobs:
             { echo "::group::{}"; cat "$log"; echo "::endgroup::"; }
             [ $rc -eq 0 ] || echo {} >> parity-logs/failed.txt
           ' < parity-logs/books.txt
+          # A chapter whose data could not be downloaded, even after retries,
+          # says nothing about StatsPAI: a warning, not a failure.
+          grep -hE "^NO DATA:" parity-logs/*.log | sed 's/^/::warning::/' || true
           if [ -s parity-logs/failed.txt ]; then
             echo "Books with a new ❌ or a chapter that stopped with an error:"
             sort parity-logs/failed.txt
