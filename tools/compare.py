@@ -72,10 +72,10 @@ written by the R scripts in ``r/``). The report names the reference in the
 note; a chapter's notes should say why Stata is not used.
 
 A chapter that stops because the network failed (a download timed out, a
-server refused the connection, answered 5xx/429 or sent every request to its
-status page) is run again up to twice,
+server refused the connection or answered 5xx/429) is run again up to twice,
 after 30 s and 120 s. If it still cannot download its data it is reported as
-``NO DATA`` and ``PARITY.md`` is left as it was; under ``--new-only`` this
+``NO DATA`` and ``PARITY.md`` is left as it was (an HTTP 403, a site that
+refuses the download, is reported the same way without running again); under ``--new-only`` this
 does not fail the run (CI prints a warning instead), since it says nothing
 about StatsPAI. A connection is given up after 30 s and a download after 120 s
 without data, and a host that has used up a chapter's retries is not tried
@@ -257,21 +257,17 @@ def _create_connection(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, *args, *
     return sock
 
 
-def _status_page(exc: BaseException) -> bool:
-    """True when the request ended at the site's status page: the whole site is
-    down for maintenance (Harvard Dataverse does this; the page answers 403)."""
-    if not isinstance(exc, urllib.error.HTTPError):
-        return False
-    path = urllib.parse.urlsplit(exc.filename or "").path
-    return path.rstrip("/").rsplit("/", 1)[-1] in ("status", "maintenance")
+def _refused(exc: BaseException) -> bool:
+    """True for an HTTP 403: the site refuses the download (Harvard Dataverse
+    answered every request this way while it was down on 2026-12-24)."""
+    return isinstance(exc, urllib.error.HTTPError) and exc.code == 403
 
 
 def _give_up_hosts(exc: BaseException) -> None:
     """After a chapter's last retry: do not wait for the same hosts again. An
-    HTTP error is an answer, so it does not rule out the host's other files,
-    unless it comes from the site's status page. A proxy is never given up:
-    every other host is reached through it."""
-    if not isinstance(exc, urllib.error.HTTPError) or _status_page(exc):
+    HTTP error is an answer, so it does not rule out the host's other files. A
+    proxy is never given up: every other host is reached through it."""
+    if not isinstance(exc, urllib.error.HTTPError):
         proxies = {urllib.parse.urlsplit(u if "://" in u else "//" + u).hostname
                    for u in urllib.request.getproxies().values()}
         _hosts["dead"] |= (_hosts["failed"] | {_hosts["last"]}) - proxies - {None}
@@ -279,14 +275,13 @@ def _give_up_hosts(exc: BaseException) -> None:
 
 def _network_error(exc: BaseException) -> bool:
     """True when the exception (or one it was raised from) is a failed download:
-    a timeout, a refused or reset connection, a DNS failure, an HTTP 5xx / 429, or
-    a site that is down and shows its status page. Any other HTTP 404 or 403 is
-    not: the file has moved and the data module must change."""
+    a timeout, a refused or reset connection, a DNS failure, or an HTTP 5xx / 429 /
+    403. An HTTP 404 is not: the file has moved and the data module must change."""
     seen = set()
     while exc is not None and id(exc) not in seen:
         seen.add(id(exc))
         if isinstance(exc, urllib.error.HTTPError):
-            return exc.code >= 500 or exc.code == 429 or _status_page(exc)
+            return exc.code >= 500 or exc.code == 429 or _refused(exc)
         if isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError, socket.timeout,
                             socket.gaierror, http.client.IncompleteRead,
                             http.client.RemoteDisconnected)):
@@ -505,7 +500,7 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                 err = exc
                 if not _network_error(exc):
                     break
-                if attempt == len(NET_RETRY) or "not tried again" in str(exc):
+                if _refused(exc) or attempt == len(NET_RETRY) or "not tried again" in str(exc):
                     _give_up_hosts(exc)
                     break
                 print(f"{script.name}: network error ({type(exc).__name__}: {exc});"
@@ -627,7 +622,7 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
     for name in crashed:
         print(f"STOPPED: {name}")
     for name in no_data:
-        print(f"NO DATA: {name} (download failed after {len(NET_RETRY)} retries)")
+        print(f"NO DATA: {name} (download failed)")
     for item in new_fail:
         print(f"NEW ❌: {item}")
     for item in fixed:
