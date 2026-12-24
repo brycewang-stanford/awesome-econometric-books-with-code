@@ -171,7 +171,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex13_1_glm` | Fit | 21 | 2.4e-13 | 1.8e-12 | 1566 | ✅ |  |
+| `ex13_1_glm` | Fit | 21 | 2.4e-13 | 1.6e-12 | 1566 | ✅ |  |
 | `ex13_1_meanY` | Fit | 7 | 0 | 0 |  | ✅ |  |
 | `ex13_1_id24770` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex13_1_observed` | scalar | 1 | 1.7e-16 |  |  | ✅ |  |
@@ -303,10 +303,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex15_1_inter` | Fit | 21 | 2.2e-13 | 5.9e-14 | 1566 | ✅ |  |
-| `ex15_1_int5` | Fit | 1 | 2.6e-14 | 8.0e-15 |  | ✅ |  |
-| `ex15_1_int40` | Fit | 1 | 1.1e-14 | 3.9e-16 |  | ✅ |  |
-| `ex15_1_main` | Fit | 20 | 2.6e-13 | 9.2e-14 | 1566 | ✅ |  |
+| `ex15_1_inter` | Fit | 21 | 2.1e-13 | 5.9e-14 | 1566 | ✅ |  |
+| `ex15_1_int5` | Fit | 1 | 2.7e-14 | 9.6e-15 |  | ✅ |  |
+| `ex15_1_int40` | Fit | 1 | 9.0e-15 | 1.7e-15 |  | ✅ |  |
+| `ex15_1_main` | Fit | 20 | 2.7e-13 | 9.2e-14 | 1566 | ✅ |  |
 | `ex15_1_gcomp` | scalar | 1 | 1.1e-13 |  |  | ✅ |  |
 | `ex15_2_logit` | Fit | 19 | 2.5e-10 | 5.4e-11 | 1629 | ✅ |  |
 | `ex15_2_ps0` | Fit | 7 | 0 | 1.3e-16 |  | ✅ |  |
@@ -371,7 +371,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_3_meanps10` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_3_t10` | scalar | 1 | 2.8e-16 |  |  | ✅ |  |
 | `ex15_3_diff10` | scalar | 1 | 2.0e-16 |  |  | ✅ |  |
-| `ex15_3_reg` | Fit | 11 | 5.5e-14 | 4.0e-15 | 1566 | ✅ |  |
+| `ex15_3_reg` | Fit | 11 | 4.0e-14 | 2.8e-15 | 1566 | ✅ |  |
 | `ex15_4_reg` | Fit | 4 | 1.0e-14 | 1.5e-15 | 1566 | ✅ |  |
 | `ex15_4_observed` | scalar | 1 | 9.0e-10 |  |  | ✅ |  |
 | `ex15_4_a0` | scalar | 1 | 6.1e-10 |  |  | ✅ |  |
@@ -409,7 +409,7 @@ relative differences over the terms of the example (constant included).
 | `ex16_4_cut2` | EconometricResults | 2 | 5.2e-13 | 3.1e-12 | 1476 | ✅ |  |
 | `ex16_4_cut3` | EconometricResults | 2 | 4.3e-14 | 1.3e-13 | 1476 | ✅ |  |
 | `ex16_4_cut4` | EconometricResults | 2 | 5.6e-14 | 2.3e-13 | 1476 | ✅ |  |
-| `ex16_5_iv` | Fit | 12 | 1.5e-12 | 1.9e-12 | 1476 | ✅ |  |
+| `ex16_5_iv` | Fit | 12 | 1.8e-12 | 8.4e-13 | 1476 | ✅ |  |
 
 ## ch17_survival
 

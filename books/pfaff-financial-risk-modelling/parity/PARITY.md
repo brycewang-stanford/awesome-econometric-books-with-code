@@ -49,7 +49,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_1_tgarch` | Fit | 5 | 2.1e-05 | 6.2e-06 | 4002 | ✅ |  |
+| `ex8_1_tgarch` | Fit | 5 | 2.1e-05 | 5.8e-06 | 4002 | ✅ |  |
 | `ex8_1_es` | Fit | 3 | 2.1e-06 | 0 |  | ✅ |  |
 | `ex8_1_roll_sigma` | Fit | 13 | 4.8e-06 | 0 |  | ✅ |  |
 | `ex8_1_roll_nu` | Fit | 13 | 3.1e-04 | 0 |  | ⚠️ | window 3001: the likelihood is almost flat in the degrees of freedom (nu = 89.760 in StatsPAI, 89.789 in Stata, log likelihood -1270.60299629 in both to 8 decimals); both optimisers stop on the same plateau |
@@ -59,10 +59,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex9_1_garch_dax` | Fit | 5 | 1.4e-05 | 4.6e-06 | 1859 | ✅ |  |
-| `ex9_1_garch_smi` | Fit | 5 | 1.8e-05 | 8.4e-06 | 1859 | ✅ |  |
-| `ex9_1_garch_cac` | Fit | 5 | 1.1e-04 | 9.4e-05 | 1859 | ⚠️ | the same maximum: log likelihood -2752.5164541568 in StatsPAI, -2752.5164541708 in Stata; the likelihood is flat in the GARCH terms, so the two optimisers stop 1e-4 apart |
-| `ex9_1_garch_ftse` | Fit | 5 | 1.8e-05 | 1.6e-05 | 1859 | ✅ |  |
+| `ex9_1_garch_dax` | Fit | 5 | 1.4e-05 | 4.0e-06 | 1859 | ✅ |  |
+| `ex9_1_garch_smi` | Fit | 5 | 1.8e-05 | 6.6e-06 | 1859 | ✅ |  |
+| `ex9_1_garch_cac` | Fit | 5 | 1.1e-04 | 9.8e-05 | 1859 | ⚠️ | the same maximum: log likelihood -2752.5164541568 in StatsPAI, -2752.5164541708 in Stata; the likelihood is flat in the GARCH terms, so the two optimisers stop 1e-4 apart |
+| `ex9_1_garch_ftse` | Fit | 5 | 1.8e-05 | 1.5e-05 | 1859 | ✅ |  |
 | `ex9_1_fcst` | Fit | 8 | 3.9e-06 | 0 |  | ✅ |  |
 | `ex9_1_resid` | Fit | 20 | 1.0e-05 | 0 |  | ✅ |  |
 | `ex9_2_tau` | Fit | 2 | 0 | 0 |  | ✅ |  |

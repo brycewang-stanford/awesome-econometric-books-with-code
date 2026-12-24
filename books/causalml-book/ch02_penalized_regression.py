@@ -57,7 +57,7 @@ def r2_score(y, yhat):
 # n = 100 observations, p = 400 uniform regressors, three regimes for the
 # coefficients: sparse (β_j = 7 / j²), dense (β_j ~ N(0, 0.35²)) and
 # approximately sparse (both). The notebook seeds Python's `random` module,
-# which NumPy does not use; here `np.random.seed(1)` makes the draws
+# which NumPy does not use; here `np.random.RandomState(1)` makes the draws
 # reproducible. Each regime draws a training sample, a test sample and a
 # "population" of 100,000.
 #
@@ -72,19 +72,19 @@ def gen_data(n, p, regime):
     if regime == "sparse":
         beta = ((1 / np.arange(1, p + 1)) ** 2) * 7
     elif regime == "dense":
-        beta = np.random.normal(0, 1, p) * 0.35
+        beta = DATA_RNG.normal(0, 1, p) * 0.35
     else:
-        beta = ((1 / np.arange(1, p + 1)) ** 2) * 5 + np.random.normal(0, 1, p) * 0.25
-    X = np.random.uniform(-.5, .5, size=(n, p))
-    y = X @ beta + np.random.normal(0, 1, size=n)
-    Xtest = np.random.uniform(-.5, .5, size=(n, p))
-    ytest = Xtest @ beta + np.random.normal(0, 1, size=n)
-    Xpop = np.random.uniform(-.5, .5, size=(100000, p))
-    ypop = Xpop @ beta + np.random.normal(0, 1, size=100000)
+        beta = ((1 / np.arange(1, p + 1)) ** 2) * 5 + DATA_RNG.normal(0, 1, p) * 0.25
+    X = DATA_RNG.uniform(-.5, .5, size=(n, p))
+    y = X @ beta + DATA_RNG.normal(0, 1, size=n)
+    Xtest = DATA_RNG.uniform(-.5, .5, size=(n, p))
+    ytest = Xtest @ beta + DATA_RNG.normal(0, 1, size=n)
+    Xpop = DATA_RNG.uniform(-.5, .5, size=(100000, p))
+    ypop = Xpop @ beta + DATA_RNG.normal(0, 1, size=100000)
     return X, y, Xtest, ytest, Xpop, ypop
 
 
-np.random.seed(1)
+DATA_RNG = np.random.RandomState(1)  # its own stream: `sp.shrinkage` also draws from the global one
 pen = {}
 for regime in ("sparse", "dense", "sparsedense"):
     X, y, Xtest, ytest, Xpop, ypop = gen_data(100, 400, regime)
@@ -413,6 +413,4 @@ PARITY_NOTES = {
                       "not identified. scikit-learn's LinearRegression (the notebook's learner) takes the "
                       "minimum-norm solution, Stata's regress drops columns; the fold R2 differ "
                       "(fold 3: 0.2099 against 0.1322).",
-    "sec2_3_effects": "Twelve rigorous lassos on 990 columns each: small differences in the penalty "
-                      "loadings' iteration move a few coefficients by up to 0.5%.",
 }

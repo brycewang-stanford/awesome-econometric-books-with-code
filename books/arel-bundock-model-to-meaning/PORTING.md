@@ -1,7 +1,7 @@
 # Porting plan: Arel-Bundock, *Model to Meaning* (2026)
 
 Status: **done** (2026-12-08). 10 scripts (ch04–ch12, ch14), 132 results compared with Stata 18:
-129 ✅ · 2 ⚠️ · 1 ❌ · 0 🎲. Tested with StatsPAI 1.51.1. See the book README.
+129 ✅ · 2 ⚠️ · 1 ❌ · 0 🎲. Tested with StatsPAI 1.62.0. See the book README.
 
 ## Scope
 

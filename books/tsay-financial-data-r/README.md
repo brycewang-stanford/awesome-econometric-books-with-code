@@ -7,7 +7,7 @@ Ruey S. Tsay, *An Introduction to Analysis of Financial Data with R*
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 125 of 133 results identical, 8
+**Parity with Stata (StatsPAI 1.62.0): 127 of 133 results identical, 6
 within 1e-2, none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -35,9 +35,9 @@ kept unchanged in [`original/`](original/).
 |---:|---|---|---|:-:|
 | 1 | [Financial data and their properties](ch01_financial_data.py) | [ipynb](notebooks/ch01_financial_data.ipynb) | [do](stata/ch01.do) | 7/7 ✅ |
 | 2 | [Linear models for financial time series](ch02_linear_models.py) | [ipynb](notebooks/ch02_linear_models.ipynb) | [do](stata/ch02.do) | 40 ✅ · 2 ⚠️ |
-| 4 | [Asset volatility and volatility models](ch04_volatility.py) | [ipynb](notebooks/ch04_volatility.ipynb) | [do](stata/ch04.do) | 32 ✅ · 1 ⚠️ |
+| 4 | [Asset volatility and volatility models](ch04_volatility.py) | [ipynb](notebooks/ch04_volatility.ipynb) | [do](stata/ch04.do) | 33/33 ✅ |
 | 5 | [Applications of volatility models](ch05_correlation_portfolio.py) | [ipynb](notebooks/ch05_correlation_portfolio.ipynb) | [do](stata/ch05.do) | 16 ✅ · 2 ⚠️ |
-| 6 | [High-frequency financial data](ch06_high_frequency.py) | [ipynb](notebooks/ch06_high_frequency.ipynb) | [do](stata/ch06.do) | 8 ✅ · 3 ⚠️ |
+| 6 | [High-frequency financial data](ch06_high_frequency.py) | [ipynb](notebooks/ch06_high_frequency.ipynb) | [do](stata/ch06.do) | 9 ✅ · 2 ⚠️ |
 | 7 | [Value at risk and expected shortfall](ch07_risk.py) | [ipynb](notebooks/ch07_risk.ipynb) | [do](stata/ch07.do) | 22/22 ✅ |
 
 Chapter 3 (case studies of financial time series) has no script on the
@@ -45,12 +45,12 @@ author's page and is not covered.
 
 What the differences are:
 
-- ⚠️ `sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`, `sec4_7_garchm`,
+- ⚠️ `sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`,
   `sec5_2_cor`: GARCH and seasonal ARIMA fits
   with the same log likelihood on both sides, where the likelihood is flat;
   estimates differ by at most 1.4e-4 and numerical-Hessian standard errors
-  by at most 1e-3 (relative).
-- ⚠️ `sec5_4_ar1_garch_sstd`, `sec6_8_acd_exp`, `sec6_8_acd_weibull`,
+  by at most 3e-3 (relative).
+- ⚠️ `sec5_4_ar1_garch_sstd`, `sec6_8_acd_exp`,
   `sec6_8_acd12_weibull`: models Stata has no command for, checked against
   the same likelihood maximised in Mata (`tsml_fit` in
   [`stata/tsml.do`](stata/tsml.do)). The log likelihoods agree to 1e-10;

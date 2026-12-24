@@ -9,7 +9,7 @@ The book's design declarations (R, DeclareDesign) are simulated in Python,
 estimated with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI),
 diagnosed, and checked against Stata 18 on the same simulated data sets.
 
-**Parity with Stata (StatsPAI 1.51.1): 162 of 162 results identical** (single estimates and
+**Parity with Stata (StatsPAI 1.62.0): 162 of 162 results identical** (single estimates and
 diagnoses from 100–500 simulated data sets each; nothing within 1e-2 only, nothing differs). Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

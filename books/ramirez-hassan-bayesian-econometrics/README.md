@@ -9,7 +9,7 @@ The R code printed in the book is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 75 results: 60 identical (✅), 14 posterior means within Monte Carlo error (🎲), 1 differs (❌, Stata's sampler, explained below).** Closed forms (conjugate posteriors,
+**Parity with Stata (StatsPAI 1.62.0): 75 results: 60 identical (✅), 14 posterior means within Monte Carlo error (🎲), 1 differs (❌, Stata's sampler, explained below).** Closed forms (conjugate posteriors,
 marginal likelihoods, Bayes factors, BMA by enumeration) and the
 maximum-likelihood/OLS anchors are compared exactly; MCMC posterior means
 are compared within Monte Carlo error (🎲: the difference is below three

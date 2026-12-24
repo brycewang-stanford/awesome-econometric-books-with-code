@@ -1,6 +1,6 @@
 # Porting plan: Pitblado, Poi and Gould, *Maximum Likelihood Estimation with Stata* (5th ed.)
 
-Status: **done** (2026-12-13, StatsPAI 1.51.1): 30 ✅ · 0 ⚠️ · 0 ❌ — see [`README.md`](README.md) and
+Status: **done** (2026-12-13; rerun with StatsPAI 1.62.0 on 2026-12-24): 30 ✅ · 0 ⚠️ · 0 ❌ — see [`README.md`](README.md) and
 [`parity/PARITY.md`](parity/PARITY.md). Departures from this plan: example ids are `exN_k`
 (the compare tool needs a number after the chapter); the nonlinear example is not covered;
 StatsPAI 1.48.0's `sp.mle`, `sp.hetregress` and `sp.probit(robust="opg")` now cover the

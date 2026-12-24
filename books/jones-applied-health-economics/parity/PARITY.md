@@ -208,7 +208,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_re_mundlak_aux` | Fit | 3 | 6.5e-06 | 0 |  | ✅ |  |
 | `sec9_2_re_mundlak_bal` | Fit | 23 | 4.2e-07 | 1.4e-07 | 48540 | ✅ |  |
 | `sec9_2_re_mundlak_bal_aux` | Fit | 3 | 2.0e-07 | 0 |  | ✅ |  |
-| `sec9_2_clogit` | EconometricResults | 17 | 4.9e-01 | 8.5e+01 | 18715 | ❌ | armed is not identified: in the people whose limitation changes, armed = 1 only with y = 0, so its coefficient runs off to minus infinity and each program stops somewhere (-18.27, SE 8574 in Stata; -27.17, SE 7.4e5 here, without a warning). Every other coefficient agrees to 1.2e-3 (age2) or better, the SEs to 2e-6 |
+| `sec9_2_clogit` | EconometricResults | 17 | 6.0e-01 | 2.4e+02 | 18715 | ❌ | armed is not identified: in the people whose limitation changes, armed = 1 only with y = 0, so its coefficient runs off to minus infinity and each program stops somewhere (-18.27, SE 8574 in Stata; -27.17, SE 7.4e5 here, without a warning). Every other coefficient agrees to 1.2e-3 (age2) or better, the SEs to 2e-6 |
 | `sec9_2_clogit_bal` | EconometricResults | 17 | 3.2e-01 | 1.8e+01 | 14736 | ❌ | the same non-identified armed coefficient on the balanced panel (-18.25 in Stata, -24.17 here); the other coefficients agree to 3e-4, the SEs to 2e-6 |
 | `sec9_3_dyn` | EconometricResults | 24 | 1.3e-05 | 1.6e-05 | 52904 | ✅ |  |
 | `sec9_3_dyn_ape` | Fit | 21 | 8.4e-06 | 6.1e-06 |  | ✅ |  |

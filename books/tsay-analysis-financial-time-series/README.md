@@ -9,7 +9,7 @@ against Stata 18, one number at a time. This is not the same book as Tsay's
 *An Introduction to Analysis of Financial Data with R* (2012), which is in
 [`../tsay-financial-data-r/`](../tsay-financial-data-r/).
 
-**Parity with Stata (StatsPAI 1.51.1): 107 of 112 results identical, 4
+**Parity with Stata (StatsPAI 1.62.0): 107 of 112 results identical, 4
 within 1e-2, 1 differs: a Heywood case where StatsPAI follows R's bound.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

@@ -10,7 +10,7 @@ chapter by chapter, is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 23 of 24 results identical, 0 within 1e-2, 1 differs
+**Parity with Stata (StatsPAI 1.62.0): 23 of 24 results identical, 0 within 1e-2, 1 differs
 (the cross-validated MSE of an ARIMA(5,1,1)(0,1,1)₁₂ whose likelihood has
 several local maxima; on five of the nine windows Stata's `arima` stops at a
 lower maximum than `sp.arima`).** Full report: [`parity/PARITY.md`](parity/PARITY.md).

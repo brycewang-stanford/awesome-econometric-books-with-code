@@ -172,12 +172,12 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_k5` | Fit | 3 | 7.1e-11 | 0 |  | ✅ |  |
 | `sec5_3_k5_z` | scalar | 1 | 3.2e-12 |  |  | ✅ |  |
 | `sec5_3_wc` | Fit | 3 | 7.5e-11 | 0 |  | ✅ |  |
-| `sec5_3_lr_k5` | Fit | 3 | 1.8e-15 | 0 |  | ✅ |  |
+| `sec5_3_lr_k5` | Fit | 3 | 2.8e-18 | 0 |  | ✅ |  |
 | `sec5_3_hc_wc` | Fit | 3 | 1.1e-10 | 0 |  | ✅ |  |
 | `sec5_3_hc_eq_wc` | Fit | 3 | 2.0e-11 | 0 |  | ✅ |  |
 | `sec5_3_agecat` | Fit | 3 | 8.9e-11 | 0 |  | ✅ |  |
 | `sec5_3_testparm` | Fit | 3 | 8.9e-11 | 0 |  | ✅ |  |
-| `sec5_3_lr_wchc` | Fit | 3 | 1.5e-16 | 0 |  | ✅ |  |
+| `sec5_3_lr_wchc` | Fit | 3 | 5.7e-14 | 0 |  | ✅ |  |
 | `sec5_3_lr_null` | Fit | 3 | 1.8e-15 | 0 |  | ✅ |  |
 | `sec5_4_prlogit` | Fit | 4 | 1.3e-08 | 0 |  | ✅ |  |
 | `sec5_4_prprobit` | Fit | 4 | 9.9e-07 | 0 |  | ✅ |  |
@@ -382,8 +382,8 @@ relative differences over the terms of the example (constant included).
 | `sec8_9_asclogit_party` | Fit | 28 | 2.5e-08 | 3.8e-10 | 6910 | ✅ |  |
 | `sec8_10_probit` | Fit | 8 | 2.8e-07 | 1.3e-08 | 753 | ✅ |  |
 | `sec8_10_mprobit_bin_pp` | Fit | 8 | 1.2e-12 | 4.5e-12 |  | ✅ |  |
-| `sec8_10_mprobit_bin` | Fit | 8 | 2.1e-11 | 1.8e-08 |  | ✅ |  |
-| `sec8_10_mprobit_party` | Fit | 28 | 3.5e-06 | 2.7e-07 |  | ✅ |  |
+| `sec8_10_mprobit_bin` | Fit | 8 | 3.8e-11 | 1.6e-08 |  | ✅ |  |
+| `sec8_10_mprobit_party` | Fit | 28 | 3.5e-06 | 2.5e-07 |  | ✅ |  |
 | `sec8_10_mprobit_party_ll` | scalar | 1 | 7.1e-10 |  |  | ✅ |  |
 | `sec8_10_asmprobit_ind` | Fit | 7 | 1.8e-04 | 1.5e-03 |  | ⚠️ | Stata's asmprobit maximizes a simulated likelihood (Hammersley points); sp.mprobit integrates by quadrature (32 points). Log likelihoods -94.0427 (Stata) and -94.0405 (StatsPAI 1.48.0); estimates differ by up to 1.8e-4. |
 | `sec8_10_asmprobit_ind_ll` | scalar | 1 | 2.3e-05 |  |  | ✅ | see sec8_10_asmprobit_ind. |

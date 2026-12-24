@@ -49,7 +49,7 @@ relative differences over the terms of the example (constant included).
 | `sec10_2_hc2` | EconometricResults | 2 | 1.8e-16 | 8.2e-15 | 20 | ✅ |  |
 | `sec10_2_sigma2` | scalar | 1 | 1.9e-16 |  |  | ✅ |  |
 | `sec10_2_mu` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec10_2_jack` | EconometricResults | 2 | 1.8e-16 | 8.7e-08 | 20 | ✅ |  |
+| `sec10_2_jack` | ReplicateResults | 2 | 1.8e-16 | 8.7e-08 | 20 | ✅ |  |
 | `sec10_2_jack_sigma2` | Fit | 1 | 0 | 8.3e-08 | 20 | ✅ |  |
 | `sec10_2_jack_mu` | Fit | 1 | 1.4e-16 | 2.3e-08 | 20 | ✅ |  |
 | `sec10_3_hc2` | EconometricResults | 4 | 3.9e-14 | 5.2e-14 | 982 | ✅ |  |
@@ -153,12 +153,12 @@ relative differences over the terms of the example (constant included).
 | `sec12_24_ajr_fs` | EconometricResults | 2 | 1.8e-16 | 2.2e-16 | 64 | ✅ |  |
 | `sec12_24_ajr_iv` | EconometricResults | 2 | 4.0e-15 | 6.9e-15 | 64 | ✅ |  |
 | `sec12_24_ajr_cf` | EconometricResults | 3 | 3.1e-15 | 2.7e-16 | 64 | ✅ |  |
-| `sec12_35_ak1` | Fit | 4 | 1.9e-11 | 1.9e-12 | 329509 | ✅ |  |
-| `sec12_35_ak2` | Fit | 4 | 2.1e-11 | 7.3e-10 | 329509 | ✅ |  |
-| `sec12_35_ak3` | Fit | 4 | 5.4e-12 | 2.9e-11 | 329509 | ✅ |  |
-| `sec12_35_F1` | scalar | 1 | 6.1e-12 |  |  | ✅ |  |
-| `sec12_35_F2` | scalar | 1 | 4.8e-11 |  |  | ✅ |  |
-| `sec12_35_F3` | scalar | 1 | 1.6e-11 |  |  | ✅ |  |
+| `sec12_35_ak1` | Fit | 4 | 1.8e-11 | 1.5e-11 | 329509 | ✅ |  |
+| `sec12_35_ak2` | Fit | 4 | 2.1e-11 | 1.1e-09 | 329509 | ✅ |  |
+| `sec12_35_ak3` | Fit | 4 | 3.6e-12 | 2.9e-11 | 329509 | ✅ |  |
+| `sec12_35_F1` | scalar | 1 | 1.2e-11 |  |  | ✅ |  |
+| `sec12_35_F2` | scalar | 1 | 4.5e-11 |  |  | ✅ |  |
+| `sec12_35_F3` | scalar | 1 | 1.5e-11 |  |  | ✅ |  |
 
 ## ch14_time_series
 
@@ -732,7 +732,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec17_8_pooled` | Fit | 5 | 1.3e-13 | 1.4e-13 | 25604 | ✅ |  |
+| `sec17_8_pooled` | Fit | 5 | 1.4e-13 | 1.5e-13 | 25604 | ✅ |  |
 | `sec17_19_re` | Fit | 5 | 1.5e-13 | 1.7e-13 | 25604 | ✅ |  |
 | `sec17_19_fe` | Fit | 3 | 1.4e-14 | 3.0e-14 | 25604 | ✅ |  |
 | `sec17_19_fe2` | Fit | 3 | 3.8e-15 | 7.7e-14 | 25604 | ✅ |  |
@@ -828,7 +828,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec25_6_logit` | Fit | 9 | 2.7e-07 | 4.2e-08 | 9137 | ✅ |  |
 | `sec25_6_logit_ame` | Fit | 8 | 2.5e-07 | 1.4e-08 |  | ✅ |  |
-| `sec25_6_probit` | Fit | 9 | 3.9e-10 | 7.3e-11 | 9137 | ✅ |  |
+| `sec25_6_probit` | Fit | 9 | 3.9e-10 | 7.4e-11 | 9137 | ✅ |  |
 | `sec25_6_probit_ame` | Fit | 8 | 3.5e-10 | 5.1e-11 |  | ✅ |  |
 
 ## ch26_multiple_choice
@@ -837,10 +837,10 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec26_9_cmclogit` | Fit | 11 | 1.1e-10 | 2.0e-11 |  | ✅ |  |
 | `sec26_9_cmclogit_ll` | scalar | 1 | 6.5e-16 |  |  | ✅ |  |
-| `sec26_9_cmclogit_margins` | Fit | 6 | 3.4e-13 | 3.5e-11 |  | ✅ |  |
+| `sec26_9_cmclogit_margins` | Fit | 6 | 3.4e-13 | 2.6e-11 |  | ✅ |  |
 | `sec26_9_nlogit` | Fit | 12 | 3.9e-04 | 1.6e-04 |  | ⚠️ | a flat likelihood (log likelihoods equal to 1e-6); estimates agree to 4e-4 |
 | `sec26_9_nlogit_ll` | scalar | 1 | 1.3e-09 |  |  | ✅ |  |
-| `sec26_9_probit_ind` | Fit | 11 | 1.4e-04 | 6.1e-05 |  | ⚠️ | Stata simulates the probabilities (3,000 Hammersley points), StatsPAI uses quadrature; differences 1e-4 |
+| `sec26_9_probit_ind` | Fit | 11 | 1.4e-04 | 6.2e-05 |  | ⚠️ | Stata simulates the probabilities (3,000 Hammersley points), StatsPAI uses quadrature; differences 1e-4 |
 | `sec26_9_probit_ind_ll` | scalar | 1 | 3.4e-07 |  |  | ✅ |  |
 | `sec26_9_probit_unr` | Fit | 11 | 1.3e-03 | 3.1e-03 |  | ⚠️ | simulation (Stata) against quadrature (StatsPAI); differences up to 3e-3, log likelihood -2017.437 vs -2017.433 |
 | `sec26_9_probit_unr_ll` | scalar | 1 | 2.1e-06 |  |  | ✅ |  |

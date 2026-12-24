@@ -60,10 +60,10 @@ relative differences over the terms of the example (constant included).
 | `ex9_6_d2_unweighted` | Fit | 6 | 2.7e-16 | 0 |  | ✅ |  |
 | `ex9_6_d2_weighted` | Fit | 6 | 6.5e-16 | 0 |  | ✅ |  |
 | `ex9_6` | EconometricResults | 2 | 5.6e-16 | 7.0e-16 | 100 | ✅ |  |
-| `ex9_7_obs` | Fit | 1 | 6.9e-13 | 6.6e-14 | 8375 | ✅ |  |
-| `ex9_7_p` | Fit | 3 | 2.8e-12 | 0 |  | ✅ |  |
+| `ex9_7_obs` | Fit | 1 | 5.9e-14 | 1.8e-14 | 8375 | ✅ |  |
+| `ex9_7_p` | Fit | 3 | 1.3e-13 | 0 |  | ✅ |  |
 | `ex9_7_ri` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex9_7_ri_sd` | scalar | 1 | 9.6e-14 |  |  | ✅ |  |
+| `ex9_7_ri_sd` | scalar | 1 | 6.8e-16 |  |  | ✅ |  |
 
 ## ch10_diagnosing
 
@@ -129,7 +129,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_3_diag` | Fit | 6 | 2.8e-13 | 0 |  | ✅ |  |
 | `ex15_4` | Fit | 2 | 6.5e-07 | 4.4e-07 | 2000 | ✅ |  |
 | `ex15_4_partial` | Fit | 2 | 4.0e-05 | 0 |  | ✅ |  |
-| `ex15_5_none` | Fit | 2 | 1.2e-13 | 0 |  | ✅ |  |
+| `ex15_5_none` | Fit | 2 | 8.7e-14 | 0 |  | ✅ |  |
 | `ex15_5_full` | Fit | 2 | 6.8e-16 | 0 |  | ✅ |  |
 | `ex15_6_y_avg` | Fit | 6 | 2.2e-16 | 0 |  | ✅ |  |
 | `ex15_6_y_avg_adjusted` | Fit | 6 | 3.8e-14 | 0 |  | ✅ |  |
@@ -144,9 +144,9 @@ relative differences over the terms of the example (constant included).
 | `ex16_2_raw` | CausalResult | 1 | 0 | 8.5e-16 | 100 | ✅ |  |
 | `ex16_2_matched_diag` | Fit | 6 | 2.4e-14 | 0 |  | ✅ |  |
 | `ex16_2_raw_diag` | Fit | 6 | 1.8e-16 | 0 |  | ✅ |  |
-| `ex16_3_twfe` | Fit | 1 | 5.4e-14 | 3.1e-15 | 400 | ✅ |  |
-| `ex16_3_twfe_att` | Fit | 6 | 5.7e-14 | 0 |  | ✅ |  |
-| `ex16_3_twfe_sw` | Fit | 6 | 6.1e-14 | 0 |  | ✅ |  |
+| `ex16_3_twfe` | Fit | 1 | 5.0e-14 | 4.3e-15 | 400 | ✅ |  |
+| `ex16_3_twfe_att` | Fit | 6 | 5.6e-14 | 0 |  | ✅ |  |
+| `ex16_3_twfe_sw` | Fit | 6 | 6.0e-14 | 0 |  | ✅ |  |
 | `ex16_3_dcdh` | scalar | 1 | 2.5e-08 |  |  | ✅ |  |
 | `ex16_4` | EconometricResults | 2 | 2.1e-14 | 5.6e-15 | 100 | ✅ |  |
 | `ex16_4_diag` | Fit | 6 | 4.5e-14 | 0 |  | ✅ |  |
@@ -205,8 +205,8 @@ relative differences over the terms of the example (constant included).
 | `ex18_8_pp_cace` | Fit | 6 | 1.8e-15 | 0 |  | ✅ |  |
 | `ex18_9_encouragement` | Fit | 6 | 3.3e-12 | 0 |  | ✅ |  |
 | `ex18_9_placebo` | Fit | 6 | 1.2e-14 | 0 |  | ✅ |  |
-| `ex18_10` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
-| `ex18_10_diag` | Fit | 3 | 6.0e-14 | 0 |  | ✅ |  |
+| `ex18_10` | scalar | 1 | 9.2e-15 |  |  | ✅ |  |
+| `ex18_10_diag` | Fit | 3 | 5.5e-14 | 0 |  | ✅ |  |
 | `ex18_11_diag` | Fit | 6 | 1.4e-15 | 0 |  | ✅ |  |
 | `ex18_12_s` | CausalResult | 1 | 1.6e-16 | 4.9e-15 | 500 | ✅ |  |
 | `ex18_12_z` | CausalResult | 1 | 1.4e-16 | 0 | 500 | ✅ |  |

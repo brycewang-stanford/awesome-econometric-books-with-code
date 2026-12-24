@@ -11,7 +11,7 @@ The authors' R scripts (`chap3.R`, `chap6.R`–`chap15.R`) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 1.51.1 and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 143 of 147 results identical, 2 within 1e-2, 2 differ
+**Parity with Stata (StatsPAI 1.62.0): 143 of 147 results identical, 2 within 1e-2, 2 differ
 (both GARCH fits whose standard errors come from a flat likelihood, each
 one explained).**
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
@@ -39,10 +39,10 @@ drawn here with NumPy and written to `~/.cache/tsa-data/sim/` (or
 | 5 | [Models for nonstationary time series](ch05_nonstationary.py) | [ipynb](notebooks/ch05_nonstationary.ipynb) | [do](stata/ch05.do) | 1/1 ✅ |
 | 6 | [Model specification](ch06_specification.py) | [ipynb](notebooks/ch06_specification.ipynb) | [do](stata/ch06.do) | 24/24 ✅ |
 | 7 | [Parameter estimation](ch07_estimation.py) | [ipynb](notebooks/ch07_estimation.ipynb) | [do](stata/ch07.do) | 19/19 ✅ |
-| 8 | [Model diagnostics](ch08_diagnostics.py) | [ipynb](notebooks/ch08_diagnostics.ipynb) | [do](stata/ch08.do) | 10/10 ✅ |
+| 8 | [Model diagnostics](ch08_diagnostics.py) | [ipynb](notebooks/ch08_diagnostics.ipynb) | [do](stata/ch08.do) | 9 ✅ · 1 ⚠️ |
 | 9 | [Forecasting](ch09_forecasting.py) | [ipynb](notebooks/ch09_forecasting.ipynb) | [do](stata/ch09.do) | 4/4 ✅ |
 | 10 | [Seasonal models](ch10_seasonal.py) | [ipynb](notebooks/ch10_seasonal.ipynb) | [do](stata/ch10.do) | 12/12 ✅ |
-| 11 | [Time series regression models](ch11_regression.py) | [ipynb](notebooks/ch11_regression.ipynb) | [do](stata/ch11.do) | 12 ✅ · 1 ⚠️ |
+| 11 | [Time series regression models](ch11_regression.py) | [ipynb](notebooks/ch11_regression.ipynb) | [do](stata/ch11.do) | 13/13 ✅ |
 | 12 | [Models of heteroscedasticity (GARCH)](ch12_garch.py) | [ipynb](notebooks/ch12_garch.ipynb) | [do](stata/ch12.do) | 20 ✅ · 1 ⚠️ · 2 ❌ |
 | 13 | [Introduction to spectral analysis](ch13_spectral.py) | [ipynb](notebooks/ch13_spectral.ipynb) | [do](stata/ch13.do) | 9/9 ✅ |
 | 14 | [Estimating the spectrum](ch14_spectral_estimation.py) | [ipynb](notebooks/ch14_spectral_estimation.ipynb) | [do](stata/ch14.do) | 18/18 ✅ |
@@ -65,9 +65,10 @@ What the differences are:
 - ⚠️ `ex12_30_m2`: the GARCH(1,2) of the CREF returns. Same maximum (log
   likelihood −481.8246452); α₁ = −0.00449 is close to zero, so a difference
   of 5e-7 is 1.1e-4 relative.
-- ⚠️ `ex11_22_m2`: the boardings model with θ₁ = θ₂ = 0. Same log likelihood
-  (158.02343), estimates within 4e-6; the standard error of the MA(3)
-  coefficient differs by 1.5e-4 relative (numerical second derivatives).
+- ⚠️ `ex8_15_color_arma21`: the ARMA(2,1) of the color series. The AR and MA
+  terms nearly cancel (standard errors of 1 to 2 on coefficients of 0.2 to
+  0.3), so the likelihood is flat: estimates agree within 2e-5, standard
+  errors within 1.4e-4 (relative).
 
 **Choices made in the port** (decided here, not by the book):
 

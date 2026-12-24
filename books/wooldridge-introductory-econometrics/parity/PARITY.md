@@ -405,7 +405,7 @@ relative differences over the terms of the example (constant included).
 | `ex17_1_pea_probit_educ` | scalar | 1 | 1.2e-08 |  |  | ✅ |  |
 | `ex17_1_pea_probit_kidslt6` | scalar | 1 | 1.4e-08 |  |  | ✅ |  |
 | `ex17_2_ols` | EconometricResults | 8 | 1.6e-08 | 2.0e-09 | 753 | ✅ |  |
-| `ex17_2_tobit` | LimitedDepResult | 8 | 3.7e-06 | 2.6e-06 | 753 | ✅ |  |
+| `ex17_2_tobit` | CensoredRegResult | 8 | 3.7e-06 | 2.6e-06 | 753 | ✅ |  |
 | `ex17_2_sigma` | scalar | 1 | 2.3e-06 |  |  | ✅ |  |
 | `ex17_2_ape_educ` | scalar | 1 | 1.2e-06 |  |  | ✅ |  |
 | `ex17_2_ape_kidslt6` | scalar | 1 | 4.9e-07 |  |  | ✅ |  |
@@ -413,7 +413,7 @@ relative differences over the terms of the example (constant included).
 | `ex17_3_qmle` | GLMResults | 10 | 1.6e-12 | 2.0e-13 | 2725 | ✅ |  |
 | `ex17_3_ratio` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |
 | `ex17_3_robust` | EconometricResults | 10 | 1.0e-11 | 2.8e-12 | 2725 | ✅ |  |
-| `ex17_4` | LimitedDepResult | 11 | 3.8e-07 | 4.6e-08 | 1445 | ✅ |  |
+| `ex17_4` | CensoredRegResult | 11 | 3.8e-07 | 4.6e-08 | 1445 | ✅ |  |
 | `ex17_4_sigma` | scalar | 1 | 4.5e-08 |  |  | ✅ |  |
 | `ex17_5_ols` | EconometricResults | 4 | 2.2e-07 | 1.2e-08 | 428 | ✅ |  |
 | `ex17_5` | LimitedDepResult | 4 | 1.8e-07 | 1.4e-08 | 753 | ✅ |  |

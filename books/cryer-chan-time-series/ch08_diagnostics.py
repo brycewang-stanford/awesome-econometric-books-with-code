@@ -102,3 +102,11 @@ ex8_13_color_ar2 = arima_fit(sp.arima(color, order=(2, 0, 0), vce="oim"))
 ex8_14_color_arma11 = arima_fit(sp.arima(color, order=(1, 0, 1), vce="oim"))
 ex8_15_color_arma21 = arima_fit(sp.arima(color, order=(2, 0, 1), vce="oim"))
 print(ex8_13_color_ar2.summary(), ex8_14_color_arma11.summary(), ex8_15_color_arma21.summary(), sep="\n\n")
+
+# %% [markdown]
+# ## Parity notes
+
+# %%
+PARITY_NOTES = {
+    "ex8_15_color_arma21": "flat likelihood: the AR and MA terms nearly cancel (standard errors of 1 to 2 on coefficients of 0.2 to 0.3); the estimates agree within 2e-5 and the standard errors within 1.4e-4",
+}

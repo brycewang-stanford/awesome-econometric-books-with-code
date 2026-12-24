@@ -304,7 +304,7 @@ relative differences over the terms of the example (constant included).
 | `sec13_5_mepoisson` | Fit | 8 | 3.0e-05 | 4.8e-05 | 2227 | ✅ |  |
 | `sec13_5_mepoisson_var` | Fit | 1 | 8.1e-06 | 1.8e-04 |  | ⚠️ | variance identical to 1e-5; its SE differs by 1.8e-4 (numerical Hessian) |
 | `sec13_6_ri_laplace_ll` | Fit | 1 | 1.3e-10 | 0 |  | ✅ |  |
-| `sec13_6_rc` | Fit | 8 | 1.4e-06 | 2.8e-06 | 2227 | ✅ |  |
+| `sec13_6_rc` | Fit | 8 | 1.4e-06 | 1.7e-06 | 2227 | ✅ |  |
 | `sec13_6_rc_ll` | Fit | 1 | 8.3e-10 | 0 |  | ✅ |  |
 | `sec13_6_lrtest` | Fit | 1 | 2.4e-08 | 0 |  | ✅ |  |
 | `sec13_7_nb2` | Fit | 8 | 6.5e-06 | 1.3e-07 | 2227 | ✅ |  |

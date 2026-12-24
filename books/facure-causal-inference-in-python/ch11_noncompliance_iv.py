@@ -173,7 +173,7 @@ ex11_11 = scalars(b_iv=b_iv[1, 0], se=np.sqrt(var[1]), se_formula=se_formula)
 # %%
 df_dd = read("prime_card_discontinuity.csv")
 centered = df_dd.assign(balance=df_dd["balance"] - 5000)
-m = sp.regress("pv ~ balance*I(balance>0)", data=centered)
+m = sp.regress("pv ~ I(balance>0)*balance", data=centered)
 ex11_12 = m
 print(m.summary())
 

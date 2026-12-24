@@ -141,9 +141,9 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_hurdle_book_zero` | Fit | 3 | 6.9e-07 | 1.5e-07 | 659 | ✅ |  |
 | `sec5_3_hurdle_book_count` | Fit | 9 | 3.0e-09 | 1.8e-09 | 242 | ✅ |  |
 | `sec5_3_hurdle_count` | Fit | 9 | 3.0e-09 | 1.8e-09 | 242 | ✅ |  |
-| `sec5_4_tobit` | LimitedDepResult | 6 | 3.0e-11 | 3.6e-11 | 601 | ✅ |  |
-| `sec5_4_tobit2` | LimitedDepResult | 6 | 2.2e-07 | 3.8e-07 | 601 | ✅ |  |
-| `sec5_4_tobit_robust` | LimitedDepResult | 6 | 3.0e-11 | 2.8e-11 | 601 | ✅ |  |
+| `sec5_4_tobit` | CensoredRegResult | 6 | 3.0e-11 | 3.6e-11 | 601 | ✅ |  |
+| `sec5_4_tobit2` | CensoredRegResult | 6 | 2.2e-07 | 3.8e-07 | 601 | ✅ |  |
+| `sec5_4_tobit_robust` | CensoredRegResult | 6 | 3.0e-11 | 2.8e-11 | 601 | ✅ |  |
 | `sec5_4_tobit_lh` | Fit | 1 | 6.2e-12 | 0 |  | ✅ |  |
 | `sec5_5_mnl` | Fit | 6 | 5.4e-08 | 6.7e-08 | 258 | ✅ |  |
 | `sec5_5_polr` | Fit | 4 | 1.0e-10 | 9.3e-11 | 258 | ✅ |  |

@@ -20,9 +20,10 @@ collected:
 
 The Stata numbers come from ``parity/stata_results/chNN.csv``, written by the
 do-files in ``stata/`` through ``tools/parity.do``. Terms are matched by name
-when StatsPAI and Stata use the same names; otherwise by position after the
-constant is set aside, so the Python formula and the Stata command must list
-the regressors in the same order.
+when StatsPAI and Stata use the same names; otherwise, in a model with factor
+terms, the terms of the same variable are paired (``C(g)[T.b]`` with ``2.g``), and what is left by position
+after the constant is set aside, so there the Python formula and the Stata
+command must list the regressors in the same order.
 
 A script may define ``PARITY_NOTES = {"ex8_4": "why it differs"}``; the notes
 are printed in the report. It may also define ``PARITY_MC = {"ex2_3_rp": 1000}``
@@ -136,6 +137,46 @@ def _rel(a: float, b: float) -> float:
     return abs(a - b) / max(abs(b), 1e-12)
 
 
+def _variables(term) -> tuple:
+    """The variables a term is made of, without factor levels: ``C(g)[T.b]:x``
+    (StatsPAI) and ``2.g#c.x`` (Stata) are both ``("g", "x")``."""
+    parts = re.split(r":(?![^\[]*\])|#", str(term))
+    out = []
+    for part in parts:
+        part = re.sub(r"\[[^\[\]]*\]$", "", part.strip())       # C(g)[T.b] -> C(g)
+        m = re.match(r"C\(\s*([^,()]+?)\s*(,.*)?\)$", part)      # C(g, ...) -> g
+        part = m.group(1) if m else re.sub(r"^(\d+[bno]*|c|co|o)\.", "", part)  # 2.g, c.x
+        out.append(part)
+    return tuple(sorted(v.lower() for v in out))
+
+
+def _pair_by_variable(p_terms: list, s_terms: list) -> list:
+    """Pair StatsPAI's terms with Stata's when their names differ.
+
+    StatsPAI 1.61 lists the coefficients in the order of the formula; up to
+    1.52 the ``C()`` terms came first, so the position alone does not
+    identify a term. Terms of the same variables (as many on both sides) are
+    paired with each other, in order; what is left is paired by position.
+    """
+    # A single Stata equation (``affairs:2.gender``) has no prefix in StatsPAI.
+    eqs = {str(t).split(":")[0] for t in s_terms if ":" in str(t)} - {"/"}
+    eq = eqs.pop() + ":" if len(eqs) == 1 else ""
+    if any(str(t).startswith(eq) for t in p_terms):
+        eq = ""
+
+    def key(t):
+        return _variables(str(t).removeprefix(eq))
+
+    p_groups, s_groups = {}, {}
+    for terms, groups in ((p_terms, p_groups), (s_terms, s_groups)):
+        for t in terms:
+            groups.setdefault(key(t), []).append(t)
+    same = {k for k, v in p_groups.items() if len(v) == len(s_groups.get(k, []))}
+    pairs = [pair for k in p_groups if k in same for pair in zip(p_groups[k], s_groups[k])]
+    return pairs + list(zip([t for t in p_terms if key(t) not in same],
+                            [t for t in s_terms if key(t) not in same]))
+
+
 def _as_model(obj):
     if hasattr(obj, "params") and hasattr(obj, "std_errors"):
         return obj
@@ -229,7 +270,8 @@ def compare_model(eid: str, model, st: pd.DataFrame, zero: dict | None = None) -
         return out
 
     # Pair by name when both sides use the same names (so a change in the
-    # order StatsPAI lists the terms in does not matter), else by position.
+    # order StatsPAI lists the terms in does not matter), else variable by
+    # variable, else by position.
     # Stata's 0/1 indicators may be factor terms (`1.Mon` for StatsPAI's `Mon`).
     s_plain = {t: t[2:] if isinstance(t, str) and t.startswith("1.") else t for t in s_terms}
     if set(p_terms) == set(s_terms):
@@ -237,7 +279,10 @@ def compare_model(eid: str, model, st: pd.DataFrame, zero: dict | None = None) -
     elif set(p_terms) == set(s_plain.values()) and len(set(s_plain.values())) == len(s_terms):
         pairs = [(s_plain[t], t) for t in s_terms]
     else:
-        pairs = list(zip(p_terms, s_terms))
+        # Only a formula with factor terms has two possible orders; other tables
+        # number their rows (`e1`, `e2`), and equal names there mean nothing.
+        factors = any(re.search(r"\bC\(|\[", str(t)) for t in p_terms)
+        pairs = _pair_by_variable(p_terms, s_terms) if factors else list(zip(p_terms, s_terms))
     if p_const is not None and "_cons" in s_b:
         pairs.append((p_const, "_cons"))
     zero = zero or {}

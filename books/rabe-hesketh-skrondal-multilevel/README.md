@@ -13,7 +13,7 @@ Here the book is worked through with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI), chapter by
 chapter, and every number is checked against Stata 18.
 
-**Parity with Stata (StatsPAI 1.51.1): 242 of 267 results identical, 20 within 1e-2, 5 differ (each one explained in the report).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 242 of 267 results identical, 20 within 1e-2, 5 differ (each one explained in the report).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 Where the 25 differences come from:

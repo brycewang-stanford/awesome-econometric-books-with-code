@@ -51,10 +51,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex13_376_mle` | Fit | 7 | 2.3e-07 | 3.2e-07 | 170 | ✅ |  |
+| `ex13_376_mle` | Fit | 7 | 2.2e-07 | 2.1e-07 | 170 | ✅ |  |
 | `ex13_376_ll` | scalar | 1 | 1.2e-15 |  |  | ✅ |  |
 | `ex13_376_ll_book` | scalar | 1 | 3.5e-10 |  |  | ✅ |  |
-| `ex13_376_smooth` | Fit | 170 | 2.6e-06 | 0 |  | ✅ |  |
+| `ex13_376_smooth` | Fit | 170 | 2.4e-06 | 0 |  | ✅ |  |
 | `ex13_382_filter` | Fit | 10 | 8.9e-16 | 0 |  | ✅ |  |
 | `ex13_382_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 
@@ -160,12 +160,12 @@ relative differences over the terms of the example (constant included).
 | `ex21_660_F34` | scalar | 1 | 9.7e-15 |  |  | ✅ |  |
 | `ex21_660_F234` | scalar | 1 | 8.2e-15 |  |  | ✅ |  |
 | `ex21_660_TR2` | scalar | 1 | 5.9e-15 |  |  | ✅ |  |
-| `ex21_660_arch2_reg` | Fit | 5 | 1.7e-07 | 1.8e-07 | 551 | ✅ |  |
-| `ex21_660_arch2_reg_robust` | Fit | 5 | 1.7e-07 | 3.9e-07 | 551 | ✅ |  |
-| `ex21_660_arch2_reg_ll` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
-| `ex21_660_arch2` | Fit | 5 | 1.2e-07 | 1.9e-07 | 552 | ✅ |  |
-| `ex21_660_arch2_robust` | Fit | 5 | 1.2e-07 | 4.1e-07 | 552 | ✅ |  |
-| `ex21_660_arch2_ll` | scalar | 1 | 5.1e-15 |  |  | ✅ |  |
+| `ex21_660_arch2_reg` | Fit | 5 | 1.8e-07 | 2.2e-07 | 551 | ✅ |  |
+| `ex21_660_arch2_reg_robust` | Fit | 5 | 1.8e-07 | 5.2e-07 | 551 | ✅ |  |
+| `ex21_660_arch2_reg_ll` | scalar | 1 | 2.4e-15 |  |  | ✅ |  |
+| `ex21_660_arch2` | Fit | 5 | 1.2e-07 | 1.6e-07 | 552 | ✅ |  |
+| `ex21_660_arch2_robust` | Fit | 5 | 1.2e-07 | 3.3e-07 | 552 | ✅ |  |
+| `ex21_660_arch2_ll` | scalar | 1 | 3.7e-15 |  |  | ✅ |  |
 | `ex21_660_arch2_boundary` | Fit | 6 | 2.4e-07 | 0 |  | ✅ |  |
 | `ex21_660_gmm` | Fit | 5 | 6.9e-16 | 2.2e-10 | 549 | ✅ |  |
 
@@ -174,8 +174,8 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex22_697_ols` | EconometricResults | 5 | 8.3e-16 | 5.9e-16 | 129 | ✅ |  |
-| `ex22_697_ms` | Fit | 9 | 9.3e-06 | 1.4e-06 | 129 | ✅ |  |
-| `ex22_697_ms_ll` | scalar | 1 | 2.9e-15 |  |  | ✅ |  |
-| `ex22_697_filtered` | Fit | 129 | 4.9e-06 | 0 |  | ✅ |  |
-| `ex22_697_smoothed` | Fit | 129 | 7.0e-06 | 0 |  | ✅ |  |
+| `ex22_697_ms` | Fit | 9 | 7.0e-06 | 1.3e-06 | 129 | ✅ |  |
+| `ex22_697_ms_ll` | scalar | 1 | 1.2e-14 |  |  | ✅ |  |
+| `ex22_697_filtered` | Fit | 129 | 3.2e-06 | 0 |  | ✅ |  |
+| `ex22_697_smoothed` | Fit | 129 | 4.7e-06 | 0 |  | ✅ |  |
 

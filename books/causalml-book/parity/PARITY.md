@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**102 ✅ · 14 ⚠️ · 5 ❌**
+**103 ✅ · 13 ⚠️ · 5 ❌**
 
 ## ch01_linear_regression
 
@@ -15,44 +15,44 @@ relative differences over the terms of the example (constant included).
 | `sec1_1_p500` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `sec1_1_p50` | Fit | 2 | 8.6e-14 | 0 |  | ✅ |  |
 | `sec1_2_base` | Fit | 5 | 7.2e-16 | 0 |  | ✅ |  |
-| `sec1_2_flex` | Fit | 5 | 1.4e-15 | 0 |  | ✅ |  |
-| `sec1_3_base_test` | Fit | 2 | 2.0e-15 | 0 |  | ✅ |  |
+| `sec1_2_flex` | Fit | 5 | 1.0e-15 | 0 |  | ✅ |  |
+| `sec1_3_base_test` | Fit | 2 | 3.2e-15 | 0 |  | ✅ |  |
 | `sec1_3_flex_test` | Fit | 2 | 1.9e-10 | 0 |  | ✅ |  |
-| `sec1_3_extra` | Fit | 5 | 6.3e-16 | 0 |  | ✅ |  |
+| `sec1_3_extra` | Fit | 5 | 3.2e-16 | 0 |  | ✅ |  |
 | `sec1_4_all` | Fit | 12 | 3.9e-16 | 0 |  | ✅ |  |
 | `sec1_4_male` | Fit | 12 | 3.9e-16 | 0 |  | ✅ |  |
 | `sec1_4_female` | Fit | 12 | 3.2e-16 | 0 |  | ✅ |  |
 | `sec1_4_gap` | scalar | 1 | 2.3e-14 |  |  | ✅ |  |
 | `sec1_5_nocontrol` | EconometricResults | 2 | 3.3e-14 | 3.3e-14 | 5150 | ✅ |  |
-| `sec1_5_control` | Fit | 1 | 2.8e-11 | 1.6e-11 |  | ✅ |  |
-| `sec1_5_partial` | EconometricResults | 1 | 8.0e-16 | 2.9e-12 | 5150 | ✅ |  |
+| `sec1_5_control` | Fit | 1 | 2.8e-11 | 8.0e-11 |  | ✅ |  |
+| `sec1_5_partial` | EconometricResults | 1 | 2.4e-15 | 2.9e-12 | 5150 | ✅ |  |
 | `sec1_5_oaxaca` | Fit | 2 | 6.2e-11 | 0 |  | ✅ |  |
-| `sec1_6_lasso` | EconometricResults | 1 | 2.2e-11 | 2.5e-13 | 5150 | ✅ |  |
-| `sec1_6_extra_lasso` | Fit | 1 | 3.9e-11 | 8.3e-12 |  | ✅ |  |
-| `sec1_6_extra_lasso_hc0` | Fit | 1 | 3.9e-11 | 8.3e-12 |  | ✅ |  |
+| `sec1_6_lasso` | EconometricResults | 1 | 2.2e-14 | 1.7e-14 | 5150 | ✅ |  |
+| `sec1_6_extra_lasso` | Fit | 1 | 2.4e-15 | 3.5e-15 |  | ✅ |  |
+| `sec1_6_extra_lasso_hc0` | Fit | 1 | 2.4e-15 | 3.2e-15 |  | ✅ |  |
 
 ## ch02_penalized_regression
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec2_1_sparse` | Fit | 2 | 3.4e-13 | 0 |  | ✅ |  |
-| `sec2_1_dense` | Fit | 2 | 2.0e-14 | 0 |  | ✅ |  |
-| `sec2_1_sparsedense` | Fit | 2 | 6.6e-16 | 0 |  | ✅ |  |
+| `sec2_1_sparse` | Fit | 2 | 2.9e-16 | 0 |  | ✅ |  |
+| `sec2_1_dense` | Fit | 2 | 4.5e-14 | 0 |  | ✅ |  |
+| `sec2_1_sparsedense` | Fit | 2 | 6.9e-15 | 0 |  | ✅ |  |
 | `sec2_2_base_test` | scalar | 1 | 1.8e-14 |  |  | ✅ |  |
 | `sec2_2_cv_base` | Fit | 6 | 4.0e-14 | 0 |  | ✅ |  |
 | `sec2_2_cv_flex` | Fit | 6 | 5.9e-01 | 0 |  | ❌ | Not a StatsPAI problem: the flexible design (246 columns) is nearly singular, and in folds 3 and 4 the training rows have rank 245, so out-of-fold OLS predictions are not identified. scikit-learn's LinearRegression (the notebook's learner) takes the minimum-norm solution, Stata's regress drops columns; the fold R2 differ (fold 3: 0.2099 against 0.1322). |
 | `sec2_2_cv_rlasso` | Fit | 6 | 6.5e-16 | 0 |  | ✅ |  |
-| `sec2_3_effects` | Fit | 12 | 4.5e-04 | 2.8e-04 |  | ⚠️ | Twelve rigorous lassos on 990 columns each: small differences in the penalty loadings' iteration move a few coefficients by up to 0.5%. |
+| `sec2_3_effects` | Fit | 12 | 1.6e-06 | 4.9e-05 |  | ✅ |  |
 | `sec2_4_ols` | Fit | 3 | 2.6e-09 | 3.5e-10 |  | ✅ |  |
-| `sec2_4_double_lasso` | Fit | 3 | 1.3e-11 | 1.2e-11 |  | ✅ |  |
+| `sec2_4_double_lasso` | Fit | 3 | 1.7e-14 | 1.0e-14 |  | ✅ |  |
 | `sec2_5_twomeans` | Fit | 1 | 5.5e-16 | 0 |  | ✅ |  |
-| `sec2_5_double_lasso` | Fit | 1 | 9.0e-15 | 1.3e-13 |  | ✅ |  |
+| `sec2_5_double_lasso` | Fit | 1 | 4.6e-16 | 0 |  | ✅ |  |
 | `sec2_5_sim_twomeans` | Fit | 4 | 2.5e-16 | 0 |  | ✅ |  |
-| `sec2_5_sim_double_lasso` | Fit | 4 | 6.3e-14 | 0 |  | ✅ |  |
-| `sec2_5_sim_lasso_d` | Fit | 2 | 1.1e-12 | 0 |  | ✅ |  |
+| `sec2_5_sim_double_lasso` | Fit | 4 | 1.0e-15 | 0 |  | ✅ |  |
+| `sec2_5_sim_lasso_d` | Fit | 2 | 1.2e-15 | 0 |  | ✅ |  |
 | `sec2_5_sim_post_lasso` | Fit | 4 | 1.0e-07 | 0 |  | ✅ |  |
 | `sec2_5_corr_post_lasso` | Fit | 4 | 3.7e-16 | 0 |  | ✅ |  |
-| `sec2_5_corr_double_lasso` | Fit | 4 | 9.6e-15 | 0 |  | ✅ |  |
+| `sec2_5_corr_double_lasso` | Fit | 4 | 4.6e-16 | 0 |  | ✅ |  |
 | `sec2_6_bias` | Fit | 4 | 1.2e-15 | 0 |  | ✅ |  |
 
 ## ch03_nonlinear_prediction
@@ -60,10 +60,10 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec3_1_ols_base` | Fit | 3 | 1.1e-14 | 0 |  | ✅ |  |
-| `sec3_1_lasso_base` | Fit | 3 | 1.1e-11 | 0 |  | ✅ |  |
+| `sec3_1_lasso_base` | Fit | 3 | 2.7e-15 | 0 |  | ✅ |  |
 | `sec3_1_postlasso_base` | Fit | 3 | 2.0e-16 | 0 |  | ✅ |  |
 | `sec3_1_ols_flex` | Fit | 3 | 5.2e-10 | 0 |  | ✅ |  |
-| `sec3_1_lasso_flex` | Fit | 3 | 7.3e-12 | 0 |  | ✅ |  |
+| `sec3_1_lasso_flex` | Fit | 3 | 9.7e-16 | 0 |  | ✅ |  |
 | `sec3_1_postlasso_flex` | Fit | 3 | 2.2e-15 | 0 |  | ✅ |  |
 
 ## ch04_dml
@@ -71,12 +71,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec4_1_diff` | Fit | 2 | 1.9e-16 | 0 |  | ✅ |  |
-| `sec4_1_plr_rlasso` | Fit | 3 | 8.3e-12 | 7.3e-12 |  | ✅ |  |
-| `sec4_1_plr_rlasso_logit` | Fit | 4 | 1.3e-12 | 1.5e-14 |  | ✅ |  |
-| `sec4_1_irm_rlasso_logit` | Fit | 4 | 4.3e-11 | 1.6e-12 |  | ✅ |  |
+| `sec4_1_plr_rlasso` | Fit | 3 | 4.5e-15 | 1.8e-15 |  | ✅ |  |
+| `sec4_1_plr_rlasso_logit` | Fit | 4 | 2.0e-14 | 3.1e-15 |  | ✅ |  |
+| `sec4_1_irm_rlasso_logit` | Fit | 4 | 1.1e-12 | 2.8e-13 |  | ✅ |  |
 | `sec4_2_naive` | Fit | 1 | 2.6e-09 | 1.1e-11 |  | ✅ |  |
 | `sec4_2_ols` | Fit | 3 | 3.1e+00 | 2.2e-01 |  | ❌ | Not a StatsPAI problem: each training fold has 81 countries and 61 regressors, nearly collinear; Stata's regress drops columns that scikit-learn's LinearRegression (the notebook's learner) keeps, so the out-of-fold predictions differ (DML estimate -0.0267 against 0.0130). The rigorous lasso learner agrees. |
-| `sec4_2_rlasso` | Fit | 3 | 2.1e-10 | 9.6e-12 |  | ✅ |  |
+| `sec4_2_rlasso` | Fit | 3 | 3.2e-14 | 9.3e-15 |  | ✅ |  |
 | `sec4_3_lm0` | Fit | 1 | 1.3e-15 | 1.6e-14 |  | ✅ |  |
 | `sec4_3_lmC` | Fit | 1 | 1.6e-03 | 9.6e-04 |  | ⚠️ | Not a StatsPAI problem: the census controls and their county/time means are nearly collinear (789 columns, many identical up to rounding). numpy's rank tolerance and Stata's regress drop different columns, and with near (not exact) collinearity the coefficient of logfssl depends on which ones go. |
 | `sec4_3_lmM` | Fit | 1 | 6.5e-02 | 1.2e-02 |  | ❌ | Not a StatsPAI problem: the census controls and their county/time means are nearly collinear (789 columns, many identical up to rounding). numpy's rank tolerance and Stata's regress drop different columns, and with near (not exact) collinearity the coefficient of logfssl depends on which ones go. |
@@ -105,8 +105,8 @@ relative differences over the terms of the example (constant included).
 | `sec6_3_cl` | EconometricResults | 2 | 2.3e-14 | 3.6e-14 | 5099 | ✅ |  |
 | `sec6_3_cra` | Fit | 1 | 1.0e-13 | 1.0e-04 |  | ⚠️ | The 119-column interaction design is rank deficient with nearly collinear columns: numpy's rank tolerance and Stata's regress drop different columns, which moves the standard error in the fifth digit. Not a StatsPAI problem (least squares by pinv here). |
 | `sec6_3_ira` | Fit | 1 | 1.6e-03 | 6.6e-04 |  | ⚠️ | As sec6_3_cra, for the interactive design (242 columns, rank 203): estimate -0.07522 against Stata's -0.07510 (0.16%). The notebook's statsmodels fit (pinv with rcond 1e-15) keeps near-zero singular values and returns -1.1e7 here. |
-| `sec6_3_cra_lasso` | Fit | 1 | 2.2e-13 | 3.9e-13 |  | ✅ |  |
-| `sec6_3_ira_lasso` | Fit | 1 | 1.7e-11 | 6.7e-13 |  | ✅ |  |
+| `sec6_3_cra_lasso` | Fit | 1 | 2.1e-14 | 2.3e-14 |  | ✅ |  |
+| `sec6_3_ira_lasso` | Fit | 1 | 2.9e-14 | 2.3e-14 |  | ✅ |  |
 
 ## ch07_collider_bias
 
@@ -137,10 +137,10 @@ relative differences over the terms of the example (constant included).
 | `sec10_1_pliv_rlasso` | Fit | 4 | 1.5e-16 | 5.0e-16 |  | ✅ |  |
 | `sec10_1_first_stage` | EconometricResults | 2 | 2.1e-14 | 2.7e-16 | 64 | ✅ |  |
 | `sec10_1_ar` | Fit | 2 | 4.3e-15 | 0 |  | ✅ |  |
-| `sec10_2_pliv_rlasso` | Fit | 6 | 1.9e-10 | 4.3e-12 |  | ✅ |  |
-| `sec10_2_pliv_rlasso_logit` | Fit | 6 | 1.6e-10 | 8.0e-13 |  | ✅ |  |
+| `sec10_2_pliv_rlasso` | Fit | 6 | 8.8e-15 | 1.4e-15 |  | ✅ |  |
+| `sec10_2_pliv_rlasso_logit` | Fit | 6 | 1.7e-12 | 1.5e-12 |  | ✅ |  |
 | `sec10_2_robust` | Fit | 3 | 1.4e-12 | 0 |  | ✅ |  |
-| `sec10_2_iivm` | Fit | 4 | 1.9e-11 | 1.2e-12 |  | ✅ |  |
+| `sec10_2_iivm` | Fit | 4 | 1.8e-12 | 5.4e-13 |  | ✅ |  |
 | `sec10_3_first_stage` | EconometricResults | 2 | 2.2e-15 | 0 | 100 | ✅ |  |
 | `sec10_3_iv` | EconometricResults | 2 | 1.4e-15 | 9.1e-16 | 100 | ✅ |  |
 | `sec10_3_mc` | Fit | 2 | 7.5e-16 | 0 |  | ✅ |  |

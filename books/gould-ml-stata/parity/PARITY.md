@@ -52,8 +52,8 @@ relative differences over the terms of the example (constant included).
 | `ex15_2_rereg` | PanelResults | 4 | 7.8e-09 | 9.6e-08 | 90 | ✅ |  |
 | `ex15_2_sigma_u` | scalar | 1 | 3.4e-07 |  |  | ✅ |  |
 | `ex15_2_sigma_e` | scalar | 1 | 2.4e-08 |  |  | ✅ |  |
-| `ex15_3_sureg` | Fit | 15 | 2.0e-12 | 2.7e-14 | 20 | ✅ |  |
-| `ex15_3_sigma` | Fit | 6 | 8.5e-14 | 0 |  | ✅ |  |
+| `ex15_3_sureg` | Fit | 15 | 5.6e-12 | 5.9e-13 | 20 | ✅ |  |
+| `ex15_3_sigma` | Fit | 6 | 8.8e-13 | 0 |  | ✅ |  |
 | `ex15_4_rereghet` | Fit | 7 | 4.0e-07 | 2.3e-07 | 90 | ✅ |  |
 | `ex15_4_ll` | scalar | 1 | 6.7e-15 |  |  | ✅ |  |
 

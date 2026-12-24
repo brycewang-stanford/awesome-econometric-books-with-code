@@ -30,7 +30,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_1_fixef` | Fit | 6 | 6.6e-16 | 0 |  | ✅ |  |
 | `ex2_1_fixef_dmean` | Fit | 6 | 1.4e-14 | 0 |  | ✅ |  |
 | `ex2_1_fixef_dfirst` | Fit | 6 | 5.7e-15 | 0 |  | ✅ |  |
-| `ex2_1_lsdv` | EconometricResults | 189 | 7.8e-10 | 1.9e-12 | 6580 | ✅ |  |
+| `ex2_1_lsdv` | EconometricResults | 189 | 7.6e-10 | 1.9e-12 | 6580 | ✅ |  |
 | `ex2_2_swar` | PanelResults | 2 | 6.4e-14 | 5.0e-14 | 6580 | ✅ |  |
 | `ex2_2_ercomp` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `ex2_2_amemiya` | Fit | 2 | 2.1e-14 | 1.1e-13 | 6580 | ✅ |  |
@@ -137,7 +137,7 @@ relative differences over the terms of the example (constant included).
 | `ex8_1_reprobit` | EconometricResults | 7 | 7.2e-11 | 9.8e-11 | 255 | ✅ |  |
 | `ex8_3_logit` | EconometricResults | 4 | 1.6e-13 | 1.6e-14 | 1026 | ✅ |  |
 | `ex8_3_logit_fe` | Fit | 3 | 2.4e-10 | 6.2e-11 | 1026 | ✅ |  |
-| `ex8_3_clogit` | EconometricResults | 3 | 5.9e-08 | 8.4e-09 | 543 | ✅ |  |
+| `ex8_3_clogit` | EconometricResults | 3 | 7.6e-09 | 2.4e-09 | 543 | ✅ |  |
 | `ex8_5_t31` | PanelResults | 3 | 1.4e-14 | 9.4e-16 | 1039 | ✅ |  |
 | `ex8_5_t32` | PanelResults | 5 | 7.5e-14 | 2.3e-15 | 1039 | ✅ |  |
 | `ex8_5_t5a` | Fit | 4 | 1.2e-06 | 1.5e-06 | 1039 | ✅ |  |
@@ -146,8 +146,8 @@ relative differences over the terms of the example (constant included).
 | `ex8_5_t5b_sigma` | Fit | 2 | 5.8e-08 | 0 |  | ✅ |  |
 | `ex8_6_t3c1` | Fit | 3 | 8.3e-14 | 4.5e-14 | 4857 | ✅ |  |
 | `ex8_6_t3c2` | Fit | 3 | 3.6e-13 | 5.9e-14 | 4857 | ✅ |  |
-| `ex8_6_t3c3` | Fit | 3 | 8.0e-13 | 1.1e-10 | 4753 | ✅ |  |
-| `ex8_6_t3c4` | Fit | 2 | 2.5e-12 | 2.1e-10 | 4729 | ✅ |  |
+| `ex8_6_t3c3` | Fit | 3 | 8.0e-13 | 2.4e-13 | 4753 | ✅ |  |
+| `ex8_6_t3c4` | Fit | 2 | 2.5e-12 | 1.3e-12 | 4729 | ✅ |  |
 
 ## ch09_heterogeneity
 
@@ -193,5 +193,5 @@ relative differences over the terms of the example (constant included).
 | `ex10_2_lcd_price` | Fit | 3 | 1.9e-16 | 0 |  | ✅ |  |
 | `ex10_2_lcd_ccemg` | Fit | 3 | 2.9e-12 | 0 |  | ✅ |  |
 | `ex10_14_pooling` | EconometricResults | 13 | 4.3e-13 | 4.2e-14 | 430 | ✅ |  |
-| `ex10_14_sem` | Fit | 13 | 8.4e-08 | 3.4e-07 | 430 | ✅ |  |
+| `ex10_14_sem` | Fit | 13 | 6.5e-08 | 2.6e-07 | 430 | ✅ |  |
 

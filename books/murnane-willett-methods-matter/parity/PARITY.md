@@ -91,7 +91,7 @@ relative differences over the terms of the example (constant included).
 | `ex10_5_first` | EconometricResults | 2 | 1.6e-14 | 3.7e-14 | 9227 | ✅ |  |
 | `ex10_5_wald` | scalar | 1 | 4.7e-15 |  |  | ✅ |  |
 | `ex10_5_iv` | EconometricResults | 2 | 7.4e-14 | 3.1e-13 | 9227 | ✅ |  |
-| `ex10_6_3sls` | SURResult | 4 | 1.7e-11 | 2.7e-13 | 9227 | ✅ |  |
+| `ex10_6_3sls` | SURResult | 4 | 1.9e-11 | 3.0e-13 | 9227 | ✅ |  |
 | `ex10_6_sigma` | Fit | 4 | 1.4e-11 | 0 |  | ✅ |  |
 | `ex10_7_first` | EconometricResults | 5 | 5.2e-14 | 4.3e-14 | 9227 | ✅ |  |
 | `ex10_7_iv` | EconometricResults | 5 | 1.5e-13 | 3.4e-13 | 9227 | ✅ |  |
@@ -100,11 +100,11 @@ relative differences over the terms of the example (constant included).
 | `ex10_8_first_collegexhispanic` | Fit | 8 | 4.4e-13 | 1.4e-13 | 9227 | ✅ |  |
 | `ex10_8_first_collegexotherrace` | Fit | 8 | 2.0e-13 | 2.6e-13 | 9227 | ✅ |  |
 | `ex10_8_iv` | EconometricResults | 8 | 2.5e-13 | 1.3e-13 | 9227 | ✅ |  |
-| `ex10_9_3sls_a` | Fit | 40 | 6.4e-12 | 2.0e-13 |  | ✅ |  |
+| `ex10_9_3sls_a` | Fit | 40 | 6.6e-12 | 2.1e-13 |  | ✅ |  |
 | `ex10_9_sigma_a` | Fit | 16 | 1.7e-11 | 0 |  | ✅ |  |
-| `ex10_9_3sls_b` | Fit | 25 | 3.1e-12 | 2.0e-13 |  | ✅ |  |
+| `ex10_9_3sls_b` | Fit | 25 | 4.9e-12 | 2.1e-13 |  | ✅ |  |
 | `ex10_9_sigma_b` | Fit | 16 | 1.7e-11 | 0 |  | ✅ |  |
-| `ex10_9_3sls_c` | Fit | 22 | 2.7e-12 | 2.5e-13 |  | ✅ |  |
+| `ex10_9_3sls_c` | Fit | 22 | 1.0e-11 | 2.6e-13 |  | ✅ |  |
 | `ex10_9_sigma_c` | Fit | 16 | 1.7e-11 | 0 |  | ✅ |  |
 
 ## ch11_colombia
@@ -168,8 +168,8 @@ relative differences over the terms of the example (constant included).
 | `ex12_3_slope_2_1` | EconometricResults | 2 | 2.2e-15 | 1.5e-15 | 359 | ✅ |  |
 | `ex12_3_slope_2_2` | EconometricResults | 2 | 5.2e-15 | 3.0e-15 | 505 | ✅ |  |
 | `ex12_3_slope_2_3` | EconometricResults | 2 | 9.7e-15 | 4.0e-15 | 1386 | ✅ |  |
-| `ex12_4_cells` | Fit | 13 | 7.7e-11 | 8.0e-13 | 5671 | ✅ |  |
-| `ex12_4_cells_nocons` | Fit | 13 | 5.7e-15 | 4.1e-16 | 5671 | ✅ |  |
+| `ex12_4_cells` | Fit | 13 | 1.6e-10 | 9.2e-13 | 5671 | ✅ |  |
+| `ex12_4_cells_nocons` | Fit | 13 | 9.7e-15 | 4.1e-16 | 5671 | ✅ |  |
 | `ex12_5_ols` | EconometricResults | 5 | 1.2e-13 | 1.1e-13 | 5671 | ✅ |  |
 | `ex12_6_logit_a` | EconometricResults | 4 | 1.2e-09 | 7.3e-11 | 5671 | ✅ |  |
 | `ex12_6_logit_b` | EconometricResults | 5 | 3.7e-09 | 5.6e-10 | 5671 | ✅ |  |
@@ -197,7 +197,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_11_slope_b5` | EconometricResults | 2 | 1.6e-14 | 8.1e-15 | 955 | ✅ |  |
 | `ex12_11_slope_b6` | EconometricResults | 2 | 1.9e-14 | 8.9e-15 | 1188 | ✅ |  |
 | `ex12_11_fe` | Fit | 7 | 5.9e-14 | 4.0e-14 | 5671 | ✅ |  |
-| `ex12_11_fe_nocons` | Fit | 7 | 1.4e-15 | 2.3e-16 | 5671 | ✅ |  |
+| `ex12_11_fe_nocons` | Fit | 7 | 5.4e-15 | 2.1e-16 | 5671 | ✅ |  |
 | `ex12_11_p` | EconometricResults | 3 | 9.5e-14 | 4.4e-14 | 5671 | ✅ |  |
 | `ex12_12_logit` | EconometricResults | 11 | 1.2e-07 | 1.6e-08 | 5671 | ✅ |  |
 | `ex12_12_pscore_10` | Fit | 11 | 0 | 0 |  | ✅ |  |
@@ -219,7 +219,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_13_slope_b4` | EconometricResults | 2 | 1.5e-15 | 1.6e-16 | 989 | ✅ |  |
 | `ex12_13_slope_b5` | EconometricResults | 2 | 8.9e-16 | 5.9e-16 | 166 | ✅ |  |
 | `ex12_13_fe` | Fit | 6 | 6.3e-14 | 4.0e-14 | 5671 | ✅ |  |
-| `ex12_13_fe_nocons` | Fit | 6 | 7.4e-15 | 4.5e-16 | 5671 | ✅ |  |
+| `ex12_13_fe_nocons` | Fit | 6 | 1.2e-14 | 2.6e-16 | 5671 | ✅ |  |
 | `ex12_13_p` | EconometricResults | 3 | 6.7e-12 | 6.7e-12 | 5671 | ✅ |  |
 | `ex12_14_attnd` | Fit | 2 | 8.5e-10 | 0 |  | ✅ |  |
 | `ex12_15_totals` | Fit | 4 | 0 | 0 |  | ✅ |  |

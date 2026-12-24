@@ -15,7 +15,7 @@ parametric benchmark models and their wild bootstraps. Most of the book
 plug-in bandwidth, nonparametric tests, semiparametric, IV and panel
 estimators) has no StatsPAI function yet and is not covered.
 
-**Parity with Stata (StatsPAI 1.51.1): 67 of 69 results identical, 2 differ
+**Parity with Stata (StatsPAI 1.62.0): 67 of 69 results identical, 2 differ
 (the CES fit and its residual sum of squares: Stata's `nl` stops at a
 local minimum).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

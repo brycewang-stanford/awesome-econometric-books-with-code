@@ -1,10 +1,10 @@
 id,term,b,se
 sec2_1_sparse,rlasso, .7717848495191612646,0
 sec2_1_sparse,rlasso_post, .7823286276542141815,0
-sec2_1_dense,rlasso,   -.0012822142110773,0
-sec2_1_dense,rlasso_post, -.001282214211077326,0
-sec2_1_sparsedense,rlasso, .1267284975233846922,0
-sec2_1_sparsedense,rlasso_post, .3257498753137502145,0
+sec2_1_dense,rlasso,   -.0055904457500198,0
+sec2_1_dense,rlasso_post, -.005590445750019768,0
+sec2_1_sparsedense,rlasso, .1334038544121604886,0
+sec2_1_sparsedense,rlasso_post,  .386901725157096199,0
 sec2_2_base_test,_scalar, .2852564374049276763,
 sec2_2_cv_base,fold1, .2750045541730073984,0
 sec2_2_cv_base,fold2, .3351994068701167895,0

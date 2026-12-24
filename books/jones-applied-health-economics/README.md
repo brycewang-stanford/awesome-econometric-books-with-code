@@ -8,7 +8,7 @@ The authors' Stata do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 195 of 209 results identical, 12 within 1e-2, 2 differ.**
+**Parity with Stata (StatsPAI 1.62.0): 195 of 209 results identical, 12 within 1e-2, 2 differ.**
 The two differences are a coefficient of the conditional logit that the data do not identify, so
 neither program can estimate it; each one is explained below. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

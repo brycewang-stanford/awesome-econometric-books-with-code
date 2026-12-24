@@ -14,7 +14,7 @@ an estimate, a test or a number with a Stata counterpart is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 102 of 121 compared results agree to 1e-4 (✅), 14 within 1% (⚠️), 5 further apart (❌); every ⚠️ and ❌ has its reason in [parity/PARITY.md](parity/PARITY.md).** The comparisons cover:
+**Parity with Stata (StatsPAI 1.62.0): 103 of 121 compared results agree to 1e-4 (✅), 13 within 1% (⚠️), 5 further apart (❌); every ⚠️ and ❌ has its reason in [parity/PARITY.md](parity/PARITY.md).** The comparisons cover:
 
 - least squares with classical, HC0, HC1, HC3 and clustered standard
   errors, on designs of up to 980 columns, and out-of-sample R²;
@@ -68,7 +68,7 @@ The chapter numbers follow the order of the notebook modules.
 | Ch. | Module | Notebooks | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
 | 1 | PM1 | [Linear regression: overfitting, wage prediction, the gender wage gap](ch01_linear_regression.py) | [ipynb](notebooks/ch01_linear_regression.ipynb) | [do](stata/ch01.do) | 19 ✅ |
-| 2 | PM2 | [Penalized regression, double lasso, heterogeneous effects, convergence](ch02_penalized_regression.py) | [ipynb](notebooks/ch02_penalized_regression.ipynb) | [do](stata/ch02.do) | 17 ✅ · 1 ⚠️ · 1 ❌ |
+| 2 | PM2 | [Penalized regression, double lasso, heterogeneous effects, convergence](ch02_penalized_regression.py) | [ipynb](notebooks/ch02_penalized_regression.ipynb) | [do](stata/ch02.do) | 18 ✅ · 1 ❌ |
 | 3 | PM3 | [Nonlinear ML for wage prediction (least squares and lasso part)](ch03_nonlinear_prediction.py) | [ipynb](notebooks/ch03_nonlinear_prediction.ipynb) | [do](stata/ch03.do) | 6 ✅ |
 | 4 | PM4 | [DML: 401(k), convergence, gun ownership](ch04_dml.py) | [ipynb](notebooks/ch04_dml.ipynb) | [do](stata/ch04.do) | 8 ✅ · 2 ⚠️ · 4 ❌ |
 | 6 | CM1 | [Randomised trials: vaccines, regression adjustment, the Penn bonus experiment](ch06_rct.py) | [ipynb](notebooks/ch06_rct.ipynb) | [do](stata/ch06.do) | 16 ✅ · 2 ⚠️ |

@@ -88,41 +88,41 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex12_1_lb` | Fit | 2 | 9.7e-14 | 0 |  | ✅ |  |
 | `ex12_2_lb` | Fit | 2 | 8.1e-13 | 0 |  | ✅ |  |
-| `ex12_2_ar1` | Fit | 3 | 6.8e-06 | 7.5e-08 | 6146 | ✅ |  |
-| `ex12_2_lbres` | Fit | 8 | 1.9e-07 | 0 |  | ✅ |  |
-| `ex12_3_ar1` | Fit | 3 | 9.0e-08 | 1.2e-07 | 491 | ✅ |  |
-| `ex12_3_lbres` | Fit | 2 | 4.5e-08 | 0 |  | ✅ |  |
-| `ex12_4_ar_ll` | Fit | 20 | 2.9e-14 | 0 |  | ✅ |  |
-| `ex12_4_ar7` | Fit | 9 | 1.0e-05 | 1.1e-05 | 491 | ✅ |  |
-| `ex12_4_ma_ll` | Fit | 9 | 5.5e-14 | 0 |  | ✅ |  |
-| `ex12_5_ma3` | Fit | 5 | 7.1e-05 | 2.1e-05 | 490 | ✅ |  |
+| `ex12_2_ar1` | Fit | 3 | 6.8e-08 | 7.5e-08 | 6146 | ✅ |  |
+| `ex12_2_lbres` | Fit | 8 | 2.8e-11 | 0 |  | ✅ |  |
+| `ex12_3_ar1` | Fit | 3 | 9.0e-08 | 9.6e-08 | 491 | ✅ |  |
+| `ex12_3_lbres` | Fit | 2 | 6.2e-08 | 0 |  | ✅ |  |
+| `ex12_4_ar_ll` | Fit | 20 | 4.9e-15 | 0 |  | ✅ |  |
+| `ex12_4_ar7` | Fit | 9 | 1.4e-07 | 3.2e-05 | 491 | ✅ |  |
+| `ex12_4_ma_ll` | Fit | 9 | 5.6e-14 | 0 |  | ✅ |  |
+| `ex12_5_ma3` | Fit | 5 | 3.6e-05 | 2.1e-05 | 490 | ✅ |  |
 | `ex12_5_ma3_lb` | Fit | 6 | 3.2e-06 | 0 |  | ✅ |  |
-| `ex12_5_ma2` | Fit | 4 | 6.9e-05 | 1.2e-05 | 490 | ✅ |  |
-| `ex12_5_ma2_lb` | Fit | 6 | 8.7e-07 | 0 |  | ✅ |  |
-| `ex12_6_rf_ari` | Fit | 3 | 4.0e-07 | 6.4e-08 | 515 | ✅ |  |
+| `ex12_5_ma2` | Fit | 4 | 1.3e-05 | 1.2e-05 | 490 | ✅ |  |
+| `ex12_5_ma2_lb` | Fit | 6 | 2.2e-06 | 0 |  | ✅ |  |
+| `ex12_6_rf_ari` | Fit | 3 | 5.6e-08 | 6.4e-08 | 515 | ✅ |  |
 | `ex12_6_rf_grid` | Fit | 8 | 9.6e-04 | 0 |  | ⚠️ | multimodal ARMA likelihoods: for ARMA(1,2) and ARMA(2,2) sp.arima (StatsPAI 1.48.0) stops at a higher maximum than Stata's arima (647.689 against 647.663, 649.178 against 648.557); the other six log likelihoods agree |
-| `ex12_6_rf_arma11` | Fit | 4 | 1.5e-06 | 5.2e-06 | 515 | ✅ |  |
-| `ex12_7_cpi_ma2` | Fit | 4 | 8.3e-07 | 1.0e-05 | 130 | ✅ |  |
-| `ex12_7_cpi_lb` | Fit | 2 | 1.4e-07 | 0 |  | ✅ |  |
-| `ex12_7_ip_ar1` | Fit | 3 | 2.3e-07 | 1.4e-07 | 131 | ✅ |  |
+| `ex12_6_rf_arma11` | Fit | 4 | 2.1e-06 | 5.9e-06 | 515 | ✅ |  |
+| `ex12_7_cpi_ma2` | Fit | 4 | 4.4e-07 | 1.0e-05 | 130 | ✅ |  |
+| `ex12_7_cpi_lb` | Fit | 2 | 6.8e-07 | 0 |  | ✅ |  |
+| `ex12_7_ip_ar1` | Fit | 3 | 1.3e-07 | 1.4e-07 | 131 | ✅ |  |
 | `ex12_8_adf` | scalar | 1 | 5.4e-14 |  |  | ✅ |  |
 | `ex12_8_pp` | scalar | 1 | 3.0e-15 |  |  | ✅ |  |
 | `ex12_8_kpss` | scalar | 1 | 7.4e-09 |  |  | ✅ |  |
-| `ex12_8_arima111` | Fit | 3 | 1.6e-06 | 2.2e-06 | 490 | ✅ |  |
-| `ex12_8_forecast` | Fit | 100 | 7.1e-05 | 9.0e-08 |  | ✅ |  |
+| `ex12_8_arima111` | Fit | 3 | 1.1e-06 | 1.6e-06 | 490 | ✅ |  |
+| `ex12_8_forecast` | Fit | 100 | 3.6e-05 | 9.1e-08 |  | ✅ |  |
 | `ex12_9_adf` | Fit | 6 | 1.7e-11 | 0 |  | ✅ |  |
-| `ex12_4_auto_aic` | Fit | 9 | 7.0e-07 | 1.3e-05 | 490 | ✅ |  |
-| `ex12_4_auto_bic` | Fit | 7 | 5.6e-07 | 2.3e-06 | 490 | ✅ |  |
-| `ex12_4_auto_ic` | Fit | 2 | 2.0e-15 | 0 |  | ✅ |  |
-| `ex12_8_bp` | Fit | 2 | 3.7e-06 | 0 |  | ✅ |  |
+| `ex12_4_auto_aic` | Fit | 9 | 4.7e-08 | 1.9e-05 | 490 | ✅ |  |
+| `ex12_4_auto_bic` | Fit | 7 | 8.4e-08 | 2.9e-06 | 490 | ✅ |  |
+| `ex12_4_auto_ic` | Fit | 2 | 2.6e-15 | 0 |  | ✅ |  |
+| `ex12_8_bp` | Fit | 2 | 2.9e-06 | 0 |  | ✅ |  |
 
 ## ch13_ts_models_2
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex13_1_s111` | Fit | 5 | 7.7e-06 | 4.5e-05 | 163 | ✅ |  |
-| `ex13_1_s011` | Fit | 4 | 1.2e-06 | 1.8e-06 | 163 | ✅ |  |
-| `ex13_1_forecast` | Fit | 16 | 2.7e-08 | 4.5e-07 |  | ✅ |  |
+| `ex13_1_s111` | Fit | 5 | 5.6e-07 | 4.2e-06 | 163 | ✅ |  |
+| `ex13_1_s011` | Fit | 4 | 3.2e-07 | 1.1e-06 | 163 | ✅ |  |
+| `ex13_1_forecast` | Fit | 16 | 2.1e-08 | 1.5e-07 |  | ✅ |  |
 | `ex13_2_dw` | scalar | 1 | 1.0e-15 |  |  | ✅ |  |
 | `ex13_3_levels` | EconometricResults | 3 | 6.5e-14 | 8.1e-14 | 881 | ✅ |  |
 | `ex13_3_adf` | scalar | 1 | 3.1e-13 |  |  | ✅ |  |
@@ -131,35 +131,35 @@ relative differences over the terms of the example (constant included).
 | `ex13_4_nw3` | EconometricResults | 3 | 1.3e-13 | 2.2e-14 | 880 | ✅ |  |
 | `ex13_5_ice` | EconometricResults | 4 | 7.5e-15 | 4.1e-14 | 30 | ✅ |  |
 | `ex13_5_dw` | scalar | 1 | 4.3e-16 |  |  | ✅ |  |
-| `ex13_5_ice_ar1` | Fit | 6 | 5.2e-06 | 1.6e-06 | 30 | ✅ |  |
-| `ex13_5_ice_ma1` | Fit | 6 | 4.3e-06 | 6.7e-07 | 30 | ✅ |  |
+| `ex13_5_ice_ar1` | Fit | 6 | 4.7e-06 | 1.6e-06 | 30 | ✅ |  |
+| `ex13_5_ice_ma1` | Fit | 6 | 9.5e-08 | 7.9e-07 | 30 | ✅ |  |
 | `ex13_6_var_cpi` | Fit | 3 | 6.7e-15 | 3.8e-14 | 130 | ✅ |  |
 | `ex13_6_var_ip` | Fit | 3 | 1.4e-14 | 3.8e-14 | 130 | ✅ |  |
 | `ex13_7_tb_nw0` | EconometricResults | 2 | 8.3e-12 | 1.4e-15 | 490 | ✅ |  |
-| `ex13_8_unemp` | Fit | 5 | 1.7e-05 | 3.3e-05 | 204 | ✅ |  |
+| `ex13_8_unemp` | Fit | 5 | 2.1e-06 | 1.2e-05 | 204 | ✅ |  |
 | `ex13_9_var_r` | Fit | 4 | 9.6e-16 | 4.1e-16 | 234 | ✅ |  |
 | `ex13_9_var_y` | Fit | 4 | 4.1e-14 | 7.1e-14 | 234 | ✅ |  |
 | `ex13_9_var_pi` | Fit | 4 | 2.4e-15 | 8.3e-16 | 234 | ✅ |  |
-| `ex13_3_auto_aic` | Fit | 4 | 4.2e-07 | 1.0e-07 | 880 | ✅ |  |
-| `ex13_3_auto_ic` | Fit | 3 | 9.8e-16 | 0 |  | ✅ |  |
+| `ex13_3_auto_aic` | Fit | 4 | 2.7e-07 | 9.0e-08 | 880 | ✅ |  |
+| `ex13_3_auto_ic` | Fit | 3 | 3.9e-16 | 0 |  | ✅ |  |
 | `ex13_6_mq` | Fit | 10 | 4.8e-16 | 0 |  | ✅ |  |
-| `ex13_19_arfima` | Fit | 3 | 1.8e-08 | 1.5e-06 | 491 | ✅ |  |
-| `ex13_19_arfima_cpi` | Fit | 3 | 9.1e-08 | 1.9e-06 | 490 | ✅ |  |
+| `ex13_19_arfima` | Fit | 3 | 2.9e-08 | 1.4e-06 | 491 | ✅ |  |
+| `ex13_19_arfima_cpi` | Fit | 3 | 1.1e-07 | 9.6e-07 | 490 | ✅ |  |
 
 ## ch14_garch
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex14_1_bmw_norm` | Fit | 5 | 1.7e-05 | 1.3e-05 | 6146 | ✅ |  |
-| `ex14_1_bmw_t` | Fit | 6 | 4.0e-05 | 7.9e-05 | 6146 | ✅ |  |
+| `ex14_1_bmw_norm` | Fit | 5 | 1.7e-05 | 1.4e-05 | 6146 | ✅ |  |
+| `ex14_1_bmw_t` | Fit | 6 | 4.0e-05 | 2.6e-05 | 6146 | ✅ |  |
 | `ex14_2_np_lm` | EconometricResults | 3 | 3.4e-15 | 5.6e-16 | 61 | ✅ |  |
-| `ex14_2_np_ma1` | Fit | 5 | 2.2e-07 | 3.7e-08 | 61 | ✅ |  |
+| `ex14_2_np_ma1` | Fit | 5 | 7.5e-09 | 2.5e-08 | 61 | ✅ |  |
 | `ex14_3_tbill` | Fit | 5 | 2.7e+02 | 2.6e+01 | 236 | ❌ | StatsPAI difference: Stata's maximum (log likelihood -219.846) has alpha + beta = 1.245 and a negative omega, outside the region alpha + beta < 1 that sp.garch (like rugarch) enforces; sp.garch stops on the boundary alpha + beta = 1 (log likelihood -224.857) with standard errors of alpha and beta of 3e-12, and no warning |
-| `ex14_4_gpro` | Fit | 5 | 1.2e-05 | 4.9e-05 | 148 | ✅ |  |
-| `ex14_5_sp500` | Fit | 6 | 8.4e-05 | 9.3e-05 | 506 | ✅ |  |
+| `ex14_4_gpro` | Fit | 5 | 1.2e-05 | 3.7e-06 | 148 | ✅ |  |
+| `ex14_5_sp500` | Fit | 6 | 8.4e-05 | 8.8e-05 | 506 | ✅ |  |
 | `ex14_6_irates` | Fit | 6 | 1.5e+00 | 5.4e-01 | 530 | ❌ | StatsPAI difference: Stata's maximum (log likelihood 630.916) has alpha + beta = 1.065; sp.garch stops on the boundary alpha + beta = 1 (log likelihood 630.599) with standard errors of alpha and beta of 2e-12, and no warning |
 | `ex14_1_bmw_fitdistr` | Fit | 3 | 2.3e-06 | 2.1e-06 | 6146 | ✅ |  |
-| `ex14_2_np_auto` | Fit | 2 | 5.0e-08 | 2.1e-07 | 61 | ✅ |  |
+| `ex14_2_np_auto` | Fit | 2 | 2.0e-08 | 2.1e-07 | 61 | ✅ |  |
 | `ex14_7_mq` | Fit | 5 | 1.6e-15 | 0 |  | ✅ |  |
 
 ## ch15_cointegration
@@ -213,7 +213,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex19_1_var` | Fit | 5 | 1.8e-16 | 0 |  | ✅ |  |
-| `ex19_2_garch_t` | Fit | 5 | 3.4e-05 | 9.2e-06 | 1000 | ✅ |  |
+| `ex19_2_garch_t` | Fit | 5 | 3.4e-05 | 1.1e-05 | 1000 | ✅ |  |
 | `ex19_3_fitdistr` | Fit | 3 | 1.0e-06 | 1.4e-06 | 1000 | ✅ |  |
 | `ex19_3_var_t` | Fit | 2 | 5.4e-07 | 0 |  | ✅ |  |
 

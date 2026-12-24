@@ -10,7 +10,7 @@ and his own Matlab code for mixed logit by maximum simulated likelihood
 are re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 37 of 41 results identical, 2 within 1e-2, 2 differ
+**Parity with Stata (StatsPAI 1.62.0): 37 of 41 results identical, 2 within 1e-2, 2 differ
 (both in the multinomial probit, where Stata's simulation-based `cmmprobit`
 does not converge; not a StatsPAI difference).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).

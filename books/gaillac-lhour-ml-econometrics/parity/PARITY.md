@@ -18,18 +18,18 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex2_1_ridge_m4` | Fit | 11 | 4.7e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_m3` | Fit | 11 | 4.9e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_m2` | Fit | 11 | 4.9e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_m1` | Fit | 11 | 4.9e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_0` | Fit | 11 | 4.7e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_1` | Fit | 11 | 5.5e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_2` | Fit | 11 | 1.1e-13 | 0 |  | ✅ |  |
-| `ex2_1_ridge_3` | Fit | 11 | 1.7e-14 | 0 |  | ✅ |  |
-| `ex2_1_ridge_4` | Fit | 11 | 3.5e-13 | 0 |  | ✅ |  |
-| `ex2_1_ridge_5` | Fit | 11 | 3.9e-14 | 0 |  | ✅ |  |
-| `ex2_2_ols` | Fit | 10 | 1.0e-13 | 1.7e-14 | 1000 | ✅ |  |
-| `ex2_2_sv` | Fit | 10 | 1.9e-15 | 0 |  | ✅ |  |
+| `ex2_1_ridge_m4` | Fit | 11 | 3.9e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_m3` | Fit | 11 | 4.0e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_m2` | Fit | 11 | 4.1e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_m1` | Fit | 11 | 3.7e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_0` | Fit | 11 | 3.6e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_1` | Fit | 11 | 4.2e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_2` | Fit | 11 | 1.5e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_3` | Fit | 11 | 1.0e-14 | 0 |  | ✅ |  |
+| `ex2_1_ridge_4` | Fit | 11 | 2.0e-13 | 0 |  | ✅ |  |
+| `ex2_1_ridge_5` | Fit | 11 | 3.2e-14 | 0 |  | ✅ |  |
+| `ex2_2_ols` | Fit | 10 | 1.2e-13 | 1.7e-14 | 1000 | ✅ |  |
+| `ex2_2_sv` | Fit | 10 | 2.0e-15 | 0 |  | ✅ |  |
 
 ## ch04_variable_selection
 
@@ -56,14 +56,14 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex6_1_ols` | Fit | 1 | 9.0e-15 | 4.2e-15 | 1604 | ✅ |  |
 | `ex6_1_2sls3` | Fit | 1 | 1.6e-13 | 1.0e-12 | 1604 | ✅ |  |
-| `ex6_1_liml3` | Fit | 1 | 1.4e-11 | 3.7e-11 | 1604 | ✅ |  |
-| `ex6_1_fuller3` | Fit | 1 | 6.3e-11 | 9.9e-12 | 1604 | ✅ |  |
+| `ex6_1_liml3` | Fit | 1 | 1.3e-11 | 3.7e-11 | 1604 | ✅ |  |
+| `ex6_1_fuller3` | Fit | 1 | 6.5e-11 | 1.1e-11 | 1604 | ✅ |  |
 | `ex6_1_2sls66` | Fit | 1 | 2.1e-12 | 2.4e-13 | 1604 | ✅ |  |
 | `ex6_1_liml66` | Fit | 1 | 2.1e-09 | 4.5e-09 | 1604 | ✅ |  |
-| `ex6_1_fuller66` | Fit | 1 | 5.9e-11 | 1.4e-12 | 1604 | ✅ |  |
+| `ex6_1_fuller66` | Fit | 1 | 5.6e-11 | 1.4e-12 | 1604 | ✅ |  |
 | `ex6_1_rlassoiv` | Fit | 1 | 7.4e-15 | 1.1e-15 |  | ✅ |  |
 | `ex6_2_2sls3` | Fit | 1 | 3.3e-11 | 1.1e-07 | 302855 | ✅ |  |
-| `ex6_2_2sls_all` | Fit | 1 | 8.8e-13 | 1.1e-10 | 302855 | ✅ |  |
+| `ex6_2_2sls_all` | Fit | 1 | 1.1e-12 | 2.6e-11 | 302855 | ✅ |  |
 | `ex6_3_ols_baseline` | Fit | 1 | 4.4e-15 | 3.4e-15 | 2217 | ✅ |  |
 | `ex6_3_2sls_baseline` | Fit | 1 | 4.2e-14 | 3.3e-14 | 2217 | ✅ |  |
 | `ex6_3_rlassoiv_baseline` | Fit | 1 | 1.2e-15 | 3.4e-15 |  | ✅ |  |
@@ -84,8 +84,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_1_lasso_treated` | Fit | 3 | 1.8e-11 | 0 |  | ✅ |  |
-| `ex8_1_lasso_untreated` | Fit | 3 | 1.6e-15 | 0 |  | ✅ |  |
+| `ex8_1_lasso_treated` | Fit | 3 | 1.6e-15 | 0 |  | ✅ |  |
+| `ex8_1_lasso_untreated` | Fit | 3 | 1.9e-15 | 0 |  | ✅ |  |
 | `ex8_2_ols_female` | Fit | 1 | 7.0e-15 | 5.1e-16 | 6102 | ✅ |  |
 | `ex8_2_iv_female` | Fit | 1 | 2.7e-14 | 6.1e-14 | 6102 | ✅ |  |
 | `ex8_2_ols_male` | Fit | 1 | 1.1e-14 | 5.3e-15 | 5102 | ✅ |  |

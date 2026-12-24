@@ -187,16 +187,16 @@ relative differences over the terms of the example (constant included).
 | `sec10_4_col2_fit` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `sec10_4_col3` | PanelResults | 7 | 9.8e-14 | 1.6e-14 | 336 | ✅ |  |
 | `sec10_4_col3_years` | Fit | 3 | 9.7e-15 | 0 |  | ✅ |  |
-| `sec10_4_col3_fit` | Fit | 1 | 0 | 0 |  | ✅ |  |
+| `sec10_4_col3_fit` | Fit | 1 | 1.2e-16 | 0 |  | ✅ |  |
 | `sec10_4_col4` | PanelResults | 14 | 1.3e-13 | 5.9e-12 | 335 | ✅ |  |
 | `sec10_4_col4_years` | Fit | 3 | 2.5e-12 | 0 |  | ✅ |  |
 | `sec10_4_col4_age` | Fit | 3 | 4.2e-14 | 0 |  | ✅ |  |
 | `sec10_4_col4_econ` | Fit | 3 | 1.6e-13 | 0 |  | ✅ |  |
-| `sec10_4_col4_fit` | Fit | 1 | 0 | 0 |  | ✅ |  |
+| `sec10_4_col4_fit` | Fit | 1 | 1.2e-16 | 0 |  | ✅ |  |
 | `sec10_4_col5` | PanelResults | 12 | 4.5e-14 | 2.4e-14 | 335 | ✅ |  |
 | `sec10_4_col5_years` | Fit | 3 | 1.7e-14 | 0 |  | ✅ |  |
 | `sec10_4_col5_age` | Fit | 3 | 3.2e-16 | 0 |  | ✅ |  |
-| `sec10_4_col5_fit` | Fit | 1 | 0 | 0 |  | ✅ |  |
+| `sec10_4_col5_fit` | Fit | 1 | 1.2e-16 | 0 |  | ✅ |  |
 | `sec10_4_col6` | PanelResults | 12 | 5.3e-13 | 4.7e-12 | 335 | ✅ |  |
 | `sec10_4_col6_years` | Fit | 3 | 1.4e-12 | 0 |  | ✅ |  |
 | `sec10_4_col6_econ` | Fit | 3 | 1.1e-12 | 0 |  | ✅ |  |

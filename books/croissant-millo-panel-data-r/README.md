@@ -14,7 +14,7 @@ produces an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 135 of 138 results identical,
+**Parity with Stata (StatsPAI 1.62.0): 135 of 138 results identical,
 and 3 that differ, each explained in the report.** None of the three is a
 wrong number from StatsPAI. Compared: coefficients, standard errors, N,
 variance components (Swamy–Arora, Amemiya, Nerlove, one-way and

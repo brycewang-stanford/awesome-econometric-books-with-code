@@ -10,7 +10,7 @@ release. Here each chapter's examples are redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against the author's Stata code, run in Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 180 of 226 results match exactly (✅), 5 ⚠️, 16 ❌, 25 Monte Carlo 🎲.** Every ⚠️/❌ has a note in the report. The ❌ are: synthetic-control weights from a different local optimum (Chapter 4); non-unique quantile regressions, and Firpo QTEs where `ivqte` shifts its weights (Chapter 8); the near-singular 420-control regression, and Chapter 9's double-selection picks among almost collinear controls, which remain open. The ⚠️ are rounding at a stored macro, zeros in exact arithmetic and one non-unique quantile. Compared: coefficients, standard
+**Parity with Stata (StatsPAI 1.62.0): 180 of 226 results match exactly (✅), 5 ⚠️, 16 ❌, 25 Monte Carlo 🎲.** Every ⚠️/❌ has a note in the report. The ❌ are: synthetic-control weights from a different local optimum (Chapter 4); non-unique quantile regressions, and Firpo QTEs where `ivqte` shifts its weights (Chapter 8); the near-singular 420-control regression, and Chapter 9's double-selection picks among almost collinear controls, which remain open. The ⚠️ are rounding at a stored macro, zeros in exact arithmetic and one non-unique quantile. Compared: coefficients, standard
 errors and N of every regression; matching estimates, balance tables and
 trimming rules; permutation and bootstrap p-values; event-study
 coefficients of five estimators; synthetic-control weights; RD point

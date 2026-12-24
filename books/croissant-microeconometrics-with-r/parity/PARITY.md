@@ -188,7 +188,7 @@ relative differences over the terms of the example (constant included).
 | `sec7_3_gmm` | Fit | 3 | 5.2e-14 | 0 |  | ✅ |  |
 | `sec7_3_iv` | EconometricResults | 6 | 4.0e-13 | 5.1e-15 | 52 | ✅ |  |
 | `sec7_3_iv_diag` | Fit | 3 | 7.6e-15 | 0 |  | ✅ |  |
-| `sec7_3_3sls` | SURResult | 13 | 3.2e-11 | 2.1e-12 | 20 | ✅ |  |
+| `sec7_3_3sls` | SURResult | 13 | 2.4e-11 | 2.2e-12 | 20 | ✅ |  |
 | `sec7_4_twins_ols` | EconometricResults | 4 | 4.7e-13 | 7.4e-14 | 428 | ✅ |  |
 | `sec7_4_lsdv` | PanelResults | 1 | 1.4e-15 | 2.0e-15 | 428 | ✅ |  |
 | `sec7_4_within` | EconometricResults | 1 | 7.1e-16 | 6.5e-16 | 428 | ✅ |  |
@@ -271,21 +271,21 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec11_2_ols` | EconometricResults | 13 | 6.5e-14 | 6.2e-15 | 2384 | ✅ |  |
-| `sec11_2_ml` | LimitedDepResult | 13 | 2.9e-11 | 5.2e-11 | 2384 | ✅ |  |
+| `sec11_2_ml` | CensoredRegResult | 13 | 2.9e-11 | 5.2e-11 | 2384 | ✅ |  |
 | `sec11_2_ml_sigma` | Fit | 1 | 4.6e-11 | 0 |  | ✅ |  |
 | `sec11_2_cmtest` | Fit | 6 | 3.4e-09 | 0 |  | ✅ |  |
 | `sec11_2_twostep` | Fit | 14 | 4.3e-09 | 4.9e-09 | 2384 | ✅ |  |
 | `sec11_2_moments` | Fit | 2 | 1.7e-16 | 0 |  | ✅ |  |
 | `sec11_2_food_share` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `sec11_2_food` | LimitedDepResult | 4 | 1.9e-10 | 3.6e-10 | 2801 | ✅ |  |
+| `sec11_2_food` | CensoredRegResult | 4 | 1.9e-10 | 3.6e-10 | 2801 | ✅ |  |
 | `sec11_2_food_sigma` | Fit | 1 | 3.6e-10 | 0 |  | ✅ |  |
-| `sec11_2_portfolio` | LimitedDepResult | 9 | 1.2e-07 | 2.7e-07 | 9280 | ✅ |  |
+| `sec11_2_portfolio` | CensoredRegResult | 9 | 1.2e-07 | 2.7e-07 | 9280 | ✅ |  |
 | `sec11_2_portfolio_sigma` | Fit | 1 | 2.6e-07 | 0 |  | ✅ |  |
 | `sec11_2_portfolio_het` | Fit | 15 | 1.0e-06 | 0 |  | ✅ |  |
 | `sec11_2_portfolio_het_se` | Fit | 14 | 1.0e-06 | 5.9e-07 | 9280 | ✅ |  |
-| `sec11_3_gh` | LimitedDepResult | 5 | 1.3e-07 | 1.8e-07 | 194 | ✅ |  |
-| `sec11_3_short` | LimitedDepResult | 5 | 3.1e-11 | 2.6e-09 | 194 | ✅ |  |
-| `sec11_3_full` | LimitedDepResult | 7 | 1.8e-09 | 4.9e-09 | 194 | ✅ |  |
+| `sec11_3_gh` | CensoredRegResult | 5 | 1.3e-07 | 1.8e-07 | 194 | ✅ |  |
+| `sec11_3_short` | CensoredRegResult | 5 | 3.1e-11 | 2.6e-09 | 194 | ✅ |  |
+| `sec11_3_full` | CensoredRegResult | 7 | 1.8e-09 | 4.9e-09 | 194 | ✅ |  |
 | `sec11_3_endog` | Fit | 3 | 2.6e-07 | 0 |  | ✅ |  |
 | `sec11_3_tests` | Fit | 2 | 4.7e-09 | 0 |  | ✅ |  |
 | `sec11_4_probit` | EconometricResults | 17 | 2.9e-10 | 2.5e-11 | 68357 | ✅ |  |
@@ -356,7 +356,7 @@ relative differences over the terms of the example (constant included).
 | `sec13_3_weib_ph` | Fit | 5 | 3.1e-10 | 0 |  | ✅ |  |
 | `sec13_3_cox` | CoxResult | 3 | 5.4e-11 | 6.7e-14 | 2124 | ✅ |  |
 | `sec13_4_gamma_weibull` | EconometricResults | 6 | 6.6e-07 | 5.5e-07 | 2124 | ✅ |  |
-| `sec13_6_kak_ln` | LimitedDepResult | 11 | 1.0e-10 | 1.2e-10 | 1827 | ✅ |  |
+| `sec13_6_kak_ln` | CensoredRegResult | 11 | 1.0e-10 | 1.2e-10 | 1827 | ✅ |  |
 
 ## ch14_rum
 

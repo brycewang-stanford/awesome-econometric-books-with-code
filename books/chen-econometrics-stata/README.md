@@ -7,7 +7,7 @@ author's do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 306 of 326 results identical, 7 within 1e-2, 13 differ (each one explained below; 11 of them are Chapter 18's synthetic control, where Stata's `synth, nested` stops at a worse optimum).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 306 of 326 results identical, 7 within 1e-2, 13 differ (each one explained below; 11 of them are Chapter 18's synthetic control, where Stata's `synth, nested` stops at a worse optimum).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied

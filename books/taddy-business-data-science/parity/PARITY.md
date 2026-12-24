@@ -32,10 +32,10 @@ relative differences over the terms of the example (constant included).
 | `sec2_2_oos` | Fit | 4 | 1.5e-09 | 0 |  | ✅ |  |
 | `sec2_3_ozone` | EconometricResults | 6 | 2.9e-15 | 1.9e-15 | 111 | ✅ |  |
 | `sec2_3_ozone_hc3` | EconometricResults | 6 | 2.9e-15 | 8.0e-14 | 111 | ✅ |  |
-| `sec2_4_air` | EconometricResults | 13 | 7.4e-13 | 3.8e-13 | 144 | ✅ |  |
-| `sec2_4_air_acf` | Fit | 20 | 2.9e-13 | 0 |  | ✅ |  |
-| `sec2_4_air_ar` | EconometricResults | 14 | 1.2e-10 | 6.7e-14 | 143 | ✅ |  |
-| `sec2_4_air_ar_acf` | Fit | 20 | 3.8e-11 | 0 |  | ✅ |  |
+| `sec2_4_air` | EconometricResults | 13 | 6.2e-13 | 3.8e-13 | 144 | ✅ |  |
+| `sec2_4_air_acf` | Fit | 20 | 8.0e-14 | 0 |  | ✅ |  |
+| `sec2_4_air_ar` | EconometricResults | 14 | 3.9e-12 | 6.2e-14 | 143 | ✅ |  |
+| `sec2_4_air_ar_acf` | Fit | 20 | 1.3e-12 | 0 |  | ✅ |  |
 | `sec2_4_dja` | EconometricResults | 2 | 2.6e-13 | 3.9e-14 | 1978 | ✅ |  |
 | `sec2_4_returns` | EconometricResults | 2 | 2.1e-14 | 5.4e-14 | 1977 | ✅ |  |
 | `sec2_5_pickup` | EconometricResults | 5 | 1.2e-13 | 2.9e-12 | 46 | ✅ |  |
@@ -106,7 +106,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_1_logit` | EconometricResults | 6 | 4.0e-05 | 1.8e-05 | 23107 | ✅ |  |
 | `sec5_1_pdiff` | Fit | 4 | 2.2e-05 | 1.5e-05 |  | ✅ |  |
 | `sec5_1_stage1` | EconometricResults | 4 | 1.5e-13 | 1.9e-14 | 23107 | ✅ |  |
-| `sec5_1_stage2` | EconometricResults | 4 | 1.5e-13 | 4.2e-14 | 23107 | ✅ |  |
+| `sec5_1_stage2` | EconometricResults | 4 | 1.5e-13 | 4.1e-14 | 23107 | ✅ |  |
 | `sec5_1_iv` | EconometricResults | 4 | 2.0e-13 | 9.7e-14 | 23107 | ✅ |  |
 | `sec5_1_iv_hc0` | EconometricResults | 4 | 2.0e-13 | 9.1e-13 | 23107 | ✅ |  |
 | `sec5_1_iv_cl` | EconometricResults | 4 | 2.0e-13 | 2.6e-13 | 23107 | ✅ |  |
@@ -133,20 +133,20 @@ relative differences over the terms of the example (constant included).
 | `sec6_1_resid` | EconometricResults | 2 | 7.2e-15 | 8.2e-15 | 28947 | ✅ |  |
 | `sec6_1_resid2` | EconometricResults | 3 | 6.1e-13 | 3.0e-13 | 28947 | ✅ |  |
 | `sec6_1_resid3` | EconometricResults | 1 | 3.8e-15 | 3.8e-15 | 28947 | ✅ |  |
-| `sec6_2_orig` | Fit | 1 | 8.5e-14 | 1.5e-14 | 624 | ✅ |  |
-| `sec6_2_tech` | Fit | 1 | 1.5e-13 | 1.4e-14 | 624 | ✅ |  |
+| `sec6_2_orig` | Fit | 1 | 8.6e-14 | 1.4e-14 | 624 | ✅ |  |
+| `sec6_2_tech` | Fit | 1 | 1.5e-13 | 1.3e-14 | 624 | ✅ |  |
 | `sec6_2_interact` | Fit | 1 | 1.8e-11 | 5.5e-12 | 624 | ✅ |  |
 | `sec6_2_naive` | Fit | 5 | 8.8e-07 | 0 |  | ✅ |  |
 | `sec6_2_treat` | Fit | 5 | 1.7e-07 | 0 |  | ✅ |  |
 | `sec6_2_dres` | EconometricResults | 2 | 9.0e-06 | 7.0e-08 | 624 | ✅ |  |
 | `sec6_2_ddhat` | EconometricResults | 3 | 2.3e-05 | 7.1e-08 | 624 | ✅ |  |
 | `sec6_2_causal` | Fit | 5 | 1.7e-05 | 0 |  | ✅ |  |
-| `sec6_2_dml` | Fit | 1 | 2.2e-11 | 4.1e-12 | 624 | ✅ |  |
+| `sec6_2_dml` | Fit | 1 | 5.6e-14 | 1.6e-14 | 624 | ✅ |  |
 | `sec6_3_hte` | Fit | 5 | 4.8e-02 | 0 |  | ❌ | The cross-validation curve is flat at its minimum: StatsPAI's CV errors at the 82nd and 83rd penalties (0.0022441, 0.0021421) differ by 2.4e-8, less than the 2e-6 by which the fold fits of the two programs differ, so StatsPAI picks the 82nd and Stata the 83rd. lambda_1se is identical and the CV error at the minimum agrees to 2.2e-6; at Stata's penalty StatsPAI's average effect is 0.0561512 (Stata 0.0561544, 5.8e-5). A tie between neighbouring penalties, not a StatsPAI error. |
 | `sec6_4_marg` | EconometricResults | 2 | 7.3e-15 | 4.0e-15 | 5000 | ✅ |  |
 | `sec6_4_fe` | Fit | 2 | 5.3e-14 | 0 |  | ✅ |  |
 | `sec6_4_naive` | Fit | 5 | 3.5e-05 | 0 |  | ✅ |  |
-| `sec6_4_dml` | Fit | 1 | 1.1e-05 | 1.4e-05 | 5000 | ✅ |  |
+| `sec6_4_dml` | Fit | 1 | 1.7e-05 | 5.4e-06 | 5000 | ✅ |  |
 | `sec6_5_basque` | Fit | 9 | 3.6e-05 | 0 |  | ✅ |  |
 | `sec6_5_placebo` | Fit | 17 | 6.1e-01 | 0 |  | ❌ | 16 of the 17 regions agree to 5e-5. Madrid (r14) differs: in one leave-one-out training set Stata's lasso stops at the 67th of the 87 penalties (also with dtolerance(1e-13)), so cvlam has no CV error below that penalty and picks the 64th, a local minimum (CV error 0.0055121; StatsPAI 0.0055120 there, and the same gap, -0.86268). StatsPAI fits all 87 penalties, and its CV error keeps falling to the end of the path (0.0027725), so its gap is -1.3899. Not a StatsPAI error. |
 

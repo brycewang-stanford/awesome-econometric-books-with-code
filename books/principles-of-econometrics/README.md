@@ -10,7 +10,7 @@ manual has code is re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 1,039 of 1,049 results identical, 9 within 1e-2, 1 differs.** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.62.0): 1,039 of 1,049 results identical, 9 within 1e-2, 1 differs.** Compared: coefficients, standard errors,
 N, test statistics, `lincom`/`nlcom`/`margins` results, summary statistics,
 unit-root and cointegration statistics, VAR impulse responses and the
 summaries of the Monte Carlo experiments. Full report:

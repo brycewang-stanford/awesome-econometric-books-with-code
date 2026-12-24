@@ -144,8 +144,8 @@ relative differences over the terms of the example (constant included).
 | `ex7_1` | EconometricResults | 5 | 3.8e-15 | 2.2e-15 | 526 | ✅ |  |
 | `ex7_6` | EconometricResults | 9 | 6.4e-14 | 4.2e-13 | 526 | ✅ |  |
 | `ex7_1_boolean` | EconometricResults | 5 | 3.8e-15 | 2.2e-15 | 526 | ✅ |  |
-| `sec7_1_categorical` | EconometricResults | 9 | 7.4e-14 | 2.9e-14 | 534 | ✅ |  |
-| `sec7_1_newref` | EconometricResults | 9 | 4.0e-13 | 2.9e-14 | 534 | ✅ |  |
+| `sec7_1_categorical` | EconometricResults | 9 | 8.5e-14 | 2.9e-14 | 534 | ✅ |  |
+| `sec7_1_newref` | EconometricResults | 9 | 9.8e-14 | 2.9e-14 | 534 | ✅ |  |
 | `ex7_8` | EconometricResults | 10 | 2.6e-12 | 1.6e-14 | 136 | ✅ |  |
 | `sec7_3_interact` | EconometricResults | 8 | 1.2e-13 | 2.0e-13 | 366 | ✅ |  |
 | `sec7_3_ftest` | scalar | 1 | 2.2e-14 |  |  | ✅ |  |
@@ -253,8 +253,8 @@ relative differences over the terms of the example (constant included).
 | `ex13_2` | EconometricResults | 9 | 3.0e-13 | 3.5e-14 | 1084 | ✅ |  |
 | `ex13_3_78` | EconometricResults | 2 | 7.7e-16 | 1.9e-16 | 179 | ✅ |  |
 | `ex13_3_81` | EconometricResults | 2 | 5.9e-16 | 0 | 142 | ✅ |  |
-| `ex13_3_joint` | EconometricResults | 4 | 2.5e-15 | 3.3e-16 | 321 | ✅ |  |
-| `ex13_3_did` | EconometricResults | 4 | 1.6e-14 | 1.2e-15 | 321 | ✅ |  |
+| `ex13_3_joint` | EconometricResults | 4 | 2.1e-15 | 3.3e-16 | 321 | ✅ |  |
+| `ex13_3_did` | EconometricResults | 4 | 1.7e-14 | 1.1e-15 | 321 | ✅ |  |
 | `ex13_3_didC` | EconometricResults | 11 | 1.1e-12 | 1.9e-13 | 321 | ✅ |  |
 | `sec13_1_fd_manual` | EconometricResults | 2 | 2.0e-16 | 0 | 46 | ✅ |  |
 | `sec13_1_fd` | PanelResults | 2 | 2.3e-16 | 0 | 46 | ✅ |  |
@@ -271,7 +271,7 @@ relative differences over the terms of the example (constant included).
 | `sec14_3_we` | PanelResults | 16 | 3.6e-13 | 2.2e-14 | 4360 | ✅ |  |
 | `sec14_3_cre` | PanelResults | 20 | 7.6e-11 | 2.0e-12 | 4360 | ✅ |  |
 | `sec14_3_re` | PanelResults | 18 | 1.4e-10 | 2.7e-12 | 4360 | ✅ |  |
-| `sec14_3_dum_coef` | Fit | 2 | 2.4e-13 | 0 |  | ✅ |  |
+| `sec14_3_dum_coef` | Fit | 2 | 9.4e-12 | 0 |  | ✅ |  |
 | `sec14_5_cre2` | PanelResults | 8 | 1.8e-11 | 8.5e-13 | 4360 | ✅ |  |
 
 ## ch15_instrumental_variables
@@ -299,10 +299,10 @@ relative differences over the terms of the example (constant included).
 | `ex16_5_iv1` | Fit | 6 | 1.3e-14 | 5.9e-14 | 428 | ✅ |  |
 | `ex16_5_iv2` | Fit | 5 | 1.5e-13 | 1.9e-13 | 428 | ✅ |  |
 | `ex16_5_cor` | Fit | 1 | 7.9e-15 | 0 |  | ✅ |  |
-| `ex16_5_3sls_hours` | Fit | 6 | 2.7e-11 | 2.5e-13 | 428 | ✅ |  |
-| `ex16_5_3sls_wage` | Fit | 5 | 1.7e-12 | 4.1e-13 | 428 | ✅ |  |
-| `ex16_5_3sls_dfk_hours` | Fit | 6 | 1.7e-11 | 1.7e-13 | 428 | ✅ |  |
-| `ex16_5_3sls_dfk_wage` | Fit | 5 | 3.9e-12 | 1.7e-13 | 428 | ✅ |  |
+| `ex16_5_3sls_hours` | Fit | 6 | 1.1e-12 | 5.2e-13 | 428 | ✅ |  |
+| `ex16_5_3sls_wage` | Fit | 5 | 1.3e-12 | 3.4e-13 | 428 | ✅ |  |
+| `ex16_5_3sls_dfk_hours` | Fit | 6 | 2.0e-11 | 4.9e-13 | 428 | ✅ |  |
+| `ex16_5_3sls_dfk_wage` | Fit | 5 | 1.6e-12 | 1.1e-13 | 428 | ✅ |  |
 
 ## ch17_limited_dependent
 

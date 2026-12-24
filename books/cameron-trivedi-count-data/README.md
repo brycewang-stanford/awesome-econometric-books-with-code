@@ -10,7 +10,7 @@ The authors' Stata programs, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 307 of 311 results identical, 3 within 1e-2, 1 within Monte Carlo error (each difference explained).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.62.0): 307 of 311 results identical, 3 within 1e-2, 1 within Monte Carlo error (each difference explained).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

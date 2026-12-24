@@ -142,7 +142,7 @@ relative differences over the terms of the example (constant included).
 | `sec5_4_transform` | EconometricResults | 5 | 1.8e-12 | 8.2e-15 | 118 | ✅ |  |
 | `sec5_4_transform_durbinalt` | Fit | 2 | 3.7e-13 | 0 |  | ✅ |  |
 | `sec5_4_nl` | Fit | 4 | 2.4e-06 | 3.8e-06 | 118 | ✅ |  |
-| `sec5_4_liml` | Fit | 3 | 4.0e-12 | 1.5e-12 | 119 | ✅ |  |
+| `sec5_4_liml` | Fit | 3 | 2.6e-12 | 9.2e-13 | 119 | ✅ |  |
 | `sec5_4_gmm_hac` | Fit | 3 | 6.3e-13 | 1.4e-13 | 119 | ✅ |  |
 
 ## ch06_univariate_models
@@ -159,32 +159,32 @@ relative differences over the terms of the example (constant included).
 | `sec6_3_ma1` | Fit | 40 | 1.8e-06 | 0 |  | ✅ |  |
 | `sec6_3_ma2` | Fit | 40 | 1.4e-06 | 0 |  | ✅ |  |
 | `sec6_3_arma11` | Fit | 40 | 7.2e-05 | 0 |  | ✅ |  |
-| `sec6_4_arma12` | Fit | 5 | 1.4e-06 | 1.0e-06 | 260 | ✅ |  |
-| `sec6_4_arma11` | Fit | 4 | 1.9e-07 | 5.9e-07 | 260 | ✅ |  |
-| `sec6_4_ar1` | Fit | 3 | 1.1e-07 | 6.9e-08 | 260 | ✅ |  |
-| `sec6_4_ma2` | Fit | 4 | 3.6e-07 | 5.9e-07 | 260 | ✅ |  |
-| `sec6_4_ar2` | Fit | 4 | 5.6e-07 | 4.7e-07 | 260 | ✅ |  |
-| `sec6_4_ma3` | Fit | 5 | 2.2e-07 | 3.4e-07 | 260 | ✅ |  |
-| `sec6_4_arma12_ic` | Fit | 3 | 3.3e-15 | 0 |  | ✅ |  |
-| `sec6_4_arma11_ic` | Fit | 3 | 2.8e-15 | 0 |  | ✅ |  |
-| `sec6_4_arma12_annual` | scalar | 1 | 2.0e-07 |  |  | ✅ |  |
-| `sec6_4_psi` | Fit | 8 | 8.0e-07 | 0 |  | ✅ |  |
-| `sec6_4_wntestq` | Fit | 2 | 4.2e-08 | 0 |  | ✅ |  |
-| `sec6_4_wntestb` | Fit | 2 | 7.7e-07 | 0 |  | ✅ |  |
-| `sec6_4_arxb` | Fit | 21 | 7.9e-07 | 0 |  | ✅ |  |
-| `sec6_4_arst` | Fit | 21 | 1.2e-09 | 0 |  | ✅ |  |
-| `sec6_4_ardy` | Fit | 21 | 1.1e-07 | 0 |  | ✅ |  |
-| `sec6_4_art0` | Fit | 17 | 7.9e-07 | 0 |  | ✅ |  |
-| `sec6_4_maxb` | Fit | 21 | 8.6e-07 | 0 |  | ✅ |  |
-| `sec6_4_mady` | Fit | 21 | 1.1e-07 | 0 |  | ✅ |  |
+| `sec6_4_arma12` | Fit | 5 | 1.7e-06 | 1.1e-06 | 260 | ✅ |  |
+| `sec6_4_arma11` | Fit | 4 | 4.6e-07 | 6.5e-07 | 260 | ✅ |  |
+| `sec6_4_ar1` | Fit | 3 | 3.7e-08 | 7.4e-08 | 260 | ✅ |  |
+| `sec6_4_ma2` | Fit | 4 | 1.8e-07 | 5.6e-07 | 260 | ✅ |  |
+| `sec6_4_ar2` | Fit | 4 | 3.6e-08 | 4.7e-07 | 260 | ✅ |  |
+| `sec6_4_ma3` | Fit | 5 | 4.9e-07 | 3.4e-07 | 260 | ✅ |  |
+| `sec6_4_arma12_ic` | Fit | 3 | 6.5e-15 | 0 |  | ✅ |  |
+| `sec6_4_arma11_ic` | Fit | 3 | 3.0e-15 | 0 |  | ✅ |  |
+| `sec6_4_arma12_annual` | scalar | 1 | 6.1e-12 |  |  | ✅ |  |
+| `sec6_4_psi` | Fit | 8 | 1.1e-06 | 0 |  | ✅ |  |
+| `sec6_4_wntestq` | Fit | 2 | 8.4e-08 | 0 |  | ✅ |  |
+| `sec6_4_wntestb` | Fit | 2 | 4.6e-07 | 0 |  | ✅ |  |
+| `sec6_4_arxb` | Fit | 21 | 8.1e-08 | 0 |  | ✅ |  |
+| `sec6_4_arst` | Fit | 21 | 4.8e-08 | 0 |  | ✅ |  |
+| `sec6_4_ardy` | Fit | 21 | 4.9e-08 | 0 |  | ✅ |  |
+| `sec6_4_art0` | Fit | 17 | 8.1e-08 | 0 |  | ✅ |  |
+| `sec6_4_maxb` | Fit | 21 | 4.4e-07 | 0 |  | ✅ |  |
+| `sec6_4_mady` | Fit | 21 | 8.8e-08 | 0 |  | ✅ |  |
 | `sec6_5_trend` | EconometricResults | 2 | 3.3e-15 | 9.9e-13 | 221 | ✅ |  |
-| `sec6_5_ar1` | Fit | 3 | 3.1e-07 | 2.2e-07 | 220 | ✅ |  |
+| `sec6_5_ar1` | Fit | 3 | 9.3e-08 | 1.9e-07 | 220 | ✅ |  |
 | `sec6_5_ma2` | Fit | 4 | 1.2e-07 | 3.1e-07 | 220 | ✅ |  |
-| `sec6_5_ardg` | Fit | 40 | 3.3e-07 | 0 |  | ✅ |  |
+| `sec6_5_ardg` | Fit | 40 | 3.3e-08 | 0 |  | ✅ |  |
 | `sec6_5_madg` | Fit | 40 | 1.3e-08 | 0 |  | ✅ |  |
-| `sec6_5_levels` | Fit | 6 | 1.7e-07 | 5.1e-06 | 261 | ✅ |  |
-| `sec6_5_armax` | Fit | 4 | 1.9e-06 | 3.0e-07 | 220 | ✅ |  |
-| `sec6_5_armax_dyn` | Fit | 39 | 8.1e-05 | 0 |  | ✅ |  |
+| `sec6_5_levels` | Fit | 6 | 7.3e-08 | 2.2e-06 | 261 | ✅ |  |
+| `sec6_5_armax` | Fit | 4 | 1.1e-07 | 2.1e-07 | 220 | ✅ |  |
+| `sec6_5_armax_dyn` | Fit | 39 | 4.9e-08 | 0 |  | ✅ |  |
 
 ## ch07_volatility
 
@@ -194,21 +194,21 @@ relative differences over the terms of the example (constant included).
 | `sec7_1_sddted` | Fit | 25 | 4.6e-16 | 0 |  | ✅ |  |
 | `sec7_1_sdgrowth` | Fit | 65 | 8.9e-16 | 0 |  | ✅ |  |
 | `sec7_1_qsdgrowth` | Fit | 14 | 1.7e-16 | 0 |  | ✅ |  |
-| `sec7_2_arima_ar1` | Fit | 3 | 3.4e-07 | 1.8e-07 | 260 | ✅ |  |
+| `sec7_2_arima_ar1` | Fit | 3 | 9.3e-08 | 1.9e-07 | 260 | ✅ |  |
 | `sec7_2_ols` | EconometricResults | 2 | 4.5e-16 | 8.4e-16 | 259 | ✅ |  |
 | `sec7_2_mean` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec7_2_archlm` | Fit | 8 | 1.0e-13 | 0 |  | ✅ |  |
 | `sec7_2_arch1` | Fit | 4 | 2.6e-06 | 7.9e-07 | 260 | ✅ |  |
 | `sec7_2_arch2` | Fit | 5 | 2.8e-06 | 9.0e-07 | 260 | ✅ |  |
 | `sec7_2_arch3` | Fit | 6 | 1.4e-05 | 1.2e-06 | 260 | ✅ |  |
-| `sec7_2_arima_ma2` | Fit | 4 | 2.1e-07 | 5.0e-07 | 260 | ✅ |  |
+| `sec7_2_arima_ma2` | Fit | 4 | 3.1e-07 | 5.3e-07 | 260 | ✅ |  |
 | `sec7_2_ma2_arch1` | Fit | 5 | 4.0e-07 | 1.3e-06 | 260 | ✅ |  |
 | `sec7_2_ma2_arch2` | Fit | 6 | 1.4e-06 | 6.1e-07 | 260 | ✅ |  |
 | `sec7_2_ma2_arch3` | Fit | 7 | 5.4e-05 | 1.1e-06 | 260 | ✅ |  |
 | `sec7_2_variance` | Fit | 5 | 1.3e-05 | 0 |  | ✅ |  |
 | `sec7_3_ols` | EconometricResults | 9 | 3.1e-13 | 1.7e-13 | 618 | ✅ |  |
 | `sec7_3_archlm` | Fit | 8 | 9.6e-14 | 0 |  | ✅ |  |
-| `sec7_3_arma21` | Fit | 5 | 5.9e-06 | 7.8e-06 | 626 | ✅ |  |
+| `sec7_3_arma21` | Fit | 5 | 1.9e-06 | 8.3e-06 | 626 | ✅ |  |
 | `sec7_3_arch3` | Fit | 8 | 3.6e-06 | 3.8e-06 | 626 | ✅ |  |
 | `sec7_3_garch11` | Fit | 7 | 3.5e-06 | 4.0e-06 | 626 | ✅ |  |
 | `sec7_3_garch21` | Fit | 8 | 1.9e-05 | 7.0e-06 | 626 | ✅ |  |

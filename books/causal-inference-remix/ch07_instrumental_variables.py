@@ -23,7 +23,7 @@
 # | `ivregress 2sls y (x = z), robust` | `sp.iv("y ~ (x ~ z)", robust="hc1", small=False)` | same |
 # | `weakivtest` (Montiel Olea–Pflueger effective F) | `sp.effective_f_test(...)` | `weakivtest` |
 # | `twostepweakiv 2sls ..., robust` (Anderson–Rubin set) | `sp.anderson_rubin_test(...)["ar_ci"]` | `twostepweakiv` |
-# | `jive y (x = z) w, robust` | `sp.jive(..., robust="hc1")` | `jive` (st0108) |
+# | `jive y (x = z) w, robust` | `sp.jive(..., robust="robust")` | `jive` (st0108) |
 #
 # **How the numbers compare with the book's.** `twostepweakiv` inverts the
 # Anderson–Rubin test on a grid of 100 points and reports the outermost grid
@@ -136,9 +136,9 @@ sec7_7_2sls_min = sp.iv(f"guilt ~ {plus(x_min)} + (jail3 ~ {plus(judge_pre)})", 
 sec7_7_2sls_max = sp.iv(f"guilt ~ {plus(x_max)} + (jail3 ~ {plus(judge_pre)})", data=judge,
                         robust="hc1", small=False)
 sec7_7_jive_min = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_min, z=judge_pre,
-                          robust="hc1")
+                          robust="robust")
 sec7_7_jive_max = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_max, z=judge_pre,
-                          robust="hc1")
+                          robust="robust")
 print(sp.regtable(sec7_7_ols_min, sec7_7_ols_max, sec7_7_2sls_min, sec7_7_2sls_max,
                   sec7_7_jive_min, sec7_7_jive_max, keep=["jail3"],
                   model_labels=["OLS", "OLS", "2SLS", "2SLS", "JIVE", "JIVE"]))

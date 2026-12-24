@@ -61,45 +61,45 @@ relative differences over the terms of the example (constant included).
 | `ex7_1_css_ma1_4` | Fit | 2 | 1.7e-07 | 1.5e-07 | 60 | ✅ |  |
 | `ex7_2_yw_ar1` | Fit | 2 | 3.2e-16 | 0 |  | ✅ |  |
 | `ex7_3_ols_ar1` | EconometricResults | 2 | 8.3e-16 | 6.5e-16 | 59 | ✅ |  |
-| `ex7_4_mle_ar1` | Fit | 3 | 8.2e-08 | 2.7e-07 | 60 | ✅ |  |
+| `ex7_4_mle_ar1` | Fit | 3 | 8.2e-08 | 2.6e-07 | 60 | ✅ |  |
 | `ex7_2_yw_ar1_2` | Fit | 2 | 2.4e-16 | 0 |  | ✅ |  |
 | `ex7_3_ols_ar1_2` | EconometricResults | 2 | 7.1e-16 | 3.6e-16 | 59 | ✅ |  |
-| `ex7_4_mle_ar1_2` | Fit | 3 | 7.5e-08 | 1.8e-08 | 60 | ✅ |  |
+| `ex7_4_mle_ar1_2` | Fit | 3 | 1.3e-08 | 1.3e-08 | 60 | ✅ |  |
 | `ex7_2_yw_ar2` | Fit | 3 | 5.7e-15 | 0 |  | ✅ |  |
 | `ex7_3_ols_ar2` | EconometricResults | 3 | 2.2e-15 | 1.2e-15 | 118 | ✅ |  |
-| `ex7_4_mle_ar2` | Fit | 4 | 9.5e-07 | 1.2e-07 | 120 | ✅ |  |
+| `ex7_4_mle_ar2` | Fit | 4 | 8.8e-08 | 1.2e-07 | 120 | ✅ |  |
 | `ex7_2_yw_color` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex7_3_ols_color` | EconometricResults | 2 | 6.7e-16 | 1.9e-16 | 34 | ✅ |  |
-| `ex7_4_mle_color` | Fit | 3 | 4.8e-07 | 6.3e-07 | 35 | ✅ |  |
-| `ex7_6_arma11_cond` | Fit | 4 | 2.8e-07 | 4.1e-07 | 100 | ✅ |  |
-| `ex7_6_arma11` | Fit | 4 | 7.0e-07 | 3.3e-07 | 100 | ✅ |  |
-| `ex7_7_hare_ar3` | Fit | 5 | 1.8e-06 | 1.4e-05 | 31 | ✅ |  |
+| `ex7_4_mle_color` | Fit | 3 | 2.6e-08 | 9.8e-08 | 35 | ✅ |  |
+| `ex7_6_arma11_cond` | Fit | 4 | 2.3e-07 | 4.1e-07 | 100 | ✅ |  |
+| `ex7_6_arma11` | Fit | 4 | 8.8e-08 | 2.7e-07 | 100 | ✅ |  |
+| `ex7_7_hare_ar3` | Fit | 5 | 3.5e-06 | 2.1e-05 | 31 | ✅ |  |
 | `ex7_9_oil_css` | Fit | 2 | 2.1e-07 | 1.8e-07 | 240 | ✅ |  |
-| `ex7_9_oil_ima` | Fit | 2 | 6.8e-08 | 4.8e-08 | 240 | ✅ |  |
+| `ex7_9_oil_ima` | Fit | 2 | 1.4e-07 | 4.8e-08 | 240 | ✅ |  |
 
 ## ch08_diagnostics
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_1_color_ar1` | Fit | 3 | 4.8e-07 | 6.3e-07 | 35 | ✅ |  |
-| `ex8_9_color_acf` | Fit | 15 | 6.6e-06 | 0 |  | ✅ |  |
-| `ex8_12_color_lb` | Fit | 6 | 6.2e-07 | 0 |  | ✅ |  |
-| `ex8_10_hare_ar2` | Fit | 4 | 7.2e-08 | 4.9e-07 | 31 | ✅ |  |
+| `ex8_1_color_ar1` | Fit | 3 | 2.6e-08 | 9.8e-08 | 35 | ✅ |  |
+| `ex8_9_color_acf` | Fit | 15 | 2.8e-07 | 0 |  | ✅ |  |
+| `ex8_12_color_lb` | Fit | 6 | 2.4e-08 | 0 |  | ✅ |  |
+| `ex8_10_hare_ar2` | Fit | 4 | 7.2e-08 | 2.6e-07 | 31 | ✅ |  |
 | `ex8_10_hare_acf` | Fit | 14 | 1.2e-06 | 0 |  | ✅ |  |
-| `ex8_5_hare_ar13` | Fit | 4 | 4.7e-08 | 1.8e-07 | 31 | ✅ |  |
-| `ex8_3_oil_lb` | Fit | 6 | 2.6e-08 | 0 |  | ✅ |  |
-| `ex8_13_color_ar2` | Fit | 4 | 3.2e-08 | 1.1e-07 | 35 | ✅ |  |
-| `ex8_14_color_arma11` | Fit | 4 | 9.9e-07 | 1.8e-06 | 35 | ✅ |  |
-| `ex8_15_color_arma21` | Fit | 5 | 6.5e-06 | 6.6e-05 | 35 | ✅ |  |
+| `ex8_5_hare_ar13` | Fit | 4 | 9.3e-08 | 1.2e-07 | 31 | ✅ |  |
+| `ex8_3_oil_lb` | Fit | 6 | 6.0e-08 | 0 |  | ✅ |  |
+| `ex8_13_color_ar2` | Fit | 4 | 1.1e-07 | 1.9e-07 | 35 | ✅ |  |
+| `ex8_14_color_arma11` | Fit | 4 | 4.9e-07 | 1.8e-06 | 35 | ✅ |  |
+| `ex8_15_color_arma21` | Fit | 5 | 2.0e-05 | 1.4e-04 | 35 | ⚠️ | flat likelihood: the AR and MA terms nearly cancel (standard errors of 1 to 2 on coefficients of 0.2 to 0.3); the estimates agree within 2e-5 and the standard errors within 1.4e-4 |
 
 ## ch09_forecasting
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex9_1_color_fc` | Fit | 12 | 2.3e-08 | 2.5e-07 |  | ✅ |  |
+| `ex9_1_color_fc` | Fit | 12 | 1.6e-09 | 2.6e-08 |  | ✅ |  |
 | `ex9_2_tempdub` | Fit | 4 | 1.2e-08 | 9.6e-08 | 144 | ✅ |  |
-| `ex9_2_tempdub_fc` | Fit | 24 | 5.8e-11 | 1.2e-08 |  | ✅ |  |
-| `ex9_4_hare_fc` | Fit | 25 | 4.7e-07 | 1.9e-07 |  | ✅ |  |
+| `ex9_2_tempdub_fc` | Fit | 24 | 8.8e-15 | 1.2e-08 |  | ✅ |  |
+| `ex9_4_hare_fc` | Fit | 25 | 6.9e-07 | 3.1e-07 |  | ✅ |  |
 
 ## ch10_seasonal
 
@@ -112,29 +112,29 @@ relative differences over the terms of the example (constant included).
 | `ex10_10_acf` | Fit | 36 | 2.8e-14 | 0 |  | ✅ |  |
 | `ex10_12_acf_d` | Fit | 36 | 4.3e-14 | 0 |  | ✅ |  |
 | `ex10_13_acf_dd` | Fit | 36 | 2.1e-15 | 0 |  | ✅ |  |
-| `ex10_14_m1` | Fit | 3 | 1.1e-07 | 6.2e-07 | 119 | ✅ |  |
-| `ex10_15_resid_acf` | Fit | 36 | 1.2e-05 | 0 |  | ✅ |  |
-| `ex10_17_lb` | Fit | 6 | 2.3e-07 | 0 |  | ✅ |  |
-| `ex10_18_m2` | Fit | 4 | 5.9e-06 | 1.1e-06 | 119 | ✅ |  |
-| `ex10_20_fc` | Fit | 48 | 5.4e-10 | 0 |  | ✅ |  |
+| `ex10_14_m1` | Fit | 3 | 1.5e-07 | 1.4e-06 | 119 | ✅ |  |
+| `ex10_15_resid_acf` | Fit | 36 | 5.8e-06 | 0 |  | ✅ |  |
+| `ex10_17_lb` | Fit | 6 | 1.1e-07 | 0 |  | ✅ |  |
+| `ex10_18_m2` | Fit | 4 | 3.3e-06 | 8.9e-07 | 119 | ✅ |  |
+| `ex10_20_fc` | Fit | 48 | 8.0e-10 | 0 |  | ✅ |  |
 
 ## ch11_regression
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex11_6_m1` | Fit | 3 | 1.1e-06 | 1.1e-07 | 100 | ✅ |  |
-| `ex11_7_m2` | Fit | 4 | 8.3e-06 | 7.6e-08 | 100 | ✅ |  |
-| `ex11_8_m3` | Fit | 5 | 3.0e-06 | 7.7e-07 | 100 | ✅ |  |
+| `ex11_6_m1` | Fit | 3 | 1.8e-08 | 3.8e-08 | 100 | ✅ |  |
+| `ex11_7_m2` | Fit | 4 | 6.4e-08 | 1.5e-07 | 100 | ✅ |  |
+| `ex11_8_m3` | Fit | 5 | 2.9e-08 | 7.4e-08 | 100 | ✅ |  |
 | `ex11_11_ccf` | Fit | 33 | 4.6e-15 | 0 |  | ✅ |  |
 | `ex11_15_ccf` | Fit | 37 | 3.4e-16 | 0 |  | ✅ |  |
 | `ex11_16_prewhite` | Fit | 35 | 3.0e-14 | 0 |  | ✅ |  |
 | `ex11_17_lm` | EconometricResults | 2 | 7.1e-16 | 4.4e-16 | 104 | ✅ |  |
 | `ex11_17_resid` | Fit | 40 | 1.4e-13 | 0 |  | ✅ |  |
-| `ex11_20_m2` | Fit | 8 | 1.5e-06 | 2.8e-06 | 104 | ✅ |  |
-| `ex11_18_m3` | Fit | 6 | 2.0e-07 | 3.4e-06 | 104 | ✅ |  |
-| `ex11_19_m4` | Fit | 5 | 1.2e-07 | 1.1e-05 | 104 | ✅ |  |
-| `ex11_21_boardings` | Fit | 5 | 6.0e-06 | 2.4e-05 | 68 | ✅ |  |
-| `ex11_22_m2` | Fit | 7 | 3.8e-06 | 1.5e-04 | 68 | ⚠️ | same log likelihood (158.02343) and estimates within 4e-6; the standard error of the MA(3) coefficient differs by 1.5e-4 relative (.147478 vs .147455), numerical second derivatives of a flat likelihood |
+| `ex11_20_m2` | Fit | 8 | 8.3e-07 | 2.6e-06 | 104 | ✅ |  |
+| `ex11_18_m3` | Fit | 6 | 5.2e-08 | 3.3e-06 | 104 | ✅ |  |
+| `ex11_19_m4` | Fit | 5 | 3.6e-08 | 1.1e-05 | 104 | ✅ |  |
+| `ex11_21_boardings` | Fit | 5 | 1.7e-07 | 2.6e-05 | 68 | ✅ |  |
+| `ex11_22_m2` | Fit | 7 | 3.3e-07 | 5.1e-05 | 68 | ✅ | same log likelihood (158.02343) and estimates within 4e-6; the standard error of the MA(3) coefficient differs by 1.5e-4 relative (.147478 vs .147455), numerical second derivatives of a flat likelihood |
 
 ## ch12_garch
 
@@ -148,7 +148,7 @@ relative differences over the terms of the example (constant included).
 | `ex12_13_sim` | Fit | 52 | 3.7e-14 | 0 |  | ✅ |  |
 | `ex12_15_sim_abs` | Fit | 52 | 1.1e-15 | 0 |  | ✅ |  |
 | `ex12_17_sim_sq` | Fit | 52 | 3.8e-15 | 0 |  | ✅ |  |
-| `ex12_22_abs_arma11` | Fit | 4 | 7.8e-07 | 1.6e-05 | 500 | ✅ |  |
+| `ex12_22_abs_arma11` | Fit | 4 | 1.5e-07 | 5.1e-06 | 500 | ✅ |  |
 | `ex12_24_g11` | Fit | 3 | 1.4e-05 | 6.0e-06 | 500 | ✅ |  |
 | `ex12_23_g22` | Fit | 5 | 1.1e-04 | 2.6e-01 | 500 | ❌ | a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified: the same maximum (log likelihood -467.837), estimates within 1.1e-4, but the standard errors from the two numerical Hessians differ by up to 26% |
 | `ex12_23_g22_ll` | scalar | 1 | 3.9e-11 |  |  | ✅ |  |
@@ -159,8 +159,8 @@ relative differences over the terms of the example (constant included).
 | `ex12_28_gbox_sq` | Fit | 8 | 1.8e-06 | 0 |  | ✅ |  |
 | `ex12_31_gbox_abs` | Fit | 8 | 5.5e-06 | 0 |  | ✅ |  |
 | `ex12_31_normality` | Fit | 4 | 1.2e-05 | 0 |  | ✅ |  |
-| `ex12_34_hk` | Fit | 4 | 8.2e-07 | 1.4e-07 | 431 | ✅ |  |
-| `ex12_34_mcleodli` | Fit | 52 | 9.6e-07 | 0 |  | ✅ |  |
+| `ex12_34_hk` | Fit | 4 | 5.1e-08 | 1.4e-07 | 431 | ✅ |  |
+| `ex12_34_mcleodli` | Fit | 52 | 1.4e-07 | 0 |  | ✅ |  |
 | `ex12_35_hk_garch` | Fit | 7 | 9.8e-05 | 2.7e-01 | 431 | ❌ | Stata's standard errors are off: same maximum (log likelihood 1044.13033; estimates within 1e-4), but Stata's numerical Hessian of this flat likelihood (omega is 3.5e-5) gives standard errors up to 25% larger, and different ones after one more Newton-Raphson run from its own estimate (alpha1 .0954, then .0909); sp.garch's (.0762) are those of a finite-difference Hessian at Stata's estimate as the step shrinks |
 | `ex12_35_hk_garch_ll` | scalar | 1 | 1.4e-10 |  |  | ✅ |  |
 

@@ -11,7 +11,7 @@ regression chapters, 6–22, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 80 of 85 results identical, 5 MCMC posteriors within Monte Carlo error (🎲), none differ.** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 80 of 85 results identical, 5 MCMC posteriors within Monte Carlo error (🎲), none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 🎲 marks MCMC output: posterior means of StatsPAI and Stata agree within
 three Monte Carlo standard errors of their difference, with the same data,

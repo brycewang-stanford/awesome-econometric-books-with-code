@@ -53,8 +53,8 @@ relative differences over the terms of the example (constant included).
 | `sec3_3_hc2` | EconometricResults | 2 | 1.9e-15 | 1.3e-12 | 59 | ✅ |  |
 | `sec3_4_crv1` | EconometricResults | 2 | 4.8e-15 | 2.3e-13 | 55 | ✅ |  |
 | `sec3_5_twoway` | EconometricResults | 2 | 2.0e-16 | 8.2e-13 | 55 | ✅ |  |
-| `sec3_6_cyl` | EconometricResults | 4 | 5.1e-15 | 1.7e-15 | 32 | ✅ |  |
-| `sec3_7_cyl_nocons` | EconometricResults | 4 | 1.0e-14 | 1.6e-15 | 32 | ✅ |  |
+| `sec3_6_cyl` | EconometricResults | 4 | 6.6e-15 | 1.9e-15 | 32 | ✅ |  |
+| `sec3_7_cyl_nocons` | EconometricResults | 4 | 8.2e-15 | 2.9e-15 | 32 | ✅ |  |
 | `sec3_8_log` | EconometricResults | 2 | 3.1e-09 | 7.7e-08 | 32 | ✅ |  |
 | `sec3_9_asinh` | EconometricResults | 2 | 1.7e-07 | 5.0e-08 | 32 | ✅ |  |
 | `sec3_10_poly` | EconometricResults | 3 | 1.8e-14 | 4.7e-13 | 32 | ✅ |  |
@@ -127,7 +127,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_5_kpss` | Fit | 2 | 1.5e-08 | 0 |  | ✅ |  |
 | `sec6_6_seasonal` | Fit | 7 | 1.6e-06 | 0 |  | ✅ |  |
 | `sec6_6_trend` | Fit | 301 | 7.7e-08 | 0 |  | ✅ |  |
-| `sec6_8_ucm` | Fit | 3 | 1.4e-06 | 6.8e-07 |  | ✅ |  |
+| `sec6_8_ucm` | Fit | 3 | 1.6e-06 | 7.2e-07 |  | ✅ |  |
 | `sec6_8_ucm_loglik` | scalar | 1 | 7.2e-08 |  |  | ✅ |  |
 | `sec6_7_granger_f` | Fit | 2 | 1.1e-07 | 0 |  | ✅ |  |
 | `sec6_7_granger_wald` | Fit | 2 | 1.2e-07 | 0 |  | ✅ |  |

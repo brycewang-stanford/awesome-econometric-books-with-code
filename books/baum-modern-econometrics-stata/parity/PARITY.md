@@ -92,44 +92,44 @@ relative differences over the terms of the example (constant included).
 | `ex4_2` | Fit | 11 | 7.8e-16 | 0 |  | ✅ |  |
 | `ex4_3` | Fit | 4 | 0 | 0 |  | ✅ |  |
 | `ex4_4` | Fit | 12 | 1.7e-16 | 0 |  | ✅ |  |
-| `ex4_5` | Fit | 9 | 1.4e-14 | 4.6e-15 | 1861 | ✅ |  |
+| `ex4_5` | Fit | 9 | 1.4e-14 | 4.8e-15 | 1861 | ✅ |  |
 | `ex4_6` | Fit | 3 | 0 | 0 |  | ✅ |  |
-| `ex4_7` | Fit | 8 | 9.0e-15 | 0 |  | ✅ |  |
+| `ex4_7` | Fit | 8 | 5.6e-15 | 0 |  | ✅ |  |
 | `ex4_8` | Fit | 8 | 4.5e-08 | 0 |  | ✅ |  |
-| `ex4_9` | Fit | 9 | 1.4e-14 | 4.6e-15 | 1861 | ✅ |  |
-| `ex4_10` | Fit | 9 | 2.4e-14 | 2.7e-15 | 1871 | ✅ |  |
-| `ex4_11` | Fit | 8 | 5.7e-14 | 8.7e-15 | 1868 | ✅ |  |
-| `ex4_12` | Fit | 8 | 2.0e-14 | 4.4e-15 | 1871 | ✅ |  |
+| `ex4_9` | Fit | 9 | 1.4e-14 | 4.8e-15 | 1861 | ✅ |  |
+| `ex4_10` | Fit | 9 | 2.6e-14 | 2.7e-15 | 1871 | ✅ |  |
+| `ex4_11` | Fit | 8 | 2.0e-14 | 9.2e-15 | 1868 | ✅ |  |
+| `ex4_12` | Fit | 8 | 2.0e-14 | 4.2e-15 | 1871 | ✅ |  |
 | `ex4_9_fit` | Fit | 2 | 2.1e-15 | 0 |  | ✅ |  |
 | `ex4_10_fit` | Fit | 2 | 3.8e-15 | 0 |  | ✅ |  |
-| `ex4_11_fit` | Fit | 2 | 6.1e-15 | 0 |  | ✅ |  |
-| `ex4_12_fit` | Fit | 2 | 4.4e-15 | 0 |  | ✅ |  |
-| `ex4_13` | Fit | 3 | 2.4e-15 | 0 |  | ✅ |  |
-| `ex4_14` | Fit | 3 | 4.4e-14 | 0 |  | ✅ |  |
-| `ex4_15` | Fit | 3 | 1.4e-14 | 0 |  | ✅ |  |
-| `ex4_15_lc` | Fit | 1 | 1.3e-15 | 0 |  | ✅ |  |
-| `ex4_16` | Fit | 3 | 4.2e-13 | 0 |  | ✅ |  |
-| `ex4_17` | Fit | 9 | 2.3e-14 | 1.0e-13 | 1861 | ✅ |  |
-| `ex4_18` | Fit | 3 | 7.1e-14 | 0 |  | ✅ |  |
-| `ex4_19` | Fit | 3 | 7.1e-14 | 0 |  | ✅ |  |
-| `ex4_20` | Fit | 3 | 5.3e-14 | 0 |  | ✅ |  |
+| `ex4_11_fit` | Fit | 2 | 5.5e-15 | 0 |  | ✅ |  |
+| `ex4_12_fit` | Fit | 2 | 5.1e-15 | 0 |  | ✅ |  |
+| `ex4_13` | Fit | 3 | 3.9e-15 | 0 |  | ✅ |  |
+| `ex4_14` | Fit | 3 | 8.0e-14 | 0 |  | ✅ |  |
+| `ex4_15` | Fit | 3 | 2.2e-14 | 0 |  | ✅ |  |
+| `ex4_15_lc` | Fit | 1 | 2.1e-15 | 0 |  | ✅ |  |
+| `ex4_16` | Fit | 3 | 4.3e-13 | 0 |  | ✅ |  |
+| `ex4_17` | Fit | 9 | 4.7e-14 | 1.0e-13 | 1861 | ✅ |  |
+| `ex4_18` | Fit | 3 | 6.4e-14 | 0 |  | ✅ |  |
+| `ex4_19` | Fit | 3 | 6.4e-14 | 0 |  | ✅ |  |
+| `ex4_20` | Fit | 3 | 4.3e-14 | 0 |  | ✅ |  |
 | `ex4_21` | Fit | 3 | 4.8e-12 | 0 |  | ✅ | testnl as the Wald test of sp.nlcom(ttl_exp*grade - 0.1) |
-| `ex4_21_nl` | Fit | 1 | 6.9e-15 | 1.3e-13 |  | ✅ |  |
+| `ex4_21_nl` | Fit | 1 | 6.7e-15 | 1.3e-13 |  | ✅ |  |
 | `ex4_22` | Fit | 5 | 8.8e-13 | 0 |  | ✅ |  |
 | `ex4_23` | EconometricResults | 2 | 1.8e-16 | 3.6e-16 | 100 | ✅ |  |
 | `ex4_23_pi` | Fit | 12 | 2.0e-16 | 2.8e-16 |  | ✅ |  |
-| `ex4_24` | Fit | 7 | 3.3e-14 | 2.0e-15 | 1866 | ✅ |  |
-| `ex4_25` | Fit | 2 | 1.0e-15 | 1.2e-15 |  | ✅ |  |
-| `ex4_26` | Fit | 4 | 1.0e-15 | 1.0e-15 |  | ✅ |  |
-| `ex4_27` | Fit | 5 | 6.0e-15 | 2.7e-15 |  | ✅ |  |
-| `ex4_28` | Fit | 10 | 8.5e-15 | 4.1e-15 |  | ✅ |  |
-| `ex4_29` | Fit | 11 | 1.2e-12 | 1.4e-13 | 1866 | ✅ |  |
-| `ex4_30` | Fit | 25 | 2.7e-14 | 6.5e-14 |  | ✅ |  |
+| `ex4_24` | Fit | 7 | 3.3e-14 | 2.1e-15 | 1866 | ✅ |  |
+| `ex4_25` | Fit | 2 | 1.0e-15 | 7.8e-16 |  | ✅ |  |
+| `ex4_26` | Fit | 4 | 1.2e-15 | 9.3e-16 |  | ✅ |  |
+| `ex4_27` | Fit | 5 | 6.4e-15 | 4.1e-15 |  | ✅ |  |
+| `ex4_28` | Fit | 10 | 8.8e-15 | 5.2e-15 |  | ✅ |  |
+| `ex4_29` | Fit | 11 | 1.3e-12 | 1.4e-13 | 1866 | ✅ |  |
+| `ex4_30` | Fit | 25 | 2.2e-14 | 1.8e-13 |  | ✅ |  |
 | `ex4_31` | Fit | 8 | 3.5e-12 | 3.0e-12 |  | ✅ |  |
-| `ex4_32` | Fit | 2 | 5.5e-13 | 5.3e-13 |  | ✅ |  |
-| `ex4_32_test` | Fit | 3 | 3.3e-13 | 0 |  | ✅ | test 0.union == 1.union after margins, post: the interaction coefficient's test |
-| `ex4_33` | Fit | 3 | 3.5e-12 | 2.9e-12 |  | ✅ |  |
-| `ex4_34` | Fit | 12 | 1.8e-14 | 1.6e-13 |  | ✅ |  |
+| `ex4_32` | Fit | 2 | 7.2e-13 | 5.3e-13 |  | ✅ |  |
+| `ex4_32_test` | Fit | 3 | 2.7e-12 | 0 |  | ✅ | test 0.union == 1.union after margins, post: the interaction coefficient's test |
+| `ex4_33` | Fit | 3 | 3.5e-12 | 2.8e-12 |  | ✅ |  |
+| `ex4_34` | Fit | 12 | 1.3e-14 | 2.1e-13 |  | ✅ |  |
 | `ex4_35` | Fit | 23 | 6.6e-12 | 6.5e-12 |  | ✅ |  |
 
 ## ch05_functional_form
@@ -137,18 +137,18 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex5_1` | EconometricResults | 5 | 1.5e-11 | 7.9e-13 | 2229 | ✅ |  |
-| `ex5_2` | Fit | 9 | 1.2e-13 | 2.5e-15 | 1866 | ✅ |  |
+| `ex5_2` | Fit | 9 | 3.3e-14 | 2.4e-15 | 1866 | ✅ |  |
 | `ex5_2_ovtest` | Fit | 4 | 5.7e-06 | 0 |  | ✅ |  |
 | `ex5_2_ovrhs` | Fit | 4 | 7.3e-06 | 0 |  | ✅ |  |
-| `ex5_3` | Fit | 10 | 2.0e-13 | 6.6e-14 | 1866 | ✅ |  |
-| `ex5_4` | Fit | 8 | 1.8e-13 | 3.4e-15 |  | ✅ |  |
+| `ex5_3` | Fit | 10 | 5.5e-14 | 6.9e-14 | 1866 | ✅ |  |
+| `ex5_4` | Fit | 8 | 3.5e-14 | 3.4e-15 |  | ✅ |  |
 | `ex5_5` | Fit | 4 | 0 | 0 |  | ✅ |  |
-| `ex5_5_lev` | Fit | 8 | 2.4e-11 | 1.6e-14 |  | ✅ |  |
-| `ex5_6` | Fit | 8 | 4.1e-13 | 3.3e-15 |  | ✅ |  |
+| `ex5_5_lev` | Fit | 8 | 2.2e-12 | 1.8e-14 |  | ✅ |  |
+| `ex5_6` | Fit | 8 | 2.4e-14 | 3.3e-15 |  | ✅ |  |
 | `ex5_7` | Fit | 8 | 8.7e-07 | 3.2e-09 |  | ✅ |  |
-| `ex5_8` | Fit | 9 | 4.3e-13 | 7.9e-14 | 1866 | ✅ |  |
-| `ex5_9` | Fit | 12 | 2.2e-14 | 2.7e-15 |  | ✅ |  |
-| `ex5_10` | Fit | 9 | 4.6e-12 | 2.5e-13 | 1866 | ✅ |  |
+| `ex5_8` | Fit | 9 | 2.1e-14 | 7.9e-14 | 1866 | ✅ |  |
+| `ex5_9` | Fit | 12 | 7.2e-15 | 3.0e-15 |  | ✅ |  |
+| `ex5_10` | Fit | 9 | 4.7e-12 | 2.5e-13 | 1866 | ✅ |  |
 | `ex5_11` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `ex5_12` | Fit | 9 | 9.9e-11 | 1.8e-06 | 1866 | ✅ |  |
 | `ex5_13` | Fit | 8 | 0 | 0 |  | ✅ |  |
@@ -163,7 +163,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_3` | EconometricResults | 4 | 1.7e-14 | 1.4e-13 | 3213 | ✅ |  |
 | `ex6_4` | EconometricResults | 4 | 1.7e-14 | 4.5e-14 | 3213 | ✅ |  |
 | `ex6_5` | EconometricResults | 4 | 1.7e-14 | 3.6e-13 | 3213 | ✅ |  |
-| `ex6_6` | EconometricResults | 4 | 1.7e-14 | 4.3e-14 | 3213 | ✅ |  |
+| `ex6_6` | EconometricResults | 4 | 1.7e-14 | 4.8e-14 | 3213 | ✅ |  |
 | `ex6_7` | EconometricResults | 4 | 1.7e-14 | 2.0e-13 | 3213 | ✅ |  |
 | `ex6_7_corr` | scalar | 1 | 9.4e-15 |  |  | ✅ |  |
 | `ex6_8` | Fit | 8 | 0 | 1.2e-16 |  | ✅ |  |
@@ -211,8 +211,8 @@ relative differences over the terms of the example (constant included).
 | `ex7_14_c` | Fit | 3 | 4.4e-14 | 0 |  | ✅ |  |
 | `ex7_15` | Fit | 7 | 5.8e-13 | 6.1e-15 | 1878 | ✅ |  |
 | `ex7_15_t` | Fit | 3 | 4.8e-13 | 0 |  | ✅ |  |
-| `ex7_16` | Fit | 8 | 6.6e-13 | 1.7e-14 | 1878 | ✅ |  |
-| `ex7_16_t` | Fit | 3 | 8.5e-14 | 0 |  | ✅ |  |
+| `ex7_16` | Fit | 8 | 6.5e-13 | 1.7e-14 | 1878 | ✅ |  |
+| `ex7_16_t` | Fit | 3 | 8.6e-14 | 0 |  | ✅ |  |
 | `ex7_17` | EconometricResults | 4 | 6.7e-15 | 1.5e-14 | 1878 | ✅ |  |
 | `ex7_18` | Fit | 2 | 2.9e-15 | 8.1e-15 |  | ✅ |  |
 | `ex7_19a` | EconometricResults | 2 | 5.6e-16 | 1.2e-14 | 1417 | ✅ |  |
@@ -247,35 +247,35 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex8_1` | Fit | 44 | 0 | 1.3e-16 |  | ✅ |  |
-| `ex8_2` | Fit | 13 | 1.6e-12 | 1.1e-12 | 758 | ✅ |  |
-| `ex8_2_overid` | Fit | 3 | 3.1e-15 | 0 |  | ✅ |  |
-| `ex8_2_first` | Fit | 16 | 1.6e-13 | 4.1e-15 | 758 | ✅ |  |
-| `ex8_3` | Fit | 13 | 1.3e-09 | 2.5e-13 | 758 | ✅ |  |
-| `ex8_3_stats` | Fit | 5 | 6.3e-13 | 0 |  | ✅ |  |
+| `ex8_2` | Fit | 13 | 2.0e-13 | 9.2e-13 | 758 | ✅ |  |
+| `ex8_2_overid` | Fit | 3 | 6.2e-15 | 0 |  | ✅ |  |
+| `ex8_2_first` | Fit | 16 | 1.1e-13 | 6.4e-15 | 758 | ✅ |  |
+| `ex8_3` | Fit | 13 | 1.0e-09 | 2.0e-13 | 758 | ✅ |  |
+| `ex8_3_stats` | Fit | 5 | 3.4e-13 | 0 |  | ✅ |  |
 | `ex8_4` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `ex8_5` | EconometricResults | 2 | 1.9e-14 | 1.1e-15 | 46 | ✅ |  |
-| `ex8_5_stats` | Fit | 2 | 1.1e-14 | 0 |  | ✅ |  |
-| `ex8_6` | Fit | 13 | 1.3e-09 | 2.5e-13 | 758 | ✅ |  |
-| `ex8_6_c` | Fit | 3 | 4.7e-13 | 0 |  | ✅ |  |
-| `ex8_7` | Fit | 13 | 1.3e-09 | 2.5e-13 | 758 | ✅ |  |
-| `ex8_7_c` | Fit | 3 | 3.9e-13 | 0 |  | ✅ |  |
-| `ex8_8` | Fit | 13 | 3.2e-09 | 6.8e-13 | 758 | ✅ |  |
-| `ex8_8_stats` | Fit | 2 | 8.1e-14 | 0 |  | ✅ |  |
-| `ex8_9` | Fit | 5 | 2.6e-11 | 0 |  | ✅ |  |
+| `ex8_5_stats` | Fit | 2 | 7.5e-15 | 0 |  | ✅ |  |
+| `ex8_6` | Fit | 13 | 1.0e-09 | 2.0e-13 | 758 | ✅ |  |
+| `ex8_6_c` | Fit | 3 | 3.6e-13 | 0 |  | ✅ |  |
+| `ex8_7` | Fit | 13 | 1.0e-09 | 2.0e-13 | 758 | ✅ |  |
+| `ex8_7_c` | Fit | 3 | 2.8e-13 | 0 |  | ✅ |  |
+| `ex8_8` | Fit | 13 | 1.1e-08 | 5.3e-13 | 758 | ✅ |  |
+| `ex8_8_stats` | Fit | 2 | 1.6e-13 | 0 |  | ✅ |  |
+| `ex8_9` | Fit | 5 | 8.1e-11 | 0 |  | ✅ |  |
 | `ex8_10` | Fit | 5 | 6.5e-01 | 0 |  | ❌ | ivhettest bug with factor variables (not StatsPAI): with i.year it multiplies each year dummy from 1967 on by the coefficient of the year before; ex8_10_dummies is the same test run with the data set's _Iyear_* dummies |
-| `ex8_10_dummies` | Fit | 5 | 1.0e-10 | 0 |  | ✅ |  |
+| `ex8_10_dummies` | Fit | 5 | 2.8e-10 | 0 |  | ✅ |  |
 | `ex8_11` | EconometricResults | 2 | 2.9e-15 | 1.1e-12 | 90 | ✅ |  |
 | `ex8_11_stats` | Fit | 2 | 4.8e-12 | 0 |  | ✅ |  |
 | `ex8_11_ac` | Fit | 2 | 1.6e-15 | 0 |  | ✅ |  |
 | `ex8_11_ac_hac` | Fit | 2 | 3.6e-13 | 0 |  | ✅ |  |
-| `ex8_12` | Fit | 13 | 4.4e-12 | 2.2e-12 | 758 | ✅ |  |
-| `ex8_12_stats` | Fit | 5 | 3.8e-13 | 0 |  | ✅ |  |
+| `ex8_12` | Fit | 13 | 3.1e-12 | 3.2e-12 | 758 | ✅ |  |
+| `ex8_12_stats` | Fit | 5 | 3.9e-13 | 0 |  | ✅ |  |
 | `ex8_12_red` | Fit | 2 | 3.1e-15 | 0 |  | ✅ |  |
-| `ex8_13_iv` | Fit | 13 | 3.2e-11 | 2.3e-13 | 758 | ✅ |  |
-| `ex8_13_ols` | Fit | 13 | 8.3e-14 | 4.1e-14 | 758 | ✅ |  |
-| `ex8_13` | Fit | 3 | 4.5e-12 | 0 |  | ✅ |  |
-| `ex8_14` | Fit | 13 | 3.2e-11 | 2.3e-13 | 758 | ✅ |  |
-| `ex8_14_endog` | Fit | 3 | 2.7e-13 | 0 |  | ✅ |  |
+| `ex8_13_iv` | Fit | 13 | 3.1e-11 | 4.4e-13 | 758 | ✅ |  |
+| `ex8_13_ols` | Fit | 13 | 2.6e-14 | 4.1e-14 | 758 | ✅ |  |
+| `ex8_13` | Fit | 3 | 1.2e-11 | 0 |  | ✅ |  |
+| `ex8_14` | Fit | 13 | 3.1e-11 | 4.4e-13 | 758 | ✅ |  |
+| `ex8_14_endog` | Fit | 3 | 1.2e-14 | 0 |  | ✅ |  |
 | `ex8_15` | Fit | 6 | 8.6e-12 | 7.8e-12 | 758 | ✅ |  |
 | `ex8_15_stats` | Fit | 2 | 2.1e-12 | 0 |  | ✅ |  |
 | `ex8_16` | Fit | 6 | 1.9e-12 | 1.1e-12 | 758 | ✅ |  |
@@ -286,7 +286,7 @@ relative differences over the terms of the example (constant included).
 | `ex8_17_GenInst_stats` | Fit | 2 | 4.1e-12 | 0 |  | ✅ |  |
 | `ex8_17_GenExtInst` | Fit | 6 | 4.0e-13 | 1.0e-12 | 758 | ✅ |  |
 | `ex8_17_GenExtInst_stats` | Fit | 2 | 1.5e-13 | 0 |  | ✅ |  |
-| `ex8_18` | Fit | 13 | 1.6e-13 | 1.9e-12 | 758 | ✅ |  |
+| `ex8_18` | Fit | 13 | 2.9e-14 | 2.1e-12 | 758 | ✅ |  |
 | `ex8_19` | Fit | 9 | 2.6e-14 | 0 |  | ✅ | cfregress (Stata 19): point estimates of the two-step control function only |
 
 ## ch09_panel_data
@@ -348,7 +348,7 @@ relative differences over the terms of the example (constant included).
 | `ex10_12` | Fit | 7 | 1.9e-10 | 2.8e-10 |  | ✅ |  |
 | `ex10_13` | Fit | 4 | 1.9e-10 | 2.8e-10 |  | ✅ |  |
 | `ex10_14` | Fit | 24 | 0 | 1.2e-16 |  | ✅ |  |
-| `ex10_15` | Fit | 6 | 9.8e-14 | 6.1e-11 | 4075 | ✅ |  |
+| `ex10_15` | Fit | 6 | 1.0e-13 | 9.5e-11 | 4075 | ✅ |  |
 | `ex10_16` | Fit | 3 | 6.9e-10 | 1.7e-09 |  | ✅ |  |
 | `ex10_17` | Fit | 1 | 2.0e-09 | 1.0e-09 |  | ✅ |  |
 | `ex10_18` | Fit | 6 | 7.0e-09 | 3.0e-09 | 4075 | ✅ |  |

@@ -7,7 +7,7 @@ Sean Becketti, *Introduction to Time Series Using Stata*, revised edition
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 381 of 391 results identical, 7
+**Parity with Stata (StatsPAI 1.62.0): 381 of 391 results identical, 7
 within 1e-2, 3 differ (each one explained).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

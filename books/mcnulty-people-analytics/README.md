@@ -9,7 +9,7 @@ The book's R examples, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 103 results; 86 identical, 2 within 1e-2, 13 MCMC
+**Parity with Stata (StatsPAI 1.62.0): 103 results; 86 identical, 2 within 1e-2, 13 MCMC
 posteriors within Monte Carlo error, 2 differ (both are Stata MCMC chains
 that do not mix).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).

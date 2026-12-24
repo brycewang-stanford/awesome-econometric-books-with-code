@@ -44,12 +44,12 @@ relative differences over the terms of the example (constant included).
 | `sec4_4_1_ols_int` | EconometricResults | 25 | 4.9e-12 | 1.4e-13 | 1407 | ✅ |  |
 | `sec4_4_1_tab` | Fit | 14 | 2.1e-16 | 0 |  | ✅ |  |
 | `sec4_4_1_probit_r` | EconometricResults | 18 | 5.7e-12 | 2.7e-13 | 1407 | ✅ |  |
-| `sec4_4_2_etreg_cl_icst` | Fit | 33 | 2.2e-07 | 6.6e-07 | 343 | ✅ |  |
-| `sec4_4_2_etreg_cl_ccc` | Fit | 33 | 4.6e-07 | 1.7e-06 | 343 | ✅ |  |
+| `sec4_4_2_etreg_cl_icst` | Fit | 33 | 2.6e-07 | 9.7e-08 | 343 | ✅ |  |
+| `sec4_4_2_etreg_cl_ccc` | Fit | 33 | 4.6e-07 | 3.0e-07 | 343 | ✅ |  |
 | `sec4_4_2_ttest` | Fit | 4 | 8.6e-09 | 0 |  | ✅ |  |
-| `sec4_4_2_etreg_icst` | Fit | 33 | 2.2e-07 | 1.3e-07 | 343 | ✅ |  |
-| `sec4_4_2_etreg_ccc` | Fit | 33 | 4.6e-07 | 4.0e-07 | 343 | ✅ |  |
-| `sec4_4_3_mi` | Fit | 25 | 1.0e-05 | 9.4e-06 | 590 | ✅ |  |
+| `sec4_4_2_etreg_icst` | Fit | 33 | 2.6e-07 | 1.3e-08 | 343 | ✅ |  |
+| `sec4_4_2_etreg_ccc` | Fit | 33 | 4.6e-07 | 3.9e-07 | 343 | ✅ |  |
+| `sec4_4_3_mi` | Fit | 25 | 1.0e-05 | 9.2e-06 | 590 | ✅ |  |
 
 ## ch05_matching
 

@@ -197,7 +197,7 @@ relative differences over the terms of the example (constant included).
 | `ex10_4_union` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex10_4_m1` | EconometricResults | 2 | 4.2e-14 | 4.4e-14 | 9816 | ✅ |  |
 | `ex10_4_m2` | EconometricResults | 5 | 2.1e-13 | 4.9e-14 | 9816 | ✅ |  |
-| `ex10_4_m3` | Fit | 162 | 5.8e-11 | 1.0e-12 | 9816 | ✅ |  |
+| `ex10_4_m3` | Fit | 162 | 7.1e-11 | 6.7e-13 | 9816 | ✅ |  |
 | `ex10_4_m4` | Fit | 168 | 8.0e-06 | 1.2e-05 | 9816 | ✅ |  |
 | `ex10_5_tabstat` | Fit | 24 | 1.9e-16 | 0 |  | ✅ |  |
 | `ex10_5_distance` | EconometricResults | 2 | 6.3e-16 | 1.6e-15 | 207 | ✅ |  |
@@ -217,19 +217,19 @@ relative differences over the terms of the example (constant included).
 | `ex11_1_country` | Fit | 14 | 0 | 0 |  | ✅ |  |
 | `ex11_1_lpm1` | EconometricResults | 2 | 2.2e-14 | 1.3e-14 | 3109 | ✅ |  |
 | `ex11_1_lpm2` | EconometricResults | 3 | 3.5e-14 | 2.2e-14 | 3109 | ✅ |  |
-| `ex11_1_lpm` | Fit | 25 | 1.7e-13 | 4.3e-13 | 3109 | ✅ |  |
-| `ex11_1_p_lpm` | Fit | 12 | 3.7e-14 | 0 |  | ✅ |  |
+| `ex11_1_lpm` | Fit | 25 | 3.7e-13 | 7.2e-13 | 3109 | ✅ |  |
+| `ex11_1_p_lpm` | Fit | 12 | 4.2e-14 | 0 |  | ✅ |  |
 | `ex11_1_top` | Fit | 16 | 1.7e-16 | 0 |  | ✅ |  |
 | `ex11_1_bottom` | Fit | 16 | 1.3e-16 | 0 |  | ✅ |  |
 | `ex11_1_logit` | Fit | 25 | 4.0e-11 | 2.8e-12 | 3109 | ✅ |  |
 | `ex11_1_p_logit` | Fit | 8 | 2.8e-12 | 0 |  | ✅ |  |
-| `ex11_1_logit_me` | Fit | 11 | 3.0e-11 | 1.2e-12 |  | ✅ |  |
+| `ex11_1_logit_me` | Fit | 11 | 3.0e-11 | 1.3e-12 |  | ✅ |  |
 | `ex11_1_probit` | Fit | 25 | 3.3e-08 | 1.7e-09 | 3109 | ✅ |  |
 | `ex11_1_p_probit` | Fit | 8 | 3.7e-08 | 0 |  | ✅ |  |
 | `ex11_1_probit_me` | Fit | 11 | 3.4e-08 | 6.1e-10 |  | ✅ |  |
 | `ex11_1_pred_mean` | Fit | 8 | 5.4e-10 | 0 |  | ✅ |  |
 | `ex11_1_pred_median` | Fit | 8 | 4.3e-10 | 0 |  | ✅ |  |
-| `ex11_1_calib_lpm` | Fit | 60 | 3.7e-14 | 0 |  | ✅ |  |
+| `ex11_1_calib_lpm` | Fit | 60 | 4.2e-14 | 0 |  | ✅ |  |
 | `ex11_1_calib_lpm_y` | Fit | 15 | 0 | 0 |  | ✅ |  |
 | `ex11_1_calib_logit` | Fit | 60 | 3.5e-12 | 0 |  | ✅ |  |
 | `ex11_1_calib_logit_y` | Fit | 15 | 0 | 0 |  | ✅ |  |
@@ -256,12 +256,12 @@ relative differences over the terms of the example (constant included).
 | `ex12_2_climate` | Fit | 20 | 0 | 0 |  | ✅ |  |
 | `ex12_2_summ` | Fit | 24 | 1.9e-16 | 0 |  | ✅ |  |
 | `ex12_2_newey` | EconometricResults | 3 | 7.0e-15 | 9.2e-15 | 203 | ✅ |  |
-| `ex12_2_newey_month` | Fit | 14 | 1.2e-13 | 3.3e-14 | 203 | ✅ |  |
-| `ex12_2_ols_month` | Fit | 14 | 1.2e-13 | 8.5e-15 | 203 | ✅ |  |
-| `ex12_2_lagdep` | Fit | 15 | 1.5e-12 | 7.7e-15 | 202 | ✅ |  |
+| `ex12_2_newey_month` | Fit | 14 | 1.1e-13 | 2.1e-14 | 203 | ✅ |  |
+| `ex12_2_ols_month` | Fit | 14 | 1.1e-13 | 9.2e-15 | 203 | ✅ |  |
+| `ex12_2_lagdep` | Fit | 15 | 3.2e-12 | 9.6e-15 | 202 | ✅ |  |
 | `ex12_2_autocorr` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `ex12_2_dlag` | Fit | 18 | 9.8e-13 | 3.5e-14 | 201 | ✅ |  |
-| `ex12_2_cumul` | Fit | 18 | 4.5e-13 | 2.9e-14 | 201 | ✅ |  |
+| `ex12_2_dlag` | Fit | 18 | 7.1e-13 | 2.0e-14 | 201 | ✅ |  |
+| `ex12_2_cumul` | Fit | 18 | 1.7e-13 | 1.9e-14 | 201 | ✅ |  |
 | `ex12_3_rw` | Fit | 20 | 1.2e-16 | 0 |  | ✅ |  |
 | `ex12_3_serial` | Fit | 8 | 5.2e-16 | 0 |  | ✅ |  |
 | `ex12_3_ar1` | EconometricResults | 2 | 8.9e-15 | 8.6e-16 | 99 | ✅ |  |
@@ -340,7 +340,7 @@ relative differences over the terms of the example (constant included).
 | `ex17_2_logit_x1` | EconometricResults | 12 | 7.9e-10 | 7.8e-12 | 19036 | ✅ |  |
 | `ex17_2_logit_x2` | EconometricResults | 19 | 1.0e-10 | 9.5e-12 | 19036 | ✅ |  |
 | `ex17_2_logit_x2_me` | Fit | 11 | 1.1e-10 | 8.4e-12 |  | ✅ |  |
-| `ex17_2_ols_x4` | EconometricResults | 80 | 9.1e-11 | 3.5e-12 | 19036 | ✅ |  |
+| `ex17_2_ols_x4` | EconometricResults | 80 | 9.1e-11 | 1.2e-11 | 19036 | ✅ |  |
 | `ex17_2_logit_x4` | EconometricResults | 75 | 3.6e-06 | 4.4e-07 | 19025 | ✅ |  |
 | `ex17_3_split` | Fit | 4 | 1.4e-16 | 0 |  | ✅ |  |
 | `ex17_3_cv` | Fit | 20 | 6.5e-05 | 0 |  | ✅ |  |
@@ -358,8 +358,8 @@ relative differences over the terms of the example (constant included).
 | `ex18_1_rmse_month` | Fit | 12 | 1.3e-14 | 0 |  | ✅ |  |
 | `ex18_1_holdout` | Fit | 1 | 1.3e-15 | 0 |  | ✅ |  |
 | `ex18_2_summ` | Fit | 20 | 1.2e-16 | 0 |  | ✅ |  |
-| `ex18_2_cv` | Fit | 35 | 4.0e-04 | 0 |  | ⚠️ | ARIMA forecasts (M2-M4) agree to within 4e-4 (relative). The likelihood of these near-unit-root models is flat: for M4 on 2000-2016 the two log-likelihoods agree to 3e-9 (-257.4738316910 Stata, -257.4738316937 sp.arima 1.48.0) while the AR and month coefficients differ in the fifth digit -- where each optimizer stops, not a different model. The OLS and VAR forecasts agree to 1e-10. |
-| `ex18_2_holdout` | Fit | 2 | 5.3e-05 | 0 |  | ✅ |  |
+| `ex18_2_cv` | Fit | 35 | 4.1e-04 | 0 |  | ⚠️ | ARIMA forecasts (M2-M4) agree to within 4e-4 (relative). The likelihood of these near-unit-root models is flat: for M4 on 2000-2016 the two log-likelihoods agree to 3e-9 (-257.4738316910 Stata, -257.4738316937 sp.arima 1.48.0) while the AR and month coefficients differ in the fifth digit -- where each optimizer stops, not a different model. The OLS and VAR forecasts agree to 1e-10. |
+| `ex18_2_holdout` | Fit | 2 | 2.9e-05 | 0 |  | ✅ |  |
 
 ## ch19_framework_for_causal_analysis
 
@@ -467,12 +467,12 @@ relative differences over the terms of the example (constant included).
 | `ex23_1_fd_lags` | EconometricResults | 7 | 7.2e-15 | 1.7e-14 | 2408 | ✅ |  |
 | `ex23_1_fd_cum` | EconometricResults | 7 | 1.3e-14 | 1.2e-14 | 2408 | ✅ |  |
 | `ex23_1_fd_leads` | EconometricResults | 10 | 5.2e-15 | 3.2e-14 | 1892 | ✅ |  |
-| `ex23_1_fd_year` | Fit | 20 | 1.6e-13 | 3.3e-14 | 2408 | ✅ |  |
-| `ex23_1_fd_ctrl` | Fit | 32 | 5.7e-10 | 2.9e-11 | 2408 | ✅ |  |
-| `ex23_1_sum_gdp` | Fit | 1 | 7.4e-15 | 1.3e-14 |  | ✅ |  |
-| `ex23_1_sum_pop` | Fit | 1 | 5.3e-14 | 1.8e-13 |  | ✅ |  |
-| `ex23_1_fd_year_s` | Fit | 20 | 1.6e-13 | 3.3e-14 | 2408 | ✅ |  |
-| `ex23_1_fd_fe` | Fit | 31 | 2.3e-11 | 6.3e-13 | 2408 | ✅ |  |
+| `ex23_1_fd_year` | Fit | 20 | 2.7e-14 | 2.8e-14 | 2408 | ✅ |  |
+| `ex23_1_fd_ctrl` | Fit | 32 | 5.7e-10 | 1.7e-11 | 2408 | ✅ |  |
+| `ex23_1_sum_gdp` | Fit | 1 | 5.2e-14 | 5.1e-14 |  | ✅ |  |
+| `ex23_1_sum_pop` | Fit | 1 | 1.8e-13 | 1.1e-13 |  | ✅ |  |
+| `ex23_1_fd_year_s` | Fit | 20 | 2.7e-14 | 2.8e-14 | 2408 | ✅ |  |
+| `ex23_1_fd_fe` | Fit | 31 | 2.9e-09 | 3.0e-11 | 2408 | ✅ |  |
 | `ex23_2_tha` | Fit | 10 | 0 | 0 |  | ✅ |  |
 | `ex23_2_tha_dl` | EconometricResults | 8 | 5.8e-15 | 1.6e-14 | 238 | ✅ |  |
 | `ex23_2_tha_cum` | EconometricResults | 7 | 5.1e-15 | 8.3e-15 | 238 | ✅ |  |

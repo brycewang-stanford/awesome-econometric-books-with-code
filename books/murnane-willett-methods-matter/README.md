@@ -9,7 +9,7 @@ The examples of UCLA's textbook pages are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata: all 188 results identical (StatsPAI 1.51.1).** Full
+**Parity with Stata: all 188 results identical (StatsPAI 1.62.0).** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is [`PORTING.md`](PORTING.md).
 

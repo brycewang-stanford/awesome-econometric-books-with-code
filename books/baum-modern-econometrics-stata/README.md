@@ -7,7 +7,7 @@ Christopher F. Baum, *An Introduction to Modern Econometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 363 of 369 results identical, 1 within 1e-2, 5 differ (each one explained; 1 of them is a bug in the user-written `ivhettest`).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 363 of 369 results identical, 1 within 1e-2, 5 differ (each one explained; 1 of them is a bug in the user-written `ivhettest`).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

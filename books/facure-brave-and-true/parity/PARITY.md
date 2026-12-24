@@ -83,9 +83,9 @@ relative differences over the terms of the example (constant included).
 | `ex8_2` | EconometricResults | 61 | 2.7e-09 | 1.0e-12 | 329509 | ✅ |  |
 | `ex8_3` | Fit | 1 | 1.6e-12 | 0 |  | ✅ |  |
 | `ex8_4` | EconometricResults | 61 | 1.4e-06 | 2.7e-07 | 329509 | ✅ |  |
-| `ex8_5` | Fit | 61 | 3.0e-10 | 3.8e-10 | 329509 | ✅ |  |
-| `ex8_6` | Fit | 61 | 3.8e-10 | 1.5e-10 | 329509 | ✅ |  |
-| `ex8_7` | EconometricResults | 64 | 3.0e-10 | 2.7e-12 | 329509 | ✅ |  |
+| `ex8_5` | Fit | 61 | 2.5e-10 | 5.6e-11 | 329509 | ✅ |  |
+| `ex8_6` | Fit | 61 | 2.4e-10 | 3.9e-11 | 329509 | ✅ |  |
+| `ex8_7` | EconometricResults | 64 | 6.5e-10 | 2.7e-12 | 329509 | ✅ |  |
 | `ex8_8` | Fit | 50 | 4.1e-14 | 3.7e-12 |  | ✅ |  |
 | `ex8_8_corr` | Fit | 50 | 8.0e-15 | 0 |  | ✅ |  |
 
@@ -102,7 +102,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex10_1` | EconometricResults | 3 | 1.3e-16 | 7.4e-16 | 10 | ✅ |  |
+| `ex10_1` | EconometricResults | 3 | 2.7e-16 | 2.9e-16 | 10 | ✅ |  |
 | `ex10_2` | Fit | 2 | 8.5e-16 | 0 |  | ✅ |  |
 | `ex10_3` | Fit | 1 | 0 | 1.5e-16 |  | ✅ |  |
 | `ex10_4` | Fit | 1 | 0 | 2.3e-14 |  | ✅ |  |
@@ -145,7 +145,7 @@ relative differences over the terms of the example (constant included).
 | `ex14_3` | PanelResults | 4 | 1.5e-13 | 2.8e-14 | 4360 | ✅ |  |
 | `ex14_4` | EconometricResults | 8 | 6.8e-14 | 2.4e-12 | 4360 | ✅ |  |
 | `ex14_5` | EconometricResults | 2 | 2.0e-16 | 1.3e-16 | 16 | ✅ |  |
-| `ex14_6` | EconometricResults | 5 | 3.4e-15 | 3.9e-16 | 16 | ✅ |  |
+| `ex14_6` | EconometricResults | 5 | 2.0e-15 | 5.1e-16 | 16 | ✅ |  |
 | `ex14_7` | EconometricResults | 4 | 3.0e-13 | 1.3e-12 | 4360 | ✅ |  |
 
 ## ch15_synthetic_control
@@ -191,9 +191,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex18_1` | EconometricResults | 10 | 2.8e-13 | 1.7e-14 | 3750 | ✅ |  |
-| `ex18_2` | EconometricResults | 11 | 2.1e-12 | 2.0e-13 | 3750 | ✅ |  |
-| `ex18_3` | EconometricResults | 18 | 4.1e-10 | 1.8e-12 | 3750 | ✅ |  |
-| `ex18_4` | Fit | 4 | 2.2e-12 | 0 |  | ✅ |  |
+| `ex18_2` | EconometricResults | 11 | 1.2e-12 | 1.9e-13 | 3750 | ✅ |  |
+| `ex18_3` | EconometricResults | 18 | 2.3e-10 | 1.3e-12 | 3750 | ✅ |  |
+| `ex18_4` | Fit | 4 | 1.3e-12 | 0 |  | ✅ |  |
 | `ex18_5_low` | EconometricResults | 2 | 7.7e-16 | 1.3e-16 | 625 | ✅ |  |
 | `ex18_5_high` | EconometricResults | 2 | 5.0e-16 | 5.9e-16 | 625 | ✅ |  |
 
@@ -201,7 +201,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex19_1` | EconometricResults | 18 | 1.3e-09 | 1.2e-11 | 10000 | ✅ |  |
+| `ex19_1` | EconometricResults | 18 | 3.3e-09 | 1.1e-11 | 10000 | ✅ |  |
 | `ex19_2_sens` | Fit | 10 | 2.3e-15 | 2.0e-15 |  | ✅ |  |
 | `ex19_2_rand` | Fit | 10 | 1.9e-15 | 9.6e-16 |  | ✅ |  |
 | `ex19_3_sens` | Fit | 99 | 4.9e-13 | 1.7e-14 |  | ✅ |  |
@@ -243,12 +243,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex22_1` | EconometricResults | 9 | 1.8e-12 | 2.4e-14 | 10000 | ✅ |  |
-| `ex22_2` | EconometricResults | 9 | 1.4e-13 | 2.5e-14 | 10000 | ✅ |  |
-| `ex22_3` | Fit | 1 | 4.4e-16 | 0 | 10000 | ✅ |  |
-| `ex22_4` | EconometricResults | 10 | 2.2e-12 | 2.8e-14 | 10000 | ✅ |  |
+| `ex22_2` | EconometricResults | 9 | 1.5e-13 | 2.5e-14 | 10000 | ✅ |  |
+| `ex22_3` | Fit | 1 | 4.4e-16 | 1.3e-16 | 10000 | ✅ |  |
+| `ex22_4` | EconometricResults | 10 | 2.3e-12 | 2.8e-14 | 10000 | ✅ |  |
 | `ex22_5` | Fit | 1 | 3.7e-08 | 1.1e-04 |  | ⚠️ | same estimate; sp.dml regresses residual on residual without an intercept and reports the HC0 standard error, ddml estimate, robust keeps an intercept and applies the HC1 factor n/(n-2): 1.1e-4 relative |
 | `ex22_6` | EconometricResults | 2 | 3.3e-13 | 1.7e-16 | 10000 | ✅ |  |
-| `ex22_7` | EconometricResults | 18 | 7.2e-12 | 5.5e-14 | 10000 | ✅ |  |
+| `ex22_7` | EconometricResults | 18 | 2.4e-11 | 6.9e-14 | 10000 | ✅ |  |
 | `ex22_8` | Fit | 100 | 4.0e-13 | 0 |  | ✅ |  |
 | `ex22_8_q` | Fit | 10 | 2.1e-15 | 0 |  | ✅ |  |
 
@@ -308,9 +308,9 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex26_1` | EconometricResults | 9 | 1.2e-13 | 1.3e-14 | 5000 | ✅ |  |
-| `ex26_2` | EconometricResults | 9 | 9.3e-13 | 3.5e-15 | 5000 | ✅ |  |
-| `ex26_3` | EconometricResults | 18 | 2.4e-09 | 4.9e-12 | 5000 | ✅ |  |
+| `ex26_1` | EconometricResults | 9 | 1.1e-13 | 1.3e-14 | 5000 | ✅ |  |
+| `ex26_2` | EconometricResults | 9 | 8.9e-13 | 3.6e-15 | 5000 | ✅ |  |
+| `ex26_3` | EconometricResults | 18 | 1.8e-09 | 2.8e-12 | 5000 | ✅ |  |
 | `ex26_4` | Fit | 199 | 1.8e-14 | 2.7e-15 |  | ✅ |  |
 | `ex26_5` | Fit | 199 | 3.4e-13 | 5.1e-15 |  | ✅ |  |
 

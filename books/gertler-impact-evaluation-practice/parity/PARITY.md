@@ -12,7 +12,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex3_1_a` | EconometricResults | 2 | 5.9e-14 | 2.2e-14 | 5929 | ✅ |  |
-| `ex3_1_b` | EconometricResults | 13 | 2.1e-12 | 5.3e-14 | 5929 | ✅ |  |
+| `ex3_1_b` | EconometricResults | 13 | 2.1e-12 | 5.0e-14 | 5929 | ✅ |  |
 | `ex3_2_a` | EconometricResults | 2 | 2.4e-14 | 2.0e-14 | 4960 | ✅ |  |
 | `ex3_2_b` | EconometricResults | 13 | 1.5e-13 | 2.2e-13 | 4960 | ✅ |  |
 
@@ -71,7 +71,7 @@ relative differences over the terms of the example (constant included).
 | `ex7_3_fe` | PanelResults | 2 | 4.4e-14 | 4.0e-15 | 9919 | ✅ |  |
 | `ex7_4_fd` | EconometricResults | 2 | 5.5e-09 | 1.5e-09 | 4959 | ✅ |  |
 | `ex7_5_r` | EconometricResults | 4 | 6.1e-13 | 1.1e-13 | 9919 | ✅ |  |
-| `ex7_5_r_cov` | EconometricResults | 15 | 3.9e-12 | 1.2e-13 | 9919 | ✅ |  |
+| `ex7_5_r_cov` | EconometricResults | 15 | 3.9e-12 | 1.1e-13 | 9919 | ✅ |  |
 
 ## ch08_matching
 

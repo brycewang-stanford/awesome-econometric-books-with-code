@@ -14,7 +14,7 @@ chunk that produces an estimate, a test or a number is redone here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 291 of 295 results identical, 4
+**Parity with Stata (StatsPAI 1.62.0): 291 of 295 results identical, 4
 within 1e-2, none that differ.** Compared:
 
 - OLS, constrained least squares and SUR; WLS and GLS; HC and cluster

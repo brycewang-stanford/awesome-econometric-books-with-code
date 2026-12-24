@@ -92,11 +92,11 @@ relative differences over the terms of the example (constant included).
 | `sec5_2_lm1` | EconometricResults | 2 | 2.1e-16 | 6.2e-16 | 500 | ✅ |  |
 | `sec5_2_lm2` | EconometricResults | 2 | 4.9e-16 | 1.4e-16 | 290 | ✅ |  |
 | `sec5_2_probit` | EconometricResults | 2 | 1.5e-10 | 8.3e-11 | 500 | ✅ |  |
-| `sec5_2_tobit` | LimitedDepResult | 2 | 1.1e-11 | 2.2e-11 | 500 | ✅ |  |
+| `sec5_2_tobit` | CensoredRegResult | 2 | 1.1e-11 | 2.2e-11 | 500 | ✅ |  |
 | `sec5_2_tobit_sigma` | Fit | 1 | 1.7e-11 | 0 |  | ✅ |  |
 | `sec5_3_lm1` | EconometricResults | 6 | 4.4e-12 | 4.9e-13 | 4282 | ✅ |  |
 | `sec5_3_probit` | EconometricResults | 6 | 3.2e-07 | 2.4e-08 | 4282 | ✅ |  |
-| `sec5_3_tobit` | LimitedDepResult | 6 | 1.6e-11 | 8.3e-12 | 4282 | ✅ |  |
+| `sec5_3_tobit` | CensoredRegResult | 6 | 1.6e-11 | 8.3e-12 | 4282 | ✅ |  |
 | `sec5_3_tobit_sigma` | Fit | 1 | 8.0e-12 | 0 |  | ✅ |  |
 | `sec5_4_lm1` | EconometricResults | 2 | 1.8e-16 | 4.3e-16 | 100 | ✅ |  |
 | `sec5_4_lm2` | EconometricResults | 2 | 2.1e-16 | 2.0e-16 | 58 | ✅ |  |
@@ -169,14 +169,14 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_lm1` | EconometricResults | 2 | 8.3e-16 | 0 | 1000 | ✅ |  |
 | `sec9_3_did1` | Fit | 9 | 5.9e-14 | 0 |  | ✅ |  |
 | `sec9_4_did2` | Fit | 9 | 0 | 0 |  | ✅ |  |
-| `sec9_5_lm1` | Fit | 1 | 2.4e-14 | 3.8e-14 | 1000 | ✅ |  |
-| `sec9_5_lm2` | EconometricResults | 11 | 5.4e-13 | 3.7e-14 | 1000 | ✅ |  |
-| `sec9_5_lm3` | EconometricResults | 11 | 8.2e-13 | 3.6e-14 | 1000 | ✅ |  |
+| `sec9_5_lm1` | Fit | 1 | 2.9e-14 | 3.6e-14 | 1000 | ✅ |  |
+| `sec9_5_lm2` | EconometricResults | 11 | 4.8e-13 | 4.1e-14 | 1000 | ✅ |  |
+| `sec9_5_lm3` | EconometricResults | 11 | 6.1e-13 | 4.0e-14 | 1000 | ✅ |  |
 | `sec9_5_lm4` | EconometricResults | 9 | 7.0e-15 | 7.7e-16 | 900 | ✅ |  |
-| `sec9_5_lm5` | EconometricResults | 11 | 8.2e-13 | 3.6e-14 | 1000 | ✅ |  |
-| `sec9_6_lm1` | Fit | 1 | 3.1e-13 | 1.1e-13 | 8297 | ✅ |  |
-| `sec9_6_lm2` | EconometricResults | 19 | 1.0e-11 | 6.7e-13 | 127107 | ✅ |  |
-| `sec9_6_lm4` | EconometricResults | 19 | 6.5e-11 | 6.7e-13 | 127107 | ✅ |  |
+| `sec9_5_lm5` | EconometricResults | 11 | 6.2e-13 | 4.0e-14 | 1000 | ✅ |  |
+| `sec9_6_lm1` | Fit | 1 | 8.1e-13 | 3.5e-15 | 8297 | ✅ |  |
+| `sec9_6_lm2` | EconometricResults | 19 | 1.3e-11 | 7.3e-13 | 127107 | ✅ |  |
+| `sec9_6_lm4` | EconometricResults | 19 | 7.0e-11 | 7.3e-13 | 127107 | ✅ |  |
 | `sec9_6_better` | Fit | 2 | 0 | 0 |  | ✅ |  |
 
 ## ch10_synthetic_controls

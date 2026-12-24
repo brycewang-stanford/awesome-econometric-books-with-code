@@ -9,7 +9,7 @@ commands, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 48 of 49 results identical, 1 differs (the EGARCH
+**Parity with Stata (StatsPAI 1.62.0): 48 of 49 results identical, 1 differs (the EGARCH
 standard errors of the mean and the variance constant).** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 

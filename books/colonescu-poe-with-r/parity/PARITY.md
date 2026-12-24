@@ -117,8 +117,8 @@ relative differences over the terms of the example (constant included).
 | `sec7_6_small` | Fit | 63 | 0 | 2.2e-16 |  | ✅ |  |
 | `sec7_6_diff` | EconometricResults | 2 | 3.3e-14 | 1.6e-14 | 5786 | ✅ |  |
 | `sec7_6_exper` | EconometricResults | 3 | 2.0e-14 | 1.0e-14 | 5766 | ✅ |  |
-| `sec7_6_school` | EconometricResults | 81 | 2.5e-13 | 3.7e-14 | 5766 | ✅ |  |
-| `sec7_6_anova` | scalar | 1 | 3.5e-16 |  |  | ✅ |  |
+| `sec7_6_school` | EconometricResults | 81 | 3.4e-13 | 3.7e-14 | 5766 | ✅ |  |
+| `sec7_6_anova` | scalar | 1 | 2.3e-15 |  |  | ✅ |  |
 | `sec7_6_check` | EconometricResults | 5 | 1.3e-12 | 3.7e-14 | 5766 | ✅ |  |
 | `sec7_6_check_f` | Fit | 2 | 4.7e-11 | 0 |  | ✅ |  |
 | `sec7_7_1` | EconometricResults | 4 | 4.5e-14 | 2.1e-14 | 794 | ✅ |  |

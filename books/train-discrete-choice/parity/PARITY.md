@@ -60,16 +60,16 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex6_1` | EconometricResults | 12 | 3.8e-09 | 4.8e-07 | 17232 | ✅ |  |
-| `ex6_1_wtp` | Fit | 1 | 2.1e-09 | 5.0e-09 |  | ✅ |  |
-| `ex6_1_neg_cl` | scalar | 1 | 1.8e-09 |  |  | ✅ |  |
-| `ex6_1_neg_pf` | scalar | 1 | 2.2e-12 |  |  | ✅ |  |
-| `ex6_2` | EconometricResults | 11 | 1.3e-06 | 1.9e-06 | 17232 | ✅ |  |
+| `ex6_1` | EconometricResults | 12 | 1.1e-08 | 6.7e-08 | 17232 | ✅ |  |
+| `ex6_1_wtp` | Fit | 1 | 2.7e-10 | 2.6e-10 |  | ✅ |  |
+| `ex6_1_neg_cl` | scalar | 1 | 4.6e-11 |  |  | ✅ |  |
+| `ex6_1_neg_pf` | scalar | 1 | 4.7e-13 |  |  | ✅ |  |
+| `ex6_2` | EconometricResults | 11 | 1.3e-06 | 7.8e-07 | 17232 | ✅ |  |
 
 ## ch10_simulation_estimation
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex10_1` | EconometricResults | 12 | 3.5e-06 | 4.7e-06 | 4452 | ✅ |  |
+| `ex10_1` | EconometricResults | 12 | 3.4e-06 | 2.3e-06 | 4452 | ✅ |  |
 | `ex10_1_ll` | scalar | 1 | 2.2e-13 |  |  | ✅ |  |
 

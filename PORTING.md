@@ -371,7 +371,7 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 | [Tsay, Chen, *Nonlinear Time Series Analysis*](books/tsay-chen-nonlinear-time-series/) | [plan](books/tsay-chen-nonlinear-time-series/PORTING.md) | 7 | 55 | 30 | L | done (49: 48 ✅ · 0 ⚠️ · 1 ❌) |
 | [Cryer, Chan, *Time Series Analysis with Applications in R*](books/cryer-chan-time-series/) | [plan](books/cryer-chan-time-series/PORTING.md) | 12 | 74 | 50 | M | done (147: 143 ✅ · 2 ⚠️ · 2 ❌) |
 | [Hamilton, *Time Series Analysis*](books/hamilton-time-series/) | [plan](books/hamilton-time-series/PORTING.md) | 11 | 43 | 38 | M | done (112: 112 ✅ · 0 ⚠️ · 0 ❌) |
-| [Enders, *Applied Econometric Time Series*](books/enders-applied-time-series/) | [plan](books/enders-applied-time-series/PORTING.md) | 7 | 105 | 83 | L | done (289: 283 ✅ · 6 ⚠️ · 0 ❌) |
+| [Enders, *Applied Econometric Time Series*](books/enders-applied-time-series/) | [plan](books/enders-applied-time-series/PORTING.md) | 7 | 105 | 83 | L | done (289: 285 ✅ · 4 ⚠️ · 0 ❌) |
 
 ### Financial econometrics
 

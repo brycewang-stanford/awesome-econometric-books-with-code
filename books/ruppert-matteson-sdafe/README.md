@@ -8,7 +8,7 @@ authors' R scripts, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 134 of 140 results identical, 3
+**Parity with Stata (StatsPAI 1.62.0): 134 of 140 results identical, 3
 within 1e-2, 3 differ. Each difference is explained: 2 are `sp.garch`
 stopping on the α + β = 1 boundary and 1 is `sp.factor` stopping at a worse
 local maximum.** Full report:

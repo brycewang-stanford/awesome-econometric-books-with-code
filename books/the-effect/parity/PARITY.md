@@ -62,7 +62,7 @@ relative differences over the terms of the example (constant included).
 | `ex14_8_teffects_ipw` | Fit | 1 | 2.6e-14 | 1.8e-14 | 5593 | ✅ |  |
 | `ex14_9_cem_interact` | EconometricResults | 14 | 1.5e-12 | 1.6e-13 | 5126 | ✅ |  |
 | `ex14_10_ipwra_hand` | scalar | 1 | 9.0e-14 |  |  | ✅ |  |
-| `ex14_11_teffects_ipwra` | Fit | 1 | 5.0e-15 | 4.9e-15 | 5593 | ✅ |  |
+| `ex14_11_teffects_ipwra` | Fit | 1 | 5.0e-15 | 4.7e-15 | 5593 | ✅ |  |
 
 ## ch15_simulation
 
@@ -92,7 +92,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex16_1_within` | EconometricResults | 2 | 5.7e-13 | 2.3e-16 | 1704 | ✅ |  |
-| `ex16_2_lsdv` | Fit | 1 | 1.8e-14 | 1.3e-13 | 1704 | ✅ |  |
+| `ex16_2_lsdv` | Fit | 1 | 2.1e-14 | 1.3e-13 | 1704 | ✅ |  |
 | `ex16_3_twoway` | FEOLSResult | 1 | 9.2e-16 | 0 | 1704 | ✅ |  |
 | `ex16_3_r2within` | scalar | 1 | 1.2e-14 |  |  | ✅ |  |
 | `ex16_4_cluster` | FEOLSResult | 1 | 2.5e-15 | 1.7e-15 | 1704 | ✅ |  |
@@ -162,7 +162,7 @@ relative differences over the terms of the example (constant included).
 | `ex20_3_kernel` | EconometricResults | 4 | 1.8e-14 | 1.9e-14 | 937 | ✅ |  |
 | `ex20_4_rdrobust` | Fit | 8 | 9.9e-14 | 4.9e-14 | 1948 | ✅ |  |
 | `ex20_5_ivreghdfe` | Fit | 4 | 2.3e-13 | 2.0e-12 | 56901 | ✅ |  |
-| `ex20_6_ivregress` | Fit | 4 | 5.4e-11 | 7.0e-12 | 56901 | ✅ |  |
+| `ex20_6_ivregress` | Fit | 4 | 5.4e-11 | 6.6e-12 | 56901 | ✅ |  |
 | `ex20_7_fuzzy` | Fit | 8 | 5.0e-07 | 6.7e-08 | 56901 | ✅ |  |
 | `ex20_8_density` | Fit | 8 | 3.2e-06 | 5.1e-06 |  | ✅ |  |
 

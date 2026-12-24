@@ -214,9 +214,9 @@ relative differences over the terms of the example (constant included).
 | `sec7_2_power_hand` | Fit | 2 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec7_2_power_prop` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `sec7_2_power_t` | Fit | 5 | 6.0e-15 | 0 |  | ✅ |  |
-| `sec7_3_minwage` | EconometricResults | 7 | 6.5e-13 | 4.3e-15 | 358 | ✅ |  |
-| `sec7_3_minwage1` | EconometricResults | 7 | 1.8e-15 | 1.3e-15 | 358 | ✅ |  |
-| `sec7_3_minwage_pred` | Fit | 4 | 1.2e-13 | 0 |  | ✅ |  |
+| `sec7_3_minwage` | EconometricResults | 7 | 5.9e-13 | 1.4e-14 | 358 | ✅ |  |
+| `sec7_3_minwage1` | EconometricResults | 7 | 1.7e-15 | 1.3e-15 | 358 | ✅ |  |
+| `sec7_3_minwage_pred` | Fit | 4 | 1.2e-12 | 0 |  | ✅ |  |
 | `sec7_3_women` | EconometricResults | 2 | 1.9e-15 | 4.5e-16 | 322 | ✅ |  |
 | `sec7_3_women_ci` | Fit | 4 | 7.8e-15 | 0 |  | ✅ |  |
 | `sec7_3_tory1` | EconometricResults | 2 | 4.5e-16 | 1.7e-16 | 121 | ✅ |  |

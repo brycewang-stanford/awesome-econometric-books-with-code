@@ -12,19 +12,19 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex1_1_acf` | Fit | 60 | 1.3e-13 | 0 |  | ✅ |  |
-| `ex1_2_ar2` | Fit | 3 | 6.3e-08 | 7.6e-08 | 1000 | ✅ |  |
-| `ex1_3_arma20` | Fit | 4 | 2.8e-08 | 2.3e-07 | 99 | ✅ |  |
-| `ex1_3_arma20_ic` | Fit | 2 | 1.1e-15 | 0 |  | ✅ |  |
-| `ex1_3_arma30` | Fit | 5 | 9.4e-08 | 1.0e-06 | 99 | ✅ |  |
-| `ex1_3_arma30_ic` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `ex1_3_arma11` | Fit | 4 | 7.2e-08 | 5.7e-08 | 99 | ✅ |  |
-| `ex1_3_arma11_ic` | Fit | 2 | 1.9e-15 | 0 |  | ✅ |  |
-| `ex1_3_arma20_diag` | Fit | 3 | 3.7e-08 | 0 |  | ✅ |  |
-| `ex1_3_arma11_diag` | Fit | 3 | 3.1e-09 | 0 |  | ✅ |  |
-| `ex1_3_lrtest` | Fit | 2 | 7.1e-14 | 0 |  | ✅ |  |
+| `ex1_2_ar2` | Fit | 3 | 6.3e-08 | 7.2e-08 | 1000 | ✅ |  |
+| `ex1_3_arma20` | Fit | 4 | 2.8e-08 | 6.9e-08 | 99 | ✅ |  |
+| `ex1_3_arma20_ic` | Fit | 2 | 1.3e-15 | 0 |  | ✅ |  |
+| `ex1_3_arma30` | Fit | 5 | 2.3e-08 | 7.4e-07 | 99 | ✅ |  |
+| `ex1_3_arma30_ic` | Fit | 2 | 2.9e-16 | 0 |  | ✅ |  |
+| `ex1_3_arma11` | Fit | 4 | 5.0e-08 | 5.3e-08 | 99 | ✅ |  |
+| `ex1_3_arma11_ic` | Fit | 2 | 4.4e-16 | 0 |  | ✅ |  |
+| `ex1_3_arma20_diag` | Fit | 3 | 8.9e-09 | 0 |  | ✅ |  |
+| `ex1_3_arma11_diag` | Fit | 3 | 8.9e-09 | 0 |  | ✅ |  |
+| `ex1_3_lrtest` | Fit | 2 | 6.5e-14 | 0 |  | ✅ |  |
 | `ex1_3_aic_grid` | Fit | 15 | 3.2e-11 | 0 |  | ✅ |  |
 | `ex1_3_aic_p3q2` | scalar | 1 | 6.1e-02 |  |  | ❌ | StatsPAI difference: Stata's maximum of the ARMA(3,2) likelihood has an MA root on the unit circle (log likelihood -44.03, MA roots 1 and -0.77); sp.arima keeps the MA part invertible and stops inside at -47.16, without a warning. The smallest AIC (ARMA(2,3)) is the same |
-| `ex1_4_fc` | Fit | 10 | 2.0e-08 | 1.7e-08 |  | ✅ |  |
+| `ex1_4_fc` | Fit | 10 | 3.8e-10 | 1.5e-08 |  | ✅ |  |
 
 ## ch02_var_svar
 

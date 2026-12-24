@@ -274,7 +274,7 @@ relative differences over the terms of the example (constant included).
 | `sec16_2_ols_latent` | EconometricResults | 2 | 3.7e-16 | 3.7e-15 | 200 | ✅ |  |
 | `sec16_2_ols_censored` | EconometricResults | 2 | 4.4e-16 | 6.6e-15 | 200 | ✅ |  |
 | `sec16_2_ols_truncated` | EconometricResults | 2 | 2.0e-16 | 1.2e-14 | 130 | ✅ |  |
-| `sec16_2_tobit` | LimitedDepResult | 2 | 1.6e-06 | 2.2e-06 | 200 | ✅ |  |
+| `sec16_2_tobit` | CensoredRegResult | 2 | 1.6e-06 | 2.2e-06 | 200 | ✅ |  |
 | `sec16_2_tobit_sigma` | scalar | 1 | 1.8e-06 |  |  | ✅ |  |
 | `sec16_2_tobit_ll` | scalar | 1 | 3.3e-13 |  |  | ✅ |  |
 | `sec16_2_truncreg` | EconometricResults | 2 | 7.3e-06 | 5.9e-06 | 130 | ✅ |  |
@@ -496,7 +496,7 @@ relative differences over the terms of the example (constant included).
 | `sec22_3_fs_dlnwg_base_panel` | Fit | 2 | 3.6e-09 | 0 |  | ✅ |  |
 | `sec22_3_fs_dlnwg_base` | Fit | 2 | 5.7e-11 | 0 |  | ✅ |  |
 | `sec22_3_fs_dlnwg_stack_panel` | Fit | 2 | 1.5e-06 | 0 |  | ✅ |  |
-| `sec22_3_fs_dlnwg_stack` | Fit | 2 | 1.1e-09 | 0 |  | ✅ |  |
+| `sec22_3_fs_dlnwg_stack` | Fit | 2 | 1.4e-09 | 0 |  | ✅ |  |
 | `sec22_3_fs_dkids_stack_panel` | Fit | 2 | 4.6e-07 | 0 |  | ✅ |  |
 | `sec22_3_fs_dageh_stack_panel` | Fit | 2 | 8.6e-08 | 0 |  | ✅ |  |
 | `sec22_3_fs_dagesq_stack_panel` | Fit | 2 | 1.3e-06 | 0 |  | ✅ |  |
@@ -516,7 +516,7 @@ relative differences over the terms of the example (constant included).
 | `sec23_3_poisson_fe` | Fit | 1 | 1.1e-11 | 3.2e-10 | 1620 | ✅ |  |
 | `sec23_3_poisson_re_normal` | Fit | 2 | 2.1e-04 | 5.4e-04 | 1730 | ⚠️ | Stata's mepoisson stops 2e-4 short on a flat likelihood: Stata's own likelihood (12-point mean-variance adaptive quadrature) is higher at StatsPAI's estimates (-5554.0151420) than at its own (-5554.0151440) |
 | `sec23_3_poisson_re_normal_aux` | Fit | 3 | 2.3e-04 | 0 |  | ⚠️ | same estimates as above; the log likelihood StatsPAI reports (-5554.01604) differs from Stata's by 9e-4 because the two adaptive quadrature rules differ |
-| `sec23_3_poisson_re` | Fit | 2 | 8.4e-08 | 6.4e-08 | 1730 | ✅ |  |
+| `sec23_3_poisson_re` | Fit | 2 | 8.4e-08 | 6.3e-08 | 1730 | ✅ |  |
 | `sec23_3_poisson_re_aux` | Fit | 3 | 1.3e-08 | 0 |  | ✅ |  |
 | `sec23_3_poisson_pa` | EconometricResults | 2 | 1.4e-07 | 8.5e-08 | 1730 | ✅ |  |
 | `sec23_3_poisson_pa_panel` | EconometricResults | 2 | 1.4e-07 | 9.2e-08 | 1730 | ✅ |  |
@@ -547,7 +547,7 @@ relative differences over the terms of the example (constant included).
 | `sec24_7_pois` | EconometricResults | 11 | 5.2e-07 | 4.1e-08 | 27765 | ✅ |  |
 | `sec24_7_pois_het` | EconometricResults | 11 | 5.2e-07 | 7.2e-08 | 27765 | ✅ |  |
 | `sec24_7_pois_clust` | EconometricResults | 11 | 5.2e-07 | 6.9e-08 | 27765 | ✅ |  |
-| `sec24_7_pois_re` | Fit | 11 | 2.8e-09 | 1.9e-09 | 27765 | ✅ |  |
+| `sec24_7_pois_re` | Fit | 11 | 2.8e-09 | 1.6e-09 | 27765 | ✅ |  |
 | `sec24_7_pois_re_aux` | Fit | 3 | 5.7e-09 | 0 |  | ✅ |  |
 | `sec24_7_pois_fe` | Fit | 10 | 3.9e-08 | 4.8e-09 | 27671 | ✅ |  |
 | `sec24_7_bootse_pois` | Fit | 11 | 2.6e-06 | 0 |  | ✅ |  |
@@ -616,26 +616,26 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec27_8_linear1_listwise` | EconometricResults | 3 | 1.3e-15 | 3.8e-16 | 812 | ✅ |  |
 | `sec27_8_linear1_meanimpute` | EconometricResults | 3 | 7.2e-16 | 1.1e-15 | 1000 | ✅ |  |
-| `sec27_8_linear1_mi` | Fit | 3 | 6.1e-16 | 1.7e-15 | 1000 | ✅ |  |
+| `sec27_8_linear1_mi` | Fit | 3 | 8.5e-16 | 1.7e-15 | 1000 | ✅ |  |
 | `sec27_8_linear2_listwise` | EconometricResults | 3 | 2.2e-16 | 2.1e-16 | 564 | ✅ |  |
 | `sec27_8_linear2_meanimpute` | EconometricResults | 3 | 1.1e-15 | 8.3e-16 | 1000 | ✅ |  |
-| `sec27_8_linear2_mi` | Fit | 3 | 4.9e-16 | 3.9e-15 | 1000 | ✅ |  |
+| `sec27_8_linear2_mi` | Fit | 3 | 1.3e-16 | 3.6e-15 | 1000 | ✅ |  |
 | `sec27_8_linear3_listwise` | EconometricResults | 3 | 6.1e-16 | 3.8e-16 | 812 | ✅ |  |
 | `sec27_8_linear3_meanimpute` | EconometricResults | 3 | 8.3e-16 | 7.4e-16 | 1000 | ✅ |  |
-| `sec27_8_linear3_mi` | Fit | 3 | 5.9e-16 | 1.7e-15 | 1000 | ✅ |  |
+| `sec27_8_linear3_mi` | Fit | 3 | 3.5e-16 | 2.2e-15 | 1000 | ✅ |  |
 | `sec27_8_linear4_listwise` | EconometricResults | 3 | 7.3e-16 | 3.8e-16 | 564 | ✅ |  |
 | `sec27_8_linear4_meanimpute` | EconometricResults | 3 | 8.0e-16 | 4.0e-16 | 1000 | ✅ |  |
-| `sec27_8_linear4_mi` | Fit | 3 | 6.7e-16 | 8.9e-16 | 1000 | ✅ |  |
+| `sec27_8_linear4_mi` | Fit | 3 | 2.5e-16 | 8.7e-16 | 1000 | ✅ |  |
 | `sec27_8_logit1_listwise` | EconometricResults | 3 | 3.6e-10 | 9.1e-11 | 813 | ✅ |  |
 | `sec27_8_logit1_meanimpute` | EconometricResults | 3 | 7.2e-11 | 1.9e-11 | 1000 | ✅ |  |
-| `sec27_8_logit1_mi` | Fit | 3 | 8.2e-11 | 4.2e-11 | 1000 | ✅ |  |
+| `sec27_8_logit1_mi` | Fit | 3 | 7.4e-11 | 7.7e-11 | 1000 | ✅ |  |
 | `sec27_8_logit2_listwise` | EconometricResults | 3 | 6.5e-11 | 1.5e-11 | 572 | ✅ |  |
 | `sec27_8_logit2_meanimpute` | EconometricResults | 3 | 3.6e-11 | 9.8e-12 | 1000 | ✅ |  |
-| `sec27_8_logit2_mi` | Fit | 3 | 1.9e-10 | 3.0e-10 | 1000 | ✅ |  |
+| `sec27_8_logit2_mi` | Fit | 3 | 1.9e-10 | 1.9e-10 | 1000 | ✅ |  |
 | `sec27_8_logit3_listwise` | EconometricResults | 3 | 2.3e-11 | 6.6e-12 | 813 | ✅ |  |
 | `sec27_8_logit3_meanimpute` | EconometricResults | 3 | 1.7e-12 | 4.8e-13 | 1000 | ✅ |  |
-| `sec27_8_logit3_mi` | Fit | 3 | 8.6e-12 | 3.3e-11 | 1000 | ✅ |  |
+| `sec27_8_logit3_mi` | Fit | 3 | 5.9e-12 | 1.4e-11 | 1000 | ✅ |  |
 | `sec27_8_logit4_listwise` | EconometricResults | 3 | 1.9e-12 | 5.1e-13 | 572 | ✅ |  |
 | `sec27_8_logit4_meanimpute` | EconometricResults | 3 | 1.7e-13 | 4.3e-14 | 1000 | ✅ |  |
-| `sec27_8_logit4_mi` | Fit | 3 | 1.6e-12 | 6.1e-12 | 1000 | ✅ |  |
+| `sec27_8_logit4_mi` | Fit | 3 | 2.0e-12 | 6.6e-12 | 1000 | ✅ |  |
 

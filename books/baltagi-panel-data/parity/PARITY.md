@@ -52,8 +52,8 @@ relative differences over the terms of the example (constant included).
 | `ex3_1_ml` | MixedResult | 3 | 3.5e-06 | 3.8e-06 | 200 | ✅ |  |
 | `ex3_1_ml_var` | Fit | 3 | 4.4e-04 | 0 |  | ⚠️ | the likelihood is flat in the year variance (14.94, standard error 118): the two programs stop at 14.9418 (StatsPAI) and 14.9352 (Stata, also with nrtolerance(1e-12) ltolerance(1e-14)); the log likelihoods agree to 2e-12 relative, StatsPAI's 1.8e-9 higher, and the coefficients and the other two variances to 1e-5 |
 | `ex3_1_ml_ll` | scalar | 1 | 1.7e-12 |  |  | ✅ |  |
-| `ex3_1_joint_F` | scalar | 1 | 3.7e-15 |  |  | ✅ |  |
-| `ex3_1_firm_F` | scalar | 1 | 2.8e-15 |  |  | ✅ |  |
+| `ex3_1_joint_F` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
+| `ex3_1_firm_F` | scalar | 1 | 9.5e-16 |  |  | ✅ |  |
 
 ## ch04_tests
 
@@ -130,15 +130,15 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex10_1` | Fit | 10 | 1.2e-09 | 1.9e-12 | 1620 | ✅ |  |
+| `ex10_1` | Fit | 10 | 9.0e-10 | 1.7e-12 | 1620 | ✅ |  |
 | `ex10_1_fepois` | Fit | 10 | 1.4e-10 | 5.7e-10 | 1620 | ✅ |  |
-| `ex10_2` | EconometricResults | 11 | 4.3e-09 | 1.5e-10 | 1620 | ✅ |  |
-| `ex10_2_ll` | scalar | 1 | 3.4e-15 |  |  | ✅ |  |
+| `ex10_2` | EconometricResults | 11 | 4.3e-09 | 5.5e-11 | 1620 | ✅ |  |
+| `ex10_2_ll` | scalar | 1 | 9.9e-16 |  |  | ✅ |  |
 | `ex10_3` | EconometricResults | 13 | 1.5e-07 | 2.5e-08 | 1730 | ✅ |  |
-| `ex10_3_ll` | scalar | 1 | 1.7e-15 |  |  | ✅ |  |
+| `ex10_3_ll` | scalar | 1 | 3.5e-16 |  |  | ✅ |  |
 | `ex10_3_lnalpha` | Fit | 2 | 1.7e-07 | 0 |  | ✅ |  |
-| `ex10_4` | EconometricResults | 15 | 1.2e-06 | 6.4e-08 | 1730 | ✅ |  |
-| `ex10_4_ll` | scalar | 1 | 3.3e-15 |  |  | ✅ |  |
+| `ex10_4` | EconometricResults | 15 | 1.2e-06 | 6.5e-08 | 1730 | ✅ |  |
+| `ex10_4_ll` | scalar | 1 | 5.5e-15 |  |  | ✅ |  |
 
 ## ch11_binary
 

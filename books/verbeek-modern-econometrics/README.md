@@ -14,7 +14,7 @@ files (see *Data* and *Gaps*): wherever the 5th edition updated a data set,
 the numbers differ from its printed tables, but each one is checked
 against Stata on the same data.
 
-**Parity with Stata (StatsPAI 1.51.1): 125 of 126 results identical, 1 within 1e-2 (an
+**Parity with Stata (StatsPAI 1.62.0): 125 of 126 results identical, 1 within 1e-2 (an
 EGARCH model on a flat likelihood).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

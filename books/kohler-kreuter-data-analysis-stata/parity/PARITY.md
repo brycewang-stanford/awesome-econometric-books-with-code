@@ -21,7 +21,7 @@ relative differences over the terms of the example (constant included).
 | `sec1_3_tab_sex` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `sec1_3_tab_emp_sex` | Fit | 8 | 0 | 0 |  | ✅ |  |
 | `sec1_3_tab_emp_sex_chi2` | Fit | 3 | 4.0e-106 | 0 |  | ✅ |  |
-| `sec1_4_reg` | Fit | 4 | 4.8e-15 | 4.0e-15 | 2630 | ✅ |  |
+| `sec1_4_reg` | Fit | 4 | 4.8e-15 | 4.2e-15 | 2630 | ✅ |  |
 
 ## ch02_do_files
 
@@ -30,7 +30,7 @@ relative differences over the terms of the example (constant included).
 | `sec2_1_summ` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec2_1_detail` | Fit | 5 | 1.5e-15 | 0 |  | ✅ |  |
 | `sec2_2_colpct` | Fit | 8 | 1.5e-16 | 0 |  | ✅ |  |
-| `sec2_3_reg1` | Fit | 4 | 4.8e-15 | 4.0e-15 | 2630 | ✅ |  |
+| `sec2_3_reg1` | Fit | 4 | 4.8e-15 | 4.2e-15 | 2630 | ✅ |  |
 | `sec2_4_meanage` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec2_4_reg2` | Fit | 7 | 1.1e-08 | 9.3e-09 | 2912 | ✅ |  |
 
@@ -56,7 +56,7 @@ relative differences over the terms of the example (constant included).
 | `sec4_2_e` | Fit | 10 | 1.1e-14 | 0 |  | ✅ |  |
 | `sec4_2_pred` | Fit | 4 | 3.6e-15 | 5.2e-15 |  | ✅ |  |
 | `sec4_2_resid` | Fit | 3 | 1.8e-15 | 0 |  | ✅ |  |
-| `sec4_3_fv` | Fit | 4 | 2.3e-11 | 1.5e-14 | 2849 | ✅ |  |
+| `sec4_3_fv` | Fit | 4 | 2.3e-11 | 1.6e-14 | 2849 | ✅ |  |
 | `sec4_3_ib` | Fit | 7 | 1.1e-13 | 3.0e-14 | 2849 | ✅ |  |
 
 ## ch05_variables
@@ -153,7 +153,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_8_qreg` | QuantileRegressionResult | 3 | 3.0e-15 | 2.3e-13 | 2160 | ✅ |  |
 | `sec9_9_pooled` | EconometricResults | 2 | 2.5e-16 | 2.6e-16 | 12 | ✅ |  |
 | `sec9_9_fe` | PanelResults | 1 | 2.7e-16 | 0 | 12 | ✅ |  |
-| `sec9_9_lsdv` | Fit | 5 | 1.5e-15 | 1.1e-15 | 12 | ✅ |  |
+| `sec9_9_lsdv` | Fit | 5 | 1.5e-15 | 1.3e-15 | 12 | ✅ |  |
 | `sec9_9_soep_fe` | PanelResults | 1 | 4.9e-14 | 2.3e-13 | 204074 | ✅ |  |
 | `sec9_9_soep_re` | PanelResults | 2 | 2.4e-12 | 1.7e-13 | 204074 | ✅ |  |
 | `sec9_10_splits` | Fit | 96 | 1.4e-11 | 0 |  | ✅ |  |

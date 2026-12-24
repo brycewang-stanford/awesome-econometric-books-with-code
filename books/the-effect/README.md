@@ -9,7 +9,7 @@ code (4 and 13–21) is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 143 of 144 results identical, 1 differs.**
+**Parity with Stata (StatsPAI 1.62.0): 143 of 144 results identical, 1 differs.**
 Compared: coefficients, standard errors, N, test statistics, `margins`,
 matching and weighting estimators, `rdrobust` and `rddensity` output,
 sensitivity bounds (`sensemakr`, Mantel–Haenszel) and the summaries of the

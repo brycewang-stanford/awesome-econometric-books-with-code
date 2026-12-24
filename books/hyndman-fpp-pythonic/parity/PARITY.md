@@ -105,62 +105,62 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec9_1_goog_lb` | Fit | 1 | 2.2e-16 | 0 |  | ✅ |  |
 | `sec9_1_goog_kpss` | Fit | 2 | 9.3e-10 | 0 |  | ✅ |  |
-| `sec9_7_egypt_201` | Fit | 5 | 2.0e-07 | 1.4e-07 | 58 | ✅ |  |
-| `sec9_7_egypt_201_ic` | Fit | 4 | 2.6e-15 | 0 |  | ✅ |  |
-| `sec9_7_egypt_201_fc` | Fit | 10 | 9.1e-08 | 3.2e-08 |  | ✅ |  |
-| `sec9_7_egypt_400` | Fit | 6 | 1.1e-06 | 2.7e-07 | 58 | ✅ |  |
-| `sec9_7_egypt_400_ic` | Fit | 4 | 4.1e-15 | 0 |  | ✅ |  |
-| `sec9_7_caf_210` | Fit | 3 | 8.2e-08 | 1.6e-07 | 57 | ✅ |  |
-| `sec9_7_caf_013` | Fit | 4 | 8.9e-07 | 4.0e-07 | 57 | ✅ |  |
-| `sec9_7_caf_212` | Fit | 5 | 7.4e-07 | 1.2e-06 | 57 | ✅ |  |
-| `sec9_7_caf_310` | Fit | 4 | 4.2e-07 | 1.5e-07 | 57 | ✅ |  |
-| `sec9_7_caf_ic` | Fit | 16 | 5.0e-15 | 0 |  | ✅ |  |
-| `sec9_7_caf_lb` | Fit | 1 | 1.5e-07 | 0 |  | ✅ |  |
-| `sec9_7_caf_fc` | Fit | 10 | 3.5e-09 | 6.9e-08 |  | ✅ |  |
-| `sec9_9_leisure_012011` | Fit | 4 | 3.3e-07 | 3.6e-07 | 212 | ✅ |  |
-| `sec9_9_leisure_210011` | Fit | 4 | 2.5e-07 | 4.5e-07 | 212 | ✅ |  |
-| `sec9_9_leisure_210111` | Fit | 5 | 8.5e-07 | 6.2e-07 | 212 | ✅ |  |
-| `sec9_9_leisure_ic` | Fit | 12 | 1.0e-14 | 0 |  | ✅ |  |
-| `sec9_9_leisure_lb` | Fit | 1 | 1.3e-07 | 0 |  | ✅ |  |
-| `sec9_9_leisure_fc` | Fit | 36 | 1.0e-08 | 4.8e-06 |  | ✅ |  |
+| `sec9_7_egypt_201` | Fit | 5 | 1.5e-07 | 2.0e-07 | 58 | ✅ |  |
+| `sec9_7_egypt_201_ic` | Fit | 4 | 8.0e-16 | 0 |  | ✅ |  |
+| `sec9_7_egypt_201_fc` | Fit | 10 | 4.1e-08 | 6.4e-08 |  | ✅ |  |
+| `sec9_7_egypt_400` | Fit | 6 | 2.9e-07 | 2.2e-07 | 58 | ✅ |  |
+| `sec9_7_egypt_400_ic` | Fit | 4 | 4.0e-15 | 0 |  | ✅ |  |
+| `sec9_7_caf_210` | Fit | 3 | 4.1e-08 | 1.6e-07 | 57 | ✅ |  |
+| `sec9_7_caf_013` | Fit | 4 | 1.3e-06 | 4.1e-07 | 57 | ✅ |  |
+| `sec9_7_caf_212` | Fit | 5 | 8.8e-07 | 9.4e-07 | 57 | ✅ |  |
+| `sec9_7_caf_310` | Fit | 4 | 6.8e-08 | 1.4e-07 | 57 | ✅ |  |
+| `sec9_7_caf_ic` | Fit | 16 | 5.6e-15 | 0 |  | ✅ |  |
+| `sec9_7_caf_lb` | Fit | 1 | 4.9e-09 | 0 |  | ✅ |  |
+| `sec9_7_caf_fc` | Fit | 10 | 1.3e-10 | 6.8e-08 |  | ✅ |  |
+| `sec9_9_leisure_012011` | Fit | 4 | 3.3e-07 | 4.3e-07 | 212 | ✅ |  |
+| `sec9_9_leisure_210011` | Fit | 4 | 2.8e-07 | 4.8e-07 | 212 | ✅ |  |
+| `sec9_9_leisure_210111` | Fit | 5 | 7.2e-07 | 4.8e-07 | 212 | ✅ |  |
+| `sec9_9_leisure_ic` | Fit | 12 | 1.2e-14 | 0 |  | ✅ |  |
+| `sec9_9_leisure_lb` | Fit | 1 | 7.8e-08 | 0 |  | ✅ |  |
+| `sec9_9_leisure_fc` | Fit | 36 | 7.3e-09 | 4.8e-06 |  | ✅ |  |
 | `sec9_9_h02_aicc` | Fit | 9 | 3.1e-03 | 0 |  | ⚠️ | ARIMA(3,0,3)(0,1,1)12: Stata's arima stops at a local maximum (log L 252.198 from both starts); Stata's own likelihood at StatsPAI's estimates is 252.954, so StatsPAI's fit is the maximum. The other eight candidates agree. |
-| `sec9_9_h02_301012` | Fit | 7 | 6.8e-06 | 1.7e-06 | 192 | ✅ |  |
-| `sec9_9_h02_lb` | Fit | 1 | 4.2e-07 | 0 |  | ✅ |  |
-| `sec9_9_h02_fc` | Fit | 24 | 4.0e-05 | 1.7e-05 |  | ✅ |  |
+| `sec9_9_h02_301012` | Fit | 7 | 4.1e-06 | 1.3e-06 | 192 | ✅ |  |
+| `sec9_9_h02_lb` | Fit | 1 | 8.2e-08 | 0 |  | ✅ |  |
+| `sec9_9_h02_fc` | Fit | 24 | 2.8e-05 | 1.7e-05 |  | ✅ |  |
 | `sec9_9_h02_rmse` | Fit | 16 | 7.8e-03 | 0 |  | ⚠️ | Training fits of ARIMA(3,0,3)(0,1,1), (2,1,3)(0,1,1) and (2,1,4)(0,1,1): Stata stops at local maxima (e.g. 214011: log L 234.18 against StatsPAI's 237.78), so their test RMSE differ; the other thirteen agree. |
-| `sec9_10_cement` | Fit | 7 | 2.3e-05 | 3.7e-05 | 76 | ✅ |  |
-| `sec9_10_cement_lb` | Fit | 1 | 1.5e-06 | 0 |  | ✅ |  |
-| `sec9_10_cement_fc` | Fit | 10 | 5.6e-07 | 1.4e-03 |  | ⚠️ | Point forecasts agree; the forecast standard errors differ by 0.08-0.14% (h = 1: 102.868 vs sigma = 102.720). StatsPAI gives the exact finite-sample Kalman MSE (R predict.Arima is also above sigma), the do-file the asymptotic sigma*(sum psi^2)^(1/2): a convention, not an error. |
+| `sec9_10_cement` | Fit | 7 | 2.5e-05 | 3.8e-05 | 76 | ✅ |  |
+| `sec9_10_cement_lb` | Fit | 1 | 1.6e-06 | 0 |  | ✅ |  |
+| `sec9_10_cement_fc` | Fit | 10 | 6.3e-07 | 1.4e-03 |  | ⚠️ | Point forecasts agree; the forecast standard errors differ by 0.08-0.14% (h = 1: 102.868 vs sigma = 102.720). StatsPAI gives the exact finite-sample Kalman MSE (R predict.Arima is also above sigma), the do-file the asymptotic sigma*(sum psi^2)^(1/2): a convention, not an error. |
 
 ## ch10_dynamic_regression
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec10_2_us_change` | Fit | 6 | 3.7e-07 | 3.9e-07 | 198 | ✅ |  |
-| `sec10_2_us_change_ic` | Fit | 4 | 1.2e-15 | 0 |  | ✅ |  |
-| `sec10_2_us_change_lb` | Fit | 1 | 7.9e-08 | 0 |  | ✅ |  |
-| `sec10_3_us_change_fc` | Fit | 8 | 1.5e-07 | 3.0e-08 |  | ✅ |  |
-| `sec10_3_vic` | Fit | 10 | 4.1e-05 | 1.5e-05 | 364 | ✅ |  |
-| `sec10_3_vic_lb` | Fit | 1 | 3.0e-06 | 0 |  | ✅ |  |
-| `sec10_3_vic_fc` | Fit | 14 | 5.7e-07 | 7.8e-07 |  | ✅ |  |
-| `sec10_4_air_det` | Fit | 4 | 8.0e-07 | 1.0e-06 | 47 | ✅ |  |
-| `sec10_4_air_det_fc` | Fit | 20 | 5.1e-08 | 2.7e-07 |  | ✅ |  |
-| `sec10_4_air_stoch` | Fit | 3 | 2.4e-06 | 4.4e-07 | 46 | ✅ |  |
-| `sec10_4_air_stoch_fc` | Fit | 20 | 5.5e-09 | 1.2e-07 |  | ✅ |  |
-| `sec10_5_cafe_k1` | Fit | 8 | 1.3e-06 | 8.8e-07 | 179 | ✅ |  |
-| `sec10_5_cafe_k1_ic` | Fit | 4 | 1.2e-15 | 0 |  | ✅ |  |
-| `sec10_5_cafe_k2` | Fit | 11 | 3.0e-07 | 5.1e-07 | 179 | ✅ |  |
-| `sec10_5_cafe_k2_ic` | Fit | 4 | 1.6e-14 | 0 |  | ✅ |  |
+| `sec10_2_us_change` | Fit | 6 | 1.9e-07 | 4.5e-07 | 198 | ✅ |  |
+| `sec10_2_us_change_ic` | Fit | 4 | 3.3e-15 | 0 |  | ✅ |  |
+| `sec10_2_us_change_lb` | Fit | 1 | 2.6e-08 | 0 |  | ✅ |  |
+| `sec10_3_us_change_fc` | Fit | 8 | 4.2e-08 | 2.8e-08 |  | ✅ |  |
+| `sec10_3_vic` | Fit | 10 | 1.7e-05 | 2.4e-06 | 364 | ✅ |  |
+| `sec10_3_vic_lb` | Fit | 1 | 8.6e-07 | 0 |  | ✅ |  |
+| `sec10_3_vic_fc` | Fit | 14 | 1.3e-07 | 2.5e-07 |  | ✅ |  |
+| `sec10_4_air_det` | Fit | 4 | 3.9e-06 | 2.0e-06 | 47 | ✅ |  |
+| `sec10_4_air_det_fc` | Fit | 20 | 5.4e-08 | 3.8e-07 |  | ✅ |  |
+| `sec10_4_air_stoch` | Fit | 3 | 9.7e-07 | 3.6e-07 | 46 | ✅ |  |
+| `sec10_4_air_stoch_fc` | Fit | 20 | 3.7e-10 | 8.8e-08 |  | ✅ |  |
+| `sec10_5_cafe_k1` | Fit | 8 | 3.4e-07 | 9.1e-07 | 179 | ✅ |  |
+| `sec10_5_cafe_k1_ic` | Fit | 4 | 1.2e-14 | 0 |  | ✅ |  |
+| `sec10_5_cafe_k2` | Fit | 11 | 2.5e-07 | 3.4e-07 | 179 | ✅ |  |
+| `sec10_5_cafe_k2_ic` | Fit | 4 | 2.1e-14 | 0 |  | ✅ |  |
 | `sec10_5_cafe_k3` | Fit | 14 | 8.3e+01 | 9.5e+10 | 179 | ❌ | Fourier K = 3 with ARIMA(2,1,4) errors: Stata's arima stops at a local maximum (log L 408.44 against StatsPAI's 412.36; one MA standard error is 0, a singular Hessian). K = 1, 2, 4, 5, 6 agree. |
 | `sec10_5_cafe_k3_ic` | Fit | 4 | 1.1e-02 | 0 |  | ❌ | The same local maximum of Stata's fit (see sec10_5_cafe_k3). |
-| `sec10_5_cafe_k4` | Fit | 16 | 5.4e-06 | 2.5e-07 | 179 | ✅ |  |
-| `sec10_5_cafe_k4_ic` | Fit | 4 | 9.2e-15 | 0 |  | ✅ |  |
-| `sec10_5_cafe_k5` | Fit | 13 | 2.3e-07 | 2.2e-07 | 179 | ✅ |  |
-| `sec10_5_cafe_k5_ic` | Fit | 4 | 2.7e-15 | 0 |  | ✅ |  |
-| `sec10_5_cafe_k6` | Fit | 14 | 2.8e-07 | 2.1e-07 | 179 | ✅ |  |
-| `sec10_5_cafe_k6_ic` | Fit | 4 | 1.8e-15 | 0 |  | ✅ |  |
-| `sec10_6_insurance` | Fit | 7 | 4.4e-07 | 2.9e-07 | 39 | ✅ |  |
-| `sec10_6_insurance_fc` | Fit | 12 | 1.9e-08 | 1.0e-07 |  | ✅ |  |
+| `sec10_5_cafe_k4` | Fit | 16 | 1.3e-05 | 3.2e-07 | 179 | ✅ |  |
+| `sec10_5_cafe_k4_ic` | Fit | 4 | 9.6e-15 | 0 |  | ✅ |  |
+| `sec10_5_cafe_k5` | Fit | 13 | 2.5e-07 | 2.5e-07 | 179 | ✅ |  |
+| `sec10_5_cafe_k5_ic` | Fit | 4 | 3.1e-15 | 0 |  | ✅ |  |
+| `sec10_5_cafe_k6` | Fit | 14 | 2.4e-07 | 2.3e-07 | 179 | ✅ |  |
+| `sec10_5_cafe_k6_ic` | Fit | 4 | 2.6e-15 | 0 |  | ✅ |  |
+| `sec10_6_insurance` | Fit | 7 | 1.5e-07 | 3.6e-07 | 39 | ✅ |  |
+| `sec10_6_insurance_fc` | Fit | 12 | 1.4e-09 | 2.7e-08 |  | ✅ |  |
 
 ## ch12_advanced
 

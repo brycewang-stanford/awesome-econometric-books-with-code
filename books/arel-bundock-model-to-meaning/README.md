@@ -13,7 +13,7 @@ package. Its examples are re-run with
 `avg_` versions, and every number is checked against Stata 18's `margins`,
 `lincom` and `nlcom`.
 
-**Parity with Stata (StatsPAI 1.51.1): 129 of 132 results identical, 2 close (⚠️), 1 differs
+**Parity with Stata (StatsPAI 1.62.0): 129 of 132 results identical, 2 close (⚠️), 1 differs
 (❌).** All three are in Chapter 12, whose model Stata's `melogit` cannot
 declare converged. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

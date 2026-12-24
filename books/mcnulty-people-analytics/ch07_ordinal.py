@@ -130,6 +130,6 @@ print(pd.DataFrame({"yellowplus": ex7_4_yellowplus.params, "red": ex7_4_red.para
 # %%
 bt = model.brant_test
 print(pd.DataFrame(bt).T)
-terms = [k for k in bt if k != "_omnibus"]
+terms = sorted((k for k in bt if k != "_omnibus"), key=lambda k: not k.startswith("C("))  # factors first, as in ch07.do
 ex7_5 = scalars(**{f"t{i + 1}": bt[k]["chi2"] for i, k in enumerate(terms)}, all=bt["_omnibus"]["chi2"])
 ex7_5

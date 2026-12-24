@@ -14,7 +14,7 @@ Most of the book is distribution fitting, copulas and portfolio
 optimisation, which neither StatsPAI nor Stata offers; those listings are
 listed below as not covered.
 
-**Parity with Stata (StatsPAI 1.51.1): 66 of 72 results identical, 5 within 1e-2, 1 differs
+**Parity with Stata (StatsPAI 1.62.0): 66 of 72 results identical, 5 within 1e-2, 1 differs
 (the rolling ARIMA forecasts: in 5 of 48 windows `sp.arima` stops at a lower
 local maximum, in 3 Stata's best point has an MA unit root).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).

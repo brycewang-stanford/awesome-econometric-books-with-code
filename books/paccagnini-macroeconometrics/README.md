@@ -7,7 +7,7 @@ Python companion code, chapter by chapter, is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): all 183 results identical.** Full report:
+**Parity with Stata (StatsPAI 1.62.0): all 183 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

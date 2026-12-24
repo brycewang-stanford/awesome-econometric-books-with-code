@@ -60,7 +60,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex4_3_psi` | Fit | 50 | 0 | 0 |  | ✅ |  |
-| `ex4_10` | Fit | 4 | 1.7e-06 | 2.6e-06 | 150 | ✅ |  |
+| `ex4_10` | Fit | 4 | 4.9e-07 | 1.0e-06 | 150 | ✅ |  |
 | `ex4_11` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `ex4_12_psi` | Fit | 10 | 0 | 0 |  | ✅ |  |
 | `ex4_12_pi` | Fit | 10 | 0 | 0 |  | ✅ |  |
@@ -73,51 +73,51 @@ relative differences over the terms of the example (constant included).
 | `ex4_25_var` | Fit | 2 | 3.7e-15 | 0 |  | ✅ |  |
 | `ex4_26` | Fit | 3 | 7.7e-16 | 0 |  | ✅ |  |
 | `ex4_28_acf` | Fit | 72 | 3.6e-14 | 0 |  | ✅ |  |
-| `ex4_28_css` | Fit | 1 | 7.2e-08 | 0 |  | ✅ |  |
-| `ex4_29` | Fit | 2 | 2.7e-08 | 1.5e-07 | 633 | ✅ |  |
+| `ex4_28_css` | Fit | 1 | 8.7e-08 | 0 |  | ✅ |  |
+| `ex4_29` | Fit | 2 | 4.7e-08 | 6.8e-08 | 633 | ✅ |  |
 | `ex4_30` | Fit | 8 | 3.5e-05 | 1.4e+12 | 1000 | ❌ | StatsPAI 1.48.0: estimates agree to 3.5e-5 and the log likelihoods to 6e-9 (Stata restarted from StatsPAI's estimates; from its own start Stata stops at a lower maximum, ll -1411.30 vs -1404.45). The maximum has an MA root of modulus 1.00001, where the OPG matrix is nearly singular: the AR and constant standard errors are within 2.1% of Stata's, but StatsPAI gives 0.96, 0.52 and 1.44 for the MA terms (Stata .039, .039 and 0) and 0.72 for sigma (Stata 0.026); StatsPAI now warns that these standard errors are not a guide |
 | `ex4_30_ll` | Fit | 1 | 5.9e-09 | 0 |  | ✅ |  |
 | `ex4_33_ar1` | Fit | 2 | 2.0e-08 | 3.5e-08 | 100 | ✅ |  |
-| `ex4_33_ar2` | Fit | 3 | 5.1e-07 | 2.6e-08 | 100 | ✅ |  |
-| `ex4_34` | Fit | 4 | 2.4e-07 | 7.3e-07 | 453 | ✅ |  |
-| `ex4_34_fcast` | Fit | 24 | 7.2e-07 | 2.2e-07 |  | ✅ |  |
+| `ex4_33_ar2` | Fit | 3 | 5.2e-08 | 3.3e-08 | 100 | ✅ |  |
+| `ex4_34` | Fit | 4 | 1.4e-07 | 2.9e-07 | 453 | ✅ |  |
+| `ex4_34_fcast` | Fit | 24 | 3.0e-08 | 1.4e-07 |  | ✅ |  |
 | `ex4_42` | Fit | 4 | 0 | 0 |  | ✅ |  |
 
 ## ch05_arima
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex5_2_diff` | Fit | 2 | 2.7e-08 | 1.5e-07 | 633 | ✅ |  |
-| `ex5_2` | Fit | 2 | 2.7e-08 | 1.5e-07 | 633 | ✅ |  |
+| `ex5_2_diff` | Fit | 2 | 4.7e-08 | 6.8e-08 | 633 | ✅ |  |
+| `ex5_2` | Fit | 2 | 4.7e-08 | 6.8e-08 | 633 | ✅ |  |
 | `ex5_3_psi` | Fit | 20 | 0 | 0 |  | ✅ |  |
 | `ex5_4_psi` | Fit | 60 | 0 | 0 |  | ✅ |  |
-| `ex5_4` | Fit | 3 | 3.5e-06 | 1.9e-07 | 99 | ✅ |  |
-| `ex5_4_fcast` | Fit | 50 | 8.8e-07 | 3.6e-07 |  | ✅ |  |
+| `ex5_4` | Fit | 3 | 6.0e-08 | 1.2e-07 | 99 | ✅ |  |
+| `ex5_4_fcast` | Fit | 50 | 2.2e-08 | 6.0e-08 |  | ✅ |  |
 | `ex5_5` | Fit | 1 | 8.4e-05 | 0 |  | ✅ | Stata's search for alpha stops at .3317292; sp.tssmooth's .3317013 is the minimiser of the one-step sum of squares to 1e-8 (sum of squares 1.4e-7 lower), hence the 8e-5 difference |
 | `ex5_6_acf` | Fit | 48 | 2.4e-16 | 0 |  | ✅ |  |
 | `ex5_6_acf_growth` | Fit | 50 | 1.2e-13 | 0 |  | ✅ |  |
-| `ex5_6_ma2` | Fit | 4 | 4.9e-07 | 5.0e-07 | 222 | ✅ |  |
-| `ex5_6_ar1` | Fit | 3 | 1.4e-07 | 2.7e-07 | 222 | ✅ |  |
+| `ex5_6_ma2` | Fit | 4 | 3.4e-07 | 4.9e-07 | 222 | ✅ |  |
+| `ex5_6_ar1` | Fit | 3 | 1.4e-07 | 2.8e-07 | 222 | ✅ |  |
 | `ex5_6_psi` | Fit | 10 | 1.2e-15 | 0 |  | ✅ |  |
 | `ex5_11_acf` | Fit | 100 | 2.8e-15 | 0 |  | ✅ |  |
 | `ex5_11_pacf` | Fit | 23 | 2.7e-15 | 0 |  | ✅ |  |
 | `ex5_12_model_acf` | Fit | 50 | 4.1e-16 | 0 |  | ✅ |  |
 | `ex5_12_model_pacf` | Fit | 36 | 1.3e-09 | 0 |  | ✅ |  |
-| `ex5_7_ma3` | Fit | 5 | 5.4e-07 | 3.1e-07 | 222 | ✅ |  |
-| `ex5_7_ar2` | Fit | 4 | 4.4e-07 | 2.9e-07 | 222 | ✅ |  |
-| `ex5_8_ma2` | Fit | 3 | 7.1e-15 | 0 |  | ✅ |  |
-| `ex5_8_ar1` | Fit | 3 | 5.4e-15 | 0 |  | ✅ |  |
-| `ex5_9_ima` | Fit | 2 | 2.7e-08 | 1.5e-07 | 633 | ✅ |  |
-| `ex5_9_arima` | Fit | 3 | 6.7e-07 | 1.0e-06 | 633 | ✅ |  |
+| `ex5_7_ma3` | Fit | 5 | 5.7e-07 | 3.1e-07 | 222 | ✅ |  |
+| `ex5_7_ar2` | Fit | 4 | 1.2e-07 | 2.5e-07 | 222 | ✅ |  |
+| `ex5_8_ma2` | Fit | 3 | 7.6e-15 | 0 |  | ✅ |  |
+| `ex5_8_ar1` | Fit | 3 | 6.2e-15 | 0 |  | ✅ |  |
+| `ex5_9_ima` | Fit | 2 | 4.7e-08 | 6.8e-08 | 633 | ✅ |  |
+| `ex5_9_arima` | Fit | 3 | 6.7e-07 | 2.2e-07 | 633 | ✅ |  |
 | `ex5_10` | Fit | 13 | 2.2e-12 | 0 |  | ✅ |  |
 | `ex5_12_acf` | Fit | 96 | 2.3e-13 | 0 |  | ✅ |  |
 | `ex5_15_acf` | Fit | 96 | 4.5e-14 | 0 |  | ✅ |  |
-| `ex5_15_ima` | Fit | 3 | 3.6e-07 | 2.0e-07 | 768 | ✅ |  |
-| `ex5_15` | Fit | 4 | 4.9e-07 | 1.9e-07 | 768 | ✅ |  |
-| `ex5_15_fcast` | Fit | 60 | 1.1e-10 | 1.1e-07 |  | ✅ |  |
+| `ex5_15_ima` | Fit | 3 | 3.2e-08 | 7.3e-08 | 768 | ✅ |  |
+| `ex5_15` | Fit | 4 | 5.7e-08 | 8.4e-08 | 768 | ✅ |  |
+| `ex5_15_fcast` | Fit | 60 | 3.5e-10 | 3.9e-08 |  | ✅ |  |
 | `ex5_16_ols` | EconometricResults | 3 | 2.6e-15 | 1.3e-14 | 90 | ✅ |  |
 | `ex5_16_acf` | Fit | 40 | 2.2e-14 | 0 |  | ✅ |  |
-| `ex5_16` | Fit | 6 | 5.9e-08 | 1.3e-07 | 90 | ✅ |  |
+| `ex5_16` | Fit | 6 | 6.0e-08 | 1.6e-07 | 90 | ✅ |  |
 
 ## ch06_spectral
 
@@ -158,22 +158,22 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex8_1_acf` | Fit | 40 | 1.8e-06 | 0 |  | ✅ |  |
-| `ex8_1` | Fit | 4 | 5.6e-06 | 3.9e-06 | 222 | ✅ |  |
-| `ex8_1_pct` | Fit | 4 | 1.6e-06 | 1.3e-06 | 222 | ✅ |  |
+| `ex8_1_acf` | Fit | 40 | 3.3e-08 | 0 |  | ✅ |  |
+| `ex8_1` | Fit | 4 | 5.7e-06 | 2.9e-06 | 222 | ✅ |  |
+| `ex8_1_pct` | Fit | 4 | 1.5e-06 | 1.3e-06 | 222 | ✅ |  |
 | `ex8_2_acf` | Fit | 122 | 4.3e-14 | 0 |  | ✅ |  |
-| `ex8_2_acf_u2` | Fit | 122 | 5.3e-05 | 0 |  | ✅ |  |
-| `ex8_2` | Fit | 6 | 2.3e-05 | 9.8e-06 | 2517 | ✅ |  |
+| `ex8_2_acf_u2` | Fit | 122 | 6.6e-07 | 0 |  | ✅ |  |
+| `ex8_2` | Fit | 6 | 2.3e-05 | 7.9e-06 | 2517 | ✅ |  |
 | `ex8_2_pct` | Fit | 6 | 8.6e-06 | 3.9e-06 | 2517 | ✅ |  |
 | `ex8_5_df` | Fit | 1 | 9.4e-14 | 0 |  | ✅ |  |
 | `ex8_5_adf` | Fit | 1 | 1.8e-13 | 0 |  | ✅ |  |
 | `ex8_5_pp` | Fit | 2 | 5.5e-14 | 0 |  | ✅ |  |
-| `ex8_6` | Fit | 3 | 8.0e-08 | 3.2e-07 | 634 | ✅ |  |
+| `ex8_6` | Fit | 3 | 2.8e-08 | 2.0e-07 | 634 | ✅ |  |
 | `ex8_6_ll` | Fit | 1 | 4.0e-09 | 0 |  | ✅ |  |
-| `ex8_7` | Fit | 4 | 5.4e-07 | 1.2e-06 | 634 | ✅ |  |
+| `ex8_7` | Fit | 4 | 6.8e-07 | 1.4e-06 | 634 | ✅ |  |
 | `ex8_7_ll` | Fit | 1 | 2.4e-09 | 0 |  | ✅ |  |
-| `ex8_10` | Fit | 3 | 5.5e-08 | 1.4e-06 |  | ✅ |  |
-| `ex8_10_ll` | Fit | 1 | 5.3e-16 | 0 |  | ✅ |  |
+| `ex8_10` | Fit | 3 | 2.9e-08 | 3.9e-08 |  | ✅ |  |
+| `ex8_10_ll` | Fit | 1 | 7.9e-16 | 0 |  | ✅ |  |
 | `ex8_11_ccf` | Fit | 313 | 8.7e-15 | 0 |  | ✅ |  |
 | `ex8_11_acf` | Fit | 208 | 5.7e-14 | 0 |  | ✅ |  |
 | `ex8_11_order` | Fit | 1 | 0 | 0 |  | ✅ |  |

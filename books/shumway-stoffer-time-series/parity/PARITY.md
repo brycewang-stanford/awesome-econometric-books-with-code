@@ -53,7 +53,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex3_7` | Fit | 4 | 1.7e-06 | 2.6e-06 | 150 | ✅ |  |
+| `ex3_7` | Fit | 4 | 4.9e-07 | 1.0e-06 | 150 | ✅ |  |
 | `ex3_8_psi` | Fit | 10 | 0 | 0 |  | ✅ |  |
 | `ex3_8_pi` | Fit | 10 | 0 | 0 |  | ✅ |  |
 | `ex3_8_rw` | Fit | 20 | 0 | 0 |  | ✅ |  |
@@ -66,19 +66,19 @@ relative differences over the terms of the example (constant included).
 | `ex3_17` | EconometricResults | 3 | 7.3e-15 | 1.3e-15 | 451 | ✅ |  |
 | `ex3_27` | Fit | 2 | 5.7e-15 | 4.9e-16 |  | ✅ |  |
 | `ex3_27_var` | Fit | 2 | 3.7e-15 | 0 |  | ✅ |  |
-| `ex3_30` | Fit | 4 | 2.4e-07 | 7.3e-07 | 453 | ✅ |  |
-| `ex3_32_css` | Fit | 1 | 7.2e-08 | 0 |  | ✅ |  |
+| `ex3_30` | Fit | 4 | 1.4e-07 | 2.9e-07 | 453 | ✅ |  |
+| `ex3_32_css` | Fit | 1 | 8.7e-08 | 0 |  | ✅ |  |
 | `ex3_38` | Fit | 1 | 8.4e-05 | 0 |  | ✅ |  |
-| `ex3_39_ima` | Fit | 3 | 6.2e-06 | 8.0e-08 | 633 | ✅ |  |
-| `ex3_39_arima` | Fit | 3 | 6.7e-07 | 1.0e-06 | 633 | ✅ |  |
+| `ex3_39_ima` | Fit | 3 | 1.5e-07 | 2.0e-07 | 633 | ✅ |  |
+| `ex3_39_arima` | Fit | 3 | 6.7e-07 | 2.2e-07 | 633 | ✅ |  |
 | `ex3_40_acf` | Fit | 104 | 6.1e-12 | 0 |  | ✅ |  |
-| `ex3_40` | Fit | 8 | 4.1e-06 | 6.0e-07 | 508 | ✅ |  |
+| `ex3_40` | Fit | 8 | 3.2e-07 | 1.8e-07 | 508 | ✅ |  |
 | `ex3_41_acf` | Fit | 40 | 2.2e-14 | 0 |  | ✅ |  |
-| `ex3_41` | Fit | 6 | 5.9e-08 | 1.3e-07 | 90 | ✅ |  |
+| `ex3_41` | Fit | 6 | 6.0e-08 | 1.6e-07 | 90 | ✅ |  |
 | `ex3_45_acf` | Fit | 76 | 4.5e-14 | 0 |  | ✅ |  |
-| `ex3_45_ima` | Fit | 3 | 3.6e-07 | 2.0e-07 | 768 | ✅ |  |
-| `ex3_45` | Fit | 4 | 4.9e-07 | 1.9e-07 | 768 | ✅ |  |
-| `ex3_45_fcast` | Fit | 60 | 1.1e-10 | 1.1e-07 |  | ✅ |  |
+| `ex3_45_ima` | Fit | 3 | 3.2e-08 | 7.3e-08 | 768 | ✅ |  |
+| `ex3_45` | Fit | 4 | 5.7e-08 | 8.4e-08 | 768 | ✅ |  |
+| `ex3_45_fcast` | Fit | 60 | 3.5e-10 | 3.9e-08 |  | ✅ |  |
 | `ex3_43_acf` | Fit | 50 | 4.1e-16 | 0 |  | ✅ |  |
 | `ex3_43_pacf` | Fit | 36 | 1.3e-09 | 0 |  | ✅ |  |
 
@@ -98,7 +98,7 @@ relative differences over the terms of the example (constant included).
 | `ex4_21_eq5` | Fit | 1025 | 5.5e-12 | 0 |  | ✅ |  |
 | `ex4_21_exp6` | Fit | 1025 | 5.8e-13 | 0 |  | ✅ |  |
 | `ex4_28_ols` | EconometricResults | 3 | 7.1e-15 | 2.5e-16 | 448 | ✅ |  |
-| `ex4_28` | Fit | 5 | 1.1e-07 | 1.2e-07 | 448 | ✅ |  |
+| `ex4_28` | Fit | 5 | 5.1e-08 | 1.0e-07 | 448 | ✅ |  |
 | `ex4_22_order` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex4_22_aic` | Fit | 500 | 8.5e-15 | 0 |  | ✅ |  |
 | `ex4_25` | Fit | 241 | 2.1e-13 | 0 |  | ✅ |  |
@@ -108,19 +108,19 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec5_1_acf` | Fit | 100 | 6.6e-16 | 0 |  | ✅ |  |
-| `ex5_1` | Fit | 3 | 8.0e-08 | 3.2e-07 | 634 | ✅ |  |
+| `ex5_1` | Fit | 3 | 2.8e-08 | 2.0e-07 | 634 | ✅ |  |
 | `ex5_1_ll` | Fit | 1 | 4.0e-09 | 0 |  | ✅ |  |
-| `ex5_2` | Fit | 4 | 5.4e-07 | 1.2e-06 | 634 | ✅ |  |
+| `ex5_2` | Fit | 4 | 6.8e-07 | 1.4e-06 | 634 | ✅ |  |
 | `ex5_2_ll` | Fit | 1 | 2.4e-09 | 0 |  | ✅ |  |
 | `ex5_3_gph` | EconometricResults | 2 | 3.4e-15 | 2.0e-15 | 174 | ✅ |  |
 | `ex5_4_df` | Fit | 1 | 9.4e-14 | 0 |  | ✅ |  |
 | `ex5_4_adf` | Fit | 1 | 1.8e-13 | 0 |  | ✅ |  |
 | `ex5_4_pp` | Fit | 2 | 5.5e-14 | 0 |  | ✅ |  |
 | `ex5_5_acf` | Fit | 56 | 1.6e-14 | 0 |  | ✅ |  |
-| `ex5_5` | Fit | 6 | 2.5e-06 | 5.4e-06 | 303 | ✅ |  |
+| `ex5_5` | Fit | 6 | 2.5e-06 | 4.6e-06 | 303 | ✅ |  |
 | `ex5_7_acf` | Fit | 122 | 4.3e-14 | 0 |  | ✅ |  |
 | `ex5_7_acf2` | Fit | 122 | 1.1e-12 | 0 |  | ✅ |  |
-| `ex5_7` | Fit | 6 | 2.3e-05 | 9.8e-06 | 2517 | ✅ |  |
+| `ex5_7` | Fit | 6 | 2.3e-05 | 7.9e-06 | 2517 | ✅ |  |
 | `ex5_7_pct` | Fit | 6 | 8.6e-06 | 3.9e-06 | 2517 | ✅ |  |
 | `ex5_9_low` | EconometricResults | 5 | 8.3e-15 | 6.4e-15 | 110 | ✅ |  |
 | `ex5_9_high` | EconometricResults | 5 | 9.3e-16 | 3.6e-16 | 17 | ✅ |  |
@@ -140,9 +140,9 @@ relative differences over the terms of the example (constant included).
 | `ex6_5_pred` | Fit | 50 | 8.9e-16 | 1.7e-16 |  | ✅ |  |
 | `ex6_5_filt` | Fit | 50 | 8.9e-16 | 1.4e-16 |  | ✅ |  |
 | `ex6_5_smooth` | Fit | 50 | 5.5e-16 | 1.7e-16 |  | ✅ |  |
-| `ex6_6` | Fit | 3 | 2.0e-08 | 1.1e-06 | 100 | ✅ |  |
-| `ex6_13_prelim` | Fit | 5 | 4.2e-06 | 1.4e-06 | 508 | ✅ |  |
+| `ex6_6` | Fit | 3 | 5.9e-13 | 1.5e-09 | 100 | ✅ |  |
+| `ex6_13_prelim` | Fit | 5 | 9.3e-08 | 1.9e-07 | 508 | ✅ |  |
 | `ex6_13_detr` | Fit | 7 | 9.3e-09 | 2.0e-07 | 504 | ✅ |  |
-| `ex6_13` | Fit | 8 | 2.3e-08 | 2.2e-07 | 504 | ✅ |  |
-| `ex6_19` | Fit | 11 | 3.4e-07 | 1.4e-06 | 129 | ✅ |  |
+| `ex6_13` | Fit | 8 | 2.3e-09 | 2.2e-07 | 504 | ✅ |  |
+| `ex6_19` | Fit | 11 | 6.4e-07 | 1.4e-06 | 129 | ✅ |  |
 

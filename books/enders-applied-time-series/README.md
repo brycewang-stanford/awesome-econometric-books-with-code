@@ -8,7 +8,7 @@ programs for the examples of Chapters 2–7 are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 283 of 289 results identical, 6
+**Parity with Stata (StatsPAI 1.62.0): 285 of 289 results identical, 4
 within 1e-2, none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -30,7 +30,7 @@ page of the RATS program they follow: `sec3_158_garch_t` is the t-GARCH of
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [Stationary time-series models](ch02_stationary_models.py) | [ipynb](notebooks/ch02_stationary_models.ipynb) | [do](stata/ch02.do) | 56/56 ✅ |
-| 3 | [Modeling volatility](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 55 ✅ · 6 ⚠️ |
+| 3 | [Modeling volatility](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 57 ✅ · 4 ⚠️ |
 | 4 | [Models with trend (unit roots)](ch04_trends_unit_roots.py) | [ipynb](notebooks/ch04_trends_unit_roots.ipynb) | [do](stata/ch04.do) | 56/56 ✅ |
 | 5 | [Multiequation time-series models](ch05_multiequation.py) | [ipynb](notebooks/ch05_multiequation.ipynb) | [do](stata/ch05.do) | 28/28 ✅ |
 | 6 | [Cointegration and error-correction models](ch06_cointegration.py) | [ipynb](notebooks/ch06_cointegration.ipynb) | [do](stata/ch06.do) | 35/35 ✅ |
@@ -48,12 +48,11 @@ observations. Everything else (least squares, VARs, Johansen, unit-root
 and threshold regressions, nonlinear least squares) is the book's
 computation.
 
-What the differences are (all 6 ⚠️ in Chapter 3, GARCH models):
+What the differences are (all 4 ⚠️ in Chapter 3, GARCH models):
 
-- **Numerical Hessians (4 ⚠️).** The GARCH-in-mean and TARCH of the oil
-  price (MA(1) mean), and the t-TARCH and t-EGARCH of the NYSE returns:
+- **Numerical Hessians (2 ⚠️).** The t-TARCH and t-EGARCH of the NYSE returns:
   log likelihoods equal, estimates within 2e-5, standard errors within
-  7e-4 (4e-3 for the t-EGARCH). `sp.garch` takes numerical derivatives for
+  2e-4 (4e-3 for the t-EGARCH). `sp.garch` takes numerical derivatives for
   these models, Stata its own.
 - **A coefficient near zero (1 ⚠️).** The ARCH(12) of the NYSE returns:
   log likelihoods equal to 1e-12; the largest difference (7e-4) is in

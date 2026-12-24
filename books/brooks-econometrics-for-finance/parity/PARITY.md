@@ -99,8 +99,8 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec11_1_corrgram` | Fit | 36 | 1.7e-14 | 0 |  | ✅ |  |
-| `sec11_2_arma11` | Fit | 4 | 5.7e-07 | 3.9e-07 | 326 | ✅ |  |
-| `sec11_2_ic` | Fit | 3 | 2.7e-15 | 0 |  | ✅ |  |
+| `sec11_2_arma11` | Fit | 4 | 3.9e-07 | 1.1e-06 | 326 | ✅ |  |
+| `sec11_2_ic` | Fit | 3 | 8.2e-15 | 0 |  | ✅ |  |
 | `sec11_3_ar0` | Fit | 12 | 5.5e-12 | 0 |  | ✅ |  |
 | `sec11_3_ar1` | Fit | 12 | 3.4e-03 | 0 |  | ⚠️ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one in all 14 models where they differ (lower AIC; Stata's likelihood at the StatsPAI estimates equals StatsPAI's) |
 | `sec11_3_ar2` | Fit | 12 | 3.7e-12 | 0 |  | ✅ |  |
@@ -112,14 +112,14 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec12_1_ar2_insample` | Fit | 4 | 4.1e-07 | 1.2e-07 | 299 | ✅ |  |
-| `sec12_1_ar2_full` | Fit | 4 | 8.1e-08 | 1.2e-07 | 326 | ✅ |  |
-| `sec12_2_static_full` | Fit | 27 | 1.3e-06 | 0 |  | ✅ |  |
-| `sec12_2_dynamic_full` | Fit | 27 | 1.8e-07 | 0 |  | ✅ |  |
-| `sec12_2_rmse_full` | Fit | 2 | 1.2e-08 | 0 |  | ✅ |  |
-| `sec12_2_static_insample` | Fit | 27 | 3.8e-06 | 0 |  | ✅ |  |
-| `sec12_2_dynamic_insample` | Fit | 27 | 5.4e-07 | 0 |  | ✅ |  |
-| `sec12_2_rmse_insample` | Fit | 2 | 8.5e-08 | 0 |  | ✅ |  |
+| `sec12_1_ar2_insample` | Fit | 4 | 5.9e-08 | 1.2e-07 | 299 | ✅ |  |
+| `sec12_1_ar2_full` | Fit | 4 | 5.8e-08 | 1.2e-07 | 326 | ✅ |  |
+| `sec12_2_static_full` | Fit | 27 | 2.5e-08 | 0 |  | ✅ |  |
+| `sec12_2_dynamic_full` | Fit | 27 | 2.8e-09 | 0 |  | ✅ |  |
+| `sec12_2_rmse_full` | Fit | 2 | 2.3e-10 | 0 |  | ✅ |  |
+| `sec12_2_static_insample` | Fit | 27 | 3.0e-08 | 0 |  | ✅ |  |
+| `sec12_2_dynamic_insample` | Fit | 27 | 3.3e-09 | 0 |  | ✅ |  |
+| `sec12_2_rmse_insample` | Fit | 2 | 2.6e-10 | 0 |  | ✅ |  |
 
 ## ch13_exponential_smoothing
 
@@ -204,9 +204,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec20_1_jandum` | EconometricResults | 11 | 1.3e-14 | 2.7e-15 | 383 | ✅ |  |
-| `sec20_2_mswitch` | Fit | 6 | 1.4e-06 | 2.0e-06 | 326 | ✅ |  |
-| `sec20_2_mswitch_ll` | scalar | 1 | 8.3e-15 |  |  | ✅ |  |
-| `sec20_2_duration` | Fit | 2 | 3.2e-06 | 0 |  | ✅ |  |
+| `sec20_2_mswitch` | Fit | 6 | 2.5e-06 | 2.2e-06 | 326 | ✅ |  |
+| `sec20_2_mswitch_ll` | scalar | 1 | 1.8e-14 |  |  | ✅ |  |
+| `sec20_2_duration` | Fit | 2 | 2.5e-06 | 0 |  | ✅ |  |
 
 ## ch21_panel_data
 

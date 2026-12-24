@@ -10,7 +10,7 @@ exists, is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 432 of 435 results identical, 2 within 1e-2, 1 differs.**
+**Parity with Stata (StatsPAI 1.62.0): 432 of 435 results identical, 2 within 1e-2, 1 differs.**
 Compared: coefficients, standard errors, N, odds ratios, `lincom` results,
 standardized means, weight distributions, Kaplan–Meier and model-based
 survival curves, the g-estimation grid, and every bootstrap replication's

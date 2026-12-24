@@ -65,10 +65,10 @@ relative differences over the terms of the example (constant included).
 | `sec3_9_2sls` | EconometricResults | 13 | 1.3e-12 | 2.1e-13 | 758 | ✅ |  |
 | `sec3_9_sargan` | scalar | 1 | 6.8e-15 |  |  | ✅ |  |
 | `ex3_1_2sls_robust` | EconometricResults | 13 | 1.3e-12 | 1.9e-13 | 758 | ✅ |  |
-| `ex3_1_gmm` | EconometricResults | 13 | 1.7e-10 | 7.4e-12 | 758 | ✅ |  |
+| `ex3_1_gmm` | EconometricResults | 13 | 1.7e-10 | 6.6e-12 | 758 | ✅ |  |
 | `ex3_1_j` | scalar | 1 | 2.5e-11 |  |  | ✅ |  |
 | `ex3_1_liml` | EconometricResults | 13 | 4.4e-08 | 1.1e-08 | 758 | ✅ |  |
-| `ex3_1_gmm_s` | EconometricResults | 13 | 2.1e-10 | 3.0e-11 | 758 | ✅ |  |
+| `ex3_1_gmm_s` | EconometricResults | 13 | 2.1e-10 | 2.9e-11 | 758 | ✅ |  |
 | `ex3_1_c` | scalar | 1 | 3.1e-11 |  |  | ✅ |  |
 | `ex3_1_c_orthog` | scalar | 1 | 2.9e-13 |  |  | ✅ |  |
 | `sec3_9_vig1` | EconometricResults | 9 | 6.8e-13 | 2.0e-13 | 758 | ✅ |  |
@@ -87,7 +87,7 @@ relative differences over the terms of the example (constant included).
 | `sec4_7_gamma33_se` | scalar | 1 | 2.9e-14 |  |  | ✅ |  |
 | `sec4_7_eta` | Fit | 3 | 3.0e-12 | 0 |  | ✅ |  |
 | `sec4_7_pooled_cov` | Fit | 6 | 4.2e-15 | 0 |  | ✅ |  |
-| `ex4_1_3sls` | SURResult | 14 | 1.6e-11 | 5.9e-13 | 758 | ✅ |  |
+| `ex4_1_3sls` | SURResult | 14 | 2.0e-11 | 6.6e-13 | 758 | ✅ |  |
 | `ex4_1_gmm` | EconometricResults | 14 | 3.9e-06 | 4.2e-08 | 758 | ✅ |  |
 | `ex4_1_j` | scalar | 1 | 2.9e-09 |  |  | ✅ |  |
 | `ex4_1_wald` | scalar | 1 | 3.9e-08 |  |  | ✅ |  |

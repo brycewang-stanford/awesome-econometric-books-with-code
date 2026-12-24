@@ -127,8 +127,8 @@ ex7_2_2sls_max = sp.iv(f"guilt ~ {plus(x_max)} + (jail3 ~ {plus(judge_pre)})", d
 # 1.48.0; 1.47.0 kept them and returned 0.160 instead of 0.162).
 
 # %%
-ex7_2_jive_min = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_min, z=judge_pre, robust="hc1")
-ex7_2_jive_max = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_max, z=judge_pre, robust="hc1")
+ex7_2_jive_min = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_min, z=judge_pre, robust="robust")
+ex7_2_jive_max = sp.jive(judge, y="guilt", x_endog=["jail3"], x_exog=x_max, z=judge_pre, robust="robust")
 
 print(sp.regtable(ex7_2_ols_min, ex7_2_ols_max, ex7_2_2sls_min, ex7_2_2sls_max,
                   ex7_2_jive_min, ex7_2_jive_max, keep=["jail3"],

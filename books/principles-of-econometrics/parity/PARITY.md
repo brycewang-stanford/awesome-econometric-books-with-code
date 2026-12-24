@@ -16,7 +16,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_4b_pred20` | Fit | 1 | 2.0e-16 | 8.8e-16 |  | ✅ |  |
 | `ex2_4b_margins` | Fit | 3 | 2.9e-16 | 1.0e-15 |  | ✅ |  |
 | `ex2_4b_elas_mean` | Fit | 1 | 4.8e-09 | 6.7e-09 |  | ✅ |  |
-| `ex2_4b_elas_avg` | Fit | 1 | 3.3e-16 | 3.8e-16 |  | ✅ |  |
+| `ex2_4b_elas_avg` | Fit | 1 | 3.3e-16 | 1.9e-16 |  | ✅ |  |
 | `ex2_4b_elas_avg_sum` | scalar | 1 | 4.7e-09 |  |  | ✅ |  |
 | `ex2_5_var_b1` | scalar | 1 | 6.0e-16 |  |  | ✅ |  |
 | `ex2_5_var_b2` | scalar | 1 | 2.0e-16 |  |  | ✅ |  |
@@ -425,8 +425,8 @@ relative differences over the terms of the example (constant included).
 | `ex9_6_se1` | scalar | 1 | 1.9e-16 |  |  | ✅ |  |
 | `ex9_6_se2` | scalar | 1 | 2.0e-15 |  |  | ✅ |  |
 | `ex9_6_se3` | scalar | 1 | 5.4e-15 |  |  | ✅ |  |
-| `ex9_6_arima_mean` | Fit | 1 | 4.0e-07 | 1.9e-06 | 271 | ✅ |  |
-| `ex9_6_arima_ar` | Fit | 2 | 7.2e-07 | 1.8e-06 | 271 | ✅ |  |
+| `ex9_6_arima_mean` | Fit | 1 | 3.4e-07 | 1.9e-06 | 271 | ✅ |  |
+| `ex9_6_arima_ar` | Fit | 2 | 6.8e-07 | 1.8e-06 | 271 | ✅ |  |
 | `ex9_7` | EconometricResults | 4 | 2.5e-14 | 3.4e-15 | 271 | ✅ |  |
 | `ex9_7_f1` | scalar | 1 | 5.4e-16 |  |  | ✅ |  |
 | `ex9_7_f2` | scalar | 1 | 1.2e-15 |  |  | ✅ |  |
@@ -691,7 +691,7 @@ relative differences over the terms of the example (constant included).
 | `ex11_1_demand_f` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex11_1_supply` | EconometricResults | 3 | 1.3e-15 | 1.1e-15 | 30 | ✅ |  |
 | `ex11_1_supply_f` | scalar | 1 | 5.1e-16 |  |  | ✅ |  |
-| `ex11_1_reg3` | Fit | 7 | 9.0e-14 | 1.9e-14 | 30 | ✅ |  |
+| `ex11_1_reg3` | Fit | 7 | 1.1e-13 | 2.7e-14 | 30 | ✅ |  |
 | `ex11_2_rf_q` | EconometricResults | 6 | 4.9e-15 | 2.8e-16 | 111 | ✅ |  |
 | `ex11_2_rf_p` | EconometricResults | 6 | 4.0e-15 | 4.0e-16 | 111 | ✅ |  |
 | `ex11_2_f` | scalar | 1 | 3.6e-16 |  |  | ✅ |  |
@@ -717,7 +717,7 @@ relative differences over the terms of the example (constant included).
 | `ex11_5_fuller1` | EconometricResults | 5 | 7.3e-08 | 4.2e-08 | 428 | ✅ |  |
 | `ex11_5_fuller1_kclass` | scalar | 1 | 2.6e-10 |  |  | ✅ |  |
 | `ex11_5_fuller2` | EconometricResults | 5 | 1.2e-07 | 4.8e-08 | 428 | ✅ |  |
-| `ex11_5_fuller2_kclass` | scalar | 1 | 1.6e-15 |  |  | ✅ |  |
+| `ex11_5_fuller2_kclass` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex11_5_fuller3` | EconometricResults | 5 | 1.2e-07 | 5.1e-08 | 428 | ✅ |  |
 | `ex11_5_fuller3_kclass` | scalar | 1 | 4.6e-11 |  |  | ✅ |  |
 | `ex11_5_fuller4` | EconometricResults | 5 | 1.3e-07 | 4.8e-08 | 428 | ✅ |  |
@@ -725,7 +725,7 @@ relative differences over the terms of the example (constant included).
 | `ex11_5_fuller5` | EconometricResults | 5 | 1.1e-07 | 4.2e-08 | 428 | ✅ |  |
 | `ex11_5_fuller5_kclass` | scalar | 1 | 1.0e-09 |  |  | ✅ |  |
 | `ex11_5_fuller6` | EconometricResults | 5 | 8.9e-08 | 1.1e-08 | 428 | ✅ |  |
-| `ex11_5_fuller6_kclass` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
+| `ex11_5_fuller6_kclass` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex11_5_fuller7` | EconometricResults | 5 | 7.8e-08 | 4.7e-08 | 428 | ✅ |  |
 | `ex11_5_fuller7_kclass` | scalar | 1 | 2.7e-11 |  |  | ✅ |  |
 | `ex11a_1_b2sls` | Fit | 1 | 1.2e-09 | 1.1e-08 |  | ✅ |  |

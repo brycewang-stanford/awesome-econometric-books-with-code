@@ -229,7 +229,7 @@ print(sp.hypotheses(p, ["b2 - b1 = 0", "b3 - b2 = 0"]))
 # %%
 mod_cl = sp.logit("outcome ~ incentive * (C(agecat) + distance)", data=dat, cluster="village")
 acl = sp.avg_comparisons(mod_cl)
-sec6_4_cluster = tab(acl)
+sec6_4_cluster = tab(pd.concat([acl[acl["term"] == v] for v in ("agecat", "incentive", "distance")]))
 print(acl[["term", "contrast", "estimate", "std_error", "conf_low", "conf_high"]])
 
 # %% [markdown]

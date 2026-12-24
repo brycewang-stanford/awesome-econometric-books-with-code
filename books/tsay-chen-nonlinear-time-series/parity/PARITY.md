@@ -19,26 +19,26 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex2_1_copper_ar12` | Fit | 14 | 2.3e-06 | 4.9e-05 | 197 | ✅ |  |
-| `ex2_3_copper_arma32` | Fit | 6 | 8.6e-07 | 9.0e-06 | 197 | ✅ |  |
-| `ex2_3_copper_lb` | Fit | 2 | 2.0e-06 | 0 |  | ✅ |  |
-| `ex2_1_copper_subset` | Fit | 6 | 2.4e-07 | 2.5e-06 | 197 | ✅ |  |
-| `ex2_1_copper_subset_ll` | scalar | 1 | 1.4e-15 |  |  | ✅ |  |
+| `ex2_1_copper_ar12` | Fit | 14 | 2.0e-07 | 3.7e-05 | 197 | ✅ |  |
+| `ex2_3_copper_arma32` | Fit | 6 | 9.7e-08 | 6.9e-06 | 197 | ✅ |  |
+| `ex2_3_copper_lb` | Fit | 2 | 5.8e-08 | 0 |  | ✅ |  |
+| `ex2_1_copper_subset` | Fit | 6 | 5.1e-08 | 1.3e-06 | 197 | ✅ |  |
+| `ex2_1_copper_subset_ll` | scalar | 1 | 2.0e-15 |  |  | ✅ |  |
 | `ex2_4_copper_tar` | Fit | 6 | 2.7e-15 | 2.2e-15 | 195 | ✅ |  |
 | `ex2_4_copper_thd` | Fit | 2 | 5.0e-16 | 0 |  | ✅ |  |
 | `ex2_5_precip_keenan` | Fit | 3 | 5.7e-14 | 0 |  | ✅ |  |
 | `ex2_6_precip_tar` | Fit | 10 | 1.3e-12 | 2.4e-14 | 132 | ✅ |  |
 | `ex2_6_precip_thd` | Fit | 2 | 1.9e-16 | 0 |  | ✅ |  |
-| `ex2_7_ms_sim` | Fit | 11 | 2.4e-06 | 1.7e-06 | 299 | ✅ |  |
-| `ex2_8_ms_gdp3` | Fit | 22 | 2.0e-05 | 2.0e-05 | 270 | ✅ | Two transition probabilities are on the boundary (about 1e-7). Stata runs only with their parameters held at StatsPAI's values (constraints) and then reports no standard errors for the transition probabilities, so those are not compared; every other estimate and its standard error is. p11 and p32 are zero at the optimum and the likelihood is flat there: their values (1e-7 on one machine, 3e-8 on another) are rounding noise, so they are compared as absolute differences of probabilities (`PARITY_ZERO`). |
-| `ex2_10_indpro_sarima` | Fit | 10 | 3.6e-06 | 4.9e-05 | 1165 | ✅ |  |
+| `ex2_7_ms_sim` | Fit | 11 | 2.4e-06 | 1.8e-06 | 299 | ✅ |  |
+| `ex2_8_ms_gdp3` | Fit | 22 | 2.0e-05 | 3.1e-06 | 270 | ✅ | Two transition probabilities are on the boundary (about 1e-7). Stata runs only with their parameters held at StatsPAI's values (constraints) and then reports no standard errors for the transition probabilities, so those are not compared; every other estimate and its standard error is. p11 and p32 are zero at the optimum and the likelihood is flat there: their values (1e-7 on one machine, 3e-8 on another) are rounding noise, so they are compared as absolute differences of probabilities (`PARITY_ZERO`). |
+| `ex2_10_indpro_sarima` | Fit | 10 | 7.0e-06 | 3.5e-05 | 1165 | ✅ |  |
 | `ex2_11_lstar` | _NLSResults | 20 | 2.8e-07 | 2.6e-07 | 1145 | ✅ |  |
 | `ex2_12_lm1` | EconometricResults | 14 | 6.8e-15 | 4.0e-15 | 1145 | ✅ |  |
 | `ex2_12_lm1_lb` | Fit | 2 | 2.2e-15 | 0 |  | ✅ |  |
 | `ex2_12_lm2` | EconometricResults | 12 | 3.2e-15 | 1.5e-15 | 1145 | ✅ |  |
 | `ex2_12_lm2_lb` | Fit | 2 | 6.4e-16 | 0 |  | ✅ |  |
-| `ex2_13_rv_level` | Fit | 2 | 1.1e-09 | 1.6e-07 | 340 | ✅ |  |
-| `ex2_13_rv_ll` | scalar | 1 | 2.2e-16 |  |  | ✅ |  |
+| `ex2_13_rv_level` | Fit | 2 | 5.5e-13 | 2.5e-10 | 340 | ✅ |  |
+| `ex2_13_rv_ll` | scalar | 1 | 0 |  |  | ✅ |  |
 
 ## ch03_nonparametric
 
@@ -72,7 +72,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex5_4_garch_norm` | Fit | 4 | 4.9e-06 | 3.0e-06 | 2640 | ✅ |  |
 | `ex5_4_garch_norm_ll` | scalar | 1 | 1.3e-13 |  |  | ✅ |  |
-| `ex5_4_garch_t` | Fit | 5 | 7.6e-06 | 3.1e-06 | 2640 | ✅ |  |
+| `ex5_4_garch_t` | Fit | 5 | 7.7e-06 | 2.0e-06 | 2640 | ✅ |  |
 | `ex5_4_garch_t_ll` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
 | `ex5_4_egarch` | Fit | 5 | 1.8e-03 | 1.8e-01 | 2640 | ❌ | Stata's iterations stop at log likelihood -3599.9331795; StatsPAI reaches -3599.9331788, which Stata's own likelihood gives at StatsPAI's estimates, so the estimates differ by up to 1.8e-3 (variance constant .001819 against .001822). The standard errors of mu and of the variance constant differ by up to 18% (StatsPAI .0155 and .0035, Stata .0190 and .0040; Stata at StatsPAI's estimates .0182 and .0039): the |z| term puts kinks in the likelihood near mu, and the numerical Hessian depends on the difference step. |
 | `ex5_4_egarch_ll` | scalar | 1 | 2.0e-10 |  |  | ✅ |  |
@@ -82,12 +82,12 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex6_3_ff_ols` | EconometricResults | 5 | 6.0e-15 | 3.0e-15 | 780 | ✅ |  |
-| `ex6_3_ff_rolling` | Fit | 315 | 5.0e-12 | 1.1e-15 | 63 | ✅ |  |
+| `ex6_3_ff_rolling` | Fit | 315 | 8.2e-12 | 1.1e-15 | 63 | ✅ |  |
 
 ## ch07_nonlinear_ss
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex7_2_sp500_hmm2` | Fit | 7 | 1.8e-05 | 2.9e-05 | 360 | ✅ |  |
-| `ex7_2_ff_hmm2` | Fit | 15 | 4.5e-05 | 5.8e-05 | 780 | ✅ |  |
+| `ex7_2_ff_hmm2` | Fit | 15 | 4.4e-05 | 5.4e-05 | 780 | ✅ |  |
 

@@ -15,28 +15,28 @@ relative differences over the terms of the example (constant included).
 | `sec2_2_margins` | Fit | 4 | 2.2e-14 | 3.3e-15 |  | ✅ |  |
 | `sec2_3_ols` | Fit | 4 | 1.2e-13 | 2.7e-14 | 32133 | ✅ |  |
 | `sec2_3_margins` | Fit | 3 | 1.6e-13 | 2.1e-14 |  | ✅ |  |
-| `sec2_3_margins_fem` | Fit | 6 | 2.4e-12 | 3.1e-14 |  | ✅ |  |
+| `sec2_3_margins_fem` | Fit | 6 | 2.4e-12 | 3.2e-14 |  | ✅ |  |
 | `sec2_3_atmeans` | Fit | 3 | 8.7e-09 | 1.9e-10 |  | ✅ |  |
 | `sec2_4_means` | Fit | 21 | 1.6e-11 | 2.1e-12 |  | ✅ |  |
-| `sec2_5_quad` | Fit | 5 | 3.3e-11 | 3.5e-12 | 32133 | ✅ |  |
-| `sec2_5_cubic` | Fit | 6 | 1.0e-10 | 1.1e-10 | 32133 | ✅ |  |
-| `sec2_5_cubic_test` | Fit | 3 | 3.1e-13 | 0 |  | ✅ |  |
-| `sec2_5_factor_test` | Fit | 3 | 8.1e-13 | 0 |  | ✅ |  |
+| `sec2_5_quad` | Fit | 5 | 3.4e-11 | 3.5e-12 | 32133 | ✅ |  |
+| `sec2_5_cubic` | Fit | 6 | 1.4e-10 | 1.1e-10 | 32133 | ✅ |  |
+| `sec2_5_cubic_test` | Fit | 3 | 3.4e-13 | 0 |  | ✅ |  |
+| `sec2_5_factor_test` | Fit | 3 | 2.1e-12 | 0 |  | ✅ |  |
 
 ## ch03_continuous_polynomials
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec3_2_quad` | Fit | 5 | 1.8e-13 | 3.9e-14 | 32133 | ✅ |  |
-| `sec3_2_margins` | Fit | 7 | 1.5e-13 | 4.1e-14 |  | ✅ |  |
-| `sec3_2_slopes` | Fit | 7 | 2.4e-11 | 6.0e-12 |  | ✅ |  |
-| `sec3_2_peak` | Fit | 1 | 1.8e-14 | 1.4e-10 |  | ✅ |  |
+| `sec3_2_quad` | Fit | 5 | 1.3e-13 | 4.1e-14 | 32133 | ✅ |  |
+| `sec3_2_margins` | Fit | 7 | 1.6e-13 | 3.4e-14 |  | ✅ |  |
+| `sec3_2_slopes` | Fit | 7 | 2.4e-11 | 3.6e-12 |  | ✅ |  |
+| `sec3_2_peak` | Fit | 1 | 2.0e-14 | 1.4e-10 |  | ✅ |  |
 | `sec3_3_cubic` | Fit | 6 | 3.0e-09 | 5.0e-11 | 32133 | ✅ |  |
 | `sec3_3_margins` | Fit | 7 | 1.0e-11 | 2.2e-11 |  | ✅ |  |
-| `sec3_3_slopes` | Fit | 7 | 5.3e-11 | 3.6e-10 |  | ✅ |  |
+| `sec3_3_slopes` | Fit | 7 | 5.3e-11 | 3.8e-10 |  | ✅ |  |
 | `sec3_4_powers` | Fit | 3 | 0 | 0 |  | ✅ |  |
-| `sec3_4_fp` | Fit | 5 | 1.8e-13 | 3.9e-14 | 32133 | ✅ |  |
-| `sec3_5_centered` | Fit | 5 | 6.3e-13 | 2.8e-14 | 32133 | ✅ |  |
+| `sec3_4_fp` | Fit | 5 | 1.3e-13 | 4.0e-14 | 32133 | ✅ |  |
+| `sec3_5_centered` | Fit | 5 | 6.2e-13 | 2.8e-14 | 32133 | ✅ |  |
 
 ## ch04_continuous_piecewise
 
@@ -44,14 +44,14 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec4_2_spline` | Fit | 5 | 5.3e-13 | 3.2e-14 | 32133 | ✅ |  |
 | `sec4_2_change` | Fit | 1 | 3.4e-13 | 1.2e-14 |  | ✅ |  |
-| `sec4_2_marginal` | Fit | 5 | 2.6e-13 | 8.9e-14 | 32133 | ✅ |  |
-| `sec4_3_spline` | Fit | 6 | 2.4e-13 | 2.1e-13 | 32133 | ✅ |  |
+| `sec4_2_marginal` | Fit | 5 | 2.5e-13 | 8.9e-14 | 32133 | ✅ |  |
+| `sec4_3_spline` | Fit | 6 | 2.4e-13 | 2.0e-13 | 32133 | ✅ |  |
 | `sec4_3_changes` | Fit | 2 | 1.4e-12 | 1.7e-13 |  | ✅ |  |
-| `sec4_4_jump` | Fit | 6 | 2.1e-12 | 6.2e-13 | 32133 | ✅ |  |
-| `sec4_4_after` | Fit | 1 | 8.9e-14 | 2.5e-14 |  | ✅ |  |
+| `sec4_4_jump` | Fit | 6 | 2.0e-12 | 6.2e-13 | 32133 | ✅ |  |
+| `sec4_4_after` | Fit | 1 | 8.6e-14 | 2.5e-14 |  | ✅ |  |
 | `sec4_5_jumps` | Fit | 8 | 1.4e-12 | 6.1e-13 | 32133 | ✅ |  |
-| `sec4_5_slopes` | Fit | 2 | 7.7e-13 | 5.7e-13 |  | ✅ |  |
-| `sec4_6_margins` | Fit | 5 | 1.1e-13 | 3.2e-13 |  | ✅ |  |
+| `sec4_5_slopes` | Fit | 2 | 7.8e-13 | 5.7e-13 |  | ✅ |  |
+| `sec4_6_margins` | Fit | 5 | 1.2e-13 | 3.1e-13 |  | ✅ |  |
 | `sec4_7_rmse` | Fit | 12 | 1.5e-16 | 0 |  | ✅ |  |
 | `sec4_7_nl` | _NLSResults | 6 | 2.8e-09 | 2.2e-09 | 32133 | ✅ |  |
 
@@ -59,15 +59,15 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec5_2_ols` | Fit | 5 | 9.8e-11 | 8.0e-13 | 32133 | ✅ |  |
-| `sec5_2_margins` | Fit | 20 | 4.1e-13 | 4.8e-13 |  | ✅ |  |
+| `sec5_2_ols` | Fit | 5 | 8.7e-11 | 8.0e-13 | 32133 | ✅ |  |
+| `sec5_2_margins` | Fit | 20 | 4.2e-13 | 5.0e-13 |  | ✅ |  |
 | `sec5_2_age_slopes` | Fit | 4 | 1.0e-12 | 6.3e-13 |  | ✅ |  |
-| `sec5_2_educ_slopes` | Fit | 5 | 2.4e-13 | 5.6e-13 |  | ✅ |  |
+| `sec5_2_educ_slopes` | Fit | 5 | 2.5e-13 | 5.6e-13 |  | ✅ |  |
 | `sec5_3_ols` | Fit | 7 | 2.2e-11 | 7.0e-12 | 32133 | ✅ |  |
 | `sec5_3_test` | Fit | 3 | 5.4e-12 | 0 |  | ✅ |  |
-| `sec5_3_margins` | Fit | 20 | 8.0e-12 | 2.8e-12 |  | ✅ |  |
-| `sec5_3_educ_slopes` | Fit | 5 | 9.9e-12 | 1.4e-11 |  | ✅ |  |
-| `sec5_3_age_slopes` | Fit | 20 | 4.7e-10 | 8.3e-11 |  | ✅ |  |
+| `sec5_3_margins` | Fit | 20 | 8.2e-12 | 2.8e-12 |  | ✅ |  |
+| `sec5_3_educ_slopes` | Fit | 5 | 9.9e-12 | 1.8e-11 |  | ✅ |  |
+| `sec5_3_age_slopes` | Fit | 20 | 4.7e-10 | 7.1e-11 |  | ✅ |  |
 
 ## ch06_continuous_three_way
 
@@ -76,7 +76,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_2_ols` | Fit | 9 | 1.7e-10 | 4.8e-12 | 32133 | ✅ |  |
 | `sec6_2_test` | Fit | 3 | 3.4e-10 | 0 |  | ✅ |  |
 | `sec6_2_educ_slopes` | Fit | 15 | 2.3e-11 | 3.3e-12 |  | ✅ |  |
-| `sec6_2_margins` | Fit | 12 | 2.7e-12 | 2.0e-12 |  | ✅ |  |
+| `sec6_2_margins` | Fit | 12 | 2.6e-12 | 2.0e-12 |  | ✅ |  |
 | `sec6_2_diffs` | Fit | 2 | 3.7e-11 | 3.5e-12 |  | ✅ |  |
 
 ## ch07_categorical
@@ -84,20 +84,20 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec7_2_ols` | Fit | 6 | 8.6e-12 | 3.2e-14 | 32133 | ✅ |  |
-| `sec7_2_margins` | Fit | 4 | 9.4e-13 | 2.8e-15 |  | ✅ |  |
+| `sec7_2_margins` | Fit | 4 | 9.4e-13 | 2.6e-15 |  | ✅ |  |
 | `sec7_2_base4` | Fit | 6 | 6.2e-14 | 1.3e-14 | 32133 | ✅ |  |
 | `sec7_3_r` | Fit | 3 | 1.5e-12 | 4.1e-15 |  | ✅ |  |
-| `sec7_3_ar` | Fit | 3 | 1.5e-12 | 1.2e-15 |  | ✅ |  |
+| `sec7_3_ar` | Fit | 3 | 1.5e-12 | 1.6e-15 |  | ✅ |  |
 | `sec7_3_gw` | Fit | 4 | 5.0e-13 | 3.8e-15 |  | ✅ |  |
-| `sec7_3_g` | Fit | 4 | 2.0e-12 | 4.3e-15 |  | ✅ |  |
-| `sec7_3_a` | Fit | 3 | 1.5e-12 | 1.2e-15 |  | ✅ |  |
+| `sec7_3_g` | Fit | 4 | 2.0e-12 | 4.9e-15 |  | ✅ |  |
+| `sec7_3_a` | Fit | 3 | 1.5e-12 | 1.6e-15 |  | ✅ |  |
 | `sec7_3_h` | Fit | 3 | 5.1e-13 | 3.3e-15 |  | ✅ |  |
-| `sec7_3_j` | Fit | 3 | 1.5e-12 | 5.2e-15 |  | ✅ |  |
+| `sec7_3_j` | Fit | 3 | 1.5e-12 | 5.5e-15 |  | ✅ |  |
 | `sec7_3_p` | Fit | 3 | 1.2e-12 | 4.3e-15 |  | ✅ |  |
-| `sec7_3_custom` | Fit | 3 | 1.5e-12 | 5.3e-15 |  | ✅ |  |
+| `sec7_3_custom` | Fit | 3 | 1.5e-12 | 5.4e-15 |  | ✅ |  |
 | `sec7_4_pw` | Fit | 6 | 1.5e-12 | 4.1e-15 |  | ✅ |  |
 | `sec7_4_bonferroni` | Fit | 6 | 4.0e-11 | 0 |  | ✅ |  |
-| `sec7_5_test` | Fit | 3 | 5.6e-14 | 0 |  | ✅ |  |
+| `sec7_5_test` | Fit | 3 | 5.9e-14 | 0 |  | ✅ |  |
 | `sec7_6_means` | Fit | 6 | 4.0e-16 | 3.5e-16 |  | ✅ |  |
 | `sec7_6_ar` | Fit | 5 | 3.0e-14 | 3.3e-16 |  | ✅ |  |
 | `sec7_6_p` | Fit | 5 | 1.3e-10 | 7.5e-14 |  | ✅ |  |
@@ -134,15 +134,15 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec9_2_ols` | Fit | 8 | 9.7e-15 | 4.6e-16 | 240 | ✅ |  |
-| `sec9_2_cells` | Fit | 8 | 5.9e-16 | 6.1e-16 |  | ✅ |  |
-| `sec9_2_td_by_season` | Fit | 2 | 8.1e-15 | 0 |  | ✅ |  |
-| `sec9_2_three_way` | Fit | 1 | 2.3e-15 | 0 |  | ✅ |  |
+| `sec9_2_ols` | Fit | 8 | 1.0e-14 | 3.0e-16 | 240 | ✅ |  |
+| `sec9_2_cells` | Fit | 8 | 6.6e-16 | 6.1e-16 |  | ✅ |  |
+| `sec9_2_td_by_season` | Fit | 2 | 6.3e-15 | 0 |  | ✅ |  |
+| `sec9_2_three_way` | Fit | 1 | 3.0e-15 | 2.1e-16 |  | ✅ |  |
 | `sec9_2_simple` | Fit | 4 | 1.8e-15 | 2.1e-16 |  | ✅ |  |
-| `sec9_3_ols` | Fit | 12 | 6.4e-13 | 7.2e-15 | 360 | ✅ |  |
-| `sec9_3_three_test` | Fit | 3 | 3.9e-14 | 0 |  | ✅ |  |
-| `sec9_3_td_by_season` | Fit | 4 | 6.4e-13 | 5.6e-15 |  | ✅ |  |
-| `sec9_3_td_test_s2` | Fit | 3 | 1.6e-14 | 0 |  | ✅ |  |
+| `sec9_3_ols` | Fit | 12 | 9.8e-13 | 7.3e-15 | 360 | ✅ |  |
+| `sec9_3_three_test` | Fit | 3 | 4.5e-14 | 0 |  | ✅ |  |
+| `sec9_3_td_by_season` | Fit | 4 | 8.5e-13 | 5.6e-15 |  | ✅ |  |
+| `sec9_3_td_test_s2` | Fit | 3 | 2.9e-14 | 0 |  | ✅ |  |
 | `sec9_4_treat` | Fit | 3 | 2.8e-15 | 0 |  | ✅ |  |
 | `sec9_4_depstat` | Fit | 3 | 6.6e-16 | 0 |  | ✅ |  |
 | `sec9_4_season` | Fit | 3 | 3.7e-15 | 0 |  | ✅ |  |
@@ -159,11 +159,11 @@ relative differences over the terms of the example (constant included).
 | `sec10_2_slopes` | Fit | 2 | 2.3e-13 | 6.1e-13 |  | ✅ |  |
 | `sec10_2_gap` | Fit | 4 | 5.7e-13 | 7.7e-13 |  | ✅ |  |
 | `sec10_2_margins` | Fit | 8 | 9.9e-13 | 5.1e-13 |  | ✅ |  |
-| `sec10_3_ols` | Fit | 8 | 3.4e-12 | 1.4e-13 | 32133 | ✅ |  |
-| `sec10_3_slopes` | Fit | 3 | 8.6e-14 | 1.2e-13 |  | ✅ |  |
-| `sec10_3_slope_pw` | Fit | 3 | 3.4e-12 | 1.4e-13 |  | ✅ |  |
-| `sec10_3_test` | Fit | 3 | 2.6e-12 | 0 |  | ✅ |  |
-| `sec10_3_gaps` | Fit | 4 | 1.2e-12 | 1.0e-13 |  | ✅ |  |
+| `sec10_3_ols` | Fit | 8 | 3.0e-12 | 1.5e-13 | 32133 | ✅ |  |
+| `sec10_3_slopes` | Fit | 3 | 8.6e-14 | 1.3e-13 |  | ✅ |  |
+| `sec10_3_slope_pw` | Fit | 3 | 3.0e-12 | 1.5e-13 |  | ✅ |  |
+| `sec10_3_test` | Fit | 3 | 1.8e-12 | 0 |  | ✅ |  |
+| `sec10_3_gaps` | Fit | 4 | 1.0e-12 | 1.0e-13 |  | ✅ |  |
 
 ## ch11_polynomial_by_categorical
 
@@ -171,23 +171,23 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec11_2_ols` | Fit | 7 | 2.1e-11 | 6.0e-12 | 32133 | ✅ |  |
 | `sec11_2_test` | Fit | 3 | 9.5e-12 | 0 |  | ✅ |  |
-| `sec11_2_margins` | Fit | 12 | 7.2e-12 | 2.0e-12 |  | ✅ |  |
-| `sec11_2_slopes` | Fit | 12 | 6.6e-11 | 5.3e-12 |  | ✅ |  |
-| `sec11_2_gap` | Fit | 6 | 4.5e-11 | 3.7e-12 |  | ✅ |  |
-| `sec11_2_peak_men` | Fit | 1 | 7.1e-13 | 1.4e-10 |  | ✅ |  |
+| `sec11_2_margins` | Fit | 12 | 7.1e-12 | 1.9e-12 |  | ✅ |  |
+| `sec11_2_slopes` | Fit | 12 | 6.6e-11 | 2.6e-12 |  | ✅ |  |
+| `sec11_2_gap` | Fit | 6 | 4.5e-11 | 3.6e-12 |  | ✅ |  |
+| `sec11_2_peak_men` | Fit | 1 | 7.2e-13 | 1.4e-10 |  | ✅ |  |
 | `sec11_2_peak_women` | Fit | 1 | 1.3e-12 | 4.3e-11 |  | ✅ |  |
 
 ## ch12_piecewise_by_categorical
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec12_2_ols` | Fit | 7 | 9.9e-11 | 7.7e-12 | 32133 | ✅ |  |
+| `sec12_2_ols` | Fit | 7 | 9.8e-11 | 7.7e-12 | 32133 | ✅ |  |
 | `sec12_2_slopes` | Fit | 4 | 2.1e-12 | 5.0e-12 |  | ✅ |  |
 | `sec12_2_test` | Fit | 3 | 1.6e-12 | 0 |  | ✅ |  |
 | `sec12_2_gaps` | Fit | 4 | 1.6e-12 | 6.5e-12 |  | ✅ |  |
 | `sec12_3_ols` | Fit | 9 | 1.4e-10 | 6.7e-12 | 32133 | ✅ |  |
 | `sec12_3_women` | Fit | 3 | 1.8e-11 | 4.8e-12 |  | ✅ |  |
-| `sec12_3_test` | Fit | 3 | 1.1e-12 | 0 |  | ✅ |  |
+| `sec12_3_test` | Fit | 3 | 1.3e-12 | 0 |  | ✅ |  |
 
 ## ch13_continuous_by_continuous_by_categorical
 
@@ -203,8 +203,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec14_2_ols` | Fit | 13 | 1.1e-09 | 1.8e-11 | 32133 | ✅ |  |
-| `sec14_2_test` | Fit | 3 | 1.8e-10 | 0 |  | ✅ |  |
+| `sec14_2_ols` | Fit | 13 | 1.2e-09 | 1.8e-11 | 32133 | ✅ |  |
+| `sec14_2_test` | Fit | 3 | 1.7e-10 | 0 |  | ✅ |  |
 | `sec14_2_slopes` | Fit | 6 | 5.2e-12 | 1.6e-11 |  | ✅ |  |
 | `sec14_2_gender_diff` | Fit | 3 | 3.3e-11 | 1.6e-11 |  | ✅ |  |
 
@@ -216,7 +216,7 @@ relative differences over the terms of the example (constant included).
 | `sec15_2_mixed_vc` | Fit | 2 | 5.8e-06 | 1.3e-05 |  | ✅ |  |
 | `sec15_2_mixed_ll` | Fit | 1 | 5.1e-15 | 0 |  | ✅ |  |
 | `sec15_2_slope` | Fit | 3 | 1.3e-05 | 2.3e-05 |  | ✅ |  |
-| `sec15_2_slope_vc` | Fit | 4 | 1.0e-03 | 3.4e-03 |  | ⚠️ | the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size); both programs stop at the same log likelihood (-17694.335370 Stata, -17694.335369 StatsPAI) with variances 0.01-0.1% apart. |
+| `sec15_2_slope_vc` | Fit | 4 | 1.0e-03 | 2.5e-03 |  | ⚠️ | the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size); both programs stop at the same log likelihood (-17694.335370 Stata, -17694.335369 StatsPAI) with variances 0.01-0.1% apart. |
 | `sec15_2_re` | Fit | 3 | 8.5e-13 | 1.0e-13 | 2926 | ✅ |  |
 | `sec15_2_cluster` | Fit | 3 | 1.5e-14 | 1.5e-14 | 2926 | ✅ |  |
 | `sec15_3_mixed` | Fit | 6 | 8.1e-05 | 8.7e-05 |  | ✅ |  |
@@ -273,8 +273,8 @@ relative differences over the terms of the example (constant included).
 | `sec17_2_means` | Fit | 3 | 4.4e-15 | 4.5e-15 |  | ✅ |  |
 | `sec17_2_ar` | Fit | 2 | 9.4e-14 | 2.9e-15 |  | ✅ |  |
 | `sec17_2_test` | Fit | 3 | 3.7e-12 | 0 |  | ✅ |  |
-| `sec17_2_un` | Fit | 3 | 4.2e-15 | 1.8e-07 |  | ✅ |  |
-| `sec17_2_un_ll` | Fit | 1 | 3.2e-15 | 0 |  | ✅ |  |
+| `sec17_2_un` | Fit | 3 | 4.2e-15 | 1.7e-07 |  | ✅ |  |
+| `sec17_2_un_ll` | Fit | 1 | 3.0e-15 | 0 |  | ✅ |  |
 | `sec17_2_ar1` | Fit | 3 | 1.6e-14 | 1.6e-08 |  | ✅ |  |
 | `sec17_2_ar1_ll` | Fit | 1 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec17_3_mixed` | Fit | 6 | 3.0e-13 | 7.4e-07 |  | ✅ |  |
@@ -311,11 +311,11 @@ relative differences over the terms of the example (constant included).
 | `sec18_4_ologit` | Fit | 3 | 1.8e-11 | 5.7e-12 |  | ✅ |  |
 | `sec18_4_cuts` | Fit | 3 | 3.0e-11 | 7.2e-12 |  | ✅ |  |
 | `sec18_4_pr4` | Fit | 4 | 1.9e-11 | 2.5e-11 |  | ✅ |  |
-| `sec18_4_ame` | Fit | 4 | 4.2e-11 | 1.8e-10 |  | ✅ |  |
-| `sec18_5_poisson` | Fit | 4 | 9.6e-13 | 8.4e-14 | 54600 | ✅ |  |
-| `sec18_5_margins` | Fit | 4 | 2.0e-13 | 2.3e-13 |  | ✅ |  |
-| `sec18_5_ame` | Fit | 1 | 7.4e-13 | 1.2e-13 |  | ✅ |  |
-| `sec18_5_slopes` | Fit | 4 | 8.5e-13 | 6.5e-13 |  | ✅ |  |
+| `sec18_4_ame` | Fit | 4 | 4.2e-11 | 1.9e-10 |  | ✅ |  |
+| `sec18_5_poisson` | Fit | 4 | 9.2e-13 | 7.9e-14 | 54600 | ✅ |  |
+| `sec18_5_margins` | Fit | 4 | 2.0e-13 | 2.2e-13 |  | ✅ |  |
+| `sec18_5_ame` | Fit | 1 | 7.2e-13 | 1.2e-13 |  | ✅ |  |
+| `sec18_5_slopes` | Fit | 4 | 8.3e-13 | 6.4e-13 |  | ✅ |  |
 
 ## ch19_survey
 

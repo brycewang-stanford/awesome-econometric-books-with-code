@@ -11,7 +11,7 @@ test in them that StatsPAI can compute is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.51.1): 144 of 147 results identical, 3 within 1e-2, none differ (all explained: the zero-inflated negative binomial sits on a flat ridge where the two programs stop at slightly different points of equal likelihood; Stata's `arima` stops at a local optimum in one of 36 BIC models; Stata's `ucm` does not converge on the basic structural model).** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.62.0): 144 of 147 results identical, 3 within 1e-2, none differ (all explained: the zero-inflated negative binomial sits on a flat ridge where the two programs stop at slightly different points of equal likelihood; Stata's `arima` stops at a local optimum in one of 36 BIC models; Stata's `ucm` does not converge on the basic structural model).** Compared: coefficients, standard errors,
 N, F, Wald, LM and χ² tests, confidence and prediction intervals, summary
 statistics and quantiles, influence measures, sandwich and HAC standard
 errors, quantile regressions, regression splines, panel and GMM estimates,

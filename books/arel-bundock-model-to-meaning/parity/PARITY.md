@@ -63,7 +63,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_2_1_3_d5` | Fit | 1 | 1.5e-12 | 3.3e-13 |  | ✅ |  |
 | `sec6_2_1_3_sd` | Fit | 1 | 6.1e-08 | 6.3e-08 |  | ✅ |  |
 | `sec6_2_1_3_0to3` | Fit | 1 | 1.2e-12 | 6.2e-14 |  | ✅ |  |
-| `sec6_2_1_3_iqr` | Fit | 1 | 1.3e-12 | 4.5e-14 |  | ✅ |  |
+| `sec6_2_1_3_iqr` | Fit | 1 | 1.3e-12 | 4.4e-14 |  | ✅ |  |
 | `sec6_2_1_3_minmax` | Fit | 1 | 1.3e-12 | 1.7e-13 |  | ✅ |  |
 | `sec6_2_1_4_cross` | Fit | 1 | 1.1e-11 | 2.2e-12 |  | ✅ |  |
 | `sec6_2_2_1_unit` | Fit | 4 | 2.0e-11 | 1.4e-11 |  | ✅ |  |
@@ -73,10 +73,10 @@ relative differences over the terms of the example (constant included).
 | `sec6_3_avg` | Fit | 1 | 7.4e-12 | 3.1e-12 |  | ✅ |  |
 | `sec6_3_by_agecat` | Fit | 3 | 1.2e-11 | 5.1e-12 |  | ✅ |  |
 | `sec6_3_att` | Fit | 1 | 7.5e-12 | 3.1e-12 |  | ✅ |  |
-| `sec6_3_1_lm` | EconometricResults | 6 | 5.4e-13 | 4.2e-14 | 342 | ✅ |  |
-| `sec6_3_1_by_species` | Fit | 3 | 2.9e-16 | 1.7e-14 |  | ✅ |  |
-| `sec6_3_1_cf` | Fit | 3 | 2.2e-15 | 4.7e-14 |  | ✅ |  |
-| `sec6_3_1_seq` | Fit | 2 | 5.8e-14 | 3.2e-14 |  | ✅ |  |
+| `sec6_3_1_lm` | EconometricResults | 6 | 5.0e-13 | 4.1e-14 | 342 | ✅ |  |
+| `sec6_3_1_by_species` | Fit | 3 | 2.6e-16 | 1.4e-14 |  | ✅ |  |
+| `sec6_3_1_cf` | Fit | 3 | 1.6e-15 | 4.1e-14 |  | ✅ |  |
+| `sec6_3_1_seq` | Fit | 2 | 5.0e-14 | 2.7e-14 |  | ✅ |  |
 | `sec6_4_cluster` | Fit | 4 | 4.8e-11 | 9.0e-12 |  | ✅ |  |
 | `sec6_5_test` | Fit | 1 | 1.0e-10 | 4.4e-12 |  | ✅ |  |
 
