@@ -205,13 +205,12 @@ sec12_4_kt_pois = sp.poisson("drinks ~ " + " + ".join(xd), data=dr)
 print(sec12_4_kt_pois.summary())
 
 # %%
-_iv = ("sp.ivpoisson and Stata's ivpoisson gmm (multiplicative) converge to points that differ by "
-       "{} relative; both are unchanged when the instruments are rescaled, so it is not a "
-       "convergence-tolerance issue; the cause (moment or weighting definition) is not identified")
 PARITY_NOTES = {
     "sec12_3_hurdle_zero": "quasi-complete separation (workschl > 0 always makes a trip): workschl's "
     "coefficient diverges and each program stops it at a different large value, which moves the other "
     "coefficients by up to 9e-4 relative (Stata's cloglog with asis)",
-    "sec12_4_iv_cig": _iv.format("up to 4e-4 (one-step)"),
-    "sec12_4_gmm_cig": _iv.format("up to 1.2e-3 (two-step); Hansen J 7.4673 against 7.4677"),
+    "sec12_4_iv_cig": "Stata with tight tolerances (conv_ptol, conv_vtol 1e-15); at its defaults ivpoisson stops "
+    "up to 4e-4 away",
+    "sec12_4_gmm_cig": "Stata with tight tolerances (conv_ptol, conv_vtol 1e-15); at its defaults ivpoisson stops "
+    "up to 1.2e-3 away (Hansen J 7.4677 against 7.4673)",
 }

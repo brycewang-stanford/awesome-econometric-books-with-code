@@ -171,6 +171,9 @@ foreach v of local h {
     local ate = `ate' + r(mean) * _LB[`imin', colnumb(_LB, "d`v'")]
 }
 pnum sec6_3_hte lambda_min `lmin' cvm_min `cvmin' lambda_1se `l1se' cvm_sel `cvmin' ate `ate'
+* the CV error at this program's own minimum (two neighbouring penalties tie)
+local hte_cvm = `cvmin'
+psc sec6_3_hte_cvm `hte_cvm'
 
 * 6.4 beer: fixed effects on all the data and on the subsample
 import delimited using "$bds/csv/beer.csv", clear asdouble case(preserve)

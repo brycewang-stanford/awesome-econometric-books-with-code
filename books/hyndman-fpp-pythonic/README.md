@@ -11,7 +11,7 @@ Python edition of FPP3: its code uses Nixtla's `statsforecast`,
 example by example, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 119 results compared — 114 identical, 3 within 1e-2, 2 differ (a local maximum of Stata's `arima`, explained below).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 119 results compared — 118 identical, 1 within 1e-2 (a forecast-variance convention, explained below), none differs.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -61,8 +61,8 @@ orders are compared.
 | 5 | [The forecaster's toolbox](ch05_toolbox.py) | §5.1, 5.2, 5.4–5.6, 5.8–5.10 | [ipynb](notebooks/ch05_toolbox.ipynb) | [do](stata/ch05.do) | 25/25 ✅ |
 | 7 | [Time series regression models](ch07_regression.py) | §7.1, 7.3–7.7 | [ipynb](notebooks/ch07_regression.ipynb) | [do](stata/ch07.do) | 17/17 ✅ |
 | 8 | [Exponential smoothing](ch08_exponential_smoothing.py) | §8.1–8.3, 8.6 | [ipynb](notebooks/ch08_exponential_smoothing.ipynb) | [do](stata/ch08.do) | 7/7 ✅ |
-| 9 | [ARIMA models](ch09_arima.py) | §9.1, 9.7, 9.9, 9.10 | [ipynb](notebooks/ch09_arima.ipynb) | [do](stata/ch09.do) | 25 ✅ · 3 ⚠️ |
-| 10 | [Dynamic regression models](ch10_dynamic_regression.py) | §10.2–10.6 | [ipynb](notebooks/ch10_dynamic_regression.ipynb) | [do](stata/ch10.do) | 23 ✅ · 2 ❌ |
+| 9 | [ARIMA models](ch09_arima.py) | §9.1, 9.7, 9.9, 9.10 | [ipynb](notebooks/ch09_arima.ipynb) | [do](stata/ch09.do) | 27 ✅ · 1 ⚠️ |
+| 10 | [Dynamic regression models](ch10_dynamic_regression.py) | §10.2–10.6 | [ipynb](notebooks/ch10_dynamic_regression.ipynb) | [do](stata/ch10.do) | 25/25 ✅ |
 | 12 | [Advanced methods: VAR](ch12_advanced.py) | §12.3 | [ipynb](notebooks/ch12_advanced.ipynb) | [do](stata/ch12.do) | 4/4 ✅ |
 
 What the differences are:
@@ -75,15 +75,20 @@ What the differences are:
   with a seasonal MA near −0.9 and 80 observations has not yet settled to
   σ²; R's `predict.Arima` is above σ too. The ψ-weight formula is the
   large-sample one.
-- ⚠️ `sec9_9_h02_aicc`, ⚠️ `sec9_9_h02_rmse`, ❌ `sec10_5_cafe_k3`,
-  ❌ `sec10_5_cafe_k3_ic`: **Stata stops at a local maximum**:
-  - ARIMA(3,0,3)(0,1,1)₁₂ for H02, and three of its training-sample
-    refits;
-  - the K = 3 Fourier model with ARIMA(2,1,4) errors.
 
-  StatsPAI's log-likelihood is higher. For H02, Stata's own likelihood
-  evaluated at StatsPAI's estimates is 252.954, above the 252.198 that
-  Stata reaches itself.
+Where the Stata reference is not the default run:
+
+- **`arima` stops at a local maximum** for ARIMA(3,0,3)(0,1,1)₁₂ on H02
+  (log likelihood 252.198 against 252.954), for three of the training-sample
+  refits, and for the K = 3 Fourier model with ARIMA(2,1,4) errors (408.44
+  against 412.36). The do-files also start these from 20 to 100 random
+  points and keep the best fit ([`arimams.ado`](stata/arimams.ado)), which
+  is then `sp.arima`'s (`sec9_9_h02_aicc`, `sec9_9_h02_rmse`,
+  `sec10_5_cafe_k3`).
+- For ARIMA(3,0,1)(0,1,2)₁₂ on H02 the direct Newton–Raphson run does not
+  converge and ends at an explosive AR part (largest eigenvalue 1.023). The
+  do-file takes the stationary solution, reached from `arima`'s own BHHH
+  estimates, for the AICc as well as for the estimates.
 - Twice Stata's `arima` converges to a non-invertible twin of the MA part:
   the leisure-employment seasonal MA and the electricity-demand MA(2). The
   twin has the same likelihood. The do-files flip those roots back and

@@ -73,18 +73,27 @@ forvalues i = 1/9 {
     local c : word `i' of `cands'
     local o = substr("`c'", 1, 1) + "," + substr("`c'", 2, 1) + "," + substr("`c'", 3, 1)
     local so = substr("`c'", 4, 1) + "," + substr("`c'", 5, 1) + "," + substr("`c'", 6, 1)
-    fparima y, arima(`o') sarima(`so',12) noconstant
+    * ARIMA(3,0,3)(0,1,1): from its own start (fparima) arima stops at a lower
+    * local maximum (252.198), so arimams.ado also starts it from 100 random
+    * points; this is not Stata's default run
+    if "`c'" == "303011" arimams y, spec(arima(`o') sarima(`so',12) noconstant) starts(100) seed(2) fit($msfit)
+    else fparima y, arima(`o') sarima(`so',12) noconstant
     local k = colsof(e(b))
-    pnum sec9_9_h02_aicc m`c' -2*e(ll)+2*`k'+2*`k'*(`k'+1)/(e(N)-`k'-1)
+    * ARIMA(3,0,1)(0,1,2): fparima ends outside the stationary region, see below
+    if "`c'" != "301012" pnum sec9_9_h02_aicc m`c' -2*e(ll)+2*`k'+2*`k'*(`k'+1)/(e(N)-`k'-1)
 }
-* the direct Newton-Raphson start of fparima ends at a non-invertible twin
-* (same likelihood); the BHHH start reaches the invertible solution
+* ARIMA(3,0,1)(0,1,2): the direct Newton-Raphson start of fparima does not
+* converge and ends at an explosive AR part (largest eigenvalue 1.023, log
+* likelihood 250.093); from arima's own BHHH solution it reaches the
+* stationary one (250.042), which also gives this model's AICc
 quietly arima y, arima(3,0,1) sarima(0,1,2,12) noconstant
 matrix b0 = e(b)
 capture noisily arima y, arima(3,0,1) sarima(0,1,2,12) noconstant from(b0, copy) technique(nr) ///
     nrtolerance(1e-12) tolerance(1e-14) ltolerance(1e-14) iterate(60) vce(opg)
 estat aroots, nograph
 parima sec9_9_h02_301012
+local k = colsof(e(b))
+pnum sec9_9_h02_aicc m301012 -2*e(ll)+2*`k'+2*`k'*(`k'+1)/(e(N)-`k'-1)
 predict double e, residuals
 wntestq e, lags(36)
 pnum sec9_9_h02_lb q r(stat)
@@ -95,7 +104,10 @@ local n = _N
 foreach c of local cands {
     local o = substr("`c'", 1, 1) + "," + substr("`c'", 2, 1) + "," + substr("`c'", 3, 1)
     local so = substr("`c'", 4, 1) + "," + substr("`c'", 5, 1) + "," + substr("`c'", 6, 1)
-    fparima y if t <= `n' - 24, arima(`o') sarima(`so',12) noconstant
+    * several maxima here too: the three models with q > 2 from many starts
+    if inlist("`c'", "303011", "213011", "214011") ///
+        arimams y if t <= `n' - 24, spec(arima(`o') sarima(`so',12) noconstant) starts(100) seed(2) fit($msfit)
+    else fparima y if t <= `n' - 24, arima(`o') sarima(`so',12) noconstant
     tempvar f sq
     quietly predict double `f', y dynamic(`=`n'-23')
     quietly gen double `sq' = (y - `f')^2 if t > `n' - 24

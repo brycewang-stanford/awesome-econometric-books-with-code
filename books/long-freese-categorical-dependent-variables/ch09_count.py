@@ -21,8 +21,8 @@
 # `sp.zinb` and `sp.hurdle`. Rates and Pr(y = k) are computed by
 # `lffit.Count` from the StatsPAI estimates, with delta-method standard
 # errors on the full covariance matrix (NB2: coefficients and ln α
-# together). It was written for StatsPAI 1.47.0, whose `margins` gave no
-# count probabilities; 1.48.0 adds `sp.margins(predict="pr(k)")` after
+# together). It was written when `margins` gave no count
+# probabilities; StatsPAI now has `sp.margins(predict="pr(k)")` after
 # `sp.poisson` / `sp.nbreg` and `predict(what="pr0")` after the
 # zero-inflated and hurdle models.
 #
@@ -251,7 +251,7 @@ sec9_7_zinb = zfit(zinb, ZN + ["ln_alpha"])
 sec9_7_zip_ll, sec9_7_zinb_ll = zip_.model_info["ll"], zinb.model_info["ll"]
 ZP, ZB = Count(zip_, X, "zip"), Count(zinb, X, "zinb")
 sec9_7_zip_meanpred, sec9_7_zinb_meanpred = meanpred(ZP), meanpred(ZB)
-# `lrtest zip zinb, force` is `sp.lrtest(..., force=True)` (StatsPAI 1.48.0).
+# `lrtest zip zinb, force` is `sp.lrtest(..., force=True)` .
 lr_zz = sp.lrtest(zip_, zinb, force=True)
 sec9_7_lr_zip_zinb = scalars(stat=lr_zz.chi2, df=lr_zz.df)
 sec9_7_zinb_robust = zfit(sp.zinb(F, data=art, inflate=X, robust="robust"), ZN + ["ln_alpha"])
@@ -314,7 +314,7 @@ sp.vuong(zinb, nb)
 
 # %%
 PARITY_NOTES = {
-    "sec9_7_zip": "the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI 1.48.0 "
+    "sec9_7_zip": "the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI "
                   "and Stata stop 2e-6 apart (relative difference 1.6e-3); every other estimate and standard "
                   "error agrees to 1e-5, and StatsPAI's log likelihood is 2e-9 higher. A tighter tol does not "
                   "move it.",

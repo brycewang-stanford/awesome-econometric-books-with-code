@@ -190,11 +190,8 @@ print(f"Hausman chi2({h['df']}) = {h['statistic']:.2f}; xtoverid chi2({xo['df']}
 # ```
 
 # %%
-sec12_13_be = sp.panel(d, f2, method="be", **panel)
-print(sec12_13_be.summary())
-
-# %%
-PARITY_NOTES = {
-    "sec12_13_be": "N reported differently: xtreg, be reports the 476 observations, sp.panel the 28 provinces; "
-                   "coefficients and standard errors are identical",
-}
+be = sp.panel(d, f2, method="be", **panel)
+print(be.summary())
+# xtreg, be reports the 476 observations as N, StatsPAI the 28 province means it
+# regresses; model_info["n_rows"] is the number of observations
+sec12_13_be = Fit(be.params, be.std_errors, be.model_info["n_rows"])

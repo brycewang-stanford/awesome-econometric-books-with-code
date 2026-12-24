@@ -1,9 +1,9 @@
 # Porting plan: Train, *Discrete Choice Methods with Simulation*
 
-Status: done (2026-12-08): 40 results, 37 ✅ · 1 ⚠️ · 2 ❌ (see the book's README). Where the
+Status: done (2026-12-25, StatsPAI 1.62.0): 41 results, all ✅ (see the book's README). Where the
 port departs from this plan: the multinomial probit (ch05) is covered, because `sp.mprobit` exists
-(numerical integration, parameterised as `cmmprobit`); `cmmprobit` does not converge on it, so its
-❌ are Stata's. Exercises 1(c)–(f) use `clogit` with constructed constants and interactions on the
+(numerical integration, parameterised as `cmmprobit`); `cmmprobit` does not converge on it, so
+the do-file maximises the exact likelihood in Mata. Exercises 1(c)–(f) use `clogit` with constructed constants and interactions on the
 Stata side (the same model as `cmclogit`). `nlogit` needs tight tolerances (its defaults stop
 early in ex4_3). Ch10: Stata `mixlogit` from its default start ends on the negative-SD branch at
 a lower maximum; the reference is its rerun with the SDs made positive. ex5_2 and ex5_4 (seed 21,

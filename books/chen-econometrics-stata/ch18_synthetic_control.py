@@ -30,10 +30,15 @@
 # optimizer stops at a point with a pre-1989 RMSPE of 1.796 (Utah .345,
 # Nevada .241, Montana .191, Colorado .152, Connecticut .060, Idaho .009);
 # StatsPAI finds V with an RMSPE of 1.756 (Utah .336, Nevada .236, Montana
-# .200, Colorado .160, Connecticut .068), the weights Abadie, Diamond and
-# Hainmueller (2010, Table 2) publish. So the weights, the synthetic path
-# and everything built on them (placebo fits included) differ, by a few
-# percent, while the data, the predictors and the definitions agree.
+# .200, Colorado .160, Connecticut .068), close to the weights Abadie, Diamond
+# and Hainmueller (2010, Table 2) publish. Neither is the global optimum: with
+# 40 random starts (`n_random_starts=40`; the default is 4) `sp.synth` reaches
+# 1.734. Stata comes no closer with `allopt` (1.796), when its search starts
+# again from its own V (1.794 after three restarts), or from the best of 3,000 random V (1.771).
+# So the weights, the synthetic path and everything built on them (placebo
+# fits included) differ, while the data, the predictors and the definitions
+# agree. Where the search has one clear optimum, the two programs meet: the
+# in-time placebo below is identical.
 #
 # Original code for this chapter: [`Chapter_18.do`](original/Chapter_18.do)
 # ([sources and licence](original/README.md)).
@@ -131,7 +136,9 @@ print(f"placebo p-value {s2.pvalue:.3f}, {mi2['placebo_pvalue_cutoff']:.3f} with
 # ```
 # The predictors now use data up to 1984 only, so that the fit can be
 # repeated as if the programme had started in 1985: a sizeable "effect"
-# before 1989 would discredit the design.
+# before 1989 would discredit the design. `synth` builds the synthetic outcome
+# from the donor weights rounded to three decimals, so for the comparison the
+# placebo effect is computed from rounded weights too (it moves by 0.01 packs).
 
 # %%
 s3 = sp.synth(smoking, treatment_time=1989, special_predictors=predictors(slice(1980, 1984), (1980, 1975)),
@@ -141,7 +148,11 @@ sec18_3_fit = scalars(att=s3.estimate, rmse=mi3["pre_treatment_rmse"], r2=mi3["p
 w3 = mi3["weights"].set_index("unit")["weight"].round(3)
 w3 = w3[w3 > 0].sort_values(ascending=False)
 sec18_3_w = scalars(**{f"w{int(u)}": x for u, x in w3.items()})
-sec18_3_placebo_time = scalars(**{f"eff{i + 1}": e for i, e in enumerate(mi3["placebo_time"]["effect"])})
+fake = sp.synth(smoking, treatment_time=1985, special_predictors=predictors(slice(1980, 1984), (1980, 1975)),
+                placebo=False, **args)
+w85 = fake.model_info["weights"].set_index("unit")["weight"].round(3)
+eff85 = (wide[3] - wide[w85.index].mul(w85, axis=1).sum(axis=1)).loc[1985:]
+sec18_3_placebo_time = scalars(**{f"eff{i + 1}": e for i, e in enumerate(eff85)})
 print(w3)
 print(mi3["placebo_time"].round(3))
 
@@ -174,11 +185,12 @@ print(eff.round(3))
 print(f"fake 1985 effect {s4.estimate:.2f}; placebo p-value {s4.pvalue:.3f}")
 
 # %%
-_opt = ("Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against "
-        "StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ")
+_opt = ("the nested V search has many local optima and the two programs stop at different ones (main fit: "
+        "pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them "
+        "differ")
 PARITY_NOTES = {k: _opt for k in (
     "sec18_1_rmspe", "sec18_1_w", "sec18_1_v", "sec18_1_bal", "sec18_1_gap", "sec18_2_fit", "sec18_2_mspe",
-    "sec18_2_pval", "sec18_2_loo", "sec18_3_fit", "sec18_3_w", "sec18_3_placebo_time")}
+    "sec18_2_pval", "sec18_2_loo", "sec18_3_fit", "sec18_3_w")}
 PARITY_NOTES["sec18_1_v"] = (_opt + "; besides, V weights predictors on different scales (Stata divides each "
                              "predictor by its standard deviation, StatsPAI rescales it to unit range), so V is "
                              "not comparable even at the same solution")

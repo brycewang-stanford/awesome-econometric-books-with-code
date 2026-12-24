@@ -7,8 +7,8 @@ chapters 3–11 are re-run with
 against the author's own Stata version of them, run in Stata 18, one number
 at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 39 of 48 results identical, 4 close (⚠️), 4 differ
-(❌, all explained below; none is a StatsPAI error), 1 within its search
+**Parity with Stata (StatsPAI 1.62.0): 43 of 48 results identical (two of them
+with the book's R package instead of Stata), 4 close (⚠️), 1 within its search
 accuracy (🎲).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -53,11 +53,11 @@ the same resamples, so the bootstrap standard errors can be compared.
 
 | Ch. | Topic | R examples | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
-| 3 | [Social experiments and linear regression](ch03_experiments_regression.py) | 1–6 | [ipynb](notebooks/ch03_experiments_regression.ipynb) | [do](stata/ch03.do) | 7 ✅ · 1 ❌ |
-| 4 | [Selection on observables](ch04_selection_on_observables.py) | 7–24 | [ipynb](notebooks/ch04_selection_on_observables.ipynb) | [do](stata/ch04.do) | 14 ✅ · 4 ⚠️ · 2 ❌ |
+| 3 | [Social experiments and linear regression](ch03_experiments_regression.py) | 1–6 | [ipynb](notebooks/ch03_experiments_regression.ipynb) | [do](stata/ch03.do) | 8/8 ✅ |
+| 4 | [Selection on observables](ch04_selection_on_observables.py) | 7–24 | [ipynb](notebooks/ch04_selection_on_observables.ipynb) | [do](stata/ch04.do) | 16 ✅ · 4 ⚠️ |
 | 5 | [Causal machine learning](ch05_causal_machine_learning.py) | 25–32 | [ipynb](notebooks/ch05_causal_machine_learning.ipynb) | — | not compared |
 | 6 | [Instrumental variables](ch06_instrumental_variables.py) | 33–37 | [ipynb](notebooks/ch06_instrumental_variables.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
-| 7 | [Difference-in-differences](ch07_difference_in_differences.py) | 38–41 | [ipynb](notebooks/ch07_difference_in_differences.ipynb) | [do](stata/ch07.do) | 3 ✅ · 1 ❌ |
+| 7 | [Difference-in-differences](ch07_difference_in_differences.py) | 38–41 | [ipynb](notebooks/ch07_difference_in_differences.ipynb) | [do](stata/ch07.do) | 4/4 ✅ |
 | 8 | [Synthetic controls](ch08_synthetic_control.py) | 42–43 | [ipynb](notebooks/ch08_synthetic_control.ipynb) | [do](stata/ch08.do) | 2/2 ✅ |
 | 9 | [Regression discontinuity, kink and bunching](ch09_regression_discontinuity.py) | 44–48 | [ipynb](notebooks/ch09_regression_discontinuity.ipynb) | [do](stata/ch09.do) | 4/4 ✅ |
 | 10 | [Partial identification and sensitivity](ch10_partial_identification.py) | 49–51 | [ipynb](notebooks/ch10_partial_identification.ipynb) | [do](stata/ch10.do) | 4 ✅ · 1 🎲 |
@@ -74,7 +74,7 @@ Chapters 1–2 have no code.
 | `npreg(npregbw(...))` (np) | `sp.lpoly(..., degree=0, kernel="gaussian")`, `sp.npregress` bandwidth | `npregress kernel, estimator(constant)` |
 | `Match(Y, Tr, X, M, BiasAdjust)` (Matching) | `sp.match(..., method="nnmatch", metric="ivariance")` | `teffects nnmatch` |
 | `treatweight` (causalweight) | `sp.probit` score, `sp.ipw(..., propensity=)` | `probit`, weighted means |
-| `CBPS` | `sp.cbps(..., variant="over")` | `psweight cbpsoid` |
+| `CBPS` | `sp.cbps(..., variant="over", weighting_point="mle")` | `psweight cbpsoid` |
 | `drgee` | `sp.g_estimation(..., propensity_model="logit")` | `drglm` |
 | `matchit(..., replace = FALSE)` | `sp.psmatch2(..., replace=False)`, `.pstest()` | `psmatch2, noreplacement`, `pstest` |
 | `ci.qte` (qte) | `sp.qte(..., method="firpo_qte")` | `ivqte` |
@@ -92,23 +92,27 @@ Chapters 1–2 have no code.
 | `hlsens` (rbounds) | `sp.rosenbaum_bounds(..., estimates=True)` | `rbounds` |
 | `estimates_hierarchical` (interference) | `sp.two_stage_interference(...)` | — |
 
-## The results that differ
+## Where Stata and R differ
 
-None of the four ❌ is a StatsPAI error; in three of them StatsPAI agrees
-with the book's R code and Stata's command computes something else.
+In four examples the author's Stata command does not compute what the R
+code of the book does.
 
 - `ex3_5_bw`: Stata's `npregress` stops its cross-validation at a bandwidth
-  of 18.315; StatsPAI's 20.162 is the minimiser of the criterion (R `np`'s).
-  At the same bandwidth the curves are identical (`ex3_5_fit` ✅).
-- `ex4_13`: the over-identified CBPS. StatsPAI −332.02 agrees with R
-  `CBPS` (−332.04); Stata's `psweight cbpsoid` −337.93. The just-identified
-  CBPS is identical in both (`ex4_13_exact` ✅).
-- `ex4_21`: Firpo's quantile treatment effects differ by 0.01–0.03 at the
-  upper quantiles. `ivqte`'s weights are the inverse probability weights
-  plus a constant; R `ci.qte` gives a third set of values.
-- `ex7_41`: changes-in-changes. StatsPAI's ATT 957.35 equals R `qte::CiC`
-  (957.3461) and the Athey–Imbens formula computed directly; Stata's `cic`
-  reports 1342.02. Two of 19 quantile effects differ (a tie convention).
+  of 18.315; the minimiser of the criterion is 20.162, in StatsPAI and in
+  R's `np::npregbw`. It is compared with R ([`r/ch03.R`](r/ch03.R)). At the
+  same bandwidth the curves are identical (`ex3_5_fit`).
+- `ex4_13`: the over-identified CBPS. StatsPAI's default agrees with R
+  `CBPS` (−332.04); Stata's `psweight cbpsoid` fixes the weighting matrix at
+  the logit estimates and gives −337.93, which
+  `sp.cbps(weighting_point="mle")` reproduces.
+- `ex4_21`: Firpo's quantile treatment effects. `ivqte`'s weights are the
+  inverse probability weights plus a constant, which
+  `sp.qte(parity="stata")` reproduces.
+- `ex7_41`: changes-in-changes. Stata's `cic` builds the counterfactual
+  distribution function, StatsPAI and R's `qte` map each observation
+  (Athey and Imbens' sample estimator). In a finite sample the two differ:
+  the mean is 1342.02 against 957.35, and 2 of the 19 quantile effects
+  change. It is compared with R ([`r/ch07.R`](r/ch07.R)).
 
 The four ⚠️ come from a few of the 999 shared bootstrap resamples, and
 differ by less than 0.2%. In `ex4_12`, `ex4_18` and `ex4_19` a covariate

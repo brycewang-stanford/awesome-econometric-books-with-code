@@ -47,11 +47,6 @@ import statspai as sp
 import bal_data as bd
 from bal_fit import scalars, with_aux
 
-be_note = ("estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels "
-           "(the rows of the between regression), Stata's e(N) is the number of observations; StatsPAI 1.48.0 "
-           "keeps that number in model_info['n_rows']")
-PARITY_NOTES = {f"ex2_{t}_be": be_note for t in (1, 5, 6)}
-
 
 def one_way(d, y, xs, entity, time):
     """The six fits of a one-way table, and the numbers printed under them."""
@@ -64,6 +59,9 @@ def one_way(d, y, xs, entity, time):
         "pa": sp.gee(f, data=d, id=entity, time=time, corstr="exchangeable",
                      vce="conventional", dof_correction=False),
     }
+    # Stata's e(N) after `xtreg, be` counts the observations; sp.panel's nobs is
+    # the number of panels and model_info["n_rows"] the number of observations.
+    out["be"] = with_aux(out["be"], nobs=out["be"].model_info["n_rows"])
     mle = sp.panel(d, f, entity=entity, time=time, method="mle")
     mi = mle.model_info
     out["mle"] = with_aux(mle, sigma_u=(mi["sigma_u"], mi["sigma_u_se"]),

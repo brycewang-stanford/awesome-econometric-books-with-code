@@ -51,6 +51,7 @@ gen t = _n
 tsset t
 gen double ly = log10(value)
 local opts "noconstant technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(200) difficult"
+local msopts "technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(200) difficult"
 local s1 = 0
 local s2 = 0
 forvalues k = 1/9 {
@@ -62,7 +63,14 @@ forvalues k = 1/9 {
     gen double e1 = (10^f1 - value)^2 if inrange(t, `a', `b')
     quietly summarize e1
     local m1 = r(mean)
-    quietly arima ly if t <= `T', arima(5,1,1) sarima(0,1,1,12) `opts'
+    * ARIMA(5,1,1)(0,1,1): the likelihood has several maxima and arima often
+    * stops at a lower one, so arimams.ado also starts it from 20 random points
+    * (not Stata's default run). In fold 1 (23 observations, 8 parameters) no
+    * run ends at a stationary point: arima's own fit is kept there (the sum
+    * of its AR coefficients is 1.006).
+    if `k' == 1 quietly arima ly if t <= `T', arima(5,1,1) sarima(0,1,1,12) `opts'
+    else arimams ly if t <= `T', spec(arima(5,1,1) sarima(0,1,1,12) noconstant) starts(20) fit(`msopts')
+    pnum ex5_5_m2_ll ll_f`k' e(ll)
     quietly predict double f2, y dynamic(`a')
     gen double e2 = (10^f2 - value)^2 if inrange(t, `a', `b')
     quietly summarize e2

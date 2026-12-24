@@ -10,13 +10,12 @@ example of the guide that produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 122 of 129 results identical; 3 more differ by less
-than 1e-2 and 4 by more, all for reasons outside StatsPAI's arithmetic:
-the likelihoods of the larger ARMA models have several maxima, and
-StatsPAI stops at the higher one in all 14 models where the two
-programs disagree. Also behind the differences: numerical Hessians of the
-EGARCH and GJR likelihoods, which have kinks, and where Stata's
-smoothing-constant search stops.** Compared: coefficients, standard errors, N, F, Wald,
+**Parity with Stata (StatsPAI 1.62.0): 123 of 129 results identical; 2 more differ by less
+than 1e-2 and 4 by more. Three of the four are rows of the ARMA(p, q) grid,
+where the likelihoods of the larger models have several maxima and Stata,
+started from 31 points, finds higher ones than `sp.arima` in 8 of 36
+models. The fourth is an EGARCH standard error (the likelihood has kinks,
+which Stata's numerical Hessian steps across).** Compared: coefficients, standard errors, N, F, Wald,
 LM and χ² tests, summary statistics, correlations, principal components,
 quantile regressions, diagnostic and stability tests, recursive estimates,
 ARMA estimates, forecasts and information criteria, exponential smoothing, 2SLS and GMM, VAR
@@ -67,7 +66,7 @@ script before its do-file. The guide's own code is in
 | 8 | [Quantile regression](ch08_quantile_regression.py) | the CAPM at the median and nine deciles | [ipynb](notebooks/ch08_quantile_regression.ipynb) | [do](stata/ch08.do) | 10/10 ✅ |
 | 9 | [Principal components](ch09_principal_components.py) | six Treasury yields: eigenvalues, loadings | [ipynb](notebooks/ch09_principal_components.ipynb) | [do](stata/ch09.do) | 2/2 ✅ |
 | 10 | [Diagnostic tests](ch10_diagnostic_tests.py) | Breusch–Pagan, White and Newey–West SEs, Durbin–Watson, Breusch–Godfrey, Jarque–Bera, outlier dummies, RESET, Chow, CUSUM, recursive estimates | [ipynb](notebooks/ch10_diagnostic_tests.ipynb) | [do](stata/ch10.do) | 13/13 ✅ |
-| 11 | [ARMA models](ch11_arma.py) | correlogram, ARMA(1,1), AIC/SBIC of 36 ARMA(p, q) | [ipynb](notebooks/ch11_arma.ipynb) | [do](stata/ch11.do) | 5/9 ✅ · 1 ⚠️ · 3 ❌ |
+| 11 | [ARMA models](ch11_arma.py) | correlogram, ARMA(1,1), AIC/SBIC of 36 ARMA(p, q) | [ipynb](notebooks/ch11_arma.ipynb) | [do](stata/ch11.do) | 6/9 ✅ · 3 ❌ |
 | 12 | [Forecasting with ARMA](ch12_arma_forecasting.py) | AR(2), static and dynamic forecasts, RMSE | [ipynb](notebooks/ch12_arma_forecasting.ipynb) | [do](stata/ch12.do) | 8/8 ✅ |
 | 13 | [Exponential smoothing](ch13_exponential_smoothing.py) | simple exponential smoothing, Stata's version and the ETS model | [ipynb](notebooks/ch13_exponential_smoothing.ipynb) | [do](stata/ch13.do) | 1/2 ✅ · 1 ⚠️ |
 | 14 | [Simultaneous equations](ch14_simultaneous_equations.py) | inflation and stock returns by 2SLS | [ipynb](notebooks/ch14_simultaneous_equations.ipynb) | [do](stata/ch14.do) | 2/2 ✅ |
@@ -83,21 +82,24 @@ script before its do-file. The guide's own code is in
 | 24 | [Fama–MacBeth](ch24_fama_macbeth.py) | four factors in 25 size/value portfolios | [ipynb](notebooks/ch24_fama_macbeth.ipynb) | [do](stata/ch24.do) | 2/2 ✅ |
 | 25 | [Value at risk](ch25_var.py) | normal and historical VaR, the guide's and Hill's tail estimators, GPD | [ipynb](notebooks/ch25_var.ipynb) | [do](stata/ch25.do) | 6/6 ✅ |
 
-What the differences are (StatsPAI 1.48.0):
+What the differences are:
 
-- ❌ `sec11_3_ar3`, `sec11_3_ar4`, `sec11_3_ar5`, ⚠️ `sec11_3_ar1`: the
-  AIC and SBIC of the ARMA(p, q) grid. The likelihoods of the larger
-  models have several maxima; in 14 of the 36 models the programs stop at
-  different ones, and `sp.arima`'s is the higher one in all 14 (Stata's
-  `arima` at the StatsPAI estimates gives the StatsPAI log likelihood).
+- ❌ `sec11_3_ar3`, `sec11_3_ar4`, `sec11_3_ar5`: the AIC and SBIC of the
+  ARMA(p, q) grid. The likelihoods of the larger models have several
+  maxima, and Stata's `arima` from its own start stops at a lower one in 17
+  of the 35 models, so the do-file starts it from 31 points
+  ([`arimams.ado`](stata/arimams.ado)). 28 of the 36 models agree. In the
+  other 8 **`sp.arima` stops at a lower maximum**, in five of them by 14 to
+  18 in log likelihood (ARMA(3,4), (4,4), (4,5), (5,3), (5,5)).
 - ⚠️ `sec13_1_ses`: the sum of squares of simple exponential smoothing is
   flat in the smoothing constant; Stata's search stops 1e-4 (relative)
   from the minimum that `sp.tssmooth` finds. The sums of squares agree to
   1e-8, the forecasts to 5e-5.
 - ❌ `sec19_2_egarch`, ⚠️ `sec19_2_gjr`: estimates and log likelihoods
   agree to 1e-5; the robust standard errors differ by up to 1% (EGARCH)
-  and 4e-4 (GJR), because the likelihoods have kinks and the two programs'
-  numerical Hessians differ. The OPG matrices agree to 1e-6.
+  and 4e-4 (GJR). The likelihoods have kinks (|z|, the threshold term):
+  Stata's numerical Hessian steps across them, StatsPAI's holds the sign of
+  each shock fixed. The OPG matrices agree to 1e-6.
 
 **How the numbers compare with the guide's.** Where the guide's code
 differs from the textbook's method or from the Stata command, the scripts

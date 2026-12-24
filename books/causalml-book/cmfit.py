@@ -67,6 +67,30 @@ class RLasso(RegressorMixin, BaseEstimator):
         return np.asarray(self.fit_.beta, float).ravel()
 
 
+class LeastSquares(RegressorMixin, BaseEstimator):
+    """``sp.regress`` as a scikit-learn learner, with the minimum-norm solution
+    on a rank-deficient design (``collinear="pinv"``).
+
+    It is the notebooks' ``LinearRegression()``. Recent versions of
+    scikit-learn count singular values below 1e-6 of the largest one as zero
+    (``tol``), which changes the fit of the nearly collinear designs here
+    although they have full rank.
+    """
+
+    def _frame(self, X):
+        X = np.asarray(X, float)
+        return pd.DataFrame(X, columns=[f"x{j + 1}" for j in range(X.shape[1])])
+
+    def fit(self, X, y):
+        data = self._frame(X)
+        formula = "y ~ " + " + ".join(data.columns)
+        self.fit_ = sp.regress(formula, data=data.assign(y=np.asarray(y, float)), collinear="pinv")
+        return self
+
+    def predict(self, X):
+        return np.asarray(self.fit_.predict(self._frame(X)), float).ravel()
+
+
 class Logit(ClassifierMixin, BaseEstimator):
     def fit(self, X, y):
         self.m_ = LogisticRegression(C=np.inf, solver="newton-cholesky", tol=1e-12,
@@ -79,6 +103,24 @@ class Logit(ClassifierMixin, BaseEstimator):
 
     def predict(self, X):
         return self.m_.predict(np.asarray(X, float))
+
+
+class PinvLS(RegressorMixin, BaseEstimator):
+    """``ls_rankdef`` as a scikit-learn learner: ``pinv(X) @ y`` with the cut at
+    rounding error. For the gun data, where ``sp.regress(collinear="pinv")``
+    also sets aside three directions that are only nearly collinear (singular
+    values near 1e-9 of the largest) and gives other predictions.
+    """
+
+    def fit(self, X, y):
+        X = np.asarray(X, float)
+        X = np.column_stack([np.ones(len(X)), X])
+        self.coef_ = np.linalg.pinv(X, rcond=max(X.shape) * np.finfo(float).eps) @ np.asarray(y, float)
+        return self
+
+    def predict(self, X):
+        X = np.asarray(X, float)
+        return np.column_stack([np.ones(len(X)), X]) @ self.coef_
 
 
 def kfold_ids(n: int, k: int, seed: int = 123) -> np.ndarray:
@@ -119,10 +161,8 @@ def standardize(X: pd.DataFrame) -> pd.DataFrame:
 def ls_rankdef(y, X, hc: str = "hc0"):
     """Least squares on a rank-deficient design, with HC0 or HC3 standard errors.
 
-    The minimum-norm solution (statsmodels' ``pinv``); a coefficient that is
-    identified is the same whatever the generalised inverse, and Stata's
-    ``regress`` (which drops collinear columns) gives it too. Used where
-    ``sp.regress`` stops on such a design.
+    The minimum-norm solution (statsmodels' ``pinv``). ``sp.regress`` gives the
+    same coefficients with ``collinear="pinv"``, but no robust variance.
     """
     X = np.asarray(X, float)
     y = np.asarray(y, float)

@@ -52,8 +52,8 @@ The reasons are given under "Not covered" below.
 What the differences are:
 
 - ❌ `sec9_5_factor_bonds`: a Heywood case. `sp.factor` bounds the
-  uniquenesses below at 0.005, as R's `factanal` does, and the 5-year bond
-  sits on that bound. Stata has no such bound and puts that uniqueness at
+  uniquenesses below at 0.005, as R's `factanal` does (its uniquenesses
+  are StatsPAI's to 1e-6), and the 5-year bond sits on that bound. Stata has no such bound and puts that uniqueness at
   1e-6, which moves the other four uniquenesses by up to 1.4%.
 - ⚠️ `sec3_8_egarch`: Stata from its default starting values stops at a
   lower local maximum (log likelihood 1131.55, against 1166.03). From the

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**1039 ✅ · 9 ⚠️ · 1 ❌**
+**1040 ✅ · 9 ⚠️ · 0 ❌**
 
 ## ch02_simple_linear_regression
 
@@ -691,7 +691,7 @@ relative differences over the terms of the example (constant included).
 | `ex11_1_demand_f` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex11_1_supply` | EconometricResults | 3 | 1.3e-15 | 1.1e-15 | 30 | ✅ |  |
 | `ex11_1_supply_f` | scalar | 1 | 5.1e-16 |  |  | ✅ |  |
-| `ex11_1_reg3` | Fit | 7 | 1.1e-13 | 2.7e-14 | 30 | ✅ |  |
+| `ex11_1_reg3` | Fit | 7 | 1.0e-13 | 3.2e-14 | 30 | ✅ |  |
 | `ex11_2_rf_q` | EconometricResults | 6 | 4.9e-15 | 2.8e-16 | 111 | ✅ |  |
 | `ex11_2_rf_p` | EconometricResults | 6 | 4.0e-15 | 4.0e-16 | 111 | ✅ |  |
 | `ex11_2_f` | scalar | 1 | 3.6e-16 |  |  | ✅ |  |
@@ -1005,7 +1005,7 @@ relative differences over the terms of the example (constant included).
 | `ex15_9_cluster` | PanelResults | 3 | 1.7e-13 | 4.3e-14 | 600 | ✅ |  |
 | `ex15_10_fe` | PanelResults | 6 | 1.4e-13 | 1.8e-13 | 3580 | ✅ |  |
 | `ex15_10_re` | PanelResults | 9 | 2.3e-12 | 2.0e-13 | 3580 | ✅ |  |
-| `ex15_10_be` | PanelResults | 9 | 5.7e-14 | 9.1e-14 | 716 ≠ Stata | ❌ | coefficients and standard errors identical (1e-13); N differs by convention: Stata's xtreg, be reports the number of observations (3,580), sp.panel's nobs the number of groups in the between regression (716); model_info['n_rows'] has the 3,580 |
+| `ex15_10_be` | Fit | 9 | 5.7e-14 | 9.1e-14 | 3580 | ✅ |  |
 | `ex15_10_theta` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_10_theta_hand` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex15_10_gls` | EconometricResults | 9 | 7.9e-08 | 2.2e-08 | 3580 | ✅ |  |

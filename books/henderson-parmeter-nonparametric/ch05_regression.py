@@ -25,11 +25,13 @@
 #
 # The CES surface is extremely flat: its least-squares minimum (SSR
 # 588.469) is at δ = 1 − 2·10⁻⁸ and ρ ≈ 16.5, on the edge of the
-# parameter space, where ρ is barely determined. From the same start
-# StatsPAI 1.48.0's `sp.nls` gets to that minimum (SSR 588.469, ρ = 16.47)
-# and warns that it has not converged by R's criterion (relative offset
-# 7·10⁻⁴); Stata's `nl` stops at a local minimum with ρ < 0 (SSR 930.64).
-# The CES row therefore differs (❌) because of Stata.
+# parameter space, where ρ is barely determined. From the book's start
+# `sp.nls` gets to that minimum (SSR 588.469, ρ = 16.47) and warns that it
+# has not converged by R's criterion (relative offset 7·10⁻⁴). Stata's `nl`,
+# written the same way, stops at a local minimum with ρ < 0 (SSR 930.64),
+# because its numerical derivatives fail so close to δ = 1. The do-file
+# therefore writes δ = 1 − exp(−q) and tries 16 starting values, which all
+# reach the minimum; that fit is the reference.
 #
 # **Not covered:** the nonparametric regressions of the chapter
 # (local-constant, local-linear and local-quadratic least squares in two
@@ -90,10 +92,8 @@ print("warnings:", [str(w.message)[:120] for w in caught])
 ex5_2_ces_ssr = float(ex5_2_ces.diagnostics["Residual SS"])
 print("residual sum of squares", ex5_2_ces_ssr)
 PARITY_NOTES["ex5_2_ces"] = (
-    "Stata stops short: from the same start Stata's nl stops at a local minimum with rho = -3.92 "
-    "(SSR 930.64); StatsPAI 1.48.0's sp.nls reaches the least-squares minimum on the flat ridge "
-    "(SSR 588.469, delta = 1 - 2e-8, rho = 16.47) and warns that it has not converged (relative offset 7e-4)")
-PARITY_NOTES["ex5_2_ces_ssr"] = PARITY_NOTES["ex5_2_ces"]
+    "reference: Stata's nl with delta = 1 - exp(-q) and a grid of starts (written in delta it stops at a local "
+    "minimum, SSR 930.64); on the flat ridge rho is barely determined: sp.nls stops at rho = 16.470, Stata at 16.464, with the same sum of squares")
 
 # %% [markdown]
 # ## Table 5.2 — generalised quadratic and generalised Leontief by OLS

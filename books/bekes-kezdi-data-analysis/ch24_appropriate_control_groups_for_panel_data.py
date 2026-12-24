@@ -188,6 +188,13 @@ print(ex24_3_fe_both.summary())
 # the same Abadie–Diamond–Hainmueller problem with its own optimizer. Stata
 # reports the donor weights rounded to three decimals, so they are compared
 # rounded here too.
+#
+# The book's Stata command stops at a pre-2010 RMSPE of 0.0843 (Togo 0.537,
+# Cameroon 0.193, Burundi 0.178, Nicaragua 0.078, Liberia 0.013), with
+# `allopt` too. That is not the minimum: when the same search starts again from
+# the V it returned, it goes on to 0.0679, the solution `sp.synth` finds (Togo
+# 0.767, Cameroon 0.191, Nicaragua 0.042). The Stata reference is this
+# restarted search, not the default run.
 
 # %%
 haiti = read("haiti-earthquake-mod.dta")
@@ -254,17 +261,3 @@ ex24_6_synth_cv_w = scalars(**{f"w{int(u)}": w_cv.round(3).get(u, 0.0) for u in 
 gap_cv = wide[1] - wide[w_cv.index].mul(w_cv, axis=1).sum(axis=1)
 ex24_6_synth_cv_fit = scalars(rmspe=float(np.sqrt((gap_cv.loc[2004:2009] ** 2).mean())))
 print(pd.Series(ex24_6_synth_cv_fit.params), w_cv[w_cv > 1e-4].round(3).to_dict())
-
-# %%
-_NESTED = ("`synth ..., nested` is a numerical search over the predictor weights V and stops at a "
-           "local optimum: its donor weights (Togo 0.537, Cameroon 0.193, Burundi 0.178, Nicaragua 0.078, "
-           "Liberia 0.013) give a pre-2010 RMSPE of 0.0843; `sp.synth(..., v_method='nested')` finds "
-           "Togo 0.767, Cameroon 0.191, Nicaragua 0.042, RMSPE 0.0679, a lower value of the same objective. "
-           "Not a StatsPAI problem.")
-PARITY_NOTES = {
-    "ex24_4_synth_w": _NESTED,
-    "ex24_4_synth_fit": _NESTED,
-    "ex24_4_synth_y": _NESTED + " The synthetic GDP series differ by at most 0.03 (billion USD).",
-    "ex24_4_synth_gap": _NESTED + " The log gaps differ by at most 0.005; compared relatively, the "
-                        "near-zero pre-2010 gaps fail.",
-}

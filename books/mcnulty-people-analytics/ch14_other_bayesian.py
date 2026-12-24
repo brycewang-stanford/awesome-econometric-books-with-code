@@ -47,25 +47,23 @@
 # same subsamples (✅) anchor them; they are added here and are not in
 # the book.
 #
-# **The random-intercept variance (❌, Stata's chain).** Stata's `bayes:
-# melogit` chain for the variance stays near 0.04 (efficiency 0.004, from
-# a start of 3 as well), although the maximum-likelihood estimate on the
-# same 1,000 dates is 3.25 (`melogit`, adaptive quadrature). StatsPAI's
-# posterior mean 3.30 is where the likelihood puts it; the fixed effects
-# agree within Monte Carlo error.
+# **Where the Stata reference is not a `bayes:` command.** Two of Stata's
+# adaptive Metropolis–Hastings chains do not mix here. `bayes: ologit` has
+# an efficiency of 0.002, even with the coefficients and cut points in
+# separate blocks and 50,000 draws; `bayes: melogit`'s chain for the
+# random-intercept variance stays near 0.04 (efficiency 0.004, from a start
+# of 3 as well), although the maximum-likelihood estimate on the same 1,000
+# dates is 3.24. For `ex14_3` and `ex14_7_var` the do-file therefore samples
+# the same posterior (same likelihood, same priors) in Mata by independence
+# Metropolis–Hastings around the maximum-likelihood estimate
+# ([`stata/hrpa_mcmc.do`](stata/hrpa_mcmc.do), acceptance rates 0.59 and
+# 0.67).
 #
-# **The ordered logit (❌, Stata's chain).** Stata's `bayes: ologit` mixes
-# poorly here (efficiency 0.002, even with the coefficients and cut points
-# in separate blocks and 50,000 draws), and its MCSE understates the
-# error: its posterior mean of `n_red_25` is 0.010 against an ML
-# estimate of 0.085 (posterior sd 0.21). StatsPAI's means sit next to
-# the ML fit (0.103), as they should with a flat prior and 100 rows.
-#
-# **Not covered.** The Bayesian multinomial logit (`categorical()`;
-# StatsPAI's `sp.bayes_mnprobit` is a probit), the adjacent-category
-# ordinal model (`acat()`) and the Bayesian Cox model (`cox()`) have no
-# StatsPAI counterpart, and Stata's `bayes:` supports neither `acat` nor
-# `stcox`.
+# **Not covered.** The Bayesian multinomial logit (`categorical()`), the
+# adjacent-category ordinal model (`acat()`) and the Bayesian Cox model
+# (`cox()`) are not ported yet (StatsPAI 1.62.0 has
+# `sp.bayes_regress(model="mlogit")`, `model="acat"` and `sp.bayes_cox`);
+# Stata's `bayes:` supports neither `acat` nor `stcox`.
 #
 # Original code for this chapter:
 # [`other_bayesian_regression.qmd`, lines 94–680](original/other_bayesian_regression.qmd#L94-L680)
@@ -79,12 +77,12 @@ from hrpa_data import draws
 from mpfit import Fit
 
 PARITY_NOTES = {
-    "ex14_3": "Stata's bayes: ologit chain mixes poorly (efficiency 0.002 even with blocks and 50,000 draws): "
-              "n_red_25 0.010 against the ML 0.085; StatsPAI's 0.103 is next to the ML fit",
-    "ex14_7_var": "Stata's bayes: melogit chain for the variance does not converge (stays near 0.04 from any "
-                  "start, efficiency 0.004; ML estimate 3.25); StatsPAI's 3.30 agrees with the likelihood",
+    "ex14_3": "reference: the same posterior sampled in Mata (stata/hrpa_mcmc.do); the chain of bayes: ologit "
+              "does not mix (efficiency 0.002)",
+    "ex14_7_var": "reference: the same posterior sampled in Mata (stata/hrpa_mcmc.do); the chain of bayes: melogit "
+                  "for the variance does not converge (stays near 0.04; ML estimate 3.24)",
 }
-PARITY_MCMC = {"ex14_1": True, "ex14_3": True, "ex14_5": True}
+PARITY_MCMC = {"ex14_1": True, "ex14_5": True}
 flat = dict(prior_mean=0.0, prior_var=1e4, seed=123)
 
 
@@ -135,7 +133,9 @@ mle = sp.ologit(f, data=so)
 cut = mle.params.index.str.startswith("/")
 ex14_3_mle = Fit(mle.params[~cut], mle.std_errors[~cut])
 ex14_3_mle_cut = Fit(mle.params[cut].rename(lambda t: t[1:]), mle.std_errors[cut].rename(lambda t: t[1:]))
-ex14_3 = show(sp.bayes_regress(f, data=so, model="ologit", cut_prior_var=1e4, **flat))
+po = show(sp.bayes_regress(f, data=so, model="ologit", cut_prior_var=1e4, **flat))
+ex14_3 = part(po, ["C(position)[T.M]", "C(position)[T.S]", "C(result)[T.L]", "C(result)[T.W]",
+                   "C(country)[T.Germany]", "n_yellow_25", "n_red_25", "level", "cut1", "cut2"], "ex14_3")
 
 # %% [markdown]
 # ## Bayesian Poisson and negative binomial models

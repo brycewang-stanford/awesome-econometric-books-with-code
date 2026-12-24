@@ -98,7 +98,10 @@ psumm ex10_27 er medicaid actlim totchr phylim
 tabulate er
 zinb er medicaid actlim totchr, inflate(phylim) vce(robust) nolog
 pex ex10_28
-pex ex10_28_inflate, eq(inflate)
+* phylim = 1 predicts er > 0 perfectly: its inflation coefficient has no finite
+* estimate (this run stops at -15.5), so only the constant is exported
+file write pfile "ex10_28_inflate,_cons," %21.0g (_b[inflate:_cons]) "," %21.0g (_se[inflate:_cons]) _n
+file write pfile "ex10_28_inflate,_N," %21.0g (e(N)) "," _n
 pnum ex10_28_alpha lnalpha_zinb _b[/lnalpha] ll e(ll)
 
 use "$im/laborsub", clear

@@ -97,7 +97,10 @@ sec3_6_lrtest = scalars(chi2=lr.chi2, df=lr.df, p=lr.p_value)
 # ## 3.7 Between and within effects, Hausman test
 
 # %%
-sec3_7_be = fx(xt(X, "be"), X)
+be = xt(X, "be")
+sec3_7_be = fx(be, X)
+# nobs is the number of mothers (3,978 means); Stata's e(N), the 8,604 births behind them, is n_rows
+sec3_7_be.nobs = int(be.model_info["n_rows"])
 W = ["smoke", "male", "mage", "kessner2", "kessner3", "novisit", "pretri2", "pretri3"]
 sec3_7_fe_robust = fx(xt(W, "fe", cluster="momid"), W)
 fe = xt(X, "fe")
@@ -131,6 +134,4 @@ sec3_7_mundlak_robust = fx(xt(X + M, robust="robust"), X + M)
 sec3_7_mundlak_test = test_dict(sp.test(fit, M))
 
 PARITY_NOTES = {
-    "sec3_7_be": "estimates identical; N by convention: sp.panel(method='be') reports the number of mothers "
-                 "(3,978) as nobs (model_info['n_rows'] has the 8,604 births), Stata's e(N) is the number of births",
 }

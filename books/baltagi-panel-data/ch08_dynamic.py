@@ -48,18 +48,10 @@ import statspai as sp
 import bal_data as bd
 from bal_fit import gmm_fit, scalars
 
-sargan_note = ("the Arellano-Bond AR tests match; the Sargan statistic differs by the factor 1288 / (1288 - K): "
-               "StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N (the 1288 "
-               "differenced observations); times 1288 / (1288 - K) StatsPAI's value is Stata's to 1e-11")
-two_note = ("the Arellano-Bond AR tests and Hansen's J match; the Sargan statistic (the one-step one, as in "
-            "xtabond2) differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the "
-            "divisor N - K, xtabond2 with N")
-PARITY_NOTES = {"ex8_2_tests": two_note, "ex8_3_tests": two_note,
-                "ex8_2_onestep_tests": sargan_note, "ex8_3_onestep_tests": sargan_note}
-
 cig = bd.cigarettes()
 x = ["lnrp", "lnrpn", "lnrdi", "dum3", "dum8"] + [f"dum{k}" for k in range(10, 30)]
-gmm = dict(y="lnc", x=x, id="state", time="yr", lags=1, collapse=True, robust=True)
+gmm = dict(y="lnc", x=x, id="state", time="yr", lags=1, collapse=True, robust=True,
+           sigma2_divisor="n")  # xtabond2 divides the error variance of the Sargan statistic by N, not by N - K
 
 
 def tests(r, hansen=True):

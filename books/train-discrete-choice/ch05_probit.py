@@ -36,17 +36,19 @@
 # R's simulation error: the book shows that seed 21 moves them), and the
 # covariance parameters are on another scale.
 #
-# **How StatsPAI and Stata differ here.** `sp.mprobit` integrates the
+# **How StatsPAI and Stata compare here.** `sp.mprobit` integrates the
 # choice probabilities numerically (quadrature; 40 instead of 20 points
-# per dimension move the log likelihood by 3e-7); `cmmprobit` simulates
-# them, so its estimates carry simulation error. The covariance parameters are weakly
-# identified (the book's point in re-running with a second seed), and the
-# simulated likelihood is too flat for Stata's convergence criteria: from
-# its default start, with 2,000 Hammersley points, `cmmprobit` reaches a
-# log likelihood of −348.146 within a few iterations and then only "backs
-# up". The reference is that run, stopped after 40 iterations. The cost
-# and time coefficients, the shares and the log likelihood agree closely;
-# the covariance parameters only roughly (see the notes at the end).
+# per dimension move the log likelihood by 3e-7). `cmmprobit` simulates
+# them, and the covariance parameters are weakly identified (the book's
+# point in re-running with a second seed): from its default start, with
+# 2,000 Hammersley points, it reaches a log likelihood of −348.146 within a
+# few iterations and then only "backs up", with a singular Hessian. The
+# reference is therefore not `cmmprobit`'s run but the same likelihood with
+# the trivariate normal probabilities integrated numerically in Mata
+# (`mvnormalqp()`, maximised by `optimize()` from the point where
+# `cmmprobit` stops; log likelihood −348.13719). `cmmprobit` stays in the
+# do-file for comparison: its cost and time coefficients differ by 1e-3,
+# the covariance parameters by up to 6e-2.
 #
 # **Not covered:** Exercise 4(b), the same model with seed 21 (it shows R's
 # simulation error; `sp.mprobit` does not simulate).
@@ -121,19 +123,3 @@ P2 = ex5_1.predict(newdata=Mo2)
 ex5_4_share = scalars(**P2.mean().to_dict())
 pd.DataFrame({"original": Mo.groupby("alt")["chosen"].mean(), "new": P2.mean(),
               "change %": (100 * (P2.mean() / Mo.groupby("alt")["chosen"].mean() - 1)).round()})
-
-# %%
-PARITY_NOTES = {
-    "ex5_1": "cmmprobit simulates the probabilities (2,000 Hammersley points) and "
-             "did not meet its convergence criteria (40 iterations, the likelihood "
-             "only backs up); sp.mprobit integrates them numerically. The weakly "
-             "identified covariance parameters carry Stata's simulation error. "
-             "Not a StatsPAI difference: the coefficients agree to 6e-2 (cost, time "
-             "and the constants to 3e-3), the log likelihoods to 2.5e-5; Stata's "
-             "Hessian is singular where it stops (no standard error for lnl3_3), "
-             "so its standard errors are not usable (cost .0919 against .1024).",
-    "ex5_3_share": "mean predicted probabilities: Stata's simulation error (3e-4).",
-    "ex5_4_share": "mean predicted probabilities after the car's cost doubles, at the estimates of ex5_1: Stata's simulation error and its unconverged estimates (1.4e-3).",
-    "ex5_1_cov": "the covariance of the error differences, from the covariance "
-                 "parameters of ex5_1: Stata's simulation error.",
-}

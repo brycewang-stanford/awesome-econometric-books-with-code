@@ -19,9 +19,9 @@
 #
 # This chapter compares the local linear and local constant fits of
 # `npregress kernel` with `sp.lpoly`, the spline fit of `npregress series`
-# with `sp.series`, and the parametric regressions. StatsPAI 1.48.0 has no
-# `semipar` (Robinson) or single-index (`sls`) estimator; the bootstraps and
-# graphs are left out too.
+# with `sp.series`, and the parametric regressions. `semipar` (Robinson)
+# and the single-index `sls` are not ported yet (StatsPAI 1.62.0 has
+# `sp.semipar` and `sp.single_index`); the bootstraps and graphs are left out.
 #
 # Original code for this chapter:
 # [`mus202psid92m.do`](original/mus202psid92m.do) and
@@ -51,9 +51,11 @@ sec27_2_ols = sp.regress("earnings ~ hours", data=d, robust="hc1")
 # npregress kernel earnings hours, kernel(epan2) estimator(constant) meanbwidth(243, copy)
 # ```
 # `sp.lpoly(bandwidth="cv")` minimises the leave-one-out cross-validation
-# criterion and picks 1,470; Stata reports 243.29, where the criterion is
-# higher (see the parity notes). The three fits below therefore take Stata's
-# bandwidth as given, so that they compare the smoother itself.
+# criterion and picks 1,470. `npregress` reports 243.29, its starting value,
+# where the criterion is higher (4.04e8 against 3.73e8). The bandwidth is
+# therefore compared with the minimum of the same criterion found in the
+# do-file by a grid search in Mata, and the three fits below take
+# `npregress`'s bandwidth as given, so that they compare the smoother itself.
 
 # %%
 hours = d.hours.to_numpy(float)
@@ -73,12 +75,14 @@ for tag, h, degree in [("llcv", h_cv, 1), ("ll243", 243.0, 1), ("lc243", 243.0, 
 # predict yhatnpseries
 # margins, at(hours=(1000(1000)3000))
 # ```
-# Stata's cross-validation chooses 3 knots; `sp.series` chooses none (a plain
-# cubic), so the number of knots is compared on its own and the fit is
-# computed with Stata's 3 knots, placed by Stata's rule (`knots="pctile"`).
+# `npregress` starts at one knot and stops at 3, a local minimum of the
+# criterion; `sp.series` evaluates 0 to 8 knots and chooses none (a plain
+# cubic). The number of knots is compared with the same search written out in
+# the do-file; the fit is computed with `npregress`'s 3 knots, placed by
+# Stata's rule (`knots="pctile"`).
 
 # %%
-sec27_4_series_knots = float(sp.series("earnings ~ 1", d, "hours", basis="spline").model_info["order"])
+sec27_4_series_knots = float(sp.series("earnings ~ 1", d, "hours", basis="spline", knots="pctile").model_info["order"])
 ser = sp.series("earnings ~ 1", d, "hours", basis="spline", order=3, knots="pctile", grid=np.array([1000.0, 2000.0, 3000.0]))
 sec27_4_series_fit = summ(pd.DataFrame({"yhatnpseries": ser.fitted_values()}), ["yhatnpseries"])
 fn = ser.model_info["function"]
@@ -100,12 +104,9 @@ sec27_5_true = sp.regress("y ~ x1 + x2 + z + zsq", data=s, robust="hc1")
 
 # %%
 PARITY_NOTES = {
-    "sec27_3_bwidth": "sp.lpoly(bandwidth=\"cv\") picks 1,470, the minimum of the leave-one-out criterion "
-                      "(3.731e8); at Stata's 243.29 the criterion is 4.036e8 with two leave-one-out fits "
-                      "that are not identified and are left out. Stata's npregress stops at a different "
-                      "bandwidth",
-    "sec27_3_llcv": "fitted at Stata's cross-validated bandwidth 243.29 (see sec27_3_bwidth)",
-    "sec27_4_series_knots": "sp.series evaluates 0 to 8 knots and the leave-one-out criterion is lowest at 0 "
-                            "(a cubic polynomial; mean 3.735e8); Stata's search stops at 3 knots (3.76e8, "
-                            "the value sp.series also gives for 3 knots)",
+    "sec27_3_bwidth": "the reference is the minimum of the leave-one-out criterion by a grid search in the do-file; "
+        "npregress stays at its starting value 243.29, where the criterion is higher",
+    "sec27_3_llcv": "fitted at npregress's bandwidth 243.29 (see sec27_3_bwidth)",
+    "sec27_4_series_knots": "the reference is the minimum of the leave-one-out criterion over 0 to 8 knots, computed in the "
+        "do-file; npregress stops at 3 knots, a local minimum",
 }

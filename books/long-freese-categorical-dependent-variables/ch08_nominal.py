@@ -21,7 +21,7 @@
 # As after `ologit` (chapter 7), SPost's predictions and changes are
 # computed from the StatsPAI estimates with delta-method standard errors
 # (`lffit.Multinomial`, written when `sp.predictions` and
-# `sp.avg_comparisons` refused `mlogit`; StatsPAI 1.48.0 runs them).
+# `sp.avg_comparisons` refused `mlogit`; they now run).
 # Alternative-specific models: `sp.clogit` (Stata's `asclogit`) and
 # `sp.mprobit` (`mprobit`, `asmprobit`).
 #
@@ -246,8 +246,7 @@ pd.DataFrame({"mlogit": sec8_9_mlogit_base1.params.to_numpy(), "clogit": sec8_9_
 #
 # `sp.mprobit` fits the multinomial probit on data in long form. With
 # independent, homoskedastic errors it is Stata's `mprobit` (case-specific
-# variables only). With two outcomes it is the binary probit (StatsPAI
-# 1.48.0 fits two alternatives). Stata's `mprobit` normalizes the variance
+# variables only). With two outcomes it is the binary probit. Stata's `mprobit` normalizes the variance
 # of each outcome's error to 1, so the variance of their difference is 2 and
 # its coefficients are √2 times the probit's; `probitparam` normalizes the
 # difference to variance 1 and reproduces the probit (`sp.probit`).
@@ -354,7 +353,7 @@ stata_asmprobit = ref.loc[ref["id"] == "sec8_10_asmprobit", "b"].astype(float).t
 # probability is a one-dimensional integral, Pr(j) = ∫ φ(z) Π_{k≠j}
 # Φ(z + v_j − v_k) dz. Evaluated with 80-point Gauss–Hermite quadrature at
 # StatsPAI's estimates it gives −1962.0988, the log likelihood that
-# `sp.mprobit` (quadrature in StatsPAI 1.48.0) and Stata report.
+# `sp.mprobit` (quadrature) and Stata report.
 
 # %%
 from scipy import stats as st
@@ -379,7 +378,7 @@ mnp_exact_ll(mpp.params[NP].to_numpy())
 PARITY_NOTES = {
     "sec8_10_asmprobit_ind": "Stata's asmprobit maximizes a simulated likelihood (Hammersley points); "
                              "sp.mprobit integrates by quadrature (32 points). Log likelihoods -94.0427 "
-                             "(Stata) and -94.0405 (StatsPAI 1.48.0); estimates differ by up to 1.8e-4.",
+                             "(Stata) and -94.0405 (StatsPAI); estimates differ by up to 1.8e-4.",
     "sec8_10_asmprobit_ind_ll": "see sec8_10_asmprobit_ind.",
     "sec8_10_asmprobit": "Stata's asmprobit maximizes a simulated likelihood (Hammersley points, ll -79.9023); "
                          "sp.mprobit integrates by quadrature (ll -79.9054). The exact likelihood is -79.90538 at "

@@ -54,12 +54,6 @@ from scipy import stats
 from urca_data import read, sim_path
 from pffit import Fit, scalars
 
-PARITY_NOTES = {
-    "ex1_3_aic_p3q2": "StatsPAI difference: Stata's maximum of the ARMA(3,2) likelihood has an MA root on the unit "
-                      "circle (log likelihood -44.03, MA roots 1 and -0.77); sp.arima keeps the MA part invertible "
-                      "and stops inside at -47.16, without a warning. The smallest AIC (ARMA(2,3)) is the same",
-}
-
 Z975 = stats.norm.ppf(0.975)
 
 
@@ -175,12 +169,22 @@ print(fits["arma11"].summary())
 #     }
 # }
 # ```
+#
+# The ARMA(3,2) likelihood is highest where an MA root lies on the unit
+# circle (log likelihood −44.03, against −47.16 at the best invertible
+# point). Stata's `arima` stops at the boundary point; `sp.arima` by
+# default reports the invertible one, as R does, and warns that the other
+# is higher. For this one model `boundary="adopt"` reports Stata's point.
+# (ARMA(2,2) also has a higher boundary point, −45.85, but there Stata
+# stops at the invertible maximum, −47.28, as the default does.) The model
+# with the smallest AIC, ARMA(2,3), is the same either way.
 
 # %%
 aic = {}
 for p in range(4):
     for q in range(4):
-        aic[f"p{p}q{q}"] = sp.arima(un, order=(p, 0, q)).aic
+        aic[f"p{p}q{q}"] = sp.arima(un, order=(p, 0, q),
+                                      boundary="adopt" if (p, q) == (3, 2) else "interior").aic
 ex1_3_aic_grid = scalars(**{k: v for k, v in aic.items() if k != "p3q2"})
 ex1_3_aic_p3q2 = aic["p3q2"]
 best = min(aic, key=aic.get)

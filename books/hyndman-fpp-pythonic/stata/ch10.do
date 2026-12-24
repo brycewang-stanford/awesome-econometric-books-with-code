@@ -99,7 +99,11 @@ forvalues K = 1/6 {
     * sin(2*pi*6t/12) is zero: K = 6 leaves it out
     if `K' == 6 local x : subinstr local x "D.s6 " ""
     local o : word `K' of `orders'
-    fparima D.y `x', arima(`o')
+    * K = 3, ARIMA(2,1,4): from its own start (fparima) arima stops at a lower
+    * local maximum (log likelihood 408.44), so arimams.ado also starts it
+    * from 20 random points; this is not Stata's default run
+    if `K' == 3 arimams D.y `x', spec(arima(`o')) starts(20) fit($msfit)
+    else fparima D.y `x', arima(`o')
     parima sec10_5_cafe_k`K'
     pic sec10_5_cafe_k`K'_ic
 }

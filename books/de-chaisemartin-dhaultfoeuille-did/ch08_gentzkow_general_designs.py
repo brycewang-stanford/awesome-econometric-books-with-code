@@ -82,7 +82,7 @@ print(ex8_1_weights_current.params)
 
 # %%
 dyn = sp.did_multiplegt_dyn(gk, "prestout", group="cnty90", time="year", treatment="numdailies",
-                            dynamic=3, placebo=4, effects_equal=True)
+                            dynamic=3, placebo=4, parity="stata", effects_equal=True)
 ex8_2_dcdh = dcdh(dyn, effects=4, placebos=4)
 mi = dyn.model_info
 ex8_2_tests = scalars(p_joint_placebo=mi["joint_placebo_test"]["pvalue"],
@@ -100,7 +100,8 @@ print(dyn.detail[["horizon", "delta_l", "se"]].round(4).to_string())
 
 # %%
 gk["ytilde"] = -gk["prestout"] * before_first
-yt = sp.did_multiplegt_dyn(gk, "ytilde", group="cnty90", time="year", treatment="numdailies", dynamic=3)
+yt = sp.did_multiplegt_dyn(gk, "ytilde", group="cnty90", time="year", treatment="numdailies", dynamic=3,
+                           parity="stata")
 ex8_2_ytilde = dcdh(yt, effects=4, placebos=0)
 print(yt.detail[["horizon", "delta_l", "se"]].round(4).to_string())
 
@@ -144,7 +145,7 @@ ex8_3_path_012_n = scalars(switchers1=es012.loc[0, "n_switchers"], switchers2=es
 
 # %%
 nrm = sp.did_multiplegt_dyn(gk, "prestout", group="cnty90", time="year", treatment="numdailies",
-                            dynamic=3, placebo=4, normalized=True, normalized_weights=True, effects_equal=True)
+                            dynamic=3, placebo=4, parity="stata", normalized=True, normalized_weights=True, effects_equal=True)
 ex8_4_normalized = dcdh(nrm, effects=4, placebos=4)
 ex8_4_tests = scalars(p_joint_placebo=nrm.model_info["joint_placebo_test"]["pvalue"],
                       p_equal_effects=nrm.model_info["effects_equal_test"]["pvalue"])
@@ -263,13 +264,7 @@ for ax, res, title in [(axes[0], dyn, "Non-normalized"), (axes[1], nrm, "Normali
 plt.show()
 
 # %%
-LATE = ("the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups")
 PARITY_NOTES = {
-    "ex8_2_dcdh": LATE,
-    "ex8_2_tests": "p-values of the joint placebo and equal-effects tests; " + LATE,
-    "ex8_2_ytilde": LATE,
-    "ex8_4_normalized": LATE,
-    "ex8_4_tests": "p-values of the joint placebo and equal-effects tests; " + LATE,
     "ex8_6_stat": ("the stayers' mean outcome change at each previous treatment level: StatsPAI takes the cell "
                    "mean; Stata regresses on a polynomial of degree 13-18 in the previous treatment (up to 45), "
                    "`regress` omits near-collinear powers, and from 1888 on the fitted values are not the cell "

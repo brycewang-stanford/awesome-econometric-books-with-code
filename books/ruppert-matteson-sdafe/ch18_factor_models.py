@@ -43,12 +43,14 @@ from sdfit import scalars
 
 warnings.filterwarnings("ignore")
 
+# ex18_5_fa is compared with R's factanal (r/ch18.R), the book's own function:
+# Stata's factor, ml has no lower bound on the uniquenesses
+PARITY_REF = {"ex18_5_fa": "r"}
 PARITY_NOTES = {
-    "ex18_5_fa": "StatsPAI difference: the likelihood has several local maxima with Heywood cases (uniquenesses at "
-                 "0); sp.factor stops at one with discrepancy F = 0.01211 (ENERGY and GOLD at its lower bound "
-                 "0.005), while a better one exists under the same bound, F = 0.008365 (GOLD and WATER at 0.005). "
-                 "Stata's factor, ml with protect(50) finds that better maximum (unbounded: GOLD and WATER at 7e-7 "
-                 "and 5e-6, F = 0.008306)",
+    "ex18_5_fa": "the book's factanal() bounds the uniquenesses below at 0.005, as sp.factor does, and GOLD and WATER "
+                 "sit on that bound (criterion 0.008365); Stata's factor, ml has no bound and puts them at 7e-7 and "
+                 "5e-6 (0.008306), which moves the others by up to 1%. The reference is factanal(nstart=50); the best "
+                 "of several starts on both sides, because one start stops at a worse maximum (0.01211)",
 }
 
 
@@ -108,8 +110,17 @@ ex18_4_cov
 
 # %% [markdown]
 # ## Equity funds: maximum-likelihood factor analysis with four factors
+#
+# The likelihood has several maxima with Heywood cases (uniquenesses near
+# zero). From a single start both `sp.factor` and the book's
+# `factanal(X, 4)` stop at one with criterion 0.01211 (ENERGY and GOLD at
+# the lower bound of 0.005); with `n_starts=50`, or `nstart=50` in R, both
+# find a better one, 0.00837 (GOLD and WATER at the bound). The book's
+# table is the single-start solution. Stata's `factor, ml protect(50)`
+# finds the same maximum but has no lower bound, so the uniquenesses are
+# checked against R ([`r/ch18.R`](r/ch18.R)).
 
 # %%
-fa = sp.factor(eq, method="ml", n_factors=4)
+fa = sp.factor(eq, method="ml", n_factors=4, n_starts=50)
 ex18_5_fa = scalars(**{f"psi_{k}": v for k, v in fa.uniqueness.items()})
 ex18_5_fa

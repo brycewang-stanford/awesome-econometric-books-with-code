@@ -35,8 +35,8 @@
 # `survreg`); `model_info["ll_log_time"]` is Stata's. The Gompertz model is
 # fitted in the proportional-hazards metric, as Stata's (`nohr`), with its
 # ancillary `gamma`. The lifespan models use delayed entry: people enter the
-# risk set at their age at interview, `Surv(age, lifespan, death)` in StatsPAI
-# 1.48.0, `stset ..., enter(age)` in Stata.
+# risk set at their age at interview, `Surv(age, lifespan, death)` in StatsPAI,
+# `stset ..., enter(age)` in Stata.
 #
 # **Not covered.** The Cox–Snell residual plots, the `stcurve` and `sts graph`
 # figures.

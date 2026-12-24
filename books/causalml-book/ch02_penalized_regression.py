@@ -43,7 +43,7 @@ import pandas as pd
 import patsy
 import statspai as sp
 from cml_data import read, save
-from cmfit import RLasso, crossfit, est, kfold_ids, plr, scalars
+from cmfit import LeastSquares, RLasso, crossfit, est, kfold_ids, plr, scalars
 
 
 def r2_score(y, yhat):
@@ -148,7 +148,7 @@ def cv_r2(model, Zm):
 
 sec2_2_base_test = ols_r2_split(zb)
 cv_base = cv_r2(LinearRegression(), zb)
-cv_flex = cv_r2(LinearRegression(), zf)
+cv_flex = cv_r2(LeastSquares(), zf)
 cv_rlasso = cv_r2(RLasso(post=True), zf)
 sec2_2_cv_base = scalars(**{f"fold{k + 1}": v for k, v in enumerate(cv_base)}, mean=cv_base.mean())
 sec2_2_cv_flex = scalars(**{f"fold{k + 1}": v for k, v in enumerate(cv_flex)}, mean=cv_flex.mean())
@@ -157,10 +157,14 @@ pd.DataFrame({"basic OLS": cv_base, "flexible OLS": cv_flex, "flexible rlasso (p
              index=[f"fold {k}" for k in range(1, 6)]).T.assign(mean=lambda t: t.mean(axis=1))
 
 # %% [markdown]
-# `LinearRegression` here is scikit-learn's (the learner of the cross-fit);
-# the flexible design has full sets of dummies and an intercept, so it is
-# collinear, and the held-out predictions are the same whichever columns are
-# dropped. The notebook's other learners (`LassoCV`, `RidgeCV`,
+# `LinearRegression` here is scikit-learn's (the learner of the cross-fit).
+# The flexible design has full sets of dummies and an intercept, so it is
+# collinear, and in folds 3 and 4 one more column is collinear in the training
+# rows only: the held-out predictions then depend on the least-squares solution
+# taken. `LeastSquares` is `sp.regress(..., collinear="pinv")`, the minimum-norm
+# solution, as the notebook's learner. Stata's `regress` drops columns instead
+# (fold 3: R² 0.115, not 0.210), so the reference is the minimum-norm solution
+# computed in Mata ([`stata/mnls.ado`](stata/mnls.ado)). The notebook's other learners (`LassoCV`, `RidgeCV`,
 # `ElasticNetCV`, lava) pick penalties by inner cross-validation and are not
 # compared.
 #
@@ -408,9 +412,5 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "sec2_2_cv_flex": "Not a StatsPAI problem: the flexible design (246 columns) is nearly singular, and "
-                      "in folds 3 and 4 the training rows have rank 245, so out-of-fold OLS predictions are "
-                      "not identified. scikit-learn's LinearRegression (the notebook's learner) takes the "
-                      "minimum-norm solution, Stata's regress drops columns; the fold R2 differ "
-                      "(fold 3: 0.2099 against 0.1322).",
+    "sec2_2_cv_flex": "minimum-norm least squares in both (Stata: Mata, stata/mnls.ado), not regress",
 }

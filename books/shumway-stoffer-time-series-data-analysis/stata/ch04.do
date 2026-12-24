@@ -101,18 +101,15 @@ parima ex4_29
 * Example 4.30 -- ARMA(3,3) fitted to white noise
 * From arima's default start Newton-Raphson stops, "not concave", at a
 * lower local maximum (log likelihood -1411.30, AR and MA terms nearly
-* cancelling); restarted from StatsPAI's estimates (written by
-* ch04_arma.py) it confirms the higher maximum, -1404.45.
+* cancelling), so arimams.ado also starts it from 20 random points and keeps
+* the highest likelihood; this is not Stata's default run.
 simload ex4_30
-arima x, arima(3,0,3) $tight
-display "log likelihood from the default start: " %12.4f e(ll)
-preserve
-import delimited using "$sim/ex4_30_start.csv", clear asdouble
-mkmat v1-v8, matrix(b0)
-restore
-arima x, arima(3,0,3) from(b0, copy) $tight
+arimams x, spec(arima(3,0,3)) starts(20) fit($tight)
 parima ex4_30
 pnum ex4_30_ll ll e(ll)
+* the estimates alone: the standard errors are degenerate at this point
+pnum ex4_30_b mean _b[x:_cons] ar1 _b[ARMA:L.ar] ar2 _b[ARMA:L2.ar] ar3 _b[ARMA:L3.ar]
+pnum ex4_30_b ma1 _b[ARMA:L.ma] ma2 _b[ARMA:L2.ma] ma3 _b[ARMA:L3.ma] sd _b[sigma:_cons]
 
 * Example 4.33 -- AR(1) and AR(2) for a simulated AR(1)
 simload ex4_33

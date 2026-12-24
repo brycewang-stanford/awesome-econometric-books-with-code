@@ -14,9 +14,8 @@ Most of the book is distribution fitting, copulas and portfolio
 optimisation, which neither StatsPAI nor Stata offers; those listings are
 listed below as not covered.
 
-**Parity with Stata (StatsPAI 1.62.0): 66 of 72 results identical, 5 within 1e-2, 1 differs
-(the rolling ARIMA forecasts: in 5 of 48 windows `sp.arima` stops at a lower
-local maximum, in 3 Stata's best point has an MA unit root).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 66 of 72 results identical, 6 within 1e-2, none
+differs by more.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -45,23 +44,22 @@ book-local `.ado` files of `stata/`.
 | 9 | [Modelling dependence](ch09_dependence.py) | [ipynb](notebooks/ch09_dependence.ipynb) | [do](stata/ch09.do) | 7 ✅ · 1 ⚠️ |
 | 10 | [Robust portfolio optimisation](ch10_robust_portfolios.py) | [ipynb](notebooks/ch10_robust_portfolios.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Diversification reconsidered](ch11_diversification.py) | [ipynb](notebooks/ch11_diversification.ipynb) | [do](stata/ch11.do) | 9 ✅ · 3 ⚠️ |
-| 13 | [Tactical asset allocation](ch13_tactical_allocation.py) | [ipynb](notebooks/ch13_tactical_allocation.ipynb) | [do](stata/ch13.do) | 17 ✅ · 1 ❌ |
+| 13 | [Tactical asset allocation](ch13_tactical_allocation.py) | [ipynb](notebooks/ch13_tactical_allocation.ipynb) | [do](stata/ch13.do) | 17 ✅ · 1 ⚠️ |
 
 Chapter 2 only installs FRAPO, and Chapters 4 and 5 have no listings.
 Chapters 12 and 14 have no result StatsPAI can compute (see below).
 
 What the differences are:
 
-- ❌ `ex13_15_arima` (ARIMA(1,1,1) return forecasts in rolling 260-week
-  windows): 40 of 48 forecasts agree. **StatsPAI difference** in five
-  windows: `sp.arima` stops at a lower local maximum (by 0.13 to 0.88
-  log-likelihood units) than Stata started from a grid of values, which
-  finds a maximum near φ ≈ −θ with |φ| between 0.95 and 0.997. R's `arima`
-  stops at the same lower points, so the book's numbers do too. In three
-  windows Stata's best point has θ = 1, an MA unit root, which `sp.arima`
-  and R exclude. The reverse also happens: in the first Nikkei window
-  Stata's default start and R stop at 473.82, `sp.arima` at 474.49; the
-  do-file therefore tries a 3 × 3 grid of starts in every window.
+- ⚠️ `ex13_15_arima` (ARIMA(1,1,1) return forecasts in rolling 260-week
+  windows): 41 of the 48 forecasts agree to 1e-4, 7 differ by up to 1e-3.
+  The likelihood of these windows has several maxima, some with θ = 1 (an
+  MA unit root), and both Stata's `arima` and R's often stop at a lower one,
+  so the comparison is between the highest maxima: the do-file starts Stata
+  from 41 points ([`arimams.ado`](stata/arimams.ado)), and
+  `sp.arima(boundary="adopt")` accepts a maximum with θ = 1 as Stata does.
+  The log likelihoods agree to 1e-6; what is left comes from flat
+  likelihoods where the AR and MA factors nearly cancel.
 - ⚠️ `ex8_1_roll_nu`, `ex9_1_garch_cac`: t-GARCH fits
   with the same log likelihood on both sides (to 1e-8), where the
   likelihood is flat; ν or the GARCH terms differ by at most 3e-4.

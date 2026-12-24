@@ -41,6 +41,20 @@ mkmat FY1 FY0 in 1/99, matrix(C)
 pvec ex8_1_centiles c C
 qreg re78 treat, quantile(0.8)
 pex ex8_1_qreg80
+* qreg's solution need not be unique: the check function at Stata's own
+* coefficients is exported too (*_obj)
+capture program drop qobj
+program define qobj          // qobj <tau> [<equation>]: scalar qobj
+    args tau eq
+    tempvar xb rho
+    if "`eq'" == "" qui predict double `xb' if e(sample), xb
+    else            qui predict double `xb' if e(sample), equation(`eq')
+    qui gen double `rho' = (re78 - `xb') * (`tau' - (re78 < `xb'))
+    qui summarize `rho'
+    scalar qobj = r(sum)
+end
+qobj 0.8
+psc ex8_1_qreg80_obj scalar(qobj)
 sort treat re78
 drop in 1
 foreach p of numlist 25 50 70 {
@@ -67,10 +81,16 @@ set seed 121316
 sqreg re78 treat `xvars', quantile(0.25 0.5 0.75 0.8) reps(100)
 matrix SQ = e(b)
 pvec ex8_2_sqreg b SQ
+foreach t in 25 50 75 80 {
+    qobj 0.`t' q`t'
+    pnum ex8_2_sqreg_obj q`t' scalar(qobj)
+}
 local i = 1
 forvalues q=20/95 {
     qui qreg re78 treat `xvars', quantile(0.`q')
     file write pfile "ex8_2_cqte,q`q'," %21.0g (_b[treat]) "," %21.0g (_se[treat]) _n
+    qobj 0.`q'
+    pnum ex8_2_cqte_obj q`q' scalar(qobj)
 }
 foreach t in 25 50 75 {
     ivqte re78 `xvars' (treat), quantiles(0.`t') variance

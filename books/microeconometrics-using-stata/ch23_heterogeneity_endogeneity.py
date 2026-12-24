@@ -64,8 +64,11 @@ xl = ["hstatusg", "hhincome", "educyear", "married"]
 fl = "ins ~ " + " + ".join(xl)
 sec23_3_logit = sp.logit(fl, data=hrs)
 # a logit mixture with one binary outcome per person is barely identified and
-# has many local maxima
-fm = sp.fmm(fl, data=hrs, k=2, family="logit", vce="robust", seed=1)
+# has many local maxima (the book's command stops at log likelihood -1,991.8),
+# so 50 random starts instead of the default 10. At the highest maximum found,
+# hstatusg and the constant of class 1 run off together, so their values and
+# standard errors have no meaning
+fm = sp.fmm(fl, data=hrs, k=2, family="logit", vce="robust", seed=1, n_starts=50)
 print(fm.summary())
 
 
@@ -130,12 +133,13 @@ sec23_8_3sls_y2 = Fit(pd.Series(b[[5, 4, 3]], index=["y1", "x2", "_cons"]),
                       pd.Series(se[[5, 4, 3]], index=["y1", "x2", "_cons"]), nobs=len(s))
 
 # %%
+PARITY_OBJECTIVE = {"sec23_3_fmmlogit": "sec23_3_fmmlogit_ll"}
 PARITY_NOTES = {
     "sec23_2_aic": "Stata's glm reports the gamma log likelihood at dispersion 1 (AIC 57,794); sp.glm "
                    "evaluates it at the estimated dispersion (57,771)",
     "sec23_2_gamma_oim": "default (observed-information) standard errors differ by 4e-4",
-    "sec23_3_fmmlogit": "a binary-outcome mixture with one observation per person is barely identified: "
-                        "Stata's default start reaches log likelihood -1,991.8, random starts -1,882.9, "
-                        "sp.fmm -1,876.7",
-    "sec23_3_fmmlogit_ll": "see sec23_3_fmmlogit: StatsPAI's maximum is the highest found",
+    "sec23_3_fmmlogit": "a binary-outcome mixture with one observation per person is barely identified: at the highest "
+                        "maximum found, hstatusg and the constant of class 1 run off together",
+    "sec23_3_fmmlogit_ll": "the highest of several starts in both programs (Stata: random starts and, as one extra "
+                           "start, StatsPAI's point; see stata/ch23.do); the book's command stops at -1,991.8",
 }

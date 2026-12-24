@@ -1,7 +1,7 @@
 # Porting plan: Arel-Bundock, *Model to Meaning* (2026)
 
-Status: **done** (2026-12-08). 10 scripts (ch04–ch12, ch14), 132 results compared with Stata 18:
-129 ✅ · 2 ⚠️ · 1 ❌ · 0 🎲. Tested with StatsPAI 1.62.0. See the book README.
+Status: **done** (2026-12-25). 10 scripts (ch04–ch12, ch14), 132 results compared with Stata 18
+(ch12 with R's `glmmTMB`): 131 ✅ · 1 ⚠️. Tested with StatsPAI 1.62.0. See the book README.
 
 ## Scope
 
@@ -28,13 +28,13 @@ Status: **done** (2026-12-08). 10 scripts (ch04–ch12, ch14), 132 results compa
 | 1–3 | who, challenge, framework: no estimates (Titanic loading, `datagrid` demos on R random draws) | — | not ported |
 | 4 | `hypotheses()`: null values, linear and non-linear functions, reference / sequential, Holm | `sec4_*` | 8 ✅ |
 | 5 | `predictions()` / `avg_predictions()`: fitted, grids, mean and balanced grids, `by`, counterfactual, cluster, tests | `sec5_*` | 23 ✅ |
-| 6 | `comparisons()`: difference, ratio, lift, lnor, numeric changes (1, 5, sd, range, iqr, minmax), cross, grids, `by`, ATT, penguins | `sec6_*` | 23 ✅ · 4 ❌ |
+| 6 | `comparisons()`: difference, ratio, lift, lnor, numeric changes (1, 5, sd, range, iqr, minmax), cross, grids, `by`, ATT, penguins | `sec6_*` | 27 ✅ |
 | 7 | `slopes()`: simulated logit, Thornton cubic, `by`, cluster, test | `sec7_*` | 11 ✅ |
 | 8 | G-computation on the lottery data: unit, means, ATE / ATT / ATU, CATE | `sec8_*` | 8 ✅ |
 | 9 | Experiments: difference in means, Lin's estimator (HC2), 2×2 factorial | `sec9_*` | 10 ✅ |
 | 10 | Interactions (four data sets) and polynomials | `sec10_*` | 27 ✅ |
-| 11 | Ordered probit on `affairs`: grids, averages, `by`, collapsed outcomes, comparisons | `sec11_*` | 6 ✅ · 1 ❌ |
-| 12 | `glmmTMB` mixed logit (random intercept and gender slope by state), predictions | `sec12_*` | 1 ⚠️ · 2 ❌ |
+| 11 | Ordered probit on `affairs`: grids, averages, `by`, collapsed outcomes, comparisons | `sec11_*` | 7 ✅ |
+| 12 | `glmmTMB` mixed logit (random intercept and gender slope by state), predictions | `sec12_*` | 2 ✅ · 1 ⚠️ |
 | 13 | Machine learning (tidymodels / mlr3 / xgboost) | — | not covered |
 | 14 | Delta method by hand, HC0 sandwich; bootstrap, simulation, conformal (Python only) | `sec14_*` | 8 ✅ |
 

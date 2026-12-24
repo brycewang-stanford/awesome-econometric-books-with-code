@@ -35,7 +35,13 @@ pcut sec7_3_oprobit_cuts
 gen college = (educ == 3 & class == 4)
 tab class college
 ologit class i.female i.white i.year i.college c.age##c.age income, nolog
-pex sec7_3_college
+* the coefficient of college has no finite estimate (this run stops at 35.5, s.e.
+* 731,118): the identified coefficients and the log likelihood are exported
+foreach t in 1.female 1.white 2.year 3.year age c.age#c.age income {
+    file write pfile "sec7_3_college,`t'," %21.0g (_b[`t']) "," %21.0g (_se[`t']) _n
+}
+file write pfile "sec7_3_college,_N," %21.0g (e(N)) "," _n
+pnum sec7_3_college_ll ll e(ll)
 
 * 7.4 hypothesis testing
 ologit class i.female i.white i.year i.educ c.age##c.age income, nolog

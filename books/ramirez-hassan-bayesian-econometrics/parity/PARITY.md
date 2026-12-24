@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**60 ✅ · 0 ⚠️ · 1 ❌ · 14 🎲**
+**60 ✅ · 0 ⚠️ · 0 ❌ · 15 🎲**
 
 ## ch01_basics
 
@@ -52,7 +52,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_5` | MCMC | 7 | 2.9e-02 |  | 3000 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 2.33 (limit 3) |
 | `ex6_6_mle` | Fit | 13 | 1.1e-09 | 2.1e-11 | 12975 | ✅ |  |
 | `ex6_6_cuts` | Fit | 5 | 4.5e-10 | 5.3e-11 |  | ✅ |  |
-| `ex6_6` | MCMC | 13 | 5.1e-02 |  | 12975 | ❌ | posterior means: largest |Δ| / MCSE of the difference 8.67 (limit 3); Stata bayes: oprobit mixes very slowly (efficiency 0.0015 in 50,000 draws) and its cut-point prior differs (flat on the cut points; StatsPAI and bayesm: N(0, 1) on their log distances); the ML fit matches. Not evidence about StatsPAI. |
+| `ex6_6` | MCMC | 13 | 1.2e-03 |  | 12975 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.70 (limit 3); reference: the same posterior sampled in Mata (stata/bh_gibbs.do); the chain of Stata's bayes: oprobit mixes very slowly (efficiency 0.0015) |
 | `ex6_7_mle` | EconometricResults | 3 | 4.4e-10 | 6.3e-10 | 2000 | ✅ |  |
 | `ex6_7_alpha` | Fit | 1 | 2.4e-09 | 0 |  | ✅ |  |
 | `ex6_7` | MCMC | 3 | 1.8e-03 |  | 2000 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 0.91 (limit 3) |

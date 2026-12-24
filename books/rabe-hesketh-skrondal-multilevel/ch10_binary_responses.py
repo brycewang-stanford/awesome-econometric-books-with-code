@@ -26,22 +26,24 @@
 # | `logit` / `probit` / `glm ..., family(binomial)` | `sp.logit` / `sp.probit` / `sp.glm(..., family="binomial")` |
 # | `logit ..., vce(cluster patient)` | `sp.logit(..., cluster="patient")` |
 # | `xtlogit ..., intpoints(30)` | `sp.panel_logit(df, y, X, id="patient", time="visit", method="re", n_quadrature=30)` |
-# | `melogit ..., intpoints(30)` | `sp.melogit(df, y, X, "patient", nAGQ=30)` |
+# | `melogit ..., intpoints(30)` | `sp.melogit(df, y, X, "patient", nAGQ=30, intmethod="mvaghermite")` |
+# | `melogit ..., intpoints(30) intmethod(mcaghermite)` | `sp.melogit(df, y, X, "patient", nAGQ=30)` |
 # | `lincom` after `melogit` | `sp.lincom(fit, "treatment + 20*trt_month")` |
 # | `melogit ..., intmethod(laplace)` | `sp.melogit(..., nAGQ=1)` |
 # | `estat icc` | `sp.icc(fit)` |
 # | `clogit ..., group(patient)` | `sp.clogit(..., group="patient")` |
 # | `xtgee ..., family(binomial) corr(exchangeable) vce(robust)` | `sp.gee(..., family="binomial", corstr="exchangeable")` |
 #
-# `nAGQ` is adaptive quadrature centred at the mode and scaled by the
-# curvature there, Stata's `intmethod(mcaghermite)`; the book's `melogit`
-# uses Stata's default, `mvaghermite` (mean and variance). With 30 points
-# the two rules still give slightly different log likelihoods on the
-# toenail data (-625.3971 against -625.3856), so the 30-point fit is
-# compared with both: the book's command and the same command with
-# `intmethod(mcaghermite)`. Against the latter StatsPAI's log likelihood
-# is 4e-5 higher, because Stata keeps the adaptive nodes fixed within
-# each Newton step. `xtlogit` uses `mvaghermite`, as
+# `nAGQ=30` is adaptive quadrature with 30 points. StatsPAI's default rule
+# is centred at the mode and scaled by the curvature there, Stata's
+# `intmethod(mcaghermite)`; the book's `melogit` uses Stata's default,
+# `mvaghermite` (mean and variance), which is `intmethod="mvaghermite"`
+# here. With 30 points the two rules still give slightly different log
+# likelihoods on the toenail data (-625.3971 against -625.3856). The book's
+# fit is compared with the book's rule, and the fit with the other rule
+# with Stata's `intmethod(mcaghermite)`. There StatsPAI's log likelihood is
+# 4e-5 higher, because Stata keeps the adaptive nodes fixed within each
+# Newton step. `xtlogit` uses `mvaghermite`, as
 # `sp.panel_logit(intmethod="mvaghermite")` does.
 #
 # Not ported: the median odds ratio
@@ -85,7 +87,7 @@ sec10_5_logit_cluster = fx(fit, T)
 xl = sp.panel_logit(df, "outcome", T, id="patient", time="visit", method="re", n_quadrature=30)
 sec10_6_xtlogit = fx(xl, T)
 sec10_6_xtlogit_ll = scalars(ll=xl.model_info["log_likelihood"])
-m = sp.melogit(df, "outcome", T, "patient", nAGQ=30)
+m = sp.melogit(df, "outcome", T, "patient", nAGQ=30, intmethod="mvaghermite")
 print(m.summary())
 sec10_6_melogit = fx(m, T)
 sec10_6_melogit_var = mevar(m)
@@ -95,7 +97,8 @@ sec10_9_lincom = lc(sp.lincom(m, "treatment + 20*trt_month"))
 icc = sp.icc(m)
 print(icc)
 sec10_8_icc = scalars(icc=icc.estimate, se=icc.se)
-# The same fit against Stata's mode-curvature rule, intmethod(mcaghermite)
+# The same model with the mode-curvature rule, Stata's intmethod(mcaghermite)
+m = sp.melogit(df, "outcome", T, "patient", nAGQ=30)
 sec10_6_melogit_mcag = fx(m, T)
 sec10_6_melogit_mcag_var = mevar(m)
 sec10_6_melogit_mcag_ll = scalars(ll=m.log_likelihood)
@@ -117,22 +120,16 @@ fit = sp.gee("outcome ~ treatment + month + trt_month", df, id="patient", family
 print(fit.summary())
 sec10_13_gee = fx(fit, T)
 
-_aghq = ("a different quadrature rule, not a different model: sp.melogit's nAGQ=30 is Stata's "
-         "intmethod(mcaghermite) (see sec10_6_melogit_mcag); with the book's default mvaghermite Stata's log "
-         "likelihood is -625.3856 against StatsPAI's -625.3971, and the estimates and SEs move in the third digit")
 _mcag = ("the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): "
-         "Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum "
+         "Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum, "
+         "also with tighter tolerances and when restarted from its own estimates "
          "(see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to "
          "2.8e-3 relative")
 PARITY_NOTES = {
     "sec10_5_logit_cluster": "the treatment coefficient is -0.00058; the relative difference 1.4e-4 is 8e-8 in "
                              "absolute terms (optimizer stopping point)",
-    "sec10_6_melogit": _aghq,
-    "sec10_6_melogit_var": _aghq,
     "sec10_6_melogit_mcag": _mcag,
     "sec10_6_melogit_mcag_var": _mcag,
-    "sec10_9_lincom": "lincom after the 30-point melogit fit (see sec10_6_melogit)",
-    "sec10_8_icc": "follows from var(_cons) of the 30-point fit (see sec10_6_melogit)",
     "sec10_10_laplace": "same Laplace log likelihood (-627.8089); estimates differ by 4e-5 (flat likelihood, "
                         "optimizer stopping points)",
     "sec10_10_laplace_var": "as sec10_10_laplace",

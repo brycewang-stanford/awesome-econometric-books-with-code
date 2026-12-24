@@ -163,6 +163,12 @@ sec9_9_leisure_ic.params.round(1)
 # AICc, the Ljung–Box test (lag 36, 6 df) of ARIMA(3,0,1)(0,1,2)₁₂ and its
 # two-year forecasts; then all sixteen candidates fitted without the last
 # 24 months and ranked by test RMSE.
+#
+# For the models with more than two MA terms Stata's `arima` from its own
+# start stops at a lower local maximum (ARIMA(3,0,3)(0,1,1)₁₂: log
+# likelihood 252.198 against 252.954), so the do-file also starts these
+# from 100 random points ([`arimams.ado`](stata/arimams.ado)) and keeps the
+# best.
 
 # %%
 pbs = fp_data.read("PBS_unparsed", parse_dates=["Month"])
@@ -233,12 +239,6 @@ cement_fit.params
 
 # %%
 PARITY_NOTES = {
-    "sec9_9_h02_aicc": "ARIMA(3,0,3)(0,1,1)12: Stata's arima stops at a local maximum (log L 252.198 "
-                       "from both starts); Stata's own likelihood at StatsPAI's estimates is 252.954, "
-                       "so StatsPAI's fit is the maximum. The other eight candidates agree.",
-    "sec9_9_h02_rmse": "Training fits of ARIMA(3,0,3)(0,1,1), (2,1,3)(0,1,1) and (2,1,4)(0,1,1): "
-                       "Stata stops at local maxima (e.g. 214011: log L 234.18 against StatsPAI's "
-                       "237.78), so their test RMSE differ; the other thirteen agree.",
     "sec9_10_cement_fc": "Point forecasts agree; the forecast standard errors differ by 0.08-0.14% "
                          "(h = 1: 102.868 vs sigma = 102.720). StatsPAI gives the exact finite-sample "
                          "Kalman MSE (R predict.Arima is also above sigma), the do-file the asymptotic "

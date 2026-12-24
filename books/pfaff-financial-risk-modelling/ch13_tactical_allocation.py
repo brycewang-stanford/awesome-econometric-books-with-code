@@ -68,13 +68,9 @@ from frapo_data import read
 from pffit import scalars, arch_fit, eustock_monthly, wednesdays, returnseries
 
 PARITY_NOTES = {
-    "ex13_15_arima": "40 of 48 forecasts agree. StatsPAI difference in 5 windows (HSI_201, "
-                     "SP500_251, GDAX_251, SP500_301, SP500_351): sp.arima stops at a lower local "
-                     "maximum of the ARIMA(1,1,1) likelihood (by 0.13-0.88 log-likelihood units) than "
-                     "Stata's multi-start search, which finds one near phi = -theta, with abs(phi) 0.95-0.997; "
-                     "R's arima stops low too. In 3 windows (HSI_51, FTSE100_301, CAC40_351) Stata's "
-                     "best point has theta = 1 (MA unit root), outside the invertible region sp.arima "
-                     "and R keep to",
+    "ex13_15_arima": "both sides at the highest maximum of each window (Stata from 41 starts, sp.arima with "
+                     "boundary='adopt'), log likelihoods equal to 1e-6; 41 of the 48 forecasts agree to 1e-4, the "
+                     "other 7 to 1e-3, because the likelihood is flat where the AR and MA factors nearly cancel",
 }
 
 ASSETS = ["DAX", "SMI", "CAC", "FTSE"]
@@ -249,17 +245,18 @@ print(pe.index[[0, -1]], ex13_14_weekly, sep="\n")
 # starts. In the first window of the Nikkei in euro, R's `arima` and
 # Stata's `arima` (from its default start) stop at log likelihood 473.821
 # (φ = 0.35, θ = −0.38, forecast return −0.07%); `sp.arima` reaches 474.490
-# (φ = −0.77, θ = 0.82, +0.10%), which Stata confirms when started there.
-# The Stata reference therefore tries a 3 × 3 grid of starting values in
-# every window and keeps the best fit. 40 of the 48 forecasts then agree.
-# In five windows (`HSI_201`, `SP500_251`, `GDAX_251`, `SP500_301`,
-# `SP500_351`) Stata finds a higher maximum near φ ≈ −θ, |φ| = 0.95–0.997,
-# that `sp.arima` misses (log likelihood lower by 0.13 to 0.88; R's `arima`
-# stops at the same lower point or below it), so the forecast returns
-# differ. In three (`HSI_51`, `FTSE100_301`, `CAC40_351`) Stata's best
-# point has θ = 1, an MA unit root: Stata does not keep the MA part
-# invertible, `sp.arima` and R do. The book's numbers come from whichever
-# maximum R's `arima` stops at.
+# (φ = −0.77, θ = 0.82, +0.10%). To compare like with like, both sides
+# report the highest maximum: `sp.arima` searches from several starts by
+# itself, and the do-file starts Stata's `arima` from its own values and
+# from 40 random points ([`arimams.ado`](stata/arimams.ado)), so the Stata
+# reference is not the default run.
+#
+# In six windows (`HSI_51`, `HSI_151`, `HSI_201`, `FTSE100_301`,
+# `FTSE100_351`, `CAC40_351`) the highest point has θ = 1, an MA unit root.
+# Stata's `arima` accepts it; `sp.arima` by default, like R, reports the
+# best invertible maximum and records the other. `boundary="adopt"` makes
+# it report the boundary point as Stata does. The book's numbers come from
+# whichever maximum R's `arima` stops at.
 
 # %%
 pel = np.log(pe).reset_index(drop=True)
@@ -268,7 +265,7 @@ arima_re = {}
 for s0 in range(0, nwin, 50):
     for v in pel.columns:
         x = pel[v].iloc[s0:s0 + 260].to_numpy()
-        f1 = float(sp.arima(x, order=(1, 1, 1)).forecast(1)["forecast"].iloc[0])
+        f1 = float(sp.arima(x, order=(1, 1, 1), boundary="adopt").forecast(1)["forecast"].iloc[0])
         arima_re[f"{v}_{s0 + 1}"] = (f1 - x[-1]) * 100
 ex13_15_arima = scalars(**arima_re)
 print(nwin, pd.Series(arima_re).round(4).head(12), sep="\n")

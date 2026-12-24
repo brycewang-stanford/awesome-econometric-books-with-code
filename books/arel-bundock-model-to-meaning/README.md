@@ -13,9 +13,9 @@ package. Its examples are re-run with
 `avg_` versions, and every number is checked against Stata 18's `margins`,
 `lincom` and `nlcom`.
 
-**Parity with Stata (StatsPAI 1.62.0): 129 of 132 results identical, 2 close (⚠️), 1 differs
-(❌).** All three are in Chapter 12, whose model Stata's `melogit` cannot
-declare converged. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.62.0): 131 of 132 results identical, 1 close (⚠️).** The three
+results of Chapter 12 are compared with the book's own R fit, because Stata's
+`melogit` does not reach the maximum of that model. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -62,7 +62,7 @@ and the Python code printed in the online edition are kept unchanged in
 | 9 | [Experiments](ch09_experiments.py) | [ipynb](notebooks/ch09_experiments.ipynb) | [do](stata/ch09.do) | 10/10 ✅ |
 | 10 | [Interactions and polynomials](ch10_interactions.py) | [ipynb](notebooks/ch10_interactions.ipynb) | [do](stata/ch10.do) | 27/27 ✅ |
 | 11 | [Categorical and ordinal outcomes](ch11_categorical.py) | [ipynb](notebooks/ch11_categorical.ipynb) | [do](stata/ch11.do) | 7/7 ✅ |
-| 12 | [Multilevel regression with poststratification](ch12_mrp.py) | [ipynb](notebooks/ch12_mrp.ipynb) | [do](stata/ch12.do) | 1 ⚠️ · 2 ❌ |
+| 12 | [Multilevel regression with poststratification](ch12_mrp.py) | [ipynb](notebooks/ch12_mrp.ipynb) | [do](stata/ch12.do) | 2 ✅ · 1 ⚠️ |
 | 14 | [Uncertainty](ch14_uncertainty.py) | [ipynb](notebooks/ch14_uncertainty.ipynb) | [do](stata/ch14.do) | 8/8 ✅ |
 
 Chapters 1–3 estimate nothing (loading the Titanic data, `datagrid()`
@@ -86,22 +86,18 @@ section 6.2.1.3).
 | `MASS::polr(..., method = "probit")` | `sp.oprobit` | `oprobit`, `margins, predict(outcome(#k))` |
 | `glmmTMB(... + (1 + gender \| state), family = binomial)` | `sp.melogit(..., x_random=["woman"], tol=1e-12, maxiter=5000)` | `melogit ... \|\| state: woman, covariance(unstructured) intmethod(laplace)` |
 
-## What the differences are
+## Where the reference is R
 
-- ❌ `sec12_2_melogit`: not a StatsPAI problem. `sp.melogit` reproduces
-  the book's `glmmTMB` estimates and standard errors; Stata's `melogit`
-  reaches the same maximum only from starting values and cannot declare
-  convergence (the two state effects are almost perfectly correlated), and
-  its standard errors, from a singular Hessian, are up to 1.3% smaller.
-- ⚠️ `sec12_2_pred_fixed`: the probabilities with the state effects at zero
-  agree to 5e-5; their standard errors inherit Stata's singular Hessian
-  (0.4% apart).
-- ⚠️ `sec12_2_pred`: the predicted probabilities with the state effects
-  differ in the fourth decimal, because the near-singular variance
-  components differ slightly.
+Chapter 12 (`sec12_2_*`) is compared with the book's own `glmmTMB` fit,
+re-run in [`r/ch12.R`](r/ch12.R). The variances of the two state effects are
+tiny and perfectly correlated, and Stata's `melogit` does not find the
+maximum of that likelihood on its own: it stops with an error at −1908.58
+from its default starting values and at −1895.4284 from neutral ones, while
+`glmmTMB` and `sp.melogit` reach −1895.3272. The one ⚠️
+(`sec12_2_melogit`) is a coefficient of about 0.0003 that differs by 1e-6.
 
 The book's text gives 35.3% for California and 37.2% for Alabama in
-Section 12.2; StatsPAI and Stata both give 37.2% for California and 35.3%
+Section 12.2; StatsPAI, the book's R code and Stata all give 37.2% for California and 35.3%
 for Alabama. The book does not print that output; its text probably swaps
 the two states.
 

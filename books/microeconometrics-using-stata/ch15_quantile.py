@@ -81,6 +81,10 @@ sec15_4_qreg2 = qfit(sp.qreg(meps, f, quantile=0.5, vce="kernel"))
 sec15_4_cluster = qfit(sp.qreg(meps, f, quantile=0.5, vce="cluster", cluster="educyr"))
 lv = meps.dropna(subset=["totexp"])
 sec15_4_levels_cluster = qfit(sp.qreg(lv, f"totexp ~ {X}", quantile=0.5, vce="cluster", cluster="educyr"))
+# In levels the median regression has several solutions (both programs warn of it), so the
+# check-function loss of the two solutions is compared too
+b = sec15_4_levels_cluster.params
+sec15_4_levels_loss = float(0.5 * (lv["totexp"] - b["_cons"] - lv[xv] @ b[xv]).abs().sum())
 ols = sp.regress(f, data=meps)
 sec15_4_hettest = sp.estat(ols, "hettest", variables=xv, version="iid", print_results=False)["statistic"]
 sq = sp.sqreg(meps, "ltotexp", xv, quantiles=[0.25, 0.5, 0.75], reps=20, seed=10101)
@@ -116,9 +120,9 @@ sec15_6_qte = qfit(sp.qreg(meps, "ltotexp ~ suppins", quantile=0.25, vce="robust
 print(sec15_6_qte.params)
 
 # %%
+PARITY_OBJECTIVE = {"sec15_4_levels_cluster": "sec15_4_levels_loss"}
 PARITY_NOTES = {
-    "sec15_4_levels_cluster": "the median regression in levels has several solutions (both Stata and "
-                              "sp.qreg warn 'alternate solutions exist'): both programs' coefficients give "
-                              "the same check-function loss, 8,034,399.472; constant and white differ, and "
-                              "the standard errors follow the solution chosen",
+    "sec15_4_levels_cluster": "the median regression in levels has several solutions (both Stata and sp.qreg warn of it); the "
+        "constant and white differ, and the standard errors follow the solution chosen, but the "
+        "check-function loss is the same",
 }

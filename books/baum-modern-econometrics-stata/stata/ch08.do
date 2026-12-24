@@ -41,6 +41,7 @@ ivhettest, all
 pnum ex8_9 ph r(ph) phnorm r(phnorm) nr2 r(nr2) bpg r(bpg) df r(df)
 ivhettest, fitsq all
 pnum ex8_10 ph r(ph) phnorm r(phnorm) nr2 r(nr2) bpg r(bpg) df r(df)
+* (ex8_10 is therefore compared with r/ch08.R)
 * ivhettest misaligns e(b) and the regressors when the model has factor
 * variables (the base level of i.year); the same test with explicit dummies:
 quietly ivreg2 lw s expr tenure rns smsa _Iyear_* (iq = med kww), gmm2s robust

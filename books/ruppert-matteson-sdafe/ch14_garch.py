@@ -60,16 +60,6 @@ from sdfit import Fit, arima_fit, arch_fit, scalars
 
 warnings.filterwarnings("ignore")
 
-PARITY_NOTES = {
-    "ex14_3_tbill": "StatsPAI difference: Stata's maximum (log likelihood -219.846) has alpha + beta = 1.245 and a "
-                    "negative omega, outside the region alpha + beta < 1 that sp.garch (like rugarch) enforces; "
-                    "sp.garch stops on the boundary alpha + beta = 1 (log likelihood -224.857) with standard errors "
-                    "of alpha and beta of 3e-12, and no warning",
-    "ex14_6_irates": "StatsPAI difference: Stata's maximum (log likelihood 630.916) has alpha + beta = 1.065; "
-                     "sp.garch stops on the boundary alpha + beta = 1 (log likelihood 630.599) with standard "
-                     "errors of alpha and beta of 2e-12, and no warning",
-}
-
 # %% [markdown]
 # ## BMW daily log returns: AR(1)-GARCH(1,1) with normal and t errors
 
@@ -93,10 +83,19 @@ ex14_2_np_ma1
 
 # %% [markdown]
 # ## T-bill rate (TbGdpPi): AR(1)-GARCH(1,1)
+#
+# By default `sp.garch`, like rugarch, keeps α + β < 1. Here the
+# likelihood is highest outside that region: Stata, which only needs the
+# variances to be positive, reaches α + β = 1.245 with a negative ω (log
+# likelihood −219.846), while the default fit ends on the line α + β = 1
+# (−224.561) and says so in a warning. `constraints="positive_variance"`
+# drops the stationarity bound, as Stata does. The changes in log
+# interest rates below are the same case (α + β = 1.065, 630.916 against
+# 630.599). The book's rugarch estimates are the bounded ones.
 
 # %%
 tbill = frame("TbGdpPi").r.to_numpy(float)
-ex14_3_tbill = arch_fit(sp.garch(tbill, ar=1))
+ex14_3_tbill = arch_fit(sp.garch(tbill, ar=1, constraints="positive_variance"))
 ex14_3_tbill
 
 # %% [markdown]
@@ -114,7 +113,7 @@ ex14_4_gpro
 x = frame("SP500").r500.to_numpy(float)[1804 - 2 * 253:1804]
 ex14_5_sp500 = arch_fit(sp.garch(x, ar=1, dist="t"))
 r = np.log(frame("Irates").r2.to_numpy(float))
-ex14_6_irates = arch_fit(sp.garch(np.diff(r), ar=1, dist="t"))
+ex14_6_irates = arch_fit(sp.garch(np.diff(r), ar=1, dist="t", constraints="positive_variance"))
 ex14_5_sp500, ex14_6_irates
 
 # %% [markdown]

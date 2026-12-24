@@ -9,7 +9,7 @@ The R code printed in the book is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 75 results: 60 identical (✅), 14 posterior means within Monte Carlo error (🎲), 1 differs (❌, Stata's sampler, explained below).** Closed forms (conjugate posteriors,
+**Parity with Stata (StatsPAI 1.62.0): 75 results: 60 identical (✅), 15 posterior means within Monte Carlo error (🎲).** Closed forms (conjugate posteriors,
 marginal likelihoods, Bayes factors, BMA by enumeration) and the
 maximum-likelihood/OLS anchors are compared exactly; MCMC posterior means
 are compared within Monte Carlo error (🎲: the difference is below three
@@ -38,7 +38,7 @@ reads exactly the numbers Python uses (`$BST_CACHE` moves the cache).
 | 2 | [Bayesian and frequentist approaches](ch02_concepts.py) | [ipynb](notebooks/ch02_concepts.ipynb) | [do](stata/ch02.do) | 2/2 ✅ |
 | 3 | [Conjugate families](ch03_conjugate.py) | [ipynb](notebooks/ch03_conjugate.ipynb) | [do](stata/ch03.do) | 5/5 ✅ |
 | 4 | [Simulation methods](ch04_simulation.py) | [ipynb](notebooks/ch04_simulation.ipynb) | [do](stata/ch04.do) | 1/1 ✅ |
-| 6 | [Univariate models](ch06_univariate.py) | [ipynb](notebooks/ch06_univariate.ipynb) | [do](stata/ch06.do) | 13 ✅ · 7 🎲 · 1 ❌ |
+| 6 | [Univariate models](ch06_univariate.py) | [ipynb](notebooks/ch06_univariate.ipynb) | [do](stata/ch06.do) | 13 ✅ · 8 🎲 |
 | 7 | [Multivariate models](ch07_multivariate.py) | [ipynb](notebooks/ch07_multivariate.ipynb) | [do](stata/ch07.do) | 12 ✅ · 2 🎲 |
 | 8 | [Time series models](ch08_time_series.py) | [ipynb](notebooks/ch08_time_series.ipynb) | [do](stata/ch08.do) | 9/9 ✅ |
 | 9 | [Longitudinal/panel data models](ch09_longitudinal.py) | [ipynb](notebooks/ch09_longitudinal.ipynb) | [do](stata/ch09.do) | 4 ✅ · 2 🎲 |
@@ -50,22 +50,13 @@ reads exactly the numbers Python uses (`$BST_CACHE` moves the cache).
 
 Chapter 5 is the book's GUI chapter and has no code.
 
-What the differences are:
-
-- ❌ `ex6_6` (Bayesian ordered probit, §6.6): not evidence about StatsPAI.
-  Stata's `bayes: oprobit` mixes very slowly here (efficiency 0.0015 in
-  50,000 draws), and its cut-point prior cannot be the book's (bayesm and
-  StatsPAI put N(0, 1) on the log distances between cut points; Stata's
-  prior is on the cut points, flat here). The largest gap is 8.7 Monte
-  Carlo standard errors; the maximum-likelihood fit (coefficients and cut
-  points) matches ✅.
-
 **Where the Stata reference is not a built-in `bayes:` command.** Stata's
 adaptive Metropolis–Hastings did not mix well enough for a Monte Carlo
-comparison in four places (efficiencies 0.001–0.003): the probit of §6.3,
-the SUR system of §7.2, the IV model of §13.4 and the random-intercept
-model of §9.1. There the Stata side runs the book's own Gibbs sampler
-written in Mata ([`stata/bh_gibbs.do`](stata/bh_gibbs.do); SUR inline in
+comparison in five places (efficiencies 0.001–0.003): the probit of §6.3,
+the ordered probit of §6.6, the SUR system of §7.2, the IV model of §13.4
+and the random-intercept model of §9.1. There the Stata side runs the
+book's own Gibbs sampler (§6.6: an independence Metropolis–Hastings
+sampler with the book's cut-point prior) written in Mata ([`stata/bh_gibbs.do`](stata/bh_gibbs.do); SUR inline in
 [`stata/ch07.do`](stata/ch07.do)), with Monte Carlo standard errors by
 batch means. The other 🎲 examples use `bayes:` (`regress` with `gibbs`,
 `logit`, `clogit`, `nbreg`, `tobit`, `mepoisson`) or `bayesmh`.

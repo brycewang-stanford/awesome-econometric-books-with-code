@@ -50,7 +50,9 @@ What the differences are:
 - ❌ `ex5_4_egarch`: the standard errors of the mean (.0155 against
   .0190) and of the variance constant (.0035 against .0040) of the
   EGARCH(1,1) are smaller in StatsPAI. The likelihood has kinks in the mean
-  (the |z| term), so its numerical Hessian depends on the difference step.
+  (the |z| term). Stata's numerical Hessian steps across them and depends
+  on the step; StatsPAI holds the sign of each shock fixed
+  (`hessian="numeric"` changes nothing in the first five digits).
   The estimates differ by up to 1.8e-3 because Stata stops early: StatsPAI's
   log likelihood (−3599.9331788) is higher than Stata's (−3599.9331795), and
   Stata's own likelihood gives StatsPAI's value at StatsPAI's estimates.

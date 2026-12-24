@@ -35,7 +35,7 @@
 #
 # The random-coefficient model (and the random-intercept model it is
 # tested against) is fitted by the Laplace approximation on both sides; the
-# book uses Stata's default 7-point quadrature there. StatsPAI 1.48.0 takes
+# book uses Stata's default 7-point quadrature there. StatsPAI takes
 # adaptive quadrature with random slopes too, but that fit is not compared
 # yet. Not ported: `mepoisson, vce(robust)` (`sp.mepoisson` has no
 # sandwich estimator), the `gllamm` fits, the simulation

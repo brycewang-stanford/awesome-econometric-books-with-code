@@ -31,7 +31,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from poe_data import read_data
-from poefit import summ
+from poefit import Fit, summ
 
 
 def sse(m) -> float:
@@ -126,7 +126,10 @@ x1 = ["educ", "exper", "exper2", "tenure", "tenure2", "black", "south", "union"]
 fw = "lwage ~ " + " + ".join(x1)
 ex15_10_fe = sp.panel(nls, fw, entity="id", time="year", method="fe")
 ex15_10_re = sp.panel(nls, fw, entity="id", time="year", method="re")
-ex15_10_be = sp.panel(nls, fw, entity="id", time="year", method="be")
+be = sp.panel(nls, fw, entity="id", time="year", method="be")
+# Stata's e(N) counts the 3,580 observations, sp.panel's nobs the 716 groups
+# of the between regression; the observations are in model_info["n_rows"].
+ex15_10_be = Fit(be.params, be.std_errors, int(be.model_info["n_rows"]))
 ex15_10_theta = ex15_10_re.model_info["theta"]
 _, _, ex15_10_theta_hand = swamy_arora(nls, fw, "id", "year")
 th = ex15_10_theta
@@ -209,10 +212,3 @@ ex15_16 = sp.xthtaylor("lwage ~ educ + black + exper + exper2 + tenure + tenure2
                        data=nls_ht, id="id", endog=["south", "educ"])
 ex15_16_sigma_u, ex15_16_sigma_e = ex15_16.model_info["sigma_u"], ex15_16.model_info["sigma_e"]
 print(ex15_16.summary())
-
-# %%
-PARITY_NOTES = {
-    "ex15_10_be": "coefficients and standard errors identical (1e-13); N differs by convention: "
-                  "Stata's xtreg, be reports the number of observations (3,580), sp.panel's nobs the "
-                  "number of groups in the between regression (716); model_info['n_rows'] has the 3,580",
-}

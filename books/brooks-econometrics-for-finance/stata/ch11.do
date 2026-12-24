@@ -2,8 +2,9 @@
 clear all
 do bf_setup.do
 parity_open ch11
-* the grid: Stata's default optimiser with a tighter stopping rule (Newton-Raphson
-* with the criteria above stalls on the flat likelihoods of the larger models)
+* the grid of ARMA(p,q): Stata's default optimiser with a tighter stopping rule
+* (Newton-Raphson with the criteria of $tight stalls on the flat likelihoods of
+* the larger models)
 global grid ltolerance(1e-10) iterate(300) vce(opg)
 global tight technique(nr) nrtolerance(1e-12) tolerance(1e-14) ltolerance(1e-14) iterate(500) vce(opg)
 use "$bf/UKHP.dta", clear
@@ -45,18 +46,16 @@ forvalues p = 0/5 {
         local spec
         if `p' > 0 local spec `spec' ar(1/`p')
         if `q' > 0 local spec `spec' ma(1/`q')
-        capture noisily arima dhp, `spec' $grid
-        if _rc != 0 | e(converged) != 1 {
-            * a second start: BFGS with the "difficult" stepping
-            capture noisily arima dhp, `spec' $grid difficult technique(bfgs)
-        }
-        if _rc == 0 & e(converged) == 1 {
-            quietly estat ic
-            matrix S = r(S)
-            pnum sec11_3_ar`p' aic_q`q' S[1,5]
-            pnum sec11_3_ar`p' bic_q`q' S[1,6]
-        }
-        else display as error "ARMA(`p',`q') did not converge"
+        * the book's command is arima dhp, `spec'; from its own start it stops
+        * at a lower local maximum in many of the larger models, so arimams.ado
+        * also starts it from 30 random points and keeps the highest admissible
+        * maximum. This is not Stata's default run.
+        arimams dhp, spec(`spec') starts(30) fit($grid)
+        * k = p + q + 2 (constant and variance). estat ic takes the rank of e(V),
+        * one less when a moving-average root is on the unit circle
+        local k = colsof(e(b))
+        pnum sec11_3_ar`p' aic_q`q' -2*e(ll)+2*`k'
+        pnum sec11_3_ar`p' bic_q`q' -2*e(ll)+`k'*ln(e(N))
     }
 }
 parity_close

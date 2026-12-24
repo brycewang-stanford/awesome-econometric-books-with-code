@@ -19,8 +19,8 @@
 # Left out: `eregress` (multivalued endogenous treatment), the synthetic
 # control example (`synth`'s nested predictor-weight optimization differs from
 # `sp.synth`'s; see the Mixtape folder for synthetic control), the
-# conditional IV quantile effects of `ivqte, aai` (StatsPAI 1.51.1 has no
-# Abadie–Angrist–Imbens estimator), `cdeco` (not installed from its author's
+# conditional IV quantile effects of `ivqte, aai` (not ported yet;
+# `sp.dist_iv(method="aai")` in StatsPAI 1.62.0), `cdeco` (not installed from its author's
 # site) and graphs. Random draws (the simulated RD data, the fuzzy
 # treatment and the 2,000-row subsample) are shared with Stata through
 # `mus_data.py`.
@@ -187,8 +187,8 @@ sec25_12_uqte = Fit(pd.Series(uq.detail.qte.to_numpy(), index=qn), pd.Series(uq.
 
 # %%
 PARITY_NOTES = {
-    "sec25_12_uqte": "the effects are identical; the standard errors are 5-12% below ivqte's (0.0655 "
-                     "against 0.0748 at the first quartile). `sp.qte` subtracts the variance gained by "
-                     "estimating the propensity score, as in Firpo's efficient variance; the plug-in formula "
-                     "of `ivqte` adds that term",
+    "sec25_12_uqte": "the effects are identical; ivqte's standard errors are larger (0.0748, 0.0644, 0.0731 against "
+        "0.0655, 0.0567, 0.0662). Estimating the propensity score lowers the variance in Firpo's (2007) "
+        "formula, and sp.qte subtracts that term; ivqte's plug-in formula adds it. The bootstrap (400 "
+        "draws) gives 0.0648, 0.0493, 0.0616",
 }

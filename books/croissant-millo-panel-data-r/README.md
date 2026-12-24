@@ -14,9 +14,8 @@ produces an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 135 of 138 results identical,
-and 3 that differ, each explained in the report.** None of the three is a
-wrong number from StatsPAI. Compared: coefficients, standard errors, N,
+**Parity with Stata (StatsPAI 1.62.0): all 138 results identical**,
+two of them with the book's R package `plm` instead of Stata. Compared: coefficients, standard errors, N,
 variance components (Swamy–Arora, Amemiya, Nerlove, one-way and
 two-way), F, χ² and overidentification tests, `nlcom` results, fixed
 effects, random-effects logit/probit/tobit, conditional logit,
@@ -26,17 +25,19 @@ Hansen tests, Swamy, mean-group and CCE estimators, CD tests, panel unit
 root and CIPS tests, and a pooled spatial-error model. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
-The three ❌:
+Where Stata's conventions are not the book's:
 
-- **Example 2-1, between estimator:** the N. `sp.panel(method="be")`
-  reports the 188 firms (as R's `plm`) and Stata the 6,580 rows; the
-  coefficients and standard errors are identical.
-- **Example 6-3, Amemiya–MaCurdy:** StatsPAI reproduces `plm` and the book
-  to every digit; Stata's `xthtaylor, amacurdy` gives other numbers.
-- **Example 9-7, pooled CCE standard errors:** the coefficients are
-  identical. On this unbalanced panel `sp.xtmg`'s default follows `plm`,
-  and Stata's `xtdcce2` scales the variance differently;
-  `cce_scaling="unit"` gives `xtdcce2`'s scaling, and matches.
+- **Example 2-1, between estimator:** Stata's N counts the 6,580 rows
+  (`model_info["n_rows"]` of `sp.panel(method="be")`); `sp.panel`'s `nobs`
+  is the 188 firms, as in R's `plm`.
+- **Example 6-3, Amemiya–MaCurdy:** Stata's `xthtaylor, amacurdy` gives
+  other numbers than `plm` and the book, so this fit is compared with
+  `plm` ([`r/ch06.R`](r/ch06.R)).
+- **Example 9-7, pooled CCE standard errors:** on this unbalanced panel
+  Stata's `xtdcce2` scales the variance differently from `plm`. The book's
+  standard errors, `sp.xtmg`'s default, are compared with `plm`
+  ([`r/ch09.R`](r/ch09.R)); `cce_scaling="unit"` gives `xtdcce2`'s, and is
+  compared with Stata.
 
 ## Run it
 
@@ -67,14 +68,14 @@ run without Stata. The do-files also need `xtabond2`, `ivreg2`, `xtoverid`,
 | Ch. | Topic | Examples | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
 | 1 | [Introduction](ch01_introduction.py) | 1-2, 1-5, 1-6 (Tileries: within and pooled, `linearHypothesis` with HC3 and clustered standard errors) | [ipynb](notebooks/ch01_introduction.ipynb) | [do](stata/ch01.do) | 8/8 ✅ |
-| 2 | [The error components model](ch02_error_components.py) | 2-1 to 2-8 (TobinQ: pooled, within, between, fixed effects, LSDV; Swamy–Arora, Amemiya and Nerlove random effects, one-way and two-way; ForeignTrade, TurkishBanks, TexasElectr, DemocracyIncome25) | [ipynb](notebooks/ch02_error_components.ipynb) | [do](stata/ch02.do) | 27 ✅ · 1 ❌ |
+| 2 | [The error components model](ch02_error_components.py) | 2-1 to 2-8 (TobinQ: pooled, within, between, fixed effects, LSDV; Swamy–Arora, Amemiya and Nerlove random effects, one-way and two-way; ForeignTrade, TurkishBanks, TexasElectr, DemocracyIncome25) | [ipynb](notebooks/ch02_error_components.ipynb) | [do](stata/ch02.do) | 28/28 ✅ |
 | 3 | [Advanced error components models](ch03_advanced_error_components.py) | 3-1 (unbalanced Tileries: one-way and two-way within, LSDV, random effects) | [ipynb](notebooks/ch03_advanced_error_components.ipynb) | [do](stata/ch03.do) | 7/7 ✅ |
 | 4 | [Tests on error components models](ch04_tests.py) | 4-10, 4-11 (CD tests on unit-by-unit and two-way residuals, regional correlation table) | [ipynb](notebooks/ch04_tests.ipynb) | [do](stata/ch04.do) | 6/6 ✅ |
 | 5 | [Robust inference and estimation for non-spherical errors](ch05_robust_inference.py) | 5-10 (Wooldridge's auxiliary-regression Hausman test, `xtoverid`) | [ipynb](notebooks/ch05_robust_inference.ipynb) | [do](stata/ch05.do) | 4/4 ✅ |
-| 6 | [Endogeneity](ch06_endogeneity.py) | 6-1 to 6-3 (SeatBelt IV with fixed effects, ForeignTrade within and EC2SLS IV with long-run elasticities, Hausman–Taylor and Amemiya–MaCurdy) | [ipynb](notebooks/ch06_endogeneity.ipynb) | [do](stata/ch06.do) | 15 ✅ · 1 ❌ |
+| 6 | [Endogeneity](ch06_endogeneity.py) | 6-1 to 6-3 (SeatBelt IV with fixed effects, ForeignTrade within and EC2SLS IV with long-run elasticities, Hausman–Taylor and Amemiya–MaCurdy) | [ipynb](notebooks/ch06_endogeneity.ipynb) | [do](stata/ch06.do) | 16/16 ✅ |
 | 7 | [Estimation of a dynamic model](ch07_dynamic_models.py) | 7-2 to 7-10 (Anderson–Hsiao, one- and two-step difference GMM, also as the book writes it, system GMM, Windmeijer and conventional standard errors, AR(2) and Hansen tests, instrument proliferation) | [ipynb](notebooks/ch07_dynamic_models.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
 | 8 | [Panel models for limited dependent variables](ch08_binomial_count.py) | 8-1, 8-3, 8-5, 8-6 (logit/probit with random effects, conditional logit, random-effects tobit, fixed-effects negative binomial) | [ipynb](notebooks/ch08_binomial_count.ipynb) | [do](stata/ch08.do) | 17/17 ✅ |
-| 9 | [Panel time series](ch09_heterogeneity.py) | 9-1 to 9-9 (Swamy, mean group, `pooltest`, CCE mean group and pooled, spurious-regression simulation, LLC/Maddala–Wu/IPS, CD of ADF residuals, CIPS) | [ipynb](notebooks/ch09_heterogeneity.ipynb) | [do](stata/ch09.do) | 31 ✅ · 1 ❌ |
+| 9 | [Panel time series](ch09_heterogeneity.py) | 9-1 to 9-9 (Swamy, mean group, `pooltest`, CCE mean group and pooled, spurious-regression simulation, LLC/Maddala–Wu/IPS, CD of ADF residuals, CIPS) | [ipynb](notebooks/ch09_heterogeneity.ipynb) | [do](stata/ch09.do) | 32/32 ✅ |
 | 10 | [Spatial panels](ch10_spatial.py) | 10-2, 10-14 (local CD tests, pooled OLS and spatial-error model) | [ipynb](notebooks/ch10_spatial.ipynb) | [do](stata/ch10.do) | 4/4 ✅ |
 
 ## How the numbers compare with the book's
@@ -120,13 +121,13 @@ one they use. The main cases:
 
 Not covered:
 
-- **No StatsPAI 1.48.0 or Stata counterpart:**
-  - two-way random effects on the unbalanced Tileries panel (Example
-    3-1): `sp.panel(effect="twoways")` takes balanced panels only;
+- **No Stata counterpart** (StatsPAI has the estimator):
+  - two-way random effects on the Tileries panel (Example 3-1):
+    `sp.panel(effect="twoways")`;
+  - `pggls` (Example 5-15): `sp.pggls`.
+- **No StatsPAI or Stata counterpart:**
   - Example 3-2's three-equation random-effects system with
     cross-equation restrictions;
-  - `pggls` (Example 5-15): `sp.pggls` takes balanced panels only, and
-    `RDSpillovers` is unbalanced;
   - EC2SLS with the instruments split by type (Example 6-2's `r1b`) and
     EC3SLS (Example 6-4);
   - Honoré's fixed-effects tobit (Example 8-4);

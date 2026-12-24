@@ -16,7 +16,9 @@ pnum ex3_1 mean_x1 r(mean)
 quietly summarize x2
 file write pfile "ex3_1,sum_x2," %21.0g (r(sum)) ",0" _n
 use "$im/parent", clear
-bysort family_id: generate partner_id = parent_id[1] if _n == 2
+* The book types `bysort family_id:`, which leaves the order of the two parents
+* of a family to chance; (parent_id) fixes it
+bysort family_id (parent_id): generate partner_id = parent_id[1] if _n == 2
 drop if mi(partner_id)
 joinby family_id using "$im/child"
 pnum ex3_2 N _N

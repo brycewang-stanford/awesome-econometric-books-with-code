@@ -85,12 +85,13 @@ sec5_4_controls.params
 # bins on a random subsample of about 5,000 rows when there are more
 # rows; `randcut(1)` makes Stata use them all, as `sp.binscatter` does.
 # Both then choose the same number of bins with the same quantile knots,
-# but the row that equals a knot falls in different bins (see the notes).
+# and `ties="stata"` puts a row that equals a knot in the bin above it, as
+# `binsreg` does (StatsPAI's default is the bin below).
 # The book's 95% bands (`ci=(3, 3)`, cubic B-splines) are not compared.
 
 # %%
 def bins(**kwargs):
-    fig, ax, dots = sp.binscatter(sales, "sales", "age", method="binsreg", **kwargs)
+    fig, ax, dots = sp.binscatter(sales, "sales", "age", method="binsreg", ties="stata", **kwargs)
     return dots
 
 
@@ -139,20 +140,3 @@ sec5_7_spec_lnhp = Fit(pd.Series(spec["lnhp"]["estimate"].to_numpy(), index=[f"s
 sec5_7_spec_boxcox = Fit(pd.Series(spec["hp_boxcox"]["estimate"].to_numpy(), index=[f"s{j}" for j in range(1, 9)]),
                          pd.Series(spec["hp_boxcox"]["se"].to_numpy(), index=[f"s{j}" for j in range(1, 9)]))
 spec["lnhp"][["controls", "estimate", "se", "pvalue"]]
-
-# %% [markdown]
-# ## Parity notes
-
-# %%
-PARITY_NOTES = {
-    "sec5_5_dots": (
-        "same 33 bins at the same knots (Stata's _pctile, nq(33)), but binsreg puts a "
-        "value equal to a knot in the bin above ([k1, k2)), sp.binscatter in the bin "
-        "below (x <= k1): bin sizes 303, 303, 304, ... vs 304, 303, 303, ...; the "
-        "means of the bins that gain or lose that row differ by up to 1.5%"
-    ),
-    "sec5_5_dots_w": (
-        "same 30 bins; the knot rows are assigned as in sec5_5_dots, so the "
-        "conditional means differ by up to 5e-4"
-    ),
-}

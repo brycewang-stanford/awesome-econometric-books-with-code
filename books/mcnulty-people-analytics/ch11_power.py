@@ -30,7 +30,7 @@
 # with the power at 34.
 #
 # **Not covered.** `wp.logistic` (power of a logistic regression slope)
-# has no StatsPAI design in 1.48.0. The cluster-randomised, multisite and
+# is not ported yet (`sp.power_logistic` in StatsPAI 1.62.0). The cluster-randomised, multisite and
 # SEM power functions are only named in the text.
 #
 # Original code for this chapter:

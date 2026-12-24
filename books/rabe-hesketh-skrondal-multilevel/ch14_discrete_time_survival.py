@@ -112,7 +112,8 @@ T = Y + C + ["art", "cit", "prest1"]
 fit = sp.mlogit("yy ~ " + " + ".join(T), data=d, base=0)
 
 
-def eq(fit, j, terms):
+def eq(fit, j, terms, skip=()):
+    terms = [t for t in terms if t not in skip]
     names = [f"[{j}]{t}" for t in terms] + [f"[{j}]_cons"]
     f = Fit(fit.params[names], fit.std_errors[names], int(fit.diagnostics["n_obs"]))
     f.params.index = f.std_errors.index = terms + ["_cons"]
@@ -120,7 +121,10 @@ def eq(fit, j, terms):
 
 
 sec14_2_mlogit_1 = eq(fit, 1.0, T)
-sec14_2_mlogit_2 = eq(fit, 2.0, T)
+# No one changed jobs in year 1, so the year-1 coefficient of the job-change equation goes to minus
+# infinity (Stata stops at -16.1, StatsPAI at -24.7): it is left out, and the log likelihood is compared
+sec14_2_mlogit_2 = eq(fit, 2.0, T, skip=["yr1"])
+sec14_2_mlogit_ll = scalars(ll=fit.model_info["ll"])
 
 # %% [markdown]
 # ## 14.6 Complementary log-log models: child mortality
@@ -169,9 +173,8 @@ sec14_7_mecloglog = fx(me, X)
 sec14_7_mecloglog_var = mevar(me)
 sec14_7_mecloglog_ll = scalars(ll=me.log_likelihood)
 
-_sep = ("no one changed jobs in year 1, so the year-1 coefficient of the job-change equation goes to "
-        "minus infinity (quasi-separation): Stata stops at -16.1 (SE 590), StatsPAI at -24.7 (SE 44,216); "
-        "the other coefficients agree to 1e-4")
-PARITY_NOTES = {"sec14_2_mlogit_1": _sep, "sec14_2_mlogit_2": _sep,
+PARITY_NOTES = {"sec14_2_mlogit_1": "the coefficient of cit is -0.00006; the difference is 3e-8 in absolute terms",
+                "sec14_2_mlogit_2": "without the year-1 coefficient, which is not identified: no one changed jobs in "
+                                    "year 1, so it goes to minus infinity",
                 "sec14_7_mecloglog": "the same maximum (log likelihood -1782.7021); the likelihood is flat in the small "
                                      "frailty variance, and the coefficients stop 1e-4 apart"}

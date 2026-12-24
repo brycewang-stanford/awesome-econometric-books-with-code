@@ -46,13 +46,14 @@ estat ic
 matrix S = r(S)
 psc sec14_2_fmm3_ll S[1,3]
 psc sec14_2_fmm3_bic S[1,6]
-* The book's command stops at a local maximum (log likelihood -4014.12);
-* random starting values reach the global one (-3973.46)
-qui fmm 2, lcprob(female) lcbase(2) nolog vce(robust): regress logyearn logyhrs expr exprsq pgradoth pracsize
-psc sec14_2_lcprob_ll_default e(ll)
+* The reference is not the book's default run. The book's command
+*   fmm 2, lcprob(female) lcbase(2) vce(robust): regress logyearn logyhrs expr exprsq pgradoth pracsize
+* stops at a local maximum (log likelihood -4014.12); random starting values reach
+* a higher one (-3973.46)
 qui fmm 2, lcprob(female) lcbase(2) nolog vce(robust) startvalues(randomid, draws(10) seed(1)) ///
     emopts(iterate(100)): regress logyearn logyhrs expr exprsq pgradoth pracsize
 psc sec14_2_lcprob_ll e(ll)
+psc sec14_2_lcprob_ll_default e(ll)
 pnz sec14_2_fmm_lcprob
 
 * 14.3-14.5  Semiparametric regression: y = 1 + x1 + x2 + z + z^2 + 2 e

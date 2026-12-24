@@ -66,8 +66,10 @@ pmg sec20_5_tnbreg_ame
 global xfv i.private i.medicaid c.age##c.age c.educyr i.actlim c.totchr
 * the default start stops at a local maximum (log likelihood -12,100.19);
 * random starting values reach -11,502.69
-qui fmm 2, vce(robust): poisson docvis $xfv
-psc sec20_6_ll_default e(ll)
+* The reference is not the book's default run. The book's command
+*   fmm 2, vce(robust): poisson docvis $xfv
+* stops at a local maximum (log likelihood -12,100.19); random starting values
+* reach a higher one (-11,502.69)
 fmm 2, nolog vce(robust) startvalues(randomid, draws(10) seed(1)) emopts(iterate(100)): poisson docvis $xfv
 pnz sec20_6_fmm
 estat lcmean
@@ -78,6 +80,7 @@ estat lcprob
 matrix b = r(b)
 psc sec20_6_lcprob1 b[1,1]
 psc sec20_6_ll e(ll)
+psc sec20_6_ll_default e(ll)
 
 * 20.7  Zero-inflated models: emergency-room visits
 use "$mus/mus220mepsemergroom", clear
@@ -86,6 +89,7 @@ nbreg er $xlist1, nolog vce(robust)
 pnz sec20_7_nbreg
 zinb er $xlist1, inflate($xlist1) nolog vce(robust)
 pnz sec20_7_zinb
+psc sec20_7_zinb_ll e(ll)
 qui nbreg er $xlist1
 estat ic
 matrix S = r(S)

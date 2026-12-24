@@ -1,7 +1,7 @@
 # Porting plan: Cryer and Chan, *Time Series Analysis with Applications in R*
 
-Status: **done** (2026-12-08; refreshed for StatsPAI 1.48.0 on 2026-12-09). 12 chapter scripts
-(ch03, ch05–ch15) and their do-files, 147 results: 142 ✅, 2 ⚠️, 3 ❌, no 🎲. See
+Status: **done** (2026-12-08; refreshed for StatsPAI 1.62.0 on 2026-12-25). 12 chapter scripts
+(ch03, ch05–ch15) and their do-files, 147 results: 145 ✅ (two GARCH fits against R), 2 ⚠️, no ❌, no 🎲. See
 [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md). Deviations from the plan below:
 
 - Example ids follow the book's exhibit numbers and differ from the planned ids; there are more

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**391 ✅ · 2 ⚠️ · 3 ❌**
+**395 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch02_preparing_data
 
@@ -504,10 +504,10 @@ relative differences over the terms of the example (constant included).
 | `ex24_3_fe_control` | PanelResults | 3 | 7.7e-16 | 6.2e-16 | 244 | ✅ |  |
 | `ex24_3_fe_both` | PanelResults | 6 | 1.6e-13 | 2.3e-15 | 376 | ✅ |  |
 | `ex24_4_haiti` | Fit | 4 | 0 | 0 |  | ✅ |  |
-| `ex24_4_synth_w` | Fit | 22 | 1.0e+00 | 0 |  | ❌ | `synth ..., nested` is a numerical search over the predictor weights V and stops at a local optimum: its donor weights (Togo 0.537, Cameroon 0.193, Burundi 0.178, Nicaragua 0.078, Liberia 0.013) give a pre-2010 RMSPE of 0.0843; `sp.synth(..., v_method='nested')` finds Togo 0.767, Cameroon 0.191, Nicaragua 0.042, RMSPE 0.0679, a lower value of the same objective. Not a StatsPAI problem. |
-| `ex24_4_synth_fit` | Fit | 1 | 1.9e-01 | 0 |  | ❌ | `synth ..., nested` is a numerical search over the predictor weights V and stops at a local optimum: its donor weights (Togo 0.537, Cameroon 0.193, Burundi 0.178, Nicaragua 0.078, Liberia 0.013) give a pre-2010 RMSPE of 0.0843; `sp.synth(..., v_method='nested')` finds Togo 0.767, Cameroon 0.191, Nicaragua 0.042, RMSPE 0.0679, a lower value of the same objective. Not a StatsPAI problem. |
-| `ex24_4_synth_y` | Fit | 12 | 4.5e-03 | 0 |  | ⚠️ | `synth ..., nested` is a numerical search over the predictor weights V and stops at a local optimum: its donor weights (Togo 0.537, Cameroon 0.193, Burundi 0.178, Nicaragua 0.078, Liberia 0.013) give a pre-2010 RMSPE of 0.0843; `sp.synth(..., v_method='nested')` finds Togo 0.767, Cameroon 0.191, Nicaragua 0.042, RMSPE 0.0679, a lower value of the same objective. Not a StatsPAI problem. The synthetic GDP series differ by at most 0.03 (billion USD). |
-| `ex24_4_synth_gap` | Fit | 12 | 1.7e+00 | 0 |  | ❌ | `synth ..., nested` is a numerical search over the predictor weights V and stops at a local optimum: its donor weights (Togo 0.537, Cameroon 0.193, Burundi 0.178, Nicaragua 0.078, Liberia 0.013) give a pre-2010 RMSPE of 0.0843; `sp.synth(..., v_method='nested')` finds Togo 0.767, Cameroon 0.191, Nicaragua 0.042, RMSPE 0.0679, a lower value of the same objective. Not a StatsPAI problem. The log gaps differ by at most 0.005; compared relatively, the near-zero pre-2010 gaps fail. |
+| `ex24_4_synth_w` | Fit | 22 | 0 | 0 |  | ✅ |  |
+| `ex24_4_synth_fit` | Fit | 1 | 9.6e-06 | 0 |  | ✅ |  |
+| `ex24_4_synth_y` | Fit | 12 | 2.1e-16 | 0 |  | ✅ |  |
+| `ex24_4_synth_gap` | Fit | 12 | 3.9e-15 | 0 |  | ✅ |  |
 | `ex24_5_synth_reg_w` | Fit | 22 | 0 | 0 |  | ✅ |  |
 | `ex24_5_synth_reg_fit` | Fit | 1 | 7.6e-08 | 0 |  | ✅ |  |
 | `ex24_6_synth_cv_w` | Fit | 22 | 0 | 0 |  | ✅ |  |

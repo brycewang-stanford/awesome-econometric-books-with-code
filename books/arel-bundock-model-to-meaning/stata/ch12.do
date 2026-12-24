@@ -1,5 +1,7 @@
 * Arel-Bundock, Model to Meaning (2026), Chapter 12 -- Stata reference run.
-* Mixed logit with a random intercept and a random gender slope by state.
+* Mixed logit with a random intercept and a random gender slope by state. Shown for
+* information: the script is compared with the book's own R fit (r/ch12.R), because
+* melogit does not find the maximum on its own (see below).
 version 18
 clear all
 set more off

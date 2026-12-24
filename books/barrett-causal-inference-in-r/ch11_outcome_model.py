@@ -37,15 +37,6 @@ from cir_data import sim_path
 from cirfit import boot_draws, int_t, scalars, seven_dwarfs
 
 warnings.filterwarnings("ignore")
-_TIE = ("two control days (2018-02-12 and 2018-11-12) have the same covariates and so the same score; MatchIt "
-        "gives the treated day the later of them (R: estimate 7.871, cluster se 2.729, as the do-file's nnround.ado), "
-        "sp.match the earlier one, so one matched control and its outcome differ")
-PARITY_NOTES = {
-    "ex11_1": _TIE,
-    "ex11_9": _TIE,
-    "ex11_10": _TIE,
-    "ex11_11": "the matched pairs differ by one control (see ex11_1), so the resampled pairs differ too",
-}
 d = seven_dwarfs(9)
 cov = ["regular", "value", "park_close", "park_temperature_high"]
 y, t = "wait_minutes_posted_avg", "park_extra_magic_morning"
@@ -58,7 +49,10 @@ d["w_att"] = np.asarray(sp.ps_weights(d["ps"], d[t], "ATT"))
 #
 # `matchit()` with its defaults (1:1 nearest neighbour on a logistic
 # propensity score, without replacement, ATT), then `lm()` on the matched
-# pairs; and `lm(..., weights = w_att)` on all days.
+# pairs; and `lm(..., weights = w_att)` on all days. Two control days
+# (2018-02-12 and 2018-11-12) have the same covariates and so the same score;
+# `ties="matchit"` breaks that tie as `MatchIt` does (the later day), while
+# the default of `sp.match` follows the order of the data.
 #
 # ```stata
 # nnround park_extra_magic_morning ps, ratio(1) generate(m) subclass(subclass)
@@ -68,7 +62,7 @@ d["w_att"] = np.asarray(sp.ps_weights(d["ps"], d[t], "ATT"))
 
 # %%
 mr = sp.match(d, y=y, treat=t, covariates=cov, pscore="ps", replace=False, m_order="largest", n_matches=1,
-              estimand="ATT")
+              estimand="ATT", ties="matchit")
 md = mr.matched_data
 md = md[md["_weight"].fillna(0) > 0].copy()
 pair = md.loc[md[t] == 1].set_index("_n1")["_id"]

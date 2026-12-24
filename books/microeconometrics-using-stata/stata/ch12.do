@@ -56,8 +56,23 @@ psc sec12_6_webb_p r(p)
 boottest occrate, seed(10101) reps(9999) nograph     // 2^10 < 9999: enumerated
 psc sec12_6_rade_p r(p)
 matrix ci = r(CI)
-psc sec12_6_rade_lo ci[1,1]
-psc sec12_6_rade_hi ci[1,2]
+matrix list ci                                       // boottest's own interval
+* The p-value is a step function of the null value (1,024 draws, steps of 2/1024).
+* boottest interpolates the ends of its interval (-0.07982, -0.01104) and does not
+* locate the steps, so they are located here by bisection on boottest's own
+* p-value, from its interval widened by 0.01 on each side
+local mid = (ci[1,1] + ci[1,2])/2
+foreach e in lo hi {
+    local in = `mid'
+    local out = cond("`e'" == "lo", ci[1,1] - 0.01, ci[1,2] + 0.01)
+    forvalues i = 1/40 {
+        local try = (`in' + `out')/2
+        quietly boottest occrate = `try', reps(9999) nograph noci
+        if r(p) >= 0.05 local in = `try'
+        else local out = `try'
+    }
+    psc sec12_6_rade_`e' `in'
+}
 
 * 12.7  Jackknife
 use "$mus/mus212bootdata", clear

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**122 ✅ · 3 ⚠️ · 4 ❌**
+**123 ✅ · 2 ⚠️ · 4 ❌**
 
 ## ch02_data_management
 
@@ -101,12 +101,12 @@ relative differences over the terms of the example (constant included).
 | `sec11_1_corrgram` | Fit | 36 | 1.7e-14 | 0 |  | ✅ |  |
 | `sec11_2_arma11` | Fit | 4 | 3.9e-07 | 1.1e-06 | 326 | ✅ |  |
 | `sec11_2_ic` | Fit | 3 | 8.2e-15 | 0 |  | ✅ |  |
-| `sec11_3_ar0` | Fit | 12 | 5.5e-12 | 0 |  | ✅ |  |
-| `sec11_3_ar1` | Fit | 12 | 3.4e-03 | 0 |  | ⚠️ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one in all 14 models where they differ (lower AIC; Stata's likelihood at the StatsPAI estimates equals StatsPAI's) |
-| `sec11_3_ar2` | Fit | 12 | 3.7e-12 | 0 |  | ✅ |  |
-| `sec11_3_ar3` | Fit | 12 | 3.8e-02 | 0 |  | ❌ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one in all 14 models where they differ (lower AIC; Stata's likelihood at the StatsPAI estimates equals StatsPAI's) |
-| `sec11_3_ar4` | Fit | 12 | 4.4e-02 | 0 |  | ❌ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one in all 14 models where they differ (lower AIC; Stata's likelihood at the StatsPAI estimates equals StatsPAI's) |
-| `sec11_3_ar5` | Fit | 12 | 3.9e-02 | 0 |  | ❌ | multimodal ARMA likelihoods: the programs stop at different local maxima for some large (p, q); sp.arima's is the higher one in all 14 models where they differ (lower AIC; Stata's likelihood at the StatsPAI estimates equals StatsPAI's) |
+| `sec11_3_ar0` | Fit | 12 | 2.9e-13 | 0 |  | ✅ |  |
+| `sec11_3_ar1` | Fit | 12 | 4.3e-12 | 0 |  | ✅ |  |
+| `sec11_3_ar2` | Fit | 12 | 7.1e-12 | 0 |  | ✅ |  |
+| `sec11_3_ar3` | Fit | 12 | 4.1e-02 | 0 |  | ❌ | ARMA likelihoods with several maxima. The reference is the best of 31 Stata runs; it is higher than sp.arima's for ARMA(3,4) (log likelihood -434.76 against -452.91) and ARMA(3,5) (-434.25 against -435.20). The other orders of this row agree |
+| `sec11_3_ar4` | Fit | 12 | 3.3e-02 | 0 |  | ❌ | ARMA likelihoods with several maxima. The reference is the best of 31 Stata runs; it is higher than sp.arima's for ARMA(4,3) (-434.15 against -434.18), ARMA(4,4) (-433.56 against -447.43) and ARMA(4,5) (-433.56 against -448.05). The other orders of this row agree |
+| `sec11_3_ar5` | Fit | 12 | 3.6e-02 | 0 |  | ❌ | ARMA likelihoods with several maxima. The reference is the best of 31 Stata runs; it is higher than sp.arima's for ARMA(5,3) (-433.77 against -448.34), ARMA(5,4) (-432.59 against -433.56) and ARMA(5,5) (-430.05 against -446.12). The other orders of this row agree |
 
 ## ch12_arma_forecasting
 
@@ -191,7 +191,7 @@ relative differences over the terms of the example (constant included).
 | `sec19_1_archlm` | Fit | 2 | 6.3e-14 | 0 |  | ✅ |  |
 | `sec19_2_garch` | Fit | 4 | 2.1e-06 | 7.0e-05 | 7141 | ✅ |  |
 | `sec19_2_garch_ll` | scalar | 1 | 5.5e-14 |  |  | ✅ |  |
-| `sec19_2_egarch` | Fit | 5 | 9.6e-06 | 1.1e-02 | 7141 | ❌ | estimates and log likelihood agree (1e-5); the robust standard error of the mean differs by 1%: the EGARCH likelihood has a kink in |z|, and the numerical Hessians differ (Stata's own robust SE of the mean moves from 0.00533 to 0.00562 when it recomputes the VCE at its final estimates); the OPG matrices agree to 1e-6 |
+| `sec19_2_egarch` | Fit | 5 | 9.6e-06 | 1.1e-02 | 7141 | ❌ | estimates and log likelihood agree (1e-5); the robust standard error of the mean differs by 1% (.00539 against .00533): the EGARCH likelihood has a kink in |z|, which Stata's numerical Hessian steps across (its own robust SE of the mean moves from 0.00533 to 0.00562 when it recomputes the VCE at its final estimates); StatsPAI holds the sign of each shock fixed, and hessian='numeric' gives .00539 too. The OPG matrices agree to 1e-6 |
 | `sec19_2_egarch_ll` | scalar | 1 | 5.3e-14 |  |  | ✅ |  |
 | `sec19_2_gjr` | Fit | 5 | 6.5e-06 | 1.4e-04 | 7141 | ⚠️ | estimates agree (1e-5); robust standard errors 4e-4 apart: numerical Hessians of a likelihood with a kink (the threshold term) |
 | `sec19_2_gjr_ll` | scalar | 1 | 2.5e-13 |  |  | ✅ |  |

@@ -84,8 +84,8 @@ relative differences over the terms of the example (constant included).
 | `ex9_26_gmlag_rho` | Fit | 1 | 2.0e-15 | 9.0e-03 |  | ⚠️ | as ex9_26_gmlag: s.e. scaled by sqrt(n/(n-k)); ex9_26_gmlag_n (sig2n_k=False) matches |
 | `ex9_26_gmlag_n` | Fit | 4 | 4.0e-14 | 1.4e-14 | 281 | ✅ |  |
 | `ex9_26_gmlag_n_rho` | Fit | 1 | 2.0e-15 | 0 |  | ✅ |  |
-| `ex9_27_gmerr` | Fit | 4 | 7.9e-03 | 5.9e-03 | 281 | ⚠️ | different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM, spatialreg::GMerrorsar (the book; StatsPAI equals it to 1e-6: lambda 0.193913); Stata's gs2sls errorlag() is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040), which sp.sem_gmm(method='gs2sls') reproduces in ex9_27_gs2sls |
-| `ex9_27_gmerr_lambda` | Fit | 1 | 1.2e-01 | 0 |  | ❌ | lambda 0.19391 (StatsPAI = GMerrorsar, the book) vs 0.22004 (Stata gs2sls); see ex9_27_gmerr; ex9_27_gs2sls_lambda, sp.sem_gmm(method='gs2sls'), matches Stata |
+| `ex9_27_gmerr` | Fit | 4 | 7.9e-03 | 5.9e-03 | 281 | ⚠️ | different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM and equals R's spatialreg::GMerrorsar (lambda 0.193913); Stata's gs2sls errorlag() is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040), which sp.sem_gmm(method='gs2sls') reproduces in ex9_27_gs2sls. The book's sphet::spreg is a third variant (lambda 0.216225), which StatsPAI does not have |
+| `ex9_27_gmerr_lambda` | Fit | 1 | 1.2e-01 | 0 |  | ❌ | lambda 0.19391 (StatsPAI = R's GMerrorsar) vs 0.22004 (Stata gs2sls); see ex9_27_gmerr; ex9_27_gs2sls_lambda, sp.sem_gmm(method='gs2sls'), matches Stata |
 | `ex9_27_gs2sls` | Fit | 4 | 2.3e-06 | 1.7e-06 | 281 | ✅ |  |
 | `ex9_27_gs2sls_lambda` | Fit | 1 | 1.8e-05 | 1.5e-06 |  | ✅ |  |
 | `ex9_30_pois` | GLMResults | 4 | 8.9e-10 | 1.4e-10 | 281 | ✅ |  |

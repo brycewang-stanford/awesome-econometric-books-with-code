@@ -10,10 +10,9 @@ chapter by chapter, is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 23 of 24 results identical, 0 within 1e-2, 1 differs
-(the cross-validated MSE of an ARIMA(5,1,1)(0,1,1)₁₂ whose likelihood has
-several local maxima; on five of the nine windows Stata's `arima` stops at a
-lower maximum than `sp.arima`).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.62.0): 24 of 25 results identical, 0 within 1e-2, 1 differs
+(the cross-validated MSE of an ARIMA(5,1,1)(0,1,1)₁₂, in one of its nine
+folds, where Stata's fit is not stationary).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **What is compared.** The book's estimators are Super Learner ensembles and
 TMLE (sl3, tmle3, tmle3mopttx, tmle3shift, tmle3mediate). Their folds and
@@ -45,7 +44,7 @@ the same rows from `<cache>/stata/` (`$TLV_CACHE` overrides the cache).
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 3 | [The WASH Benefits data](ch03_data.py) | [ipynb](notebooks/ch03_data.ipynb) | [do](stata/ch03.do) | 2/2 ✅ |
-| 5 | [Cross-validation (origami)](ch05_origami.py) | [ipynb](notebooks/ch05_origami.ipynb) | [do](stata/ch05.do) | 5 ✅ · 1 ❌ |
+| 5 | [Cross-validation (origami)](ch05_origami.py) | [ipynb](notebooks/ch05_origami.ipynb) | [do](stata/ch05.do) | 6 ✅ · 1 ❌ |
 | 6 | [Super Learning (sl3)](ch06_sl3.py) | [ipynb](notebooks/ch06_sl3.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
 | 7 | [TMLE for the ATE (tmle3)](ch07_tmle3.py) | [ipynb](notebooks/ch07_tmle3.ipynb) | [do](stata/ch07.do) | 5/5 ✅ |
 | 8 | [Optimal individualized treatment rules (tmle3mopttx)](ch08_mopttx.py) | [ipynb](notebooks/ch08_mopttx.ipynb) | [do](stata/ch08.do) | 1/1 ✅ |
@@ -82,12 +81,16 @@ What each chapter checks:
 What the difference is:
 
 - ❌ `ex5_5_m2`: the ARIMA(5,1,1)(0,1,1)₁₂ likelihood has several local
-  maxima on these short windows. Folds 2–4 match to 1e-6. Fold 1: the same
-  log likelihood (58.0102) on a flat ridge with the seasonal MA at −1.
-  Folds 5–9: Stata's `arima` stops at lower maxima than `sp.arima` 1.48.0
-  (log likelihood 160.623 against 160.902, 189.522 against 189.571,
-  220.088 against 220.218, 250.982 against 251.206, 278.775 against
-  279.143), so the forecasts differ. Not a StatsPAI error. The
+  maxima on these short windows, and Stata's `arima` from its own start
+  stops at a lower one in seven of the nine folds. The do-file therefore
+  also starts it from 20 random points ([`arimams.ado`](stata/arimams.ado)),
+  and `sp.arima(boundary="adopt")` accepts a maximum with an MA root on
+  the unit circle, as Stata does. Folds 2–9 then agree. Fold 1 has 23
+  observations for 8 parameters and a likelihood that is flat up to the
+  edge of the stationary region: `sp.arima` stops on the edge (log
+  likelihood 58.010157), Stata, which does not impose stationarity, just
+  outside it (58.010129), and the forecast MSE is 192.6 against 184.3. The
+  log likelihoods are compared in `ex5_5_m2_ll` ✅, and the
   ARIMA(0,1,1)(0,1,1)₁₂ model (`ex5_5`) matches on every fold.
 
 ## Where the StatsPAI code needed care

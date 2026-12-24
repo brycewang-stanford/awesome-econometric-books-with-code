@@ -53,11 +53,12 @@ from tlv_data import read
 from tlfit import ch05_sample, scalars
 
 PARITY_NOTES = {
-    "ex5_5_m2": "the ARIMA(5,1,1)(0,1,1)12 likelihood has several local maxima on these short windows; "
-    "folds 2-4 match to 1e-6; fold 1: the same log likelihood (58.0102) on a flat ridge with the seasonal MA at -1, "
-    "forecast MSE 192.6 vs 184.3; folds 5-9: Stata's arima stops at lower maxima than sp.arima (log likelihood "
-    "160.623 vs 160.902, 189.522 vs 189.571, 220.088 vs 220.218, 250.982 vs 251.206, 278.775 vs 279.143), "
-    "so the forecasts differ (MSE up to 30% apart). Not a StatsPAI error",
+    "ex5_5_m2": "folds 2-9 of the ARIMA(5,1,1)(0,1,1)12 agree to 1e-6, both sides at the highest maximum (Stata from "
+    "21 starts, sp.arima with boundary='adopt'). Fold 1 (23 observations after differencing, 8 parameters) does not: "
+    "the likelihood is flat up to the edge of the stationary region. sp.arima stops on that edge (log likelihood "
+    "58.010157, MSE 192.6); Stata's arima, which does not impose stationarity, just outside it (58.010129, AR "
+    "coefficients summing to 1.006, MSE 184.3), and none of its 21 runs ends at a stationary point. The mean over "
+    "the folds differs for that reason only",
 }
 
 # %% [markdown]
@@ -155,15 +156,24 @@ cvrf_mse
 # to log10 of the training window, forecast the 24 validation months, and
 # take the MSE of `10^forecast` against the passengers. Stata: `arima ...
 # if t <= T, noconstant`, `predict, y dynamic(T+1)`.
+#
+# The ARIMA(5,1,1)(0,1,1)₁₂ likelihood has several maxima on these short
+# windows, the highest often with the MA root on the unit circle. Stata's
+# `arima`, like R's, stops at a lower one in most folds, so the do-file also
+# starts it from 20 random points ([`arimams.ado`](stata/arimams.ado)) and
+# keeps the best; `boundary="adopt"` lets `sp.arima` report a maximum on the
+# unit circle too. The book's own numbers are those of R's single start.
 
 # %%
 ap = read("AirPassengers")["value"].to_numpy(dtype=float)
-vals, rows = {}, []
+vals, rows, lls = {}, [], {}
 for k, (_, T, a, b) in enumerate(rolling(144, 36, 24, 0, 10), start=1):
     y_tr = np.log10(ap[:T])
     row = {"fold": k}
     for m, order in [("m1", (0, 1, 1)), ("m2", (5, 1, 1))]:
-        fit = sp.arima(y_tr, order=order, seasonal_order=(0, 1, 1, 12))
+        fit = sp.arima(y_tr, order=order, seasonal_order=(0, 1, 1, 12),
+                       boundary="adopt" if m == "m2" else "interior")
+        lls[f"{m}_f{k}"] = fit.log_likelihood
         pred = 10 ** fit.forecast(24)["forecast"].to_numpy()
         row[m] = float(np.mean((pred - ap[a - 1:b]) ** 2))
         vals[f"{m}_f{k}"] = row[m]
@@ -172,4 +182,5 @@ mses = pd.DataFrame(rows)
 vals["m1_mean"], vals["m2_mean"] = mses["m1"].mean(), mses["m2"].mean()
 ex5_5 = scalars(**{k: v for k, v in vals.items() if k.startswith("m1")})
 ex5_5_m2 = scalars(**{k: v for k, v in vals.items() if k.startswith("m2")})
+ex5_5_m2_ll = scalars(**{f"ll_f{k}": lls[f"m2_f{k}"] for k in range(1, 10)})
 mses

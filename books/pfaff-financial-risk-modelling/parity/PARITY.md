@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**66 ✅ · 5 ⚠️ · 1 ❌**
+**66 ✅ · 6 ⚠️ · 0 ❌**
 
 ## ch03_financial_data
 
@@ -117,5 +117,5 @@ relative differences over the terms of the example (constant included).
 | `ex13_11_garch_usd` | Fit | 4 | 6.4e-06 | 5.5e-06 | 520 | ✅ |  |
 | `ex13_11_fcst` | Fit | 7 | 1.1e-05 | 0 |  | ✅ |  |
 | `ex13_14_weekly` | Fit | 19 | 2.8e-16 | 0 |  | ✅ |  |
-| `ex13_15_arima` | Fit | 48 | 5.4e+00 | 0 |  | ❌ | 40 of 48 forecasts agree. StatsPAI difference in 5 windows (HSI_201, SP500_251, GDAX_251, SP500_301, SP500_351): sp.arima stops at a lower local maximum of the ARIMA(1,1,1) likelihood (by 0.13-0.88 log-likelihood units) than Stata's multi-start search, which finds one near phi = -theta, with abs(phi) 0.95-0.997; R's arima stops low too. In 3 windows (HSI_51, FTSE100_301, CAC40_351) Stata's best point has theta = 1 (MA unit root), outside the invertible region sp.arima and R keep to |
+| `ex13_15_arima` | Fit | 48 | 1.0e-03 | 0 |  | ⚠️ | both sides at the highest maximum of each window (Stata from 41 starts, sp.arima with boundary='adopt'), log likelihoods equal to 1e-6; 41 of the 48 forecasts agree to 1e-4, the other 7 to 1e-3, because the likelihood is flat where the AR and MA factors nearly cancel |
 

@@ -8,9 +8,9 @@ and figures for which the data are public are re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 1,376 of 1,379 results identical.** The other 3 are
+**Parity with Stata (StatsPAI 1.62.0): 1,381 of 1,384 results identical.** The other 3 are
 quantile regressions with no unique solution, where Stata and StatsPAI pick
-different minimizers with the same objective value (see below). Results
+different minimizers with the same objective value (2 ⚠️ and 1 🎯; see below). Results
 compared: coefficients, standard errors, N, test statistics, means, counts
 and Monte Carlo summaries; relative difference ≤ 1e-4, mostly ≤ 1e-10. Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
@@ -45,7 +45,7 @@ the same numbers. Run `python mhe_data.py` before the do-files.
 | 4 | [Instrumental variables in action](ch04_instrumental_variables.py) | Figure 4.1.1, Tables 4.1.1, 4.1.2, 4.6.2 (quarter of birth: 2SLS and LIML with up to 180 instruments); Table 4.4.1 (JTPA) | community code (`ivreg2` → `ivregress`) | [ipynb](notebooks/ch04_instrumental_variables.ipynb) | [do](stata/ch04.do) | 168/168 ✅ |
 | 5 | [Differences-in-differences](ch05_differences_in_differences.py) | Table 5.2.1 (Card–Krueger); Table 5.2.2 (Card 1992); Figure 5.2.3 (German short school years); Figure 5.2.4 (Autor 2003) | `xstate.sas`, `graderep.do`, Autor's Table 7 program | [ipynb](notebooks/ch05_differences_in_differences.ipynb) | [do](stata/ch05.do) | 193/193 ✅ |
 | 6 | [Regression discontinuity](ch06_regression_discontinuity.py) | Figures 6.1.1, 6.1.2 (Lee 2008), 6.2.1; Table 6.2.1 (Maimonides' rule, Moulton standard errors) | `AngristLavy_Table2.do`, `_Table4.do`, `mmoulton_post.do` | [ipynb](notebooks/ch06_regression_discontinuity.ipynb) | [do](stata/ch06.do) | 655/655 ✅ |
-| 7 | [Quantile regression](ch07_quantile_regression.py) | Table 7.1.1 (1980–2000 censuses); Table 7.2.1, quantile regressions (JTPA) | community code | [ipynb](notebooks/ch07_quantile_regression.ipynb) | [do](stata/ch07.do) | 38/41 ✅ · 2 ⚠️ · 1 ❌ (not unique) |
+| 7 | [Quantile regression](ch07_quantile_regression.py) | Table 7.1.1 (1980–2000 censuses); Table 7.2.1, quantile regressions (JTPA) | community code | [ipynb](notebooks/ch07_quantile_regression.ipynb) | [do](stata/ch07.do) | 43/46 ✅ · 2 ⚠️ · 1 🎯 (not unique) |
 | 8 | [Nonstandard standard errors](ch08_nonstandard_standard_errors.py) | Table 8.1.1 (Monte Carlo of robust standard errors); Table 8.2.1 (STAR: robust, Moulton, clustered, BRL, group means) | `mc_robust.do`, `krueger.do` | [ipynb](notebooks/ch08_nonstandard_standard_errors.ipynb) | [do](stata/ch08.do) | 128/128 ✅ |
 
 Not covered:

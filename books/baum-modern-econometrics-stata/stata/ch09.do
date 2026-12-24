@@ -69,8 +69,16 @@ xtabond2 fatal L.fatal spircons i.year, ///
 gmmstyle(L.fatal) ///
 ivstyle( spircons i.year, equation(level)) twostep robust
 pex ex9_10
-pex ex9_10_td
 pnum ex9_10_stats j e(hansen) jdf e(hansen_df) ar1 e(ar1) ar2 e(ar2) ninst e(j)
+* The same model with the year effects normalised as in sp.xtabond(time_dummies=True):
+* 1988 is left out instead of the 1984 dummy that i.year drops here
+forvalues y = 1983/1987 {
+    generate double y`y' = year == `y'
+}
+xtabond2 fatal L.fatal spircons y1983-y1987, ///
+gmmstyle(L.fatal) ///
+ivstyle(spircons y1983-y1987, equation(level)) twostep robust
+pex ex9_10_td
 
 use "$im/4klem_wide_defl", clear
 tsset

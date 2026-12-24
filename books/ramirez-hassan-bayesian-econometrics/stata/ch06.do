@@ -59,8 +59,17 @@ local x66 `x63' PriEd HighEd VocEd UnivEd
 oprobit MedVisPrevOr `x66'
 pex ex6_6_mle
 pex ex6_6_cuts, eq(/)
-bayes, prior({MedVisPrevOr:}, normal(0, 1000)) prior({cut1} {cut2} {cut3} {cut4} {cut5}, flat) `mclong': oprobit MedVisPrevOr `x66'
-pmcmc ex6_6, params({MedVisPrevOr:})
+* bayes: oprobit mixes very slowly here (efficiency 0.0015 in 50,000 draws), so it is
+* not the reference:
+*   bayes, prior({MedVisPrevOr:}, normal(0, 1000)) prior({cut1} {cut2} {cut3} {cut4} {cut5}, flat): oprobit ...
+* bh_gibbs.do samples the same posterior by independence Metropolis-Hastings, with the
+* book's prior: N(0, 1) on the log distances between the cut points
+matrix bml = e(b)
+matrix Vml = e(V)
+quietly levelsof MedVisPrevOr
+assert "`r(levels)'" == "1 2 3 4 5 6"
+mata: ordbayes("MedVisPrevOr", "`x66'", 1, 1000, 1, 20000, 1000)
+gwrite ex6_6 `x66'
 
 * 6.5 multinomial logit with alternative-specific attributes (long form)
 import delimited using "$sim/mnl.csv", clear asdouble

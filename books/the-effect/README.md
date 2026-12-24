@@ -9,17 +9,17 @@ code (4 and 13–21) is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 143 of 144 results identical, 1 differs.**
+**Parity with Stata (StatsPAI 1.62.0): all 144 results identical**, one of them
+with R instead of Stata (below).
 Compared: coefficients, standard errors, N, test statistics, `margins`,
 matching and weighting estimators, `rdrobust` and `rddensity` output,
 sensitivity bounds (`sensemakr`, Mantel–Haenszel) and the summaries of the
 simulations. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
-The difference is not a wrong number in StatsPAI:
-
-| Cause | ⚠️ / ❌ | Where |
-|---|:-:|---|
-| N with `iweight`: Stata truncates the sum of weights to 5,125 for 5,126 rows; coefficients and standard errors agree | 1 ❌ | Chapter 14 |
+In Chapter 14 the regression after coarsened exact matching is compared with
+R's `lm` ([`r/ch14.R`](r/ch14.R)): with `iweight` Stata cuts the sum of the
+weights to an integer and reports N = 5,125 for 5,126 rows. Its coefficients
+and standard errors are the same.
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -49,7 +49,7 @@ once, with fixed seeds, into CSV files that both programs read. The book uses
 |---:|---|---|---|:-:|
 | 4 | [Describing relationships](ch04_describing_relationships.py) | [ipynb](notebooks/ch04_describing_relationships.ipynb) | [do](stata/ch04.do) | 15/15 ✅ |
 | 13 | [Regression](ch13_regression.py) (polynomials, interactions, logit margins, HC3, Newey–West, clusters, weights) | [ipynb](notebooks/ch13_regression.ipynb) | [do](stata/ch13.do) | 15/15 ✅ |
-| 14 | [Matching](ch14_matching.py) (Mahalanobis, CEM, entropy balancing, IPW, IPWRA) | [ipynb](notebooks/ch14_matching.ipynb) | [do](stata/ch14.do) | 11 ✅ · 1 ❌ |
+| 14 | [Matching](ch14_matching.py) (Mahalanobis, CEM, entropy balancing, IPW, IPWRA) | [ipynb](notebooks/ch14_matching.ipynb) | [do](stata/ch14.do) | 12/12 ✅ |
 | 15 | [Simulation](ch15_simulation.py) (bias, power, a new estimator, bootstrap) | [ipynb](notebooks/ch15_simulation.ipynb) | [do](stata/ch15.do) | 18/18 ✅ |
 | 16 | [Fixed effects](ch16_fixed_effects.py) | [ipynb](notebooks/ch16_fixed_effects.ipynb) | [do](stata/ch16.do) | 5/5 ✅ |
 | 17 | [Event studies](ch17_event_studies.py) | [ipynb](notebooks/ch17_event_studies.ipynb) | [do](stata/ch17.do) | 5/5 ✅ |

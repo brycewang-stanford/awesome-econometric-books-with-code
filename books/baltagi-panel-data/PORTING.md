@@ -1,18 +1,17 @@
 # Porting plan: Baltagi, *Econometric Analysis of Panel Data* (6th ed., Springer, 2021)
 
-Status: done (2026-12-09, StatsPAI 1.48.0): 97 compared, 89 ✅, 1 ⚠️,
-7 ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
+Status: done (2026-12-25, StatsPAI 1.62.0): 97 compared, 96 ✅, 1 ⚠️
+(see `parity/PARITY.md` and the book's README). Where the port departs
 from the plan below:
 
 - `ex9_3` (`xtreg, sa` on the unbalanced hedonic panel) is not compared:
   `sp.panel` has no Swamy–Arora/Baltagi–Chang switch, only Stata's default
   `re` (`ex9_1_re`, ✅). It is listed under "Not covered".
 - `ex11_3_q50` was dropped: `sp.panel_probit` in 1.47.0 has only plain
-  quadrature (very slow at 50 points); `ex11_3` (adaptive, ❌ with a note)
-  and `ex11_3_gh` (plain, ✅) show the difference, and StatsPAI main is
-  adaptive.
+  quadrature (very slow at 50 points); `ex11_3` (adaptive, the default since
+  then) and `ex11_3_gh` (plain) both match (✅).
 - `ex10_1` uses `sp.poisson` with firm dummies (Stata's SEs exactly);
-  `sp.fepois(vcov="iid")` is `ex10_1_fepois` (fixest's small-sample factor, ❌).
+  `sp.fepois(vcov="iid", ssc=sp.ssc("xtpoisson"))` is `ex10_1_fepois` (✅).
 - `ex3_1_fe` keeps the year dummies (`C(year)`), `ex3_1_twoway` is
   `method="twoway"`.
 - The rebuilt `productivity()` file and the Cameron–Trivedi patents file

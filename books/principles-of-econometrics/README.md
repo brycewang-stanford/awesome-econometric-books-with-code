@@ -10,19 +10,18 @@ manual has code is re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 1,039 of 1,049 results identical, 9 within 1e-2, 1 differs.** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.62.0): 1,040 of 1,049 results identical, 9 within 1e-2.** Compared: coefficients, standard errors,
 N, test statistics, `lincom`/`nlcom`/`margins` results, summary statistics,
 unit-root and cointegration statistics, VAR impulse responses and the
 summaries of the Monte Carlo experiments. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
-None of the 10 is a wrong number in StatsPAI:
+None of the 9 is a wrong number in StatsPAI:
 
-| Cause | ⚠️ / ❌ | Where |
+| Cause | ⚠️ | Where |
 |---|:-:|---|
 | Stata's `arima` and `arch` stop slightly short of the maximum: StatsPAI's log likelihood is at least as high, and the estimates differ in the 4th–5th digit | 8 ⚠️ | Examples 9.15, 14.2, 14.6–14.8 |
 | An ill-conditioned RESET regression (ŷ ≈ 11, so ŷ² and ŷ³ are nearly collinear): the F statistic moves in the 3rd digit with the rounding of ŷ | 1 ⚠️ | Example 6.14 |
-| N reported differently (the estimates are identical to 1e-8): `xtreg, be` reports all observations, StatsPAI's `nobs` the groups (the observations are in `model_info["n_rows"]`) | 1 ❌ | Example 15.10 |
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -63,7 +62,7 @@ do-files in [`stata/`](stata/) read the same cache; they need `ivreg2`
 | 12 | [Time-series data: nonstationary variables](ch12_time_series_nonstationary.py) | 12.1–12.10 (ADF, DF-GLS, Phillips–Perron, Engle–Granger, ECM) | [ipynb](notebooks/ch12_time_series_nonstationary.ipynb) | [do](stata/ch12.do) | 48/48 ✅ |
 | 13 | [VEC and VAR models](ch13_var_vec.py) | 13.1–13.2 (ECM, VAR, `varlmar`, `varsoc`, IRF, FEVD) | [ipynb](notebooks/ch13_var_vec.ipynb) | [do](stata/ch13.do) | 157/157 ✅ |
 | 14 | [Time-varying volatility and ARCH models](ch14_arch_models.py) | 14.1–14.8 (ARCH, GARCH, T-GARCH, GARCH-in-mean) | [ipynb](notebooks/ch14_arch_models.ipynb) | [do](stata/ch14.do) | 9 ✅ · 6 ⚠️ |
-| 15 | [Panel data models](ch15_panel_data.py) | 15.1–15.13, 15.16 (FD, FE, LSDV, cluster SEs, RE, LM and Hausman tests, Mundlak, Hausman–Taylor) | [ipynb](notebooks/ch15_panel_data.ipynb) | [do](stata/ch15.do) | 42 ✅ · 1 ❌ |
+| 15 | [Panel data models](ch15_panel_data.py) | 15.1–15.13, 15.16 (FD, FE, LSDV, cluster SEs, RE, LM and Hausman tests, Mundlak, Hausman–Taylor) | [ipynb](notebooks/ch15_panel_data.ipynb) | [do](stata/ch15.do) | 43/43 ✅ |
 | 16 | [Qualitative and limited dependent variables](ch16_qualitative_limited_dv.py) | 16.2–16.17 (probit, logit, IV probit, mlogit, conditional logit, oprobit, Poisson, Tobit, Heckit), Appendix 16D | [ipynb](notebooks/ch16_qualitative_limited_dv.ipynb) | [do](stata/ch16.do) | 98/98 ✅ |
 
 **Speed.** The Monte Carlo chapters are where StatsPAI stands out. Chapter 11's

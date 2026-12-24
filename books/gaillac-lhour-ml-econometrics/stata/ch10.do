@@ -52,22 +52,28 @@ matrix V = vecdiag(e(V_matrix))
 mata: st_matrix("V", st_matrix("V") / sum(st_matrix("V")))
 pmat ex10_2_synth_v V
 psc ex10_2_synth_rmspe el(e(RMSPE), 1, 1)
-local vlist
-forvalues k = 1/7 {
-    local vlist `vlist' `=V[1, `k']'
-}
 synth cigsale $pred, trunit(3) trperiod(1989) nested
 matrix W = e(W_weights)
 matrix W = W[1..., 2]'
 pmat ex10_2_nested_w W
 
 * placebo: every state treated in turn with California's V
+* synth ..., trunit(`i') trperiod(1989) customV(...) rounds every donor weight
+* to three decimals; synthw.ado runs the same solver on the same problem and does
+* not round. ex10_3_fit: the sum of the minimized criteria of the 39 fits.
+preserve
+keep if year == 1988
+mkmat $pred, matrix(XP)
+restore
 matrix WW = J(39, 38, .)
+scalar fitsum = 0
 forvalues i = 1/39 {
-    quietly synth cigsale $pred, trunit(`i') trperiod(1989) customV(`vlist')
-    matrix Wi = e(W_weights)
-    mata: Wi = sort(st_matrix("Wi"), 1); WW = st_matrix("WW"); WW[`i', .] = Wi[., 2]'; st_matrix("WW", WW)
+    synthw `i' XP V
+    matrix Wi = r(w)
+    scalar fitsum = fitsum + r(loss)
+    mata: WW = st_matrix("WW"); WW[`i', .] = st_matrix("Wi"); st_matrix("WW", WW)
 }
+psc ex10_3_fit fitsum
 
 mata:
 Y = colshape(st_data(., "cigsale"), 31)
@@ -186,6 +192,11 @@ mspe = rowsum((TE:^2) :* post) / sum(post)
 ratio = mspe :/ (rowsum((TE:^2) :* pre) / sum(pre))
 st_matrix("MSPE", mspe')
 st_matrix("RATIO", ratio')
+// states 9, 11, 20 and 31 are fitted exactly and have no unique weights
+ids = 1::n
+uniq = select(ids, (ids :!= 9) :& (ids :!= 11) :& (ids :!= 20) :& (ids :!= 31))
+st_matrix("MSPEU", mspe[uniq]')
+st_matrix("RATIOU", ratio[uniq]')
 st_numscalar("p_mspe", mean(mspe :>= mspe[3]))
 st_numscalar("p_ratio", mean(ratio :>= ratio[3]))
 CI = J(1, 0, .)
@@ -200,6 +211,8 @@ st_matrix("CIG", invert(0, 0, mean(TE[3, .]') - 10, -50, -20, Y, WW, post))
 end
 pmat ex10_3_mspe MSPE
 pmat ex10_3_ratio RATIO
+pmat ex10_3_mspe_unique MSPEU
+pmat ex10_3_ratio_unique RATIOU
 pnum ex10_3_pvalues mspe p_mspe ratio p_ratio
 pmat ex10_4_ci_years CI
 pnum ex10_4_ci_global lower CIG[1,1] upper CIG[1,2]

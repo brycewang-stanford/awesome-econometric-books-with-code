@@ -66,18 +66,21 @@ from tsafit import acf_fit, arch_fit, arima_fit, join, lb_fit, moments, scalars
 
 r = 100 * np.diff(np.log(series("CREF")))
 
+# The standard errors of these two fits are checked against R (r/ch12.R), not
+# Stata, whose numerical Hessian is unreliable here (see the notes); the log
+# likelihoods are still compared with Stata's.
+PARITY_REF = {"ex12_23_g22": "r", "ex12_35_hk_garch": "r"}
 PARITY_NOTES = {
-    "ex12_23_g22": "a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified: the same maximum (log "
-                   "likelihood -467.837), estimates within 1.1e-4, but the standard errors from the two "
-                   "numerical Hessians differ by up to 26%",
+    "ex12_23_g22": "a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified. Stata's arch finds the same maximum "
+                   "(log likelihood -467.8365; ex12_23_g22_ll), but its numerical second derivatives are too rough for "
+                   "this ridge: standard errors up to 35% larger. The reference is the same likelihood in R "
+                   "(r/ch12.R), its exact score differentiated once",
     "ex12_30_m2": "same maximum (log likelihood -481.8246452, within 5e-10); alpha1 = -0.00449 is close to "
                   "zero, so an absolute difference of 5e-7 is 1.1e-4 relative",
-    "ex12_35_hk_garch": "Stata's standard errors are off: same maximum (log likelihood 1044.13033; "
-                        "estimates within 1e-4), but Stata's numerical Hessian of this flat likelihood "
-                        "(omega is 3.5e-5) gives standard errors up to 25% larger, and different ones "
-                        "after one more Newton-Raphson run from its own estimate (alpha1 .0954, then "
-                        ".0909); sp.garch's (.0762) are those of a finite-difference Hessian at Stata's "
-                        "estimate as the step shrinks",
+    "ex12_35_hk_garch": "Stata's arch finds the same maximum (log likelihood 1044.13033; ex12_35_hk_garch_ll), but its "
+                        "standard errors are not reproducible: alpha1 .0954, .0909 after one more Newton-Raphson run "
+                        "from its own estimate, .0763 with the series in other units (times 10). The reference is the "
+                        "same likelihood in R (r/ch12.R), its exact score differentiated once: .0761",
 }
 
 # %% [markdown]

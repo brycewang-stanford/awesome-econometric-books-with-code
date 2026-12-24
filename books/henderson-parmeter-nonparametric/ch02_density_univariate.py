@@ -27,14 +27,14 @@
 # criteria are translated to NumPy and their minimisers handed to both
 # sides. `bobyqa` searches locally from the rule of thumb; the NumPy version
 # walks downhill from the rule of thumb on a grid over (0, 5·sd] and refines
-# the minimum it reaches. StatsPAI 1.48.0's `sp.kdensity(bw_method="lscv" |
+# the minimum it reaches. StatsPAI's `sp.kdensity(bw_method="lscv" |
 # "lcv")` minimises the same criteria, but not locally from the rule of
 # thumb: it gives the same bandwidth (to 2·10⁻⁶) in 13 of the 16 cases and
 # another minimum in the other 3, all Epanechnikov (shown below). Stata has no LSCV or likelihood-CV bandwidth for `kdensity`, so
 # these bandwidths are not compared; the densities at them are. StatsPAI
 # has no plug-in selector of the authors' kind.
 #
-# **Not covered:** the triweight kernel (StatsPAI 1.48.0's
+# **Not covered:** the triweight kernel (StatsPAI's
 # `sp.kdensity(kernel="triweight")` has it, but Stata's `kdensity` does not,
 # so there is no reference); the histograms (plots).
 #

@@ -122,14 +122,14 @@ ex6_3_ht2am = sp.xthtaylor(GRAV, te, id="pair", time="year", endog=["sim", "cee"
 print(pd.DataFrame({"ht1": ex6_3_ht1.params, "ht2": ex6_3_ht2.params, "ht2am": ex6_3_ht2am.params}))
 
 # %% [markdown]
-# StatsPAI's Amemiya–MaCurdy fit is the book's (`plm`, `inst.method = "am"`)
-# to every digit — for example the constant −13.9953 (se 1.13291) and `lan`
-# 0.42952 (0.23859) — while Stata's `xthtaylor, amacurdy` gives −13.9862
-# (1.13929) and 0.42311 (0.25114).
+# StatsPAI's Amemiya–MaCurdy fit is the book's (`plm`, `inst.method = "am"`):
+# the constant is −13.9953 (se 1.1329) and `lan` 0.4295 (0.2386). Stata's
+# `xthtaylor, amacurdy` gives −13.9862 (1.1393) and 0.4231 (0.2511), so this
+# fit is compared with `plm` itself ([`r/ch06.R`](r/ch06.R)).
 
 # %%
+PARITY_REF = {"ex6_3_ht2am": "r"}  # r/ch06.R
 PARITY_NOTES = {
-    "ex6_3_ht2am": "Stata's xthtaylor, amacurdy differs from plm's inst.method='am': StatsPAI "
-    "reproduces the book (plm 2.6) to all digits (_cons -13.99526, se 1.132913; lan 0.429520, "
-    "se 0.238585), Stata gives -13.98622 (1.139292) and 0.423113 (0.251144); not a StatsPAI problem",
+    "ex6_3_ht2am": "the book's own estimator, plm's inst.method = 'am'; Stata's xthtaylor, amacurdy gives other "
+    "numbers (_cons -13.98622, se 1.139292; lan 0.423113, se 0.251144)",
 }

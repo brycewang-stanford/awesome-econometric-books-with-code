@@ -217,21 +217,17 @@ print(r27.summary())
 ex14_27 = ri_mc("ex14_27", r27)
 
 # %% [markdown]
-# Two randomization p-values in Table 8 differ from Stata's by more than
-# Monte Carlo error, both for dummies (`male`, `bpl_north_america`): the
-# two-sided p-value of Stata 18's `permute` explained in
-# [ch12](ch12_local_randomization.py). With 100,000 permutations
-# P(|T\*| ≥ |T|) is 0.667 and 0.405 (StatsPAI 0.654 and 0.376); the doubled
-# one-sided p-values are 0.731 and 0.466 (Stata 0.778 and 0.442).
+# The randomization p-values of Table 8 are compared with the authors' R
+# package ([`r/ch14.R`](r/ch14.R)), because the two-sided p-value of Stata 18's
+# `permute` is another number (see [ch12](ch12_local_randomization.py)). It
+# matters for the dummies `male` and `bpl_north_america`: with 100,000
+# permutations P(|T\*| ≥ |T|) is 0.667 and 0.405, the doubled one-sided
+# p-values are 0.731 and 0.466 (Stata 0.778 and 0.442).
 
 # %%
-_why = ("Stata 18 permute (3.2.0) reports min(1, 2·min one-sided p), not rdlocrand's "
-        "P(|T*| ≥ |T|); with 100,000 permutations P(|T*| ≥ |T|) = {} and the doubled "
-        "one-sided p = {}: StatsPAI matches the first, Stata the second")
-PARITY_NOTES = {
-    "sec14_8_tab_male_rp": _why.format("0.667", "0.731"),
-    "sec14_8_tab_bpl_north_america_rp": _why.format("0.405", "0.466"),
-}
+PARITY_REF = {f"sec14_8_tab_{y}_rp": "r" for y in covariates}
+PARITY_NOTES = {k: "R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|)"
+                for k in PARITY_REF}
 for y in covariates:
     fig, ax = sp.rdplot(df, y=y, x="X", y_label=y)
     globals()[f"ex14_27_plot_{y}"] = plot(fig)

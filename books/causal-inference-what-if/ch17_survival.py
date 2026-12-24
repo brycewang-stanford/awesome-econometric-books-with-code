@@ -212,6 +212,9 @@ plt.ylabel("estimating function")
 plt.show()
 
 # %%
+# psi is not a point here: any value on the flat bottom of the estimating
+# function minimises it, so the minimum is what the two programs must share.
+PARITY_OBJECTIVE = {"ex17_5_psi": "ex17_5_obj"}
 PARITY_NOTES = {
     "ex17_5_psi": "the estimating function is a step function: it equals its minimum 0.0021517 for every "
                   "psi in [-0.051293, -0.042560]; sp.snaft reports the midpoint -0.046926, Stata's optimizer "

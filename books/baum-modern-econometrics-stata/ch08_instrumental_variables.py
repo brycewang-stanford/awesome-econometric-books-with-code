@@ -127,9 +127,10 @@ ex8_8_stats = scalars(j=gmm2.diagnostics["Hansen J statistic"], jdf=gmm2.diagnos
 # With `i.year` in the model, `ivhettest, fitsq` lines up the coefficient
 # vector (which includes the zero of the base year) with the list of
 # regressors (which does not), so from 1967 on each year dummy is multiplied
-# by the coefficient of the year before. The do-file also runs it with the
-# year dummies `_Iyear_*` of the data set, which gives the statistics
-# computed here.
+# by the coefficient of the year before. `ex8_10` is therefore compared with
+# the test written out in R ([`r/ch08.R`](r/ch08.R)). The do-file also runs
+# `ivhettest` with the year dummies `_Iyear_*` of the data set
+# (`ex8_10_dummies`), which gives the same statistics.
 #
 # The book runs `ivhettest` after two-step GMM, so the statistics use the
 # GMM residuals.
@@ -295,9 +296,10 @@ ex8_19 = scalars(**{v: cf.params[{"v_iq": "cf_iq", "v_s": "cf_s"}.get(v, v)]
 print(cf.summary())
 
 # %%
+PARITY_REF = {"ex8_10": "r"}
 PARITY_NOTES = {
-    "ex8_10": "ivhettest bug with factor variables (not StatsPAI): with i.year it multiplies each year "
-              "dummy from 1967 on by the coefficient of the year before; ex8_10_dummies is the same test "
-              "run with the data set's _Iyear_* dummies",
+    "ex8_10": "compared with R (r/ch08.R): ivhettest has a bug with factor variables, with i.year it multiplies "
+              "each year dummy from 1967 on by the coefficient of the year before; ex8_10_dummies is Stata's test "
+              "with the data set's _Iyear_* dummies",
     "ex8_19": "cfregress (Stata 19): point estimates of the two-step control function only",
 }

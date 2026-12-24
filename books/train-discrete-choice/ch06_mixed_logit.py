@@ -46,7 +46,7 @@
 # coefficient of `wk` (`Elec.mxl3`), the model adding lognormal `tod` and
 # `seas` to it (`Elec.mxl4`), and the correlated version of that model
 # with its likelihood-ratio, Wald and score tests (`Elec.mxl5`). StatsPAI
-# 1.48.0 fits the uniform coefficient (`random_dist={"wk": "uniform"}`), but
+# fits the uniform coefficient (`random_dist={"wk": "uniform"}`), but
 # SSC `mixlogit`, whose Halton draws `sp.mixlogit` reproduces, has no
 # uniform distribution, and Stata's `cmmixlogit` simulates with its own
 # draws, which give another simulated likelihood.

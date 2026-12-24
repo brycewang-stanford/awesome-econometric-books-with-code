@@ -8,9 +8,8 @@ The authors' Stata do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 195 of 209 results identical, 12 within 1e-2, 2 differ.**
-The two differences are a coefficient of the conditional logit that the data do not identify, so
-neither program can estimate it; each one is explained below. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.62.0): 203 of 211 results identical, 8 within 1e-2, none that
+differ.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -25,7 +24,7 @@ same files from `~/.cache/ahe-data`, or from `$AHE_CACHE` when it is set). The b
 programs that the do-files call are written out in the do-files or as small `.ado` files in the
 same folder (`ape_probit.ado` for `APE_probit.do`). Chapters 9 and 10 build their sample with
 [`ahe_panel.py`](ahe_panel.py), the Python twin of [`stata/ah_panel_setup.do`](stata/ah_panel_setup.do).
-Chapter 7 takes about twenty minutes (two `sp.mecloglog` fits with 12 quadrature points),
+Chapter 7 takes a few minutes (two `sp.mecloglog` fits with 12 quadrature points),
 Chapters 9 and 10 close to an hour each (`sp.panel_probit` and `sp.margins` on 64,000
 observations); the Stata runs of Chapters 9 and 10 take longer still.
 
@@ -37,9 +36,9 @@ observations); the Stata runs of Chapters 9 and 10 take longer still.
 | 3, 12 | [Health care costs: models and their evaluation](ch03_costs.py) | [ipynb](notebooks/ch03_costs.ipynb) | [do](stata/ch03.do) | 25 ✅ · 5 ⚠️ |
 | 5 | [Health and lifestyles](ch05_health_lifestyles.py) | [ipynb](notebooks/ch05_health_lifestyles.ipynb) | [do](stata/ch05.do) | 35/35 ✅ |
 | 6 | [Smoking and mortality: duration models](ch06_smoking_duration.py) | [ipynb](notebooks/ch06_smoking_duration.ipynb) | [do](stata/ch06.do) | 42/42 ✅ |
-| 7 | [Health and retirement: discrete-time hazards](ch07_retirement.py) | [ipynb](notebooks/ch07_retirement.ipynb) | [do](stata/ch07.do) | 12 ✅ · 4 ⚠️ |
+| 7 | [Health and retirement: discrete-time hazards](ch07_retirement.py) | [ipynb](notebooks/ch07_retirement.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
 | 8 | [Health and wages: panel estimators](ch08_health_wages.py) | [ipynb](notebooks/ch08_health_wages.ipynb) | [do](stata/ch08.do) | 11/11 ✅ |
-| 9 | [Static and dynamic panel probits](ch09_panel_probit.py) | [ipynb](notebooks/ch09_panel_probit.ipynb) | [do](stata/ch09.do) | 33 ✅ · 3 ⚠️ · 2 ❌ |
+| 9 | [Static and dynamic panel probits](ch09_panel_probit.py) | [ipynb](notebooks/ch09_panel_probit.ipynb) | [do](stata/ch09.do) | 37 ✅ · 3 ⚠️ |
 | 10 | [Non-response and attrition](ch10_attrition.py) | [ipynb](notebooks/ch10_attrition.ipynb) | [do](stata/ch10.do) | 25/25 ✅ |
 
 Chapters 4 (SHARE anchoring vignettes) and 11 (ECHP count data) are not covered: their data are
@@ -47,10 +46,10 @@ not published with the code (see Gaps). Chapter 1 has no code.
 
 What the differences are:
 
-- ❌ `sec9_2_clogit`, `sec9_2_clogit_bal`: `armed` is not identified in the conditional logit (the
-  one person whose `armed` changes has no health limitation while in the armed forces), so each
-  program stops at a different large negative value. Every other coefficient agrees to 1.2e-3,
-  the standard errors to 2e-6.
+- ✅ `sec9_2_clogit`, `sec9_2_clogit_bal`: `armed` is not identified in the conditional logit (the
+  one person whose `armed` changes has no health limitation while in the armed forces), so its
+  coefficient has no finite estimate. It is left out; the other coefficients and the log
+  likelihoods are compared.
 - ✅ `sec12_1_ols`, `sec12_1_poisson`, `sec12_1_logpoisson`: the mean prediction error is zero by
   construction (OLS with a constant, the Poisson score): 1e-12 to 4e-6 in Stata, 1e-12 here. It is
   compared on the scale of the RMSE.
@@ -58,10 +57,10 @@ What the differences are:
   `sec12_2_lognormal`: Stata's `glm` stops at its default convergence tolerance. With
   `ltolerance(1e-14) tolerance(1e-12)` Stata moves to `sp.glm`'s values; the test statistics
   computed from the predictions differ by up to 6e-4.
-- ⚠️ `sec7_5_xtcloglog`, `sec7_5_xtcloglog_cond` and their `_aux` rows: the quadrature rule.
-  `xtcloglog, re` uses 12 mean-variance adaptive points, `sp.mecloglog(nAGQ=12)` 12 mode-curvature
-  points; Stata's `mecloglog ..., intmethod(mcaghermite) intpoints(12)` gives StatsPAI's log
-  likelihood to 1e-10. The coefficients differ by up to 1.5e-3 (on terms near zero).
+- ✅ `sec7_5_xtcloglog`, `sec7_5_xtcloglog_cond`: Stata's rule, 12 mean-variance adaptive points,
+  is `intmethod="mvaghermite"` in `sp.mecloglog`. The Stata runs use tight tolerances. In the first
+  model `xtcloglog` still stops 1.5e-8 below the highest log likelihood, so the reference is
+  `mecloglog ..., intpoints(12)`, the same model.
 - ⚠️ `sec9_2_re12`, `sec9_2_re12_aux`, `sec9_2_re12_ape`: with Stata's default 12 quadrature
   points, `xtprobit` and `sp.panel_probit` approximate the integral differently (log likelihood
   −17660.529 against −17660.553); differences up to 7e-4. With 24 points the static models agree.
@@ -80,10 +79,10 @@ Decisions taken while porting:
 ## Not covered
 
 - Chapter 3/12: generalized gamma regressions (`gengam2`), extended estimating equations
-  (`pglm`), the two-component gamma mixture (`fmm`): StatsPAI 1.48.0 has no generalized gamma
-  regression, no EEE and no gamma components in `sp.fmm`.
-- Chapter 5: the four-equation multivariate probit (`mvprobit`) and its APEs (StatsPAI 1.48.0 has
-  only the two-equation `sp.biprobit`); the `icd9` coding of causes of death.
+  (`pglm`), the two-component gamma mixture (`fmm`): not ported yet (StatsPAI 1.62.0 has `sp.pglm`
+  and `sp.fmm(family="gamma")`).
+- Chapter 5: the four-equation multivariate probit (`mvprobit`) and its APEs, not ported yet
+  (`sp.mvprobit` in StatsPAI 1.62.0); the `icd9` coding of causes of death.
 - Chapter 6: the Cox–Snell residual plots.
 - Chapter 7: `pgmhaz8` and `hshaz` (discrete-time hazards with gamma and discrete-mixture
   heterogeneity: no StatsPAI counterpart).

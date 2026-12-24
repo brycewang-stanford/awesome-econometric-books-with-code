@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**86 ✅ · 2 ⚠️ · 2 ❌ · 13 🎲**
+**86 ✅ · 2 ⚠️ · 0 ❌ · 15 🎲**
 
 ## ch02_basics
 
@@ -160,14 +160,14 @@ relative differences over the terms of the example (constant included).
 | `ex14_1` | MCMC | 4 | 4.0e-01 |  | 100 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 2.14 (limit 3) |
 | `ex14_3_mle` | Fit | 8 | 6.4e-11 | 6.0e-12 |  | ✅ |  |
 | `ex14_3_mle_cut` | Fit | 2 | 7.1e-12 | 4.6e-12 |  | ✅ |  |
-| `ex14_3` | MCMC | 10 | 1.3e+00 |  | 100 | ❌ | posterior means: largest |Δ| / MCSE of the difference 73.68 (limit 3); Stata's bayes: ologit chain mixes poorly (efficiency 0.002 even with blocks and 50,000 draws): n_red_25 0.010 against the ML 0.085; StatsPAI's 0.103 is next to the ML fit |
+| `ex14_3` | MCMC | 10 | 2.5e-02 |  |  | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.47 (limit 3); reference: the same posterior sampled in Mata (stata/hrpa_mcmc.do); the chain of bayes: ologit does not mix (efficiency 0.002) |
 | `ex14_5_mle` | EconometricResults | 4 | 7.8e-14 | 1.4e-14 | 100 | ✅ |  |
 | `ex14_5` | MCMC | 4 | 1.5e-02 |  | 100 | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.42 (limit 3) |
 | `ex14_6_mle` | EconometricResults | 4 | 3.0e-10 | 1.3e-10 | 100 | ✅ |  |
 | `ex14_6` | MCMC | 4 | 2.3e-02 |  |  | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.48 (limit 3) |
 | `ex14_6_alpha` | MCMC | 1 | 1.8e-03 |  |  | 🎲 | posterior means: largest |Δ| / MCSE of the difference 0.61 (limit 3) |
 | `ex14_7` | MCMC | 6 | 1.6e-01 |  |  | 🎲 | posterior means: largest |Δ| / MCSE of the difference 1.96 (limit 3) |
-| `ex14_7_var` | MCMC | 1 | 3.4e+00 |  |  | ❌ | posterior means: largest |Δ| / MCSE of the difference 78.37 (limit 3); Stata's bayes: melogit chain for the variance does not converge (stays near 0.04 from any start, efficiency 0.004; ML estimate 3.25); StatsPAI's 3.30 agrees with the likelihood |
+| `ex14_7_var` | MCMC | 1 | 1.9e-02 |  |  | 🎲 | posterior means: largest |Δ| / MCSE of the difference 0.42 (limit 3); reference: the same posterior sampled in Mata (stata/hrpa_mcmc.do); the chain of bayes: melogit for the variance does not converge (stays near 0.04; ML estimate 3.24) |
 
 ## ch15_causal_inference
 

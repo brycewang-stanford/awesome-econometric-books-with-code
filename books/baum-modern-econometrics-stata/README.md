@@ -7,7 +7,7 @@ Christopher F. Baum, *An Introduction to Modern Econometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 363 of 369 results identical, 1 within 1e-2, 5 differ (each one explained; 1 of them is a bug in the user-written `ivhettest`).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 368 of 369 results identical, 1 within 1e-2, none that differ.** One result (`ex8_10`) is compared with R, because the user-written Stata command has a bug. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -39,14 +39,14 @@ shown but not compared.
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [Working with economic and financial data](ch02_data_management.py) | [ipynb](notebooks/ch02_data_management.ipynb) | [do](stata/ch02.do) | 35/35 ✅ |
-| 3 | [Organizing and handling economic data](ch03_organizing_data.py) | [ipynb](notebooks/ch03_organizing_data.ipynb) | [do](stata/ch03.do) | 31 ✅ · 1 ❌ |
+| 3 | [Organizing and handling economic data](ch03_organizing_data.py) | [ipynb](notebooks/ch03_organizing_data.ipynb) | [do](stata/ch03.do) | 32/32 ✅ |
 | 4 | [Linear regression](ch04_linear_regression.py) | [ipynb](notebooks/ch04_linear_regression.ipynb) | [do](stata/ch04.do) | 43/43 ✅ |
 | 5 | [Specifying the functional form](ch05_functional_form.py) | [ipynb](notebooks/ch05_functional_form.ipynb) | [do](stata/ch05.do) | 16/16 ✅ |
 | 6 | [Regression with non-i.i.d. errors](ch06_non_iid_errors.py) | [ipynb](notebooks/ch06_non_iid_errors.ipynb) | [do](stata/ch06.do) | 29/29 ✅ |
 | 7 | [Regression with indicator variables](ch07_indicator_variables.py) | [ipynb](notebooks/ch07_indicator_variables.ipynb) | [do](stata/ch07.do) | 50/50 ✅ |
-| 8 | [Instrumental-variables estimators](ch08_instrumental_variables.py) | [ipynb](notebooks/ch08_instrumental_variables.ipynb) | [do](stata/ch08.do) | 41 ✅ · 1 ❌ |
-| 9 | [Panel-data models](ch09_panel_data.py) | [ipynb](notebooks/ch09_panel_data.ipynb) | [do](stata/ch09.do) | 32 ✅ · 2 ❌ |
-| 10 | [Models of discrete and limited dependent variables](ch10_limited_dependent.py) | [ipynb](notebooks/ch10_limited_dependent.ipynb) | [do](stata/ch10.do) | 58 ✅ · 1 ⚠️ · 1 ❌ |
+| 8 | [Instrumental-variables estimators](ch08_instrumental_variables.py) | [ipynb](notebooks/ch08_instrumental_variables.ipynb) | [do](stata/ch08.do) | 42/42 ✅ |
+| 9 | [Panel-data models](ch09_panel_data.py) | [ipynb](notebooks/ch09_panel_data.ipynb) | [do](stata/ch09.do) | 34/34 ✅ |
+| 10 | [Models of discrete and limited dependent variables](ch10_limited_dependent.py) | [ipynb](notebooks/ch10_limited_dependent.ipynb) | [do](stata/ch10.do) | 59 ✅ · 1 ⚠️ |
 | A | [Getting data into Stata](ch11_appendix_a_reading_data.py) | [ipynb](notebooks/ch11_appendix_a_reading_data.ipynb) | [do](stata/ch11.do) | 8/8 ✅ |
 | B | [The basics of Stata programming](ch12_appendix_b_programming.py) | [ipynb](notebooks/ch12_appendix_b_programming.ipynb) | [do](stata/ch12.do) | 20/20 ✅ |
 
@@ -56,22 +56,22 @@ election data from `cpr2024.xlsx`) is at the end of Chapter 10.
 
 What the differences are:
 
-- `ex3_2b`: `bysort family_id` without a stable sort leaves the order of the
-  two parents of a family arbitrary, so Stata and pandas keep different
-  parents.
-- `ex8_10`: a bug in `ivhettest` with factor variables (not StatsPAI);
-  `ex8_10_dummies` runs the same test with explicit dummies and matches.
-- `ex9_4`: `xtreg, be` coefficients match; StatsPAI reports `nobs` = 48
-  panel means, Stata 336 observations (StatsPAI keeps 336 in
-  `model_info["n_rows"]`).
-- `ex9_10_td`: `L.fatal` and `spircons` match; system GMM with
-  `time_dummies=True` leaves out the last year (1988), `xtabond2` with
-  `i.year` the 1984 dummy, so the year coefficients and the constant are
-  normalised differently. `ex9_10` passes Stata's dummies by hand and
-  matches.
-- `ex10_28_inflate` (and `ex10_28_alpha`, ⚠️): the inflation coefficient of
-  `phylim` is not identified (it predicts the outcome perfectly), so both
-  programs stop at an arbitrary large negative number.
+- `ex10_28_alpha` (⚠️): the likelihood of the zero-inflated model is flat
+  where the inflation coefficient of `phylim` runs off to minus infinity.
+
+What is compared differently from the book's own run:
+
+- `ex3_2b`: `bysort family_id` leaves the order of the two parents of a
+  family open, so both programs sort by `parent_id` within the family.
+- `ex8_10`: `ivhettest` miscounts factor variables. The reference is the
+  same test in R ([`r/ch08.R`](r/ch08.R)); `ex8_10_dummies` runs
+  `ivhettest` with explicit dummies and gives the same number.
+- `ex9_4`: `xtreg, be` reports the 336 observations; StatsPAI's `nobs` is
+  the 48 panel means and `model_info["n_rows"]` the 336.
+- `ex9_10_td`: system GMM with `time_dummies=True` leaves out the last
+  year, so `xtabond2` is given the same dummies (1983–1987).
+- `ex10_28_inflate`: `phylim` predicts the outcome perfectly and its
+  coefficient has no finite estimate, so it is left out of the comparison.
 
 Not compared: graphs (`marginsplot`, `xtline`, `tsline`, `histogram`,
 `scatter`; the scripts draw them with matplotlib), `list`, `describe`,

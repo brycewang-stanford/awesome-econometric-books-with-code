@@ -8,10 +8,9 @@ authors' R scripts, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 134 of 140 results identical, 3
-within 1e-2, 3 differ. Each difference is explained: 2 are `sp.garch`
-stopping on the α + β = 1 boundary and 1 is `sp.factor` stopping at a worse
-local maximum.** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 137 of 140 results identical, 3
+within 1e-2, none differs; one result (`ex18_5_fa`) is checked against R's
+`factanal` instead of Stata.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -48,26 +47,15 @@ R script (`ex12_1`, `ex12_2`, ...), not the book's example numbers.
 | 11 | [Regression: advanced topics](ch11_regression_advanced.py) | [ipynb](notebooks/ch11_regression_advanced.ipynb) | [do](stata/ch11.do) | 16/16 ✅ |
 | 12 | [Time series models: basics](ch12_univariate_ts.py) | [ipynb](notebooks/ch12_univariate_ts.ipynb) | [do](stata/ch12.do) | 28 ✅ · 1 ⚠️ |
 | 13 | [Time series models: further topics](ch13_ts_models_2.py) | [ipynb](notebooks/ch13_ts_models_2.ipynb) | [do](stata/ch13.do) | 25/25 ✅ |
-| 14 | [GARCH models](ch14_garch.py) | [ipynb](notebooks/ch14_garch.ipynb) | [do](stata/ch14.do) | 9 ✅ · 2 ❌ |
+| 14 | [GARCH models](ch14_garch.py) | [ipynb](notebooks/ch14_garch.ipynb) | [do](stata/ch14.do) | 11/11 ✅ |
 | 15 | [Cointegration](ch15_cointegration.py) | [ipynb](notebooks/ch15_cointegration.ipynb) | [do](stata/ch15.do) | 7/7 ✅ |
 | 16 | [Portfolio selection](ch16_portfolios.py) | [ipynb](notebooks/ch16_portfolios.ipynb) | [do](stata/ch16.do) | 1/1 ✅ |
 | 17 | [The capital asset pricing model](ch17_capm.py) | [ipynb](notebooks/ch17_capm.ipynb) | [do](stata/ch17.do) | 9/9 ✅ |
-| 18 | [Factor models and principal components](ch18_factor_models.py) | [ipynb](notebooks/ch18_factor_models.ipynb) | [do](stata/ch18.do) | 8 ✅ · 1 ❌ |
+| 18 | [Factor models and principal components](ch18_factor_models.py) | [ipynb](notebooks/ch18_factor_models.ipynb) | [do](stata/ch18.do) | 9/9 ✅ (1 against [R](r/ch18.R)) |
 | 19 | [Risk management](ch19_risk.py) | [ipynb](notebooks/ch19_risk.ipynb) | [do](stata/ch19.do) | 4/4 ✅ |
 
 What the differences are:
 
-- ❌ `ex14_3_tbill`, `ex14_6_irates`: **StatsPAI difference** — Stata's
-  maximum has α + β > 1 (1.245, with a negative ω, for the T-bill rate;
-  1.065 for the interest-rate changes); `sp.garch`, like rugarch, enforces
-  α + β < 1 and stops on the boundary (log likelihood −224.857 against
-  −219.846, and 630.599 against 630.916) without a warning, reporting
-  standard errors of 1e-12 for α and β.
-- ❌ `ex18_5_fa`: **StatsPAI difference** — the four-factor ML factor
-  analysis of the equity funds has several local maxima with Heywood cases;
-  `sp.factor` stops at one with discrepancy 0.01211, while a better one
-  (0.00837 under the same lower bound of 0.005) exists; Stata's `factor, ml
-  protect(50)` finds it.
 - ⚠️ `ex4_1_swilk`, `ex4_2_ford`: `sp.swilk` agrees with R's
   `shapiro.test` (the book's numbers) to 1e-10; Stata's `swilk`
   approximates the coefficients differently, so W differs in the fifth
@@ -76,6 +64,20 @@ What the differences are:
   of the risk-free rate. The likelihoods have several maxima; for ARMA(1,2)
   and ARMA(2,2) `sp.arima` reaches a higher one than Stata's `arima`
   (647.689 against 647.663, 649.178 against 648.557). The other six agree.
+
+Where an option or another reference was needed:
+
+- `ex14_3_tbill`, `ex14_6_irates`: Stata's maximum has α + β > 1 (1.245,
+  with a negative ω, for the T-bill rate; 1.065 for the interest-rate
+  changes). `sp.garch`, like rugarch, enforces α + β < 1 by default, ends
+  on that boundary and warns; `constraints="positive_variance"` drops the
+  bound as Stata does, and the fits agree.
+- `ex18_5_fa`: the four-factor ML factor analysis of the equity funds has
+  several maxima. `n_starts=50` finds the best one (criterion 0.00837; one
+  start, as in the book's `factanal(X, 4)`, stops at 0.01211). There two
+  uniquenesses sit on the lower bound of 0.005 that `sp.factor` and R's
+  `factanal` share and Stata's `factor, ml` does not have, so the reference
+  is `factanal(nstart=50)` ([`r/ch18.R`](r/ch18.R)).
 
 New with StatsPAI 1.48.0: best subsets (`sp.best_subset`) and `stepAIC`
 (`sp.stepwise(criterion="aic")`) in chapter 9; `auto.arima`

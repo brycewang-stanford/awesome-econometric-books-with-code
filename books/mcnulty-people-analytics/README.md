@@ -9,9 +9,8 @@ The book's R examples, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 103 results; 86 identical, 2 within 1e-2, 13 MCMC
-posteriors within Monte Carlo error, 2 differ (both are Stata MCMC chains
-that do not mix).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 103 results; 86 identical, 2 within 1e-2, 15 MCMC
+posteriors within Monte Carlo error, none that differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -44,7 +43,7 @@ small helpers shared by the chapters (several numbers as one example).
 | 11 | [Power analysis](ch11_power.py) | [ipynb](notebooks/ch11_power.ipynb) | [do](stata/ch11.do) | 6/6 ✅ |
 | 12 | [Bayesian inference](ch12_bayesian_inference.py) | [ipynb](notebooks/ch12_bayesian_inference.ipynb) | [do](stata/ch12.do) | 1/1 ✅ |
 | 13 | [Bayesian linear regression](ch13_bayesian_linear.py) | [ipynb](notebooks/ch13_bayesian_linear.ipynb) | [do](stata/ch13.do) | 2 ✅ · 5 🎲 |
-| 14 | [Other Bayesian regression models](ch14_other_bayesian.py) | [ipynb](notebooks/ch14_other_bayesian.ipynb) | [do](stata/ch14.do) | 5 ✅ · 5 🎲 · 2 ❌ |
+| 14 | [Other Bayesian regression models](ch14_other_bayesian.py) | [ipynb](notebooks/ch14_other_bayesian.ipynb) | [do](stata/ch14.do) | 5 ✅ · 7 🎲 |
 | 15 | [Causal inference](ch15_causal_inference.py) | [ipynb](notebooks/ch15_causal_inference.ipynb) | [do](stata/ch15.do) | 3 ✅ · 3 🎲 |
 
 Chapters 1 (the importance of regression in people analytics) and 16
@@ -56,11 +55,12 @@ What the differences are:
   Stata's maximum (log likelihood −2811.3288); the inflation equation is
   flat there (the SE of `is_manager` is 1.65) and the two optimizers stop
   about 3e-4 apart on it. The count equation and α agree to 2e-5.
-- ❌ `ex14_3`, `ex14_7_var`: **Stata's MCMC chains** — `bayes: ologit`
-  mixes poorly even in blocks with 50,000 draws (efficiency 0.002), and
-  `bayes: melogit`'s random-intercept variance stays near 0.04 although
-  the ML estimate is 3.25. StatsPAI's posteriors sit next to the ML fits;
-  the other parameters of both models agree within Monte Carlo error.
+- 🎲 `ex14_3`, `ex14_7_var`: the reference is not Stata's `bayes:` prefix.
+  The chain of `bayes: ologit` does not mix even in blocks with 50,000
+  draws (efficiency 0.002), and the random-intercept variance of
+  `bayes: melogit` stays near 0.04 although the ML estimate is 3.24. The
+  do-file samples the same two posteriors in Mata
+  ([`stata/hrpa_mcmc.do`](stata/hrpa_mcmc.do)).
 - ⚠️ `ex9_6_paths`: the eight structural coefficients agree to about 3e-7
   in absolute terms; the relative gap of 1.2e-4 is on the near-zero `Eco`
   path (0.0018), at the optimisers' tolerance.
@@ -89,15 +89,15 @@ What the differences are:
 | `brm(..., family = cumulative())` | `sp.bayes_regress(..., model="ologit", cut_prior_var=1e4)` | StatsPAI's cut-point prior is on −cut1 and log(cut2 − cut1); the do-file writes the same prior with `logdensity()` |
 | `brm(...)` default priors, samples from `set.seed(123)` | N(0, 10,000) priors; NumPy subsamples (`hrpa_data.draws`) | R's sampler cannot be reproduced in Python; the posteriors differ from the book's printed ones |
 
-Not covered (no StatsPAI counterpart in StatsPAI 1.48.0): the Lipsitz
-and Pulkstenis–Robinson tests of ordinal models; profile-likelihood
-confidence intervals (Wald intervals are compared); the power of a
-logistic regression (`wp.logistic`); the Bayes-factor tests of Chapter 12
-(`ttestBF`, `correlationBF`, `contingencyTableBF`); the Bayesian
-multinomial (`categorical()`), adjacent-category (`acat()`) and Cox models
-of Chapter 14; the shared-frailty and stratified survival models fitted
-with `frailtypack::frailtyPenal` (penalised-spline baseline, in neither
-StatsPAI nor Stata). Also left out: `bayes_R2`, `loo`, the bridge-sampling
+Not ported yet, although StatsPAI 1.62.0 has them: the Lipsitz and
+Pulkstenis–Robinson tests of ordinal models (`sp.ordinal_gof`); the power
+of a logistic regression (`sp.power_logistic`); the Bayes-factor tests of
+Chapter 12 (`sp.bf_ttest`, `sp.bf_correlation`, `sp.bf_contingency`); the
+Bayesian multinomial, adjacent-category (`sp.bayes_regress(model="mlogit")`,
+`"acat"`) and Cox (`sp.bayes_cox`) models of Chapter 14. Not covered:
+profile-likelihood confidence intervals (Wald intervals are compared); the
+shared-frailty and stratified survival models fitted with
+`frailtypack::frailtyPenal` (penalised-spline baseline). Also left out: `bayes_R2`, `loo`, the bridge-sampling
 Bayes factor and posterior predictive draws of Chapter 13; the R-language
 tutorial of Chapter 2 beyond its summary numbers; the `mctest` overall
 collinearity diagnostics; the exercises; plots.

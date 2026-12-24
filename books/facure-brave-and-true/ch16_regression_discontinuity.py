@@ -40,12 +40,6 @@ import statspai as sp
 from fb_data import read
 from fbfit import scalars
 
-PARITY_NOTES = {
-    "ex16_5": "estimates identical; the nearest-neighbour standard errors follow rdrobust 4.0.0 "
-              "(R rdrobust 4.0.0 gives StatsPAI's 2.394330 and 3.682623 to 1e-11), Stata's rdrobust "
-              "11.1.1 gives 2.393801 and 3.673425",
-}
-
 # %%
 drinking = read("drinking.csv")
 print(drinking.head()[["agecell", "all", "mva", "suicide"]])
@@ -121,14 +115,18 @@ ex16_4_pct = scalars(**pct)
 # `sp.rdrobust` with `h=1` fits the same local linear regression: its
 # conventional estimate is the coefficient above. It adds the
 # nearest-neighbour standard error and the bias-corrected (robust)
-# estimate, with the pilot bandwidth `b` equal to `h`.
+# estimate, with the pilot bandwidth `b` equal to `h`. The
+# nearest-neighbour standard errors changed between rdrobust versions;
+# `rdrobust_version="4.1.1"` follows rdrobust 11.1.1, the Stata reference
+# (StatsPAI's default is "4.0.0").
 #
 # ```stata
 # rdrobust all agecell, c(0) h(1)
 # ```
 
 # %%
-rd = sp.rdrobust(rdd_df, y="all", x="agecell", c=0, h=1, manipulation_test=False)
+rd = sp.rdrobust(rdd_df, y="all", x="agecell", c=0, h=1, manipulation_test=False,
+                 rdrobust_version="4.1.1")
 print(rd.summary())
 conv = rd.model_info["conventional"]
 ex16_5 = scalars(tau_cl=conv["estimate"], se_tau_cl=conv["se"], tau_bc=rd.estimate, se_tau_rb=rd.se)

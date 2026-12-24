@@ -133,12 +133,13 @@ def synth_fit(v_method):
 
 
 reg, w_reg, v_reg = synth_fit("regression")
-ex10_2_synth_w = vec(w_reg)
+ex10_2_synth_w = vec(w_reg.round(3))      # synth reports the weights rounded to three decimals
 ex10_2_synth_v = vec(v_reg)
 ex10_2_synth_rmspe = reg.model_info["pre_treatment_rmse"]
 print(reg.detail.head(6))
 nest, w_nest, v_nest = synth_fit("nested")
-ex10_2_nested_w = vec(w_nest)
+ex10_2_nested_w = vec(w_nest.round(3))
+print(f"nested V-search: pre-1989 RMSPE {nest.model_info['pre_treatment_rmse']:.4f}")
 print("nested V-search:", nest.detail.head(6).to_dict("list"))
 
 # %% [markdown]
@@ -167,7 +168,7 @@ pre, post = np.array(YEARS) < 1989, np.array(YEARS) >= 1989
 W, cf = {}, {}
 for r_i, i in enumerate(ids):
     others = np.arange(len(ids)) != r_i
-    # Stata: synth cigsale $pred, trunit(`i') trperiod(1989) customV(`vlist')
+    # Stata: synth cigsale $pred, trunit(`i') trperiod(1989) customV(...), without the rounding
     r = sp.synth(long, outcome="cigsale", unit="State_ID", time="year", treated_unit=i,
                  treatment_time=1989, covariates=PRED, custom_v=v_reg, placebo=False)
     W[i] = r.detail.set_index("unit")["weight"].reindex(ids[others]).fillna(0.0).to_numpy(float)
@@ -178,6 +179,14 @@ mspe = np.array([np.mean(TE[i][post] ** 2) for i in range(1, 40)])
 ratio = np.array([np.mean(TE[i][post] ** 2) / np.mean(TE[i][pre] ** 2) for i in range(1, 40)])
 ex10_3_mspe = vec(mspe)
 ex10_3_ratio = vec(ratio)
+# the sum of the minimized criteria (x1 - X0 w)'V(x1 - X0 w), and the 35 states with unique weights
+Xs = X / X.std(axis=0, ddof=1)
+crit = {i: np.sum(v_reg * (Xs[ids == i][0] - W[i] @ Xs[ids != i]) ** 2) for i in ids}
+ex10_3_fit = float(sum(crit.values()))
+print("exact fits (weights not unique): states", [int(i) for i in ids if crit[i] < 1e-8])
+unique = np.array([i not in (9, 11, 20, 31) for i in range(1, 40)])
+ex10_3_mspe_unique = vec(mspe[unique])
+ex10_3_ratio_unique = vec(ratio[unique])
 ex10_3_pvalues = scalars(mspe=np.mean(mspe >= mspe[2]), ratio=np.mean(ratio >= ratio[2]))
 print(f"MSPE p-value {np.mean(mspe >= mspe[2]):.3f}; MSPE ratio p-value {np.mean(ratio >= ratio[2]):.3f}")
 
@@ -287,29 +296,27 @@ plt.show()
 
 # %% [markdown]
 # Stata's `synth` rounds the donor weights to three decimals before it
-# reports them (`e(W_weights)`) and before it builds the synthetic outcome
-# (`roundmat` in `synth.ado`), so its numbers carry that rounding. For four
-# states (9, 11, 20 and 31) the predictors lie inside the convex hull of the
-# other states' predictors: the V-weighted fit is exact and the donor
-# weights are not unique. StatsPAI's solver returns the minimum-norm
-# solution, Stata's interior-point solver another one, and their placebo
-# gaps differ.
+# reports them (`e(W_weights)`) and before it builds the synthetic outcome.
+# The weights of California are therefore compared rounded; for the placebo
+# study the do-file calls synth's own solver without the rounding
+# ([`stata/synthw.ado`](stata/synthw.ado)).
+#
+# For four states (9, 11, 20 and 31) the predictors lie inside the convex
+# hull of the other states' predictors: the V-weighted fit is exact and the
+# donor weights are not unique. StatsPAI's solver returns the minimum-norm
+# solution, Stata's interior-point solver another one. Both reach the same
+# value of the criterion (`ex10_3_fit`), and the 35 states with unique weights
+# agree, but the MSPE of those four states, and the intervals that use their
+# placebo gaps, depend on the solution taken.
 
 # %%
+_NU = ("states 9, 11, 20 and 31 are fitted exactly and have no unique donor weights (StatsPAI: the minimum-norm "
+       "solution, Stata: an interior-point one); ")
+PARITY_OBJECTIVE = {k: "ex10_3_fit" for k in ("ex10_3_mspe", "ex10_3_ratio", "ex10_4_ci_global")}
 PARITY_NOTES = {
-    "ex10_2_synth_w": "synth rounds the weights to three decimals (e(W_weights) = .356, .083, .217, .344); "
-                      "sp.synth's are 0.35568, 0.08258, 0.21747, 0.34426, within the rounding",
-    "ex10_2_nested_w": "each program runs its own nested search for V (Stata from its regression V, StatsPAI "
-                       "from several starts); the same five states get weight, within 0.0023 of each other, "
-                       "and StatsPAI also gives 6e-5 to state 23; Stata's weights are rounded to 0.001",
-    "ex10_3_mspe": "placebo fits with California's V: for states 9, 11, 20 and 31 the fit is exact and the "
-                   "weights are not unique (StatsPAI's minimum-norm solution, Stata's interior-point one); "
-                   "Stata also rounds every weight to 0.001; the MSPE p-value is the same",
-    "ex10_3_ratio": "as ex10_3_mspe: non-unique weights for four states and synth's rounding of the weights; "
-                    "the MSPE-ratio p-value is the same",
-    "ex10_4_ci_years": "the intervals invert placebo tests built from the placebo weights of ex10_3_mspe "
-                       "(non-unique for four states, rounded by synth); 22 of 26 bounds within 0.05, the "
-                       "largest gap 0.23 (1995)",
-    "ex10_4_ci_global": "built from the same placebo weights as ex10_3_mspe: [-23.02, -13.19] against "
-                        "Stata's [-22.72, -13.21]",
+    "ex10_2_nested_w": "each program runs its own search over V, which has many local optima: pre-1989 RMSPE 1.7562 "
+                       "(StatsPAI) and 1.7541 (Stata); the same five states, weights within 0.002",
+    "ex10_3_mspe": _NU + "the other 35 agree (ex10_3_mspe_unique)",
+    "ex10_3_ratio": _NU + "the other 35 agree (ex10_3_ratio_unique)",
+    "ex10_4_ci_global": _NU + "the interval inverts a placebo test that uses their gaps",
 }

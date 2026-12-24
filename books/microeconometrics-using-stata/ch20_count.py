@@ -196,6 +196,7 @@ sec20_7_zinb = Fit(pd.Series(zi.params[src_z].to_numpy(), index=names_z),
 nb0 = sp.nbreg(fe, data=er)
 sec20_7_nb_aic, sec20_7_nb_bic = nb0.model_info["aic"], nb0.model_info["bic"]
 ll_z = zi.model_info.get("log_likelihood", zi.model_info.get("ll"))
+sec20_7_zinb_ll = float(ll_z)
 k = len(zi.params)
 sec20_7_zinb_aic, sec20_7_zinb_bic = 2 * k - 2 * ll_z, k * np.log(len(er)) - 2 * ll_z
 efv = "er ~ age + C(actlim) + totchr"
@@ -230,9 +231,10 @@ for tag, kw in [("add1", dict(method="onestep")), ("add2", {}),
 print(pd.DataFrame({t: globals()[f"sec20_8_{t}"].params for t in ["add1", "add2", "mult1", "mult2"]}).round(4))
 
 # %%
+PARITY_OBJECTIVE = {"sec20_7_zinb": "sec20_7_zinb_ll"}
 PARITY_NOTES = {
-    "sec20_6_ll_default": "Stata's default start stops at a local maximum: -12,100.19; StatsPAI and Stata "
-                          "with random starts reach -11,502.69",
-    "sec20_7_zinb": "weakly identified inflation term (actlim -4.2, standard error 19): a flat ridge; the "
-                    "log likelihoods are equal (StatsPAI's 5e-7 higher), the Hessian differs along it",
+    "sec20_6_ll_default": "the reference is Stata with random starting values; the book's command stops at a local maximum "
+        "(-12,100.19)",
+    "sec20_7_zinb": "the inflation part is weakly identified (actlim -4.2, standard error 19): along a flat ridge "
+        "the log likelihood does not change, and the two programs stop at different points of it",
 }

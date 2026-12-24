@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd
 import statspai as sp
 from cm_data import read_data
-from cmfit import Fit, scalars
+from cmfit import Fit, scalars, subset
 
 q = read_data("TobinQ")
 
@@ -50,7 +50,10 @@ q = read_data("TobinQ")
 # %%
 ex2_1_pooling = sp.panel(q, "ikn ~ qn", entity="cusip", time="year", method="pooled")
 ex2_1_within = sp.panel(q, "ikn ~ qn", entity="cusip", time="year", method="fe")
-ex2_1_between = sp.panel(q, "ikn ~ qn", entity="cusip", time="year", method="be")
+between = sp.panel(q, "ikn ~ qn", entity="cusip", time="year", method="be")
+# Stata's e(N) counts the 6,580 rows, sp.panel's nobs the 188 firms of the
+# between regression; the rows are in model_info["n_rows"].
+ex2_1_between = subset(between, between.params.index, nobs=int(between.model_info["n_rows"]))
 print(ex2_1_within.summary())
 
 # %% [markdown]
@@ -123,7 +126,7 @@ SxxTot = float(((x - x.mean()) ** 2).sum())
 bW, bB = ex2_1_within.params["qn"], ex2_1_between.params["qn"]
 pondW = SxxW / SxxTot
 T, N = 35, 188
-ssr_b = float(np.sum(np.asarray(ex2_1_between.residuals(), float) ** 2))
+ssr_b = float(np.sum(np.asarray(between.residuals(), float) ** 2))
 ssr_w = float(np.sum(np.asarray(ex2_1_within.residuals(), float) ** 2))
 smxt2 = ssr_b * T / (N - 2)
 sidios2 = ssr_w / (N * (T - 1) - 1)
@@ -216,10 +219,3 @@ ex2_8_swar, ex2_8_swar_comp = re_twoways("swar")
 ex2_8_amemiya, ex2_8_amemiya_comp = re_twoways("amemiya")
 ex2_8_nerlove, ex2_8_nerlove_comp = re_twoways("nerlove")
 print(pd.DataFrame({m: globals()[f"ex2_8_{m}_comp"].params for m in ("swar", "amemiya", "nerlove")}))
-
-# %%
-PARITY_NOTES = {
-    "ex2_1_between": "N: sp.panel(method='be') reports the 188 firms (the observations of the "
-    "between regression; model_info['n_rows'] holds the 6,580 rows), xtreg, be the 6,580 rows; "
-    "coefficients and standard errors identical",
-}

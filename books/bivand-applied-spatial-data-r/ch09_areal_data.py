@@ -465,8 +465,11 @@ ex9_25_emixed_lambda = spatial(nyerr1, "lambda")
 # %% [markdown]
 # Generalised moments: the GM/2SLS lag model with instruments X, WX and
 # W²X (`sphet::spreg(model="lag", het=FALSE)`; Stata `gs2sls dvarlag()`
-# with its default `impower(2)`) and the GM error model of Kelejian and
-# Prucha (`spreg(model="error", het=FALSE)`). Each is followed by the
+# with its default `impower(2)`) and the GM error model
+# (`spreg(model="error", het=FALSE)`). For the error model `sp.sem_gmm` is by
+# default the Kelejian–Prucha (1999) estimator, `spatialreg::GMerrorsar` in
+# R (λ = 0.1939); the book's `spreg` weights the moments and gives
+# λ = 0.2162, Stata's `gs2sls` a third variant, 0.2200. Each is followed by the
 # version with Stata's conventions: `sig2n_k=False` divides σ² by n, as
 # `gs2sls` does, and `method="gs2sls"` is the Drukker–Prucha–Raciborski
 # estimator of `spregress, gs2sls errorlag()`.
@@ -515,10 +518,11 @@ PARITY_NOTES = {
                     "sp.sar_gmm divides sigma^2 by n - k, as spatialreg::stsls (the book: rho s.e. "
                     "0.16758), Stata's gs2sls by n; with sig2n_k=False (ex9_26_gmlag_n) they match",
     "ex9_26_gmlag_rho": "as ex9_26_gmlag: s.e. scaled by sqrt(n/(n-k)); ex9_26_gmlag_n (sig2n_k=False) matches",
-    "ex9_27_gmerr": "different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM, spatialreg::GMerrorsar "
-                    "(the book; StatsPAI equals it to 1e-6: lambda 0.193913); Stata's gs2sls errorlag() "
-                    "is the Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040), which "
-                    "sp.sem_gmm(method='gs2sls') reproduces in ex9_27_gs2sls",
-    "ex9_27_gmerr_lambda": "lambda 0.19391 (StatsPAI = GMerrorsar, the book) vs 0.22004 (Stata gs2sls); see "
+    "ex9_27_gmerr": "different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM and equals R's "
+                    "spatialreg::GMerrorsar (lambda 0.193913); Stata's gs2sls errorlag() is the "
+                    "Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040), which "
+                    "sp.sem_gmm(method='gs2sls') reproduces in ex9_27_gs2sls. The book's sphet::spreg is a third "
+                    "variant (lambda 0.216225), which StatsPAI does not have",
+    "ex9_27_gmerr_lambda": "lambda 0.19391 (StatsPAI = R's GMerrorsar) vs 0.22004 (Stata gs2sls); see "
                            "ex9_27_gmerr; ex9_27_gs2sls_lambda, sp.sem_gmm(method='gs2sls'), matches Stata",
 }

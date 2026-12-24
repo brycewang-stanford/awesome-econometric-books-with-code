@@ -26,12 +26,12 @@
 # | `glm(D ~ X, family = binomial)$fitted` | `sp.logit(...).predict()` | `logit`, `predict` |
 # | `boot(..., R = 999)` | `sp.bootstrap(..., indices=)` | loop over the same resamples |
 # | `treatweight(y, d, x, trim, boot)` | `sp.probit` score, `sp.ipw(..., propensity=)` on the units inside `[trim, 1 - trim]` | `probit`, weighted means |
-# | `CBPS(D ~ X, ATT = 0)`, weighted `lm` | `sp.cbps(..., variant="over")`, `sp.regress(..., weights=)` | `psweight cbpsoid ..., ate`, `regress [aw=]` |
+# | `CBPS(D ~ X, ATT = 0)`, weighted `lm` | `sp.cbps(..., variant="over", weighting_point="mle")`, `sp.regress(..., weights=)` | `psweight cbpsoid ..., ate`, `regress [aw=]` |
 # | `drgee(oformula, eformula, elink = "logit")` | `sp.g_estimation(..., propensity_model="logit")` | `drglm Y D, outcome(X) exposure(X) elink(logit)` |
 # | `matchit(D ~ X)` (nearest, no replacement), `summary` | `sp.psmatch2(..., replace=False, descending=True)`, `.pstest()` | `psmatch2 ..., noreplacement descending`, `pstest` |
 # | `Match(Y, Tr, X = ps, CommonSupport = TRUE)` | `sp.match(..., covariates=["ps"])` on the common support | `teffects nnmatch (Y ps) (D) if inrange(ps, lo, hi)` |
 # | `ctseff(y, a, x)` (npcausal) | `sp.dose_response(..., method="dr")` | — |
-# | `ci.qte(Y ~ D, x = X)` (qte) | `sp.qte(..., method="firpo_qte", trim_method="drop")` | `ivqte Y X (D)` |
+# | `ci.qte(Y ~ D, x = X)` (qte) | `sp.qte(..., method="firpo_qte", parity="stata")` | `ivqte Y X (D)` |
 #
 # **How the numbers compare with the book's.** The bootstraps use NumPy
 # resamples shared with the do-file, so their standard errors differ from the
@@ -180,10 +180,14 @@ print(f"ATE {b12:.2f} (bootstrap SE {se12:.2f}), p {2 * norm.cdf(-abs(b12 / se12
 # The over-identified CBPS for the ATE (`CBPS`' default), then a weighted
 # regression of birth weight on smoking with HC3 standard errors. The
 # coefficient is the weighted (Hájek) mean difference `sp.cbps` reports.
+# The over-identified model has no exact solution, so the estimate depends on
+# the weight matrix of the GMM objective. `weighting_point="mle"` evaluates it
+# at the logit estimate, as Stata's `psweight cbpsoid` does; the default is
+# R's (`CBPS`, the book's code), which gives −332.02.
 
 # %%
 cb = sp.cbps(lbw, y="bwt", treat="smoke", covariates=XL, estimand="ATE", variant="over",
-             n_bootstrap=0)
+             weighting_point="mle", n_bootstrap=0)
 Z = np.column_stack([np.ones(len(lbw)), lbw[XL].to_numpy()])
 ps_cb = 1 / (1 + np.exp(-Z @ np.asarray(cb.model_info["beta"])))
 lbw["w_cbps"] = np.where(lbw["smoke"] == 1, 1 / ps_cb, 1 / (1 - ps_cb))
@@ -324,13 +328,15 @@ if dr is not None:
 # A binary treatment, a critics' score above 75; Firpo's (2007) estimator
 # reweights by the logit score and compares the quantiles of the two
 # reweighted outcome distributions. Scores outside $[0.001, 0.999]$ are
-# dropped, as `ivqte` does.
+# dropped. `parity="stata"` also shifts the weights by a constant before
+# the weighted quantile, as `ivqte` does; without the shift (the default of
+# `sp.qte`, Firpo's weights) the upper quantiles move by 0.01–0.03.
 
 # %%
 games["D"] = (games["metascore"] > 75).astype(float)
 taus = [round(0.05 * i, 2) for i in range(1, 20)]
 q21 = sp.qte(games, y="sales", treatment="D", quantiles=taus, method="firpo_qte",
-             controls=["year", "userscore", "action"], trim_method="drop", n_boot=200, seed=1)
+             controls=["year", "userscore", "action"], parity="stata", n_boot=200, seed=1)
 ex4_21 = nums(**{f"q{int(round(100 * t))}": e for t, e in zip(taus, q21.effects)})
 print(pd.DataFrame({"tau": taus, "QTE": q21.effects, "se": q21.se}).round(3).to_string(index=False))
 fig, ax = plt.subplots(figsize=(6, 4))
@@ -355,18 +361,6 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex4_13": "Over-identified CBPS: StatsPAI -332.02 agrees with R CBPS (the book's code; "
-              "-332.04 with CBPS 0.23), Stata psweight cbpsoid gives -337.93. The two "
-              "programs minimise different GMM objectives for the over-identified model; the "
-              "just-identified CBPS, where the objective plays no role, is identical "
-              "(ex4_13_exact, -341.16 in both).",
-    "ex4_21": "Quantile treatment effects match to two digits or differ by 0.01-0.03 at the "
-              "upper quantiles (q60-q95). StatsPAI is the weighted quantile with normalized "
-              "inverse logit-score weights (Firpo 2007); ivqte's weights equal these plus a "
-              "constant shift of 0.0716, and R's qte::ci.qte (the book's code) gives a third "
-              "set (q70 0.98, Stata 1.00, StatsPAI 0.99). Sales are rounded to 0.01, so the "
-              "quantiles jump between neighbouring values; a weighting convention, not an "
-              "error.",
     "ex4_12": "Bootstrap SE: a few of the 999 shared resamples have a covariate that predicts "
               "treatment perfectly. Stata's probit drops that covariate and the units "
               "it predicts; StatsPAI (like R's glm in the book) keeps them with a large "

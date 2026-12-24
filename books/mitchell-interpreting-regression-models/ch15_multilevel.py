@@ -89,6 +89,7 @@ X = ["ses", "st2", "st3", "ses_st2", "ses_st3"]
 fit = mixed(d, "read", X, x_random=["ses"])
 sec15_3_mixed = order(fit, X)
 sec15_3_mixed_vc = vc(fit)
+sec15_3_mixed_ll = scalars(ll=fit.log_likelihood)
 sec15_3_mixed_test = wald(fit, ["ses_st2", "ses_st3"])
 fit = re(d, "read ~ ses * C(schtype)")
 sec15_3_re = order(fit, ["ses", "C(schtype)[T.2]", "C(schtype)[T.3]", "ses:C(schtype)[T.2]", "ses:C(schtype)[T.3]"])
@@ -130,13 +131,13 @@ sec15_5_slopes = lcs(fit, [f"ses + {c}*ses:stucomp" for c in (2, 6, 10, 14)])
 # %%
 FLAT = ("the likelihood is nearly flat in the school-level variances (var(_cons) has a "
         "standard error several times its size)")
+PARITY_OBJECTIVE = {"sec15_3_mixed_vc": "sec15_3_mixed_ll"}
 PARITY_NOTES = {
     "sec15_2_slope_vc": f"{FLAT}; both programs stop at the same log likelihood "
                         "(-17694.335370 Stata, -17694.335369 StatsPAI) with variances 0.01-0.1% apart.",
-    "sec15_3_mixed_vc": f"{FLAT}; Stata's mixed stops below the maximum (log likelihood -18136.293746, "
-                        "after a non-concave step); sp.mixed reaches -18136.293664 at the boundary where "
-                        "corr(_cons, ses) = 1, with var(_cons) = 3.91 (Stata 4.92, s.e. 74), and reports no "
-                        "standard errors there.",
+    "sec15_3_mixed_vc": f"{FLAT}; the log likelihoods agree to 1e-4 (-18136.293746 Stata, -18136.293664 "
+                        "StatsPAI). sp.mixed is on the boundary where corr(_cons, ses) = 1, with var(_cons) = 3.91 "
+                        "(Stata 4.92, s.e. 74), and reports no standard errors there.",
     "sec15_3_mixed_test": "follows sec15_3_mixed_vc: chi2 11.819 against 11.817.",
     "sec15_5_mixed_vc": f"{FLAT}; same log likelihood (-18418.816093 Stata, -18418.816091 StatsPAI), "
                         "var(_cons) 372.58 against 372.35 (s.e. 1230).",

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**99 ✅ · 1 ⚠️ · 2 ❌**
+**102 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_probability
 
@@ -38,7 +38,7 @@ relative differences over the terms of the example (constant included).
 | `sec2_11_power` | Fit | 9 | 6.4e-16 | 0 |  | ✅ |  |
 | `sec2_12_wilcoxon` | Fit | 2 | 2.0e-16 | 0 |  | ✅ |  |
 | `sec2_13_mwu` | Fit | 3 | 1.2e-16 | 0 |  | ✅ |  |
-| `sec2_14_spearman` | Fit | 2 | 1.4e-01 | 0 |  | ❌ | rho identical; the p-value is not: sp.spearman uses the t distribution (Stata 17 and earlier, and SciPy), Stata 18's spearman a four-moment beta approximation (0.00220 vs 0.00255; Stata 18 keeps the old one as r(p_tdist)) |
+| `sec2_14_spearman` | Fit | 2 | 4.4e-08 | 0 |  | ✅ |  |
 | `sec2_15_kruskal` | Fit | 2 | 7.1e-07 | 0 |  | ✅ |  |
 | `sec2_16_chi2` | Fit | 3 | 4.0e-15 | 0 |  | ✅ |  |
 | `sec2_17_shapiro` | Fit | 3 | 3.3e-07 | 0 |  | ✅ |  |
@@ -108,9 +108,9 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_loglog` | EconometricResults | 2 | 9.1e-09 | 3.7e-10 | 10000 | ✅ |  |
 | `sec5_4_controls` | EconometricResults | 4 | 1.4e-08 | 7.6e-10 | 10000 | ✅ |  |
 | `sec5_5_bins` | Fit | 1 | 0 | 0 |  | ✅ |  |
-| `sec5_5_dots` | Fit | 33 | 1.5e-02 | 0 |  | ❌ | same 33 bins at the same knots (Stata's _pctile, nq(33)), but binsreg puts a value equal to a knot in the bin above ([k1, k2)), sp.binscatter in the bin below (x <= k1): bin sizes 303, 303, 304, ... vs 304, 303, 303, ...; the means of the bins that gain or lose that row differ by up to 1.5% |
+| `sec5_5_dots` | Fit | 33 | 5.4e-15 | 0 |  | ✅ |  |
 | `sec5_5_bins_w` | Fit | 1 | 0 | 0 |  | ✅ |  |
-| `sec5_5_dots_w` | Fit | 30 | 4.6e-04 | 0 |  | ⚠️ | same 30 bins; the knot rows are assigned as in sec5_5_dots, so the conditional means differ by up to 5e-4 |
+| `sec5_5_dots_w` | Fit | 30 | 4.7e-15 | 0 |  | ✅ |  |
 | `sec5_6_boxcox` | scalar | 1 | 2.1e-08 |  |  | ✅ |  |
 | `sec5_7_spec_lnhp` | Fit | 8 | 2.0e-07 | 2.0e-07 |  | ✅ |  |
 | `sec5_7_spec_boxcox` | Fit | 8 | 1.0e-07 | 6.0e-08 |  | ✅ |  |

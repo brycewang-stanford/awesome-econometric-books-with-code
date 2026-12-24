@@ -156,7 +156,7 @@ nmiss.value_counts().sort_index()
 # ## 3.1.7 Weights and survey data
 #
 # `svyset secu [pweight=kwgtr], strata(stratum)` is `sp.svydesign(...)`.
-# StatsPAI 1.48.0 accepts zero weights (1,513 of the 18,467 respondents have
+# StatsPAI accepts zero weights (1,513 of the 18,467 respondents have
 # `kwgtr = 0`), so the design is declared on every respondent with complete
 # data. Stata's `e(N)` also counts the 34 zero-weight respondents with a
 # missing outcome or education. A point-estimate-only survey (no PSUs) is
@@ -247,8 +247,8 @@ sec3_2_lr_kids.params
 # %% [markdown]
 # ## 3.3 Measures of fit
 #
-# SPost's `fitstat` (pseudo-R²s, count R², AIC, BIC, BIC') is `sp.fitstat`
-# (StatsPAI 1.48.0); `lffit.fitstat` renames its keys as the do-file
+# SPost's `fitstat` (pseudo-R²s, count R², AIC, BIC, BIC') is `sp.fitstat`;
+# `lffit.fitstat` renames its keys as the do-file
 # exports them.
 
 # %%
@@ -291,7 +291,7 @@ summ.describe().T
 
 # %%
 PARITY_NOTES = {
-    "sec3_1_svy": "N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
-    "sec3_1_svy_wt": "N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
-    "sec3_1_svy_clwt": "N only (coefficients and SEs identical): sp.svydesign (1.48.0) keeps the zero-weight rows, N = 18,341 complete rows; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
+    "sec3_1_svy": "N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
+    "sec3_1_svy_wt": "N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
+    "sec3_1_svy_clwt": "N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
 }

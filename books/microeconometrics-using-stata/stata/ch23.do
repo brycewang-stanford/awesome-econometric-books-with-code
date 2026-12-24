@@ -26,7 +26,35 @@ pex sec23_2_lnormal
 use "$mus/mus217hrs", clear
 logit ins hstatusg hhincome educyear married
 pex sec23_3_logit
-fmm 2, nolog vce(robust): logit ins hstatusg hhincome educyear married
+* A logit mixture with one binary outcome per person is barely identified and has many
+* local maxima, so the reference is not the book's default run
+*   fmm 2, vce(robust): logit ins hstatusg hhincome educyear married
+* (log likelihood -1,991.8) but the highest of several starts: random starting values
+* (-1,882.9 for each of three seeds) and, as one extra start, the estimates of sp.fmm with
+* 50 random starts, rounded. Stata's own log likelihood decides. At the highest maximum
+* found (-1,875.4) hstatusg and the constant of class 1 run off together, so Stata
+* reports "not concave" and iterate(50) stops it
+local best .
+forvalues s = 1/3 {
+    quietly fmm 2, vce(robust) startvalues(randomid, draws(20) seed(`s')) emopts(iterate(200)): logit ins hstatusg hhincome educyear married
+    display "random starts, seed `s': " %14.6f e(ll)
+    if `best' == . | e(ll) > `best' {
+        local best = e(ll)
+        estimates store fbest
+        matrix b1 = e(b)
+    }
+}
+matrix b1[1,1] = 0
+matrix b1[1,2] = 0.15
+local j = 2
+foreach v in 44.2 0.09 -1.97 0.2 1.62 0.12 12.8 -0.67 -56.3 -4.8 {
+    local ++j
+    matrix b1[1,`j'] = `v'
+}
+quietly fmm 2, vce(robust) from(b1) iterate(50): logit ins hstatusg hhincome educyear married
+display "extra start: " %14.6f e(ll)
+if e(ll) > `best' estimates store fbest
+estimates restore fbest
 pnz sec23_3_fmmlogit
 psc sec23_3_fmmlogit_ll e(ll)
 

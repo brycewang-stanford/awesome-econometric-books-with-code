@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**103 ✅ · 13 ⚠️ · 5 ❌**
+**118 ✅ · 3 ⚠️ · 0 ❌**
 
 ## ch01_linear_regression
 
@@ -40,7 +40,7 @@ relative differences over the terms of the example (constant included).
 | `sec2_1_sparsedense` | Fit | 2 | 6.9e-15 | 0 |  | ✅ |  |
 | `sec2_2_base_test` | scalar | 1 | 1.8e-14 |  |  | ✅ |  |
 | `sec2_2_cv_base` | Fit | 6 | 4.0e-14 | 0 |  | ✅ |  |
-| `sec2_2_cv_flex` | Fit | 6 | 5.9e-01 | 0 |  | ❌ | Not a StatsPAI problem: the flexible design (246 columns) is nearly singular, and in folds 3 and 4 the training rows have rank 245, so out-of-fold OLS predictions are not identified. scikit-learn's LinearRegression (the notebook's learner) takes the minimum-norm solution, Stata's regress drops columns; the fold R2 differ (fold 3: 0.2099 against 0.1322). |
+| `sec2_2_cv_flex` | Fit | 6 | 2.4e-11 | 0 |  | ✅ | minimum-norm least squares in both (Stata: Mata, stata/mnls.ado), not regress |
 | `sec2_2_cv_rlasso` | Fit | 6 | 6.5e-16 | 0 |  | ✅ |  |
 | `sec2_3_effects` | Fit | 12 | 1.6e-06 | 4.9e-05 |  | ✅ |  |
 | `sec2_4_ols` | Fit | 3 | 2.6e-09 | 3.5e-10 |  | ✅ |  |
@@ -75,15 +75,15 @@ relative differences over the terms of the example (constant included).
 | `sec4_1_plr_rlasso_logit` | Fit | 4 | 2.0e-14 | 3.1e-15 |  | ✅ |  |
 | `sec4_1_irm_rlasso_logit` | Fit | 4 | 1.1e-12 | 2.8e-13 |  | ✅ |  |
 | `sec4_2_naive` | Fit | 1 | 2.6e-09 | 1.1e-11 |  | ✅ |  |
-| `sec4_2_ols` | Fit | 3 | 3.1e+00 | 2.2e-01 |  | ❌ | Not a StatsPAI problem: each training fold has 81 countries and 61 regressors, nearly collinear; Stata's regress drops columns that scikit-learn's LinearRegression (the notebook's learner) keeps, so the out-of-fold predictions differ (DML estimate -0.0267 against 0.0130). The rigorous lasso learner agrees. |
+| `sec4_2_ols` | Fit | 3 | 2.3e-09 | 4.6e-11 |  | ✅ |  |
 | `sec4_2_rlasso` | Fit | 3 | 3.2e-14 | 9.3e-15 |  | ✅ |  |
 | `sec4_3_lm0` | Fit | 1 | 1.3e-15 | 1.6e-14 |  | ✅ |  |
-| `sec4_3_lmC` | Fit | 1 | 1.6e-03 | 9.6e-04 |  | ⚠️ | Not a StatsPAI problem: the census controls and their county/time means are nearly collinear (789 columns, many identical up to rounding). numpy's rank tolerance and Stata's regress drop different columns, and with near (not exact) collinearity the coefficient of logfssl depends on which ones go. |
-| `sec4_3_lmM` | Fit | 1 | 6.5e-02 | 1.2e-02 |  | ❌ | Not a StatsPAI problem: the census controls and their county/time means are nearly collinear (789 columns, many identical up to rounding). numpy's rank tolerance and Stata's regress drop different columns, and with near (not exact) collinearity the coefficient of logfssl depends on which ones go. |
-| `sec4_3_lmA` | Fit | 1 | 2.7e-03 | 8.0e-03 |  | ⚠️ | Not a StatsPAI problem: the census controls and their county/time means are nearly collinear (789 columns, many identical up to rounding). numpy's rank tolerance and Stata's regress drop different columns, and with near (not exact) collinearity the coefficient of logfssl depends on which ones go. |
+| `sec4_3_lmC` | Fit | 1 | 7.4e-08 | 1.4e-08 |  | ✅ | pseudo-inverse (minimum-norm least squares) in both (Stata: Mata, stata/mnls.ado), not regress |
+| `sec4_3_lmM` | Fit | 1 | 9.9e-07 | 2.6e-09 |  | ✅ | pseudo-inverse (minimum-norm least squares) in both (Stata: Mata, stata/mnls.ado), not regress |
+| `sec4_3_lmA` | Fit | 1 | 1.5e-08 | 1.4e-08 |  | ✅ | pseudo-inverse (minimum-norm least squares) in both (Stata: Mata, stata/mnls.ado), not regress |
 | `sec4_3_dml_none` | Fit | 3 | 1.5e-15 | 1.0e-15 |  | ✅ |  |
-| `sec4_3_dml_basic` | Fit | 3 | 1.2e-02 | 4.4e-03 |  | ❌ | Not a StatsPAI problem: the census controls and their county/time means are nearly collinear (789 columns, many identical up to rounding). numpy's rank tolerance and Stata's regress drop different columns, and with near (not exact) collinearity the coefficient of logfssl depends on which ones go. Here inside each fold's least squares learner. |
-| `sec4_3_dml_all` | Fit | 3 | 1.4e-01 | 1.2e-03 |  | ❌ | Not a StatsPAI problem: the census controls and their county/time means are nearly collinear (789 columns, many identical up to rounding). numpy's rank tolerance and Stata's regress drop different columns, and with near (not exact) collinearity the coefficient of logfssl depends on which ones go. Here inside each fold's least squares learner. |
+| `sec4_3_dml_basic` | Fit | 3 | 3.1e-08 | 5.4e-09 |  | ✅ | pseudo-inverse (minimum-norm least squares) in both (Stata: Mata, stata/mnls.ado), not regress |
+| `sec4_3_dml_all` | Fit | 3 | 1.3e-06 | 3.4e-08 |  | ✅ | pseudo-inverse (minimum-norm least squares) in both (Stata: Mata, stata/mnls.ado), not regress |
 
 ## ch06_rct
 
@@ -169,12 +169,12 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec13_1_food_t1` | Fit | 2 | 5.5e-04 | 2.6e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_2_food_t1_covs` | Fit | 2 | 5.9e-04 | 1.3e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_1_nonfood_t1` | Fit | 2 | 3.9e-04 | 2.5e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_2_nonfood_t1_covs` | Fit | 2 | 2.2e-04 | 1.9e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_1_food_t2` | Fit | 2 | 3.0e-04 | 1.0e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_2_food_t2_covs` | Fit | 2 | 1.3e-03 | 9.0e-04 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_1_nonfood_t2` | Fit | 2 | 5.5e-05 | 2.7e-04 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
-| `sec13_2_nonfood_t2_covs` | Fit | 2 | 2.3e-03 | 4.3e-03 |  | ⚠️ | StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust 11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the estimate and the robust standard error by up to 0.4%. |
+| `sec13_1_food_t1` | Fit | 2 | 9.7e-14 | 5.0e-14 |  | ✅ |  |
+| `sec13_2_food_t1_covs` | Fit | 2 | 2.7e-13 | 8.9e-14 |  | ✅ |  |
+| `sec13_1_nonfood_t1` | Fit | 2 | 1.2e-12 | 2.2e-13 |  | ✅ |  |
+| `sec13_2_nonfood_t1_covs` | Fit | 2 | 9.9e-13 | 1.3e-13 |  | ✅ |  |
+| `sec13_1_food_t2` | Fit | 2 | 4.2e-13 | 2.4e-14 |  | ✅ |  |
+| `sec13_2_food_t2_covs` | Fit | 2 | 5.9e-13 | 3.0e-14 |  | ✅ |  |
+| `sec13_1_nonfood_t2` | Fit | 2 | 6.6e-13 | 5.9e-15 |  | ✅ |  |
+| `sec13_2_nonfood_t2_covs` | Fit | 2 | 5.8e-13 | 1.2e-14 |  | ✅ |  |
 

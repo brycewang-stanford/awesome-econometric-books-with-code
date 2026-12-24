@@ -119,13 +119,17 @@ ex13_10 = rd(r10)
 #
 # The windows, their counts and the binomial tests are identical: the score
 # has near-duplicate values (−0.04000061 and −0.04000000 are the same
-# 0.01-step score with float noise), and `sp.rdwinselect`, like rdlocrand,
+# 0.01-step score with float noise), and `sp.rdwinselect`, like Stata's,
 # takes whole runs of tied values. The balance p-values are not: each is the
-# smallest of five randomization p-values. StatsPAI computes
-# P(|T*| ≥ |T|); Stata's `rdwinselect` reads `permute`'s two-sided p-value,
-# which Stata 18 computes as 2·min(one-sided) (see
-# [ch12](ch12_local_randomization.py)). With binary and skewed covariates the
-# two differ by more than Monte Carlo error.
+# smallest of five randomization p-values. StatsPAI computes P(|T\*| ≥ |T|),
+# rdlocrand's definition; Stata's `rdwinselect` reads `permute`'s two-sided
+# p-value, which Stata 18 computes as 2·min(one-sided) (see
+# [ch12](ch12_local_randomization.py)), and with binary and skewed covariates
+# that is another number. The balance p-values and the recommended window are
+# therefore compared with the authors' R package ([`r/ch13.R`](r/ch13.R)). R's
+# `rdwinselect` (rdlocrand 2.0) splits the near-duplicate scores and forms
+# other windows, so the R script runs `rdrandinf` in Stata's windows and then
+# applies `rdwinselect`'s rule. It recommends 0.130, like the book.
 
 # %%
 w11 = sp.rdwinselect(df, x="X1", covs=covariates, seed=666)
@@ -206,7 +210,10 @@ for y in covariates:
                  "diff. in means": lr.estimate, "randomization p": lr.pvalue})
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 
+PARITY_REF = {k: "r" for k in [f"ex13_11_bal{j}" for j in range(1, 11)] + ["ex13_11_w"]}
 PARITY_NOTES = {
-    **{f"ex13_11_bal{j}": "randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12); window 2: StatsPAI 0.447 (icfes_urm), Stata 0.188" if j == 2 else "randomization p-value: windows and counts identical; StatsPAI takes P(|T*| >= |T|), Stata's rdwinselect reads permute's r(p_twosided) = 2*min(one-sided) (Stata 18, see ch12)" for j in range(1, 11)},
-    "ex13_11_w": "the recommended window is the last before a balance p-value below 0.15: window 7 has StatsPAI p = 0.116, Stata 0.162 (the p-value definition above and Monte Carlo), so StatsPAI recommends 0.130 and Stata 0.240",
+    **{k: "R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|)"
+       for k in PARITY_REF},
+    "ex13_11_w": "R rdlocrand's p-values with rdwinselect's rule; Stata's own p-values (2·min one-sided) "
+                 "lead to 0.240, the book reports 0.130",
 }

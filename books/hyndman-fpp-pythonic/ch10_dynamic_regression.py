@@ -118,6 +118,9 @@ pd.DataFrame({"deterministic": det.forecast(20, exog=(len(ay) + np.arange(1, 21.
 #
 # Log monthly turnover 2004–2018 with K = 1, …, 6 Fourier pairs and
 # non-seasonal ARIMA errors chosen by AICc (all with d = 1 and a drift).
+# For K = 3 Stata's `arima` from its own start stops at a lower local maximum
+# (log likelihood 408.44 against 412.36), so the do-file also starts it from
+# 20 random points ([`arimams.ado`](stata/arimams.ado)) and keeps the best.
 
 # %%
 retail = fp_data.read("aus_retail", parse_dates=["Month"])
@@ -163,11 +166,3 @@ ax.plot(future, fc["forecast"])
 ax.fill_between(future, fc["lower"], fc["upper"], alpha=0.3)
 ax.set(title="Forecast quotes with future advertising set to 8", ylabel="Quotes")
 plt.show()
-
-# %%
-PARITY_NOTES = {
-    "sec10_5_cafe_k3": "Fourier K = 3 with ARIMA(2,1,4) errors: Stata's arima stops at a local maximum "
-                       "(log L 408.44 against StatsPAI's 412.36; one MA standard error is 0, a singular "
-                       "Hessian). K = 1, 2, 4, 5, 6 agree.",
-    "sec10_5_cafe_k3_ic": "The same local maximum of Stata's fit (see sec10_5_cafe_k3).",
-}

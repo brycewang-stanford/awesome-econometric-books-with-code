@@ -51,12 +51,8 @@ from ahe_panel import XV, XVARD, XVARW, ape, factor_formula, panel
 
 XVARM = XV + ["mlninc"]
 PARITY_NOTES = {
-    "sec9_2_clogit": "armed is not identified: in the people whose limitation changes, armed = 1 only with "
-                     "y = 0, so its coefficient runs off to minus infinity and each program stops somewhere "
-                     "(-18.27, SE 8574 in Stata; -27.17, SE 7.4e5 here, without a warning). Every other "
-                     "coefficient agrees to 1.2e-3 (age2) or better, the SEs to 2e-6",
-    "sec9_2_clogit_bal": "the same non-identified armed coefficient on the balanced panel (-18.25 in Stata, "
-                         "-24.17 here); the other coefficients agree to 3e-4, the SEs to 2e-6",
+    "sec9_2_clogit": "without armed, whose coefficient is not identified (minus infinity)",
+    "sec9_2_clogit_bal": "without armed, whose coefficient is not identified (minus infinity)",
 }
 RE12 = ("12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the "
         "integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 "
@@ -149,16 +145,28 @@ print(pd.DataFrame({k: globals()[f"sec9_2_{k}_aux"].params
 
 # %% [markdown]
 # The conditional logit uses only the people whose health limitation changes over the panel;
-# time-invariant regressors drop out.
+# time-invariant regressors drop out. `armed` has no finite estimate: in the people whose
+# limitation changes, `armed` = 1 only with `y` = 0, so its coefficient runs off to minus
+# infinity and each program stops it somewhere (near −18 in Stata, −27 here, without a warning).
+# It is left out of the comparison; the other coefficients and the log likelihood are identified.
 
 # %%
 
 s = d[d["insampm"] == 1]
 # Stata omits the regressors with no within-person variance (male, deghdeg, hndalev, ocse, nonwhite)
 within = lambda data: [v for v in XV if (data.groupby("pid")[v].nunique() > 1).any()]
-sec9_2_clogit = sp.clogit("y ~ " + " + ".join(within(s)), s, group="pid")
-sec9_2_clogit_bal = sp.clogit("y ~ " + " + ".join(within(bal)), bal, group="pid")
-sec9_2_clogit
+r = sp.clogit("y ~ " + " + ".join(within(s)), s, group="pid")
+print(r.summary())
+
+
+def identified(r):
+    """Every coefficient but that of armed."""
+    return Fit(r.params.drop("armed"), r.std_errors.drop("armed"), int(r.nobs))
+
+
+sec9_2_clogit, sec9_2_clogit_ll = identified(r), r.model_info["ll"]
+r = sp.clogit("y ~ " + " + ".join(within(bal)), bal, group="pid")
+sec9_2_clogit_bal, sec9_2_clogit_bal_ll = identified(r), r.model_info["ll"]
 
 # %% [markdown]
 # ## Section 9.4 — Dynamic models

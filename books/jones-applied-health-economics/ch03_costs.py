@@ -41,9 +41,9 @@
 #
 # **Not covered.** The generalized gamma regressions (`gengam2`, homo- and
 # heteroskedastic), the extended estimating equations (`pglm`) and the
-# two-component finite mixture of gamma regressions (`fmm …, mixtureof(gamma)`):
-# StatsPAI has no generalized gamma, no EEE and no gamma components in
-# `sp.fmm` (StatsPAI 1.48.0). The descriptive `tab posexp` and `describe` are
+# two-component finite mixture of gamma regressions (`fmm …, mixtureof(gamma)`)
+# are not ported yet (StatsPAI 1.62.0 has `sp.survreg(dist="ggamma")`,
+# `sp.pglm` and `sp.fmm(family="gamma")`). The descriptive `tab posexp` and `describe` are
 # left out.
 #
 # Original code for these chapters: [`AHE_2ed_Ch_3&12.do`](original/AHE_2ed_Ch_3&12.do)

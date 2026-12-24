@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**76 ✅ · 5 ⚠️ · 8 ❌ · 4 🎲**
+**84 ✅ · 4 ⚠️ · 1 ❌ · 4 🎲**
 
 ## ch03_moser_voena_classical
 
@@ -42,8 +42,8 @@ relative differences over the terms of the example (constant included).
 | `ex4_1_balance` | EconometricResults | 2 | 4.7e-14 | 1.6e-15 | 7248 | ✅ |  |
 | `ex4_1_dcdh` | Fit | 40 | 4.5e-07 | 4.5e-08 |  | ✅ |  |
 | `ex4_2_cv` | Fit | 1 | 0 | 0 |  | ✅ |  |
-| `ex4_2_ife` | Fit | 1 | 5.6e-01 | 0 |  | ❌ | fect's EM is stopped by a tolerance long before the IFE problem is solved: StatsPAI's ATT is 0.190 at its default max_iter=1000 (unconverged), 0.131 when its tol=1e-4 criterion is met (2,580 iterations) and 0.036 after 20,000 iterations at tol=1e-6; Stata fect's tol(1e-4) rule stops at 0.297. The two programs measure convergence differently, so the reported estimate depends on the stopping rule |
-| `ex4_2_ife_es` | Fit | 21 | 2.6e+00 | 0 |  | ❌ | fect's EM is stopped by a tolerance long before the IFE problem is solved: StatsPAI's ATT is 0.190 at its default max_iter=1000 (unconverged), 0.131 when its tol=1e-4 criterion is met (2,580 iterations) and 0.036 after 20,000 iterations at tol=1e-6; Stata fect's tol(1e-4) rule stops at 0.297. The two programs measure convergence differently, so the reported estimate depends on the stopping rule |
+| `ex4_2_ife` | Fit | 1 | 2.9e-09 | 0 |  | ✅ |  |
+| `ex4_2_ife_es` | Fit | 21 | 4.5e-08 | 0 |  | ✅ |  |
 | `ex4_3_sc` | Fit | 1 | 1.9e-15 | 0 |  | ✅ |  |
 | `ex4_3_sc_es` | Fit | 21 | 4.1e-15 | 0 |  | ✅ |  |
 | `ex4_3_sc_demeaned` | Fit | 1 | 3.6e-08 | 0 |  | ✅ |  |
@@ -77,6 +77,7 @@ relative differences over the terms of the example (constant included).
 | `ex6_4_pretest` | Fit | 2 | 1.6e-12 | 0 |  | ✅ |  |
 | `ex6_5_weights` | Fit | 69 | 2.3e-06 | 0 |  | ✅ |  |
 | `ex6_6_sa` | Fit | 26 | 1.0e-12 | 3.5e-10 | 1565 | ✅ |  |
+| `ex6_7_cs` | Fit | 50 | 3.2e-15 | 5.0e-16 |  | ✅ |  |
 | `ex6_7_cs_1968` | Fit | 50 | 5.0e-15 | 1.4e-15 |  | ✅ |  |
 | `ex6_8_dcdh` | Fit | 27 | 2.0e-06 | 6.6e-08 |  | ✅ |  |
 | `ex6_8_tests` | Fit | 2 | 2.1e-04 | 0 |  | ⚠️ | the effects' joint p-value is 6.7e-12: in that tail a relative difference of about 3e-6 in the chi2(13) statistic (effects and standard errors match to 1e-4) moves p by 2e-4 |
@@ -85,7 +86,6 @@ relative differences over the terms of the example (constant included).
 | `ex6_8_supt_crit` | scalar | 1 | 1.3e-03 |  |  | ⚠️ | sup-t critical value simulated on both sides (sotable: Genz-Bretz draws; sp.uniform_bands: 1,000,000 Gaussian draws) |
 | `ex6_9_bjs` | Fit | 26 | 1.1e-06 | 1.2e-07 | 1471 | ✅ |  |
 | `ex6_9_pretest` | Fit | 2 | 1.6e-06 | 0 |  | ✅ |  |
-| `ex6_7_cs` |  |  |  |  |  | ❌ | missing in StatsPAI script; not computed: the book weights csdid by the yearly population stpop (each 2x2 weighted by its base year); sp.callaway_santanna(weights_period='base') has that rule but needs a balanced panel with a weight in every state-year, and 52 state-years have no divorce rate. ex6_7_cs_1968 runs both programs with the 1968 population |
 
 ## ch08_gentzkow_general_designs
 
@@ -94,13 +94,13 @@ relative differences over the terms of the example (constant included).
 | `ex8_1_dl` | Fit | 2 | 2.6e-13 | 9.9e-10 | 15629 | ✅ |  |
 | `ex8_1_weights_current` | Fit | 9 | 1.9e-08 | 0 |  | ✅ |  |
 | `ex8_1_weights_lag` | Fit | 9 | 2.8e-08 | 0 |  | ✅ |  |
-| `ex8_2_dcdh` | Fit | 9 | 3.1e-01 | 3.3e-03 |  | ❌ | the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups |
-| `ex8_2_tests` | Fit | 2 | 4.1e-03 | 0 |  | ⚠️ | p-values of the joint placebo and equal-effects tests; the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups |
-| `ex8_2_ytilde` | Fit | 5 | 8.7e-03 | 2.9e-02 |  | ❌ | the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups |
+| `ex8_2_dcdh` | Fit | 9 | 4.2e-07 | 2.5e-08 |  | ✅ |  |
+| `ex8_2_tests` | Fit | 2 | 3.2e-07 | 0 |  | ✅ |  |
+| `ex8_2_ytilde` | Fit | 5 | 5.0e-08 | 2.0e-08 |  | ✅ |  |
 | `ex8_3_path_012` | Fit | 3 | 6.2e-08 | 1.5e-08 |  | ✅ |  |
 | `ex8_3_path_012_n` | Fit | 2 | 0 | 0 |  | ✅ |  |
-| `ex8_4_normalized` | Fit | 9 | 3.1e-01 | 3.6e-03 |  | ❌ | the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups |
-| `ex8_4_tests` | Fit | 2 | 6.9e-02 | 0 |  | ❌ | p-values of the joint placebo and equal-effects tests; the panel is unbalanced; on counties observed in every election (balanced subpanel) both programs agree exactly, but with the counties that enter the panel after 1868 StatsPAI counts 3 more switchers at effects 1-3 (1122/1057/988 vs 1119/1054/984; Effect_4 and placebos 2-4 agree): a StatsPAI difference in who counts as a switcher among late-entering groups |
+| `ex8_4_normalized` | Fit | 9 | 4.3e-07 | 2.8e-08 |  | ✅ |  |
+| `ex8_4_tests` | Fit | 2 | 3.2e-07 | 0 |  | ✅ |  |
 | `ex8_5_same` | Fit | 3 | 3.5e-08 | 2.2e-08 |  | ✅ |  |
 | `ex8_5_tests` | Fit | 1 | 6.4e-08 | 0 |  | ✅ |  |
 | `ex8_6_stat` | Fit | 4 | 1.1e-02 | 3.0e-03 |  | ❌ | the stayers' mean outcome change at each previous treatment level: StatsPAI takes the cell mean; Stata regresses on a polynomial of degree 13-18 in the previous treatment (up to 45), `regress` omits near-collinear powers, and from 1888 on the fitted values are not the cell means (1888: AS 0.003831 with cell means, 0.003791 Stata). Same switchers and stayers in every period; the placebos agree to 1e-7 in absolute terms; the binary treatment of ex8_7_bin_stat agrees exactly (a Stata problem) |

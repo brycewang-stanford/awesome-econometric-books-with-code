@@ -1,7 +1,6 @@
 # Porting plan: Ramírez-Hassan, *Introduction to Bayesian Econometrics: A GUIded Toolkit using R*
 
-Status: done (2026-12-08, StatsPAI 1.47.0): 13 chapter scripts, 74 compared, 59 ✅, 1 ⚠️,
-1 ❌, 13 🎲 (see README and parity/PARITY.md). Deviations from this plan: ex1_2_eb is not
+Status: done (2026-12-25, StatsPAI 1.62.0): 13 chapter scripts, 75 compared, 60 ✅, 15 🎲 (see README and parity/PARITY.md). Deviations from this plan: ex1_2_eb is not
 compared (the empirical-Bayes marginal likelihood has no maximum, and the planned `sp.nbreg`
 fit is the wrong model); §3.2 uses the Dirichlet fitted to the bookmakers' odds; ex6_1_conj
 dropped (§6.1 is the independent prior); ex6_9 and ex8_1_mle not compared (no Stata

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**37 ✅ · 2 ⚠️ · 2 ❌**
+**41 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch03_logit
 
@@ -50,11 +50,11 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex5_1` | EconometricResults | 10 | 6.4e-02 | 1.0e+12 | 1812 | ❌ | cmmprobit simulates the probabilities (2,000 Hammersley points) and did not meet its convergence criteria (40 iterations, the likelihood only backs up); sp.mprobit integrates them numerically. The weakly identified covariance parameters carry Stata's simulation error. Not a StatsPAI difference: the coefficients agree to 6e-2 (cost, time and the constants to 3e-3), the log likelihoods to 2.5e-5; Stata's Hessian is singular where it stops (no standard error for lnl3_3), so its standard errors are not usable (cost .0919 against .1024). |
-| `ex5_1_ll` | scalar | 1 | 2.5e-05 |  |  | ✅ |  |
-| `ex5_1_cov` | Fit | 6 | 1.2e-02 | 0 |  | ❌ | the covariance of the error differences, from the covariance parameters of ex5_1: Stata's simulation error. |
-| `ex5_3_share` | Fit | 4 | 3.3e-04 | 0 |  | ⚠️ | mean predicted probabilities: Stata's simulation error (3e-4). |
-| `ex5_4_share` | Fit | 4 | 1.4e-03 | 0 |  | ⚠️ | mean predicted probabilities after the car's cost doubles, at the estimates of ex5_1: Stata's simulation error and its unconverged estimates (1.4e-3). |
+| `ex5_1` | EconometricResults | 10 | 6.4e-05 | 4.1e-05 | 1812 | ✅ |  |
+| `ex5_1_ll` | scalar | 1 | 9.2e-10 |  |  | ✅ |  |
+| `ex5_1_cov` | Fit | 6 | 2.0e-05 | 0 |  | ✅ |  |
+| `ex5_3_share` | Fit | 4 | 4.6e-07 | 0 |  | ✅ |  |
+| `ex5_4_share` | Fit | 4 | 1.7e-06 | 0 |  | ✅ |  |
 
 ## ch06_mixed_logit
 

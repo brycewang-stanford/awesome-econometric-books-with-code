@@ -59,6 +59,12 @@ program define cvr2
             quietly regress y `0' if fold != `k'
             quietly predict double ph if fold == `k'
         }
+        else if "`method'" == "mnls" {
+            unab X : `0'
+            capture drop pm
+            mnls fit pm, y(y) x(`X')
+            quietly gen double ph = pm if fold == `k'
+        }
         else {
             quietly rlasso y `0' if fold != `k', robust
             quietly predict double ph if fold == `k', xb ols
@@ -70,8 +76,13 @@ program define cvr2
     pnum `id' `args' mean `s'/5
 end
 cvr2 sec2_2_cv_base ols b*
-cvr2 sec2_2_cv_flex ols f*
-cvr2 sec2_2_cv_rlasso rlasso f*
+* f1-f246, not f*: the fold label is a variable too, and "f*" would take it in.
+* In folds 3 and 4 a column of the flexible design is collinear in the training
+* rows only, so the held-out predictions depend on the least-squares solution:
+* the notebook's learner takes the minimum-norm one (mnls.ado). regress drops
+* columns instead: "cvr2 sec2_2_cv_flex ols f1-f246" (fold 3: R2 0.115, not 0.210).
+cvr2 sec2_2_cv_flex mnls f1-f246
+cvr2 sec2_2_cv_rlasso rlasso f1-f246
 
 * 2.3 heterogeneous effects: partialling out each of columns 980-991
 import delimited using "$sim/ch02_het_design.csv", clear asdouble

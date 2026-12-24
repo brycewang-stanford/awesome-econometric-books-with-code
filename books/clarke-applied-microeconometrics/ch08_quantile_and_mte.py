@@ -106,7 +106,17 @@ plt.show()
 # ```
 
 # %%
+# A quantile regression is a linear program and need not have a unique
+# solution. Where Stata and StatsPAI stop at different solutions, the check
+# function at each program's own coefficients is compared as well (`*_obj`).
+def check_function(u, tau):
+    """Koenker and Bassett's objective, the sum of u (tau - 1[u < 0])."""
+    return float((u * (tau - (u < 0))).sum())
+
+
 ex8_1_qreg80 = sp.qreg(nsw, "re78 ~ treat", quantile=0.8)
+ex8_1_qreg80_obj = check_function(nsw.re78 - ex8_1_qreg80.params["Intercept"]
+                                  - ex8_1_qreg80.params["treat"] * nsw.treat, 0.8)
 nsw2 = nsw.sort_values(["treat", "re78"], kind="stable").iloc[1:]
 for p in (25, 50, 70):
     globals()[f"ex8_1_qreg{p}"] = sp.qreg(nsw2, "re78 ~ treat", quantile=p / 100)
@@ -138,12 +148,23 @@ rhs = "treat + " + " + ".join(xvars)
 sq = {t: sp.qreg(obs, f"re78 ~ {rhs}", quantile=t) for t in (0.25, 0.5, 0.75, 0.8)}
 ex8_2_sqreg = vec(np.concatenate([sq[t].params[["treat"] + xvars + ["Intercept"]].to_numpy() for t in sq]), "b")
 
-rows = []
+X_obs = obs[["treat"] + xvars].to_numpy(float)
+
+
+def qreg_objective(r, tau):
+    fit = X_obs @ r.params[["treat"] + xvars].to_numpy(float) + r.params["Intercept"]
+    return check_function(obs.re78.to_numpy(float) - fit, tau)
+
+
+ex8_2_sqreg_obj = scalars(**{f"q{int(round(100 * t))}": qreg_objective(sq[t], t) for t in sq})
+rows, obj = [], []
 for qq in range(20, 96):
     r = sp.qreg(obs, f"re78 ~ {rhs}", quantile=qq / 100)
     rows.append((qq / 100, r.params["treat"], r.std_errors["treat"]))
+    obj.append(qreg_objective(r, qq / 100))
 cqte = pd.DataFrame(rows, columns=["quantile", "qte", "se"])
 ex8_2_cqte = bse(cqte.qte, cqte.se, [f"q{int(round(t * 100))}" for t in cqte["quantile"]])
+ex8_2_cqte_obj = scalars(**{f"q{int(round(t * 100))}": v for t, v in zip(cqte["quantile"], obj)})
 fig, ax = plt.subplots(figsize=(6, 4))
 ax.plot(cqte["quantile"], cqte.qte, color="black")
 ax.plot(cqte["quantile"], cqte.qte + 1.96 * cqte.se, "k--")
@@ -166,15 +187,16 @@ for t in (25, 50, 75):
 # Firpo's unconditional QTE (`sp.qte(method="firpo_qte")`): each group's
 # quantile of earnings reweighted by the inverse of a logit propensity
 # score on the covariates. `ivqte`'s default `trim(0.001)` drops the
-# observations whose score lies outside [0.001, 0.999]; that is
-# `trim_method="drop"` (the default `"clip"` keeps them at the bounds).
+# observations whose score lies outside [0.001, 0.999] and shifts the
+# weights before it takes the weighted quantile. `parity="stata"` does the
+# same; the default of `sp.qte` is Firpo's weights without the shift.
 # ```stata
 # ivqte re78 (treat), quantiles(0.25 0.5 0.75 0.8) continuous(...) dummy(...) variance
 # ```
 
 # %%
 fq = sp.qte(obs, y="re78", treatment="treat", quantiles=[0.25, 0.5, 0.75, 0.8], method="firpo_qte",
-            controls=xvars, se="analytic", trim=0.001, trim_method="drop")
+            controls=xvars, se="analytic", trim=0.001, parity="stata")
 print(fq.summary())
 print(pd.DataFrame({"quantile": fq.quantiles, "QTE": fq.effects, "se": fq.se}))
 ex8_2_firpo = vec(np.asarray(fq.effects, float), "q")
@@ -371,14 +393,12 @@ ex8_5_prte = scalars(mte_low=cn.loc[low, "_margin"].mean(), mte_high=cn.loc[high
 print(ex8_5_prte.params)
 
 # %%
-NONUNIQUE = ("the quantile-regression linear program has more than one solution here: the check-function "
-             "objective at StatsPAI's and at Stata's coefficients is the same to 1e-6 (checked for sqreg at "
-             "0.25-0.8), and the two solvers return different vertices")
+NONUNIQUE = ("the quantile-regression linear program has more than one solution here and the two solvers return "
+             "different ones; the check function at each program's own solution is compared")
 PARITY_NOTES = {
-    "ex8_1_qreg80": NONUNIQUE + "; the book itself drops one observation so the percentiles are unique",
-    "ex8_2_sqreg": NONUNIQUE, "ex8_2_cqte": NONUNIQUE, "ex8_2_ivqte_cond75": NONUNIQUE,
-    "ex8_2_firpo": "both drop the observations whose score lies outside [0.001, 0.999] (ivqte's trim(0.001), "
-                   "sp.qte(trim_method='drop')), but the quantiles still differ: 4040, -1302, -3566, -2801 "
-                   "against Stata's 4005, -1367, -3634, -2864. ivqte shifts its inverse-probability weights "
-                   "before the weighted quantile; StatsPAI keeps the unshifted weights by design",
+    "ex8_1_qreg80": NONUNIQUE + " (ex8_1_qreg80_obj); the book itself drops one observation so the percentiles "
+                    "are unique",
+    "ex8_2_sqreg": NONUNIQUE + " (ex8_2_sqreg_obj)", "ex8_2_cqte": NONUNIQUE + " (ex8_2_cqte_obj)",
+    "ex8_2_ivqte_cond75": NONUNIQUE + " (q75 of ex8_2_sqreg_obj)",
 }
+PARITY_OBJECTIVE = {k: f"{k}_obj" for k in ("ex8_1_qreg80", "ex8_2_sqreg", "ex8_2_cqte")}

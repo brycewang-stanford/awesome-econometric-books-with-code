@@ -77,12 +77,14 @@ ex9_3 = sp.panel(traffic, f + " + C(year)", entity="state", time="year", method=
 years = fac(ex9_3, "year")
 ex9_3_test = test_dict(ex9_3.test(years))
 # Stata: xtreg ..., be
-ex9_4 = sp.panel(traffic, f, entity="state", time="year", method="be")
+be = sp.panel(traffic, f, entity="state", time="year", method="be")
+# nobs is the number of state means (48); Stata's e(N), the 336 observations behind them, is n_rows
+ex9_4 = Fit(be.params, be.std_errors, int(be.model_info["n_rows"]))
 # Stata: xtreg ..., re
 ex9_5 = sp.panel(traffic, f, entity="state", time="year", method="re")
 mi = ex9_5.model_info
 ex9_5_stats = scalars(sigma_u=mi["sigma_u"], sigma_e=mi["sigma_e"], theta=mi["theta"])
-print(sp.esttab(ex9_2, ex9_4, ex9_5, se=True))
+print(sp.esttab(ex9_2, be, ex9_5, se=True))
 
 # %%
 # Stata: hausman fix ran
@@ -124,7 +126,8 @@ print(ex9_8.params.head(3), ex9_8_test.params)
 # `i.year`, `xtabond2` drops the dummies that are collinear; which one goes
 # is a normalisation of the year effects, so the dummies are passed here as
 # regressors, without the ones Stata dropped. With `time_dummies=True`,
-# difference and system GMM give the same `L.fatal` and `spircons`
+# `sp.xtabond` leaves out the last year,
+# and difference and system GMM give the same `L.fatal` and `spircons`
 # coefficients and standard errors under another normalisation of the year
 # effects (see `ex9_10_td`).
 
@@ -160,7 +163,8 @@ sysg = sp.xtabond(traffic, "fatal", x=["spircons", "y1983", "y1985", "y1986", "y
                   iv_equation="level")
 ex9_10, ex9_10_stats = gmm_fit(sysg), gmm_stats(sysg)
 print(sysg.detail)
-# The same with time_dummies=True: StatsPAI drops the 1988 dummy, xtabond2 the 1984 one
+# The same with time_dummies=True, which leaves out the last year (1988) and not 1984: the reference is
+# xtabond2 with the dummies of 1983-1987
 ex9_10_td = gmm_fit(sp.xtabond(traffic, "fatal", x=["spircons"], id="state", time="year", lags=1,
                                twostep=True, robust=True, method="system", iv_equation="level",
                                time_dummies=True))
@@ -239,8 +243,6 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex9_4": "coefficients match; sp.panel(method='be') reports nobs = 48 (the panel means), xtreg, be e(N) = 336 observations (StatsPAI 1.48.0 keeps that number in model_info['n_rows'])",
-    "ex9_10_td": "L.fatal and spircons and their standard errors match (0.5858824, 0.0788272); the year effects are normalised differently: sp.xtabond(time_dummies=True) leaves out the last year (1988), xtabond2 with i.year the 1984 dummy, so the year coefficients and the constant differ; ex9_10 passes Stata's dummies by hand and matches",
     "ex9_7": "book: xtreg ..., cre (Stata 19); reference: the Mundlak regression with xtreg, re",
     "ex9_8": "book: xtreg ..., fe absorb(year ind_code) (Stata 19); reference: xtreg, fe with the dummies",
 }

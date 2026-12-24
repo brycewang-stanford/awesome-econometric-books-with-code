@@ -64,10 +64,31 @@ pex sec9_2_re_mundlak_bal
 preaux sec9_2_re_mundlak_bal
 
 * conditional (fixed effects) logit
-clogit y $xvars, group(pid)
-pex sec9_2_clogit
-clogit y $xvars if allwavesm==1, group(pid)
-pex sec9_2_clogit_bal
+* the coefficient of armed is not identified: in the people whose limitation changes,
+* armed = 1 only with y = 0, so it runs off to minus infinity (these runs stop near -18
+* with a standard error above 8,000). pexnot exports every other coefficient, and the log
+* likelihood is compared too
+capture program drop pexnot
+program define pexnot
+    args id skip
+    tempname b V
+    matrix `b' = e(b)
+    matrix `V' = e(V)
+    local names : colnames `b'
+    forvalues j = 1/`=colsof(`b')' {
+        local nm : word `j' of `names'
+        if "`nm'" == "`skip'" | `V'[`j', `j'] == 0 continue
+        file write pfile "`id',`nm'," %21.0g (`b'[1, `j']) "," %21.0g (sqrt(`V'[`j', `j'])) _n
+    }
+    file write pfile "`id',_N," %21.0g (e(N)) "," _n
+end
+local tight tolerance(1e-10) ltolerance(1e-13) nrtolerance(1e-10)
+clogit y $xvars, group(pid) `tight'
+pexnot sec9_2_clogit armed
+psc sec9_2_clogit_ll e(ll)
+clogit y $xvars if allwavesm==1, group(pid) `tight'
+pexnot sec9_2_clogit_bal armed
+psc sec9_2_clogit_bal_ll e(ll)
 
 * dynamic models
 probit y $xvard, robust cluster(pid)

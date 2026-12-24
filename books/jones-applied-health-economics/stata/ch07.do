@@ -62,11 +62,22 @@ matrix S = r(S)
 pnum sec7_5_cloglog_ic ll S[1,3] aic S[1,5] bic S[1,6]
 glm _d lhlltyes hlltyes0 shlltyes $xvars age53-age64, f(bin) l(cloglog)
 pex sec7_5_glm
-xtcloglog _d lhlltyes hlltyes0 shlltyes $xvars age53-age64, re nolog
-pex sec7_5_xtcloglog
+* the book: xtcloglog ..., re. It stops 1.5e-8 below the maximum (ll -457.4777757266 against
+* -457.4777757120), also with the tight tolerances. mecloglog fits the
+* same model with the same rule (12 mean-variance adaptive points) and reaches it; that fit is exported.
+* Neither is the book's default run: the tolerances are tightened
+local tight tolerance(1e-12) ltolerance(1e-14) nrtolerance(1e-12)
+xtcloglog _d lhlltyes hlltyes0 shlltyes $xvars age53-age64, re nolog `tight'
+mecloglog _d lhlltyes hlltyes0 shlltyes $xvars age53-age64 || pid:, intpoints(12) nolog `tight'
+foreach v in lhlltyes hlltyes0 shlltyes $xvars age53 age54 age55 age56 age57 age58 age59 age60 age61 age62 age63 age64 _cons {
+    file write pfile "sec7_5_xtcloglog,`v'," %21.0g (_b[`v']) "," %21.0g (_se[`v']) _n
+}
+file write pfile "sec7_5_xtcloglog,_N," %21.0g (e(N)) "," _n
 estat ic
 matrix S = r(S)
-pnum sec7_5_xtcloglog_aux ll S[1,3] aic S[1,5] bic S[1,6] lnsig2u _b[/lnsig2u] lnsig2u_se _se[/lnsig2u]
+local v2 = _b[/var(_cons[pid])]
+local v2se = _se[/var(_cons[pid])]
+pnum sec7_5_xtcloglog_aux ll S[1,3] aic S[1,5] bic S[1,6] lnsig2u ln(`v2') lnsig2u_se `v2se'/`v2'
 
 * conditional on no health limitation at wave 1
 drop if hlltyes0 == 1
@@ -75,7 +86,7 @@ pex sec7_5_cloglog_cond
 estat ic
 matrix S = r(S)
 pnum sec7_5_cloglog_cond_ic ll S[1,3] aic S[1,5] bic S[1,6]
-xtcloglog _d lhlltyes shlltyes $xvars age53-age64, re nolog
+xtcloglog _d lhlltyes shlltyes $xvars age53-age64, re nolog `tight'
 pex sec7_5_xtcloglog_cond
 estat ic
 matrix S = r(S)

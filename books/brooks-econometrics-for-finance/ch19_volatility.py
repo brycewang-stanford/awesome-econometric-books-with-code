@@ -113,9 +113,10 @@ plt.show()
 # %%
 PARITY_NOTES = {
     "sec19_2_egarch": "estimates and log likelihood agree (1e-5); the robust standard error of the mean differs "
-                      "by 1%: the EGARCH likelihood has a kink in |z|, and the numerical Hessians differ "
-                      "(Stata's own robust SE of the mean moves from 0.00533 to 0.00562 when it recomputes "
-                      "the VCE at its final estimates); the OPG matrices agree to 1e-6",
+                      "by 1% (.00539 against .00533): the EGARCH likelihood has a kink in |z|, which Stata's "
+                      "numerical Hessian steps across (its own robust SE of the mean moves from 0.00533 to 0.00562 "
+                      "when it recomputes the VCE at its final estimates); StatsPAI holds the sign of each shock "
+                      "fixed, and hessian='numeric' gives .00539 too. The OPG matrices agree to 1e-6",
     "sec19_2_gjr": "estimates agree (1e-5); robust standard errors 4e-4 apart: numerical Hessians of a "
                    "likelihood with a kink (the threshold term)",
 }

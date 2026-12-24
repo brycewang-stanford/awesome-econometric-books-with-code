@@ -61,7 +61,9 @@ PARITY_NOTES = {
                     "to 1.8e-3 (variance constant .001819 against .001822). The standard errors of mu and of "
                     "the variance constant differ by up to 18% (StatsPAI .0155 and .0035, Stata .0190 and "
                     ".0040; Stata at StatsPAI's estimates .0182 and .0039): the |z| term puts kinks in the "
-                    "likelihood near mu, and the numerical Hessian depends on the difference step.",
+                    "likelihood near mu. Stata's numerical Hessian steps across them, so it depends on the step; "
+                    "StatsPAI differentiates with the sign of each shock held fixed (hessian='numeric', a central "
+                    "difference with a small step, gives the same .0155)",
 }
 
 # %% [markdown]

@@ -135,23 +135,10 @@ forvalues s = 1(50)`nwin' {
         quietly replace t = _n
         quietly tsset t
         quietly tsappend, add(1)
-        * the likelihood often has two maxima; keep the best of the default
-        * start and a 3 x 3 grid of starting values for (phi, theta)
-        quietly arima l`v', arima(1,1,1) noconstant $tight
-        local best = e(ll)
-        matrix bb = e(b)
-        quietly summarize D.l`v'
-        local s0 = r(sd)
-        foreach a in -0.7 0 0.7 {
-            foreach m in -0.7 0 0.7 {
-                capture quietly arima l`v', arima(1,1,1) noconstant $tight from(`a' `m' `s0', copy)
-                if _rc == 0 & e(converged) == 1 & e(ll) > `best' + 1e-9 {
-                    local best = e(ll)
-                    matrix bb = e(b)
-                }
-            }
-        }
-        quietly arima l`v', arima(1,1,1) noconstant $tight from(bb, copy)
+        * the book's model is arima l`v', arima(1,1,1) noconstant; from its own
+        * start arima often stops at a lower local maximum, so arimams.ado also
+        * starts it from 40 random points and keeps the highest likelihood
+        arimams l`v', spec(arima(1,1,1) noconstant) starts(40) fit($tight)
         display "ll `v'_`s' = " %20.10f e(ll)
         quietly predict double yf, y
         local re = (yf[261] - l`v'[260]) * 100

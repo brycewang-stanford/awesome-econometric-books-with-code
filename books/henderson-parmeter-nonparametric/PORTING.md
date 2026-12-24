@@ -1,9 +1,8 @@
 # Porting plan: Henderson & Parmeter, *Applied Nonparametric Econometrics* (Cambridge, 2015)
 
-**Status: done (2026-12-08).** 7 scripts (ch01, ch02, ch04, ch05, ch08,
-ch09, ch10), 68 results checked against Stata 18: 66 ✅, 0 ⚠️, 2 ❌ (the
-CES fit, where neither `sp.nls` nor `nl` reaches the minimum), 0 🎲.
-StatsPAI 1.47.0. Where the work differs from the plan below:
+**Status: done (2026-12-25, StatsPAI 1.62.0).** 7 scripts (ch01, ch02, ch04,
+ch05, ch08, ch09, ch10), 69 results checked against Stata 18: 68 ✅, 1 ⚠️
+(the CES fit). Where the work differs from the plan below:
 
 - No ch06 or ch11 script: Chapter 6 is tests only, and the authors' Chapter
   11 code fits no parametric panel model, so neither has a checkable

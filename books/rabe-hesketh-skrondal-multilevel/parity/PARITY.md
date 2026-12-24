@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**242 ✅ · 20 ⚠️ · 5 ❌**
+**252 ✅ · 14 ⚠️ · 2 ❌**
 
 ## ch01_linear_regression
 
@@ -82,7 +82,7 @@ relative differences over the terms of the example (constant included).
 | `sec3_6_reml_vc` | Fit | 2 | 3.3e-06 | 2.4e-06 |  | ✅ |  |
 | `sec3_6_testparm` | Fit | 3 | 2.6e-06 | 0 |  | ✅ |  |
 | `sec3_6_lrtest` | Fit | 3 | 5.8e-11 | 0 |  | ✅ |  |
-| `sec3_7_be` | Fit | 14 | 1.4e-13 | 2.7e-14 | 3978 ≠ Stata | ❌ | estimates identical; N by convention: sp.panel(method='be') reports the number of mothers (3,978) as nobs (model_info['n_rows'] has the 8,604 births), Stata's e(N) is the number of births |
+| `sec3_7_be` | Fit | 14 | 1.4e-13 | 2.7e-14 | 8604 | ✅ |  |
 | `sec3_7_fe_robust` | Fit | 8 | 3.2e-13 | 2.7e-14 | 8604 | ✅ |  |
 | `sec3_7_fe` | Fit | 8 | 3.2e-13 | 3.1e-15 | 8604 | ✅ |  |
 | `sec3_7_hausman` | Fit | 3 | 1.6e-05 | 0 |  | ✅ |  |
@@ -242,13 +242,13 @@ relative differences over the terms of the example (constant included).
 | `sec10_5_logit_cluster` | Fit | 4 | 1.4e-04 | 2.4e-07 | 1908 | ⚠️ | the treatment coefficient is -0.00058; the relative difference 1.4e-4 is 8e-8 in absolute terms (optimizer stopping point) |
 | `sec10_6_xtlogit` | Fit | 4 | 1.4e-05 | 3.1e-05 | 1908 | ✅ |  |
 | `sec10_6_xtlogit_ll` | Fit | 1 | 8.5e-08 | 0 |  | ✅ |  |
-| `sec10_6_melogit` | Fit | 4 | 8.6e-04 | 6.9e-03 | 1908 | ⚠️ | a different quadrature rule, not a different model: sp.melogit's nAGQ=30 is Stata's intmethod(mcaghermite) (see sec10_6_melogit_mcag); with the book's default mvaghermite Stata's log likelihood is -625.3856 against StatsPAI's -625.3971, and the estimates and SEs move in the third digit |
-| `sec10_6_melogit_var` | Fit | 1 | 1.2e-03 | 1.7e-03 |  | ⚠️ | a different quadrature rule, not a different model: sp.melogit's nAGQ=30 is Stata's intmethod(mcaghermite) (see sec10_6_melogit_mcag); with the book's default mvaghermite Stata's log likelihood is -625.3856 against StatsPAI's -625.3971, and the estimates and SEs move in the third digit |
-| `sec10_6_melogit_ll` | Fit | 1 | 1.8e-05 | 0 |  | ✅ |  |
-| `sec10_9_lincom` | Fit | 1 | 1.3e-04 | 2.6e-04 |  | ⚠️ | lincom after the 30-point melogit fit (see sec10_6_melogit) |
-| `sec10_8_icc` | Fit | 2 | 2.1e-04 | 0 |  | ⚠️ | follows from var(_cons) of the 30-point fit (see sec10_6_melogit) |
-| `sec10_6_melogit_mcag` | Fit | 4 | 2.8e-03 | 2.4e-03 | 1908 | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to 2.8e-3 relative |
-| `sec10_6_melogit_mcag_var` | Fit | 1 | 6.4e-04 | 3.8e-03 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to 2.8e-3 relative |
+| `sec10_6_melogit` | Fit | 4 | 2.0e-06 | 1.2e-07 | 1908 | ✅ |  |
+| `sec10_6_melogit_var` | Fit | 1 | 4.4e-07 | 7.2e-07 |  | ✅ |  |
+| `sec10_6_melogit_ll` | Fit | 1 | 3.3e-09 | 0 |  | ✅ |  |
+| `sec10_9_lincom` | Fit | 1 | 1.6e-07 | 7.2e-08 |  | ✅ |  |
+| `sec10_8_icc` | Fit | 2 | 1.5e-06 | 0 |  | ✅ |  |
+| `sec10_6_melogit_mcag` | Fit | 4 | 2.8e-03 | 2.4e-03 | 1908 | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum, also with tighter tolerances and when restarted from its own estimates (see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to 2.8e-3 relative |
+| `sec10_6_melogit_mcag_var` | Fit | 1 | 6.4e-04 | 3.8e-03 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum, also with tighter tolerances and when restarted from its own estimates (see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to 2.8e-3 relative |
 | `sec10_6_melogit_mcag_ll` | Fit | 1 | 6.3e-08 | 0 |  | ✅ |  |
 | `sec10_10_laplace` | Fit | 4 | 4.0e-05 | 1.1e-04 | 1908 | ⚠️ | same Laplace log likelihood (-627.8089); estimates differ by 4e-5 (flat likelihood, optimizer stopping points) |
 | `sec10_10_laplace_var` | Fit | 1 | 5.1e-05 | 1.6e-04 |  | ⚠️ | as sec10_10_laplace |
@@ -263,17 +263,17 @@ relative differences over the terms of the example (constant included).
 | `sec11_5_ologit` | Fit | 3 | 1.5e-08 | 3.3e-11 | 1603 | ✅ |  |
 | `sec11_5_ologit_cuts` | Fit | 3 | 5.2e-11 | 4.3e-11 |  | ✅ |  |
 | `sec11_5_lincom` | Fit | 1 | 3.2e-11 | 3.9e-11 |  | ✅ |  |
-| `sec11_6_meologit` | Fit | 3 | 3.1e-02 | 8.2e-05 | 1603 | ❌ | a different quadrature rule, not a different model: sp.meologit's nAGQ=7 is Stata's intmethod(mcaghermite) (see sec11_6_meologit_mcag); with the book's default mvaghermite Stata's log likelihood is -1701.3811 against StatsPAI's -1701.3871; the near-zero treatment coefficient (-0.058 vs -0.060, SE 0.31) shows the largest relative difference |
-| `sec11_6_meologit_cuts` | Fit | 3 | 2.7e-03 | 9.3e-04 |  | ⚠️ | a different quadrature rule, not a different model: sp.meologit's nAGQ=7 is Stata's intmethod(mcaghermite) (see sec11_6_meologit_mcag); with the book's default mvaghermite Stata's log likelihood is -1701.3811 against StatsPAI's -1701.3871; the near-zero treatment coefficient (-0.058 vs -0.060, SE 0.31) shows the largest relative difference |
-| `sec11_6_meologit_var` | Fit | 1 | 3.5e-04 | 4.3e-04 |  | ⚠️ | var(_cons) 3.7724 (SE 0.4648) vs 3.7737 (0.4650) (see sec11_6_meologit) |
-| `sec11_6_meologit_ll` | Fit | 1 | 3.5e-06 | 0 |  | ✅ |  |
-| `sec11_6_icc` | Fit | 2 | 1.6e-04 | 0 |  | ⚠️ | follows from var(_cons) (see sec11_6_meologit) |
-| `sec11_6_meologit_mcag` | Fit | 3 | 1.5e-02 | 5.3e-04 | 1603 | ❌ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
-| `sec11_6_meologit_mcag_cuts` | Fit | 3 | 1.3e-03 | 8.0e-04 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
-| `sec11_6_meologit_mcag_var` | Fit | 1 | 3.1e-04 | 2.5e-04 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
+| `sec11_6_meologit` | Fit | 3 | 9.9e-08 | 4.0e-08 | 1603 | ✅ |  |
+| `sec11_6_meologit_cuts` | Fit | 3 | 6.7e-09 | 4.2e-08 |  | ✅ |  |
+| `sec11_6_meologit_var` | Fit | 1 | 4.8e-10 | 8.1e-09 |  | ✅ |  |
+| `sec11_6_meologit_ll` | Fit | 1 | 9.4e-14 | 0 |  | ✅ |  |
+| `sec11_6_icc` | Fit | 2 | 7.2e-09 | 0 |  | ✅ |  |
+| `sec11_6_meologit_mcag` | Fit | 3 | 1.5e-02 | 5.3e-04 | 1603 | ❌ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum, also with tighter tolerances and when restarted from its own estimates (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
+| `sec11_6_meologit_mcag_cuts` | Fit | 3 | 1.3e-03 | 8.0e-04 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum, also with tighter tolerances and when restarted from its own estimates (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
+| `sec11_6_meologit_mcag_var` | Fit | 1 | 3.1e-04 | 2.5e-04 |  | ⚠️ | the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's -1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum, also with tighter tolerances and when restarted from its own estimates (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 (1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3 |
 | `sec11_6_meologit_mcag_ll` | Fit | 1 | 6.6e-09 | 0 |  | ✅ |  |
 | `sec11_7_ri_laplace_ll` | Fit | 1 | 4.8e-10 | 0 |  | ✅ |  |
-| `sec11_7_rc` | Fit | 3 | 1.2e-02 | 6.5e-02 | 1603 | ❌ | same Laplace log likelihood (-1679.30616 on both sides) and LR statistic, but the surface is non-concave near the optimum (Stata needs `difficult` and RI starting values to get there): the near-zero treatment coefficient differs by 1.2e-2 relative (0.0382 vs 0.0377) and the numerical-Hessian SEs by up to 6.5% |
+| `sec11_7_rc` | Fit | 3 | 1.2e-02 | 6.5e-02 | 1603 | ❌ | Stata stops short of the maximum: log likelihood -1679.3061552, StatsPAI -1679.3061527 (unchanged with tol=1e-12). The near-zero treatment coefficient is 0.0377 against 0.0382, the SEs are up to 6.5% apart. Restarted from its estimates with tight tolerances Stata moves to -1679.3061528 and 0.0383, but does not converge, and its numerical second derivatives become useless (SE 0.76), so there is no better reference |
 | `sec11_7_rc_ll` | Fit | 1 | 1.5e-09 | 0 |  | ✅ |  |
 | `sec11_7_lrtest` | Fit | 2 | 5.6e-08 | 0 |  | ✅ |  |
 | `sec11_10_meoprobit` | Fit | 4 | 2.7e-07 | 6.5e-08 | 990 | ✅ |  |
@@ -323,8 +323,9 @@ relative differences over the terms of the example (constant included).
 | `sec14_2_logit_year` | Fit | 10 | 4.0e-06 | 1.5e-07 | 1741 | ✅ |  |
 | `sec14_2_logit_cov` | Fit | 13 | 5.1e-06 | 1.8e-07 | 1741 | ✅ |  |
 | `sec14_2_logit_tv` | Fit | 16 | 5.1e-05 | 6.3e-06 | 1741 | ✅ |  |
-| `sec14_2_mlogit_1` | Fit | 16 | 4.0e-04 | 2.0e-05 | 1634 | ⚠️ | no one changed jobs in year 1, so the year-1 coefficient of the job-change equation goes to minus infinity (quasi-separation): Stata stops at -16.1 (SE 590), StatsPAI at -24.7 (SE 44,216); the other coefficients agree to 1e-4 |
-| `sec14_2_mlogit_2` | Fit | 16 | 5.4e-01 | 7.4e+01 | 1634 | ❌ | no one changed jobs in year 1, so the year-1 coefficient of the job-change equation goes to minus infinity (quasi-separation): Stata stops at -16.1 (SE 590), StatsPAI at -24.7 (SE 44,216); the other coefficients agree to 1e-4 |
+| `sec14_2_mlogit_1` | Fit | 16 | 4.0e-04 | 2.0e-05 | 1634 | ⚠️ | the coefficient of cit is -0.00006; the difference is 3e-8 in absolute terms |
+| `sec14_2_mlogit_2` | Fit | 15 | 2.2e-04 | 1.7e-05 | 1634 | ⚠️ | without the year-1 coefficient, which is not identified: no one changed jobs in year 1, so it goes to minus infinity |
+| `sec14_2_mlogit_ll` | Fit | 1 | 4.7e-09 | 0 |  | ✅ |  |
 | `sec14_6_cloglog_base` | Fit | 5 | 4.3e-09 | 7.1e-09 | 13854 | ✅ |  |
 | `sec14_6_cloglog_cov` | Fit | 16 | 5.9e-06 | 8.1e-06 | 13854 | ✅ |  |
 | `sec14_7_mecloglog` | Fit | 16 | 1.0e-04 | 2.9e-06 | 13854 | ⚠️ | the same maximum (log likelihood -1782.7021); the likelihood is flat in the small frailty variance, and the coefficients stop 1e-4 apart |

@@ -48,9 +48,10 @@ from affit import pca_fit, scalars, sign_fix, matrix_fit
 
 PARITY_NOTES = {
     "sec9_5_factor_bonds": "a Heywood case, a convention and not a StatsPAI problem: sp.factor bounds the uniquenesses "
-                           "below at 0.005, as R's factanal (the book's program) does, and the 5-year bond's "
-                           "uniqueness sits on that bound; Stata's factor, ml lets it go to 1e-6 (and reaches a "
-                           "slightly lower discrepancy, 0.01116 against 0.01351), which moves the other four by up to 1.4%",
+                           "below at 0.005, as R's factanal does (it gives StatsPAI's uniquenesses to 1e-6), and the "
+                           "5-year bond's uniqueness sits on that bound; Stata's factor, ml lets it go to 1e-6 (and "
+                           "reaches a slightly lower discrepancy, 0.01116 against 0.01351), which moves the other "
+                           "four by up to 1.4%",
 }
 
 # %% [markdown]

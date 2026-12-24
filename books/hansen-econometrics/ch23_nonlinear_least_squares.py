@@ -90,11 +90,37 @@ def kink(b, d):
 
 
 r = sp.nls(kink, rr, y="gdp", start=dict(b1=0.03, b2=-0.07, b3=0.28, b4=3.8, c=43.0), vce="robust")
+print("from the book's starting values: RSS", round(r.diagnostics["Residual SS"], 4))
+
+# %% [markdown]
+# The sum of squares has a kink in $c$ at every value of the debt ratio, and
+# its minimum, 3,738.26729, is at one of them (43.86066). From the book's
+# starting values both optimizers stop a little above it (StatsPAI
+# 3,738.2688, Stata 3,738.2706). For a given $c$ the model is linear, so here
+# $c$ is first profiled with least squares on a grid, in StatsPAI and in
+# Stata, and the nonlinear fit starts from the best grid point. The Stata
+# reference is therefore not the book's own `nl` command, which stays in the
+# do-file as a comment.
+
+# %%
+def profile(c):
+    d = rr.assign(u1=(rr.debt1 - c) * (rr.debt1 < c), u2=(rr.debt1 - c) * (rr.debt1 > c)).dropna(
+        subset=["gdp", "debt1", "gdp1"])
+    X = np.column_stack([d.u1, d.u2, d.gdp1, np.ones(len(d))])
+    b = np.linalg.lstsq(X, d.gdp, rcond=None)[0]
+    return ((d.gdp - X @ b) ** 2).sum(), c, b
+
+
+_, c0, _ = min((profile(i / 10) for i in range(100, 1101)), key=lambda t: t[0])
+_, c0, b0 = min((profile(c0 + i / 10_000) for i in range(-1000, 1001)), key=lambda t: t[0])
+r = sp.nls(kink, rr, y="gdp", start=dict(b1=b0[0], b2=b0[1], b3=b0[2], b4=b0[3], c=c0), vce="robust")
+sec23_8_kink_rss = r.diagnostics["Residual SS"]
 print(r.summary())
 sec23_8_kink = stata_names(r, ["b1", "c", "b2", "b3", "b4"])
 
 # %%
 PARITY_NOTES = {
-    "sec23_8_kink": "the sum of squares is not differentiable in the kink point c, and both optimizers stop "
-                    "short of the minimum (3,738.2673 on a grid): StatsPAI 3,738.2688, Stata 3,738.2706",
+    "sec23_8_kink": "the coefficients and the sum of squares agree to 1e-5; the minimum is at a kink (c equals the "
+                    "debt ratio of one year), where the derivative in c does not exist, so the numerical "
+                    "derivatives behind the robust standard errors depend on each program's step",
 }

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**117 ✅ · 0 ⚠️ · 1 ❌**
+**118 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_univariate_stationary
 
@@ -23,7 +23,7 @@ relative differences over the terms of the example (constant included).
 | `ex1_3_arma11_diag` | Fit | 3 | 8.9e-09 | 0 |  | ✅ |  |
 | `ex1_3_lrtest` | Fit | 2 | 6.5e-14 | 0 |  | ✅ |  |
 | `ex1_3_aic_grid` | Fit | 15 | 3.2e-11 | 0 |  | ✅ |  |
-| `ex1_3_aic_p3q2` | scalar | 1 | 6.1e-02 |  |  | ❌ | StatsPAI difference: Stata's maximum of the ARMA(3,2) likelihood has an MA root on the unit circle (log likelihood -44.03, MA roots 1 and -0.77); sp.arima keeps the MA part invertible and stops inside at -47.16, without a warning. The smallest AIC (ARMA(2,3)) is the same |
+| `ex1_3_aic_p3q2` | scalar | 1 | 1.9e-15 |  |  | ✅ |  |
 | `ex1_4_fc` | Fit | 10 | 3.8e-10 | 1.5e-08 |  | ✅ |  |
 
 ## ch02_var_svar

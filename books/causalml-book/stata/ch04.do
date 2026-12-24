@@ -9,7 +9,13 @@ capture program drop xfit
 program define xfit
     * xfit <newvar>, method(ols|rlasso|logit|mean) y(<var>) [x(<varlist>) cond(<if>)]
     * out-of-fold predictions over the folds in variable fold
+    * method(mnls): minimum-norm least squares (mnls.ado), for the gun data's
+    * rank-deficient designs
     syntax name(name=out), method(string) y(varname) [x(varlist) cond(string)]
+    if "`method'" == "mnls" {
+        mnls fit `out', y(`y') x(`x')
+        exit
+    }
     quietly summarize fold
     local K = r(max)
     quietly gen double `out' = .
@@ -171,12 +177,18 @@ local rest : list all - drop
 
 regress logghomr logfssl, vce(hc3)
 pest sec4_3_lm0 _b[logfssl] _se[logfssl]
-regress logghomr `base', vce(hc3)
-pest sec4_3_lmC _b[logfssl] _se[logfssl]
-regress logghomr `means', vce(hc3)
-pest sec4_3_lmM _b[logfssl] _se[logfssl]
-regress logghomr logfssl `rest', vce(hc3)
-pest sec4_3_lmA _b[logfssl] _se[logfssl]
+* The next three designs have columns that are collinear only up to rounding.
+* regress drops some of them, and the coefficient depends on which ones:
+*   regress logghomr `base', vce(hc3)            .3107689 (.0727625)
+*   regress logghomr `means', vce(hc3)           .1576122 (.0657325)
+*   regress logghomr logfssl `rest', vce(hc3)    .1788320 (.0648066)
+* The reference is the notebook's estimator instead, the pseudo-inverse.
+mnls hc3 logghomr `base'
+pest sec4_3_lmC r(b) r(se)
+mnls hc3 logghomr `means'
+pest sec4_3_lmM r(b) r(se)
+mnls hc3 logghomr logfssl `rest'
+pest sec4_3_lmA r(b) r(se)
 
 local drop logfssl
 local mcontrols : list means - drop
@@ -188,8 +200,8 @@ foreach s in none basic all {
     }
     else {
         local x = cond("`s'" == "basic", "`controls'", "`mcontrols'")
-        xfit yh, method(ols) y(logghomr) x(`x')
-        xfit dh, method(ols) y(logfssl) x(`x')
+        xfit yh, method(mnls) y(logghomr) x(`x')
+        xfit dh, method(mnls) y(logfssl) x(`x')
     }
     gen double ry = logghomr - yh
     gen double rd = logfssl - dh

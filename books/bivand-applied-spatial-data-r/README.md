@@ -15,9 +15,9 @@ with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checks
 them against Stata 18, one number at a time.
 
 **Parity with Stata (StatsPAI 1.62.0): 63 of 69 results identical, 3
-within 1e-2, 1 differs (explained: the book's GM error estimator is not
-Stata's), 2 Monte Carlo p-values within their simulation error.** Full
-report: [`parity/PARITY.md`](parity/PARITY.md).
+within 1e-2, 1 differs (explained: the default GM error estimator
+of `sp.sem_gmm` is not Stata's), 2 Monte Carlo p-values within their
+simulation error.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -53,11 +53,13 @@ left out: it would have had no example).
 What the differences are:
 
 - ❌ `ex9_27_gmerr_lambda`, ⚠️ `ex9_27_gmerr`: different estimators.
-  `sp.sem_gmm` is the Kelejian–Prucha (1999) GM estimator of the book's
-  `GMerrorsar` and equals it (λ = 0.19391, coefficients to 1e-6); Stata's
+  `sp.sem_gmm` is the Kelejian–Prucha (1999) GM estimator and equals R's
+  `spatialreg::GMerrorsar` (λ = 0.19391, coefficients to 1e-6); Stata's
   `spregress, gs2sls errorlag()` is the Drukker–Prucha–Raciborski GS2SLS
   (λ = 0.22004). `sp.sem_gmm(method="gs2sls")` is Stata's estimator and
-  matches it (`ex9_27_gs2sls`, `ex9_27_gs2sls_lambda`).
+  matches it (`ex9_27_gs2sls`, `ex9_27_gs2sls_lambda`). The book's own
+  call, `sphet::spreg(model="error", het=FALSE)`, is a third variant
+  (λ = 0.21622) that neither program has.
 - ⚠️ `ex9_26_gmlag`, `ex9_26_gmlag_rho`: estimates identical; standard
   errors larger by √(n/(n−k)) = 1.009 because `sp.sar_gmm` divides σ² by
   n − k, as the book's `stsls` does, and Stata by n. With

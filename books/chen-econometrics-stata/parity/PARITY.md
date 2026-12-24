@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**306 ✅ · 7 ⚠️ · 13 ❌**
+**308 ✅ · 7 ⚠️ · 11 ❌**
 
 ## ch02_stata_basics
 
@@ -236,7 +236,7 @@ relative differences over the terms of the example (constant included).
 | `sec12_13_mle_stats` | Fit | 5 | 2.1e-06 | 0 |  | ✅ |  |
 | `sec12_13_hausman` | Fit | 2 | 8.8e-12 | 0 |  | ✅ |  |
 | `sec12_13_xtoverid` | Fit | 2 | 2.5e-12 | 0 |  | ✅ |  |
-| `sec12_13_be` | PanelResults | 8 | 2.0e-14 | 8.5e-14 | 28 ≠ Stata | ❌ | N reported differently: xtreg, be reports the 476 observations, sp.panel the 28 provinces; coefficients and standard errors are identical |
+| `sec12_13_be` | Fit | 8 | 2.0e-14 | 8.5e-14 | 476 | ✅ |  |
 
 ## ch13_time_series
 
@@ -393,19 +393,19 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec18_1_rmspe` | scalar | 1 | 2.2e-02 |  |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_1_w` | Fit | 38 | 1.0e+00 | 0 |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_1_v` | Fit | 7 | 4.4e+01 | 0 |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ; besides, V weights predictors on different scales (Stata divides each predictor by its standard deviation, StatsPAI rescales it to unit range), so V is not comparable even at the same solution |
-| `sec18_1_bal` | Fit | 7 | 4.5e-03 | 0 |  | ⚠️ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_1_gap` | Fit | 31 | 2.8e+01 | 0 |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
+| `sec18_1_rmspe` | scalar | 1 | 2.2e-02 |  |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_1_w` | Fit | 38 | 1.0e+00 | 0 |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_1_v` | Fit | 7 | 4.4e+01 | 0 |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ; besides, V weights predictors on different scales (Stata divides each predictor by its standard deviation, StatsPAI rescales it to unit range), so V is not comparable even at the same solution |
+| `sec18_1_bal` | Fit | 7 | 4.5e-03 | 0 |  | ⚠️ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_1_gap` | Fit | 31 | 2.8e+01 | 0 |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
 | `sec18_1_sum` | Fit | 5 | 1.5e-16 | 0 |  | ✅ |  |
-| `sec18_2_fit` | Fit | 3 | 2.2e-02 | 0 |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_2_mspe` | Fit | 156 | 3.1e+01 | 0 |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_2_pval` | Fit | 48 | 5.1e-02 | 0 |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_2_loo` | Fit | 24 | 1.4e-01 | 0 |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_3_fit` | Fit | 3 | 1.4e-01 | 0 |  | ❌ | Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_3_w` | Fit | 5 |  |  |  | ❌ | 5 StatsPAI terms vs 6 Stata terms; Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
-| `sec18_3_placebo_time` | Fit | 16 |  |  |  | ❌ | 16 StatsPAI terms vs 12 Stata terms; Stata's nested V search stops at a worse local optimum (pre-1989 RMSPE 1.796 against StatsPAI's 1.756 in the main fit), so the donor weights and everything built on them differ |
+| `sec18_2_fit` | Fit | 3 | 2.2e-02 | 0 |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_2_mspe` | Fit | 156 | 3.1e+01 | 0 |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_2_pval` | Fit | 48 | 5.1e-02 | 0 |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_2_loo` | Fit | 24 | 1.4e-01 | 0 |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_3_fit` | Fit | 3 | 1.4e-01 | 0 |  | ❌ | the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_3_w` | Fit | 5 |  |  |  | ❌ | 5 StatsPAI terms vs 6 Stata terms; the nested V search has many local optima and the two programs stop at different ones (main fit: pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them differ |
+| `sec18_3_placebo_time` | Fit | 16 | 3.8e-07 | 0 |  | ✅ |  |
 
 ## ch19_regression_control
 

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise.
 
-**195 ✅ · 12 ⚠️ · 2 ❌**
+**203 ✅ · 8 ⚠️ · 0 ❌**
 
 ## ch02_health_dynamics
 
@@ -160,12 +160,12 @@ relative differences over the terms of the example (constant included).
 | `sec7_5_cloglog` | EconometricResults | 37 | 1.7e-09 | 8.5e-11 | 2510 | ✅ |  |
 | `sec7_5_cloglog_ic` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec7_5_glm` | GLMResults | 37 | 1.0e-08 | 2.3e-10 | 2510 | ✅ |  |
-| `sec7_5_xtcloglog` | Fit | 37 | 1.2e-04 | 3.1e-05 | 2510 | ⚠️ | the quadrature rule: xtcloglog, re uses 12 mean-variance adaptive points, sp.mecloglog(nAGQ=12) 12 mode-curvature points; Stata's mecloglog with intmethod(mcaghermite) intpoints(12) gives StatsPAI's numbers (log likelihood -457.4777809 in both; xtcloglog -457.4777757). The coefficients differ by up to 1.2e-4 (lHseMort -0.0102218 vs -0.0102206) |
-| `sec7_5_xtcloglog_aux` | Fit | 5 | 2.0e-04 | 0 |  | ⚠️ | the quadrature rule: xtcloglog, re uses 12 mean-variance adaptive points, sp.mecloglog(nAGQ=12) 12 mode-curvature points; Stata's mecloglog with intmethod(mcaghermite) intpoints(12) gives StatsPAI's numbers; lnsig2u -0.52987 vs -0.52977 |
+| `sec7_5_xtcloglog` | Fit | 37 | 1.0e-08 | 7.6e-07 | 2510 | ✅ |  |
+| `sec7_5_xtcloglog_aux` | Fit | 5 | 1.9e-07 | 0 |  | ✅ |  |
 | `sec7_5_cloglog_cond` | EconometricResults | 36 | 4.3e-09 | 9.7e-11 | 2328 | ✅ |  |
 | `sec7_5_cloglog_cond_ic` | Fit | 3 | 2.1e-16 | 0 |  | ✅ |  |
-| `sec7_5_xtcloglog_cond` | Fit | 36 | 1.5e-03 | 4.2e-05 | 2328 | ⚠️ | the quadrature rule: xtcloglog, re uses 12 mean-variance adaptive points, sp.mecloglog(nAGQ=12) 12 mode-curvature points; Stata's mecloglog with intmethod(mcaghermite) intpoints(12) gives StatsPAI's numbers. The log likelihood agrees to 2e-12; the largest difference is Scot, whose coefficient is near zero (0.002057 vs 0.002054) |
-| `sec7_5_xtcloglog_cond_aux` | Fit | 5 | 3.3e-04 | 0 |  | ⚠️ | the quadrature rule: xtcloglog, re uses 12 mean-variance adaptive points, sp.mecloglog(nAGQ=12) 12 mode-curvature points; Stata's mecloglog with intmethod(mcaghermite) intpoints(12) gives StatsPAI's numbers (lnsig2u -2.379139, Stata's mecloglog -2.379139, xtcloglog -2.378955; the variance is close to zero, SE of lnsig2u 4.58) |
+| `sec7_5_xtcloglog_cond` | Fit | 36 | 2.8e-07 | 4.8e-07 | 2328 | ✅ |  |
+| `sec7_5_xtcloglog_cond_aux` | Fit | 5 | 2.6e-08 | 0 |  | ✅ |  |
 
 ## ch08_health_wages
 
@@ -208,8 +208,10 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_re_mundlak_aux` | Fit | 3 | 6.5e-06 | 0 |  | ✅ |  |
 | `sec9_2_re_mundlak_bal` | Fit | 23 | 4.2e-07 | 1.4e-07 | 48540 | ✅ |  |
 | `sec9_2_re_mundlak_bal_aux` | Fit | 3 | 2.0e-07 | 0 |  | ✅ |  |
-| `sec9_2_clogit` | EconometricResults | 17 | 6.0e-01 | 2.4e+02 | 18715 | ❌ | armed is not identified: in the people whose limitation changes, armed = 1 only with y = 0, so its coefficient runs off to minus infinity and each program stops somewhere (-18.27, SE 8574 in Stata; -27.17, SE 7.4e5 here, without a warning). Every other coefficient agrees to 1.2e-3 (age2) or better, the SEs to 2e-6 |
-| `sec9_2_clogit_bal` | EconometricResults | 17 | 3.2e-01 | 1.8e+01 | 14736 | ❌ | the same non-identified armed coefficient on the balanced panel (-18.25 in Stata, -24.17 here); the other coefficients agree to 3e-4, the SEs to 2e-6 |
+| `sec9_2_clogit` | Fit | 16 | 5.2e-09 | 2.1e-11 | 18715 | ✅ | without armed, whose coefficient is not identified (minus infinity) |
+| `sec9_2_clogit_ll` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
+| `sec9_2_clogit_bal` | Fit | 16 | 4.3e-06 | 2.5e-08 | 14736 | ✅ | without armed, whose coefficient is not identified (minus infinity) |
+| `sec9_2_clogit_bal_ll` | scalar | 1 | 2.5e-15 |  |  | ✅ |  |
 | `sec9_3_dyn` | EconometricResults | 24 | 1.3e-05 | 1.6e-05 | 52904 | ✅ |  |
 | `sec9_3_dyn_ape` | Fit | 21 | 8.4e-06 | 6.1e-06 |  | ✅ |  |
 | `sec9_3_dyn_bal` | EconometricResults | 23 | 1.5e-09 | 9.0e-10 | 42475 | ✅ |  |

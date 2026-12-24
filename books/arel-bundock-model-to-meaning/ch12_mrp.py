@@ -14,10 +14,12 @@
 # Vincent Arel-Bundock, *Model to Meaning* (CRC Press, 2026;
 # [online](https://marginaleffects.com/chapters/mrp.html)), Chapter 12,
 # re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI). The
-# do-file [`stata/ch12.do`](stata/ch12.do) fits the same model with Stata
-# 18's `melogit`; [`parity/PARITY.md`](parity/PARITY.md) compares the two.
+# reference is the book's own `glmmTMB` fit, re-run in
+# [`r/ch12.R`](r/ch12.R); [`parity/PARITY.md`](parity/PARITY.md) compares
+# the two. [`stata/ch12.do`](stata/ch12.do) fits the same model with Stata
+# 18's `melogit`, which does not find the maximum on its own.
 #
-# | Book (R) | StatsPAI | Stata reference |
+# | Book (R, the reference) | StatsPAI | Stata |
 # |---|---|---|
 # | `glmmTMB(defund ~ age + education + military + gender + (1 + gender \| state), family = binomial)` | `sp.melogit(data, y="defund", x_fixed=[...], group="state", x_random=["woman"])` | `melogit defund i.age i.education military woman \|\| state: woman, covariance(unstructured) intmethod(laplace)` |
 # | `predictions(mod, newdata = datagrid(state = c("CA", "AL"), ...))` | `result.predict(grid)` (state effects included; no standard errors) | `predict, mu conditional(ebmodes)` |
@@ -34,10 +36,12 @@
 # -1895.32746), with fixed effects up to 0.0016 away from the book's; with
 # `tol=1e-12, maxiter=5000` it reaches the maximum (-1895.32720) and the
 # book's `glmmTMB` estimates and standard errors to the digits printed. The
-# script uses those controls. Stata's `melogit` needs starting values to
-# get there and cannot declare convergence (see the do-file); its standard
-# errors come from a singular Hessian. The book's text gives 35.3% for
-# California and 37.2% for Alabama; StatsPAI and Stata both give 37.2% for
+# script uses those controls. Stata's `melogit` stops with an error at
+# -1908.58 from its default starting values and at -1895.4284 from neutral
+# ones; it stays at the maximum only when started there, without declaring
+# convergence and with standard errors from a singular Hessian, so the
+# numbers are compared with R. The book's text gives 35.3% for
+# California and 37.2% for Alabama; StatsPAI, the book's R code and Stata all give 37.2% for
 # California and 35.3% for Alabama (the book does not print the output, so
 # the text probably swaps the two states).
 #
@@ -124,22 +128,12 @@ print(p[["state", "estimate", "std_error"]])
 print(mod.predict(G, include_random=False))
 
 # %%
+_why = ("the book's own glmmTMB fit (r/ch12.R): Stata's melogit does not reach the maximum from its own starting "
+        "values (error 430 at ll -1908.58; -1895.4284 from neutral ones; the maximum is -1895.3272)")
+PARITY_REF = {"sec12_2_melogit": "r", "sec12_2_pred": "r", "sec12_2_pred_fixed": "r"}
 PARITY_NOTES = {
-    "sec12_2_melogit": (
-        "Not a StatsPAI problem. Fixed effects only (the variance components sit at the "
-        "boundary, correlation ~1). sp.melogit (tol=1e-12) reaches ll -1895.32720 and the "
-        "book's glmmTMB estimates and SEs (e.g. woman 0.168063 (0.081465); book 0.1680639 "
-        "(0.0814649)). Stata does not reach the maximum from its own starting values "
-        "(r(430) at ll -1908.58; from neutral starts it stops at -1895.4284); started at the "
-        "logit coefficients and the glmmTMB variance components it stays at ll -1895.3272 "
-        "without declaring convergence (iterate(20)). Its coefficients agree to 3e-4 "
-        "relative (military, a coefficient of 0.0003, to 6e-6), but its SEs come from a Hessian that is singular in the variance "
-        "direction and are up to 1.3% smaller (woman 0.0804)."),
-    "sec12_2_pred": (
-        "State effects at their posterior modes; the variance components on the flat "
-        "likelihood differ slightly between the two programs, so the modes differ in the "
-        "fourth decimal (CA 0.37201 v 0.37227, AL 0.35325 v 0.35324)."),
-    "sec12_2_pred_fixed": (
-        "The probabilities agree to 5e-5; the standard error inherits Stata's singular Hessian "
-        "(see sec12_2_melogit), 0.4% apart."),
+    "sec12_2_melogit": _why + "; fixed effects only, the variance components sit at the boundary (correlation 1); the coefficient of "
+        "military is about 0.0003, so a gap of 1e-6 is the largest relative difference",
+    "sec12_2_pred": _why,
+    "sec12_2_pred_fixed": _why,
 }

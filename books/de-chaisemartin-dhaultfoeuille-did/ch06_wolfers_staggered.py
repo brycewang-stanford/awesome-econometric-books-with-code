@@ -169,35 +169,34 @@ print(sa_es.round(4).to_string())
 # csdid div_rate [weight=stpop], ivar(state) time(year) gvar(cohort) notyet agg(event)
 # ```
 #
-# StatsPAI does not run the book's command. `stpop` changes every year, and
-# `csdid` passes the yearly weight to `drdid` for each 2×2 comparison, which
-# rescales it over the base-period rows, so each ATT(g, t) is weighted by the
-# states' populations in its own base year. StatsPAI 1.48.0 has that rule,
-# `sp.callaway_santanna(weights_period="base")`, but only for a balanced
-# panel with a weight in every state-year; here 52 state-years have no
-# divorce rate (and no `stpop`), so it refuses, and the book's `ex6_7_cs` is
-# not computed here.
-#
-# The same estimator with each state's 1968 population (`stpop1968`, in the
-# data set), a weight that is constant within state, is computed by both
-# programs (`ex6_7_cs_1968`). `parity="stata"` gives `csdid`'s conventions:
+# `stpop` changes every year. `csdid` passes the yearly weight to `drdid` for
+# each 2×2 comparison, which rescales it over the base-period rows, so each
+# ATT(g, t) is weighted by the states' populations in its own base year:
+# `weights_period="base"`. `parity="stata"` gives `csdid`'s other conventions,
 # a varying base period and pair-balanced 2×2 comparisons on the unbalanced
 # panel (52 state-years have no divorce rate).
+#
+# `ex6_7_cs_1968` is the same estimator with each state's 1968 population
+# (`stpop1968`, in the data set), a weight that is constant within state.
 
 # %%
-cs = sp.callaway_santanna(wolfers, y="div_rate", g="cohort", t="year", i="state",
-                          weights="stpop1968", control_group="notyettreated", estimator="reg",
-                          parity="stata")
-cs_es = sp.aggte(cs, type="dynamic")
-es = cs_es.detail
-V = np.asarray(cs_es.model_info["vcov"])
-pre_avg, pre_se, post_avg, post_se = averages(es, V)
-times = es["relative_time"].astype(int).tolist()
-names = ["Pre_avg", "Post_avg"] + [f"Tm{-t}" if t < 0 else f"Tp{t}" for t in times]
 from ddfit import Fit  # noqa: E402
-ex6_7_cs_1968 = Fit(pd.Series([pre_avg, post_avg] + es["att"].tolist(), index=names),
-                    pd.Series([pre_se, post_se] + es["se"].tolist(), index=names))
-print(es.round(4).to_string())
+
+
+def cs_event(**weights) -> Fit:
+    cs = sp.callaway_santanna(wolfers, y="div_rate", g="cohort", t="year", i="state",
+                              control_group="notyettreated", estimator="reg", parity="stata", **weights)
+    cs_es = sp.aggte(cs, type="dynamic")
+    es = cs_es.detail
+    pre_avg, pre_se, post_avg, post_se = averages(es, np.asarray(cs_es.model_info["vcov"]))
+    names = ["Pre_avg", "Post_avg"] + [f"Tm{-t}" if t < 0 else f"Tp{t}" for t in es["relative_time"].astype(int)]
+    print(es.round(4).to_string())
+    return Fit(pd.Series([pre_avg, post_avg] + es["att"].tolist(), index=names),
+               pd.Series([pre_se, post_se] + es["se"].tolist(), index=names))
+
+
+ex6_7_cs = cs_event(weights="stpop", weights_period="base")
+ex6_7_cs_1968 = cs_event(weights="stpop1968")
 
 # %% [markdown]
 # ## 8. de Chaisemartin and D'Haultfœuille
@@ -276,10 +275,6 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex6_7_cs": "not computed: the book weights csdid by the yearly population stpop (each 2x2 weighted "
-    "by its base year); sp.callaway_santanna(weights_period='base') has that rule but needs a balanced panel "
-    "with a weight in every state-year, and 52 state-years have no divorce rate. ex6_7_cs_1968 runs both "
-    "programs with the 1968 population",
     "ex6_8_supt_crit": "sup-t critical value simulated on both sides (sotable: Genz-Bretz draws; "
     "sp.uniform_bands: 1,000,000 Gaussian draws)",
     "ex6_8_supt_p": "sup-t p-value simulated on both sides",

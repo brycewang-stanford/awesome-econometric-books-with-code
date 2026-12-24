@@ -98,14 +98,18 @@ drift = sp.unitroot(lgdp, test="adf", trend="drift", lags=4)
 sec9_1_drift = scalars(Zt=drift.statistic, p=drift.pvalue)
 dfgls = sp.unitroot(lgdp, test="dfgls", trend="c", lags=4, max_lags=4, common_sample=True)
 sec9_1_dfgls_max = dfgls.statistic
+# The residual tests of the final VECM, which has no lagged differences
+# (lags(1)), are checked against R (r/ch09.R), not Stata: there veclmar and
+# vecnorm use rows before the estimation sample (see the notes)
+PARITY_REF = {"sec9_4_veclmar": "r", "sec9_4_vecnorm": "r"}
 PARITY_NOTES = {
-    "sec9_4_veclmar": "for a VECM with no lagged differences (lags(1)) .lm_test() and veclmar differ: Stata's "
-                      "veclmar uses two rows before the estimation sample (a difference StatsPAI 1.48.0 documents); "
-                      "with lagged differences they agree (sec9_4_veclmar_rtrend3)",
-    "sec9_4_vecnorm": "for the same lags(1) VECM .normality_test() and vecnorm differ: StatsPAI uses the estimation "
-                      "residuals (equal to Stata's predict, residuals); Stata's vecnorm does not, its statistics change "
-                      "with the rows kept before the estimation sample (JB for D_dcwage 1.848 with them, 1.584 after "
-                      "keep if date>=tq(1990:3)); for the lags(3) model of coint-3.do they agree (sec9_4_pc_vecnorm)",
+    "sec9_4_veclmar": "for a VECM with lags(1) Stata's veclmar depends on rows outside the estimation sample: the same "
+                      "model gives chi2 3.47, 7.63 or 7.17 at lag 1 when the data start in 1990q1, 1990q2 or 1990q3. "
+                      "The reference applies the manual's formula to the VECM's residuals in R; for lags(3) that code "
+                      "gives Stata's numbers, and StatsPAI agrees with Stata too (sec9_4_veclmar_rtrend3)",
+    "sec9_4_vecnorm": "as sec9_4_veclmar: Stata's vecnorm gives a Jarque-Bera chi2 of 1.85, 1.75 or 1.58 for D_dcwage "
+                      "depending on rows outside the sample; from the VECM's residuals (Stata's predict, residuals) "
+                      "it is 5.61. For the lags(3) model of coint-3.do Stata and StatsPAI agree (sec9_4_pc_vecnorm)",
 }
 sec9_1_dfgls = scalars(**{f"k{k}": dfgls.lag_table.loc[k, "statistic"] for k in (3, 2, 1)})
 print(dfgls.lag_table)

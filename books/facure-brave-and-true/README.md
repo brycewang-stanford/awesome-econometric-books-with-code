@@ -11,18 +11,17 @@ that computes an estimate, a test or a number is redone with
 against Stata 18, one number at a time: Part I (chapters 1–16), Part II
 (chapters 17–25) and the five appendix notebooks, numbered 26–30 here.
 
-**Parity with Stata (StatsPAI 1.62.0): 202 of 204 results identical, 2 within 1e-2.** Compared: coefficients, standard errors
+**Parity with Stata (StatsPAI 1.62.0): 203 of 204 results identical, 1 within 1e-2.** Compared: coefficients, standard errors
 and N of every regression, t-tests and means, IV and LATE estimates,
 matching, IPW and doubly robust estimators, fixed effects, synthetic
 control weights and gaps, RD fits, DiD and SDID estimates and weights,
 cross-fitted DML, and the cumulative effect and gain curves of the
 heterogeneity chapters. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
-None of the differences is a wrong number in StatsPAI:
+The difference is not a wrong number in StatsPAI:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
-| Nearest-neighbour RD standard errors follow rdrobust 4.0.0 (R gives StatsPAI's numbers to 1e-11), Stata has rdrobust 11.1.1 | 1 ⚠️ | Chapter 16 |
 | `sp.dml` regresses residual on residual without an intercept (HC0), `ddml` with one (HC1): 1e-4 | 1 ⚠️ | Chapter 22 |
 
 ## Run it
@@ -65,7 +64,7 @@ in [`original/`](original/).
 | 13 | [Difference-in-differences](ch13_difference_in_differences.py) | [ipynb](notebooks/ch13_difference_in_differences.ipynb) | [do](stata/ch13.do) | 3/3 ✅ |
 | 14 | [Panel data and fixed effects](ch14_panel_data_and_fixed_effects.py) | [ipynb](notebooks/ch14_panel_data_and_fixed_effects.ipynb) | [do](stata/ch14.do) | 7/7 ✅ |
 | 15 | [Synthetic control (placebo inference)](ch15_synthetic_control.py) | [ipynb](notebooks/ch15_synthetic_control.ipynb) | [do](stata/ch15.do) | 5/5 ✅ |
-| 16 | [Regression discontinuity (sharp, kernel, fuzzy)](ch16_regression_discontinuity.py) | [ipynb](notebooks/ch16_regression_discontinuity.ipynb) | [do](stata/ch16.do) | 14 ✅ · 1 ⚠️ |
+| 16 | [Regression discontinuity (sharp, kernel, fuzzy)](ch16_regression_discontinuity.py) | [ipynb](notebooks/ch16_regression_discontinuity.ipynb) | [do](stata/ch16.do) | 15 ✅ |
 | 17 | [Predictive models 101](ch17_predictive_models.py) | [ipynb](notebooks/ch17_predictive_models.ipynb) | [do](stata/ch17.do) | 3/3 ✅ |
 | 18 | [Heterogeneous treatment effects and personalization](ch18_heterogeneous_effects.py) | [ipynb](notebooks/ch18_heterogeneous_effects.ipynb) | [do](stata/ch18.do) | 6/6 ✅ |
 | 19 | [Evaluating causal models (sensitivity bands, cumulative curves)](ch19_evaluating_causal_models.py) | [ipynb](notebooks/ch19_evaluating_causal_models.ipynb) | [do](stata/ch19.do) | 6/6 ✅ |

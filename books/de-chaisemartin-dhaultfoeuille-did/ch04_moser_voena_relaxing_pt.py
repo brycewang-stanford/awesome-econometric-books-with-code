@@ -87,8 +87,11 @@ print(dyn.detail[["horizon", "delta_l", "se"]].round(4).to_string())
 # ```
 
 # %%
-# The EM algorithm converges slowly here: at tol 1e-4 StatsPAI needs about 2,600
-# iterations, more than its default max_iter=1000 (which stops unconverged).
+# The EM algorithm converges very slowly here, so the estimate depends on the rule
+# that stops it. parity="stata" stops where Stata's fect does at tol(1e-4), after a
+# few steps (ATT 0.297). StatsPAI's default rule, R fect's, needs about 2,600
+# iterations at the same tolerance and gives 0.131; the problem is not solved there
+# either (0.036 after 20,000 iterations at tol 1e-6).
 # Stata fect's cross-validation: r = 0..4 (r(4)), 10 folds (kfolds(10)) of 3-period
 # blocks (cvnobs(3)), the r with the smallest MSPE. StatsPAI's defaults follow R
 # fect instead (rolling holdout, 20 folds, one-standard-error rule), which picks r = 0.
@@ -97,7 +100,7 @@ cv = sp.fect(mv, y="patents", treat="twea", unit="subclass", time="year", method
              tol=1e-4, max_iter=10_000, seed=1, random_state=1)
 ex4_2_cv = scalars(r=cv.model_info["r"])
 ife = sp.fect(mv, y="patents", treat="twea", unit="subclass", time="year", method="ife", r=2, tol=1e-4,
-              max_iter=10_000)
+              max_iter=10_000, parity="stata")
 print("converged:", ife.model_info["converged"], "after", ife.model_info["niter"], "iterations")
 ex4_2_ife = scalars(ATT=ife.estimate)
 att_t = ife.detail.set_index("relative_time")["att"]
@@ -199,15 +202,9 @@ ax.legend()
 plt.show()
 
 # %%
-IFE = ("fect's EM is stopped by a tolerance long before the IFE problem is solved: StatsPAI's ATT is 0.190 "
-       "at its default max_iter=1000 (unconverged), 0.131 when its tol=1e-4 criterion is met (2,580 "
-       "iterations) and 0.036 after 20,000 iterations at tol=1e-6; Stata fect's tol(1e-4) rule stops at "
-       "0.297. The two programs measure convergence differently, so the reported estimate depends on the "
-       "stopping rule")
 GRID = ("honestdid's relative-magnitude interval is found on a 1,000-point grid (step 0.0018); the two "
         "end points differ by about one grid step. Stata also passes the zero reltimeminus0 (1918, the "
         "reference year) as a 19th pre-period coefficient with zero variance")
-PARITY_NOTES = {"ex4_2_ife": IFE, "ex4_2_ife_es": IFE,
-                "ex4_4_sdid_es": "the unit and time weights come from iterative solvers that stop on a tolerance in both programs; the SDID ATT agrees (ex4_4_sdid ✅), the yearly effects to 6.6e-4",
+PARITY_NOTES = {"ex4_4_sdid_es": "the unit and time weights come from iterative solvers that stop on a tolerance in both programs; the SDID ATT agrees (ex4_4_sdid ✅), the yearly effects to 6.6e-4",
                 "ex4_5_rm1_lb": GRID, "ex4_5_rm1_ub": GRID}
 PARITY_MC = {"ex4_5_rm1_lb": ("grid", grid_step), "ex4_5_rm1_ub": ("grid", grid_step)}

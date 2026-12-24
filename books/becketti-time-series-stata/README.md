@@ -7,8 +7,9 @@ Sean Becketti, *Introduction to Time Series Using Stata*, revised edition
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 381 of 391 results identical, 7
-within 1e-2, 3 differ (each one explained).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 383 of 391 results identical, 7
+within 1e-2, 1 differs (explained below). Two residual tests of a VECM are
+checked against R, because Stata's depend on rows outside the sample.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -47,7 +48,7 @@ with the data and are used as they are.
 | 6 | [Univariate time-series models](ch06_univariate_models.py) | bj-1, gdp-1..4 | [ipynb](notebooks/ch06_univariate_models.ipynb) | [do](stata/ch06.do) | 36/36 ✅ |
 | 7 | [Modeling time-series volatility](ch07_volatility.py) | garch-1..3 | [ipynb](notebooks/ch07_volatility.ipynb) | [do](stata/ch07.do) | 26 ✅ · 2 ⚠️ |
 | 8 | [Vector autoregressions](ch08_vector_autoregressions.py) | var-1..9, fig95 | [ipynb](notebooks/ch08_vector_autoregressions.ipynb) | [do](stata/ch08.do) | 78/78 ✅ |
-| 9 | [Models of nonstationary time series](ch09_cointegration.py) | coint-1..4 | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 134 ✅ · 2 ❌ |
+| 9 | [Models of nonstationary time series](ch09_cointegration.py) | coint-1..4 | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 136/136 ✅ (2 against [R](r/ch09.R)) |
 
 The Holt–Winters forecasts of `gdp-1.do` and `gdp-4.do` (Chapter 6) sit
 with the other smoothers in Chapter 4. `extra.do` is marked "DON'T RERUN"
@@ -64,23 +65,28 @@ What the differences are:
   tolerance, and the sum of squared errors here is no larger.
 - ❌ `sec4_2_backtest_parms`: the seasonal Holt–Winters back-test of
   `forecast-2b.do`, whose β sits at its bound of 0. `sp.tssmooth` reaches
-  β = 0 (sum of squares 0.0261661), Stata stops at β = 6.5e-6
-  (0.0261664), so α and γ differ by about 5e-4; the 500-week forecasts
+  β = 0 (sum of squares 0.0261661); Stata searches on a logit scale,
+  cannot reach the bound and stops at β = 6.5e-6 (0.0261664; 6.1e-6 with
+  tighter tolerances or another start), so α and γ differ by about 5e-4; the 500-week forecasts
   (`sec4_2_backtest`) match.
 - ⚠️ `sec7_3_egarch3` (and its Wald test `sec7_3_egarch3_test`): the
   ARMA(2,1)-EGARCH model with three lags. Both programs reach the same
   maximum (coefficients within 2e-6, log likelihoods within 1e-10), but
   the OPG standard errors differ by up to 1.6e-3 (relative); with one lag
   (`sec7_3_egarch11`) they agree.
-- ❌ `sec9_4_veclmar`: for the final VECM, which has no lagged differences
-  (`lags(1)`), `.lm_test()` gives 12.56 and 9.23 where `veclmar` gives
-  3.47 and 7.66: Stata's `veclmar` uses two rows before the estimation
-  sample (a difference StatsPAI documents); for the `lags(3)` model
-  the two agree (`sec9_4_veclmar_rtrend3`).
-- ❌ `sec9_4_vecnorm`: on the same `lags(1)` model `vecnorm` does not use
-  the estimation residuals (its statistics change with the rows kept
-  before the sample); `.normality_test()` agrees with `vecnorm` on the
-  `lags(3)` model (`sec9_4_pc_vecnorm`).
+
+Two results use an R reference ([`r/ch09.R`](r/ch09.R)) instead of Stata:
+
+- `sec9_4_veclmar`, `sec9_4_vecnorm`: the residual tests of the final VECM,
+  which has no lagged differences (`lags(1)`). **Stata's tests depend on
+  rows outside the estimation sample**: the same model gives a `veclmar`
+  χ² of 3.47, 7.63 or 7.17 at lag 1, and a `vecnorm` Jarque–Bera χ² of
+  1.85, 1.75 or 1.58 for the first equation, when the data start in
+  1990q1, 1990q2 or 1990q3. The R script applies the Stata manual's
+  formulas to the residuals of the VECM and gives StatsPAI's numbers (12.56
+  and 5.61). For the `lags(3)` models Stata and StatsPAI agree
+  (`sec9_4_veclmar_rtrend3`, `sec9_4_pc_vecnorm`), and the R code gives
+  Stata's `veclmar` there too.
 
 Not covered: the 3RSSH smoother (`sp.tssmooth` has no splitting step);
 the Taylor-rule SVAR on the quarters after 2002q1 (`var-8.do`; Stata's

@@ -242,12 +242,13 @@ res
 
 # %% [markdown]
 # Spearman's rank correlation of a new bivariate normal sample. Its
-# p-value uses the t distribution with $n - 2$ degrees of freedom, as SciPy
-# and Stata up to version 17; Stata 18's `spearman` fits a beta distribution
-# to the first four moments instead, so the p-values differ (see the notes).
+# p-value in SciPy (and in Stata up to version 17) uses the t distribution
+# with $n - 2$ degrees of freedom, which is also StatsPAI's default (0.0022
+# here). Stata 18's `spearman` fits a beta distribution to the first four
+# moments instead; `pvalue="beta"` asks for that one (0.0025).
 
 # %%
-res = sp.spearman(block("spearman"), "x", "y")
+res = sp.spearman(block("spearman"), "x", "y", pvalue="beta")
 sec2_14_spearman = scalars(spearman=res.statistic, p=res.pvalue)
 res
 
@@ -299,15 +300,3 @@ res
 res = sp.sktest(anc, ["Scores", "Income", "BMI"])
 sec2_18_normal = series(res[["p_skew", "p_kurt", "chi2", "p_chi2"]].to_numpy(), "v")
 res
-
-# %% [markdown]
-# ## Parity notes
-
-# %%
-PARITY_NOTES = {
-    "sec2_14_spearman": (
-        "rho identical; the p-value is not: sp.spearman uses the t distribution "
-        "(Stata 17 and earlier, and SciPy), Stata 18's spearman a four-moment beta "
-        "approximation (0.00220 vs 0.00255; Stata 18 keeps the old one as r(p_tdist))"
-    ),
-}

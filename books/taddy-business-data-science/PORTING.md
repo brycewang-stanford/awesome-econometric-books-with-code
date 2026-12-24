@@ -1,7 +1,8 @@
 # Porting plan: Taddy, *Business Data Science* (2019)
 
-Status: **done** (2026-12-08). 9 scripts (ch01–ch09), 138 results compared with Stata 18:
-134 ✅ · 2 ⚠️ · 2 ❌ · 0 🎲 (none of the four is a StatsPAI error). Tested with StatsPAI 1.48.0 and Stata 18 MP.
+Status: **done** (2026-12-08; updated 2026-12-25). 9 scripts (ch01–ch09), 141 results compared with Stata 18
+(one of them with R): 138 ✅ · 2 ⚠️ · 0 ❌ · 1 🎯 (none of the three is a StatsPAI error). Tested with
+StatsPAI 1.62.0 and Stata 18 MP.
 See the book README.
 
 ## Scope

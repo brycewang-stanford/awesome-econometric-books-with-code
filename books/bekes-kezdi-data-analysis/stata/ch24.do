@@ -156,10 +156,29 @@ quietly summarize gdptb_us if ccode==1
 pnum ex24_4_haiti N r(N) mean r(mean) min r(min) max r(max)
 tempfile syn
 set varabbrev on
-synth gdptb_us cons exp imp gcf land pop inf gdppc_w ///
+* The book's command,
+*   synth ..., trunit(1) trperiod(2010) xperiod(2004(1)2009) nested
+* stops at an RMSPE of 0.0843 (also with allopt), which is not the minimum: the
+* same search started again from the V it returned (customV) goes on to 0.0679.
+* So this is not the default run: the search is restarted from its own V until
+* the RMSPE falls by less than 1e-6, and the last fit is the reference.
+local spec cons exp imp gcf land pop inf gdppc_w ///
   gdptb_us(2005) gdptb_us(2007) gdptb_us(2009), ///
-  trunit(1) trperiod(2010) xperiod(2004(1)2009) nested ///
-  unitnames(country) keep("`syn'") replace
+  trunit(1) trperiod(2010) xperiod(2004(1)2009) unitnames(country)
+synth gdptb_us `spec' nested
+scalar rmspe0 = .
+scalar rmspe1 = el(e(RMSPE), 1, 1)
+while rmspe0 - rmspe1 > 1e-6 {
+    matrix V = e(V_matrix)
+    local v
+    forvalues k = 1/`=rowsof(V)' {
+        local v `v' `=V[`k', `k']'
+    }
+    synth gdptb_us `spec' nested customV(`v') keep("`syn'") replace
+    scalar rmspe0 = rmspe1
+    scalar rmspe1 = el(e(RMSPE), 1, 1)
+    display as text "restart: RMSPE " as result rmspe1
+}
 set varabbrev off
 matrix W = e(W_weights)
 forvalues i = 1/`=rowsof(W)' {

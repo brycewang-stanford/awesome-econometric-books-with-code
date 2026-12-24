@@ -149,7 +149,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_5_factor_stocks` | Fit | 5 | 7.7e-06 | 0 |  | ✅ |  |
 | `sec9_4_bnd_pca_cov` | Fit | 35 | 3.2e-13 | 0 |  | ✅ |  |
 | `sec9_4_bnd_pca_cor` | Fit | 35 | 1.7e-13 | 0 |  | ✅ |  |
-| `sec9_5_factor_bonds` | Fit | 5 | 4.5e+03 | 0 |  | ❌ | a Heywood case, a convention and not a StatsPAI problem: sp.factor bounds the uniquenesses below at 0.005, as R's factanal (the book's program) does, and the 5-year bond's uniqueness sits on that bound; Stata's factor, ml lets it go to 1e-6 (and reaches a slightly lower discrepancy, 0.01116 against 0.01351), which moves the other four by up to 1.4% |
+| `sec9_5_factor_bonds` | Fit | 5 | 4.5e+03 | 0 |  | ❌ | a Heywood case, a convention and not a StatsPAI problem: sp.factor bounds the uniquenesses below at 0.005, as R's factanal does (it gives StatsPAI's uniquenesses to 1e-6), and the 5-year bond's uniqueness sits on that bound; Stata's factor, ml lets it go to 1e-6 (and reaches a slightly lower discrepancy, 0.01116 against 0.01351), which moves the other four by up to 1.4% |
 
 ## ch11_state_space
 

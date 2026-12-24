@@ -68,7 +68,8 @@ aic = pd.DataFrame(index=range(6), columns=range(6), dtype=float)
 bic = aic.copy()
 for p in range(6):
     for q in range(6):
-        r = sp.arima(dhp.to_numpy(), order=(p, 0, q))
+        # two of the models need extra random starts to reach the maximum (see below)
+        r = sp.arima(dhp.to_numpy(), order=(p, 0, q), n_starts=100 if (p, q) in [(2, 4), (2, 5)] else 0)
         aic.loc[p, q], bic.loc[p, q] = r.aic, r.bic
 print("AIC\n", aic.round(3), "\nSBIC\n", bic.round(3))
 print("AIC minimum at", aic.stack().idxmin(), "; SBIC minimum at", bic.stack().idxmin())
@@ -77,19 +78,34 @@ for p in range(6):
                                              ((f"aic_q{q}", aic.loc[p, q]), (f"bic_q{q}", bic.loc[p, q]))})
 
 # %% [markdown]
-# The likelihoods of the larger ARMA models have several maxima, and
-# neither program searches for the global one. Where the two disagree
-# (14 of the 36 models: ARMA(1,5), ARMA(3,1)-(3,5), ARMA(4,1)-(4,4) and
-# ARMA(5,2)-(5,5)), `sp.arima` (StatsPAI 1.48.0) reaches the higher
-# maximum in every one: its AIC is lower by 1.0 to 40.6. Stata's `arima`,
-# evaluated at the StatsPAI estimates (`from(b, copy) iterate(0)`), gives
-# the StatsPAI log likelihood (ARMA(4,3): −434.1646 against Stata's own
-# −454.49).
+# The likelihoods of the larger ARMA models have several maxima, some of
+# them with a moving-average root on the unit circle, and one run of either
+# program often stops at a lower one. The do-file therefore starts Stata's
+# `arima` from its own values and from 30 random points and keeps the
+# highest stationary maximum ([`arimams.ado`](stata/arimams.ado)): it is
+# not Stata's default run, which is lower in 17 of the 35 models. `sp.arima`
+# tries several starts by itself; ARMA(2,4) and ARMA(2,5) need
+# `n_starts=100`. All models with p ≤ 2 and most of the others then agree.
+#
+# Eight do not: ARMA(3,4), (3,5), (4,3), (4,4), (4,5), (5,3), (5,4) and (5,5).
+# There Stata's best of 31 runs is higher than `sp.arima`'s, by 14 to 18 in
+# log likelihood in five of them (ARMA(3,4): −434.76 against −452.91; an
+# independent computation of the exact likelihood at Stata's estimates
+# gives −434.76 too). `sp.arima(boundary="adopt", n_starts=100)` closes
+# some of these gaps but not all, and Stata reached most of these maxima in
+# only one to seven of its runs, so they may not be the highest either (for
+# ARMA(3,3) `sp.arima` with 100 starts records a point on the unit circle at
+# −438.54, above the −453.63 that both report). For the
+# choice of the model: the SBIC picks ARMA(4,3) on both sides, the AIC
+# ARMA(4,3) here and ARMA(5,5) at Stata's best points.
 
 # %%
 PARITY_NOTES = {
-    f"sec11_3_ar{p}": "multimodal ARMA likelihoods: the programs stop at different local maxima for some "
-                      "large (p, q); sp.arima's is the higher one in all 14 models where they differ (lower AIC; "
-                      "Stata's likelihood at the StatsPAI estimates equals StatsPAI's)"
-    for p in (1, 3, 4, 5)
+    f"sec11_3_ar{p}": "ARMA likelihoods with several maxima. The reference is the best of 31 Stata runs; it is higher "
+                      f"than sp.arima's for {cells}. The other orders of this row agree"
+    for p, cells in {3: "ARMA(3,4) (log likelihood -434.76 against -452.91) and ARMA(3,5) (-434.25 against -435.20)",
+                     4: "ARMA(4,3) (-434.15 against -434.18), ARMA(4,4) (-433.56 against -447.43) and ARMA(4,5) "
+                        "(-433.56 against -448.05)",
+                     5: "ARMA(5,3) (-433.77 against -448.34), ARMA(5,4) (-432.59 against -433.56) and ARMA(5,5) "
+                        "(-430.05 against -446.12)"}.items()
 }

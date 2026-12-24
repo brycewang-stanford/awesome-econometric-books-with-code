@@ -11,8 +11,7 @@ The book's 51 R listings, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 117 of 118 results identical, 1 differs (one cell of
-an ARMA AIC grid where `sp.arima` keeps the MA part invertible).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): all 118 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -32,7 +31,7 @@ read them. So run `python urca_data.py` and the chapter script before
 
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
-| 1 | [Univariate analysis of stationary time series](ch01_univariate_stationary.py) | [ipynb](notebooks/ch01_univariate_stationary.ipynb) | [do](stata/ch01.do) | 13 ✅ · 1 ❌ |
+| 1 | [Univariate analysis of stationary time series](ch01_univariate_stationary.py) | [ipynb](notebooks/ch01_univariate_stationary.ipynb) | [do](stata/ch01.do) | 14/14 ✅ |
 | 2 | [Multivariate analysis of stationary time series (VAR, SVAR)](ch02_var_svar.py) | [ipynb](notebooks/ch02_var_svar.ipynb) | [do](stata/ch02.do) | 20/20 ✅ |
 | 3 | [Non-stationary time series, long memory](ch03_nonstationary.py) | [ipynb](notebooks/ch03_nonstationary.ipynb) | [do](stata/ch03.do) | 5/5 ✅ |
 | 4 | [Cointegration](ch04_cointegration.py) | [ipynb](notebooks/ch04_cointegration.ipynb) | [do](stata/ch04.do) | 15/15 ✅ |
@@ -48,13 +47,14 @@ generator) are written to CSV and read by the do-files: StatsPAI and Stata
 see the same series, so the comparison is exact, but the numbers are not
 the book's.
 
-What the differences are:
+No result differs. One needed an option:
 
-- ❌ `ex1_3_aic_p3q2` (AIC of ARMA(3,2) for US unemployment): **StatsPAI
-  difference** — Stata's maximum has an MA root on the unit circle (log
-  likelihood −44.03); `sp.arima` keeps the MA polynomial invertible and
-  stops at −47.16 without a warning. The model chosen by AIC, ARMA(2,3),
-  is the same.
+- `ex1_3_aic_p3q2` (AIC of ARMA(3,2) for US unemployment): the likelihood
+  is highest at a point with an MA root on the unit circle (log likelihood
+  −44.03), where Stata's `arima` stops. `sp.arima` by default reports the
+  best invertible maximum (−47.16) and warns that the other is higher;
+  `boundary="adopt"` reports Stata's point. The model chosen by AIC,
+  ARMA(2,3), is the same either way.
 
 Decisions taken in porting (also stated in each script):
 

@@ -38,7 +38,20 @@ replace yy = 1 if year==dur & event1==1
 replace yy = 2 if year==dur & event2==1
 mlogit yy ib6.year undgrad i.phdmed phdprest art cit prest1, baseoutcome(0)
 pex sec14_2_mlogit_1, eq(1)
-pex sec14_2_mlogit_2, eq(2)
+* no one changed jobs in year 1: that coefficient of equation 2 has no finite estimate
+* (this run stops at -16.1, s.e. 590), so every other one is exported
+matrix b2 = e(b)
+matrix V2 = e(V)
+local names : colnames b2
+local eqs : coleq b2
+forvalues j = 1/`=colsof(b2)' {
+    local nm : word `j' of `names'
+    local e : word `j' of `eqs'
+    if "`e'" != "2" | V2[`j', `j'] == 0 | "`nm'" == "1.year" continue
+    file write pfile "sec14_2_mlogit_2,`nm'," %21.0g (b2[1, `j']) "," %21.0g (sqrt(V2[`j', `j'])) _n
+}
+file write pfile "sec14_2_mlogit_2,_N," %21.0g (e(N)) "," _n
+pnum sec14_2_mlogit_ll ll e(ll)
 
 * 14.6 Complementary log-log models: child mortality in Brazil
 use "$ml/mortality", clear

@@ -97,11 +97,21 @@ jt = jt[jt.male == 1]
 x = " + ".join(["hsorged", "black", "hispanic", "married", "wkless13", "class_tr", "ojt_jsa",
                 "age2225", "age2629", "age3035", "age3644", "age4554", "f2sms"])
 ex7_2_1_ols = sp.regress(f"earnings ~ training + {x}", data=jt)
+
+
+def check_function(u, tau):
+    """Koenker and Bassett's objective, the sum of u (tau - 1[u < 0])."""
+    return float((u * (tau - (u < 0))).sum())
+
+
 row = {"OLS": f"{ex7_2_1_ols.params['training']:,.0f} ({ex7_2_1_ols.std_errors['training']:,.0f})"}
 for tau in [15, 25, 50, 75, 85]:
     q = sp.qreg(jt, f"earnings ~ training + {x}", quantile=tau / 100)
     globals()[f"ex7_2_1_q{tau}"] = q
-    globals()[f"ex7_2_1_q{tau}_nox"] = sp.qreg(jt, "earnings ~ training", quantile=tau / 100)
+    nox = sp.qreg(jt, "earnings ~ training", quantile=tau / 100)
+    globals()[f"ex7_2_1_q{tau}_nox"] = nox
+    globals()[f"ex7_2_1_q{tau}_nox_obj"] = check_function(jt.earnings - nox.params["Intercept"]
+                                                          - nox.params["training"] * jt.training, tau / 100)
     row[f"{tau / 100:.2f}"] = f"{q.params['training']:,.0f} ({q.std_errors['training']:,.0f})"
 print(pd.Series(row, name="effect of training"))
 
@@ -116,6 +126,7 @@ print(pd.Series(row, name="effect of training"))
 _nonunique = ("Without covariates the quantile regression is the difference of two group quantiles; "
               "tau x (number of trainees) is an integer, so every value between two adjacent order "
               "statistics minimizes the check function (Stata: 'alternate solutions exist'). Stata and "
-              "StatsPAI pick different ends; both objective values are identical. Standard errors agree "
-              "to 1e-15.")
+              "StatsPAI pick different ends; the check function at each program's own solution is compared "
+              "as ex7_2_1_q*_nox_obj. Standard errors agree to 1e-15.")
+PARITY_OBJECTIVE = {f"ex7_2_1_q{t}_nox": f"ex7_2_1_q{t}_nox_obj" for t in (25, 50, 75)}
 PARITY_NOTES = {f"ex7_2_1_q{t}_nox": _nonunique for t in (25, 50, 75)}

@@ -94,6 +94,66 @@ void mixgibbs(string scalar yv, string scalar xv, string scalar gv, real scalar 
     }
     gstore(D)
 }
+// Independence Metropolis-Hastings: proposals from a multivariate t (5 df) centred at
+// the maximum-likelihood estimate m with scale matrix V; lp() is the log posterior.
+real matrix indmh(pointer(real scalar function) scalar lp, real colvector m, real matrix V,
+                  real scalar S, real scalar B)
+{
+    real matrix L, D
+    real colvector z, th, prop
+    real scalar s, K, w, wn, acc
+    K = rows(m); L = cholesky((V + V')/2); D = J(S, K, .)
+    th = m; w = (*lp)(th); acc = 0          // log weight: posterior / proposal density
+    for (s = 1; s <= S + B; s++) {
+        z = rnormal(K, 1, 0, 1) / sqrt(rchi2(1, 1, 5)/5)
+        prop = m + L*z
+        wn = (*lp)(prop) + (5 + K)/2*ln(1 + z'z/5)
+        if (wn < . & ln(runiform(1, 1)) < wn - w) {
+            th = prop; w = wn; acc++
+        }
+        if (s > B) D[s - B, .] = th'
+    }
+    printf("acceptance rate %5.3f\n", acc/(S + B))
+    return(D)
+}
+// Ordered probit (link 1) or logit (link 2): theta = (beta, cut1, log distances between
+// the cut points); beta and cut1 ~ N(0, c0), log distances ~ N(0, cg).
+real scalar ordlp(real colvector th)
+{
+    external real matrix OX
+    external real colvector Oy
+    external real scalar Oc0, Ocg, Olink
+    real colvector c, xb, u, l, p
+    real scalar K, J, j
+    K = cols(OX); J = rows(th) - K + 1
+    c = J(J - 1, 1, .); c[1] = th[K + 1]
+    for (j = 2; j <= J - 1; j++) c[j] = c[j - 1] + exp(th[K + j])
+    c = -1e6 \ c \ 1e6
+    xb = OX*th[|1 \ K|]
+    u = c[Oy :+ 1] - xb; l = c[Oy] - xb
+    p = (Olink == 1 ? normal(u) - normal(l) : invlogit(u) - invlogit(l))
+    if (min(p) <= 0) return(.)
+    return(sum(ln(p)) - 0.5*sum(th[|1 \ K + 1|]:^2)/Oc0 - 0.5*sum(th[|K + 2 \ rows(th)|]:^2)/Ocg)
+}
+// After oprobit / ologit: outcomes coded 1..J in yv, regressors xv, estimates in e(b), e(V).
+void ordbayes(string scalar yv, string scalar xv, real scalar link, real scalar c0, real scalar cg,
+              real scalar S, real scalar B)
+{
+    external real matrix OX
+    external real colvector Oy
+    external real scalar Oc0, Ocg, Olink
+    real colvector b, m, d
+    real matrix A, D
+    real scalar K, P, j, s
+    Oy = st_data(., yv); OX = st_data(., tokens(xv)); Oc0 = c0; Ocg = cg; Olink = link
+    b = st_matrix("bml")'; P = rows(b); K = cols(OX); m = b; A = I(P)
+    for (j = K + 2; j <= P; j++) {
+        m[j] = ln(b[j] - b[j - 1]); A[j, j] = 1/(b[j] - b[j - 1]); A[j, j - 1] = -A[j, j]
+    }
+    D = indmh(&ordlp(), m, A*st_matrix("Vml")*A', S, B)
+    for (j = K + 2; j <= P; j++) D[., j] = D[., j - 1] + exp(D[., j])    // back to the cut points
+    gstore(D)
+}
 void gstore(real matrix D)
 {
     real matrix bm

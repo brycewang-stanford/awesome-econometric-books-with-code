@@ -8,7 +8,7 @@ authors' do-files (`spost13_do`) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI), chapter by
 chapter, and checked against Stata 18 with SPost13, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 400 of 407 results identical, 3 within 1e-2, 4 differ (each one explained: in 3 only N differs, because Stata counts 34 zero-weight survey rows with missing values; 1 is perfect prediction).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 402 of 408 results identical, 3 within 1e-2, 3 differ (only in N: Stata counts 34 zero-weight survey rows with missing values).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -33,9 +33,9 @@ to `margins`; `fitstat` is `sp.fitstat`, and `listcoef` is computed from the
 estimates. After `logit` and `probit` the scripts use `sp.margins`,
 `sp.margins_at`, `sp.predictions`, `sp.avg_comparisons` and
 `sp.hypotheses`. After `ologit`, `mlogit` and the count models StatsPAI
-1.47.0 did not offer these, so [`lffit.py`](lffit.py) computes the
+did not offer these when the port was written, so [`lffit.py`](lffit.py) computes the
 predicted probabilities and changes from the StatsPAI estimates and their
-covariance matrix (StatsPAI 1.48.0 now has most of them; the scripts keep
+covariance matrix (StatsPAI now has most of them; the scripts keep
 `lffit`). Its classes `Ordinal`, `Multinomial` and `Count` use
 delta-method standard errors, as `margins` does. The Stata runs export `mchange`'s `r(table)`
 and the `margins` behind each `mtable` / `mgen`.
@@ -49,7 +49,7 @@ and the `margins` behind each `mtable` / `mgen`.
 | 4 | [Methods of interpretation](ch04_interpretation.py) | [ipynb](notebooks/ch04_interpretation.ipynb) | [do](stata/ch04.do) | 60/60 ✅ |
 | 5 | [Binary outcomes: estimation, testing and fit](ch05_binary_estimation.py) | [ipynb](notebooks/ch05_binary_estimation.ipynb) | [do](stata/ch05.do) | 30/30 ✅ |
 | 6 | [Binary outcomes: interpretation](ch06_binary_interpretation.py) | [ipynb](notebooks/ch06_binary_interpretation.ipynb) | [do](stata/ch06.do) | 55/55 ✅ |
-| 7 | [Ordinal outcomes](ch07_ordinal.py) | [ipynb](notebooks/ch07_ordinal.ipynb) | [do](stata/ch07.do) | 63 ✅ · 1 ❌ |
+| 7 | [Ordinal outcomes](ch07_ordinal.py) | [ipynb](notebooks/ch07_ordinal.ipynb) | [do](stata/ch07.do) | 65/65 ✅ |
 | 8 | [Nominal outcomes](ch08_nominal.py) | [ipynb](notebooks/ch08_nominal.ipynb) | [do](stata/ch08.do) | 58 ✅ · 2 ⚠️ |
 | 9 | [Count outcomes](ch09_count.py) | [ipynb](notebooks/ch09_count.ipynb) | [do](stata/ch09.do) | 58 ✅ · 1 ⚠️ |
 
@@ -64,8 +64,8 @@ What the differences are:
   respondents, N = 18,341 complete rows. Stata's `svy` also puts in
   `e(sample)` the 34 zero-weight rows with a missing outcome or education
   (e(N) = 18,375). They carry no weight, so nothing else changes.
-- `sec7_3_college`: perfect prediction. The indicator's coefficient has no
-  finite MLE (StatsPAI 34.9, Stata 35.5); the other seven agree to 1e-6.
+- `sec7_3_college` (✅): perfect prediction. The indicator's coefficient has
+  no finite estimate, so the other seven and the log likelihood are compared.
 - `sec8_10_asmprobit_ind`, `sec8_10_asmprobit` (⚠️): Stata's `asmprobit`
   maximizes a simulated likelihood; `sp.mprobit` integrates by quadrature.
   For the unstructured model the exact likelihood (bivariate normal,

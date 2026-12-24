@@ -17,10 +17,9 @@ MatchIt's matching in [`stata/nnround.ado`](stata/nnround.ado), Crump et
 al.'s trimming in [`stata/crump.ado`](stata/crump.ado), `rsample::int_t` in
 [`stata/intt.ado`](stata/intt.ado)).
 
-**Parity with Stata (StatsPAI 1.62.0): 143 of 147 results identical and 4 that differ, each
-explained in the report.** All four come from `sp.match`: when two controls are
-tied it takes the first where MatchIt takes the last, which changes one
-matched pair of Chapter 11 (❌ 11-1, 11-9, 11-10, 11-11). Example 6-8 is
+**Parity with Stata (StatsPAI 1.62.0): all 147 results identical.** When two
+controls are tied, `sp.match(ties="matchit")` takes the last one, as MatchIt
+does (Chapter 11; the default takes the first). Example 6-8 is
 an exact fit whose coefficient is 0 in both programs up to rounding, so its
 difference is taken on an absolute scale.
 MatchIt's 1:k matching in rounds is `sp.match(..., ratio_order="rounds")`
@@ -69,7 +68,7 @@ The chapter scripts run without Stata and without R.
 | 8 | [Propensity scores](ch08_propensity_scores.py) | PS model, AUC, overlap, MatchIt 1:1, 1:4 and calipered 1:2, ATE / stabilized / truncated weights, adaptive trimming and refit | [ipynb](notebooks/ch08_propensity_scores.ipynb) | [do](stata/ch08.do) | 11/11 ✅ |
 | 9 | [Evaluating the PS model](ch09_evaluating_ps.py) | weighted AUC, ESS, KS, spline and interaction PS models, optweight/energy (shown), caliper matching | [ipynb](notebooks/ch09_evaluating_ps.ipynb) | [do](stata/ch09.do) | 6/6 ✅ |
 | 10 | [Causal estimands](ch10_estimands.py) | A/B test, finite-sample IPW bias, ATE/ATT/ATU/ATM/ATO populations, `lmw` implied weights | [ipynb](notebooks/ch10_estimands.ipynb) | [do](stata/ch10.do) | 11/11 ✅ |
-| 11 | [The outcome model](ch11_outcome_model.py) | matched and weighted outcome models, bootstrap, sandwich, HC3, `svyglm`, `ipw()`, cluster SE and cluster bootstrap, non-collapsibility | [ipynb](notebooks/ch11_outcome_model.ipynb) | [do](stata/ch11.do) | 13 ✅ · 4 ❌ |
+| 11 | [The outcome model](ch11_outcome_model.py) | matched and weighted outcome models, bootstrap, sandwich, HC3, `svyglm`, `ipw()`, cluster SE and cluster bootstrap, non-collapsibility | [ipynb](notebooks/ch11_outcome_model.ipynb) | [do](stata/ch11.do) | 17/17 ✅ |
 | 12 | [Continuous exposures](ch12_other_exposures.py) | normal-density stabilized weights for the 8 AM posted wait | [ipynb](notebooks/ch12_other_exposures.ipynb) | [do](stata/ch12.do) | 4/4 ✅ |
 | 13 | [G-computation](ch13_g_comp.py) | clone–predict–average, `avg_comparisons` ATE/ATT/ATU, binary outcome RD/RR/OR, continuous exposure with splines, misspecification | [ipynb](notebooks/ch13_g_comp.ipynb) | [do](stata/ch13.do) | 11/11 ✅ |
 | 14 | [Interaction](ch14_interaction.py) | effect modification by season: g-computation and ATE/ATT/ATC weights | [ipynb](notebooks/ch14_interaction.ipynb) | [do](stata/ch14.do) | 4/4 ✅ |

@@ -13,11 +13,10 @@ given bandwidths, the local-linear cross-validation bandwidth, the
 parametric benchmark models and their wild bootstraps. Most of the book
 (kernel regression in several variables, discrete kernels, the authors'
 plug-in bandwidth, nonparametric tests, semiparametric, IV and panel
-estimators) has no StatsPAI function yet and is not covered.
+estimators) has no StatsPAI function used here and is not covered.
 
-**Parity with Stata (StatsPAI 1.62.0): 67 of 69 results identical, 2 differ
-(the CES fit and its residual sum of squares: Stata's `nl` stops at a
-local minimum).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.62.0): 68 of 69 results identical, 1 within
+1e-2 (the CES fit, on a flat ridge of the sum of squares).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -39,7 +38,7 @@ its do-file (from inside `stata/`).
 | 1 | [Introduction](ch01_introduction.py) | [ipynb](notebooks/ch01_introduction.ipynb) | [do](stata/ch01.do) | 7/7 ✅ |
 | 2 | [Univariate density estimation](ch02_density_univariate.py) | [ipynb](notebooks/ch02_density_univariate.ipynb) | [do](stata/ch02.do) | 32/32 ✅ |
 | 4 | [Testing in density estimation](ch04_density_testing.py) (densities of the figures) | [ipynb](notebooks/ch04_density_testing.ipynb) | [do](stata/ch04.do) | 8/8 ✅ |
-| 5 | [Regression](ch05_regression.py) (parametric models) | [ipynb](notebooks/ch05_regression.ipynb) | [do](stata/ch05.do) | 12 ✅ · 2 ❌ |
+| 5 | [Regression](ch05_regression.py) (parametric models) | [ipynb](notebooks/ch05_regression.ipynb) | [do](stata/ch05.do) | 13 ✅ · 1 ⚠️ |
 | 8 | [Regression with discrete covariates](ch08_mixed_regression.py) (parametric model) | [ipynb](notebooks/ch08_mixed_regression.ipynb) | [do](stata/ch08.do) | 5/5 ✅ |
 | 9 | [Semiparametric regression](ch09_semiparametric.py) (parametric null models) | [ipynb](notebooks/ch09_semiparametric.ipynb) | [do](stata/ch09.do) | 2/2 ✅ |
 | 10 | [Instrumental variables](ch10_iv.py) (parametric IV) | [ipynb](notebooks/ch10_iv.ipynb) | [do](stata/ch10.do) | 1/1 ✅ |
@@ -55,7 +54,7 @@ How the results are compared:
   For the densities, the authors' likelihood and least-squares
   cross-validation search locally from the rule of thumb, and their direct
   plug-in has no StatsPAI counterpart, so these criteria are translated to
-  NumPy in [`hpfit.py`](hpfit.py). StatsPAI 1.48.0's
+  NumPy in [`hpfit.py`](hpfit.py). StatsPAI's
   `sp.kdensity(bw_method="lscv" | "lcv")` gives the same bandwidth in 13 of
   the 16 cases and another minimum of the criterion in 3; Stata has no such
   selector, so these bandwidths are not compared. Each bandwidth is
@@ -70,13 +69,13 @@ How the results are compared:
 
 What the differences are:
 
-- ❌ `ex5_2_ces`, `ex5_2_ces_ssr`: **Stata stops short.** The CES
-  least-squares surface is flat along a ridge with δ → 1. From the book's
-  start values StatsPAI 1.48.0's `sp.nls` reaches the minimum (SSR 588.469
-  at δ = 1 − 2e-8, ρ = 16.47; SciPy refined from there finds nothing lower)
-  and warns that it has not converged by R's criterion, as ρ is barely
-  determined on the ridge. Stata's `nl` stops at a local minimum with
-  ρ = −3.92 (SSR 930.64).
+- ⚠️ `ex5_2_ces`: the CES least-squares surface is flat along a ridge with
+  δ → 1 (SSR 588.469 at δ = 1 − 2e-8, ρ = 16.47), so ρ is barely determined
+  and `sp.nls`, which warns that it has not converged by R's criterion,
+  stops slightly away from Stata. The sums of squares agree
+  (`ex5_2_ces_ssr` ✅). Written as in the book, Stata's `nl` stops at a local
+  minimum (ρ = −3.92, SSR 930.64); the do-file writes δ = 1 − exp(−q) and
+  tries 16 starting values, which all reach 588.469.
 
 **Not covered** (no StatsPAI function unless said otherwise; details in each script's header and
 in the notes on StatsPAI):
@@ -89,12 +88,12 @@ in the notes on StatsPAI):
 - Chapters 5 and 8: the local-constant, local-linear and local-quadratic
   regressions in several regressors (Tables 5.4, 5.5, 5.7, 8.4), with their
   gradients, shares, returns to scale and bootstraps (`sp.lpoly` and
-  `sp.lprobust` take one regressor); the CES shares (no Stata reference:
-  `nl` does not reach the CES minimum).
+  `sp.lprobust` take one regressor); the CES shares (not ported).
 - Chapter 9: the partially linear, single-index, additive and
-  smooth-coefficient models and the specification tests.
+  smooth-coefficient models and the specification tests (StatsPAI 1.62.0
+  has `sp.semipar` and `sp.single_index`, not ported yet).
 - Chapter 10: the nonparametric control-function IV.
-- The triweight kernel: StatsPAI 1.48.0 has it
+- The triweight kernel: StatsPAI has it
   (`sp.kdensity(kernel="triweight")`), but Stata's `kdensity` does not, so
   there is no reference. The figures and histograms themselves.
 

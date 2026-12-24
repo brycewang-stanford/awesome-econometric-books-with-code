@@ -152,13 +152,12 @@ plt.show()
 # ## Notes on the comparison
 
 # %%
+PARITY_REF = {"ex7_41": "r"}  # r/ch07.R
 PARITY_NOTES = {
-    "ex7_41": "Changes-in-changes: StatsPAI's ATT 957.35 is the Athey-Imbens estimator computed "
-              "directly from the four empirical distributions and equals R qte::CiC in the book "
-              "(957.3461); Stata's cic reports 1342.02 for the mean. 17 of the 19 quantile effects "
-              "agree; at tau = 0.45 and 0.65, where tau times the size of the treated 1981 group "
-              "(40) is a whole number, the programs pick neighbouring order statistics (Stata "
-              "1920.12 and 8448.54, StatsPAI -384.03 and 6912.45), a tie convention of the "
-              "empirical quantile function. R's CiC uses yet another quantile rule and differs "
-              "from both at several quantiles (-384.03 and 11328.73 at these two).",
+    "ex7_41": "StatsPAI and the book's R package qte use Athey and Imbens' sample estimator: each 1978 price of "
+              "the treated group is mapped through the two empirical distributions of the control group. "
+              "Stata's cic builds the counterfactual distribution function F10(F00^-1(F01(y))) at the 1981 "
+              "control prices instead. In a finite sample the inverse of a step function makes these two "
+              "different estimators: Stata's mean is 1342.02 instead of 957.35, and its effects at tau = 0.45 "
+              "and 0.65 are 1920.12 and 8448.54 instead of -384.03 and 6912.45 (the other 17 are equal)",
 }

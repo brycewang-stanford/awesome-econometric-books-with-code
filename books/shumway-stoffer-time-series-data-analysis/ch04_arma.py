@@ -61,12 +61,11 @@ import statspai as sp
 from scipy.stats import norm as normal
 
 PARITY_NOTES = {
-    "ex4_30": "StatsPAI 1.48.0: estimates agree to 3.5e-5 and the log likelihoods to 6e-9 (Stata restarted "
-              "from StatsPAI's estimates; from its own start Stata stops at a lower maximum, ll -1411.30 vs "
-              "-1404.45). The maximum has an MA root of modulus 1.00001, where the OPG matrix is nearly "
-              "singular: the AR and constant standard errors are within 2.1% of Stata's, but StatsPAI gives 0.96, 0.52 "
-              "and 1.44 for the MA terms (Stata .039, .039 and 0) and 0.72 for sigma (Stata 0.026); "
-              "StatsPAI now warns that these standard errors are not a guide",
+    "ex4_30": "the estimates agree to 4e-5 (ex4_30_b) and the log likelihoods to 2e-9, both sides at the highest of "
+              "several maxima. It has an MA root on the unit circle, where the OPG matrix is nearly singular: the "
+              "standard errors of the constant and the AR terms are within 0.6% of Stata's, those of the MA terms "
+              "and sigma mean nothing on either side (Stata .14, .14, 0 and .05; StatsPAI 1.2 to 2.9, and they "
+              "change with the last digits of the estimates). StatsPAI warns that they are not a guide",
 }
 
 from tsda_data import series, sim_path
@@ -263,29 +262,28 @@ print(ex4_29.summary())
 # set.seed(666)
 # sarima(rnorm(1000), p=3, q=3)
 # ```
-# The likelihood of an ARMA(3,3) fitted to white noise is nearly flat, and
-# the AR and MA roots almost cancel. Here the maximum lies on the edge of
-# the invertible region: one MA root has modulus 1.0000 (StatsPAI warns).
-# Stata's `arima` from its own start stops, "not concave", at a lower local
-# maximum (log likelihood −1411.30 against −1404.45); restarted from
-# StatsPAI's estimates it stays there, and the estimates agree. The
-# standard errors do not: on the boundary the OPG matrix is near singular,
-# Stata reports 0 for the third MA term and StatsPAI standard errors of
-# 0.4–1.4 for every MA term and 0.72 for $\sigma$ (Stata 0.026).
+# The likelihood of an ARMA(3,3) fitted to white noise is nearly flat, the
+# AR and MA roots almost cancel, and there are several maxima. Stata's
+# `arima` from its own start stops, "not concave", at −1411.30, so the
+# do-file also starts it from 20 random points
+# ([`arimams.ado`](stata/arimams.ado)) and reaches −1404.4022.
+# `sp.arima` stops at −1404.4527 by default and reaches −1404.4022 with
+# `n_starts=20`. That point has an MA root on the unit circle, which
+# `boundary="adopt"` accepts (StatsPAI warns). The estimates agree. The
+# standard errors of the MA terms and of $\sigma$ do not: on the boundary
+# the OPG matrix is near singular, and they mean nothing on either side
+# (Stata reports 0 for the third MA term).
 
 # %%
 rng = np.random.default_rng(666)
 x430 = rng.standard_normal(1000)
 save("ex4_30", x=x430)
-fit430 = sp.arima(x430, order=(3, 0, 3))
+fit430 = sp.arima(x430, order=(3, 0, 3), n_starts=20, boundary="adopt")
 ex4_30 = arima_fit(fit430)
 ex4_30_ll = scalars(ll=fit430.log_likelihood)
-# StatsPAI's estimates, for the do-file to restart Stata's arima from them
-# (from its default start Stata stops at a lower local maximum, see below)
 p430 = fit430.params
-pd.DataFrame([[p430["const"], *p430[["ar.L1", "ar.L2", "ar.L3", "ma.L1", "ma.L2", "ma.L3"]],
-               np.sqrt(p430["sigma2"])]]).to_csv(sim_path("ex4_30_start"), index=False, header=False,
-                                                 float_format="%.17g")
+ex4_30_b = scalars(mean=p430["const"], **{f"{a}{i}": p430[f"{a}.L{i}"] for a in ("ar", "ma") for i in (1, 2, 3)},
+                   sd=np.sqrt(p430["sigma2"]))
 print(ex4_30.summary())
 
 # %% [markdown]

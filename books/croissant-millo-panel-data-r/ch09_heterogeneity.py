@@ -142,7 +142,8 @@ print(pd.DataFrame({"CCEMG": ex9_5_ccemg.params, "CCEP": ex9_6_ccep.params}))
 # to 26 years): `plm` divides the cross-products by the number of
 # observations and the dispersion term by the shortest T_i squared, which do
 # not cancel (`cce_scaling="plm"`); Stata's `xtdcce2` scales each unit by
-# its own T_i (`cce_scaling="unit"`).
+# its own T_i (`cce_scaling="unit"`). The first is compared with `plm` itself
+# ([`r/ch09.R`](r/ch09.R)), the second with Stata.
 
 # %%
 ex9_7_ccep = sp.xtmg(rds, "lny ~ lnl + lnk + lnrd", id="id", time="year", method="cce_pooled")
@@ -261,9 +262,8 @@ ex9_9_cips_ccep = cips(hp, ex9_6_ccep.model_info["resid"].loc[hp.index], "none")
 print(pd.Series({k: globals()[f"ex9_9_cips_{k}"].params["cips"] for k in ("lp", "dlp", "ccemg", "ccep")}))
 
 # %%
+PARITY_REF = {"ex9_7_ccep": "r"}  # r/ch09.R
 PARITY_NOTES = {
-    "ex9_7_ccep": "same coefficients; sp.xtmg's default cce_scaling='plm' (plm's pcce) scales "
-    "sum X'MX by 1/N_obs and the dispersion by 1/min(T_i)^2 on this unbalanced panel (se of lnl "
-    "0.08808), xtdcce2 scales each unit by its own T_i (0.04281); ex9_7_ccep_unit "
-    "(cce_scaling='unit') matches; a convention, not a StatsPAI problem",
+    "ex9_7_ccep": "the book's own standard errors, plm's pcce (se of lnl 0.08808); xtdcce2 scales each unit by its "
+    "own T_i (0.04281), which is ex9_7_ccep_unit (cce_scaling='unit')",
 }

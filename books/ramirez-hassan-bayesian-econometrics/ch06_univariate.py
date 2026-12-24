@@ -174,9 +174,11 @@ print(b65.summary())
 # §6.3 regressors plus education, no constant. β ~ N(0, 1000 I). The
 # book's bayesm sampler puts a N(0, I) prior on the log distances between
 # cut points (`dstarbar`, `Ad`); StatsPAI has the same parameterisation
-# (`cut_prior_var=1`). Stata's `bayes: oprobit` puts its priors on the
-# cut points themselves (flat here), so only the slope coefficients are
-# compared. Stata: `oprobit MedVisPrevOr ...`; `bayes, prior({MedVisPrevOr:}, normal(0, 1000)) prior({cut1}...{cut5}, flat): oprobit ...`.
+# (`cut_prior_var=1`). Stata: `oprobit MedVisPrevOr ...`. The chain of
+# `bayes: oprobit` mixes very slowly here (efficiency 0.0015 in 50,000
+# draws), so the do-file samples the same posterior, with the book's prior,
+# by independence Metropolis–Hastings in Mata
+# ([`stata/bh_gibbs.do`](stata/bh_gibbs.do), acceptance rate 0.54).
 
 # %%
 x66 = x63 + ["PriEd", "HighEd", "VocEd", "UnivEd"]
@@ -270,6 +272,5 @@ print(ex6_10.summary(), ex6_10_shared, sep="\n\n")
 # %%
 PARITY_MCMC = {"ex6_1": True, "ex6_2": True, "ex6_3": True, "ex6_5": mcse6_5, "ex6_6": mcse6_6, "ex6_7": mcse6_7,
                "ex6_8": True, "ex6_10": True}
-PARITY_NOTES = {"ex6_6": "Stata bayes: oprobit mixes very slowly (efficiency 0.0015 in 50,000 draws) and its "
-                         "cut-point prior differs (flat on the cut points; StatsPAI and bayesm: N(0, 1) on their "
-                         "log distances); the ML fit matches. Not evidence about StatsPAI."}
+PARITY_NOTES = {"ex6_6": "reference: the same posterior sampled in Mata (stata/bh_gibbs.do); the chain of Stata's "
+                         "bayes: oprobit mixes very slowly (efficiency 0.0015)"}

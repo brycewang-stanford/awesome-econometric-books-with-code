@@ -43,7 +43,9 @@ print(df.shape)
 # %% [markdown]
 # `rdrobust` with ρ = 1 (pilot bandwidth b = h), no mass-point adjustment:
 # the conventional local linear estimate and the robust bias-corrected
-# standard error, as the notebook tabulates.
+# standard error, as the notebook tabulates. `rdrobust_version="4.1.1"`
+# follows the numerical conventions of rdrobust 11.1.1, the Stata reference;
+# StatsPAI's default, "4.0.0", selects bandwidths that differ by 0.01–0.2%.
 
 # %%
 outcomes = {"food_t1": "conspcfood_t1", "nonfood_t1": "conspcnonfood_t1",
@@ -54,7 +56,8 @@ covs = ["hhpiso", "hhrooms", "hhwater", "hhwaterin", "hhbano", "hhownhouse", "hh
 
 
 def rd(outcome, covariates=None):
-    r = sp.rdrobust(df, y=outcome, x="pov_index", c=0, rho=1, masspoints="off", covs=covariates)
+    r = sp.rdrobust(df, y=outcome, x="pov_index", c=0, rho=1, masspoints="off", covs=covariates,
+                    rdrobust_version="4.1.1")
     mi = r.model_info
     return est(mi["conventional"]["estimate"], mi["robust"]["se"], h=mi["bandwidth_h"])
 
@@ -65,11 +68,3 @@ for key, col in outcomes.items():
     globals()[f"sec13_2_{key}_covs"] = rows[key + " (covs)"] = rd(col, covs)
 pd.DataFrame({k: [v.params["b"], v.std_errors["b"], v.params["h"]] for k, v in rows.items()},
              index=["LATE", "robust s.e.", "h"]).T.round(3)
-
-# %%
-PARITY_NOTES = {k: "StatsPAI problem: sp.rdrobust's MSE-optimal bandwidth differs from Stata's rdrobust "
-                   "11.1.1 by 0.01-0.2% (food, t1: h 0.3716484 against 0.3714384), which moves the "
-                   "estimate and the robust standard error by up to 0.4%."
-                for k in ["sec13_1_food_t1", "sec13_2_food_t1_covs", "sec13_1_nonfood_t1",
-                          "sec13_2_nonfood_t1_covs", "sec13_1_food_t2", "sec13_2_food_t2_covs",
-                          "sec13_1_nonfood_t2", "sec13_2_nonfood_t2_covs"]}

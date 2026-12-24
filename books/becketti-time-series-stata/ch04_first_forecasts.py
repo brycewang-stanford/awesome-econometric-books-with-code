@@ -45,7 +45,8 @@ PARITY_NOTES = {
 PARITY_NOTES.update({
     k: "coefficients chosen by optimisation: on the back-test sample the trend coefficient beta sits at its "
        "bound of 0; sp.tssmooth reaches beta = 0 and a sum of squared one-step errors of 0.0261661, Stata's "
-       "logit-scale search stops at beta = 6.5e-6 with 0.0261664 (penalised 0.0261663), so alpha and gamma differ "
+       "logit-scale search cannot reach the bound and stops at beta = 6.5e-6 with 0.0261664 (6.1e-6 and 0.0261663 "
+       "with tighter tolerances or another start), so alpha and gamma differ "
        "by about 5e-4 and the 500-week forecasts by about 1e-5 (sec4_2_backtest matches)"
     for k in ["sec4_2_backtest_parms"]
 })

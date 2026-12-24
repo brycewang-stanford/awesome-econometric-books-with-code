@@ -203,8 +203,9 @@ ex10_26_delta = mrows(sp.margins(nb, ww), ["1.work", "1.married", "education"])
 # Every person with `phylim = 1` has at least one emergency-room visit, so
 # the inflation coefficient of `phylim` runs off to minus infinity: both
 # programs stop at an arbitrary large negative value (Stata −15.5, StatsPAI
-# −63) with a meaningless standard error. The count equation and `lnalpha`
-# are identified and agree.
+# −63) with a meaningless standard error. That coefficient is therefore left
+# out of `ex10_28_inflate`; the constant of the inflation equation, the count
+# equation, `lnalpha` and the log likelihood are identified and compared.
 
 # %%
 meps = read("meps2003_er")
@@ -215,8 +216,8 @@ print(pd.crosstab(meps["phylim"], meps["er"] > 0))
 zi = sp.zinb("er ~ medicaid + actlim + totchr", data=meps, inflate=["phylim"], robust="robust")
 ZI = ["medicaid", "actlim", "totchr", cons(zi.params)]
 ex10_28 = Fit(zi.params[ZI], zi.std_errors[ZI], int(zi.nobs))
-ex10_28_inflate = Fit(zi.params[["inflate:phylim", "inflate:Intercept"]].rename(lambda s: s[8:]),
-                      zi.std_errors[["inflate:phylim", "inflate:Intercept"]].rename(lambda s: s[8:]),
+ex10_28_inflate = Fit(zi.params[["inflate:Intercept"]].rename(lambda s: s[8:]),
+                      zi.std_errors[["inflate:Intercept"]].rename(lambda s: s[8:]),
                       int(zi.nobs))
 ex10_28_alpha = scalars(lnalpha_zinb=zi.params["ln_alpha"], ll=zi.model_info["ll"])
 print(zi.summary())
@@ -338,6 +339,6 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex10_28_alpha": "lnalpha differs by 3e-5: the two programs stop the diverging inflation coefficient at different points (-15.5 vs -63), which moves the other estimates slightly",
-    "ex10_28_inflate": "not identified: phylim = 1 predicts er > 0 perfectly, so the inflation coefficient diverges; Stata stops at -15.5, StatsPAI at -63",
+    "ex10_28_alpha": "the same log likelihood; lnalpha differs by 3e-5 (0.28315 vs 0.28312), because the two programs stop the diverging inflation coefficient of phylim at different points (-15.5 vs -63)",
+    "ex10_28_inflate": "the constant only: phylim = 1 predicts er > 0 perfectly, so the coefficient of phylim has no finite estimate (Stata stops at -15.5, StatsPAI at -63) and is not compared",
 }

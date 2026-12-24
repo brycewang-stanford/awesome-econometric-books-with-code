@@ -247,9 +247,10 @@ print(f"{len(All['viol'])} candidate controls")
 # (clustered by state).
 
 # %%
-# With all the controls `sp.regress(..., cluster=)` stops with a TypeError
-# because there are more regressors than states and some are
-# collinear. The OLS is done here as Stata does it: collinear regressors
+# With all the controls the design is numerically singular, and the
+# coefficient depends on which near-collinear columns are dropped
+# (`sp.regress` gives 0.170 for violent crime, `sp.feols` 0.151, Stata
+# 0.128). The OLS is done here with an explicit rule: collinear regressors
 # dropped in order, CR1 standard errors with the rank as K.
 def ols_cluster(df, y, xs, cl, term):
     d = df.dropna(subset=[y, cl] + xs)
@@ -280,44 +281,39 @@ print(ex9_3_fd_viol.params, ex9_3_controls_viol.params)
 
 # %% [markdown]
 # Post-double selection: a plug-in lasso of the outcome on the controls,
-# and one of the treatment, each with the year effects left unpenalised
-# (partialled out, which gives the same lasso), then OLS on the union of
-# the selections (`pds`, the book's two `lasso linear` calls for violent
-# crime). `dsregress ..., cluster(statenum)` does the same with
-# cluster-robust penalty loadings (`ds`, all three crimes).
+# and one of the treatment, each with the year effects left unpenalised,
+# then OLS on the union of the selections. `sp.lasso_linear` is Stata's
+# `lasso linear (always) candidates, selection(plugin)`: the same collinear
+# candidates dropped, the same heteroskedastic plug-in penalty. For violent
+# crime the book does the three steps by hand, with standard errors
+# clustered by state (`pds`); `dsregress` does them in one command (`ds`,
+# all three crimes).
+#
+# The `ds` standard errors are not clustered, although the command asks for
+# it: `cluster(statenum)` is not a documented option of `dsregress`
+# (`vce(cluster statenum)` is). Stata accepts it and prints "adjusted for 50
+# clusters", but the selection and the standard errors are those of the
+# command without it, i.e. heteroskedasticity-robust (HC1).
 
 # %%
-def partial(df, cols, base):
-    Z = np.column_stack([np.ones(len(df)), df[base].to_numpy(float)])
-    A = df[cols].to_numpy(float)
-    return A - Z @ np.linalg.lstsq(Z, A, rcond=None)[0]
+def select(df, target, controls):
+    return list(sp.lasso_linear(df, target, controls, unpenalized=years).selected)
 
 
-def select(df, target, cands, cluster=None):
-    yv = partial(df, [target], years)[:, 0]
-    Xv = partial(df, cands, years)
-    kw = {"cluster": df[cluster].to_numpy()} if cluster else {}
-    f = sp.rlasso(Xv, yv, post=False, intercept=False, colnames=cands, control={"iteration": "lassopack"}, **kw)
-    beta = np.asarray(f.beta)
-    return [c for c, b in zip(cands, beta) if b != 0]
-
-
-cands = {}
 for nm in ("viol", "prop", "murd"):
     est = bl.dropna(subset=[f"Dy{nm}", f"D{nm}"] + All[nm]).reset_index(drop=True)
-    cands[nm] = drop_collinear(est, All[nm], base=years)
-    for tag, cl in (("pds", None), ("ds", "statenum")):
-        if tag == "pds" and nm != "viol":
-            continue  # the book's by-hand double selection is for violent crime only
-        s1 = select(est, f"Dy{nm}", cands[nm], cl)
-        s2 = select(est, f"D{nm}", cands[nm], cl)
-        sel = [c for c in All[nm] if c in set(s1) | set(s2)]
-        r = sp.regress(f"Dy{nm} ~ D{nm} + " + " + ".join(sel + years), data=est, cluster="statenum")
-        globals()[f"ex9_4_{tag}_{nm}"] = coefs(r, [f"D{nm}"])
-        globals()[f"ex9_4_{tag}_selected_{nm}"] = (scalars(y=len(s1), d=len(s2)) if tag == "pds"
-                                                    else scalars(n=len(sel) + len(years)))  # e(k_controls_sel) counts the year effects
-        print(f"{nm} ({tag}): {len(s1)} controls for the outcome, {len(s2)} for the treatment; "
-              f"effect {r.params[f'D{nm}']:.3f} ({r.std_errors[f'D{nm}']:.3f})")
+    s1 = select(est, f"Dy{nm}", All[nm])
+    s2 = select(est, f"D{nm}", All[nm])
+    sel = [c for c in All[nm] if c in set(s1) | set(s2)]
+    fml = f"Dy{nm} ~ D{nm} + " + " + ".join(sel + years)
+    if nm == "viol":  # the book's by-hand double selection is for violent crime only
+        ex9_4_pds_viol = coefs(sp.regress(fml, data=est, cluster="statenum"), [f"D{nm}"])
+        ex9_4_pds_selected_viol = scalars(y=len(s1), d=len(s2))
+    r = sp.regress(fml, data=est, robust="hc1")
+    globals()[f"ex9_4_ds_{nm}"] = coefs(r, [f"D{nm}"])
+    globals()[f"ex9_4_ds_selected_{nm}"] = scalars(n=len(sel) + len(years))  # e(k_controls_sel) counts the year effects
+    print(f"{nm}: {len(s1)} controls for the outcome, {len(s2)} for the treatment; "
+          f"effect {r.params[f'D{nm}']:.3f} ({r.std_errors[f'D{nm}']:.3f})")
 
 # %% [markdown]
 # Double/debiased machine learning by hand: ten folds (drawn here and
@@ -336,7 +332,7 @@ est["Dtilde"] = np.nan
 for fold in range(1, 11):
     tr, te = est.split != fold, est.split == fold
     for target, out in (("Dyviol", "Ytilde"), ("Dviol", "Dtilde")):
-        sel = select(est[tr].reset_index(drop=True), target, cands["viol"])
+        sel = select(est[tr].reset_index(drop=True), target, All["viol"])
         r = sp.regress(f"{target} ~ " + " + ".join(years + sel), data=est[tr])
         est.loc[te, out] = f32(est.loc[te, target] - r.predict(est[te]))
 ex9_5_dml = sp.regress("Ytilde ~ Dtilde", data=est, cluster="statenum")
@@ -367,19 +363,6 @@ BEL = ("the regression on all 420 controls is numerically singular (condition nu
        "terms of income and gun laws that an in-order rule keeps (101 omitted here). Refitting with exactly "
        "Stata's omitted set gives 0.128052 against Stata's 0.128049 for violent crime, so the gap is which "
        "near-collinear columns are dropped, not the data")
-PARITY_NOTES = {
-    "ex9_5_dml": None,
-}
-SEL = ("not resolved: with the same plug-in rule (it reproduces Stata's selection exactly on Farrell's "
-       "data) the outcome lasso picks nothing and the treatment lasso 8 controls, as in Stata, but 5 of the 8 "
-       "are different members of groups of almost collinear candidates (police and income levels, squares, "
-       "means and trend interactions; Stata: Lxxunemp, Lxxpolice2, Mxxpolice, Dxxincome0Xt; here Dxxincome0, "
-       "LxxpoliceXt, LxxincomeXt, MxxincomeXt). The 420 candidates, 100 of them dropped as collinear by "
-       "different rules, make the lasso path unstable at this penalty, so the post-selection estimates differ")
-PARITY_NOTES["ex9_5_dml"] = SEL + "; the fold-by-fold lassos inherit the same instability"
-for _k in ("ex9_4_pds_viol", "ex9_4_ds_viol", "ex9_4_ds_selected_viol", "ex9_4_ds_prop",
-           "ex9_4_ds_selected_prop", "ex9_4_ds_murd", "ex9_4_ds_selected_murd"):
-    PARITY_NOTES[_k] = SEL + ("; `dsregress, cluster()` uses cluster loadings, so its selection differs from "
-                              "the by-hand one in both programs" if "_ds_" in _k else "")
+PARITY_NOTES = {}
 for _nm in ("viol", "prop", "murd"):
     PARITY_NOTES[f"ex9_3_controls_{_nm}"] = BEL

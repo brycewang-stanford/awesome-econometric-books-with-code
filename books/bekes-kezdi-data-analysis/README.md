@@ -12,7 +12,7 @@ copied to [`original/`](original/)); where a case study has only R or Python
 code (most of Chapters 15–17), the do-file in [`stata/`](stata/) was written
 for this port.
 
-**Parity with Stata (StatsPAI 1.62.0): 391 of 396 results identical, 2 within 1e-2, 3 differ (all in Chapter 24's synthetic control: Stata's `synth, nested` stops at a worse optimum of the same objective; with V from a regression or fixed by `customV()`, the weights agree).** Full report:
+**Parity with Stata (StatsPAI 1.62.0): 395 of 396 results identical, 1 within 1e-2.** In Chapter 24's synthetic control the reference is not Stata's default run: `synth, nested` stops short of the optimum (pre-2010 RMSPE 0.0843), so the do-file restarts the search from its own V until it converges (0.0679, StatsPAI's solution). Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -64,7 +64,7 @@ a split differ from the book's.
 | 21 | [Regression and matching (founder/family ownership and management quality)](ch21_regression_and_matching_with_observational_data.py) | [ipynb](notebooks/ch21_regression_and_matching_with_observational_data.ipynb) | [do](stata/ch21.do) | 9/9 ✅ |
 | 22 | [Difference in differences (AA–US Airways merger and prices)](ch22_difference_in_differences.py) | [ipynb](notebooks/ch22_difference_in_differences.ipynb) | [do](stata/ch22.do) | 22/22 ✅ |
 | 23 | [Panel data: FE, FD (immunization and child survival; Asian import demand)](ch23_methods_for_panel_data.py) | [ipynb](notebooks/ch23_methods_for_panel_data.ipynb) | [do](stata/ch23.do) | 25/25 ✅ |
-| 24 | [Control groups: event study, synthetic control (football managers; Haiti earthquake)](ch24_appropriate_control_groups_for_panel_data.py) | [ipynb](notebooks/ch24_appropriate_control_groups_for_panel_data.ipynb) | [do](stata/ch24.do) | 22 ✅ · 1 ⚠️ · 3 ❌ |
+| 24 | [Control groups: event study, synthetic control (football managers; Haiti earthquake)](ch24_appropriate_control_groups_for_panel_data.py) | [ipynb](notebooks/ch24_appropriate_control_groups_for_panel_data.ipynb) | [do](stata/ch24.do) | 26 ✅ |
 
 Chapter 1 (data collection) has no estimates; Chapter 16 (random forests and
 boosting on Airbnb London) is not ported: StatsPAI has no random forest or
@@ -95,7 +95,7 @@ Not covered anywhere: graphs (the numbers behind them are compared),
 | `L.x`, `D.x`, `F.x` under `xtset` | `bkfit.tslag` | the value k periods earlier in the same unit, missing when that period is absent (not the previous row) |
 | `xtile`, `centile`, `pctile` | `bkfit.xtile`, `bkfit.stata_pctile` | Stata's definitions of the cut points |
 | `areg y x, absorb(c) cluster(c)` | `sp.regress(... + C(c), cluster="c")` | `sp.feols("y ~ x \| c")` follows fixest's small-sample factor, 3.7% smaller SEs; `ssc={"k_fixef": "full"}` gives areg's but needs the optional pyfixest engine |
-| `synth ..., nested` | `sp.synth(..., v_method="nested")` | Stata stops at a worse local optimum (pre-2010 RMSPE 0.0843 vs 0.0679) |
+| `synth ..., nested` | `sp.synth(..., v_method="nested")` | Stata's first run stops short (pre-2010 RMSPE 0.0843); restarted from its own V (`customV()`) it reaches 0.0679, as StatsPAI |
 | `logit ..., asis` / R `glm` | `sp.logit(..., perfect_prediction="keep")` | keeps quasi-separated dummies, as the authors' R code does |
 | `set type double` | float64 throughout | the do-files store every generated variable as double |
 | `return` (a variable) | `ret` | `return` cannot appear in a formula |

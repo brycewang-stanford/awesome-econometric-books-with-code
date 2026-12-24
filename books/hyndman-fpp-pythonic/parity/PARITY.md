@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**114 ✅ · 3 ⚠️ · 2 ❌**
+**118 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch02_graphics
 
@@ -123,11 +123,11 @@ relative differences over the terms of the example (constant included).
 | `sec9_9_leisure_ic` | Fit | 12 | 1.2e-14 | 0 |  | ✅ |  |
 | `sec9_9_leisure_lb` | Fit | 1 | 7.8e-08 | 0 |  | ✅ |  |
 | `sec9_9_leisure_fc` | Fit | 36 | 7.3e-09 | 4.8e-06 |  | ✅ |  |
-| `sec9_9_h02_aicc` | Fit | 9 | 3.1e-03 | 0 |  | ⚠️ | ARIMA(3,0,3)(0,1,1)12: Stata's arima stops at a local maximum (log L 252.198 from both starts); Stata's own likelihood at StatsPAI's estimates is 252.954, so StatsPAI's fit is the maximum. The other eight candidates agree. |
+| `sec9_9_h02_aicc` | Fit | 9 | 1.1e-13 | 0 |  | ✅ |  |
 | `sec9_9_h02_301012` | Fit | 7 | 4.1e-06 | 1.3e-06 | 192 | ✅ |  |
 | `sec9_9_h02_lb` | Fit | 1 | 8.2e-08 | 0 |  | ✅ |  |
 | `sec9_9_h02_fc` | Fit | 24 | 2.8e-05 | 1.7e-05 |  | ✅ |  |
-| `sec9_9_h02_rmse` | Fit | 16 | 7.8e-03 | 0 |  | ⚠️ | Training fits of ARIMA(3,0,3)(0,1,1), (2,1,3)(0,1,1) and (2,1,4)(0,1,1): Stata stops at local maxima (e.g. 214011: log L 234.18 against StatsPAI's 237.78), so their test RMSE differ; the other thirteen agree. |
+| `sec9_9_h02_rmse` | Fit | 16 | 3.9e-07 | 0 |  | ✅ |  |
 | `sec9_10_cement` | Fit | 7 | 2.5e-05 | 3.8e-05 | 76 | ✅ |  |
 | `sec9_10_cement_lb` | Fit | 1 | 1.6e-06 | 0 |  | ✅ |  |
 | `sec9_10_cement_fc` | Fit | 10 | 6.3e-07 | 1.4e-03 |  | ⚠️ | Point forecasts agree; the forecast standard errors differ by 0.08-0.14% (h = 1: 102.868 vs sigma = 102.720). StatsPAI gives the exact finite-sample Kalman MSE (R predict.Arima is also above sigma), the do-file the asymptotic sigma*(sum psi^2)^(1/2): a convention, not an error. |
@@ -151,8 +151,8 @@ relative differences over the terms of the example (constant included).
 | `sec10_5_cafe_k1_ic` | Fit | 4 | 1.2e-14 | 0 |  | ✅ |  |
 | `sec10_5_cafe_k2` | Fit | 11 | 2.5e-07 | 3.4e-07 | 179 | ✅ |  |
 | `sec10_5_cafe_k2_ic` | Fit | 4 | 2.1e-14 | 0 |  | ✅ |  |
-| `sec10_5_cafe_k3` | Fit | 14 | 8.3e+01 | 9.5e+10 | 179 | ❌ | Fourier K = 3 with ARIMA(2,1,4) errors: Stata's arima stops at a local maximum (log L 408.44 against StatsPAI's 412.36; one MA standard error is 0, a singular Hessian). K = 1, 2, 4, 5, 6 agree. |
-| `sec10_5_cafe_k3_ic` | Fit | 4 | 1.1e-02 | 0 |  | ❌ | The same local maximum of Stata's fit (see sec10_5_cafe_k3). |
+| `sec10_5_cafe_k3` | Fit | 14 | 7.2e-06 | 3.2e-06 | 179 | ✅ |  |
+| `sec10_5_cafe_k3_ic` | Fit | 4 | 1.7e-13 | 0 |  | ✅ |  |
 | `sec10_5_cafe_k4` | Fit | 16 | 1.3e-05 | 3.2e-07 | 179 | ✅ |  |
 | `sec10_5_cafe_k4_ic` | Fit | 4 | 9.6e-15 | 0 |  | ✅ |  |
 | `sec10_5_cafe_k5` | Fit | 13 | 2.5e-07 | 2.5e-07 | 179 | ✅ |  |

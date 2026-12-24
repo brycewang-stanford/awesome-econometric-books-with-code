@@ -19,8 +19,8 @@
 # The models are fitted with `sp.ologit`, `sp.oprobit` and `sp.gologit`.
 # SPost's predictions (`mtable`, `mgen`) and changes (`mchange`) are
 # computed by `lffit.Ordinal` from the StatsPAI estimates (written when
-# `sp.predictions` / `sp.avg_comparisons` refused ordered models; StatsPAI
-# 1.48.0 runs them after `sp.ologit`): Pr(y = j | x) from the fitted coefficients and cut points, with
+# `sp.predictions` / `sp.avg_comparisons` refused ordered models; they now
+# run after `sp.ologit`): Pr(y = j | x) from the fitted coefficients and cut points, with
 # delta-method standard errors from the fit's covariance matrix (what
 # `margins` does). Factor variables are numeric indicators; `agesq` is
 # rebuilt from `age` whenever age changes (`c.age##c.age`).
@@ -45,7 +45,7 @@ OUT = ["lower", "working", "middle", "upper"]
 #
 # The book fits `ologit` to the binary labor-force outcome to show that it
 # reproduces the logit: same slopes, one cut point equal to minus the
-# logit's intercept. StatsPAI 1.48.0's `sp.ologit` fits a two-category
+# logit's intercept. `sp.ologit` fits a two-category
 # outcome, as Stata's `ologit` does.
 
 # %%
@@ -91,15 +91,19 @@ pd.DataFrame({"ologit": olm.params, "oprobit": opm.params, "ratio": olm.params /
 # %% [markdown]
 # Perfect prediction: an indicator that is 1 only for college graduates in
 # the upper class. There is no finite maximum likelihood estimate of its
-# coefficient: Stata stops at 35.5 with a standard error of 731,118, and
-# the other estimates are those of the model with these observations set
-# aside.
+# coefficient: Stata stops at 35.5 with a standard error of 731,118,
+# StatsPAI at 34.9. The other estimates are those of the model with these
+# observations set aside. `sec7_3_college` therefore compares the seven
+# other coefficients, and `sec7_3_college_ll` the log likelihood.
 
 # %%
 gss["college"] = ((gss["educ"] == 3) & (gss["class"] == 4)).astype(float)
 XC = ["female", "white", "year2", "year3", "college", "age", "agesq", "income"]
 colm = sp.ologit("class ~ " + " + ".join(XC), data=gss)
-sec7_3_college = main_eq(colm)
+full = main_eq(colm)
+print("college:", full.params["college"], "(s.e.", full.std_errors["college"], ")")
+sec7_3_college = Fit(full.params.drop("college"), full.std_errors.drop("college"), full.nobs)   # not identified
+sec7_3_college_ll = scalars(ll=colm.model_info["ll"])
 print(pd.crosstab(gss["class"], gss["college"]))
 sec7_3_college.params.round(3)
 
@@ -119,7 +123,7 @@ pd.DataFrame({k: v.params for k, v in {"Wald white": sec7_4_white, "LR white": s
 # %% [markdown]
 # ## 7.5 Measures of fit
 #
-# SPost's `fitstat` after `ologit` is `sp.fitstat` (StatsPAI 1.48.0): the
+# SPost's `fitstat` after `ologit` is `sp.fitstat`: the
 # count R² predicts the most probable category; `Vystar` is var(xb) + π²/3.
 
 # %%
@@ -413,7 +417,6 @@ pd.DataFrame({"1996 - 2012": de, "se": dse}, index=OUT).round(4)
 
 # %%
 PARITY_NOTES = {
-    "sec7_3_college": "college predicts the upper class perfectly: no finite MLE for its coefficient; "
-                      "both programs stop at a large value (StatsPAI 34.9, Stata 35.5, s.e. 10^5-10^6). "
-                      "The other seven coefficients and standard errors agree to 1e-6.",
+    "sec7_3_college": "college predicts the upper class perfectly: its coefficient has no finite MLE (the programs stop "
+                      "at 34.9 and 35.5) and is not compared; the seven other coefficients are",
 }

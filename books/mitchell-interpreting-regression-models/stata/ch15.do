@@ -24,6 +24,7 @@ xtset schoolid
 mixed read c.ses##i.schtype || schoolid: ses, cov(un)
 pex sec15_3_mixed
 pvc sec15_3_mixed_vc
+pnum sec15_3_mixed_ll ll e(ll)
 testparm i.schtype#c.ses
 ptest sec15_3_mixed_test chi2
 xtreg read c.ses##i.schtype, re

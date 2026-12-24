@@ -14,6 +14,9 @@ global csv "`cache'/csv"
 * the default standard errors).
 global tight technique(nr) nrtolerance(1e-12) tolerance(1e-14) ltolerance(1e-14) iterate(1000) vce(opg)
 
+* the last step of arimams.ado (arima from many starts, best one kept)
+global msfit technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(60) vce(opg)
+
 capture program drop fpload
 program define fpload
     * fpload <name>: one of the CSV files of fp_data.save, tsset on t

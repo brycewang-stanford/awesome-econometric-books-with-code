@@ -28,9 +28,31 @@ pall ex5_2_cd
 predict double cdfit
 gen double cde = y - cdfit
 
-* CES (micEconCES parameterisation), start (1, .5, .25, 1)
-nl (y = {g=1}*({dl=0.5}*k^(-{r=0.25})+(1-{dl})*h^(-{r}))^(-{nu=1}/{r})), eps(1e-12) iterate(1000)
-pall ex5_2_ces
+* CES (micEconCES parameterisation), start (1, .5, .25, 1). In this form nl stops at
+* rho = -3.92 with SSR 930.64:
+*   nl (y = {g=1}*({dl=0.5}*k^(-{r=0.25})+(1-{dl})*h^(-{r}))^(-{nu=1}/{r})), eps(1e-12) iterate(1000)
+* The least-squares delta is within 2e-8 of 1, where nl's numerical derivatives fail.
+* The reference is the same function with delta = 1 - exp(-q), the best of a grid of
+* starting values for q and rho (every start reaches SSR 588.4688); delta and its
+* standard error follow by the delta method
+local best .
+foreach q in .7 3 8 14 {
+    foreach r in -.5 .25 2 8 {
+        capture nl (y = {g=1}*((1-exp(-{q=`q'}))*k^(-{r=`r'})+exp(-{q})*h^(-{r}))^(-{nu=1}/{r})), eps(1e-15) iterate(1000)
+        if _rc continue
+        display "start q = `q', rho = `r': SSR " %14.8f e(rss) ", rho " %9.6f _b[/r]
+        if e(rss) < `best' {
+            local best = e(rss)
+            estimates store ces
+        }
+    }
+}
+estimates restore ces
+file write pfile "ex5_2_ces,g__cons," %21.0g (_b[/g]) "," %21.0g (_se[/g]) _n
+file write pfile "ex5_2_ces,dl__cons," %21.0g (1 - exp(-_b[/q])) "," %21.0g (exp(-_b[/q])*_se[/q]) _n
+file write pfile "ex5_2_ces,r__cons," %21.0g (_b[/r]) "," %21.0g (_se[/r]) _n
+file write pfile "ex5_2_ces,nu__cons," %21.0g (_b[/nu]) "," %21.0g (_se[/nu]) _n
+file write pfile "ex5_2_ces,_N," %21.0g (e(N)) "," _n
 psc ex5_2_ces_ssr e(rss)
 
 * generalised quadratic and generalised Leontief

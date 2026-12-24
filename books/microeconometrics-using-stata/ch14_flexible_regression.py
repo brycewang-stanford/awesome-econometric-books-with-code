@@ -149,6 +149,7 @@ lab = [f"t{j}" for j in range(len(b_l))]
 sec14_2_fmm_lcprob = Fit(pd.Series(b_l, index=lab), pd.Series(s_l, index=lab), nobs=mc.n_obs)
 print(mc.summary())
 sec14_2_lcprob_ll = mc.loglik
+sec14_2_lcprob_ll_default = mc.loglik        # the book's command, with random starts in Stata
 
 # %% [markdown]
 # ## 14.3–14.5 — Semiparametric regression with splines
@@ -215,7 +216,6 @@ sec14_5_lowess = summ(pd.DataFrame({"yhatlowess": np.asarray(lw.fitted)}), ["yha
 PARITY_NOTES = {
     "sec14_2_uhat": "the mean of OLS residuals is zero; relative difference of two zeros (2.7e-16 vs "
                     "3.6e-18), other statistics identical",
-    "sec14_2_lcprob_ll_default": "Stata's default start stops at a local maximum: -4014.12; StatsPAI "
-                                 "and Stata with random starts reach -3973.46 (sec14_2_lcprob_ll)",
+    "sec14_2_lcprob_ll_default": "the reference is Stata with random starting values; the book's command stops at a local maximum "
+        "(-4014.12)",
 }
-sec14_2_lcprob_ll_default = mc.loglik

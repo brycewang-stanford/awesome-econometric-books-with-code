@@ -1,7 +1,7 @@
 # Porting plan: Huber, *Causal Analysis* (2023)
 
 Status: **done** (2026-12-08). 9 scripts (ch03–ch11), 48 results compared with Stata 18:
-39 ✅ · 4 ⚠️ · 4 ❌ · 1 🎲. Tested with StatsPAI 1.48.0. See the book README.
+43 ✅ · 4 ⚠️ · 1 🎲. Tested with StatsPAI 1.62.0. See the book README.
 
 ## Scope
 
@@ -26,11 +26,11 @@ Status: **done** (2026-12-08). 9 scripts (ch03–ch11), 48 results compared with
 
 | Ch. | R examples | Ids | Result |
 |---|---|---|---|
-| 3 | 1–6 (means, HC3 OLS, bootstrap, kernel regression) | `ex3_*` | ✅; ❌ `ex3_5_bw` (npregress CV bandwidth) |
-| 4 | 7–21 (matching, IPW, CBPS, DR, QTE) | `ex4_*` | ✅, ⚠️ (bootstrap SEs); ❌ `ex4_13`, `ex4_21` |
+| 3 | 1–6 (means, HC3 OLS, bootstrap, kernel regression) | `ex3_*` | ✅ (`ex3_5_bw` against R's `np`) |
+| 4 | 7–21 (matching, IPW, CBPS, DR, QTE) | `ex4_*` | ✅, ⚠️ (bootstrap SEs) |
 | 5 | 25–32 (DML, causal forest, policy tree) | — | not compared (random splits and learners) |
 | 6 | 33–37 (Wald, 2SLS, `lateweight`, IV-DML, MTE) | `ex6_33`–`ex6_35` | ✅; 36–37 not compared |
-| 7 | 38, 40, 41 (DiD, Callaway–Sant'Anna, CiC) | `ex7_*` | ✅; ❌ `ex7_41` (Stata `cic`) |
+| 7 | 38, 40, 41 (DiD, Callaway–Sant'Anna, CiC) | `ex7_*` | ✅ (`ex7_41` against R's `qte`) |
 | 8 | 42–43 (SDID, SC) | `ex8_*` | ✅ (point estimates) |
 | 9 | 44–48 (sharp/fuzzy RDD, density test, RKD, bunching) | `ex9_44`–`ex9_47` | ✅; 48 not compared |
 | 10 | 49–51 (worst-case and Lee bounds, Rosenbaum bounds) | `ex10_*` | ✅, 🎲 |

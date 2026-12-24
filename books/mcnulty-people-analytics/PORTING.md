@@ -1,11 +1,11 @@
 # Porting plan: McNulty, *Handbook of Regression Modeling in People Analytics* (2nd ed.)
 
-Status: done (2026-12-08, StatsPAI 1.47.0): 99 compared, 75 ✅, 5 ⚠️,
-6 ❌, 13 🎲 (see `parity/PARITY.md` and the book's README). Where the port
+Status: done (2026-12-25, StatsPAI 1.62.0): 103 compared, 86 ✅, 2 ⚠️,
+15 🎲 (see `parity/PARITY.md` and the book's README). Where the port
 departs from the plan below:
 
 - ch12 and ch13 are separate scripts; ch12 compares only the grid
-  posterior (the Bayes-factor tests have no StatsPAI or Stata counterpart).
+  posterior (the Bayes-factor tests are not ported).
 - Covered although planned as gaps: CFA/SEM (`sp.path_analysis`, ex9_4–6),
   the Brant test (`OrderedResult.brant_test`, ex7_5 ❌ in 1.47.0, fixed on
   main) and the PH test (`CoxResult.ph_test(method="approx")` against

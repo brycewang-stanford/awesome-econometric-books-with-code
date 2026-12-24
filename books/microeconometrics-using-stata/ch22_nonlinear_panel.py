@@ -18,7 +18,7 @@
 # Doctor visits in the RAND Health Insurance Experiment panel.
 #
 # Left out: the community-contributed `logitfe` (bias-corrected fixed
-# effects), `xtheckman` (StatsPAI 1.48.0 has no panel selection model) and
+# effects), `xtheckman` (`sp.xtheckman` in StatsPAI 1.62.0, not ported yet) and
 # graphs. Where StatsPAI has no robust variance for a random-effects model,
 # both programs use the default one.
 #
@@ -178,8 +178,10 @@ PARITY_NOTES = {
                   "errors differ by up to 2.4e-4, not by a common factor",
     "sec22_4_cre": "as sec22_4_re: coefficients 2e-6 apart, robust standard errors up to 2.2e-4",
     "sec22_4_me_pa": "standard errors 2e-3 apart: margins after xtgee uses Stata's model-based variance",
-    "sec22_8_pa": "unstructured working correlation: sp.gee and xtgee estimate the correlation matrix "
-                  "differently (coefficients 2% apart)",
+    "sec22_8_pa": "a difference in StatsPAI: with an unstructured working correlation sp.gee pairs the "
+        "observations by their row order within the panel and not by the value of time=, so people who "
+        "enter late or have gaps are misaligned (270 of 5,908 enter after the first year, 12 have gaps); "
+        "xtgee aligns by year. Coefficients 2% apart",
     "sec22_8_fe_rob": "conditional fixed-effects Poisson from sp.ppmlhdfe: cluster small-sample factor 1e-4 apart",
     "sec22_9_alphahat": "the mean of the individual effects is zero by construction (2 zeros compared "
                         "relatively); other statistics identical",

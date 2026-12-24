@@ -52,7 +52,7 @@ from sklearn.model_selection import KFold
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from cml_data import read, save
-from cmfit import Logit, RLasso, crossfit, est, kfold_ids, ls_rankdef, plr, scalars, standardize
+from cmfit import LeastSquares, Logit, PinvLS, RLasso, crossfit, est, kfold_ids, ls_rankdef, plr, scalars, standardize
 
 # %% [markdown]
 # ## 4.1 401(k) eligibility and net financial assets
@@ -178,7 +178,11 @@ pd.DataFrame(shown, index=["estimate", "se"]).T
 #
 # Barro–Lee growth data: 90 countries, 60 controls. Ten folds; least squares
 # and the rigorous lasso (`post=False`) as learners; the final step is the
-# notebook's `resy ~ 1 + resD` with classical standard errors.
+# notebook's `resy ~ 1 + resD` with classical standard errors. The least
+# squares learner is `sp.regress` (`LeastSquares` in [`cmfit.py`](cmfit.py)):
+# the 60 controls are nearly collinear, and recent versions of scikit-learn's
+# `LinearRegression` drop the singular values below 1e-6 of the largest one,
+# which moves the estimate from 0.0130 to −0.0267.
 
 # %%
 g = read("GrowthData.csv")
@@ -203,7 +207,7 @@ def dml_growth(model):
     return dml_final(gy - crossfit(model, gx, gy, gfolds), gd - crossfit(model, gx, gd, gfolds))
 
 
-sec4_2_ols = dml_growth(LinearRegression())
+sec4_2_ols = dml_growth(LeastSquares())
 sec4_2_rlasso = dml_growth(RLasso())
 rf = RandomForestRegressor(n_estimators=100, min_samples_leaf=5, random_state=123)
 shown_growth = {"RF (shown)": dml_growth(rf).params["b"]}
@@ -261,8 +265,13 @@ print(usedata.shape)
 # Least squares with HC3 standard errors: no controls, the controls, the
 # controls and their county / time means, everything in `usedata`.
 # The designs are rank deficient (time-invariant census variables equal
-# their county means); the coefficient of `logfssl` is identified, and the
-# columns go to Stata in the same order.
+# their county means), and many columns are collinear only up to rounding, so
+# the coefficient of `logfssl` depends on how a program treats them. The
+# notebook's statsmodels keeps every column (the pseudo-inverse), and so does
+# this chapter. Stata's `regress` drops columns and gives 0.3108, 0.1576 and
+# 0.1788 for the three designs with controls; the reference is therefore the
+# pseudo-inverse computed in Mata ([`stata/mnls.ado`](stata/mnls.ado)), with the
+# `regress` commands kept in the do-file as comments.
 
 # %%
 Xbase = [d] + X1 + X2 + census
@@ -277,8 +286,8 @@ def ols_hc3(cols):
     if len(cols) == 1:
         r = sp.regress(f"{yv} ~ {d}", data=usedata, robust="hc3")
         return est(r.params[d], r.std_errors[d])
-    # the designs with controls are rank deficient; sp.regress stops on them
-    # (a TypeError in _flag_nonfinite_se)
+    # the designs with controls are rank deficient: sp.regress(collinear="pinv")
+    # has no HC3 variance there
     Xm = np.column_stack([np.ones(len(usedata)), usedata[cols].to_numpy(float)])
     b, se = ls_rankdef(usedata[yv], Xm, "hc3")
     return est(b[1], se[1])
@@ -295,7 +304,8 @@ pd.DataFrame({k: v.params.tolist() + v.std_errors.tolist()[:1] for k, v in
 # %% [markdown]
 # DML with least squares learners and five folds (final step
 # `resy ~ 1 + resD`, classical standard errors): no controls (a constant
-# only), the basic controls, and the controls with their means.
+# only), the basic controls, and the controls with their means. The learner is
+# the pseudo-inverse here too, in Python and in the do-file.
 
 # %%
 Yg = usedata[yv].to_numpy(float)
@@ -304,8 +314,8 @@ Dg = usedata[d].to_numpy(float)
 
 def dml_gun(cols):
     Z = np.ones((len(Yg), 1)) if not cols else usedata[cols].to_numpy(float)
-    return dml_final(Yg - crossfit(LinearRegression(), Z, Yg, gfold5),
-                     Dg - crossfit(LinearRegression(), Z, Dg, gfold5))
+    model = LinearRegression() if not cols else PinvLS()
+    return dml_final(Yg - crossfit(model, Z, Yg, gfold5), Dg - crossfit(model, Z, Dg, gfold5))
 
 
 sec4_3_dml_none = dml_gun([])
@@ -324,16 +334,5 @@ rf_gun = dml_final(Yg - crossfit(rfg, Zall, Yg, gfold5), Dg - crossfit(rfg, Zall
 print("RF (shown):", rf_gun.params.round(4).to_dict())
 
 # %%
-_GUN = ("Not a StatsPAI problem: the census controls and their county/time means are nearly collinear "
-        "(789 columns, many identical up to rounding). numpy's rank tolerance and Stata's regress drop "
-        "different columns, and with near (not exact) collinearity the coefficient of logfssl depends on "
-        "which ones go.")
-PARITY_NOTES = {
-    "sec4_2_ols": "Not a StatsPAI problem: each training fold has 81 countries and 61 regressors, nearly "
-                  "collinear; Stata's regress drops columns that scikit-learn's LinearRegression (the "
-                  "notebook's learner) keeps, so the out-of-fold predictions differ (DML estimate -0.0267 "
-                  "against 0.0130). The rigorous lasso learner agrees.",
-    "sec4_3_lmC": _GUN, "sec4_3_lmM": _GUN, "sec4_3_lmA": _GUN,
-    "sec4_3_dml_basic": _GUN + " Here inside each fold's least squares learner.",
-    "sec4_3_dml_all": _GUN + " Here inside each fold's least squares learner.",
-}
+_MN = "pseudo-inverse (minimum-norm least squares) in both (Stata: Mata, stata/mnls.ado), not regress"
+PARITY_NOTES = {k: _MN for k in ("sec4_3_lmC", "sec4_3_lmM", "sec4_3_lmA", "sec4_3_dml_basic", "sec4_3_dml_all")}

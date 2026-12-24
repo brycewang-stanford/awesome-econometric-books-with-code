@@ -1,8 +1,8 @@
 # Porting plan: Pfaff, *Financial Risk Modelling and Portfolio Optimization with R* (2nd ed.)
 
 Status: done (2026-12-08, StatsPAI 1.47.0; refreshed with StatsPAI 1.48.0 on
-2026-12-09, which added Chapter 7's GEV and GPD fits): 72 compared, 65 ✅,
-6 ⚠️, 1 ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
+2026-12-09, which added Chapter 7's GEV and GPD fits): 72 compared; on StatsPAI 1.62.0
+(2026-12-25) 66 ✅, 6 ⚠️, no ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
 from the plan below:
 
 - Example ids are split finer than planned (one id per series or per table:
@@ -16,9 +16,10 @@ from the plan below:
   R's `vec2var` uses T, StatsPAI's default.
 - `ex11_5_risk`: the portfolio returns use the intended `RALB @ w`, not
   the book's recycled `rowSums(RALB * w / 100)`.
-- `ex13_15_arima`: the Stata reference keeps the best of a 3 × 3 grid of
-  starting values per window (R and Stata's default start stop at lower
-  maxima); ❌ with a note, 5 windows are a StatsPAI local-maximum problem.
+- `ex13_15_arima`: the Stata reference keeps the best of 41 starts per window
+  (`stata/arimams.ado`; R and Stata's default start stop at lower maxima),
+  and `sp.arima(boundary="adopt")` accepts a maximum with an MA unit root
+  as Stata does.
 - Chapters 7, 12 and 14 got README "Not covered" entries, no script.
 
 Pfaff's book covers return distributions, extreme value theory, GARCH, copulas,

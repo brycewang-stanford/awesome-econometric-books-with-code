@@ -117,10 +117,12 @@ print(f"cross-validated bandwidth {ex3_5_bw:.4f}")
 print(dict(zip(grid, kr.fitted.round(4))))
 
 # %% [markdown]
-# Stata's `npregress` stops at a bandwidth of 18.315, the number the
-# author's Stata code copies into its second call (see `PARITY_NOTES`). At
-# that bandwidth both programs give the same curve; it is compared at
-# eight points.
+# `np::npregbw` (R, the book's own code) finds the same bandwidth, and is the
+# reference here ([`r/ch03.R`](r/ch03.R)). Stata's `npregress` stops at
+# 18.315, short of the minimum: the leave-one-out mean squared error is
+# 37.616 there and 37.590 at 20.162. 18.315 is the number the author's Stata
+# code copies into its second call; at that bandwidth both programs give the
+# same curve, which is compared at eight points.
 
 # %%
 kr_h = sp.lpoly(mk, y="sales", x="newspaper", degree=0, kernel="gaussian", bandwidth=18.31489,
@@ -152,9 +154,8 @@ ex3_6 = sp.regress("awarewaste ~ treatment + mumedu + sex", data=cl, robust="hc3
 print(ex3_6.summary())
 
 # %%
+PARITY_REF = {"ex3_5_bw": "r"}  # r/ch03.R
 PARITY_NOTES = {
-    "ex3_5_bw": "Stata's npregress stops at 18.315; StatsPAI's 20.162 is the minimiser of the "
-                "least-squares cross-validation criterion of np::npregbw (leave-one-out mean squared "
-                "error 37.590 at 20.162, 37.616 at 18.315). A Stata optimiser difference, not a "
-                "StatsPAI error; the curve at the same bandwidth is identical (ex3_5_fit).",
+    "ex3_5_bw": "the bandwidth of np::npregbw, the book's R function, which minimises the leave-one-out mean "
+                "squared error (37.590 at 20.162); Stata's npregress stops at 18.315 (37.616)",
 }

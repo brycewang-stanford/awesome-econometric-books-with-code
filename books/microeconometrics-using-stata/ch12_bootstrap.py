@@ -102,6 +102,12 @@ for v in x2 + ["hi_empunion", "_cons"]:
 # boottest occrate, seed(10101) reps(9999) weight(webb)
 # boottest occrate
 # ```
+# With 10 clusters the Rademacher draws are enumerated, so the p-value is a
+# step function of the null value, and the interval ends where it steps below
+# 0.05. `sp.wild_cluster_ci_inv` locates these steps. `boottest`'s own
+# interval, [−0.07982, −0.01104], is interpolated between grid points; the
+# do-file therefore finds the steps by bisection on `boottest`'s p-value, and
+# that interval is the one compared.
 
 # %%
 few = read_data("mus212occfewcluster")
@@ -136,9 +142,3 @@ print(sec12_7_jackknife.summary())
 
 # %%
 PARITY_MC = {"sec12_6_webb_p": 9999}
-PARITY_NOTES = {
-    "sec12_6_rade_lo": "test-inversion interval of the same enumerated test: boottest -0.07982, "
-                       "sp.wild_cluster_ci_inv -0.07989 (the p-value is a step function of the null "
-                       "and the two locate the crossing of 0.05 differently)",
-    "sec12_6_rade_hi": "boottest -0.01104, sp.wild_cluster_ci_inv -0.01133 (see sec12_6_rade_lo)",
-}

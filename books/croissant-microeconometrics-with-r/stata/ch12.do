@@ -89,9 +89,16 @@ local T
 foreach v in habit `exo' _cons {
     local T `T' `v' `v'
 }
-ivpoisson gmm cigarettes `exo' (habit = `ins'), multiplicative onestep
+* With ivpoisson's default tolerances the estimates stop up to 4e-4 (one-step) and 1.2e-3
+* (two-step) from the minimum of the GMM criterion (J = 7.467688 against 7.467314), so
+* both are fitted with tight ones. The default runs are:
+*   ivpoisson gmm cigarettes `exo' (habit = `ins'), multiplicative onestep
+*   ivpoisson gmm cigarettes `exo' (habit = `ins'), multiplicative
+local tight conv_ptol(1e-15) conv_vtol(1e-15) conv_maxiter(500)
+ivpoisson gmm cigarettes `exo' (habit = `ins'), multiplicative onestep `tight'
 pterms sec12_4_iv_cig `T'
-ivpoisson gmm cigarettes `exo' (habit = `ins'), multiplicative
+ivpoisson gmm cigarettes `exo' (habit = `ins'), multiplicative `tight'
+display %12.8f e(J)
 pterms sec12_4_gmm_cig `T'
 
 * trips

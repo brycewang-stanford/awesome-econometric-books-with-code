@@ -13,17 +13,15 @@ econometric numbers are ported here. Each number is redone with
 pyfixest, statsmodels, arch, pingouin and scikit-learn's linear models,
 and checked against Stata 18.
 
-**Parity with Stata (StatsPAI 1.62.0): 99 of 102 results identical, 1 close (⚠️), 2
-different (❌).** None of the three is a wrong estimate; each is a
-convention:
+**Parity with Stata (StatsPAI 1.62.0): all 102 results identical.** Two calls ask
+for Stata's convention where StatsPAI's default is another one:
 
-- `sp.spearman`'s p-value uses the t distribution (Stata 17 and earlier,
-  SciPy). Stata 18's `spearman` fits a beta distribution to four moments
-  (ch02).
-- `sp.binscatter(method="binsreg")` chooses the same bins as `binsreg`,
-  but it puts an observation equal to a bin edge in the bin below, where
-  `binsreg`'s bins are closed on the left. The bin means then differ by
-  up to 1.5% (ch05, ❌ and ⚠️).
+- `sp.spearman(pvalue="beta")` (ch02): Stata 18's `spearman` fits a beta
+  distribution to four moments; the default is the t distribution of
+  SciPy and of Stata 17 and earlier.
+- `sp.binscatter(method="binsreg", ties="stata")` (ch05): `binsreg`'s bins
+  are closed on the left, so an observation equal to a bin edge goes in the
+  bin above; the default is the bin below.
 
 What is compared:
 
@@ -94,10 +92,10 @@ book.
 | Ch. | Book chapter | Results | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
 | 1 | [Probability and random processes](ch01_probability.py) ([book](https://aeturrell.github.io/coding-for-economists/econmt-probability-random.html)) | binomial pmf, moments of normal draws, die frequencies, normal fit by ML | [ipynb](notebooks/ch01_probability.ipynb) | [do](stata/ch01.do) | 5/5 ✅ |
-| 2 | [Statistics](ch02_statistics.py) ([book](https://aeturrell.github.io/coding-for-economists/econmt-statistics.html)) | quantile, moments, covariance; one-sample, paired and Welch t tests; Pearson; one-way ANOVA; pairwise t tests with BH (and Bonferroni, Holm) adjustment; ANCOVA; power; Wilcoxon, Mann–Whitney, Spearman, Kruskal–Wallis; chi-squared; Shapiro–Wilk; skewness–kurtosis | [ipynb](notebooks/ch02_statistics.ipynb) | [do](stata/ch02.do) | 21/22 ✅ · 1 ❌ |
+| 2 | [Statistics](ch02_statistics.py) ([book](https://aeturrell.github.io/coding-for-economists/econmt-statistics.html)) | quantile, moments, covariance; one-sample, paired and Welch t tests; Pearson; one-way ANOVA; pairwise t tests with BH (and Bonferroni, Holm) adjustment; ANCOVA; power; Wilcoxon, Mann–Whitney, Spearman, Kruskal–Wallis; chi-squared; Shapiro–Wilk; skewness–kurtosis | [ipynb](notebooks/ch02_statistics.ipynb) | [do](stata/ch02.do) | 22/22 ✅ |
 | 3 | [Regression](ch03_regression.py) ([book](https://aeturrell.github.io/coding-for-economists/econmt-regression.html)) | OLS, HC2, clustered and two-way clustered SEs; categorical regressors, logs, asinh, polynomials, interactions; two-way HDFE on 1M rows; `sw()`/`csw()`; IV and OLS with state and year effects | [ipynb](notebooks/ch03_regression.ipynb) | [do](stata/ch03.do) | 21/21 ✅ |
 | 4 | [Generalised regression models](ch04_generalised_models.py) ([book](https://aeturrell.github.io/coding-for-economists/econmt-generalised-models.html)) | logit, probit, marginal effects at the means; mixed model of pig weights (fixed effects, variance components, BLUPs); quantile regression at 9 quantiles; rolling and recursive OLS | [ipynb](notebooks/ch04_generalised_models.ipynb) | [do](stata/ch04.do) | 22/22 ✅ |
-| 5 | [Regression diagnostics](ch05_diagnostics.py) ([book](https://aeturrell.github.io/coding-for-economists/econmt-diagnostics.html)) | OLS, leverage, studentised residuals, Cook's D; log-log fits; binscatter (binsreg); Box–Cox λ; specification curve | [ipynb](notebooks/ch05_diagnostics.ipynb) | [do](stata/ch05.do) | 11/13 ✅ · 1 ⚠️ · 1 ❌ |
+| 5 | [Regression diagnostics](ch05_diagnostics.py) ([book](https://aeturrell.github.io/coding-for-economists/econmt-diagnostics.html)) | OLS, leverage, studentised residuals, Cook's D; log-log fits; binscatter (binsreg); Box–Cox λ; specification curve | [ipynb](notebooks/ch05_diagnostics.ipynb) | [do](stata/ch05.do) | 13/13 ✅ |
 | 6 | [Time series](ch06_time_series.py) ([book](https://aeturrell.github.io/coding-for-economists/time-series.html)) | cross-correlogram; Box–Cox λ; ADF (AIC and fixed lags, test regression), KPSS; classical decomposition; unobserved components (smooth trend, weekly seasonal); ETS shown; Granger F and Wald tests | [ipynb](notebooks/ch06_time_series.ipynb) | [do](stata/ch06.do) | 13/13 ✅ |
 | 7 | [Forecasting: setting up the environment](ch07_forecasting.py) ([book](https://aeturrell.github.io/coding-for-economists/time-fcasts-env.html)) | a line through the origin fitted in-sample, in- and out-of-sample RMSE | [ipynb](notebooks/ch07_forecasting.ipynb) | [do](stata/ch07.do) | 2/2 ✅ |
 | 8 | [Supervised machine learning](ch08_supervised_ml.py) ([book](https://aeturrell.github.io/coding-for-economists/ml-sup.html)) | lasso, ridge and elastic net at fixed penalties, in- and out-of-sample MSE | [ipynb](notebooks/ch08_supervised_ml.ipynb) | [do](stata/ch08.do) | 4/4 ✅ |

@@ -185,29 +185,24 @@ for y in covs:
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 
 # %% [markdown]
-# **Why three randomization p-values differ from Stata's.** For
-# `demwinprv1`, `demwinprv2` and `dopen` (dummies, so the permutation
-# distribution of the difference in means is lumpy and skewed with 15
-# controls and 25 treated), Stata reports 0.466, 0.950 and 0.242 and
-# StatsPAI 0.341, 1.000 and 0.129. rdlocrand defines the two-sided
-# p-value as the share of permutations with |T\*| ≥ |T|, and so does
-# StatsPAI. Stata 18's `permute` (version 3.2.0, January 2023), which
-# `rdrandinf` calls, no longer returns that number: its two-sided p-value is
-# min(1, 2 · min(lower, upper one-sided p)), and `rdrandinf` falls back to it.
-# With 200,000 permutations the |T\*| ≥ |T| p-values are 0.336, 1.000 and
-# 0.149; the doubled one-sided ones are 0.456, 0.993 and 0.234. Stata's
-# numbers are the second kind, StatsPAI's the first. For continuous
-# covariates the two definitions nearly coincide.
+# **The reference for these p-values is R, not Stata.** rdlocrand defines the
+# two-sided randomization p-value as the share of permutations with
+# |T\*| ≥ |T|; the authors' R package computes that, and so does StatsPAI.
+# Stata 18's `permute` (version 3.2.0, January 2023), which `rdrandinf`
+# calls, no longer returns it: its two-sided p-value is min(1, 2 · min(lower,
+# upper one-sided p)), also under version control, and `rdrandinf` falls back
+# to it. For continuous covariates the two nearly coincide. For dummies the
+# permutation distribution is lumpy and skewed (15 controls, 25 treated) and
+# they do not: Stata gives 0.466, 0.950 and 0.242 for `demwinprv1`,
+# `demwinprv2` and `dopen`, where 200,000 permutations give P(|T\*| ≥ |T|) =
+# 0.336, 1.000 and 0.149 (and doubled one-sided p-values of 0.456, 0.993 and
+# 0.234). So the randomization p-values of this table are compared with the
+# authors' R package ([`r/ch12.R`](r/ch12.R)); everything else, with Stata.
 
 # %%
-_why = ("Stata 18 permute (3.2.0) reports min(1, 2·min one-sided p), not rdlocrand's "
-        "P(|T*| ≥ |T|); with 200,000 permutations P(|T*| ≥ |T|) = {} and the doubled "
-        "one-sided p = {}: StatsPAI matches the first, Stata the second")
-PARITY_NOTES = {
-    "sec12_2_tab_demwinprv1_rp": _why.format("0.336", "0.456"),
-    "sec12_2_tab_demwinprv2_rp": _why.format("1.000", "0.993"),
-    "sec12_2_tab_dopen_rp": _why.format("0.149", "0.234"),
-}
+_why = "R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|)"
+PARITY_REF = {f"sec12_2_tab_{y}_rp": "r" for y in covs}
+PARITY_NOTES = {k: _why for k in PARITY_REF}
 
 # %% [markdown]
 # ## Density and binomial tests, placebo cutoff at 1 (not reported)

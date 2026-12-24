@@ -44,8 +44,10 @@ print(jb.to_string(index=False))
 ex3_1 = scalars(N=len(jb), mean_x1=jb["x1"].mean(), sum_x2=jb["x2"].sum())
 
 # %%
-# Stata: bysort family_id: generate partner_id = parent_id[1] if _n == 2; drop if mi(partner_id)
-p2 = parent.sort_values("family_id", kind="stable").copy()
+# Stata: bysort family_id (parent_id): generate partner_id = parent_id[1] if _n == 2; drop if mi(partner_id)
+# The book types `bysort family_id:`, which leaves the order of the two parents of a family (and so
+# which of them is kept) to chance; both programs sort by parent_id here.
+p2 = parent.sort_values(["family_id", "parent_id"], kind="stable").copy()
 pos = p2.groupby("family_id").cumcount()
 p2["partner_id"] = p2.groupby("family_id")["parent_id"].transform("first").where(pos == 1)
 p2 = p2.dropna(subset=["partner_id"])
@@ -274,8 +276,3 @@ for (s, a), d in bp.groupby(["sex", "agegrp"]):
 ex3_24 = scalars(**vals)
 print("Effects of blood-pressure medication")
 print(pd.DataFrame(rows, columns=["sex", "agegrp", "Before", "After", "Pvalue"]).round(3).to_string(index=False))
-
-# %%
-PARITY_NOTES = {
-    "ex3_2b": "bysort family_id without a stable sort leaves the order of the two parents of a family arbitrary: Stata's run listed parent 13 second in family 1026, pandas keeps the file order (parent 14 second); the other rows agree",
-}

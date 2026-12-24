@@ -5,14 +5,14 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**89 ✅ · 1 ⚠️ · 7 ❌**
+**96 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch02_one_way
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex2_1_ols` | EconometricResults | 3 | 2.3e-15 | 5.8e-15 | 200 | ✅ |  |
-| `ex2_1_be` | PanelResults | 3 | 1.5e-15 | 9.7e-16 | 10 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations; StatsPAI 1.48.0 keeps that number in model_info['n_rows'] |
+| `ex2_1_be` | Fit | 3 | 1.5e-15 | 9.7e-16 | 200 | ✅ |  |
 | `ex2_1_fe` | PanelResults | 2 | 1.8e-15 | 3.5e-15 | 200 | ✅ |  |
 | `ex2_1_re` | PanelResults | 3 | 5.7e-15 | 1.8e-15 | 200 | ✅ |  |
 | `ex2_1_mle` | Fit | 5 | 1.3e-09 | 2.0e-05 | 200 | ✅ |  |
@@ -22,7 +22,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_1_mle_ll` | scalar | 1 | 1.2e-11 |  |  | ✅ |  |
 | `ex2_1_mle_lr` | scalar | 1 | 1.3e-10 |  |  | ✅ |  |
 | `ex2_5_ols` | EconometricResults | 4 | 2.6e-15 | 1.9e-15 | 342 | ✅ |  |
-| `ex2_5_be` | PanelResults | 4 | 3.5e-15 | 3.8e-14 | 18 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations; StatsPAI 1.48.0 keeps that number in model_info['n_rows'] |
+| `ex2_5_be` | Fit | 4 | 3.5e-15 | 3.8e-14 | 342 | ✅ |  |
 | `ex2_5_fe` | PanelResults | 3 | 4.2e-15 | 1.5e-15 | 342 | ✅ |  |
 | `ex2_5_re` | PanelResults | 4 | 7.2e-14 | 2.1e-14 | 342 | ✅ |  |
 | `ex2_5_mle` | Fit | 6 | 2.1e-06 | 5.7e-06 | 342 | ✅ |  |
@@ -32,7 +32,7 @@ relative differences over the terms of the example (constant included).
 | `ex2_5_mle_ll` | scalar | 1 | 2.3e-13 |  |  | ✅ |  |
 | `ex2_5_mle_lr` | scalar | 1 | 2.8e-13 |  |  | ✅ |  |
 | `ex2_6_ols` | EconometricResults | 5 | 5.7e-14 | 3.4e-14 | 816 | ✅ |  |
-| `ex2_6_be` | PanelResults | 5 | 6.9e-14 | 2.2e-13 | 48 ≠ Stata | ❌ | estimates and standard errors match; sp.panel(method='be') reports as nobs the number of panels (the rows of the between regression), Stata's e(N) is the number of observations; StatsPAI 1.48.0 keeps that number in model_info['n_rows'] |
+| `ex2_6_be` | Fit | 5 | 6.9e-14 | 2.2e-13 | 816 | ✅ |  |
 | `ex2_6_fe` | PanelResults | 4 | 2.4e-13 | 4.4e-15 | 816 | ✅ |  |
 | `ex2_6_re` | PanelResults | 5 | 6.6e-11 | 5.6e-13 | 816 | ✅ |  |
 | `ex2_6_mle` | Fit | 7 | 4.0e-05 | 7.5e-06 | 816 | ✅ |  |
@@ -99,13 +99,13 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex8_2` | Fit | 26 | 6.1e-09 | 2.3e-09 | 1288 | ✅ |  |
-| `ex8_2_tests` | Fit | 4 | 2.0e-02 | 0 |  | ❌ | the Arellano-Bond AR tests and Hansen's J match; the Sargan statistic (the one-step one, as in xtabond2) differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N |
+| `ex8_2_tests` | Fit | 4 | 5.8e-10 | 0 |  | ✅ |  |
 | `ex8_2_onestep` | Fit | 26 | 2.9e-11 | 1.1e-11 | 1288 | ✅ |  |
-| `ex8_2_onestep_tests` | Fit | 3 | 2.0e-02 | 0 |  | ❌ | the Arellano-Bond AR tests match; the Sargan statistic differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N (the 1288 differenced observations); times 1288 / (1288 - K) StatsPAI's value is Stata's to 1e-11 |
+| `ex8_2_onestep_tests` | Fit | 3 | 9.5e-12 | 0 |  | ✅ |  |
 | `ex8_3` | Fit | 27 | 4.9e-07 | 2.4e-07 | 1334 | ✅ |  |
-| `ex8_3_tests` | Fit | 4 | 2.1e-02 | 0 |  | ❌ | the Arellano-Bond AR tests and Hansen's J match; the Sargan statistic (the one-step one, as in xtabond2) differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N |
+| `ex8_3_tests` | Fit | 4 | 7.6e-08 | 0 |  | ✅ |  |
 | `ex8_3_onestep` | Fit | 27 | 6.4e-08 | 2.4e-08 | 1334 | ✅ |  |
-| `ex8_3_onestep_tests` | Fit | 3 | 2.1e-02 | 0 |  | ❌ | the Arellano-Bond AR tests match; the Sargan statistic differs by the factor 1288 / (1288 - K): StatsPAI estimates the error variance with the divisor N - K, xtabond2 with N (the 1288 differenced observations); times 1288 / (1288 - K) StatsPAI's value is Stata's to 1e-11 |
+| `ex8_3_onestep_tests` | Fit | 3 | 1.5e-08 | 0 |  | ✅ |  |
 
 ## ch09_unbalanced
 

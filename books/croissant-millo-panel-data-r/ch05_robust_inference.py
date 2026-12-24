@@ -22,10 +22,10 @@
 #
 # Not compared: Example 5-15, `pggls` (feasible GLS with an unrestricted
 # T × T covariance of the errors within a unit, on pooled, within and first-
-# differenced data) and the AR(2) regressions of its residuals. StatsPAI
-# 1.48.0's `sp.pggls` is plm's estimator but refuses unbalanced panels, and
-# `RDSpillovers` is unbalanced (11 to 26 years); Stata has no such
-# estimator (`xtgls` allows AR(1), not an unrestricted serial covariance).
+# differenced data) and the AR(2) regressions of its residuals. `sp.pggls` is
+# plm's estimator, but Stata has none to check it against (`xtgls` allows
+# AR(1), not an unrestricted serial covariance), and on this unbalanced
+# panel (11 to 26 years) it need not estimate the covariance as plm does.
 #
 # Original code for this chapter: [`Ch5.R`](original/Codes/Ch5.R)
 # ([sources and licence](original/README.md)).

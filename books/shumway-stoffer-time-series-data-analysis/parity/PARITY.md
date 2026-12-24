@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**143 ✅ · 0 ⚠️ · 1 ❌**
+**144 ✅ · 0 ⚠️ · 1 ❌**
 
 ## ch02_correlation
 
@@ -75,8 +75,9 @@ relative differences over the terms of the example (constant included).
 | `ex4_28_acf` | Fit | 72 | 3.6e-14 | 0 |  | ✅ |  |
 | `ex4_28_css` | Fit | 1 | 8.7e-08 | 0 |  | ✅ |  |
 | `ex4_29` | Fit | 2 | 4.7e-08 | 6.8e-08 | 633 | ✅ |  |
-| `ex4_30` | Fit | 8 | 3.5e-05 | 1.4e+12 | 1000 | ❌ | StatsPAI 1.48.0: estimates agree to 3.5e-5 and the log likelihoods to 6e-9 (Stata restarted from StatsPAI's estimates; from its own start Stata stops at a lower maximum, ll -1411.30 vs -1404.45). The maximum has an MA root of modulus 1.00001, where the OPG matrix is nearly singular: the AR and constant standard errors are within 2.1% of Stata's, but StatsPAI gives 0.96, 0.52 and 1.44 for the MA terms (Stata .039, .039 and 0) and 0.72 for sigma (Stata 0.026); StatsPAI now warns that these standard errors are not a guide |
-| `ex4_30_ll` | Fit | 1 | 5.9e-09 | 0 |  | ✅ |  |
+| `ex4_30` | Fit | 8 | 6.5e-05 | 2.9e+12 | 1000 | ❌ | the estimates agree to 4e-5 (ex4_30_b) and the log likelihoods to 2e-9, both sides at the highest of several maxima. It has an MA root on the unit circle, where the OPG matrix is nearly singular: the standard errors of the constant and the AR terms are within 0.6% of Stata's, those of the MA terms and sigma mean nothing on either side (Stata .14, .14, 0 and .05; StatsPAI 1.2 to 2.9, and they change with the last digits of the estimates). StatsPAI warns that they are not a guide |
+| `ex4_30_ll` | Fit | 1 | 1.3e-09 | 0 |  | ✅ |  |
+| `ex4_30_b` | Fit | 8 | 6.5e-05 | 0 |  | ✅ |  |
 | `ex4_33_ar1` | Fit | 2 | 2.0e-08 | 3.5e-08 | 100 | ✅ |  |
 | `ex4_33_ar2` | Fit | 3 | 5.2e-08 | 3.3e-08 | 100 | ✅ |  |
 | `ex4_34` | Fit | 4 | 1.4e-07 | 2.9e-07 | 453 | ✅ |  |

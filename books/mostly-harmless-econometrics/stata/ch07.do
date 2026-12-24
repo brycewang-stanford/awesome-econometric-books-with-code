@@ -46,6 +46,11 @@ foreach tau of numlist 15 25 50 75 85 {
     pex ex7_2_1_q`tau'
     qreg earnings training, q(`tau')
     pex ex7_2_1_q`tau'_nox
+    * the check function at this solution (the solution is not unique)
+    predict double u_`tau', residuals
+    gen double rho_`tau' = u_`tau' * (`tau'/100 - (u_`tau' < 0))
+    quietly summarize rho_`tau'
+    psc ex7_2_1_q`tau'_nox_obj r(sum)
 }
 
 parity_close

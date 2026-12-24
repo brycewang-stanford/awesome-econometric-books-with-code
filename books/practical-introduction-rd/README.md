@@ -12,24 +12,29 @@ Introduction to Regression Discontinuity Designs*, Cambridge Elements:
 code is re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 308 of 365 examples identical, 46 more agree within
-Monte Carlo error, 11 differ.** Each `rdrobust` example compares 8 numbers:
+**Parity (StatsPAI 1.62.0): 309 of 365 examples identical, the other 56 agree within
+Monte Carlo error.** Each `rdrobust` example compares 8 numbers:
 the conventional and bias-corrected estimates, their standard errors, the
 bandwidths `h` and `b` on each side, and the effective N on each side. The
 scripts call `sp.rdrobust`, `sp.rdbwselect`, `sp.rdmc` and `sp.rdms` with
 `rdrobust_version="4.1.1"`, the numerical conventions of rdrobust 11.1.1,
 the Stata reference run (StatsPAI's default, `"4.0.0"`, selects bandwidths
-that differ in the fifth digit). All 11 differences are randomization
-p-values, explained in the full report, [`parity/PARITY.md`](parity/PARITY.md):
+that differ in the fifth digit). The full report is
+[`parity/PARITY.md`](parity/PARITY.md).
 
-| Cause | ❌ | Where |
-|---|:-:|---|
-| **Stata's side**: Stata 18's `permute` returns its two-sided p-value as 2·min(one-sided), not rdlocrand's P(\|T\*\| ≥ \|T\|); StatsPAI computes the latter | 5 | Randomization p-values for binary covariates (Extensions Tables 2 and 8) |
-| The same p-value definition inside Stata's `rdwinselect`, which reads `permute`'s two-sided p-value; the windows, counts and binomial tests are identical | 6 | Extensions §3, Snippet 11: five balance p-values and the recommended window (StatsPAI 0.130, Stata 0.240) |
+**24 numbers are compared with R, not Stata.** rdlocrand defines the
+two-sided randomization p-value as P(|T\*| ≥ |T|); its R package and
+StatsPAI compute that. Its Stata version reads the p-value from `permute`,
+and Stata 18's `permute` returns 2·min(one-sided p) instead. For binary
+covariates the two differ by more than Monte Carlo error. The randomization
+p-values of Extensions Tables 2 and 8 and of the window selection in
+Extensions Snippet 11 (with its recommended window: 0.130 in the book, R
+and StatsPAI, 0.240 in Stata 18) are therefore compared with the authors' R
+package; the scripts are in [`r/`](r/) (`Rscript ch12.R` from that folder).
 
 **🎲 Monte Carlo numbers.** `rdrandinf` and `rdwinselect` compute
 permutation p-values from 1,000 random re-assignments of treatment, and the
-Fisherian confidence intervals invert those tests over a grid. Stata and
+Fisherian confidence intervals invert those tests over a grid. Stata, R and
 NumPy draw different random numbers, so these cannot be identical. They are
 marked 🎲 when they agree within three Monte Carlo standard errors (CI end
 points: within three grid steps), and ❌ otherwise. Everything else is
@@ -84,9 +89,9 @@ Table or Figure *n*.
 | [ch04](ch04_continuity_based_approach.py) | §4: the continuity-based approach | Meyersson | Snippets 8–28, Figure 15 | [ipynb](notebooks/ch04_continuity_based_approach.ipynb) | [do](stata/ch04.do) | 23/23 ✅ |
 | [ch05](ch05_validation_falsification.py) | §5: validation and falsification | Meyersson | Snippets 29–34, Tables 4–6, Figures 16–22 | [ipynb](notebooks/ch05_validation_falsification.ipynb) | [do](stata/ch05.do) | 51/51 ✅ |
 | [ch06](ch06_senate_application.py) | §2–§5 on the Senate data | Cattaneo, Frandsen, Titiunik (2015) | the same snippets and tables | [ipynb](notebooks/ch06_senate_application.ipynb) | [do](stata/ch06.do) | 95/95 ✅ |
-| [ch12](ch12_local_randomization.py) | *Extensions* §2: local randomization | Senate | Snippets 1–7, Tables 2–3, Figures 4, 6 | [ipynb](notebooks/ch12_local_randomization.ipynb) | [do](stata/ch12.do) | 37 ✅ · 18 🎲 · 3 ❌ |
-| [ch13](ch13_fuzzy_rd.py) | §3: the fuzzy RD design | Ser Pilo Paga | Snippets 8–17, Tables 4–5, Figures 8–9 | [ipynb](notebooks/ch13_fuzzy_rd.ipynb) | [do](stata/ch13.do) | 30 ✅ · 13 🎲 · 6 ❌ |
-| [ch14](ch14_discrete_running_variable.py) | §4: discrete running variables | Lindo, Sanders, Oreopoulos (2010) | Snippets 18–27, Tables 6–8, Figures 10–11 | [ipynb](notebooks/ch14_discrete_running_variable.ipynb) | [do](stata/ch14.do) | 36 ✅ · 15 🎲 · 2 ❌ |
+| [ch12](ch12_local_randomization.py) | *Extensions* §2: local randomization | Senate | Snippets 1–7, Tables 2–3, Figures 4, 6 | [ipynb](notebooks/ch12_local_randomization.ipynb) | [do](stata/ch12.do) | 37 ✅ · 21 🎲 |
+| [ch13](ch13_fuzzy_rd.py) | §3: the fuzzy RD design | Ser Pilo Paga | Snippets 8–17, Tables 4–5, Figures 8–9 | [ipynb](notebooks/ch13_fuzzy_rd.ipynb) | [do](stata/ch13.do) | 31 ✅ · 18 🎲 |
+| [ch14](ch14_discrete_running_variable.py) | §4: discrete running variables | Lindo, Sanders, Oreopoulos (2010) | Snippets 18–27, Tables 6–8, Figures 10–11 | [ipynb](notebooks/ch14_discrete_running_variable.ipynb) | [do](stata/ch14.do) | 36 ✅ · 17 🎲 |
 | [ch15](ch15_multi_cutoff.py) | §5: multiple cutoffs | Ser Pilo Paga | Snippets 28–32, Figure 15 | [ipynb](notebooks/ch15_multi_cutoff.ipynb) | [do](stata/ch15.do) | 17/17 ✅ |
 | [ch16](ch16_multi_score.py) | §5: multiple scores, geographic RD | Ser Pilo Paga; Keele and Titiunik (2015) | Snippets 33–41, Table 11, Figures 17–18 | [ipynb](notebooks/ch16_multi_score.ipynb) | [do](stata/ch16.do) | 8/8 ✅ |
 

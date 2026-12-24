@@ -1,7 +1,7 @@
 # Porting plan: Pfaff, *Analysis of Integrated and Cointegrated Time Series with R*
 
-Status: **done** (2026-12-08; refreshed with StatsPAI 1.48.0 on 2026-12-09). 8 chapter scripts,
-118 compared results: 117 ✅ · 0 ⚠️ · 1 ❌
+Status: **done** (2026-12-08; refreshed with StatsPAI 1.62.0 on 2026-12-25). 8 chapter scripts,
+118 compared results: 118 ✅ · 0 ⚠️ · 0 ❌
 (see [`README.md`](README.md) and [`parity/PARITY.md`](parity/PARITY.md)). Deviations from the plan
 below: the simulated examples are exact comparisons on shared NumPy draws, not 🎲 (no Monte Carlo
 error); the restricted UK models and the Danish Johansen model are fitted without their dummies on both

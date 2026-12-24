@@ -246,6 +246,7 @@ b = htefit.coef(htefit.lambda_min)
 gam = b[[f"d{c}" for c in hname]]
 ate_hte = b["d"] + xhte.mean().to_numpy() @ gam.to_numpy()
 sec6_3_hte = nums(**cv_summary(htefit, nzero=False).params, ate=ate_hte)
+sec6_3_hte_cvm = float(htefit.cv["cvm"].min())      # the CV error at the selected penalty
 print(sec6_3_hte.params)
 g = gam[gam != 0].rename(index=lambda k: hname[k[1:]]).sort_values()
 print("most negative:", g.head(6).round(4).to_dict())
@@ -374,17 +375,14 @@ axes[1].legend()
 plt.show()
 
 # %%
+PARITY_OBJECTIVE = {"sec6_3_hte": "sec6_3_hte_cvm"}
+PARITY_REF = {"sec6_5_placebo": "r"}
 PARITY_NOTES = {
-    "sec6_3_hte": "The cross-validation curve is flat at its minimum: StatsPAI's CV errors at the "
-                  "82nd and 83rd penalties (0.0022441, 0.0021421) differ by 2.4e-8, less than the "
-                  "2e-6 by which the fold fits of the two programs differ, so StatsPAI picks the "
-                  "82nd and Stata the 83rd. lambda_1se is identical and the CV error at the minimum "
-                  "agrees to 2.2e-6; at Stata's penalty StatsPAI's average effect is 0.0561512 "
-                  "(Stata 0.0561544, 5.8e-5). A tie between neighbouring penalties, not a StatsPAI error.",
-    "sec6_5_placebo": "16 of the 17 regions agree to 5e-5. Madrid (r14) differs: in one leave-one-out "
-                      "training set Stata's lasso stops at the 67th of the 87 penalties (also with "
-                      "dtolerance(1e-13)), so cvlam has no CV error below that penalty and picks the "
-                      "64th, a local minimum (CV error 0.0055121; StatsPAI 0.0055120 there, and the same "
-                      "gap, -0.86268). StatsPAI fits all 87 penalties, and its CV error keeps falling to "
-                      "the end of the path (0.0027725), so its gap is -1.3899. Not a StatsPAI error.",
+    "sec6_3_hte": "A tie between two neighbouring penalties: StatsPAI's CV errors at the 82nd and 83rd "
+                  "(0.0022441, 0.0021421) differ by 2.4e-8, less than the fold fits of the two programs "
+                  "do, so StatsPAI picks the 82nd and Stata the 83rd. lambda_1se is identical; at Stata's "
+                  "penalty StatsPAI's average effect is 0.0561512 (Stata 0.0561544).",
+    "sec6_5_placebo": "R's glmnet (r/ch06.R): for Madrid (r14) Stata's lasso stops at the 67th of the 87 "
+                      "penalties in one leave-one-out training set, so its CV misses the minimum at the "
+                      "end of the path and gives -0.863; the other 16 regions agree with Stata to 5e-5.",
 }

@@ -11,7 +11,7 @@ Every number those do-files compute is redone here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 76 of 93 results identical, 5 within 1e-2, 4 simulated on both sides and within Monte Carlo or grid error, 8 different or not computable in StatsPAI.**
+**Parity with Stata (StatsPAI 1.62.0): 84 of 93 results identical, 4 within 1e-2, 4 simulated on both sides and within Monte Carlo or grid error, 1 different.**
 Compared:
 - TWFE, first-difference, distributed-lag and event-study regressions
   (coefficients, clustered standard errors, N, joint pre-trend tests, the
@@ -39,10 +39,7 @@ Where the two programs differ, and why:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
-| **StatsPAI.** `sp.did_multiplegt_dyn` counts 3 more switchers than Stata among counties that enter the unbalanced Gentzkow panel after 1868 (1122 vs 1119 at effect 1). On the balanced subpanel the two agree exactly. | 4 ❌ · 1 ⚠️ | Chapter 8 |
-| **StatsPAI.** `sp.fect`'s EM stops at a different point from Stata `fect`'s at the same `tol(1e-4)` (ATT 0.131 vs 0.297); the problem converges very slowly, and at StatsPAI's default `max_iter` it stops unconverged without a warning. | 2 ❌ | Chapter 4 |
 | **Stata.** `did_multiplegt_stat, exact_match` fits the stayers' mean outcome change at each previous treatment level by a regression on a polynomial of degree 13–18 in that level; `regress` omits near-collinear powers, so from 1888 on the fit is not the cell mean that StatsPAI uses (AS 0.006119 vs 0.006061). Same switchers and stayers; with the binary treatment both agree exactly. | 1 ❌ | Chapter 8 |
-| **Not in StatsPAI for this panel.** `csdid` with yearly population weights (each 2×2 weighted by its base year). StatsPAI 1.48.0 has that rule (`weights_period="base"`) only for a balanced panel with a weight in every state-year; 52 state-years have no divorce rate. With the 1968 population all 50 numbers agree. | 1 ❌ | Chapter 6 |
 | Simulated on both sides: `sotable`'s sup-t critical value (Genz–Bretz draws vs 1,000,000 Gaussian draws). | 1 ⚠️ | Chapter 6 |
 | A joint-test p-value of 6.7e-12: a 3e-6 relative difference in the χ² moves p by 2e-4. | 1 ⚠️ | Chapter 6 |
 | Synthetic DID's unit and time weights come from iterative solvers in both programs: the ATT agrees, the yearly effects to 6.6e-4. | 1 ⚠️ | Chapter 4 |
@@ -50,6 +47,14 @@ Where the two programs differ, and why:
 
 🎲 marks the sup-t p-values (Chapters 3 and 6) and the Rambachan–Roth
 interval (Chapter 4), which both programs find by simulation or on a grid.
+
+Three estimators need an option to follow the Stata command's conventions:
+`parity="stata"` in `sp.fect` (Chapter 4: Stata's `fect` stops its EM after a
+few steps at `tol(1e-4)`, with an ATT of 0.297; at StatsPAI's default rule it
+is 0.131, and neither has solved the problem), in `sp.did_multiplegt_dyn`
+(Chapter 8: counties that enter the panel after 1868), and in
+`sp.callaway_santanna`, there with `weights_period="base"` for the yearly
+population weights (Chapter 6).
 
 
 ## Run it
@@ -86,10 +91,10 @@ by the topic they illustrate.
 | Ch. | Application and topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 3 | [Moser–Voena (2012): classical design — TWFE, event study, pre-trend tests, BJS, pre-test power, variance of effects](ch03_moser_voena_classical.py) | [ipynb](notebooks/ch03_moser_voena_classical.ipynb) | [do](stata/ch03.do) | 19 ✅ · 1 ⚠️ · 1 🎲 |
-| 4 | [Moser–Voena (2012): relaxing parallel trends — controls, `trends_nonparam`, IFE, SC, SDID, HonestDiD](ch04_moser_voena_relaxing_pt.py) | [ipynb](notebooks/ch04_moser_voena_relaxing_pt.ipynb) | [do](stata/ch04.do) | 11 ✅ · 1 ⚠️ · 2 ❌ · 2 🎲 |
+| 4 | [Moser–Voena (2012): relaxing parallel trends — controls, `trends_nonparam`, IFE, SC, SDID, HonestDiD](ch04_moser_voena_relaxing_pt.py) | [ipynb](notebooks/ch04_moser_voena_relaxing_pt.ipynb) | [do](stata/ch04.do) | 13 ✅ · 1 ⚠️ · 2 🎲 |
 | 5 | [Gentzkow et al. (2011): TWFE and FD regressions with a non-binary treatment and their weights](ch05_gentzkow_twfe_weights.py) | [ipynb](notebooks/ch05_gentzkow_twfe_weights.ipynb) | [do](stata/ch05.do) | 7/7 ✅ |
-| 6 | [Wolfers (2006): binary staggered design — TWFE weights, Sun–Abraham, CS, dCDH, BJS](ch06_wolfers_staggered.py) | [ipynb](notebooks/ch06_wolfers_staggered.ipynb) | [do](stata/ch06.do) | 12 ✅ · 2 ⚠️ · 1 ❌ · 1 🎲 |
-| 8 | [Gentzkow et al. (2011): general designs — distributed lags, dCDH (normalized, by path), AS/WAS, binarizing](ch08_gentzkow_general_designs.py) | [ipynb](notebooks/ch08_gentzkow_general_designs.ipynb) | [do](stata/ch08.do) | 13 ✅ · 1 ⚠️ · 5 ❌ |
+| 6 | [Wolfers (2006): binary staggered design — TWFE weights, Sun–Abraham, CS, dCDH, BJS](ch06_wolfers_staggered.py) | [ipynb](notebooks/ch06_wolfers_staggered.ipynb) | [do](stata/ch06.do) | 13 ✅ · 2 ⚠️ · 1 🎲 |
+| 8 | [Gentzkow et al. (2011): general designs — distributed lags, dCDH (normalized, by path), AS/WAS, binarizing](ch08_gentzkow_general_designs.py) | [ipynb](notebooks/ch08_gentzkow_general_designs.ipynb) | [do](stata/ch08.do) | 18 ✅ · 1 ❌ |
 | 9 | [Pierce–Schott (2016): heterogeneous adoption — HC2/Bell–McCaffrey, fdTR weights, DID-RD (`did_had`)](ch09_pierce_schott_had.py) | [ipynb](notebooks/ch09_pierce_schott_had.ipynb) | [do](stata/ch09.do) | 14/14 ✅ |
 
 Not compared, and why:

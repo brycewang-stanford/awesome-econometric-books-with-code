@@ -194,7 +194,7 @@ print(ex8_6_zicheck_poisson, ex8_6_zicheck_nb, sep="\n")
 # probability of a structural zero. Each equation is one example.
 #
 # The ZINB likelihood here has two local maxima (log likelihoods
-# −2811.6132 and −2811.3288). StatsPAI 1.48.0 and Stata both reach the
+# −2811.6132 and −2811.3288). StatsPAI and Stata both reach the
 # higher one (inflation intercept 2.48). The inflation equation is flat
 # there (the SE of `is_manager` is 1.65), and the two optimizers stop
 # about 3e-4 apart in relative terms on it (⚠️); the count equation and

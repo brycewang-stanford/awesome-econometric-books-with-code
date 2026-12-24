@@ -11,7 +11,7 @@ The rest are the numbers both sides must share:
 * bandwidths chosen by the authors' criteria (rule of thumb, likelihood
   and least-squares cross-validation, direct plug-in), translated from
   ``original/sourcecode/chapter2.code.R`` and ``chapter5.code.R`` to NumPy.
-  The authors search from the rule of thumb, and StatsPAI 1.48.0's
+  The authors search from the rule of thumb, and StatsPAI's
   ``sp.kdensity(bw_method="lscv" | "lcv")`` can land on another minimum
   (3 of 16 cases), so the density bandwidths are computed here once and
   handed to both StatsPAI and Stata as fixed numbers. The local-linear

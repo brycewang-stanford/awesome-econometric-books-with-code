@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**291 ✅ · 4 ⚠️ · 0 ❌**
+**293 ✅ · 2 ⚠️ · 0 ❌**
 
 ## ch01_simple_regression
 
@@ -332,8 +332,8 @@ relative differences over the terms of the example (constant included).
 | `sec12_3_zinb` | Fit | 20 | 2.1e-05 | 9.2e-07 | 577 | ✅ |  |
 | `sec12_3_aic` | Fit | 4 | 1.3e-09 | 0 |  | ✅ |  |
 | `sec12_4_qpois_cig` | Fit | 11 | 6.6e-07 | 3.2e-08 | 6160 | ✅ |  |
-| `sec12_4_iv_cig` | EconometricResults | 11 | 4.1e-04 | 8.5e-05 | 6160 | ⚠️ | sp.ivpoisson and Stata's ivpoisson gmm (multiplicative) converge to points that differ by up to 4e-4 (one-step) relative; both are unchanged when the instruments are rescaled, so it is not a convergence-tolerance issue; the cause (moment or weighting definition) is not identified |
-| `sec12_4_gmm_cig` | EconometricResults | 11 | 1.2e-03 | 3.0e-04 | 6160 | ⚠️ | sp.ivpoisson and Stata's ivpoisson gmm (multiplicative) converge to points that differ by up to 1.2e-3 (two-step); Hansen J 7.4673 against 7.4677 relative; both are unchanged when the instruments are rescaled, so it is not a convergence-tolerance issue; the cause (moment or weighting definition) is not identified |
+| `sec12_4_iv_cig` | EconometricResults | 11 | 2.9e-08 | 5.9e-09 | 6160 | ✅ | Stata with tight tolerances (conv_ptol, conv_vtol 1e-15); at its defaults ivpoisson stops up to 4e-4 away |
+| `sec12_4_gmm_cig` | EconometricResults | 11 | 1.5e-07 | 3.8e-08 | 6160 | ✅ | Stata with tight tolerances (conv_ptol, conv_vtol 1e-15); at its defaults ivpoisson stops up to 1.2e-3 away (Hansen J 7.4677 against 7.4673) |
 | `sec12_4_kt_pois` | EconometricResults | 19 | 7.9e-09 | 1.4e-09 | 2467 | ✅ |  |
 
 ## ch13_duration

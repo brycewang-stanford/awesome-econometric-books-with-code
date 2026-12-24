@@ -34,6 +34,12 @@ qreg2 ltotexp suppins totchr age female white, quantile(.50) cluster(educyr)
 pex sec15_4_cluster
 qreg2 totexp suppins totchr age female white, quantile(0.50) cluster(educyr)
 pex sec15_4_levels_cluster
+* the check-function loss at these coefficients: the solution is not unique
+matrix bq = e(b)
+matrix score double xbq = bq if e(sample)
+generate double lossq = 0.5*abs(totexp - xbq)
+quietly summarize lossq
+psc sec15_4_levels_loss r(sum)
 qui regress ltotexp suppins totchr age female white
 estat hettest suppins totchr age female white, iid
 psc sec15_4_hettest r(chi2)

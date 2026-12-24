@@ -163,7 +163,9 @@ ex14_11_teffects_ipwra = ate(ra)
 print(ra.summary())
 
 # %%
+PARITY_REF = {"ex14_3_cem_reg": "r"}  # r/ch14.R
 PARITY_NOTES = {
-    "ex14_3_cem_reg": "N: Stata's iweights give floor(sum of weights) = 5,125 for 5,126 matched rows; "
-                      "coefficients and standard errors agree",
+    "ex14_3_cem_reg": "Stata's iweights report N as the sum of the weights cut to an integer, 5,125, although "
+                      "5,126 rows are used; R's lm counts the rows. Stata's coefficients and standard errors are "
+                      "the same numbers",
 }
