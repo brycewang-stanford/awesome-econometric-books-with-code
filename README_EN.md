@@ -42,13 +42,15 @@ after accepting its terms of use, so it is not yet checked against Stata; see [t
 
 Econometrics is taught mostly in Stata and R. The question examined here is
 whether a textbook worked through in Python from start to finish yields the
-same numerical results as the original. Of the 19,758 results compared
+same numerical results as the original. Of the 19,780 results compared
 in the 99 books checked so far,
-19,215 (97.3%) agree with Stata to a relative difference of
-10⁻⁴ or less; counting results within 10⁻² and simulated results that agree
-within Monte Carlo error, the share is 99.3%. The cause of each of
-the remaining 145 differences is documented; the [roadmap](#roadmap) sets out
-how to remove them.
+19,353 (97.8%) agree with the reference to a relative difference of
+10⁻⁴ or less. The reference is Stata 18, except for 39 results where the Stata
+command is wrong or defines the quantity differently from the book's R code, which
+are compared with R. Counting results within 10⁻², simulated results that agree
+within Monte Carlo error, and results without a unique solution that reach the same
+optimum, the share is 99.8%. The cause of each of
+the remaining 32 differences is documented; see the [roadmap](#roadmap).
 
 ```python
 import statspai as sp
@@ -84,7 +86,15 @@ The table reports, book by book, the comparison with Stata 18. The columns are:
 - **Identical**: largest relative difference at most 10⁻⁴, the float storage limit of `.dta` data (most results agree to 10⁻¹⁰);
 - **Close**: largest relative difference at most 10⁻²;
 - **Differ**: largest relative difference above 10⁻²;
-- **Monte Carlo**: both sides are simulated (for example a permutation p-value) and agree within three Monte Carlo standard errors.
+- **Monte Carlo**: both sides are simulated (for example a permutation p-value) and agree within three Monte Carlo standard errors;
+- **Same optimum**: the estimator has no unique solution and the two programs stop at different ones, but the objective value agrees (to 10⁻⁴).
+
+The reference is not always the default run of a Stata command. Where that stops at
+a worse local optimum, or an MCMC chain does not converge, the do-file uses several
+starting values, tighter tolerances or a program of its own. Where the Stata command
+is wrong, or defines the quantity differently from the book's R code, the comparison
+is with R (39 results; the scripts are in each book's `r/` folder). Every such case is
+noted in the do-file and in the report.
 
 A difference does not mean that StatsPAI is wrong. Common causes are Stata's
 optimizer stopping early at its default tolerance (`arima`, `arch`, `synth`),
@@ -92,114 +102,114 @@ estimators without a unique solution (quantile regression, synthetic-control
 weights) and errors in StatsPAI itself. The cause of each one is given in the
 book's `parity/PARITY.md`.
 
-| Book | Compared | Identical | Close | Differ | Monte Carlo |
-|---|--:|--:|--:|--:|--:|
-| ***Introductory and general econometrics*** | | | | | |
-| [Wooldridge, *Introductory Econometrics: A Modern Approach*, 7th ed. (2020)](books/wooldridge-introductory-econometrics/) | 369 | 369 | 0 | 0 | – |
-| [Heiss and Brunner, *Using Python for Introductory Econometrics*, 2nd ed. (2024)](books/heiss-using-python-intro-econometrics/) | 286 | 286 | 0 | 0 | – |
-| [Heiss, *Using R for Introductory Econometrics*, 2nd ed. (2020)](books/heiss-using-r-intro-econometrics/) | 275 | 275 | 0 | 0 | – |
-| [Hanck, Arnold, Gerber and Schmelzer, *Introduction to Econometrics with R*](books/hanck-econometrics-with-r/) | 291 | 288 | 1 | 0 | 2 |
-| [Stock and Watson, *Introduction to Econometrics*, 4th ed. (2019)](books/stock-watson-introduction-to-econometrics/) | 287 | 287 | 0 | 0 | – |
-| [Doğan and Taşpınar, *Introduction to Econometrics with Python* (2026)](books/dogan-econometrics-with-python/) | 368 | 358 | 1 | 0 | 9 |
-| [Hill, Griffiths and Lim, *Principles of Econometrics*, 5th ed. (2018)](books/principles-of-econometrics/) | 1,049 | 1,039 | 9 | 1 | – |
-| [Colonescu, *Principles of Econometrics with R*](books/colonescu-poe-with-r/) | 230 | 230 | 0 | 0 | – |
-| [Hansen, *Econometrics* (2022)](books/hansen-econometrics/) | 758 | 753 | 4 | 1 | – |
-| [Hansen, *Probability and Statistics for Economists* (2022)](books/hansen-probability-statistics/) | 58 | 58 | 0 | 0 | – |
-| [Kleiber and Zeileis, *Applied Econometrics with R* (2008)](books/kleiber-zeileis-applied-econometrics-with-r/) | 147 | 144 | 3 | 0 | – |
-| [Baum, *An Introduction to Modern Econometrics Using Stata*, 2nd ed. (2026)](books/baum-modern-econometrics-stata/) | 369 | 363 | 1 | 5 | – |
-| [Békés and Kézdi, *Data Analysis for Business, Economics, and Policy* (2021)](books/bekes-kezdi-data-analysis/) | 396 | 391 | 2 | 3 | – |
-| [CORE Econ, *Doing Economics*](books/core-doing-economics/) | 105 | 105 | 0 | 0 | – |
-| [Adams, *Learning Microeconometrics with R* (2021)](books/adams-learning-microeconometrics-r/) | 138 | 136 | 2 | 0 | – |
-| [Imai, *Quantitative Social Science* (2017)](books/imai-quantitative-social-science/) | 183 | 183 | 0 | 0 | – |
-| [Chen, *Econometrics and Stata Applications* (in Chinese), 2nd ed. (2024)](books/chen-econometrics-stata/) | 326 | 306 | 7 | 13 | – |
-| [Heiss and Brunner, *Using Julia for Introductory Econometrics* (2023)](books/heiss-using-julia-intro-econometrics/) | 260 | 260 | 0 | 0 | – |
-| [Gould, Pitblado and Poi, *Maximum Likelihood Estimation with Stata*, 5th ed.](books/gould-ml-stata/) | 30 | 30 | 0 | 0 | – |
-| [Hardin and Hilbe, *Generalized Linear Models and Extensions*, 4th ed.](books/hardin-hilbe-glm/) | 180 | 177 | 0 | 0 | 3 |
-| [Ramírez-Hassan, *Introduction to Bayesian Econometrics: A GUIded Toolkit using R*](books/ramirez-hassan-bayesian-econometrics/) | 75 | 60 | 0 | 1 | 14 |
-| [Henderson and Parmeter, *Applied Nonparametric Econometrics* (2015)](books/henderson-parmeter-nonparametric/) | 69 | 67 | 0 | 2 | – |
-| [Thompson, *Bayesian Analysis with Stata*](books/thompson-bayesian-stata/) | 53 | 41 | 0 | 0 | 12 |
-| [Cameron, *Analysis of Economics Data: An Introduction to Econometrics* (2022)](books/cameron-analysis-economics-data/) | 362 | 359 | 1 | 0 | 2 |
-| [Greene, *Econometric Analysis*, 8th ed. (2018)](books/greene-econometric-analysis/) | 185 | 183 | 0 | 0 | 2 |
-| [Verbeek, *A Guide to Modern Econometrics*, 5th ed. (2017)](books/verbeek-modern-econometrics/) | 126 | 125 | 1 | 0 | – |
-| [Hayashi, *Econometrics* (2000)](books/hayashi-econometrics/) | 112 | 112 | 0 | 0 | – |
-| [Chan, Koop, Poirier and Tobias, *Bayesian Econometric Methods*, 2nd ed. (2019)](books/chan-koop-bayesian-methods/) | 39 | 29 | 0 | 0 | 10 |
-| ***Causal inference and program evaluation*** | | | | | |
-| [Cunningham, *Causal Inference: The Mixtape* (2021)](books/causal-inference-mixtape/) | 312 | 312 | 0 | 0 | – |
-| [Huntington-Klein, *The Effect*, 2nd ed. (2025)](books/the-effect/) | 144 | 143 | 0 | 1 | – |
-| [Facure, *Causal Inference for the Brave and True*](books/facure-brave-and-true/) | 204 | 202 | 2 | 0 | – |
-| [Facure, *Causal Inference in Python* (2023)](books/facure-causal-inference-in-python/) | 151 | 150 | 1 | 0 | – |
-| [Angrist and Pischke, *Mostly Harmless Econometrics* (2009)](books/mostly-harmless-econometrics/) | 1,379 | 1,376 | 2 | 1 | – |
-| [Angrist and Pischke, *Mastering 'Metrics* (2014)](books/mastering-metrics/) | 427 | 425 | 2 | 0 | – |
-| [Hernán and Robins, *Causal Inference: What If* (2020)](books/causal-inference-what-if/) | 435 | 432 | 2 | 1 | – |
-| [Cattaneo, Idrobo and Titiunik, *A Practical Introduction to Regression Discontinuity Designs* (2020, 2024)](books/practical-introduction-rd/) | 365 | 308 | 0 | 11 | 46 |
-| [Chernozhukov, Hansen, Kallus, Spindler and Syrgkanis, *Applied Causal Inference Powered by ML and AI* (2024)](books/causalml-book/) | 121 | 103 | 13 | 5 | – |
-| [Barrett, D'Agostino McGowan and Gerke, *Causal Inference in R*](books/barrett-causal-inference-in-r/) | 147 | 143 | 0 | 4 | – |
-| [Ding, *A First Course in Causal Inference* (2024)](books/ding-first-course-causal-inference/) | 181 | 148 | 0 | 0 | 33 |
-| [de Chaisemartin and D'Haultfœuille, *Causal Inference with Differences-in-Differences* (2026)](books/de-chaisemartin-dhaultfoeuille-did/) | 93 | 76 | 5 | 8 | 4 |
-| [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | 62 | 56 | 1 | 5 | – |
-| [Murnane and Willett, *Methods Matter: Improving Causal Inference in Educational and Social Science Research*](books/murnane-willett-methods-matter/) | 188 | 188 | 0 | 0 | – |
-| [Gerber and Green, *Field Experiments: Design, Analysis, and Interpretation* (2012)](books/gerber-green-field-experiments/) | 92 | 81 | 1 | 0 | 10 |
-| [Rosenbaum, *An Introduction to the Theory of Observational Studies* (2025)](books/rosenbaum-observational-studies-theory/) | 48 | 48 | 0 | 0 | – |
-| [Guo and Fraser, *Propensity Score Analysis: Statistical Methods and Applications*, 2nd ed.](books/guo-fraser-propensity-score/) | 142 | 142 | 0 | 0 | – |
-| [Wodtke and Zhou, *Causal Mediation Analysis* (2026)](books/wodtke-zhou-causal-mediation/) | 44 | 44 | 0 | 0 | – |
-| [Rosenbaum, *Design of Observational Studies*, 2nd ed. (2020)](books/rosenbaum-design-observational-studies/) | 59 | 59 | 0 | 0 | – |
-| [Imbens and Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction* (2015)](books/imbens-rubin-causal-inference/) | 47 | 42 | 0 | 0 | 5 |
-| [Blair, Coppock and Humphreys, *Research Design in the Social Sciences: Declaration, Diagnosis, and Redesign* (2023)](books/blair-coppock-humphreys-research-design/) | 162 | 162 | 0 | 0 | – |
-| [Molak, *Causal Inference and Discovery in Python* (2023)](books/molak-causal-discovery-python/) | 43 | 43 | 0 | 0 | – |
-| [van der Laan et al., *Targeted Learning in R*](books/tlverse-targeted-learning/) | 24 | 23 | 0 | 1 | – |
-| [Gertler, Martinez, Premand, Rawlings and Vermeersch, *Impact Evaluation in Practice*, 2nd ed. (2016)](books/gertler-impact-evaluation-practice/) | 60 | 60 | 0 | 0 | – |
-| [Cunningham, *Causal Inference: The Remix* (2026)](books/causal-inference-remix/) | 213 | 208 | 0 | 0 | 5 |
-| [Huber, *Causal Analysis: Impact Evaluation and Causal Machine Learning with Applications in R* (2023)](books/huber-causal-analysis/) | 48 | 39 | 4 | 4 | 1 |
-| ***Microeconometrics and panel data*** | | | | | |
-| [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 962 | 937 | 13 | 11 | 1 |
-| [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 122 | 0 | 0 | – |
-| [Cameron and Trivedi, *Microeconometrics: Methods and Applications* (2005)](books/cameron-trivedi-microeconometrics-mma/) | 512 | 508 | 4 | 0 | – |
-| [Croissant and Millo, *Panel Data Econometrics with R* (2018)](books/croissant-millo-panel-data-r/) | 138 | 135 | 0 | 3 | – |
-| [Long and Freese, *Regression Models for Categorical Dependent Variables Using Stata*, 3rd ed. (2014)](books/long-freese-categorical-dependent-variables/) | 407 | 400 | 3 | 4 | – |
-| [Rabe-Hesketh and Skrondal, *Multilevel and Longitudinal Modeling Using Stata*, 4th ed. (2022)](books/rabe-hesketh-skrondal-multilevel/) | 267 | 242 | 20 | 5 | – |
-| [Mitchell, *Interpreting and Visualizing Regression Models Using Stata*, 2nd ed. (2021)](books/mitchell-interpreting-regression-models/) | 231 | 227 | 3 | 1 | – |
-| [Clarke, *Applied Microeconometrics* (2026)](books/clarke-applied-microeconometrics/) | 226 | 180 | 5 | 16 | 25 |
-| [Croissant, *Microeconometrics with R* (2025)](books/croissant-microeconometrics-with-r/) | 295 | 291 | 4 | 0 | – |
-| [Bogetoft and Otto, *Benchmarking with DEA, SFA, and R* (2011)](books/bogetoft-otto-benchmarking/) | 12 | 12 | 0 | 0 | – |
-| [Jones, Rice, Bago d’Uva and Balia, *Applied Health Economics*, 2nd ed. (2012)](books/jones-applied-health-economics/) | 209 | 195 | 12 | 2 | – |
-| [Rossi, Allenby and McCulloch, *Bayesian Statistics and Marketing* (2005)](books/rossi-allenby-bayesian-marketing/) | 34 | 27 | 0 | 0 | 7 |
-| [Cameron and Trivedi, *Regression Analysis of Count Data*, 2nd ed. (2013)](books/cameron-trivedi-count-data/) | 311 | 307 | 3 | 0 | 1 |
-| [Baltagi, *Econometric Analysis of Panel Data*, 6th ed. (2021)](books/baltagi-panel-data/) | 97 | 89 | 1 | 7 | – |
-| [Train, *Discrete Choice Methods with Simulation*, 2nd ed. (2009)](books/train-discrete-choice/) | 41 | 37 | 2 | 2 | – |
-| [Arel-Bundock, *Model to Meaning: How to Interpret Statistical Models in R and Python* (2026)](books/arel-bundock-model-to-meaning/) | 132 | 129 | 2 | 1 | – |
-| ***Time series and forecasting*** | | | | | |
-| [Hyndman et al., *Forecasting: Principles and Practice, the Pythonic Way* (2025)](books/hyndman-fpp-pythonic/) | 119 | 114 | 3 | 2 | – |
-| [Shumway and Stoffer, *Time Series Analysis and Its Applications*, 5th ed. (2025)](books/shumway-stoffer-time-series/) | 109 | 109 | 0 | 0 | – |
-| [Becketti, *Introduction to Time Series Using Stata*, rev. ed. (2020)](books/becketti-time-series-stata/) | 391 | 381 | 7 | 3 | – |
-| [Paccagnini, *Macroeconometrics* (2026)](books/paccagnini-macroeconometrics/) | 183 | 183 | 0 | 0 | – |
-| [Shumway and Stoffer, *Time Series: A Data Analysis Approach Using R*, 2nd ed. (2026)](books/shumway-stoffer-time-series-data-analysis/) | 144 | 143 | 0 | 1 | – |
-| [Tsay, *Multivariate Time Series Analysis with R and Financial Applications* (2014)](books/tsay-multivariate-time-series/) | 121 | 121 | 0 | 0 | – |
-| [Bauwens, Lubrano and Richard, *Bayesian Inference in Dynamic Econometric Models*](books/bauwens-bayesian-dynamic/) | 28 | 28 | 0 | 0 | – |
-| [Pfaff, *Analysis of Integrated and Cointegrated Time Series with R*, 2nd ed. (2008)](books/pfaff-cointegrated-time-series/) | 118 | 117 | 0 | 1 | – |
-| [Tsay and Chen, *Nonlinear Time Series Analysis*](books/tsay-chen-nonlinear-time-series/) | 49 | 48 | 0 | 1 | – |
-| [Cryer and Chan, *Time Series Analysis with Applications in R*, 2nd ed. (2008)](books/cryer-chan-time-series/) | 147 | 143 | 2 | 2 | – |
-| [Hamilton, *Time Series Analysis* (1994)](books/hamilton-time-series/) | 112 | 112 | 0 | 0 | – |
-| [Enders, *Applied Econometric Time Series*, 4th ed.](books/enders-applied-time-series/) | 289 | 285 | 4 | 0 | – |
-| [Tsay, *Analysis of Financial Time Series*, 3rd ed. (2010)](books/tsay-analysis-financial-time-series/) | 112 | 107 | 4 | 1 | – |
-| ***Financial econometrics*** | | | | | |
-| [Brooks, *Introductory Econometrics for Finance*, 4th ed. (2019)](books/brooks-econometrics-for-finance/) | 129 | 122 | 3 | 4 | – |
-| [Ruppert and Matteson, *Statistics and Data Analysis for Financial Engineering*, 2nd ed. (2015)](books/ruppert-matteson-sdafe/) | 140 | 134 | 3 | 3 | – |
-| [Tsay, *An Introduction to Analysis of Financial Data with R* (2012)](books/tsay-financial-data-r/) | 133 | 127 | 6 | 0 | – |
-| [Pfaff, *Financial Risk Modelling and Portfolio Optimisation with R*, 2nd ed.](books/pfaff-financial-risk-modelling/) | 72 | 66 | 5 | 1 | – |
-| [Zivot, *Introduction to Computational Finance and Financial Econometrics with R*](books/zivot-computational-finance/) | 96 | 96 | 0 | 0 | – |
-| [Daníelsson, *Financial Risk Forecasting* (2011)](books/danielsson-financial-risk-forecasting/) | 55 | 55 | 0 | 0 | – |
-| ***Programming for economists and related texts*** | | | | | |
-| [Turrell, *Coding for Economists*](books/turrell-coding-for-economists/) | 102 | 99 | 1 | 2 | – |
-| [James, Witten, Hastie, Tibshirani and Taylor, *An Introduction to Statistical Learning with Applications in Python* (2023)](books/islp-statistical-learning/) | 98 | 97 | 0 | 0 | 1 |
-| [Rey, Arribas-Bel and Wolf, *Geographic Data Science with Python*](books/rey-geographic-data-science/) | 42 | 40 | 1 | 0 | 1 |
-| [Kohler, Kreuter and Haensch, *Data Analysis Using Stata*, 4th ed.](books/kohler-kreuter-data-analysis-stata/) | 157 | 157 | 0 | 0 | – |
-| [McNulty, *Handbook of Regression Modeling in People Analytics*, 2nd ed.](books/mcnulty-people-analytics/) | 103 | 86 | 2 | 2 | 13 |
-| [Bivand, Pebesma and Gómez-Rubio, *Applied Spatial Data Analysis with R*, 2nd ed. (2013)](books/bivand-applied-spatial-data-r/) | 69 | 63 | 3 | 1 | 2 |
-| [Sargent and Stachurski, *QuantEcon Lectures*](books/quantecon-lectures/) | 40 | 40 | 0 | 0 | – |
-| [Gelman, Hill and Vehtari, *Regression and Other Stories* (2020)](books/gelman-hill-vehtari-ros/) | 85 | 80 | 0 | 0 | 5 |
-| [Sheppard, *Introduction to Python for Econometrics, Statistics and Data Analysis*, 5th ed. (2021)](books/sheppard-python-econometrics/) | 62 | 61 | 1 | 0 | – |
-| [Taddy, *Business Data Science* (2019)](books/taddy-business-data-science/) | 140 | 136 | 2 | 2 | – |
-| **Total (99 books)** | **19,758** | **19,215** | **184** | **145** | **214** |
+| Book | Compared | Identical | Close | Differ | Monte Carlo | Same optimum |
+|---|--:|--:|--:|--:|--:|--:|
+| ***Introductory and general econometrics*** | | | | | | |
+| [Wooldridge, *Introductory Econometrics: A Modern Approach*, 7th ed. (2020)](books/wooldridge-introductory-econometrics/) | 369 | 369 | 0 | 0 | – | – |
+| [Heiss and Brunner, *Using Python for Introductory Econometrics*, 2nd ed. (2024)](books/heiss-using-python-intro-econometrics/) | 286 | 286 | 0 | 0 | – | – |
+| [Heiss, *Using R for Introductory Econometrics*, 2nd ed. (2020)](books/heiss-using-r-intro-econometrics/) | 275 | 275 | 0 | 0 | – | – |
+| [Hanck, Arnold, Gerber and Schmelzer, *Introduction to Econometrics with R*](books/hanck-econometrics-with-r/) | 291 | 288 | 1 | 0 | 2 | – |
+| [Stock and Watson, *Introduction to Econometrics*, 4th ed. (2019)](books/stock-watson-introduction-to-econometrics/) | 287 | 287 | 0 | 0 | – | – |
+| [Doğan and Taşpınar, *Introduction to Econometrics with Python* (2026)](books/dogan-econometrics-with-python/) | 368 | 358 | 1 | 0 | 9 | – |
+| [Hill, Griffiths and Lim, *Principles of Econometrics*, 5th ed. (2018)](books/principles-of-econometrics/) | 1,049 | 1,040 | 9 | 0 | – | – |
+| [Colonescu, *Principles of Econometrics with R*](books/colonescu-poe-with-r/) | 230 | 230 | 0 | 0 | – | – |
+| [Hansen, *Econometrics* (2022)](books/hansen-econometrics/) | 759 | 754 | 5 | 0 | – | – |
+| [Hansen, *Probability and Statistics for Economists* (2022)](books/hansen-probability-statistics/) | 58 | 58 | 0 | 0 | – | – |
+| [Kleiber and Zeileis, *Applied Econometrics with R* (2008)](books/kleiber-zeileis-applied-econometrics-with-r/) | 147 | 144 | 3 | 0 | – | – |
+| [Baum, *An Introduction to Modern Econometrics Using Stata*, 2nd ed. (2026)](books/baum-modern-econometrics-stata/) | 369 | 368 | 1 | 0 | – | – |
+| [Békés and Kézdi, *Data Analysis for Business, Economics, and Policy* (2021)](books/bekes-kezdi-data-analysis/) | 396 | 395 | 1 | 0 | – | – |
+| [CORE Econ, *Doing Economics*](books/core-doing-economics/) | 105 | 105 | 0 | 0 | – | – |
+| [Adams, *Learning Microeconometrics with R* (2021)](books/adams-learning-microeconometrics-r/) | 138 | 136 | 2 | 0 | – | – |
+| [Imai, *Quantitative Social Science* (2017)](books/imai-quantitative-social-science/) | 183 | 183 | 0 | 0 | – | – |
+| [Chen, *Econometrics and Stata Applications* (in Chinese), 2nd ed. (2024)](books/chen-econometrics-stata/) | 326 | 308 | 7 | 11 | – | – |
+| [Heiss and Brunner, *Using Julia for Introductory Econometrics* (2023)](books/heiss-using-julia-intro-econometrics/) | 260 | 260 | 0 | 0 | – | – |
+| [Gould, Pitblado and Poi, *Maximum Likelihood Estimation with Stata*, 5th ed.](books/gould-ml-stata/) | 30 | 30 | 0 | 0 | – | – |
+| [Hardin and Hilbe, *Generalized Linear Models and Extensions*, 4th ed.](books/hardin-hilbe-glm/) | 180 | 177 | 0 | 0 | 3 | – |
+| [Ramírez-Hassan, *Introduction to Bayesian Econometrics: A GUIded Toolkit using R*](books/ramirez-hassan-bayesian-econometrics/) | 75 | 60 | 0 | 0 | 15 | – |
+| [Henderson and Parmeter, *Applied Nonparametric Econometrics* (2015)](books/henderson-parmeter-nonparametric/) | 69 | 68 | 1 | 0 | – | – |
+| [Thompson, *Bayesian Analysis with Stata*](books/thompson-bayesian-stata/) | 53 | 41 | 0 | 0 | 12 | – |
+| [Cameron, *Analysis of Economics Data: An Introduction to Econometrics* (2022)](books/cameron-analysis-economics-data/) | 362 | 359 | 1 | 0 | 2 | – |
+| [Greene, *Econometric Analysis*, 8th ed. (2018)](books/greene-econometric-analysis/) | 185 | 183 | 0 | 0 | 2 | – |
+| [Verbeek, *A Guide to Modern Econometrics*, 5th ed. (2017)](books/verbeek-modern-econometrics/) | 126 | 125 | 1 | 0 | – | – |
+| [Hayashi, *Econometrics* (2000)](books/hayashi-econometrics/) | 112 | 112 | 0 | 0 | – | – |
+| [Chan, Koop, Poirier and Tobias, *Bayesian Econometric Methods*, 2nd ed. (2019)](books/chan-koop-bayesian-methods/) | 39 | 29 | 0 | 0 | 10 | – |
+| ***Causal inference and program evaluation*** | | | | | | |
+| [Cunningham, *Causal Inference: The Mixtape* (2021)](books/causal-inference-mixtape/) | 312 | 312 | 0 | 0 | – | – |
+| [Huntington-Klein, *The Effect*, 2nd ed. (2025)](books/the-effect/) | 144 | 144 | 0 | 0 | – | – |
+| [Facure, *Causal Inference for the Brave and True*](books/facure-brave-and-true/) | 204 | 203 | 1 | 0 | – | – |
+| [Facure, *Causal Inference in Python* (2023)](books/facure-causal-inference-in-python/) | 151 | 150 | 1 | 0 | – | – |
+| [Angrist and Pischke, *Mostly Harmless Econometrics* (2009)](books/mostly-harmless-econometrics/) | 1,384 | 1,381 | 2 | 0 | – | 1 |
+| [Angrist and Pischke, *Mastering 'Metrics* (2014)](books/mastering-metrics/) | 427 | 425 | 2 | 0 | – | – |
+| [Hernán and Robins, *Causal Inference: What If* (2020)](books/causal-inference-what-if/) | 435 | 432 | 2 | 0 | – | 1 |
+| [Cattaneo, Idrobo and Titiunik, *A Practical Introduction to Regression Discontinuity Designs* (2020, 2024)](books/practical-introduction-rd/) | 365 | 309 | 0 | 0 | 56 | – |
+| [Chernozhukov, Hansen, Kallus, Spindler and Syrgkanis, *Applied Causal Inference Powered by ML and AI* (2024)](books/causalml-book/) | 121 | 118 | 3 | 0 | – | – |
+| [Barrett, D'Agostino McGowan and Gerke, *Causal Inference in R*](books/barrett-causal-inference-in-r/) | 147 | 147 | 0 | 0 | – | – |
+| [Ding, *A First Course in Causal Inference* (2024)](books/ding-first-course-causal-inference/) | 181 | 148 | 0 | 0 | 33 | – |
+| [de Chaisemartin and D'Haultfœuille, *Causal Inference with Differences-in-Differences* (2026)](books/de-chaisemartin-dhaultfoeuille-did/) | 93 | 84 | 4 | 1 | 4 | – |
+| [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | 65 | 61 | 1 | 0 | – | 3 |
+| [Murnane and Willett, *Methods Matter: Improving Causal Inference in Educational and Social Science Research*](books/murnane-willett-methods-matter/) | 188 | 188 | 0 | 0 | – | – |
+| [Gerber and Green, *Field Experiments: Design, Analysis, and Interpretation* (2012)](books/gerber-green-field-experiments/) | 92 | 81 | 1 | 0 | 10 | – |
+| [Rosenbaum, *An Introduction to the Theory of Observational Studies* (2025)](books/rosenbaum-observational-studies-theory/) | 48 | 48 | 0 | 0 | – | – |
+| [Guo and Fraser, *Propensity Score Analysis: Statistical Methods and Applications*, 2nd ed.](books/guo-fraser-propensity-score/) | 142 | 142 | 0 | 0 | – | – |
+| [Wodtke and Zhou, *Causal Mediation Analysis* (2026)](books/wodtke-zhou-causal-mediation/) | 44 | 44 | 0 | 0 | – | – |
+| [Rosenbaum, *Design of Observational Studies*, 2nd ed. (2020)](books/rosenbaum-design-observational-studies/) | 59 | 59 | 0 | 0 | – | – |
+| [Imbens and Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences: An Introduction* (2015)](books/imbens-rubin-causal-inference/) | 47 | 42 | 0 | 0 | 5 | – |
+| [Blair, Coppock and Humphreys, *Research Design in the Social Sciences: Declaration, Diagnosis, and Redesign* (2023)](books/blair-coppock-humphreys-research-design/) | 162 | 162 | 0 | 0 | – | – |
+| [Molak, *Causal Inference and Discovery in Python* (2023)](books/molak-causal-discovery-python/) | 43 | 43 | 0 | 0 | – | – |
+| [van der Laan et al., *Targeted Learning in R*](books/tlverse-targeted-learning/) | 25 | 24 | 0 | 1 | – | – |
+| [Gertler, Martinez, Premand, Rawlings and Vermeersch, *Impact Evaluation in Practice*, 2nd ed. (2016)](books/gertler-impact-evaluation-practice/) | 60 | 60 | 0 | 0 | – | – |
+| [Cunningham, *Causal Inference: The Remix* (2026)](books/causal-inference-remix/) | 213 | 208 | 0 | 0 | 5 | – |
+| [Huber, *Causal Analysis: Impact Evaluation and Causal Machine Learning with Applications in R* (2023)](books/huber-causal-analysis/) | 48 | 43 | 4 | 0 | 1 | – |
+| ***Microeconometrics and panel data*** | | | | | | |
+| [Cameron and Trivedi, *Microeconometrics Using Stata*, 2nd ed. (2022)](books/microeconometrics-using-stata/) | 964 | 946 | 12 | 2 | 1 | 3 |
+| [Wooldridge, *Econometric Analysis of Cross Section and Panel Data* (2010)](books/wooldridge-cross-section-panel/) | 122 | 122 | 0 | 0 | – | – |
+| [Cameron and Trivedi, *Microeconometrics: Methods and Applications* (2005)](books/cameron-trivedi-microeconometrics-mma/) | 512 | 508 | 4 | 0 | – | – |
+| [Croissant and Millo, *Panel Data Econometrics with R* (2018)](books/croissant-millo-panel-data-r/) | 138 | 138 | 0 | 0 | – | – |
+| [Long and Freese, *Regression Models for Categorical Dependent Variables Using Stata*, 3rd ed. (2014)](books/long-freese-categorical-dependent-variables/) | 408 | 402 | 3 | 3 | – | – |
+| [Rabe-Hesketh and Skrondal, *Multilevel and Longitudinal Modeling Using Stata*, 4th ed. (2022)](books/rabe-hesketh-skrondal-multilevel/) | 268 | 252 | 14 | 2 | – | – |
+| [Mitchell, *Interpreting and Visualizing Regression Models Using Stata*, 2nd ed. (2021)](books/mitchell-interpreting-regression-models/) | 232 | 228 | 3 | 0 | – | 1 |
+| [Clarke, *Applied Microeconometrics* (2026)](books/clarke-applied-microeconometrics/) | 229 | 192 | 5 | 3 | 25 | 4 |
+| [Croissant, *Microeconometrics with R* (2025)](books/croissant-microeconometrics-with-r/) | 295 | 293 | 2 | 0 | – | – |
+| [Bogetoft and Otto, *Benchmarking with DEA, SFA, and R* (2011)](books/bogetoft-otto-benchmarking/) | 12 | 12 | 0 | 0 | – | – |
+| [Jones, Rice, Bago d’Uva and Balia, *Applied Health Economics*, 2nd ed. (2012)](books/jones-applied-health-economics/) | 211 | 203 | 8 | 0 | – | – |
+| [Rossi, Allenby and McCulloch, *Bayesian Statistics and Marketing* (2005)](books/rossi-allenby-bayesian-marketing/) | 34 | 27 | 0 | 0 | 7 | – |
+| [Cameron and Trivedi, *Regression Analysis of Count Data*, 2nd ed. (2013)](books/cameron-trivedi-count-data/) | 311 | 307 | 3 | 0 | 1 | – |
+| [Baltagi, *Econometric Analysis of Panel Data*, 6th ed. (2021)](books/baltagi-panel-data/) | 97 | 96 | 1 | 0 | – | – |
+| [Train, *Discrete Choice Methods with Simulation*, 2nd ed. (2009)](books/train-discrete-choice/) | 41 | 41 | 0 | 0 | – | – |
+| [Arel-Bundock, *Model to Meaning: How to Interpret Statistical Models in R and Python* (2026)](books/arel-bundock-model-to-meaning/) | 132 | 131 | 1 | 0 | – | – |
+| ***Time series and forecasting*** | | | | | | |
+| [Hyndman et al., *Forecasting: Principles and Practice, the Pythonic Way* (2025)](books/hyndman-fpp-pythonic/) | 119 | 118 | 1 | 0 | – | – |
+| [Shumway and Stoffer, *Time Series Analysis and Its Applications*, 5th ed. (2025)](books/shumway-stoffer-time-series/) | 109 | 109 | 0 | 0 | – | – |
+| [Becketti, *Introduction to Time Series Using Stata*, rev. ed. (2020)](books/becketti-time-series-stata/) | 391 | 383 | 7 | 1 | – | – |
+| [Paccagnini, *Macroeconometrics* (2026)](books/paccagnini-macroeconometrics/) | 183 | 183 | 0 | 0 | – | – |
+| [Shumway and Stoffer, *Time Series: A Data Analysis Approach Using R*, 2nd ed. (2026)](books/shumway-stoffer-time-series-data-analysis/) | 145 | 144 | 0 | 1 | – | – |
+| [Tsay, *Multivariate Time Series Analysis with R and Financial Applications* (2014)](books/tsay-multivariate-time-series/) | 121 | 121 | 0 | 0 | – | – |
+| [Bauwens, Lubrano and Richard, *Bayesian Inference in Dynamic Econometric Models*](books/bauwens-bayesian-dynamic/) | 28 | 28 | 0 | 0 | – | – |
+| [Pfaff, *Analysis of Integrated and Cointegrated Time Series with R*, 2nd ed. (2008)](books/pfaff-cointegrated-time-series/) | 118 | 118 | 0 | 0 | – | – |
+| [Tsay and Chen, *Nonlinear Time Series Analysis*](books/tsay-chen-nonlinear-time-series/) | 49 | 48 | 0 | 1 | – | – |
+| [Cryer and Chan, *Time Series Analysis with Applications in R*, 2nd ed. (2008)](books/cryer-chan-time-series/) | 147 | 145 | 2 | 0 | – | – |
+| [Hamilton, *Time Series Analysis* (1994)](books/hamilton-time-series/) | 112 | 112 | 0 | 0 | – | – |
+| [Enders, *Applied Econometric Time Series*, 4th ed.](books/enders-applied-time-series/) | 289 | 285 | 4 | 0 | – | – |
+| [Tsay, *Analysis of Financial Time Series*, 3rd ed. (2010)](books/tsay-analysis-financial-time-series/) | 112 | 107 | 4 | 1 | – | – |
+| ***Financial econometrics*** | | | | | | |
+| [Brooks, *Introductory Econometrics for Finance*, 4th ed. (2019)](books/brooks-econometrics-for-finance/) | 129 | 123 | 2 | 4 | – | – |
+| [Ruppert and Matteson, *Statistics and Data Analysis for Financial Engineering*, 2nd ed. (2015)](books/ruppert-matteson-sdafe/) | 140 | 137 | 3 | 0 | – | – |
+| [Tsay, *An Introduction to Analysis of Financial Data with R* (2012)](books/tsay-financial-data-r/) | 133 | 127 | 6 | 0 | – | – |
+| [Pfaff, *Financial Risk Modelling and Portfolio Optimisation with R*, 2nd ed.](books/pfaff-financial-risk-modelling/) | 72 | 66 | 6 | 0 | – | – |
+| [Zivot, *Introduction to Computational Finance and Financial Econometrics with R*](books/zivot-computational-finance/) | 96 | 96 | 0 | 0 | – | – |
+| [Daníelsson, *Financial Risk Forecasting* (2011)](books/danielsson-financial-risk-forecasting/) | 55 | 55 | 0 | 0 | – | – |
+| ***Programming for economists and related texts*** | | | | | | |
+| [Turrell, *Coding for Economists*](books/turrell-coding-for-economists/) | 102 | 102 | 0 | 0 | – | – |
+| [James, Witten, Hastie, Tibshirani and Taylor, *An Introduction to Statistical Learning with Applications in Python* (2023)](books/islp-statistical-learning/) | 98 | 97 | 0 | 0 | 1 | – |
+| [Rey, Arribas-Bel and Wolf, *Geographic Data Science with Python*](books/rey-geographic-data-science/) | 42 | 40 | 1 | 0 | 1 | – |
+| [Kohler, Kreuter and Haensch, *Data Analysis Using Stata*, 4th ed.](books/kohler-kreuter-data-analysis-stata/) | 157 | 157 | 0 | 0 | – | – |
+| [McNulty, *Handbook of Regression Modeling in People Analytics*, 2nd ed.](books/mcnulty-people-analytics/) | 103 | 86 | 2 | 0 | 15 | – |
+| [Bivand, Pebesma and Gómez-Rubio, *Applied Spatial Data Analysis with R*, 2nd ed. (2013)](books/bivand-applied-spatial-data-r/) | 69 | 63 | 3 | 1 | 2 | – |
+| [Sargent and Stachurski, *QuantEcon Lectures*](books/quantecon-lectures/) | 40 | 40 | 0 | 0 | – | – |
+| [Gelman, Hill and Vehtari, *Regression and Other Stories* (2020)](books/gelman-hill-vehtari-ros/) | 85 | 80 | 0 | 0 | 5 | – |
+| [Sheppard, *Introduction to Python for Econometrics, Statistics and Data Analysis*, 5th ed. (2021)](books/sheppard-python-econometrics/) | 62 | 61 | 1 | 0 | – | – |
+| [Taddy, *Business Data Science* (2019)](books/taddy-business-data-science/) | 141 | 138 | 2 | 0 | – | 1 |
+| **Total (99 books)** | **19,780** | **19,353** | **154** | **32** | **227** | **14** |
 
 Each book folder holds one Python script per chapter, the executed notebooks,
 the matching Stata do-files, the book's own code (`original/`) and the full
@@ -229,50 +239,32 @@ from WRDS (a subscription), so it is not replicated for now.
 
 ## Roadmap
 
-As of December 2026 (StatsPAI 1.62.0), of the 19,758 results compared in 99 books, 19,215 (97.3%) agree,
-184 are close, 214 agree within Monte Carlo error and 145 differ (188 with StatsPAI 1.48.0). Reading the note on each
-difference in the books' `parity/PARITY.md` sorts the 145 differences into five causes:
+As of December 2026 (StatsPAI 1.62.0), of the 19,780 results compared in 99 books, 19,353 (97.8%) agree,
+154 are close, 227 agree within Monte Carlo error, 14 reach the same optimum and 32 differ
+(188 with StatsPAI 1.48.0, 145 before this round). The 32 have five causes:
 
-| Cause | Count | Remedy | Where |
+| Cause | Count | Examples | Remedy |
 |---|--:|---|---|
-| A StatsPAI bug or missing feature | 8 | fix it | StatsPAI |
-| A different convention: the same quantity defined or reported differently (12 of them only count N differently) | 41 | add a Stata-compatible option to StatsPAI and use it in the checks | StatsPAI, this repository |
-| Stata's optimizer stops at a local optimum, or a quirk of the Stata command | 49 | rerun the do-files from several starting values with tighter convergence, so both programs reach the same optimum; for a quirk of a Stata command, say so and compare with the book or R | this repository |
-| No unique solution, or a numerically ill-posed problem (near collinearity, non-identification, several quantile-regression solutions, synthetic-control weights, ties in matching) | 39 | compare what is identified (the objective value, the fitted values) | this repository |
-| Not yet explained | 8 | investigate one by one | this repository |
+| A problem in StatsPAI | 4 | the unstructured correlation of `sp.gee` is aligned by row order, not by time (1); `sp.arima` stops at lower maxima in larger models (Brooks, Chapter 11; 3) | fix it in StatsPAI |
+| The two optimizers stop at different points | 14 | the `nested` search of synthetic control (Chen, Chapter 18; 10); Stata stops slightly below the maximum (4) | several starts and tighter tolerances were tried and do not bring them together |
+| Ill-conditioned, without a reliable reference | 6 | 420 nearly collinear controls (Clarke, Chapter 9; 3); an MA root on the unit circle; an ARIMA on a very short window; the kink of the EGARCH likelihood | documented |
+| A different convention | 6 | whether zero-weight rows count in N (Long and Freese; 3); the GMM of a spatial error model; the Heywood bound; the polynomial of `did_multiplegt_stat` | documented |
+| A quirk of the Stata command | 2 | `estat ovtest, rhs` rescales the regressors; the analytic variance of `ivqte` | documented |
 
-The milestones follow these causes; each says how many differences remain
-once it is done.
+### Done (December 2026)
 
-### Milestone 1: fix StatsPAI (47 at first, 8 left; 137 differences left once done)
+- [x] StatsPAI 1.49 to 1.62 fixed most of the 47 original bugs and missing features and added Stata-compatible options, which the scripts now use
+- [x] Where Stata stopped at a local optimum, the do-files use several starting values or tighter tolerances
+- [x] Where a Stata command is wrong or defines the quantity differently, the comparison is with R (`PARITY_REF` in `tools/compare.py`)
+- [x] Where the solution is not unique, the objective value is compared (`PARITY_OBJECTIVE`, "same optimum"); coefficients without a finite estimate are left out, as noted in the reports
+- [x] Quantities that are zero by construction are compared on a declared scale (`PARITY_ZERO`)
+- [x] The 8 cases that were unexplained (the lasso of Clarke's Chapter 9) are explained and resolved
 
-- [x] StatsPAI 1.49 to 1.51.1 fixed 37: the random-effects probit with a lagged dependent variable (12); marginal effects and predictions of `sp.comparisons`, `sp.avg_comparisons`, `sp.predictions` and `sp.margins` (8); the `sp.psmatch2` bootstrap standard errors (6); the degrees of freedom of `sp.lrtest` and the information matrix of `sp.mecloglog` (3); the log-logistic model of `sp.survreg` and the negative binomial likelihood of `sp.hurdle` (3); the standard errors of `sp.arfima` and the GARCH(2,2) of `sp.garch` (2); `sp.hausman`, `sp.rreg` and `sp.xtregar` (3)
-- [x] After the fixes 2 more belong to other causes: the GARCH(2,2) reaches the same maximum and only the standard errors of its almost unidentified parameters differ; the analytic standard errors of quantile treatment effects now account for the estimated propensity score, a term that the formula of `ivqte` enters with the opposite sign
-- [ ] DID estimators (5): on an unbalanced panel, groups that enter late are counted as switchers too often (de Chaisemartin and D'Haultfœuille, Chapter 8; 4); `sp.callaway_santanna(weights_period='base')` requires a balanced panel (1)
-- [ ] Other (3): `sp.arima` stops at lower local maxima in rolling windows; the unstructured GEE correlation; `sp.factor` stops at a worse Heywood local optimum
+### Next
 
-### Milestone 2: align conventions, rerun Stata (90; 47 differences left once done)
-
-- [x] Options added in StatsPAI 1.50 removed 2 convention differences: N of a survey subpopulation (`nobs_design`) and the bound on each panel's ρ in `sp.xtpcse`; they also turned close results into agreement for per-term degrees of freedom in two-way clustering, the RMSEA of structural equation models, the standard error of `sp.aipw` and the knots of spline series
-- [ ] Add Stata-compatible options to StatsPAI for the other convention differences (41): how N is counted (between regressions, zero-weight rows, rounded iweights; 12); the two-sided permutation p-value (Stata 18's `permute` reports twice the smaller one-sided p-value; 11); the divisor of the error variance in the Sargan statistic (4); the GARCH stationarity and MA invertibility constraints (3); the GMM objective of over-identified CBPS and the weight shift of `ivqte` (3); other conventions (8: the scaling of CCE standard errors, the base year of the year dummies, the spatial GMM estimator, the quadrature rule, the Heywood bound, the polynomial of `did_multiplegt_stat`, the Spearman p-value, the bin edges of binned scatter plots)
-- [ ] Rerun from several starting values the synthetic-control examples where `synth, nested` stops at a worse local optimum (16), and report the objective value of both programs
-- [ ] Rerun from several starting values, with tighter convergence, the other examples where Stata's default start stops at a local optimum (16: ARIMA 6, finite mixtures and latent classes 4, mixed models 3, `nl` 2, `tssmooth` 1)
-- [ ] Stata MCMC chains that do not converge, or simulation error (5: `bayes:` 3, `cmmprobit` 2): longer chains, blocked sampling, or a comparison with the book
-- [ ] Nonparametric bandwidth searches and a lasso path that stops early (4): report the cross-validation criterion of both programs
-- [ ] Quirks of Stata commands (8: `veclmar` and `vecnorm` use rows before the estimation sample, `ivhettest` mishandles factor variables, `estat ovtest, rhs` rescales the regressors, `xthtaylor, amacurdy`, the mean reported by `cic`, the numerical Hessian of `arch`, the analytic variance of `ivqte`): say so and compare with the book or R
-
-### Milestone 3: examples without a unique answer (47; only documented exceptions left)
-
-- [x] Compare quantities that are zero by construction (7) on a declared scale (`PARITY_ZERO` in `tools/compare.py`); all 7 now agree (December 2026)
-- [ ] Compare what is identified in the examples with no unique solution or an ill-posed problem (39), with a new "same objective" status in `tools/compare.py`: near collinearity (8), non-identification or perfect separation (7), several quantile-regression solutions (5), non-unique synthetic-control weights (4), ties in matching (4), other (11: kinks in the EGARCH likelihood, the EM of interactive fixed effects that does not converge, step-shaped objectives, a tie in a cross-validation curve, a non-differentiable threshold, a non-concave likelihood, an MA root on the unit circle, an unstable sort)
-- [ ] Resolve the 8 open cases: the lasso selection of Clarke's Chapter 9 (StatsPAI 1.50 resolved the Amemiya–MaCurdy estimator of Jones's Chapter 8 and the LM test of a restricted VECM in Becketti's Chapter 9)
-
-### Milestone 4: keep checking, add books
-
-- [ ] Review the 184 close results and tighten those caused by convergence tolerances to agreement
+- [ ] Fix the 4 results of the first kind in StatsPAI and rerun the books concerned on the new release
+- [ ] Review the 154 close results and tighten those caused by convergence tolerances to agreement
 - [ ] Rerun all 99 books after each StatsPAI release and update the numbers on this page (CI already runs `tools/compare.py` for every book)
-- [x] Write the StatsPAI version of the 43 books whose data and original code are in place, and check it against Stata (42 checked; the code for Khandker et al. is written and waits for the World Bank data)
-- [x] Sort the differences in all 99 books into the five causes above and add them to milestones 1–3 (December 2026, StatsPAI 1.51.1)
 - [ ] Once the data are downloaded by hand, run the [parts skipped for now](#data-to-be-obtained-by-hand-parts-skipped-for-now) (all of Khandker; chapters of Jones, Baltagi, Verbeek and *Mastering 'Metrics*)
 - [ ] Replicate the books on the [waiting list](#waiting-list)
 
@@ -370,15 +362,15 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Introduction to Econometrics with R*](https://www.econometrics-with-r.org/) (companion to Stock & Watson) | Hanck, Arnold, Gerber, Schmelzer | R: [code](https://github.com/mca91/EconometricsWithR) | yes | [288 / 291](books/hanck-econometrics-with-r/) |
 | [*Introduction to Econometrics*](https://www.stata.com/bookstore/introduction-econometrics/) (4e, 2019) | Stock, Watson | Stata: [replication files and data](https://www.princeton.edu/~mwatson/Stock-Watson_4E/Stock-Watson-Resources-4e.html) |  | [287 / 287](books/stock-watson-introduction-to-econometrics/) |
 | [*Introduction to Econometrics with Python*](https://osmdogan.github.io/Python_Book/) (companion to Stock & Watson, 2026) | Doğan, Taşpınar | Python: [data](https://github.com/osmdogan/datasets) | yes | [358 / 368](books/dogan-econometrics-with-python/) |
-| [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | R, Stata: supplements |  | [1,039 / 1,049](books/principles-of-econometrics/) |
+| [*Principles of Econometrics*](http://www.principlesofeconometrics.com/poe5/poe5.html) (5e, 2018) | Hill, Griffiths, Lim | R, Stata: supplements |  | [1,040 / 1,049](books/principles-of-econometrics/) |
 | [*Principles of Econometrics with R*](https://bookdown.org/ccolonescu/RPoE4/) (for POE 4e) | Colonescu | R: [data](https://github.com/ccolonescu/PoEdata) | yes | [230 / 230](books/colonescu-poe-with-r/) |
-| [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | Stata: [files](https://www.stata.com/texts/s4poe5/) |  | [1,039 / 1,049](books/principles-of-econometrics/) |
-| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | R, Stata, MATLAB: [programs](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip), [data](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) |  | [753 / 758](books/hansen-econometrics/) |
+| [*Using Stata for Principles of Econometrics*](https://www.stata.com/bookstore/using-stata-for-principles-of-econometrics/) (5e, 2018) | Adkins, Hill | Stata: [files](https://www.stata.com/texts/s4poe5/) |  | [1,040 / 1,049](books/principles-of-econometrics/) |
+| [*Econometrics*](https://users.ssc.wisc.edu/~behansen/econometrics/) (2022) | Hansen | R, Stata, MATLAB: [programs](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Programs.zip), [data](https://users.ssc.wisc.edu/~behansen/econometrics/Econometrics%20Data.zip) |  | [754 / 759](books/hansen-econometrics/) |
 | [*Probability and Statistics for Economists*](https://users.ssc.wisc.edu/~behansen/probability/) (2022) | Hansen | R |  | [58 / 58](books/hansen-probability-statistics/) |
 | [*Maximum Likelihood Estimation with Stata*](https://www.stata-press.com/data/ml5.html) (5e) | Gould, Pitblado, Poi | [Publisher’s Stata programs and datasets (ZIP)](https://www.stata-press.com/data/ml5/ml5.zip) |  | [30 / 30](books/gould-ml-stata/) |
 | [*Generalized Linear Models and Extensions*](https://www.stata-press.com/data/glmext4.html) (4e) | Hardin, Hilbe | [Publisher’s Stata programs and datasets (ZIP)](https://www.stata-press.com/data/hh4/glme4.zip) |  | [177 / 180](books/hardin-hilbe-glm/) |
 | [*Introduction to Bayesian Econometrics: A GUIded Toolkit using R*](https://andresramirezhassan-introduction-bayesian-econometrics-gui.share.connect.posit.cloud/) | Ramírez-Hassan | [Authors’ R application, simulated data (DataSim) and empirical data (DataApp)](https://github.com/besmarter/BSTApp) | yes | [60 / 75](books/ramirez-hassan-bayesian-econometrics/) |
-| [*Applied Nonparametric Econometrics*](https://www.the-smooth-operators.com/replication) (2015) | Henderson, Parmeter | [Authors’ chapter R scripts and application data, including housing prices](https://www.the-smooth-operators.com/replication) |  | [67 / 69](books/henderson-parmeter-nonparametric/) |
+| [*Applied Nonparametric Econometrics*](https://www.the-smooth-operators.com/replication) (2015) | Henderson, Parmeter | [Authors’ chapter R scripts and application data, including housing prices](https://www.the-smooth-operators.com/replication) |  | [68 / 69](books/henderson-parmeter-nonparametric/) |
 | [*Bayesian Analysis with Stata*](https://www.stata-press.com/data/bas.html) | Thompson | [Publisher’s Stata programs and datasets (ZIP)](https://www.stata-press.com/data/bas/bas.zip) |  | [41 / 53](books/thompson-bayesian-stata/) |
 | [*Analysis of Economics Data: An Introduction to Econometrics*](https://cameron.econ.ucdavis.edu/aed/aeddata.html) (2022) | A. Colin Cameron | [Author’s data](https://cameron.econ.ucdavis.edu/aed/aeddata.html), [R scripts](https://cameron.econ.ucdavis.edu/aed/aedRprograms.html), [Stata and Gretl programs](https://cameron.econ.ucdavis.edu/aed/aedprograms.html) |  | [359 / 362](books/cameron-analysis-economics-data/) |
 | [*Econometric Analysis*](https://pages.stern.nyu.edu/~wgreene/Text/Frame1.htm) (8e, 2018) | Greene | [Author’s datasets by table](https://pages.stern.nyu.edu/~wgreene/Text/Edition7/tablelist8new.htm) · [selected R replications by Negash](https://solomonegash.com/econometrics/greene8/) |  | [183 / 185](books/greene-econometric-analysis/) |
@@ -386,12 +378,12 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Econometrics*](https://sites.google.com/view/fumio-hayashis-hp/hayashi-econometrics) (2000) | Hayashi | [Author’s exercise data](https://sites.google.com/view/fumio-hayashis-hp/hayashi-econometrics) · [hayashir: R replications and data by Lachlan Deer](https://github.com/lachlandeer/hayashir) |  | [112 / 112](books/hayashi-econometrics/) |
 | [*Bayesian Econometric Methods*](https://web.ics.purdue.edu/~jltobias/bayesmethods.html) (2e, 2019) | Chan, Koop, Poirier, Tobias | [Authors’ MATLAB exercise programs, datasets and required helper files](https://web.ics.purdue.edu/~jltobias/bayesmethods.html) |  | [29 / 39](books/chan-koop-bayesian-methods/) |
 | [*Applied Econometrics with R*](https://www.zeileis.org/teaching/AER/) (2008) | Kleiber, Zeileis | R: [AER](https://cran.r-project.org/package=AER) |  | [144 / 147](books/kleiber-zeileis-applied-econometrics-with-r/) |
-| [*An Introduction to Modern Econometrics Using Stata*](https://www.stata.com/bookstore/modern-econometrics-stata/) (2e, 2026) | Baum | Stata: [data](https://www.stata-press.com/data/imeus2.html) |  | [363 / 369](books/baum-modern-econometrics-stata/) |
-| [*Data Analysis for Business, Economics, and Policy*](https://gabors-data-analysis.com/) (2021) | Békés, Kézdi | Python, R, Stata: [code](https://github.com/gabors-data-analysis/da_case_studies) |  | [391 / 396](books/bekes-kezdi-data-analysis/) |
+| [*An Introduction to Modern Econometrics Using Stata*](https://www.stata.com/bookstore/modern-econometrics-stata/) (2e, 2026) | Baum | Stata: [data](https://www.stata-press.com/data/imeus2.html) |  | [368 / 369](books/baum-modern-econometrics-stata/) |
+| [*Data Analysis for Business, Economics, and Policy*](https://gabors-data-analysis.com/) (2021) | Békés, Kézdi | Python, R, Stata: [code](https://github.com/gabors-data-analysis/da_case_studies) |  | [395 / 396](books/bekes-kezdi-data-analysis/) |
 | [*Doing Economics*](https://books.core-econ.org/doing-economics/index.html) (CORE Econ) | Tipoe, Becker | Python, R, Excel | yes | [105 / 105](books/core-doing-economics/) |
 | [*Learning Microeconometrics with R*](https://www.routledge.com/Learning-Microeconometrics-with-R/Adams/p/book/9780367255381) (2021) | Adams | R: [site](https://sites.google.com/view/microeconometricswithr/) |  | [136 / 138](books/adams-learning-microeconometrics-r/) |
 | [*Quantitative Social Science*](https://github.com/kosukeimai/qss) (2017; Stata ed. 2021) | Imai | R, Stata |  | [183 / 183](books/imai-quantitative-social-science/) |
-| [*计量经济学及 Stata 应用*](http://www.econometrics-stata.com/) (*Econometrics and Stata Applications*, in Chinese, 2e, 2024) | Chen Qiang | Stata: [data and programs](http://www.econometrics-stata.com/col.jsp?id=101) |  | [306 / 326](books/chen-econometrics-stata/) |
+| [*计量经济学及 Stata 应用*](http://www.econometrics-stata.com/) (*Econometrics and Stata Applications*, in Chinese, 2e, 2024) | Chen Qiang | Stata: [data and programs](http://www.econometrics-stata.com/col.jsp?id=101) |  | [308 / 326](books/chen-econometrics-stata/) |
 
 ### Causal inference and program evaluation
 
@@ -407,60 +399,60 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Handbook on Impact Evaluation: Quantitative Methods and Practices*](https://doi.org/10.1596/978-0-8213-8028-4) (2010) | Khandker, Koolwal, Samad | [World Bank Stata programs and Bangladesh microcredit exercise data](https://microdata.worldbank.org/index.php/catalog/436) | yes | [⏸ code ready, data to download by hand](books/khandker-impact-evaluation-handbook/) |
 | [*Research Design in the Social Sciences: Declaration, Diagnosis, and Redesign*](https://book.declaredesign.org/) (2023) | Blair, Coppock, Humphreys | [Authors’ rdss package with R helper functions and companion data](https://declaredesign.org/r/rdss/) | yes | [162 / 162](books/blair-coppock-humphreys-research-design/) |
 | [*Causal Inference and Discovery in Python*](https://github.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python) (2023) | Molak | [Dataset directory for the publisher’s chapter notebooks](https://github.com/PacktPublishing/Causal-Inference-and-Discovery-in-Python/tree/main/data) |  | [43 / 43](books/molak-causal-discovery-python/) |
-| [*Targeted Learning in R*](https://tlverse.org/tlverse-handbook/) (online draft) | van der Laan, Coyle, Hejazi, Malenica, Phillips, Hubbard | [Authors’ R source](https://github.com/tlverse/tlverse-handbook) · [example datasets](https://tlverse.org/tlverse-handbook/example-datasets.html) | yes | [23 / 24](books/tlverse-targeted-learning/) |
+| [*Targeted Learning in R*](https://tlverse.org/tlverse-handbook/) (online draft) | van der Laan, Coyle, Hejazi, Malenica, Phillips, Hubbard | [Authors’ R source](https://github.com/tlverse/tlverse-handbook) · [example datasets](https://tlverse.org/tlverse-handbook/example-datasets.html) | yes | [24 / 25](books/tlverse-targeted-learning/) |
 | [*Impact Evaluation in Practice*](https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice) (2e, 2016) | Gertler, Martinez, Premand, Rawlings, Vermeersch | [World Bank HISP case (Stata and data)](https://www.worldbank.org/en/programs/sief-trust-fund/publication/impact-evaluation-in-practice) · [R translation by Beiser-McGrath](https://lfbeisermcgrath.github.io/rimpactevaluation/) · [HISP dataset](https://raw.githubusercontent.com/lfbeisermcgrath/rimpactevaluation/master/data/evaluation.dta) | yes | [60 / 60](books/gertler-impact-evaluation-practice/) |
 | [*Causal Inference: The Mixtape*](https://mixtape-1ed.netlify.app/) (1st ed., 2021) | Cunningham | Python, R, Stata: [code and data](https://github.com/scunning1975/mixtape) | yes | [312 / 312](books/causal-inference-mixtape/) |
 | [*Causal Inference: The Remix*](https://mixtape.scunning.com/) (2nd ed. of *The Mixtape*, Yale University Press, 2026) | Cunningham | R, Stata: in [each chapter](https://mixtape.scunning.com/); [data](https://github.com/scunning1975/mixtape) (the RD chapter also uses [causal-inference-class](https://github.com/scunning1975/causal-inference-class)) | yes (online edition still being revised) | [208 / 213](books/causal-inference-remix/) |
 | [*The Effect: An Introduction to Research Design and Causality*](https://doi.org/10.1201/9781003226055) (1st ed., 2021) | Nick Huntington-Klein | Python, R, Stata: [data](https://github.com/NickCH-K/causaldata) |  | [1st ed.: covered by the 2nd edition's replication](books/the-effect/) |
-| [*The Effect: An Introduction to Research Design and Causality*](https://theeffectbook.net/) (2nd ed., 2025) | Nick Huntington-Klein | Python, R, Stata: [chapter code](https://theeffectbook.net/ch-PartialIdentification.html), [data](https://github.com/NickCH-K/causaldata) | yes | [143 / 144](books/the-effect/) |
-| [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | Python: [code](https://github.com/matheusfacure/python-causality-handbook) | yes | [202 / 204](books/facure-brave-and-true/) |
+| [*The Effect: An Introduction to Research Design and Causality*](https://theeffectbook.net/) (2nd ed., 2025) | Nick Huntington-Klein | Python, R, Stata: [chapter code](https://theeffectbook.net/ch-PartialIdentification.html), [data](https://github.com/NickCH-K/causaldata) | yes | [144 / 144](books/the-effect/) |
+| [*Causal Inference for the Brave and True*](https://matheusfacure.github.io/python-causality-handbook/) | Facure | Python: [code](https://github.com/matheusfacure/python-causality-handbook) | yes | [203 / 204](books/facure-brave-and-true/) |
 | [*Causal Inference in Python*](https://www.oreilly.com/library/view/causal-inference-in/9781098140243/) (2023) | Facure | Python: [code](https://github.com/matheusfacure/causal-inference-in-python-code) |  | [150 / 151](books/facure-causal-inference-in-python/) |
-| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | Stata: [official](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), Python, R, Stata: [community](https://github.com/vikjam/mostly-harmless-replication) |  | [1,376 / 1,379](books/mostly-harmless-econometrics/) |
+| [*Mostly Harmless Econometrics*](https://www.mostlyharmlesseconometrics.com/) (2009) | Angrist, Pischke | Stata: [official](https://economics.mit.edu/people/faculty/josh-angrist/mhe-data-archive), Python, R, Stata: [community](https://github.com/vikjam/mostly-harmless-replication) |  | [1,381 / 1,384](books/mostly-harmless-econometrics/) |
 | [*Mastering 'Metrics*](https://www.masteringmetrics.com/) (2014) | Angrist, Pischke | Stata: [do-files](https://www.masteringmetrics.com/resources/), [data](https://pup-assets.s3.amazonaws.com/public/resources/9780691152844/Mastering-Metrics-All-Data-Files.zip) |  | [425 / 427](books/mastering-metrics/) |
 | [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (2020) | Hernán, Robins | Python, R, Stata, SAS: [code and data](https://miguelhernan.org/whatifbook) | yes | [432 / 435](books/causal-inference-what-if/) |
-| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | Python, R, Stata code: [2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | yes | [308 / 365](books/practical-introduction-rd/) |
-| [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | Python, R: [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | yes | [103 / 121](books/causalml-book/) |
-| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | R: [code](https://github.com/r-causal/causal-inference-in-R) | yes | [143 / 147](books/barrett-causal-inference-in-r/) |
+| *A Practical Introduction to Regression Discontinuity Designs*: [Foundations](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2020_CUP.pdf) (2020), [Extensions](https://rdpackages.github.io/references/Cattaneo-Idrobo-Titiunik_2024_CUP.pdf) (2024) | Cattaneo, Idrobo, Titiunik | Python, R, Stata code: [2020](https://github.com/rdpackages-replication/CIT_2020_CUP), [2024](https://github.com/rdpackages-replication/CIT_2024_CUP) | yes | [309 / 365](books/practical-introduction-rd/) |
+| [*Applied Causal Inference Powered by ML and AI*](https://causalml-book.org/) (2024) | Chernozhukov, Hansen, Kallus, Spindler, Syrgkanis | Python, R: [notebooks](https://github.com/CausalAIBook/MetricsMLNotebooks) | yes | [118 / 121](books/causalml-book/) |
+| [*Causal Inference in R*](https://www.r-causal.org/) | Barrett, D'Agostino McGowan, Gerke | R: [code](https://github.com/r-causal/causal-inference-in-R) | yes | [147 / 147](books/barrett-causal-inference-in-r/) |
 | [*A First Course in Causal Inference*](https://arxiv.org/abs/2305.18793) (2024) | Ding | R: [code and data](https://doi.org/10.7910/DVN/ZX3VEV) | yes | [148 / 181](books/ding-first-course-causal-inference/) |
-| [*Causal Analysis: Impact Evaluation and Causal Machine Learning with Applications in R*](https://mitpress.mit.edu/9780262545914/causal-analysis/) (2023) | Huber | R: [MIT Press R examples](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/14934/Causal_Analysis_R_examples.pdf); data in [causalweight](https://cran.r-project.org/package=causalweight) |  | [39 / 48](books/huber-causal-analysis/) |
-| [*Causal Inference with Differences-in-Differences*](https://press.princeton.edu/isbn/9780691264172) (due December 2026) | de Chaisemartin, D'Haultfœuille | R, Stata: `ssc install cc_xd_didtextbook` |  | [76 / 93](books/de-chaisemartin-dhaultfoeuille-did/) |
-| *Machine Learning for Econometrics* (2025) | Gaillac, L'Hour | Python, R: [code](https://github.com/jeremylhour/ml4econometrics) |  | [56 / 62](books/gaillac-lhour-ml-econometrics/) |
+| [*Causal Analysis: Impact Evaluation and Causal Machine Learning with Applications in R*](https://mitpress.mit.edu/9780262545914/causal-analysis/) (2023) | Huber | R: [MIT Press R examples](https://mitp-content-server.mit.edu/books/content/sectbyfn/books_pres_0/14934/Causal_Analysis_R_examples.pdf); data in [causalweight](https://cran.r-project.org/package=causalweight) |  | [43 / 48](books/huber-causal-analysis/) |
+| [*Causal Inference with Differences-in-Differences*](https://press.princeton.edu/isbn/9780691264172) (due December 2026) | de Chaisemartin, D'Haultfœuille | R, Stata: `ssc install cc_xd_didtextbook` |  | [84 / 93](books/de-chaisemartin-dhaultfoeuille-did/) |
+| *Machine Learning for Econometrics* (2025) | Gaillac, L'Hour | Python, R: [code](https://github.com/jeremylhour/ml4econometrics) |  | [61 / 65](books/gaillac-lhour-ml-econometrics/) |
 
 ### Microeconometrics and panel data
 
 | Book | Authors | Code | Free online | StatsPAI replication (identical / compared) |
 |---|---|---|:-:|:-:|
 | [*Benchmarking with DEA, SFA, and R*](https://link.springer.com/book/10.1007/978-1-4419-7961-2) (2011) | Bogetoft, Otto | [Authors’ R package, worked efficiency examples and datasets including milkProd](https://cran.r-project.org/package=Benchmarking) |  | [12 / 12](books/bogetoft-otto-benchmarking/) |
-| [*Applied Health Economics*](https://www.stata.com/bookstore/applied-health-economics/) (2e, 2012) | Jones, Rice, Bago d’Uva, Balia | [Authors’ chapter do-files and datasets, including BHPS and HALS extracts](https://www.york.ac.uk/economics/hedg/software/) |  | [195 / 209](books/jones-applied-health-economics/) |
+| [*Applied Health Economics*](https://www.stata.com/bookstore/applied-health-economics/) (2e, 2012) | Jones, Rice, Bago d’Uva, Balia | [Authors’ chapter do-files and datasets, including BHPS and HALS extracts](https://www.york.ac.uk/economics/hedg/software/) |  | [203 / 211](books/jones-applied-health-economics/) |
 | [*Bayesian Statistics and Marketing*](https://onlinelibrary.wiley.com/book/10.1002/0470863692) (1e, 2005) | Rossi, Allenby, McCulloch | [Authors’ bayesm R package with models and consumer datasets](https://cran.r-project.org/package=bayesm) |  | [27 / 34](books/rossi-allenby-bayesian-marketing/) |
 | [*Regression Analysis of Count Data*](https://cameron.econ.ucdavis.edu/racd/count.html) (2e, 2013) | Cameron, Trivedi | [Authors’ chapter data and Stata programs, with selected R examples](https://cameron.econ.ucdavis.edu/racd2/RACD2programs.html) |  | [307 / 311](books/cameron-trivedi-count-data/) |
-| [*Econometric Analysis of Panel Data*](https://link.springer.com/book/10.1007/978-3-030-53953-5) (6e, 2021) | Baltagi | [Springer datasets (ZIP)](https://extras.springer.com/downloads/sgw-extras/2021/978-3-030-53953-5) · [Stata replications by Negash](https://solomonegash.com/econometrics/baltagi/baltagi_panel_data_stata_code.html) |  | [89 / 97](books/baltagi-panel-data/) |
-| [*Discrete Choice Methods with Simulation*](https://eml.berkeley.edu/books/choice2.html) (2e, 2009) | Train | [Author’s mixed logit MATLAB code, sample data and output](https://eml.berkeley.edu/Software/abstracts/train1006mxlmsl.html) | yes | [37 / 41](books/train-discrete-choice/) |
-| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 2 vols) | Cameron, Trivedi | Stata: [do-files and data](https://www.stata-press.com/data/mus2.html) |  | [937 / 962](books/microeconometrics-using-stata/) |
+| [*Econometric Analysis of Panel Data*](https://link.springer.com/book/10.1007/978-3-030-53953-5) (6e, 2021) | Baltagi | [Springer datasets (ZIP)](https://extras.springer.com/downloads/sgw-extras/2021/978-3-030-53953-5) · [Stata replications by Negash](https://solomonegash.com/econometrics/baltagi/baltagi_panel_data_stata_code.html) |  | [96 / 97](books/baltagi-panel-data/) |
+| [*Discrete Choice Methods with Simulation*](https://eml.berkeley.edu/books/choice2.html) (2e, 2009) | Train | [Author’s mixed logit MATLAB code, sample data and output](https://eml.berkeley.edu/Software/abstracts/train1006mxlmsl.html) | yes | [41 / 41](books/train-discrete-choice/) |
+| [*Microeconometrics Using Stata*](https://www.stata.com/bookstore/microeconometrics-stata/) (2e, 2022, 2 vols) | Cameron, Trivedi | Stata: [do-files and data](https://www.stata-press.com/data/mus2.html) |  | [946 / 964](books/microeconometrics-using-stata/) |
 | [*Econometric Analysis of Cross Section and Panel Data*](https://www.stata.com/bookstore/econometric-analysis-cross-section-panel-data/) (2e, 2010) | Wooldridge | Stata: [data](https://www.stata.com/texts/eacsap/), [UCLA examples](https://stats.oarc.ucla.edu/stata/examples/eacspd/) |  | [122 / 122](books/wooldridge-cross-section-panel/) |
 | [*Microeconometrics: Methods and Applications*](https://cameron.econ.ucdavis.edu/mmabook/mma.html) (2005) | Cameron, Trivedi | Stata: [programs](https://cameron.econ.ucdavis.edu/mmabook/mmaprograms.html) |  | [508 / 512](books/cameron-trivedi-microeconometrics-mma/) |
-| [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | R: [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) |  | [135 / 138](books/croissant-millo-panel-data-r/) |
-| [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | Stata: SPost13 |  | [400 / 407](books/long-freese-categorical-dependent-variables/) |
-| [*Multilevel and Longitudinal Modeling Using Stata*](https://www.stata.com/bookstore/multilevel-longitudinal-modeling-stata/) (4e, 2022) | Rabe-Hesketh, Skrondal | Stata: [data](https://www.stata-press.com/data/mlmus4.html) |  | [242 / 267](books/rabe-hesketh-skrondal-multilevel/) |
-| [*Interpreting and Visualizing Regression Models Using Stata*](https://www.stata.com/bookstore/interpreting-visualizing-regression-models/) (2e, 2021) | Mitchell | Stata: [data](https://www.stata-press.com/data/ivrm2.html) |  | [227 / 231](books/mitchell-interpreting-regression-models/) |
-| [*Model to Meaning: How to Interpret Statistical Models in R and Python*](https://marginaleffects.com/) (2026) | Arel-Bundock | Python, R: [marginaleffects](https://github.com/vincentarelbundock/marginaleffects); code in the text | yes | [129 / 132](books/arel-bundock-model-to-meaning/) |
-| [*Applied Microeconometrics*](https://www.damianclarke.net/books/microeconometrics/) (2026) | Clarke | Python, R, Stata: [code and data](https://www.damianclarke.net/books/microeconometrics/) |  | [180 / 226](books/clarke-applied-microeconometrics/) |
-| *Microeconometrics with R* (2025) | Croissant | R: [micsr](https://cran.r-project.org/package=micsr), [book source](https://github.com/ycroissant/micsr_book) |  | [291 / 295](books/croissant-microeconometrics-with-r/) |
+| [*Panel Data Econometrics with R*](https://www.wiley.com/en-us/Panel+Data+Econometrics+with+R-p-9781118949160) (2018) | Croissant, Millo | R: [plm](https://cran.r-project.org/package=plm), [pder](https://cran.r-project.org/package=pder) |  | [138 / 138](books/croissant-millo-panel-data-r/) |
+| [*Regression Models for Categorical Dependent Variables Using Stata*](https://www.stata.com/bookstore/regression-models-categorical-dependent-variables/) (3e, 2014) | Long, Freese | Stata: SPost13 |  | [402 / 408](books/long-freese-categorical-dependent-variables/) |
+| [*Multilevel and Longitudinal Modeling Using Stata*](https://www.stata.com/bookstore/multilevel-longitudinal-modeling-stata/) (4e, 2022) | Rabe-Hesketh, Skrondal | Stata: [data](https://www.stata-press.com/data/mlmus4.html) |  | [252 / 268](books/rabe-hesketh-skrondal-multilevel/) |
+| [*Interpreting and Visualizing Regression Models Using Stata*](https://www.stata.com/bookstore/interpreting-visualizing-regression-models/) (2e, 2021) | Mitchell | Stata: [data](https://www.stata-press.com/data/ivrm2.html) |  | [228 / 232](books/mitchell-interpreting-regression-models/) |
+| [*Model to Meaning: How to Interpret Statistical Models in R and Python*](https://marginaleffects.com/) (2026) | Arel-Bundock | Python, R: [marginaleffects](https://github.com/vincentarelbundock/marginaleffects); code in the text | yes | [131 / 132](books/arel-bundock-model-to-meaning/) |
+| [*Applied Microeconometrics*](https://www.damianclarke.net/books/microeconometrics/) (2026) | Clarke | Python, R, Stata: [code and data](https://www.damianclarke.net/books/microeconometrics/) |  | [192 / 229](books/clarke-applied-microeconometrics/) |
+| *Microeconometrics with R* (2025) | Croissant | R: [micsr](https://cran.r-project.org/package=micsr), [book source](https://github.com/ycroissant/micsr_book) |  | [293 / 295](books/croissant-microeconometrics-with-r/) |
 
 ### Time series and forecasting
 
 | Book | Authors | Code | Free online | StatsPAI replication (identical / compared) |
 |---|---|---|:-:|:-:|
-| [*Forecasting: Principles and Practice*](https://otexts.com/fpp3/) (3e) · [*the Pythonic Way*](https://otexts.com/fpppy/) (2025) | Hyndman, Athanasopoulos (+ Garza, Challu, Mergenthaler, Olivares) | R: [fpp3](https://github.com/robjhyndman/fpp3) · Python | yes | [114 / 119](books/hyndman-fpp-pythonic/) |
+| [*Forecasting: Principles and Practice*](https://otexts.com/fpp3/) (3e) · [*the Pythonic Way*](https://otexts.com/fpppy/) (2025) | Hyndman, Athanasopoulos (+ Garza, Challu, Mergenthaler, Olivares) | R: [fpp3](https://github.com/robjhyndman/fpp3) · Python | yes | [118 / 119](books/hyndman-fpp-pythonic/) |
 | [*Time Series Analysis and Its Applications: With R Examples*](https://github.com/nickpoison/tsa5) (5e, 2025) | Shumway, Stoffer | R: [astsa](https://github.com/nickpoison/astsa) |  | [109 / 109](books/shumway-stoffer-time-series/) |
-| [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | Stata: [data](https://www.stata-press.com/data/itsus1r.html) |  | [381 / 391](books/becketti-time-series-stata/) |
+| [*Introduction to Time Series Using Stata*](https://www.stata.com/bookstore/introduction-to-time-series-using-stata/) (rev. 2020) | Becketti | Stata: [data](https://www.stata-press.com/data/itsus1r.html) |  | [383 / 391](books/becketti-time-series-stata/) |
 | [*Analysis of Financial Time Series*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/analysis-of-financial-time-series-3rd-edition) (3e, 2010) | Tsay | R |  | [107 / 112](books/tsay-analysis-financial-time-series/) |
-| [*Time Series: A Data Analysis Approach Using R*](https://www.routledge.com/Time-Series-A-Data-Analysis-Approach-Using-R/Shumway-Stoffer/p/book/9781041031642) (2e, 2026) | Shumway, Stoffer | [Authors’ astsa package with R scripts and datasets](https://cran.r-project.org/package=astsa) |  | [143 / 144](books/shumway-stoffer-time-series-data-analysis/) |
+| [*Time Series: A Data Analysis Approach Using R*](https://www.routledge.com/Time-Series-A-Data-Analysis-Approach-Using-R/Shumway-Stoffer/p/book/9781041031642) (2e, 2026) | Shumway, Stoffer | [Authors’ astsa package with R scripts and datasets](https://cran.r-project.org/package=astsa) |  | [144 / 145](books/shumway-stoffer-time-series-data-analysis/) |
 | [*Multivariate Time Series Analysis with R and Financial Applications*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/multivariate-time-series-analysis-with-r-and-financial-applications) (2014) | Tsay | [MTS package; chapter data and selected R commands on the author’s site](https://cran.r-project.org/package=MTS) |  | [121 / 121](books/tsay-multivariate-time-series/) |
 | [*Bayesian Inference in Dynamic Econometric Models*](https://academic.oup.com/book/6350) | Bauwens, Lubrano, Richard | [Authors’ programs and data for selected ARCH, money-demand and import-demand examples](https://perso.uclouvain.be/luc.bauwens/Bayes/bayesian.htm) |  | [28 / 28](books/bauwens-bayesian-dynamic/) |
-| [*Analysis of Integrated and Cointegrated Time Series with R*](https://link.springer.com/book/10.1007/978-0-387-75967-8) (2e, 2008) | Pfaff | [Author’s urca R package with unit-root and cointegration examples and datasets](https://cran.r-project.org/package=urca) |  | [117 / 118](books/pfaff-cointegrated-time-series/) |
+| [*Analysis of Integrated and Cointegrated Time Series with R*](https://link.springer.com/book/10.1007/978-0-387-75967-8) (2e, 2008) | Pfaff | [Author’s urca R package with unit-root and cointegration examples and datasets](https://cran.r-project.org/package=urca) |  | [118 / 118](books/pfaff-cointegrated-time-series/) |
 | [*Nonlinear Time Series Analysis*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/nonlinear-time-series-analysis) | Tsay, Chen | [NTS R package; the author’s book page supplies datasets and selected R commands](https://cran.r-project.org/package=NTS) |  | [48 / 49](books/tsay-chen-nonlinear-time-series/) |
-| [*Time Series Analysis with Applications in R*](https://homepage.stat.uiowa.edu/~kchan/TSA.htm) (2e, 2008) | Cryer, Chan | [TSA datasets and functions; chapter R scripts on the author’s site](https://cran.r-project.org/package=TSA) |  | [143 / 147](books/cryer-chan-time-series/) |
+| [*Time Series Analysis with Applications in R*](https://homepage.stat.uiowa.edu/~kchan/TSA.htm) (2e, 2008) | Cryer, Chan | [TSA datasets and functions; chapter R scripts on the author’s site](https://cran.r-project.org/package=TSA) |  | [145 / 147](books/cryer-chan-time-series/) |
 | [*Time Series Analysis*](https://econweb.ucsd.edu/~jhamilto/software.htm#book) (1994) | Hamilton | [Selected R replications and datasets by Bell and Stigler (ZIP)](https://econweb.ucsd.edu/~jhamilto/RcompHam94_0.1.zip) |  | [112 / 112](books/hamilton-time-series/) |
 | [*Applied Econometric Time Series*](https://time-series.net/home) (4e) | Enders | [RATS programs and manuals](https://www.time-series.net/manuals__code) · [chapter datasets](https://time-series.net/data_sets) |  | [285 / 289](books/enders-applied-time-series/) |
 | [*Macroeconometrics*](https://www.degruyterbrill.com/document/isbn/9783111572802/html) (2026) | Paccagnini | Python, R, MATLAB: [code and data](https://github.com/AlessiaPaccagnini/Macroeconometrics_book) |  | [183 / 183](books/paccagnini-macroeconometrics/) |
@@ -469,12 +461,12 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 
 | Book | Authors | Code | Free online | StatsPAI replication (identical / compared) |
 |---|---|---|:-:|:-:|
-| [*Introductory Econometrics for Finance*](https://www.cambridge.org/features/economics/brooks/) (4e, 2019) | Brooks | Python, R, Stata, EViews guides |  | [122 / 129](books/brooks-econometrics-for-finance/) |
+| [*Introductory Econometrics for Finance*](https://www.cambridge.org/features/economics/brooks/) (4e, 2019) | Brooks | Python, R, Stata, EViews guides |  | [123 / 129](books/brooks-econometrics-for-finance/) |
 | [*Financial Risk Modelling and Portfolio Optimisation with R*](https://bpfaff.r-universe.dev/FRAPO) (2e) | Pfaff | [Author’s FRAPO package with R examples and financial datasets](https://cran.r-project.org/package=FRAPO) |  | [66 / 72](books/pfaff-financial-risk-modelling/) |
 | [*Introduction to Computational Finance and Financial Econometrics with R*](https://bookdown.org/compfinezbook/introFinRbook/) | Zivot | [Online draft with R examples and stock-return data](https://bookdown.org/compfinezbook/introFinRbook/Return-Calculations.html) | yes | [96 / 96](books/zivot-computational-finance/) |
 | [*Financial Risk Forecasting*](https://www.financialriskforecasting.com/) (2011) | Daníelsson | [Official R, MATLAB, Python and Julia listings with data files](https://www.financialriskforecasting.com/book-code/) |  | [55 / 55](books/danielsson-financial-risk-forecasting/) |
 | [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [code](https://github.com/tidy-finance/website) | yes | ⏸ data need a WRDS subscription; skipped for now |
-| [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | R |  | [134 / 140](books/ruppert-matteson-sdafe/) |
+| [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | R |  | [137 / 140](books/ruppert-matteson-sdafe/) |
 | [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | R |  | [127 / 133](books/tsay-financial-data-r/) |
 
 ### Programming for economists and related texts
@@ -484,10 +476,10 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Introduction to Python for Econometrics, Statistics and Data Analysis*](https://www.kevinsheppard.com/teaching/python/notes/) (5e, 2021) | Sheppard | Python: [code](https://github.com/bashtage/python-introduction) | yes | [61 / 62](books/sheppard-python-econometrics/) |
 | [*Data Analysis Using Stata*](https://www.stata-press.com/data/daus4.html) (4e) | Kohler, Kreuter, Haensch | [Publisher’s Stata programs and datasets (ZIP)](https://www.stata-press.com/data/daus4/daus4.zip) |  | [157 / 157](books/kohler-kreuter-data-analysis-stata/) |
 | [*Handbook of Regression Modeling in People Analytics*](https://peopleanalytics-regression-book.org/) (2e) | McNulty | [R and Python examples in the chapters; companion datasets](https://cran.r-project.org/package=peopleanalyticsdata) | yes | [86 / 103](books/mcnulty-people-analytics/) |
-| [*Coding for Economists*](https://aeturrell.github.io/coding-for-economists/) | Turrell | Python | yes | [99 / 102](books/turrell-coding-for-economists/) |
+| [*Coding for Economists*](https://aeturrell.github.io/coding-for-economists/) | Turrell | Python | yes | [102 / 102](books/turrell-coding-for-economists/) |
 | [*QuantEcon Lectures*](https://quantecon.org/lectures/) | Sargent, Stachurski | Python, Julia | yes | [40 / 40](books/quantecon-lectures/) |
 | [*An Introduction to Statistical Learning*](https://www.statlearning.com/) (ISLR2 2021 / ISLP 2023) | James, Witten, Hastie, Tibshirani, Taylor | Python, R: [ISLP](https://github.com/intro-stat-learning/ISLP) | yes | [97 / 98](books/islp-statistical-learning/) |
-| [*Business Data Science: Combining Machine Learning and Economics to Optimize, Automate, and Accelerate Business Decisions*](https://www.mheducation.com/highered/product/business-data-science-combining-machine-learning-economics-optimize-automate-accelerate-business-decisions-taddy/M9781260452778.html) (2019) | Taddy | R: [code and data](https://github.com/TaddyLab/BDS) |  | [136 / 140](books/taddy-business-data-science/) |
+| [*Business Data Science: Combining Machine Learning and Economics to Optimize, Automate, and Accelerate Business Decisions*](https://www.mheducation.com/highered/product/business-data-science-combining-machine-learning-economics-optimize-automate-accelerate-business-decisions-taddy/M9781260452778.html) (2019) | Taddy | R: [code and data](https://github.com/TaddyLab/BDS) |  | [138 / 141](books/taddy-business-data-science/) |
 | [*Regression and Other Stories*](https://avehtari.github.io/ROS-Examples/) (2020) | Gelman, Hill, Vehtari | R, Stan | yes | [80 / 85](books/gelman-hill-vehtari-ros/) |
 | [*Applied Spatial Data Analysis with R*](https://link.springer.com/book/10.1007/978-1-4614-7618-4) (2e, 2013) | Bivand, Pebesma, Gómez-Rubio | [Authors’ chapter data bundles and R scripts for the second edition](https://asdar-book.org/) |  | [63 / 69](books/bivand-applied-spatial-data-r/) |
 | [*Geographic Data Science with Python*](https://geographicdata.science/book/) | Rey, Arribas-Bel, Wolf | Python: [code](https://github.com/gdsbook/book) | yes | [40 / 42](books/rey-geographic-data-science/) |

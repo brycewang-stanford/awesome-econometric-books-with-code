@@ -193,7 +193,10 @@ zero in exact arithmetic, never for a small estimate.
 ```
 
 ✅ largest relative difference ≤ 1e-4, ⚠️ ≤ 1e-2, ❌ otherwise, 🎲 Monte
-Carlo within tolerance. `compare.py` exits 1 on any ❌, so the parity CI
+Carlo within tolerance, 🎯 no unique solution but the same objective value
+(`PARITY_OBJECTIVE`). `PARITY_REF` compares an example with R instead of Stata,
+from `parity/r_results/chNN.csv`, written by `r/chNN.R`: only when the Stata
+command is wrong or defines the quantity differently from the book's R code. `compare.py` exits 1 on any ❌, so the parity CI
 workflow fails until the ❌ is fixed in StatsPAI; that is expected, leave it.
 
 When a number differs, check in this order before blaming either side:
@@ -323,8 +326,8 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 | [Heiss, Brunner, *Using Julia for Introductory Econometrics*](books/heiss-using-julia-intro-econometrics/) | [plan](books/heiss-using-julia-intro-econometrics/PORTING.md) | 18 | 258 | 258 | S | done (260: 260 ✅ · 0 ⚠️ · 0 ❌) |
 | [Gould, Pitblado, Poi, *Maximum Likelihood Estimation with Stata*](books/gould-ml-stata/) | [plan](books/gould-ml-stata/PORTING.md) | 5 | ~35 | ~30 | M | done (30: 30 ✅ · 0 ⚠️ · 0 ❌) |
 | [Hardin, Hilbe, *Generalized Linear Models and Extensions*](books/hardin-hilbe-glm/) | [plan](books/hardin-hilbe-glm/PORTING.md) | 17 | ~210 | ~150 | L | done (180: 177 ✅ · 0 ⚠️ · 0 ❌ · 3 🎲) |
-| [Ramírez-Hassan, *Introduction to Bayesian Econometrics*](books/ramirez-hassan-bayesian-econometrics/) | [plan](books/ramirez-hassan-bayesian-econometrics/PORTING.md) | 13 | 83 | 42 | L | done (75: 60 ✅ · 0 ⚠️ · 1 ❌ · 14 🎲) |
-| [Henderson, Parmeter, *Applied Nonparametric Econometrics*](books/henderson-parmeter-nonparametric/) | [plan](books/henderson-parmeter-nonparametric/PORTING.md) | 9 | ~46 | 17 | M | done (69: 67 ✅ · 0 ⚠️ · 2 ❌) |
+| [Ramírez-Hassan, *Introduction to Bayesian Econometrics*](books/ramirez-hassan-bayesian-econometrics/) | [plan](books/ramirez-hassan-bayesian-econometrics/PORTING.md) | 13 | 83 | 42 | L | done (75: 60 ✅ · 0 ⚠️ · 0 ❌ · 15 🎲) |
+| [Henderson, Parmeter, *Applied Nonparametric Econometrics*](books/henderson-parmeter-nonparametric/) | [plan](books/henderson-parmeter-nonparametric/PORTING.md) | 9 | ~46 | 17 | M | done (69: 68 ✅ · 1 ⚠️ · 0 ❌) |
 | [Thompson, *Bayesian Analysis with Stata*](books/thompson-bayesian-stata/) | [plan](books/thompson-bayesian-stata/PORTING.md) | 11 | ~70 | ~25 | L | done (53: 41 ✅ · 0 ⚠️ · 0 ❌ · 12 🎲) |
 | [Cameron, *Analysis of Economics Data*](books/cameron-analysis-economics-data/) | [plan](books/cameron-analysis-economics-data/PORTING.md) | 16 | ~230 | ~220 | M | done (362: 359 ✅ · 1 ⚠️ · 0 ❌ · 2 🎲) |
 | [Greene, *Econometric Analysis*](books/greene-econometric-analysis/) | [plan](books/greene-econometric-analysis/PORTING.md) | 20 | ~110–130 | 87 | L | done (185: 183 ✅ · 0 ⚠️ · 0 ❌ · 2 🎲) |
@@ -346,7 +349,7 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 | [Khandker, Koolwal, Samad, *Handbook on Impact Evaluation*](books/khandker-impact-evaluation-handbook/) | [plan](books/khandker-impact-evaluation-handbook/PORTING.md) | 5 | ~60 | ~50 | S–M | code ready; waits for the World Bank data (see the book's README) |
 | [Blair, Coppock, Humphreys, *Research Design in the Social Sciences*](books/blair-coppock-humphreys-research-design/) | [plan](books/blair-coppock-humphreys-research-design/PORTING.md) | 14 | ~140 | ~120 | L | done (162: 162 ✅ · 0 ⚠️ · 0 ❌) |
 | [Molak, *Causal Inference and Discovery in Python*](books/molak-causal-discovery-python/) | [plan](books/molak-causal-discovery-python/PORTING.md) | 12 | ~75 | ~30 | M | done (43: 43 ✅ · 0 ⚠️ · 0 ❌) |
-| [van der Laan et al., *Targeted Learning in R*](books/tlverse-targeted-learning/) | [plan](books/tlverse-targeted-learning/PORTING.md) | 7 | ~45 | ~20 | L | done (24: 23 ✅ · 0 ⚠️ · 1 ❌) |
+| [van der Laan et al., *Targeted Learning in R*](books/tlverse-targeted-learning/) | [plan](books/tlverse-targeted-learning/PORTING.md) | 7 | ~45 | ~20 | L | done (25: 24 ✅ · 0 ⚠️ · 1 ❌) |
 | [Gertler et al., *Impact Evaluation in Practice*](books/gertler-impact-evaluation-practice/) | [plan](books/gertler-impact-evaluation-practice/PORTING.md) | 7 | ~55 | ~47 | S–M | done (60: 60 ✅ · 0 ⚠️ · 0 ❌) |
 
 ### Microeconometrics and panel data
@@ -354,22 +357,22 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 | Book | Plan | Scripts | Examples | Checkable | Effort | Status |
 |---|---|--:|--:|--:|:-:|---|
 | [Bogetoft, Otto, *Benchmarking with DEA, SFA, and R*](books/bogetoft-otto-benchmarking/) | [plan](books/bogetoft-otto-benchmarking/PORTING.md) | 1 | ~25 | 6 | S | done (12: 12 ✅ · 0 ⚠️ · 0 ❌) |
-| [Jones et al., *Applied Health Economics*](books/jones-applied-health-economics/) | [plan](books/jones-applied-health-economics/PORTING.md) | 8 | ~150 | ~110 | M | done (209: 195 ✅ · 12 ⚠️ · 2 ❌) |
+| [Jones et al., *Applied Health Economics*](books/jones-applied-health-economics/) | [plan](books/jones-applied-health-economics/PORTING.md) | 8 | ~150 | ~110 | M | done (211: 203 ✅ · 8 ⚠️ · 0 ❌) |
 | [Rossi, Allenby, McCulloch, *Bayesian Statistics and Marketing*](books/rossi-allenby-bayesian-marketing/) | [plan](books/rossi-allenby-bayesian-marketing/PORTING.md) | 5 | 35 | 19 | M–L | done (34: 27 ✅ · 0 ⚠️ · 0 ❌ · 7 🎲) |
 | [Cameron, Trivedi, *Regression Analysis of Count Data*](books/cameron-trivedi-count-data/) | [plan](books/cameron-trivedi-count-data/PORTING.md) | 12 | – (Ch. 6–13: ~150) | – (Ch. 6–13: ~85) | L | done (311: 307 ✅ · 3 ⚠️ · 0 ❌ · 1 🎲) |
-| [Baltagi, *Econometric Analysis of Panel Data*](books/baltagi-panel-data/) | [plan](books/baltagi-panel-data/PORTING.md) | 9 | ~43 | 34 | M | done (97: 89 ✅ · 1 ⚠️ · 7 ❌) |
-| [Train, *Discrete Choice Methods with Simulation*](books/train-discrete-choice/) | [plan](books/train-discrete-choice/PORTING.md) | 6 | 38 | 29 | M | done (41: 37 ✅ · 2 ⚠️ · 2 ❌) |
+| [Baltagi, *Econometric Analysis of Panel Data*](books/baltagi-panel-data/) | [plan](books/baltagi-panel-data/PORTING.md) | 9 | ~43 | 34 | M | done (97: 96 ✅ · 1 ⚠️ · 0 ❌) |
+| [Train, *Discrete Choice Methods with Simulation*](books/train-discrete-choice/) | [plan](books/train-discrete-choice/PORTING.md) | 6 | 38 | 29 | M | done (41: 41 ✅ · 0 ⚠️ · 0 ❌) |
 
 ### Time series and forecasting
 
 | Book | Plan | Scripts | Examples | Checkable | Effort | Status |
 |---|---|--:|--:|--:|:-:|---|
-| [Shumway, Stoffer, *Time Series: A Data Analysis Approach Using R*](books/shumway-stoffer-time-series-data-analysis/) | [plan](books/shumway-stoffer-time-series-data-analysis/PORTING.md) | 7 | 73 | 52 | M | done (144: 143 ✅ · 0 ⚠️ · 1 ❌) |
+| [Shumway, Stoffer, *Time Series: A Data Analysis Approach Using R*](books/shumway-stoffer-time-series-data-analysis/) | [plan](books/shumway-stoffer-time-series-data-analysis/PORTING.md) | 7 | 73 | 52 | M | done (145: 144 ✅ · 0 ⚠️ · 1 ❌) |
 | [Tsay, *Multivariate Time Series Analysis with R*](books/tsay-multivariate-time-series/) | [plan](books/tsay-multivariate-time-series/PORTING.md) | 6 | 61 | 33 | M | done (121: 121 ✅ · 0 ⚠️ · 0 ❌) |
 | [Bauwens, Lubrano, Richard, *Bayesian Inference in Dynamic Econometric Models*](books/bauwens-bayesian-dynamic/) | [plan](books/bauwens-bayesian-dynamic/PORTING.md) | 4 | 29 | 21 | M | done (28: 28 ✅ · 0 ⚠️ · 0 ❌) |
-| [Pfaff, *Analysis of Integrated and Cointegrated Time Series with R*](books/pfaff-cointegrated-time-series/) | [plan](books/pfaff-cointegrated-time-series/PORTING.md) | 8 | 66 | 30 | M | done (118: 117 ✅ · 0 ⚠️ · 1 ❌) |
+| [Pfaff, *Analysis of Integrated and Cointegrated Time Series with R*](books/pfaff-cointegrated-time-series/) | [plan](books/pfaff-cointegrated-time-series/PORTING.md) | 8 | 66 | 30 | M | done (118: 118 ✅ · 0 ⚠️ · 0 ❌) |
 | [Tsay, Chen, *Nonlinear Time Series Analysis*](books/tsay-chen-nonlinear-time-series/) | [plan](books/tsay-chen-nonlinear-time-series/PORTING.md) | 7 | 55 | 30 | L | done (49: 48 ✅ · 0 ⚠️ · 1 ❌) |
-| [Cryer, Chan, *Time Series Analysis with Applications in R*](books/cryer-chan-time-series/) | [plan](books/cryer-chan-time-series/PORTING.md) | 12 | 74 | 50 | M | done (147: 143 ✅ · 2 ⚠️ · 2 ❌) |
+| [Cryer, Chan, *Time Series Analysis with Applications in R*](books/cryer-chan-time-series/) | [plan](books/cryer-chan-time-series/PORTING.md) | 12 | 74 | 50 | M | done (147: 145 ✅ · 2 ⚠️ · 0 ❌) |
 | [Hamilton, *Time Series Analysis*](books/hamilton-time-series/) | [plan](books/hamilton-time-series/PORTING.md) | 11 | 43 | 38 | M | done (112: 112 ✅ · 0 ⚠️ · 0 ❌) |
 | [Enders, *Applied Econometric Time Series*](books/enders-applied-time-series/) | [plan](books/enders-applied-time-series/PORTING.md) | 7 | 105 | 83 | L | done (289: 285 ✅ · 4 ⚠️ · 0 ❌) |
 
@@ -377,7 +380,7 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 
 | Book | Plan | Scripts | Examples | Checkable | Effort | Status |
 |---|---|--:|--:|--:|:-:|---|
-| [Pfaff, *Financial Risk Modelling and Portfolio Optimisation with R*](books/pfaff-financial-risk-modelling/) | [plan](books/pfaff-financial-risk-modelling/PORTING.md) | 7 | 55 | 37 | M | done (72: 66 ✅ · 5 ⚠️ · 1 ❌) |
+| [Pfaff, *Financial Risk Modelling and Portfolio Optimisation with R*](books/pfaff-financial-risk-modelling/) | [plan](books/pfaff-financial-risk-modelling/PORTING.md) | 7 | 55 | 37 | M | done (72: 66 ✅ · 6 ⚠️ · 0 ❌) |
 | [Zivot, *Introduction to Computational Finance and Financial Econometrics with R*](books/zivot-computational-finance/) | [plan](books/zivot-computational-finance/PORTING.md) | 8 | ~57 | ~57 | S–M | done (96: 96 ✅ · 0 ⚠️ · 0 ❌) |
 | [Daníelsson, *Financial Risk Forecasting*](books/danielsson-financial-risk-forecasting/) | [plan](books/danielsson-financial-risk-forecasting/PORTING.md) | 9 | ~51 | 47 | S–M | done (55: 55 ✅ · 0 ⚠️ · 0 ❌) |
 
@@ -386,5 +389,5 @@ Counts come from the plans and are approximate; a book's plan has the detail. *C
 | Book | Plan | Scripts | Examples | Checkable | Effort | Status |
 |---|---|--:|--:|--:|:-:|---|
 | [Kohler, Kreuter, Haensch, *Data Analysis Using Stata*](books/kohler-kreuter-data-analysis-stata/) | [plan](books/kohler-kreuter-data-analysis-stata/PORTING.md) | 11 | – | – | M | done (157: 157 ✅ · 0 ⚠️ · 0 ❌) |
-| [McNulty, *Handbook of Regression Modeling in People Analytics*](books/mcnulty-people-analytics/) | [plan](books/mcnulty-people-analytics/PORTING.md) | 13 | ~90 | ~65 | M | done (103: 86 ✅ · 2 ⚠️ · 2 ❌ · 13 🎲) |
+| [McNulty, *Handbook of Regression Modeling in People Analytics*](books/mcnulty-people-analytics/) | [plan](books/mcnulty-people-analytics/PORTING.md) | 13 | ~90 | ~65 | M | done (103: 86 ✅ · 2 ⚠️ · 0 ❌ · 15 🎲) |
 | [Bivand, Pebesma, Gómez-Rubio, *Applied Spatial Data Analysis with R*](books/bivand-applied-spatial-data-r/) | [plan](books/bivand-applied-spatial-data-r/PORTING.md) | 4 | ~45 | ~30 | M | done (69: 63 ✅ · 3 ⚠️ · 1 ❌ · 2 🎲) |
