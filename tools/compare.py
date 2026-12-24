@@ -61,11 +61,12 @@ coefficients with the same value of the objective. ``PARITY_OBJECTIVE =
 the same chapter that holds the objective at the optimum (log likelihood,
 sum of squared residuals, check function, pre-treatment MSPE). When the
 coefficients differ (❌) but the objective is ✅ and N agrees, the example gets
-🎯 (same optimum, coefficients not identified) instead of ❌. 🎯 is counted
+🎯 (same optimum, no unique solution) instead of ❌. 🎯 is counted
 apart from ✅; Δb and Δse still show the coefficient differences.
 
 When the Stata command itself is wrong for an example (a documented bug, a
-formula Stata gets wrong), ``PARITY_REF = {"ex4_2": "r"}`` compares it with
+formula Stata gets wrong), or uses another definition than the book's own R
+code, ``PARITY_REF = {"ex4_2": "r"}`` compares it with
 ``parity/r_results/chNN.csv`` instead (same columns as the Stata file,
 written by the R scripts in ``r/``). The report names the reference in the
 note; a chapter's notes should say why Stata is not used.
@@ -75,7 +76,9 @@ server refused the connection or answered 5xx/429) is run again up to twice,
 after 30 s and 120 s. If it still cannot download its data it is reported as
 ``NO DATA`` and ``PARITY.md`` is left as it was; under ``--new-only`` this
 does not fail the run (CI prints a warning instead), since it says nothing
-about StatsPAI.
+about StatsPAI. A connection is given up after 30 s and a download after 120 s
+without data, and a host that has used up a chapter's retries is not tried
+again for the book's other chapters.
 
 The report goes to ``parity/PARITY.md``. The exit code is 1 when any example
 fails (❌) or a chapter script stops with an error; a chapter that stops is
@@ -225,6 +228,39 @@ REF_NAME = {"r": "R"}
 NET_RETRY = (30, 120)  # seconds to wait before running a chapter again after a network error
 
 
+# A host that does not answer must not hold up the run: without these limits the
+# loaders' own timeouts and retries add up to hours, once for every chapter.
+CONNECT_TIMEOUT = 30   # seconds to wait for a connection
+READ_TIMEOUT = 120     # seconds without a single byte before a download is given up
+_connect = socket.create_connection
+_hosts = {"last": None, "failed": set(), "dead": set()}
+
+
+def _create_connection(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, *args, **kwargs):
+    """``socket.create_connection`` with the limits above, which refuses a host
+    that has already used up the retries of an earlier chapter."""
+    host = address[0]
+    if host in _hosts["dead"]:
+        raise ConnectionError(f"{host} did not answer for an earlier chapter; not tried again")
+    _hosts["last"] = host
+    limited = isinstance(timeout, (int, float))
+    try:
+        sock = _connect(address, min(timeout, CONNECT_TIMEOUT) if limited else CONNECT_TIMEOUT,
+                        *args, **kwargs)
+    except OSError:
+        _hosts["failed"].add(host)
+        raise
+    sock.settimeout(min(timeout, READ_TIMEOUT) if limited else READ_TIMEOUT)
+    return sock
+
+
+def _give_up_hosts(exc: BaseException) -> None:
+    """After a chapter's last retry: do not wait for the same hosts again. An
+    HTTP error is an answer, so it does not rule out the host's other files."""
+    if not isinstance(exc, urllib.error.HTTPError):
+        _hosts["dead"] |= _hosts["failed"] | ({_hosts["last"]} - {None})
+
+
 def _network_error(exc: BaseException) -> bool:
     """True when the exception (or one it was raised from) is a failed download:
     a timeout, a refused or reset connection, a DNS failure, or an HTTP 5xx / 429.
@@ -322,24 +358,24 @@ def compare_scalar(eid: str, value: float, st: pd.DataFrame) -> dict:
             "stata": float(s.iloc[0]), "status": status, "note": ""}
 
 
-def compare_mc(eid: str, value: float, reps, st: pd.DataFrame) -> dict:
+def compare_mc(eid: str, value: float, reps, st: pd.DataFrame, source: str = "Stata") -> dict:
     """A Monte Carlo p-value (within 3 Monte Carlo s.e.) or test-inversion CI end point."""
     s = st.loc[st["term"] == "_scalar", "b"]
     if not len(s):
-        return {"id": eid, "kind": "scalar", "status": "❌", "note": "no Stata value"}
+        return {"id": eid, "kind": "scalar", "status": "❌", "note": f"no {source} value"}
     ref = float(s.iloc[0])
     diff = abs(value - ref)
     if isinstance(reps, tuple):  # ("grid", step)
         bound = 3 * reps[1] + 1e-9
         return {"id": eid, "kind": "Monte Carlo", "terms": 1, "db": diff, "py": value, "stata": ref,
                 "status": "🎲" if diff <= bound else "❌",
-                "note": f"StatsPAI {value:.4g} vs Stata {ref:.4g}; |Δ| {diff:.3g} vs 3 grid steps {3 * reps[1]:.3g}"}
+                "note": f"StatsPAI {value:.4g} vs {source} {ref:.4g}; |Δ| {diff:.3g} vs 3 grid steps {3 * reps[1]:.3g}"}
     p = min(max((ref + value) / 2, 0.0), 1.0)
     bound = 3 * max(math.sqrt(2 * p * (1 - p) / reps), 1 / reps)
     status = "🎲" if diff <= bound else "❌"
     return {"id": eid, "kind": "Monte Carlo", "terms": 1, "db": diff, "py": value, "stata": ref,
             "status": status,
-            "note": f"StatsPAI {value:.4g} vs Stata {ref:.4g}; |Δ| {diff:.3g} vs 3 MC s.e. {bound:.3g} (R = {reps})"}
+            "note": f"StatsPAI {value:.4g} vs {source} {ref:.4g}; |Δ| {diff:.3g} vs 3 MC s.e. {bound:.3g} (R = {reps})"}
 
 
 def compare_mcmc(eid: str, model, mcse, st: pd.DataFrame) -> dict:
@@ -415,6 +451,7 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
     import matplotlib
 
     matplotlib.use("Agg")
+    socket.create_connection = _create_connection
 
     lines = [
         f"# Parity report: StatsPAI vs Stata",
@@ -440,6 +477,7 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
             continue
         stata = pd.read_csv(csv)
         for attempt in range(len(NET_RETRY) + 1):
+            _hosts["last"], _hosts["failed"] = None, set()
             try:
                 examples, notes, mc, mcmc, zero, objective, ref = run_chapter(script)
                 err = None
@@ -448,7 +486,10 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                 if isinstance(exc, KeyboardInterrupt):
                     raise
                 err = exc
-                if not _network_error(exc) or attempt == len(NET_RETRY):
+                if not _network_error(exc):
+                    break
+                if attempt == len(NET_RETRY) or "not tried again" in str(exc):
+                    _give_up_hosts(exc)
                     break
                 print(f"{script.name}: network error ({type(exc).__name__}: {exc});"
                       f" running it again in {NET_RETRY[attempt]} s")
@@ -488,7 +529,7 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                 continue
             val = _as_scalar(obj)
             if val is not None and eid in mc:
-                rows.append(compare_mc(eid, val, mc[eid], st))
+                rows.append(compare_mc(eid, val, mc[eid], st, "R" if src == "r" else src or "Stata"))
             elif val is not None:
                 rows.append(compare_scalar(eid, val, st))
             else:
@@ -505,7 +546,7 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                 r.update(status="❌", note=f"PARITY_OBJECTIVE names `{obj_id}`, which the chapter does not compare")
             elif r["status"] == "❌" and o["status"] == "✅" and r.get("n_ok", True) and "db" in r:
                 r.update(status="🎯", note=f"same optimum: objective `{obj_id}` agrees (Δ {_fmt(o.get('db'))});"
-                                          " the coefficients are not identified")
+                                          " the solutions differ")
         for eid, src in ref.items():
             if eid in by_id:
                 by_id[eid]["note"] = "; ".join(
@@ -554,7 +595,8 @@ def main(book: Path, only: list[str] | None = None, new_only: bool = False) -> i
                                   " programs stop at different ones, but at the same optimum: the"
                                   " objective named in the chapter's `PARITY_OBJECTIVE` is ✅.")
     if used_ref:
-        lines[header_len - 2] += (" Where the Stata command itself is wrong (see the note), the"
+        lines[header_len - 2] += (" Where the Stata command itself is wrong, or uses another"
+                                  " definition than the book's own R code (see the note), the"
                                   " example is compared with R instead (`parity/r_results/`, listed"
                                   " in the chapter's `PARITY_REF`).")
     lines.insert(header_len, summary + "\n")

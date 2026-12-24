@@ -35,7 +35,8 @@ jobs:
         # fails at the end if a book has a ❌ that its committed PARITY.md does
         # not already record (a regression), or if a chapter script stops with
         # an error. Known StatsPAI ≠ Stata differences do not fail it, nor
-        # does a download that still fails after compare.py's retries.
+        # does a download that still fails after compare.py's retries. A book
+        # is stopped after 90 minutes, so that it cannot use up the job's time.
         run: |
           mkdir -p parity-logs
           i=0
@@ -46,7 +47,8 @@ jobs:
           done > parity-logs/books.txt
           xargs -P 2 -I{} sh -c '
             log="parity-logs/$(basename {}).log"
-            python tools/compare.py {} --new-only > "$log" 2>&1; rc=$?
+            timeout 90m python -u tools/compare.py {} --new-only > "$log" 2>&1; rc=$?
+            [ $rc -ne 124 ] || echo "STOPPED: {} took more than 90 minutes" >> "$log"
             { echo "::group::{}"; cat "$log"; echo "::endgroup::"; }
             [ $rc -eq 0 ] || echo {} >> parity-logs/failed.txt
           ' < parity-logs/books.txt

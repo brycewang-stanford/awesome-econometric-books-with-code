@@ -13,12 +13,18 @@ data sets; ``CHAPTER`` says which chapter of the book uses each one.
 ``python aets_data.py`` downloads everything, lists the data sets and
 writes a CSV copy of each (numeric columns, lower-case names) into
 ``<cache>/csv`` for the Stata reference runs in ``stata/``.
+
+The site sometimes answers with a web page instead of the spreadsheet (as it
+did on GitHub's servers). Such an answer is never cached; it is treated as a
+failed download (``URLError``), so ``tools/compare.py`` reports the book as
+``NO DATA`` instead of failing. The Wayback Machine has no copy of these files.
 """
 
 from __future__ import annotations
 
 import os
 import time
+import urllib.error
 import urllib.request
 import warnings
 from pathlib import Path
@@ -44,6 +50,8 @@ FILES = {
     "lstar": ("LSTAR.280141505.xls", 7),
 }
 CHAPTER = {name: ch for name, (_, ch) in FILES.items()}
+# first bytes of a spreadsheet: .xls (OLE2), .xls of Excel 5 without the OLE2 wrapper, .xlsx (zip)
+SIGNATURES = (b"\xd0\xcf\x11\xe0", b"\x09\x04\x06\x00", b"PK\x03\x04")
 CACHE = Path(os.environ.get("AETS_CACHE", Path.home() / ".cache" / "aets-data"))
 
 
@@ -52,7 +60,11 @@ def _download(url: str, tries: int = 4) -> bytes:
     for attempt in range(tries):
         try:
             with urllib.request.urlopen(request, timeout=300) as r:
-                return r.read()
+                blob = r.read()
+            if not blob.startswith(SIGNATURES):
+                raise urllib.error.URLError(f"{url} answered with {len(blob)} bytes that are not a "
+                                            f"spreadsheet (a web page?): {blob[:80]!r}")
+            return blob
         except OSError:
             if attempt == tries - 1:
                 raise
@@ -70,6 +82,8 @@ def path(name: str) -> Path:
         raise KeyError(f"{name}: not one of {list(FILES)}")
     file = FILES[name][0]
     p = CACHE / file
+    if p.exists() and not p.read_bytes()[:4].startswith(SIGNATURES):
+        p.unlink()   # a web page cached by an earlier version of this module
     if not p.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
         p.write_bytes(_download(BASE + file))
