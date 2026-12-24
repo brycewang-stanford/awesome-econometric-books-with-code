@@ -72,7 +72,8 @@ written by the R scripts in ``r/``). The report names the reference in the
 note; a chapter's notes should say why Stata is not used.
 
 A chapter that stops because the network failed (a download timed out, a
-server refused the connection or answered 5xx/429) is run again up to twice,
+server refused the connection, answered 5xx/429 or sent every request to its
+status page) is run again up to twice,
 after 30 s and 120 s. If it still cannot download its data it is reported as
 ``NO DATA`` and ``PARITY.md`` is left as it was; under ``--new-only`` this
 does not fail the run (CI prints a warning instead), since it says nothing
@@ -105,6 +106,8 @@ import sys
 import time
 import traceback
 import urllib.error
+import urllib.parse
+import urllib.request
 import http.client
 import warnings
 from pathlib import Path
@@ -254,22 +257,36 @@ def _create_connection(address, timeout=socket._GLOBAL_DEFAULT_TIMEOUT, *args, *
     return sock
 
 
+def _status_page(exc: BaseException) -> bool:
+    """True when the request ended at the site's status page: the whole site is
+    down for maintenance (Harvard Dataverse does this; the page answers 403)."""
+    if not isinstance(exc, urllib.error.HTTPError):
+        return False
+    path = urllib.parse.urlsplit(exc.filename or "").path
+    return path.rstrip("/").rsplit("/", 1)[-1] in ("status", "maintenance")
+
+
 def _give_up_hosts(exc: BaseException) -> None:
     """After a chapter's last retry: do not wait for the same hosts again. An
-    HTTP error is an answer, so it does not rule out the host's other files."""
-    if not isinstance(exc, urllib.error.HTTPError):
-        _hosts["dead"] |= _hosts["failed"] | ({_hosts["last"]} - {None})
+    HTTP error is an answer, so it does not rule out the host's other files,
+    unless it comes from the site's status page. A proxy is never given up:
+    every other host is reached through it."""
+    if not isinstance(exc, urllib.error.HTTPError) or _status_page(exc):
+        proxies = {urllib.parse.urlsplit(u if "://" in u else "//" + u).hostname
+                   for u in urllib.request.getproxies().values()}
+        _hosts["dead"] |= (_hosts["failed"] | {_hosts["last"]}) - proxies - {None}
 
 
 def _network_error(exc: BaseException) -> bool:
     """True when the exception (or one it was raised from) is a failed download:
-    a timeout, a refused or reset connection, a DNS failure, or an HTTP 5xx / 429.
-    An HTTP 404 or 403 is not: the file has moved and the data module must change."""
+    a timeout, a refused or reset connection, a DNS failure, an HTTP 5xx / 429, or
+    a site that is down and shows its status page. Any other HTTP 404 or 403 is
+    not: the file has moved and the data module must change."""
     seen = set()
     while exc is not None and id(exc) not in seen:
         seen.add(id(exc))
         if isinstance(exc, urllib.error.HTTPError):
-            return exc.code >= 500 or exc.code == 429
+            return exc.code >= 500 or exc.code == 429 or _status_page(exc)
         if isinstance(exc, (urllib.error.URLError, TimeoutError, ConnectionError, socket.timeout,
                             socket.gaierror, http.client.IncompleteRead,
                             http.client.RemoteDisconnected)):
