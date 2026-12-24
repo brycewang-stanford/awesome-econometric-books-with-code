@@ -54,6 +54,8 @@ ex15_1 = sp.ivreg("lwage ~ (educ ~ fatheduc)", data=mroz)
 print(ex15_1.summary())
 ```
 
+想系统学习这些方法，可以读我们的免费在线教材[《用 AI 智能体做因果推断》](https://brycewang-stanford.github.io/statspai-book/zh/)：35 章，中英双语，方法配有 Python、Stata 和 R 代码。
+
 ## 目录
 
 - [复现结果](#复现结果)

@@ -62,6 +62,10 @@ ex15_1 = sp.ivreg("lwage ~ (educ ~ fatheduc)", data=mroz)
 print(ex15_1.summary())
 ```
 
+To learn the methods from the start, read our free online book,
+[*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/):
+35 chapters in English and Chinese, with code in Python, Stata and R.
+
 ## Contents
 
 - [Replication results](#replication-results)
