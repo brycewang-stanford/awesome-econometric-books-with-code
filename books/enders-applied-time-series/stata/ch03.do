@@ -26,7 +26,7 @@ arch rate if t >= 5, ma(1) arch(1) garch(1) distribution(t) $tight
 parchll sec3_134_garch_t
 * IGARCH with drift: alpha + beta = 1, omega free (sp.garch(model="igarch"))
 constraint 1 [ARCH]L.arch + [ARCH]L.garch = 1
-arch rate if t >= 5, ma(1) arch(1) garch(1) constraints(1) $tight
+tsfine arch rate if t >= 5, ma(1) arch(1) garch(1) constraints(1) $tight
 parchll sec3_134_igarch
 predict double eig if e(sample), residuals
 predict double hig if e(sample), variance
@@ -114,11 +114,12 @@ arch rate, ar(1/2) arch(1) garch(1) $tight
 parchll sec3_158_garch
 arch rate, ar(1/2) arch(1) garch(1) distribution(t) $tight
 parchll sec3_158_garch_t
-arch rate, ar(1/2) arch(1) tarch(1) garch(1) distribution(t) $tight
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+tsfine arch rate, ar(1/2) arch(1) tarch(1) garch(1) distribution(t) $tight
 pgjr sec3_158_tarch_t
-arch rate, ar(1/2) earch(1) egarch(1) distribution(t) technique(bhhh 20 nr 200) difficult nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(300) vce(oim)
+tsfine arch rate, ar(1/2) earch(1) egarch(1) distribution(t) technique(bhhh 20 nr 200) difficult nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(300) vce(oim)
 parchll sec3_158_egarch_t
-arch rate, ar(1/2) arch(1/12) $tight
+tsfine arch rate, ar(1/2) arch(1/12) $tight
 parchll sec3_158_arch12
 
 * pages 169-171: daily exchange rates

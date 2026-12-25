@@ -61,12 +61,7 @@ from scipy import stats
 from ts_data import read
 from tsfit import Fit, scalars, arima_fit, fcast_fit, lb
 
-PARITY_NOTES = {
-    "sec2_8_dec_sar": "estimates match; observed-information standard errors from two numerical Hessians "
-                      "differ by about 1e-3 (relative)",
-    "sec2_8_dec_sar_nomean": "estimates match; observed-information standard errors from two numerical Hessians "
-                             "differ by about 1e-3 (relative)",
-}
+PARITY_NOTES = {}
 
 
 def corrgram_fit(x, lags, pac=False) -> Fit:

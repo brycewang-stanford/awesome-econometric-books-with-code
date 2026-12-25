@@ -53,13 +53,15 @@ from tlv_data import read
 from tlfit import ch05_sample, scalars
 
 PARITY_NOTES = {
-    "ex5_5_m2": "folds 2-9 of the ARIMA(5,1,1)(0,1,1)12 agree to 1e-6, both sides at the highest maximum (Stata from "
-    "21 starts, sp.arima with boundary='adopt'). Fold 1 (23 observations after differencing, 8 parameters) does not: "
-    "the likelihood is flat up to the edge of the stationary region. sp.arima stops on that edge (log likelihood "
-    "58.010157, MSE 192.6); Stata's arima, which does not impose stationarity, just outside it (58.010129, AR "
-    "coefficients summing to 1.006, MSE 184.3), and none of its 21 runs ends at a stationary point. The mean over "
-    "the folds differs for that reason only",
+    "ex5_5_m2": "folds 2-9 of the ARIMA(5,1,1)(0,1,1)12, both sides at the highest maximum (Stata from 21 starts, "
+    "sp.arima with boundary='adopt')",
+    "ex5_5_m2_f1": "fold 1 of the ARIMA(5,1,1)(0,1,1)12 (23 observations after differencing, 8 parameters) and the mean "
+    "over the folds, which contains it. The likelihood rises, almost flat, up to the edge of the stationary region and "
+    "has no maximum inside it: the forecasts depend on where a program stops. sp.arima stops on the edge (log likelihood "
+    "58.010157, MSE 192.6); Stata's arima, which does not impose stationarity, just outside (58.010129, AR coefficients "
+    "summing to 1.006, MSE 184.3); R's arima gives 137 to 169 from other starts, at log likelihoods 6e-4 apart",
 }
+PARITY_OBJECTIVE = {"ex5_5_m2_f1": "ex5_5_m2_ll"}
 
 # %% [markdown]
 # ## Example 5.1 — rolling-origin and rolling-window folds of `AirPassengers`
@@ -181,6 +183,7 @@ for k, (_, T, a, b) in enumerate(rolling(144, 36, 24, 0, 10), start=1):
 mses = pd.DataFrame(rows)
 vals["m1_mean"], vals["m2_mean"] = mses["m1"].mean(), mses["m2"].mean()
 ex5_5 = scalars(**{k: v for k, v in vals.items() if k.startswith("m1")})
-ex5_5_m2 = scalars(**{k: v for k, v in vals.items() if k.startswith("m2")})
+ex5_5_m2 = scalars(**{f"m2_f{k}": vals[f"m2_f{k}"] for k in range(2, 10)})
+ex5_5_m2_f1 = scalars(m2_f1=vals["m2_f1"], m2_mean=vals["m2_mean"])
 ex5_5_m2_ll = scalars(**{f"ll_f{k}": lls[f"m2_f{k}"] for k in range(1, 10)})
 mses

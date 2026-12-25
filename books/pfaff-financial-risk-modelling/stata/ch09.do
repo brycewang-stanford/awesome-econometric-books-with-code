@@ -15,7 +15,7 @@ local T = _N
 local fc
 local rs
 foreach v in DAX SMI CAC FTSE {
-    arch l`v', arch(1) garch(1) distribution(t) $tight
+    tsfine arch l`v', arch(1) garch(1) distribution(t) $tight
     display "ll = " %20.10f e(ll)
     local lv = lower("`v'")
     parch ex9_1_garch_`lv'

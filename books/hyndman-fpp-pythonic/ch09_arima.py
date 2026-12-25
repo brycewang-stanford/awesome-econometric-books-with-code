@@ -239,8 +239,7 @@ cement_fit.params
 
 # %%
 PARITY_NOTES = {
-    "sec9_10_cement_fc": "Point forecasts agree; the forecast standard errors differ by 0.08-0.14% "
-                         "(h = 1: 102.868 vs sigma = 102.720). StatsPAI gives the exact finite-sample "
-                         "Kalman MSE (R predict.Arima is also above sigma), the do-file the asymptotic "
-                         "sigma*(sum psi^2)^(1/2): a convention, not an error.",
+    "sec9_10_cement_fc": "standard errors for the finite sample (the Kalman filter's, as in R's predict.Arima); the "
+                         "do-file computes them from the autocovariances at Stata's estimates (parfc, exact). The "
+                         "textbook formula sigma*(sum psi^2)^(1/2) is 0.08-0.14% smaller here",
 }

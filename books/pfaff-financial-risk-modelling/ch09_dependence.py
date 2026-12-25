@@ -46,9 +46,9 @@ from frapo_data import read
 from pffit import scalars, arch_fit, returnseries
 
 PARITY_NOTES = {
-    "ex9_1_garch_cac": "the same maximum: log likelihood -2752.5164541568 in StatsPAI, "
-                       "-2752.5164541708 in Stata; the likelihood is flat in the GARCH terms, so the "
-                       "two optimisers stop 1e-4 apart",
+    "ex9_1_garch_cac": "the likelihood is flat in the GARCH terms: at its default steps Stata's arch stops 1e-4 short. The "
+                    "do-file takes the last Newton steps from Stata's own estimates with smaller difference steps "
+                    "(stata/tsfine.ado)",
 }
 
 # %% [markdown]

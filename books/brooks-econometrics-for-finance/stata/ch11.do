@@ -39,6 +39,7 @@ forvalues p = 0/5 {
         if `p' + `q' == 0 {
             * white noise around a mean: k = 2 (mean and variance), as in sp.arima
             quietly regress dhp
+            matrix ACF_0_0 = (_b[_cons], sqrt(e(rss)/e(N)))
             pnum sec11_3_ar0 aic_q0 -2*e(ll)+4
             pnum sec11_3_ar0 bic_q0 -2*e(ll)+2*ln(e(N))
             continue
@@ -51,6 +52,9 @@ forvalues p = 0/5 {
         * also starts it from 30 random points and keeps the highest admissible
         * maximum. This is not Stata's default run.
         arimams dhp, spec(`spec') starts(30) fit($grid)
+        * then from Stata's own smaller models times a common factor near the unit
+        * circle (arimacf.ado): four models have a still higher maximum there
+        arimacf dhp, p(`p') q(`q') fit($grid)
         * k = p + q + 2 (constant and variance). estat ic takes the rank of e(V),
         * one less when a moving-average root is on the unit circle
         local k = colsof(e(b))

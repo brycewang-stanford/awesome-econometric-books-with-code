@@ -114,7 +114,9 @@ forvalues p = 0/2 {
         local spec
         if `p' > 0 local spec `spec' ar(1/`p')
         if `q' > 0 local spec `spec' ma(1/`q')
-        quietly arima drf, `spec' $tight
+        * arima's own start ends at a lower local maximum for ARMA(1,2) and
+        * ARMA(2,2): arimams.ado also starts it from 20 random points
+        arimams drf, spec(`spec') starts(20) fit($tight)
         local out `out' ll_p`p'_q`q' `=e(ll)'
     }
 }

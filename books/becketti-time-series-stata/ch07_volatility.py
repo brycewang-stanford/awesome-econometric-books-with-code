@@ -56,11 +56,10 @@ f32 = lambda v: np.asarray(v, float).astype("float32").astype(float)
 
 
 PARITY_NOTES = {
-    "sec7_3_egarch3": "same maximum (the coefficients agree to 2e-6 and the log likelihoods, sec7_3_egarch3_ll, "
-                      "to 1e-10); the OPG standard errors of sp.garch(model='egarch') with three lags differ from "
-                      "Stata's by up to 1.6e-3 (relative); with one lag (sec7_3_egarch11) they agree",
-    "sec7_3_egarch3_test": "Wald test with the OPG covariance of sec7_3_egarch3, whose standard errors differ by up "
-                           "to 1.6e-3",
+    "sec7_3_egarch3": "with its default difference steps Stata's scores, and so its OPG standard errors, are up to 1.6e-3 "
+                    "off for three EGARCH lags. The do-file takes the last Newton steps from Stata's own estimates with "
+                    "smaller difference steps (stata/tsfine.ado)",
+    "sec7_3_egarch3_test": "Wald test with the covariance of sec7_3_egarch3; see there",
 }
 
 

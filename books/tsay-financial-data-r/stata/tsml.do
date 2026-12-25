@@ -14,8 +14,12 @@
 *
 * tsml_fit <model> <y> <start> <names>: maximise with Mata's optimize()
 * (BFGS, then Newton-Raphson with numerical derivatives and tight
-* tolerances), post b and the OIM covariance with ereturn post, so that pex
-* exports them; e(ll) is the maximised log likelihood.
+* tolerances), then take the last Newton steps and the observed information
+* with tsml_deriv(), post b and the OIM covariance with ereturn post, so that
+* pex exports them; e(ll) is the maximised log likelihood.
+* tsml_deriv: gradient and Hessian by central differences with steps of .01
+* and .005 standard errors, extrapolated to zero (Richardson). optimize()
+* alone chooses wider steps, and its standard errors are only good to 1e-3.
 
 version 18
 capture mata: mata drop tsml_*()
@@ -106,11 +110,56 @@ void tsml_eval(real scalar todo, real rowvector b, real colvector y, string scal
     else                           v = tsml_garch(b, y, model)
 }
 
+real scalar tsml_f(real rowvector b, real colvector y, string scalar model)
+{
+    real scalar v
+    v = .
+    tsml_eval(0, b, y, model, v, ., .)
+    return(v)
+}
+
+void tsml_diff(real rowvector b, real rowvector d, real colvector y, string scalar model,
+               real rowvector g, real matrix H)
+{
+    real scalar k, i, j, f0
+    real rowvector fp, fm, di, dj
+    k = cols(b); f0 = tsml_f(b, y, model)
+    fp = J(1, k, .); fm = J(1, k, .); H = J(k, k, .)
+    for (i = 1; i <= k; i++) {
+        di = J(1, k, 0); di[i] = d[i]
+        fp[i] = tsml_f(b + di, y, model); fm[i] = tsml_f(b - di, y, model)
+        H[i, i] = (fp[i] - 2*f0 + fm[i])/d[i]^2
+    }
+    g = (fp - fm):/(2*d)
+    for (i = 1; i <= k; i++) {
+        di = J(1, k, 0); di[i] = d[i]
+        for (j = 1; j < i; j++) {
+            dj = J(1, k, 0); dj[j] = d[j]
+            H[i, j] = (tsml_f(b + di + dj, y, model) - tsml_f(b + di - dj, y, model) -
+                       tsml_f(b - di + dj, y, model) + tsml_f(b - di - dj, y, model))/(4*d[i]*d[j])
+            H[j, i] = H[i, j]
+        }
+    }
+}
+
+void tsml_deriv(real rowvector b, real rowvector se, real colvector y, string scalar model,
+                real rowvector g, real matrix H)
+{
+    real rowvector g2
+    real matrix H2
+    tsml_diff(b, .01*se, y, model, g, H)
+    tsml_diff(b, .005*se, y, model, g2, H2)
+    g = (4*g2 - g)/3
+    H = (4*H2 - H)/3
+}
+
 void tsml_run(string scalar model, string scalar yvar, string scalar touse, real rowvector b0)
 {
     transmorphic S
     real colvector y
-    real rowvector b
+    real rowvector b, g, se
+    real matrix H, V
+    real scalar i
     y = st_data(., yvar, touse)
     S = optimize_init()
     optimize_init_evaluator(S, &tsml_eval())
@@ -125,9 +174,16 @@ void tsml_run(string scalar model, string scalar yvar, string scalar touse, real
     optimize_init_conv_nrtol(S, 1e-7)
     optimize_init_tracelevel(S, "value")
     b = optimize(S)
+    se = sqrt(diagonal(optimize_result_V_oim(S)))'
+    for (i = 1; i <= 3; i++) {
+        tsml_deriv(b, se, y, model, g=., H=.)
+        b = b + (invsym(-H)*g')'
+    }
+    tsml_deriv(b, se, y, model, g=., H=.)
+    V = invsym(-H)
     st_matrix("tsml_b", b)
-    st_matrix("tsml_V", optimize_result_V_oim(S))
-    st_numscalar("tsml_ll", optimize_result_value(S))
+    st_matrix("tsml_V", V)
+    st_numscalar("tsml_ll", tsml_f(b, y, model))
     st_numscalar("tsml_N", rows(y))
     st_numscalar("tsml_conv", optimize_result_converged(S))
 }

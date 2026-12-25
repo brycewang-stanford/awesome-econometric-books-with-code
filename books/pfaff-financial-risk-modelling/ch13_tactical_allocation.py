@@ -69,8 +69,9 @@ from pffit import scalars, arch_fit, eustock_monthly, wednesdays, returnseries
 
 PARITY_NOTES = {
     "ex13_15_arima": "both sides at the highest maximum of each window (Stata from 41 starts, sp.arima with "
-                     "boundary='adopt'), log likelihoods equal to 1e-6; 41 of the 48 forecasts agree to 1e-4, the "
-                     "other 7 to 1e-3, because the likelihood is flat where the AR and MA factors nearly cancel",
+                    "boundary='adopt'). The likelihood is flat where the AR and MA factors nearly cancel. The do-file "
+                    "takes the last Newton steps from Stata's own estimates with smaller difference steps "
+                    "(stata/tsfine.ado)",
 }
 
 ASSETS = ["DAX", "SMI", "CAC", "FTSE"]

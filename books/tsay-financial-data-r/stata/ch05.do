@@ -13,7 +13,7 @@ gen double xm = csco - cat
 gen t = _n
 tsset t
 foreach v in csco cat xp xm {
-    arch `v', arch(1) garch(1) $tight
+    tsfine arch `v', arch(1) garch(1) $tight
     parch sec5_2_`v'
     predict double h_`v', variance
 }

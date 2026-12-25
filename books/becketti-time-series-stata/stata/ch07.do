@@ -159,7 +159,8 @@ arch inflation, arima(2,0,1) arch(1) garch(1 2) $tight7
 parch sec7_3_garch12
 correlate gvar avar
 pnum sec7_3_corr r r(rho)
-arch inflation, arima(2,0,1) earch(1 2 3) $etight
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+tsfine arch inflation, arima(2,0,1) earch(1 2 3) $etight
 parch sec7_3_egarch3
 pnum sec7_3_egarch3_ll ll e(ll)
 test [ARCH]:L.earch L2.earch L3.earch

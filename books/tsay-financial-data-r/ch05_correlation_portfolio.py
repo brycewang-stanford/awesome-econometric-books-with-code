@@ -49,9 +49,9 @@ from ts_data import read
 from tsfit import scalars, arch_fit, arima_fit, named_fit
 
 PARITY_NOTES = {
-    "sec5_2_cor": "built from the GARCH volatilities of CSCO, CAT, their sum and their difference, each fitted "
-                  "on a flat likelihood with the same log likelihood on both sides; their small differences add up "
-                  "to 1.4e-4 (relative) in the correlations",
+    "sec5_2_cor": "built from the GARCH volatilities of CSCO, CAT, their sum and their difference, each on a flat "
+                    "likelihood. The do-file takes the last Newton steps from Stata's own estimates with smaller "
+                    "difference steps (stata/tsfine.ado)",
 }
 PARITY_NOTES.update({
     k: "same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates "
@@ -59,8 +59,8 @@ PARITY_NOTES.update({
     for k in ["sec5_2_cat", "sec5_2_xm", "sec5_3_xm", "sec5_3_sp5"]
 })
 PARITY_NOTES["sec5_4_ar1_garch_sstd"] = (
-    "same log likelihood as the Mata maximisation (to 1e-12); estimates agree to 1e-5 (relative) and the "
-    "standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), differ by up to 7e-4")
+    "Stata has no skewed t: the reference is the same likelihood in Mata, its last Newton steps and its Hessian from "
+    "extrapolated central differences (stata/tsml.do)")
 
 # %% [markdown]
 # ## 5.2 — Time-varying correlation from GARCH volatilities: CSCO and CAT

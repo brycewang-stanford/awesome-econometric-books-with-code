@@ -123,6 +123,7 @@ parima sec9_10_cement
 predict double e, residuals
 wntestq e, lags(16)
 pnum sec9_10_cement_lb q r(stat)
-parfc sec9_10_cement_fc, h(10) sd(1) s(4)
+* a seasonal moving-average coefficient near -1: finite-sample standard errors
+parfc sec9_10_cement_fc, h(10) sd(1) s(4) exact
 
 parity_close
