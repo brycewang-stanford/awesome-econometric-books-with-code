@@ -7,8 +7,8 @@ chapters 3–11 are re-run with
 against the author's own Stata version of them, run in Stata 18, one number
 at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 43 of 48 results identical (two of them
-with the book's R package instead of Stata), 4 close (⚠️), 1 within its search
+**Parity with Stata (StatsPAI 1.63.0): 47 of 48 results identical (two of them
+with the book's R package instead of Stata), 1 within its search
 accuracy (🎲).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -54,7 +54,7 @@ the same resamples, so the bootstrap standard errors can be compared.
 | Ch. | Topic | R examples | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
 | 3 | [Social experiments and linear regression](ch03_experiments_regression.py) | 1–6 | [ipynb](notebooks/ch03_experiments_regression.ipynb) | [do](stata/ch03.do) | 8/8 ✅ |
-| 4 | [Selection on observables](ch04_selection_on_observables.py) | 7–24 | [ipynb](notebooks/ch04_selection_on_observables.ipynb) | [do](stata/ch04.do) | 16 ✅ · 4 ⚠️ |
+| 4 | [Selection on observables](ch04_selection_on_observables.py) | 7–24 | [ipynb](notebooks/ch04_selection_on_observables.ipynb) | [do](stata/ch04.do) | 20 ✅ |
 | 5 | [Causal machine learning](ch05_causal_machine_learning.py) | 25–32 | [ipynb](notebooks/ch05_causal_machine_learning.ipynb) | — | not compared |
 | 6 | [Instrumental variables](ch06_instrumental_variables.py) | 33–37 | [ipynb](notebooks/ch06_instrumental_variables.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
 | 7 | [Difference-in-differences](ch07_difference_in_differences.py) | 38–41 | [ipynb](notebooks/ch07_difference_in_differences.ipynb) | [do](stata/ch07.do) | 4/4 ✅ |
@@ -114,13 +114,13 @@ code of the book does.
   the mean is 1342.02 against 957.35, and 2 of the 19 quantile effects
   change. It is compared with R ([`r/ch07.R`](r/ch07.R)).
 
-The four ⚠️ come from a few of the 999 shared bootstrap resamples, and
-differ by less than 0.2%. In `ex4_12`, `ex4_18` and `ex4_19` a covariate
-predicts smoking perfectly in some resamples: Stata's `probit` drops it,
-StatsPAI (like R's `glm`) keeps it. In `ex4_11_p` (the p-value of the
-bootstrapped matching estimate) two controls are within 1e-9 of the same
-distance in 16 resamples: `sp.match` counts them as tied (as R's `Match`
-does), `teffects nnmatch` does not. The 🎲 is a Hodges–Lehmann estimate of zero that `rbounds` finds
+The bootstraps of Chapter 4 use the same 999 resamples in both programs, and
+depend on two choices. In `ex4_12`, `ex4_18` and `ex4_19` a covariate predicts
+smoking perfectly in 6 resamples: R's `glm` keeps it, and so do
+`perfect_prediction="keep"` in `sp.probit` and `asis` in the do-file (both
+programs omit it by default). In `ex4_11` two controls are within 1e-9 of the
+same distance in 16 resamples: `dtol=0` in `sp.match` counts exact ties only, as
+`teffects nnmatch` does. The 🎲 is a Hodges–Lehmann estimate of zero that `rbounds` finds
 to 1e-6 (−4.3e−7).
 
 ## Not covered

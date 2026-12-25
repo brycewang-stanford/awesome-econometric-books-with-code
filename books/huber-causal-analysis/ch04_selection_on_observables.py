@@ -38,7 +38,10 @@
 # book's in the second digit. `Matching::Match` treats distances within
 # 1e-5 as ties and StatsPAI within 1e-8 (`dtol`); `teffects nnmatch` does
 # not count distances 1e-9 apart as ties. This matters in a few bootstrap
-# resamples (see the notes at the end).
+# resamples (Example 11). In a few resamples a covariate predicts smoking
+# perfectly: R's `glm` keeps it with a large coefficient, as do
+# `perfect_prediction="keep"` here and `probit, asis` in the do-file
+# (Examples 12, 18 and 19).
 #
 # **Not covered.**
 # - Example 20: `npcausal::ctseff` fits its nuisances with SuperLearner and
@@ -113,11 +116,11 @@ print(f"ATT {m9.estimate:.2f} (SE {m9.se:.2f})")
 
 
 # %%
-def ps_match(d: pd.DataFrame) -> float:
+def ps_match(d: pd.DataFrame, **options):
     d = d.reset_index(drop=True)
     d["ps"] = sp.logit("treat ~ " + " + ".join(X), data=d).predict(d)
     return sp.match(d, y="re78", treat="treat", covariates=["ps"], method="nnmatch",
-                    estimand="ATT", metric="ivariance", vce="iid", bias_adjust=["ps"])
+                    estimand="ATT", metric="ivariance", vce="iid", bias_adjust=["ps"], **options)
 
 
 m10 = ps_match(ll)
@@ -128,11 +131,14 @@ print(f"ATT {m10.estimate:.2f} (SE {m10.se:.2f}, ignoring the estimated score)")
 # ## Example 11 — Bootstrapping propensity score matching
 #
 # The Abadie–Imbens standard error treats the score as known; the bootstrap
-# re-estimates the score in each of 999 resamples.
+# re-estimates the score in each of 999 resamples. In 16 of them two controls
+# lie within about 1e-9 of the same distance from a treated unit. `sp.match`
+# counts them as tied by default (`dtol=1e-8`; R's `Match` has 1e-5);
+# `dtol=0` asks for exact ties only, as `teffects nnmatch`.
 
 # %%
 idx = boot_indices("lalonde_999", len(ll), 999, seed=11)
-boot11 = sp.bootstrap(ll, lambda d: ps_match(d).estimate, n_boot=999, indices=idx)
+boot11 = sp.bootstrap(ll, lambda d: ps_match(d, dtol=0).estimate, n_boot=999, indices=idx)
 ex4_11 = est(boot11.estimate, boot11.se, len(ll))
 ex4_11_p = float(2 * norm.cdf(-abs(boot11.estimate / boot11.se)))
 print(f"ATT {boot11.estimate:.2f}, bootstrap SE {boot11.se:.2f}, p {ex4_11_p:.4f}")
@@ -155,7 +161,7 @@ XL = ["white", "age", "lwt", "ptl", "ht", "ui", "ftv"]
 def treatweight(d: pd.DataFrame, y: str, trim: float = 0.05) -> tuple[float, int]:
     """causalweight::treatweight's point estimate and the number of units trimmed."""
     d = d.reset_index(drop=True)
-    d["ps"] = sp.probit("smoke ~ " + " + ".join(XL), data=d).predict(d)
+    d["ps"] = sp.probit("smoke ~ " + " + ".join(XL), data=d, perfect_prediction="keep").predict(d)
     keep = d[(d["ps"] >= trim) & (d["ps"] <= 1 - trim)]
     r = sp.ipw(keep, y=y, treat="smoke", covariates=XL, propensity="ps", n_bootstrap=0)
     return r.estimate, len(d) - len(keep)
@@ -356,19 +362,14 @@ plt.show()
 # through the field of study) are double machine learning estimators that
 # StatsPAI does not have; see the first cell.
 
-# %% [markdown]
-# ## Notes on the comparison
-
 # %%
 PARITY_NOTES = {
-    "ex4_12": "Bootstrap SE: a few of the 999 shared resamples have a covariate that predicts "
-              "treatment perfectly. Stata's probit drops that covariate and the units "
-              "it predicts; StatsPAI (like R's glm in the book) keeps them with a large "
-              "coefficient. The replicates of those resamples differ, the SE by < 0.2%.",
+    "ex4_12": "sp.probit is run with perfect_prediction='keep' and the do-file's probit with asis: in 6 of the 999 "
+              "shared resamples `ht` predicts smoking perfectly, and R's glm keeps it. By default both programs "
+              "omit `ht`; the SE is then 114.28926 in Stata",
 }
-PARITY_NOTES["ex4_18"] = PARITY_NOTES["ex4_19"] = PARITY_NOTES["ex4_12"]
-PARITY_NOTES["ex4_11_p"] = (
-    "The bootstrap SE (ex4_11) agrees to 5e-5; the p-value magnifies that difference. In 16 of "
-    "the 999 resamples two controls lie within about 1e-9 of the same distance from a treated "
-    "unit: sp.match counts them as tied (dtol=1e-8; R's Match, with tolerance 1e-5, does too), "
-    "teffects nnmatch does not. With dtol=0 StatsPAI gives Stata's estimate in all 16.")
+PARITY_NOTES["ex4_18"] = PARITY_NOTES["ex4_19"] = "as ex4_12"
+PARITY_NOTES["ex4_11"] = PARITY_NOTES["ex4_11_p"] = (
+    "sp.match is run with dtol=0 in the resamples, exact ties only, as teffects nnmatch. In 16 of the 999 "
+    "resamples two controls lie within about 1e-9 of the same distance from a treated unit; the default "
+    "dtol=1e-8 (R's Match: 1e-5) counts them as tied and moves the SE by 5e-5")
