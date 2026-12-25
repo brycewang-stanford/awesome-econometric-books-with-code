@@ -70,12 +70,13 @@ clogit choice asc_extended asc_local asc_metro asc_standard cost, group(househol
 scalar ll_cl = e(ll)
 
 nlogitgen type = service(measured: budget | standard, flat: local | metro | extended)
-nlogit choice cost || type: , base(measured) || service: , base(budget) case(household)
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+nlogit choice cost || type: , base(measured) || service: , base(budget) case(household) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 scalar ll_nl = e(ll)
 local T cost cost _cons:extended extended:_cons _cons:local local:_cons _cons:metro metro:_cons _cons:standard standard:_cons
 ptcase sec14_3_nl_tel `T' lambda:measured /type:measured_tau lambda:flat /type:flat_tau
 constraint 1 [/type]measured_tau = [/type]flat_tau
-nlogit choice cost || type: , base(measured) || service: , base(budget) case(household) constraints(1)
+nlogit choice cost || type: , base(measured) || service: , base(budget) case(household) constraints(1) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 scalar ll_nlu = e(ll)
 ptcase sec14_3_nl_tel_u `T' lambda /type:measured_tau
 test [/type]measured_tau = 1

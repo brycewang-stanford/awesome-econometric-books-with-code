@@ -84,7 +84,8 @@ pex sec5_3_pois_opg
 nbreg trips `X'
 pex sec5_3_nb
 psc sec5_3_nb_ll e(ll)
-zinb trips `X', inflate(quality income)
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+zinb trips `X', inflate(quality income) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 foreach v in `X' {
     pterm sec5_3_zinb `v' [trips]_b[`v'] [trips]_se[`v']
 }

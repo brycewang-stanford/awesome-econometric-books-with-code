@@ -48,12 +48,6 @@
 # ([sources and licence](original/README.md)).
 
 # %%
-PARITY_NOTES = {
-    "ex8_7_inflate": "same maximum as Stata (ll −2811.3288); the inflation equation is flat there "
-                     "(is_manager −0.3588, SE 1.65), and the two optimizers stop 3e-4 apart in relative terms",
-}
-
-# %%
 import numpy as np
 import pandas as pd
 

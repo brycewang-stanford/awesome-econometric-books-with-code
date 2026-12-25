@@ -58,7 +58,8 @@ zip days_absent `x', inflate(`x')
 pex ex8_6
 pex ex8_6_inflate, eq(inflate)
 
-zinb days_absent `x', inflate(`x')
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+zinb days_absent `x', inflate(`x') tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex ex8_7
 pex ex8_7_inflate, eq(inflate)
 psc ex8_7_alpha exp(_b[/lnalpha])

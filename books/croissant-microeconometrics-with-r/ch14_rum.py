@@ -175,12 +175,3 @@ print(sec14_4_train_ml.params)
 bt = sec14_4_train_ml.params
 sec14_4_wtp = scalars(**{v: bt[v] / bt["price"] for v in xr[1:]})
 print(sec14_4_wtp.params)
-
-# %%
-PARITY_NOTES = {
-    "sec14_3_tests": "The Wald statistic of λ = 1 is 23.5736 here and 23.5704 in Stata "
-                     "(1.4e-4 relative). The log-likelihoods agree to 1e-10, but the "
-                     "likelihood is flat in λ: sp.nlogit stops at λ = 0.461881 "
-                     "(se 0.110832) and Stata at 0.461892 (se 0.110837). The other "
-                     "statistics agree to 1e-9.",
-}

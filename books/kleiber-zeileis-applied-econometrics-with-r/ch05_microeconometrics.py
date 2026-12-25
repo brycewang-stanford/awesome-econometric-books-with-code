@@ -310,11 +310,3 @@ sec5_5_polr = Fit(op[on].set_axis(["education", "minorityyes", "cut1", "cut2"]),
 # R: AIC(bank_mnl); AIC(bank_polr)
 sec5_5_aic = scalars(mnl=bank_mnl.diagnostics["AIC"], polr=bank_polr.diagnostics["AIC"])
 print(sec5_5_aic.params.to_dict())
-
-# %%
-PARITY_NOTES = {
-    "sec5_3_zinb": "a flat ridge of the inflation equation: both programs report convergence and the log "
-                   "likelihoods agree to 1e-11 (StatsPAI's -721.9513913063 is 8e-9 above Stata's), but "
-                   "inflate_quality is -8.39682 vs Stata's -8.39632 (6e-5) and its standard error 4.1057 vs "
-                   "4.1031 (6e-4)",
-}
