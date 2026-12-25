@@ -206,7 +206,7 @@ relative differences over the terms of the example (constant included).
 | `sec14_2_cd` | EconometricResults | 5 | 1.1e-13 | 8.9e-15 | 1482 | ✅ |  |
 | `sec14_2_tl` | EconometricResults | 15 | 7.4e-13 | 8.6e-14 | 1482 | ✅ |  |
 | `sec14_2_test` | scalar | 1 | 2.3e-13 |  |  | ✅ |  |
-| `sec14_3` | Fit | 7 | 1.0e-10 | 5.8e-09 | 1482 | ✅ |  |
+| `sec14_3` | Fit | 7 | 9.4e-11 | 6.2e-09 | 1482 | ✅ |  |
 | `sec14_4` | EconometricResults | 6 | 5.4e-08 | 4.8e-09 | 27326 | ✅ |  |
 | `sec14_4_cluster` | EconometricResults | 6 | 5.4e-08 | 8.4e-09 | 27326 | ✅ |  |
 

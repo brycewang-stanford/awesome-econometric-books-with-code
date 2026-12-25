@@ -11,15 +11,15 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex7_1` | Fit | 5 | 3.1e-08 | 1.2e-08 | 50 | ✅ |  |
+| `ex7_1` | Fit | 5 | 3.1e-08 | 2.3e-08 | 50 | ✅ |  |
 | `ex7_1_sigma` | Fit | 6 | 2.4e-09 | 0 |  | ✅ |  |
-| `ex7_1_te` | Fit | 50 | 4.5e-09 | 0 |  | ✅ |  |
-| `ex7_1_teJ` | Fit | 50 | 4.8e-09 | 0 |  | ✅ |  |
-| `ex7_1_teMode` | Fit | 50 | 4.9e-09 | 0 |  | ✅ |  |
+| `ex7_1_te` | Fit | 50 | 4.4e-09 | 0 |  | ✅ |  |
+| `ex7_1_teJ` | Fit | 50 | 4.7e-09 | 0 |  | ✅ |  |
+| `ex7_1_teMode` | Fit | 50 | 4.8e-09 | 0 |  | ✅ |  |
 | `ex7_2_milk` | Fit | 6 | 3.2e-11 | 1.9e-09 | 108 | ✅ |  |
 | `ex7_2_milk_sigma` | Fit | 6 | 2.4e-12 | 0 |  | ✅ |  |
 | `ex7_2_milk_te` | Fit | 108 | 4.7e-12 | 0 |  | ✅ |  |
-| `ex7_3_pigcost` | Fit | 10 | 9.1e-10 | 3.6e-09 | 248 | ✅ |  |
+| `ex7_3_pigcost` | Fit | 10 | 9.2e-10 | 1.2e-09 | 248 | ✅ |  |
 | `ex7_3_pigcost_sigma` | Fit | 6 | 3.6e-11 | 0 |  | ✅ |  |
 | `ex7_3_pigcost_te` | Fit | 248 | 1.4e-11 | 0 |  | ✅ | efficiency('bc') is E[exp(-u)|e] <= 1; Stata's predict, te after a cost frontier is E[exp(u)|e] >= 1 (ex7_3_pigcost_testata, efficiency('bc_stata')). The do-file computes E[exp(-u)|e] from Stata's estimates with the Battese-Coelli formula |
 | `ex7_3_pigcost_testata` | Fit | 248 | 1.4e-11 | 0 |  | ✅ |  |
