@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference). A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise. 🎯: the coefficients have no unique value (near-collinear regressors, several solutions, a flat likelihood) and the two programs stop at different ones, but at the same optimum: the objective named in the chapter's `PARITY_OBJECTIVE` is ✅.
 
-**947 ✅ · 12 ⚠️ · 1 ❌ · 1 🎲 · 3 🎯**
+**948 ✅ · 12 ⚠️ · 0 ❌ · 1 🎲 · 3 🎯**
 
 ## ch03_linear_regression
 
@@ -987,7 +987,7 @@ relative differences over the terms of the example (constant included).
 | `sec25_7_narrow` | Fit | 8 | 9.3e-14 | 2.6e-14 | 1297 | ✅ |  |
 | `sec25_7_bw` | Fit | 24 | 5.5e-07 | 0 | 1297 | ✅ |  |
 | `sec25_7_fuzzy` | Fit | 8 | 3.9e-09 | 1.9e-09 | 1297 | ✅ |  |
-| `sec25_12_uqte` | Fit | 3 | 1.4e-16 | 1.2e-01 | 2955 | ❌ | the effects are identical; ivqte's standard errors are larger (0.0748, 0.0644, 0.0731 against 0.0655, 0.0567, 0.0662). Estimating the propensity score lowers the variance in Firpo's (2007) formula, and sp.qte subtracts that term; ivqte's plug-in formula adds it. The bootstrap (400 draws) gives 0.0648, 0.0493, 0.0616 |
+| `sec25_12_uqte` | Fit | 3 | 1.4e-16 | 2.7e-09 | 2955 | ✅ | with `parity="stata", se="ivqte"`, the plug-in variance of ivqte. The default standard errors of `sp.qte` are 0.0655, 0.0567, 0.0662 against ivqte's 0.0748, 0.0644, 0.0731: estimating the propensity score lowers the variance in Firpo's (2007) formula, and ivqte adds that term instead |
 
 ## ch26_spatial
 
@@ -1098,6 +1098,6 @@ relative differences over the terms of the example (constant included).
 | `sec28_5_load1_3` | scalar | 1 | 6.1e-16 |  |  | ✅ |  |
 | `sec28_5_r2_pc1` | scalar | 1 | 3.8e-15 |  |  | ✅ |  |
 | `sec28_8_small` | Fit | 1 | 2.1e-15 | 1.3e-14 | 2955 | ✅ |  |
-| `sec28_8_full` | Fit | 1 | 4.8e-13 | 1.6e-13 | 2955 | ✅ |  |
+| `sec28_8_full` | Fit | 1 | 4.8e-13 | 2.3e-13 | 2955 | ✅ |  |
 | `sec28_9_iv` | EconometricResults | 7 | 2.9e-13 | 3.2e-14 | 64 | ✅ |  |
 
