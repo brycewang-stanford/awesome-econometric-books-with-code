@@ -44,10 +44,11 @@ rng = np.random.default_rng(131313)
 # of `c > -1500`. That outcome is true for `a` up to about 500, and with
 # these draws exactly for `a <= 500`: the data are completely separated and
 # the probit has no maximum-likelihood estimate. R's `glm` stops with
-# warnings at huge coefficients; `sp.probit` warns ("Complete separation
-# detected ... should not be interpreted") and returns the optimizer's
-# stopping point; Stata's `probit` refuses ("a <= 500 predicts data
-# perfectly", r(2000)). The probit is therefore shown, not compared.
+# warnings at huge coefficients. Stata's `probit` refuses ("a <= 500
+# predicts data perfectly", r(2000)), and so does `sp.probit`, in the same
+# words. `perfect_prediction="keep"` fits the model as R does, warns
+# ("Complete separation detected ... should not be interpreted") and returns
+# the optimizer's stopping point. The probit is therefore shown, not compared.
 
 # %%
 x = sim("ch13_x", pd.DataFrame({"a": np.arange(1, 1001, dtype=float), "e": rng.normal(size=1000)}))
@@ -56,5 +57,5 @@ sec13_4_summary = scalars(mean=x.a.mean(), sd=x.a.std(ddof=1),
                           **{f"q{k * 20}": q7(x.a, k / 5) for k in range(1, 6)}, mean_c=x.c.mean())
 sec13_4_lm1 = sp.regress("c ~ a", data=x)
 x["hi"] = (x.c > -1500).astype(float)
-glm1 = sp.probit("hi ~ a", data=x)
+glm1 = sp.probit("hi ~ a", data=x, perfect_prediction="keep")
 print(sec13_4_lm1.params, glm1.params)
