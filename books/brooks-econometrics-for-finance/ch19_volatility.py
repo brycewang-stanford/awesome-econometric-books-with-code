@@ -116,7 +116,8 @@ PARITY_NOTES = {
     f"sec19_2_{m}": f"the likelihood has a kink at a zero shock ({term}). Stata's arch differentiates numerically, with "
                     "steps of a few hundredths of a standard error that cross the kink, so its default robust "
                     f"standard errors are {size}. The do-file takes the last Newton steps from Stata's own estimates "
-                    "with smaller difference steps (stata/tsfine.ado: nobracket and depsilon())"
+                    "with smaller difference steps (stata/tsfine.ado: nobracket and depsilon()). sp.garch uses "
+                    "ssc='stata', the N/(N-1) factor of vce(robust)"
     for m, term, size in [("egarch", "the absolute value of the shock", "up to 1% off and move with the search path"),
                           ("gjr", "the threshold term", "4e-4 off")]
 }

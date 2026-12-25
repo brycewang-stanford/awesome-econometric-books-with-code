@@ -61,7 +61,8 @@ from af_data import read
 from affit import arch_fit, scalars
 
 PARITY_NOTES = {
-    "ex7_3_garch_t": "the likelihood is flat (omega is about 3e-6). The do-file takes the last Newton steps from Stata's "
+    "ex7_3_garch_t": "the likelihood is flat (omega is about 3e-6). At its default difference steps Stata's arch gives "
+                    "standard errors or estimates up to 1.3e-4 off. The do-file takes the last Newton steps from Stata's "
                     "own estimates with smaller difference steps (stata/tsfine.ado)",
 }
 

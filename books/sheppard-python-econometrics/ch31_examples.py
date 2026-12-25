@@ -218,9 +218,10 @@ sec31_3_gmm.params[-3:], sec31_3_gmm.std_errors[-3:]
 
 # %%
 PARITY_NOTES = {
-    "sec31_1_gjr": "the threshold term puts a kink in the likelihood. The do-file takes the last Newton steps from "
-                    "Stata's own estimates with smaller difference steps (stata/tsfine.ado); Stata's vce(robust) carries "
-                    "N/(N-1), hence ssc='stata'",
+    "sec31_1_gjr": "the threshold term puts a kink in the likelihood. At its default difference steps Stata's arch gives"
+                    " standard errors or estimates up to 7e-5 off. The do-file takes the last Newton steps from Stata's "
+                    "own estimates with smaller difference steps (stata/tsfine.ado). Stata's vce(robust) carries N/(N-1),"
+                    " hence ssc='stata' (without it 1e-4 off)",
     "sec31_3_gmm": "sp.gmm reports converged=False (no warning) although it is at the minimum: its Gauss-Newton "
                    "finish asks for a relative step below 1e-14, which the second step never reaches here, so it "
                    "stops after 100 steps. Stata's gmm needs conv_ptol(1e-10) conv_vtol(1e-14) to reach the same "

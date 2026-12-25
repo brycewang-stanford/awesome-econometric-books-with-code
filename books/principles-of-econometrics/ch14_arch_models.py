@@ -132,5 +132,7 @@ plt.show()
 _ll = ("at its default tolerance Stata's arch stops slightly short of the maximum of this flat likelihood (by {} in "
        "log likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference "
        "steps (stata/tsfine.ado)")
-PARITY_NOTES = {"ex14_2_noarch": _ll.format("2e-9"), "ex14_2_arch": _ll.format("2e-7"), "ex14_6": _ll.format("2e-6"),
-                "ex14_7": _ll.format("1e-6"), "ex14_8": _ll.format("2e-6")}
+PARITY_NOTES = {"ex14_2_noarch": _ll.format("2e-9"), "ex14_2_arch": _ll.format("2e-7"), "ex14_4": _ll.format("1e-9"),
+                "ex14_6": _ll.format("2e-6"),
+                "ex14_7": _ll.format("1e-6"), "ex14_8": _ll.format("2e-6"),
+                "ex14_8_ht": "conditional variances of the ARCH(1), GARCH(1,1) and GARCH-in-mean fits above"}

@@ -49,14 +49,13 @@ from ts_data import read
 from tsfit import scalars, arch_fit, arima_fit, named_fit
 
 PARITY_NOTES = {
-    "sec5_2_cor": "built from the GARCH volatilities of CSCO, CAT, their sum and their difference, each on a flat "
-                    "likelihood. The do-file takes the last Newton steps from Stata's own estimates with smaller "
-                    "difference steps (stata/tsfine.ado)",
+    "sec5_2_cor": "built from the GARCH volatilities of CSCO, CAT, their sum and their difference (Stata's: see "
+                  "sec5_2_csco); 1.4e-4 off with Stata's default difference steps",
 }
 PARITY_NOTES.update({
-    k: "same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates "
-       "differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3"
-    for k in ["sec5_2_cat", "sec5_2_xm", "sec5_3_xm", "sec5_3_sp5"]
+    k: "a flat likelihood: with its default difference steps Stata's arch is up to 7e-5 off. The do-file takes the last "
+       "Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado)"
+    for k in ["sec5_2_csco", "sec5_2_cat", "sec5_2_xp", "sec5_2_xm"]
 })
 PARITY_NOTES["sec5_4_ar1_garch_sstd"] = (
     "Stata has no skewed t: the reference is the same likelihood in Mata, its last Newton steps and its Hessian from "

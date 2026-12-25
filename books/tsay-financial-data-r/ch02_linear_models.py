@@ -61,7 +61,10 @@ from scipy import stats
 from ts_data import read
 from tsfit import Fit, scalars, arima_fit, fcast_fit, lb
 
-PARITY_NOTES = {}
+PARITY_NOTES = {
+    k: "the do-file asks arima for vce(oim) with Newton-Raphson and tighter tolerances than its defaults ($tight)"
+    for k in ("sec2_8_dec_sar", "sec2_8_dec_sar_nomean")
+}
 
 
 def corrgram_fit(x, lags, pac=False) -> Fit:
