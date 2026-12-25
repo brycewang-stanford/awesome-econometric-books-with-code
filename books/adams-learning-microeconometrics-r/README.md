@@ -112,8 +112,9 @@ Not covered, with the reason in each chapter:
   Chapter 11 (so the twins regressions `lm3`, `lm4` and the Card–Krueger
   mixture are not reproduced).
 - The probit of Appendix B: with these draws the data are completely
-  separated, Stata refuses to fit it, and `sp.probit` returns the
-  optimiser's stopping point with a warning. It is shown, not compared.
+  separated, and Stata and `sp.probit` both refuse to fit it;
+  `perfect_prediction="keep"` returns the optimizer's stopping point, as R
+  does, with a warning. It is shown, not compared.
 
 ## Where the StatsPAI code needed care
 
