@@ -37,7 +37,8 @@ tsappend, add(1)
 pfc ex7_3_forecast
 drop in L
 
-arch r, ar(1/2) arch(1) garch(1) distribution(t) $tight
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+tsfine arch r, ar(1/2) arch(1) garch(1) distribution(t) $tight
 parch ex7_3_garch_t
 tsappend, add(1)
 pfc ex7_3_forecast_t t

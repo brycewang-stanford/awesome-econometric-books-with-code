@@ -109,7 +109,8 @@ gen double ibm100 = 100 * lnibm
 * persistence 0.9, the constant from the log variance of the returns) reaches
 * the maximum, 1166.03.
 matrix b0 = (0.01, 0.05, 0, 0.2, 0.9, -0.54)
-arch lnibm if t <= 864, ar(1) earch(1) egarch(1) from(b0, copy) technique(bhhh 20 nr 200) difficult nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(300) vce(oim)
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+tsfine arch lnibm if t <= 864, ar(1) earch(1) egarch(1) from(b0, copy) technique(bhhh 20 nr 200) difficult nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(300) vce(oim)
 parch sec3_8_egarch
 pzlb sec3_8_egarch_lb
 
