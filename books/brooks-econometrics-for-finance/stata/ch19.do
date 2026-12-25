@@ -34,7 +34,10 @@ pgarch sec19_2_garch
 psc sec19_2_garch_ll e(ll)
 
 * EGARCH: earch = theta (sign), earch_a = gamma (size), egarch = beta
-arch rjpy, earch(1) egarch(1) $tight vce(robust)
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+* one return is only 7e-6 (.0014 standard errors) from the estimated mean, and |z| has its
+* kink there: depsilon() keeps the steps for the mean shorter than that
+tsfine arch rjpy, earch(1) egarch(1) $tight vce(robust) depsilon(1e-12 5e-11 2e-10 1e-12 5e-11 2e-10)
 file write pfile "sec19_2_egarch,m," %21.0g (_b[rjpy:_cons]) "," %21.0g (_se[rjpy:_cons]) _n
 file write pfile "sec19_2_egarch,t1," %21.0g (_b[ARCH:L.earch]) "," %21.0g (_se[ARCH:L.earch]) _n
 file write pfile "sec19_2_egarch,g1," %21.0g (_b[ARCH:L.earch_a]) "," %21.0g (_se[ARCH:L.earch_a]) _n
@@ -44,7 +47,7 @@ file write pfile "sec19_2_egarch,_N," %21.0g (e(N)) "," _n
 psc sec19_2_egarch_ll e(ll)
 
 * GJR: Stata's tarch term is on positive shocks, so alpha = arch + tarch, gamma = -tarch
-arch rjpy, arch(1) tarch(1) garch(1) $tight vce(robust)
+tsfine arch rjpy, arch(1) tarch(1) garch(1) $tight vce(robust)
 local ll = e(ll)
 file write pfile "sec19_2_gjr,m," %21.0g (_b[rjpy:_cons]) "," %21.0g (_se[rjpy:_cons]) _n
 lincom [ARCH]L.arch + [ARCH]L.tarch
