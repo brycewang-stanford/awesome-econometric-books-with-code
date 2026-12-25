@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**425 ✅ · 2 ⚠️ · 0 ❌**
+**427 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_randomized_trials
 
@@ -351,11 +351,11 @@ relative differences over the terms of the example (constant included).
 | `ex6_3_first2_n` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex6_3_ols2` | scalar | 1 | 5.6e-11 |  |  | ✅ |  |
 | `ex6_3_ols2_se` | scalar | 1 | 9.1e-11 |  |  | ✅ |  |
-| `ex6_3_iv2` | scalar | 1 | 3.0e-04 |  |  | ⚠️ | Stata's ivregress loses precision on this ill-conditioned design (0.399472); Stata's own two-step and FWL runs give 0.399353, as StatsPAI does (see ex6_3_iv2_fwl). |
-| `ex6_3_iv2_se` | scalar | 1 | 5.7e-04 |  |  | ⚠️ | Same cause: the FWL run in Stata gives 0.360385, as StatsPAI does (ex6_3_iv2_fwl_se). |
+| `ex6_3_iv2` | scalar | 1 | 1.8e-10 |  |  | ✅ | Stata settings: ivregress gets the state trends centred and scaled within state, which span the same space. With the book's i.sob#c.yob it loses digits and reports 0.399472 (ex6_3_iv2_fwl: 0.399353) |
+| `ex6_3_iv2_se` | scalar | 1 | 4.1e-08 |  |  | ✅ | Stata settings: as ex6_3_iv2; the book's command reports 0.360590 instead of 0.360385 |
 | `ex6_3_iv2_n` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex6_3_iv2_fwl` | scalar | 1 | 2.8e-12 |  |  | ✅ |  |
-| `ex6_3_iv2_fwl_se` | scalar | 1 | 4.0e-08 |  |  | ✅ |  |
+| `ex6_3_iv2_fwl` | scalar | 1 | 2.8e-12 |  |  | ✅ | Stata settings: the same 2SLS after partialling out the controls (Frisch-Waugh-Lovell) |
+| `ex6_3_iv2_fwl_se` | scalar | 1 | 4.0e-08 |  |  | ✅ | Stata settings: the same 2SLS after partialling out the controls (Frisch-Waugh-Lovell) |
 | `ex6_4_reduced` | EconometricResults | 2 | 1.4e-12 | 1.4e-12 | 329509 | ✅ |  |
 | `ex6_4_first` | EconometricResults | 2 | 1.3e-12 | 1.2e-12 | 329509 | ✅ |  |
 | `ex6_4_iv` | EconometricResults | 2 | 3.8e-10 | 3.5e-07 | 329509 | ✅ |  |

@@ -9,7 +9,7 @@ for which the authors publish data and Stata code
 is re-estimated with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 425 / 427 results identical, and the other 2 are a Stata precision problem, not a StatsPAI one** (coefficients,
+**Parity with Stata (StatsPAI 1.63.0): all 427 results identical** (coefficients,
 standard errors, N, test statistics, weighted means and counts; relative
 difference ≤ 1e-4, mostly ≤ 1e-10). Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -45,7 +45,7 @@ that file too, and reproduces the book's Table 6.2 exactly.
 | 3 | [Instrumental variables](ch03_instrumental_variables.py) | 3.3 Minneapolis Domestic Violence Experiment: assigned vs delivered treatment, first stage | [ipynb](notebooks/ch03_instrumental_variables.ipynb) | [do](stata/ch03.do) | 26/26 ✅ |
 | 4 | [Regression discontinuity](ch04_regression_discontinuity.py) | Figures 4.2, 4.4, 4.5 and Table 4.1: the minimum legal drinking age and mortality | [ipynb](notebooks/ch04_regression_discontinuity.ipynb) | [do](stata/ch04.do) | 36/36 ✅ |
 | 5 | [Differences-in-differences](ch05_differences_in_differences.py) | Figures 5.1–5.3 Mississippi bank failures; Tables 5.2–5.3 MLDA DD with state trends, weights and beer taxes | [ipynb](notebooks/ch05_differences_in_differences.ipynb) | [do](stata/ch05.do) | 87/87 ✅ |
-| 6 | [The wages of schooling](ch06_returns_to_schooling.py) | 6.2 Twinsburg twins; 6.3 child labor law instruments; 6.4–6.5 and Figures 6.1–6.2 quarter of birth; Figures 6.3–6.4 last-chance exam | [ipynb](notebooks/ch06_returns_to_schooling.ipynb) | [do](stata/ch06.do) | 146/148 ✅ · 2 ⚠️ |
+| 6 | [The wages of schooling](ch06_returns_to_schooling.py) | 6.2 Twinsburg twins; 6.3 child labor law instruments; 6.4–6.5 and Figures 6.1–6.2 quarter of birth; Figures 6.3–6.4 last-chance exam | [ipynb](notebooks/ch06_returns_to_schooling.ipynb) | [do](stata/ch06.do) | 148/148 ✅ |
 
 Not covered, because the data are not public: Chapter 2 (the college
 admissions data of Dale and Krueger), Tables 1.5–1.6 (the Oregon Health
@@ -65,14 +65,12 @@ The do-files use only built-in Stata commands; the book's `outreg2`,
 | Table 1.4 | `gen` makes single-precision variables, so the CPI-inflated amounts are floats | `.astype("float32")` |
 | 6.2, 6.4–6.5 | `ivregress` reports large-sample statistics | `small=False` |
 
-## The two ⚠️: Stata loses precision, StatsPAI does not
+## Table 6.3 with state trends: a trap in Stata
 
-Table 6.3 with state trends (`i.sob#c.yob`, year of birth 1900–1949 times 48
-state dummies) is a badly conditioned 2SLS. Stata's `ivregress` reports
-0.399472 (SE 0.360590); StatsPAI reports 0.399353 (SE 0.360385). Stata's own
-two-step `regress` run gives 0.399353 with or without centring `yob`, and with
-`yob` centred `ivregress` drops the instruments as collinear and refuses the
-model. The do-file therefore also runs the same 2SLS after partialling out the
-controls (Frisch–Waugh–Lovell), a well-conditioned computation:
-StatsPAI matches it to 8e-10 (coefficient) and 5e-8 (SE). The ⚠️ stays in the
-report, with this note.
+The state trends (`i.sob#c.yob`, year of birth 1900–1949 times 48 state
+dummies) make a badly conditioned 2SLS. Written as in the book, Stata's
+`ivregress` reports 0.399472 (SE 0.360590). With the same trends centred and
+scaled within state it reports 0.399353 (SE 0.360385), as do Stata's own
+two-step `regress` run and the 2SLS after partialling out the controls
+(Frisch–Waugh–Lovell). StatsPAI gives 0.399353 from the uncentred trends.
+The do-file compares with the well-conditioned runs.
