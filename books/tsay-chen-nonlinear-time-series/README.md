@@ -9,8 +9,7 @@ commands, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 48 of 49 results identical, 1 differs (the EGARCH
-standard errors of the mean and the variance constant).** Full
+**Parity with Stata (StatsPAI 1.63.0): all 49 results identical.** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -38,24 +37,22 @@ that put StatsPAI's results in the shape of the Stata export are in
 | 2 | [Univariate parametric nonlinear models](ch02_parametric.py) | [ipynb](notebooks/ch02_parametric.ipynb) | [do](stata/ch02.do) | 20/20 ✅ |
 | 3 | [Univariate nonparametric models](ch03_nonparametric.py) | [ipynb](notebooks/ch03_nonparametric.ipynb) | [do](stata/ch03.do) | 9/9 ✅ |
 | 4 | [Neural networks, deep learning and tree-based methods](ch04_ml_trees.py) | [ipynb](notebooks/ch04_ml_trees.ipynb) | [do](stata/ch04.do) | 7/7 ✅ |
-| 5 | [Analysis of non-Gaussian time series](ch05_nongaussian.py) | [ipynb](notebooks/ch05_nongaussian.ipynb) | [do](stata/ch05.do) | 5 ✅ · 1 ❌ |
+| 5 | [Analysis of non-Gaussian time series](ch05_nongaussian.py) | [ipynb](notebooks/ch05_nongaussian.ipynb) | [do](stata/ch05.do) | 6/6 ✅ |
 | 6 | [State space models](ch06_state_space.py) | [ipynb](notebooks/ch06_state_space.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
 | 7 | [Nonlinear state space models (hidden Markov models)](ch07_nonlinear_ss.py) | [ipynb](notebooks/ch07_nonlinear_ss.ipynb) | [do](stata/ch07.do) | 2/2 ✅ |
 
 Chapter 8 (sequential Monte Carlo) is not covered: its examples are
 simulations driven by R's random numbers, and Stata has no particle filter.
 
-What the differences are:
+One reference is not Stata's default output:
 
-- ❌ `ex5_4_egarch`: the standard errors of the mean (.0155 against
-  .0190) and of the variance constant (.0035 against .0040) of the
-  EGARCH(1,1) are smaller in StatsPAI. The likelihood has kinks in the mean
-  (the |z| term). Stata's numerical Hessian steps across them and depends
-  on the step; StatsPAI holds the sign of each shock fixed
-  (`hessian="numeric"` changes nothing in the first five digits).
-  The estimates differ by up to 1.8e-3 because Stata stops early: StatsPAI's
-  log likelihood (−3599.9331788) is higher than Stata's (−3599.9331795), and
-  Stata's own likelihood gives StatsPAI's value at StatsPAI's estimates.
+- `ex5_4_egarch`: the EGARCH likelihood has kinks in the mean (the |z| term).
+  With its default difference steps Stata's `arch` steps across them; its
+  standard errors of the mean and of the variance constant are then up to 18%
+  too large (.0190 and .0040 against .0155 and .0035) and it stops slightly
+  below the maximum. [`stata/tsfine.ado`](stata/tsfine.ado) takes the last
+  Newton steps from Stata's own estimates with smaller steps, and Stata then
+  gives StatsPAI's numbers.
 
 How the comparisons are set up (details in each chapter's opening cell):
 

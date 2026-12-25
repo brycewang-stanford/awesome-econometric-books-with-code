@@ -296,7 +296,7 @@ PARITY_NOTES = {
                   "for the first StatsPAI's BIC is R's (-352.709 vs -352.705), Stata's arima stops at a lower "
                   "likelihood (-350.850); for the second StatsPAI finds a higher likelihood (BIC -351.746) than "
                   "R (-351.552) and Stata (-351.553). The other 34 agree; the chosen model is the same",
-    "sec6_4_structts": "Stata stops short: ucm reports 'convergence not achieved' with the slope and seasonal "
-                       "variances at the boundary 0; StatsPAI's log likelihood is higher (171.7018207 vs "
-                       "171.7018190), and the level variance differs by 1.3e-4 (0.00100094 vs 0.00100107)",
+    "sec6_4_structts": "the slope and seasonal variances are zero at the maximum, and ucm reports 'convergence not "
+                       "achieved'. The do-file sets tighter tolerances than Stata's default, which stops at a log "
+                       "likelihood of 171.7018190 (171.7018207 here on both sides) with a level variance 1.3e-4 off",
 }

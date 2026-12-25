@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**118 ✅ · 1 ⚠️ · 0 ❌**
+**119 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_graphics
 
@@ -130,7 +130,7 @@ relative differences over the terms of the example (constant included).
 | `sec9_9_h02_rmse` | Fit | 16 | 3.9e-07 | 0 |  | ✅ |  |
 | `sec9_10_cement` | Fit | 7 | 2.5e-05 | 3.8e-05 | 76 | ✅ |  |
 | `sec9_10_cement_lb` | Fit | 1 | 1.6e-06 | 0 |  | ✅ |  |
-| `sec9_10_cement_fc` | Fit | 10 | 6.3e-07 | 1.4e-03 |  | ⚠️ | Point forecasts agree; the forecast standard errors differ by 0.08-0.14% (h = 1: 102.868 vs sigma = 102.720). StatsPAI gives the exact finite-sample Kalman MSE (R predict.Arima is also above sigma), the do-file the asymptotic sigma*(sum psi^2)^(1/2): a convention, not an error. |
+| `sec9_10_cement_fc` | Fit | 10 | 6.3e-07 | 1.6e-06 |  | ✅ | standard errors for the finite sample (the Kalman filter's, as in R's predict.Arima); the do-file computes them from the autocovariances at Stata's estimates (parfc, exact). The textbook formula sigma*(sum psi^2)^(1/2) is 0.08-0.14% smaller here |
 
 ## ch10_dynamic_regression
 

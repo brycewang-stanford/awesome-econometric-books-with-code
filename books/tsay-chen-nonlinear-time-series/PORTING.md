@@ -1,7 +1,7 @@
 # Porting plan: Tsay and Chen, *Nonlinear Time Series Analysis*
 
 Status: done (2026-12-08): 7 chapter scripts (Chapters 1–7) and their do-files, 46 results
-checked against Stata 18: 44 ✅ · 1 ⚠️ · 1 ❌ (see [`parity/PARITY.md`](parity/PARITY.md) and the
+checked against Stata 18: 44 ✅ · 1 ⚠️ · 1 ❌ (since 2026-12-25: 49 results, all ✅; see [`parity/PARITY.md`](parity/PARITY.md) and the
 [README](README.md)). Chapter 8 (sequential Monte Carlo) is not covered.
 
 ## Scope

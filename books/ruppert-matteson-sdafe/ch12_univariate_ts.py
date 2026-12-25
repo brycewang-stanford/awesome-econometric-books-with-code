@@ -58,9 +58,9 @@ from sdfit import Fit, scalars, arima_fit, fcast_fit, lb
 warnings.filterwarnings("ignore")
 
 PARITY_NOTES = {
-    "ex12_6_rf_grid": "multimodal ARMA likelihoods: for ARMA(1,2) and ARMA(2,2) sp.arima (StatsPAI 1.48.0) "
-                      "stops at a higher maximum than Stata's arima (647.689 against 647.663, 649.178 against "
-                      "648.557); the other six log likelihoods agree",
+    "ex12_6_rf_grid": "the likelihoods of ARMA(1,2) and ARMA(2,2) have several maxima and Stata's arima stops at a lower "
+                    "one from its own start (647.663 and 648.557). The do-file also starts it from 20 random points and "
+                    "keeps the highest (stata/arimams.ado)",
 }
 
 

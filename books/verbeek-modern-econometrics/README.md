@@ -14,8 +14,7 @@ files (see *Data* and *Gaps*): wherever the 5th edition updated a data set,
 the numbers differ from its printed tables, but each one is checked
 against Stata on the same data.
 
-**Parity with Stata (StatsPAI 1.63.0): 125 of 126 results identical, 1 within 1e-2 (an
-EGARCH model on a flat likelihood).** Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 126 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -39,21 +38,19 @@ Stata files that `python vb_data.py` puts in `~/.cache/verbeek-data/dta`.
 | 5 | [Endogenous regressors, IV and GMM](ch05_iv_gmm.py) | [ipynb](notebooks/ch05_iv_gmm.ipynb) | [do](stata/ch05.do) | 8/8 ✅ |
 | 6 | [Maximum likelihood (the urn of Figure 6.1)](ch06_maximum_likelihood.py) | [ipynb](notebooks/ch06_maximum_likelihood.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
 | 7 | [Models with limited dependent variables](ch07_limited_dependent.py) | [ipynb](notebooks/ch07_limited_dependent.ipynb) | [do](stata/ch07.do) | 20/20 ✅ |
-| 8 | [Univariate time series models](ch08_univariate_time_series.py) | [ipynb](notebooks/ch08_univariate_time_series.ipynb) | [do](stata/ch08.do) | 15 ✅ · 1 ⚠️ |
+| 8 | [Univariate time series models](ch08_univariate_time_series.py) | [ipynb](notebooks/ch08_univariate_time_series.ipynb) | [do](stata/ch08.do) | 16/16 ✅ |
 | 9 | [Multivariate time series models](ch09_multivariate_time_series.py) | [ipynb](notebooks/ch09_multivariate_time_series.ipynb) | [do](stata/ch09.do) | 24/24 ✅ |
 | 10 | [Models based on panel data](ch10_panel_data.py) | [ipynb](notebooks/ch10_panel_data.ipynb) | [do](stata/ch10.do) | 5/5 ✅ |
 
 Chapter 6 of Negash's code plots likelihood functions; only the urn
 example is an estimate. Chapter 1 has no code.
 
-What the difference is:
-
-- ⚠️ `ex8_7_egarch`: the EGARCH likelihood is flat at its maximum;
-  StatsPAI's log likelihood is 7e-7 above Stata's (Stata's Newton–Raphson
-  cannot meet a tighter tolerance there), and the estimates differ by up to
-  5e-4.
-
 Worth knowing:
+
+- `ex8_7_egarch`: the EGARCH likelihood is flat at its maximum and Stata's
+  `arch` stops 7e-7 below it at its default difference steps.
+  [`stata/tsfine.ado`](stata/tsfine.ado) takes the last Newton steps from
+  Stata's own estimates with smaller steps; that is the reference here.
 
 - Table 10.2: `sp.panel(method="be")` gives the 545 men of the between
   regression as `nobs` and the 4,360 person-years as `model_info["n_rows"]`;

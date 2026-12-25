@@ -105,6 +105,11 @@ parima ex4_29
 * the highest likelihood; this is not Stata's default run.
 simload ex4_30
 arimams x, spec(arima(3,0,3)) starts(20) fit($tight)
+* the maximum has a moving-average root on the unit circle. There the OPG matrix is
+* nearly singular, the observed information is not (and R's arima reports the latter):
+* vce(oim), from accurate derivatives at Stata's own maximum (tsfine.ado)
+matrix b430 = e(b)
+tsfine arima x, arima(3,0,3) from(b430, copy) vce(oim)
 parima ex4_30
 pnum ex4_30_ll ll e(ll)
 * the estimates alone: the standard errors are degenerate at this point

@@ -1,7 +1,7 @@
 # Porting plan: Sheppard, *Introduction to Python for Econometrics, Statistics and Data Analysis*, 5th ed.
 
 Status: done (2026-12-08, StatsPAI 1.47.0): 6 chapter scripts (Chapters 16, 18, 19, 21, 22, 31),
-59 results checked against Stata 18, 57 ✅ · 1 ⚠️ · 1 ❌ (see README.md and parity/PARITY.md).
+62 results checked against Stata 18, 62 ✅ (see README.md and parity/PARITY.md).
 
 ## Scope
 

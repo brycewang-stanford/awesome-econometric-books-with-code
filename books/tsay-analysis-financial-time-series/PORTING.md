@@ -1,7 +1,7 @@
 # Porting plan: Tsay, *Analysis of Financial Time Series* (3rd ed., Wiley, 2010)
 
 Status: done (2026-12-08, StatsPAI 1.47.0): 95 compared, 86 ✅, 5 ⚠️,
-4 ❌, 0 🎲 (see `parity/PARITY.md` and the book's README).
+4 ❌, 0 🎲; since 2026-12-25 112 compared, all ✅ (see `parity/PARITY.md` and the book's README).
 
 ## Scope
 

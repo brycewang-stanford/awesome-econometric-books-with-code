@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**1040 ✅ · 9 ⚠️ · 0 ❌**
+**1048 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch02_simple_linear_regression
 
@@ -596,8 +596,8 @@ relative differences over the terms of the example (constant included).
 | `ex9_14_newey` | EconometricResults | 2 | 7.0e-16 | 4.5e-16 | 117 | ✅ |  |
 | `ex9_15_fgls` | EconometricResults | 2 | 9.5e-16 | 6.7e-16 | 116 | ✅ |  |
 | `ex9_15_fgls_rho` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex9_15_ml_mean` | Fit | 2 | 4.6e-05 | 1.0e-04 | 117 | ⚠️ | ML: StatsPAI's maximum is slightly higher than Stata's (log likelihood -89.10748040 against -89.10748114, both evaluated with the exact AR(1) likelihood): Stata's arima stops a little short of the maximum |
-| `ex9_15_ml_ar` | Fit | 1 | 1.0e-04 | 1.2e-04 | 117 | ⚠️ | ML: StatsPAI's maximum is slightly higher than Stata's (log likelihood -89.10748040 against -89.10748114, both evaluated with the exact AR(1) likelihood): Stata's arima stops a little short of the maximum |
+| `ex9_15_ml_mean` | Fit | 2 | 5.1e-12 | 2.1e-10 | 117 | ✅ | ML: at its default tolerance Stata's arima stops 7e-7 below the maximum in log likelihood. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex9_15_ml_ar` | Fit | 1 | 4.4e-11 | 2.2e-10 | 117 | ✅ | ML: at its default tolerance Stata's arima stops 7e-7 below the maximum in log likelihood. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 | `ex9_15_nls` | Fit | 3 | 2.6e-07 | 7.2e-07 | 116 | ✅ |  |
 | `ex9_16` | EconometricResults | 3 | 4.2e-16 | 1.6e-15 | 227 | ✅ |  |
 | `ex9_16_bg1` | scalar | 1 | 3.4e-14 |  |  | ✅ |  |
@@ -691,7 +691,7 @@ relative differences over the terms of the example (constant included).
 | `ex11_1_demand_f` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex11_1_supply` | EconometricResults | 3 | 1.3e-15 | 1.1e-15 | 30 | ✅ |  |
 | `ex11_1_supply_f` | scalar | 1 | 5.1e-16 |  |  | ✅ |  |
-| `ex11_1_reg3` | Fit | 7 | 1.1e-13 | 4.1e-14 | 30 | ✅ |  |
+| `ex11_1_reg3` | Fit | 7 | 1.1e-13 | 2.7e-14 | 30 | ✅ |  |
 | `ex11_2_rf_q` | EconometricResults | 6 | 4.9e-15 | 2.8e-16 | 111 | ✅ |  |
 | `ex11_2_rf_p` | EconometricResults | 6 | 4.0e-15 | 4.0e-16 | 111 | ✅ |  |
 | `ex11_2_f` | scalar | 1 | 3.6e-16 |  |  | ✅ |  |
@@ -965,20 +965,20 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex14_1` | Fit | 28 | 1.8e-16 | 1.4e-16 |  | ✅ |  |
-| `ex14_2_noarch` | Fit | 3 | 2.9e-04 | 1.9e-05 | 200 | ⚠️ | ML on a flat likelihood: StatsPAI's maximum is at least as high as Stata's (-284.9024121182 vs -284.9024121199), so the difference in the 4th digit is Stata's arch stopping slightly short of the maximum |
-| `ex14_2_arch` | Fit | 3 | 1.7e-03 | 6.8e-05 | 200 | ⚠️ | ML on a flat likelihood: StatsPAI's maximum is at least as high as Stata's (-366.8990878884 vs -366.8990880429), so the difference in the 4th digit is Stata's arch stopping slightly short of the maximum |
+| `ex14_2_noarch` | Fit | 3 | 1.3e-07 | 8.4e-09 | 200 | ✅ | at its default tolerance Stata's arch stops slightly short of the maximum of this flat likelihood (by 2e-9 in log likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex14_2_arch` | Fit | 3 | 3.4e-08 | 3.0e-09 | 200 | ✅ | at its default tolerance Stata's arch stops slightly short of the maximum of this flat likelihood (by 2e-7 in log likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 | `ex14_3_aux` | EconometricResults | 2 | 1.1e-15 | 5.0e-16 | 499 | ✅ |  |
 | `ex14_3_lm` | scalar | 1 | 9.1e-16 |  |  | ✅ |  |
 | `ex14_3_archlm` | scalar | 1 | 2.6e-15 |  |  | ✅ |  |
-| `ex14_4` | Fit | 3 | 7.2e-06 | 6.9e-06 | 500 | ✅ |  |
-| `ex14_4_ll` | scalar | 1 | 1.5e-12 |  |  | ✅ |  |
-| `ex14_6` | Fit | 4 | 3.1e-04 | 3.0e-04 | 500 | ⚠️ | ML on a flat likelihood: StatsPAI's maximum is at least as high as Stata's (-736.0281346433 vs -736.0281367836), so the difference in the 4th digit is Stata's arch stopping slightly short of the maximum |
-| `ex14_6_ll` | scalar | 1 | 2.9e-09 |  |  | ✅ |  |
-| `ex14_7` | Fit | 5 | 3.6e-04 | 2.7e-04 | 500 | ⚠️ | ML on a flat likelihood: StatsPAI's maximum is at least as high as Stata's (-730.5539667277 vs -730.5539678729), so the difference in the 4th digit is Stata's arch stopping slightly short of the maximum |
-| `ex14_7_ll` | scalar | 1 | 1.6e-09 |  |  | ✅ |  |
-| `ex14_8` | Fit | 6 | 3.0e-04 | 2.5e-04 | 500 | ⚠️ | ML on a flat likelihood: StatsPAI's maximum is at least as high as Stata's (-724.6549193206 vs -724.6549208441), so the difference in the 4th digit is Stata's arch stopping slightly short of the maximum |
-| `ex14_8_ll` | scalar | 1 | 2.1e-09 |  |  | ✅ |  |
-| `ex14_8_ht` | Fit | 21 | 2.9e-04 | 3.0e-04 |  | ⚠️ | the conditional variances of the ARCH(1), GARCH(1,1) and GARCH-in-mean fits above |
+| `ex14_4` | Fit | 3 | 1.9e-09 | 7.0e-10 | 500 | ✅ | at its default tolerance Stata's arch stops slightly short of the maximum of this flat likelihood (by 1e-9 in log likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex14_4_ll` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex14_6` | Fit | 4 | 4.5e-08 | 2.0e-08 | 500 | ✅ | at its default tolerance Stata's arch stops slightly short of the maximum of this flat likelihood (by 2e-6 in log likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex14_6_ll` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex14_7` | Fit | 5 | 1.1e-08 | 5.0e-09 | 500 | ✅ | at its default tolerance Stata's arch stops slightly short of the maximum of this flat likelihood (by 1e-6 in log likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex14_7_ll` | scalar | 1 | 1.6e-16 |  |  | ✅ |  |
+| `ex14_8` | Fit | 6 | 2.3e-08 | 1.2e-08 | 500 | ✅ | at its default tolerance Stata's arch stops slightly short of the maximum of this flat likelihood (by 2e-6 in log likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex14_8_ll` | scalar | 1 | 8.0e-11 |  |  | ✅ |  |
+| `ex14_8_ht` | Fit | 21 | 1.2e-07 | 6.0e-09 |  | ✅ | conditional variances of the ARCH(1), GARCH(1,1) and GARCH-in-mean fits above |
 
 ## ch15_panel_data
 

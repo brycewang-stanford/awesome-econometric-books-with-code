@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**137 ✅ · 3 ⚠️ · 0 ❌**
+**138 ✅ · 2 ⚠️ · 0 ❌**
 
 ## ch02_returns
 
@@ -88,19 +88,19 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex12_1_lb` | Fit | 2 | 9.7e-14 | 0 |  | ✅ |  |
 | `ex12_2_lb` | Fit | 2 | 8.1e-13 | 0 |  | ✅ |  |
-| `ex12_2_ar1` | Fit | 3 | 6.8e-08 | 7.5e-08 | 6146 | ✅ |  |
+| `ex12_2_ar1` | Fit | 3 | 6.8e-08 | 1.0e-07 | 6146 | ✅ |  |
 | `ex12_2_lbres` | Fit | 8 | 2.8e-11 | 0 |  | ✅ |  |
-| `ex12_3_ar1` | Fit | 3 | 9.0e-08 | 9.6e-08 | 491 | ✅ |  |
+| `ex12_3_ar1` | Fit | 3 | 9.0e-08 | 9.7e-08 | 491 | ✅ |  |
 | `ex12_3_lbres` | Fit | 2 | 6.2e-08 | 0 |  | ✅ |  |
 | `ex12_4_ar_ll` | Fit | 20 | 4.9e-15 | 0 |  | ✅ |  |
-| `ex12_4_ar7` | Fit | 9 | 1.4e-07 | 3.2e-05 | 491 | ✅ |  |
+| `ex12_4_ar7` | Fit | 9 | 1.4e-07 | 6.6e-07 | 491 | ✅ |  |
 | `ex12_4_ma_ll` | Fit | 9 | 5.6e-14 | 0 |  | ✅ |  |
 | `ex12_5_ma3` | Fit | 5 | 3.6e-05 | 2.1e-05 | 490 | ✅ |  |
 | `ex12_5_ma3_lb` | Fit | 6 | 3.2e-06 | 0 |  | ✅ |  |
 | `ex12_5_ma2` | Fit | 4 | 1.3e-05 | 1.2e-05 | 490 | ✅ |  |
 | `ex12_5_ma2_lb` | Fit | 6 | 2.2e-06 | 0 |  | ✅ |  |
-| `ex12_6_rf_ari` | Fit | 3 | 5.6e-08 | 6.4e-08 | 515 | ✅ |  |
-| `ex12_6_rf_grid` | Fit | 8 | 9.6e-04 | 0 |  | ⚠️ | multimodal ARMA likelihoods: for ARMA(1,2) and ARMA(2,2) sp.arima (StatsPAI 1.48.0) stops at a higher maximum than Stata's arima (647.689 against 647.663, 649.178 against 648.557); the other six log likelihoods agree |
+| `ex12_6_rf_ari` | Fit | 3 | 5.6e-08 | 6.2e-08 | 515 | ✅ |  |
+| `ex12_6_rf_grid` | Fit | 8 | 4.8e-13 | 0 |  | ✅ | the likelihoods of ARMA(1,2) and ARMA(2,2) have several maxima and Stata's arima stops at a lower one from its own start (647.663 and 648.557). The do-file also starts it from 20 random points and keeps the highest (stata/arimams.ado) |
 | `ex12_6_rf_arma11` | Fit | 4 | 2.1e-06 | 5.9e-06 | 515 | ✅ |  |
 | `ex12_7_cpi_ma2` | Fit | 4 | 4.4e-07 | 1.0e-05 | 130 | ✅ |  |
 | `ex12_7_cpi_lb` | Fit | 2 | 6.8e-07 | 0 |  | ✅ |  |
@@ -111,8 +111,8 @@ relative differences over the terms of the example (constant included).
 | `ex12_8_arima111` | Fit | 3 | 1.1e-06 | 1.6e-06 | 490 | ✅ |  |
 | `ex12_8_forecast` | Fit | 100 | 3.6e-05 | 9.1e-08 |  | ✅ |  |
 | `ex12_9_adf` | Fit | 6 | 1.7e-11 | 0 |  | ✅ |  |
-| `ex12_4_auto_aic` | Fit | 9 | 4.7e-08 | 1.9e-05 | 490 | ✅ |  |
-| `ex12_4_auto_bic` | Fit | 7 | 8.4e-08 | 2.9e-06 | 490 | ✅ |  |
+| `ex12_4_auto_aic` | Fit | 9 | 4.7e-08 | 2.9e-08 | 490 | ✅ |  |
+| `ex12_4_auto_bic` | Fit | 7 | 8.4e-08 | 8.2e-08 | 490 | ✅ |  |
 | `ex12_4_auto_ic` | Fit | 2 | 2.6e-15 | 0 |  | ✅ |  |
 | `ex12_8_bp` | Fit | 2 | 2.9e-06 | 0 |  | ✅ |  |
 
@@ -120,7 +120,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex13_1_s111` | Fit | 5 | 5.6e-07 | 4.2e-06 | 163 | ✅ |  |
+| `ex13_1_s111` | Fit | 5 | 5.6e-07 | 8.8e-07 | 163 | ✅ |  |
 | `ex13_1_s011` | Fit | 4 | 3.2e-07 | 1.1e-06 | 163 | ✅ |  |
 | `ex13_1_forecast` | Fit | 16 | 2.1e-08 | 1.5e-07 |  | ✅ |  |
 | `ex13_2_dw` | scalar | 1 | 1.0e-15 |  |  | ✅ |  |
@@ -140,7 +140,7 @@ relative differences over the terms of the example (constant included).
 | `ex13_9_var_r` | Fit | 4 | 9.6e-16 | 4.1e-16 | 234 | ✅ |  |
 | `ex13_9_var_y` | Fit | 4 | 4.1e-14 | 7.1e-14 | 234 | ✅ |  |
 | `ex13_9_var_pi` | Fit | 4 | 2.4e-15 | 8.3e-16 | 234 | ✅ |  |
-| `ex13_3_auto_aic` | Fit | 4 | 2.7e-07 | 9.0e-08 | 880 | ✅ |  |
+| `ex13_3_auto_aic` | Fit | 4 | 2.7e-07 | 9.6e-08 | 880 | ✅ |  |
 | `ex13_3_auto_ic` | Fit | 3 | 3.9e-16 | 0 |  | ✅ |  |
 | `ex13_6_mq` | Fit | 10 | 4.8e-16 | 0 |  | ✅ |  |
 | `ex13_19_arfima` | Fit | 3 | 2.9e-08 | 1.4e-06 | 491 | ✅ |  |
@@ -159,7 +159,7 @@ relative differences over the terms of the example (constant included).
 | `ex14_5_sp500` | Fit | 6 | 8.4e-05 | 8.8e-05 | 506 | ✅ |  |
 | `ex14_6_irates` | Fit | 6 | 2.5e-05 | 7.6e-06 | 530 | ✅ |  |
 | `ex14_1_bmw_fitdistr` | Fit | 3 | 2.3e-06 | 2.1e-06 | 6146 | ✅ |  |
-| `ex14_2_np_auto` | Fit | 2 | 2.0e-08 | 2.1e-07 | 61 | ✅ |  |
+| `ex14_2_np_auto` | Fit | 2 | 2.0e-08 | 1.5e-08 | 61 | ✅ |  |
 | `ex14_7_mq` | Fit | 5 | 1.6e-15 | 0 |  | ✅ |  |
 
 ## ch15_cointegration

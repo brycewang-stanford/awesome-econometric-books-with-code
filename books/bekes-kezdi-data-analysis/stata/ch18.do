@@ -137,8 +137,8 @@ forvalues fold = 1/4 {
     drop phat errsq
     quietly summarize ym if test`fold'==1 & month==1
     local start = r(mean)
-    * M2: ARIMA(1,1,2)
-    quietly arima dp if train`fold'==1, ar(1) ma(1/2)
+    * M2: ARIMA(1,1,2). tsfine.ado: arima's last steps with accurate derivatives (flat likelihoods)
+    quietly tsfine arima dp if train`fold'==1, ar(1) ma(1/2)
     quietly predict dphat, dynamic(`start')
     quietly generate phat = p[_n-1] + dphat if test`fold'==1 & month==1
     quietly replace phat = phat[_n-1] + dphat if test`fold'==1 & month>=2 & month<=12
@@ -147,7 +147,7 @@ forvalues fold = 1/4 {
     local M2_f`fold' = sqrt(r(mean))
     drop phat dphat errsq
     * M3
-    quietly arima dp mo2-mo12 if train`fold'==1, ar(1)
+    quietly tsfine arima dp mo2-mo12 if train`fold'==1, ar(1)
     quietly predict dphat, dynamic(`start')
     quietly generate phat = p[_n-1] + dphat if test`fold'==1 & month==1
     quietly replace phat = phat[_n-1] + dphat if test`fold'==1 & month>=2 & month<=12
@@ -156,7 +156,7 @@ forvalues fold = 1/4 {
     local M3_f`fold' = sqrt(r(mean))
     drop phat dphat errsq
     * M4
-    quietly arima p mo2-mo12 t if train`fold'==1, ar(1/2)
+    quietly tsfine arima p mo2-mo12 t if train`fold'==1, ar(1/2)
     quietly predict phat, dynamic(`start')
     quietly generate errsq = (p-phat)^2
     quietly summarize errsq if test`fold'==1
@@ -209,7 +209,7 @@ forvalues m=1/7 {
 }
 
 * holdout 2017 (M4 on 2000-2016), and 2018 (M4 on 2000-2017)
-quietly arima p mo2-mo12 t if workset==1, ar(1/2)
+quietly tsfine arima p mo2-mo12 t if workset==1, ar(1/2)
 quietly summarize ym if holdout==1 & month==1
 predict phat, dynamic(`r(mean)')
 generate errsq = (p-phat)^2 if holdout==1
@@ -217,7 +217,7 @@ quietly summarize errsq
 local r17 = sqrt(r(mean))
 use `all', clear
 generate holdout = year==2018
-quietly arima p mo2-mo12 t if year!=2018, ar(1/2)
+quietly tsfine arima p mo2-mo12 t if year!=2018, ar(1/2)
 quietly summarize ym if holdout==1 & month==1
 predict phat, dynamic(`r(mean)')
 generate errsq = (p-phat)^2 if holdout==1

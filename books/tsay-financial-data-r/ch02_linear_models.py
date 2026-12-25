@@ -62,10 +62,8 @@ from ts_data import read
 from tsfit import Fit, scalars, arima_fit, fcast_fit, lb
 
 PARITY_NOTES = {
-    "sec2_8_dec_sar": "estimates match; observed-information standard errors from two numerical Hessians "
-                      "differ by about 1e-3 (relative)",
-    "sec2_8_dec_sar_nomean": "estimates match; observed-information standard errors from two numerical Hessians "
-                             "differ by about 1e-3 (relative)",
+    k: "the do-file asks arima for vce(oim) with Newton-Raphson and tighter tolerances than its defaults ($tight)"
+    for k in ("sec2_8_dec_sar", "sec2_8_dec_sar_nomean")
 }
 
 

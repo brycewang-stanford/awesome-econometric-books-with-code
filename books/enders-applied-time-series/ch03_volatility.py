@@ -67,20 +67,26 @@ from aets_data import frame
 from aetsfit import arch_fit, arima_fit, corrgram_fit, describe, gjr_fit, lagged, lb, scalars, test_fit
 
 PARITY_NOTES = {
+    "sec3_134_igarch": "a flat likelihood: with its default difference steps Stata's arch is up to 9e-6 off. The do-file "
+                       "takes the last Newton steps from Stata's own estimates with smaller difference steps "
+                       "(stata/tsfine.ado)",
+    "sec3_134_igarch_archlm": "from the standardised residuals of sec3_134_igarch (same do-file run)",
+    "sec3_134_igarch_archlm_reg": "from the standardised residuals of sec3_134_igarch (same do-file run)",
     "sec3_134_garchm": "log likelihoods equal; estimates within 2e-5 (relative, the mean constant 0.0256), "
                        "standard errors within 5e-4: sp.garch's numerical Hessian (MA mean, ARCH in mean) "
                        "against Stata's",
     "sec3_134_tarch": "log likelihoods equal; estimates within 1.4e-5, standard errors within 1.3e-4 "
                       "(numerical Hessians)",
-    "sec3_134_signbias3": "regression on the IGARCH standardised residuals, which differ at the 1e-6 level; "
-                          "the largest relative difference (1.1e-4) is in a coefficient of -0.0075",
-    "sec3_158_tarch_t": "with constraints='positive_variance' sp.garch reaches Stata's maximum (alpha = -0.022, "
-                        "log likelihood -4524.62, equal to 1e-12); estimates within 7e-6, standard errors "
-                        "within 1.3e-4 (numerical Hessians)",
-    "sec3_158_egarch_t": "estimates and log likelihood match; standard errors from two numerical Hessians differ "
-                         "by up to 4e-3 (relative)",
-    "sec3_158_arch12": "log likelihoods equal to 1e-12; the largest relative difference (7e-4) is in alpha1 = "
-                       "0.00026, near zero, which the likelihood hardly pins down",
+    "sec3_134_signbias3": "regression on the standardised residuals of the IGARCH model. The do-file takes the last Newton "
+                    "steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado)",
+    "sec3_158_tarch_t": "with constraints='positive_variance' sp.garch reaches Stata's maximum (alpha = -0.022, log "
+                    "likelihood -4524.62). The do-file takes the last Newton steps from Stata's own estimates with "
+                    "smaller difference steps (stata/tsfine.ado)",
+    "sec3_158_egarch_t": "with its default difference steps Stata's standard errors are up to 4e-3 off (the absolute-value term puts "
+                    "kinks in the likelihood). The do-file takes the last Newton steps from Stata's own estimates with "
+                    "smaller difference steps (stata/tsfine.ado)",
+    "sec3_158_arch12": "alpha1 = 0.00026 is near zero and the likelihood hardly pins it down. The do-file takes the last "
+                    "Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado)",
 }
 
 

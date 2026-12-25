@@ -56,9 +56,8 @@ from tsa_data import read, sim_path
 from tsafit import Fit, acf_fit, arima_fit, ccf_fit
 
 PARITY_NOTES = {
-    "ex11_22_m2": "same log likelihood (158.02343) and estimates within 4e-6; the standard error of the "
-                  "MA(3) coefficient differs by 1.5e-4 relative (.147478 vs .147455), numerical second "
-                  "derivatives of a flat likelihood",
+    "ex11_22_m2": "same log likelihood (158.02343); the observed-information standard errors agree to 5e-5, the "
+                  "precision of Stata's default difference steps on a flat likelihood",
 }
 
 # %% [markdown]

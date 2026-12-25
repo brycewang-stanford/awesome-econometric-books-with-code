@@ -132,9 +132,9 @@ rename (Y X X1) (Y_t X_t X_l1)
 keep if t >= 2
 prais Y_t X_t X_l1, corc
 pex sec15_5_corc
-* at the default tolerance arima stops slightly short of the maximum (see
-* PARITY.md); tolerance(1e-12) nrtolerance(1e-12) reaches it
-arima Y_t X_t X_l1, ar(1)
+* at the default tolerance arima stops slightly short of the maximum;
+* tsfine.ado takes the last steps with accurate derivatives
+tsfine arima Y_t X_t X_l1, ar(1)
 pnum sec15_5_ml X_t _b[Y_t:X_t] X_l1 _b[Y_t:X_l1] intercept _b[Y_t:_cons] phi _b[ARMA:L.ar] sigma2 _b[sigma:_cons]^2
 
 parity_close

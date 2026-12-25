@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**144 ✅ · 0 ⚠️ · 1 ❌**
+**145 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_correlation
 
@@ -75,9 +75,9 @@ relative differences over the terms of the example (constant included).
 | `ex4_28_acf` | Fit | 72 | 3.6e-14 | 0 |  | ✅ |  |
 | `ex4_28_css` | Fit | 1 | 8.7e-08 | 0 |  | ✅ |  |
 | `ex4_29` | Fit | 2 | 4.7e-08 | 6.8e-08 | 633 | ✅ |  |
-| `ex4_30` | Fit | 8 | 6.5e-05 | 2.9e+12 | 1000 | ❌ | the estimates agree to 4e-5 (ex4_30_b) and the log likelihoods to 2e-9, both sides at the highest of several maxima. It has an MA root on the unit circle, where the OPG matrix is nearly singular: the standard errors of the constant and the AR terms are within 0.6% of Stata's, those of the MA terms and sigma mean nothing on either side (Stata .14, .14, 0 and .05; StatsPAI 1.2 to 2.9, and they change with the last digits of the estimates). StatsPAI warns that they are not a guide |
+| `ex4_30` | Fit | 8 | 5.7e-05 | 9.9e-05 | 1000 | ✅ | both sides at the highest of several maxima, which has a moving-average root on the unit circle. The OPG matrix is nearly singular there (its standard errors of the MA terms mean nothing), the observed information is not: vce='oim' on both sides, the kind of standard error that R's arima reports. Stata: arimams.ado finds the maximum from 21 starts (the default start stops at a lower one), tsfine.ado takes the last steps with accurate derivatives |
 | `ex4_30_ll` | Fit | 1 | 1.3e-09 | 0 |  | ✅ |  |
-| `ex4_30_b` | Fit | 8 | 6.5e-05 | 0 |  | ✅ |  |
+| `ex4_30_b` | Fit | 8 | 5.7e-05 | 0 |  | ✅ |  |
 | `ex4_33_ar1` | Fit | 2 | 2.0e-08 | 3.5e-08 | 100 | ✅ |  |
 | `ex4_33_ar2` | Fit | 3 | 5.2e-08 | 3.3e-08 | 100 | ✅ |  |
 | `ex4_34` | Fit | 4 | 1.4e-07 | 2.9e-07 | 453 | ✅ |  |

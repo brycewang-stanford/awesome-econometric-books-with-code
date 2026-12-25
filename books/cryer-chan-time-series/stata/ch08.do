@@ -16,7 +16,8 @@ arima color, ar(1/2) $tight
 parima ex8_13_color_ar2
 arima color, ar(1) ma(1) $tight
 parima ex8_14_color_arma11
-arima color, ar(1/2) ma(1) $tight
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+tsfine arima color, ar(1/2) ma(1) $tight
 parima ex8_15_color_arma21
 
 * Exhibit 8.10 -- hare AR(2)

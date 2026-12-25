@@ -41,7 +41,7 @@ forvalues s = 1(250)3001 {
     quietly keep in `s'/`=`s' + 1000'
     quietly replace t = _n
     quietly tsset t
-    quietly arch loss, arch(1) garch(1) distribution(t) $tight
+    quietly tsfine arch loss, arch(1) garch(1) distribution(t) $tight
     display "window `s': ll = " %15.8f e(ll) "  converged = " e(converged)
     pes
     matrix S[1, `j'] = r(sigma)

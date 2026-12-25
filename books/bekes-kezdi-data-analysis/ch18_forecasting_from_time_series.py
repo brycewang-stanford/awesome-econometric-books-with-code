@@ -220,11 +220,9 @@ ax.legend()
 plt.show()
 
 # %%
-_arima = ("ARIMA forecasts (M2-M4) agree to within 4e-4 (relative). The likelihood of these "
-          "near-unit-root models is flat: for M4 on 2000-2016 the two log-likelihoods agree to "
-          "3e-9 (-257.4738316910 Stata, -257.4738316937 sp.arima 1.48.0) while the AR and month "
-          "coefficients differ in the fifth digit -- where each optimizer stops, not a "
-          "different model. The OLS and VAR forecasts agree to 1e-10.")
+_arima = ("ARIMA forecasts (M2-M4): the likelihood of these near-unit-root models is flat and Stata's arima stops short of "
+          "the maximum at its default tolerance (forecasts up to 4e-4 off). The do-file takes the last Newton steps from "
+          "Stata's own estimates with smaller difference steps (stata/tsfine.ado)")
 PARITY_NOTES = {
     "ex18_2_cv": _arima,
 }

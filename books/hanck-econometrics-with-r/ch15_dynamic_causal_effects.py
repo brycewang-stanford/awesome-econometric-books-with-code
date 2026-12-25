@@ -206,9 +206,9 @@ print(sec15_5_corc.summary())
 ml = sp.arima(ytx.Y_t, order=(1, 0, 0), exog=ytx[["X_t", "X_l1"]], trend="c")
 p = ml.params
 PARITY_NOTES = {
-    "sec15_5_ml": "Stata's arima stops at its default tolerance slightly short of the maximum "
-                  "(log likelihood -697.6351410 against -697.6351404); with tolerance(1e-12) "
-                  "nrtolerance(1e-12) it reaches StatsPAI's estimates to 1e-8.",
+    "sec15_5_ml": "at its default tolerance Stata's arima stops slightly short of the maximum (log likelihood "
+                    "-697.6351410 against -697.6351404). The do-file takes the last Newton steps from Stata's own "
+                    "estimates with smaller difference steps (stata/tsfine.ado)",
 }
 sec15_5_ml = scalars(X_t=p["X_t"], X_l1=p["X_l1"], intercept=p["const"], phi=p["ar.L1"], sigma2=p["sigma2"])
 print(sec15_5_ml.params)

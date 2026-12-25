@@ -139,6 +139,9 @@ forvalues s = 1(50)`nwin' {
         * start arima often stops at a lower local maximum, so arimams.ado also
         * starts it from 40 random points and keeps the highest likelihood
         arimams l`v', spec(arima(1,1,1) noconstant) starts(40) fit($tight)
+        * the likelihood is flat there: last steps with accurate derivatives
+        matrix b0 = e(b)
+        tsfine arima l`v', arima(1,1,1) noconstant from(b0, copy) vce(oim)
         display "ll `v'_`s' = " %20.10f e(ll)
         quietly predict double yf, y
         local re = (yf[261] - l`v'[260]) * 100

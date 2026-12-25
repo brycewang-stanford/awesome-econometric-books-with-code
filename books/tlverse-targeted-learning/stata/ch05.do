@@ -76,11 +76,13 @@ forvalues k = 1/9 {
     quietly summarize e2
     local m2 = r(mean)
     pnum ex5_5 m1_f`k' `m1'
-    pnum ex5_5_m2 m2_f`k' `m2'
+    * fold 1 apart: its likelihood has no maximum inside the stationary region
+    local id = cond(`k' == 1, "ex5_5_m2_f1", "ex5_5_m2")
+    pnum `id' m2_f`k' `m2'
     local s1 = `s1' + `m1'
     local s2 = `s2' + `m2'
     drop f1 f2 e1 e2
 }
 pnum ex5_5 m1_mean `s1'/9
-pnum ex5_5_m2 m2_mean `s2'/9
+pnum ex5_5_m2_f1 m2_mean `s2'/9
 parity_close

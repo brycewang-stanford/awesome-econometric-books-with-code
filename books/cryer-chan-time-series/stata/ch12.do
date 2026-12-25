@@ -33,7 +33,8 @@ quietly swilk z
 pnum ex12_31_normality W r(W)
 pmom ex12_31_normality z
 * GARCH(1,2): Stata's arch does not restrict the signs (alpha1 < 0 here)
-arch r, noconstant arch(1/2) garch(1) $tight
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+tsfine arch r, noconstant arch(1/2) garch(1) $tight
 parch ex12_30_m2
 psc ex12_30_m2_ll e(ll)
 

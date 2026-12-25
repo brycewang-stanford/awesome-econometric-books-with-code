@@ -108,5 +108,7 @@ print(ex8_13_color_ar2.summary(), ex8_14_color_arma11.summary(), ex8_15_color_ar
 
 # %%
 PARITY_NOTES = {
-    "ex8_15_color_arma21": "flat likelihood: the AR and MA terms nearly cancel (standard errors of 1 to 2 on coefficients of 0.2 to 0.3); the estimates agree within 2e-5 and the standard errors within 1.4e-4",
+    "ex8_15_color_arma21": "flat likelihood: the AR and MA terms nearly cancel (standard errors of 1 to 2 on coefficients of 0.2"
+                    " to 0.3). The do-file takes the last Newton steps from Stata's own estimates with smaller difference"
+                    " steps (stata/tsfine.ado)",
 }

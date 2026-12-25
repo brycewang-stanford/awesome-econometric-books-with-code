@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**61 ✅ · 1 ⚠️ · 0 ❌**
+**62 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch16_pandas
 
@@ -66,8 +66,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec31_1_gjr` | Fit | 5 | 1.3e-05 | 1.5e-04 | 7041 | ⚠️ | the likelihood is flat at the top: the log likelihoods agree to 1e-12 relative (StatsPAI's is 5e-9 higher), the estimates to about 2e-7; the robust standard errors, evaluated at these slightly different points, agree to 1.7e-4 relative |
-| `sec31_1_gjr_ll` | Fit | 1 | 5.3e-13 | 0 |  | ✅ |  |
+| `sec31_1_gjr` | Fit | 5 | 8.7e-08 | 1.6e-05 | 7041 | ✅ | the threshold term puts a kink in the likelihood. At its default difference steps Stata's arch gives standard errors or estimates up to 7e-5 off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado). Stata's vce(robust) carries N/(N-1), hence ssc='stata' (without it 1e-4 off) |
+| `sec31_1_gjr_ll` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `sec31_2_ts_S1V1` | EconometricResults | 4 | 8.0e-15 | 8.5e-16 | 1026 | ✅ |  |
 | `sec31_2_ts_S1V2` | EconometricResults | 4 | 5.0e-15 | 1.2e-15 | 1026 | ✅ |  |
 | `sec31_2_ts_S1V3` | EconometricResults | 4 | 1.9e-15 | 2.0e-15 | 1026 | ✅ |  |

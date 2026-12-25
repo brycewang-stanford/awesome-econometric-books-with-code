@@ -54,9 +54,9 @@ from frapo_data import read
 from pffit import scalars, vector, arch_fit
 
 PARITY_NOTES = {
-    "ex8_1_roll_nu": "window 3001: the likelihood is almost flat in the degrees of freedom "
-                     "(nu = 89.760 in StatsPAI, 89.789 in Stata, log likelihood -1270.60299629 "
-                     "in both to 8 decimals); both optimisers stop on the same plateau",
+    "ex8_1_roll_nu": "the likelihood is almost flat in the degrees of freedom in some windows (nu = 89.8 in window 3001). "
+                    "The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps "
+                    "(stata/tsfine.ado)",
 }
 
 

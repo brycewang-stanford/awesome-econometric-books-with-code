@@ -9,8 +9,7 @@ against Stata 18, one number at a time. This is not the same book as Tsay's
 *An Introduction to Analysis of Financial Data with R* (2012), which is in
 [`../tsay-financial-data-r/`](../tsay-financial-data-r/).
 
-**Parity with Stata (StatsPAI 1.63.0): 108 of 112 results identical, 4
-within 1e-2.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): all 112 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -37,10 +36,10 @@ programs from the same page are kept unchanged in [`original/`](original/).
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 1 | [Financial time series and their characteristics](ch01_returns.py) | [ipynb](notebooks/ch01_returns.ipynb) | [do](stata/ch01.do) | 11/11 ✅ |
-| 2 | [Linear time series analysis and its applications](ch02_linear.py) | [ipynb](notebooks/ch02_linear.ipynb) | [do](stata/ch02.do) | 30 ✅ · 2 ⚠️ |
-| 3 | [Conditional heteroscedastic models](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 21 ✅ · 1 ⚠️ |
+| 2 | [Linear time series analysis and its applications](ch02_linear.py) | [ipynb](notebooks/ch02_linear.ipynb) | [do](stata/ch02.do) | 32/32 ✅ |
+| 3 | [Conditional heteroscedastic models](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 22/22 ✅ |
 | 6 | [Continuous-time models (estimating μ and σ)](ch06_continuous.py) | [ipynb](notebooks/ch06_continuous.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
-| 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 10 ✅ · 1 ⚠️ |
+| 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 11/11 ✅ |
 | 8 | [Multivariate time series analysis](ch08_multivariate.py) | [ipynb](notebooks/ch08_multivariate.ipynb) | [do](stata/ch08.do) | 12/12 ✅ |
 | 9 | [Principal component analysis and factor models](ch09_factor.py) | [ipynb](notebooks/ch09_factor.ipynb) | [do](stata/ch09.do) | 18 ✅ · 1 ❌ |
 | 11 | [State-space models and the Kalman filter](ch11_state_space.py) | [ipynb](notebooks/ch11_state_space.ipynb) | [do](stata/ch11.do) | 3/3 ✅ |
@@ -49,24 +48,21 @@ Chapters 4 (nonlinear models), 5 (high-frequency data and duration models),
 10 (multivariate volatility models) and 12 (MCMC methods) are not covered.
 The reasons are given under "Not covered" below.
 
-What the differences are:
+What to know about some of the comparisons:
 
 - ✅ `sec9_5_factor_bonds`: a Heywood case. `sp.factor` bounds the
   uniquenesses below at 0.005 by default, as R's `factanal` does. Stata
   lets the 5-year bond go to 1e-6, and `lower=1e-6` (new in StatsPAI 1.63.0)
   gives its solution. The two values of that uniqueness, both zero in effect,
   are compared on the scale 1.
-- ⚠️ `sec3_8_egarch`: Stata from its default starting values stops at a
+- `sec3_8_egarch`: Stata from its default starting values stops at a
   lower local maximum (log likelihood 1131.55, against 1166.03). From the
-  neutral start in [`stata/ch03.do`](stata/ch03.do) it reaches StatsPAI's
-  maximum. The standard error of the mean then differs by 1%, because the
-  |z| term of the EGARCH puts a kink in the likelihood near the estimate.
-- ⚠️ `sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`: the estimates agree to
-  4e-6 and the log likelihoods are the same. The observed-information
-  standard errors come from two different numerical Hessians and agree to
-  about 1e-3.
-- ⚠️ `ex7_3_garch_t`: estimates and standard errors agree to 1.3e-4
-  (relative).
+  neutral start in [`stata/ch03.do`](stata/ch03.do) it reaches the maximum.
+- `sec3_8_egarch`, `ex7_3_garch_t`: Stata's `arch` differentiates the
+  likelihood numerically, and its default steps leave standard errors 1e-4 to
+  1e-2 off.
+  [`stata/tsfine.ado`](stata/tsfine.ado) takes the last Newton steps from
+  Stata's own estimates with smaller steps; that is the reference here.
 
 StatsPAI 1.48.0 also made 17 new comparisons possible, all ✅: the subset AR and MA models of Sections 2.4–2.5
 (`sp.arima` with lag lists), ARFIMA(0, d, 0) of the absolute daily index

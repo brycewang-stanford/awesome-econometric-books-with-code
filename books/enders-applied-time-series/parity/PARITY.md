@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**285 ✅ · 4 ⚠️ · 0 ❌**
+**289 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_stationary_models
 
@@ -14,36 +14,36 @@ relative differences over the terms of the example (constant included).
 | `sec2_56_psi` | Fit | 49 | 0 | 0 |  | ✅ |  |
 | `sec2_70_acf_y1` | Fit | 40 | 8.7e-14 | 0 |  | ✅ |  |
 | `sec2_70_acf_y2` | Fit | 40 | 6.0e-12 | 0 |  | ✅ |  |
-| `sec2_70_y1_ar1` | Fit | 3 | 1.2e-08 | 2.4e-08 | 100 | ✅ |  |
+| `sec2_70_y1_ar1` | Fit | 3 | 1.2e-08 | 2.3e-08 | 100 | ✅ |  |
 | `sec2_70_y1_ar1_q` | Fit | 6 | 4.2e-08 | 0 |  | ✅ |  |
-| `sec2_70_y1_ar1_ma12` | Fit | 4 | 5.9e-07 | 1.7e-07 | 100 | ✅ |  |
+| `sec2_70_y1_ar1_ma12` | Fit | 4 | 5.9e-07 | 3.4e-08 | 100 | ✅ |  |
 | `sec2_70_y1_ar1_ma12_q` | Fit | 6 | 1.4e-08 | 0 |  | ✅ |  |
-| `sec2_70_y2_ar1` | Fit | 3 | 4.0e-08 | 4.3e-08 | 100 | ✅ |  |
+| `sec2_70_y2_ar1` | Fit | 3 | 4.0e-08 | 4.4e-08 | 100 | ✅ |  |
 | `sec2_70_y2_ar1_q` | Fit | 6 | 5.1e-08 | 0 |  | ✅ |  |
-| `sec2_70_y2_arma11` | Fit | 4 | 2.7e-08 | 4.3e-08 | 100 | ✅ |  |
+| `sec2_70_y2_arma11` | Fit | 4 | 2.7e-08 | 4.1e-08 | 100 | ✅ |  |
 | `sec2_70_y2_arma11_q` | Fit | 6 | 1.0e-07 | 0 |  | ✅ |  |
-| `sec2_70_y2_ar2` | Fit | 4 | 1.9e-08 | 1.6e-07 | 100 | ✅ |  |
+| `sec2_70_y2_ar2` | Fit | 4 | 1.9e-08 | 2.8e-08 | 100 | ✅ |  |
 | `sec2_70_y2_ar2_q` | Fit | 6 | 1.8e-08 | 0 |  | ✅ |  |
-| `sec2_70_y3_ar2` | Fit | 4 | 2.7e-09 | 3.7e-08 | 100 | ✅ |  |
+| `sec2_70_y3_ar2` | Fit | 4 | 2.7e-09 | 3.0e-09 | 100 | ✅ |  |
 | `sec2_70_y3_ar2_q` | Fit | 6 | 3.7e-10 | 0 |  | ✅ |  |
-| `sec2_70_y3_ar2_ma16` | Fit | 6 | 6.2e-09 | 1.3e-07 | 100 | ✅ |  |
-| `sec2_70_y3_ar2_late` | Fit | 4 | 2.8e-09 | 2.1e-07 | 51 | ✅ |  |
+| `sec2_70_y3_ar2_ma16` | Fit | 6 | 6.2e-09 | 4.7e-09 | 100 | ✅ |  |
+| `sec2_70_y3_ar2_late` | Fit | 4 | 2.8e-09 | 9.8e-09 | 51 | ✅ |  |
 | `sec2_70_y3_ar2_late_q` | Fit | 6 | 2.5e-09 | 0 |  | ✅ |  |
 | `sec2_88_acf` | Fit | 24 | 2.6e-13 | 0 |  | ✅ |  |
 | `sec2_88_acf_q` | Fit | 6 | 4.2e-16 | 0 |  | ✅ |  |
-| `sec2_88_ar7` | Fit | 10 | 2.9e-08 | 2.2e-06 | 205 | ✅ |  |
+| `sec2_88_ar7` | Fit | 10 | 2.9e-08 | 3.9e-07 | 205 | ✅ |  |
 | `sec2_88_ar7_q` | Fit | 5 | 1.2e-08 | 0 |  | ✅ |  |
-| `sec2_88_ar6` | Fit | 9 | 9.0e-09 | 9.7e-06 | 205 | ✅ |  |
+| `sec2_88_ar6` | Fit | 9 | 9.0e-09 | 2.2e-07 | 205 | ✅ |  |
 | `sec2_88_ar6_q` | Fit | 5 | 1.5e-08 | 0 |  | ✅ |  |
-| `sec2_88_ar2` | Fit | 5 | 1.6e-08 | 1.5e-07 | 205 | ✅ |  |
+| `sec2_88_ar2` | Fit | 5 | 1.6e-08 | 9.1e-08 | 205 | ✅ |  |
 | `sec2_88_ar2_q` | Fit | 6 | 4.8e-09 | 0 |  | ✅ |  |
-| `sec2_88_arma11` | Fit | 5 | 3.9e-08 | 5.8e-08 | 205 | ✅ |  |
+| `sec2_88_arma11` | Fit | 5 | 3.9e-08 | 5.7e-08 | 205 | ✅ |  |
 | `sec2_88_arma11_q` | Fit | 6 | 5.3e-08 | 0 |  | ✅ |  |
 | `sec2_88_arma21` | Fit | 6 | 9.4e-07 | 1.5e-06 | 205 | ✅ |  |
 | `sec2_88_arma21_q` | Fit | 6 | 1.7e-06 | 0 |  | ✅ |  |
-| `sec2_88_ar127` | Fit | 6 | 3.1e-08 | 1.1e-06 | 205 | ✅ |  |
+| `sec2_88_ar127` | Fit | 6 | 3.1e-08 | 3.3e-08 | 205 | ✅ |  |
 | `sec2_88_ar127_q` | Fit | 6 | 8.4e-09 | 0 |  | ✅ |  |
-| `sec2_88_arma217` | Fit | 7 | 4.4e-07 | 4.6e-07 | 205 | ✅ |  |
+| `sec2_88_arma217` | Fit | 7 | 4.4e-07 | 5.0e-07 | 205 | ✅ |  |
 | `sec2_88_arma217_q` | Fit | 5 | 6.3e-07 | 0 |  | ✅ |  |
 | `sec2_88_fc` | Fit | 6 | 4.3e-08 | 0 |  | ✅ |  |
 | `sec2_88_eval_ar7` | EconometricResults | 2 | 1.9e-08 | 1.2e-09 | 50 | ✅ |  |
@@ -56,11 +56,11 @@ relative differences over the terms of the example (constant included).
 | `sec2_98_acf_sdlx` | Fit | 48 | 5.0e-14 | 0 |  | ✅ |  |
 | `sec2_98_ar1_sma1` | Fit | 5 | 3.5e-07 | 5.8e-07 | 202 | ✅ |  |
 | `sec2_98_ar1_sma1_q` | Fit | 6 | 1.2e-06 | 0 |  | ✅ |  |
-| `sec2_98_ar1_sar1` | Fit | 5 | 2.2e-08 | 4.4e-08 | 202 | ✅ |  |
+| `sec2_98_ar1_sar1` | Fit | 5 | 2.2e-08 | 3.1e-08 | 202 | ✅ |  |
 | `sec2_98_ar1_sar1_q` | Fit | 6 | 1.1e-07 | 0 |  | ✅ |  |
 | `sec2_98_ma1_sma1` | Fit | 5 | 7.6e-07 | 4.4e-07 | 202 | ✅ |  |
 | `sec2_98_ma1_sma1_q` | Fit | 6 | 5.8e-06 | 0 |  | ✅ |  |
-| `sec2_98_lx` | Fit | 4 | 1.9e-07 | 1.0e-07 | 207 | ✅ |  |
+| `sec2_98_lx` | Fit | 4 | 1.9e-07 | 2.8e-07 | 207 | ✅ |  |
 | `sec2_98_lx_forecast` | Fit | 12 | 1.5e-07 | 0 |  | ✅ |  |
 | `sec2_106_ar1` | EconometricResults | 2 | 4.0e-15 | 7.2e-16 | 149 | ✅ |  |
 | `sec2_106_cusum` | scalar | 1 | 9.5e-16 |  |  | ✅ |  |
@@ -73,30 +73,30 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec3_134_stats` | Fit | 7 | 2.2e-16 | 0 |  | ✅ |  |
-| `sec3_134_ar13` | Fit | 5 | 4.5e-08 | 6.1e-07 | 1378 | ✅ |  |
+| `sec3_134_ar13` | Fit | 5 | 4.5e-08 | 5.6e-08 | 1378 | ✅ |  |
 | `sec3_134_ar1_ma3` | Fit | 5 | 3.6e-07 | 1.4e-07 | 1378 | ✅ |  |
-| `sec3_134_ma13` | Fit | 5 | 3.2e-07 | 7.4e-08 | 1378 | ✅ |  |
+| `sec3_134_ma13` | Fit | 5 | 3.2e-07 | 7.9e-08 | 1378 | ✅ |  |
 | `sec3_134_ma13_q` | Fit | 4 | 3.4e-07 | 0 |  | ✅ |  |
 | `sec3_134_archlm` | Fit | 2 | 1.1e-07 | 0 |  | ✅ |  |
 | `sec3_134_archlm_reg` | EconometricResults | 5 | 1.1e-07 | 8.4e-09 | 1374 | ✅ |  |
 | `sec3_134_garch` | Fit | 6 | 2.0e-05 | 1.4e-05 | 1378 | ✅ |  |
 | `sec3_134_garch_t` | Fit | 7 | 1.6e-05 | 7.0e-06 | 1378 | ✅ |  |
-| `sec3_134_igarch` | Fit | 6 | 9.4e-06 | 8.0e-06 | 1378 | ✅ |  |
+| `sec3_134_igarch` | Fit | 6 | 4.2e-08 | 8.8e-07 | 1378 | ✅ | a flat likelihood: with its default difference steps Stata's arch is up to 9e-6 off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 | `sec3_134_garchm` | Fit | 7 | 2.1e-05 | 8.8e-06 | 1378 | ✅ | log likelihoods equal; estimates within 2e-5 (relative, the mean constant 0.0256), standard errors within 5e-4: sp.garch's numerical Hessian (MA mean, ARCH in mean) against Stata's |
 | `sec3_134_tarch` | Fit | 7 | 1.4e-05 | 5.9e-05 | 1378 | ✅ | log likelihoods equal; estimates within 1.4e-5, standard errors within 1.3e-4 (numerical Hessians) |
 | `sec3_134_egarch` | Fit | 7 | 1.4e-05 | 3.2e-05 | 1378 | ✅ |  |
-| `sec3_134_igarch_q` | Fit | 2 | 4.4e-07 | 0 |  | ✅ |  |
-| `sec3_134_igarch_q2` | Fit | 2 | 3.3e-06 | 0 |  | ✅ |  |
-| `sec3_134_igarch_archlm_reg` | EconometricResults | 6 | 8.7e-05 | 2.4e-07 | 1373 | ✅ |  |
-| `sec3_134_igarch_archlm` | Fit | 2 | 1.3e-05 | 0 |  | ✅ |  |
-| `sec3_134_leverage_reg` | EconometricResults | 4 | 2.4e-06 | 3.9e-07 | 1375 | ✅ |  |
-| `sec3_134_leverage` | Fit | 2 | 3.2e-06 | 0 |  | ✅ |  |
-| `sec3_134_signbias` | EconometricResults | 2 | 1.1e-06 | 3.9e-07 | 1377 | ✅ |  |
-| `sec3_134_signbias3` | EconometricResults | 4 | 1.1e-04 | 3.8e-07 | 1377 | ⚠️ | regression on the IGARCH standardised residuals, which differ at the 1e-6 level; the largest relative difference (1.1e-4) is in a coefficient of -0.0075 |
+| `sec3_134_igarch_q` | Fit | 2 | 1.6e-09 | 0 |  | ✅ |  |
+| `sec3_134_igarch_q2` | Fit | 2 | 1.6e-08 | 0 |  | ✅ |  |
+| `sec3_134_igarch_archlm_reg` | EconometricResults | 6 | 4.5e-07 | 3.8e-10 | 1373 | ✅ | from the standardised residuals of sec3_134_igarch (same do-file run) |
+| `sec3_134_igarch_archlm` | Fit | 2 | 6.9e-08 | 0 |  | ✅ | from the standardised residuals of sec3_134_igarch (same do-file run) |
+| `sec3_134_leverage_reg` | EconometricResults | 4 | 1.2e-08 | 1.1e-09 | 1375 | ✅ |  |
+| `sec3_134_leverage` | Fit | 2 | 1.5e-08 | 0 |  | ✅ |  |
+| `sec3_134_signbias` | EconometricResults | 2 | 4.2e-09 | 1.1e-09 | 1377 | ✅ |  |
+| `sec3_134_signbias3` | EconometricResults | 4 | 5.7e-07 | 1.1e-09 | 1377 | ✅ | regression on the standardised residuals of the IGARCH model. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 | `sec3_135_ar1` | EconometricResults | 2 | 7.8e-15 | 4.6e-14 | 262 | ✅ |  |
 | `sec3_135_archlm_reg` | EconometricResults | 5 | 4.2e-13 | 1.3e-12 | 258 | ✅ |  |
 | `sec3_135_archlm` | Fit | 2 | 8.7e-15 | 0 |  | ✅ |  |
-| `sec3_136_arma` | Fit | 7 | 6.0e-07 | 9.4e-07 | 212 | ✅ |  |
+| `sec3_136_arma` | Fit | 7 | 6.0e-07 | 5.0e-07 | 212 | ✅ |  |
 | `sec3_136_q` | Fit | 5 | 8.9e-07 | 0 |  | ✅ |  |
 | `sec3_136_q2` | Fit | 6 | 2.2e-06 | 0 |  | ✅ |  |
 | `sec3_136_archlm_reg` | EconometricResults | 8 | 8.7e-07 | 9.3e-09 | 205 | ✅ |  |
@@ -107,10 +107,10 @@ relative differences over the terms of the example (constant included).
 | `sec3_158_acf` | Fit | 25 | 6.1e-15 | 0 |  | ✅ |  |
 | `sec3_158_acf_q` | Fit | 10 | 1.7e-14 | 0 |  | ✅ |  |
 | `sec3_158_ma1` | Fit | 4 | 2.1e-07 | 1.1e-07 | 3268 | ✅ |  |
-| `sec3_158_ma2` | Fit | 5 | 1.3e-07 | 1.1e-07 | 3268 | ✅ |  |
-| `sec3_158_ar1` | Fit | 4 | 9.3e-08 | 1.0e-07 | 3268 | ✅ |  |
-| `sec3_158_ar2` | Fit | 5 | 7.9e-08 | 1.4e-07 | 3268 | ✅ |  |
-| `sec3_158_ar2_full` | Fit | 5 | 1.5e-08 | 1.5e-07 | 3270 | ✅ |  |
+| `sec3_158_ma2` | Fit | 5 | 1.3e-07 | 7.6e-08 | 3268 | ✅ |  |
+| `sec3_158_ar1` | Fit | 4 | 9.3e-08 | 1.8e-07 | 3268 | ✅ |  |
+| `sec3_158_ar2` | Fit | 5 | 7.9e-08 | 1.5e-07 | 3268 | ✅ |  |
+| `sec3_158_ar2_full` | Fit | 5 | 1.5e-08 | 2.9e-08 | 3270 | ✅ |  |
 | `sec3_158_ar2_full_q` | Fit | 10 | 1.1e-10 | 0 |  | ✅ |  |
 | `sec3_158_archlm5_reg` | EconometricResults | 6 | 3.4e-10 | 3.3e-12 | 3265 | ✅ |  |
 | `sec3_158_archlm5` | Fit | 2 | 3.8e-12 | 0 |  | ✅ |  |
@@ -118,9 +118,9 @@ relative differences over the terms of the example (constant included).
 | `sec3_158_archlm1` | Fit | 2 | 8.5e-12 | 0 |  | ✅ |  |
 | `sec3_158_garch` | Fit | 7 | 3.9e-06 | 1.7e-06 | 3270 | ✅ |  |
 | `sec3_158_garch_t` | Fit | 8 | 2.5e-06 | 9.6e-06 | 3270 | ✅ |  |
-| `sec3_158_tarch_t` | Fit | 9 | 7.0e-06 | 1.2e-04 | 3270 | ⚠️ | with constraints='positive_variance' sp.garch reaches Stata's maximum (alpha = -0.022, log likelihood -4524.62, equal to 1e-12); estimates within 7e-6, standard errors within 1.3e-4 (numerical Hessians) |
-| `sec3_158_egarch_t` | Fit | 9 | 1.6e-05 | 3.7e-03 | 3270 | ⚠️ | estimates and log likelihood match; standard errors from two numerical Hessians differ by up to 4e-3 (relative) |
-| `sec3_158_arch12` | Fit | 17 | 7.2e-04 | 3.1e-06 | 3270 | ⚠️ | log likelihoods equal to 1e-12; the largest relative difference (7e-4) is in alpha1 = 0.00026, near zero, which the likelihood hardly pins down |
+| `sec3_158_tarch_t` | Fit | 9 | 6.5e-08 | 1.2e-05 | 3270 | ✅ | with constraints='positive_variance' sp.garch reaches Stata's maximum (alpha = -0.022, log likelihood -4524.62). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `sec3_158_egarch_t` | Fit | 9 | 4.1e-07 | 1.0e-06 | 3270 | ✅ | with its default difference steps Stata's standard errors are up to 4e-3 off (the absolute-value term puts kinks in the likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `sec3_158_arch12` | Fit | 17 | 1.0e-05 | 2.2e-06 | 3270 | ✅ | alpha1 = 0.00026 is near zero and the likelihood hardly pins it down. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 | `sec3_169_euro_q` | Fit | 6 | 2.3e-15 | 0 |  | ✅ |  |
 | `sec3_169_euro_archlm_reg` | EconometricResults | 6 | 1.3e-12 | 1.5e-12 | 3344 | ✅ |  |
 | `sec3_169_euro_archlm` | Fit | 2 | 2.2e-15 | 0 |  | ✅ |  |
@@ -200,7 +200,7 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec5_260_ar2` | EconometricResults | 3 | 1.1e-15 | 5.8e-16 | 162 | ✅ |  |
-| `sec5_277_armax` | Fit | 6 | 4.6e-08 | 1.3e-07 | 71 | ✅ |  |
+| `sec5_277_armax` | Fit | 6 | 4.6e-08 | 3.0e-07 | 71 | ✅ |  |
 | `sec5_277_m2` | EconometricResults | 3 | 2.1e-14 | 1.1e-14 | 70 | ✅ |  |
 | `sec5_277_m3` | EconometricResults | 3 | 6.8e-14 | 5.3e-15 | 70 | ✅ |  |
 | `sec5_277_m4` | EconometricResults | 2 | 1.7e-14 | 1.6e-14 | 70 | ✅ |  |

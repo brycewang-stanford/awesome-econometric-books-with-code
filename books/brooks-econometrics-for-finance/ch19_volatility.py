@@ -67,7 +67,8 @@ def garch_fit(g) -> Fit:
 rjpy = data["rjpy"].to_numpy()
 fits = {}
 for m in ("garch", "egarch", "gjr"):
-    g = sp.garch(rjpy, p=1, q=1, model=m, vce="robust")
+    # ssc="stata": the N/(N-1) factor of Stata's vce(robust)
+    g = sp.garch(rjpy, p=1, q=1, model=m, vce="robust", ssc="stata")
     fits[m] = g
     print(g.summary())
     globals()[f"sec19_2_{m}"] = garch_fit(g)
@@ -87,7 +88,7 @@ for m in ("garch", "egarch", "gjr"):
 # %%
 ins = data.loc[:"2016-08-02", "rjpy"].to_numpy()
 T = len(ins)
-g = sp.garch(ins, p=1, q=1, vce="robust")
+g = sp.garch(ins, p=1, q=1, vce="robust", ssc="stata")
 mu, w, a, b = g.params["mu"], g.params["omega"], g.params["alpha[1]"], g.params["beta[1]"]
 s2 = np.asarray(g.sigma2, float)
 e = rjpy - mu
@@ -112,11 +113,11 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "sec19_2_egarch": "estimates and log likelihood agree (1e-5); the robust standard error of the mean differs "
-                      "by 1% (.00539 against .00533): the EGARCH likelihood has a kink in |z|, which Stata's "
-                      "numerical Hessian steps across (its own robust SE of the mean moves from 0.00533 to 0.00562 "
-                      "when it recomputes the VCE at its final estimates); StatsPAI holds the sign of each shock "
-                      "fixed, and hessian='numeric' gives .00539 too. The OPG matrices agree to 1e-6",
-    "sec19_2_gjr": "estimates agree (1e-5); robust standard errors 4e-4 apart: numerical Hessians of a "
-                   "likelihood with a kink (the threshold term)",
+    f"sec19_2_{m}": f"the likelihood has a kink at a zero shock ({term}). Stata's arch differentiates numerically, with "
+                    "steps of a few hundredths of a standard error that cross the kink, so its default robust "
+                    f"standard errors are {size}. The do-file takes the last Newton steps from Stata's own estimates "
+                    "with smaller difference steps (stata/tsfine.ado: nobracket and depsilon()). sp.garch uses "
+                    "ssc='stata', the N/(N-1) factor of vce(robust)"
+    for m, term, size in [("egarch", "the absolute value of the shock", "up to 1% off and move with the search path"),
+                          ("gjr", "the threshold term", "4e-4 off")]
 }

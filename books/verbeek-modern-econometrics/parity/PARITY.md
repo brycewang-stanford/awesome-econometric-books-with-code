@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**125 ✅ · 1 ⚠️ · 0 ❌**
+**126 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_linear_regression
 
@@ -130,14 +130,14 @@ relative differences over the terms of the example (constant included).
 | `ex8_3_ct` | Fit | 7 | 6.3e-12 | 0 |  | ✅ |  |
 | `ex8_4_c` | Fit | 8 | 2.0e-12 | 0 |  | ✅ |  |
 | `ex8_4_ct` | Fit | 8 | 1.3e-12 | 0 |  | ✅ |  |
-| `ex8_5` | Fit | 3 | 3.7e-08 | 4.7e-08 | 254 | ✅ |  |
+| `ex8_5` | Fit | 3 | 3.7e-08 | 4.8e-08 | 254 | ✅ |  |
 | `ex8_9_r3` | EconometricResults | 2 | 2.9e-15 | 2.8e-15 | 254 | ✅ |  |
 | `ex8_9_r12` | EconometricResults | 2 | 2.4e-15 | 8.4e-16 | 254 | ✅ |  |
 | `ex8_9_r60` | EconometricResults | 2 | 5.3e-16 | 8.7e-16 | 254 | ✅ |  |
 | `ex8_6_arch6` | Fit | 8 | 1.6e-06 | 1.7e-06 | 1866 | ✅ |  |
 | `ex8_6_garch` | Fit | 4 | 4.4e-06 | 4.2e-06 | 1866 | ✅ |  |
 | `ex8_7_garch_t` | Fit | 5 | 8.8e-06 | 3.8e-06 | 1866 | ✅ |  |
-| `ex8_7_egarch` | Fit | 5 | 5.2e-04 | 8.0e-05 | 1866 | ⚠️ | the EGARCH likelihood is flat at its maximum: StatsPAI's log likelihood -2065.1259299 is 7e-7 above Stata's -2065.1259306 (Stata's Newton-Raphson backs up for ever with nrtolerance(1e-7) and stops at 1e-5); estimates differ by up to 5e-4 (relative), standard errors by 9e-5 |
+| `ex8_7_egarch` | Fit | 5 | 1.5e-07 | 1.7e-07 | 1866 | ✅ | the EGARCH likelihood is flat at its maximum: with its default difference steps Stata's arch stops 7e-7 below it in log likelihood, 5e-4 away in the estimates. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 
 ## ch09_multivariate_time_series
 

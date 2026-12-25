@@ -61,11 +61,11 @@ import statspai as sp
 from scipy.stats import norm as normal
 
 PARITY_NOTES = {
-    "ex4_30": "the estimates agree to 4e-5 (ex4_30_b) and the log likelihoods to 2e-9, both sides at the highest of "
-              "several maxima. It has an MA root on the unit circle, where the OPG matrix is nearly singular: the "
-              "standard errors of the constant and the AR terms are within 0.6% of Stata's, those of the MA terms "
-              "and sigma mean nothing on either side (Stata .14, .14, 0 and .05; StatsPAI 1.2 to 2.9, and they "
-              "change with the last digits of the estimates). StatsPAI warns that they are not a guide",
+    "ex4_30": "both sides at the highest of several maxima, which has a moving-average root on the unit circle. The"
+                    " OPG matrix is nearly singular there (its standard errors of the MA terms mean nothing), the "
+                    "observed information is not: vce='oim' on both sides, the kind of standard error that R's arima "
+                    "reports. Stata: arimams.ado finds the maximum from 21 starts (the default start stops at a "
+                    "lower one), tsfine.ado takes the last steps with accurate derivatives",
 }
 
 from tsda_data import series, sim_path
@@ -269,16 +269,17 @@ print(ex4_29.summary())
 # ([`arimams.ado`](stata/arimams.ado)) and reaches −1404.4022.
 # `sp.arima` stops at −1404.4527 by default and reaches −1404.4022 with
 # `n_starts=20`. That point has an MA root on the unit circle, which
-# `boundary="adopt"` accepts (StatsPAI warns). The estimates agree. The
-# standard errors of the MA terms and of $\sigma$ do not: on the boundary
-# the OPG matrix is near singular, and they mean nothing on either side
-# (Stata reports 0 for the third MA term).
+# `boundary="adopt"` accepts (StatsPAI warns). On the boundary the OPG
+# matrix is nearly singular and its standard errors of the MA terms mean
+# nothing (Stata reports 0 for the third), so this example uses the
+# observed information (`vce="oim"`, what R's `arima` reports), which is
+# well behaved there.
 
 # %%
 rng = np.random.default_rng(666)
 x430 = rng.standard_normal(1000)
 save("ex4_30", x=x430)
-fit430 = sp.arima(x430, order=(3, 0, 3), n_starts=20, boundary="adopt")
+fit430 = sp.arima(x430, order=(3, 0, 3), n_starts=20, boundary="adopt", vce="oim")
 ex4_30 = arima_fit(fit430)
 ex4_30_ll = scalars(ll=fit430.log_likelihood)
 p430 = fit430.params

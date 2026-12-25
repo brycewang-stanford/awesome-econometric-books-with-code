@@ -10,9 +10,7 @@ for Chapters 2–8 is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 144 of 145 results identical, 0 within
-1e-2, 1 differs (ARIMA standard errors at an MA unit root, explained
-below).** Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 145 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 The 5th edition of the authors' larger book is ported in
@@ -45,7 +43,7 @@ jj = read("jj")          # Johnson & Johnson quarterly earnings, indexed by R's 
 |---:|---|---|---|:-:|
 | 2 | [Correlation and stationary time series](ch02_correlation.py) | [ipynb](notebooks/ch02_correlation.ipynb) | [do](stata/ch02.do) | 10/10 ✅ |
 | 3 | [Time series regression and EDA](ch03_regression.py) | [ipynb](notebooks/ch03_regression.ipynb) | [do](stata/ch03.do) | 28/28 ✅ |
-| 4 | [ARMA models](ch04_arma.py) | [ipynb](notebooks/ch04_arma.ipynb) | [do](stata/ch04.do) | 23 ✅ · 1 ❌ |
+| 4 | [ARMA models](ch04_arma.py) | [ipynb](notebooks/ch04_arma.ipynb) | [do](stata/ch04.do) | 24/24 ✅ |
 | 5 | [ARIMA models](ch05_arima.py) | [ipynb](notebooks/ch05_arima.ipynb) | [do](stata/ch05.do) | 31/31 ✅ |
 | 6 | [Spectral analysis and filtering](ch06_spectral.py) | [ipynb](notebooks/ch06_spectral.ipynb) | [do](stata/ch06.do) | 11/11 ✅ |
 | 7 | [Spectral estimation](ch07_spectral_estimation.py) | [ipynb](notebooks/ch07_spectral_estimation.ipynb) | [do](stata/ch07.do) | 14/14 ✅ |
@@ -59,16 +57,15 @@ in NumPy with the book's seed numbers and written to CSV; StatsPAI and Stata
 compute from the same draws, so they agree exactly ("✅ given the draw").
 R's generator gives the book's printed numbers, which therefore differ.
 
-What the difference is:
-
-- ❌ `ex4_30`: ARMA(3,3) fitted to white noise (the book's example of
-  overfitting). The likelihood has several maxima; the do-file starts Stata
-  from 21 points ([`arimams.ado`](stata/arimams.ado)) and `sp.arima` runs
-  with `n_starts=20, boundary="adopt"`. Both reach log likelihood −1404.4022
-  and the same estimates (`ex4_30_b` ✅). The maximum has an MA root on the
-  unit circle, where the OPG standard errors are degenerate: those of the
-  MA terms and of σ differ (Stata gives 0 for `ma.L3`) and mean nothing on
-  either side, as StatsPAI warns.
+`ex4_30`, the ARMA(3,3) fitted to white noise (the book's example of
+overfitting), has several maxima. The do-file starts Stata from 21 points
+([`arimams.ado`](stata/arimams.ado)) and `sp.arima` runs with `n_starts=20,
+boundary="adopt"`; both reach log likelihood −1404.4022. This maximum has an
+MA root on the unit circle, where the default OPG standard errors of both
+programs are degenerate (Stata gives 0 for `ma.L3`). Both sides therefore
+report the observed information (`vce(oim)`, `vce="oim"`), which is what R's
+`arima` reports; Stata's comes from smaller difference steps at its own
+maximum ([`tsfine.ado`](stata/tsfine.ado)).
 
 Stata has no command for the ψ- and π-weights, the theoretical ACF/PACF or
 the spectrum of a given ARMA model. The do-files fit `arima` to a dummy

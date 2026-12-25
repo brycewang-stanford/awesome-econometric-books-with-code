@@ -6,7 +6,7 @@ Python itself (NumPy, pandas, flow control, performance). The examples that esti
 from data are re-run here with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 61 of 62 results identical (✅), 1 ⚠️, 0 ❌.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 62 results identical (✅).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -31,13 +31,15 @@ of 103 moment conditions numerically, and the two-step GMM of §31.3 needs tight
 | 19 | [Probability and statistics functions: moments, Pearson, Spearman, Kendall, `linregress`, one-sample Kolmogorov–Smirnov](ch19_statistics.py) | [ipynb](notebooks/ch19_statistics.ipynb) | [do](stata/ch19.do) | 8/8 ✅ |
 | 21 | [statsmodels: OLS, HC0, formulas, a binomial GLM, a seasonal AR](ch21_statsmodels.py) | [ipynb](notebooks/ch21_statsmodels.ipynb) | [do](stata/ch21.do) | 9/9 ✅ |
 | 22 | [Optimization: nonlinear least squares](ch22_optimization.py) | [ipynb](notebooks/ch22_optimization.ipynb) | [do](stata/ch22.do) | 2/2 ✅ |
-| 31 | [Examples: GJR-GARCH, Fama-MacBeth and the J test of the alphas, GMM risk premia](ch31_examples.py) | [ipynb](notebooks/ch31_examples.ipynb) | [do](stata/ch31.do) | 31/32 ✅, 1 ⚠️ |
+| 31 | [Examples: GJR-GARCH, Fama-MacBeth and the J test of the alphas, GMM risk premia](ch31_examples.py) | [ipynb](notebooks/ch31_examples.ipynb) | [do](stata/ch31.do) | 32/32 ✅ |
 
 Chapter numbers are those of the 5th edition. Each script names, at its top, the notes' code it
 follows, the StatsPAI function and the Stata command, and what it leaves out.
 
-The ⚠️ is the GJR-GARCH of §31.1: the likelihood is flat at its maximum, the log likelihoods agree to
-1e-12 and the estimates to about 2e-7, and the robust standard errors to 1.7e-4 (relative).
+The GJR-GARCH of §31.1 has a flat likelihood with kinks: with its default difference steps Stata's
+robust standard errors are up to 1.7e-4 off. The do-file takes the last Newton steps from Stata's own
+estimates with smaller difference steps ([`stata/tsfine.ado`](stata/tsfine.ado)), and `sp.garch` uses
+`ssc="stata"`, Stata's factor N/(N − 1).
 For the seasonal AR of §21.4 the script reports `n_used` (296, Stata's `e(N)`); `n` (309) counts
 the 13 years that only start the seasonal difference as well.
 

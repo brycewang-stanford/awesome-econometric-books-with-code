@@ -9,7 +9,8 @@ pye_use ftse
 generate t = _n
 tsset t
 generate double r = 100 * (AdjClose / L.AdjClose - 1)
-arch r, arch(1) tarch(1) garch(1) vce(robust) technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(200)
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+tsfine arch r, arch(1) tarch(1) garch(1) vce(robust) technique(nr) nrtolerance(1e-7) tolerance(1e-12) ltolerance(1e-14) iterate(200)
 local ll = e(ll)
 local N = e(N)
 * the notes' parametrisation: gamma on negative shocks, alpha = arch + tarch

@@ -75,8 +75,8 @@ PARITY_NOTES = {
                    "(log likelihood -467.8365; ex12_23_g22_ll), but its numerical second derivatives are too rough for "
                    "this ridge: standard errors up to 35% larger. The reference is the same likelihood in R "
                    "(r/ch12.R), its exact score differentiated once",
-    "ex12_30_m2": "same maximum (log likelihood -481.8246452, within 5e-10); alpha1 = -0.00449 is close to "
-                  "zero, so an absolute difference of 5e-7 is 1.1e-4 relative",
+    "ex12_30_m2": "alpha1 = -0.00449 is close to zero. The do-file takes the last Newton steps from Stata's own "
+                    "estimates with smaller difference steps (stata/tsfine.ado)",
     "ex12_35_hk_garch": "Stata's arch finds the same maximum (log likelihood 1044.13033; ex12_35_hk_garch_ll), but its "
                         "standard errors are not reproducible: alpha1 .0954, .0909 after one more Newton-Raphson run "
                         "from its own estimate, .0763 with the series in other units (times 10). The reference is the "

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**127 ✅ · 6 ⚠️ · 0 ❌**
+**133 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_financial_data
 
@@ -29,40 +29,40 @@ relative differences over the terms of the example (constant included).
 | `sec2_3_lb_ibm` | Fit | 2 | 1.4e-16 | 0 |  | ✅ |  |
 | `sec2_3_lb_lnibm` | Fit | 2 | 1.2e-16 | 0 |  | ✅ |  |
 | `sec2_4_gnp_acf` | Fit | 24 | 3.3e-14 | 0 |  | ✅ |  |
-| `sec2_4_gnp_ar3` | Fit | 5 | 8.1e-08 | 2.7e-07 | 252 | ✅ |  |
+| `sec2_4_gnp_ar3` | Fit | 5 | 8.1e-08 | 9.7e-08 | 252 | ✅ |  |
 | `sec2_4_gnp_roots` | Fit | 4 | 1.7e-08 | 0 |  | ✅ |  |
 | `sec2_4_gnp_aic` | Fit | 13 | 6.5e-15 | 0 |  | ✅ |  |
-| `sec2_4_vw_ar3` | Fit | 5 | 9.6e-08 | 1.6e-07 | 996 | ✅ |  |
+| `sec2_4_vw_ar3` | Fit | 5 | 9.6e-08 | 1.1e-07 | 996 | ✅ |  |
 | `sec2_4_vw_ar3_phi0` | scalar | 1 | 8.7e-11 |  |  | ✅ |  |
 | `sec2_4_vw_ar3_lb` | Fit | 2 | 3.0e-10 | 0 |  | ✅ |  |
-| `sec2_4_vw_ar13` | Fit | 4 | 9.6e-08 | 3.1e-07 | 996 | ✅ |  |
+| `sec2_4_vw_ar13` | Fit | 4 | 9.6e-08 | 1.2e-07 | 996 | ✅ |  |
 | `sec2_4_vw_ar13_lb` | Fit | 2 | 1.9e-10 | 0 |  | ✅ |  |
-| `sec2_5_ew_ma9` | Fit | 11 | 7.1e-07 | 2.4e-07 | 996 | ✅ |  |
-| `sec2_5_ew_ma139` | Fit | 5 | 9.7e-08 | 8.5e-08 | 996 | ✅ |  |
+| `sec2_5_ew_ma9` | Fit | 11 | 7.1e-07 | 2.5e-07 | 996 | ✅ |  |
+| `sec2_5_ew_ma139` | Fit | 5 | 9.7e-08 | 8.0e-08 | 996 | ✅ |  |
 | `sec2_5_ew_ma139_lb` | Fit | 2 | 1.7e-07 | 0 |  | ✅ |  |
-| `sec2_5_ew_986` | Fit | 5 | 9.8e-08 | 8.9e-08 | 986 | ✅ |  |
+| `sec2_5_ew_986` | Fit | 5 | 9.8e-08 | 9.4e-08 | 986 | ✅ |  |
 | `sec2_5_ew_forecast` | Fit | 10 | 2.3e-07 | 5.3e-08 |  | ✅ |  |
 | `sec2_6_adf_gdp` | scalar | 1 | 9.0e-14 |  |  | ✅ |  |
 | `sec2_6_adf_sp5_l2` | scalar | 1 | 1.2e-10 |  |  | ✅ |  |
 | `sec2_6_adf_sp5_l15` | scalar | 1 | 3.2e-11 |  |  | ✅ |  |
-| `sec2_6_dsp5_ar2` | Fit | 5 | 1.1e-07 | 1.3e-07 | 14661 | ✅ |  |
-| `sec2_6_vix` | Fit | 2 | 5.8e-08 | 6.6e-08 | 495 | ✅ |  |
+| `sec2_6_dsp5_ar2` | Fit | 5 | 1.1e-07 | 6.1e-07 | 14661 | ✅ |  |
+| `sec2_6_vix` | Fit | 2 | 5.8e-08 | 6.5e-08 | 495 | ✅ |  |
 | `sec2_6_vix_lb` | Fit | 2 | 1.0e-09 | 0 |  | ✅ |  |
 | `sec2_8_ko` | Fit | 3 | 1.4e-07 | 2.8e-07 | 102 | ✅ |  |
 | `sec2_8_ko_lb` | Fit | 2 | 5.4e-07 | 0 |  | ✅ |  |
-| `sec2_8_ko100` | Fit | 3 | 1.3e-07 | 1.9e-07 | 95 | ✅ |  |
+| `sec2_8_ko100` | Fit | 3 | 1.3e-07 | 2.0e-07 | 95 | ✅ |  |
 | `sec2_8_ko_forecast` | Fit | 7 | 7.7e-08 | 9.3e-06 |  | ✅ |  |
 | `sec2_8_ko_earnings` | Fit | 14 | 9.7e-06 | 0 |  | ✅ |  |
 | `sec2_8_jan` | EconometricResults | 2 | 1.7e-14 | 1.5e-14 | 468 | ✅ |  |
-| `sec2_8_dec_sar` | Fit | 5 | 7.8e-07 | 2.4e-03 | 468 | ⚠️ | estimates match; observed-information standard errors from two numerical Hessians differ by about 1e-3 (relative) |
-| `sec2_8_dec_sar_nomean` | Fit | 4 | 4.8e-07 | 2.1e-04 | 468 | ⚠️ | estimates match; observed-information standard errors from two numerical Hessians differ by about 1e-3 (relative) |
+| `sec2_8_dec_sar` | Fit | 5 | 7.8e-07 | 9.9e-07 | 468 | ✅ | the do-file asks arima for vce(oim) with Newton-Raphson and tighter tolerances than its defaults ($tight) |
+| `sec2_8_dec_sar_nomean` | Fit | 4 | 4.8e-07 | 4.7e-06 | 468 | ✅ | the do-file asks arima for vce(oim) with Newton-Raphson and tighter tolerances than its defaults ($tight) |
 | `sec2_9_levels` | EconometricResults | 2 | 1.1e-15 | 6.8e-15 | 2467 | ✅ |  |
 | `sec2_9_changes` | EconometricResults | 1 | 8.4e-16 | 2.6e-15 | 2466 | ✅ |  |
-| `sec2_9_c3_ma1` | Fit | 3 | 2.2e-07 | 6.3e-08 | 2466 | ✅ |  |
+| `sec2_9_c3_ma1` | Fit | 3 | 2.2e-07 | 7.0e-08 | 2466 | ✅ |  |
 | `sec2_9_rsq` | scalar | 1 | 1.1e-12 |  |  | ✅ |  |
 | `sec2_10_gph` | Fit | 4 | 4.4e-15 | 0 |  | ✅ |  |
-| `sec2_11_ar3` | Fit | 5 | 1.5e-07 | 2.3e-07 | 253 | ✅ |  |
-| `sec2_11_sar` | Fit | 7 | 6.3e-06 | 1.5e-05 | 253 | ✅ |  |
+| `sec2_11_ar3` | Fit | 5 | 1.5e-07 | 1.7e-07 | 253 | ✅ |  |
+| `sec2_11_sar` | Fit | 7 | 6.3e-06 | 1.8e-05 | 253 | ✅ |  |
 | `sec2_11_backtest_ar3` | Fit | 2 | 6.2e-10 | 0 |  | ✅ |  |
 | `sec2_11_backtest_sar` | Fit | 2 | 5.9e-08 | 0 |  | ✅ |  |
 
@@ -87,8 +87,8 @@ relative differences over the terms of the example (constant included).
 | `sec4_5_eu_arch11` | Fit | 13 | 8.8e-05 | 1.1e-05 | 2929 | ✅ |  |
 | `sec4_6_garch` | Fit | 4 | 3.7e-06 | 2.8e-06 | 444 | ✅ |  |
 | `sec4_6_garch_t` | Fit | 5 | 1.3e-06 | 3.4e-06 | 444 | ✅ |  |
-| `sec4_6_garch_sstd` | Fit | 6 | 1.5e-06 | 6.6e-07 | 444 | ✅ |  |
-| `sec4_6_sstd_test` | Fit | 2 | 2.6e-06 | 0 |  | ✅ |  |
+| `sec4_6_garch_sstd` | Fit | 6 | 5.0e-11 | 9.5e-09 | 444 | ✅ |  |
+| `sec4_6_sstd_test` | Fit | 2 | 8.9e-09 | 0 |  | ✅ |  |
 | `sec4_6_vols` | Fit | 5 | 2.1e-07 | 0 |  | ✅ |  |
 | `sec4_6_twopass` | Fit | 4 | 7.2e-07 | 1.4e-05 | 444 | ✅ |  |
 | `sec4_6_igarch` | Fit | 2 | 6.1e-08 | 3.0e-09 | 444 | ✅ |  |
@@ -99,33 +99,33 @@ relative differences over the terms of the example (constant included).
 | `sec4_8_egarch_lb` | Fit | 4 | 4.8e-06 | 0 |  | ✅ |  |
 | `sec4_9_gjr` | Fit | 5 | 8.8e-06 | 1.3e-05 | 2929 | ✅ |  |
 | `sec4_9_gjr_lb` | Fit | 4 | 1.2e-06 | 0 |  | ✅ |  |
-| `sec4_10_aparch` | Fit | 6 | 4.6e-06 | 2.5e-05 | 2929 | ✅ |  |
-| `sec4_10_aparch_d2` | Fit | 5 | 1.2e-05 | 7.0e-06 | 2929 | ✅ |  |
-| `sec4_10_ngarch` | Fit | 5 | 2.0e-05 | 3.3e-06 | 2929 | ✅ |  |
+| `sec4_10_aparch` | Fit | 6 | 9.7e-08 | 4.8e-08 | 2929 | ✅ |  |
+| `sec4_10_aparch_d2` | Fit | 5 | 2.0e-07 | 1.0e-07 | 2929 | ✅ |  |
+| `sec4_10_ngarch` | Fit | 5 | 1.2e-11 | 1.1e-08 | 2929 | ✅ |  |
 | `sec4_11_sp_garch` | Fit | 4 | 9.0e-06 | 1.7e-05 | 524 | ✅ |  |
 
 ## ch05_correlation_portfolio
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec5_2_csco` | Fit | 4 | 4.2e-05 | 4.7e-05 | 2515 | ✅ |  |
-| `sec5_2_cat` | Fit | 4 | 6.6e-06 | 3.2e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
-| `sec5_2_xp` | Fit | 4 | 5.3e-06 | 3.2e-05 | 2515 | ✅ |  |
-| `sec5_2_xm` | Fit | 4 | 1.9e-05 | 1.3e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
-| `sec5_2_cor` | Fit | 5 | 1.4e-04 | 0 |  | ⚠️ | built from the GARCH volatilities of CSCO, CAT, their sum and their difference, each fitted on a flat likelihood with the same log likelihood on both sides; their small differences add up to 1.4e-4 (relative) in the correlations |
+| `sec5_2_csco` | Fit | 4 | 1.2e-07 | 2.4e-05 | 2515 | ✅ | a flat likelihood: with its default difference steps Stata's arch is up to 7e-5 off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `sec5_2_cat` | Fit | 4 | 3.0e-07 | 3.1e-05 | 2515 | ✅ | a flat likelihood: with its default difference steps Stata's arch is up to 7e-5 off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `sec5_2_xp` | Fit | 4 | 1.9e-07 | 4.4e-05 | 2515 | ✅ | a flat likelihood: with its default difference steps Stata's arch is up to 7e-5 off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `sec5_2_xm` | Fit | 4 | 2.0e-07 | 2.3e-05 | 2515 | ✅ | a flat likelihood: with its default difference steps Stata's arch is up to 7e-5 off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `sec5_2_cor` | Fit | 5 | 2.0e-06 | 0 |  | ✅ | built from the GARCH volatilities of CSCO, CAT, their sum and their difference (Stata's: see sec5_2_csco); 1.4e-4 off with Stata's default difference steps |
 | `sec5_3_xp` | Fit | 4 | 4.7e-06 | 2.1e-05 | 2515 | ✅ |  |
-| `sec5_3_xm` | Fit | 4 | 9.3e-06 | 8.2e-05 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
-| `sec5_3_sp5` | Fit | 4 | 2.5e-05 | 8.4e-06 | 2515 | ✅ | same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the estimates differ by up to 3e-5 (relative) and the numerical-Hessian standard errors by up to 9e-3 |
+| `sec5_3_xm` | Fit | 4 | 9.3e-06 | 8.2e-05 | 2515 | ✅ |  |
+| `sec5_3_sp5` | Fit | 4 | 2.5e-05 | 8.4e-06 | 2515 | ✅ |  |
 | `sec5_3_beta` | Fit | 4 | 5.4e-06 | 0 |  | ✅ |  |
 | `sec5_3_capm` | EconometricResults | 2 | 5.2e-14 | 9.8e-14 | 2515 | ✅ |  |
-| `sec5_4_sar` | Fit | 7 | 1.2e-07 | 1.1e-06 | 716 | ✅ |  |
-| `sec5_4_sar_nomean` | Fit | 6 | 1.2e-07 | 3.9e-06 | 716 | ✅ |  |
-| `sec5_4_sar_only` | Fit | 3 | 7.8e-08 | 3.3e-07 | 716 | ✅ |  |
+| `sec5_4_sar` | Fit | 7 | 1.2e-07 | 1.5e-07 | 716 | ✅ |  |
+| `sec5_4_sar_nomean` | Fit | 6 | 1.2e-07 | 1.4e-07 | 716 | ✅ |  |
+| `sec5_4_sar_only` | Fit | 3 | 7.8e-08 | 8.2e-08 | 716 | ✅ |  |
 | `sec5_4_ar3_garch` | Fit | 6 | 4.5e-06 | 2.7e-06 | 706 | ✅ |  |
 | `sec5_4_ar3_garch_t` | Fit | 7 | 1.2e-05 | 3.4e-06 | 706 | ✅ |  |
-| `sec5_4_ar1_garch_sstd` | Fit | 6 | 1.0e-05 | 1.8e-03 | 706 | ⚠️ | same log likelihood as the Mata maximisation (to 1e-12); estimates agree to 1e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), differ by up to 7e-4 |
+| `sec5_4_ar1_garch_sstd` | Fit | 6 | 5.7e-10 | 8.7e-09 | 706 | ✅ | Stata has no skewed t: the reference is the same likelihood in Mata, its last Newton steps and its Hessian from extrapolated central differences with every shock held on its side of zero, where the second derivative of the density jumps (stata/tsml.do); optimize() alone gives standard errors 1e-3 off |
 | `sec5_4_backtest` | Fit | 4 | 1.7e-10 | 0 |  | ✅ |  |
-| `sec5_4_backtest_sstd` | Fit | 4 | 2.4e-08 | 0 |  | ✅ |  |
+| `sec5_4_backtest_sstd` | Fit | 4 | 1.3e-09 | 0 |  | ✅ |  |
 
 ## ch06_high_frequency
 
@@ -137,11 +137,11 @@ relative differences over the terms of the example (constant included).
 | `sec6_7_geosize_pos` | EconometricResults | 2 | 7.6e-09 | 2.6e-08 | 6610 | ✅ |  |
 | `sec6_7_geosize_neg` | EconometricResults | 2 | 1.4e-08 | 3.5e-08 | 6599 | ✅ |  |
 | `sec6_8_duration` | EconometricResults | 3 | 3.5e-15 | 2.3e-15 | 37674 | ✅ |  |
-| `sec6_8_acd_exp` | Fit | 3 | 2.6e-05 | 1.0e-04 | 37674 | ⚠️ | same log likelihood as the Mata maximisation (to 1e-12 relative); on 37,674 durations the surface is flat near the maximum, so the estimates differ by up to 3e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), by up to 4e-3: numerical Hessians of this likelihood move by 1-2% with the difference step |
-| `sec6_8_acd_weibull` | Fit | 4 | 2.2e-05 | 2.9e-05 | 37674 | ✅ | same log likelihood as the Mata maximisation (to 1e-12 relative); on 37,674 durations the surface is flat near the maximum, so the estimates differ by up to 3e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), by up to 4e-3: numerical Hessians of this likelihood move by 1-2% with the difference step |
-| `sec6_8_acd12_weibull` | Fit | 5 | 1.9e-05 | 2.3e-03 | 37674 | ⚠️ | same log likelihood as the Mata maximisation (to 1e-12 relative); on 37,674 durations the surface is flat near the maximum, so the estimates differ by up to 3e-5 (relative) and the standard errors, from two numerical Hessians (StatsPAI's and Mata's optimize), by up to 4e-3: numerical Hessians of this likelihood move by 1-2% with the difference step |
-| `sec6_8_acd_sub` | Fit | 4 | 1.4e-05 | 7.4e-06 | 1200 | ✅ |  |
-| `sec6_8_acd_sub_lb` | Fit | 4 | 4.5e-06 | 0 |  | ✅ |  |
+| `sec6_8_acd_exp` | Fit | 3 | 8.8e-11 | 1.5e-07 | 37674 | ✅ | Stata has no ACD command: the reference is the same likelihood in Mata, its last Newton steps and its Hessian from extrapolated central differences (stata/tsml.do); optimize() alone gives standard errors up to 4e-3 off |
+| `sec6_8_acd_weibull` | Fit | 4 | 5.8e-11 | 2.5e-07 | 37674 | ✅ | Stata has no ACD command: the reference is the same likelihood in Mata, its last Newton steps and its Hessian from extrapolated central differences (stata/tsml.do); optimize() alone gives standard errors up to 4e-3 off |
+| `sec6_8_acd12_weibull` | Fit | 5 | 3.1e-10 | 5.1e-07 | 37674 | ✅ | Stata has no ACD command: the reference is the same likelihood in Mata, its last Newton steps and its Hessian from extrapolated central differences (stata/tsml.do); optimize() alone gives standard errors up to 4e-3 off |
+| `sec6_8_acd_sub` | Fit | 4 | 3.4e-11 | 6.9e-09 | 1200 | ✅ | Stata has no ACD command: the reference is the same likelihood in Mata, its last Newton steps and its Hessian from extrapolated central differences (stata/tsml.do); optimize() alone gives standard errors up to 4e-3 off |
+| `sec6_8_acd_sub_lb` | Fit | 4 | 1.1e-11 | 0 |  | ✅ |  |
 
 ## ch07_risk
 

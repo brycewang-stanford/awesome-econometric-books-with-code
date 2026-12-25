@@ -95,7 +95,10 @@ forvalues j = 1/24 {
 }
 
 * 6.4 basic structural model, StructTS(log(UKDriverDeaths)) (same data) ------
-ucm dd, model(lltrend) seasonal(12)
+* the slope and seasonal variances are zero at the maximum (ucm allows no
+* constraint to zero); tighter tolerances than the default, which stops at
+* 171.7018190 with a level variance 1.3e-4 off
+ucm dd, model(lltrend) seasonal(12) nrtolerance(1e-9) tolerance(1e-12) ltolerance(1e-14)
 pnum sec6_4_structts ll e(ll) var_level el(e(b),1,1) var_irregular el(e(b),1,4)
 
 * 6.2 seasonal ARIMA ----------------------------------------------------------
@@ -139,6 +142,11 @@ foreach Q in 0 1 {
                         * the default optimiser stops: BFGS, more iterations
                         quietly arima DS4.lnd if est, `spec' noconstant technique(bfgs) iterate(2000)
                         display "p`p'q`q'P`P'Q`Q': BFGS, converged = " e(converged)
+                    }
+                    if `p' == 2 & `q' == 2 {
+                        * several local maxima: also from 30 random points (arimams.ado)
+                        arimams DS4.lnd if est, spec(`spec' noconstant) starts(30) ///
+                            fit(ltolerance(1e-12) iterate(300))
                     }
                     local ll = e(ll)
                 }
