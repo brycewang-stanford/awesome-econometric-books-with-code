@@ -1,8 +1,8 @@
 # Porting plan: van der Laan, Coyle, Hejazi, Malenica, Phillips and Hubbard, *Targeted Learning in R* (tlverse handbook)
 
 Status: **done** (2026-12-08). 8 chapter scripts (ch03, ch05–ch11) and their do-files, 24
-results (25 since 2026-12-25): 24 ✅, 0 ⚠️, 1 ❌ (`ex5_5_m2`: a seasonal ARIMA whose likelihood has several
-local maxima; on one window Stata's fit is not stationary), no 🎲. See [`README.md`](README.md) and
+results (26 since 2026-12-25): 25 ✅, 1 🎯 (`ex5_5_m2_f1`: one window of a seasonal ARIMA whose
+likelihood has no maximum inside the stationary region), no 🎲. See [`README.md`](README.md) and
 [`parity/PARITY.md`](parity/PARITY.md). Deviations from the plan below:
 
 - Fewer, larger examples than planned (24 against about 45): each `Fit`/`scalars` id holds

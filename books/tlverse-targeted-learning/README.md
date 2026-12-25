@@ -10,9 +10,9 @@ chapter by chapter, is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 24 of 25 results identical, 0 within 1e-2, 1 differs
-(the cross-validated MSE of an ARIMA(5,1,1)(0,1,1)₁₂, in one of its nine
-folds, where Stata's fit is not stationary).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): 25 of 26 results identical; the other one (🎯, one of nine
+folds of the cross-validated MSE of an ARIMA(5,1,1)(0,1,1)₁₂) has no unique solution, and its log
+likelihoods agree.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **What is compared.** The book's estimators are Super Learner ensembles and
 TMLE (sl3, tmle3, tmle3mopttx, tmle3shift, tmle3mediate). Their folds and
@@ -44,7 +44,7 @@ the same rows from `<cache>/stata/` (`$TLV_CACHE` overrides the cache).
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 3 | [The WASH Benefits data](ch03_data.py) | [ipynb](notebooks/ch03_data.ipynb) | [do](stata/ch03.do) | 2/2 ✅ |
-| 5 | [Cross-validation (origami)](ch05_origami.py) | [ipynb](notebooks/ch05_origami.ipynb) | [do](stata/ch05.do) | 6 ✅ · 1 ❌ |
+| 5 | [Cross-validation (origami)](ch05_origami.py) | [ipynb](notebooks/ch05_origami.ipynb) | [do](stata/ch05.do) | 7 ✅ · 1 🎯 |
 | 6 | [Super Learning (sl3)](ch06_sl3.py) | [ipynb](notebooks/ch06_sl3.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
 | 7 | [TMLE for the ATE (tmle3)](ch07_tmle3.py) | [ipynb](notebooks/ch07_tmle3.ipynb) | [do](stata/ch07.do) | 5/5 ✅ |
 | 8 | [Optimal individualized treatment rules (tmle3mopttx)](ch08_mopttx.py) | [ipynb](notebooks/ch08_mopttx.ipynb) | [do](stata/ch08.do) | 1/1 ✅ |
@@ -78,20 +78,23 @@ What each chapter checks:
 - **11**: Kaplan–Meier survival of each arm at t = 1…10 with Greenwood
   standard errors.
 
-What the difference is:
+The one row that is not compared as it is:
 
-- ❌ `ex5_5_m2`: the ARIMA(5,1,1)(0,1,1)₁₂ likelihood has several local
-  maxima on these short windows, and Stata's `arima` from its own start
-  stops at a lower one in seven of the nine folds. The do-file therefore
-  also starts it from 20 random points ([`arimams.ado`](stata/arimams.ado)),
-  and `sp.arima(boundary="adopt")` accepts a maximum with an MA root on
-  the unit circle, as Stata does. Folds 2–9 then agree. Fold 1 has 23
-  observations for 8 parameters and a likelihood that is flat up to the
-  edge of the stationary region: `sp.arima` stops on the edge (log
-  likelihood 58.010157), Stata, which does not impose stationarity, just
-  outside it (58.010129), and the forecast MSE is 192.6 against 184.3. The
-  log likelihoods are compared in `ex5_5_m2_ll` ✅, and the
-  ARIMA(0,1,1)(0,1,1)₁₂ model (`ex5_5`) matches on every fold.
+- 🎯 `ex5_5_m2_f1`: fold 1 of the ARIMA(5,1,1)(0,1,1)₁₂ has 23 observations
+  for 8 parameters, and its likelihood has no maximum inside the stationary
+  region. It rises towards the edge, where R's `arima` from many starts
+  gives forecast MSEs between 137 and 169 at log likelihoods within 6e-4 of
+  each other. `sp.arima` stops on the edge (log likelihood 58.010157, MSE
+  192.6), Stata, which does not impose stationarity, just outside it
+  (58.010129, 184.3). The log likelihoods are compared (`ex5_5_m2_ll` ✅),
+  the MSE of this fold and the mean over the folds are not.
+
+The likelihood has several local maxima on the other windows too, and
+Stata's `arima` from its own start stops at a lower one in seven of the nine
+folds. The do-file therefore also starts it from 20 random points
+([`arimams.ado`](stata/arimams.ado)), and `sp.arima(boundary="adopt")`
+accepts a maximum with an MA root on the unit circle, as Stata does. Folds
+2–9 then agree (`ex5_5_m2` ✅).
 
 ## Where the StatsPAI code needed care
 

@@ -55,6 +55,8 @@ from tlfit import ch05_sample, scalars
 PARITY_NOTES = {
     "ex5_5_m2": "folds 2-9 of the ARIMA(5,1,1)(0,1,1)12, both sides at the highest maximum (Stata from 21 starts, "
     "sp.arima with boundary='adopt')",
+    "ex5_5_m2_ll": "both sides at the highest of several maxima: Stata's arima from 21 starts (stata/arimams.ado); from its "
+    "own start alone it stops at a lower one in seven of the nine folds",
     "ex5_5_m2_f1": "fold 1 of the ARIMA(5,1,1)(0,1,1)12 (23 observations after differencing, 8 parameters) and the mean "
     "over the folds, which contains it. The likelihood rises, almost flat, up to the edge of the stationary region and "
     "has no maximum inside it: the forecasts depend on where a program stops. sp.arima stops on the edge (log likelihood "
