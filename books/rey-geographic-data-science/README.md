@@ -10,9 +10,8 @@ statistics are redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 40 of 42 results identical; 1 more is a permutation
-p-value within Monte Carlo error, and 1 differs by a documented convention
-(the local Moran scale, 3e-3).**
+**Parity with Stata (StatsPAI 1.63.0): 41 of 42 results identical; the other one is a permutation
+p-value within Monte Carlo error.**
 Compared: spatial lags, join counts, Moran's I and its moments, Geary's C,
 Getis–Ord G, local Moran and local G statistics, Gini and Theil indices,
 the Theil decomposition and the spatial Gini, Moran's I of regression residuals and the LM tests,
@@ -64,7 +63,7 @@ local statistics, LM tests, inequality indices), in
 |---:|---|---|---|---|:-:|
 | 4 | [Spatial weights](ch04_spatial_weights.py) | contiguity on a grid, San Diego tracts (queen, rook, kNN, kernel, distance band, union), Mexican states; Stata builds its own queen and rook matrices from the shapefile | [ipynb](notebooks/ch04_spatial_weights.ipynb) | [do](stata/ch04.do) | 3/3 ✅ |
 | 6 | [Global spatial autocorrelation](ch06_spatial_autocorrelation.py) | Brexit vote: spatial lag, join counts, Moran plot, Moran's I, residual Moran test, Geary's C, Getis–Ord G | [ipynb](notebooks/ch06_spatial_autocorrelation.ipynb) | [do](stata/ch06.do) | 8/9 ✅ · 1 🎲 |
-| 7 | [Local spatial autocorrelation](ch07_local_autocorrelation.py) | LISA, cluster labels, local G and G* | [ipynb](notebooks/ch07_local_autocorrelation.ipynb) | [do](stata/ch07.do) | 2/3 ✅ · 1 ⚠️ |
+| 7 | [Local spatial autocorrelation](ch07_local_autocorrelation.py) | LISA, cluster labels, local G and G* | [ipynb](notebooks/ch07_local_autocorrelation.ipynb) | [do](stata/ch07.do) | 3/3 ✅ |
 | 8 | [Point pattern analysis](ch08_point_pattern_analysis.py) | Tokyo photographs: centrography, quadrat test, G function | [ipynb](notebooks/ch08_point_pattern_analysis.ipynb) | — | run only |
 | 9 | [Spatial inequality dynamics](ch09_spatial_inequality.py) | US county incomes 1969–2017: Gini, Theil, Moran's I by year, Theil between and within regions, spatial Gini | [ipynb](notebooks/ch09_spatial_inequality.ipynb) | [do](stata/ch09.do) | 6/6 ✅ |
 | 10 | [Clustering and regionalization](ch10_clustering_and_regionalization.py) | Moran's I of the clustering variables; k-means and Ward clusters (run only) | [ipynb](notebooks/ch10_clustering_and_regionalization.ipynb) | [do](stata/ch10.do) | 1/1 ✅ |
@@ -80,9 +79,9 @@ H3 areal interpolation needs `tobler`.
 
 ## What differs, and why
 
-* **Local Moran scale (Ch. 7, 1 ⚠️).** `sp.moran_local` divides by
+* **Local Moran scale (Ch. 7).** `sp.moran_local` divides by
   $\sum z^2/n$ (Anselin 1995, spdep); the book's esda and the Stata
-  reference divide by $\sum z^2/(n-1)$, a factor (n − 1)/n = 0.99737.
+  reference divide by $\sum z^2/(n-1)$, which is `ddof=1`.
 * **Options that StatsPAI 1.48.0 needs to match the book.**
   `sp.sem_gmm(robust="het", method="gs2sls")` (Arraiz et al. 2010, as
   `spreg.GM_Error_Het` and `spregress, gs2sls heteroskedastic`),

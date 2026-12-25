@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**40 ✅ · 1 ⚠️ · 0 ❌ · 1 🎲**
+**41 ✅ · 0 ⚠️ · 0 ❌ · 1 🎲**
 
 ## ch04_spatial_weights
 
@@ -33,7 +33,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec7_3_lisa` | Fit | 7 | 2.6e-03 | 0 |  | ⚠️ | convention: sp.moran_local divides by sum(z^2)/n (Anselin 1995, spdep); the book's esda and the Stata reference by sum(z^2)/(n-1), a factor (n-1)/n = 0.99737 |
+| `sec7_3_lisa` | Fit | 7 | 2.1e-16 | 0 |  | ✅ | StatsPAI option: ddof=1 divides by sum(z^2)/(n-1), as the book's esda and the Stata reference; the default divides by sum(z^2)/n (Anselin 1995, spdep), and its values are (n-1)/n = 0.99737 times these |
 | `sec7_4_gi` | Fit | 7 | 3.9e-14 | 0 |  | ✅ |  |
 | `sec7_4_gi_star` | Fit | 7 | 4.1e-15 | 0 |  | ✅ |  |
 
