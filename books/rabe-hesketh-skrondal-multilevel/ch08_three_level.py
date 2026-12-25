@@ -141,8 +141,9 @@ sec8_13_rc2 = fx(m3, X)
 sec8_13_rc2_ll = scalars(ll=m3.log_likelihood)
 
 
+PARITY_REF = {"sec8_13_rc_vc": "r"}  # r/ch08.R
 PARITY_NOTES = {
-    "sec8_13_rc_vc": "the child-level covariance of intercept and slope is close to zero (-0.0039236 vs "
-                     "-0.0039224; correlation -0.003), so an absolute difference of 1.2e-6 is 3e-4 relative; "
-                     "the other components agree to 1e-5",
+    "sec8_13_rc_vc": "compared with R (lme4, run to the maximum): the intercept-slope covariance is close to zero, "
+                     "-0.0039240 in StatsPAI and lme4 and -0.0039224 in Stata, whose mixed stops short on this "
+                     "flat likelihood, also with tighter tolerances",
 }

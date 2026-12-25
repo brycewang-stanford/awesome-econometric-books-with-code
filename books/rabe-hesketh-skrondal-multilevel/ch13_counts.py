@@ -25,7 +25,7 @@
 # | Stata | StatsPAI |
 # |---|---|
 # | `poisson ..., vce(cluster id)` | `sp.poisson(..., cluster="id")` |
-# | `xtpoisson ..., normal` / `mepoisson ..., intpoints(12)` | `sp.mepoisson(df, y, X, "id", nAGQ=12)` |
+# | `xtpoisson ..., normal` / `mepoisson ..., intpoints(12)` | `sp.mepoisson(df, y, X, "id", nAGQ=12, intmethod="mvaghermite")` |
 # | `mepoisson ... \|\| id: reform, cov(un) intmethod(laplace)` | `sp.mepoisson(..., x_random=["reform"])` |
 # | `nbreg ..., dispersion(mean)` / `(constant)` | `sp.nbreg(..., dispersion="mean")` / `"constant"` |
 # | `glm ..., family(poisson) scale(x2)` | `sp.glm(..., family="poisson", scale="x2")` |
@@ -60,7 +60,7 @@ f = "numvisit ~ " + " + ".join(X)
 
 # %%
 sec13_4_poisson_cluster = fx(sp.poisson(f, data=df, cluster="id"), X)
-m = sp.mepoisson(df, "numvisit", X, "id", nAGQ=12)
+m = sp.mepoisson(df, "numvisit", X, "id", nAGQ=12, intmethod="mvaghermite")  # Stata's quadrature rule
 print(m.summary())
 sec13_5_xtpoisson = fx(m, X)
 sec13_5_xtpoisson_ll = scalars(ll=m.log_likelihood)
@@ -116,6 +116,8 @@ fit = sp.gee(f, df, id="id", family="poisson", corstr="exchangeable", tol=1e-12,
              ssc="stata")
 sec13_9_gee = fx(fit, X)
 
-PARITY_NOTES = {
-    "sec13_5_mepoisson_var": "variance identical to 1e-5; its SE differs by 1.8e-4 (numerical Hessian)",
-}
+# %%
+_RULE = ("intmethod='mvaghermite', the quadrature rule of Stata's mepoisson; with the default rule the standard error of the "
+         "variance is 1.8e-4 (relative) away. Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12), which "
+         "moves nothing by more than 1e-7")
+PARITY_NOTES = {"sec13_5_mepoisson": _RULE, "sec13_5_mepoisson_var": _RULE}

@@ -43,7 +43,8 @@ nlcom (_b[/var(_cons[patient])])
 pmg sec10_6_melogit_mcag_var
 pnum sec10_6_melogit_mcag_ll ll e(ll)
 * 10.10.2 Laplace approximation
-melogit outcome treatment month trt_month || patient:, intmethod(laplace)
+* (tighter than the default stopping rule, which leaves the estimates 5e-5 short)
+melogit outcome treatment month trt_month || patient:, intmethod(laplace) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex sec10_10_laplace
 nlcom (_b[/var(_cons[patient])])
 pmg sec10_10_laplace_var

@@ -36,7 +36,8 @@ drop if year>dur
 generate yy = 0
 replace yy = 1 if year==dur & event1==1
 replace yy = 2 if year==dur & event2==1
-mlogit yy ib6.year undgrad i.phdmed phdprest art cit prest1, baseoutcome(0)
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+mlogit yy ib6.year undgrad i.phdmed phdprest art cit prest1, baseoutcome(0) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex sec14_2_mlogit_1, eq(1)
 * no one changed jobs in year 1: that coefficient of equation 2 has no finite estimate
 * (this run stops at -16.1, s.e. 590), so every other one is exported
@@ -71,7 +72,8 @@ cloglog y ibn.interval mage mage2 border i.prevbirth i.pdead comp12 comp24e comp
 pex sec14_6_cloglog_cov
 
 * 14.7 Random-intercept cloglog (a constant in place of the first interval dummy)
-mecloglog y i.interval mage mage2 border i.prevbirth i.pdead comp12 comp24e comp24l || momid:
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+mecloglog y i.interval mage mage2 border i.prevbirth i.pdead comp12 comp24e comp24l || momid:, tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex sec14_7_mecloglog
 pnum sec14_7_mecloglog_ll ll e(ll)
 nlcom (_b[/var(_cons[momid])])

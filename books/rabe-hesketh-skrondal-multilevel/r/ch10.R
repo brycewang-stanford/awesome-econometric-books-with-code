@@ -1,8 +1,8 @@
 # R reference for ch10_binary_responses.py: the toenail random-intercept logits
-# fitted with the mode-curvature quadrature (30 points) and with the Laplace
-# approximation, in lme4::glmer, whose rule is the same. Stata's
+# fitted with the mode-curvature quadrature (30 points) in lme4::glmer, whose
+# rule is the same. Stata's
 # melogit, intmethod(mcaghermite) keeps the nodes fixed within each Newton step
-# and stops short of the maximum: log likelihood -625.397133, here -625.397094.
+# and stops short of the maximum, also with tighter tolerances: log likelihood -625.397133, here -625.397094.
 # Run from this folder after `python ../rh_data.py`:  Rscript ch10.R
 source("tight_lmer.R")
 cache <- Sys.getenv("MLMUS4_CACHE", file.path(Sys.getenv("HOME"), ".cache", "mlmus4"))
@@ -21,7 +21,7 @@ fit <- function(k) {
   list(b = p[c(3:5, 2)], se = se[c(3:5, 2)], var = p[1]^2, se_var = 2 * p[1] * se[1], n = nobs(m))
 }
 rows <- NULL
-for (s in list(list("sec10_6_melogit_mcag", 30), list("sec10_10_laplace", 1))) {
+for (s in list(list("sec10_6_melogit_mcag", 30))) {
   f <- fit(s[[2]])
   rows <- rbind(rows,
     data.frame(id = s[[1]], term = c("treatment", "month", "trt_month", "_cons", "_N"),

@@ -120,16 +120,17 @@ fit = sp.gee("outcome ~ treatment + month + trt_month", df, id="patient", family
 print(fit.summary())
 sec10_13_gee = fx(fit, T)
 
-# Stata's intmethod(mcaghermite) and its Laplace fit stop short of the maximum; R does not
-PARITY_REF = {"sec10_6_melogit_mcag": "r", "sec10_6_melogit_mcag_var": "r",
-              "sec10_10_laplace": "r", "sec10_10_laplace_var": "r"}  # r/ch10.R
+# Stata's intmethod(mcaghermite) stops short of the maximum, also with tighter tolerances; R does not
+PARITY_REF = {"sec10_6_melogit_mcag": "r", "sec10_6_melogit_mcag_var": "r"}  # r/ch10.R
 _mcag = ("compared with R (lme4::glmer, nAGQ = 30: the same quadrature rule), log likelihood -625.397094 in both. "
          "Stata keeps the nodes fixed within each Newton step and stops at -625.397133, also with tighter "
          "tolerances: its var(_cons) is 16.055 instead of 16.065 and its coefficients are up to 2.8e-3 (relative) "
          "away. The book's own fit, with Stata's default quadrature, is sec10_6_melogit")
-_lap = ("compared with R (lme4::glmer, Laplace), log likelihood -627.8089365 in both; Stata's estimates stop 5e-5 "
-        "(relative) away, its standard errors 1.6e-4")
+_lap = ("Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the estimates "
+        "stop 5e-5 (relative) short: treatment -0.307010 instead of -0.307018, var(_cons) 20.8922 instead of 20.8933")
 PARITY_NOTES = {
+    "sec10_5_logit_cluster": "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default "
+                             "rule the treatment coefficient is -0.00058174 instead of -0.00058166",
     "sec10_6_melogit_mcag": _mcag, "sec10_6_melogit_mcag_var": _mcag,
     "sec10_10_laplace": _lap, "sec10_10_laplace_var": _lap,
 }

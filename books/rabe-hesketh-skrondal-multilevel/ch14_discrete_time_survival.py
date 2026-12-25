@@ -173,8 +173,11 @@ sec14_7_mecloglog = fx(me, X)
 sec14_7_mecloglog_var = mevar(me)
 sec14_7_mecloglog_ll = scalars(ll=me.log_likelihood)
 
-PARITY_NOTES = {"sec14_2_mlogit_1": "the coefficient of cit is -0.00006; the difference is 3e-8 in absolute terms",
-                "sec14_2_mlogit_2": "without the year-1 coefficient, which is not identified: no one changed jobs in "
-                                    "year 1, so it goes to minus infinity",
-                "sec14_7_mecloglog": "the same maximum (log likelihood -1782.7021); the likelihood is flat in the small "
-                                     "frailty variance, and the coefficients stop 1e-4 apart"}
+_TIGHT = "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule "
+PARITY_NOTES = {
+    "sec14_2_mlogit_1": _TIGHT + "phdprest is -0.00189551 instead of -0.00189627",
+    "sec14_2_mlogit_2": "without the year-1 coefficient, which is not identified: no one changed jobs in year 1, so it "
+                        "goes to minus infinity. " + _TIGHT + "10.year is 0.215952 instead of 0.215906",
+    "sec14_7_mecloglog": _TIGHT + "1.pdead is -0.0526504 instead of -0.0526530",
+    "sec14_7_mecloglog_var": _TIGHT + "the variance is 0.187841 instead of 0.187846",
+}
