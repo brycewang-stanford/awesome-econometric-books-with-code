@@ -54,14 +54,16 @@ print(f"IV estimate: {ex16_1_iv:.4f}")
 #
 # ```stata
 # ivregress 2sls wt82_71 (qsmk = highprice)
-# gen hspi = wt82_71 - 2.396*qsmk
+# gen psi = 2.396
+# gen hspi = wt82_71 - psi*qsmk
 # logit highprice hspi
 # ```
 
 # %%
 ex16_2_iv = sp.iv("wt82_71 ~ (qsmk ~ highprice)", data=d, small=False)
 print(ex16_2_iv.summary())
-d["hspi"] = (d.wt82_71 - 2.396 * d.qsmk).astype("float32").astype(float)
+psi = float(np.float32(2.396))                       # gen psi = 2.396 stores a float
+d["hspi"] = (d.wt82_71 - psi * d.qsmk).astype("float32").astype(float)
 ex16_3_logit = sp.logit("highprice ~ hspi", data=d)
 
 # %% [markdown]
@@ -88,7 +90,6 @@ ex16_5_iv = pick(iv5, order)
 
 # %%
 PARITY_NOTES = {
-    "ex16_3_logit": "at psi = 2.396 the coefficient of H(psi) is essentially zero (that is why the value "
-                    "was chosen): 2.75e-07 in both, equal to 3 digits of a number at the convergence "
-                    "tolerance; constant and standard errors are identical",
+    "ex16_3_logit": "data storage: psi = 2.396 is rounded to a float, as `gen psi = 2.396` does. The coefficient of "
+                    "H(psi) is nearly zero there (2.75e-7), and with psi in double precision it changes in the third digit",
 }

@@ -31,7 +31,7 @@
 # | `lagsarlm`, `type="mixed"`, `impacts` | `sp.sar`, `sp.sdm`, `sp.impacts` | `spregress, ml dvarlag() ivarlag()`, `estat impact` |
 # | `errorsarlm(etype="emixed")` | `sp.sdem` | `spregress, ml errorlag() ivarlag()` |
 # | — (Stata's OIM standard errors) | `sp.sem` / `sp.sar` / `sp.sdm` with `vce="oim"` | `spregress, ml` |
-# | `sphet::spreg(model="lag"/"error")` | `sp.sar_gmm(w_lags=2)`, `sp.sem_gmm` (and `sig2n_k=False`, `method="gs2sls"` for Stata's conventions) | `spregress, gs2sls` |
+# | `sphet::spreg(model="lag"/"error")` | `sp.sar_gmm(w_lags=2)`, `sp.sem_gmm(method="sphet")` (and `sig2n_k=False`, `method="gs2sls"` for Stata's conventions) | `spregress, gs2sls` |
 # | `glm(family=poisson)` with offset | `sp.glm(family="poisson", offset=)` | `glm, family(poisson) offset()` |
 #
 # **The book's numbers.** The data, the neighbour list and every
@@ -466,13 +466,13 @@ ex9_25_emixed_lambda = spatial(nyerr1, "lambda")
 # Generalised moments: the GM/2SLS lag model with instruments X, WX and
 # W²X (`sphet::spreg(model="lag", het=FALSE)`; Stata `gs2sls dvarlag()`
 # with its default `impower(2)`) and the GM error model
-# (`spreg(model="error", het=FALSE)`). For the error model `sp.sem_gmm` is by
-# default the Kelejian–Prucha (1999) estimator, `spatialreg::GMerrorsar` in
-# R (λ = 0.1939); the book's `spreg` weights the moments and gives
-# λ = 0.2162, Stata's `gs2sls` a third variant, 0.2200. Each is followed by the
-# version with Stata's conventions: `sig2n_k=False` divides σ² by n, as
-# `gs2sls` does, and `method="gs2sls"` is the Drukker–Prucha–Raciborski
-# estimator of `spregress, gs2sls errorlag()`.
+# (`spreg(model="error", het=FALSE)`), which `sp.sem_gmm(method="sphet")`
+# reproduces (λ = 0.2162). These two are compared with R (`r/ch09.R`). Each
+# is followed by the version with Stata's conventions: `sig2n_k=False`
+# divides σ² by n, as `gs2sls` does, and `method="gs2sls"` is the
+# Drukker–Prucha–Raciborski estimator of `spregress, gs2sls errorlag()`
+# (λ = 0.2200). The default of `sp.sem_gmm` is the Kelejian–Prucha (1999)
+# estimator, `spatialreg::GMerrorsar` in R (λ = 0.1939).
 
 # %%
 nyGMlag = sp.sar_gmm(Wm, data=NY8, formula=f, row_normalize=False, w_lags=2)
@@ -484,14 +484,17 @@ ex9_26_gmlag_n = sub(nyGMlag_n, coef, nobs=n)
 ex9_26_gmlag_n_rho = spatial(nyGMlag_n, "rho")
 
 # %%
-nyGMerr = sp.sem_gmm(Wm, data=NY8, formula=f, row_normalize=False)
+nyGMerr = sp.sem_gmm(Wm, data=NY8, formula=f, row_normalize=False, method="sphet")
 nyGMerr.summary()
 ex9_27_gmerr = sub(nyGMerr, coef, nobs=n)
-ex9_27_gmerr_lambda = nums(spatial=nyGMerr.params["lambda"])
+ex9_27_gmerr_lambda = spatial(nyGMerr, "lambda")
 nyGMerr_gs = sp.sem_gmm(Wm, data=NY8, formula=f, row_normalize=False, method="gs2sls")
 nyGMerr_gs.summary()
 ex9_27_gs2sls = sub(nyGMerr_gs, coef, nobs=n)
 ex9_27_gs2sls_lambda = spatial(nyGMerr_gs, "lambda")
+nyGMerr_kp = sp.sem_gmm(Wm, data=NY8, formula=f, row_normalize=False)
+nyGMerr_kp.summary()
+ex9_27_gmerrorsar = nums(**nyGMerr_kp.params.rename({"const": "_cons"}))
 
 # %% [markdown]
 # ## 9.5 A Poisson model of the case counts
@@ -510,19 +513,20 @@ nyGLMp.summary()
 
 # %%
 PARITY_MC = {"ex9_5_moran_mc": 999, "ex9_7_eb_moran_p": 999}
+PARITY_REF = {k: "r" for k in ("ex9_26_gmlag", "ex9_26_gmlag_rho", "ex9_27_gmerr", "ex9_27_gmerr_lambda",
+                               "ex9_27_gmerrorsar")}
 
 PARITY_NOTES = {
     "ex9_5_moran_mc": "permutation p-value; StatsPAI and Stata draw their own permutations",
     "ex9_7_eb_moran_p": "permutation p-value; StatsPAI and Stata draw their own permutations",
-    "ex9_26_gmlag": "estimates identical; s.e. larger by sqrt(n/(n-k)) = sqrt(281/276) = 1.009: "
-                    "sp.sar_gmm divides sigma^2 by n - k, as spatialreg::stsls (the book: rho s.e. "
-                    "0.16758), Stata's gs2sls by n; with sig2n_k=False (ex9_26_gmlag_n) they match",
-    "ex9_26_gmlag_rho": "as ex9_26_gmlag: s.e. scaled by sqrt(n/(n-k)); ex9_26_gmlag_n (sig2n_k=False) matches",
-    "ex9_27_gmerr": "different estimators: sp.sem_gmm is Kelejian-Prucha (1999) GM and equals R's "
-                    "spatialreg::GMerrorsar (lambda 0.193913); Stata's gs2sls errorlag() is the "
-                    "Drukker-Prucha-Raciborski (2013) GS2SLS (lambda 0.220040), which "
-                    "sp.sem_gmm(method='gs2sls') reproduces in ex9_27_gs2sls. The book's sphet::spreg is a third "
-                    "variant (lambda 0.216225), which StatsPAI does not have",
-    "ex9_27_gmerr_lambda": "lambda 0.19391 (StatsPAI = R's GMerrorsar) vs 0.22004 (Stata gs2sls); see "
-                           "ex9_27_gmerr; ex9_27_gs2sls_lambda, sp.sem_gmm(method='gs2sls'), matches Stata",
+    "ex9_26_gmlag": "R reference: the book's sphet::spreg(model='lag'), run in r/ch09.R; it divides sigma^2 by n - k, "
+                    "Stata's gs2sls by n: the same estimates, and standard errors 0.9% smaller (ex9_26_gmlag_n)",
+    "ex9_26_gmlag_rho": "as ex9_26_gmlag",
+    "ex9_27_gmerr": "R reference and a StatsPAI option: the book's sphet::spreg(model='error'), run in r/ch09.R, is "
+                    "method='sphet' (lambda 0.2162). Stata's gs2sls errorlag() uses other moments and gives 0.2200 "
+                    "(ex9_27_gs2sls); the default of sp.sem_gmm gives 0.1939 (ex9_27_gmerrorsar)",
+    "ex9_27_gmerr_lambda": "as ex9_27_gmerr",
+    "ex9_27_gmerrorsar": "the default of sp.sem_gmm, Kelejian-Prucha (1999): the estimates of "
+                         "spatialreg::GMerrorsar in r/ch09.R, whose standard errors are 0.07% larger (another "
+                         "estimate of the innovation variance); Stata has no command for it",
 }

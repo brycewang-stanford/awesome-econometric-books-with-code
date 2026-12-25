@@ -173,6 +173,7 @@ psid["alphahat_i"] = psid.groupby("id").resid.transform("mean")
 sec22_9_alphahat = summ(psid, ["alphahat_i"])
 
 # %%
+PARITY_ZERO = {"sec22_9_alphahat": {"mean_alphahat_i": "se"}}     # psum writes the standard deviation there
 PARITY_NOTES = {
     "sec22_4_me_pa": "scale=1: xtgee fixes the binomial scale at 1 in its model-based variance; with the default "
                      "(estimated scale) the standard errors are 2.4e-3 (relative) away",
@@ -182,6 +183,6 @@ PARITY_NOTES = {
                   "instead of 0.8629883",
     "sec22_4_cre": "Stata run with tolerance(1e-10) nrtolerance(1e-12); at its default rule the constant is 0.9578036 "
                    "instead of 0.9578021",
-    "sec22_9_alphahat": "the mean of the individual effects is zero by construction (2 zeros compared "
-                        "relatively); other statistics identical",
+    "sec22_9_alphahat": "the mean of the individual effects is zero by construction: its difference is "
+                        "divided by their standard deviation",
 }

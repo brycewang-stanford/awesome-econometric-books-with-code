@@ -14,8 +14,8 @@ Most of the book is distribution fitting, copulas and portfolio
 optimisation, which neither StatsPAI nor Stata offers; those listings are
 listed below as not covered.
 
-**Parity with Stata (StatsPAI 1.63.0): 66 of 72 results identical, 6 within 1e-2, none
-differs by more.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 69 of 72 results identical, 3 within 1e-2, none
+differs by more; three of the 69 are compared with R instead of Stata.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -43,7 +43,7 @@ book-local `.ado` files of `stata/`.
 | 8 | [Modelling volatility](ch08_volatility.py) | [ipynb](notebooks/ch08_volatility.ipynb) | [do](stata/ch08.do) | 4 ✅ · 1 ⚠️ |
 | 9 | [Modelling dependence](ch09_dependence.py) | [ipynb](notebooks/ch09_dependence.ipynb) | [do](stata/ch09.do) | 7 ✅ · 1 ⚠️ |
 | 10 | [Robust portfolio optimisation](ch10_robust_portfolios.py) | [ipynb](notebooks/ch10_robust_portfolios.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
-| 11 | [Diversification reconsidered](ch11_diversification.py) | [ipynb](notebooks/ch11_diversification.ipynb) | [do](stata/ch11.do) | 9 ✅ · 3 ⚠️ |
+| 11 | [Diversification reconsidered](ch11_diversification.py) | [ipynb](notebooks/ch11_diversification.ipynb) | [do](stata/ch11.do) | 12/12 ✅ (3 against [R](r/ch11.R)) |
 | 13 | [Tactical asset allocation](ch13_tactical_allocation.py) | [ipynb](notebooks/ch13_tactical_allocation.ipynb) | [do](stata/ch13.do) | 17 ✅ · 1 ⚠️ |
 
 Chapter 2 only installs FRAPO, and Chapters 4 and 5 have no listings.
@@ -63,10 +63,11 @@ What the differences are:
 - ⚠️ `ex8_1_roll_nu`, `ex9_1_garch_cac`: t-GARCH fits
   with the same log likelihood on both sides (to 1e-8), where the
   likelihood is flat; ν or the GARCH terms differ by at most 3e-4.
-- ⚠️ `ex11_3_tau`, `ex11_3_lambda`, `ex11_3_wtd`: **Stata difference** —
+- `ex11_3_tau`, `ex11_3_lambda`, `ex11_3_wtd` are compared with the book's
+  own R code ([`r/ch11.R`](r/ch11.R)):
   for two of the 457 stocks Stata's `ktau` counts returns that differ by
-  1e-14 as ties in the score but not in the tau-b denominator; StatsPAI
-  agrees with R and scipy. The tail-dependence weights follow from tau.
+  1e-14 as ties in the score but not in the tau-b denominator. The
+  tail-dependence weights follow from tau.
 
 Choices and departures from the book's code (each explained in the
 script):

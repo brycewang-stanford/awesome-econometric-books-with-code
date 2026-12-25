@@ -71,11 +71,10 @@ plt.show()
 #
 # `sp.moran_local` scales $I_i = z_i (Wz)_i / m_2$ with $m_2 = \sum z^2 / n$,
 # as Anselin (1995) and `spdep::localmoran` do; `esda.Moran_Local`, which the
-# book uses, divides by $\sum z^2 / (n - 1)$. The two differ by the factor
-# $(n-1)/n$; the Stata reference follows the book.
+# book uses, divides by $\sum z^2 / (n - 1)$. `ddof=1` is that divisor.
 
 # %%
-lisa = sp.moran_local(db["Pct_Leave"].to_numpy(), wr, permutations=999, seed=12345)
+lisa = sp.moran_local(db["Pct_Leave"].to_numpy(), wr, permutations=999, seed=12345, ddof=1)
 db["Is"] = lisa["Is"]
 z, lz = db["Pct_Leave_std"], db["w_Pct_Leave_std"]
 db["q"] = np.select([(z > 0) & (lz > 0), (z <= 0) & (lz > 0), (z <= 0) & (lz <= 0)],
@@ -127,6 +126,6 @@ print("hot spots (z > 1.96):", (db["Gi_star_z"] > 1.96).sum(),
 
 # %%
 PARITY_NOTES = {
-    "sec7_3_lisa": "convention: sp.moran_local divides by sum(z^2)/n (Anselin 1995, spdep); the book's "
-                   "esda and the Stata reference by sum(z^2)/(n-1), a factor (n-1)/n = 0.99737",
+    "sec7_3_lisa": "StatsPAI option: ddof=1 divides by sum(z^2)/(n-1), as the book's esda and the Stata reference; the "
+                   "default divides by sum(z^2)/n (Anselin 1995, spdep), and its values are (n-1)/n = 0.99737 times these",
 }

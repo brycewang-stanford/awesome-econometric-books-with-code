@@ -111,7 +111,7 @@ print(pd.DataFrame({"b": ex6_9.params, "se": ex6_9.std_errors}).round(4))
 
 # %%
 edu = read_data("edu_inc")
-edu["lfaminc"] = np.log(edu.faminc)
+edu["lfaminc"] = np.log(edu.faminc).astype("float32").astype(float)   # gen stores a float
 ex6_10_full = sp.regress("lfaminc ~ hedu + wedu", data=edu)
 ex6_10_omit = sp.regress("lfaminc ~ hedu", data=edu)
 ex6_10_corr = float(edu.hedu.corr(edu.wedu))
@@ -257,9 +257,8 @@ ex6_20_nl = Fit(steel_nl.params.rename(lambda k: f"{k}_"), steel_nl.std_errors.r
                 nobs=int(steel_nl.nobs))
 print(f"year of the inflection point (t): {ex6_20.params.iloc[0]:.3f}")
 
+# %%
 PARITY_NOTES = {
-    "ex6_14_f2": "ill-conditioned: yhat is about 11, so yhat^2 and yhat^3 are nearly collinear with "
-                 "yhat and the constant, and the F statistic moves in the third decimal with the "
-                 "rounding of yhat (1.2783 to 1.2870 for double or float storage); estat ovtest, "
-                 "which rescales the fitted values, agrees exactly (ex6_14_ovtest)",
+    "ex6_14_f2": "data storage: lfaminc is rounded to a float, as gen does. yhat^2 and yhat^3 are nearly collinear with "
+                 "yhat and the constant, so with lfaminc in double precision F is 1.2857 instead of 1.2840",
 }

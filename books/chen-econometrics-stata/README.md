@@ -7,7 +7,7 @@ author's do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 308 of 326 results identical, 7 within 1e-2, 11 differ (each one explained below; 10 of them are Chapter 18's synthetic control, where the two searches for the predictor weights stop at different local optima).** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 314 of 326 results identical, 2 within 1e-2, 10 differ (all in Chapter 18's synthetic control, where the two searches for the predictor weights stop at different local optima).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
@@ -47,12 +47,12 @@ sample sizes and numbers of replications are kept.
 | 6 | [Large-sample theory of OLS](ch06_large_sample_ols.py) | [ipynb](notebooks/ch06_large_sample_ols.ipynb) | [do](stata/ch06.do) | 9/9 ✅ |
 | 7 | [Heteroskedasticity](ch07_heteroskedasticity.py) | [ipynb](notebooks/ch07_heteroskedasticity.ipynb) | [do](stata/ch07.do) | 10/10 ✅ |
 | 8 | [Autocorrelation](ch08_autocorrelation.py) | [ipynb](notebooks/ch08_autocorrelation.ipynb) | [do](stata/ch08.do) | 15/15 ✅ |
-| 9 | [Model specification and data problems](ch09_specification.py) | [ipynb](notebooks/ch09_specification.ipynb) | [do](stata/ch09.do) | 41 ✅ · 1 ❌ |
+| 9 | [Model specification and data problems](ch09_specification.py) | [ipynb](notebooks/ch09_specification.ipynb) | [do](stata/ch09.do) | 42/42 ✅ |
 | 10 | [Endogeneity and instrumental variables](ch10_instrumental_variables.py) | [ipynb](notebooks/ch10_instrumental_variables.ipynb) | [do](stata/ch10.do) | 11/11 ✅ |
 | 11 | [Binary choice models](ch11_binary_choice.py) | [ipynb](notebooks/ch11_binary_choice.ipynb) | [do](stata/ch11.do) | 22/22 ✅ |
 | 12 | [Panel data](ch12_panel_data.py) | [ipynb](notebooks/ch12_panel_data.ipynb) | [do](stata/ch12.do) | 32 ✅ |
 | 13 | [Stationary time series](ch13_time_series.py) | [ipynb](notebooks/ch13_time_series.ipynb) | [do](stata/ch13.do) | 38/38 ✅ |
-| 14 | [Unit roots and cointegration](ch14_unit_roots_cointegration.py) | [ipynb](notebooks/ch14_unit_roots_cointegration.ipynb) | [do](stata/ch14.do) | 26 ✅ · 5 ⚠️ |
+| 14 | [Unit roots and cointegration](ch14_unit_roots_cointegration.py) | [ipynb](notebooks/ch14_unit_roots_cointegration.ipynb) | [do](stata/ch14.do) | 31/31 ✅ |
 | 15 | [Matching estimators](ch15_matching.py) | [ipynb](notebooks/ch15_matching.ipynb) | [do](stata/ch15.do) | 26/26 ✅ |
 | 16 | [Regression discontinuity design](ch16_regression_discontinuity.py) | [ipynb](notebooks/ch16_regression_discontinuity.ipynb) | [do](stata/ch16.do) | 10/10 ✅ |
 | 17 | [Difference in differences](ch17_difference_in_differences.py) | [ipynb](notebooks/ch17_difference_in_differences.ipynb) | [do](stata/ch17.do) | 21/21 ✅ |
@@ -83,14 +83,14 @@ Chapter 1 has no code.
 
 ## What the differences are
 
-- **Chapter 9, `estat ovtest, rhs` (❌).** With `expr` and `expr2` both in
-  the model, Stata rescales them to [0, 1], so the square of `expr` is
-  `expr2` itself; it then tests a model without `expr2` (F(11, 741) =
-  1.731). StatsPAI drops the redundant power and tests the other ten
-  against the model as fitted (F(10, 741) = 1.272).
-- **Chapter 14, `dfuller` critical values (5 ⚠️).** StatsPAI uses
-  MacKinnon's response surface, Stata the interpolated Fuller table. The
-  statistics agree.
+- **Chapter 9, `estat ovtest, rhs`.** With `expr` and `expr2` both in the
+  model, the square of `expr` is `expr2` itself. Stata enters the powers
+  first, omits `expr2` and tests a model without it (F(11, 741) = 1.731);
+  `sp.estat(..., version="stata")` does the same. The default tests the
+  other ten powers against the model as fitted (F(10, 741) = 1.272).
+- **Chapter 14, `dfuller` critical values.** Stata interpolates Fuller's
+  table, as `sp.unitroot(critical_values="fuller")` does; the default is
+  MacKinnon's response surface.
 
 ## Chapter 18: the book's result and the minimum
 

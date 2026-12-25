@@ -27,6 +27,10 @@
 # | `tssmooth dexponential s = x` | `sp.tssmooth(x, method="dexponential")` |
 # | `tssmooth hwinters s = x, parms(0.7 0.5) samp0(10)` | `sp.tssmooth(x, method="hwinters", alpha=0.7, beta=0.5, samp0=10)` |
 #
+# Without `parms()`, `tssmooth` chooses the smoothing constant by a search
+# that stops short of the minimum; the do-file carries it on
+# ([`stata/tsspolish.ado`](stata/tsspolish.ado)).
+#
 # The book's simulated trend and cycle (`filter-3.do`) are the `trend` and
 # `cycle` datasets shipped with it; the TED spread and its 3RSSH smooth are
 # the shipped `ted` dataset. **Not covered:** the compound smoother 3RSSH
@@ -45,11 +49,6 @@ import statspai as sp
 from bk_data import read_data
 from bkfit import scalars
 
-PARITY_NOTES = {
-    k: "smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search "
-       "stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's"
-    for k in ["sec3_3_cycle_default", "sec3_3_gdp_ewma_alpha", "sec3_3_lgdp_ewma_alpha"]
-}
 f32 = lambda v: np.asarray(v, float).astype("float32").astype(float)
 
 
@@ -194,3 +193,15 @@ sec3_3_lgdp_hw = series(lhw, 10)
 lew, info = smooth(lgdp, "exponential")
 sec3_3_lgdp_ewma_alpha = info["alpha"]
 print(sec3_3_lgdp_hw_parms.params)
+
+# %%
+_POLISH = "Stata settings: tsspolish.ado carries tssmooth's own search on to the minimum of its sum of squares; "
+PARITY_NOTES = {
+    "sec3_3_cycle_default_alpha": _POLISH + "the default command stops at alpha = 0.860157 instead of 0.860085",
+    "sec3_3_cycle_default": _POLISH + "see sec3_3_cycle_default_alpha",
+    "sec3_3_gdp_ewma_alpha": _POLISH + "the default command stops at alpha = 0.999839, short of the bound of 1",
+    "sec3_3_lgdp_ewma_alpha": _POLISH + "the default command stops at alpha = 0.999839, short of the bound of 1",
+    **{k: "Stata settings: tolerances of 1e-12; the default command stops at alpha = 0.999992, beta = 0.543446 "
+          "instead of 0.999994, 0.542947"
+       for k in ("sec3_3_lgdp_hw_parms", "sec3_3_lgdp_hw")},
+}

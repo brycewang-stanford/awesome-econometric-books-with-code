@@ -26,12 +26,12 @@
 # The CES surface is extremely flat: its least-squares minimum (SSR
 # 588.469) is at δ = 1 − 2·10⁻⁸ and ρ ≈ 16.5, on the edge of the
 # parameter space, where ρ is barely determined. From the book's start
-# `sp.nls` gets to that minimum (SSR 588.469, ρ = 16.47) and warns that it
-# has not converged by R's criterion (relative offset 7·10⁻⁴). Stata's `nl`,
-# written the same way, stops at a local minimum with ρ < 0 (SSR 930.64),
-# because its numerical derivatives fail so close to δ = 1. The do-file
-# therefore writes δ = 1 − exp(−q) and tries 16 starting values, which all
-# reach the minimum; that fit is the reference.
+# `sp.nls` gets close to that minimum (SSR 588.469, ρ = 16.47) and warns that
+# it has not converged by R's criterion (relative offset 7·10⁻⁴). Stata's
+# `nl`, written the same way, stops at a local minimum with ρ < 0
+# (SSR 930.64), because its numerical derivatives fail so close to δ = 1.
+# With δ = 1 − exp(−q) both reach the minimum (the do-file from 16 starting
+# values), and those two fits are compared.
 #
 # **Not covered:** the nonparametric regressions of the chapter
 # (local-constant, local-linear and local-quadratic least squares in two
@@ -54,7 +54,7 @@ import pandas as pd
 import statspai as sp
 
 from anp_data import read
-from hpfit import mammen, save_derived, scalars, summary4, vec
+from hpfit import Fit, mammen, save_derived, scalars, summary4, vec
 
 hp = read("hp.data").dropna()
 d = pd.DataFrame({c: hp[c].to_numpy(float) / hp[c].mean() for c in "ykh"})
@@ -62,7 +62,9 @@ d["k2"], d["h2"], d["kh"] = d["k"] ** 2, d["h"] ** 2, d["k"] * d["h"]
 d["rkh"] = np.sqrt(d["k"] * d["h"])
 k, h = d["k"].to_numpy(), d["h"].to_numpy()
 n = len(d)
-PARITY_NOTES = {}
+PARITY_NOTES = {
+    "ex5_2_cd": "Stata settings: nl with eps(1e-12); the default command agrees to 1e-6",
+}
 
 # %% [markdown]
 # ## Table 5.2 — Cobb–Douglas by nonlinear least squares
@@ -81,19 +83,33 @@ print(ex5_2_cd.summary())
 # y = γ (δ k^(−ρ) + (1 − δ) h^(−ρ))^(−ν/ρ), the parameterisation of
 # `micEconCES::cesEst(vrs=TRUE)`. Stata: `nl` with the same function and
 # start (γ, δ, ρ, ν) = (1, 0.5, 0.25, 1).
+#
+# The least-squares δ is within 2e-8 of its bound of 1, on a flat ridge, so
+# the first fit warns that it stopped short of the minimum. Written with
+# δ = 1 − exp(−q), which the do-file uses too, the same function has a
+# regular minimum. The second fit starts at the first one; δ and its
+# standard error follow by the delta method.
 
 # %%
 CES = "y ~ {g}*({dl}*k^(-{r})+(1-{dl})*h^(-{r}))^(-{nu}/{r})"
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
-    ex5_2_ces = sp.nls(CES, d, start={"g": 1, "dl": 0.5, "r": 0.25, "nu": 1})
-print(ex5_2_ces.summary())
+    ces0 = sp.nls(CES, d, start={"g": 1, "dl": 0.5, "r": 0.25, "nu": 1})
+print(ces0.summary())
 print("warnings:", [str(w.message)[:120] for w in caught])
-ex5_2_ces_ssr = float(ex5_2_ces.diagnostics["Residual SS"])
+b0 = ces0.params
+CESQ = "y ~ {g}*((1-exp(-{q}))*k^(-{r})+exp(-{q})*h^(-{r}))^(-{nu}/{r})"
+cesq = sp.nls(CESQ, d, start={"g": b0["g"], "q": -np.log(1 - b0["dl"]), "r": b0["r"], "nu": b0["nu"]})
+print(cesq.summary())
+e_q = np.exp(-cesq.params["q"])
+ex5_2_ces = Fit(pd.Series({"g": cesq.params["g"], "dl": 1 - e_q, "r": cesq.params["r"], "nu": cesq.params["nu"]}),
+                pd.Series({"g": cesq.std_errors["g"], "dl": e_q * cesq.std_errors["q"],
+                           "r": cesq.std_errors["r"], "nu": cesq.std_errors["nu"]}), nobs=n)
+ex5_2_ces_ssr = float(cesq.diagnostics["Residual SS"])
 print("residual sum of squares", ex5_2_ces_ssr)
 PARITY_NOTES["ex5_2_ces"] = (
-    "reference: Stata's nl with delta = 1 - exp(-q) and a grid of starts (written in delta it stops at a local "
-    "minimum, SSR 930.64); on the flat ridge rho is barely determined: sp.nls stops at rho = 16.470, Stata at 16.464, with the same sum of squares")
+    "Stata settings: both programs with delta = 1 - exp(-q); written in delta, Stata's nl stops at a local minimum (SSR 930.64) "
+    "and sp.nls on the flat ridge at rho = 16.470 instead of 16.464")
 
 # %% [markdown]
 # ## Table 5.2 — generalised quadratic and generalised Leontief by OLS

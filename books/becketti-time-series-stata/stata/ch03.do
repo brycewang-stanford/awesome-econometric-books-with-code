@@ -69,7 +69,12 @@ tssmooth nl NLhe = rawtrend, smoother(he)
 pseries sec3_3_nlhe NLhe
 use "$ITSUS_DATA/cycle", clear
 tsset month
+* tssmooth's own search stops short of the minimum: tsspolish.ado carries it on
 tssmooth exponential default = rawcycle
+tsspolish rawcycle, method(exponential) start(`r(alpha)')
+local best `r(parms)'
+drop default
+tssmooth exponential default = rawcycle, parms(`best')
 psc sec3_3_cycle_default_alpha r(alpha)
 pseries sec3_3_cycle_default default
 tssmooth exponential ewma = rawcycle, parm(0.3) s0(0.26)
@@ -87,12 +92,20 @@ keep if !missing(gdp)
 tssmooth hwinters hw = gdp, parms(0.7 0.5) samp0(10)
 pseries sec3_3_gdp_hw hw 10
 tssmooth exponential ewma = gdp
+tsspolish gdp, method(exponential) start(`r(alpha)')
+local best `r(parms)'
+drop ewma
+tssmooth exponential ewma = gdp, parms(`best')
 psc sec3_3_gdp_ewma_alpha r(alpha)
 generate lgdp = log(gdp)
 tssmooth hwinters lhw = lgdp, samp0(10) tolerance(1e-12) ltolerance(1e-14) nrtolerance(1e-12) iterate(1000)
 pnum sec3_3_lgdp_hw_parms a r(alpha) b r(beta)
 pseries sec3_3_lgdp_hw lhw 10
 tssmooth exponential lewma = lgdp
+tsspolish lgdp, method(exponential) start(`r(alpha)')
+local best `r(parms)'
+drop lewma
+tssmooth exponential lewma = lgdp, parms(`best')
 psc sec3_3_lgdp_ewma_alpha r(alpha)
 
 parity_close

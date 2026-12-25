@@ -9,8 +9,7 @@ chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 92 results; 81 identical, 1 within 1e-2 (a constant
-that is 0 by construction), none differ, and 10 Monte Carlo
+**Parity with Stata (StatsPAI 1.63.0): 92 results; 82 identical and 10 Monte Carlo
 randomization-inference p-values that agree within Monte Carlo error 🎲
 (StatsPAI and Stata each draw their own assignments).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -36,7 +35,7 @@ the SSC package `leebounds` (`ssc install leebounds`).
 | 2 | [Causal inference and experimentation](ch02_potential_outcomes.py) | [ipynb](notebooks/ch02_potential_outcomes.ipynb) | [do](stata/ch02.do) | 2/2 ✅ |
 | 3 | [Sampling distributions, statistical inference and hypothesis testing](ch03_sampling_distributions.py) | [ipynb](notebooks/ch03_sampling_distributions.ipynb) | [do](stata/ch03.do) | 10 ✅ · 4 🎲 |
 | 4 | [Using covariates in experimental design and analysis](ch04_covariates_blocking.py) | [ipynb](notebooks/ch04_covariates_blocking.ipynb) | [do](stata/ch04.do) | 6 ✅ · 1 🎲 |
-| 5 | [One-sided noncompliance](ch05_one_sided_noncompliance.py) | [ipynb](notebooks/ch05_one_sided_noncompliance.ipynb) | [do](stata/ch05.do) | 5 ✅ · 1 ⚠️ |
+| 5 | [One-sided noncompliance](ch05_one_sided_noncompliance.py) | [ipynb](notebooks/ch05_one_sided_noncompliance.ipynb) | [do](stata/ch05.do) | 6/6 ✅ |
 | 6 | [Two-sided noncompliance](ch06_two_sided_noncompliance.py) | [ipynb](notebooks/ch06_two_sided_noncompliance.ipynb) | [do](stata/ch06.do) | 19/19 ✅ |
 | 7 | [Attrition](ch07_attrition.py) | [ipynb](notebooks/ch07_attrition.ipynb) | [do](stata/ch07.do) | 9/9 ✅ |
 | 8 | [Interference between experimental units](ch08_interference.py) | [ipynb](notebooks/ch08_interference.ipynb) | [do](stata/ch08.do) | 6/6 ✅ |
@@ -58,9 +57,9 @@ What the differences are:
   standard errors. Where the assignments can be enumerated (Box 3.7's
   184,756, Exercise 10.3's 924) both sides use all of them and agree
   exactly.
-- ⚠️ `ex5_2_itt_d`: the constant of the regression of contact on
-  assignment is 0 by construction (no control was contacted) and comes out
-  as −8e-15 on both sides; its relative difference is rounding noise.
+- `ex5_2_itt_d`: the constant of the regression of contact on assignment
+  is 0 by construction (no control was contacted) and comes out as −8e-15
+  on both sides; its difference is divided by its standard error.
 
 **Choices made in this port.**
 

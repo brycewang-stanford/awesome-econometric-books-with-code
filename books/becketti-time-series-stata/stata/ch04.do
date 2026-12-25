@@ -6,8 +6,9 @@ clear all
 do bk_setup.do
 parity_open ch04
 
-* hwinters stops its search early by default; tighter tolerances reach the
-* optimum (the smoothing coefficient alpha sits at its bound of 1)
+* hwinters stops its search early by default; tighter tolerances come close to
+* the optimum. It searches on the logit scale, which cannot reach a bound (alpha = 1
+* in gdp-1.do and gdp-4.do, beta = 0 in the back-test): tsspolish.ado carries on.
 global tight tolerance(1e-12) ltolerance(1e-14) nrtolerance(1e-12) iterate(1000)
 
 capture program drop perr
@@ -94,6 +95,10 @@ use "$ITSUS_DATA/quarterly", clear
 tsset
 generate lrgdp = log(gdp2005)
 tssmooth hwinters hw = lrgdp, forecast(12) $tight
+tsspolish lrgdp, method(hwinters) start(`r(alpha)' `r(beta)')
+local best `r(parms)'
+drop hw
+tssmooth hwinters hw = lrgdp, forecast(12) parms(`best')
 pnum sec4_3_gdp1_parms a r(alpha) b r(beta)
 local T = r(N)
 foreach h in 1 4 8 12 {
@@ -101,6 +106,10 @@ foreach h in 1 4 8 12 {
 }
 drop hw
 tssmooth hwinters hw = lrgdp if date<tq(2002q2), forecast(40) $tight
+tsspolish lrgdp if date<tq(2002q2), method(hwinters) start(`r(alpha)' `r(beta)')
+local best `r(parms)'
+drop hw
+tssmooth hwinters hw = lrgdp if date<tq(2002q2), forecast(40) parms(`best')
 pnum sec4_3_gdp4_parms a r(alpha) b r(beta)
 local T = r(N)
 foreach h in 1 4 8 20 40 {
@@ -122,6 +131,10 @@ foreach h in 1 26 52 104 {
     pnum sec4_2_shw h`h' shw[`T'+`h']
 }
 tssmooth shwinters backtest = lcc if wdate<=tw(2000w17), forecast(500)
+tsspolish lcc if wdate<=tw(2000w17), method(shwinters) start(`r(alpha)' `r(beta)' `r(gamma)')
+local best `r(parms)'
+drop backtest
+tssmooth shwinters backtest = lcc if wdate<=tw(2000w17), forecast(500) parms(`best')
 pnum sec4_2_backtest_parms a r(alpha) b r(beta) g r(gamma)
 local T = r(N)
 foreach h in 1 100 250 500 {

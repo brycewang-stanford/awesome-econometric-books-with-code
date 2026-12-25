@@ -75,6 +75,18 @@ pex ex6_2_fd_iv
 use "$mm/AA_small.dta", clear
 local fe "i.year i.yob i.sob"
 local tr "i.sob#c.yob"
+* State trends for -ivregress-: year of birth less its state mean, over its
+* state standard deviation. With the state dummies in the model they span the
+* same space as i.sob#c.yob. The year-of-birth dummies already hold the common
+* trend, so one state has none.
+egen sg = group(sob)
+summarize sg, meanonly
+local S = r(max)
+forvalues s = 2/`S' {
+    quietly summarize yob [aw=weight] if sg == `s'
+    quietly gen double t`s' = cond(sg == `s', (yob - r(mean))/r(sd), 0)
+}
+local trend_vars "t2-t`S'"
 * first stages and reduced forms
 local k = 0
 foreach spec in "`fe'" "`fe' `tr'" {
@@ -98,19 +110,22 @@ foreach spec in "`fe'" "`fe' `tr'" {
     regress lnwkwage indEduc `spec' [pw=weight], cluster(sob)
     psc ex6_3_ols`k' _b[indEduc]
     psc ex6_3_ols`k'_se _se[indEduc]
+    * The state trends as written make -ivregress- lose four digits (see
+    * below), so this command gets the same trends centred and scaled
+    if `k' == 2 local spec "`fe' `trend_vars'"
     ivregress 2sls lnwkwage (indEduc = cl7 cl8 cl9) `spec' [pw=weight], cluster(sob)
     psc ex6_3_iv`k' _b[indEduc]
     psc ex6_3_iv`k'_se _se[indEduc]
     psc ex6_3_iv`k'_n e(N)
 }
-* With state trends the design is badly conditioned (yob runs 1900-1949 and is
-* interacted with 48 state dummies), and -ivregress- loses about four digits:
-* it reports 0.399472, while a first stage and second stage run with -regress-
-* give 0.399353 whether or not yob is centred. With yob centred, -ivregress-
-* even drops cl7-cl9 as collinear and refuses the model. Partialling the
-* controls out first (Frisch-Waugh-Lovell) gives a well-conditioned reference;
-* with large-sample clustered errors (no finite-sample factor) it has the same
-* variance.
+* With the trends as in the book (i.sob#c.yob: yob runs 1900-1949 and is
+* interacted with 48 state dummies) the design is badly conditioned, and
+* -ivregress- reports 0.399472 (SE 0.360590). A first stage and second stage
+* run with -regress- give 0.399353 whether or not yob is centred, as does
+* -ivregress- with the centred and scaled trends above. Partialling the
+* controls out first (Frisch-Waugh-Lovell) is a second well-conditioned
+* reference; with large-sample clustered errors (no finite-sample factor) it
+* has the same variance.
 gen double yobc = yob - 1920
 foreach v in lnwkwage indEduc cl7 cl8 cl9 {
     qui regress `v' `fe' i.sob#c.yobc [pw=weight]

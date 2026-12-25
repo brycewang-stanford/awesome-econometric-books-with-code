@@ -14,10 +14,9 @@ leukaemia tracts) and the few estimates of Chapters 4 and 7 — re-runs them
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checks
 them against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 63 of 69 results identical, 3
-within 1e-2, 1 differs (explained: the default GM error estimator
-of `sp.sem_gmm` is not Stata's), 2 Monte Carlo p-values within their
-simulation error.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity (StatsPAI 1.63.0): 68 of 70 results identical, 2 Monte Carlo
+p-values within their simulation error. Five of the 68 are compared with
+the book's own R functions, the others with Stata.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -40,7 +39,7 @@ dense weights, spdep's S0/S1/S2 (the `.gal` file is read with
 |---:|---|---|---|:-:|
 | 4 | [Import and export: the SMR of Scottish lip cancer](ch04_import_export.py) | [ipynb](notebooks/ch04_import_export.ipynb) | [do](stata/ch04.do) | 2/2 ✅ |
 | 7 | [Point patterns: the asthma logistic regressions](ch07_point_patterns.py) | [ipynb](notebooks/ch07_point_patterns.ipynb) | [do](stata/ch07.do) | 2/2 ✅ |
-| 9 | [Modelling areal data](ch09_areal_data.py) | [ipynb](notebooks/ch09_areal_data.ipynb) | [do](stata/ch09.do) | 59 ✅ · 3 ⚠️ · 1 ❌ · 2 🎲 |
+| 9 | [Modelling areal data](ch09_areal_data.py) | [ipynb](notebooks/ch09_areal_data.ipynb) | [do](stata/ch09.do) | 64 ✅ · 2 🎲 (5 against [R](r/ch09.R)) |
 
 Chapters 1–3, 5 and 6 (spatial classes, plotting, raster and vector
 operations, spatio-temporal classes) estimate nothing. Chapter 8
@@ -50,20 +49,17 @@ data bundles, and kriging, INLA and WinBUGS have no StatsPAI or Stata
 counterpart, so neither chapter is covered (Chapter 10's planned stub was
 left out: it would have had no example).
 
-What the differences are:
+Where the references differ:
 
-- ❌ `ex9_27_gmerr_lambda`, ⚠️ `ex9_27_gmerr`: different estimators.
-  `sp.sem_gmm` is the Kelejian–Prucha (1999) GM estimator and equals R's
-  `spatialreg::GMerrorsar` (λ = 0.19391, coefficients to 1e-6); Stata's
-  `spregress, gs2sls errorlag()` is the Drukker–Prucha–Raciborski GS2SLS
-  (λ = 0.22004). `sp.sem_gmm(method="gs2sls")` is Stata's estimator and
-  matches it (`ex9_27_gs2sls`, `ex9_27_gs2sls_lambda`). The book's own
-  call, `sphet::spreg(model="error", het=FALSE)`, is a third variant
-  (λ = 0.21622) that neither program has.
-- ⚠️ `ex9_26_gmlag`, `ex9_26_gmlag_rho`: estimates identical; standard
-  errors larger by √(n/(n−k)) = 1.009 because `sp.sar_gmm` divides σ² by
-  n − k, as the book's `stsls` does, and Stata by n. With
-  `sig2n_k=False` they match (`ex9_26_gmlag_n`, `ex9_26_gmlag_n_rho`).
+- The generalised-moments fits are compared with the book's own functions,
+  run in [`r/ch09.R`](r/ch09.R), because Stata defines them otherwise.
+  `sp.sar_gmm` divides σ² by n − k, as `sphet::spreg(model="lag")`; Stata
+  by n (`sig2n_k=False`, `ex9_26_gmlag_n`).
+  `sp.sem_gmm(method="sphet")` is `spreg(model="error", het=FALSE)`
+  (λ = 0.21622, `ex9_27_gmerr`); `method="gs2sls"` is Stata's
+  `spregress, gs2sls errorlag()` (λ = 0.22004, `ex9_27_gs2sls`); the
+  default is the Kelejian–Prucha (1999) estimator of
+  `spatialreg::GMerrorsar` (λ = 0.19391, `ex9_27_gmerrorsar`).
 - 🎲 `ex9_5_moran_mc`, `ex9_7_eb_moran_p`: permutation p-values; each
   program draws its own permutations.
 

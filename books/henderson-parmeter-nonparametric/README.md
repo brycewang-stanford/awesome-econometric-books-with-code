@@ -15,8 +15,7 @@ parametric benchmark models and their wild bootstraps. Most of the book
 plug-in bandwidth, nonparametric tests, semiparametric, IV and panel
 estimators) has no StatsPAI function used here and is not covered.
 
-**Parity with Stata (StatsPAI 1.63.0): 68 of 69 results identical, 1 within
-1e-2 (the CES fit, on a flat ridge of the sum of squares).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): all 69 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -38,7 +37,7 @@ its do-file (from inside `stata/`).
 | 1 | [Introduction](ch01_introduction.py) | [ipynb](notebooks/ch01_introduction.ipynb) | [do](stata/ch01.do) | 7/7 ✅ |
 | 2 | [Univariate density estimation](ch02_density_univariate.py) | [ipynb](notebooks/ch02_density_univariate.ipynb) | [do](stata/ch02.do) | 32/32 ✅ |
 | 4 | [Testing in density estimation](ch04_density_testing.py) (densities of the figures) | [ipynb](notebooks/ch04_density_testing.ipynb) | [do](stata/ch04.do) | 8/8 ✅ |
-| 5 | [Regression](ch05_regression.py) (parametric models) | [ipynb](notebooks/ch05_regression.ipynb) | [do](stata/ch05.do) | 13 ✅ · 1 ⚠️ |
+| 5 | [Regression](ch05_regression.py) (parametric models) | [ipynb](notebooks/ch05_regression.ipynb) | [do](stata/ch05.do) | 14/14 ✅ |
 | 8 | [Regression with discrete covariates](ch08_mixed_regression.py) (parametric model) | [ipynb](notebooks/ch08_mixed_regression.ipynb) | [do](stata/ch08.do) | 5/5 ✅ |
 | 9 | [Semiparametric regression](ch09_semiparametric.py) (parametric null models) | [ipynb](notebooks/ch09_semiparametric.ipynb) | [do](stata/ch09.do) | 2/2 ✅ |
 | 10 | [Instrumental variables](ch10_iv.py) (parametric IV) | [ipynb](notebooks/ch10_iv.ipynb) | [do](stata/ch10.do) | 1/1 ✅ |
@@ -67,15 +66,11 @@ How the results are compared:
   observation out, so the book's densities are n/(n − 1) times the usual
   estimate computed here.
 
-What the differences are:
-
-- ⚠️ `ex5_2_ces`: the CES least-squares surface is flat along a ridge with
-  δ → 1 (SSR 588.469 at δ = 1 − 2e-8, ρ = 16.47), so ρ is barely determined
-  and `sp.nls`, which warns that it has not converged by R's criterion,
-  stops slightly away from Stata. The sums of squares agree
-  (`ex5_2_ces_ssr` ✅). Written as in the book, Stata's `nl` stops at a local
-  minimum (ρ = −3.92, SSR 930.64); the do-file writes δ = 1 − exp(−q) and
-  tries 16 starting values, which all reach 588.469.
+The CES fit (`ex5_2_ces`): the least-squares δ is within 2e-8 of its bound
+of 1, on a flat ridge. Written as in the book, `sp.nls` stops near the
+minimum (ρ = 16.470 instead of 16.464, with a convergence warning) and
+Stata's `nl` at a local one (ρ = −3.92, SSR 930.64). Both are therefore
+fitted with δ = 1 − exp(−q), and δ follows by the delta method.
 
 **Not covered** (no StatsPAI function unless said otherwise; details in each script's header and
 in the notes on StatsPAI):

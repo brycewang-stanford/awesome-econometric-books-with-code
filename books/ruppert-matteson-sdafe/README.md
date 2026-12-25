@@ -8,9 +8,10 @@ authors' R scripts, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 137 of 140 results identical, 3
-within 1e-2, none differs; one result (`ex18_5_fa`) is checked against R's
-`factanal` instead of Stata.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 139 of 140 results identical, 1
+within 1e-2, none differs; three results are checked against the book's R
+functions instead of Stata (`factanal`: `ex18_5_fa`; `shapiro.test`:
+`ex4_1_swilk`, `ex4_2_ford`).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -40,7 +41,7 @@ R script (`ex12_1`, `ex12_2`, ...), not the book's example numbers.
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [Returns](ch02_returns.py) | [ipynb](notebooks/ch02_returns.ipynb) | [do](stata/ch02.do) | 1/1 ✅ |
-| 4 | [Exploratory data analysis](ch04_eda.py) | [ipynb](notebooks/ch04_eda.ipynb) | [do](stata/ch04.do) | 2 ⚠️ |
+| 4 | [Exploratory data analysis](ch04_eda.py) | [ipynb](notebooks/ch04_eda.ipynb) | [do](stata/ch04.do) | 2/2 ✅ (against [R](r/ch04.R)) |
 | 7 | [Multivariate statistical models](ch07_multivariate.py) | [ipynb](notebooks/ch07_multivariate.ipynb) | [do](stata/ch07.do) | 2/2 ✅ |
 | 9 | [Regression: basics](ch09_regression_basics.py) | [ipynb](notebooks/ch09_regression_basics.ipynb) | [do](stata/ch09.do) | 18/18 ✅ |
 | 10 | [Regression: troubleshooting](ch10_regression_troubleshooting.py) | [ipynb](notebooks/ch10_regression_troubleshooting.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
@@ -56,8 +57,8 @@ R script (`ex12_1`, `ex12_2`, ...), not the book's example numbers.
 
 What the differences are:
 
-- ⚠️ `ex4_1_swilk`, `ex4_2_ford`: `sp.swilk` agrees with R's
-  `shapiro.test` (the book's numbers) to 1e-10; Stata's `swilk`
+- `ex4_1_swilk`, `ex4_2_ford` are compared with R's `shapiro.test` (the
+  book's numbers), which `sp.swilk` matches to 1e-10; Stata's `swilk`
   approximates the coefficients differently, so W differs in the fifth
   digit at n ≈ 2000.
 - ⚠️ `ex12_6_rf_grid`: the log likelihoods of the grid of ARMA(p, q) fits

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**68 ✅ · 1 ⚠️ · 0 ❌**
+**69 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_introduction
 
@@ -73,9 +73,9 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex5_2_cd` | _NLSResults | 3 | 2.0e-07 | 1.0e-06 | 1244 | ✅ |  |
-| `ex5_2_ces` | _NLSResults | 4 | 1.4e-04 | 4.6e-03 | 1244 | ⚠️ | reference: Stata's nl with delta = 1 - exp(-q) and a grid of starts (written in delta it stops at a local minimum, SSR 930.64); on the flat ridge rho is barely determined: sp.nls stops at rho = 16.470, Stata at 16.464, with the same sum of squares |
-| `ex5_2_ces_ssr` | scalar | 1 | 4.0e-10 |  |  | ✅ |  |
+| `ex5_2_cd` | _NLSResults | 3 | 2.0e-07 | 1.0e-06 | 1244 | ✅ | Stata settings: nl with eps(1e-12); the default command agrees to 1e-6 |
+| `ex5_2_ces` | Fit | 4 | 3.8e-07 | 5.0e-05 | 1244 | ✅ | Stata settings: both programs with delta = 1 - exp(-q); written in delta, Stata's nl stops at a local minimum (SSR 930.64) and sp.nls on the flat ridge at rho = 16.470 instead of 16.464 |
+| `ex5_2_ces_ssr` | scalar | 1 | 2.9e-15 |  |  | ✅ |  |
 | `ex5_2_gq` | EconometricResults | 6 | 2.8e-13 | 5.6e-14 | 1244 | ✅ |  |
 | `ex5_2_gl` | EconometricResults | 4 | 1.1e-13 | 1.7e-14 | 1244 | ✅ |  |
 | `ex5_2_gq_shares` | Fit | 12 | 3.4e-11 | 0 |  | ✅ |  |

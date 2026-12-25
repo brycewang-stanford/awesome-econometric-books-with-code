@@ -96,7 +96,8 @@ pex sec5_5_glm3
 quietly summarize lftwage
 gen double lftwage_norm3 = cond(lftwage == 0, 0, (lftwage - r(mean))/r(sd))
 gen double yo = lftwage_norm3 if works == 1
-heckman yo `xw' if female == 1, select(works = college south married children)
+* rho is weakly identified here (se 0.39), and the default tolerances stop at 0.0707539
+heckman yo `xw' if female == 1, select(works = college south married children) nrtolerance(1e-12) ltolerance(1e-14)
 pex sec5_5_heckman
 pex sec5_5_heckman_select, eq(works)
 pnum sec5_5_heckman_aux rho_ml e(rho) sig_ml e(sigma)

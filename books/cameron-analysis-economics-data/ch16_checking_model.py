@@ -175,7 +175,8 @@ for k_ in ("all", "some", "some_dfbeta"):
     globals()[f"sec16_8_{k_}_fit"] = fitstats(globals()[f"sec16_8_{k_}"])
 
 # %%
+PARITY_ZERO = {"sec16_8_av": {"_cons": "se"}}
 PARITY_NOTES = {
-    "sec16_8_av": "the slope and both standard errors match to 1e-15; the constant of a regression of "
-                  "residuals on residuals is zero up to rounding (2.1e-16 in StatsPAI, -5.7e-17 in Stata)",
+    "sec16_8_av": "the constant of a regression of residuals on residuals is zero by construction "
+                  "(2.1e-16 in StatsPAI, -5.7e-17 in Stata): its difference is divided by its standard error",
 }

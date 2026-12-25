@@ -210,9 +210,6 @@ ZW = ["college", "south", "married", "children"]
 h = sp.heckman(hf, y="yo", x=XW, select="works", z=ZW, method="ml")
 sec5_5_heckman, sec5_5_heckman_select, sec5_5_heckman_aux = heck(h, XW, ZW)
 print(h.summary())
-PARITY_NOTES = {"sec5_5_heckman_aux": "Stata stops early: rho is flat here (se 0.39) and heckman's default "
-                "convergence tolerance leaves rho at 0.0707539; with nrtol(1e-12) ltol(1e-14) Stata gives "
-                "0.0707677, StatsPAI's value (gradient norm 4e-10)"}
 
 # %% [markdown]
 # ## 5.6 Back to school returns — NLSM
@@ -264,3 +261,10 @@ diff = X1 @ (sec5_6_heckman_c.params.to_numpy() - sec5_6_heckman_nc.params.to_nu
 sec5_6_effect = scalars(per_year=diff.mean() / 4)
 print(pd.DataFrame({"college": sec5_6_heckman_c.params, "no college": sec5_6_heckman_nc.params}))
 print(sec5_6_effect.params)
+
+# %%
+PARITY_NOTES = {
+    k: "Stata settings: heckman with nrtolerance(1e-12) ltolerance(1e-14). rho is weakly identified (se 0.39), and the "
+       "default command stops at rho = 0.0707539 instead of 0.0707677, which moves the coefficients by up to 1e-5"
+    for k in ("sec5_5_heckman", "sec5_5_heckman_select", "sec5_5_heckman_aux")
+}

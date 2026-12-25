@@ -14,7 +14,7 @@ an estimate, a test or a number with a Stata counterpart is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 118 of 121 compared results agree to 1e-4 (✅), 3 within 1% (⚠️), none further apart; every ⚠️ has its reason in [parity/PARITY.md](parity/PARITY.md).** The comparisons cover:
+**Parity with Stata (StatsPAI 1.63.0): 119 of 121 compared results agree to 1e-4 (✅), 2 within 1% (⚠️), none further apart; every ⚠️ has its reason in [parity/PARITY.md](parity/PARITY.md).** The comparisons cover:
 
 - least squares with classical, HC0, HC1, HC3 and clustered standard
   errors, on designs of up to 980 columns, and out-of-sample R²;
@@ -73,7 +73,7 @@ The chapter numbers follow the order of the notebook modules.
 | 4 | PM4 | [DML: 401(k), convergence, gun ownership](ch04_dml.py) | [ipynb](notebooks/ch04_dml.ipynb) | [do](stata/ch04.do) | 14 ✅ |
 | 6 | CM1 | [Randomised trials: vaccines, regression adjustment, the Penn bonus experiment](ch06_rct.py) | [ipynb](notebooks/ch06_rct.ipynb) | [do](stata/ch06.do) | 16 ✅ · 2 ⚠️ |
 | 7 | CM2 | [Collider bias](ch07_collider_bias.py) | [ipynb](notebooks/ch07_collider_bias.ipynb) | [do](stata/ch07.do) | 3 ✅ |
-| 9 | AC1 | [Sensitivity analysis (Darfur) and proxy controls](ch09_sensitivity_proxies.py) | [ipynb](notebooks/ch09_sensitivity_proxies.ipynb) | [do](stata/ch09.do) | 8 ✅ · 1 ⚠️ |
+| 9 | AC1 | [Sensitivity analysis (Darfur) and proxy controls](ch09_sensitivity_proxies.py) | [ipynb](notebooks/ch09_sensitivity_proxies.ipynb) | [do](stata/ch09.do) | 9 ✅ |
 | 10 | AC2 | [DML with instruments: AJR, 401(k), weak instruments](ch10_dml_iv.py) | [ipynb](notebooks/ch10_dml_iv.ipynb) | [do](stata/ch10.do) | 10 ✅ |
 | 12 | T | [Difference in differences: the minimum wage](ch12_did_minimum_wage.py) | [ipynb](notebooks/ch12_did_minimum_wage.ipynb) | [do](stata/ch12.do) | 15 ✅ |
 | 13 | T | [Regression discontinuity: Progresa](ch13_rd_progresa.py) | [ipynb](notebooks/ch13_rd_progresa.ipynb) | [do](stata/ch13.do) | 8 ✅ |

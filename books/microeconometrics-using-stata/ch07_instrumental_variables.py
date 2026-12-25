@@ -349,8 +349,8 @@ sec7_9_reg3_ins = Fit(pd.Series(b[i2], index=["ldrugexp"] + x_ins + ["_cons"]),
 print(r3m.summary())
 
 # %%
+PARITY_ZERO = {"sec7_7_fwl": {"_cons": "se"}}
 PARITY_NOTES = {
-    "sec7_7_fwl": "the constant of a regression of residuals on residuals is zero by construction: "
-                  "1.3e-16 in Stata, -1.8e-16 in StatsPAI, a difference of 3e-16 that compare.py "
-                  "measures against its 1e-12 floor; the slopes and all standard errors are identical",
+    "sec7_7_fwl": "the constant of a regression of residuals on residuals is zero by construction "
+                  "(1.3e-16 in Stata, -1.8e-16 in StatsPAI): its difference is divided by its standard error",
 }

@@ -126,7 +126,7 @@ print(pd.Series(row, name="effect of training"))
 _nonunique = ("Without covariates the quantile regression is the difference of two group quantiles; "
               "tau x (number of trainees) is an integer, so every value between two adjacent order "
               "statistics minimizes the check function (Stata: 'alternate solutions exist'). Stata and "
-              "StatsPAI pick different ends; the check function at each program's own solution is compared "
+              "StatsPAI pick different ends (Stata the upper one at 0.25 and 0.5, the lower one at 0.75); the check function at each program's own solution is compared "
               "as ex7_2_1_q*_nox_obj. Standard errors agree to 1e-15.")
 PARITY_OBJECTIVE = {f"ex7_2_1_q{t}_nox": f"ex7_2_1_q{t}_nox_obj" for t in (25, 50, 75)}
 PARITY_NOTES = {f"ex7_2_1_q{t}_nox": _nonunique for t in (25, 50, 75)}

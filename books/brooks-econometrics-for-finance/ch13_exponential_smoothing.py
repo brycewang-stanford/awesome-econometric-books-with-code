@@ -14,7 +14,8 @@
 # the recursion from the mean of the first half of the sample and picks
 # the smoothing constant that minimises the sum of squared one-step errors;
 # `sp.tssmooth` (StatsPAI 1.48.0) follows the same rules, and it is what the
-# parity check compares. The guide's statsmodels `ExponentialSmoothing` estimates the
+# parity check compares (the do-file carries Stata's search on to the minimum with
+# [`tsspolish.ado`](stata/tsspolish.ado)). The guide's statsmodels `ExponentialSmoothing` estimates the
 # starting level together with the constant, which is the simple
 # exponential smoothing model of `sp.ets(model="ANN")` (fitted by maximum
 # likelihood); Stata has no command for that version, so it is shown but
@@ -57,6 +58,7 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "sec13_1_ses": "the sum of squares is flat in the smoothing constant: Stata's search stops 1e-4 (relative) "
-                   "from the minimiser; the sums of squares agree to 1e-8 and the forecasts to 5e-5",
+    k: "Stata settings: tsspolish.ado carries tssmooth's own search on to the minimum of its sum of squares; the "
+       "default command stops at alpha = 0.238364 instead of 0.238339, with the same sum of squares to 1e-8"
+    for k in ("sec13_1_ses", "sec13_1_forecast")
 }
