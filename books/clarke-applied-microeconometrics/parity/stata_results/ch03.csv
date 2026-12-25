@@ -189,8 +189,8 @@ ex3_4_support,min_t,  .024743068963289299,0
 ex3_4_support,max_t, .8594148159027099609,0
 ex3_4_support,min_c, .0097173107787967006,0
 ex3_4_support,max_c, .8604049086570739746,0
-ex3_4_support,kept,                 4589,0
-ex3_4_support,kept_t,                  863,0
+ex3_4_support,kept,                 4590,0
+ex3_4_support,kept_t,                  864,0
 ex3_4_support,kept_c,                 3726,0
 ex3_4_trim,pkeep_05, 99.39681171908659962,0
 ex3_4_trim,pkeep_25, 95.58380008616975942,0

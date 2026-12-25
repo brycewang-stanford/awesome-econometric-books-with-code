@@ -239,10 +239,10 @@ ex3_4_support = scalars(min_t=mins[0], max_t=mins[1], min_c=mins[2], max_c=mins[
                         kept=al.in_support.sum(), kept_t=(al.in_support * al.mbsmoke_num).sum(),
                         kept_c=(al.in_support * (1 - al.mbsmoke_num)).sum())
 PARITY_NOTES = {
-    "ex3_4_support": "kept and kept_t differ by one treated birth, the one at the treated minimum of the "
-                     "score: the book stores the minimum in a macro (local min_treat = r(min)), which keeps it "
-                     "to 15 significant digits (.0247430689632893), above the float score itself, so "
-                     "pscore >= `cs_min' excludes that birth in Stata. The minima and maxima are equal.",
+    "ex3_4_support": "the do-file keeps the limits of the common support in scalars. The author's macros hold 15 "
+                     "significant digits (local min_treat = r(min), .0247430689632893), above the float score "
+                     "itself, so `pscore >= cs_min` drops the treated birth at the minimum: 4589 births kept, "
+                     "863 of them treated, instead of 4590 and 864.",
 }
 
 grid = al["pscore"].to_numpy()
