@@ -59,7 +59,8 @@ PARITY_NOTES.update({
 })
 PARITY_NOTES["sec5_4_ar1_garch_sstd"] = (
     "Stata has no skewed t: the reference is the same likelihood in Mata, its last Newton steps and its Hessian from "
-    "extrapolated central differences (stata/tsml.do)")
+    "extrapolated central differences with every shock held on its side of zero, where the second derivative of the "
+    "density jumps (stata/tsml.do); optimize() alone gives standard errors 1e-3 off")
 
 # %% [markdown]
 # ## 5.2 — Time-varying correlation from GARCH volatilities: CSCO and CAT

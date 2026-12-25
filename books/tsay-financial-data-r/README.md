@@ -7,8 +7,7 @@ Ruey S. Tsay, *An Introduction to Analysis of Financial Data with R*
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 127 of 133 results identical, 6
-within 1e-2, none differ.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 133 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -34,29 +33,33 @@ kept unchanged in [`original/`](original/).
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 1 | [Financial data and their properties](ch01_financial_data.py) | [ipynb](notebooks/ch01_financial_data.ipynb) | [do](stata/ch01.do) | 7/7 ✅ |
-| 2 | [Linear models for financial time series](ch02_linear_models.py) | [ipynb](notebooks/ch02_linear_models.ipynb) | [do](stata/ch02.do) | 40 ✅ · 2 ⚠️ |
+| 2 | [Linear models for financial time series](ch02_linear_models.py) | [ipynb](notebooks/ch02_linear_models.ipynb) | [do](stata/ch02.do) | 42/42 ✅ |
 | 4 | [Asset volatility and volatility models](ch04_volatility.py) | [ipynb](notebooks/ch04_volatility.ipynb) | [do](stata/ch04.do) | 33/33 ✅ |
-| 5 | [Applications of volatility models](ch05_correlation_portfolio.py) | [ipynb](notebooks/ch05_correlation_portfolio.ipynb) | [do](stata/ch05.do) | 16 ✅ · 2 ⚠️ |
-| 6 | [High-frequency financial data](ch06_high_frequency.py) | [ipynb](notebooks/ch06_high_frequency.ipynb) | [do](stata/ch06.do) | 9 ✅ · 2 ⚠️ |
+| 5 | [Applications of volatility models](ch05_correlation_portfolio.py) | [ipynb](notebooks/ch05_correlation_portfolio.ipynb) | [do](stata/ch05.do) | 18/18 ✅ |
+| 6 | [High-frequency financial data](ch06_high_frequency.py) | [ipynb](notebooks/ch06_high_frequency.ipynb) | [do](stata/ch06.do) | 11/11 ✅ |
 | 7 | [Value at risk and expected shortfall](ch07_risk.py) | [ipynb](notebooks/ch07_risk.ipynb) | [do](stata/ch07.do) | 22/22 ✅ |
 
 Chapter 3 (case studies of financial time series) has no script on the
 author's page and is not covered.
 
-What the differences are:
+How the hard fits are compared:
 
-- ⚠️ `sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`,
-  `sec5_2_cor`: GARCH and seasonal ARIMA fits
-  with the same log likelihood on both sides, where the likelihood is flat;
-  estimates differ by at most 1.4e-4 and numerical-Hessian standard errors
-  by at most 3e-3 (relative).
-- ⚠️ `sec5_4_ar1_garch_sstd`, `sec6_8_acd_exp`,
+- `sec5_2_csco`, `sec5_2_cat`, `sec5_2_xp`, `sec5_2_xm` and the correlation
+  `sec5_2_cor`: GARCH fits with a flat likelihood, where the default
+  difference steps of Stata's `arch` leave its results up to 1e-4 off. The
+  do-file takes the last Newton steps from Stata's own estimates with
+  smaller difference steps ([`stata/tsfine.ado`](stata/tsfine.ado)).
+- `sec5_4_ar1_garch_sstd`, `sec6_8_acd_exp`, `sec6_8_acd_weibull`,
   `sec6_8_acd12_weibull`: models Stata has no command for, checked against
   the same likelihood maximised in Mata (`tsml_fit` in
-  [`stata/tsml.do`](stata/tsml.do)). The log likelihoods agree to 1e-10;
-  the estimates differ by at most 3e-5, and the standard errors, from two
-  numerical Hessians, by at most 4e-3 (on 37,674 durations the numerical
-  Hessian of the ACD likelihood moves by 1–2% with the difference step).
+  [`stata/tsml.do`](stata/tsml.do)). `optimize()` alone leaves the standard
+  errors about 1e-3 off, so the last steps and the Hessian come from
+  extrapolated central differences.
+- `sec2_8_dec_sar`, `sec2_8_dec_sar_nomean`, `sec6_8_acd12_weibull`: the
+  observed-information standard errors of `sp.arima` near a unit root and
+  of `sp.acd` on tens of thousands of durations were up to 2e-3 off in
+  StatsPAI 1.63.0, and that of the skewness in `sec5_4_ar1_garch_sstd`
+  1.2e-4. They are compared with the corrected version that follows it.
 
 StatsPAI 1.48.0 removed seven differences of the 1.47.0 run: the CSCO
 GARCH now reaches Stata's maximum (`sec5_2_csco`), the trend regression

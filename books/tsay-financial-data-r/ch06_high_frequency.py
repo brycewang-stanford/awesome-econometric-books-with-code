@@ -46,11 +46,9 @@ from ts_data import read
 from tsfit import lb, named_fit, scalars
 
 PARITY_NOTES = {
-    k: "same log likelihood as the Mata maximisation (to 1e-12 relative); on 37,674 durations the surface is flat "
-       "near the maximum, so the estimates differ by up to 3e-5 (relative) and the standard errors, from two "
-       "numerical Hessians (StatsPAI's and Mata's optimize), by up to 4e-3: numerical Hessians of this likelihood "
-       "move by 1-2% with the difference step"
-    for k in ["sec6_8_acd_exp", "sec6_8_acd_weibull", "sec6_8_acd12_weibull"]
+    k: "Stata has no ACD command: the reference is the same likelihood in Mata, its last Newton steps and its Hessian "
+       "from extrapolated central differences (stata/tsml.do); optimize() alone gives standard errors up to 4e-3 off"
+    for k in ["sec6_8_acd_exp", "sec6_8_acd_weibull", "sec6_8_acd12_weibull", "sec6_8_acd_sub"]
 }
 
 # %% [markdown]
