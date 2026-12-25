@@ -201,15 +201,14 @@ print(f"{outside.sum()} observations outside the caliper (all controls); "
 # cobalt and leaves binary covariates out, which `tebalance` does not).
 # For the matched sample both use the matching
 # weights (`_weight`, each control counted as often as it is used, divided
-# by the number of neighbours), but `sp.balance_diagnostics` computes the
-# weighted variances with the reliability-weight denominator
-# $\sum w - \sum w^2/\sum w$, while Stata treats the matching weights as
-# frequency weights ($\sum w - 1$), so the matched columns differ in the
-# fourth digit.
+# by the number of neighbours). Stata reads them as frequency weights: the
+# weighted sums of squares are divided by $\sum w - 1$, here
+# `variance_divisor="frequency"` (the default follows cobalt).
 
 # %%
 w = md["_weight"].fillna(0).to_numpy(float)
-bd = sp.balance_diagnostics(md, treatment="treat", covariates=cov, weights=w).table
+bd = sp.balance_diagnostics(md, treatment="treat", covariates=cov, weights=w,
+                            variance_divisor="frequency").table
 bd1 = sp.balance_diagnostics(md, treatment="treat", covariates=cov, weights=np.ones(len(md))).table
 vals = {}
 for v in cov:
@@ -252,6 +251,7 @@ print(f"mean pscore of the treated {pscore[treated].mean():.4f}, of their first 
 
 # %%
 PARITY_NOTES = {
-    "sec15_6_tebalance": "matched-sample columns: sp.balance_diagnostics uses reliability-weight "
-                         "variances (sum w - sum w^2/sum w), tebalance frequency-weight ones (sum w - 1)",
+    "sec15_6_tebalance": 'with `variance_divisor="frequency"` (sum w - 1, as tebalance after a matching estimator). The '
+                         "default of sp.balance_diagnostics divides by sum w - sum w^2/sum w, as cobalt does, and "
+                         "differs in the fourth digit of the matched columns",
 }

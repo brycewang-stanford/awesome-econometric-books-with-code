@@ -53,7 +53,7 @@ sample sizes and numbers of replications are kept.
 | 12 | [Panel data](ch12_panel_data.py) | [ipynb](notebooks/ch12_panel_data.ipynb) | [do](stata/ch12.do) | 32 ✅ |
 | 13 | [Stationary time series](ch13_time_series.py) | [ipynb](notebooks/ch13_time_series.ipynb) | [do](stata/ch13.do) | 38/38 ✅ |
 | 14 | [Unit roots and cointegration](ch14_unit_roots_cointegration.py) | [ipynb](notebooks/ch14_unit_roots_cointegration.ipynb) | [do](stata/ch14.do) | 26 ✅ · 5 ⚠️ |
-| 15 | [Matching estimators](ch15_matching.py) | [ipynb](notebooks/ch15_matching.ipynb) | [do](stata/ch15.do) | 25 ✅ · 1 ⚠️ |
+| 15 | [Matching estimators](ch15_matching.py) | [ipynb](notebooks/ch15_matching.ipynb) | [do](stata/ch15.do) | 26/26 ✅ |
 | 16 | [Regression discontinuity design](ch16_regression_discontinuity.py) | [ipynb](notebooks/ch16_regression_discontinuity.ipynb) | [do](stata/ch16.do) | 10/10 ✅ |
 | 17 | [Difference in differences](ch17_difference_in_differences.py) | [ipynb](notebooks/ch17_difference_in_differences.ipynb) | [do](stata/ch17.do) | 21/21 ✅ |
 | 18 | [Synthetic control method](ch18_synthetic_control.py) | [ipynb](notebooks/ch18_synthetic_control.ipynb) | [do](stata/ch18.do) | 2 ✅ · 1 ⚠️ · 10 ❌ |
@@ -75,7 +75,8 @@ Chapter 1 has no code.
 | `hausman FE RE, constant sigmamore` | `sp.hausman(..., constant=True, sigmamore=True)` | uses the constant of `xtreg, fe`, as Stata |
 | `estat ovtest, rhs` | `sp.estat(fit, "ovtest", rhs=True)` | with `expr` and `expr2` both in the model, Stata rescales them so that `expr`² is `expr2`, and tests a different hypothesis |
 | `dfuller` critical values | `sp.unitroot` | MacKinnon's response surface rather than Fuller's table; the statistics agree |
-| `synth ..., nested` | `sp.synth` | the two searches stop at different local optima (pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the weights differ |
+| `tebalance summarize` after `teffects nnmatch` | `sp.balance_diagnostics(..., variance_divisor="frequency")` | Stata divides the weighted sums of squares by Σw − 1; the default follows cobalt (Σw − Σw²/Σw) |
+| `synth ..., nested` | `sp.synth(..., v_method="nested", v_search="global")` | the loss has many local minima; Stata's search and the default one of `sp.synth` can stop at different ones |
 | `ipolate y1 year, gen(y2)` | `sp.ipolate(data, "y1", "year")` | |
 | `i.prov#i.year`, `c.prerebel#i.year`, `i.pref#c.year` | `prov^year`, `year[[prerebel]]`, `pref[[year]]` | `sp.feols` formula syntax |
 | `gen` (float storage) | `.astype("float32")` where the do-file stores a float | matters for powers and ratios |
@@ -90,10 +91,6 @@ Chapter 1 has no code.
 - **Chapter 14, `dfuller` critical values (5 ⚠️).** StatsPAI uses
   MacKinnon's response surface, Stata the interpolated Fuller table. The
   statistics agree.
-- **Chapter 15, `tebalance summarize` (⚠️).** In the matched sample
-  `sp.balance_diagnostics` weights the variances with the reliability-weight
-  denominator (Σw − Σw²/Σw), Stata treats the matching weights as frequency
-  weights (Σw − 1). The raw-sample columns agree.
 - **Chapter 18, `synth, nested` (10 ❌, 1 ⚠️).** The nested search for V has
   many local optima, and the two programs stop at different ones (pre-1989
   RMSPE 1.796 in Stata, 1.756 in StatsPAI; Stata gets no lower than 1.771
