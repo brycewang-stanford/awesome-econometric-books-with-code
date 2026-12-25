@@ -11,7 +11,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex7_1` | Fit | 5 | 3.1e-08 | 1.1e-09 | 50 | ✅ |  |
+| `ex7_1` | Fit | 5 | 3.1e-08 | 1.2e-08 | 50 | ✅ |  |
 | `ex7_1_sigma` | Fit | 6 | 2.4e-09 | 0 |  | ✅ |  |
 | `ex7_1_te` | Fit | 50 | 4.5e-09 | 0 |  | ✅ |  |
 | `ex7_1_teJ` | Fit | 50 | 4.8e-09 | 0 |  | ✅ |  |

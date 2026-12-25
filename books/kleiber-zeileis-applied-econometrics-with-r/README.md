@@ -11,7 +11,7 @@ test in them that StatsPAI can compute is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 146 of 147 results identical, 1 within 1e-2 (two of 36 seasonal ARIMA models have several local maxima, explained below).** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.64.0): 146 of 147 results identical, 1 within 1e-2 (two of 36 seasonal ARIMA models have several local maxima, explained below).** Compared: coefficients, standard errors,
 N, F, Wald, LM and χ² tests, confidence and prediction intervals, summary
 statistics and quantiles, influence measures, sandwich and HAC standard
 errors, quantile regressions, regression splines, panel and GMM estimates,

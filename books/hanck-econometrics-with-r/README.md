@@ -13,7 +13,7 @@ an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 289 of 291 results identical, 2 Monte Carlo
+**Parity with Stata (StatsPAI 1.64.0): 289 of 291 results identical, 2 Monte Carlo
 proportions within sampling error.** In Chapter 15 Stata's `arima` stops short
 of the maximum at its default tolerance; the do-file takes the last Newton steps
 from Stata's own estimates ([`stata/tsfine.ado`](stata/tsfine.ado)).

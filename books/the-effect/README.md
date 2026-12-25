@@ -9,7 +9,7 @@ code (4 and 13–21) is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 144 results identical**, one of them
+**Parity with Stata (StatsPAI 1.64.0): all 144 results identical**, one of them
 with R instead of Stata (below).
 Compared: coefficients, standard errors, N, test statistics, `margins`,
 matching and weighting estimators, `rdrobust` and `rddensity` output,

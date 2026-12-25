@@ -9,7 +9,7 @@ chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 92 results; 82 identical and 10 Monte Carlo
+**Parity with Stata (StatsPAI 1.64.0): 92 results; 82 identical and 10 Monte Carlo
 randomization-inference p-values that agree within Monte Carlo error 🎲
 (StatsPAI and Stata each draw their own assignments).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).

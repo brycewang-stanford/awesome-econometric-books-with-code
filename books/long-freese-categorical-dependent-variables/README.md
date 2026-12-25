@@ -8,7 +8,7 @@ authors' do-files (`spost13_do`) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI), chapter by
 chapter, and checked against Stata 18 with SPost13, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 408 results identical.** Full report:
+**Parity with Stata (StatsPAI 1.64.0): all 408 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -62,8 +62,8 @@ What needed care:
 - `sec3_1_svy`, `_wt`, `_clwt`: `sp.svydesign` keeps the 1,513 zero-weight
   respondents, `nobs` = 18,341 complete rows. Stata's `svy` also puts in
   `e(sample)` the 34 zero-weight rows with a missing outcome or education.
-  Its e(N) = 18,375 is `model_info["survey_design"]["nobs_svy"]` (after
-  StatsPAI 1.63.0); it is the N compared.
+  Its e(N) = 18,375 is `model_info["survey_design"]["nobs_svy"]` (new in
+  StatsPAI 1.64.0); it is the N compared.
 - `sec7_3_college` (✅): perfect prediction. The indicator's coefficient has
   no finite estimate, so the other seven and the log likelihood are compared.
 - `sec8_10_asmprobit_ind`, `sec8_10_asmprobit` (✅): Stata's `asmprobit`

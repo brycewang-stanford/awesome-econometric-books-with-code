@@ -691,7 +691,7 @@ relative differences over the terms of the example (constant included).
 | `ex11_1_demand_f` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex11_1_supply` | EconometricResults | 3 | 1.3e-15 | 1.1e-15 | 30 | ✅ |  |
 | `ex11_1_supply_f` | scalar | 1 | 5.1e-16 |  |  | ✅ |  |
-| `ex11_1_reg3` | Fit | 7 | 1.1e-13 | 2.6e-14 | 30 | ✅ |  |
+| `ex11_1_reg3` | Fit | 7 | 1.1e-13 | 4.1e-14 | 30 | ✅ |  |
 | `ex11_2_rf_q` | EconometricResults | 6 | 4.9e-15 | 2.8e-16 | 111 | ✅ |  |
 | `ex11_2_rf_p` | EconometricResults | 6 | 4.0e-15 | 4.0e-16 | 111 | ✅ |  |
 | `ex11_2_f` | scalar | 1 | 3.6e-16 |  |  | ✅ |  |

@@ -17,7 +17,7 @@ MatchIt's matching in [`stata/nnround.ado`](stata/nnround.ado), Crump et
 al.'s trimming in [`stata/crump.ado`](stata/crump.ado), `rsample::int_t` in
 [`stata/intt.ado`](stata/intt.ado)).
 
-**Parity with Stata (StatsPAI 1.63.0): all 147 results identical.** When two
+**Parity with Stata (StatsPAI 1.64.0): all 147 results identical.** When two
 controls are tied, `sp.match(ties="matchit")` takes the last one, as MatchIt
 does (Chapter 11; the default takes the first). Example 6-8 is
 an exact fit whose coefficient is 0 in both programs up to rounding, so its

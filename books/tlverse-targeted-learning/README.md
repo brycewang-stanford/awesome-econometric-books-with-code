@@ -10,7 +10,7 @@ chapter by chapter, is re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 25 of 26 results identical; the other one (🎯, one of nine
+**Parity with Stata (StatsPAI 1.64.0): 25 of 26 results identical; the other one (🎯, one of nine
 folds of the cross-validated MSE of an ARIMA(5,1,1)(0,1,1)₁₂) has no unique solution, and its log
 likelihoods agree.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

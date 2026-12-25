@@ -13,7 +13,7 @@ model is refitted here with
 one number at a time, against the book's own evaluators run in Stata 18
 (and, in the do-files, against Stata's built-in command for the model).
 
-**Parity with Stata (StatsPAI 1.63.0): all 30 results identical.** Full report:
+**Parity with Stata (StatsPAI 1.64.0): all 30 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

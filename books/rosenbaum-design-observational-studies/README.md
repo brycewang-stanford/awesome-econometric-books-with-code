@@ -10,7 +10,7 @@ which reproduce the book's tables) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 59 compared results identical (59 ✅ · 0 ⚠️ · 0 ❌).** Full report:
+**Parity with Stata (StatsPAI 1.64.0): all 59 compared results identical (59 ✅ · 0 ⚠️ · 0 ❌).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is in [`PORTING.md`](PORTING.md).
 

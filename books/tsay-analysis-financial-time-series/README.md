@@ -9,7 +9,7 @@ against Stata 18, one number at a time. This is not the same book as Tsay's
 *An Introduction to Analysis of Financial Data with R* (2012), which is in
 [`../tsay-financial-data-r/`](../tsay-financial-data-r/).
 
-**Parity with Stata (StatsPAI 1.63.0): all 112 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.64.0): all 112 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

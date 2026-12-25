@@ -11,7 +11,7 @@ Introductory Econometrics*, the SHAZAM example scripts and a chapter-by-chapter
 Stata replication. Examples that only quote published estimates (7.7, 7.9) or
 are purely algebraic have no data and are not included.
 
-**Parity with Stata (StatsPAI 1.63.0): 369 / 369 results identical** (coefficients, standard
+**Parity with Stata (StatsPAI 1.64.0): 369 / 369 results identical** (coefficients, standard
 errors, N and test statistics, relative difference ≤ 1e-4, mostly ≤ 1e-10).
 Checked with StatsPAI 1.48.0. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).

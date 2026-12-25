@@ -8,7 +8,7 @@ A. Colin Cameron and Pravin K. Trivedi, *Microeconometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 958 of 964 results identical, 2 within 1e-2, 3 with the same maximum but no unique estimates (🎯), and 1 Monte Carlo p-value within its error.** Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.64.0): 958 of 964 results identical, 2 within 1e-2, 3 with the same maximum but no unique estimates (🎯), and 1 Monte Carlo p-value within its error.** Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the

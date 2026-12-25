@@ -10,7 +10,7 @@ pages and vignettes are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 27 of 34 results identical, 7 MCMC posteriors within Monte Carlo error (🎲), none differ.** Full report:
+**Parity with Stata (StatsPAI 1.64.0): 27 of 34 results identical, 7 MCMC posteriors within Monte Carlo error (🎲), none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 🎲 marks MCMC output: posterior means of StatsPAI and Stata agree within
 three Monte Carlo standard errors of their difference, with the same data,

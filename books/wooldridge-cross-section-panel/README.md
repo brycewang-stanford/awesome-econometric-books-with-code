@@ -17,7 +17,7 @@ and the data are Stata Press's
 numbering. Chapters for which UCLA publishes no code (theory chapters, and the
 GMM, M-estimation and maximum-likelihood chapters) are not covered.
 
-**Parity with Stata (StatsPAI 1.63.0): 122 of 122 results identical.** One constant (Example
+**Parity with Stata (StatsPAI 1.64.0): 122 of 122 results identical.** One constant (Example
 10.6, the regression of residuals on their lag) is zero by construction and is
 compared on the scale of its standard error. Compared: coefficients, standard errors, N,
 F, χ², LM, Sargan/Hansen and Hausman statistics, log likelihoods and shares

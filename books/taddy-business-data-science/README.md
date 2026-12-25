@@ -7,7 +7,7 @@ to Optimize, Automate, and Accelerate Business Decisions* (McGraw-Hill,
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 140 of 141 results identical (two of them with R's `glmnet`
+**Parity with Stata (StatsPAI 1.64.0): 140 of 141 results identical (two of them with R's `glmnet`
 instead of Stata), 1 at the same optimum of a tie (🎯), for the reason given below and in the
 report.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

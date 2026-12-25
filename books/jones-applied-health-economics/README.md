@@ -8,7 +8,7 @@ The authors' Stata do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 211 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.64.0): all 211 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -61,7 +61,7 @@ What the differences are:
   `mecloglog ..., intpoints(12)`, the same model.
 - ✅ `sec9_2_re12`, `sec9_2_re12_aux`, `sec9_2_re12_ape`: at Stata's default 12 quadrature points
   the answer depends on where the adaptive nodes stop moving. `sp.panel_probit` follows `xtprobit`'s
-  iterations (after StatsPAI 1.63.0; 1.63.0 itself differs by up to 7e-4).
+  iterations from StatsPAI 1.64.0 on (1.63.0 differs by up to 7e-4).
 
 Decisions taken while porting:
 

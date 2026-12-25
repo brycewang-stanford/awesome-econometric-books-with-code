@@ -10,7 +10,7 @@ statistics are redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 41 of 42 results identical; the other one is a permutation
+**Parity with Stata (StatsPAI 1.64.0): 41 of 42 results identical; the other one is a permutation
 p-value within Monte Carlo error.**
 Compared: spatial lags, join counts, Moran's I and its moments, Geary's C,
 Getis–Ord G, local Moran and local G statistics, Gini and Theil indices,

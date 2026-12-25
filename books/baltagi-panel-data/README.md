@@ -9,7 +9,7 @@ Stata companion to the 6th edition, re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 97 results compared, all identical.**
+**Parity with Stata (StatsPAI 1.64.0): 97 results compared, all identical.**
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

@@ -12,7 +12,7 @@ copied to [`original/`](original/)); where a case study has only R or Python
 code (most of Chapters 15–17), the do-file in [`stata/`](stata/) was written
 for this port.
 
-**Parity with Stata (StatsPAI 1.63.0): all 396 results identical.** In Chapter 24's synthetic control the reference is not Stata's default run: `synth, nested` stops short of the optimum (pre-2010 RMSPE 0.0843), so the do-file restarts the search from its own V until it converges (0.0679, StatsPAI's solution). Full report:
+**Parity with Stata (StatsPAI 1.64.0): all 396 results identical.** In Chapter 24's synthetic control the reference is not Stata's default run: `synth, nested` stops short of the optimum (pre-2010 RMSPE 0.0843), so the do-file restarts the search from its own V until it converges (0.0679, StatsPAI's solution). Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

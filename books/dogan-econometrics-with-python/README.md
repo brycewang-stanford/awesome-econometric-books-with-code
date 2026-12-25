@@ -11,7 +11,7 @@ econometrics in it is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 359 of 368 results identical (one of them with R's `glmnet` instead of Stata); the other 9 are Monte Carlo coverage rates within Monte Carlo error of Stata's.** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.64.0): 359 of 368 results identical (one of them with R's `glmnet` instead of Stata); the other 9 are Monte Carlo coverage rates within Monte Carlo error of Stata's.** Compared: coefficients, standard errors,
 N, R² and adjusted R², F, Wald and χ² tests, summary statistics,
 probabilities, marginal effects, forecasts and their standard errors,
 information criteria, unit-root, cointegration and break tests, VAR, VECM

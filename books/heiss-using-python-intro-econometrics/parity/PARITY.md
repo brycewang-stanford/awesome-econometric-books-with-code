@@ -136,7 +136,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_4_band_lin` | EconometricResults | 2 | 1.6e-14 | 4.4e-13 | 4137 | ✅ |  |
 | `sec6_4_band_quad` | EconometricResults | 3 | 1.1e-12 | 4.5e-13 | 4137 | ✅ |  |
 | `sec6_4_ci_lin` | Fit | 52 | 7.8e-15 | 0 |  | ✅ |  |
-| `sec6_4_ci_quad` | Fit | 52 | 3.3e-13 | 0 |  | ✅ |  |
+| `sec6_4_ci_quad` | Fit | 52 | 7.3e-13 | 0 |  | ✅ |  |
 | `sec6_5_effects` | Fit | 20 | 3.8e-13 | 0 |  | ✅ |  |
 
 ## ch07_qualitative

@@ -10,7 +10,7 @@ The author's Stata do-files, chapter by chapter, are re-run with
 against Stata 18, one number at a time. Chapter 13, which has no do-file,
 follows the metricsAI Python notebook that the book's site links to.
 
-**Parity with Stata (StatsPAI 1.63.0): 360 of 362 results identical, and 2
+**Parity with Stata (StatsPAI 1.64.0): 360 of 362 results identical, and 2
 Bayesian posterior means within Monte Carlo error; none differ.** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is in [`PORTING.md`](PORTING.md).

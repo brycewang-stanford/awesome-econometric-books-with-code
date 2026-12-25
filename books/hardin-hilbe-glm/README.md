@@ -8,7 +8,7 @@ The authors' do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 177 of 180 results identical, 3 Bayesian posterior
+**Parity with Stata (StatsPAI 1.64.0): 177 of 180 results identical, 3 Bayesian posterior
 means within Monte Carlo error.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

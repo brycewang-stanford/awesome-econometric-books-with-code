@@ -93,14 +93,15 @@ sec8_2_ridge.params
 # scikit-learn's elastic net minimises $\frac{1}{2n}\lVert y - Xb\rVert^2
 # + \alpha\rho \lVert b\rVert_1 + \frac{\alpha(1-\rho)}{2}\lVert b\rVert^2$
 # ($\alpha = 0.1$, $\rho = 0.7$, no intercept). `sp.glmnet` follows R's
-# `glmnet`, which scales the outcome to unit variance before penalising:
-# in the original units its ridge term is $\lambda(1-\alpha)/(2 s_y)$
-# times $\lVert b\rVert^2$ ($s_y$ the standard deviation of $y$, divisor
-# $n$). The book's penalties therefore translate to
+# `glmnet`, which rescales the outcome before penalising: in the original
+# units its ridge term is $\lambda(1-\alpha)/(2 s_y)$ times
+# $\lVert b\rVert^2$. In a model without an intercept $s_y$ is the root
+# mean square of $y$, $\sqrt{\sum y^2/n}$ (with an intercept, its standard
+# deviation, divisor $n$). The book's penalties therefore translate to
 # $\lambda = 0.07 + 0.03\, s_y$ and $\alpha_{\text{glmnet}} = 0.07/\lambda$.
 
 # %%
-s_y = train["y"].std(ddof=0)
+s_y = np.sqrt(np.mean(train["y"] ** 2))  # no intercept: not centred
 lam = 0.1 * 0.7 + 0.1 * 0.3 * s_y
 enet = sp.glmnet(train, "y", X, alpha=0.07 / lam, lambda_=lam, cv=False,
                  standardize=False, intercept=False)

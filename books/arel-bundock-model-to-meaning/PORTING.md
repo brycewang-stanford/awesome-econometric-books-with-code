@@ -1,7 +1,7 @@
 # Porting plan: Arel-Bundock, *Model to Meaning* (2026)
 
 Status: **done** (2026-12-25). 10 scripts (ch04–ch12, ch14), 132 results compared with Stata 18
-(ch12 with R's `glmmTMB`): 132 ✅. Tested with StatsPAI 1.63.0. See the book README.
+(ch12 with R's `glmmTMB`): 132 ✅. Tested with StatsPAI 1.64.0. See the book README.
 
 ## Scope
 

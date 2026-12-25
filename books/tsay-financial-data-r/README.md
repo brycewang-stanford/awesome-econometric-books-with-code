@@ -7,7 +7,7 @@ Ruey S. Tsay, *An Introduction to Analysis of Financial Data with R*
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 133 results identical.** Full report:
+**Parity with Stata (StatsPAI 1.64.0): all 133 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -59,7 +59,7 @@ How the hard fits are compared:
   observed-information standard errors of `sp.arima` near a unit root and
   of `sp.acd` on tens of thousands of durations were up to 2e-3 off in
   StatsPAI 1.63.0, and that of the skewness in `sec5_4_ar1_garch_sstd`
-  1.2e-4. They are compared with the corrected version that follows it.
+  1.2e-4. StatsPAI 1.64.0 corrects them.
 
 StatsPAI 1.48.0 removed seven differences of the 1.47.0 run: the CSCO
 GARCH now reaches Stata's maximum (`sec5_2_csco`), the trend regression

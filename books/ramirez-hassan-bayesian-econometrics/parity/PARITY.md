@@ -91,7 +91,7 @@ relative differences over the terms of the example (constant included).
 | `ex8_2_reg` | Fit | 3 | 8.5e-10 | 1.1e-07 | 48 | ✅ |  |
 | `ex8_2_reg_ar` | Fit | 1 | 5.8e-09 | 9.6e-08 |  | ✅ |  |
 | `ex8_2_reg_sigma` | Fit | 1 | 7.3e-08 | 0 |  | ✅ |  |
-| `ex8_2_ar2` | Fit | 3 | 1.1e-08 | 5.9e-08 | 200 | ✅ |  |
+| `ex8_2_ar2` | Fit | 3 | 1.1e-08 | 6.1e-08 | 200 | ✅ |  |
 | `ex8_2_ar2_sigma` | Fit | 1 | 1.6e-08 | 0 |  | ✅ |  |
 | `ex8_4_ttr` | Fit | 4 | 1.0e-14 | 9.4e-15 | 300 | ✅ |  |
 | `ex8_4_gs` | Fit | 4 | 5.3e-14 | 1.5e-14 | 300 | ✅ |  |

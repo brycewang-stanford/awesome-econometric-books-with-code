@@ -7,7 +7,7 @@ author's do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 325 of 326 results identical; the predictor weights V of Chapter 18's synthetic control, which are not unique, are the 1 other (🎯: same optimum).** Full report:
+**Parity with Stata (StatsPAI 1.64.0): 325 of 326 results identical; the predictor weights V of Chapter 18's synthetic control, which are not unique, are the 1 other (🎯: same optimum).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied

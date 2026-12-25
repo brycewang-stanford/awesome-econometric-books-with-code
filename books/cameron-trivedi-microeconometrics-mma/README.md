@@ -8,7 +8,7 @@ programs for Chapters 4–27 are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 511 of 512 results identical, 1 within 1e-2, none differ.** The difference is explained in the
+**Parity with Stata (StatsPAI 1.64.0): 511 of 512 results identical, 1 within 1e-2, none differ.** The difference is explained in the
 report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **Separated data (Chapter 7).** On completely separated data Stata's `probit`

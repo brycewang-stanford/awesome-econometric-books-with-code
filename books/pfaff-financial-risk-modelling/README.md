@@ -14,7 +14,7 @@ Most of the book is distribution fitting, copulas and portfolio
 optimisation, which neither StatsPAI nor Stata offers; those listings are
 listed below as not covered.
 
-**Parity with Stata (StatsPAI 1.63.0): 71 of 72 results identical, 1 within 1e-2;
+**Parity with Stata (StatsPAI 1.64.0): 71 of 72 results identical, 1 within 1e-2;
 three of the 71 are compared with R instead of Stata.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

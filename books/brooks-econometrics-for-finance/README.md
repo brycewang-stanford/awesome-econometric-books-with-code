@@ -10,7 +10,7 @@ example of the guide that produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 129 results identical.** Compared: coefficients, standard errors, N, F, Wald,
+**Parity with Stata (StatsPAI 1.64.0): all 129 results identical.** Compared: coefficients, standard errors, N, F, Wald,
 LM and χ² tests, summary statistics, correlations, principal components,
 quantile regressions, diagnostic and stability tests, recursive estimates,
 ARMA estimates, forecasts and information criteria, exponential smoothing, 2SLS and GMM, VAR

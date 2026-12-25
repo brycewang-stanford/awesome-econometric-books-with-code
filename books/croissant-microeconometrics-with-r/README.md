@@ -14,7 +14,7 @@ chunk that produces an estimate, a test or a number is redone here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 295 results identical.** Compared:
+**Parity with Stata (StatsPAI 1.64.0): all 295 results identical.** Compared:
 
 - OLS, constrained least squares and SUR; WLS and GLS; HC and cluster
   standard errors; Breusch–Pagan tests;

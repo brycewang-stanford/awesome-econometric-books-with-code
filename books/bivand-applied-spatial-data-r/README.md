@@ -14,7 +14,7 @@ leukaemia tracts) and the few estimates of Chapters 4 and 7 — re-runs them
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checks
 them against Stata 18, one number at a time.
 
-**Parity (StatsPAI 1.63.0): 68 of 70 results identical, 2 Monte Carlo
+**Parity (StatsPAI 1.64.0): 68 of 70 results identical, 2 Monte Carlo
 p-values within their simulation error. Five of the 68 are compared with
 the book's own R functions, the others with Stata.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

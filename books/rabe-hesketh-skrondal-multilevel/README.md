@@ -13,7 +13,7 @@ Here the book is worked through with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI), chapter by
 chapter, and every number is checked against Stata 18.
 
-**Parity (StatsPAI 1.63.0): all 268 results identical** — 261 with Stata, 7 with R. Full report:
+**Parity (StatsPAI 1.64.0): all 268 results identical** — 261 with Stata, 7 with R. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 The 7 results compared with R are fits whose maximum Stata stops short of, also with tighter

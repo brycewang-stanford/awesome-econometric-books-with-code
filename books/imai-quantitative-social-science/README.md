@@ -11,7 +11,7 @@ produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 183 results identical.** Compared: means, proportions and tables, R's `summary()` and quantiles,
+**Parity with Stata (StatsPAI 1.64.0): all 183 results identical.** Compared: means, proportions and tables, R's `summary()` and quantiles,
 t tests (Student, Welch, one-sample), z and proportion tests, Fisher's
 exact test, power and sample size, regression coefficients and standard
 errors (classical and clustered), predictions and their intervals,

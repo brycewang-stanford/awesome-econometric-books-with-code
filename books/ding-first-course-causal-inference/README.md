@@ -22,7 +22,7 @@ against Stata 18, one number at a time. The scripts cover:
   fuzzy RD, Mendelian randomization, principal stratification, mediation,
   and time-varying treatments.
 
-**Parity with Stata (StatsPAI 1.63.0): 148 of 181 results identical (✅ ≤ 1e-4 relative), and the other 33 are Monte Carlo p-values within three simulation standard errors (🎲).**
+**Parity with Stata (StatsPAI 1.64.0): 148 of 181 results identical (✅ ≤ 1e-4 relative), and the other 33 are Monte Carlo p-values within three simulation standard errors (🎲).**
 The full report is in [`parity/PARITY.md`](parity/PARITY.md).
 The book's own R scripts are in [`original/`](original/) (fetched by
 `python tools/fetch_original.py ding-first-course-causal-inference`).

@@ -11,7 +11,7 @@ The authors' R scripts (`chap3.R`, `chap6.R`–`chap15.R`) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 147 results identical.
+**Parity with Stata (StatsPAI 1.64.0): all 147 results identical.
 The standard errors of two GARCH fits are checked against R,
 because Stata's are unreliable there (explained below).**
 Full report: [`parity/PARITY.md`](parity/PARITY.md).

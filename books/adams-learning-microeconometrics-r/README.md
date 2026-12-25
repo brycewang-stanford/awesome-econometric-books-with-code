@@ -15,7 +15,7 @@ produces an estimate is redone with
 book's own algorithms, NumPy) and checked against Stata 18, one number at a
 time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 139 results identical.** `synth` (Chapter 10)
+**Parity with Stata (StatsPAI 1.64.0): all 139 results identical.** `synth` (Chapter 10)
 rounds the donor weights to three decimals before
 it forms the synthetic outcomes; it is compared as shipped, with StatsPAI's weights
 rounded in the same way, and without that rounding (`sec10_3_sc_exact`). Compared:

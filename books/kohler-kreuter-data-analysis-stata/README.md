@@ -10,7 +10,7 @@ The book's examples are re-run with
 reading and reshaping data) and checked against Stata 18, one number at a
 time.
 
-**Parity with Stata (StatsPAI 1.63.0): 157 of 157 results identical (relative difference
+**Parity with Stata (StatsPAI 1.64.0): 157 of 157 results identical (relative difference
 ≤ 1e-4; most agree to 1e-12).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

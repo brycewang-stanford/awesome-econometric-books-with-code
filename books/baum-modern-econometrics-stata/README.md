@@ -7,7 +7,7 @@ Christopher F. Baum, *An Introduction to Modern Econometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 369 results identical.** One result (`ex8_10`) is compared with R, because the user-written Stata command has a bug. Full report:
+**Parity with Stata (StatsPAI 1.64.0): all 369 results identical.** One result (`ex8_10`) is compared with R, because the user-written Stata command has a bug. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

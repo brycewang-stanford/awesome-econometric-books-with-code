@@ -11,7 +11,7 @@ Remix kept the 1st edition's code (judge fixed effects, sex-work panel, Texas
 synthetic control), the scripts reuse that port, renamed after the Remix's
 sections.
 
-**Parity with Stata (StatsPAI 1.63.0): 208 of 213 results identical, none differ; the other 5
+**Parity with Stata (StatsPAI 1.64.0): 208 of 213 results identical, none differ; the other 5
 are Monte Carlo or grid results within their error (🎲).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

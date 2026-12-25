@@ -14,7 +14,7 @@ sensitivity analyses: the reference is a Mata port of the author's R
 functions, [`stata/itos_setup.do`](stata/itos_setup.do), checked against R
 itself.
 
-**Parity with Stata (StatsPAI 1.63.0): all 48 examples identical (48 ✅ · 0 ⚠️ · 0 ❌).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.64.0): all 48 examples identical (48 ✅ · 0 ⚠️ · 0 ❌).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 

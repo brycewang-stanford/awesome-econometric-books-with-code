@@ -11,7 +11,7 @@ every lab cell that StatsPAI and Stata can both compute deterministically
 is redone with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 97 of 98 results identical (✅ ≤ 1e-4 relative); the
+**Parity with Stata (StatsPAI 1.64.0): 97 of 98 results identical (✅ ≤ 1e-4 relative); the
 other one is a permutation p-value, within Monte Carlo error of Stata's
 (🎲). No ⚠️ and no ❌.**
 The comparisons cover:

@@ -12,7 +12,7 @@ Introduction to Regression Discontinuity Designs*, Cambridge Elements:
 code is re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity (StatsPAI 1.63.0): 309 of 365 examples identical, the other 56 agree within
+**Parity (StatsPAI 1.64.0): 309 of 365 examples identical, the other 56 agree within
 Monte Carlo error.** Each `rdrobust` example compares 8 numbers:
 the conventional and bias-corrected estimates, their standard errors, the
 bandwidths `h` and `b` on each side, and the effective N on each side. The

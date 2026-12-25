@@ -12,7 +12,7 @@ it is worked through with
 chapter, and every coefficient, margin, contrast and standard error is
 checked against Stata 18.
 
-**Parity with Stata (StatsPAI 1.63.0): 231 of 232 results identical, 1 with
+**Parity with Stata (StatsPAI 1.64.0): 231 of 232 results identical, 1 with
 the same maximum (🎯).** Three results of the random-slope models of Chapter 15 are
 compared with R (`lme4`), because Stata's `mixed` stops short of the maximum there. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

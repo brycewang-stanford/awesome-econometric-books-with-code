@@ -10,7 +10,7 @@ release. Here each chapter's examples are redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against the author's Stata code, run in Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 199 of 229 results match exactly (✅), 1 ⚠️, 4 with the same optimum (🎯), 25 Monte Carlo 🎲, none differ.** Every one that does not match has a note in the report. In the regressions on 420 nearly collinear controls (Chapter 9) the coefficient depends on which columns are dropped; `collinear="stata"` drops the 105 that Stata drops. The 🎯 have no unique solution, and both programs reach the same objective: synthetic-control weights around a flat optimum (Chapter 4) and quantile regressions (Chapter 8). The ⚠️ is a quantile that is not unique (Chapter 8). Compared: coefficients, standard
+**Parity with Stata (StatsPAI 1.64.0): 199 of 229 results match exactly (✅), 1 ⚠️, 4 with the same optimum (🎯), 25 Monte Carlo 🎲, none differ.** Every one that does not match has a note in the report. In the regressions on 420 nearly collinear controls (Chapter 9) the coefficient depends on which columns are dropped; `collinear="stata"` drops the 105 that Stata drops. The 🎯 have no unique solution, and both programs reach the same objective: synthetic-control weights around a flat optimum (Chapter 4) and quantile regressions (Chapter 8). The ⚠️ is a quantile that is not unique (Chapter 8). Compared: coefficients, standard
 errors and N of every regression; matching estimates, balance tables and
 trimming rules; permutation and bootstrap p-values; event-study
 coefficients of five estimators; synthetic-control weights; RD point

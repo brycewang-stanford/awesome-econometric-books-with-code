@@ -14,7 +14,7 @@ every walk-through step that produces a number is redone with
 function for it; pandas and NumPy otherwise) and checked against Stata 18,
 one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): all 105 results identical.**
+**Parity with Stata (StatsPAI 1.64.0): all 105 results identical.**
 Compared: quantiles and shares, means, standard deviations, variances and
 counts by group, cross-tabulations and their row/column shares,
 correlation matrices, one-sample, paired, two-sample and Welch t-tests,

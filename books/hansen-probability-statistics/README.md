@@ -13,7 +13,7 @@ that computes from data or a simulation is ported: `chapter6.R`,
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) (or NumPy where
 StatsPAI 1.48.0 has no function for it) and checked against Stata 18.
 
-**Parity with Stata (StatsPAI 1.63.0): 58 of 58 results identical (≤ 1e-4).**
+**Parity with Stata (StatsPAI 1.64.0): 58 of 58 results identical (≤ 1e-4).**
 Compared: means, variances, covariances and their standard errors,
 quantiles, distribution functions, histogram and kernel density estimates,
 bandwidths, Nadaraya–Watson regressions, method-of-moments and GMM
