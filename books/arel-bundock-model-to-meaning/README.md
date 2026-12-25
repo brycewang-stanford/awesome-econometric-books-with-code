@@ -13,7 +13,7 @@ package. Its examples are re-run with
 `avg_` versions, and every number is checked against Stata 18's `margins`,
 `lincom` and `nlcom`.
 
-**Parity with Stata (StatsPAI 1.63.0): 131 of 132 results identical, 1 close (⚠️).** The three
+**Parity with Stata (StatsPAI 1.63.0): all 132 results identical.** The three
 results of Chapter 12 are compared with the book's own R fit, because Stata's
 `melogit` does not reach the maximum of that model. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -62,7 +62,7 @@ and the Python code printed in the online edition are kept unchanged in
 | 9 | [Experiments](ch09_experiments.py) | [ipynb](notebooks/ch09_experiments.ipynb) | [do](stata/ch09.do) | 10/10 ✅ |
 | 10 | [Interactions and polynomials](ch10_interactions.py) | [ipynb](notebooks/ch10_interactions.ipynb) | [do](stata/ch10.do) | 27/27 ✅ |
 | 11 | [Categorical and ordinal outcomes](ch11_categorical.py) | [ipynb](notebooks/ch11_categorical.ipynb) | [do](stata/ch11.do) | 7/7 ✅ |
-| 12 | [Multilevel regression with poststratification](ch12_mrp.py) | [ipynb](notebooks/ch12_mrp.ipynb) | [do](stata/ch12.do) | 2 ✅ · 1 ⚠️ |
+| 12 | [Multilevel regression with poststratification](ch12_mrp.py) | [ipynb](notebooks/ch12_mrp.ipynb) | [do](stata/ch12.do) | 3/3 ✅ |
 | 14 | [Uncertainty](ch14_uncertainty.py) | [ipynb](notebooks/ch14_uncertainty.ipynb) | [do](stata/ch14.do) | 8/8 ✅ |
 
 Chapters 1–3 estimate nothing (loading the Titanic data, `datagrid()`
@@ -93,8 +93,9 @@ re-run in [`r/ch12.R`](r/ch12.R). The variances of the two state effects are
 tiny and perfectly correlated, and Stata's `melogit` does not find the
 maximum of that likelihood on its own: it stops with an error at −1908.58
 from its default starting values and at −1895.4284 from neutral ones, while
-`glmmTMB` and `sp.melogit` reach −1895.3272. The one ⚠️
-(`sec12_2_melogit`) is a coefficient of about 0.0003 that differs by 1e-6.
+`glmmTMB` and `sp.melogit` reach −1895.3272. `r/ch12.R` finishes `glmmTMB`'s
+fit with Newton steps, because its default stopping rule leaves the smallest
+coefficient (0.0003) 1e-6 short.
 
 The book's text gives 35.3% for California and 37.2% for Alabama in
 Section 12.2; StatsPAI, the book's R code and Stata all give 37.2% for California and 35.3%

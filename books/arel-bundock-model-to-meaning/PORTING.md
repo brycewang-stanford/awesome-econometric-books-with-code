@@ -1,7 +1,7 @@
 # Porting plan: Arel-Bundock, *Model to Meaning* (2026)
 
 Status: **done** (2026-12-25). 10 scripts (ch04–ch12, ch14), 132 results compared with Stata 18
-(ch12 with R's `glmmTMB`): 131 ✅ · 1 ⚠️. Tested with StatsPAI 1.63.0. See the book README.
+(ch12 with R's `glmmTMB`): 132 ✅. Tested with StatsPAI 1.63.0. See the book README.
 
 ## Scope
 
@@ -34,7 +34,7 @@ Status: **done** (2026-12-25). 10 scripts (ch04–ch12, ch14), 132 results compa
 | 9 | Experiments: difference in means, Lin's estimator (HC2), 2×2 factorial | `sec9_*` | 10 ✅ |
 | 10 | Interactions (four data sets) and polynomials | `sec10_*` | 27 ✅ |
 | 11 | Ordered probit on `affairs`: grids, averages, `by`, collapsed outcomes, comparisons | `sec11_*` | 7 ✅ |
-| 12 | `glmmTMB` mixed logit (random intercept and gender slope by state), predictions | `sec12_*` | 2 ✅ · 1 ⚠️ |
+| 12 | `glmmTMB` mixed logit (random intercept and gender slope by state), predictions | `sec12_*` | 3 ✅ |
 | 13 | Machine learning (tidymodels / mlr3 / xgboost) | — | not covered |
 | 14 | Delta method by hand, HC0 sandwich; bootstrap, simulation, conformal (Python only) | `sec14_*` | 8 ✅ |
 
