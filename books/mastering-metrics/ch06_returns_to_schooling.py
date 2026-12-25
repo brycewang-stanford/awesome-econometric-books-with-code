@@ -114,24 +114,19 @@ print(pd.DataFrame(table63).round(3))
 #
 # **The trends column is a numerical trap in Stata, not here.** Year of birth
 # runs from 1900 to 1949 and is interacted with 48 state dummies, so the
-# design matrix is badly conditioned. Stata's `ivregress` reports 0.399472;
-# a first stage and a second stage run with `regress` give 0.399353 whether
-# or not `yob` is centred, and with `yob` centred `ivregress` drops the three
-# instruments as collinear and refuses to estimate. StatsPAI gives 0.399353
-# (standard error 0.360385). The do-file also runs the same 2SLS after
-# partialling out the controls (Frisch–Waugh–Lovell), which is well
-# conditioned; StatsPAI matches it to 1e-8.
+# design matrix is badly conditioned. Written as above, Stata's `ivregress`
+# reports 0.399472. With the same state trends centred and scaled within
+# state it gives 0.399353 (standard error 0.360385), and so does a first
+# stage and a second stage run with `regress`. StatsPAI gives 0.399353 from
+# the uncentred trends. The do-file therefore passes the centred trends to
+# `ivregress`, and also runs the 2SLS after partialling out the controls
+# (Frisch–Waugh–Lovell).
 
 # %%
 ex6_3_iv2_fwl, ex6_3_iv2_fwl_se = ex6_3_iv2, ex6_3_iv2_se
 print(f"StatsPAI 2SLS with state trends: {ex6_3_iv2:.9f} (SE {ex6_3_iv2_se:.9f})")
 
-PARITY_NOTES = {
-    "ex6_3_iv2": "Stata's ivregress loses precision on this ill-conditioned design (0.399472); "
-                 "Stata's own two-step and FWL runs give 0.399353, as StatsPAI does (see ex6_3_iv2_fwl).",
-    "ex6_3_iv2_se": "Same cause: the FWL run in Stata gives 0.360385, as StatsPAI does (ex6_3_iv2_fwl_se).",
-}
-#
+# %% [markdown]
 # ## Table 6.4 — IV recipe with a single quarter-of-birth instrument
 #
 # Angrist and Krueger (1991): men born in the fourth quarter start school
