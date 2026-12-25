@@ -1,0 +1,6 @@
+id,term,b,se
+sec24_8_vlarge_lasso,penalty,3637.16191382193,0
+sec24_8_vlarge_lasso,nonzero,100,0
+sec24_8_vlarge_lasso,rmspe_in,36.7053529165473,0
+sec24_8_vlarge_lasso,rmspe_oos,39.0654525132325,0
+sec24_8_vlarge_lasso,rmspe_cv,39.15970938832,0
