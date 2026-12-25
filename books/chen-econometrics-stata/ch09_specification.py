@@ -94,11 +94,11 @@ def reset(fit, **kw):
 
 r = reset(sec9_5_ols)
 sec9_5_reset = scalars(F=r["statistic"], df_r=r["df2"])
-r = reset(sec9_5_ols, rhs=True)
+r = reset(sec9_5_ols, rhs=True, version="stata")
 sec9_5_reset_rhs = scalars(F=r["statistic"], df=r["df1"], df_r=r["df2"])
 g["expr2"] = f32(g.expr ** 2)
 sec9_5_expr2 = sp.regress("lnw ~ s + expr + expr2 + tenure + smsa + rns", data=g)
-r = reset(sec9_5_expr2, rhs=True)
+r = reset(sec9_5_expr2, rhs=True, version="stata")
 sec9_5_expr2_reset_rhs = scalars(F=r["statistic"], df=r["df1"], df_r=r["df2"])
 print(f"RESET: F = {sec9_5_reset.params['F']:.3f}; rhs: F = {sec9_5_reset_rhs.params['F']:.3f}; "
       f"with expr2: {r['statistic_label']} = {r['statistic']:.3f}")
@@ -282,9 +282,8 @@ sec9_10_ipolate = scalars(**{f"{v}_{int(yr)}": c.loc[c.year == yr, v].iloc[0]
 # %%
 PARITY_NOTES = {
     "sec9_5_expr2_reset_rhs": (
-        "Stata quirk: with rhs, estat ovtest rescales expr and expr2 to [0, 1], so the square of expr is "
-        "expr2 itself; the auxiliary regression lists the powers first and drops expr2, and then tests "
-        "the square of expr with the other powers, F(11, 741) = 1.731, whose null hypothesis also "
-        "removes expr2 from the model. StatsPAI drops the redundant power and tests the 10 others "
-        "against the model as fitted, F(10, 741) = 1.272 (reproduced with numpy)."),
+        "the square of expr is expr2 itself. Stata enters the powers first, omits expr2 and tests 11 "
+        "powers, F(11, 741) = 1.731, a null hypothesis that also removes expr2 from the model; "
+        "version='stata' does the same. The default of sp.estat keeps the model as fitted and tests "
+        "the 10 other powers, F(10, 741) = 1.272."),
 }

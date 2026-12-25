@@ -87,7 +87,7 @@ for j, mod in [(1, sec8_5_model1), (2, sec8_5_model2)]:
     ll, k = mod.model_info["ll"], len(mod.params)
     globals()[f"sec8_5_ic{j}"] = scalars(aic=-2 * ll + 2 * k, bic=-2 * ll + np.log(n) * k,
                                          caic=-2 * ll + (1 + np.log(n)) * k)
-vu = sp.vuong(sec8_5_model1, sec8_5_model2)
+vu = sp.vuong(sec8_5_model1, sec8_5_model2, ddof=0)     # the variance divided by N, as the book
 print(vu)
 
 yf = np.asarray(sec8_5_model1.predict(nn))
@@ -96,12 +96,6 @@ lnratio = (-yf + nn.y * np.log(yf)) - (-yg + nn.y * np.log(yg))
 LR = sec8_5_model1.model_info["ll"] - sec8_5_model2.model_info["ll"]
 whatsq = np.mean(lnratio ** 2) - (LR / n) ** 2
 sec8_5_vuong = scalars(LR=LR, Nwhatsq=n * whatsq, TLR=vu["statistic"])
-
-PARITY_NOTES = {
-    "sec8_5_vuong": "TLR: sp.vuong divides the variance of the log-likelihood ratios by N - 1, the book "
-                    "(and the do-file) by N, so the statistic differs by sqrt(N/(N-1)) = 1.005 (N = 100); "
-                    "LR and N w^2 are identical",
-}
 
 # W = [Bf Af^-1, Bfg Ag^-1; Bfg' Af^-1, Bg Ag^-1], A the information matrix
 # (inverse of the default covariance), B the outer product of the scores

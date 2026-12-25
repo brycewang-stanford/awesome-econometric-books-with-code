@@ -112,8 +112,8 @@ print(sec14_4_iid.summary())
 # coefficient on the lagged level, but not the rest of the test regression
 # that `dfuller, regress` prints; that regression is fitted here with
 # `sp.regress` (`dfuller`'s `_trend` counts years from the first one with
-# data on the series). The critical values differ by design: StatsPAI uses MacKinnon's
-# response surface, Stata the interpolated Fuller table.
+# data on the series). `critical_values="fuller"` interpolates Fuller's
+# table as `dfuller` does; the default is MacKinnon's response surface.
 
 # %%
 np_ = read_data("nelson_plosser").sort_values("year").reset_index(drop=True)
@@ -121,7 +121,8 @@ np_["dlrgnp"] = np_.lrgnp.diff()
 
 
 def dfuller(col, trend, lags):
-    r = sp.unitroot(np_, col, test="adf", trend=trend, lags=lags, time="year")
+    r = sp.unitroot(np_, col, test="adf", trend=trend, lags=lags, time="year",
+                    critical_values="fuller")
     cv = r.critical_values
     return (scalars(Zt=r.statistic, p=r.pvalue, N=r.n_obs),
             scalars(cv1=cv["1%"], cv5=cv["5%"], cv10=cv["10%"]), r)
@@ -222,9 +223,6 @@ print(sec14_9_ols.summary())
 
 # %%
 PARITY_NOTES = {
-    **{f"sec14_6_{k}_cv": "critical values: MacKinnon's response surface (StatsPAI) vs the interpolated "
-                          "Fuller table (Stata dfuller); documented in sp.unitroot"
-       for k in ("df1", "df9", "df2", "dfd", "dfun")},
     "sec14_9_vecrank_ll": "ranks 0 and 3 derived from sp.vec log likelihoods and the eigenvalues "
                           "(the johansen result has no log likelihood by rank)",
 }
