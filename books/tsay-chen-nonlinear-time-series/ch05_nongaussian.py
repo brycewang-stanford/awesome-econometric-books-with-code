@@ -56,7 +56,7 @@ from ntsfit import arch_fit
 y = 100 * read("SPY0717").rtn.to_numpy()
 
 PARITY_NOTES = {
-    "ex5_4_egarch": "the |z| term puts kinks in the likelihood near mu. With its default difference steps Stata's arch "
+    "ex5_4_egarch": "the absolute-value term puts kinks in the likelihood near mu. With its default difference steps Stata's arch "
                     "crosses them: it stops at log likelihood -3599.9331795 instead of -3599.9331788 and its standard "
                     "errors of mu and of the variance constant are up to 18% too large (.0190 and .0040 against .0155 and"
                     " .0035). The do-file takes the last Newton steps from Stata's own estimates with smaller difference "
