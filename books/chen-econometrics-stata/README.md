@@ -91,11 +91,24 @@ Chapter 1 has no code.
 - **Chapter 14, `dfuller` critical values (5 ⚠️).** StatsPAI uses
   MacKinnon's response surface, Stata the interpolated Fuller table. The
   statistics agree.
-- **Chapter 18, `synth, nested` (10 ❌, 1 ⚠️).** The nested search for V has
-  many local optima, and the two programs stop at different ones (pre-1989
-  RMSPE 1.796 in Stata, 1.756 in StatsPAI; Stata gets no lower than 1.771
-  with `allopt`, restarts or random starts), so the donor weights and
-  everything built on them differ. The in-time placebo test, whose search
-  has one clear optimum, is identical. V itself is
-  not comparable either: Stata scales each predictor by its standard
-  deviation, StatsPAI to unit range.
+
+## Chapter 18: the book's result and the minimum
+
+`synth, nested` minimizes the pre-1989 MSPE over the predictor weights V, a loss
+with many local minima. The book's command (`nested sigf(6)`) stops at one of
+them; the minimum is lower.
+
+| | Pre-1989 RMSPE | Average effect 1989–2000 | Two-sided placebo p-values |
+|---|---:|---:|---|
+| the book's command (Stata) | 1.7963 | −18.60 | .053 in ten years, .158 in 1991, .105 in 1992 |
+| `sp.synth`, default search | 1.7562 | −18.95 | |
+| global minimum (`v_search="global"`) | 1.7540 | −18.98 | .048 in eight years, .095 in 1990, 1991, 1998 and 1999 |
+
+The parity table compares the global minimum, since two local searches need not
+stop at the same point. The main fit is checked in Stata, with `synth`'s own solver, many random
+starting points and no rounding of W ([`stata/ch18.do`](stata/ch18.do)); the 38
+placebo states, the leave-one-out fits and the fit with predictors up to 1984 are
+checked in R with `MSCMT` ([`r/ch18.R`](r/ch18.R)). The book's commands, as they
+are, are in [`stata/ch18_original.do`](stata/ch18_original.do), with their
+results in [`ch18_original.csv`](parity/stata_results/ch18_original.csv) and their
+log in [`ch18_original_log.txt`](stata/ch18_original_log.txt).

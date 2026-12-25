@@ -24,21 +24,25 @@
 # placebo tests and the leave-one-out check: `placebo=True,
 # placebo_cutoff=c`, `placebo_time=t` and `loo=True`.
 #
-# **Why the numbers differ from Stata.** `nested` searches over the
-# predictor weights V for the ones whose donor weights W fit the
-# pre-treatment outcomes best. The search has many local optima. Stata's
-# optimizer stops at a point with a pre-1989 RMSPE of 1.796 (Utah .345,
-# Nevada .241, Montana .191, Colorado .152, Connecticut .060, Idaho .009);
-# StatsPAI finds V with an RMSPE of 1.756 (Utah .336, Nevada .236, Montana
-# .200, Colorado .160, Connecticut .068), close to the weights Abadie, Diamond
-# and Hainmueller (2010, Table 2) publish. Neither is the global optimum: with
-# 40 random starts (`n_random_starts=40`; the default is 4) `sp.synth` reaches
-# 1.734. Stata comes no closer with `allopt` (1.796), when its search starts
-# again from its own V (1.794 after three restarts), or from the best of 3,000 random V (1.771).
-# So the weights, the synthetic path and everything built on them (placebo
-# fits included) differ, while the data, the predictors and the definitions
-# agree. Where the search has one clear optimum, the two programs meet: the
-# in-time placebo below is identical.
+# **The search for V.** `nested` looks for the predictor weights V whose donor
+# weights W(V) fit the pre-treatment outcomes best. That loss has many local
+# minima. **The book's command** (`nested sigf(6)`) stops at one with a pre-1989
+# RMSPE of 1.7963 and an average effect of −18.60 packs (Utah .345, Nevada .241,
+# Montana .191, Colorado .152, Connecticut .060, Idaho .009). The default
+# search of `sp.synth` is of the same kind and stops at 1.7562, −18.95 packs.
+# **The global minimum** is 1.7540, −18.98 packs (Utah .335, Nevada .236,
+# Montana .202, Colorado .160, Connecticut .068). `v_search="global"` looks for
+# it, and this chapter uses it, because only the minimum can be compared between
+# programs.
+#
+# * Main fit: Stata finds the same minimum with `synth`'s own solver, many
+#   random starting points and no rounding of W
+#   ([`stata/ch18.do`](stata/ch18.do), [`synthv.ado`](stata/synthv.ado)).
+# * Placebo states, leave-one-out and the predictors up to 1984: R's `MSCMT`
+#   (Becker and Klößner 2018), a global optimizer ([`r/ch18.R`](r/ch18.R)).
+# * The book's commands as they are, with their results:
+#   [`stata/ch18_original.do`](stata/ch18_original.do),
+#   [`ch18_original.csv`](parity/stata_results/ch18_original.csv).
 #
 # Original code for this chapter: [`Chapter_18.do`](original/Chapter_18.do)
 # ([sources and licence](original/README.md)).
@@ -60,6 +64,7 @@ def predictors(xperiod, lags):
 
 
 args = dict(outcome="cigsale", unit="state", time="year", treated_unit=3, v_method="nested")
+glob = dict(args, v_search="global")
 
 # %% [markdown]
 # ## 18.x — Synthetic California
@@ -72,17 +77,17 @@ args = dict(outcome="cigsale", unit="state", time="year", treated_unit=3, v_meth
 # sum cigsale if state==3 & year<1989
 # ```
 # Beer consumption is missing before 1984, so its predictor is the 1984–1988
-# mean, as in Stata. `synth` reports the donor weights rounded to three
-# decimals, and `e(V_matrix)` is V normalized to sum to one.
+# mean, as in Stata. V is normalized to sum to one, as in `e(V_matrix)`. Many V
+# give the same donor weights, so V itself is not unique.
 
 # %%
 fit = sp.synth(smoking, treatment_time=1989, special_predictors=predictors(slice(1980, 1988),
-               (1988, 1980, 1975)), placebo=False, **args)
+               (1988, 1980, 1975)), placebo=False, **glob)
 mi = fit.model_info
 w = mi["weights"].set_index("unit")["weight"]
 sec18_1_rmspe = float(mi["pre_treatment_rmse"])
 donors = sorted(set(smoking.state) - {3})          # model_info["weights"] lists the positive ones
-sec18_1_w = scalars(**{f"w{int(u)}": round(w.get(u, 0.0), 3) for u in donors})
+sec18_1_w = scalars(**{f"w{int(u)}": w.get(u, 0.0) for u in donors})
 v = mi["v_weights"]["v_weight"].to_numpy(float)
 sec18_1_v = scalars(**{f"v{j}": x for j, x in enumerate(v / v.sum(), start=1)})
 sec18_1_bal = scalars(**{f"synth{j}": x for j, x in enumerate(mi["predictor_balance"]["synthetic"], start=1)})
@@ -94,6 +99,20 @@ sec18_1_sum = scalars(mean=s["Mean"], sd=s["Std. Dev."], min=s["Min"], max=s["Ma
 print(w[w > 1e-4].sort_values(ascending=False).round(3))
 print(mi["predictor_balance"].round(4))
 print(f"pre-1989 RMSPE {sec18_1_rmspe:.4f}; average effect 1989-2000 {fit.estimate:.2f} packs")
+
+# %% [markdown]
+# The result of the book's command beside the default search of `sp.synth`, a
+# local one like Stata's, and the global minimum. The default search stops near
+# the global minimum rather than at the book's point.
+
+# %%
+local_fit = sp.synth(smoking, treatment_time=1989, special_predictors=predictors(slice(1980, 1988),
+                     (1988, 1980, 1975)), placebo=False, **args)
+w_local = local_fit.model_info["weights"].set_index("unit")["weight"]
+print(pd.DataFrame({"book (Stata)": {34: .345, 21: .241, 19: .191, 4: .152, 5: .060, 8: .009},
+                    "default search": w_local, "global minimum": w}).fillna(0).round(3))
+print(f"pre-1989 RMSPE 1.7963, {local_fit.model_info['pre_treatment_rmse']:.4f}, {sec18_1_rmspe:.4f}; "
+      f"average effect -18.60, {local_fit.estimate:.2f}, {fit.estimate:.2f}")
 
 # %% [markdown]
 # ## 18.x — `synth2`: in-space placebo test and leave-one-out
@@ -110,7 +129,7 @@ print(f"pre-1989 RMSPE {sec18_1_rmspe:.4f}; average effect 1989-2000 {fit.estima
 
 # %%
 s2 = sp.synth(smoking, treatment_time=1989, special_predictors=predictors(slice(1980, 1988),
-              (1988, 1980, 1975)), placebo=True, placebo_cutoff=2, loo=True, **args)
+              (1988, 1980, 1975)), placebo=True, placebo_cutoff=2, loo=True, **glob)
 mi2 = s2.model_info
 sec18_2_fit = scalars(att=s2.estimate, rmse=mi2["pre_treatment_rmse"], r2=mi2["pre_r2"])
 tab = mi2["placebo_table"]
@@ -136,17 +155,19 @@ print(f"placebo p-value {s2.pvalue:.3f}, {mi2['placebo_pvalue_cutoff']:.3f} with
 # ```
 # The predictors now use data up to 1984 only, so that the fit can be
 # repeated as if the programme had started in 1985: a sizeable "effect"
-# before 1989 would discredit the design. `synth` builds the synthetic outcome
-# from the donor weights rounded to three decimals, so for the comparison the
-# placebo effect is computed from rounded weights too (it moves by 0.01 packs).
+# before 1989 would discredit the design. For the placebo effect the reference is
+# the book's command, whose search has one clear optimum here. `synth` builds
+# the synthetic outcome from the donor weights rounded to three decimals, so for
+# the comparison the placebo effect is computed from rounded weights too (it
+# moves by 0.01 packs).
 
 # %%
 s3 = sp.synth(smoking, treatment_time=1989, special_predictors=predictors(slice(1980, 1984), (1980, 1975)),
-              placebo=False, placebo_time=1985, **args)
+              placebo=False, placebo_time=1985, **glob)
 mi3 = s3.model_info
 sec18_3_fit = scalars(att=s3.estimate, rmse=mi3["pre_treatment_rmse"], r2=mi3["pre_r2"])
-w3 = mi3["weights"].set_index("unit")["weight"].round(3)
-w3 = w3[w3 > 0].sort_values(ascending=False)
+w3 = mi3["weights"].set_index("unit")["weight"]
+w3 = w3[w3 >= 0.0005].sort_values(ascending=False)
 sec18_3_w = scalars(**{f"w{int(u)}": x for u, x in w3.items()})
 fake = sp.synth(smoking, treatment_time=1985, special_predictors=predictors(slice(1980, 1984), (1980, 1975)),
                 placebo=False, **args)
@@ -185,12 +206,22 @@ print(eff.round(3))
 print(f"fake 1985 effect {s4.estimate:.2f}; placebo p-value {s4.pvalue:.3f}")
 
 # %%
-_opt = ("the nested V search has many local optima and the two programs stop at different ones (main fit: "
-        "pre-1989 RMSPE 1.796 in Stata, 1.756 in StatsPAI), so the donor weights and everything built on them "
-        "differ")
-PARITY_NOTES = {k: _opt for k in (
-    "sec18_1_rmspe", "sec18_1_w", "sec18_1_v", "sec18_1_bal", "sec18_1_gap", "sec18_2_fit", "sec18_2_mspe",
-    "sec18_2_pval", "sec18_2_loo", "sec18_3_fit", "sec18_3_w")}
-PARITY_NOTES["sec18_1_v"] = (_opt + "; besides, V weights predictors on different scales (Stata divides each "
-                             "predictor by its standard deviation, StatsPAI rescales it to unit range), so V is "
-                             "not comparable even at the same solution")
+PARITY_REF = {k: "r" for k in ("sec18_2_mspe", "sec18_2_pval", "sec18_2_loo", "sec18_3_fit", "sec18_3_w")}
+_main = ('`v_search="global"`; Stata: the same loss minimized from many random starts, W not rounded (synthv.ado). '
+         "The book's command stops at a local minimum: ")
+_refit = ('`v_search="global"`; reference: R MSCMT, a global optimizer. The book\'s command stops at local minima: ')
+PARITY_OBJECTIVE = {"sec18_1_v": "sec18_1_rmspe"}
+PARITY_NOTES = {
+    "sec18_1_rmspe": _main + "RMSPE 1.7963; the default search of sp.synth stops at 1.7562",
+    "sec18_1_w": _main + "Utah .345, Nevada .241, Montana .191, Colorado .152, Connecticut .060, Idaho .009",
+    "sec18_1_v": _main + "another V. Many V give the same W, so V is not unique",
+    "sec18_1_bal": _main + "RMSPE 1.7963, other donor weights",
+    "sec18_1_gap": _main + "RMSPE 1.7963, average effect -18.60 instead of -18.98",
+    "sec18_2_fit": _main + "average effect -18.60, RMSPE 1.7963, R2 .9723",
+    "sec18_2_mspe": _refit + "California's pre-1989 MSPE is 3.227 there and 3.077 here",
+    "sec18_2_pval": _refit + "two-sided p-values .053 in ten years, .158 in 1991 and .105 in 1992; at the minimum .048 "
+                    "in eight years and .095 in 1990, 1991, 1998 and 1999",
+    "sec18_2_loo": _refit + "effect in 2000 between -27.8 and -23.6",
+    "sec18_3_fit": _refit + "RMSPE 2.2310, average effect -17.94",
+    "sec18_3_w": _refit + "Utah .332, Nevada .281, Connecticut .200, Colorado .080, New Mexico .076, Idaho .031",
+}
