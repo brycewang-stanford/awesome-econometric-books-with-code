@@ -20,7 +20,9 @@
 #
 # As in Chapter 3, the smoothers are `sp.tssmooth`, Stata's `tssmooth`
 # with its start-up rules. `forecast-2a.do` only shows the `tsset` error
-# that the duplicated weeks cause, and is not run.
+# that the duplicated weeks cause, and is not run. Where Stata chooses the
+# smoothing constants, the do-file carries its search on to the minimum
+# ([`stata/tsspolish.ado`](stata/tsspolish.ado)).
 #
 # Original code for this chapter: [`forecast-1.do`](original/forecast-1.do),
 # [`forecast-1a.do`](original/forecast-1a.do),
@@ -38,18 +40,6 @@ from bk_smooth import hwinters
 from bkfit import scalars
 
 f32 = lambda v: np.asarray(v, float).astype("float32").astype(float)
-PARITY_NOTES = {
-    k: "coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat"
-    for k in ["sec4_3_gdp1_parms", "sec4_3_gdp4_parms"]
-}
-PARITY_NOTES.update({
-    k: "coefficients chosen by optimisation: on the back-test sample the trend coefficient beta sits at its "
-       "bound of 0; sp.tssmooth reaches beta = 0 and a sum of squared one-step errors of 0.0261661, Stata's "
-       "logit-scale search cannot reach the bound and stops at beta = 6.5e-6 with 0.0261664 (6.1e-6 and 0.0261663 "
-       "with tighter tolerances or another start), so alpha and gamma differ "
-       "by about 5e-4 and the 500-week forecasts by about 1e-5 (sec4_2_backtest matches)"
-    for k in ["sec4_2_backtest_parms"]
-})
 
 
 def smooth(x, method, **kw):

@@ -9,7 +9,12 @@ drop in 1
 gen m = mofd(month)
 tsset m, monthly
 keep if m <= tm(2015m12)
+* tssmooth's own search stops short of the minimum: tsspolish.ado carries it on
 tssmooth exponential double sm = dhp, forecast(27)
+tsspolish dhp, method(exponential) start(`r(alpha)')
+local best `r(parms)'
+drop sm
+tssmooth exponential double sm = dhp, forecast(27) parms(`best')
 pnum sec13_1_ses a r(alpha) s0 r(s1_0) rss r(rss) rmse r(rmse)
 psc sec13_1_forecast sm[_N]
 parity_close
