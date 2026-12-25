@@ -212,7 +212,8 @@ print(knn_caravan)
 # %%
 car = pd.DataFrame(X_std, columns=feature_df.columns)
 car["buy"] = (Caravan.Purchase == "Yes").astype(float).to_numpy()
-caravan_logit = sp.logit("buy ~ " + " + ".join(feature_df.columns), data=car.iloc[idx_train])
+caravan_logit = sp.logit("buy ~ " + " + ".join(feature_df.columns), data=car.iloc[idx_train],
+                         perfect_prediction="keep")  # every row, as the lab
 p = caravan_logit.predict(data=car.iloc[idx_test])
 true = y_te == "Yes"
 print(confusion(p > 0.5, true, "c50_"), confusion(p > 0.25, true, "c25_"), sep="\n")

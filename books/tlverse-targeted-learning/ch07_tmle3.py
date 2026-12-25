@@ -70,7 +70,9 @@ def ols_q(data, y, a, covs):
 
 
 def logit_g(data, a, covs):
-    fit = sp.logit(f"{a} ~ " + " + ".join(covs), data=data)
+    # Arm 5 has no child with delta_momage = 0 (18 rows). "keep" gives them a fitted
+    # g near 0, as R's glm does; by default sp.logit drops them, as Stata's logit does.
+    fit = sp.logit(f"{a} ~ " + " + ".join(covs), data=data, perfect_prediction="keep")
     b = pd.Series(fit.params)
     const = next(t for t in b.index if t in ("Intercept", "const", "_cons"))
     return 1 / (1 + np.exp(-(b[const] + data[covs].to_numpy() @ b[covs].to_numpy())))
