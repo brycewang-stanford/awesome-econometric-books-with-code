@@ -7,8 +7,8 @@ Sean Becketti, *Introduction to Time Series Using Stata*, revised edition
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 383 of 391 results identical, 7
-within 1e-2, 1 differs (explained below). Two residual tests of a VECM are
+**Parity with Stata (StatsPAI 1.63.0): 389 of 391 results identical, 2
+within 1e-2 (explained below). Two residual tests of a VECM are
 checked against R, because Stata's depend on rows outside the sample.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -42,8 +42,8 @@ with the data and are used as they are.
 |---:|---|---|---|---|:-:|
 | 1 | [Just enough Stata](ch01_just_enough_stata.py) | juststata-1, -2, -3, -5 | [ipynb](notebooks/ch01_just_enough_stata.ipynb) | [do](stata/ch01.do) | 14/14 ✅ |
 | 2 | [Just enough statistics](ch02_just_enough_statistics.py) | juststata-4 | [ipynb](notebooks/ch02_just_enough_statistics.ipynb) | [do](stata/ch02.do) | 16/16 ✅ |
-| 3 | [Filtering time-series data](ch03_filtering.py) | filter-1, -3, -4 | [ipynb](notebooks/ch03_filtering.ipynb) | [do](stata/ch03.do) | 22 ✅ · 3 ⚠️ |
-| 4 | [A first pass at forecasting](ch04_first_forecasts.py) | forecast-1, -1a, -2b; HW of gdp-1, -4 | [ipynb](notebooks/ch04_first_forecasts.ipynb) | [do](stata/ch04.do) | 16 ✅ · 2 ⚠️ · 1 ❌ |
+| 3 | [Filtering time-series data](ch03_filtering.py) | filter-1, -3, -4 | [ipynb](notebooks/ch03_filtering.ipynb) | [do](stata/ch03.do) | 25/25 ✅ |
+| 4 | [A first pass at forecasting](ch04_first_forecasts.py) | forecast-1, -1a, -2b; HW of gdp-1, -4 | [ipynb](notebooks/ch04_first_forecasts.ipynb) | [do](stata/ch04.do) | 19/19 ✅ |
 | 5 | [Autocorrelated disturbances](ch05_autocorrelated_disturbances.py) | ar1-1, ar1-mdl1..3 | [ipynb](notebooks/ch05_autocorrelated_disturbances.ipynb) | [do](stata/ch05.do) | 39/39 ✅ |
 | 6 | [Univariate time-series models](ch06_univariate_models.py) | bj-1, gdp-1..4 | [ipynb](notebooks/ch06_univariate_models.ipynb) | [do](stata/ch06.do) | 36/36 ✅ |
 | 7 | [Modeling time-series volatility](ch07_volatility.py) | garch-1..3 | [ipynb](notebooks/ch07_volatility.ipynb) | [do](stata/ch07.do) | 26 ✅ · 2 ⚠️ |
@@ -57,23 +57,19 @@ online) and is left out.
 
 What the differences are:
 
-- ⚠️ `sec3_3_cycle_default`, `sec3_3_gdp_ewma_alpha`,
-  `sec3_3_lgdp_ewma_alpha`, `sec4_3_gdp1_parms`, `sec4_3_gdp4_parms`:
-  smoothing coefficients that Stata chooses by optimisation (`tssmooth
-  exponential` without `parms()`, `tssmooth hwinters`). The criterion is
-  flat near the optimum (α ≈ 0.9998 to 1); Stata's search stops on its
-  tolerance, and the sum of squared errors here is no larger.
-- ❌ `sec4_2_backtest_parms`: the seasonal Holt–Winters back-test of
-  `forecast-2b.do`, whose β sits at its bound of 0. `sp.tssmooth` reaches
-  β = 0 (sum of squares 0.0261661); Stata searches on a logit scale,
-  cannot reach the bound and stops at β = 6.5e-6 (0.0261664; 6.1e-6 with
-  tighter tolerances or another start), so α and γ differ by about 5e-4; the 500-week forecasts
-  (`sec4_2_backtest`) match.
 - ⚠️ `sec7_3_egarch3` (and its Wald test `sec7_3_egarch3_test`): the
   ARMA(2,1)-EGARCH model with three lags. Both programs reach the same
   maximum (coefficients within 2e-6, log likelihoods within 1e-10), but
   the OPG standard errors differ by up to 1.6e-3 (relative); with one lag
   (`sec7_3_egarch11`) they agree.
+
+**Smoothing constants chosen by Stata.** `tssmooth` stops its own search
+early: on a grid that narrows a few times for one constant, on the logit
+scale, which cannot reach 0 or 1, for two or three. The do-files carry the
+search on from there with [`stata/tsspolish.ado`](stata/tsspolish.ado),
+which minimises the sum of squared errors of `tssmooth`'s own series
+(`sec3_3_*`, `sec4_3_*` and the back-test `sec4_2_backtest_parms`, whose β
+is 0).
 
 Two results use an R reference ([`r/ch09.R`](r/ch09.R)) instead of Stata:
 

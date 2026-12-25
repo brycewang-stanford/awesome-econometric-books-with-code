@@ -10,7 +10,7 @@ The author's Stata do-files, chapter by chapter, are re-run with
 against Stata 18, one number at a time. Chapter 13, which has no do-file,
 follows the metricsAI Python notebook that the book's site links to.
 
-**Parity with Stata (StatsPAI 1.63.0): 359 of 362 results identical, 1 within 1e-2, and 2
+**Parity with Stata (StatsPAI 1.63.0): 360 of 362 results identical, and 2
 Bayesian posterior means within Monte Carlo error; none differ.** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan is in [`PORTING.md`](PORTING.md).
@@ -47,7 +47,7 @@ scripts before their do-files.
 | 13 | [Case studies for multiple regression](ch13_case_studies_multiple.py) | [ipynb](notebooks/ch13_case_studies_multiple.ipynb) | [do](stata/ch13.do) | 26/26 ✅ |
 | 14 | [Regression with indicator variables](ch14_indicators.py) | [ipynb](notebooks/ch14_indicators.ipynb) | [do](stata/ch14.do) | 47/47 ✅ |
 | 15 | [Regression with transformed variables](ch15_transformed.py) | [ipynb](notebooks/ch15_transformed.ipynb) | [do](stata/ch15.do) | 32/32 ✅ |
-| 16 | [Checking the model and data](ch16_checking_model.py) | [ipynb](notebooks/ch16_checking_model.ipynb) | [do](stata/ch16.do) | 39 ✅ · 1 ⚠️ |
+| 16 | [Checking the model and data](ch16_checking_model.py) | [ipynb](notebooks/ch16_checking_model.ipynb) | [do](stata/ch16.do) | 40/40 ✅ |
 | 17 | [Panel data, time series data, causation](ch17_panel_ts_causation.py) | [ipynb](notebooks/ch17_panel_ts_causation.ipynb) | [do](stata/ch17.do) | 69/69 ✅ |
 
 What the differences are:
@@ -56,9 +56,9 @@ What the differences are:
   (`bayes: regress`) with Stata's default priors; Stata samples by
   adaptive Metropolis–Hastings and `sp.bayes_regress` by Gibbs sampling,
   so the posterior means agree within Monte Carlo error, not exactly.
-- ⚠️ `sec16_8_av`: the added-variable regression of residuals on
-  residuals; the slope and the standard errors match to 1e-15, but the
-  constant is zero up to rounding on both sides (2e-16 against −6e-17).
+- `sec16_8_av`: in the added-variable regression of residuals on
+  residuals the constant is zero by construction (2e-16 against −6e-17);
+  its difference is divided by its standard error.
 
 How the port differs from the book:
 
