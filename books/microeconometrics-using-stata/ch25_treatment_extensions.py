@@ -172,14 +172,17 @@ sec25_7_fuzzy = rd(sp.rdrobust(sen, y="vote", x="margin", c=0, fuzzy="dtreat"))
 # ivqte ltotexp (suppins), dummy(white female) continuous(totchr age) ///
 #    quantile(0.25(0.25)0.75) variance trim(0.1)
 # ```
-# Firpo's (2007) estimator with a logit propensity score; `trim_method="drop"`
-# drops the observations whose score lies outside [0.1, 0.9], as `ivqte,
-# trim()` does.
+# Firpo's (2007) estimator with a logit propensity score. `parity="stata"`
+# follows `ivqte`: observations whose score lies outside [0.1, 0.9] are
+# dropped, and `se="ivqte"` computes its plug-in variance. That formula adds
+# the term for the estimated propensity score. In Firpo's (2007) formula the
+# term lowers the variance, so the default standard errors of `sp.qte`
+# (`se="analytic"`) are smaller: 0.0655, 0.0567 and 0.0662.
 
 # %%
 meps = read_data("mus203mepsmedexp").dropna(subset=["ltotexp"])
 uq = sp.qte(meps, y="ltotexp", treatment="suppins", quantiles=[0.25, 0.5, 0.75], method="firpo_qte",
-            controls=["totchr", "age", "white", "female"], trim=0.1, trim_method="drop", se="analytic")
+            controls=["totchr", "age", "white", "female"], trim=0.1, parity="stata", se="ivqte")
 print(uq.detail)
 qn = ["Quantile_1", "Quantile_2", "Quantile_3"]
 sec25_12_uqte = Fit(pd.Series(uq.detail.qte.to_numpy(), index=qn), pd.Series(uq.detail.se.to_numpy(), index=qn),
@@ -187,8 +190,7 @@ sec25_12_uqte = Fit(pd.Series(uq.detail.qte.to_numpy(), index=qn), pd.Series(uq.
 
 # %%
 PARITY_NOTES = {
-    "sec25_12_uqte": "the effects are identical; ivqte's standard errors are larger (0.0748, 0.0644, 0.0731 against "
-        "0.0655, 0.0567, 0.0662). Estimating the propensity score lowers the variance in Firpo's (2007) "
-        "formula, and sp.qte subtracts that term; ivqte's plug-in formula adds it. The bootstrap (400 "
-        "draws) gives 0.0648, 0.0493, 0.0616",
+    "sec25_12_uqte": 'with `parity="stata", se="ivqte"`, the plug-in variance of ivqte. The default standard errors of '
+        "`sp.qte` are 0.0655, 0.0567, 0.0662 against ivqte's 0.0748, 0.0644, 0.0731: estimating the propensity "
+        "score lowers the variance in Firpo's (2007) formula, and ivqte adds that term instead",
 }
