@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**368 ✅ · 1 ⚠️ · 0 ❌**
+**369 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_data_management
 
@@ -365,9 +365,9 @@ relative differences over the terms of the example (constant included).
 | `ex10_26` | Fit | 3 | 7.0e-09 | 3.3e-08 |  | ✅ |  |
 | `ex10_26_delta` | Fit | 3 | 7.0e-09 | 2.6e-09 |  | ✅ |  |
 | `ex10_27` | Fit | 20 | 0 | 1.5e-16 |  | ✅ |  |
-| `ex10_28` | Fit | 4 | 1.3e-05 | 5.3e-06 | 3677 | ✅ |  |
-| `ex10_28_inflate` | Fit | 1 | 4.2e-06 | 1.0e-05 | 3677 | ✅ | the constant only: phylim = 1 predicts er > 0 perfectly, so the coefficient of phylim has no finite estimate (Stata stops at -15.5, StatsPAI at -63) and is not compared |
-| `ex10_28_alpha` | Fit | 2 | 1.1e-04 | 0 |  | ⚠️ | the same log likelihood; lnalpha differs by 3e-5 (0.28315 vs 0.28312), because the two programs stop the diverging inflation coefficient of phylim at different points (-15.5 vs -63) |
+| `ex10_28` | Fit | 4 | 3.1e-09 | 8.6e-10 | 3677 | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule medicaid is -0.1338887 instead of -0.1338870 |
+| `ex10_28_inflate` | Fit | 1 | 5.1e-09 | 1.4e-09 | 3677 | ✅ | the constant only: phylim = 1 predicts er > 0 perfectly, so the coefficient of phylim has no finite estimate (it runs off to minus infinity) and is not compared. Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the constant's standard error is 1e-5 (relative) away |
+| `ex10_28_alpha` | Fit | 2 | 3.4e-08 | 0 |  | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule lnalpha is 0.283146 instead of 0.283117 |
 | `ex10_29` | Fit | 20 | 0 | 1.6e-16 |  | ✅ |  |
 | `ex10_30` | EconometricResults | 5 | 1.3e-15 | 4.5e-16 | 150 | ✅ |  |
 | `ex10_31` | EconometricResults | 5 | 6.4e-07 | 1.1e-06 | 150 | ✅ |  |

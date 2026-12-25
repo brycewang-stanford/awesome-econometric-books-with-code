@@ -11,7 +11,7 @@ test in them that StatsPAI can compute is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 144 of 147 results identical, 3 within 1e-2, none differ (all explained: the zero-inflated negative binomial sits on a flat ridge where the two programs stop at slightly different points of equal likelihood; Stata's `arima` stops at a local optimum in one of 36 BIC models; Stata's `ucm` does not converge on the basic structural model).** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.63.0): 145 of 147 results identical, 2 within 1e-2, none differ (both explained: Stata's `arima` stops at a local optimum in one of 36 BIC models; Stata's `ucm` does not converge on the basic structural model).** Compared: coefficients, standard errors,
 N, F, Wald, LM and χ² tests, confidence and prediction intervals, summary
 statistics and quantiles, influence measures, sandwich and HAC standard
 errors, quantile regressions, regression splines, panel and GMM estimates,
@@ -54,16 +54,15 @@ reproduced, so these numbers differ from the book's by simulation noise.
 | 2 | [Basics: exploratory data analysis of CPS 1985 wages](ch02_basics.py) | [ipynb](notebooks/ch02_basics.ipynb) | [do](stata/ch02.do) | 5/5 ✅ |
 | 3 | [Linear regression: splines, factors, WLS/FGLS, dynamic, panel, GMM, SUR](ch03_linear_regression.py) | [ipynb](notebooks/ch03_linear_regression.ipynb) | [do](stata/ch03.do) | 39/39 ✅ |
 | 4 | [Diagnostics and alternative methods: influence, tests, sandwich/HAC, quantile regression](ch04_diagnostics.py) | [ipynb](notebooks/ch04_diagnostics.ipynb) | [do](stata/ch04.do) | 31/31 ✅ |
-| 5 | [Microeconometrics: probit/logit, count, zero-inflated, hurdle, tobit, multinomial, ordered](ch05_microeconometrics.py) | [ipynb](notebooks/ch05_microeconometrics.ipynb) | [do](stata/ch05.do) | 32 ✅ · 1 ⚠️ |
+| 5 | [Microeconometrics: probit/logit, count, zero-inflated, hurdle, tobit, multinomial, ordered](ch05_microeconometrics.py) | [ipynb](notebooks/ch05_microeconometrics.ipynb) | [do](stata/ch05.do) | 33/33 ✅ |
 | 6 | [Time series: decomposition, SARIMA, unit roots, cointegration, structural change, GARCH](ch06_time_series.py) | [ipynb](notebooks/ch06_time_series.ipynb) | [do](stata/ch06.do) | 21 ✅ · 2 ⚠️ |
 | 7 | [Programming: Monte Carlo power study, bootstrap, maximum likelihood](ch07_programming.py) | [ipynb](notebooks/ch07_programming.ipynb) | [do](stata/ch07.do) | 7/7 ✅ |
 
 What the differences are:
 
-- ⚠️ `sec5_3_zinb`: a flat ridge in the inflation equation. Both programs
-  report convergence and the log likelihoods agree to 1e-11 (StatsPAI's is
-  8e-9 higher), but `inflate_quality` differs by 6e-5 and its standard
-  error by 6e-4.
+- `sec5_3_zinb` (✅): the inflation equation has a flat ridge, on which
+  Stata's `zinb` stops early by default. The do-file sets tighter
+  tolerances, and the two programs then agree.
 - ⚠️ `sec6_2_bic`: two of the 36 seasonal ARIMA models have several local
   maxima. In one, Stata's `arima` stops at a lower likelihood; in the other
   StatsPAI finds a higher likelihood than R and Stata. The chosen model is

@@ -7,7 +7,7 @@ Christopher F. Baum, *An Introduction to Modern Econometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 368 of 369 results identical, 1 within 1e-2, none that differ.** One result (`ex8_10`) is compared with R, because the user-written Stata command has a bug. Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 369 results identical.** One result (`ex8_10`) is compared with R, because the user-written Stata command has a bug. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -46,18 +46,13 @@ shown but not compared.
 | 7 | [Regression with indicator variables](ch07_indicator_variables.py) | [ipynb](notebooks/ch07_indicator_variables.ipynb) | [do](stata/ch07.do) | 50/50 ✅ |
 | 8 | [Instrumental-variables estimators](ch08_instrumental_variables.py) | [ipynb](notebooks/ch08_instrumental_variables.ipynb) | [do](stata/ch08.do) | 42/42 ✅ |
 | 9 | [Panel-data models](ch09_panel_data.py) | [ipynb](notebooks/ch09_panel_data.ipynb) | [do](stata/ch09.do) | 34/34 ✅ |
-| 10 | [Models of discrete and limited dependent variables](ch10_limited_dependent.py) | [ipynb](notebooks/ch10_limited_dependent.ipynb) | [do](stata/ch10.do) | 59 ✅ · 1 ⚠️ |
+| 10 | [Models of discrete and limited dependent variables](ch10_limited_dependent.py) | [ipynb](notebooks/ch10_limited_dependent.ipynb) | [do](stata/ch10.do) | 60/60 ✅ |
 | A | [Getting data into Stata](ch11_appendix_a_reading_data.py) | [ipynb](notebooks/ch11_appendix_a_reading_data.ipynb) | [do](stata/ch11.do) | 8/8 ✅ |
 | B | [The basics of Stata programming](ch12_appendix_b_programming.py) | [ipynb](notebooks/ch12_appendix_b_programming.ipynb) | [do](stata/ch12.do) | 20/20 ✅ |
 
 The appendices are numbered 11 (A) and 12 (B) because the parity tool
 needs a number. Chapter 1 has no code; `election2024.do` (building the
 election data from `cpr2024.xlsx`) is at the end of Chapter 10.
-
-What the differences are:
-
-- `ex10_28_alpha` (⚠️): the likelihood of the zero-inflated model is flat
-  where the inflation coefficient of `phylim` runs off to minus infinity.
 
 What is compared differently from the book's own run:
 
