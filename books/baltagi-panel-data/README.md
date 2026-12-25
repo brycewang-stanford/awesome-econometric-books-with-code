@@ -9,8 +9,7 @@ Stata companion to the 6th edition, re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 97 results compared, all identical.** One of them (`ex3_1_ml_var`) is
-compared with R (`lme4`) instead of Stata.
+**Parity with Stata (StatsPAI 1.63.0): 97 results compared, all identical.**
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -46,13 +45,13 @@ Chapter 6 (seemingly unrelated regressions) has no code in Negash's
 companion; Chapters 12 (nonstationary panels) and 13 (spatial panels) have
 no data there. They are not covered.
 
-One other reference, and two conventions:
+Stata settings, and two conventions:
 
 - `ex3_1_ml_var` (two-way random effects by ML, crossed firm and year
   effects): the likelihood is flat in the year variance (14.94, standard
-  error 118). StatsPAI and `lme4`, run to the maximum in
-  [`r/ch03.R`](r/ch03.R), give 14.9418; Stata's `mixed` stops at 14.9352,
-  also with tighter tolerances, at a log likelihood 2e-9 lower.
+  error 118). At its default Stata's `mixed` stops at 14.9352; the do-file
+  runs 5,000 EM iterations first, and it then converges to 14.9410
+  (StatsPAI: 14.9418).
 - Difference and system GMM (Tables 8.2–8.3): the Sargan statistic uses the
   error variance with divisor N, as `xtabond2`
   (`sp.xtabond(sigma2_divisor="n")`; StatsPAI's default is N − K). With 53

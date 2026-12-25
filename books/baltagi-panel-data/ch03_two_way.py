@@ -46,10 +46,9 @@ from bal_fit import scalars
 
 grunfeld = bd.grunfeld()
 
-PARITY_REF = {"ex3_1_ml_var": "r"}  # r/ch03.R
-PARITY_NOTES = {"ex3_1_ml_var": "compared with R (lme4, run to the maximum): the likelihood is flat in the year variance "
-                                "(14.94, standard error 118). StatsPAI and lme4 give 14.9418; Stata's mixed stops at "
-                                "14.9352, also with tighter tolerances, at a log likelihood 2e-9 lower"}
+PARITY_NOTES = {k: "Stata's mixed run with emiterate(5000) emtolerance(1e-15): the likelihood is flat in the year variance "
+                   "(standard error 118), and at its default it stops at 14.9352 instead of 14.9410 (StatsPAI and R's "
+                   "lme4: 14.9418), at a log likelihood 2e-9 lower" for k in ("ex3_1_ml", "ex3_1_ml_var")}
 
 # %% [markdown]
 # ## Table 3.1 — Two-way within estimator, Grunfeld's data
