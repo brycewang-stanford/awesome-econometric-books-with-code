@@ -9,7 +9,8 @@ Stata companion to the 6th edition, re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 97 results compared, 96 identical, 1 within 1e-3.**
+**Parity with Stata (StatsPAI 1.63.0): 97 results compared, all identical.** One of them (`ex3_1_ml_var`) is
+compared with R (`lme4`) instead of Stata.
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -32,7 +33,7 @@ of the Stata export.
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [One-way error components (Tables 2.1, 2.5–2.10)](ch02_one_way.py) | [ipynb](notebooks/ch02_one_way.ipynb) | [do](stata/ch02.do) | 30/30 ✅ |
-| 3 | [Two-way error components (Table 3.1)](ch03_two_way.py) | [ipynb](notebooks/ch03_two_way.ipynb) | [do](stata/ch03.do) | 7 ✅ · 1 ⚠️ |
+| 3 | [Two-way error components (Table 3.1)](ch03_two_way.py) | [ipynb](notebooks/ch03_two_way.ipynb) | [do](stata/ch03.do) | 8/8 ✅ |
 | 4 | [Tests of hypotheses (Chow, Breusch–Pagan, Hausman; Tables 4.1–4.5)](ch04_tests.py) | [ipynb](notebooks/ch04_tests.ipynb) | [do](stata/ch04.do) | 5/5 ✅ |
 | 5 | [Heteroskedasticity and serial correlation (Tables 5.1–5.9)](ch05_hetero_serial.py) | [ipynb](notebooks/ch05_hetero_serial.ipynb) | [do](stata/ch05.do) | 11/11 ✅ |
 | 7 | [Simultaneous equations, Hausman–Taylor (Tables 7.1–7.7)](ch07_simultaneous.py) | [ipynb](notebooks/ch07_simultaneous.ipynb) | [do](stata/ch07.do) | 8/8 ✅ |
@@ -45,12 +46,13 @@ Chapter 6 (seemingly unrelated regressions) has no code in Negash's
 companion; Chapters 12 (nonstationary panels) and 13 (spatial panels) have
 no data there. They are not covered.
 
-The one difference, and two conventions:
+One other reference, and two conventions:
 
-- ⚠️ `ex3_1_ml_var` (two-way random effects by ML, crossed firm and year
+- `ex3_1_ml_var` (two-way random effects by ML, crossed firm and year
   effects): the likelihood is flat in the year variance (14.94, standard
-  error 118); StatsPAI stops at 14.9418, Stata at 14.9352, with log
-  likelihoods equal to 2e-12 relative.
+  error 118). StatsPAI and `lme4`, run to the maximum in
+  [`r/ch03.R`](r/ch03.R), give 14.9418; Stata's `mixed` stops at 14.9352,
+  also with tighter tolerances, at a log likelihood 2e-9 lower.
 - Difference and system GMM (Tables 8.2–8.3): the Sargan statistic uses the
   error variance with divisor N, as `xtabond2`
   (`sp.xtabond(sigma2_divisor="n")`; StatsPAI's default is N − K). With 53

@@ -311,3 +311,10 @@ sec9_7_vuong_zinb_nbrm = vu(np.log(p_zinb / p_nb))
 sec9_7_vuong_zinb_zip = vu(np.log(p_zinb / p_zip))
 print({"ZINB vs NBRM": sec9_7_vuong_zinb_nbrm, "ZINB vs ZIP": sec9_7_vuong_zinb_zip})
 sp.vuong(zinb, nb)
+
+# %%
+PARITY_NOTES = {
+    "sec9_7_zip": "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the inflation "
+                  "coefficient of phd is 0.0012702 instead of 0.0012723 (z = 0.01)",
+    "sec9_7_zip_meanpred": "from the same Stata fit as sec9_7_zip; the default rule moves it by 3e-6 (relative)",
+}

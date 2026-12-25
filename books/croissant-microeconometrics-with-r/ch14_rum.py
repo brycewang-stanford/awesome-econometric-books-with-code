@@ -175,3 +175,11 @@ print(sec14_4_train_ml.params)
 bt = sec14_4_train_ml.params
 sec14_4_wtp = scalars(**{v: bt[v] / bt["price"] for v in xr[1:]})
 print(sec14_4_wtp.params)
+
+# %%
+_TIGHT = "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule "
+PARITY_NOTES = {
+    "sec14_3_nl_tel": _TIGHT + "lambda stops 1.1e-5 away and its standard error 5e-5 (relative)",
+    "sec14_3_nl_tel_u": _TIGHT + "the constant of extended is 1.20081 instead of 1.20070",
+    "sec14_3_tests": _TIGHT + "lambda is 0.461892 instead of 0.461881 and the Wald statistic 23.5704 instead of 23.5736",
+}

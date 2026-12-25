@@ -212,3 +212,11 @@ print("log likelihood:", zinb.diagnostics["Log-Likelihood"])
 ex8_7, ex8_7_inflate = equations(zinb)
 ex8_7_alpha = zinb.diagnostics["alpha_dispersion"]
 print(ex8_7_alpha, zinb.diagnostics["AIC"])
+
+# %%
+_TIGHT = "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule "
+PARITY_NOTES = {
+    "ex8_7": _TIGHT + "performance_rating is -0.0347685 instead of -0.0347678",
+    "ex8_7_inflate": _TIGHT + "is_manager is -0.358865 instead of -0.358755 (standard error 1.65)",
+    "ex8_7_alpha": _TIGHT + "alpha is 0.625199 instead of 0.625201",
+}

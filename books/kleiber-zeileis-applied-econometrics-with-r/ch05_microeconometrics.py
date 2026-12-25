@@ -310,3 +310,9 @@ sec5_5_polr = Fit(op[on].set_axis(["education", "minorityyes", "cut1", "cut2"]),
 # R: AIC(bank_mnl); AIC(bank_polr)
 sec5_5_aic = scalars(mnl=bank_mnl.diagnostics["AIC"], polr=bank_polr.diagnostics["AIC"])
 print(sec5_5_aic.params.to_dict())
+
+# %%
+PARITY_NOTES = {
+    "sec5_3_zinb": "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the standard "
+                   "error of inflate_quality is 4.10308 instead of 4.10572 (flat ridge in the inflation equation)",
+}
