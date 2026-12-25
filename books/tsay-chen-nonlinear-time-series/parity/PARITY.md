@@ -19,10 +19,10 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex2_1_copper_ar12` | Fit | 14 | 2.0e-07 | 3.7e-05 | 197 | ✅ |  |
-| `ex2_3_copper_arma32` | Fit | 6 | 9.7e-08 | 6.9e-06 | 197 | ✅ |  |
+| `ex2_1_copper_ar12` | Fit | 14 | 2.0e-07 | 1.0e-06 | 197 | ✅ |  |
+| `ex2_3_copper_arma32` | Fit | 6 | 9.7e-08 | 2.1e-06 | 197 | ✅ |  |
 | `ex2_3_copper_lb` | Fit | 2 | 5.8e-08 | 0 |  | ✅ |  |
-| `ex2_1_copper_subset` | Fit | 6 | 5.1e-08 | 1.3e-06 | 197 | ✅ |  |
+| `ex2_1_copper_subset` | Fit | 6 | 5.1e-08 | 3.4e-07 | 197 | ✅ |  |
 | `ex2_1_copper_subset_ll` | scalar | 1 | 2.0e-15 |  |  | ✅ |  |
 | `ex2_4_copper_tar` | Fit | 6 | 2.7e-15 | 2.2e-15 | 195 | ✅ |  |
 | `ex2_4_copper_thd` | Fit | 2 | 5.0e-16 | 0 |  | ✅ |  |
@@ -30,8 +30,8 @@ relative differences over the terms of the example (constant included).
 | `ex2_6_precip_tar` | Fit | 10 | 1.3e-12 | 2.4e-14 | 132 | ✅ |  |
 | `ex2_6_precip_thd` | Fit | 2 | 1.9e-16 | 0 |  | ✅ |  |
 | `ex2_7_ms_sim` | Fit | 11 | 2.4e-06 | 1.8e-06 | 299 | ✅ |  |
-| `ex2_8_ms_gdp3` | Fit | 22 | 2.0e-05 | 3.1e-06 | 270 | ✅ | Two transition probabilities are on the boundary (about 1e-7). Stata runs only with their parameters held at StatsPAI's values (constraints) and then reports no standard errors for the transition probabilities, so those are not compared; every other estimate and its standard error is. p11 and p32 are zero at the optimum and the likelihood is flat there: their values (1e-7 on one machine, 3e-8 on another) are rounding noise, so they are compared as absolute differences of probabilities (`PARITY_ZERO`). |
-| `ex2_10_indpro_sarima` | Fit | 10 | 7.0e-06 | 3.5e-05 | 1165 | ✅ |  |
+| `ex2_8_ms_gdp3` | Fit | 22 | 2.0e-05 | 3.1e-06 | 270 | ✅ | Stata starts from StatsPAI's estimates here, so the row checks that the point is a maximum of Stata's likelihood too, with the same standard errors, not that Stata finds it. With a variance for each state the likelihood has many local maxima and is unbounded: other Stata starts end lower (933 to 943) or higher (from 949, with one state fitted to a few quarters). Two transition probabilities are on the boundary (about 1e-7). Stata runs only with their parameters held at StatsPAI's values (constraints) and then reports no standard errors for the transition probabilities, so those are not compared; every other estimate and its standard error is. p11 and p32 are zero at the optimum and the likelihood is flat there: their values (1e-7 on one machine, 3e-8 on another) are rounding noise, so they are compared as absolute differences of probabilities (`PARITY_ZERO`). |
+| `ex2_10_indpro_sarima` | Fit | 10 | 7.0e-06 | 4.4e-05 | 1165 | ✅ |  |
 | `ex2_11_lstar` | _NLSResults | 20 | 2.8e-07 | 2.6e-07 | 1145 | ✅ |  |
 | `ex2_12_lm1` | EconometricResults | 14 | 6.8e-15 | 4.0e-15 | 1145 | ✅ |  |
 | `ex2_12_lm1_lb` | Fit | 2 | 2.2e-15 | 0 |  | ✅ |  |
@@ -74,7 +74,7 @@ relative differences over the terms of the example (constant included).
 | `ex5_4_garch_norm_ll` | scalar | 1 | 1.3e-13 |  |  | ✅ |  |
 | `ex5_4_garch_t` | Fit | 5 | 7.7e-06 | 2.0e-06 | 2640 | ✅ |  |
 | `ex5_4_garch_t_ll` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
-| `ex5_4_egarch` | Fit | 5 | 6.0e-07 | 2.8e-06 | 2640 | ✅ | the |z| term puts kinks in the likelihood near mu. With its default difference steps Stata's arch crosses them: it stops at log likelihood -3599.9331795 instead of -3599.9331788 and its standard errors of mu and of the variance constant are up to 18% too large (.0190 and .0040 against .0155 and .0035). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex5_4_egarch` | Fit | 5 | 6.0e-07 | 2.8e-06 | 2640 | ✅ | the absolute-value term puts kinks in the likelihood near mu. With its default difference steps Stata's arch crosses them: it stops at log likelihood -3599.9331795 instead of -3599.9331788 and its standard errors of mu and of the variance constant are up to 18% too large (.0190 and .0040 against .0155 and .0035). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 | `ex5_4_egarch_ll` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
 
 ## ch06_state_space

@@ -87,8 +87,8 @@ relative differences over the terms of the example (constant included).
 | `sec3_134_egarch` | Fit | 7 | 1.4e-05 | 3.2e-05 | 1378 | ✅ |  |
 | `sec3_134_igarch_q` | Fit | 2 | 1.6e-09 | 0 |  | ✅ |  |
 | `sec3_134_igarch_q2` | Fit | 2 | 1.6e-08 | 0 |  | ✅ |  |
-| `sec3_134_igarch_archlm_reg` | EconometricResults | 6 | 4.5e-07 | 3.8e-10 | 1373 | ✅ |  |
-| `sec3_134_igarch_archlm` | Fit | 2 | 6.9e-08 | 0 |  | ✅ |  |
+| `sec3_134_igarch_archlm_reg` | EconometricResults | 6 | 4.5e-07 | 3.8e-10 | 1373 | ✅ | from the standardised residuals of sec3_134_igarch (same do-file run) |
+| `sec3_134_igarch_archlm` | Fit | 2 | 6.9e-08 | 0 |  | ✅ | from the standardised residuals of sec3_134_igarch (same do-file run) |
 | `sec3_134_leverage_reg` | EconometricResults | 4 | 1.2e-08 | 1.1e-09 | 1375 | ✅ |  |
 | `sec3_134_leverage` | Fit | 2 | 1.5e-08 | 0 |  | ✅ |  |
 | `sec3_134_signbias` | EconometricResults | 2 | 4.2e-09 | 1.1e-09 | 1377 | ✅ |  |

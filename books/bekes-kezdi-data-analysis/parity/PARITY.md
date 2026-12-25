@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**395 ✅ · 1 ⚠️ · 0 ❌**
+**396 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_preparing_data
 
@@ -358,8 +358,8 @@ relative differences over the terms of the example (constant included).
 | `ex18_1_rmse_month` | Fit | 12 | 1.3e-14 | 0 |  | ✅ |  |
 | `ex18_1_holdout` | Fit | 1 | 1.3e-15 | 0 |  | ✅ |  |
 | `ex18_2_summ` | Fit | 20 | 1.2e-16 | 0 |  | ✅ |  |
-| `ex18_2_cv` | Fit | 35 | 4.1e-04 | 0 |  | ⚠️ | ARIMA forecasts (M2-M4) agree to within 4e-4 (relative). The likelihood of these near-unit-root models is flat: for M4 on 2000-2016 the two log-likelihoods agree to 3e-9 (-257.4738316910 Stata, -257.4738316937 sp.arima 1.48.0) while the AR and month coefficients differ in the fifth digit -- where each optimizer stops, not a different model. The OLS and VAR forecasts agree to 1e-10. |
-| `ex18_2_holdout` | Fit | 2 | 2.9e-05 | 0 |  | ✅ |  |
+| `ex18_2_cv` | Fit | 35 | 5.9e-07 | 0 |  | ✅ | ARIMA forecasts (M2-M4): the likelihood of these near-unit-root models is flat and Stata's arima stops short of the maximum at its default tolerance (forecasts up to 4e-4 off). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex18_2_holdout` | Fit | 2 | 9.4e-09 | 0 |  | ✅ |  |
 
 ## ch19_framework_for_causal_analysis
 

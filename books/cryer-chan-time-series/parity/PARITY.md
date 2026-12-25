@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**145 ✅ · 2 ⚠️ · 0 ❌**
+**147 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch03_trends
 
@@ -67,15 +67,15 @@ relative differences over the terms of the example (constant included).
 | `ex7_4_mle_ar1_2` | Fit | 3 | 1.3e-08 | 1.3e-08 | 60 | ✅ |  |
 | `ex7_2_yw_ar2` | Fit | 3 | 5.7e-15 | 0 |  | ✅ |  |
 | `ex7_3_ols_ar2` | EconometricResults | 3 | 2.2e-15 | 1.2e-15 | 118 | ✅ |  |
-| `ex7_4_mle_ar2` | Fit | 4 | 8.8e-08 | 1.2e-07 | 120 | ✅ |  |
+| `ex7_4_mle_ar2` | Fit | 4 | 8.8e-08 | 9.9e-08 | 120 | ✅ |  |
 | `ex7_2_yw_color` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex7_3_ols_color` | EconometricResults | 2 | 6.7e-16 | 1.9e-16 | 34 | ✅ |  |
 | `ex7_4_mle_color` | Fit | 3 | 2.6e-08 | 9.8e-08 | 35 | ✅ |  |
 | `ex7_6_arma11_cond` | Fit | 4 | 2.3e-07 | 4.1e-07 | 100 | ✅ |  |
 | `ex7_6_arma11` | Fit | 4 | 8.8e-08 | 2.7e-07 | 100 | ✅ |  |
-| `ex7_7_hare_ar3` | Fit | 5 | 3.5e-06 | 2.1e-05 | 31 | ✅ |  |
+| `ex7_7_hare_ar3` | Fit | 5 | 3.5e-06 | 1.0e-05 | 31 | ✅ |  |
 | `ex7_9_oil_css` | Fit | 2 | 2.1e-07 | 1.8e-07 | 240 | ✅ |  |
-| `ex7_9_oil_ima` | Fit | 2 | 1.4e-07 | 4.8e-08 | 240 | ✅ |  |
+| `ex7_9_oil_ima` | Fit | 2 | 1.4e-07 | 4.9e-08 | 240 | ✅ |  |
 
 ## ch08_diagnostics
 
@@ -84,13 +84,13 @@ relative differences over the terms of the example (constant included).
 | `ex8_1_color_ar1` | Fit | 3 | 2.6e-08 | 9.8e-08 | 35 | ✅ |  |
 | `ex8_9_color_acf` | Fit | 15 | 2.8e-07 | 0 |  | ✅ |  |
 | `ex8_12_color_lb` | Fit | 6 | 2.4e-08 | 0 |  | ✅ |  |
-| `ex8_10_hare_ar2` | Fit | 4 | 7.2e-08 | 2.6e-07 | 31 | ✅ |  |
+| `ex8_10_hare_ar2` | Fit | 4 | 7.2e-08 | 8.7e-08 | 31 | ✅ |  |
 | `ex8_10_hare_acf` | Fit | 14 | 1.2e-06 | 0 |  | ✅ |  |
-| `ex8_5_hare_ar13` | Fit | 4 | 9.3e-08 | 1.2e-07 | 31 | ✅ |  |
+| `ex8_5_hare_ar13` | Fit | 4 | 9.3e-08 | 1.6e-07 | 31 | ✅ |  |
 | `ex8_3_oil_lb` | Fit | 6 | 6.0e-08 | 0 |  | ✅ |  |
-| `ex8_13_color_ar2` | Fit | 4 | 1.1e-07 | 1.9e-07 | 35 | ✅ |  |
+| `ex8_13_color_ar2` | Fit | 4 | 1.1e-07 | 1.4e-07 | 35 | ✅ |  |
 | `ex8_14_color_arma11` | Fit | 4 | 4.9e-07 | 1.8e-06 | 35 | ✅ |  |
-| `ex8_15_color_arma21` | Fit | 5 | 2.0e-05 | 1.4e-04 | 35 | ⚠️ | flat likelihood: the AR and MA terms nearly cancel (standard errors of 1 to 2 on coefficients of 0.2 to 0.3); the estimates agree within 2e-5 and the standard errors within 1.4e-4 |
+| `ex8_15_color_arma21` | Fit | 5 | 1.2e-06 | 1.2e-05 | 35 | ✅ | flat likelihood: the AR and MA terms nearly cancel (standard errors of 1 to 2 on coefficients of 0.2 to 0.3). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 
 ## ch09_forecasting
 
@@ -122,7 +122,7 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex11_6_m1` | Fit | 3 | 1.8e-08 | 3.8e-08 | 100 | ✅ |  |
+| `ex11_6_m1` | Fit | 3 | 1.8e-08 | 3.7e-08 | 100 | ✅ |  |
 | `ex11_7_m2` | Fit | 4 | 6.4e-08 | 1.5e-07 | 100 | ✅ |  |
 | `ex11_8_m3` | Fit | 5 | 2.9e-08 | 7.4e-08 | 100 | ✅ |  |
 | `ex11_11_ccf` | Fit | 33 | 4.6e-15 | 0 |  | ✅ |  |
@@ -133,8 +133,8 @@ relative differences over the terms of the example (constant included).
 | `ex11_20_m2` | Fit | 8 | 8.3e-07 | 2.6e-06 | 104 | ✅ |  |
 | `ex11_18_m3` | Fit | 6 | 5.2e-08 | 3.3e-06 | 104 | ✅ |  |
 | `ex11_19_m4` | Fit | 5 | 3.6e-08 | 1.1e-05 | 104 | ✅ |  |
-| `ex11_21_boardings` | Fit | 5 | 1.7e-07 | 2.6e-05 | 68 | ✅ |  |
-| `ex11_22_m2` | Fit | 7 | 3.3e-07 | 5.1e-05 | 68 | ✅ | same log likelihood (158.02343) and estimates within 4e-6; the standard error of the MA(3) coefficient differs by 1.5e-4 relative (.147478 vs .147455), numerical second derivatives of a flat likelihood |
+| `ex11_21_boardings` | Fit | 5 | 1.7e-07 | 4.0e-06 | 68 | ✅ |  |
+| `ex11_22_m2` | Fit | 7 | 3.3e-07 | 9.3e-07 | 68 | ✅ | same log likelihood (158.02343); the observed-information standard errors agree to 5e-5, the precision of Stata's default difference steps on a flat likelihood |
 
 ## ch12_garch
 
@@ -148,14 +148,14 @@ relative differences over the terms of the example (constant included).
 | `ex12_13_sim` | Fit | 52 | 3.7e-14 | 0 |  | ✅ |  |
 | `ex12_15_sim_abs` | Fit | 52 | 1.1e-15 | 0 |  | ✅ |  |
 | `ex12_17_sim_sq` | Fit | 52 | 3.8e-15 | 0 |  | ✅ |  |
-| `ex12_22_abs_arma11` | Fit | 4 | 1.5e-07 | 5.1e-06 | 500 | ✅ |  |
+| `ex12_22_abs_arma11` | Fit | 4 | 1.5e-07 | 5.2e-06 | 500 | ✅ |  |
 | `ex12_24_g11` | Fit | 3 | 1.4e-05 | 6.0e-06 | 500 | ✅ |  |
 | `ex12_23_g22` | Fit | 5 | 6.5e-14 | 1.4e-06 | 500 | ✅ | compared with R, not Stata; a GARCH(2,2) of a simulated GARCH(1,1), nearly not identified. Stata's arch finds the same maximum (log likelihood -467.8365; ex12_23_g22_ll), but its numerical second derivatives are too rough for this ridge: standard errors up to 35% larger. The reference is the same likelihood in R (r/ch12.R), its exact score differentiated once |
 | `ex12_23_g22_ll` | scalar | 1 | 3.9e-11 |  |  | ✅ |  |
 | `ex12_25_m1` | Fit | 3 | 1.1e-05 | 5.9e-06 | 500 | ✅ |  |
 | `ex12_25_m1_ll` | scalar | 1 | 3.1e-13 |  |  | ✅ |  |
-| `ex12_30_m2` | Fit | 4 | 1.1e-04 | 1.3e-04 | 500 | ⚠️ | same maximum (log likelihood -481.8246452, within 5e-10); alpha1 = -0.00449 is close to zero, so an absolute difference of 5e-7 is 1.1e-4 relative |
-| `ex12_30_m2_ll` | scalar | 1 | 9.5e-13 |  |  | ✅ |  |
+| `ex12_30_m2` | Fit | 4 | 2.1e-06 | 2.6e-06 | 500 | ✅ | alpha1 = -0.00449 is close to zero. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex12_30_m2_ll` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
 | `ex12_28_gbox_sq` | Fit | 8 | 1.8e-06 | 0 |  | ✅ |  |
 | `ex12_31_gbox_abs` | Fit | 8 | 5.5e-06 | 0 |  | ✅ |  |
 | `ex12_31_normality` | Fit | 4 | 1.2e-05 | 0 |  | ✅ |  |

@@ -71,7 +71,11 @@ from nts_data import read, scan, simulate_ms
 from ntsfit import Fit, arima_fit, lagmat, lb, ms_fit, scalars, thr_fit
 
 PARITY_NOTES = {
-    "ex2_8_ms_gdp3": "Two transition probabilities are on the boundary (about 1e-7). Stata runs only with "
+    "ex2_8_ms_gdp3": "Stata starts from StatsPAI's estimates here, so the row checks that the point is a maximum of "
+                     "Stata's likelihood too, with the same standard errors, not that Stata finds it. With a variance "
+                     "for each state the likelihood has many local maxima and is unbounded: other Stata starts end "
+                     "lower (933 to 943) or higher (from 949, with one state fitted to a few quarters). "
+                     "Two transition probabilities are on the boundary (about 1e-7). Stata runs only with "
                      "their parameters held at StatsPAI's values (constraints) and then reports no standard "
                      "errors for the transition probabilities, so those are not compared; every other "
                      "estimate and its standard error is. p11 and p32 are zero at the optimum and the "

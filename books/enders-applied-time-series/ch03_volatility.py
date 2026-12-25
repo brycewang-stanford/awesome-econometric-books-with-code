@@ -70,6 +70,8 @@ PARITY_NOTES = {
     "sec3_134_igarch": "a flat likelihood: with its default difference steps Stata's arch is up to 9e-6 off. The do-file "
                        "takes the last Newton steps from Stata's own estimates with smaller difference steps "
                        "(stata/tsfine.ado)",
+    "sec3_134_igarch_archlm": "from the standardised residuals of sec3_134_igarch (same do-file run)",
+    "sec3_134_igarch_archlm_reg": "from the standardised residuals of sec3_134_igarch (same do-file run)",
     "sec3_134_garchm": "log likelihoods equal; estimates within 2e-5 (relative, the mean constant 0.0256), "
                        "standard errors within 5e-4: sp.garch's numerical Hessian (MA mean, ARCH in mean) "
                        "against Stata's",

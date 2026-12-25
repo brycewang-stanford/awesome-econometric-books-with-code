@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**288 ✅ · 1 ⚠️ · 0 ❌ · 2 🎲**
+**289 ✅ · 0 ⚠️ · 0 ❌ · 2 🎲**
 
 ## ch02_probability_theory
 
@@ -333,7 +333,7 @@ relative differences over the terms of the example (constant included).
 | `sec15_5_effects` | Fit | 2 | 1.0e-15 | 0 |  | ✅ |  |
 | `sec15_5_iGLS` | EconometricResults | 3 | 2.4e-15 | 4.7e-16 | 498 | ✅ |  |
 | `sec15_5_corc` | EconometricResults | 3 | 1.7e-15 | 1.2e-15 | 498 | ✅ |  |
-| `sec15_5_ml` | Fit | 5 | 9.4e-04 | 0 |  | ⚠️ | Stata's arima stops at its default tolerance slightly short of the maximum (log likelihood -697.6351410 against -697.6351404); with tolerance(1e-12) nrtolerance(1e-12) it reaches StatsPAI's estimates to 1e-8. |
+| `sec15_5_ml` | Fit | 5 | 2.5e-10 | 0 |  | ✅ | at its default tolerance Stata's arima stops slightly short of the maximum (log likelihood -697.6351410 against -697.6351404). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 | `sec15_6_DM` | EconometricResults | 20 | 3.1e-14 | 4.9e-15 | 594 | ✅ |  |
 | `sec15_6_CM1` | EconometricResults | 20 | 3.3e-13 | 4.4e-14 | 594 | ✅ |  |
 | `sec15_6_CM1_14` | EconometricResults | 20 | 3.3e-13 | 4.9e-14 | 594 | ✅ |  |

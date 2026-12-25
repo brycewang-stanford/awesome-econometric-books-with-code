@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**66 ✅ · 6 ⚠️ · 0 ❌**
+**68 ✅ · 4 ⚠️ · 0 ❌**
 
 ## ch03_financial_data
 
@@ -51,20 +51,20 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex8_1_tgarch` | Fit | 5 | 2.1e-05 | 5.8e-06 | 4002 | ✅ |  |
 | `ex8_1_es` | Fit | 3 | 2.1e-06 | 0 |  | ✅ |  |
-| `ex8_1_roll_sigma` | Fit | 13 | 4.8e-06 | 0 |  | ✅ |  |
-| `ex8_1_roll_nu` | Fit | 13 | 3.1e-04 | 0 |  | ⚠️ | window 3001: the likelihood is almost flat in the degrees of freedom (nu = 89.760 in StatsPAI, 89.789 in Stata, log likelihood -1270.60299629 in both to 8 decimals); both optimisers stop on the same plateau |
-| `ex8_1_roll_es` | Fit | 13 | 7.5e-06 | 0 |  | ✅ |  |
+| `ex8_1_roll_sigma` | Fit | 13 | 2.5e-08 | 0 |  | ✅ |  |
+| `ex8_1_roll_nu` | Fit | 13 | 1.7e-05 | 0 |  | ✅ | the likelihood is almost flat in the degrees of freedom in some windows (nu = 89.8 in window 3001). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex8_1_roll_es` | Fit | 13 | 4.1e-07 | 0 |  | ✅ |  |
 
 ## ch09_dependence
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex9_1_garch_dax` | Fit | 5 | 1.4e-05 | 4.0e-06 | 1859 | ✅ |  |
-| `ex9_1_garch_smi` | Fit | 5 | 1.8e-05 | 6.6e-06 | 1859 | ✅ |  |
-| `ex9_1_garch_cac` | Fit | 5 | 1.1e-04 | 9.8e-05 | 1859 | ⚠️ | the same maximum: log likelihood -2752.5164541568 in StatsPAI, -2752.5164541708 in Stata; the likelihood is flat in the GARCH terms, so the two optimisers stop 1e-4 apart |
-| `ex9_1_garch_ftse` | Fit | 5 | 1.8e-05 | 1.5e-05 | 1859 | ✅ |  |
-| `ex9_1_fcst` | Fit | 8 | 3.9e-06 | 0 |  | ✅ |  |
-| `ex9_1_resid` | Fit | 20 | 1.0e-05 | 0 |  | ✅ |  |
+| `ex9_1_garch_dax` | Fit | 5 | 5.0e-08 | 2.6e-05 | 1859 | ✅ |  |
+| `ex9_1_garch_smi` | Fit | 5 | 9.9e-08 | 2.3e-05 | 1859 | ✅ |  |
+| `ex9_1_garch_cac` | Fit | 5 | 4.3e-07 | 7.2e-05 | 1859 | ✅ | the likelihood is flat in the GARCH terms: at its default steps Stata's arch stops 1e-4 short. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex9_1_garch_ftse` | Fit | 5 | 1.3e-07 | 3.4e-05 | 1859 | ✅ |  |
+| `ex9_1_fcst` | Fit | 8 | 2.0e-08 | 0 |  | ✅ |  |
+| `ex9_1_resid` | Fit | 20 | 5.1e-08 | 0 |  | ✅ |  |
 | `ex9_2_tau` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex9_2_itau` | Fit | 2 | 0 | 0 |  | ✅ |  |
 
@@ -117,5 +117,5 @@ relative differences over the terms of the example (constant included).
 | `ex13_11_garch_usd` | Fit | 4 | 6.4e-06 | 5.5e-06 | 520 | ✅ |  |
 | `ex13_11_fcst` | Fit | 7 | 1.1e-05 | 0 |  | ✅ |  |
 | `ex13_14_weekly` | Fit | 19 | 2.8e-16 | 0 |  | ✅ |  |
-| `ex13_15_arima` | Fit | 48 | 1.0e-03 | 0 |  | ⚠️ | both sides at the highest maximum of each window (Stata from 41 starts, sp.arima with boundary='adopt'), log likelihoods equal to 1e-6; 41 of the 48 forecasts agree to 1e-4, the other 7 to 1e-3, because the likelihood is flat where the AR and MA factors nearly cancel |
+| `ex13_15_arima` | Fit | 48 | 1.0e-03 | 0 |  | ⚠️ | both sides at the highest maximum of each window (Stata from 41 starts, sp.arima with boundary='adopt'). The likelihood is flat where the AR and MA factors nearly cancel. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 

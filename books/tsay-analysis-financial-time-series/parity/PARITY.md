@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise.
 
-**108 ✅ · 4 ⚠️ · 0 ❌**
+**112 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_returns
 
@@ -32,29 +32,29 @@ relative differences over the terms of the example (constant included).
 | `sec2_2_lb_vw` | Fit | 4 | 7.9e-15 | 0 |  | ✅ |  |
 | `sec2_2_lb_lnvw` | Fit | 4 | 9.3e-15 | 0 |  | ✅ |  |
 | `sec2_4_gnp_acf` | Fit | 24 | 1.5e-14 | 0 |  | ✅ |  |
-| `sec2_4_gnp_ar3` | Fit | 5 | 4.7e-08 | 4.8e-07 | 176 | ✅ |  |
+| `sec2_4_gnp_ar3` | Fit | 5 | 4.7e-08 | 4.8e-08 | 176 | ✅ |  |
 | `sec2_4_gnp_roots` | Fit | 4 | 4.1e-08 | 0 |  | ✅ |  |
 | `sec2_4_gnp_aic` | Fit | 12 | 1.8e-14 | 0 |  | ✅ |  |
-| `sec2_4_vw_ar3` | Fit | 5 | 9.6e-08 | 1.6e-07 | 996 | ✅ |  |
+| `sec2_4_vw_ar3` | Fit | 5 | 9.6e-08 | 1.1e-07 | 996 | ✅ |  |
 | `sec2_4_vw_ar3_phi0` | scalar | 1 | 8.7e-11 |  |  | ✅ |  |
 | `sec2_4_vw_ar3_lb` | Fit | 2 | 3.0e-10 | 0 |  | ✅ |  |
-| `sec2_4_vw_ar13` | Fit | 4 | 9.6e-08 | 3.1e-07 | 996 | ✅ |  |
+| `sec2_4_vw_ar13` | Fit | 4 | 9.6e-08 | 1.2e-07 | 996 | ✅ |  |
 | `sec2_4_vw_ar13_lb` | Fit | 2 | 1.9e-10 | 0 |  | ✅ |  |
-| `sec2_5_ew_ma9` | Fit | 11 | 7.1e-07 | 2.4e-07 | 996 | ✅ |  |
+| `sec2_5_ew_ma9` | Fit | 11 | 7.1e-07 | 2.5e-07 | 996 | ✅ |  |
 | `sec2_5_ew_ma9_lb` | Fit | 2 | 2.0e-07 | 0 |  | ✅ |  |
-| `sec2_5_ew_ma139` | Fit | 5 | 9.7e-08 | 8.5e-08 | 996 | ✅ |  |
+| `sec2_5_ew_ma139` | Fit | 5 | 9.7e-08 | 8.0e-08 | 996 | ✅ |  |
 | `sec2_5_ew_ma139_lb` | Fit | 2 | 1.7e-07 | 0 |  | ✅ |  |
 | `sec2_7_adf_gdp` | scalar | 1 | 9.0e-14 |  |  | ✅ |  |
 | `sec2_7_adf_sp5_l2` | scalar | 1 | 1.2e-10 |  |  | ✅ |  |
 | `sec2_7_adf_sp5_l15` | scalar | 1 | 3.2e-11 |  |  | ✅ |  |
-| `sec2_8_jnj` | Fit | 3 | 3.5e-08 | 1.3e-06 | 79 | ✅ |  |
+| `sec2_8_jnj` | Fit | 3 | 3.5e-08 | 4.7e-08 | 79 | ✅ |  |
 | `sec2_8_jnj_lb` | Fit | 2 | 1.3e-08 | 0 |  | ✅ |  |
 | `sec2_8_jan` | EconometricResults | 2 | 1.7e-14 | 1.5e-14 | 468 | ✅ |  |
-| `sec2_8_dec_sar` | Fit | 5 | 7.8e-07 | 2.4e-03 | 468 | ⚠️ | estimates match to 4e-6; observed-information standard errors from two numerical Hessians differ by about 1e-3 (relative) |
-| `sec2_8_dec_sar_nomean` | Fit | 4 | 4.8e-07 | 2.1e-04 | 468 | ⚠️ | estimates match to 1e-6; observed-information standard errors from two numerical Hessians differ by about 1e-3 (relative) |
+| `sec2_8_dec_sar` | Fit | 5 | 7.8e-07 | 9.9e-07 | 468 | ✅ | the do-file asks arima for vce(oim) with Newton-Raphson and tighter tolerances than its defaults ($tight) |
+| `sec2_8_dec_sar_nomean` | Fit | 4 | 4.8e-07 | 4.7e-06 | 468 | ✅ | the do-file asks arima for vce(oim) with Newton-Raphson and tighter tolerances than its defaults ($tight) |
 | `sec2_9_levels` | EconometricResults | 2 | 1.1e-15 | 6.8e-15 | 2467 | ✅ |  |
 | `sec2_9_changes` | EconometricResults | 1 | 8.4e-16 | 2.6e-15 | 2466 | ✅ |  |
-| `sec2_9_c3_ma1` | Fit | 3 | 2.2e-07 | 6.3e-08 | 2466 | ✅ |  |
+| `sec2_9_c3_ma1` | Fit | 3 | 2.2e-07 | 7.0e-08 | 2466 | ✅ |  |
 | `sec2_11_arfima_vw` | Fit | 3 | 2.5e-09 | 9.8e-07 | 9845 | ✅ |  |
 | `sec2_11_arfima_vw_ll` | Fit | 1 | 3.0e-10 | 0 |  | ✅ |  |
 | `sec2_11_arfima_ew` | Fit | 3 | 4.1e-09 | 2.7e-07 | 9845 | ✅ |  |
@@ -82,8 +82,8 @@ relative differences over the terms of the example (constant included).
 | `sec3_5_sp_garch` | Fit | 4 | 2.3e-06 | 2.1e-06 | 792 | ✅ |  |
 | `sec3_5_sp_garch_lb` | Fit | 4 | 7.2e-07 | 0 |  | ✅ |  |
 | `sec3_6_garchm` | Fit | 5 | 3.1e-06 | 2.9e-06 | 792 | ✅ | same log likelihood on both sides; the estimates agree to 3e-6, the observed-information standard errors (two numerical Hessians) to 3e-4 |
-| `sec3_8_egarch` | Fit | 6 | 1.5e-05 | 9.8e-03 | 864 | ⚠️ | Stata from its default starting values stops at a lower local maximum (log likelihood 1131.55); from a neutral start (stata/ch03.do) it reaches StatsPAI's maximum, 1166.03, and the estimates agree to 2e-5. The standard error of the mean differs by 1%: the |z| term puts a kink in the likelihood near the estimate, so the numerical Hessian depends on the step (known, StatsPAI kept its step on purpose; see the Brooks report, A1) |
-| `sec3_8_egarch_lb` | Fit | 4 | 1.0e-05 | 0 |  | ✅ |  |
+| `sec3_8_egarch` | Fit | 6 | 1.4e-07 | 2.1e-05 | 864 | ✅ | Stata from its default starting values stops at a lower local maximum (log likelihood 1131.55); from a neutral start (stata/ch03.do) it reaches the maximum, 1166.03. The absolute-value term puts kinks in the likelihood, which Stata's default difference steps cross: its standard error of the mean is then 1% off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `sec3_8_egarch_lb` | Fit | 4 | 6.1e-08 | 0 |  | ✅ | from the standardised residuals of sec3_8_egarch (same do-file run) |
 | `sec3_9_gjr` | Fit | 5 | 2.5e-05 | 6.5e-05 | 936 | ✅ |  |
 | `sec3_9_gjr_lb` | Fit | 4 | 5.0e-06 | 0 |  | ✅ |  |
 
@@ -100,8 +100,8 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `ex7_3_garch` | Fit | 6 | 4.7e-05 | 1.3e-05 | 9190 | ✅ |  |
 | `ex7_3_forecast` | Fit | 4 | 2.6e-06 | 0 |  | ✅ |  |
-| `ex7_3_garch_t` | Fit | 7 | 1.3e-04 | 6.2e-05 | 9190 | ⚠️ | estimates and observed-information standard errors agree with Stata to 1.3e-4 (relative); StatsPAI 1.48.0 fixed the standard errors when omega is small (about 3e-6 here) |
-| `ex7_3_forecast_t` | Fit | 4 | 3.5e-06 | 0 |  | ✅ |  |
+| `ex7_3_garch_t` | Fit | 7 | 7.0e-07 | 2.7e-05 | 9190 | ✅ | the likelihood is flat (omega is about 3e-6). At its default difference steps Stata's arch gives standard errors or estimates up to 1.3e-4 off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex7_3_forecast_t` | Fit | 4 | 2.4e-08 | 0 |  | ✅ |  |
 | `ex7_3_garch_lag2` | Fit | 5 | 3.1e-05 | 9.2e-06 | 9190 | ✅ |  |
 | `ex7_3_forecast_lag2` | Fit | 4 | 1.8e-06 | 0 |  | ✅ |  |
 | `ex7_3_garch_t5` | Fit | 5 | 5.8e-05 | 1.4e-05 | 9190 | ✅ |  |

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**144 ✅ · 3 ⚠️ · 0 ❌**
+**145 ✅ · 2 ⚠️ · 0 ❌**
 
 ## ch01_introduction
 
@@ -159,7 +159,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_2_arima` | Fit | 2 | 7.0e-05 | 1.0e-05 |  | ✅ |  |
 | `sec6_2_arima_ll` | scalar | 1 | 9.1e-11 |  |  | ✅ |  |
 | `sec6_2_arima_sigma2` | scalar | 1 | 1.2e-05 |  |  | ✅ |  |
-| `sec6_2_bic` | Fit | 36 | 5.3e-03 | 0 |  | ⚠️ | two of the 36 models, ARIMA(2,1,2)(0,1,0) and (2,1,2)(1,1,0), have several local maxima: for the first StatsPAI's BIC is R's (-352.709 vs -352.705), Stata's arima stops at a lower likelihood (-350.850); for the second StatsPAI finds a higher likelihood (BIC -351.746) than R (-351.552) and Stata (-351.553). The other 34 agree; the chosen model is the same |
+| `sec6_2_bic` | Fit | 36 | 1.1e-03 | 0 |  | ⚠️ | two of the 36 models, ARIMA(2,1,2)(0,1,0) and (2,1,2)(1,1,0), have several local maxima: for the first StatsPAI's BIC is R's (-352.709 vs -352.705), Stata's arima stops at a lower likelihood (-350.850); for the second StatsPAI finds a higher likelihood (BIC -351.746) than R (-351.552) and Stata (-351.553). The other 34 agree; the chosen model is the same |
 | `sec6_2_forecast` | Fit | 72 | 1.7e-07 | 0 |  | ✅ |  |
 | `sec6_3_adf` | scalar | 1 | 3.9e-15 |  |  | ✅ |  |
 | `sec6_3_adf_diff` | scalar | 1 | 5.5e-15 |  |  | ✅ |  |
@@ -174,7 +174,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_4_seg1` | EconometricResults | 3 | 4.0e-15 | 2.9e-16 | 46 | ✅ |  |
 | `sec6_4_seg2` | EconometricResults | 3 | 1.6e-15 | 8.5e-16 | 111 | ✅ |  |
 | `sec6_4_seg3` | EconometricResults | 3 | 9.1e-16 | 1.9e-16 | 23 | ✅ |  |
-| `sec6_4_structts` | Fit | 3 | 1.3e-04 | 0 |  | ⚠️ | Stata stops short: ucm reports 'convergence not achieved' with the slope and seasonal variances at the boundary 0; StatsPAI's log likelihood is higher (171.7018207 vs 171.7018190), and the level variance differs by 1.3e-4 (0.00100094 vs 0.00100107) |
+| `sec6_4_structts` | Fit | 3 | 8.8e-06 | 0 |  | ✅ | the slope and seasonal variances are zero at the maximum, and ucm reports 'convergence not achieved'. The do-file sets tighter tolerances than Stata's default, which stops at a log likelihood of 171.7018190 (171.7018207 here on both sides) with a level variance 1.3e-4 off |
 | `sec6_5_garch` | Fit | 3 | 1.4e-05 | 2.0e-05 |  | ✅ |  |
 
 ## ch07_programming

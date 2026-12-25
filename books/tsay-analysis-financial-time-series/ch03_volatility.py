@@ -61,6 +61,7 @@ PARITY_NOTES = {
                            "standard errors (two numerical Hessians) to 3e-4",
     "sec3_6_garchm": "same log likelihood on both sides; the estimates agree to 3e-6, the observed-information "
                      "standard errors (two numerical Hessians) to 3e-4",
+    "sec3_8_egarch_lb": "from the standardised residuals of sec3_8_egarch (same do-file run)",
     "sec3_8_egarch": "Stata from its default starting values stops at a lower local maximum (log likelihood 1131.55); from"
                     " a neutral start (stata/ch03.do) it reaches the maximum, 1166.03. The absolute-value term puts kinks in the "
                     "likelihood, which Stata's default difference steps cross: its standard error of the mean is then 1% "
