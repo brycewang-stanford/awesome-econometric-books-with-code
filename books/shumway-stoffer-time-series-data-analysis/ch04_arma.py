@@ -64,8 +64,8 @@ PARITY_NOTES = {
     "ex4_30": "both sides at the highest of several maxima, which has a moving-average root on the unit circle. The"
                     " OPG matrix is nearly singular there (its standard errors of the MA terms mean nothing), the "
                     "observed information is not: vce='oim' on both sides, the kind of standard error that R's arima "
-                    "reports. Stata: arimams.ado finds the maximum, tsfine.ado takes the last steps with accurate "
-                    "derivatives",
+                    "reports. Stata: arimams.ado finds the maximum from 21 starts (the default start stops at a "
+                    "lower one), tsfine.ado takes the last steps with accurate derivatives",
 }
 
 from tsda_data import series, sim_path
