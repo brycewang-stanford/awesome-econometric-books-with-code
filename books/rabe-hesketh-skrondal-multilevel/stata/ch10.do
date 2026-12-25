@@ -18,7 +18,8 @@ pex sec10_2_probit
 use "$ml/toenail", clear
 xtset patient visit
 generate trt_month = treatment*month
-logit outcome treatment month trt_month, vce(cluster patient)
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+logit outcome treatment month trt_month, vce(cluster patient) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex sec10_5_logit_cluster
 
 * 10.6 Random-intercept logistic regression

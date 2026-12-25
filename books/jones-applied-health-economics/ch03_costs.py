@@ -59,27 +59,12 @@ from ahe_data import read
 
 PARITY_ZERO = {k: {"mpe": "rmse"} for k in ("sec12_1_ols", "sec12_1_poisson", "sec12_1_logpoisson")}
 PARITY_NOTES = {
-    "sec12_1_sqrtgamma": "Stata's glm stops at its default tolerance in the link test (glm y p p2, "
-                         "link(power 0.5)): with ltolerance(1e-14) tolerance(1e-12) its chi2 moves from "
-                         "0.1759589 to 0.1759817 and the mean prediction error from -25.86898 to -25.86926, "
-                         "sp.glm's values",
     "sec12_1_ols": "the mean prediction error is zero by construction (OLS with a constant): 1.5e-12 in "
                    "Stata and 6.3e-13 here, compared on the scale of the RMSE",
     "sec12_1_poisson": "the mean prediction error is zero by construction (the Poisson score): -1.1e-07 in "
                        "Stata (its convergence tolerance) and 3.8e-12 here, compared on the scale of the RMSE",
     "sec12_1_logpoisson": "the mean prediction error is zero by construction: -3.7e-06 in Stata's glm (its "
                           "convergence tolerance) and -6.6e-12 here, compared on the scale of the RMSE",
-    "sec12_1_loggamma": "Stata's glm stops at its default tolerance: with ltolerance(1e-14) tolerance(1e-12) "
-                        "its _cons moves from 8.374659 to 8.37466, which is sp.glm's 8.3746601; the "
-                        "statistics computed from the predictions differ by up to 6e-4 (link chi2)",
-    "sec12_2_loggamma": "the same default convergence tolerance of Stata's glm in the 100 cross-validation "
-                        "fits; differences up to 3e-5",
-    "sec12_1_lognormal": "Stata's glm, f(gaussian) l(log) stops at its default tolerance (_cons 9.0186991; "
-                         "9.018719 with ltolerance(1e-14), the same as sp.glm and as Stata's nl); differences "
-                         "up to 3e-4",
-    "sec12_2_lognormal": "the same default convergence tolerance of Stata's glm in the cross-validation fits "
-                         "(differences up to 3e-4; the NLS cross-validation, the same model fitted by nl, "
-                         "agrees to 2e-4)",
     "sec12_2_nls": "Stata's nl stops at its default tolerance in some of the 100 cross-validation fits; "
                    "differences up to 2e-4 (copas_F 0.0016545 vs 0.0016548)",
 }

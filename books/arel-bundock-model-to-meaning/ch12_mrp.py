@@ -132,8 +132,7 @@ _why = ("the book's own glmmTMB fit (r/ch12.R): Stata's melogit does not reach t
         "values (error 430 at ll -1908.58; -1895.4284 from neutral ones; the maximum is -1895.3272)")
 PARITY_REF = {"sec12_2_melogit": "r", "sec12_2_pred": "r", "sec12_2_pred_fixed": "r"}
 PARITY_NOTES = {
-    "sec12_2_melogit": _why + "; fixed effects only, the variance components sit at the boundary (correlation 1); the coefficient of "
-        "military is about 0.0003, so a gap of 1e-6 is the largest relative difference",
+    "sec12_2_melogit": _why + "; fixed effects only, the variance components sit at the boundary (correlation 1)",
     "sec12_2_pred": _why,
     "sec12_2_pred_fixed": _why,
 }

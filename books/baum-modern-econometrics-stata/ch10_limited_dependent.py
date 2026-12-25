@@ -339,6 +339,5 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex10_28_alpha": "the same log likelihood; lnalpha differs by 3e-5 (0.28315 vs 0.28312), because the two programs stop the diverging inflation coefficient of phylim at different points (-15.5 vs -63)",
     "ex10_28_inflate": "the constant only: phylim = 1 predicts er > 0 perfectly, so the coefficient of phylim has no finite estimate (Stata stops at -15.5, StatsPAI at -63) and is not compared",
 }

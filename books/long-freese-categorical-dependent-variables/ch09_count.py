@@ -311,11 +311,3 @@ sec9_7_vuong_zinb_nbrm = vu(np.log(p_zinb / p_nb))
 sec9_7_vuong_zinb_zip = vu(np.log(p_zinb / p_zip))
 print({"ZINB vs NBRM": sec9_7_vuong_zinb_nbrm, "ZINB vs ZIP": sec9_7_vuong_zinb_zip})
 sp.vuong(zinb, nb)
-
-# %%
-PARITY_NOTES = {
-    "sec9_7_zip": "the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI "
-                  "and Stata stop 2e-6 apart (relative difference 1.6e-3); every other estimate and standard "
-                  "error agrees to 1e-5, and StatsPAI's log likelihood is 2e-9 higher. A tighter tol does not "
-                  "move it.",
-}

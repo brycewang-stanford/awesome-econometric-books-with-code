@@ -14,6 +14,16 @@ survey$gender <- factor(survey$gender, levels = c("Man", "Woman"))
 survey$state <- factor(survey$state)
 mod <- glmmTMB(defund ~ age + education + military + gender + (1 + gender | state),
                family = binomial, data = survey)
+# nlminb stops with a gradient of 5e-4, 1e-6 short in the coefficients. The
+# correlation is at its boundary (1): its parameter is held fixed, and the
+# others are moved to the maximum by Newton steps. The refit starts there.
+p <- mod$fit$par; free <- seq_len(length(p) - 1)
+for (i in 1:6) {
+  step <- solve(optimHess(p, mod$obj$fn, mod$obj$gr)[free, free], mod$obj$gr(p)[free])
+  p[free] <- p[free] - step
+}
+cat("largest gradient after the Newton steps:", max(abs(mod$obj$gr(p)[free])), "\n")
+mod <- update(mod, start = list(beta = unname(p[names(p) == "beta"]), theta = unname(p[names(p) == "theta"])))
 print(summary(mod))
 print(logLik(mod), digits = 12)
 co <- summary(mod)$coefficients$cond

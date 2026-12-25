@@ -120,17 +120,16 @@ fit = sp.gee("outcome ~ treatment + month + trt_month", df, id="patient", family
 print(fit.summary())
 sec10_13_gee = fx(fit, T)
 
-_mcag = ("the same quadrature rule; StatsPAI's log likelihood is 4e-5 higher (-625.397094 vs Stata's -625.397133): "
-         "Stata keeps the adaptive nodes fixed within each Newton step and stops just short of the maximum, "
-         "also with tighter tolerances and when restarted from its own estimates "
-         "(see the Notes of sp.meglm), so var(_cons) is 16.065 vs 16.055 and the coefficients move by up to "
-         "2.8e-3 relative")
+# Stata's intmethod(mcaghermite) and its Laplace fit stop short of the maximum; R does not
+PARITY_REF = {"sec10_6_melogit_mcag": "r", "sec10_6_melogit_mcag_var": "r",
+              "sec10_10_laplace": "r", "sec10_10_laplace_var": "r"}  # r/ch10.R
+_mcag = ("compared with R (lme4::glmer, nAGQ = 30: the same quadrature rule), log likelihood -625.397094 in both. "
+         "Stata keeps the nodes fixed within each Newton step and stops at -625.397133, also with tighter "
+         "tolerances: its var(_cons) is 16.055 instead of 16.065 and its coefficients are up to 2.8e-3 (relative) "
+         "away. The book's own fit, with Stata's default quadrature, is sec10_6_melogit")
+_lap = ("compared with R (lme4::glmer, Laplace), log likelihood -627.8089365 in both; Stata's estimates stop 5e-5 "
+        "(relative) away, its standard errors 1.6e-4")
 PARITY_NOTES = {
-    "sec10_5_logit_cluster": "the treatment coefficient is -0.00058; the relative difference 1.4e-4 is 8e-8 in "
-                             "absolute terms (optimizer stopping point)",
-    "sec10_6_melogit_mcag": _mcag,
-    "sec10_6_melogit_mcag_var": _mcag,
-    "sec10_10_laplace": "same Laplace log likelihood (-627.8089); estimates differ by 4e-5 (flat likelihood, "
-                        "optimizer stopping points)",
-    "sec10_10_laplace_var": "as sec10_10_laplace",
+    "sec10_6_melogit_mcag": _mcag, "sec10_6_melogit_mcag_var": _mcag,
+    "sec10_10_laplace": _lap, "sec10_10_laplace_var": _lap,
 }
