@@ -120,6 +120,16 @@ print("factors chosen by CV:", cv.model_info["r"], " ATT with r = 2:", ife.estim
 # from the weights below, and their average is checked against `sp.sdid`'s
 # ATT.
 #
+# The 6,912 control subclasses have only 2,259 different patent series up to
+# 1918, most of them nearly all zeros. The synthetic-DID iterations meet exact
+# ties between subclasses with the same series, and the last digit of a sum
+# decides which one receives the weight. The total weight of each set of
+# identical series is the same in both programs to 1e-15, but the subclasses
+# of a set differ after 1919, so the effects move in the fourth digit; in
+# Stata, renumbering the subclasses moves the ATT from .30194 to .30171.
+# `ex4_4_sdid_twins` shares each set's weight equally, as the exact minimum of
+# the objective does, and is free of this accident.
+#
 # ```stata
 # sdid_event patents subclass year twea, method("sc") brep(200)
 # sdid_event patents_demeaned subclass year twea, method("sc") brep(200)
@@ -128,17 +138,21 @@ print("factors chosen by CV:", cv.model_info["r"], " ATT with r = 2:", ife.estim
 
 
 # %%
-def sdid_event(y: str, method: str) -> tuple[Fit, Fit]:
+def sdid_event(y: str, method: str, twins: bool = False) -> tuple[Fit, Fit]:
     res = sp.sdid(mv, y=y, unit="subclass", time="year", treat="twea", method=method,
                   se_method="noinference")
     w = res.model_info["unit_weights"].iloc[:, 0]
     lam = res.model_info["time_weights"].iloc[:, 0]
     Y = mv.pivot(index="subclass", columns="year", values=y)
     treated = mv.groupby("subclass")["treatmentgroup"].max() == 1
+    if twins:  # equal weights for controls with the same outcomes up to 1918
+        pre = Y.loc[w.index, :1918]
+        w = w.groupby(pre.groupby(list(pre.columns)).ngroup()).transform("mean")
     gap = Y[treated].mean() - Y.loc[w.index].T @ w
     tau = gap.loc[1919:] - (lam @ gap.loc[lam.index] if lam.abs().sum() > 0 else 0.0)
-    assert np.isclose(tau.mean(), res.estimate, rtol=1e-8, atol=1e-10), (tau.mean(), res.estimate)
-    att = scalars(ATT=res.estimate)
+    if not twins:
+        assert np.isclose(tau.mean(), res.estimate, rtol=1e-8, atol=1e-10), (tau.mean(), res.estimate)
+    att = scalars(ATT=tau.mean() if twins else res.estimate)
     es = scalars(**{f"t{x}": tau.loc[1918 + x] for x in range(1, 22)})
     return att, es
 
@@ -148,6 +162,8 @@ pre_mean = mv[mv["year"] <= 1918].groupby("subclass")["patents"].mean()
 mv["patents_demeaned"] = mv["patents"] - mv["subclass"].map(pre_mean)
 ex4_3_sc_demeaned, ex4_3_sc_demeaned_es = sdid_event("patents_demeaned", "sc")
 ex4_4_sdid, ex4_4_sdid_es = sdid_event("patents", "sdid")
+twin_att, twin_es = sdid_event("patents", "sdid", twins=True)
+ex4_4_sdid_twins = scalars(**twin_att.params, **twin_es.params)
 print(pd.DataFrame({"SC": ex4_3_sc_es.params, "demeaned SC": ex4_3_sc_demeaned_es.params,
                     "SDID": ex4_4_sdid_es.params}).round(4).T)
 
@@ -205,6 +221,13 @@ plt.show()
 GRID = ("honestdid's relative-magnitude interval is found on a 1,000-point grid (step 0.0018); the two "
         "end points differ by about one grid step. Stata also passes the zero reltimeminus0 (1918, the "
         "reference year) as a 19th pre-period coefficient with zero variance")
-PARITY_NOTES = {"ex4_4_sdid_es": "the unit and time weights come from iterative solvers that stop on a tolerance in both programs; the SDID ATT agrees (ex4_4_sdid ✅), the yearly effects to 6.6e-4",
+TIES = ("rounding decides ties between control subclasses with identical patents up to 1918 (2,259 series for "
+        "6,912 subclasses); the weights agree to 1e-15 for the first 300 iterations, and the total weight of each "
+        "set of identical series to the end. Renumbering the subclasses moves Stata's own ATT from .30194 to "
+        ".30171 and .30185. ex4_4_sdid_twins compares the part that is determined")
+PARITY_NOTES = {"ex4_4_sdid_es": TIES,
+                "ex4_4_sdid_twins": "added row, not the book's command: sdid's own weights in each program, shared "
+                                    "equally among control subclasses with identical patents up to 1918; the "
+                                    "command itself gives an ATT of .30194 (ex4_4_sdid)",
                 "ex4_5_rm1_lb": GRID, "ex4_5_rm1_ub": GRID}
 PARITY_MC = {"ex4_5_rm1_lb": ("grid", grid_step), "ex4_5_rm1_ub": ("grid", grid_step)}

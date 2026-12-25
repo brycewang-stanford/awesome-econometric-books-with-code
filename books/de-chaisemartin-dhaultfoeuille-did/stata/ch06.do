@@ -62,13 +62,17 @@ pbv ex6_7_cs_1968 e(b) e(V)
 restore
 
 *** 8) Estimators of de Chaisemartin and D'Haultfoeuille
+* (the command stores its intermediate variables in the default type; as floats
+* they move the joint p-value, 6.7e-12, in the fourth digit)
+set type double
 did_multiplegt_dyn div_rate state year udl, effects(13) placebo(13) weight(stpop) graph_off
+set type float
 pbv ex6_8_dcdh e(b) e(V)
 pnum ex6_8_tests p_joint_effects e(p_jointeffects) p_joint_placebo e(p_jointplacebo)
 * Condition number of the variance of the placebos
 matrix symeigen X v=didmgt_Var_Placebo
 pnum ex6_8_condition cond v[1,1]/v[1,13]
-* sup-t test (critical value simulated by sotable: Genz-Bretz draws). sotable
+* sup-t test (critical value simulated by sotable: 1,000,000 normal draws). sotable
 * 15.0.1 stops with r(198) in Stata 18 after computing the results, when it
 * displays them; sotable18 is the same program without the Stata 19 options.
 set seed 1

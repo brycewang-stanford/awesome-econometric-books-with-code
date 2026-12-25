@@ -182,10 +182,13 @@ print(same.detail[["horizon", "delta_l", "se"]].round(4).to_string())
 # change is compared with the mean change of the stayers that had the same
 # treatment in the previous period. Stata fits that mean by regressing the
 # stayers' outcome changes on a polynomial in the previous treatment whose
-# degree is the number of its distinct values (up to 18, in a treatment
-# that reaches 45 newspapers). The regression is numerically singular,
-# `regress` omits some powers, and from 1888 on the fitted values are no
-# longer the cell means; StatsPAI uses the cell means. The two frequency
+# degree is the number of its distinct values (up to 12 in a period, in a
+# treatment that reaches 45 newspapers). The regression is numerically
+# singular and `regress` omits some powers, so from 1888 on the fitted
+# values are no longer the cell means. Which powers go depends on rounding:
+# renumbering the counties moves Stata's AS between .00594 and .00606.
+# StatsPAI uses the cell means, and `ex8_6_stat_cells` compares them with the
+# same command run on one dummy per level. The two frequency
 # tables show how often the lagged treatment is nonzero when the treatment
 # changes.
 #
@@ -212,6 +215,7 @@ def stat(res) -> Fit:
 
 stat_res = sp.did_multiplegt_stat(gk, "prestout", "cnty90", "year", "numdailies", placebo=1, exact_match=True)
 ex8_6_stat = stat(stat_res)
+ex8_6_stat_cells = ex8_6_stat
 print(stat_res.detail[stat_res.detail["level"] == "aggregate"][["estimator", "placebo", "estimate", "se",
                                                                  "n_switchers", "n_stayers"]].to_string())
 ex8_6_tab_first = counts(gk.loc[gk["year"] == gk["first_change"], "lag_numdailies"])
@@ -265,10 +269,12 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex8_6_stat": ("the stayers' mean outcome change at each previous treatment level: StatsPAI takes the cell "
-                   "mean; Stata regresses on a polynomial of degree 13-18 in the previous treatment (up to 45), "
-                   "`regress` omits near-collinear powers, and from 1888 on the fitted values are not the cell "
-                   "means (1888: AS 0.003831 with cell means, 0.003791 Stata). Same switchers and stayers in "
-                   "every period; the placebos agree to 1e-7 in absolute terms; the binary treatment of ex8_7_bin_stat agrees "
-                   "exactly (a Stata problem)"),
+    "ex8_6_stat": ("the book's command, unchanged. Its polynomial in the previous treatment (degree = number of "
+                   "levels, up to 12, treatment up to 45) stands for the stayers' mean at each level, which "
+                   "StatsPAI computes directly; `regress` omits near-collinear powers and rounding decides "
+                   "which, so Stata's own AS is .006061, .005937 or .006028 when the counties are renumbered. "
+                   "The same command with one dummy per level agrees with StatsPAI (ex8_6_stat_cells)"),
+    "ex8_6_stat_cells": ("added row: did_multiplegt_stat with one dummy per previous treatment level instead of the "
+                         "polynomial (stata/dmstat_cells.do); the command as shipped gives AS .0060609 and WAS "
+                         ".0057148 (ex8_6_stat). Same estimand, same switchers and stayers"),
 }

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**84 ✅ · 4 ⚠️ · 1 ❌ · 4 🎲**
+**88 ✅ · 2 ⚠️ · 1 ❌ · 4 🎲**
 
 ## ch03_moser_voena_classical
 
@@ -25,7 +25,7 @@ relative differences over the terms of the example (constant included).
 | `ex3_5_bjs` | Fit | 21 | 6.4e-07 | 5.0e-08 | 289920 | ✅ |  |
 | `ex3_5_es_allyears` | Fit | 21 | 4.0e-10 | 2.0e-12 | 289920 | ✅ |  |
 | `ex3_6_es` | Fit | 6 | 4.4e-10 | 5.3e-11 | 289920 | ✅ |  |
-| `ex3_6_slope` | scalar | 1 | 8.7e-04 |  |  | ⚠️ | pretrends finds the slope by a root search to tolerance eps^(1/4) = 1.2e-4 on a power computed by the Genz-Bretz quasi-Monte Carlo plugin (same tolerance); 0.009834 vs 0.009825 |
+| `ex3_6_slope` | scalar | 1 | 1.8e-06 |  |  | ✅ | the do-file continues pretrends' root search from the command's r(slope): the command stops at a tolerance of 1.2e-4 and reports 0.0098335, where the power is 0.50043 and not 0.5. StatsPAI is given the command's critical value, threshold=1.96 |
 | `ex3_7_sdtest` | Fit | 4 | 7.1e-14 | 0 |  | ✅ |  |
 | `ex3_7_sd_effects` | scalar | 1 | 9.3e-16 |  |  | ✅ |  |
 | `ex3_7_reg` | EconometricResults | 2 | 3.5e-14 | 9.7e-16 | 7248 | ✅ |  |
@@ -49,7 +49,8 @@ relative differences over the terms of the example (constant included).
 | `ex4_3_sc_demeaned` | Fit | 1 | 3.6e-08 | 0 |  | ✅ |  |
 | `ex4_3_sc_demeaned_es` | Fit | 21 | 2.7e-06 | 0 |  | ✅ |  |
 | `ex4_4_sdid` | Fit | 1 | 3.6e-05 | 0 |  | ✅ |  |
-| `ex4_4_sdid_es` | Fit | 21 | 6.6e-04 | 0 |  | ⚠️ | the unit and time weights come from iterative solvers that stop on a tolerance in both programs; the SDID ATT agrees (ex4_4_sdid ✅), the yearly effects to 6.6e-4 |
+| `ex4_4_sdid_es` | Fit | 21 | 6.6e-04 | 0 |  | ⚠️ | rounding decides ties between control subclasses with identical patents up to 1918 (2,259 series for 6,912 subclasses); the weights agree to 1e-15 for the first 300 iterations, and the total weight of each set of identical series to the end. Renumbering the subclasses moves Stata's own ATT from .30194 to .30171 and .30185. ex4_4_sdid_twins compares the part that is determined |
+| `ex4_4_sdid_twins` | Fit | 22 | 2.9e-13 | 0 |  | ✅ | added row, not the book's command: sdid's own weights in each program, shared equally among control subclasses with identical patents up to 1918; the command itself gives an ATT of .30194 (ex4_4_sdid) |
 | `ex4_5_honest_orig` | Fit | 2 | 7.7e-11 | 0 |  | ✅ |  |
 | `ex4_5_rm1_lb` | Monte Carlo | 1 | 3.8e-03 |  |  | 🎲 | StatsPAI -0.2001 vs Stata -0.1963; |Δ| 0.00378 vs 3 grid steps 0.00534; honestdid's relative-magnitude interval is found on a 1,000-point grid (step 0.0018); the two end points differ by about one grid step. Stata also passes the zero reltimeminus0 (1918, the reference year) as a 19th pre-period coefficient with zero variance |
 | `ex4_5_rm1_ub` | Monte Carlo | 1 | 1.9e-03 |  |  | 🎲 | StatsPAI 0.2232 vs Stata 0.2213; |Δ| 0.00194 vs 3 grid steps 0.00534; honestdid's relative-magnitude interval is found on a 1,000-point grid (step 0.0018); the two end points differ by about one grid step. Stata also passes the zero reltimeminus0 (1918, the reference year) as a 19th pre-period coefficient with zero variance |
@@ -79,11 +80,11 @@ relative differences over the terms of the example (constant included).
 | `ex6_6_sa` | Fit | 26 | 1.0e-12 | 3.5e-10 | 1565 | ✅ |  |
 | `ex6_7_cs` | Fit | 50 | 3.2e-15 | 5.0e-16 |  | ✅ |  |
 | `ex6_7_cs_1968` | Fit | 50 | 5.0e-15 | 1.4e-15 |  | ✅ |  |
-| `ex6_8_dcdh` | Fit | 27 | 2.0e-06 | 6.6e-08 |  | ✅ |  |
-| `ex6_8_tests` | Fit | 2 | 2.1e-04 | 0 |  | ⚠️ | the effects' joint p-value is 6.7e-12: in that tail a relative difference of about 3e-6 in the chi2(13) statistic (effects and standard errors match to 1e-4) moves p by 2e-4 |
-| `ex6_8_condition` | Fit | 1 | 3.7e-06 | 0 |  | ✅ |  |
-| `ex6_8_supt_p` | Monte Carlo | 1 | 9.0e-04 |  |  | 🎲 | StatsPAI 0.6057 vs Stata 0.6066; |Δ| 0.000904 vs 3 MC s.e. 0.0464 (R = 2000); sup-t p-value simulated on both sides |
-| `ex6_8_supt_crit` | scalar | 1 | 1.3e-03 |  |  | ⚠️ | sup-t critical value simulated on both sides (sotable: Genz-Bretz draws; sp.uniform_bands: 1,000,000 Gaussian draws) |
+| `ex6_8_dcdh` | Fit | 27 | 1.2e-14 | 3.2e-16 |  | ✅ |  |
+| `ex6_8_tests` | Fit | 2 | 8.1e-06 | 0 |  | ✅ | the do-file runs did_multiplegt_dyn under `set type double`; with its default single-precision variables the effects' joint p-value is 6.7374e-12 instead of 6.7388e-12 |
+| `ex6_8_condition` | Fit | 1 | 1.2e-13 | 0 |  | ✅ |  |
+| `ex6_8_supt_p` | Monte Carlo | 1 | 9.0e-04 |  |  | 🎲 | StatsPAI 0.6057 vs Stata 0.6066; |Δ| 0.000902 vs 3 MC s.e. 0.0464 (R = 2000); sup-t p-value simulated on both sides |
+| `ex6_8_supt_crit` | scalar | 1 | 1.3e-03 |  |  | ⚠️ | simulated on both sides with 1,000,000 normal draws: the Monte Carlo standard error of each critical value is about 0.0015. By numerical integration (R's mvtnorm) it is 2.6072; StatsPAI's draws give 2.6071, sotable's 2.6038 (2.3 standard errors away) |
 | `ex6_9_bjs` | Fit | 26 | 1.1e-06 | 1.2e-07 | 1471 | ✅ |  |
 | `ex6_9_pretest` | Fit | 2 | 1.6e-06 | 0 |  | ✅ |  |
 
@@ -103,7 +104,8 @@ relative differences over the terms of the example (constant included).
 | `ex8_4_tests` | Fit | 2 | 3.2e-07 | 0 |  | ✅ |  |
 | `ex8_5_same` | Fit | 3 | 3.5e-08 | 2.2e-08 |  | ✅ |  |
 | `ex8_5_tests` | Fit | 1 | 6.4e-08 | 0 |  | ✅ |  |
-| `ex8_6_stat` | Fit | 4 | 1.1e-02 | 3.0e-03 |  | ❌ | the stayers' mean outcome change at each previous treatment level: StatsPAI takes the cell mean; Stata regresses on a polynomial of degree 13-18 in the previous treatment (up to 45), `regress` omits near-collinear powers, and from 1888 on the fitted values are not the cell means (1888: AS 0.003831 with cell means, 0.003791 Stata). Same switchers and stayers in every period; the placebos agree to 1e-7 in absolute terms; the binary treatment of ex8_7_bin_stat agrees exactly (a Stata problem) |
+| `ex8_6_stat` | Fit | 4 | 1.1e-02 | 3.0e-03 |  | ❌ | the book's command, unchanged. Its polynomial in the previous treatment (degree = number of levels, up to 12, treatment up to 45) stands for the stayers' mean at each level, which StatsPAI computes directly; `regress` omits near-collinear powers and rounding decides which, so Stata's own AS is .006061, .005937 or .006028 when the counties are renumbered. The same command with one dummy per level agrees with StatsPAI (ex8_6_stat_cells) |
+| `ex8_6_stat_cells` | Fit | 4 | 6.8e-06 | 1.6e-08 |  | ✅ | added row: did_multiplegt_stat with one dummy per previous treatment level instead of the polynomial (stata/dmstat_cells.do); the command as shipped gives AS .0060609 and WAS .0057148 (ex8_6_stat). Same estimand, same switchers and stayers |
 | `ex8_6_tab_first` | Fit | 13 | 0 | 0 |  | ✅ |  |
 | `ex8_6_tab_changes` | Fit | 36 | 0 | 0 |  | ✅ |  |
 | `ex8_7_bin_twfe` | Fit | 1 | 7.6e-13 | 3.4e-14 | 16872 | ✅ |  |

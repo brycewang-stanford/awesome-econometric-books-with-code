@@ -69,6 +69,44 @@ pnum ex4_4_sdid ATT H[1,1]
 forvalues x = 1/21 {
     pnum ex4_4_sdid_es t`x' H[`x'+1,1]
 }
+* Many control subclasses have exactly the same patents in every year up to 1918
+* (6,912 subclasses, 2,259 different series). sdid's iterations meet exact ties
+* between them, and rounding decides which one gets the weight: with the
+* subclasses renumbered at random the ATT above is .30171 or .30185 instead of
+* .30194. The total weight of each set of identical series is not affected.
+* This row shares that total equally within the set, as the exact minimum of
+* sdid's objective does, and recomputes the effects from sdid's own weights.
+sdid patents subclass year twea, vce(noinference)
+sort subclass year
+mata:
+Y   = rowshape(st_data(., "patents"), rows(uniqrows(st_data(., "subclass"))))
+D   = rowshape(st_data(., "twea"), rows(Y))
+id  = rowshape(st_data(., "subclass"), rows(Y))[., 1]
+npre = 1918 - 1900 + 1
+O   = st_matrix("e(omega)")
+O   = sort(O[1..(rows(O) - 1), .], 2)
+lam = st_matrix("e(lambda)")[1..npre, 1]
+tr  = rowmax(D) :== 1
+C   = select(Y, !tr)
+assert(select(id, !tr) == O[., 2])
+o   = order(C, 1..npre)
+C   = C[o, .]
+w   = O[o, 1]
+i = 1
+while (i <= rows(C)) {
+    j = i
+    while (j < rows(C) & C[min((j + 1, rows(C))), 1..npre] == C[i, 1..npre]) j++
+    w[|i \ j|] = J(j - i + 1, 1, sum(w[|i \ j|]) / (j - i + 1))
+    i = j + 1
+}
+gap = mean(select(Y, tr)) - w' * C
+tau = gap[(npre + 1)..cols(gap)] :- gap[1..npre] * lam
+st_matrix("T", (mean(tau'), tau))
+end
+pnum ex4_4_sdid_twins ATT T[1,1]
+forvalues x = 1/21 {
+    pnum ex4_4_sdid_twins t`x' T[1,`x'+1]
+}
 
 *** 5) Sensitivity analysis of Rambachan and Roth
 gen reltimeminus0 = 0 // relative time 0 always 0, so that it is omitted
