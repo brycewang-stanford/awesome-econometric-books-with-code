@@ -46,9 +46,10 @@ from fb_data import read
 from fbfit import effect, gain, slope
 
 PARITY_NOTES = {
-    "ex22_5": "same estimate; sp.dml regresses residual on residual without an intercept and "
-              "reports the HC0 standard error, ddml estimate, robust keeps an intercept and applies "
-              "the HC1 factor n/(n-2): 1.1e-4 relative",
+    "ex22_5": "sp.dml regresses residual on residual without an intercept and reports the HC0 standard "
+              "error; the reference is ddml estimate, robust noconstant with the factor n/(n-1) taken "
+              "out of the variance. ddml's default (an intercept, factor n/(n-2)) gives a standard "
+              "error of 0.1475643, 1.1e-4 larger",
 }
 
 # %%

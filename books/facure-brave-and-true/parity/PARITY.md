@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**203 ✅ · 1 ⚠️ · 0 ❌**
+**204 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_introduction_to_causality
 
@@ -246,7 +246,7 @@ relative differences over the terms of the example (constant included).
 | `ex22_2` | EconometricResults | 9 | 1.5e-13 | 2.5e-14 | 10000 | ✅ |  |
 | `ex22_3` | Fit | 1 | 4.4e-16 | 1.3e-16 | 10000 | ✅ |  |
 | `ex22_4` | EconometricResults | 10 | 2.3e-12 | 2.8e-14 | 10000 | ✅ |  |
-| `ex22_5` | Fit | 1 | 3.7e-08 | 1.1e-04 |  | ⚠️ | same estimate; sp.dml regresses residual on residual without an intercept and reports the HC0 standard error, ddml estimate, robust keeps an intercept and applies the HC1 factor n/(n-2): 1.1e-4 relative |
+| `ex22_5` | Fit | 1 | 3.5e-15 | 4.3e-15 |  | ✅ | sp.dml regresses residual on residual without an intercept and reports the HC0 standard error; the reference is ddml estimate, robust noconstant with the factor n/(n-1) taken out of the variance. ddml's default (an intercept, factor n/(n-2)) gives a standard error of 0.1475643, 1.1e-4 larger |
 | `ex22_6` | EconometricResults | 2 | 3.3e-13 | 1.7e-16 | 10000 | ✅ |  |
 | `ex22_7` | EconometricResults | 18 | 2.4e-11 | 6.9e-14 | 10000 | ✅ |  |
 | `ex22_8` | Fit | 100 | 4.0e-13 | 0 |  | ✅ |  |
