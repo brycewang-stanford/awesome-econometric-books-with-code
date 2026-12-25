@@ -8,7 +8,7 @@ programs for Chapters 4–27 are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 508 of 512 results identical, 4 within 1e-2, none differ.** Every difference is explained in the
+**Parity with Stata (StatsPAI 1.63.0): 509 of 512 results identical, 3 within 1e-2, none differ.** Every difference is explained in the
 report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **Some StatsPAI results in this book are wrong.** Do not use these without
@@ -65,7 +65,7 @@ output of `sp.xtpoisson`).
 | 5 | [Maximum Likelihood and Nonlinear Least-Squares Estimation](ch05_ml_and_nls.py) | [ipynb](notebooks/ch05_ml_and_nls.ipynb) | [do](stata/ch05.do) | 26/26 ✅ |
 | 6 | [GMM and Systems Estimation: nonlinear 2SLS](ch06_gmm_and_systems.py) | [ipynb](notebooks/ch06_gmm_and_systems.ipynb) | [do](stata/ch06.do) | 5/5 ✅ |
 | 7 | [Hypothesis Tests](ch07_hypothesis_tests.py) | [ipynb](notebooks/ch07_hypothesis_tests.ipynb) | [do](stata/ch07.do) | 31/31 ✅ |
-| 8 | [Specification Tests and Model Selection](ch08_specification_tests.py) | [ipynb](notebooks/ch08_specification_tests.ipynb) | [do](stata/ch08.do) | 22 ✅ · 1 ⚠️ |
+| 8 | [Specification Tests and Model Selection](ch08_specification_tests.py) | [ipynb](notebooks/ch08_specification_tests.ipynb) | [do](stata/ch08.do) | 23 ✅ |
 | 9 | [Semiparametric Methods: kernel density and nonparametric regression](ch09_semiparametric.py) | [ipynb](notebooks/ch09_semiparametric.ipynb) | [do](stata/ch09.do) | 19/19 ✅ |
 | 10 | [Numerical Optimization: Newton–Raphson by hand](ch10_numerical_optimization.py) | [ipynb](notebooks/ch10_numerical_optimization.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Bootstrap Methods](ch11_bootstrap.py) | [ipynb](notebooks/ch11_bootstrap.ipynb) | [do](stata/ch11.do) | 5/5 ✅ |

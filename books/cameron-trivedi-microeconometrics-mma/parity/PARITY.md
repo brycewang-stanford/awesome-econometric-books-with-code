@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**508 ✅ · 4 ⚠️ · 0 ❌**
+**509 ✅ · 3 ⚠️ · 0 ❌**
 
 ## ch04_linear_models
 
@@ -141,7 +141,7 @@ relative differences over the terms of the example (constant included).
 | `sec8_5_model2` | EconometricResults | 3 | 1.3e-08 | 2.1e-09 | 100 | ✅ |  |
 | `sec8_5_ic1` | Fit | 3 | 3.1e-16 | 0 |  | ✅ |  |
 | `sec8_5_ic2` | Fit | 3 | 0 | 0 |  | ✅ |  |
-| `sec8_5_vuong` | Fit | 3 | 5.0e-03 | 0 |  | ⚠️ | TLR: sp.vuong divides the variance of the log-likelihood ratios by N - 1, the book (and the do-file) by N, so the statistic differs by sqrt(N/(N-1)) = 1.005 (N = 100); LR and N w^2 are identical |
+| `sec8_5_vuong` | Fit | 3 | 3.1e-09 | 0 |  | ✅ | StatsPAI option: ddof=0 divides the variance of the log-likelihood ratios by N, as the book and the do-file; the default divides by N - 1 and gives TLR = -0.8783 instead of -0.8828 |
 | `sec8_5_eigen` | Fit | 5 | 5.8e-09 | 0 |  | ✅ |  |
 | `sec8_7_poisson` | EconometricResults | 3 | 1.3e-08 | 2.1e-09 | 100 | ✅ |  |
 | `sec8_7_rsq` | Fit | 7 | 9.8e-09 | 0 |  | ✅ |  |
