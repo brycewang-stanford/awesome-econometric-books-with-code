@@ -34,7 +34,7 @@ pnum ex9_5 chisq r(chi2_ms) df r(df_ms) cfi r(cfi) tli r(tli) rmsea r(rmsea) srm
 sem (Pol -> Pol1 Pol2) (Hab -> Hab1 Hab2 Hab3) (Loc -> Loc2 Loc3)       ///
     (Env -> Env1 Env2) (Int -> Int1 Int2) (Pers -> Pers2 Pers3)         ///
     (Nat -> Nat1 Nat2) (Eco -> Eco1 Eco2)                               ///
-    (Overall <- Pol Hab Loc Env Int Pers Nat Eco), latent(Pol Hab Loc Env Int Pers Nat Eco) vce(eim) ltolerance(1e-12) tolerance(1e-10) nrtolerance(1e-7)
+    (Overall <- Pol Hab Loc Env Int Pers Nat Eco), latent(Pol Hab Loc Env Int Pers Nat Eco) vce(eim) ltolerance(1e-15) tolerance(1e-12) nrtolerance(1e-12)
 local list
 foreach v in Pol Hab Loc Env Int Pers Nat Eco {
     local list `list' `v' _b[Overall:`v'] _se[Overall:`v']

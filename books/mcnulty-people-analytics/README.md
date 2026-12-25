@@ -9,7 +9,7 @@ The book's R examples, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 103 results; 86 identical, 2 within 1e-2, 15 MCMC
+**Parity with Stata (StatsPAI 1.63.0): 103 results; 88 identical, 15 MCMC
 posteriors within Monte Carlo error, none that differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -37,8 +37,8 @@ small helpers shared by the chapters (several numbers as one example).
 | 5 | [Binomial logistic regression](ch05_binomial_logistic.py) | [ipynb](notebooks/ch05_binomial_logistic.ipynb) | [do](stata/ch05.do) | 7/7 ✅ |
 | 6 | [Multinomial logistic regression](ch06_multinomial.py) | [ipynb](notebooks/ch06_multinomial.ipynb) | [do](stata/ch06.do) | 8/8 ✅ |
 | 7 | [Proportional odds logistic regression](ch07_ordinal.py) | [ipynb](notebooks/ch07_ordinal.ipynb) | [do](stata/ch07.do) | 8/8 ✅ |
-| 8 | [Count outcomes: Poisson, negative binomial, zero-inflated](ch08_count.py) | [ipynb](notebooks/ch08_count.ipynb) | [do](stata/ch08.do) | 13 ✅ · 1 ⚠️ |
-| 9 | [Explicit and latent hierarchy: mixed models, CFA and SEM](ch09_hierarchical.py) | [ipynb](notebooks/ch09_hierarchical.ipynb) | [do](stata/ch09.do) | 9 ✅ · 1 ⚠️ |
+| 8 | [Count outcomes: Poisson, negative binomial, zero-inflated](ch08_count.py) | [ipynb](notebooks/ch08_count.ipynb) | [do](stata/ch08.do) | 14/14 ✅ |
+| 9 | [Explicit and latent hierarchy: mixed models, CFA and SEM](ch09_hierarchical.py) | [ipynb](notebooks/ch09_hierarchical.ipynb) | [do](stata/ch09.do) | 10/10 ✅ |
 | 10 | [Survival analysis](ch10_survival.py) | [ipynb](notebooks/ch10_survival.ipynb) | [do](stata/ch10.do) | 4/4 ✅ |
 | 11 | [Power analysis](ch11_power.py) | [ipynb](notebooks/ch11_power.ipynb) | [do](stata/ch11.do) | 6/6 ✅ |
 | 12 | [Bayesian inference](ch12_bayesian_inference.py) | [ipynb](notebooks/ch12_bayesian_inference.ipynb) | [do](stata/ch12.do) | 1/1 ✅ |
@@ -51,19 +51,16 @@ Chapters 1 (the importance of regression in people analytics) and 16
 
 What the differences are:
 
-- ⚠️ `ex8_7_inflate`: the zero-inflated negative binomial now reaches
-  Stata's maximum (log likelihood −2811.3288); the inflation equation is
-  flat there (the SE of `is_manager` is 1.65) and the two optimizers stop
-  about 3e-4 apart on it. The count equation and α agree to 2e-5.
+- `ex8_7_inflate`, `ex9_6_paths` (✅): flat likelihoods. The do-files set
+  tighter tolerances for `zinb` and `sem`, whose default rules stop short of
+  the maximum (3e-4 on the inflation equation, 1.2e-4 on the near-zero `Eco`
+  path); the two programs then agree.
 - 🎲 `ex14_3`, `ex14_7_var`: the reference is not Stata's `bayes:` prefix.
   The chain of `bayes: ologit` does not mix even in blocks with 50,000
   draws (efficiency 0.002), and the random-intercept variance of
   `bayes: melogit` stays near 0.04 although the ML estimate is 3.24. The
   do-file samples the same two posteriors in Mata
   ([`stata/hrpa_mcmc.do`](stata/hrpa_mcmc.do)).
-- ⚠️ `ex9_6_paths`: the eight structural coefficients agree to about 3e-7
-  in absolute terms; the relative gap of 1.2e-4 is on the near-zero `Eco`
-  path (0.0018), at the optimisers' tolerance.
 - 🎲 the Bayesian models (chapters 13–15): posterior means within three
   Monte Carlo standard errors of Stata's; the maximum-likelihood fits on the
   same samples (added, ✅) anchor them, and so does the conjugate normal
