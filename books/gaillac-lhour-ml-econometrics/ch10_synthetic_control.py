@@ -32,9 +32,11 @@
 # people, beer consumption, and sales in 1988, 1980 and 1975.
 #
 # * The book's weights come from R `Synth` with a nested Nelder–Mead search
-#   for the predictor weights V. `sp.synth(..., v_method="nested")` and
-#   Stata's `synth, nested` run their own searches; their V and W are
-#   compared but need not agree.
+#   for the predictor weights V. The loss has many local minima.
+#   `sp.synth(..., v_method="nested", v_search="global")` looks for the
+#   global one (as R `MSCMT` does), and Stata's `synth, nested` ends at the
+#   same weights here; the default search of `sp.synth` stops at a local
+#   minimum close by.
 # * The deterministic version is Stata's default V, from a regression of
 #   the pre-treatment outcomes on the predictors: `sp.synth(...,
 #   v_method="regression")`. The placebo study and the confidence intervals
@@ -124,9 +126,9 @@ long["year"] = long["year"].str[-4:].astype(int)
 gl_data.csv("sim/ch10_smoking_long", long)
 
 
-def synth_fit(v_method):
+def synth_fit(v_method, **options):
     r = sp.synth(long, outcome="cigsale", unit="State_ID", time="year", treated_unit=3, treatment_time=1989,
-                 covariates=PRED, v_method=v_method, placebo=False)
+                 covariates=PRED, v_method=v_method, placebo=False, **options)
     w = r.detail.set_index("unit")["weight"].reindex([u for u in range(1, 40) if u != 3]).fillna(0.0)
     v = r.model_info["v_weights"]["v_weight"].to_numpy(float)
     return r, w, v / v.sum()
@@ -137,7 +139,7 @@ ex10_2_synth_w = vec(w_reg.round(3))      # synth reports the weights rounded to
 ex10_2_synth_v = vec(v_reg)
 ex10_2_synth_rmspe = reg.model_info["pre_treatment_rmse"]
 print(reg.detail.head(6))
-nest, w_nest, v_nest = synth_fit("nested")
+nest, w_nest, v_nest = synth_fit("nested", v_search="global")
 ex10_2_nested_w = vec(w_nest.round(3))
 print(f"nested V-search: pre-1989 RMSPE {nest.model_info['pre_treatment_rmse']:.4f}")
 print("nested V-search:", nest.detail.head(6).to_dict("list"))
@@ -314,8 +316,9 @@ _NU = ("states 9, 11, 20 and 31 are fitted exactly and have no unique donor weig
        "solution, Stata: an interior-point one); ")
 PARITY_OBJECTIVE = {k: "ex10_3_fit" for k in ("ex10_3_mspe", "ex10_3_ratio", "ex10_4_ci_global")}
 PARITY_NOTES = {
-    "ex10_2_nested_w": "each program runs its own search over V, which has many local optima: pre-1989 RMSPE 1.7562 "
-                       "(StatsPAI) and 1.7541 (Stata); the same five states, weights within 0.002",
+    "ex10_2_nested_w": 'with `v_search="global"`; Stata is the plain `synth, nested`. The default search of sp.synth '
+                       "stops at a local minimum close by: pre-1989 RMSPE 1.7562 against 1.7541, the same five states, "
+                       "weights within 0.002",
     "ex10_3_mspe": _NU + "the other 35 agree (ex10_3_mspe_unique)",
     "ex10_3_ratio": _NU + "the other 35 agree (ex10_3_ratio_unique)",
     "ex10_4_ci_global": _NU + "the interval inverts a placebo test that uses their gaps",

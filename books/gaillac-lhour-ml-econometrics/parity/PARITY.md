@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference). 🎯: the coefficients have no unique value (near-collinear regressors, several solutions, a flat likelihood) and the two programs stop at different ones, but at the same optimum: the objective named in the chapter's `PARITY_OBJECTIVE` is ✅.
 
-**61 ✅ · 1 ⚠️ · 0 ❌ · 3 🎯**
+**62 ✅ · 0 ⚠️ · 0 ❌ · 3 🎯**
 
 ## ch01_introduction
 
@@ -102,7 +102,7 @@ relative differences over the terms of the example (constant included).
 | `ex10_2_synth_w` | Fit | 38 | 0 | 0 |  | ✅ |  |
 | `ex10_2_synth_v` | Fit | 7 | 1.3e-12 | 0 |  | ✅ |  |
 | `ex10_2_synth_rmspe` | scalar | 1 | 1.5e-07 |  |  | ✅ |  |
-| `ex10_2_nested_w` | Fit | 38 | 9.9e-03 | 0 |  | ⚠️ | each program runs its own search over V, which has many local optima: pre-1989 RMSPE 1.7562 (StatsPAI) and 1.7541 (Stata); the same five states, weights within 0.002 |
+| `ex10_2_nested_w` | Fit | 38 | 0 | 0 |  | ✅ | with `v_search="global"`; Stata is the plain `synth, nested`. The default search of sp.synth stops at a local minimum close by: pre-1989 RMSPE 1.7562 against 1.7541, the same five states, weights within 0.002 |
 | `ex10_3_mspe` | Fit | 39 | 3.5e-01 | 0 |  | 🎯 | same optimum: objective `ex10_3_fit` agrees (Δ 2.8e-11); the solutions differ; states 9, 11, 20 and 31 are fitted exactly and have no unique donor weights (StatsPAI: the minimum-norm solution, Stata: an interior-point one); the other 35 agree (ex10_3_mspe_unique) |
 | `ex10_3_ratio` | Fit | 39 | 6.8e-01 | 0 |  | 🎯 | same optimum: objective `ex10_3_fit` agrees (Δ 2.8e-11); the solutions differ; states 9, 11, 20 and 31 are fitted exactly and have no unique donor weights (StatsPAI: the minimum-norm solution, Stata: an interior-point one); the other 35 agree (ex10_3_ratio_unique) |
 | `ex10_3_fit` | scalar | 1 | 2.8e-11 |  |  | ✅ |  |

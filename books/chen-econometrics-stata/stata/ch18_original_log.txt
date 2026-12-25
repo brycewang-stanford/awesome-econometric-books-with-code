@@ -1,0 +1,736 @@
+. do ch18_original.do
+
+. * 陈强《计量经济学及Stata应用》第2版, Chapter 18: the book's own commands
+. * (Chapter_18.do), run as they are. The parity table does not use these numbe
+> rs:
+. * synth, nested sigf(6) stops at a local minimum (pre-1989 RMSPE 1.7963; the
+. * minimum is 1.7540) and synth rounds the donor weights to three decimals
+. * before it builds the synthetic outcome. ch18.do solves the same problems wi
+> th
+. * a wider search; this file keeps what the book's commands return
+. * (parity/stata_results/ch18_original.csv, stata/ch18_original_log.txt).
+. * California's Proposition 99 (Abadie, Diamond and Hainmueller 2010). synth's
+. * figure and the synth2 graphs are left out (nofigure); synth2's leave-one-ou
+> t
+. * and in-time placebo paths are read from its frame() instead.
+. * Long run: each nested synth takes 10-20 s and the two in-space placebo
+. * tests refit it for all 38 control states.
+. clear all
+
+. do cq_setup.do
+
+. * Common set-up of the reference runs: the parity helpers and the data cache
+. * (python cq_data.py downloads the author's data into it).
+. version 18
+
+. set more off
+
+. adopath + "../../../tools/stata"
+  [1]  (BASE)      "/Applications/Stata/ado/base/"
+  [2]  (SITE)      "/Applications/Stata/ado/site/"
+  [3]              "."
+  [4]  (PERSONAL)  ""
+  [5]  (PLUS)      "Application Support/Stata/ado/plus
+> /"
+  [6]  (OLDPLACE)  "~/ado/"
+  [7]              "../../../tools/stata"
+
+. adopath + "`c(pwd)'"
+  [1]  (BASE)      "/Applications/Stata/ado/base/"
+  [2]  (SITE)      "/Applications/Stata/ado/site/"
+  [3]              "."
+  [4]  (PERSONAL)  ""
+  [5]  (PLUS)      "Application Support/Stata/ado/plus
+> /"
+  [6]  (OLDPLACE)  "~/ado/"
+  [7]              "../../../tools/stata"
+  [8]              "
+> books/chen-econometrics-stata/stata"
+
+. local cache : env CQ2E_CACHE
+
+. if "`cache'" == "" local cache "`: env HOME'/.cache/cq2e-data"
+
+. global cq "`cache'"
+
+.
+end of do-file
+
+. parity_open ch18_original
+(file ../parity/stata_results/ch18_original.csv not found)
+
+.
+. use "$cq/synth_smoking.dta", clear
+(Tobacco Sales in 39 US States)
+
+. xtset state year
+
+Panel variable: state (strongly balanced)
+ Time variable: year, 1970 to 2000
+         Delta: 1 unit
+
+.
+. * 18.x synth with nested optimization
+. synth cigsale lnincome age15to24 retprice beer cigsale(1988) cigsale(1980) ci
+> gsale(1975), trunit(3) trperiod(1989) ///
+>     xperiod(1980(1)1988) nested sigf(6)
+-------------------------------------------------------------------------------
+Synthetic Control Method for Comparative Case Studies
+-------------------------------------------------------------------------------
+
+First Step: Data Setup
+-------------------------------------------------------------------------------
+control units: for 38 of out 38 units missing obs for predictor beer in period
+> 1980 -ignored for averaging
+control units: for 38 of out 38 units missing obs for predictor beer in period
+> 1981 -ignored for averaging
+control units: for 38 of out 38 units missing obs for predictor beer in period
+> 1982 -ignored for averaging
+control units: for 38 of out 38 units missing obs for predictor beer in period
+> 1983 -ignored for averaging
+treated unit: for 1 of out 1 units missing obs for predictor beer in period 198
+> 0 -ignored for averaging
+treated unit: for 1 of out 1 units missing obs for predictor beer in period 198
+> 1 -ignored for averaging
+treated unit: for 1 of out 1 units missing obs for predictor beer in period 198
+> 2 -ignored for averaging
+treated unit: for 1 of out 1 units missing obs for predictor beer in period 198
+> 3 -ignored for averaging
+-------------------------------------------------------------------------------
+Data Setup successful
+-------------------------------------------------------------------------------
+                Treated Unit: California
+               Control Units: Alabama, Arkansas, Colorado, Connecticut,
+                              Delaware, Georgia, Idaho, Illinois, Indiana,
+                              Iowa, Kansas, Kentucky, Louisiana, Maine,
+                              Minnesota, Mississippi, Missouri, Montana,
+                              Nebraska, Nevada, New Hampshire, New Mexico,
+                              North Carolina, North Dakota, Ohio, Oklahoma,
+                              Pennsylvania, Rhode Island, South Carolina, South
+                              Dakota, Tennessee, Texas, Utah, Vermont,
+                              Virginia, West Virginia, Wisconsin, Wyoming
+-------------------------------------------------------------------------------
+          Dependent Variable: cigsale
+  MSPE minimized for periods: 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979
+                              1980 1981 1982 1983 1984 1985 1986 1987 1988
+Results obtained for periods: 1970 1971 1972 1973 1974 1975 1976 1977 1978 1979
+                              1980 1981 1982 1983 1984 1985 1986 1987 1988 1989
+                              1990 1991 1992 1993 1994 1995 1996 1997 1998 1999
+                              2000
+-------------------------------------------------------------------------------
+                  Predictors: lnincome age15to24 retprice beer cigsale(1988)
+                              cigsale(1980) cigsale(1975)
+-------------------------------------------------------------------------------
+Unless period is specified
+predictors are averaged over: 1980 1981 1982 1983 1984 1985 1986 1987 1988
+-------------------------------------------------------------------------------
+
+Second Step: Run Optimization
+-------------------------------------------------------------------------------
+Nested optimization requested
+Starting nested optimization module
+Optimization done
+-------------------------------------------------------------------------------
+Optimization done
+-------------------------------------------------------------------------------
+
+Third Step: Obtain Results
+-------------------------------------------------------------------------------
+Loss: Root Mean Squared Prediction Error
+
+--------------------
+   RMSPE |  1.796329
+--------------------
+-------------------------------------------------------------------------------
+Unit Weights:
+
+----------------------------
+         Co_No | Unit_Weight
+---------------+------------
+       Alabama |           0
+      Arkansas |           0
+      Colorado |        .152
+   Connecticut |         .06
+      Delaware |           0
+       Georgia |           0
+         Idaho |        .009
+      Illinois |           0
+       Indiana |           0
+          Iowa |           0
+        Kansas |           0
+      Kentucky |           0
+     Louisiana |           0
+         Maine |           0
+     Minnesota |           0
+   Mississippi |           0
+      Missouri |           0
+       Montana |        .191
+      Nebraska |           0
+        Nevada |        .241
+ New Hampshire |           0
+    New Mexico |           0
+North Carolina |           0
+  North Dakota |           0
+          Ohio |           0
+      Oklahoma |           0
+  Pennsylvania |           0
+  Rhode Island |           0
+South Carolina |           0
+  South Dakota |           0
+     Tennessee |           0
+         Texas |           0
+          Utah |        .345
+       Vermont |           0
+      Virginia |           0
+ West Virginia |           0
+     Wisconsin |           0
+       Wyoming |           0
+----------------------------
+-------------------------------------------------------------------------------
+Predictor Balance:
+
+-----------------------------------------------------
+                               |   Treated  Synthetic
+-------------------------------+---------------------
+                      lnincome |  10.07656   9.834134
+                     age15to24 |  .1735324    .173242
+                      retprice |  89.42222   89.21583
+                          beer |     24.28   24.09852
+                 cigsale(1988) |      90.1    91.2367
+                 cigsale(1980) |     120.2   119.9625
+                 cigsale(1975) |     127.1   126.8646
+-----------------------------------------------------
+-------------------------------------------------------------------------------
+
+. psc sec18_1_rmspe e(RMSPE)[1,1]
+
+. matrix W = e(W_weights)
+
+. forvalues i = 1/`=rowsof(W)' {
+  2.     pnum sec18_1_w w`=W[`i',1]' W[`i',2]
+  3. }
+
+. matrix V = e(V_matrix)
+
+. forvalues j = 1/`=rowsof(V)' {
+  2.     pnum sec18_1_v v`j' V[`j',`j']
+  3. }
+
+. matrix X = e(X_balance)
+
+. forvalues j = 1/`=rowsof(X)' {
+  2.     pnum sec18_1_bal synth`j' X[`j',2]
+  3. }
+
+. matrix YT = e(Y_treated)
+
+. matrix YS = e(Y_synthetic)
+
+. forvalues t = 1/`=rowsof(YT)' {
+  2.     pnum sec18_1_gap g`=1969+`t'' YT[`t',1]-YS[`t',1]
+  3. }
+
+.
+. sum cigsale if state == 3 & year < 1989
+
+    Variable |        Obs        Mean    Std. dev.       Min        Max
+-------------+---------------------------------------------------------
+     cigsale |         19    116.2105    11.68303       90.1        128
+
+. pnum sec18_1_sum mean r(mean) sd r(sd) min r(min) max r(max) N r(N)
+
+.
+. * 18.x synth2: in-space placebo test (cutoff 2) and leave-one-out
+. synth2 cigsale lnincome age15to24 retprice beer cigsale(1988) cigsale(1980) c
+> igsale(1975), trunit(3) trperiod(1989) ///
+>     xperiod(1980(1)1988) nested sigf(6) placebo(unit cut(2)) loo frame(s2a) n
+> ofigure
+Fitting results in the pretreatment periods:
+-------------------------------------------------------------------------------
+> -
+ Treated Unit             : California     Treatment Time           :       198
+> 9
+-------------------------------------------------------------------------------
+> -
+ Number of Control Units  =         38     Root Mean Squared Error  =    1.7963
+> 3
+ Number of Covariates     =          7     R-squared                =    0.9723
+> 2
+-------------------------------------------------------------------------------
+> -
+
+Covariate balance in the pretreatment periods:
+-------------------------------------------------------------------------------
+> -
+   Covariate   |  V.weight    Treated    Synthetic Control     Average Control
+>
+               |                        Value          Bias   Value        Bias
+>
+---------------+---------------------------------------------------------------
+> -
+      lnincome |   0.0000     10.0766      9.8341    -2.41%     9.8292    -2.45
+> %
+     age15to24 |   0.0012      0.1735      0.1732    -0.17%     0.1725    -0.59
+> %
+      retprice |   0.0066     89.4222     89.2158    -0.23%    87.2661    -2.41
+> %
+          beer |   0.0007     24.2800     24.0985    -0.75%    23.6553    -2.57
+> %
+ cigsale(1988) |   0.0035     90.1000     91.2367     1.26%   113.8237    26.33
+> %
+ cigsale(1980) |   0.4880    120.2000    119.9625    -0.20%   138.0895    14.88
+> %
+ cigsale(1975) |   0.5000    127.1000    126.8646    -0.19%   136.9316     7.74
+> %
+-------------------------------------------------------------------------------
+> -
+Note: "V.weight" is the optimal covariate weight in the diagonal of V matrix.
+      "Synthetic Control" is the weighted average of donor units with optimal
+      weights.
+      "Average Control" is the simple average of all control units with equal
+      weights.
+
+Optimal Unit Weights:
+--------------------------
+     Unit    |    U.weight
+-------------+------------
+        Utah |     0.3450
+      Nevada |     0.2410
+     Montana |     0.1910
+    Colorado |     0.1520
+ Connecticut |     0.0600
+       Idaho |     0.0090
+--------------------------
+Note: The unit Alabama Arkansas Delaware Georgia Illinois Indiana Iowa Kansas
+      Kentucky Louisiana Maine Minnesota Mississippi Missouri Nebraska
+      NewHampshire NewMexico NorthCarolina NorthDakota Ohio Oklahoma
+      Pennsylvania RhodeIsland SouthCarolina SouthDakota Tennessee Texas
+      Vermont Virginia WestVirginia Wisconsin Wyoming in the donor pool get a
+      weight of 0.
+
+Prediction results in the posttreatment periods:
+-----------------------------------------------------------
+ Time | Actual Outcome  Synthetic Outcome  Treatment Effect
+------+----------------------------------------------------
+ 1989 |       82.4000            89.6023           -7.2023
+ 1990 |       77.8000            87.2757           -9.4757
+ 1991 |       68.7000            81.8079          -13.1079
+ 1992 |       67.5000            81.2231          -13.7231
+ 1993 |       63.4000            80.8606          -17.4606
+ 1994 |       58.6000            80.4266          -21.8266
+ 1995 |       56.4000            77.9850          -21.5850
+ 1996 |       54.5000            77.0169          -22.5169
+ 1997 |       53.8000            77.2711          -23.4711
+ 1998 |       52.3000            73.8725          -21.5725
+ 1999 |       47.2000            73.1411          -25.9411
+ 2000 |       41.6000            66.9053          -25.3053
+------+----------------------------------------------------
+ Mean |       60.3500            78.9490          -18.5990
+-----------------------------------------------------------
+Note: The average treatment effect over the posttreatment period is -18.5990.
+
+Implementing placebo test using fake treatment unit Alabama...Arkansas...Colora
+> do...Connecticut...Delaware...Georgia...Idaho...Illinois...Indiana...Iowa...K
+> ansas...Kentucky...Louisiana...Maine...Minnesota...Mississippi...Missouri...M
+> ontana...Nebraska...Nevada...NewHampshire...NewMexico...NorthCarolina...North
+> Dakota...Ohio...Oklahoma...Pennsylvania...RhodeIsland...SouthCarolina...South
+> Dakota...Tennessee...Texas...Utah...Vermont...Virginia...WestVirginia...Wisco
+> nsin...Wyoming...
+
+In-space placebo test results using fake treatment units:
+-------------------------------------------------------------------------------
+      Unit     |  Pre MSPE  Post MSPE   Post/Pre MSPE    Pre MSPE of Fake Unit/
+               |                                       Pre MSPE of Treated Unit
+---------------+---------------------------------------------------------------
+    California |    3.2268   382.1302       118.4239                    1.0000
+       Alabama |    5.9845     9.4470         1.5786                    1.8546
+      Arkansas |    4.5588    28.8239         6.3227                    1.4128
+      Colorado |   12.2424   129.4637        10.5751                    3.7940
+   Connecticut |   25.9559    84.4577         3.2539                    8.0439
+      Delaware |   36.3934   391.5535        10.7589                   11.2785
+       Georgia |    1.5633   115.4437        73.8454                    0.4845
+         Idaho |    5.6119    40.1574         7.1557                    1.7392
+      Illinois |    3.9504    55.7005        14.1000                    1.2242
+       Indiana |   14.2407   451.4203        31.6993                    4.4133
+          Iowa |   13.4765    35.5491         2.6379                    4.1764
+        Kansas |   14.3400    12.5158         0.8728                    4.4440
+      Kentucky |  432.8025  1521.0430         3.5144                  134.1275
+     Louisiana |    4.3553    49.7109        11.4140                    1.3497
+         Maine |    9.3702   144.4755        15.4186                    2.9039
+     Minnesota |   16.6693    11.4662         0.6879                    5.1659
+   Mississippi |    4.1179    30.3035         7.3590                    1.2761
+      Missouri |    1.3488    74.3725        55.1415                    0.4180
+       Montana |    5.2861    54.8978        10.3853                    1.6382
+      Nebraska |    5.3255    25.3384         4.7580                    1.6504
+        Nevada |   41.0322    84.3576         2.0559                   12.7161
+  NewHampshire | 3436.5971   134.9018         0.0393                 1065.0174
+     NewMexico |    4.2229    75.3282        17.8380                    1.3087
+ NorthCarolina |   84.8346    47.2582         0.5571                   26.2906
+   NorthDakota |    8.0979    75.5703         9.3321                    2.5096
+          Ohio |    2.5490     6.7997         2.6676                    0.7900
+      Oklahoma |    8.1479   140.0150        17.1842                    2.5251
+  Pennsylvania |    2.8537     7.3647         2.5808                    0.8844
+   RhodeIsland |  102.9057   100.2278         0.9740                   31.8909
+ SouthCarolina |    2.2051    41.1860        18.6778                    0.6834
+   SouthDakota |    6.8873    31.7179         4.6053                    2.1344
+     Tennessee |    5.2042   123.3097        23.6941                    1.6128
+         Texas |    4.7954   243.8779        50.8565                    1.4861
+          Utah |  593.7642   223.2758         0.3760                  184.0103
+       Vermont |   14.1902   138.4821         9.7590                    4.3976
+      Virginia |    3.0971   230.4337        74.4036                    0.9598
+  WestVirginia |    8.0308   224.2504        27.9237                    2.4888
+     Wisconsin |    2.9040    92.6829        31.9159                    0.9000
+       Wyoming |   77.3263    57.3118         0.7412                   23.9638
+-------------------------------------------------------------------------------
+Note: (1) Using all control units, the probability of obtaining a
+      post/pretreatment MSPE ratio as large as California's is 0.0256.
+      (2) Excluding control units with pretreatment MSPE 2 times larger than
+      the treated unit, the probability of obtaining a post/pretreatment MSPE
+      ratio as large as California's is 0.0526.
+      (3) The pointwise p-values below are computed by excluding control
+      units with pretreatment MSPE 2 times larger than the treated unit.
+      (4) There are total 20 units with pretreatment MSPE 2 times larger than
+      the treated unit, including Colorado Connecticut Delaware Indiana Iowa
+      Kansas Kentucky Maine Minnesota Nevada NewHampshire NorthCarolina
+      NorthDakota Oklahoma RhodeIsland SouthDakota Utah Vermont WestVirginia
+      Wyoming.
+
+In-space placebo test results using fake treatment units (continued, cutoff = 2
+> ):
+----------------------------------------------------------------
+ Time |  Treatment Effect      p-value of Treatment Effect
+      |                     Two-sided   Right-sided   Left-sided
+------+---------------------------------------------------------
+ 1989 |          -7.2023       0.0526       1.0000       0.0526
+ 1990 |          -9.4757       0.0526       1.0000       0.0526
+ 1991 |         -13.1079       0.1579       0.8947       0.1579
+ 1992 |         -13.7231       0.1053       0.9474       0.1053
+ 1993 |         -17.4606       0.0526       1.0000       0.0526
+ 1994 |         -21.8266       0.0526       1.0000       0.0526
+ 1995 |         -21.5850       0.0526       1.0000       0.0526
+ 1996 |         -22.5169       0.0526       1.0000       0.0526
+ 1997 |         -23.4711       0.0526       1.0000       0.0526
+ 1998 |         -21.5725       0.0526       1.0000       0.0526
+ 1999 |         -25.9411       0.0526       1.0000       0.0526
+ 2000 |         -25.3053       0.0526       1.0000       0.0526
+----------------------------------------------------------------
+Note: (1) The two-sided p-value of the treatment effect for a particular
+      period is defined as the frequency that the absolute values of the
+      placebo effects are greater than or equal to the absolute value of
+      treatment effect.
+      (2) The right-sided (left-sided) p-value of the treatment effect for a
+      particular period is defined as the frequency that the placebo effects
+      are greater (smaller) than or equal to the treatment effect.
+      (3) If the estimated treatment effect is positive, then the right-sided
+      p-value is recommended; whereas the left-sided p-value is recommended
+      if the estimated treatment effect is negative.
+
+Implementing leave-one-out robustness test that excludes one control unit with
+> a nonzero weight Utah...Nevada...Montana...Colorado...Connecticut...Idaho...
+
+Leave-one-out robustness test results in the posttreatment period:
+-------------------------------------------------------
+ Time |         Outcome         Synthetic Outcome (LOO)
+      |     Actual   Synthetic         Min         Max
+------+------------------------------------------------
+ 1989 |    82.4000     89.6023     88.2838     92.3223
+ 1990 |    77.8000     87.2757     83.3763     89.1465
+ 1991 |    68.7000     81.8079     80.7909     82.5820
+ 1992 |    67.5000     81.2231     80.5581     81.9417
+ 1993 |    63.4000     80.8606     79.8088     81.7682
+ 1994 |    58.6000     80.4266     78.6815     82.8980
+ 1995 |    56.4000     77.9850     75.9149     80.9554
+ 1996 |    54.5000     77.0169     75.0226     80.1294
+ 1997 |    53.8000     77.2711     71.8146     83.4306
+ 1998 |    52.3000     73.8725     71.0999     78.6763
+ 1999 |    47.2000     73.1411     71.4950     77.1238
+ 2000 |    41.6000     66.9053     65.1747     69.4246
+-------------------------------------------------------
+Note: The last two columns report the minimum and maximum synthetic outcomes
+      when one control unit with a nonzero weight is excluded at a time.
+
+-------------------------------------------------------
+ Time |    Treatment Effect   Treatment Effect (LOO)
+      |                              Min           Max
+------+------------------------------------------------
+ 1989 |            -7.2023       -9.9223       -5.8838
+ 1990 |            -9.4757      -11.3465       -5.5763
+ 1991 |           -13.1079      -13.8820      -12.0909
+ 1992 |           -13.7231      -14.4417      -13.0581
+ 1993 |           -17.4606      -18.3682      -16.4088
+ 1994 |           -21.8266      -24.2980      -20.0815
+ 1995 |           -21.5850      -24.5554      -19.5149
+ 1996 |           -22.5169      -25.6294      -20.5226
+ 1997 |           -23.4711      -29.6306      -18.0146
+ 1998 |           -21.5725      -26.3763      -18.7999
+ 1999 |           -25.9411      -29.9238      -24.2950
+ 2000 |           -25.3053      -27.8246      -23.5747
+-------------------------------------------------------
+Note: The last two columns report the minimum and maximum treatment effects
+      when one control unit with a nonzero weight is excluded at a time.
+
+Finished.
+
+. pnum sec18_2_fit att e(att) rmse e(rmse) r2 e(r2)
+
+. * e(mspe): pre MSPE, post MSPE, post/pre ratio, pre MSPE relative to Californ
+> ia's, per unit
+. pmatrix sec18_2_mspe e(mspe)
+
+. * e(pval): effect, two-, right- and left-sided p-values per post-treatment ye
+> ar
+. pmatrix sec18_2_pval e(pval)
+
+. frame s2a {
+.     keep if state == 3 & year >= 1989
+(1,197 observations deleted)
+.     sort year
+.     quietly ds tr*loomin
+.     local lo `r(varlist)'
+.     quietly ds tr*loomax
+.     local hi `r(varlist)'
+.     forvalues i = 1/`=_N' {
+  2.         pnum sec18_2_loo min`i' `lo'[`i'] max`i' `hi'[`i']
+  3.     }
+. }
+
+.
+. * 18.x synth2: in-time placebo test (fake treatment year 1985)
+. synth2 cigsale lnincome age15to24 retprice beer cigsale(1980) cigsale(1975),
+> trunit(3) trperiod(1989) xperiod(1980(1)1984) ///
+>     nested sigf(6) placebo(period(1985)) frame(s2b) nofigure
+Fitting results in the pretreatment periods:
+-------------------------------------------------------------------------------
+> -
+ Treated Unit             : California     Treatment Time           :       198
+> 9
+-------------------------------------------------------------------------------
+> -
+ Number of Control Units  =         38     Root Mean Squared Error  =    2.2310
+> 4
+ Number of Covariates     =          6     R-squared                =    0.9510
+> 0
+-------------------------------------------------------------------------------
+> -
+
+Covariate balance in the pretreatment periods:
+-------------------------------------------------------------------------------
+> -
+   Covariate   |  V.weight    Treated    Synthetic Control     Average Control
+>
+               |                        Value          Bias   Value        Bias
+>
+---------------+---------------------------------------------------------------
+> -
+      lnincome |   0.0002     10.0372      9.8668    -1.70%     9.7892    -2.47
+> %
+     age15to24 |   0.0076      0.1815      0.1816     0.02%     0.1814    -0.06
+> %
+      retprice |   0.0073     76.2200     76.2637     0.06%    71.8353    -5.75
+> %
+          beer |   0.0003     25.0000     23.2979    -6.81%    23.6947    -5.22
+> %
+ cigsale(1980) |   0.5082    120.2000    120.2237     0.02%   138.0895    14.88
+> %
+ cigsale(1975) |   0.4765    127.1000    127.0047    -0.07%   136.9316     7.74
+> %
+-------------------------------------------------------------------------------
+> -
+Note: "V.weight" is the optimal covariate weight in the diagonal of V matrix.
+      "Synthetic Control" is the weighted average of donor units with optimal
+      weights.
+      "Average Control" is the simple average of all control units with equal
+      weights.
+
+Optimal Unit Weights:
+--------------------------
+     Unit    |    U.weight
+-------------+------------
+        Utah |     0.3320
+      Nevada |     0.2810
+ Connecticut |     0.2000
+    Colorado |     0.0800
+   NewMexico |     0.0760
+       Idaho |     0.0310
+--------------------------
+Note: The unit Alabama Arkansas Delaware Georgia Illinois Indiana Iowa Kansas
+      Kentucky Louisiana Maine Minnesota Mississippi Missouri Montana
+      Nebraska NewHampshire NorthCarolina NorthDakota Ohio Oklahoma
+      Pennsylvania RhodeIsland SouthCarolina SouthDakota Tennessee Texas
+      Vermont Virginia WestVirginia Wisconsin Wyoming in the donor pool get a
+      weight of 0.
+
+Prediction results in the posttreatment periods:
+-----------------------------------------------------------
+ Time | Actual Outcome  Synthetic Outcome  Treatment Effect
+------+----------------------------------------------------
+ 1989 |       82.4000            92.9827          -10.5827
+ 1990 |       77.8000            89.7760          -11.9760
+ 1991 |       68.7000            82.7333          -14.0333
+ 1992 |       67.5000            80.9985          -13.4985
+ 1993 |       63.4000            79.8742          -16.4742
+ 1994 |       58.6000            78.6010          -20.0010
+ 1995 |       56.4000            75.8251          -19.4251
+ 1996 |       54.5000            74.8698          -20.3698
+ 1997 |       53.8000            74.4934          -20.6934
+ 1998 |       52.3000            71.6175          -19.3175
+ 1999 |       47.2000            71.6840          -24.4840
+ 2000 |       41.6000            65.9843          -24.3843
+------+----------------------------------------------------
+ Mean |       60.3500            78.2866          -17.9366
+-----------------------------------------------------------
+Note: The average treatment effect over the posttreatment period is -17.9366.
+
+Implementing placebo test using fake treatment time 1985...
+
+In-time placebo test results using fake treatment time 1985:
+-----------------------------------------------------------
+ Time | Actual Outcome  Synthetic Outcome  Treatment Effect
+------+----------------------------------------------------
+ 1985 |      102.8000           106.1262           -3.3262
+ 1986 |       99.7000           103.2850           -3.5850
+ 1987 |       97.5000           106.1524           -8.6524
+ 1988 |       90.1000            98.4873           -8.3873
+ 1989 |       82.4000            96.5237          -14.1237
+ 1990 |       77.8000            91.9127          -14.1127
+ 1991 |       68.7000            83.7156          -15.0156
+ 1992 |       67.5000            81.4730          -13.9730
+ 1993 |       63.4000            79.7911          -16.3911
+ 1994 |       58.6000            77.9078          -19.3078
+ 1995 |       56.4000            76.2193          -19.8193
+ 1996 |       54.5000            75.2010          -20.7010
+ 1997 |       53.8000            75.1958          -21.3958
+ 1998 |       52.3000            71.9437          -19.6437
+ 1999 |       47.2000            72.2260          -25.0260
+ 2000 |       41.6000            67.1861          -25.5861
+------+----------------------------------------------------
+ Mean |       69.6437            85.2092          -15.5654
+-----------------------------------------------------------
+Note: The average treatment effect over the posttreatment period is -15.5654.
+
+Finished.
+
+. pnum sec18_3_fit att e(att) rmse e(rmse) r2 e(r2)
+
+. matrix U = e(U_wt)
+
+. local names : rownames U
+
+. forvalues i = 1/`=rowsof(U)' {
+  2.     local nm : word `i' of `names'
+  3.     pnum sec18_3_w `nm' U[`i',1]
+  4. }
+
+. frame s2b {
+.     keep if state == 3 & year >= 1985
+(1,193 observations deleted)
+.     sort year
+.     quietly ds tr*1985
+.     local v `r(varlist)'
+.     forvalues i = 1/`=_N' {
+  2.         pnum sec18_3_placebo_time eff`i' `v'[`i']
+  3.     }
+. }
+
+.
+. * 18.x synth2: mixed placebo test (fake treatment year 1985, cutoff 10)
+. * In Stata 18 (synth 1.1.x, synth2 2.1.0) this command stops with "convergenc
+> e not
+. * achieved" r(430) in the placebo fit for Utah, so nothing is exported unless
+>  it runs.
+. capture noisily synth2 cigsale lnincome age15to24 retprice beer cigsale(1980)
+>  cigsale(1975), trunit(3) trperiod(1985) ///
+>     xperiod(1980(1)1984) postperiod(1985(1)1988) nested placebo(unit cut(10))
+>  sigf(6) nofigure
+Fitting results in the pretreatment periods:
+-------------------------------------------------------------------------------
+> -
+ Treated Unit             : California     Treatment Time           :       198
+> 5
+-------------------------------------------------------------------------------
+> -
+ Number of Control Units  =         38     Root Mean Squared Error  =    0.9072
+> 7
+ Number of Covariates     =          6     R-squared                =    0.9793
+> 5
+-------------------------------------------------------------------------------
+> -
+
+Covariate balance in the pretreatment periods:
+-------------------------------------------------------------------------------
+> -
+   Covariate   |  V.weight    Treated    Synthetic Control     Average Control
+>
+               |                        Value          Bias   Value        Bias
+>
+---------------+---------------------------------------------------------------
+> -
+      lnincome |   0.0021     10.0372      9.9121    -1.25%     9.7892    -2.47
+> %
+     age15to24 |   0.0034      0.1815      0.1804    -0.62%     0.1814    -0.06
+> %
+      retprice |   0.0000     76.2200     79.2513     3.98%    71.8353    -5.75
+> %
+          beer |   0.0000     25.0000     22.3329   -10.67%    23.6947    -5.22
+> %
+ cigsale(1980) |   0.3890    120.2000    120.8065     0.50%   138.0895    14.88
+> %
+ cigsale(1975) |   0.6056    127.1000    126.7206    -0.30%   136.9316     7.74
+> %
+-------------------------------------------------------------------------------
+> -
+Note: "V.weight" is the optimal covariate weight in the diagonal of V matrix.
+      "Synthetic Control" is the weighted average of donor units with optimal
+      weights.
+      "Average Control" is the simple average of all control units with equal
+      weights.
+
+Optimal Unit Weights:
+--------------------------
+     Unit    |    U.weight
+-------------+------------
+        Utah |     0.3510
+ Connecticut |     0.3480
+      Nevada |     0.3010
+--------------------------
+Note: The unit Alabama Arkansas Colorado Delaware Georgia Idaho Illinois
+      Indiana Iowa Kansas Kentucky Louisiana Maine Minnesota Mississippi
+      Missouri Montana Nebraska NewHampshire NewMexico NorthCarolina
+      NorthDakota Ohio Oklahoma Pennsylvania RhodeIsland SouthCarolina
+      SouthDakota Tennessee Texas Vermont Virginia WestVirginia Wisconsin
+      Wyoming in the donor pool get a weight of 0.
+
+Prediction results in the posttreatment periods:
+-----------------------------------------------------------
+ Time | Actual Outcome  Synthetic Outcome  Treatment Effect
+------+----------------------------------------------------
+ 1985 |      102.8000           106.1262           -3.3262
+ 1986 |       99.7000           103.2850           -3.5850
+ 1987 |       97.5000           106.1524           -8.6524
+ 1988 |       90.1000            98.4873           -8.3873
+------+----------------------------------------------------
+ Mean |       97.5250           103.5127           -5.9877
+-----------------------------------------------------------
+Note: The average treatment effect over the posttreatment period is -5.9877.
+
+Implementing placebo test using fake treatment unit Alabama...Arkansas...Colora
+> do...Connecticut...Delaware...Georgia...Idaho...Illinois...Indiana...Iowa...K
+> ansas...Kentucky...Louisiana...Maine...Minnesota...Mississippi...Missouri...M
+> ontana...Nebraska...Nevada...NewHampshire...NewMexico...NorthCarolina...North
+> Dakota...Ohio...Oklahoma...Pennsylvania...RhodeIsland...SouthCarolina...South
+> Dakota...Tennessee...Texas...Utah...convergence not achieved
+
+. if _rc == 0 {
+.     pnum sec18_4_fit att e(att) rmse e(rmse) r2 e(r2)
+.     pmatrix sec18_4_mspe e(mspe)
+.     pmatrix sec18_4_pval e(pval)
+. }
+
+. else display as error "synth2 (mixed placebo test) failed with r(" _rc ")"
+synth2 (mixed placebo test) failed with r(430)
+
+.
+. parity_close
+
+.
+end of do-file

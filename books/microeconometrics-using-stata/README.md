@@ -60,7 +60,7 @@ Community Stata commands used: `ivreg2`, `ranktest`, `weakivtest`, `weakiv`,
 | 22 | [Nonlinear panel data](ch22_nonlinear_panel.py) | [ipynb](notebooks/ch22_nonlinear_panel.ipynb) | [do](stata/ch22.do) | 25 ✅ · 1 ⚠️ |
 | 23 | [Heterogeneity and endogeneity](ch23_heterogeneity_endogeneity.py) | [ipynb](notebooks/ch23_heterogeneity_endogeneity.ipynb) | [do](stata/ch23.do) | 19 ✅ · 1 🎯 |
 | 24 | [Treatment evaluation](ch24_treatment_evaluation.py) | [ipynb](notebooks/ch24_treatment_evaluation.ipynb) | [do](stata/ch24.do) | 23/23 ✅ |
-| 25 | [Endogenous treatment and RD](ch25_treatment_extensions.py) | [ipynb](notebooks/ch25_treatment_extensions.ipynb) | [do](stata/ch25.do) | 30 ✅ · 1 ❌ |
+| 25 | [Endogenous treatment and RD](ch25_treatment_extensions.py) | [ipynb](notebooks/ch25_treatment_extensions.ipynb) | [do](stata/ch25.do) | 31/31 ✅ |
 | 26 | [Spatial regression](ch26_spatial.py) | [ipynb](notebooks/ch26_spatial.ipynb) | [do](stata/ch26.do) | 17/17 ✅ |
 | 27 | [Semiparametric regression](ch27_semiparametric.py) | [ipynb](notebooks/ch27_semiparametric.ipynb) | [do](stata/ch27.do) | 10/10 ✅ |
 | 28 | [Prediction and model selection](ch28_prediction.py) | [ipynb](notebooks/ch28_prediction.ipynb) | [do](stata/ch28.do) | 70/70 ✅ |
