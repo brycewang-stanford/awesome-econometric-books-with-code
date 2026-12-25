@@ -123,3 +123,13 @@ r = sp.nls(kink, rr, y="gdp", start=dict(b1=b0[0], b2=b0[1], b3=b0[2], b4=b0[3],
 sec23_8_kink_rss = r.diagnostics["Residual SS"]
 print(r.summary())
 sec23_8_kink = stata_names(r, ["b1", "c", "b2", "b3", "b4"])
+
+# %%
+PARITY_NOTES = {
+    k: "Stata settings and a StatsPAI option. The minimum is at a kink of the sum of squares: c is the debt ratio of "
+       "one year. Both programs start at that kink, found on a grid, and stay there; from the book's starting values "
+       "nl stops at a sum of squares of 3738.2706, above the 3738.2673 here. The derivative in c is one-sided there, "
+       "so its standard error needs care: differences='forward' takes it from the right, as nl does (12.02); the "
+       "default of sp.nls averages the two sides (12.17)"
+    for k in ("sec23_8_kink", "sec23_8_kink_rss")
+}

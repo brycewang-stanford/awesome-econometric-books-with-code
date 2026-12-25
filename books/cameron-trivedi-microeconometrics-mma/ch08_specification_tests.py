@@ -143,3 +143,9 @@ c = res.corr()
 sec8_7_resid_corr = scalars(raw_pearson=c.loc["pearson", "raw"], raw_deviance=c.loc["deviance", "raw"],
                             pearson_deviance=c.loc["deviance", "pearson"])
 print(res.describe().T.round(4))
+
+# %%
+PARITY_NOTES = {
+    "sec8_5_vuong": "StatsPAI option: ddof=0 divides the variance of the log-likelihood ratios by N, as the book and "
+                    "the do-file; the default divides by N - 1 and gives TLR = -0.8783 instead of -0.8828",
+}

@@ -519,11 +519,12 @@ PARITY_REF = {k: "r" for k in ("ex9_26_gmlag", "ex9_26_gmlag_rho", "ex9_27_gmerr
 PARITY_NOTES = {
     "ex9_5_moran_mc": "permutation p-value; StatsPAI and Stata draw their own permutations",
     "ex9_7_eb_moran_p": "permutation p-value; StatsPAI and Stata draw their own permutations",
-    "ex9_26_gmlag": "the book's sphet::spreg(model='lag'), run in r/ch09.R; it divides sigma^2 by n - k, Stata's "
-                    "gs2sls by n (ex9_26_gmlag_n)",
+    "ex9_26_gmlag": "R reference: the book's sphet::spreg(model='lag'), run in r/ch09.R; it divides sigma^2 by n - k, "
+                    "Stata's gs2sls by n: the same estimates, and standard errors 0.9% smaller (ex9_26_gmlag_n)",
     "ex9_26_gmlag_rho": "as ex9_26_gmlag",
-    "ex9_27_gmerr": "the book's sphet::spreg(model='error'), run in r/ch09.R; Stata's gs2sls errorlag() uses other "
-                    "moments (ex9_27_gs2sls)",
+    "ex9_27_gmerr": "R reference and a StatsPAI option: the book's sphet::spreg(model='error'), run in r/ch09.R, is "
+                    "method='sphet' (lambda 0.2162). Stata's gs2sls errorlag() uses other moments and gives 0.2200 "
+                    "(ex9_27_gs2sls); the default of sp.sem_gmm gives 0.1939 (ex9_27_gmerrorsar)",
     "ex9_27_gmerr_lambda": "as ex9_27_gmerr",
     "ex9_27_gmerrorsar": "the default of sp.sem_gmm, Kelejian-Prucha (1999): the estimates of "
                          "spatialreg::GMerrorsar in r/ch09.R, whose standard errors are 0.07% larger (another "

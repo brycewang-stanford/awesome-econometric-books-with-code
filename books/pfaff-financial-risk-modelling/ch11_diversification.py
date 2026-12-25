@@ -56,8 +56,9 @@ from scipy.stats import norm
 from frapo_data import read
 from pffit import scalars, returnseries, locf
 
-_KTAU = ("the book's own code (r/ch11.R): for stocks S70 and S80 the score of Stata's ktau counts pairs of returns "
-         "that differ by about 1e-14 as ties while its tau-b denominator does not, so its tau-b is off by 3e-5")
+_KTAU = ("R reference: the book's own code (r/ch11.R). For stocks S70 and S80 the score of Stata's ktau counts pairs of returns "
+         "that differ by about 1e-14 as ties while its tau-b denominator does not, so it gives 0.334546 and 0.153805 "
+         "instead of 0.334575 and 0.153835")
 PARITY_REF = {"ex11_3_tau": "r", "ex11_3_lambda": "r", "ex11_3_wtd": "r"}
 PARITY_NOTES = {
     "ex11_3_tau": _KTAU,

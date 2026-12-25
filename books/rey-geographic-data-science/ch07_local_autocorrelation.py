@@ -123,3 +123,9 @@ db.loc[show, ["lad16nm", "Gi_z", "Gi_star_z"]]
 # %%
 print("hot spots (z > 1.96):", (db["Gi_star_z"] > 1.96).sum(),
       " cold spots (z < -1.96):", (db["Gi_star_z"] < -1.96).sum())
+
+# %%
+PARITY_NOTES = {
+    "sec7_3_lisa": "StatsPAI option: ddof=1 divides by sum(z^2)/(n-1), as the book's esda and the Stata reference; the "
+                   "default divides by sum(z^2)/n (Anselin 1995, spdep), and its values are (n-1)/n = 0.99737 times these",
+}

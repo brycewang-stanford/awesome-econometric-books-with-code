@@ -261,3 +261,9 @@ diff = X1 @ (sec5_6_heckman_c.params.to_numpy() - sec5_6_heckman_nc.params.to_nu
 sec5_6_effect = scalars(per_year=diff.mean() / 4)
 print(pd.DataFrame({"college": sec5_6_heckman_c.params, "no college": sec5_6_heckman_nc.params}))
 print(sec5_6_effect.params)
+
+# %%
+PARITY_NOTES = {
+    "sec5_5_heckman_aux": "Stata settings: heckman with nrtolerance(1e-12) ltolerance(1e-14). rho is weakly "
+                          "identified (se 0.39), and the default command stops at rho = 0.0707539 instead of 0.0707677",
+}

@@ -256,3 +256,9 @@ print(steel_nl.summary())
 ex6_20_nl = Fit(steel_nl.params.rename(lambda k: f"{k}_"), steel_nl.std_errors.rename(lambda k: f"{k}_"),
                 nobs=int(steel_nl.nobs))
 print(f"year of the inflection point (t): {ex6_20.params.iloc[0]:.3f}")
+
+# %%
+PARITY_NOTES = {
+    "ex6_14_f2": "data storage: lfaminc is rounded to a float, as gen does. yhat^2 and yhat^3 are nearly collinear with "
+                 "yhat and the constant, so with lfaminc in double precision F is 1.2857 instead of 1.2840",
+}

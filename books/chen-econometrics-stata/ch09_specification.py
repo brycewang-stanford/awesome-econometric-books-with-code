@@ -281,9 +281,10 @@ sec9_10_ipolate = scalars(**{f"{v}_{int(yr)}": c.loc[c.year == yr, v].iloc[0]
 
 # %%
 PARITY_NOTES = {
+    "sec9_5_reset_rhs": "StatsPAI option: version='stata' (see sec9_5_expr2_reset_rhs); here the default gives the same",
     "sec9_5_expr2_reset_rhs": (
-        "the square of expr is expr2 itself. Stata enters the powers first, omits expr2 and tests 11 "
+        "StatsPAI option version='stata'. The square of expr is expr2 itself. Stata enters the powers first, omits expr2 and tests 11 "
         "powers, F(11, 741) = 1.731, a null hypothesis that also removes expr2 from the model; "
-        "version='stata' does the same. The default of sp.estat keeps the model as fitted and tests "
+        "the option does the same. The default of sp.estat keeps the model as fitted and tests "
         "the 10 other powers, F(10, 741) = 1.272."),
 }

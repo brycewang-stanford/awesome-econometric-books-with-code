@@ -190,3 +190,18 @@ hw4, i4 = smooth(lrgdp[:k], "hwinters", forecast=40)
 sec4_3_gdp4_parms = scalars(a=i4["alpha"], b=i4["beta"])
 sec4_3_gdp4 = scalars(**{f"h{h}": hw4[k + h - 1] for h in (1, 4, 8, 20, 40)})
 print(sec4_3_gdp1_parms.params, sec4_3_gdp4_parms.params)
+
+# %%
+_POLISH = ("Stata settings: tsspolish.ado carries tssmooth's own search, on the logit scale that cannot reach a "
+           "bound, on to the minimum of its sum of squares; the default command stops at ")
+PARITY_NOTES = {
+    **{k: _POLISH + "alpha = 0.999990, beta = 0.293604 instead of 1, 0.294709. The sum of squares has a second, lower "
+                    "minimum near beta = 0.019, which sp.tssmooth finds by default; bk_smooth.py stays at Stata's"
+       for k in ("sec4_3_gdp1_parms", "sec4_3_gdp1")},
+    **{k: _POLISH + "alpha = 0.999992, beta = 0.006258 instead of 1, 0.006179"
+       for k in ("sec4_3_gdp4_parms", "sec4_3_gdp4")},
+    **{k: _POLISH + "alpha = 0.422173, beta = 6.5e-6, gamma = 0.384869 instead of 0.421674, 0, 0.385086"
+       for k in ("sec4_2_backtest_parms", "sec4_2_backtest")},
+    "sec4_2_shw_parms": "Stata settings: tolerances of 1e-12; the default command stops at beta = 0.00302445 instead "
+                        "of 0.00302442, with alpha and gamma equal to 6 digits",
+}

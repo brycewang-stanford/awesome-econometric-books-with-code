@@ -223,6 +223,9 @@ print(sec14_9_ols.summary())
 
 # %%
 PARITY_NOTES = {
+    **{f"sec14_6_{k}_cv": "StatsPAI option: critical_values='fuller' interpolates Fuller's table, as dfuller; the "
+                          "default is MacKinnon's response surface, which differs by up to 0.7%"
+       for k in ("df1", "df9", "df2", "dfd", "dfun")},
     "sec14_9_vecrank_ll": "ranks 0 and 3 derived from sp.vec log likelihoods and the eigenvalues "
                           "(the johansen result has no log likelihood by rank)",
 }

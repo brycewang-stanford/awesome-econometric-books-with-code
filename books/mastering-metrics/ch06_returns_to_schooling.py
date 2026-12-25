@@ -125,6 +125,14 @@ print(pd.DataFrame(table63).round(3))
 # %%
 ex6_3_iv2_fwl, ex6_3_iv2_fwl_se = ex6_3_iv2, ex6_3_iv2_se
 print(f"StatsPAI 2SLS with state trends: {ex6_3_iv2:.9f} (SE {ex6_3_iv2_se:.9f})")
+_TRENDS = "Stata settings: "
+PARITY_NOTES = {
+    "ex6_3_iv2": _TRENDS + "ivregress gets the state trends centred and scaled within state, which span the same space. "
+                           "With the book's i.sob#c.yob it loses digits and reports 0.399472 (ex6_3_iv2_fwl: 0.399353)",
+    "ex6_3_iv2_se": _TRENDS + "as ex6_3_iv2; the book's command reports 0.360590 instead of 0.360385",
+    **{k: _TRENDS + "the same 2SLS after partialling out the controls (Frisch-Waugh-Lovell)"
+       for k in ("ex6_3_iv2_fwl", "ex6_3_iv2_fwl_se")},
+}
 
 # %% [markdown]
 # ## Table 6.4 — IV recipe with a single quarter-of-birth instrument

@@ -87,3 +87,9 @@ print(iv5.summary())
 order = ["sex", "race", "age", "smokeintensity", "smokeyrs", "C(exercise)[T.1.0]", "C(exercise)[T.2.0]",
          "C(active)[T.1.0]", "C(active)[T.2.0]", "wt71", "qsmk"]
 ex16_5_iv = pick(iv5, order)
+
+# %%
+PARITY_NOTES = {
+    "ex16_3_logit": "data storage: psi = 2.396 is rounded to a float, as `gen psi = 2.396` does. The coefficient of "
+                    "H(psi) is nearly zero there (2.75e-7), and with psi in double precision it changes in the third digit",
+}

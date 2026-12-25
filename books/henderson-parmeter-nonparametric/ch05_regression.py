@@ -62,7 +62,9 @@ d["k2"], d["h2"], d["kh"] = d["k"] ** 2, d["h"] ** 2, d["k"] * d["h"]
 d["rkh"] = np.sqrt(d["k"] * d["h"])
 k, h = d["k"].to_numpy(), d["h"].to_numpy()
 n = len(d)
-PARITY_NOTES = {}
+PARITY_NOTES = {
+    "ex5_2_cd": "Stata settings: nl with eps(1e-12); the default command agrees to 1e-6",
+}
 
 # %% [markdown]
 # ## Table 5.2 — Cobb–Douglas by nonlinear least squares
@@ -106,7 +108,7 @@ ex5_2_ces = Fit(pd.Series({"g": cesq.params["g"], "dl": 1 - e_q, "r": cesq.param
 ex5_2_ces_ssr = float(cesq.diagnostics["Residual SS"])
 print("residual sum of squares", ex5_2_ces_ssr)
 PARITY_NOTES["ex5_2_ces"] = (
-    "both programs with delta = 1 - exp(-q); written in delta, Stata's nl stops at a local minimum (SSR 930.64) "
+    "Stata settings: both programs with delta = 1 - exp(-q); written in delta, Stata's nl stops at a local minimum (SSR 930.64) "
     "and sp.nls on the flat ridge at rho = 16.470 instead of 16.464")
 
 # %% [markdown]

@@ -55,3 +55,10 @@ plt.plot(outsample.index, outsample, label="out-of-sample")
 plt.plot(path.index, path, label="simple exponential smoothing")
 plt.legend()
 plt.show()
+
+# %%
+PARITY_NOTES = {
+    k: "Stata settings: tsspolish.ado carries tssmooth's own search on to the minimum of its sum of squares; the "
+       "default command stops at alpha = 0.238364 instead of 0.238339, with the same sum of squares to 1e-8"
+    for k in ("sec13_1_ses", "sec13_1_forecast")
+}

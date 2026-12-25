@@ -193,3 +193,15 @@ sec3_3_lgdp_hw = series(lhw, 10)
 lew, info = smooth(lgdp, "exponential")
 sec3_3_lgdp_ewma_alpha = info["alpha"]
 print(sec3_3_lgdp_hw_parms.params)
+
+# %%
+_POLISH = "Stata settings: tsspolish.ado carries tssmooth's own search on to the minimum of its sum of squares; "
+PARITY_NOTES = {
+    "sec3_3_cycle_default_alpha": _POLISH + "the default command stops at alpha = 0.860157 instead of 0.860085",
+    "sec3_3_cycle_default": _POLISH + "see sec3_3_cycle_default_alpha",
+    "sec3_3_gdp_ewma_alpha": _POLISH + "the default command stops at alpha = 0.999839, short of the bound of 1",
+    "sec3_3_lgdp_ewma_alpha": _POLISH + "the default command stops at alpha = 0.999839, short of the bound of 1",
+    **{k: "Stata settings: tolerances of 1e-12; the default command stops at alpha = 0.999992, beta = 0.543446 "
+          "instead of 0.999994, 0.542947"
+       for k in ("sec3_3_lgdp_hw_parms", "sec3_3_lgdp_hw")},
+}
