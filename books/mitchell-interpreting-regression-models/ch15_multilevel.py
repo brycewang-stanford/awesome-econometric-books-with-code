@@ -131,7 +131,7 @@ sec15_5_slopes = lcs(fit, [f"ses + {c}*ses:stucomp" for c in (2, 6, 10, 14)])
 # %%
 FLAT = ("compared with R (lme4, run to the maximum): the likelihood is nearly flat in the school-level "
         "variances (var(_cons) has a standard error several times its size) and Stata's mixed stops short, "
-        "also with tighter tolerances: ")
+        "also with tighter tolerances and up to 20,000 EM iterations: ")
 PARITY_REF = {"sec15_2_slope_vc": "r", "sec15_3_mixed_test": "r", "sec15_5_mixed_vc": "r"}  # r/ch15.R
 PARITY_OBJECTIVE = {"sec15_3_mixed_vc": "sec15_3_mixed_ll"}
 PARITY_NOTES = {

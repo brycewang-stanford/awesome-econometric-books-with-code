@@ -1,6 +1,6 @@
 # R reference for ch15: random-slope models in lme4. Stata's mixed stops short on
 # these likelihoods, which are flat in the school variances; with tighter
-# tolerances it reports "convergence not achieved". lme4 gives no standard errors
+# tolerances or 20,000 EM iterations it stays short of the maximum. lme4 gives no standard errors
 # of variances: they come from the numerical Hessian of its deviance in
 # (standard deviations, correlation, sigma), profiled over the coefficients,
 # and the delta method. That is the inverse information Stata reports.

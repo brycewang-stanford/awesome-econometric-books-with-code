@@ -125,7 +125,7 @@ What the difference is, and what is compared with R:
 - `sec15_2_slope_vc`, `sec15_5_mixed_vc`, `sec15_3_mixed_test`: compared
   with `lme4`, run to the maximum in [`r/ch15.R`](r/ch15.R). The likelihood
   is flat in the intercept variance, and Stata's `mixed` stops 1e-9 below
-  the maximum, also with tighter tolerances; its variances differ by
+  the maximum, also with tighter tolerances or 20,000 EM iterations; its variances differ by
   0.01–0.1% and its joint test is 11.817 instead of 11.819.
 
 The book's random-slope models of Chapter 16 and the random-intercept

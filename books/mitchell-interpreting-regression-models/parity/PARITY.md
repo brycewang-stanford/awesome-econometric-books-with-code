@@ -216,13 +216,13 @@ relative differences over the terms of the example (constant included).
 | `sec15_2_mixed_vc` | Fit | 2 | 5.8e-06 | 1.3e-05 |  | ✅ |  |
 | `sec15_2_mixed_ll` | Fit | 1 | 5.1e-15 | 0 |  | ✅ |  |
 | `sec15_2_slope` | Fit | 3 | 1.3e-05 | 2.3e-05 |  | ✅ |  |
-| `sec15_2_slope_vc` | Fit | 4 | 3.7e-06 | 7.9e-06 |  | ✅ | compared with R, not Stata; compared with R (lme4, run to the maximum): the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size) and Stata's mixed stops short, also with tighter tolerances: its var(gender) is 315.16 and var(_cons) 47.67, against 315.20 and 47.72 |
+| `sec15_2_slope_vc` | Fit | 4 | 3.7e-06 | 7.9e-06 |  | ✅ | compared with R, not Stata; compared with R (lme4, run to the maximum): the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size) and Stata's mixed stops short, also with tighter tolerances and up to 20,000 EM iterations: its var(gender) is 315.16 and var(_cons) 47.67, against 315.20 and 47.72 |
 | `sec15_2_re` | Fit | 3 | 8.5e-13 | 1.0e-13 | 2926 | ✅ |  |
 | `sec15_2_cluster` | Fit | 3 | 1.5e-14 | 1.5e-14 | 2926 | ✅ |  |
 | `sec15_3_mixed` | Fit | 6 | 8.1e-05 | 8.7e-05 |  | ✅ |  |
 | `sec15_3_mixed_vc` | Fit | 4 | 2.1e-01 | NaN on one side |  | 🎯 | same optimum: objective `sec15_3_mixed_ll` agrees (Δ 4.5e-09); the solutions differ; the likelihood is nearly flat in the school-level variances; the log likelihoods agree to 1e-4 (-18136.293746 Stata, -18136.293664 StatsPAI). sp.mixed is on the boundary where corr(_cons, ses) = 1, with var(_cons) = 3.91 (Stata 4.92, s.e. 74), and reports no standard errors there. |
 | `sec15_3_mixed_ll` | Fit | 1 | 4.5e-09 | 0 |  | ✅ |  |
-| `sec15_3_mixed_test` | Fit | 3 | 2.1e-06 | 0 |  | ✅ | compared with R, not Stata; compared with R (lme4, run to the maximum): the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size) and Stata's mixed stops short, also with tighter tolerances: its chi2 is 11.817, against 11.819 in lme4 and StatsPAI |
+| `sec15_3_mixed_test` | Fit | 3 | 2.1e-06 | 0 |  | ✅ | compared with R, not Stata; compared with R (lme4, run to the maximum): the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size) and Stata's mixed stops short, also with tighter tolerances and up to 20,000 EM iterations: its chi2 is 11.817, against 11.819 in lme4 and StatsPAI |
 | `sec15_3_re` | Fit | 6 | 1.7e-13 | 1.6e-15 | 2973 | ✅ |  |
 | `sec15_3_slopes` | Fit | 3 | 2.0e-14 | 4.6e-16 |  | ✅ |  |
 | `sec15_3_test` | Fit | 3 | 1.7e-13 | 0 |  | ✅ |  |
@@ -233,7 +233,7 @@ relative differences over the terms of the example (constant included).
 | `sec15_4_gender_gap` | Fit | 3 | 5.1e-13 | 6.9e-15 |  | ✅ |  |
 | `sec15_4_test` | Fit | 3 | 2.2e-12 | 0 |  | ✅ |  |
 | `sec15_5_mixed` | Fit | 4 | 7.6e-06 | 1.6e-05 |  | ✅ |  |
-| `sec15_5_mixed_vc` | Fit | 4 | 1.1e-06 | 2.6e-06 |  | ✅ | compared with R, not Stata; compared with R (lme4, run to the maximum): the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size) and Stata's mixed stops short, also with tighter tolerances: its var(_cons) is 372.35, against 372.58 in lme4 and StatsPAI (standard error 1230) |
+| `sec15_5_mixed_vc` | Fit | 4 | 1.1e-06 | 2.6e-06 |  | ✅ | compared with R, not Stata; compared with R (lme4, run to the maximum): the likelihood is nearly flat in the school-level variances (var(_cons) has a standard error several times its size) and Stata's mixed stops short, also with tighter tolerances and up to 20,000 EM iterations: its var(_cons) is 372.35, against 372.58 in lme4 and StatsPAI (standard error 1230) |
 | `sec15_5_re` | Fit | 4 | 2.0e-13 | 2.3e-14 | 3026 | ✅ |  |
 | `sec15_5_slopes` | Fit | 4 | 8.1e-14 | 9.4e-15 |  | ✅ |  |
 

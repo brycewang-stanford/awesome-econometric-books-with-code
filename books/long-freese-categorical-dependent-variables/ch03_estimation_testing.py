@@ -157,35 +157,40 @@ nmiss.value_counts().sort_index()
 #
 # `svyset secu [pweight=kwgtr], strata(stratum)` is `sp.svydesign(...)`.
 # StatsPAI accepts zero weights (1,513 of the 18,467 respondents have
-# `kwgtr = 0`), so the design is declared on every respondent with complete
-# data. Stata's `e(N)` also counts the 34 zero-weight respondents with a
-# missing outcome or education. A point-estimate-only survey (no PSUs) is
+# `kwgtr = 0`), so the design is declared on every respondent. Stata's `e(N)`
+# also counts the 34 zero-weight respondents with a missing outcome or
+# education: that is `model_info["survey_design"]["nobs_svy"]`, compared
+# below. A point-estimate-only survey (no PSUs) is
 # each respondent its own PSU. The `logit [pw=]` fits drop the zero weights,
 # as Stata does.
 
 # %%
 hrs = lf_data.load("svyhrs4")
+hrs["one"] = np.arange(len(hrs))
+hrs["w1"] = 1.0
+every = hrs                                  # the survey designs keep the incomplete rows
 hrs = hrs.dropna(subset=["arthritis", "male", "ed3cat", "age"])
 pos = hrs[hrs["kwgtr"] > 0].copy()
-hrs["one"] = np.arange(len(hrs))
 Xs = ["male", "C(ed3cat)", "age"]
 X3 = ["male", "C(ed3cat, Treatment(3))", "age"]
-m = sp.logit("arthritis ~ " + " + ".join(Xs), data=hrs,
-             design=sp.svydesign(hrs, weights="kwgtr", strata="stratum", cluster="secu"))
-sec3_1_svy = ordered(m, *Xs)
-m = sp.logit("arthritis ~ " + " + ".join(X3), data=hrs,
-             design=sp.svydesign(hrs, weights="kwgtr", cluster="one"))
-sec3_1_svy_wt = ordered(m, *X3)
+
+
+def survey(xs, **design):
+    """``svy: logit``, with Stata's count of observations."""
+    m = sp.logit("arthritis ~ " + " + ".join(xs), data=every, design=sp.svydesign(every, **design))
+    out = ordered(m, *xs)
+    out.nobs = m.model_info["survey_design"]["nobs_svy"]
+    return out
+
+
+sec3_1_svy = survey(Xs, weights="kwgtr", strata="stratum", cluster="secu")
+sec3_1_svy_wt = survey(X3, weights="kwgtr", cluster="one")
 m = sp.logit("arthritis ~ " + " + ".join(X3), data=pos, weights="kwgtr", weights_as="sampling", robust="robust")
 sec3_1_pw = ordered(m, *X3)
-hrs["w1"] = 1.0
-m = sp.logit("arthritis ~ " + " + ".join(X3), data=hrs, design=sp.svydesign(hrs, weights="w1", cluster="secu"))
-sec3_1_svy_cl = ordered(m, *X3)
+sec3_1_svy_cl = survey(X3, weights="w1", cluster="secu")
 m = sp.logit("arthritis ~ " + " + ".join(X3), data=hrs, cluster="secu")
 sec3_1_cluster = ordered(m, *X3)
-m = sp.logit("arthritis ~ " + " + ".join(X3), data=hrs,
-             design=sp.svydesign(hrs, weights="kwgtr", cluster="secu"))
-sec3_1_svy_clwt = ordered(m, *X3)
+sec3_1_svy_clwt = survey(X3, weights="kwgtr", cluster="secu")
 m = sp.logit("arthritis ~ " + " + ".join(X3), data=pos, weights="kwgtr", weights_as="sampling", cluster="secu")
 sec3_1_pw_cluster = ordered(m, *X3)
 pd.DataFrame({k: v.std_errors.values for k, v in {
@@ -290,8 +295,6 @@ sec3_4_vce = scalars(k5_k5=V.loc["k5", "k5"], k618_k5=V.loc["k618", "k5"], inc_i
 summ.describe().T
 
 # %%
-PARITY_NOTES = {
-    "sec3_1_svy": "N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
-    "sec3_1_svy_wt": "N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
-    "sec3_1_svy_clwt": "N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes.",
-}
+_N = ("N is model_info['survey_design']['nobs_svy'], Stata's e(N): it also counts the 34 zero-weight rows with a missing "
+      "arthritis or ed3cat (18,375); nobs is the 18,341 complete rows")
+PARITY_NOTES = {"sec3_1_svy": _N, "sec3_1_svy_wt": _N, "sec3_1_svy_clwt": _N}
