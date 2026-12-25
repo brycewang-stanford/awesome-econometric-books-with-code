@@ -34,10 +34,10 @@ import statspai as sp
 from sd_data import frame
 from sdfit import scalars
 
+PARITY_REF = {"ex4_1_swilk": "r", "ex4_2_ford": "r"}
 PARITY_NOTES = {
-    k: "sp.swilk agrees with R's shapiro.test (Royston's 1995 algorithm, the book's numbers) to 1e-10; Stata's "
-       "swilk approximates the Shapiro-Wilk coefficients differently, so W differs in the fifth digit at "
-       "n = 1859 and 2000"
+    k: "the book's shapiro.test (r/ch04.R): Stata's swilk approximates the Shapiro-Wilk coefficients "
+       "differently, so its W differs in the fifth digit at n = 1859 and 2000"
     for k in ["ex4_1_swilk", "ex4_2_ford"]
 }
 
