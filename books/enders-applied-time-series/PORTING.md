@@ -1,7 +1,7 @@
 # Porting plan: Enders, *Applied Econometric Time Series*
 
-Status: done (2026-12-08): 6 chapter scripts (Chapters 2–7), 272 results checked against Stata 18,
-261 ✅ · 6 ⚠️ · 5 ❌ ([`parity/PARITY.md`](parity/PARITY.md)); ids are `secC_PAGE_...` after the
+Status: done (2026-12-08): 6 chapter scripts (Chapters 2–7), 289 results checked against Stata 18,
+289 ✅ ([`parity/PARITY.md`](parity/PARITY.md)); ids are `secC_PAGE_...` after the
 RATS program's page. Plan as written below. Enders (4th ed., Wiley, 2015) teaches ARMA, GARCH, unit roots, VAR/SVAR,
 cointegration and nonlinear models with RATS; the port covers the 40 RATS example programs
 `AETS4pNNN.RPF` (Chapters 1–7).

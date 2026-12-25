@@ -8,8 +8,7 @@ programs for the examples of Chapters 2–7 are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 285 of 289 results identical, 4
-within 1e-2, none differ.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 289 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -30,7 +29,7 @@ page of the RATS program they follow: `sec3_158_garch_t` is the t-GARCH of
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [Stationary time-series models](ch02_stationary_models.py) | [ipynb](notebooks/ch02_stationary_models.ipynb) | [do](stata/ch02.do) | 56/56 ✅ |
-| 3 | [Modeling volatility](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 57 ✅ · 4 ⚠️ |
+| 3 | [Modeling volatility](ch03_volatility.py) | [ipynb](notebooks/ch03_volatility.ipynb) | [do](stata/ch03.do) | 61/61 ✅ |
 | 4 | [Models with trend (unit roots)](ch04_trends_unit_roots.py) | [ipynb](notebooks/ch04_trends_unit_roots.ipynb) | [do](stata/ch04.do) | 56/56 ✅ |
 | 5 | [Multiequation time-series models](ch05_multiequation.py) | [ipynb](notebooks/ch05_multiequation.ipynb) | [do](stata/ch05.do) | 28/28 ✅ |
 | 6 | [Cointegration and error-correction models](ch06_cointegration.py) | [ipynb](notebooks/ch06_cointegration.ipynb) | [do](stata/ch06.do) | 35/35 ✅ |
@@ -48,17 +47,12 @@ observations. Everything else (least squares, VARs, Johansen, unit-root
 and threshold regressions, nonlinear least squares) is the book's
 computation.
 
-What the differences are (all 4 ⚠️ in Chapter 3, GARCH models):
-
-- **Numerical Hessians (2 ⚠️).** The t-TARCH and t-EGARCH of the NYSE returns:
-  log likelihoods equal, estimates within 2e-5, standard errors within
-  2e-4 (4e-3 for the t-EGARCH). `sp.garch` takes numerical derivatives for
-  these models, Stata its own.
-- **A coefficient near zero (1 ⚠️).** The ARCH(12) of the NYSE returns:
-  log likelihoods equal to 1e-12; the largest difference (7e-4) is in
-  α1 = 0.00026, which the likelihood hardly pins down.
-- **Derived (1 ⚠️).** The Engle–Ng sign-bias regression on the IGARCH
-  standardised residuals: a coefficient of −0.0075 differs by 1.1e-4.
+Four GARCH fits of Chapter 3 (`sec3_134_igarch`, `sec3_158_tarch_t`,
+`sec3_158_egarch_t`, `sec3_158_arch12`) have a flat or kinked likelihood,
+where the default difference steps of Stata's `arch` leave its standard
+errors up to 4e-3 off and a coefficient near zero 7e-4 off. The do-file
+takes the last Newton steps from Stata's own estimates with smaller
+difference steps ([`stata/tsfine.ado`](stata/tsfine.ado)).
 
 The t-TARCH of page 158 has α = arch + tarch = −0.022 at Stata's maximum;
 `sp.garch(constraints="positive_variance")` drops the default α ≥ 0 and
