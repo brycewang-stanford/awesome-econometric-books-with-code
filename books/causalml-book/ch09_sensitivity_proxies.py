@@ -218,8 +218,9 @@ b_cv, se_cv, *_ = proxydml(make_pipeline(StandardScaler(), LassoCV(cv=cv)))
 print("OLS learners:", round(b, 4), round(se, 4), "| LassoCV (shown):", round(b_cv, 4), round(se_cv, 4))
 
 # %%
+PARITY_ZERO = {"sec9_1_double_lasso": {"r2_d": "r2_y"}}
 PARITY_NOTES = {
-    "sec9_1_double_lasso": "r2_d: the lasso selects no control for the treatment, so the share explained "
-                           "is 0 here and -2.2e-16 in Stata (rounding); the estimate, standard error, "
-                           "r2_y and the bias bound agree to 1e-10.",
+    "sec9_1_double_lasso": "r2_d: the lasso selects no control for the treatment, so the share explained is "
+                           "zero by construction (0 here, -2.2e-16 in Stata): its difference is divided "
+                           "by r2_y, the same share for the outcome.",
 }

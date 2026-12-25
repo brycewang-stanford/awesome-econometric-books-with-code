@@ -39,9 +39,9 @@
 import statspai as sp
 from ffe_data import read
 
-PARITY_NOTES = {"ex5_2_itt_d": "the slope and every standard error match; the constant is 0 by construction "
-                               "(no control was contacted) and comes out as -8e-15 on both sides, so its "
-                               "relative difference is rounding noise"}
+PARITY_ZERO = {"ex5_2_itt_d": {"_cons": "se"}}
+PARITY_NOTES = {"ex5_2_itt_d": "the constant is 0 by construction (no control was contacted) and comes out as "
+                               "-8e-15 on both sides: its difference is divided by its standard error"}
 
 # %% [markdown]
 # ## The sample: one-person households assigned to canvassing or control

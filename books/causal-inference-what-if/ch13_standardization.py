@@ -115,8 +115,8 @@ print(pd.DataFrame({"estimate": pe, "boot se": boot.std(ddof=1), "lower": pe - z
                     "upper": pe + z * boot.std(ddof=1)}).round(4))
 
 # %%
+PARITY_ZERO = {"ex13_2_reg": {"1.A": "se", "1.A#1.L": "se"}}
 PARITY_NOTES = {
-    "ex13_2_reg": "the effects of A and A x L are exactly zero in Table 2.2: both programs return "
-                  "rounding noise of order 1e-16, which compare.py measures relative to its 1e-12 floor; "
-                  "standard errors and the other coefficients are identical",
+    "ex13_2_reg": "the effects of A and A x L are exactly zero in Table 2.2, and both programs return "
+                  "rounding noise of order 1e-16: their differences are divided by their standard errors",
 }
