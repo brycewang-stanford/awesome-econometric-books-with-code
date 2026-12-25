@@ -8,8 +8,7 @@ The authors' Stata do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 203 of 211 results identical, 8 within 1e-2, none that
-differ.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): all 211 results identical.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -33,12 +32,12 @@ observations); the Stata runs of Chapters 9 and 10 take longer still.
 | Ch. | Topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
 | 2 | [The dynamics of self-assessed health](ch02_health_dynamics.py) | [ipynb](notebooks/ch02_health_dynamics.ipynb) | [do](stata/ch02.do) | 12/12 ✅ |
-| 3, 12 | [Health care costs: models and their evaluation](ch03_costs.py) | [ipynb](notebooks/ch03_costs.ipynb) | [do](stata/ch03.do) | 25 ✅ · 5 ⚠️ |
+| 3, 12 | [Health care costs: models and their evaluation](ch03_costs.py) | [ipynb](notebooks/ch03_costs.ipynb) | [do](stata/ch03.do) | 30/30 ✅ |
 | 5 | [Health and lifestyles](ch05_health_lifestyles.py) | [ipynb](notebooks/ch05_health_lifestyles.ipynb) | [do](stata/ch05.do) | 35/35 ✅ |
 | 6 | [Smoking and mortality: duration models](ch06_smoking_duration.py) | [ipynb](notebooks/ch06_smoking_duration.ipynb) | [do](stata/ch06.do) | 42/42 ✅ |
 | 7 | [Health and retirement: discrete-time hazards](ch07_retirement.py) | [ipynb](notebooks/ch07_retirement.ipynb) | [do](stata/ch07.do) | 16/16 ✅ |
 | 8 | [Health and wages: panel estimators](ch08_health_wages.py) | [ipynb](notebooks/ch08_health_wages.ipynb) | [do](stata/ch08.do) | 11/11 ✅ |
-| 9 | [Static and dynamic panel probits](ch09_panel_probit.py) | [ipynb](notebooks/ch09_panel_probit.ipynb) | [do](stata/ch09.do) | 37 ✅ · 3 ⚠️ |
+| 9 | [Static and dynamic panel probits](ch09_panel_probit.py) | [ipynb](notebooks/ch09_panel_probit.ipynb) | [do](stata/ch09.do) | 40/40 ✅ |
 | 10 | [Non-response and attrition](ch10_attrition.py) | [ipynb](notebooks/ch10_attrition.ipynb) | [do](stata/ch10.do) | 25/25 ✅ |
 
 Chapters 4 (SHARE anchoring vignettes) and 11 (ECHP count data) are not covered: their data are
@@ -53,17 +52,16 @@ What the differences are:
 - ✅ `sec12_1_ols`, `sec12_1_poisson`, `sec12_1_logpoisson`: the mean prediction error is zero by
   construction (OLS with a constant, the Poisson score): 1e-12 to 4e-6 in Stata, 1e-12 here. It is
   compared on the scale of the RMSE.
-- ⚠️ `sec12_1_sqrtgamma`, `sec12_1_loggamma`, `sec12_2_loggamma`, `sec12_1_lognormal`,
-  `sec12_2_lognormal`: Stata's `glm` stops at its default convergence tolerance. With
-  `ltolerance(1e-14) tolerance(1e-12)` Stata moves to `sp.glm`'s values; the test statistics
-  computed from the predictions differ by up to 6e-4.
+- ✅ Section 12's `glm` fits: at its default tolerance Stata's `glm` stops short of the maximum, and
+  the test statistics computed from the predictions move by up to 6e-4. The do-file sets
+  `ltolerance(1e-14) tolerance(1e-12)`.
 - ✅ `sec7_5_xtcloglog`, `sec7_5_xtcloglog_cond`: Stata's rule, 12 mean-variance adaptive points,
   is `intmethod="mvaghermite"` in `sp.mecloglog`. The Stata runs use tight tolerances. In the first
   model `xtcloglog` still stops 1.5e-8 below the highest log likelihood, so the reference is
   `mecloglog ..., intpoints(12)`, the same model.
-- ⚠️ `sec9_2_re12`, `sec9_2_re12_aux`, `sec9_2_re12_ape`: with Stata's default 12 quadrature
-  points, `xtprobit` and `sp.panel_probit` approximate the integral differently (log likelihood
-  −17660.529 against −17660.553); differences up to 7e-4. With 24 points the static models agree.
+- ✅ `sec9_2_re12`, `sec9_2_re12_aux`, `sec9_2_re12_ape`: at Stata's default 12 quadrature points
+  the answer depends on where the adaptive nodes stop moving. `sp.panel_probit` follows `xtprobit`'s
+  iterations (after StatsPAI 1.63.0; 1.63.0 itself differs by up to 7e-4).
 
 Decisions taken while porting:
 

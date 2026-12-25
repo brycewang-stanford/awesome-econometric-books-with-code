@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise.
 
-**203 ✅ · 8 ⚠️ · 0 ❌**
+**211 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_health_dynamics
 
@@ -46,18 +46,18 @@ relative differences over the terms of the example (constant included).
 | `sec3_4_poisson` | EconometricResults | 8 | 1.3e-10 | 2.1e-11 | 2955 | ✅ |  |
 | `sec12_1_poisson` | Fit | 9 | 1.6e-09 | 0 |  | ✅ | the mean prediction error is zero by construction (the Poisson score): -1.1e-07 in Stata (its convergence tolerance) and 3.8e-12 here, compared on the scale of the RMSE |
 | `sec12_2_poisson` | Fit | 7 | 3.2e-08 | 0 |  | ✅ |  |
-| `sec3_5_sqrtgamma` | GLMResults | 8 | 3.6e-07 | 6.3e-08 | 2955 | ✅ |  |
-| `sec12_1_sqrtgamma` | Fit | 9 | 1.3e-04 | 0 |  | ⚠️ | Stata's glm stops at its default tolerance in the link test (glm y p p2, link(power 0.5)): with ltolerance(1e-14) tolerance(1e-12) its chi2 moves from 0.1759589 to 0.1759817 and the mean prediction error from -25.86898 to -25.86926, sp.glm's values |
-| `sec12_2_sqrtgamma` | Fit | 7 | 9.9e-06 | 0 |  | ✅ |  |
-| `sec3_5_loggamma` | GLMResults | 8 | 2.7e-06 | 7.8e-08 | 2955 | ✅ |  |
-| `sec12_1_loggamma` | Fit | 9 | 3.5e-03 | 0 |  | ⚠️ | Stata's glm stops at its default tolerance: with ltolerance(1e-14) tolerance(1e-12) its _cons moves from 8.374659 to 8.37466, which is sp.glm's 8.3746601; the statistics computed from the predictions differ by up to 6e-4 (link chi2) |
-| `sec12_2_loggamma` | Fit | 7 | 2.1e-04 | 0 |  | ⚠️ | the same default convergence tolerance of Stata's glm in the 100 cross-validation fits; differences up to 3e-5 |
-| `sec3_5_lognormal` | GLMResults | 8 | 3.3e-05 | 1.3e-05 | 2955 | ✅ |  |
-| `sec12_1_lognormal` | Fit | 9 | 5.8e-04 | 0 |  | ⚠️ | Stata's glm, f(gaussian) l(log) stops at its default tolerance (_cons 9.0186991; 9.018719 with ltolerance(1e-14), the same as sp.glm and as Stata's nl); differences up to 3e-4 |
-| `sec12_2_lognormal` | Fit | 7 | 7.6e-04 | 0 |  | ⚠️ | the same default convergence tolerance of Stata's glm in the cross-validation fits (differences up to 3e-4; the NLS cross-validation, the same model fitted by nl, agrees to 2e-4) |
-| `sec3_5_logpoisson` | GLMResults | 8 | 2.3e-09 | 5.1e-10 | 2955 | ✅ |  |
-| `sec12_1_logpoisson` | Fit | 9 | 4.8e-08 | 0 |  | ✅ | the mean prediction error is zero by construction: -3.7e-06 in Stata's glm (its convergence tolerance) and -6.6e-12 here, compared on the scale of the RMSE |
-| `sec12_2_logpoisson` | Fit | 7 | 1.1e-06 | 0 |  | ✅ |  |
+| `sec3_5_sqrtgamma` | GLMResults | 8 | 5.3e-11 | 2.9e-11 | 2955 | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the coefficient of age is 4e-7 (relative) away |
+| `sec12_1_sqrtgamma` | Fit | 9 | 5.6e-08 | 0 |  | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the link test's chi2 is 0.175959 instead of 0.175982 |
+| `sec12_2_sqrtgamma` | Fit | 7 | 9.2e-08 | 0 |  | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the mean prediction error is -29.27069 instead of -29.27098 |
+| `sec3_5_loggamma` | GLMResults | 8 | 5.9e-11 | 8.9e-12 | 2955 | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance age is -0.00538133 instead of -0.00538134 |
+| `sec12_1_loggamma` | Fit | 9 | 8.6e-07 | 0 |  | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the link test's p-value is 0.0009518 instead of 0.0009485 |
+| `sec12_2_loggamma` | Fit | 7 | 3.2e-09 | 0 |  | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the Copas p-value is 8.9457e-09 instead of 8.9438e-09 |
+| `sec3_5_lognormal` | GLMResults | 8 | 7.6e-10 | 1.1e-10 | 2955 | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance age is -0.01064847 instead of -0.01064881 |
+| `sec12_1_lognormal` | Fit | 9 | 1.3e-08 | 0 |  | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the Hosmer-Lemeshow p-value is 0.0011622 instead of 0.0011629 |
+| `sec12_2_lognormal` | Fit | 7 | 1.1e-08 | 0 |  | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the Copas F is 0.0016533 instead of 0.0016545 |
+| `sec3_5_logpoisson` | GLMResults | 8 | 1.2e-09 | 2.5e-10 | 2955 | ✅ |  |
+| `sec12_1_logpoisson` | Fit | 9 | 3.1e-08 | 0 |  | ✅ | the mean prediction error is zero by construction: -1.9e-06 in Stata's glm, run with ltolerance(1e-14) tolerance(1e-12) (-3.7e-06 at its default), and -6.6e-12 here; compared on the scale of the RMSE |
+| `sec12_2_logpoisson` | Fit | 7 | 1.6e-07 | 0 |  | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the mean prediction error is 1e-6 (relative) away |
 
 ## ch05_health_lifestyles
 
@@ -197,17 +197,17 @@ relative differences over the terms of the example (constant included).
 | `sec9_2_mundlak` | EconometricResults | 24 | 1.8e-08 | 1.8e-08 | 63918 | ✅ |  |
 | `sec9_2_mundlak_ape` | Fit | 21 | 1.8e-08 | 1.4e-09 |  | ✅ |  |
 | `sec9_2_mundlak_bal` | EconometricResults | 23 | 5.9e-08 | 4.6e-10 | 48540 | ✅ |  |
-| `sec9_2_re12` | Fit | 23 | 7.4e-04 | 1.4e-04 | 63918 | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4; the largest difference is hhsize, near zero (-0.0020333 vs -0.0020348) |
-| `sec9_2_re12_aux` | Fit | 3 | 2.4e-04 | 0 |  | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4 |
-| `sec9_2_re12_ape` | Fit | 20 | 6.8e-04 | 1.7e-04 |  | ⚠️ | 12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 nodes the static models below agree to 1e-4 |
-| `sec9_2_re_bal` | Fit | 22 | 6.8e-06 | 3.1e-06 | 48540 | ✅ |  |
-| `sec9_2_re_bal_aux` | Fit | 3 | 3.5e-06 | 0 |  | ✅ |  |
+| `sec9_2_re12` | Fit | 23 | 9.9e-07 | 2.0e-07 | 63918 | ✅ |  |
+| `sec9_2_re12_aux` | Fit | 3 | 7.1e-08 | 0 |  | ✅ |  |
+| `sec9_2_re12_ape` | Fit | 20 | 1.0e-06 | 1.0e-05 |  | ✅ |  |
+| `sec9_2_re_bal` | Fit | 22 | 3.0e-08 | 7.2e-09 | 48540 | ✅ |  |
+| `sec9_2_re_bal_aux` | Fit | 3 | 1.2e-08 | 0 |  | ✅ |  |
 | `sec9_2_re_bal_gh` | Fit | 22 | 2.6e-07 | 3.8e-08 | 48540 | ✅ |  |
 | `sec9_2_re_bal_gh_aux` | Fit | 3 | 3.0e-08 | 0 |  | ✅ |  |
-| `sec9_2_re_mundlak` | Fit | 24 | 1.8e-05 | 2.2e-06 | 63918 | ✅ |  |
-| `sec9_2_re_mundlak_aux` | Fit | 3 | 6.5e-06 | 0 |  | ✅ |  |
-| `sec9_2_re_mundlak_bal` | Fit | 23 | 4.2e-07 | 1.4e-07 | 48540 | ✅ |  |
-| `sec9_2_re_mundlak_bal_aux` | Fit | 3 | 2.0e-07 | 0 |  | ✅ |  |
+| `sec9_2_re_mundlak` | Fit | 24 | 2.5e-07 | 1.6e-08 | 63918 | ✅ |  |
+| `sec9_2_re_mundlak_aux` | Fit | 3 | 2.9e-08 | 0 |  | ✅ |  |
+| `sec9_2_re_mundlak_bal` | Fit | 23 | 2.4e-10 | 4.4e-11 | 48540 | ✅ |  |
+| `sec9_2_re_mundlak_bal_aux` | Fit | 3 | 8.3e-11 | 0 |  | ✅ |  |
 | `sec9_2_clogit` | Fit | 16 | 5.2e-09 | 2.1e-11 | 18715 | ✅ | without armed, whose coefficient is not identified (minus infinity) |
 | `sec9_2_clogit_ll` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
 | `sec9_2_clogit_bal` | Fit | 16 | 4.3e-06 | 2.5e-08 | 14736 | ✅ | without armed, whose coefficient is not identified (minus infinity) |
@@ -218,8 +218,8 @@ relative differences over the terms of the example (constant included).
 | `sec9_3_wool` | EconometricResults | 26 | 5.3e-05 | 7.1e-05 | 52873 | ✅ |  |
 | `sec9_3_wool_ape` | Fit | 23 | 3.7e-05 | 3.4e-05 |  | ✅ |  |
 | `sec9_3_wool_bal` | EconometricResults | 25 | 1.0e-08 | 5.9e-09 | 42475 | ✅ |  |
-| `sec9_3_re_dyn` | Fit | 24 | 8.2e-10 | 9.1e-11 | 52904 | ✅ |  |
-| `sec9_3_re_dyn_aux` | Fit | 3 | 1.3e-09 | 0 |  | ✅ |  |
+| `sec9_3_re_dyn` | Fit | 24 | 4.3e-10 | 1.1e-10 | 52904 | ✅ |  |
+| `sec9_3_re_dyn_aux` | Fit | 3 | 7.5e-10 | 0 |  | ✅ |  |
 | `sec9_3_re_dyn_bal` | Fit | 23 | 1.4e-06 | 1.9e-07 | 42475 | ✅ |  |
 | `sec9_3_re_dyn_bal_aux` | Fit | 3 | 2.2e-06 | 0 |  | ✅ |  |
 | `sec9_3_re_wool` | Fit | 26 | 4.0e-07 | 6.5e-08 | 52873 | ✅ |  |
@@ -234,17 +234,17 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec10_1_attrition` | Fit | 49 | 0 | 0 |  | ✅ |  |
 | `sec10_2_ti_pooled` | scalar | 1 | 1.4e-07 |  |  | ✅ |  |
-| `sec10_2_ti_re` | scalar | 1 | 1.3e-05 |  |  | ✅ |  |
+| `sec10_2_ti_re` | scalar | 1 | 3.9e-07 |  |  | ✅ |  |
 | `sec10_2_all_pooled` | scalar | 1 | 1.1e-10 |  |  | ✅ |  |
-| `sec10_2_all_re` | scalar | 1 | 8.1e-06 |  |  | ✅ |  |
+| `sec10_2_all_re` | scalar | 1 | 2.2e-07 |  |  | ✅ |  |
 | `sec10_2_next_pooled` | scalar | 1 | 2.1e-10 |  |  | ✅ |  |
-| `sec10_2_next_re` | scalar | 1 | 9.5e-06 |  |  | ✅ |  |
+| `sec10_2_next_re` | scalar | 1 | 9.3e-06 |  |  | ✅ |  |
 | `sec10_2_ti_pooled_w` | scalar | 1 | 7.5e-07 |  |  | ✅ |  |
 | `sec10_2_ti_re_w` | scalar | 1 | 2.1e-07 |  |  | ✅ |  |
 | `sec10_2_all_pooled_w` | scalar | 1 | 2.3e-07 |  |  | ✅ |  |
 | `sec10_2_all_re_w` | scalar | 1 | 5.4e-08 |  |  | ✅ |  |
 | `sec10_2_next_pooled_w` | scalar | 1 | 5.7e-08 |  |  | ✅ |  |
-| `sec10_2_next_re_w` | scalar | 1 | 3.6e-11 |  |  | ✅ |  |
+| `sec10_2_next_re_w` | scalar | 1 | 4.5e-12 |  |  | ✅ |  |
 | `sec10_3_resp2` | EconometricResults | 36 | 7.9e-12 | 2.7e-11 | 9889 | ✅ |  |
 | `sec10_3_resp3` | EconometricResults | 36 | 3.3e-06 | 1.7e-07 | 9889 | ✅ |  |
 | `sec10_3_resp4` | EconometricResults | 36 | 5.2e-13 | 1.7e-11 | 9889 | ✅ |  |
