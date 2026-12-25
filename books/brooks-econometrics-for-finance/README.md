@@ -10,7 +10,7 @@ example of the guide that produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 123 of 129 results identical; 2 more differ by less
+**Parity with Stata (StatsPAI 1.63.0): 124 of 129 results identical; 1 more differs by less
 than 1e-2 and 4 by more. Three of the four are rows of the ARMA(p, q) grid,
 where the likelihoods of the larger models have several maxima and Stata,
 started from 31 points, finds higher ones than `sp.arima` in 8 of 36
@@ -68,7 +68,7 @@ script before its do-file. The guide's own code is in
 | 10 | [Diagnostic tests](ch10_diagnostic_tests.py) | Breusch–Pagan, White and Newey–West SEs, Durbin–Watson, Breusch–Godfrey, Jarque–Bera, outlier dummies, RESET, Chow, CUSUM, recursive estimates | [ipynb](notebooks/ch10_diagnostic_tests.ipynb) | [do](stata/ch10.do) | 13/13 ✅ |
 | 11 | [ARMA models](ch11_arma.py) | correlogram, ARMA(1,1), AIC/SBIC of 36 ARMA(p, q) | [ipynb](notebooks/ch11_arma.ipynb) | [do](stata/ch11.do) | 6/9 ✅ · 3 ❌ |
 | 12 | [Forecasting with ARMA](ch12_arma_forecasting.py) | AR(2), static and dynamic forecasts, RMSE | [ipynb](notebooks/ch12_arma_forecasting.ipynb) | [do](stata/ch12.do) | 8/8 ✅ |
-| 13 | [Exponential smoothing](ch13_exponential_smoothing.py) | simple exponential smoothing, Stata's version and the ETS model | [ipynb](notebooks/ch13_exponential_smoothing.ipynb) | [do](stata/ch13.do) | 1/2 ✅ · 1 ⚠️ |
+| 13 | [Exponential smoothing](ch13_exponential_smoothing.py) | simple exponential smoothing, Stata's version and the ETS model | [ipynb](notebooks/ch13_exponential_smoothing.ipynb) | [do](stata/ch13.do) | 2/2 ✅ |
 | 14 | [Simultaneous equations](ch14_simultaneous_equations.py) | inflation and stock returns by 2SLS | [ipynb](notebooks/ch14_simultaneous_equations.ipynb) | [do](stata/ch14.do) | 2/2 ✅ |
 | 15 | [GMM](ch15_gmm.py) | the same equations by GMM, robust SEs | [ipynb](notebooks/ch15_gmm.ipynb) | [do](stata/ch15.do) | 2/2 ✅ |
 | 16 | [VAR models](ch16_var.py) | three exchange rates: VAR(2), lag order, Granger, IRFs, FEVD in two orderings | [ipynb](notebooks/ch16_var.ipynb) | [do](stata/ch16.do) | 9/9 ✅ |
@@ -93,10 +93,9 @@ What the differences are:
   18 in log likelihood (ARMA(3,4), (4,4), (4,5), (5,3), (5,5)). This is
   fixed in StatsPAI after 1.63.0 (`boundary="adopt"` returns the highest
   maximum); the chapter will be rerun on that release.
-- ⚠️ `sec13_1_ses`: the sum of squares of simple exponential smoothing is
-  flat in the smoothing constant; Stata's search stops 1e-4 (relative)
-  from the minimum that `sp.tssmooth` finds. The sums of squares agree to
-  1e-8, the forecasts to 5e-5.
+- `sec13_1_ses`: `tssmooth exponential` stops its search 1e-4 (relative)
+  from the minimum; the do-file carries it on with
+  [`tsspolish.ado`](stata/tsspolish.ado).
 - ❌ `sec19_2_egarch`, ⚠️ `sec19_2_gjr`: estimates and log likelihoods
   agree to 1e-5; the robust standard errors differ by up to 1% (EGARCH)
   and 4e-4 (GJR). The likelihoods have kinks (|z|, the threshold term):
