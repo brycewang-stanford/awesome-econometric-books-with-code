@@ -14,8 +14,7 @@ chunk that produces an estimate, a test or a number is redone here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 293 of 295 results identical, 2
-within 1e-2, none that differ.** Compared:
+**Parity with Stata (StatsPAI 1.63.0): all 295 results identical.** Compared:
 
 - OLS, constrained least squares and SUR; WLS and GLS; HC and cluster
   standard errors; Breusch–Pagan tests;
@@ -34,14 +33,13 @@ within 1e-2, none that differ.** Compared:
 
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
-The two ⚠️, each explained in the report:
+Two models need tighter tolerances in Stata than its default stopping rule:
 
 - **Hurdle model (§12.3).** In the zero part `workschl` is
-  quasi-separated: its coefficient diverges, each program stops it at a
-  different large value, and the other coefficients move by up to 9e-4.
+  quasi-separated: its coefficient diverges and is left out. By default
+  `cloglog` stops while it still grows, up to 9e-4 short in the others.
 - **Nested logit (§14.3).** The likelihood is flat in the dissimilarity
-  parameter: `sp.nlogit` stops at λ = 0.461881 and Stata at 0.461892, so
-  the Wald test of λ = 1 is 23.5736 against 23.5704.
+  parameter: by default `nlogit` stops at λ = 0.461892 instead of 0.461881.
 
 The IV Poisson GMM fits of §12.4 are run in Stata with
 `conv_ptol(1e-15) conv_vtol(1e-15)`: at its default tolerances `ivpoisson`
@@ -97,9 +95,9 @@ the helpers in [`stata/`](stata/):
 | 9 | [Spatial data](ch09_spatial.py) | Louisiana county growth, Solow model with restrictions | [ipynb](notebooks/ch09_spatial.ipynb) | [do](stata/ch09.do) | 6/6 ✅ |
 | 10 | [Binomial models](ch10_binomial.py) | LPM, probit, logit; deviance; four variance estimators; conditional moment tests; IV probit (min χ², ML, two-step); ordered logit | [ipynb](notebooks/ch10_binomial.ipynb) | [do](stata/ch10.do) | 24/24 ✅ |
 | 11 | [Censored and truncated models](ch11_tobit.py) | charitable giving (tobit, two-step, conditional moment tests), food and portfolio shares (heteroscedastic tobit), trade-protection control function and exogeneity tests, Heckman | [ipynb](notebooks/ch11_tobit.ipynb) | [do](stata/ch11.do) | 23/23 ✅ |
-| 12 | [Count data](ch12_count.py) | nine Poisson fits and dispersion, quasi-Poisson, NB1/NB2, hurdle, ZIP/ZINB, IV Poisson (GMM) | [ipynb](notebooks/ch12_count.ipynb) | [do](stata/ch12.do) | 36 ✅ · 1 ⚠️ |
+| 12 | [Count data](ch12_count.py) | nine Poisson fits and dispersion, quasi-Poisson, NB1/NB2, hurdle, ZIP/ZINB, IV Poisson (GMM) | [ipynb](notebooks/ch12_count.ipynb) | [do](stata/ch12.do) | 37/37 ✅ |
 | 13 | [Duration models](ch13_duration.py) | Kaplan–Meier and log-rank, exponential/Weibull/log-normal/log-logistic AFT, Cox, gamma frailty, Kakadu interval regression | [ipynb](notebooks/ch13_duration.ipynb) | [do](stata/ch13.do) | 17/17 ✅ |
-| 14 | [Random utility models](ch14_rum.py) | Toronto–Montreal mode choice (multinomial logit, surplus, value of time), telephone nested logit, Dutch railways willingness to pay | [ipynb](notebooks/ch14_rum.ipynb) | [do](stata/ch14.do) | 8 ✅ · 1 ⚠️ |
+| 14 | [Random utility models](ch14_rum.py) | Toronto–Montreal mode choice (multinomial logit, surplus, value of time), telephone nested logit, Dutch railways willingness to pay | [ipynb](notebooks/ch14_rum.ipynb) | [do](stata/ch14.do) | 9/9 ✅ |
 
 ## How the numbers compare with the book's
 

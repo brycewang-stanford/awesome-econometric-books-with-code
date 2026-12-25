@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**293 ✅ · 2 ⚠️ · 0 ❌**
+**295 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_simple_regression
 
@@ -325,12 +325,12 @@ relative differences over the terms of the example (constant included).
 | `sec12_3_nb1` | EconometricResults | 10 | 1.6e-09 | 8.8e-07 | 577 | ✅ |  |
 | `sec12_3_nb2` | EconometricResults | 10 | 3.7e-12 | 1.5e-13 | 577 | ✅ |  |
 | `sec12_3_disp` | Fit | 2 | 1.1e-11 | 0 |  | ✅ |  |
-| `sec12_3_hurdle_zero` | Fit | 9 | 8.6e-04 | 3.2e-05 | 577 | ⚠️ | quasi-complete separation (workschl > 0 always makes a trip): workschl's coefficient diverges and each program stops it at a different large value, which moves the other coefficients by up to 9e-4 relative (Stata's cloglog with asis) |
+| `sec12_3_hurdle_zero` | Fit | 9 | 1.6e-07 | 7.6e-09 | 577 | ✅ | Stata's cloglog run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule it stops while the coefficient of workschl (separation, left out) still grows: dist is -0.0037397 instead of -0.0037429 |
 | `sec12_3_hurdle_count` | Fit | 10 | 2.2e-07 | 2.7e-08 | 470 | ✅ |  |
 | `sec12_3_hurdle_nb_count` | Fit | 11 | 1.4e-08 | 8.2e-10 | 470 | ✅ |  |
 | `sec12_3_zip` | Fit | 19 | 3.1e-05 | 6.4e-06 | 577 | ✅ |  |
 | `sec12_3_zinb` | Fit | 20 | 2.1e-05 | 9.2e-07 | 577 | ✅ |  |
-| `sec12_3_aic` | Fit | 4 | 1.3e-09 | 0 |  | ✅ |  |
+| `sec12_3_aic` | Fit | 4 | 7.0e-12 | 0 |  | ✅ |  |
 | `sec12_4_qpois_cig` | Fit | 11 | 6.6e-07 | 3.2e-08 | 6160 | ✅ |  |
 | `sec12_4_iv_cig` | EconometricResults | 11 | 2.9e-08 | 5.9e-09 | 6160 | ✅ | Stata with tight tolerances (conv_ptol, conv_vtol 1e-15); at its defaults ivpoisson stops up to 4e-4 away |
 | `sec12_4_gmm_cig` | EconometricResults | 11 | 1.5e-07 | 3.8e-08 | 6160 | ✅ | Stata with tight tolerances (conv_ptol, conv_vtol 1e-15); at its defaults ivpoisson stops up to 1.2e-3 away (Hansen J 7.4677 against 7.4673) |
@@ -366,9 +366,9 @@ relative differences over the terms of the example (constant included).
 | `sec14_2_fitted` | Fit | 11 | 2.5e-07 | 0 |  | ✅ |  |
 | `sec14_2_ml` | EconometricResults | 10 | 2.4e-10 | 4.4e-11 | 8307 | ✅ |  |
 | `sec14_3_ml_tel` | EconometricResults | 5 | 2.2e-08 | 6.0e-09 | 2170 | ✅ |  |
-| `sec14_3_nl_tel` | EconometricResults | 7 | 2.5e-05 | 4.5e-05 | 434 | ✅ |  |
-| `sec14_3_nl_tel_u` | EconometricResults | 6 | 9.2e-05 | 5.5e-05 | 434 | ✅ |  |
-| `sec14_3_tests` | Fit | 6 | 1.4e-04 | 0 |  | ⚠️ | The Wald statistic of λ = 1 is 23.5736 here and 23.5704 in Stata (1.4e-4 relative). The log-likelihoods agree to 1e-10, but the likelihood is flat in λ: sp.nlogit stops at λ = 0.461881 (se 0.110832) and Stata at 0.461892 (se 0.110837). The other statistics agree to 1e-9. |
+| `sec14_3_nl_tel` | EconometricResults | 7 | 5.6e-09 | 5.6e-08 | 434 | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule lambda stops 1.1e-5 away and its standard error 5e-5 (relative) |
+| `sec14_3_nl_tel_u` | EconometricResults | 6 | 3.0e-08 | 1.2e-07 | 434 | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the constant of extended is 1.20081 instead of 1.20070 |
+| `sec14_3_tests` | Fit | 6 | 3.0e-07 | 0 |  | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule lambda is 0.461892 instead of 0.461881 and the Wald statistic 23.5704 instead of 23.5736 |
 | `sec14_4_train_ml` | EconometricResults | 4 | 1.2e-07 | 5.3e-08 | 5858 | ✅ |  |
 | `sec14_4_wtp` | Fit | 3 | 1.8e-08 | 0 |  | ✅ |  |
 

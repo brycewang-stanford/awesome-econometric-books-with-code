@@ -206,9 +206,9 @@ print(sec12_4_kt_pois.summary())
 
 # %%
 PARITY_NOTES = {
-    "sec12_3_hurdle_zero": "quasi-complete separation (workschl > 0 always makes a trip): workschl's "
-    "coefficient diverges and each program stops it at a different large value, which moves the other "
-    "coefficients by up to 9e-4 relative (Stata's cloglog with asis)",
+    "sec12_3_hurdle_zero": "Stata's cloglog run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default "
+    "rule it stops while the coefficient of workschl (separation, left out) still grows: dist is -0.0037397 instead of "
+    "-0.0037429",
     "sec12_4_iv_cig": "Stata with tight tolerances (conv_ptol, conv_vtol 1e-15); at its defaults ivpoisson stops "
     "up to 4e-4 away",
     "sec12_4_gmm_cig": "Stata with tight tolerances (conv_ptol, conv_vtol 1e-15); at its defaults ivpoisson stops "
