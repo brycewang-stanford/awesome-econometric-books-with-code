@@ -99,8 +99,8 @@ which changes λ/ρ: always pass `normalize()` explicitly.
 | ex9_24_err | Spatial error ML `errorsarlm(..., W)` | lat.R:986–987 | `sp.sem(W, NY8, formula)` | `spregress ..., ml errorlag(W)` | ✅ |
 | ex9_25_emixed | Spatial Durbin error `etype="emixed"` | lat.R:994 | `sp.spatial.sdem` (check signature) | `spregress ..., ml errorlag(W) ivarlag(W: ...)` | ✅ |
 | ex9_25b_mcmc | `MCMCsamp` posterior draws for the SDEM | lat.R:1002 | none | none | ⛔ |
-| ex9_26_gmlag | GM/2SLS lag `sphet::spreg(model="lag", het=FALSE)` | lat.R:1041–1042 | `sp.spatial.sar_gmm(W, NY8, formula, w_lags=?)` (match the instrument set: sphet uses WX, W²X) | `spregress ..., gs2sls dvarlag(W)` (instruments WX, W²X by default — `impower(2)`) | ✅ if instruments match; ⚠️ otherwise, record |
-| ex9_27_gmerr | GM error `spreg(model="error", het=FALSE)` | lat.R:1048–1049 | `sp.spatial.sem_gmm(W, NY8, formula)` | `spregress ..., gs2sls errorlag(W)` | ✅ (λ: Kelejian–Prucha GM; check whether sphet's het=FALSE uses the same moment weighting) |
+| ex9_26_gmlag | GM/2SLS lag `sphet::spreg(model="lag", het=FALSE)` | lat.R:1041–1042 | `sp.sar_gmm(W, NY8, formula, w_lags=2)` (sphet uses WX, W²X) | `sphet::spreg` in r/ch09.R; `spregress ..., gs2sls dvarlag(W)` for `sig2n_k=False` | ✅ |
+| ex9_27_gmerr | GM error `spreg(model="error", het=FALSE)` | lat.R:1048–1049 | `sp.sem_gmm(W, NY8, formula, method="sphet")` | `sphet::spreg` in r/ch09.R; `spregress ..., gs2sls errorlag(W)` for `method="gs2sls"` | ✅ |
 | ex9_28_qreg | Spatial IV quantile regression `qregspiv` (McSpatial) | lat.R:1055 | no StatsPAI function | none | ⛔ |
 | ex9_29_gam | GAM with `s(x, y)` (Gaussian, weighted) and LR vs WLS | lat.R:1062–1065 | `sp.gam` exists but mgcv's penalized thin-plate spline + GCV will not reproduce exactly | none | ⛔ |
 | ex9_30_pois | Poisson GLM `glm(Cases ~ ... + offset(log(POP8)), family=poisson)` | lat.R:1084 | `sp.poisson("Cases ~ PEXPOSURE + PCTAGE65P + PCTOWNHOME", data=NY8, offset="lnPOP8")` (or `exposure="POP8"`) | `glm Cases PEXPOSURE PCTAGE65P PCTOWNHOME, family(poisson) exposure(POP8)` (Cases is non-integer — use `glm`, not `poisson`) | ✅ (coefficients, SEs, deviance) |
