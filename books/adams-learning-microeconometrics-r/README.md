@@ -15,10 +15,9 @@ produces an estimate is redone with
 book's own algorithms, NumPy) and checked against Stata 18, one number at a
 time.
 
-**Parity with Stata (StatsPAI 1.63.0): 136 of 138 results identical, 2 within 2e-4.** The two
-⚠️ are Stata stopping short — `heckman` at its default convergence tolerance
-(Chapter 5) and `synth`'s quadratic programme on a nearly flat set of donor
-weights (Chapter 10); in both the minimum is the same. Compared:
+**Parity with Stata (StatsPAI 1.63.0): 137 of 138 results identical, 1 within 2e-4.** The one
+⚠️ is `synth`'s quadratic programme on a nearly flat set of donor
+weights (Chapter 10); the minimum is the same. Compared:
 coefficients and standard errors of OLS, probit, logit, conditional logit,
 Tobit, Heckman ML, 2SLS and two-way fixed effects; Manski bounds;
 difference-in-differences tables; synthetic-control fits; and the book's
@@ -63,7 +62,7 @@ appendices 12 and 13).
 | 2 | [Multiple regression](ch02_multiple_regression.py) | long and short regression, multicollinearity, Card's NLSM, dual-path estimator, Boston HMDA with bootstrap | [ipynb](notebooks/ch02_multiple_regression.ipynb) | [do](stata/ch02.do) | 18/18 ✅ |
 | 3 | [Bounds estimation](ch03_bounds.py) | potential outcomes, Kolmogorov bounds (drawn), Manski natural, IV and monotone bounds, right-to-carry laws | [ipynb](notebooks/ch03_bounds.ipynb) | [do](stata/ch03.do) | 10/10 ✅ |
 | 4 | [Estimating demand](ch04_demand.py) | revealed demand, LPM, ML for OLS, probit, McFadden probit/logit, multinomial logit, NHTS demand for rail | [ipynb](notebooks/ch04_demand.ipynb) | [do](stata/ch04.do) | 14/14 ✅ |
-| 5 | [Estimating selection models](ch05_selection.py) | Tobit, NLSY97 minimum wages, Heckman ML, gender wage gap, returns to college | [ipynb](notebooks/ch05_selection.ipynb) | [do](stata/ch05.do) | 36/37 ✅ · 1 ⚠️ |
+| 5 | [Estimating selection models](ch05_selection.py) | Tobit, NLSY97 minimum wages, Heckman ML, gender wage gap, returns to college | [ipynb](notebooks/ch05_selection.ipynb) | [do](stata/ch05.do) | 37/37 ✅ |
 | 6 | [Demand estimation with IV](ch06_demand_iv.py) | Hotelling simulation, Wald and 2SLS estimates, demand shifters | [ipynb](notebooks/ch06_demand_iv.ipynb) | [do](stata/ch06.do) | 7/7 ✅ |
 | 7 | [Estimating games](ch07_games.py) | third and fourth down equilibrium simulation, the OLS moment | [ipynb](notebooks/ch07_games.ipynb) | [do](stata/ch07.do) | 3/3 ✅ |
 | 8 | [Estimating auction models](ch08_auctions.py) | GPV sealed-bid and Athey–Haile English estimators, timber auctions, collusion | [ipynb](notebooks/ch08_auctions.ipynb) | [do](stata/ch08.do) | 10/10 ✅ |
