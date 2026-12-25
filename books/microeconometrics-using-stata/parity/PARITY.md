@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference). A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise. 🎯: the coefficients have no unique value (near-collinear regressors, several solutions, a flat likelihood) and the two programs stop at different ones, but at the same optimum: the objective named in the chapter's `PARITY_OBJECTIVE` is ✅.
 
-**947 ✅ · 12 ⚠️ · 1 ❌ · 1 🎲 · 3 🎯**
+**954 ✅ · 5 ⚠️ · 1 ❌ · 1 🎲 · 3 🎯**
 
 ## ch03_linear_regression
 
@@ -689,8 +689,8 @@ relative differences over the terms of the example (constant included).
 | `sec18_5_cl_income` | Fit | 6 | 2.4e-06 | 4.8e-07 | 4728 | ✅ |  |
 | `sec18_5_ame_p` | Fit | 16 | 7.9e-08 | 1.3e-07 |  | ✅ |  |
 | `sec18_5_ame_p_private` | Fit | 4 | 7.9e-08 | 1.3e-07 |  | ✅ |  |
-| `sec18_6_ll` | scalar | 1 | 5.1e-11 |  |  | ✅ |  |
-| `sec18_6_nl` | Fit | 10 | 8.9e-04 | 1.5e-03 | 4728 | ⚠️ | the likelihood is very flat in the nest parameters (tau of 33 and 56 with standard errors above 80); the log likelihoods are equal (sec18_6_ll) and the estimates agree to 9e-4, the standard errors to 2e-3 |
+| `sec18_6_ll` | scalar | 1 | 1.9e-16 |  |  | ✅ |  |
+| `sec18_6_nl` | Fit | 10 | 3.3e-07 | 2.0e-03 | 4728 | ⚠️ | the likelihood is very flat in the nest parameters (standard errors 88 and 123). Stata's nlogit is continued from its own estimates with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule tau of boat is 32.5876 instead of 32.6165. The coefficients then agree to 3e-7; Stata's robust standard errors rest on numerical second derivatives and are up to 2e-3 larger. An independent calculation with complex-step scores gives StatsPAI's to 1e-6 |
 | `sec18_7_mprobit` | Fit | 6 | 8.4e-08 | 3.0e-08 | 1182 | ✅ |  |
 | `sec18_9_summ` | Fit | 28 | 0 | 0 |  | ✅ |  |
 | `sec18_9_ologit` | Fit | 5 | 3.3e-10 | 1.9e-10 | 5574 | ✅ |  |
@@ -714,8 +714,8 @@ relative differences over the terms of the example (constant included).
 | `sec19_3_me_e` | Fit | 6 | 7.5e-09 | 1.1e-08 |  | ✅ |  |
 | `sec19_3_me_ystar` | Fit | 6 | 7.6e-09 | 8.6e-09 |  | ✅ |  |
 | `sec19_3_me_pr` | Fit | 6 | 2.1e-08 | 3.5e-08 |  | ✅ |  |
-| `sec19_3_truncreg` | Fit | 7 | 4.1e-05 | 2.3e-04 | 2802 | ⚠️ | both at the same maximum (log likelihood -23,265.70426; StatsPAI's 4e-8 higher); the likelihood is flat (sigma 17,536, Wald chi2 7.55), Stata cannot converge tighter (r(430)), and the coefficients stop 4e-5 apart |
-| `sec19_3_truncreg_me` | Fit | 6 | 6.1e-06 | 1.1e-04 |  | ⚠️ | marginal effects of sec19_3_truncreg, whose coefficients stop 4e-5 apart on a flat likelihood: the effects agree to 7e-6, the standard errors to 1.1e-4 |
+| `sec19_3_truncreg` | Fit | 7 | 3.4e-05 | 8.7e-05 | 2802 | ✅ | Stata's truncreg continued from its own estimates with tolerance(1e-14) ltolerance(1e-16) nonrtolerance; at its default rule age is 28484.408 instead of 28484.255 (28483.352 in StatsPAI, where the analytic gradient is 4e-13) |
+| `sec19_3_truncreg_me` | Fit | 6 | 6.8e-06 | 2.3e-04 |  | ⚠️ | Stata's truncreg works with numerical derivatives and does not settle on this flat likelihood: the standard error of the fifth effect is 23.0342 at its default rule, 23.0302 with tolerance(1e-10) ltolerance(1e-14) nonrtolerance and 23.0420 continued from its own estimates; sp.truncreg uses analytic derivatives (23.0367) |
 | `sec19_3_tobit_oim` | Fit | 7 | 3.8e-11 | 2.8e-10 | 3328 | ✅ |  |
 | `sec19_4_summ` | Fit | 63 | 2.5e-15 | 2.2e-16 |  | ✅ |  |
 | `sec19_4_tobit_log` | Fit | 7 | 3.1e-10 | 4.4e-11 | 3328 | ✅ |  |
@@ -877,10 +877,10 @@ relative differences over the terms of the example (constant included).
 | `sec22_3_corr1` | scalar | 1 | 1.3e-15 |  |  | ✅ |  |
 | `sec22_4_logit` | EconometricResults | 7 | 2.1e-12 | 5.1e-13 | 20186 | ✅ |  |
 | `sec22_4_pa` | EconometricResults | 7 | 8.2e-10 | 8.5e-05 | 20186 | ✅ |  |
-| `sec22_4_re` | Fit | 7 | 1.7e-06 | 2.2e-04 | 20186 | ⚠️ | adaptive quadrature with 12 points in both: coefficients 2e-6 apart; the robust standard errors differ by up to 2.4e-4, not by a common factor |
+| `sec22_4_re` | Fit | 7 | 6.0e-11 | 4.0e-09 | 20186 | ✅ | Stata run with tolerance(1e-10) nrtolerance(1e-12); at its default rule the constant is 0.8629898 instead of 0.8629883 |
 | `sec22_4_fe` | Fit | 3 | 1.9e-06 | 3.1e-08 | 9025 | ✅ |  |
-| `sec22_4_cre` | Fit | 10 | 1.5e-06 | 2.2e-04 | 20186 | ⚠️ | as sec22_4_re: coefficients 2e-6 apart, robust standard errors up to 2.2e-4 |
-| `sec22_4_me_pa` | Fit | 6 | 6.8e-10 | 2.4e-03 |  | ⚠️ | standard errors 2e-3 apart: margins after xtgee uses Stata's model-based variance |
+| `sec22_4_cre` | Fit | 10 | 5.5e-11 | 4.2e-09 | 20186 | ✅ | Stata run with tolerance(1e-10) nrtolerance(1e-12); at its default rule the constant is 0.9578036 instead of 0.9578021 |
+| `sec22_4_me_pa` | Fit | 6 | 6.8e-10 | 4.6e-10 |  | ✅ | scale=1: xtgee fixes the binomial scale at 1 in its model-based variance; with the default (estimated scale) the standard errors are 2.4e-3 (relative) away |
 | `sec22_5_ologit` | Fit | 12 | 3.4e-05 | 4.2e-05 | 20186 | ✅ |  |
 | `sec22_5_sigma2` | scalar | 1 | 1.7e-05 |  |  | ✅ |  |
 | `sec22_6_xttobit_scaled` | Fit | 9 | 6.7e-11 | 1.4e-09 | 20186 | ✅ |  |
@@ -890,7 +890,7 @@ relative differences over the terms of the example (constant included).
 | `sec22_8_re_normal` | Fit | 7 | 6.4e-05 | 2.4e-05 | 20186 | ✅ |  |
 | `sec22_8_re_gamma` | Fit | 8 | 1.1e-09 | 4.1e-10 | 20186 | ✅ |  |
 | `sec22_8_fe` | Fit | 3 | 2.8e-07 | 1.7e-09 | 17791 | ✅ |  |
-| `sec22_8_fe_rob` | Fit | 3 | 2.8e-07 | 1.0e-04 | 17791 | ⚠️ | conditional fixed-effects Poisson from sp.ppmlhdfe: cluster small-sample factor 1e-4 apart |
+| `sec22_8_fe_rob` | Fit | 3 | 2.8e-07 | 3.9e-09 | 17791 | ✅ | sp.fepois with ssc=sp.ssc('xtpoisson'), Stata's cluster factor; sp.ppmlhdfe's own factor gives standard errors 1e-4 (relative) away |
 | `sec22_8_pa_exch` | EconometricResults | 7 | 7.5e-13 | 8.5e-05 | 20186 | ✅ |  |
 | `sec22_8_nbpa` | EconometricResults | 7 | 1.7e-06 | 8.5e-05 | 20186 | ✅ |  |
 | `sec22_8_nbre` | Fit | 9 | 8.0e-10 | 2.1e-10 | 20186 | ✅ |  |
@@ -905,9 +905,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec23_2_summ` | Fit | 49 | 0 | 2.3e-16 |  | ✅ |  |
-| `sec23_2_gamma_rob` | GLMResults | 7 | 1.6e-06 | 1.6e-07 | 2955 | ✅ |  |
-| `sec23_2_aic` | scalar | 1 | 4.2e-04 |  |  | ⚠️ | Stata's glm reports the gamma log likelihood at dispersion 1 (AIC 57,794); sp.glm evaluates it at the estimated dispersion (57,771) |
-| `sec23_2_gamma_oim` | GLMResults | 7 | 1.6e-06 | 4.0e-04 | 2955 | ⚠️ | default (observed-information) standard errors differ by 4e-4 |
+| `sec23_2_gamma_rob` | GLMResults | 7 | 3.3e-11 | 6.6e-12 | 2955 | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance age is 0.00566961 instead of 0.00566960 |
+| `sec23_2_aic` | scalar | 1 | 0 |  |  | ✅ | computed from model_info['ll_dispersion1'], Stata's gamma log likelihood at dispersion 1 (57,794); diagnostics['AIC'] uses the estimated dispersion (57,771) |
+| `sec23_2_gamma_oim` | GLMResults | 7 | 3.3e-11 | 3.7e-12 | 2955 | ✅ | Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance the standard error of age is 0.00479985 instead of 0.00479793 |
 | `sec23_2_gamma2` | GLMResults | 8 | 2.7e-06 | 7.8e-08 | 2955 | ✅ |  |
 | `sec23_2_lnormal` | GLMResults | 8 | 2.5e-14 | 6.1e-12 | 2955 | ✅ |  |
 | `sec23_3_logit` | EconometricResults | 5 | 1.3e-07 | 3.5e-08 | 3206 | ✅ |  |
@@ -1098,6 +1098,6 @@ relative differences over the terms of the example (constant included).
 | `sec28_5_load1_3` | scalar | 1 | 6.1e-16 |  |  | ✅ |  |
 | `sec28_5_r2_pc1` | scalar | 1 | 3.8e-15 |  |  | ✅ |  |
 | `sec28_8_small` | Fit | 1 | 2.1e-15 | 1.3e-14 | 2955 | ✅ |  |
-| `sec28_8_full` | Fit | 1 | 4.8e-13 | 1.6e-13 | 2955 | ✅ |  |
+| `sec28_8_full` | Fit | 1 | 4.8e-13 | 2.3e-13 | 2955 | ✅ |  |
 | `sec28_9_iv` | EconometricResults | 7 | 2.9e-13 | 3.2e-14 | 64 | ✅ |  |
 

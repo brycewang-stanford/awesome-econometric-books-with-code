@@ -49,7 +49,8 @@ f1 = "totexp ~ totchr + age + female + educyr + private + hvgg"
 gr = sp.glm(f1, data=mep, family="gamma", link="log", robust="robust")
 print(gr.summary())
 sec23_2_gamma_rob = gr
-sec23_2_aic = float(gr.diagnostics["AIC"])
+# Stata's glm evaluates the gamma log likelihood at dispersion 1
+sec23_2_aic = 2 * len(gr.params) - 2 * float(gr.model_info["ll_dispersion1"])
 sec23_2_gamma_oim = sp.glm(f1, data=mep, family="gamma", link="log")
 f2 = "totexp ~ suppins + phylim + actlim + totchr + age + female + income"
 sec23_2_gamma2 = sp.glm(f2, data=mep, family="gamma", link="log", robust="robust")
@@ -134,10 +135,12 @@ sec23_8_3sls_y2 = Fit(pd.Series(b[[5, 4, 3]], index=["y1", "x2", "_cons"]),
 
 # %%
 PARITY_OBJECTIVE = {"sec23_3_fmmlogit": "sec23_3_fmmlogit_ll"}
+_TIGHT = "Stata's glm run with ltolerance(1e-14) tolerance(1e-12); at its default tolerance "
 PARITY_NOTES = {
-    "sec23_2_aic": "Stata's glm reports the gamma log likelihood at dispersion 1 (AIC 57,794); sp.glm "
-                   "evaluates it at the estimated dispersion (57,771)",
-    "sec23_2_gamma_oim": "default (observed-information) standard errors differ by 4e-4",
+    "sec23_2_aic": "computed from model_info['ll_dispersion1'], Stata's gamma log likelihood at dispersion 1 (57,794); "
+                   "diagnostics['AIC'] uses the estimated dispersion (57,771)",
+    "sec23_2_gamma_rob": _TIGHT + "age is 0.00566961 instead of 0.00566960",
+    "sec23_2_gamma_oim": _TIGHT + "the standard error of age is 0.00479985 instead of 0.00479793",
     "sec23_3_fmmlogit": "a binary-outcome mixture with one observation per person is barely identified: at the highest "
                         "maximum found, hstatusg and the constant of class 1 run off together",
     "sec23_3_fmmlogit_ll": "the highest of several starts in both programs (Stata: random starts and, as one extra "

@@ -217,7 +217,9 @@ sec18_10_sur = bi_fit(su, ["age", "linc"], xo)
 
 # %%
 PARITY_NOTES = {
-    "sec18_6_nl": "the likelihood is very flat in the nest parameters (tau of 33 and 56 with standard "
-                  "errors above 80); the log likelihoods are equal (sec18_6_ll) and the estimates agree "
-                  "to 9e-4, the standard errors to 2e-3",
+    "sec18_6_nl": "the likelihood is very flat in the nest parameters (standard errors 88 and 123). Stata's nlogit is "
+                  "continued from its own estimates with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its "
+                  "default rule tau of boat is 32.5876 instead of 32.6165. The coefficients then agree to 3e-7; Stata's "
+                  "robust standard errors rest on numerical second derivatives and are up to 2e-3 larger. An "
+                  "independent calculation with complex-step scores gives StatsPAI's to 1e-6",
 }

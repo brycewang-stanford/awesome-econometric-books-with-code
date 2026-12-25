@@ -21,7 +21,11 @@ pmg sec19_3_me_ystar
 margins, dydx(*) predict(pr(5000,10000)) atmeans noatlegend
 pmg sec19_3_me_pr
 
-truncreg ambexp $xlist, ll(0) nolog vce(robust)
+* truncreg uses numerical derivatives and stops short on this flat likelihood: it is
+* continued from its own estimates until the log likelihood no longer rises
+quietly truncreg ambexp $xlist, ll(0) nolog vce(robust)
+matrix btr = e(b)
+truncreg ambexp $xlist, ll(0) nolog vce(robust) from(btr) tolerance(1e-14) ltolerance(1e-16) nonrtolerance iterate(200)
 pex sec19_3_truncreg, eq(eq1)
 margins, dydx(*) predict(e(0,.)) atmeans noatlegend
 pmg sec19_3_truncreg_me
