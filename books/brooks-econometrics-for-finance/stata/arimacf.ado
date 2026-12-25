@@ -13,6 +13,10 @@
 * Call it after arimams (or arima) for the same model: e() then holds the
 * higher of the two fits. Only converged fits with a stationary
 * autoregression and moving-average roots on or outside the unit circle count.
+* Each climb is a search and then restarts with tighter tolerances. It counts
+* when a run converges, or when the restart stops with r(430), "cannot find
+* uphill direction": on a flat likelihood near the unit circle the search can
+* use up its iterations at the maximum, and the fit it reached then stands.
 * r(ll0): log likelihood before; r(ll): after.
 program define arimacf, rclass
     syntax varname, P(integer) Q(integer) [FIT(string)]
@@ -21,7 +25,7 @@ program define arimacf, rclass
     local search technique(bhhh 15 bfgs 150) iterate(165)
     local polish technique(bfgs) iterate(300) tolerance(1e-9) ltolerance(1e-12)
     tempname best b ll0 llbest ll
-    tempname held
+    tempname held top cand
     scalar `ll0' = e(ll)
     scalar `llbest' = e(ll)
     matrix `best' = e(b)
@@ -52,22 +56,39 @@ program define arimacf, rclass
         capture quietly arima `varlist', `spec' `search' from(`b', copy)
         if _rc continue
         if e(ll) < `llbest' - .05 continue
-        matrix `b' = e(b)
-        capture quietly arima `varlist', `spec' `polish' from(`b', copy)
-        if _rc continue
+        local done = e(converged) == 1
+        forvalues step = 1/3 {
+            matrix `b' = e(b)
+            _estimates hold `cand', copy
+            capture quietly arima `varlist', `spec' `polish' from(`b', copy)
+            if _rc {
+                if _rc == 430 local done 1
+                _estimates unhold `cand'
+                continue, break
+            }
+            _estimates drop `cand'
+            if e(converged) == 1 {
+                local done 1
+                continue, break
+            }
+        }
+        if !`done' continue
         scalar `ll' = e(ll)
         matrix `b' = e(b)
         mata: arimacf_ok("`b'", `p', `q', "inside")
         if !`inside' | `ll' <= `llbest' + 1e-6 continue
         scalar `llbest' = `ll'
         matrix `best' = `b'
+        capture _estimates drop `top'
+        _estimates hold `top', copy
         local moved 1
     }
     if !`moved' _estimates unhold `held'
     else {
         * the reported fit: the book's command, started at the best point
         capture quietly arima `varlist', `spec' `fit' from(`best', copy)
-        if _rc | e(ll) < `llbest' - 1e-6 quietly arima `varlist', `spec' `polish' from(`best', copy)
+        if _rc | e(ll) < `llbest' - 1e-6 _estimates unhold `top'
+        else _estimates drop `top'
         _estimates drop `held'
     }
     matrix ACF_`p'_`q' = e(b)

@@ -91,7 +91,11 @@ for p in range(6):
 # multiplied by a common factor near the unit circle and from the maxima with
 # one term fewer ([`arimacf.ado`](stata/arimacf.ado)), and keeps the highest
 # stationary maximum. This is not Stata's default run, which is lower in 17 of
-# the 35 models. The choice of the model depends on it: @@
+# the 35 models. The choice of the model depends on it: from its own start
+# Stata's AIC picks ARMA(5,4) and its SBIC an AR(2); at the highest maxima
+# the AIC picks ARMA(5,5) and the SBIC ARMA(4,3). Those maxima have AR and MA
+# roots that nearly cancel at the unit circle, at a period of 12 months: they
+# fit the seasonal pattern of house prices, not a short memory.
 
 # %%
 PARITY_NOTES = {

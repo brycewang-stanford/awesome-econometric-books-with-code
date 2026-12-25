@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**124 ✅ · 1 ⚠️ · 4 ❌**
+**129 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_data_management
 
@@ -103,10 +103,10 @@ relative differences over the terms of the example (constant included).
 | `sec11_2_ic` | Fit | 3 | 8.2e-15 | 0 |  | ✅ |  |
 | `sec11_3_ar0` | Fit | 12 | 2.9e-13 | 0 |  | ✅ |  |
 | `sec11_3_ar1` | Fit | 12 | 4.3e-12 | 0 |  | ✅ |  |
-| `sec11_3_ar2` | Fit | 12 | 7.1e-12 | 0 |  | ✅ |  |
-| `sec11_3_ar3` | Fit | 12 | 3.8e-02 | 0 |  | ❌ | ARMA likelihoods with several maxima. The reference is the best of 31 Stata runs; it is higher than sp.arima's for ARMA(3,4) (log likelihood -434.76 against -452.91) and ARMA(3,5) (-434.25 against -435.20). The other orders of this row agree |
-| `sec11_3_ar4` | Fit | 12 | 3.1e-02 | 0 |  | ❌ | ARMA likelihoods with several maxima. The reference is the best of 31 Stata runs; it is higher than sp.arima's for ARMA(4,3) (-434.15 against -434.18), ARMA(4,4) (-433.56 against -447.43) and ARMA(4,5) (-433.56 against -448.05). The other orders of this row agree |
-| `sec11_3_ar5` | Fit | 12 | 3.6e-02 | 0 |  | ❌ | ARMA likelihoods with several maxima. The reference is the best of 31 Stata runs; it is higher than sp.arima's for ARMA(5,3) (-433.77 against -448.34), ARMA(5,4) (-432.59 against -433.56) and ARMA(5,5) (-430.05 against -446.12). The other orders of this row agree |
+| `sec11_3_ar2` | Fit | 12 | 2.3e-11 | 0 |  | ✅ | ARMA likelihoods with several maxima: the reference is the best of Stata's runs from its own start, 30 random starts and its own smaller models (stata/arimams.ado, stata/arimacf.ado), not its default run |
+| `sec11_3_ar3` | Fit | 12 | 1.5e-10 | 0 |  | ✅ | ARMA likelihoods with several maxima: the reference is the best of Stata's runs from its own start, 30 random starts and its own smaller models (stata/arimams.ado, stata/arimacf.ado), not its default run |
+| `sec11_3_ar4` | Fit | 12 | 1.8e-08 | 0 |  | ✅ | ARMA likelihoods with several maxima: the reference is the best of Stata's runs from its own start, 30 random starts and its own smaller models (stata/arimams.ado, stata/arimacf.ado), not its default run |
+| `sec11_3_ar5` | Fit | 12 | 1.2e-09 | 0 |  | ✅ | ARMA likelihoods with several maxima: the reference is the best of Stata's runs from its own start, 30 random starts and its own smaller models (stata/arimams.ado, stata/arimacf.ado), not its default run |
 
 ## ch12_arma_forecasting
 
@@ -189,13 +189,13 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec19_1_archlm` | Fit | 2 | 6.3e-14 | 0 |  | ✅ |  |
-| `sec19_2_garch` | Fit | 4 | 2.1e-06 | 7.0e-05 | 7141 | ✅ |  |
+| `sec19_2_garch` | Fit | 4 | 2.1e-06 | 7.5e-06 | 7141 | ✅ |  |
 | `sec19_2_garch_ll` | scalar | 1 | 5.5e-14 |  |  | ✅ |  |
-| `sec19_2_egarch` | Fit | 5 | 9.6e-06 | 1.1e-02 | 7141 | ❌ | estimates and log likelihood agree (1e-5); the robust standard error of the mean differs by 1% (.00539 against .00533): the EGARCH likelihood has a kink in |z|, which Stata's numerical Hessian steps across (its own robust SE of the mean moves from 0.00533 to 0.00562 when it recomputes the VCE at its final estimates); StatsPAI holds the sign of each shock fixed, and hessian='numeric' gives .00539 too. The OPG matrices agree to 1e-6 |
-| `sec19_2_egarch_ll` | scalar | 1 | 5.3e-14 |  |  | ✅ |  |
-| `sec19_2_gjr` | Fit | 5 | 6.5e-06 | 1.4e-04 | 7141 | ⚠️ | estimates agree (1e-5); robust standard errors 4e-4 apart: numerical Hessians of a likelihood with a kink (the threshold term) |
-| `sec19_2_gjr_ll` | scalar | 1 | 2.5e-13 |  |  | ✅ |  |
-| `sec19_3_insample` | Fit | 4 | 1.3e-05 | 8.3e-05 | 6441 | ✅ |  |
+| `sec19_2_egarch` | Fit | 5 | 8.8e-07 | 3.4e-05 | 7141 | ✅ | the likelihood has a kink at a zero shock (the absolute value of the shock). Stata's arch differentiates numerically, with steps of a few hundredths of a standard error that cross the kink, so its default robust standard errors are up to 1% off and move with the search path. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado: nobracket and depsilon()). sp.garch uses ssc='stata', the N/(N-1) factor of vce(robust) |
+| `sec19_2_egarch_ll` | scalar | 1 | 0 |  |  | ✅ |  |
+| `sec19_2_gjr` | Fit | 5 | 4.1e-08 | 1.4e-05 | 7141 | ✅ | the likelihood has a kink at a zero shock (the threshold term). Stata's arch differentiates numerically, with steps of a few hundredths of a standard error that cross the kink, so its default robust standard errors are 4e-4 off. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado: nobracket and depsilon()). sp.garch uses ssc='stata', the N/(N-1) factor of vce(robust) |
+| `sec19_2_gjr_ll` | scalar | 1 | 2.1e-16 |  |  | ✅ |  |
+| `sec19_3_insample` | Fit | 4 | 1.3e-05 | 1.4e-05 | 6441 | ✅ |  |
 | `sec19_3_static` | Fit | 10 | 2.6e-06 | 0 |  | ✅ |  |
 | `sec19_3_dynamic` | Fit | 10 | 1.3e-06 | 0 |  | ✅ |  |
 
