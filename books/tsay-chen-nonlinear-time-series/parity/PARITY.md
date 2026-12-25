@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise.
 
-**48 ✅ · 0 ⚠️ · 1 ❌**
+**49 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_nonlinearity
 
@@ -74,8 +74,8 @@ relative differences over the terms of the example (constant included).
 | `ex5_4_garch_norm_ll` | scalar | 1 | 1.3e-13 |  |  | ✅ |  |
 | `ex5_4_garch_t` | Fit | 5 | 7.7e-06 | 2.0e-06 | 2640 | ✅ |  |
 | `ex5_4_garch_t_ll` | scalar | 1 | 1.5e-13 |  |  | ✅ |  |
-| `ex5_4_egarch` | Fit | 5 | 1.8e-03 | 1.8e-01 | 2640 | ❌ | Stata's iterations stop at log likelihood -3599.9331795; StatsPAI reaches -3599.9331788, which Stata's own likelihood gives at StatsPAI's estimates, so the estimates differ by up to 1.8e-3 (variance constant .001819 against .001822). The standard errors of mu and of the variance constant differ by up to 18% (StatsPAI .0155 and .0035, Stata .0190 and .0040; Stata at StatsPAI's estimates .0182 and .0039): the |z| term puts kinks in the likelihood near mu. Stata's numerical Hessian steps across them, so it depends on the step; StatsPAI differentiates with the sign of each shock held fixed (hessian='numeric', a central difference with a small step, gives the same .0155) |
-| `ex5_4_egarch_ll` | scalar | 1 | 2.0e-10 |  |  | ✅ |  |
+| `ex5_4_egarch` | Fit | 5 | 6.0e-07 | 2.8e-06 | 2640 | ✅ | the |z| term puts kinks in the likelihood near mu. With its default difference steps Stata's arch crosses them: it stops at log likelihood -3599.9331795 instead of -3599.9331788 and its standard errors of mu and of the variance constant are up to 18% too large (.0190 and .0040 against .0155 and .0035). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `ex5_4_egarch_ll` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
 
 ## ch06_state_space
 

@@ -56,14 +56,11 @@ from ntsfit import arch_fit
 y = 100 * read("SPY0717").rtn.to_numpy()
 
 PARITY_NOTES = {
-    "ex5_4_egarch": "Stata's iterations stop at log likelihood -3599.9331795; StatsPAI reaches -3599.9331788, "
-                    "which Stata's own likelihood gives at StatsPAI's estimates, so the estimates differ by up "
-                    "to 1.8e-3 (variance constant .001819 against .001822). The standard errors of mu and of "
-                    "the variance constant differ by up to 18% (StatsPAI .0155 and .0035, Stata .0190 and "
-                    ".0040; Stata at StatsPAI's estimates .0182 and .0039): the |z| term puts kinks in the "
-                    "likelihood near mu. Stata's numerical Hessian steps across them, so it depends on the step; "
-                    "StatsPAI differentiates with the sign of each shock held fixed (hessian='numeric', a central "
-                    "difference with a small step, gives the same .0155)",
+    "ex5_4_egarch": "the |z| term puts kinks in the likelihood near mu. With its default difference steps Stata's arch "
+                    "crosses them: it stops at log likelihood -3599.9331795 instead of -3599.9331788 and its standard "
+                    "errors of mu and of the variance constant are up to 18% too large (.0190 and .0040 against .0155 and"
+                    " .0035). The do-file takes the last Newton steps from Stata's own estimates with smaller difference "
+                    "steps (stata/tsfine.ado)",
 }
 
 # %% [markdown]
