@@ -126,8 +126,9 @@ sec26_9_probit_unr_ll = unr.model_info["ll"]
 
 # %%
 PARITY_NOTES = {
-    "sec26_9_nlogit": "a flat likelihood (log likelihoods equal to 1e-6); estimates agree to 4e-4",
-    "sec26_9_probit_ind": "Stata simulates the probabilities (3,000 Hammersley points), StatsPAI uses "
+    "sec26_9_nlogit": "Stata's nlogit run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule "
+                      "the estimates stop up to 4e-4 (relative) short",
+    "sec26_9_probit_ind": "Stata simulates the probabilities (the book's intpoints(3000)), StatsPAI uses "
                           "quadrature; differences 1e-4",
     "sec26_9_probit_unr": "simulation (Stata) against quadrature (StatsPAI); differences up to 3e-3, log "
                           "likelihood -2017.437 vs -2017.433",

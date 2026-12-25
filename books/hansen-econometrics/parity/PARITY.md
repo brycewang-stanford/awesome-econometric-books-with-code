@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**754 ✅ · 5 ⚠️ · 0 ❌**
+**756 ✅ · 3 ⚠️ · 0 ❌**
 
 ## ch03_least_squares_algebra
 
@@ -82,27 +82,27 @@ relative differences over the terms of the example (constant included).
 | `sec11_13_pc_c2_additions_score` | scalar | 1 | 5.0e-15 |  |  | ✅ |  |
 | `sec11_13_pc_c2_substractions_score` | scalar | 1 | 3.2e-15 |  |  | ✅ |  |
 | `sec11_13_pc_c2_multiplications_score` | scalar | 1 | 7.1e-15 |  |  | ✅ |  |
-| `sec11_15_ml_c1_wordscore` | scalar | 1 | 2.0e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c1_sentscore` | scalar | 1 | 1.4e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c1_letterscore` | scalar | 1 | 1.1e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c1_spellscore` | scalar | 1 | 5.0e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c1_additions_score` | scalar | 1 | 4.9e-06 |  |  | ✅ |  |
-| `sec11_15_ml_c1_substractions_score` | scalar | 1 | 2.8e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c1_multiplications_score` | scalar | 1 | 6.1e-06 |  |  | ✅ |  |
-| `sec11_15_ml_c2_wordscore` | scalar | 1 | 9.3e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c2_sentscore` | scalar | 1 | 8.1e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c2_letterscore` | scalar | 1 | 2.8e-04 |  |  | ⚠️ | a loading close to zero (-0.035): maximum-likelihood factor analysis stops at a tolerance, absolute difference about 1e-5 |
-| `sec11_15_ml_c2_spellscore` | scalar | 1 | 2.4e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c2_additions_score` | scalar | 1 | 4.7e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c2_substractions_score` | scalar | 1 | 1.2e-05 |  |  | ✅ |  |
-| `sec11_15_ml_c2_multiplications_score` | scalar | 1 | 3.4e-05 |  |  | ✅ |  |
-| `sec11_15_ml_uniq_wordscore` | scalar | 1 | 5.7e-06 |  |  | ✅ |  |
-| `sec11_15_ml_uniq_sentscore` | scalar | 1 | 4.2e-06 |  |  | ✅ |  |
-| `sec11_15_ml_uniq_letterscore` | scalar | 1 | 3.1e-06 |  |  | ✅ |  |
-| `sec11_15_ml_uniq_spellscore` | scalar | 1 | 1.3e-05 |  |  | ✅ |  |
-| `sec11_15_ml_uniq_additions_score` | scalar | 1 | 3.8e-06 |  |  | ✅ |  |
-| `sec11_15_ml_uniq_substractions_score` | scalar | 1 | 4.8e-06 |  |  | ✅ |  |
-| `sec11_15_ml_uniq_multiplications_score` | scalar | 1 | 9.6e-09 |  |  | ✅ |  |
+| `sec11_15_ml_c1_wordscore` | scalar | 1 | 4.6e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c1_sentscore` | scalar | 1 | 3.0e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c1_letterscore` | scalar | 1 | 2.7e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c1_spellscore` | scalar | 1 | 1.2e-13 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c1_additions_score` | scalar | 1 | 1.1e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c1_substractions_score` | scalar | 1 | 6.7e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c1_multiplications_score` | scalar | 1 | 1.5e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c2_wordscore` | scalar | 1 | 2.2e-13 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c2_sentscore` | scalar | 1 | 1.9e-13 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c2_letterscore` | scalar | 1 | 6.6e-13 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c2_spellscore` | scalar | 1 | 5.4e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c2_additions_score` | scalar | 1 | 1.1e-13 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c2_substractions_score` | scalar | 1 | 2.9e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_c2_multiplications_score` | scalar | 1 | 8.3e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_uniq_wordscore` | scalar | 1 | 1.4e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_uniq_sentscore` | scalar | 1 | 8.5e-15 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_uniq_letterscore` | scalar | 1 | 8.9e-15 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_uniq_spellscore` | scalar | 1 | 3.1e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_uniq_additions_score` | scalar | 1 | 1.1e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_uniq_substractions_score` | scalar | 1 | 1.1e-14 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
+| `sec11_15_ml_uniq_multiplications_score` | scalar | 1 | 0 |  |  | ✅ | Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 away (c2 of letterscore -0.034991 instead of -0.034981) |
 | `sec11_15_pcf_c1_wordscore` | scalar | 1 | 2.7e-16 |  |  | ✅ |  |
 | `sec11_15_pcf_c1_sentscore` | scalar | 1 | 1.1e-15 |  |  | ✅ |  |
 | `sec11_15_pcf_c1_letterscore` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
@@ -839,9 +839,9 @@ relative differences over the terms of the example (constant included).
 | `sec26_9_cmclogit` | Fit | 11 | 1.1e-10 | 2.0e-11 |  | ✅ |  |
 | `sec26_9_cmclogit_ll` | scalar | 1 | 6.5e-16 |  |  | ✅ |  |
 | `sec26_9_cmclogit_margins` | Fit | 6 | 3.4e-13 | 2.6e-11 |  | ✅ |  |
-| `sec26_9_nlogit` | Fit | 12 | 3.9e-04 | 1.6e-04 |  | ⚠️ | a flat likelihood (log likelihoods equal to 1e-6); estimates agree to 4e-4 |
-| `sec26_9_nlogit_ll` | scalar | 1 | 1.3e-09 |  |  | ✅ |  |
-| `sec26_9_probit_ind` | Fit | 11 | 1.4e-04 | 6.2e-05 |  | ⚠️ | Stata simulates the probabilities (3,000 Hammersley points), StatsPAI uses quadrature; differences 1e-4 |
+| `sec26_9_nlogit` | Fit | 12 | 1.0e-07 | 1.8e-06 |  | ✅ | Stata's nlogit run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the estimates stop up to 4e-4 (relative) short |
+| `sec26_9_nlogit_ll` | scalar | 1 | 2.2e-16 |  |  | ✅ |  |
+| `sec26_9_probit_ind` | Fit | 11 | 1.4e-04 | 6.2e-05 |  | ⚠️ | Stata simulates the probabilities (the book's intpoints(3000)), StatsPAI uses quadrature; differences 1e-4 |
 | `sec26_9_probit_ind_ll` | scalar | 1 | 3.4e-07 |  |  | ✅ |  |
 | `sec26_9_probit_unr` | Fit | 11 | 1.3e-03 | 3.1e-03 |  | ⚠️ | simulation (Stata) against quadrature (StatsPAI); differences up to 3e-3, log likelihood -2017.437 vs -2017.433 |
 | `sec26_9_probit_unr_ll` | scalar | 1 | 2.1e-06 |  |  | ✅ |  |
