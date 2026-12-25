@@ -264,6 +264,7 @@ print(sec5_6_effect.params)
 
 # %%
 PARITY_NOTES = {
-    "sec5_5_heckman_aux": "Stata settings: heckman with nrtolerance(1e-12) ltolerance(1e-14). rho is weakly "
-                          "identified (se 0.39), and the default command stops at rho = 0.0707539 instead of 0.0707677",
+    k: "Stata settings: heckman with nrtolerance(1e-12) ltolerance(1e-14). rho is weakly identified (se 0.39), and the "
+       "default command stops at rho = 0.0707539 instead of 0.0707677, which moves the coefficients by up to 1e-5"
+    for k in ("sec5_5_heckman", "sec5_5_heckman_select", "sec5_5_heckman_aux")
 }
