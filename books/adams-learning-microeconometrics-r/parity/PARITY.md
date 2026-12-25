@@ -110,9 +110,9 @@ relative differences over the terms of the example (constant included).
 | `sec5_5_glm1` | EconometricResults | 2 | 9.1e-15 | 2.5e-15 | 1555 | ✅ |  |
 | `sec5_5_glm2` | EconometricResults | 3 | 1.1e-14 | 3.6e-15 | 1555 | ✅ |  |
 | `sec5_5_glm3` | EconometricResults | 5 | 1.4e-14 | 7.4e-15 | 1555 | ✅ |  |
-| `sec5_5_heckman` | Fit | 7 | 9.2e-13 | 8.9e-08 |  | ✅ |  |
-| `sec5_5_heckman_select` | Fit | 5 | 8.4e-15 | 2.0e-12 |  | ✅ |  |
-| `sec5_5_heckman_aux` | Fit | 2 | 1.8e-13 | 0 |  | ✅ | Stata settings: heckman with nrtolerance(1e-12) ltolerance(1e-14). rho is weakly identified (se 0.39), and the default command stops at rho = 0.0707539 instead of 0.0707677 |
+| `sec5_5_heckman` | Fit | 7 | 9.2e-13 | 8.9e-08 |  | ✅ | Stata settings: heckman with nrtolerance(1e-12) ltolerance(1e-14). rho is weakly identified (se 0.39), and the default command stops at rho = 0.0707539 instead of 0.0707677, which moves the coefficients by up to 1e-5 |
+| `sec5_5_heckman_select` | Fit | 5 | 8.4e-15 | 2.0e-12 |  | ✅ | Stata settings: heckman with nrtolerance(1e-12) ltolerance(1e-14). rho is weakly identified (se 0.39), and the default command stops at rho = 0.0707539 instead of 0.0707677, which moves the coefficients by up to 1e-5 |
+| `sec5_5_heckman_aux` | Fit | 2 | 1.8e-13 | 0 |  | ✅ | Stata settings: heckman with nrtolerance(1e-12) ltolerance(1e-14). rho is weakly identified (se 0.39), and the default command stops at rho = 0.0707539 instead of 0.0707677, which moves the coefficients by up to 1e-5 |
 | `sec5_6_lm1c` | EconometricResults | 6 | 3.5e-14 | 5.3e-15 | 1521 | ✅ |  |
 | `sec5_6_lm1nc` | EconometricResults | 6 | 1.4e-13 | 6.1e-14 | 1489 | ✅ |  |
 | `sec5_6_glm1` | EconometricResults | 2 | 4.5e-13 | 8.7e-15 | 3010 | ✅ |  |
