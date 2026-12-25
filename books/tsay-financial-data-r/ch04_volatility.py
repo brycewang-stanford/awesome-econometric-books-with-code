@@ -62,6 +62,9 @@ from tsfit import Fit, scalars, arch_fit, gjr_fit, arima_fit, ttest_fit, lb, nam
 PARITY_NOTES = {
     "sec4_7_garchm": "same log likelihood to 1e-4 on both sides; the likelihood is flat in these directions, so the "
                      "estimates differ by up to 1e-4 (relative) and the numerical-Hessian standard errors by up to 7e-4",
+    **{k: "not Stata's own command (the text above says why): the likelihood is written in Mata (stata/tsml.do) and "
+          "maximised there, with accurate second derivatives for the standard errors"
+       for k in ("sec4_10_aparch", "sec4_10_aparch_d2", "sec4_10_ngarch")},
 }
 
 

@@ -46,9 +46,10 @@ from frapo_data import read
 from pffit import scalars, arch_fit, returnseries
 
 PARITY_NOTES = {
-    "ex9_1_garch_cac": "the likelihood is flat in the GARCH terms: at its default steps Stata's arch stops 1e-4 short. The "
-                    "do-file takes the last Newton steps from Stata's own estimates with smaller difference steps "
-                    "(stata/tsfine.ado)",
+    f"ex9_1_garch_{k}": "the likelihood is flat in the GARCH terms: at its default steps Stata's arch stops short (1e-4 for "
+                        "cac, less for the others). The do-file takes the last Newton steps from Stata's own estimates "
+                        "with smaller difference steps (stata/tsfine.ado)"
+    for k in ("dax", "smi", "cac", "ftse")
 }
 
 # %% [markdown]

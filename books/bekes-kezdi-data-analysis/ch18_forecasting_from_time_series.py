@@ -225,4 +225,5 @@ _arima = ("ARIMA forecasts (M2-M4): the likelihood of these near-unit-root model
           "Stata's own estimates with smaller difference steps (stata/tsfine.ado)")
 PARITY_NOTES = {
     "ex18_2_cv": _arima,
+    "ex18_2_holdout": _arima,
 }
