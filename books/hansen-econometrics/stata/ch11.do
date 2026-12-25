@@ -34,7 +34,9 @@ forvalues j = 1/7 {
 matrix L = e(L)
 pload sec11_13_pc L 2
 
-factor $v, ml factors(2)
+* tighter than the default stopping rule, which leaves the small loading of
+* letterscore at -0.034991 instead of -0.034981
+factor $v, ml factors(2) ltolerance(1e-14) tolerance(1e-12)
 matrix L = e(L)
 pload sec11_15_ml L 2
 matrix Psi = e(Psi)

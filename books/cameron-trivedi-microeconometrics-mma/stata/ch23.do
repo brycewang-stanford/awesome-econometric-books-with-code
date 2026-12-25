@@ -39,7 +39,7 @@ pex sec23_3_poisson_re
 pnum sec23_3_poisson_re_aux ln_alpha _b[/lnalpha] se_ln_alpha _se[/lnalpha] ll e(ll)
 * xtpoisson, re normal stops here ("initial values not feasible"); mepoisson
 * fits the same model (12-point adaptive quadrature)
-mepoisson PAT LOGR || id:, intpoints(12)
+mepoisson PAT LOGR || id:, intpoints(12) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex sec23_3_poisson_re_normal
 pnum sec23_3_poisson_re_normal_aux ln_sig2u ln(_b[/var(_cons[id])]) /*
     */ se_ln_sig2u _se[/var(_cons[id])]/_b[/var(_cons[id])] ll e(ll)

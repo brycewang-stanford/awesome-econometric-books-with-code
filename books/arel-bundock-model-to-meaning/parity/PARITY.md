@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**131 ✅ · 1 ⚠️ · 0 ❌**
+**132 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch04_hypothesis
 
@@ -74,8 +74,8 @@ relative differences over the terms of the example (constant included).
 | `sec6_3_by_agecat` | Fit | 3 | 1.2e-11 | 5.1e-12 |  | ✅ |  |
 | `sec6_3_att` | Fit | 1 | 7.5e-12 | 3.1e-12 |  | ✅ |  |
 | `sec6_3_1_lm` | EconometricResults | 6 | 5.0e-13 | 4.1e-14 | 342 | ✅ |  |
-| `sec6_3_1_by_species` | Fit | 3 | 2.6e-16 | 1.4e-14 |  | ✅ |  |
-| `sec6_3_1_cf` | Fit | 3 | 1.6e-15 | 4.1e-14 |  | ✅ |  |
+| `sec6_3_1_by_species` | Fit | 3 | 2.6e-16 | 1.0e-14 |  | ✅ |  |
+| `sec6_3_1_cf` | Fit | 3 | 1.6e-15 | 3.9e-14 |  | ✅ |  |
 | `sec6_3_1_seq` | Fit | 2 | 5.0e-14 | 2.7e-14 |  | ✅ |  |
 | `sec6_4_cluster` | Fit | 4 | 4.8e-11 | 9.0e-12 |  | ✅ |  |
 | `sec6_5_test` | Fit | 1 | 1.0e-10 | 4.4e-12 |  | ✅ |  |
@@ -101,9 +101,9 @@ relative differences over the terms of the example (constant included).
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec8_1_3_lm` | EconometricResults | 22 | 1.1e-09 | 4.2e-10 | 302 | ✅ |  |
-| `sec8_1_4_unit6` | Fit | 2 | 1.9e-11 | 3.0e-11 |  | ✅ |  |
+| `sec8_1_4_unit6` | Fit | 2 | 1.9e-11 | 6.7e-11 |  | ✅ |  |
 | `sec8_1_4_means` | Fit | 2 | 2.4e-11 | 0 |  | ✅ |  |
-| `sec8_1_4_avg` | Fit | 2 | 2.4e-11 | 8.7e-10 |  | ✅ |  |
+| `sec8_1_4_avg` | Fit | 2 | 2.4e-11 | 5.1e-10 |  | ✅ |  |
 | `sec8_1_5_ate` | Fit | 1 | 5.0e-11 | 7.4e-08 |  | ✅ |  |
 | `sec8_1_5_att` | Fit | 1 | 8.9e-12 | 1.1e-08 |  | ✅ |  |
 | `sec8_1_5_atu` | Fit | 1 | 6.9e-11 | 2.9e-09 |  | ✅ |  |
@@ -172,9 +172,9 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `sec12_2_melogit` | MEGLMResult | 13 | 3.3e-03 | 4.5e-06 | 3000 | ⚠️ | compared with R, not Stata; the book's own glmmTMB fit (r/ch12.R): Stata's melogit does not reach the maximum from its own starting values (error 430 at ll -1908.58; -1895.4284 from neutral ones; the maximum is -1895.3272); fixed effects only, the variance components sit at the boundary (correlation 1); the coefficient of military is about 0.0003, so a gap of 1e-6 is the largest relative difference |
-| `sec12_2_pred` | Fit | 2 | 2.4e-06 | 0 |  | ✅ | compared with R, not Stata; the book's own glmmTMB fit (r/ch12.R): Stata's melogit does not reach the maximum from its own starting values (error 430 at ll -1908.58; -1895.4284 from neutral ones; the maximum is -1895.3272) |
-| `sec12_2_pred_fixed` | Fit | 2 | 3.5e-07 | 2.6e-07 |  | ✅ | compared with R, not Stata; the book's own glmmTMB fit (r/ch12.R): Stata's melogit does not reach the maximum from its own starting values (error 430 at ll -1908.58; -1895.4284 from neutral ones; the maximum is -1895.3272) |
+| `sec12_2_melogit` | MEGLMResult | 13 | 6.1e-06 | 4.7e-06 | 3000 | ✅ | compared with R, not Stata; the book's own glmmTMB fit (r/ch12.R): Stata's melogit does not reach the maximum from its own starting values (error 430 at ll -1908.58; -1895.4284 from neutral ones; the maximum is -1895.3272). r/ch12.R finishes the fit with Newton steps: glmmTMB's default stopping rule leaves the coefficient of military at 0.0003398 instead of 0.0003409; fixed effects only, the variance components sit at the boundary (correlation 1) |
+| `sec12_2_pred` | Fit | 2 | 2.1e-06 | 0 |  | ✅ | compared with R, not Stata; the book's own glmmTMB fit (r/ch12.R): Stata's melogit does not reach the maximum from its own starting values (error 430 at ll -1908.58; -1895.4284 from neutral ones; the maximum is -1895.3272). r/ch12.R finishes the fit with Newton steps: glmmTMB's default stopping rule leaves the coefficient of military at 0.0003398 instead of 0.0003409 |
+| `sec12_2_pred_fixed` | Fit | 2 | 2.6e-07 | 3.5e-07 |  | ✅ | compared with R, not Stata; the book's own glmmTMB fit (r/ch12.R): Stata's melogit does not reach the maximum from its own starting values (error 430 at ll -1908.58; -1895.4284 from neutral ones; the maximum is -1895.3272). r/ch12.R finishes the fit with Newton steps: glmmTMB's default stopping rule leaves the coefficient of military at 0.0003398 instead of 0.0003409 |
 
 ## ch14_uncertainty
 

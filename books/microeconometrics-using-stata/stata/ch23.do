@@ -10,12 +10,12 @@ parity_open ch23
 use "$mus/mus203mepsmedexp", clear
 keep if totexp > 0
 psum sec23_2_summ totexp totchr age female educyr private hvgg
-glm totexp totchr age female educyr private hvgg, family(gamma) link(log) vce(robust) nolog
+glm totexp totchr age female educyr private hvgg, family(gamma) link(log) vce(robust) nolog ltolerance(1e-14) tolerance(1e-12)
 pex sec23_2_gamma_rob
 estat ic
 matrix S = r(S)
 psc sec23_2_aic S[1,5]
-glm totexp totchr age female educyr private hvgg, family(gamma) link(log) nolog
+glm totexp totchr age female educyr private hvgg, family(gamma) link(log) nolog ltolerance(1e-14) tolerance(1e-12)
 pex sec23_2_gamma_oim
 glm totexp suppins phylim actlim totchr age female income, family(gamma) link(log) vce(robust)
 pex sec23_2_gamma2

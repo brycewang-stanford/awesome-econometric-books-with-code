@@ -1,6 +1,6 @@
 # Porting plan: Baltagi, *Econometric Analysis of Panel Data* (6th ed., Springer, 2021)
 
-Status: done (2026-12-25, StatsPAI 1.62.0): 97 compared, 96 ✅, 1 ⚠️
+Status: done (2026-12-25): 97 compared, 97 ✅
 (see `parity/PARITY.md` and the book's README). Where the port departs
 from the plan below:
 

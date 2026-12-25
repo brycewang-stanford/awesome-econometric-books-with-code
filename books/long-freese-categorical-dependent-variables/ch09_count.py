@@ -314,8 +314,7 @@ sp.vuong(zinb, nb)
 
 # %%
 PARITY_NOTES = {
-    "sec9_7_zip": "the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI "
-                  "and Stata stop 2e-6 apart (relative difference 1.6e-3); every other estimate and standard "
-                  "error agrees to 1e-5, and StatsPAI's log likelihood is 2e-9 higher. A tighter tol does not "
-                  "move it.",
+    "sec9_7_zip": "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the inflation "
+                  "coefficient of phd is 0.0012702 instead of 0.0012723 (z = 0.01)",
+    "sec9_7_zip_meanpred": "from the same Stata fit as sec9_7_zip; the default rule moves it by 3e-6 (relative)",
 }

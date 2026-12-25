@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**402 ✅ · 3 ⚠️ · 3 ❌**
+**408 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_stata_basics
 
@@ -65,12 +65,12 @@ relative differences over the terms of the example (constant included).
 | `sec3_1_m_income` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec3_1_missing_logit` | EconometricResults | 5 | 7.8e-11 | 1.1e-11 | 4598 | ✅ |  |
 | `sec3_1_missing_degree` | Fit | 9 | 5.7e-09 | 1.4e-09 | 4584 | ✅ |  |
-| `sec3_1_svy` | Fit | 5 | 3.7e-08 | 1.1e-08 | 18341 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes. |
-| `sec3_1_svy_wt` | Fit | 5 | 4.8e-08 | 6.0e-08 | 18341 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes. |
+| `sec3_1_svy` | Fit | 5 | 3.7e-08 | 1.1e-08 | 18375 | ✅ | N is model_info['survey_design']['nobs_svy'], Stata's e(N): it also counts the 34 zero-weight rows with a missing arthritis or ed3cat (18,375); nobs is the 18,341 complete rows |
+| `sec3_1_svy_wt` | Fit | 5 | 4.8e-08 | 1.3e-07 | 18375 | ✅ | N is model_info['survey_design']['nobs_svy'], Stata's e(N): it also counts the 34 zero-weight rows with a missing arthritis or ed3cat (18,375); nobs is the 18,341 complete rows |
 | `sec3_1_pw` | Fit | 5 | 4.8e-08 | 9.6e-09 | 16862 | ✅ |  |
 | `sec3_1_svy_cl` | Fit | 5 | 5.0e-08 | 1.1e-07 | 18341 | ✅ |  |
 | `sec3_1_cluster` | Fit | 5 | 5.0e-08 | 1.1e-07 | 18341 | ✅ |  |
-| `sec3_1_svy_clwt` | Fit | 5 | 4.8e-08 | 2.5e-08 | 18341 ≠ Stata | ❌ | N only (coefficients and SEs identical): sp.svydesign counts the 18,341 complete rows, the zero-weight ones included; Stata's svy also puts in e(sample) the 34 zero-weight rows with a missing arthritis or ed3cat and reports e(N) = 18,375. Those rows carry no weight, so nothing else changes. |
+| `sec3_1_svy_clwt` | Fit | 5 | 4.8e-08 | 2.5e-08 | 18375 | ✅ | N is model_info['survey_design']['nobs_svy'], Stata's e(N): it also counts the 34 zero-weight rows with a missing arthritis or ed3cat (18,375); nobs is the 18,341 complete rows |
 | `sec3_1_pw_cluster` | Fit | 5 | 4.8e-08 | 2.5e-08 | 16862 | ✅ |  |
 | `sec3_1_wc1` | EconometricResults | 2 | 1.6e-07 | 4.5e-08 | 212 | ✅ |  |
 | `sec3_1_wc1_summ` | Fit | 4 | 0 | 0 |  | ✅ |  |
@@ -386,10 +386,10 @@ relative differences over the terms of the example (constant included).
 | `sec8_10_mprobit_bin` | Fit | 8 | 3.8e-11 | 1.6e-08 |  | ✅ |  |
 | `sec8_10_mprobit_party` | Fit | 28 | 3.5e-06 | 2.5e-07 |  | ✅ |  |
 | `sec8_10_mprobit_party_ll` | scalar | 1 | 7.1e-10 |  |  | ✅ |  |
-| `sec8_10_asmprobit_ind` | Fit | 7 | 1.8e-04 | 1.5e-03 |  | ⚠️ | Stata's asmprobit maximizes a simulated likelihood (Hammersley points); sp.mprobit integrates by quadrature (32 points). Log likelihoods -94.0427 (Stata) and -94.0405 (StatsPAI); estimates differ by up to 1.8e-4. |
-| `sec8_10_asmprobit_ind_ll` | scalar | 1 | 2.3e-05 |  |  | ✅ | see sec8_10_asmprobit_ind. |
-| `sec8_10_asmprobit` | Fit | 9 | 7.7e-03 | 5.0e-03 |  | ⚠️ | Stata's asmprobit maximizes a simulated likelihood (Hammersley points, ll -79.9023); sp.mprobit integrates by quadrature (ll -79.9054). The exact likelihood is -79.90538 at StatsPAI's estimates and -79.90540 at Stata's (asmprobit_exact_ll): StatsPAI is at the maximum. The covariance parameter l2_1 differs most (-1.454 against -1.466). |
-| `sec8_10_asmprobit_ll` | scalar | 1 | 3.8e-05 |  |  | ✅ | see sec8_10_asmprobit. |
+| `sec8_10_asmprobit_ind` | Fit | 7 | 2.0e-05 | 3.6e-06 |  | ✅ | Stata's asmprobit maximizes a simulated likelihood, sp.mprobit integrates by quadrature. Stata run with intpoints(40000); at its default number of points the log likelihood is -94.0427 instead of -94.0405 and _cons of bus -0.71188 instead of -0.71194 |
+| `sec8_10_asmprobit_ind_ll` | scalar | 1 | 5.5e-08 |  |  | ✅ | see sec8_10_asmprobit_ind. |
+| `sec8_10_asmprobit` | Fit | 9 | 1.5e-05 | 1.2e-05 |  | ✅ | Stata's asmprobit maximizes a simulated likelihood, sp.mprobit integrates by quadrature. Stata run with intpoints(40000); at its default number of points the log likelihood is -79.9023 instead of -79.9054 and the covariance parameter l2_1 -1.4656 instead of -1.4543 |
+| `sec8_10_asmprobit_ll` | scalar | 1 | 1.2e-07 |  |  | ✅ | see sec8_10_asmprobit. |
 
 ## ch09_count
 
@@ -436,13 +436,13 @@ relative differences over the terms of the example (constant included).
 | `sec9_6_hurdle_logit` | Fit | 6 | 4.6e-08 | 8.3e-09 | 915 | ✅ |  |
 | `sec9_5_ztnb_alpha` | Fit | 3 | 4.0e-07 | 0 |  | ✅ |  |
 | `sec9_6_hurdle_pred` | Fit | 2 | 1.7e-07 | 0 |  | ✅ |  |
-| `sec9_7_zip` | Fit | 12 | 1.6e-03 | 2.7e-05 |  | ⚠️ | the coefficient of phd in the inflation equation is 0.00127 (z = 0.01): StatsPAI and Stata stop 2e-6 apart (relative difference 1.6e-3); every other estimate and standard error agrees to 1e-5, and StatsPAI's log likelihood is 2e-9 higher. A tighter tol does not move it. |
+| `sec9_7_zip` | Fit | 12 | 6.7e-09 | 1.1e-10 |  | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the inflation coefficient of phd is 0.0012702 instead of 0.0012723 (z = 0.01) |
 | `sec9_7_zinb` | Fit | 13 | 1.4e-06 | 1.7e-07 |  | ✅ |  |
-| `sec9_7_zip_ll` | scalar | 1 | 1.2e-12 |  |  | ✅ |  |
+| `sec9_7_zip_ll` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
 | `sec9_7_zinb_ll` | scalar | 1 | 1.5e-16 |  |  | ✅ |  |
-| `sec9_7_zip_meanpred` | Fit | 10 | 3.0e-06 | 0 |  | ✅ |  |
+| `sec9_7_zip_meanpred` | Fit | 10 | 1.3e-11 | 0 |  | ✅ | from the same Stata fit as sec9_7_zip; the default rule moves it by 3e-6 (relative) |
 | `sec9_7_zinb_meanpred` | Fit | 10 | 7.8e-09 | 0 |  | ✅ |  |
-| `sec9_7_lr_zip_zinb` | Fit | 2 | 3.5e-11 | 0 |  | ✅ |  |
+| `sec9_7_lr_zip_zinb` | Fit | 2 | 8.3e-15 | 0 |  | ✅ |  |
 | `sec9_7_zinb_robust` | Fit | 13 | 1.4e-06 | 2.3e-07 |  | ✅ |  |
 | `sec9_7_prm_meanpred` | Fit | 10 | 5.8e-12 | 0 |  | ✅ |  |
 | `sec9_7_zinb_ideal_pr0` | Fit | 2 | 7.0e-09 | 0 |  | ✅ |  |

@@ -18,14 +18,15 @@ logit dmdu $x, vce(cluster id) nolog
 pex sec22_4_logit
 xtlogit dmdu $x, pa corr(exch) vce(robust) nolog
 pex sec22_4_pa
-xtlogit dmdu $x, re nolog vce(robust)
+* tight tolerances: at the default ones the coefficients stop 2e-6 short
+xtlogit dmdu $x, re nolog vce(robust) tolerance(1e-10) nrtolerance(1e-12)
 pex sec22_4_re, eq(dmdu)
 xtlogit dmdu $x, fe nolog
 pex sec22_4_fe
 bysort id: egen double aveage = mean(age)
 by id: egen double avelfam = mean(lfam)
 by id: egen double avechild = mean(child)
-xtlogit dmdu $x aveage avelfam avechild, re vce(robust) nolog
+xtlogit dmdu $x aveage avelfam avechild, re vce(robust) nolog tolerance(1e-10) nrtolerance(1e-12)
 pex sec22_4_cre, eq(dmdu)
 qui xtlogit dmdu $x, pa corr(exch)
 margins, dydx(*)

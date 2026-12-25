@@ -103,11 +103,11 @@ lr = sp.lrtest(sec_only, add)
 print(lr)
 sec9_7_lrtest_secondary = scalars(chi2=lr.chi2, df=lr.df)
 
+_em = ("Stata's mixed run with emiterate(5000) emtolerance(1e-15), EM iterations before the Newton steps; at its default it "
+       "stops short on this flat REML likelihood: ")
 PARITY_NOTES = {
-    "sec9_3_crossed_vc": "the REML likelihood is flat in the year variance: the log likelihoods agree to 3e-10 "
-                         "(StatsPAI's is the higher), var(yr) is 29.1589 vs Stata's 29.1558 (1.0e-4 relative), "
-                         "the other components agree to 5e-6",
-    "sec9_7_interaction_vc": "a flat REML likelihood: StatsPAI's log likelihood is 7e-8 higher than Stata's "
-                             "(-8574.82941845 vs -8574.82941851), and the variances move by up to 1.2e-4 relative "
-                             "(var(pid) 0.91453 vs 0.91463, var(sid#pid) 0.233450 vs 0.233421)",
+    "sec9_3_crossed": _em + "the standard error of C is 2e-6 (relative) away",
+    "sec9_3_crossed_vc": _em + "var(yr) is 29.1558 instead of 29.1588",
+    "sec9_7_interaction": _em + "the standard error of the constant is 0.173122 instead of 0.173118",
+    "sec9_7_interaction_vc": _em + "var(sid#pid) is 0.233421 instead of 0.233443",
 }

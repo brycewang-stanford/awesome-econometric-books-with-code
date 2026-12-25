@@ -315,10 +315,10 @@ pd.DataFrame({"b": ampu.params[TU], "se": ampu.std_errors[TU]}).round(4)
 # %% [markdown]
 # A check: with three alternatives each probability is a bivariate normal
 # probability of the differenced errors, which SciPy computes directly.
-# The exact log likelihood is −79.90538 at StatsPAI's estimates and
-# −79.90540 at Stata's (`stata_asmprobit`, from the reference run), so
-# StatsPAI's quadrature reaches the maximum and Stata's simulated
-# likelihood (−79.9023) stops nearby.
+# The exact log likelihood is −79.90538 at StatsPAI's estimates and at
+# Stata's (`stata_asmprobit`, from the reference run with 40,000 simulation
+# points). With its default number of points Stata's simulated likelihood
+# is −79.9023, and the exact one at its estimates −79.90540.
 
 # %%
 from scipy.stats import multivariate_normal
@@ -375,14 +375,13 @@ def mnp_exact_ll(b):
 mnp_exact_ll(mpp.params[NP].to_numpy())
 
 # %%
+_SIM = ("Stata's asmprobit maximizes a simulated likelihood, sp.mprobit integrates by quadrature. Stata run with "
+        "intpoints(40000); at its default number of points ")
 PARITY_NOTES = {
-    "sec8_10_asmprobit_ind": "Stata's asmprobit maximizes a simulated likelihood (Hammersley points); "
-                             "sp.mprobit integrates by quadrature (32 points). Log likelihoods -94.0427 "
-                             "(Stata) and -94.0405 (StatsPAI); estimates differ by up to 1.8e-4.",
+    "sec8_10_asmprobit_ind": _SIM + "the log likelihood is -94.0427 instead of -94.0405 and _cons of bus -0.71188 "
+                             "instead of -0.71194",
     "sec8_10_asmprobit_ind_ll": "see sec8_10_asmprobit_ind.",
-    "sec8_10_asmprobit": "Stata's asmprobit maximizes a simulated likelihood (Hammersley points, ll -79.9023); "
-                         "sp.mprobit integrates by quadrature (ll -79.9054). The exact likelihood is -79.90538 at "
-                         "StatsPAI's estimates and -79.90540 at Stata's (asmprobit_exact_ll): StatsPAI is at the "
-                         "maximum. The covariance parameter l2_1 differs most (-1.454 against -1.466).",
+    "sec8_10_asmprobit": _SIM + "the log likelihood is -79.9023 instead of -79.9054 and the covariance parameter l2_1 "
+                         "-1.4656 instead of -1.4543",
     "sec8_10_asmprobit_ll": "see sec8_10_asmprobit.",
 }

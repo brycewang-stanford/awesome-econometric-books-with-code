@@ -71,7 +71,6 @@ pcf = sp.factor(ddk, scores, method="pcf", n_factors=2)
 publish("sec11_15_pcf", signed(pcf.loadings.loc[scores]))
 
 # %%
-PARITY_NOTES = {
-    "sec11_15_ml_c2_letterscore": "a loading close to zero (-0.035): maximum-likelihood factor analysis "
-                                  "stops at a tolerance, absolute difference about 1e-5",
-}
+_note = ("Stata's factor, ml run with ltolerance(1e-14) tolerance(1e-12); at its default rule the loadings stop up to 5e-5 "
+         "away (c2 of letterscore -0.034991 instead of -0.034981)")
+PARITY_NOTES = {k: _note for k in list(globals()) if k.startswith("sec11_15_ml_")}

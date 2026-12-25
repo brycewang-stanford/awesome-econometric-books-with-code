@@ -12,9 +12,9 @@ it is worked through with
 chapter, and every coefficient, margin, contrast and standard error is
 checked against Stata 18.
 
-**Parity with Stata (StatsPAI 1.63.0): 228 of 232 results identical, 3 within
-1e-2, 1 with the same maximum (🎯). All four are in the random-slope models of
-Chapter 15, where the likelihood is nearly flat in a school-level variance.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): 231 of 232 results identical, 1 with
+the same maximum (🎯).** Three results of the random-slope models of Chapter 15 are
+compared with R (`lme4`), because Stata's `mixed` stops short of the maximum there. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -88,7 +88,7 @@ variables enter the model, not the order written inside `at()`, so some
 | 12 | [Piecewise by categorical interactions](ch12_piecewise_by_categorical.py) | [ipynb](notebooks/ch12_piecewise_by_categorical.ipynb) | [do](stata/ch12.do) | 7/7 ✅ |
 | 13 | [Continuous by continuous by categorical interactions](ch13_continuous_by_continuous_by_categorical.py) | [ipynb](notebooks/ch13_continuous_by_continuous_by_categorical.ipynb) | [do](stata/ch13.do) | 5/5 ✅ |
 | 14 | [Continuous by categorical by categorical interactions](ch14_continuous_by_categorical_by_categorical.py) | [ipynb](notebooks/ch14_continuous_by_categorical_by_categorical.ipynb) | [do](stata/ch14.do) | 4/4 ✅ |
-| 15 | [Multilevel models](ch15_multilevel.py) | [ipynb](notebooks/ch15_multilevel.ipynb) | [do](stata/ch15.do) | 20 ✅ · 3 ⚠️ · 1 🎯 |
+| 15 | [Multilevel models](ch15_multilevel.py) | [ipynb](notebooks/ch15_multilevel.ipynb) | [do](stata/ch15.do) | 23 ✅ · 1 🎯 |
 | 16 | [Time as a continuous predictor](ch16_time_continuous.py) | [ipynb](notebooks/ch16_time_continuous.ipynb) | [do](stata/ch16.do) | 21/21 ✅ |
 | 17 | [Time as a categorical predictor](ch17_time_categorical.py) | [ipynb](notebooks/ch17_time_categorical.ipynb) | [do](stata/ch17.do) | 24/24 ✅ |
 | 18 | [Nonlinear models](ch18_nonlinear.py) | [ipynb](notebooks/ch18_nonlinear.ipynb) | [do](stata/ch18.do) | 21/21 ✅ |
@@ -112,9 +112,9 @@ What is not reproduced, and how some results are reached:
   both programs start at 8.5, 9.5, ..., 17.5 and keep the smallest (knot
   13.519).
 
-What the differences are:
+What the difference is, and what is compared with R:
 
-- `sec15_3_mixed_vc` (🎯), `sec15_3_mixed_test` (⚠️): the school-level
+- `sec15_3_mixed_vc` (🎯): the school-level
   intercept variance is barely identified (Stata 4.92, s.e. 74), so the log
   likelihoods are compared instead (`sec15_3_mixed_ll` ✅). Stata's `mixed`
   stops at −18136.293746 after a non-concave step; StatsPAI reaches
@@ -122,9 +122,11 @@ What the differences are:
   perfectly correlated, with an intercept variance of 3.91 and no standard
   errors there. The coefficients agree to
   1e-4 (`sec15_3_mixed`, ✅).
-- `sec15_2_slope_vc`, `sec15_5_mixed_vc` (⚠️): both programs reach the
-  same log likelihood (to 1e-9), but the likelihood is flat in the
-  intercept variance, so the variances differ by 0.01–0.1%.
+- `sec15_2_slope_vc`, `sec15_5_mixed_vc`, `sec15_3_mixed_test`: compared
+  with `lme4`, run to the maximum in [`r/ch15.R`](r/ch15.R). The likelihood
+  is flat in the intercept variance, and Stata's `mixed` stops 1e-9 below
+  the maximum, also with tighter tolerances or 20,000 EM iterations; its variances differ by
+  0.01–0.1% and its joint test is 11.817 instead of 11.819.
 
 The book's random-slope models of Chapter 16 and the random-intercept
 models of Chapters 15–17 match Stata's `mixed` to 1e-6.

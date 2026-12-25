@@ -10,7 +10,7 @@ The authors' Stata programs, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 307 of 311 results identical, 3 within 1e-2, 1 within Monte Carlo error (each difference explained).** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): 310 of 311 results identical, 1 within Monte Carlo error.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -34,10 +34,10 @@ Python-side counterparts in [`racdfit.py`](racdfit.py).
 | 3 | [Basic count regression: doctor visits](ch03_poisson_negbin.py) | [ipynb](notebooks/ch03_poisson_negbin.ipynb) | [do](stata/ch03.do) | 52/52 ✅ |
 | 4 | [Generalized count regression: patents](ch04_generalized_models.py) | [ipynb](notebooks/ch04_generalized_models.ipynb) | [do](stata/ch04.do) | 13/13 ✅ |
 | 5 | [Model evaluation and testing: takeover bids](ch05_model_evaluation.py) | [ipynb](notebooks/ch05_model_evaluation.ipynb) | [do](stata/ch05.do) | 27/27 ✅ |
-| 6 | [Empirical illustrations: visits, trips, fertility, simulations](ch06_empirical_illustrations.py) | [ipynb](notebooks/ch06_empirical_illustrations.ipynb) | [do](stata/ch06.do) | 57 ✅ · 2 ⚠️ |
+| 6 | [Empirical illustrations: visits, trips, fertility, simulations](ch06_empirical_illustrations.py) | [ipynb](notebooks/ch06_empirical_illustrations.ipynb) | [do](stata/ch06.do) | 59/59 ✅ |
 | 7 | [Time series: strikes and stock trades](ch07_time_series.py) | [ipynb](notebooks/ch07_time_series.ipynb) | [do](stata/ch07.do) | 36/36 ✅ |
 | 8 | [Multivariate counts: copulas, emergency and hospital visits](ch08_multivariate.py) | [ipynb](notebooks/ch08_multivariate.ipynb) | [do](stata/ch08.do) | 17/17 ✅ |
-| 9 | [Longitudinal data: patents and R&D](ch09_panel.py) | [ipynb](notebooks/ch09_panel.ipynb) | [do](stata/ch09.do) | 45 ✅ · 1 ⚠️ |
+| 9 | [Longitudinal data: patents and R&D](ch09_panel.py) | [ipynb](notebooks/ch09_panel.ipynb) | [do](stata/ch09.do) | 46/46 ✅ |
 | 10 | [Endogeneity and selection: doctor visits and insurance](ch10_endogeneity.py) | [ipynb](notebooks/ch10_endogeneity.ipynb) | [do](stata/ch10.do) | 20/20 ✅ |
 | 11 | [Flexible methods: patents in 1979](ch11_flexible_models.py) | [ipynb](notebooks/ch11_flexible_models.ipynb) | [do](stata/ch11.do) | 15/15 ✅ |
 | 12 | [Bayesian methods: Metropolis–Hastings](ch12_bayesian.py) | [ipynb](notebooks/ch12_bayesian.ipynb) | [do](stata/ch12.do) | 7 ✅ · 1 🎲 |
@@ -47,13 +47,13 @@ Chapter 2 (model specification and estimation) has no program.
 
 What the differences are:
 
-- ⚠️ `sec6_4_zinb`: flat likelihood — four inflation coefficients run off to infinity (left out)
-  and the two programs stop at different points along them (estimates up to 5e-4 apart,
-  standard errors 7e-4); the log likelihoods agree.
-- ⚠️ `sec6_4_hurdle_ztnb`: convention — Stata's `tnbreg` on the 242 positives scales the
-  sandwich by 242/241, `sp.hurdle` by 659/658 (0.13%).
-- ⚠️ `sec9_5_pren`: the 12-point quadratures of `sp.mepoisson` and `xtpoisson, re normal`
-  differ slightly (log likelihoods 1.4e-4 apart; one small coefficient 1.2e-4).
+- ✅ `sec6_4_zinb`: four inflation coefficients run off to infinity (left out). At its default
+  tolerance `zinb` stops while they still grow, up to 5e-4 short in the other estimates; the do-file
+  continues from Stata's own estimates until nothing changes.
+- ✅ `sec6_4_hurdle_ztnb`: Stata's `tnbreg` on the 242 positives scales the sandwich by 242/241;
+  in `sp.hurdle` that is `ssc="stata"` (the default scales by 659/658).
+- ✅ `sec9_5_pren`: the quadrature rule of `xtpoisson, re normal` is `intmethod="mvaghermite"` in
+  `sp.mepoisson`.
 - 🎲 `sec12_4_bayes`: StatsPAI's Bayesian Poisson against Stata's `bayes: poisson` under the
   same prior, posterior means within Monte Carlo error.
 

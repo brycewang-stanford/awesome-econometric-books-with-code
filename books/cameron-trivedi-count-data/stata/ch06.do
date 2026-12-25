@@ -153,7 +153,11 @@ psc sec6_4_zip_ll e(ll)
 zinb TRIPS $XLIST, inflate(_cons) vce(robust)
 pnzx sec6_4_zinb_int inflate__cons
 * inflate SO, SKI, FC3 and the constant run off to +-infinity: left out
-zinb TRIPS $XLIST, inflate($XLIST) vce(robust)
+* (at the default tolerance zinb stops while they still grow, 5e-4 (relative) short in
+* the others: continued from its own estimates until nothing changes)
+quietly zinb TRIPS $XLIST, inflate($XLIST) vce(robust)
+matrix bz = e(b)
+zinb TRIPS $XLIST, inflate($XLIST) vce(robust) from(bz) tolerance(1e-10) ltolerance(1e-15) nonrtolerance iterate(300)
 pnzx sec6_4_zinb inflate_SO inflate_SKI inflate_FC3 inflate__cons
 psc sec6_4_zinb_ll e(ll)
 quietly zinb TRIPS $XLIST, inflate($XLIST) forcevuong

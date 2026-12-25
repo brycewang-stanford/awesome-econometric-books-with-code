@@ -36,7 +36,7 @@ program define lnktglm
     args id xbhat lk fam
     tempvar xbhat2
     gen double `xbhat2' = `xbhat'*`xbhat'
-    quietly glm y `xbhat' `xbhat2', link(`lk') family(`fam') difficult iterate(100)
+    quietly glm y `xbhat' `xbhat2', link(`lk') family(`fam') difficult iterate(100) ltolerance(1e-14) tolerance(1e-12)
     quietly test `xbhat2'
     pnum `id' link_chi2 r(chi2) link_p r(p)
 end
@@ -193,13 +193,14 @@ forvalues i = 1/$v {
 copas sec12_2_poisson
 drop yhat yfv
 
-* generalized linear models
+* generalized linear models (tighter than the default tolerance, at which glm stops
+* short of the maximum: _cons of the log-gamma model 8.374659 instead of 8.374660)
 foreach m in "sqrtgamma|power 0.5|gamma" "loggamma|log|gamma" "lognormal|log|gaussian" "logpoisson|log|poisson" {
     tokenize "`m'", parse("|")
     local nm `1'
     local lk `3'
     local fam `5'
-    glm y $xvars, link(`lk') family(`fam') vce(robust) nolog
+    glm y $xvars, link(`lk') family(`fam') vce(robust) nolog ltolerance(1e-14) tolerance(1e-12)
     pex sec3_5_`nm'
     predict double yhat if e(sample), mu
     predict double yh if e(sample), xb
@@ -208,7 +209,7 @@ foreach m in "sqrtgamma|power 0.5|gamma" "loggamma|log|gamma" "lognormal|log|gau
     evaluate sec12_1_`nm' y yhat
     gen double yfv = 0
     forvalues i = 1/$v {
-        quietly glm y $xvars if idq ~= `i', link(`lk') family(`fam') vce(robust) nolog
+        quietly glm y $xvars if idq ~= `i', link(`lk') family(`fam') vce(robust) nolog ltolerance(1e-14) tolerance(1e-12)
         quietly predict double yf
         quietly replace yfv = yf if idq == `i'
         quietly drop yf

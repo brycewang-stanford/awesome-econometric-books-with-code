@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**307 ✅ · 3 ⚠️ · 0 ❌ · 1 🎲**
+**310 ✅ · 0 ⚠️ · 0 ❌ · 1 🎲**
 
 ## ch01_introduction
 
@@ -159,12 +159,12 @@ relative differences over the terms of the example (constant included).
 | `sec6_4_fmm` | Fit | 17 | 5.9e-14 | 1.3e-13 | 659 | ✅ |  |
 | `sec6_4_fmm_ll` | scalar | 1 | 1.2e-16 |  |  | ✅ |  |
 | `sec6_4_hurdle_logit` | Fit | 7 | 5.3e-11 | 1.5e-05 |  | ✅ |  |
-| `sec6_4_hurdle_ztnb` | Fit | 9 | 3.0e-09 | 1.3e-03 |  | ⚠️ | Convention: tnbreg, vce(robust) on the 242 positive counts scales the sandwich by 242/241; sp.hurdle fits both parts on all 659 observations and scales by 659/658, so its robust standard errors are 0.13% smaller. Coefficients agree to 3e-9 |
+| `sec6_4_hurdle_ztnb` | Fit | 9 | 3.0e-09 | 2.2e-09 |  | ✅ | ssc='stata', the factor of tnbreg, vce(robust) on the 242 positive counts (242/241); the default is 659/658, standard errors 0.13% smaller |
 | `sec6_4_zip` | Fit | 15 | 4.0e-05 | 1.3e-05 | 659 | ✅ |  |
 | `sec6_4_zip_ll` | scalar | 1 | 2.2e-12 |  |  | ✅ |  |
 | `sec6_4_zinb_int` | Fit | 9 | 9.6e-12 | 4.4e-11 | 659 | ✅ |  |
-| `sec6_4_zinb` | Fit | 13 | 4.9e-04 | 2.3e-04 | 659 | ⚠️ | Flat likelihood: four inflation coefficients run off to infinity (left out), and the two programs stop at different points along those directions (inflate SO -135 against -38.6), which moves the other estimates by up to 5e-4 and their standard errors by up to 7e-4 (relative); the log likelihoods agree (-719.36934 and -719.36934) |
-| `sec6_4_zinb_ll` | scalar | 1 | 1.9e-09 |  |  | ✅ |  |
+| `sec6_4_zinb` | Fit | 13 | 2.6e-06 | 7.8e-05 | 659 | ✅ | four inflation coefficients run off to infinity (left out). Stata's zinb is continued from its own estimates with tolerance(1e-10) ltolerance(1e-15) nonrtolerance; at its default rule it stops while they still grow: inflate_I is -0.202907 instead of -0.202808 |
+| `sec6_4_zinb_ll` | scalar | 1 | 9.8e-10 |  |  | ✅ |  |
 | `sec6_4_zinb_vuong` | scalar | 1 | 6.3e-05 |  |  | ✅ |  |
 | `sec6_5_swiss_nbfit` | Fit | 13 | 2.6e-11 | 0 |  | ✅ |  |
 | `sec6_5_british_nbfit` | Fit | 13 | 3.8e-11 | 0 |  | ✅ |  |
@@ -275,8 +275,8 @@ relative differences over the terms of the example (constant included).
 | `sec9_4_pfe_rob` | EconometricResults | 10 | 1.4e-10 | 1.2e-09 | 1620 | ✅ |  |
 | `sec9_4_nbfe` | EconometricResults | 13 | 1.1e-07 | 9.2e-10 | 1620 | ✅ |  |
 | `sec9_4_nbfe_sum` | Fit | 1 | 2.6e-09 | 2.3e-10 |  | ✅ |  |
-| `sec9_5_pren` | Fit | 13 | 1.2e-04 | 1.2e-05 | 1730 | ⚠️ | Quadrature: the 12-point Gauss-Hermite integrals differ slightly (log likelihood -5245.01261 in StatsPAI, -5245.01275 in Stata, unchanged by a tighter Stata tolerance); the largest coefficient difference is 1.2e-4 relative on LOGR4 (0.012666 against 0.0126664) |
-| `sec9_5_pren_ll` | scalar | 1 | 2.6e-08 |  |  | ✅ |  |
+| `sec9_5_pren` | Fit | 13 | 1.4e-05 | 1.9e-05 | 1730 | ✅ | intmethod='mvaghermite', the quadrature rule of xtpoisson, re normal; with the default rule LOGR4 is 0.012666 instead of 0.0126664 |
+| `sec9_5_pren_ll` | scalar | 1 | 6.0e-12 |  |  | ✅ |  |
 | `sec9_5_nbre` | Fit | 13 | 1.2e-06 | 6.2e-08 | 1730 | ✅ |  |
 | `sec9_5_nbre_lnr` | scalar | 1 | 2.3e-07 |  |  | ✅ |  |
 | `sec9_5_nbre_lns` | scalar | 1 | 2.2e-07 |  |  | ✅ |  |

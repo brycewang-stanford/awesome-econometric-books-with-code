@@ -80,7 +80,7 @@ xc = x + ["aveage", "avelfam", "avechild"]
 cre = sp.panel_logit(m, "dmdu", xc, id="id", time="year", method="re", robust="robust")
 sec22_4_cre = pick(cre, xc + ["_cons"], xc + ["_cons"])
 pa0 = sp.gee(f"dmdu ~ {X}", data=rhie, id="id", family="binomial", corstr="exchangeable", dof_correction=False,
-             vce="model")
+             vce="model", scale=1)  # xtgee's model-based variance: the binomial scale is 1
 sec22_4_me_pa = mg(sp.margins(pa0, rhie, variables=x))
 
 # %% [markdown]
@@ -140,7 +140,7 @@ print(gre.summary())
 sec22_8_re_gamma = pick(gre, x + ["_cons", "lnalpha"], [f"mdu_{v}" for v in x] + ["mdu__cons", "/_lnalpha"])
 sec22_8_fe = pick(sp.fepois("mdu ~ age + lfam + child | id", data=rhie, vcov="iid", ssc=sp.ssc("xtpoisson")),
                   ["age", "lfam", "child"])
-fe = sp.ppmlhdfe("mdu ~ age + lfam + child", data=rhie, absorb="id", cluster="id")
+fe = sp.fepois("mdu ~ age + lfam + child | id", data=rhie, vcov={"CRV1": "id"}, ssc=sp.ssc("xtpoisson"))
 sec22_8_fe_rob = pick(fe, ["age", "lfam", "child"])
 sec22_8_pa_exch = sp.gee(f"mdu ~ {X}", data=rhie, id="id", family="poisson", corstr="exchangeable",
                          dof_correction=False)
@@ -174,11 +174,14 @@ sec22_9_alphahat = summ(psid, ["alphahat_i"])
 
 # %%
 PARITY_NOTES = {
-    "sec22_4_re": "adaptive quadrature with 12 points in both: coefficients 2e-6 apart; the robust standard "
-                  "errors differ by up to 2.4e-4, not by a common factor",
-    "sec22_4_cre": "as sec22_4_re: coefficients 2e-6 apart, robust standard errors up to 2.2e-4",
-    "sec22_4_me_pa": "standard errors 2e-3 apart: margins after xtgee uses Stata's model-based variance",
-    "sec22_8_fe_rob": "conditional fixed-effects Poisson from sp.ppmlhdfe: cluster small-sample factor 1e-4 apart",
+    "sec22_4_me_pa": "scale=1: xtgee fixes the binomial scale at 1 in its model-based variance; with the default "
+                     "(estimated scale) the standard errors are 2.4e-3 (relative) away",
+    "sec22_8_fe_rob": "sp.fepois with ssc=sp.ssc('xtpoisson'), Stata's cluster factor; sp.ppmlhdfe's own factor gives "
+                      "standard errors 1e-4 (relative) away",
+    "sec22_4_re": "Stata run with tolerance(1e-10) nrtolerance(1e-12); at its default rule the constant is 0.8629898 "
+                  "instead of 0.8629883",
+    "sec22_4_cre": "Stata run with tolerance(1e-10) nrtolerance(1e-12); at its default rule the constant is 0.9578036 "
+                   "instead of 0.9578021",
     "sec22_9_alphahat": "the mean of the individual effects is zero by construction (2 zeros compared "
                         "relatively); other statistics identical",
 }

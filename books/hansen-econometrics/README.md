@@ -10,19 +10,17 @@ Every chapter with a Stata program in the author's
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 754 of 759 results identical, 5 within 1e-2.**
+**Parity with Stata (StatsPAI 1.63.0): 756 of 759 results identical, 3 within 1e-2.**
 Compared: coefficients, standard errors, N, test statistics, information
 criteria, unit-root and cointegration statistics, VAR impulse responses and
 variance decompositions, principal components and factor loadings. Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
-None of the 5 is a wrong number in StatsPAI:
+None of the 3 is a wrong number in StatsPAI:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
-| Stata's `cmmprobit` simulates the choice probabilities (3,000 points), `sp.mprobit` uses quadrature | 2 ⚠️ | Chapter 26 |
-| A flat likelihood: the nested logit estimates agree to 4e-4, the log likelihoods to 1e-6 | 1 ⚠️ | Chapter 26 |
-| A factor loading close to zero, at the optimizer's tolerance | 1 ⚠️ | Chapter 11 |
+| Stata's `cmmprobit` simulates the choice probabilities (the book's 3,000 points), `sp.mprobit` uses quadrature | 2 ⚠️ | Chapter 26 |
 | The regression kink has its minimum at a kink of the sum of squares, where the derivative behind the robust standard errors does not exist (coefficients agree to 2e-6, standard errors to 0.2%; both fits start from a grid over the kink point, because the book's starting values stop short of the minimum in both programs) | 1 ⚠️ | Chapter 23 |
 
 The original code the chapters follow is in [`original/`](original/), copied
@@ -51,7 +49,7 @@ into `~/.cache/hansen-data` (or `$HANSEN_CACHE`). The do-files in
 | 4 | [Least squares regression](ch04_least_squares_regression.py) | Tables 4.1–4.2: HC1–HC3 and clustered SEs | [ipynb](notebooks/ch04_least_squares_regression.ipynb) | [do](stata/ch04.do) | 10/10 ✅ |
 | 8 | [Restricted estimation](ch08_restricted_estimation.py) | Constrained LS and efficient minimum distance | [ipynb](notebooks/ch08_restricted_estimation.ipynb) | [do](stata/ch08.do) | 4/4 ✅ |
 | 10 | [Resampling methods](ch10_resampling.py) | Tables 10.2–10.4: jackknife, delta method | [ipynb](notebooks/ch10_resampling.ipynb) | [do](stata/ch10.do) | 10/10 ✅ |
-| 11 | [Multivariate regression](ch11_multivariate.py) | Principal components, factor analysis | [ipynb](notebooks/ch11_multivariate.ipynb) | [do](stata/ch11.do) | 55 ✅ · 1 ⚠️ |
+| 11 | [Multivariate regression](ch11_multivariate.py) | Principal components, factor analysis | [ipynb](notebooks/ch11_multivariate.ipynb) | [do](stata/ch11.do) | 56/56 ✅ |
 | 12 | [Instrumental variables](ch12_instrumental_variables.py) | Tables 12.1–12.3, Card, AJR, Angrist–Krueger (180 instruments) | [ipynb](notebooks/ch12_instrumental_variables.ipynb) | [do](stata/ch12.do) | 37/37 ✅ |
 | 14 | [Time series](ch14_time_series.py) | AR and ADL models, Newey–West, Granger causality | [ipynb](notebooks/ch14_time_series.ipynb) | [do](stata/ch14.do) | 71/71 ✅ |
 | 15 | [Multivariate time series](ch15_multivariate_time_series.py) | VARs, Kilian, Blanchard–Perotti and Blanchard–Quah SVARs | [ipynb](notebooks/ch15_multivariate_time_series.ipynb) | [do](stata/ch15.do) | 299/299 ✅ |
@@ -62,7 +60,7 @@ into `~/.cache/hansen-data` (or `$HANSEN_CACHE`). The do-files in
 | 23 | [Nonlinear least squares](ch23_nonlinear_least_squares.py) | Box–Cox, CES, regression kink | [ipynb](notebooks/ch23_nonlinear_least_squares.ipynb) | [do](stata/ch23.do) | 3 ✅ · 1 ⚠️ |
 | 24 | [Quantile regression](ch24_quantile_regression.py) | Tracking and the distribution of test scores | [ipynb](notebooks/ch24_quantile_regression.ipynb) | [do](stata/ch24.do) | 5/5 ✅ |
 | 25 | [Binary choice](ch25_binary_choice.py) | Logit, probit, average marginal effects | [ipynb](notebooks/ch25_binary_choice.ipynb) | [do](stata/ch25.do) | 4/4 ✅ |
-| 26 | [Multiple choice](ch26_multiple_choice.py) | Conditional and nested logit, multinomial probit | [ipynb](notebooks/ch26_multiple_choice.ipynb) | [do](stata/ch26.do) | 6 ✅ · 3 ⚠️ |
+| 26 | [Multiple choice](ch26_multiple_choice.py) | Conditional and nested logit, multinomial probit | [ipynb](notebooks/ch26_multiple_choice.ipynb) | [do](stata/ch26.do) | 7 ✅ · 2 ⚠️ |
 
 **Speed.** Chapter 26's two multinomial probits take about a minute in
 StatsPAI and about six minutes in Stata (simulation with 3,000 points).

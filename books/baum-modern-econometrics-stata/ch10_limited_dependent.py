@@ -338,7 +338,9 @@ ax.axhline(0.5, color="grey", lw=0.8); ax.set_xticks([]); ax.set_ylabel("Democra
 plt.show()
 
 # %%
+_TIGHT = "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule "
 PARITY_NOTES = {
-    "ex10_28_alpha": "the same log likelihood; lnalpha differs by 3e-5 (0.28315 vs 0.28312), because the two programs stop the diverging inflation coefficient of phylim at different points (-15.5 vs -63)",
-    "ex10_28_inflate": "the constant only: phylim = 1 predicts er > 0 perfectly, so the coefficient of phylim has no finite estimate (Stata stops at -15.5, StatsPAI at -63) and is not compared",
+    "ex10_28_inflate": "the constant only: phylim = 1 predicts er > 0 perfectly, so the coefficient of phylim has no finite estimate (it runs off to minus infinity) and is not compared. " + _TIGHT + "the constant's standard error is 1e-5 (relative) away",
+    "ex10_28": _TIGHT + "medicaid is -0.1338887 instead of -0.1338870",
+    "ex10_28_alpha": _TIGHT + "lnalpha is 0.283146 instead of 0.283117",
 }

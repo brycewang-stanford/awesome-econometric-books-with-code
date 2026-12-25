@@ -129,8 +129,9 @@ quietly summarize Hrate
 pnum sec9_6_hurdle_pred prob0 `p0' rate r(mean)
 
 * 9.7 zero-inflated models
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
 zip art i.female i.married kid5 phd mentor, ///
-    inflate(i.female i.married kid5 phd mentor) nolog
+    inflate(i.female i.married kid5 phd mentor) nolog tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pall sec9_7_zip
 psc sec9_7_zip_ll e(ll)
 pprs sec9_7_zip_meanpred

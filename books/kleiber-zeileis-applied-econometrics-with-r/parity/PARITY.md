@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**144 ✅ · 3 ⚠️ · 0 ❌**
+**145 ✅ · 2 ⚠️ · 0 ❌**
 
 ## ch01_introduction
 
@@ -135,8 +135,8 @@ relative differences over the terms of the example (constant included).
 | `sec5_3_pois_hc0` | EconometricResults | 8 | 5.7e-09 | 3.1e-10 | 659 | ✅ |  |
 | `sec5_3_pois_opg` | EconometricResults | 8 | 5.7e-09 | 2.9e-10 | 659 | ✅ |  |
 | `sec5_3_expected` | Fit | 10 | 3.4e-10 | 0 |  | ✅ |  |
-| `sec5_3_zinb` | Fit | 12 | 6.0e-05 | 6.4e-04 | 659 | ⚠️ | a flat ridge of the inflation equation: both programs report convergence and the log likelihoods agree to 1e-11 (StatsPAI's -721.9513913063 is 8e-9 above Stata's), but inflate_quality is -8.39682 vs Stata's -8.39632 (6e-5) and its standard error 4.1057 vs 4.1031 (6e-4) |
-| `sec5_3_zinb_ll` | scalar | 1 | 1.1e-11 |  |  | ✅ |  |
+| `sec5_3_zinb` | Fit | 12 | 3.0e-08 | 3.4e-07 | 659 | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the standard error of inflate_quality is 4.10308 instead of 4.10572 (flat ridge in the inflation equation) |
+| `sec5_3_zinb_ll` | scalar | 1 | 3.1e-16 |  |  | ✅ |  |
 | `sec5_3_hurdle_zero` | EconometricResults | 3 | 6.9e-07 | 1.5e-07 | 659 | ✅ |  |
 | `sec5_3_hurdle_book_zero` | Fit | 3 | 6.9e-07 | 1.5e-07 | 659 | ✅ |  |
 | `sec5_3_hurdle_book_count` | Fit | 9 | 3.0e-09 | 1.8e-09 | 242 | ✅ |  |

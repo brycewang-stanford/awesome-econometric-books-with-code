@@ -40,9 +40,6 @@
 import pandas as pd
 
 import statspai as sp
-
-PARITY_NOTES = {"ex9_6_paths": "the eight structural coefficients agree to about 3e-7 in absolute terms; "
-                               "the 1.2e-4 relative difference is on a coefficient near zero (optimizer tolerance)"}
 from hrpa_data import read
 from mpfit import Fit, scalars, table
 
@@ -191,3 +188,10 @@ p = p[(p.lhs == "Overall") & (p.op == "~")].set_index("rhs")
 print(p.round(4).to_string())
 ex9_6_paths = table(p["est"].to_dict(), p["se"].to_dict())
 ex9_6_paths
+
+# %%
+PARITY_NOTES = {
+    "ex9_6": "Stata's sem run with ltolerance(1e-15) tolerance(1e-12) nrtolerance(1e-12)",
+    "ex9_6_paths": "Stata's sem run with ltolerance(1e-15) tolerance(1e-12) nrtolerance(1e-12); with ltolerance(1e-12) "
+                   "tolerance(1e-10) nrtolerance(1e-7) the Eco path is 0.00175946 instead of 0.00175925",
+}

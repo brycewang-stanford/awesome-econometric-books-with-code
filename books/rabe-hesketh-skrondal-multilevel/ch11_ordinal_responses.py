@@ -134,17 +134,16 @@ sec11_10_meoprobit_cuts = cuts(m)
 sec11_10_meoprobit_var = mevar(m)
 sec11_10_meoprobit_ll = scalars(ll=m.log_likelihood)
 
-_mcag = ("the same quadrature rule; StatsPAI's log likelihood is 1.1e-5 higher (-1701.387120 vs Stata's "
-         "-1701.387132): Stata keeps the adaptive nodes fixed within each Newton step and stops just short of "
-         "the maximum, also with tighter tolerances and when restarted from its own estimates (see the Notes of sp.meglm); the near-zero treatment coefficient is -0.05851 vs -0.05938 "
-         "(1.5e-2 relative, 0.003 of its SE 0.314), the cut points and var(_cons) (3.7724 vs 3.7736) agree to 1.3e-3")
+# Stata's intmethod(mcaghermite) and its Laplace fit stop short of the maximum; R does not
+PARITY_REF = {"sec11_6_meologit_mcag": "r", "sec11_6_meologit_mcag_cuts": "r", "sec11_6_meologit_mcag_var": "r",
+              "sec11_7_rc": "r"}  # r/ch11.R
+_mcag = ("compared with R (ordinal::clmm, nAGQ = 7: the same quadrature rule), log likelihood -1701.387120 in both. "
+         "Stata keeps the nodes fixed within each Newton step and stops at -1701.387132, also with tighter "
+         "tolerances: treatment -0.05938 instead of -0.05852 (standard error 0.314), var(_cons) 3.7736 instead of "
+         "3.7724. The book's own fit, with Stata's default quadrature, is sec11_6_meologit")
 PARITY_NOTES = {
-    "sec11_6_meologit_mcag": _mcag,
-    "sec11_6_meologit_mcag_cuts": _mcag,
-    "sec11_6_meologit_mcag_var": _mcag,
-    "sec11_7_rc": "Stata stops short of the maximum: log likelihood -1679.3061552, StatsPAI -1679.3061527 (unchanged "
-                  "with tol=1e-12). The near-zero treatment coefficient is 0.0377 against 0.0382, the SEs are up to "
-                  "6.5% apart. Restarted from its estimates with tight tolerances Stata moves to -1679.3061528 and "
-                  "0.0383, but does not converge, and its numerical second derivatives become useless (SE 0.76), so "
-                  "there is no better reference",
+    "sec11_6_meologit_mcag": _mcag, "sec11_6_meologit_mcag_cuts": _mcag, "sec11_6_meologit_mcag_var": _mcag,
+    "sec11_7_rc": "compared with R (ordinal::clmm, Laplace), log likelihood -1679.3061528 in both. Stata stops at "
+                  "-1679.3061552: treatment 0.0377 instead of 0.0382 and standard errors up to 6.5% away; "
+                  "restarted from its estimates it moves to -1679.3061528 and 0.0383 but does not converge",
 }

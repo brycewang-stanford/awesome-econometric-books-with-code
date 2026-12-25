@@ -125,12 +125,14 @@ mprobit party age income i.black i.female i.educ, base(1) nolog
 pall sec8_10_mprobit_party
 psc sec8_10_mprobit_party_ll e(ll)
 use "$lf/travel4", clear
+* asmprobit simulates the choice probabilities. 40,000 points instead of its default:
+* the simulated likelihood then settles on the exact one (see the check in the script)
 asmprobit choice time, case(id) alternatives(mode) casevars(hinc psize) ///
-    correlation(independent) stddev(homoskedastic) nolog
+    correlation(independent) stddev(homoskedastic) nolog intpoints(40000)
 pall sec8_10_asmprobit_ind
 psc sec8_10_asmprobit_ind_ll e(ll)
 * the default: unstructured correlation, heteroskedastic standard deviations
-asmprobit choice time, case(id) alternatives(mode) casevars(hinc psize) nolog
+asmprobit choice time, case(id) alternatives(mode) casevars(hinc psize) nolog intpoints(40000)
 pall sec8_10_asmprobit
 psc sec8_10_asmprobit_ll e(ll)
 

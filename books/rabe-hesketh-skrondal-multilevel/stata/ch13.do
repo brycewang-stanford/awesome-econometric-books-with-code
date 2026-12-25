@@ -13,7 +13,8 @@ pex sec13_4_poisson_cluster
 xtpoisson numvisit `X', normal
 pex sec13_5_xtpoisson
 pnum sec13_5_xtpoisson_ll ll e(ll)
-mepoisson numvisit `X' || id:, intpoints(12)
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+mepoisson numvisit `X' || id:, intpoints(12) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex sec13_5_mepoisson
 nlcom (_b[/var(_cons[id])])
 pmg sec13_5_mepoisson_var

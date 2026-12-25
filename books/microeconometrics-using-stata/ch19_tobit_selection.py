@@ -356,9 +356,11 @@ print(pd.DataFrame({"pooled": sec19_10_heckpool.params, "wave 2": sec19_10_heck2
 
 # %%
 PARITY_NOTES = {
-    "sec19_3_truncreg": "both at the same maximum (log likelihood -23,265.70426; StatsPAI's 4e-8 higher); "
-                        "the likelihood is flat (sigma 17,536, Wald chi2 7.55), Stata cannot converge "
-                        "tighter (r(430)), and the coefficients stop 4e-5 apart",
-    "sec19_3_truncreg_me": "marginal effects of sec19_3_truncreg, whose coefficients stop 4e-5 apart on a flat "
-                           "likelihood: the effects agree to 7e-6, the standard errors to 1.1e-4",
+    "sec19_3_truncreg": "Stata's truncreg continued from its own estimates with tolerance(1e-14) ltolerance(1e-16) "
+                        "nonrtolerance; at its default rule age is 28484.408 instead of 28484.255 (28483.352 in "
+                        "StatsPAI, where the analytic gradient is 4e-13)",
+    "sec19_3_truncreg_me": "Stata's truncreg works with numerical derivatives and does not settle on this flat likelihood: the "
+                           "standard error of the fifth effect is 23.0342 at its default rule, 23.0302 with "
+                           "tolerance(1e-10) ltolerance(1e-14) nonrtolerance and 23.0420 continued from its own estimates; "
+                           "sp.truncreg uses analytic derivatives (23.0367)",
 }

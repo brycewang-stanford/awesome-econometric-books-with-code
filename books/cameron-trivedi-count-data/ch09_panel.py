@@ -174,7 +174,7 @@ print(nfe.summary())
 # ```
 
 # %%
-pre = sp.mepoisson(d, "PAT", X, "id", nAGQ=12)
+pre = sp.mepoisson(d, "PAT", X, "id", nAGQ=12, intmethod="mvaghermite")  # Stata's quadrature rule
 print(pre.summary())
 sec9_5_pren = relabel(pre, X + ["_cons"], X + ["_cons"])
 sec9_5_pren_ll = pre.log_likelihood
@@ -303,8 +303,6 @@ sec9_8_pfe_gmm = sp.gmm(poi_fe, sec9_4_pfe.params[XTV].to_numpy(), method="onest
 
 # %%
 PARITY_NOTES = {
-    "sec9_5_pren": "Quadrature: the 12-point Gauss-Hermite integrals differ slightly (log likelihood "
-                   "-5245.01261 in StatsPAI, -5245.01275 in Stata, unchanged by a tighter Stata "
-                   "tolerance); the largest coefficient difference is 1.2e-4 relative on LOGR4 "
-                   "(0.012666 against 0.0126664)",
+    "sec9_5_pren": "intmethod='mvaghermite', the quadrature rule of xtpoisson, re normal; with the default rule LOGR4 is "
+                   "0.012666 instead of 0.0126664",
 }

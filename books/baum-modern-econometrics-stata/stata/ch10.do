@@ -96,7 +96,8 @@ use "$im/meps2003_er", clear
 summarize
 psumm ex10_27 er medicaid actlim totchr phylim
 tabulate er
-zinb er medicaid actlim totchr, inflate(phylim) vce(robust) nolog
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+zinb er medicaid actlim totchr, inflate(phylim) vce(robust) nolog tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex ex10_28
 * phylim = 1 predicts er > 0 perfectly: its inflation coefficient has no finite
 * estimate (this run stops at -15.5), so only the constant is exported

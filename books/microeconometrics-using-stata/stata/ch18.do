@@ -49,7 +49,12 @@ pnz sec18_5_cl_income
 
 * 18.6  Nested logit: shore (pier, beach) and boat (private, charter)
 nlogitgen type = fishmode(shore: pier | beach, boat: private | charter)
-nlogit d p q || type:, base(shore) || fishmode: income, case(id) notree vce(robust) nolog
+* The likelihood is very flat in tau (standard errors 88 and 123): the default rule stops
+* 1e-3 short, so nlogit is continued from its own estimates with tighter tolerances
+quietly nlogit d p q || type:, base(shore) || fishmode: income, case(id) notree vce(robust) nolog
+matrix b0 = e(b)
+nlogit d p q || type:, base(shore) || fishmode: income, case(id) notree vce(robust) nolog from(b0) ///
+    tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12) iterate(100)
 pnz sec18_6_nl
 psc sec18_6_ll e(ll)
 

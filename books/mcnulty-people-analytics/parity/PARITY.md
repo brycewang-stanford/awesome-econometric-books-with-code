@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**86 ✅ · 2 ⚠️ · 0 ❌ · 15 🎲**
+**88 ✅ · 0 ⚠️ · 0 ❌ · 15 🎲**
 
 ## ch02_basics
 
@@ -95,9 +95,9 @@ relative differences over the terms of the example (constant included).
 | `ex8_6_zicheck_nb` | Fit | 3 | 9.2e-12 | 0 |  | ✅ |  |
 | `ex8_6` | Fit | 4 | 8.4e-10 | 5.7e-11 |  | ✅ |  |
 | `ex8_6_inflate` | Fit | 4 | 9.5e-10 | 2.1e-10 |  | ✅ |  |
-| `ex8_7` | Fit | 4 | 2.1e-05 | 5.6e-06 |  | ✅ |  |
-| `ex8_7_inflate` | Fit | 4 | 3.1e-04 | 2.1e-04 |  | ⚠️ | same maximum as Stata (ll −2811.3288); the inflation equation is flat there (is_manager −0.3588, SE 1.65), and the two optimizers stop 3e-4 apart in relative terms |
-| `ex8_7_alpha` | scalar | 1 | 3.0e-06 |  |  | ✅ |  |
+| `ex8_7` | Fit | 4 | 4.7e-09 | 1.2e-09 |  | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule performance_rating is -0.0347685 instead of -0.0347678 |
+| `ex8_7_inflate` | Fit | 4 | 6.4e-08 | 5.5e-08 |  | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule is_manager is -0.358865 instead of -0.358755 (standard error 1.65) |
+| `ex8_7_alpha` | scalar | 1 | 6.6e-10 |  |  | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule alpha is 0.625199 instead of 0.625201 |
 
 ## ch09_hierarchical
 
@@ -111,8 +111,8 @@ relative differences over the terms of the example (constant included).
 | `ex9_3_mixed_var` | Fit | 1 | 2.6e-07 | 3.0e-07 |  | ✅ |  |
 | `ex9_4` | Fit | 6 | 2.6e-11 | 0 |  | ✅ |  |
 | `ex9_5` | Fit | 6 | 3.1e-12 | 0 |  | ✅ |  |
-| `ex9_6` | Fit | 6 | 1.0e-06 | 0 |  | ✅ |  |
-| `ex9_6_paths` | Fit | 8 | 1.2e-04 | 1.4e-07 |  | ⚠️ | the eight structural coefficients agree to about 3e-7 in absolute terms; the 1.2e-4 relative difference is on a coefficient near zero (optimizer tolerance) |
+| `ex9_6` | Fit | 6 | 1.9e-08 | 0 |  | ✅ | Stata's sem run with ltolerance(1e-15) tolerance(1e-12) nrtolerance(1e-12) |
+| `ex9_6_paths` | Fit | 8 | 5.3e-08 | 5.9e-09 |  | ✅ | Stata's sem run with ltolerance(1e-15) tolerance(1e-12) nrtolerance(1e-12); with ltolerance(1e-12) tolerance(1e-10) nrtolerance(1e-7) the Eco path is 0.00175946 instead of 0.00175925 |
 
 ## ch10_survival
 

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**96 ✅ · 1 ⚠️ · 0 ❌**
+**97 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_one_way
 
@@ -49,9 +49,9 @@ relative differences over the terms of the example (constant included).
 | `ex3_1_fe` | PanelResults | 21 | 1.6e-14 | 3.0e-15 | 200 | ✅ |  |
 | `ex3_1_year_F` | scalar | 1 | 9.5e-15 |  |  | ✅ |  |
 | `ex3_1_twoway` | PanelResults | 2 | 2.6e-15 | 4.6e-16 | 200 | ✅ |  |
-| `ex3_1_ml` | MixedResult | 3 | 3.5e-06 | 3.8e-06 | 200 | ✅ |  |
-| `ex3_1_ml_var` | Fit | 3 | 4.4e-04 | 0 |  | ⚠️ | the likelihood is flat in the year variance (14.94, standard error 118): the two programs stop at 14.9418 (StatsPAI) and 14.9352 (Stata, also with nrtolerance(1e-12) ltolerance(1e-14)); the log likelihoods agree to 2e-12 relative, StatsPAI's 1.8e-9 higher, and the coefficients and the other two variances to 1e-5 |
-| `ex3_1_ml_ll` | scalar | 1 | 1.7e-12 |  |  | ✅ |  |
+| `ex3_1_ml` | MixedResult | 3 | 3.9e-07 | 5.6e-07 | 200 | ✅ | Stata's mixed run with emiterate(5000) emtolerance(1e-15): the likelihood is flat in the year variance (standard error 118), and at its default it stops at 14.9352 instead of 14.9410 (StatsPAI and R's lme4: 14.9418), at a log likelihood 2e-9 lower |
+| `ex3_1_ml_var` | Fit | 3 | 5.0e-05 | 0 |  | ✅ | Stata's mixed run with emiterate(5000) emtolerance(1e-15): the likelihood is flat in the year variance (standard error 118), and at its default it stops at 14.9352 instead of 14.9410 (StatsPAI and R's lme4: 14.9418), at a log likelihood 2e-9 lower |
+| `ex3_1_ml_ll` | scalar | 1 | 2.4e-14 |  |  | ✅ |  |
 | `ex3_1_joint_F` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
 | `ex3_1_firm_F` | scalar | 1 | 9.5e-16 |  |  | ✅ |  |
 
@@ -144,8 +144,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex11_3` | Fit | 18 | 2.7e-07 | 2.3e-08 | 3815 | ✅ |  |
-| `ex11_3_ll` | scalar | 1 | 4.6e-12 |  |  | ✅ |  |
+| `ex11_3` | Fit | 18 | 1.0e-08 | 2.9e-11 | 3815 | ✅ |  |
+| `ex11_3_ll` | scalar | 1 | 1.4e-14 |  |  | ✅ |  |
 | `ex11_3_gh` | Fit | 18 | 1.1e-05 | 3.3e-07 | 3815 | ✅ |  |
 | `ex11_3_gh_ll` | scalar | 1 | 1.3e-14 |  |  | ✅ |  |
 

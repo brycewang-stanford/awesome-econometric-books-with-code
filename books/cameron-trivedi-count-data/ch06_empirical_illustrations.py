@@ -230,7 +230,9 @@ sec6_4_fmm_ll = fm.loglik
 # ```
 
 # %%
-hr = sp.hurdle(fR, data=rt, count_model="negbin", robust="robust")
+# ssc="stata": the small-sample factor of the count part counts the 242 positive
+# outcomes, as tnbreg on them does
+hr = sp.hurdle(fR, data=rt, count_model="negbin", robust="robust", ssc="stata")
 sec6_4_hurdle_logit, sec6_4_hurdle_ztnb = hurdle_parts(hr, "TRIPS", XR)
 # Everyone with FC3 = 1 takes a trip, so the logit coefficient of FC3 runs off
 # to +infinity. Stata's logit drops FC3 and those 13 people (N = 646);
@@ -369,12 +371,9 @@ _, sec6_6_ztp = hurdle_parts(hs, "yH", ["x"], alpha=False)
 
 # %%
 PARITY_NOTES = {
-    "sec6_4_hurdle_ztnb":"Convention: tnbreg, vce(robust) on the 242 positive counts scales the sandwich "
-                          "by 242/241; sp.hurdle fits both parts on all 659 observations and scales by "
-                          "659/658, so its robust standard errors are 0.13% smaller. Coefficients agree "
-                          "to 3e-9",
-    "sec6_4_zinb": "Flat likelihood: four inflation coefficients run off to infinity (left out), and the "
-                   "two programs stop at different points along those directions (inflate SO -135 "
-                   "against -38.6), which moves the other estimates by up to 5e-4 and their standard "
-                   "errors by up to 7e-4 (relative); the log likelihoods agree (-719.36934 and -719.36934)",
+    "sec6_4_hurdle_ztnb": "ssc='stata', the factor of tnbreg, vce(robust) on the 242 positive counts (242/241); the default is "
+                          "659/658, standard errors 0.13% smaller",
+    "sec6_4_zinb": "four inflation coefficients run off to infinity (left out). Stata's zinb is continued from its own "
+                   "estimates with tolerance(1e-10) ltolerance(1e-15) nonrtolerance; at its default rule it stops while they "
+                   "still grow: inflate_I is -0.202907 instead of -0.202808",
 }

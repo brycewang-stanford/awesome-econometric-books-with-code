@@ -129,16 +129,17 @@ sec15_5_re = order(fit, ["ses", "stucomp", "ses:stucomp"])
 sec15_5_slopes = lcs(fit, [f"ses + {c}*ses:stucomp" for c in (2, 6, 10, 14)])
 
 # %%
-FLAT = ("the likelihood is nearly flat in the school-level variances (var(_cons) has a "
-        "standard error several times its size)")
+FLAT = ("compared with R (lme4, run to the maximum): the likelihood is nearly flat in the school-level "
+        "variances (var(_cons) has a standard error several times its size) and Stata's mixed stops short, "
+        "also with tighter tolerances and up to 20,000 EM iterations: ")
+PARITY_REF = {"sec15_2_slope_vc": "r", "sec15_3_mixed_test": "r", "sec15_5_mixed_vc": "r"}  # r/ch15.R
 PARITY_OBJECTIVE = {"sec15_3_mixed_vc": "sec15_3_mixed_ll"}
 PARITY_NOTES = {
-    "sec15_2_slope_vc": f"{FLAT}; both programs stop at the same log likelihood "
-                        "(-17694.335370 Stata, -17694.335369 StatsPAI) with variances 0.01-0.1% apart.",
-    "sec15_3_mixed_vc": f"{FLAT}; the log likelihoods agree to 1e-4 (-18136.293746 Stata, -18136.293664 "
-                        "StatsPAI). sp.mixed is on the boundary where corr(_cons, ses) = 1, with var(_cons) = 3.91 "
-                        "(Stata 4.92, s.e. 74), and reports no standard errors there.",
-    "sec15_3_mixed_test": "follows sec15_3_mixed_vc: chi2 11.819 against 11.817.",
-    "sec15_5_mixed_vc": f"{FLAT}; same log likelihood (-18418.816093 Stata, -18418.816091 StatsPAI), "
-                        "var(_cons) 372.58 against 372.35 (s.e. 1230).",
+    "sec15_2_slope_vc": FLAT + "its var(gender) is 315.16 and var(_cons) 47.67, against 315.20 and 47.72",
+    "sec15_3_mixed_vc": "the likelihood is nearly flat in the school-level variances; the log likelihoods agree to "
+                        "1e-4 (-18136.293746 Stata, -18136.293664 StatsPAI). sp.mixed is on the boundary where "
+                        "corr(_cons, ses) = 1, with var(_cons) = 3.91 (Stata 4.92, s.e. 74), and reports no "
+                        "standard errors there.",
+    "sec15_3_mixed_test": FLAT + "its chi2 is 11.817, against 11.819 in lme4 and StatsPAI",
+    "sec15_5_mixed_vc": FLAT + "its var(_cons) is 372.35, against 372.58 in lme4 and StatsPAI (standard error 1230)",
 }

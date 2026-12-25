@@ -25,8 +25,9 @@ gen bus_urban = urban*(alternative == 3)
 gen car_urban = urban*(alternative == 4)
 nlogitgen type = alternative(CarAir: car | air, TrainBus: train | bus)
 constraint 1 [/type]TrainBus_tau = 1
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
 nlogit choice cost intime air_income air_urban bus_income bus_urban car_income car_urban || type: || alternative:, ///
-    case(case) base(train) constraints(1)
+    case(case) base(train) constraints(1) tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 matrix b = e(b)
 matrix V = e(V)
 forvalues j = 1/`=colsof(b) - 1' {

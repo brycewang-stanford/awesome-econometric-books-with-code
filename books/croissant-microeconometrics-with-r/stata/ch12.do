@@ -141,7 +141,9 @@ quietly summarize trips
 pnum sec12_3_disp nb1 1+d1 nb2 1+e(alpha)*r(mean)
 
 gen pos = trips > 0
-cloglog pos `X', asis
+* workschl separates the data: at the default tolerance cloglog stops while its
+* coefficient still grows, 9e-4 (relative) short in the others
+cloglog pos `X', asis tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12) iterate(100)
 local T
 foreach v in workschl size dist smsa fulltime distnod realinc weekend car _cons {
     if "`v'" != "workschl" local T `T' `v' `v'

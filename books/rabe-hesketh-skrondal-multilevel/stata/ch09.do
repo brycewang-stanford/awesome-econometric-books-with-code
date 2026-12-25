@@ -7,7 +7,9 @@ parity_open ch09
 
 * 9.3 Grunfeld: firms crossed with years
 use "$ml/grunfeld", clear
-mixed I F C || _all: R.fn || yr:, reml dfmethod(kroger)
+* (5000 EM iterations before the Newton steps: at its default mixed stops short of
+* the maximum on this flat likelihood)
+mixed I F C || _all: R.fn || yr:, reml dfmethod(kroger) emiterate(5000) emtolerance(1e-15)
 pex sec9_3_crossed
 pnum sec9_3_crossed_vc v_fn exp(2*_b[lns1_1_1:_cons]) v_yr exp(2*_b[lns2_1_1:_cons]) ve exp(2*_b[lnsig_e:_cons]) ll e(ll)
 matrix D = e(df)
@@ -27,7 +29,8 @@ local t _b[_all:var(R_sid)]+_b[pid:var(_cons)]+_b[Residual:var(e)]
 pnum sec9_6_icc sid _b[_all:var(R_sid)]/(`t') pid _b[pid:var(_cons)]/(`t') both (_b[_all:var(R_sid)]+_b[pid:var(_cons)])/(`t')
 
 * 9.7 Random interaction
-mixed attain || _all: R.sid || pid: || sid:, reml
+* (EM iterations first, as in 9.3)
+mixed attain || _all: R.sid || pid: || sid:, reml emiterate(5000) emtolerance(1e-15)
 estimates store interaction
 pex sec9_7_interaction
 pnum sec9_7_interaction_vc v_sid exp(2*_b[lns1_1_1:_cons]) v_pid exp(2*_b[lns2_1_1:_cons]) v_comb exp(2*_b[lns3_1_1:_cons]) ve exp(2*_b[lnsig_e:_cons]) ll e(ll)

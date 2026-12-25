@@ -313,8 +313,6 @@ print(sec5_5_aic.params.to_dict())
 
 # %%
 PARITY_NOTES = {
-    "sec5_3_zinb": "a flat ridge of the inflation equation: both programs report convergence and the log "
-                   "likelihoods agree to 1e-11 (StatsPAI's -721.9513913063 is 8e-9 above Stata's), but "
-                   "inflate_quality is -8.39682 vs Stata's -8.39632 (6e-5) and its standard error 4.1057 vs "
-                   "4.1031 (6e-4)",
+    "sec5_3_zinb": "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the standard "
+                   "error of inflate_quality is 4.10308 instead of 4.10572 (flat ridge in the inflation equation)",
 }

@@ -54,15 +54,6 @@ PARITY_NOTES = {
     "sec9_2_clogit": "without armed, whose coefficient is not identified (minus infinity)",
     "sec9_2_clogit_bal": "without armed, whose coefficient is not identified (minus infinity)",
 }
-RE12 = ("12-point quadrature: xtprobit and sp.panel_probit (both mean-variance adaptive) approximate the "
-        "integral differently at 12 nodes (log likelihood -17660.529 in Stata, -17660.553 here); with 24 "
-        "nodes the static models below agree to 1e-4")
-PARITY_NOTES.update({
-    "sec9_2_re12": RE12 + "; the largest difference is hhsize, near zero (-0.0020333 vs -0.0020348)",
-    "sec9_2_re12_aux": RE12,
-    "sec9_2_re12_ape": RE12,
-})
-
 d = panel(XV)
 bal = d[d["allwavesm"] == 1]
 # In the balanced panel `armed != 0 predicts failure perfectly`: Stata drops armed and its 20
