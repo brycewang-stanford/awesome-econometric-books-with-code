@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference). 🎯: the coefficients have no unique value (near-collinear regressors, several solutions, a flat likelihood) and the two programs stop at different ones, but at the same optimum: the objective named in the chapter's `PARITY_OBJECTIVE` is ✅. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**138 ✅ · 2 ⚠️ · 0 ❌ · 1 🎯**
+**140 ✅ · 0 ⚠️ · 0 ❌ · 1 🎯**
 
 ## ch01_uncertainty
 
@@ -80,7 +80,7 @@ relative differences over the terms of the example (constant included).
 | `sec3_3_sc_cv` | Fit | 5 | 1.3e-09 | 0 |  | ✅ |  |
 | `sec3_3_sc_min` | Fit | 23 | 5.2e-06 | 0 |  | ✅ |  |
 | `sec3_3_web_cv` | Fit | 5 | 1.4e-05 | 0 |  | ✅ |  |
-| `sec3_3_web_1se` | Fit | 92 | 6.6e-04 | 0 |  | ⚠️ | Same 91 non-zero coefficients at the same penalty; the largest absolute difference is 7.1e-6 (the median absolute coefficient is 0.090). Only two small coefficients pass 1e-4 relative: s275 (0.000605, 6.6e-4) and s295 (-0.01393, 5.1e-4). The coordinate descents of sp.glmnet and Stata's lasso stop at slightly different points on 1,000 standardized columns. |
+| `sec3_3_web_1se` | Fit | 92 | 6.1e-07 | 0 |  | ✅ |  |
 
 ## ch04_classification
 
@@ -181,7 +181,7 @@ relative differences over the terms of the example (constant included).
 | `sec8_3_slant` | Fit | 4 | 6.2e-07 | 0 |  | ✅ |  |
 | `sec8_2_pca_eigen` | Fit | 4 | 1.5e-14 | 0 |  | ✅ |  |
 | `sec8_2_pca_pc1` | Fit | 5 | 1.8e-13 | 0 |  | ✅ |  |
-| `sec8_2_words` | Fit | 5 | 7.2e-04 | 0 |  | ⚠️ | The penalties are identical; the CV error differs by 4.5e-4 (and the out-of-sample R2 built from it). In folds 2-4 some bigram columns are linearly dependent on others within the training set: Stata's lasso drops them first (fold 3: t295, t380, t1472, t1489, t1804, t2512), sp.glmnet keeps every column, as R's glmnet does. Without those six columns StatsPAI's fold-3 fit equals Stata's (826 non-zero coefficients, largest difference 2.3e-7, held-out MSE 1.0881464 in both); with them it is 1.0860462. Folds 1 and 5 agree to 4e-10. Not a StatsPAI error. |
+| `sec8_2_words` | Fit | 5 | 8.0e-08 | 0 |  | ✅ | compared with R, not Stata; the reference is R's glmnet, the book's engine (r/ch08.R), at the same penalties and folds. In folds 2-4 some bigram columns are linearly dependent within the training set: Stata's lasso drops them first, glmnet and sp.glmnet keep every column. Stata's cvm_min is 1.126027 (glmnet 1.125524) and its out-of-sample R2 0.382710 |
 
 ## ch09_nonparametrics
 

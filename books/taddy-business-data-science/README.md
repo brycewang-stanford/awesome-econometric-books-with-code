@@ -7,9 +7,9 @@ to Optimize, Automate, and Accelerate Business Decisions* (McGraw-Hill,
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 138 of 141 results identical, 2 close (⚠️), 1 at the
-same optimum of a tie (🎯). None of the three is a StatsPAI error; the reason for each is given
-below and in the report.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): 140 of 141 results identical (two of them with R's `glmnet`
+instead of Stata), 1 at the same optimum of a tie (🎯), for the reason given below and in the
+report.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -56,24 +56,19 @@ scripts are kept unchanged in [`original/`](original/).
 |---:|---|---|---|---|:-:|
 | 1 | [Uncertainty](ch01_uncertainty.py) | `web-browsers.R`, `lipids.R` | [ipynb](notebooks/ch01_uncertainty.ipynb) | [do](stata/ch01.do) | 5/5 ✅ |
 | 2 | [Regression](ch02_regression.py) | `oj.R`, `spam.R`, `ozone.R`, `timespace.R`, `pickup.R`, `stocks.R` | [ipynb](notebooks/ch02_regression.ipynb) | [do](stata/ch02.do) | 44/44 ✅ |
-| 3 | [Regularization](ch03_regularization.py) | `semiconductor.R`, `browsers.R` | [ipynb](notebooks/ch03_regularization.ipynb) | [do](stata/ch03.do) | 10 ✅ · 1 ⚠️ |
+| 3 | [Regularization](ch03_regularization.py) | `semiconductor.R`, `browsers.R` | [ipynb](notebooks/ch03_regularization.ipynb) | [do](stata/ch03.do) | 11 ✅ |
 | 4 | [Classification](ch04_classification.py) | `credit.R`, `naref.R`, `roc.R` | [ipynb](notebooks/ch04_classification.ipynb) | [do](stata/ch04.do) | 5/5 ✅ |
 | 5 | [Experiments](ch05_experiments.py) | `ORhealth.R`, `paidsearch.R`, `RD.R`, `endo.R` | [ipynb](notebooks/ch05_experiments.ipynb) | [do](stata/ch05.do) | 27/27 ✅ |
 | 6 | [Controls](ch06_controls.py) | `oj.R`, `abortion.R`, `orthoML.R`, `ORhealth.R`, `dominicks-beer.R`, `basque.R` | [ipynb](notebooks/ch06_controls.ipynb) | [do](stata/ch06.do) | 21 ✅ · 1 🎯 |
 | 7 | [Factorization](ch07_factorization.py) | `protein.R`, `rollcall_votes.R`, `nbc.R`, `gas.R`, `wine.R` | [ipynb](notebooks/ch07_factorization.ipynb) | [do](stata/ch07.do) | 18/18 ✅ |
-| 8 | [Text as data](ch08_text.py) | `text.R` | [ipynb](notebooks/ch08_text.ipynb) | [do](stata/ch08.do) | 3 ✅ · 1 ⚠️ |
+| 8 | [Text as data](ch08_text.py) | `text.R` | [ipynb](notebooks/ch08_text.ipynb) | [do](stata/ch08.do) | 4 ✅ |
 | 9 | [Nonparametrics](ch09_nonparametrics.py) | `calhomes.R`, `lagp.R` | [ipynb](notebooks/ch09_nonparametrics.ipynb) | [do](stata/ch09.do) | 5/5 ✅ |
 
 Examples are named after the book's chapters and sections (`sec6_2_dml` is
 the double ML estimate of section 6.2).
 
-What the differences are, and one result compared with R (none is a
-StatsPAI error):
+The one difference, and two results compared with R:
 
-- ⚠️ `sec3_3_web_1se`: the same 91 non-zero coefficients at the same
-  penalty; the largest absolute difference is 7.1e-6, and two small
-  coefficients pass 1e-4 relative (6.6e-4 and 5.1e-4). The coordinate
-  descents stop at slightly different points on 1,000 standardized columns.
 - 🎯 `sec6_3_hte`: a tie between two neighbouring penalties. The CV errors at
   the 82nd and 83rd penalties differ by 2.4e-8, less than the fold fits of the
   two programs, so StatsPAI picks the 82nd and Stata the 83rd. The CV error at
@@ -84,9 +79,10 @@ StatsPAI error):
   67th of the 87 penalties in one leave-one-out training set, so its CV
   misses the minimum at the end of the path (gap −0.863; R and StatsPAI
   −1.390). The other 16 regions agree with Stata too, to 5e-5.
-- ⚠️ `sec8_2_words`: in folds 2–4 Stata's lasso drops bigram columns that are
-  linearly dependent within the training set; `sp.glmnet` keeps them, as R's
-  glmnet does. The CV error differs by 4.5e-4.
+- ✅ `sec8_2_words` is compared with R's `glmnet` ([`r/ch08.R`](r/ch08.R)):
+  in folds 2–4 Stata's lasso drops bigram columns that are linearly dependent
+  within the training set, `glmnet` and `sp.glmnet` keep them. Stata's CV
+  error is 1.126027 instead of 1.125524.
 
 ## How the lasso is compared
 

@@ -215,7 +215,7 @@ B = pd.DataFrame(xweb, columns=scol)
 B["lspend"] = np.log(spend["spend"].to_numpy())
 bfold = folds(len(B), 5, seed=5)
 save(B.assign(fold=bfold), "browser_lasso")
-spender = lasso_cv(B, "lspend", scol, bfold, lambda_min_ratio=0.01)
+spender = lasso_cv(B, "lspend", scol, bfold, lambda_min_ratio=0.01, tol=1e-18)  # sp.glmnet's default
 save(pd.DataFrame({"lambda": spender.path["lambda"]}), "browser_lambda")
 sec3_3_web_cv = cv_summary(spender, which="1se")
 beta1se = spender.coef(spender.lambda_1se)
@@ -236,12 +236,3 @@ ax.set_xlabel("log lambda")
 ax.set_ylabel("coefficient")
 ax.legend()
 plt.show()
-
-# %%
-PARITY_NOTES = {
-    "sec3_3_web_1se": "Same 91 non-zero coefficients at the same penalty; the largest absolute "
-                      "difference is 7.1e-6 (the median absolute coefficient is 0.090). Only two small coefficients pass "
-                      "1e-4 relative: s275 (0.000605, 6.6e-4) and s295 (-0.01393, 5.1e-4). The "
-                      "coordinate descents of sp.glmnet and Stata's lasso stop at slightly "
-                      "different points on 1,000 standardized columns.",
-}
