@@ -10,18 +10,17 @@ manual has code is re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 1,040 of 1,049 results identical, 9 within 1e-2.** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.63.0): 1,041 of 1,049 results identical, 8 within 1e-2.** Compared: coefficients, standard errors,
 N, test statistics, `lincom`/`nlcom`/`margins` results, summary statistics,
 unit-root and cointegration statistics, VAR impulse responses and the
 summaries of the Monte Carlo experiments. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
-None of the 9 is a wrong number in StatsPAI:
+None of the 8 is a wrong number in StatsPAI:
 
 | Cause | ⚠️ | Where |
 |---|:-:|---|
 | Stata's `arima` and `arch` stop slightly short of the maximum: StatsPAI's log likelihood is at least as high, and the estimates differ in the 4th–5th digit | 8 ⚠️ | Examples 9.15, 14.2, 14.6–14.8 |
-| An ill-conditioned RESET regression (ŷ ≈ 11, so ŷ² and ŷ³ are nearly collinear): the F statistic moves in the 3rd digit with the rounding of ŷ | 1 ⚠️ | Example 6.14 |
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -53,7 +52,7 @@ do-files in [`stata/`](stata/) read the same cache; they need `ivreg2`
 | 3 | [Interval estimation and hypothesis testing](ch03_interval_estimation_testing.py) | 3.1–3.9, Appendix 3C (coverage) | [ipynb](notebooks/ch03_interval_estimation_testing.ipynb) | [do](stata/ch03.do) | 31/31 ✅ |
 | 4 | [Prediction, goodness-of-fit and modeling issues](ch04_prediction_fit_modeling.py) | 4.1–4.12 (Jarque–Bera, influence, log models) | [ipynb](notebooks/ch04_prediction_fit_modeling.ipynb) | [do](stata/ch04.do) | 29/29 ✅ |
 | 5 | [The multiple regression model](ch05_multiple_regression.py) | 5.1–5.20, Appendices 5C–5D | [ipynb](notebooks/ch05_multiple_regression.ipynb) | [do](stata/ch05.do) | 50/50 ✅ |
-| 6 | [Further inference in the multiple regression model](ch06_further_inference.py) | 6.1–6.20 (F tests, restricted LS, model selection, RESET, collinearity, NLS) | [ipynb](notebooks/ch06_further_inference.ipynb) | [do](stata/ch06.do) | 79 ✅ · 1 ⚠️ |
+| 6 | [Further inference in the multiple regression model](ch06_further_inference.py) | 6.1–6.20 (F tests, restricted LS, model selection, RESET, collinearity, NLS) | [ipynb](notebooks/ch06_further_inference.ipynb) | [do](stata/ch06.do) | 80/80 ✅ |
 | 7 | [Using indicator variables](ch07_indicator_variables.py) | 7.1–7.13 (Chow test, LPM, STAR, DiD) | [ipynb](notebooks/ch07_indicator_variables.ipynb) | [do](stata/ch07.do) | 47/47 ✅ |
 | 8 | [Heteroskedasticity](ch08_heteroskedasticity.py) | 8.1–8.10 (with `hetregress`), Appendix 8E (Monte Carlo) | [ipynb](notebooks/ch08_heteroskedasticity.ipynb) | [do](stata/ch08.do) | 67/67 ✅ |
 | 9 | [Time-series data: stationary variables](ch09_time_series_stationary.py) | 9.2–9.17 (AR, ARDL, lag selection, HAC, NLS/FGLS/ML for AR(1) errors, multipliers) | [ipynb](notebooks/ch09_time_series_stationary.ipynb) | [do](stata/ch09.do) | 228 ✅ · 2 ⚠️ |

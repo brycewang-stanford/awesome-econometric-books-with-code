@@ -173,12 +173,13 @@ psid["alphahat_i"] = psid.groupby("id").resid.transform("mean")
 sec22_9_alphahat = summ(psid, ["alphahat_i"])
 
 # %%
+PARITY_ZERO = {"sec22_9_alphahat": {"mean_alphahat_i": "se"}}     # psum writes the standard deviation there
 PARITY_NOTES = {
     "sec22_4_re": "adaptive quadrature with 12 points in both: coefficients 2e-6 apart; the robust standard "
                   "errors differ by up to 2.4e-4, not by a common factor",
     "sec22_4_cre": "as sec22_4_re: coefficients 2e-6 apart, robust standard errors up to 2.2e-4",
     "sec22_4_me_pa": "standard errors 2e-3 apart: margins after xtgee uses Stata's model-based variance",
     "sec22_8_fe_rob": "conditional fixed-effects Poisson from sp.ppmlhdfe: cluster small-sample factor 1e-4 apart",
-    "sec22_9_alphahat": "the mean of the individual effects is zero by construction (2 zeros compared "
-                        "relatively); other statistics identical",
+    "sec22_9_alphahat": "the mean of the individual effects is zero by construction: its difference is "
+                        "divided by their standard deviation",
 }

@@ -213,9 +213,10 @@ lw = sp.lowess(d, "y", "z")
 sec14_5_lowess = summ(pd.DataFrame({"yhatlowess": np.asarray(lw.fitted)}), ["yhatlowess"])
 
 # %%
+PARITY_ZERO = {"sec14_2_uhat": {"mean_uhat": "se"}}     # psum writes the standard deviation there
 PARITY_NOTES = {
-    "sec14_2_uhat": "the mean of OLS residuals is zero; relative difference of two zeros (2.7e-16 vs "
-                    "3.6e-18), other statistics identical",
+    "sec14_2_uhat": "the mean of OLS residuals is zero by construction (2.7e-16 and 3.6e-18): its "
+                    "difference is divided by the standard deviation of the residuals",
     "sec14_2_lcprob_ll_default": "the reference is Stata with random starting values; the book's command stops at a local maximum "
         "(-4014.12)",
 }

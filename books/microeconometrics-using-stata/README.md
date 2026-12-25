@@ -8,7 +8,7 @@ A. Colin Cameron and Pravin K. Trivedi, *Microeconometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 947 of 964 results identical, 12 within 1e-2, 3 with the same maximum but no unique estimates (🎯), 1 Monte Carlo p-value within its error, and 1 differs.** It is the standard errors of `ivqte`'s unconditional quantile effects (`sec25_12_uqte`: the point estimates agree). Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): 950 of 964 results identical, 9 within 1e-2, 3 with the same maximum but no unique estimates (🎯), 1 Monte Carlo p-value within its error, and 1 differs.** It is the standard errors of `ivqte`'s unconditional quantile effects (`sec25_12_uqte`: the point estimates agree). Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -42,14 +42,14 @@ Community Stata commands used: `ivreg2`, `ranktest`, `weakivtest`, `weakiv`,
 | 4 | [Linear regression extensions](ch04_regression_extensions.py) | [ipynb](notebooks/ch04_regression_extensions.ipynb) | [do](stata/ch04.do) | 37/37 ✅ |
 | 5 | [Simulation](ch05_simulation.py) | [ipynb](notebooks/ch05_simulation.ipynb) | [do](stata/ch05.do) | 15/15 ✅ |
 | 6 | [Correlated errors](ch06_correlated_errors.py) | [ipynb](notebooks/ch06_correlated_errors.ipynb) | [do](stata/ch06.do) | 50/50 ✅ |
-| 7 | [Instrumental variables](ch07_instrumental_variables.py) | [ipynb](notebooks/ch07_instrumental_variables.ipynb) | [do](stata/ch07.do) | 107 ✅ · 1 ⚠️ |
+| 7 | [Instrumental variables](ch07_instrumental_variables.py) | [ipynb](notebooks/ch07_instrumental_variables.ipynb) | [do](stata/ch07.do) | 108/108 ✅ |
 | 8 | [Linear panel data: basics](ch08_linear_panel.py) | [ipynb](notebooks/ch08_linear_panel.ipynb) | [do](stata/ch08.do) | 64/64 ✅ |
 | 9 | [Panel data: extensions](ch09_panel_extensions.py) | [ipynb](notebooks/ch09_panel_extensions.ipynb) | [do](stata/ch09.do) | 35/35 ✅ |
 | 10 | [Introduction to nonlinear regression](ch10_nonlinear_intro.py) | [ipynb](notebooks/ch10_nonlinear_intro.ipynb) | [do](stata/ch10.do) | 17/17 ✅ |
 | 11 | [Hypothesis tests and power](ch11_hypothesis_tests.py) | [ipynb](notebooks/ch11_hypothesis_tests.ipynb) | [do](stata/ch11.do) | 50/50 ✅ |
 | 12 | [Bootstrap](ch12_bootstrap.py) | [ipynb](notebooks/ch12_bootstrap.ipynb) | [do](stata/ch12.do) | 20 ✅ · 1 🎲 |
 | 13 | [Nonlinear regression methods](ch13_nonlinear.py) | [ipynb](notebooks/ch13_nonlinear.ipynb) | [do](stata/ch13.do) | 42/42 ✅ |
-| 14 | [Flexible regression](ch14_flexible_regression.py) | [ipynb](notebooks/ch14_flexible_regression.ipynb) | [do](stata/ch14.do) | 36 ✅ · 1 ⚠️ |
+| 14 | [Flexible regression](ch14_flexible_regression.py) | [ipynb](notebooks/ch14_flexible_regression.ipynb) | [do](stata/ch14.do) | 37/37 ✅ |
 | 15 | [Quantile regression](ch15_quantile.py) | [ipynb](notebooks/ch15_quantile.ipynb) | [do](stata/ch15.do) | 39 ✅ · 1 🎯 |
 | 16 | [Nonlinear optimization methods](ch16_ml_methods.py) | [ipynb](notebooks/ch16_ml_methods.ipynb) | [do](stata/ch16.do) | 5/5 ✅ |
 | 17 | [Binary outcomes](ch17_binary.py) | [ipynb](notebooks/ch17_binary.ipynb) | [do](stata/ch17.do) | 36/36 ✅ |
@@ -57,7 +57,7 @@ Community Stata commands used: `ivreg2`, `ranktest`, `weakivtest`, `weakiv`,
 | 19 | [Tobit and selection](ch19_tobit_selection.py) | [ipynb](notebooks/ch19_tobit_selection.ipynb) | [do](stata/ch19.do) | 57 ✅ · 2 ⚠️ |
 | 20 | [Count data](ch20_count.py) | [ipynb](notebooks/ch20_count.ipynb) | [do](stata/ch20.do) | 39 ✅ · 1 🎯 |
 | 21 | [Duration models](ch21_duration.py) | [ipynb](notebooks/ch21_duration.ipynb) | [do](stata/ch21.do) | 52/52 ✅ |
-| 22 | [Nonlinear panel data](ch22_nonlinear_panel.py) | [ipynb](notebooks/ch22_nonlinear_panel.ipynb) | [do](stata/ch22.do) | 20 ✅ · 5 ⚠️ · 1 ❌ |
+| 22 | [Nonlinear panel data](ch22_nonlinear_panel.py) | [ipynb](notebooks/ch22_nonlinear_panel.ipynb) | [do](stata/ch22.do) | 21 ✅ · 4 ⚠️ · 1 ❌ |
 | 23 | [Heterogeneity and endogeneity](ch23_heterogeneity_endogeneity.py) | [ipynb](notebooks/ch23_heterogeneity_endogeneity.ipynb) | [do](stata/ch23.do) | 17 ✅ · 2 ⚠️ · 1 🎯 |
 | 24 | [Treatment evaluation](ch24_treatment_evaluation.py) | [ipynb](notebooks/ch24_treatment_evaluation.ipynb) | [do](stata/ch24.do) | 23/23 ✅ |
 | 25 | [Endogenous treatment and RD](ch25_treatment_extensions.py) | [ipynb](notebooks/ch25_treatment_extensions.ipynb) | [do](stata/ch25.do) | 30 ✅ · 1 ❌ |

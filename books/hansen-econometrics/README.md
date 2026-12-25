@@ -10,20 +10,25 @@ Every chapter with a Stata program in the author's
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 754 of 759 results identical, 5 within 1e-2.**
+**Parity with Stata (StatsPAI 1.63.0): 755 of 759 results identical, 4 within 1e-2.**
 Compared: coefficients, standard errors, N, test statistics, information
 criteria, unit-root and cointegration statistics, VAR impulse responses and
 variance decompositions, principal components and factor loadings. Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
-None of the 5 is a wrong number in StatsPAI:
+None of the 4 is a wrong number in StatsPAI:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
 | Stata's `cmmprobit` simulates the choice probabilities (3,000 points), `sp.mprobit` uses quadrature | 2 ⚠️ | Chapter 26 |
 | A flat likelihood: the nested logit estimates agree to 4e-4, the log likelihoods to 1e-6 | 1 ⚠️ | Chapter 26 |
 | A factor loading close to zero, at the optimizer's tolerance | 1 ⚠️ | Chapter 11 |
-| The regression kink has its minimum at a kink of the sum of squares, where the derivative behind the robust standard errors does not exist (coefficients agree to 2e-6, standard errors to 0.2%; both fits start from a grid over the kink point, because the book's starting values stop short of the minimum in both programs) | 1 ⚠️ | Chapter 23 |
+
+The regression kink of Chapter 23 has its minimum at a kink of the sum of
+squares, short of which both programs stop from the book's starting values.
+Both fits therefore start at the minimum, found on a grid, and take the
+derivative behind the standard errors from the right
+(`sp.nls(differences="forward")`, as Stata's `nl`).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -59,7 +64,7 @@ into `~/.cache/hansen-data` (or `$HANSEN_CACHE`). The do-files in
 | 17 | [Panel data](ch17_panel_data.py) | Pooled, RE, FE, Hausman–Taylor, system GMM | [ipynb](notebooks/ch17_panel_data.ipynb) | [do](stata/ch17.do) | 7/7 ✅ |
 | 18 | [Difference in differences](ch18_difference_in_differences.py) | Card–Krueger, Di Tella–Schargrodsky, Bernheim et al. | [ipynb](notebooks/ch18_difference_in_differences.ipynb) | [do](stata/ch18.do) | 50/50 ✅ |
 | 20 | [Series regression](ch20_series_regression.py) | Angrist–Lavy class size, polynomial IV | [ipynb](notebooks/ch20_series_regression.ipynb) | [do](stata/ch20.do) | 4/4 ✅ |
-| 23 | [Nonlinear least squares](ch23_nonlinear_least_squares.py) | Box–Cox, CES, regression kink | [ipynb](notebooks/ch23_nonlinear_least_squares.ipynb) | [do](stata/ch23.do) | 3 ✅ · 1 ⚠️ |
+| 23 | [Nonlinear least squares](ch23_nonlinear_least_squares.py) | Box–Cox, CES, regression kink | [ipynb](notebooks/ch23_nonlinear_least_squares.ipynb) | [do](stata/ch23.do) | 4/4 ✅ |
 | 24 | [Quantile regression](ch24_quantile_regression.py) | Tracking and the distribution of test scores | [ipynb](notebooks/ch24_quantile_regression.ipynb) | [do](stata/ch24.do) | 5/5 ✅ |
 | 25 | [Binary choice](ch25_binary_choice.py) | Logit, probit, average marginal effects | [ipynb](notebooks/ch25_binary_choice.ipynb) | [do](stata/ch25.do) | 4/4 ✅ |
 | 26 | [Multiple choice](ch26_multiple_choice.py) | Conditional and nested logit, multinomial probit | [ipynb](notebooks/ch26_multiple_choice.ipynb) | [do](stata/ch26.do) | 6 ✅ · 3 ⚠️ |
