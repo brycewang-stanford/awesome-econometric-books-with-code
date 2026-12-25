@@ -66,4 +66,14 @@ pvars ex8_7_bin_fd bin_stag_fd
 did_multiplegt_stat prestout cnty90 year bin_stag, placebo(1) exact_match
 pbv ex8_7_bin_stat e(b) e(V)
 
+**************** The stayers' means by previous treatment (added row)
+* ex8_6_stat above is the book's command. Its polynomial is meant to fit the
+* stayers' mean at every previous treatment exactly, but regress omits nearly
+* collinear powers and rounding decides which: with the counties renumbered at
+* random the AS is .005937 or .006028 instead of .006061. With one dummy per
+* previous treatment the numbering plays no part.
+do dmstat_cells.do
+did_multiplegt_stat prestout cnty90 year numdailies, placebo(1) exact_match
+pbv ex8_6_stat_cells e(b) e(V)
+
 parity_close

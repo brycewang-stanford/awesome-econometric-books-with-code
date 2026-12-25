@@ -299,10 +299,13 @@ plt.show()
 # Stata's 62.864844 to all digits. The chosen penalty is the same.
 
 # %%
+PARITY_REF = {"sec24_8_vlarge_lasso": "r"}
 PARITY_NOTES = {
-    "sec24_8_vlarge_lasso": "Stata's final lasso fit (2059 predictors, 1966 rows) stops short of the "
-    "minimum: scikit-learn's Lasso at the same penalty with duality gap 1e-12 gives StatsPAI's "
-    "36.705352 in sample, and lasso fitted values are unique; Stata reports 36.714317",
+    "sec24_8_vlarge_lasso": "the reference is R's glmnet (r/ch24.R). Six of the 2059 predictors are exact linear "
+    "combinations of others: scikit-learn (the book), glmnet and sp.shrinkage keep them, Stata's lasso "
+    "drops them first and reports 36.714317 in sample and 39.065664 out of sample, whatever its "
+    "tolerance. Its penalised sum of squares is higher (3109479 against 3108547), and scikit-learn "
+    "on Stata's 2053 columns gives Stata's numbers",
 }
 
 # %% [markdown]

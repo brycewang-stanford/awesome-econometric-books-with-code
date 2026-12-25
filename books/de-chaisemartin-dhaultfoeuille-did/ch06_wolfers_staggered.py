@@ -275,10 +275,11 @@ plt.show()
 
 # %%
 PARITY_NOTES = {
-    "ex6_8_supt_crit": "sup-t critical value simulated on both sides (sotable: Genz-Bretz draws; "
-    "sp.uniform_bands: 1,000,000 Gaussian draws)",
+    "ex6_8_supt_crit": "simulated on both sides with 1,000,000 normal draws: the Monte Carlo standard error of each "
+    "critical value is about 0.0015. By numerical integration (R's mvtnorm) it is 2.6072; StatsPAI's draws "
+    "give 2.6071, sotable's 2.6038 (2.3 standard errors away)",
     "ex6_8_supt_p": "sup-t p-value simulated on both sides",
-    "ex6_8_tests": "the effects' joint p-value is 6.7e-12: in that tail a relative difference of "
-    "about 3e-6 in the chi2(13) statistic (effects and standard errors match to 1e-4) moves p by 2e-4",
+    "ex6_8_tests": "the do-file runs did_multiplegt_dyn under `set type double`; with its default single-precision "
+    "variables the effects' joint p-value is 6.7374e-12 instead of 6.7388e-12",
 }
 PARITY_MC = {"ex6_8_supt_p": 2000}

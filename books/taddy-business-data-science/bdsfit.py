@@ -88,7 +88,8 @@ def lasso_cv(data: pd.DataFrame, y: str, x: list[str], foldid, *, family: str = 
     Stata repeats. Returns the ``GlmnetResult`` (selected penalty: CV min).
     ``tol`` is the convergence tolerance of the coordinate descent (Stata's
     ``lasso`` runs with ``tolerance(1e-12)``; ``sp.glmnet``'s default 1e-18
-    is several times slower and changes nothing at the precision compared).
+    is slower and matters only for the browser data of chapter 3, where small
+    coefficients still move by 7e-4 relative at 1e-12).
     """
     kw = dict(family=family, penalty_factor=penalty_factor, standardize=standardize, tol=tol)
     path = sp.glmnet(data, y, x, cv=False, lambda_min_ratio=lambda_min_ratio,

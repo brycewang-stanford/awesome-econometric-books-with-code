@@ -1,0 +1,6 @@
+id,term,b,se
+sec8_2_words,lambda_min,0.0154351936267074,0
+sec8_2_words,cvm_min,1.1255237588418,0
+sec8_2_words,lambda_1se,0.0204044175896851,0
+sec8_2_words,cvm_sel,1.1255237588418,0
+sec8_2_words,oos_r2,0.382986389411015,0

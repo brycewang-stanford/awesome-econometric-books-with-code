@@ -11,12 +11,9 @@ Stata 18, one number at a time.
 **Parity with Stata (StatsPAI 1.63.0): 511 of 512 results identical, 1 within 1e-2, none differ.** The difference is explained in the
 report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
-**Some StatsPAI results in this book are wrong.** Do not use these without
-the workaround:
-
-| Function | Problem | Chapter | Workaround |
-|---|---|:-:|---|
-| `sp.probit` | completely separated data: reports `converged=True` with huge finite coefficients (Stata stops, `r(2000)`) | 7 | check for separation before trusting a fit |
+**Separated data (Chapter 7).** On completely separated data Stata's `probit`
+stops (`r(2000)`). `sp.probit` returns the last iterate with a warning and
+`converged=False`; its coefficients mean nothing.
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the

@@ -11,7 +11,7 @@ Every number those do-files compute is redone here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 84 of 93 results identical, 4 within 1e-2, 4 simulated on both sides and within Monte Carlo or grid error, 1 different.**
+**Parity with Stata (StatsPAI 1.63.0): 88 of 95 results identical, 2 within 1e-2, 4 simulated on both sides and within Monte Carlo or grid error, 1 different.**
 Compared:
 - TWFE, first-difference, distributed-lag and event-study regressions
   (coefficients, clustered standard errors, N, joint pre-trend tests, the
@@ -39,11 +39,9 @@ Where the two programs differ, and why:
 
 | Cause | ⚠️ / ❌ | Where |
 |---|:-:|---|
-| **Stata.** `did_multiplegt_stat, exact_match` fits the stayers' mean outcome change at each previous treatment level by a regression on a polynomial of degree 13–18 in that level; `regress` omits near-collinear powers, so from 1888 on the fit is not the cell mean that StatsPAI uses (AS 0.006119 vs 0.006061). Same switchers and stayers; with the binary treatment both agree exactly. | 1 ❌ | Chapter 8 |
-| Simulated on both sides: `sotable`'s sup-t critical value (Genz–Bretz draws vs 1,000,000 Gaussian draws). | 1 ⚠️ | Chapter 6 |
-| A joint-test p-value of 6.7e-12: a 3e-6 relative difference in the χ² moves p by 2e-4. | 1 ⚠️ | Chapter 6 |
-| Synthetic DID's unit and time weights come from iterative solvers in both programs: the ATT agrees, the yearly effects to 6.6e-4. | 1 ⚠️ | Chapter 4 |
-| `pretrends` finds the slope by a root search with tolerance 1.2e-4 on a quasi-Monte Carlo power. | 1 ⚠️ | Chapter 3 |
+| **Stata.** `did_multiplegt_stat, exact_match` fits the stayers' mean outcome change at each previous treatment level by a polynomial of degree up to 12 in that level; `regress` omits near-collinear powers and rounding decides which. Stata's own AS moves between 0.00594 and 0.00606 when the counties are renumbered (0.006119 with the exact means). With one dummy per level the command agrees with StatsPAI (`ex8_6_stat_cells`). | 1 ❌ | Chapter 8 |
+| Simulated on both sides: `sotable`'s sup-t critical value (1,000,000 draws each, Monte Carlo standard error 0.0015): 2.6071 and 2.6038, exact value 2.6072. | 1 ⚠️ | Chapter 6 |
+| Synthetic DID meets exact ties between control subclasses with identical patents up to 1918, and rounding decides which one gets the weight; Stata's ATT moves from .30194 to .30171 when the subclasses are renumbered. The part that is determined agrees (`ex4_4_sdid_twins`). | 1 ⚠️ | Chapter 4 |
 
 🎲 marks the sup-t p-values (Chapters 3 and 6) and the Rambachan–Roth
 interval (Chapter 4), which both programs find by simulation or on a grid.
@@ -90,11 +88,11 @@ by the topic they illustrate.
 
 | Ch. | Application and topic | Notebook | Stata | Parity |
 |---:|---|---|---|:-:|
-| 3 | [Moser–Voena (2012): classical design — TWFE, event study, pre-trend tests, BJS, pre-test power, variance of effects](ch03_moser_voena_classical.py) | [ipynb](notebooks/ch03_moser_voena_classical.ipynb) | [do](stata/ch03.do) | 19 ✅ · 1 ⚠️ · 1 🎲 |
-| 4 | [Moser–Voena (2012): relaxing parallel trends — controls, `trends_nonparam`, IFE, SC, SDID, HonestDiD](ch04_moser_voena_relaxing_pt.py) | [ipynb](notebooks/ch04_moser_voena_relaxing_pt.ipynb) | [do](stata/ch04.do) | 13 ✅ · 1 ⚠️ · 2 🎲 |
+| 3 | [Moser–Voena (2012): classical design — TWFE, event study, pre-trend tests, BJS, pre-test power, variance of effects](ch03_moser_voena_classical.py) | [ipynb](notebooks/ch03_moser_voena_classical.ipynb) | [do](stata/ch03.do) | 20 ✅ · 1 🎲 |
+| 4 | [Moser–Voena (2012): relaxing parallel trends — controls, `trends_nonparam`, IFE, SC, SDID, HonestDiD](ch04_moser_voena_relaxing_pt.py) | [ipynb](notebooks/ch04_moser_voena_relaxing_pt.ipynb) | [do](stata/ch04.do) | 14 ✅ · 1 ⚠️ · 2 🎲 |
 | 5 | [Gentzkow et al. (2011): TWFE and FD regressions with a non-binary treatment and their weights](ch05_gentzkow_twfe_weights.py) | [ipynb](notebooks/ch05_gentzkow_twfe_weights.ipynb) | [do](stata/ch05.do) | 7/7 ✅ |
-| 6 | [Wolfers (2006): binary staggered design — TWFE weights, Sun–Abraham, CS, dCDH, BJS](ch06_wolfers_staggered.py) | [ipynb](notebooks/ch06_wolfers_staggered.ipynb) | [do](stata/ch06.do) | 13 ✅ · 2 ⚠️ · 1 🎲 |
-| 8 | [Gentzkow et al. (2011): general designs — distributed lags, dCDH (normalized, by path), AS/WAS, binarizing](ch08_gentzkow_general_designs.py) | [ipynb](notebooks/ch08_gentzkow_general_designs.ipynb) | [do](stata/ch08.do) | 18 ✅ · 1 ❌ |
+| 6 | [Wolfers (2006): binary staggered design — TWFE weights, Sun–Abraham, CS, dCDH, BJS](ch06_wolfers_staggered.py) | [ipynb](notebooks/ch06_wolfers_staggered.ipynb) | [do](stata/ch06.do) | 14 ✅ · 1 ⚠️ · 1 🎲 |
+| 8 | [Gentzkow et al. (2011): general designs — distributed lags, dCDH (normalized, by path), AS/WAS, binarizing](ch08_gentzkow_general_designs.py) | [ipynb](notebooks/ch08_gentzkow_general_designs.ipynb) | [do](stata/ch08.do) | 19 ✅ · 1 ❌ |
 | 9 | [Pierce–Schott (2016): heterogeneous adoption — HC2/Bell–McCaffrey, fdTR weights, DID-RD (`did_had`)](ch09_pierce_schott_had.py) | [ipynb](notebooks/ch09_pierce_schott_had.ipynb) | [do](stata/ch09.do) | 14/14 ✅ |
 
 Not compared, and why:

@@ -394,10 +394,11 @@ print(sdids)
 # %%
 PARITY_NOTES = {
     "ex4_2_dcdh_weights": "the weights of the four last treated cells are zero in exact arithmetic (their "
-                          "residual from the unit and year effects is zero); Stata returns 1e-16 and StatsPAI "
-                          "its own rounding noise; the other seven weights agree to float precision",
+                          "residual from the unit and year effects is zero), so their differences are "
+                          "measured on the scale of the first weight",
     "ex4_5_synth_w": "the predictors are the 19 pre-treatment outcomes themselves, so the donor weights are "
                      "judged by the pre-treatment RMSPE (ex4_5_synth_rmspe); around the optimum it is so flat "
                      "that weights up to 0.013 apart give the same RMSPE",
 }
 PARITY_OBJECTIVE = {"ex4_5_synth_w": "ex4_5_synth_rmspe"}
+PARITY_ZERO = {"ex4_2_dcdh_weights": {f"w{j}": "w1" for j in range(8, 12)}}

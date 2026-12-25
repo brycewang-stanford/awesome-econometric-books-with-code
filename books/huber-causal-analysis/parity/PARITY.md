@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**43 ✅ · 4 ⚠️ · 0 ❌ · 1 🎲**
+**47 ✅ · 0 ⚠️ · 0 ❌ · 1 🎲**
 
 ## ch03_experiments_regression
 
@@ -28,9 +28,9 @@ relative differences over the terms of the example (constant included).
 | `ex4_8` | Fit | 1 | 3.8e-09 | 2.1e-09 | 445 | ✅ |  |
 | `ex4_9` | Fit | 1 | 8.9e-10 | 2.9e-09 | 445 | ✅ |  |
 | `ex4_10` | Fit | 1 | 1.1e-09 | 4.4e-09 | 445 | ✅ |  |
-| `ex4_11` | Fit | 1 | 1.1e-09 | 4.8e-05 | 445 | ✅ |  |
-| `ex4_11_p` | scalar | 1 | 3.6e-04 |  |  | ⚠️ | The bootstrap SE (ex4_11) agrees to 5e-5; the p-value magnifies that difference. In 16 of the 999 resamples two controls lie within about 1e-9 of the same distance from a treated unit: sp.match counts them as tied (dtol=1e-8; R's Match, with tolerance 1e-5, does too), teffects nnmatch does not. With dtol=0 StatsPAI gives Stata's estimate in all 16. |
-| `ex4_12` | Fit | 1 | 8.5e-10 | 1.2e-03 |  | ⚠️ | Bootstrap SE: a few of the 999 shared resamples have a covariate that predicts treatment perfectly. Stata's probit drops that covariate and the units it predicts; StatsPAI (like R's glm in the book) keeps them with a large coefficient. The replicates of those resamples differ, the SE by < 0.2%. |
+| `ex4_11` | Fit | 1 | 1.1e-09 | 3.3e-10 | 445 | ✅ | sp.match is run with dtol=0 in the resamples, exact ties only, as teffects nnmatch. In 16 of the 999 resamples two controls lie within about 1e-9 of the same distance from a treated unit; the default dtol=1e-8 (R's Match: 1e-5) counts them as tied and moves the SE by 5e-5 |
+| `ex4_11_p` | scalar | 1 | 6.0e-09 |  |  | ✅ | sp.match is run with dtol=0 in the resamples, exact ties only, as teffects nnmatch. In 16 of the 999 resamples two controls lie within about 1e-9 of the same distance from a treated unit; the default dtol=1e-8 (R's Match: 1e-5) counts them as tied and moves the SE by 5e-5 |
+| `ex4_12` | Fit | 1 | 8.5e-10 | 2.5e-07 |  | ✅ | sp.probit is run with perfect_prediction='keep' and the do-file's probit with asis: in 6 of the 999 shared resamples `ht` predicts smoking perfectly, and R's glm keeps it. By default both programs omit `ht`; the SE is then 114.28926 in Stata |
 | `ex4_13` | EconometricResults | 2 | 1.8e-07 | 7.1e-08 | 189 | ✅ |  |
 | `ex4_13_exact` | EconometricResults | 2 | 7.2e-08 | 1.4e-07 | 189 | ✅ |  |
 | `ex4_14` | scalar | 1 | 8.5e-10 |  |  | ✅ |  |
@@ -40,8 +40,8 @@ relative differences over the terms of the example (constant included).
 | `ex4_16_bal` | Fit | 5 | 3.4e-08 | 0 |  | ✅ |  |
 | `ex4_17` | Fit | 1 | 0 | 1.6e-16 | 189 | ✅ |  |
 | `ex4_17_cs` | Fit | 1 | 0 | 1.6e-16 | 186 | ✅ |  |
-| `ex4_18` | Fit | 1 | 1.6e-07 | 2.0e-04 |  | ⚠️ | Bootstrap SE: a few of the 999 shared resamples have a covariate that predicts treatment perfectly. Stata's probit drops that covariate and the units it predicts; StatsPAI (like R's glm in the book) keeps them with a large coefficient. The replicates of those resamples differ, the SE by < 0.2%. |
-| `ex4_19` | Fit | 1 | 6.1e-08 | 1.6e-03 |  | ⚠️ | Bootstrap SE: a few of the 999 shared resamples have a covariate that predicts treatment perfectly. Stata's probit drops that covariate and the units it predicts; StatsPAI (like R's glm in the book) keeps them with a large coefficient. The replicates of those resamples differ, the SE by < 0.2%. |
+| `ex4_18` | Fit | 1 | 1.6e-07 | 4.5e-06 |  | ✅ | as ex4_12 |
+| `ex4_19` | Fit | 1 | 6.1e-08 | 1.2e-06 |  | ✅ | as ex4_12 |
 | `ex4_19_ntrimmed` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex4_21` | Fit | 19 | 5.4e-07 | 0 |  | ✅ |  |
 

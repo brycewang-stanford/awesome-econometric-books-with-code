@@ -43,7 +43,7 @@ relative differences over the terms of the example (constant included).
 | `ex3_2_means` | Fit | 32 | 6.2e-08 | 0 |  | ✅ |  |
 | `ex3_3_logit` | EconometricResults | 15 | 1.4e-07 | 3.8e-08 | 4642 | ✅ |  |
 | `ex3_3_matched` | Fit | 4 | 1.4e-16 | 0 |  | ✅ |  |
-| `ex3_4_support` | Fit | 7 | 1.2e-03 | 0 |  | ⚠️ | kept and kept_t differ by one treated birth, the one at the treated minimum of the score: the book stores the minimum in a macro (local min_treat = r(min)), which keeps it to 15 significant digits (.0247430689632893), above the float score itself, so pscore >= `cs_min' excludes that birth in Stata. The minima and maxima are equal. |
+| `ex3_4_support` | Fit | 7 | 9.6e-08 | 0 |  | ✅ | the do-file keeps the limits of the common support in scalars. The author's macros hold 15 significant digits (local min_treat = r(min), .0247430689632893), above the float score itself, so `pscore >= cs_min` drops the treated birth at the minimum: 4589 births kept, 863 of them treated, instead of 4590 and 864. |
 | `ex3_4_trim` | Fit | 5 | 9.9e-15 | 0 |  | ✅ |  |
 | `ex3_5_ttest_before` | Fit | 28 | 2.1e-12 | 0 |  | ✅ |  |
 | `ex3_5_ttest_after` | Fit | 28 | 3.6e-14 | 0 |  | ✅ |  |
@@ -73,7 +73,7 @@ relative differences over the terms of the example (constant included).
 | `ex4_2_bacon_y1` | Fit | 9 | 2.9e-15 | 0 |  | ✅ |  |
 | `ex4_2_bacon_y2` | Fit | 9 | 7.9e-15 | 0 |  | ✅ |  |
 | `ex4_2_dcdh` | Fit | 2 | 7.2e-16 | 0 |  | ✅ |  |
-| `ex4_2_dcdh_weights` | Fit | 11 | 1.5e-04 | 0 |  | ⚠️ | the weights of the four last treated cells are zero in exact arithmetic (their residual from the unit and year effects is zero); Stata returns 1e-16 and StatsPAI its own rounding noise; the other seven weights agree to float precision |
+| `ex4_2_dcdh_weights` | Fit | 11 | 1.1e-15 | 0 |  | ✅ | the weights of the four last treated cells are zero in exact arithmetic (their residual from the unit and year effects is zero), so their differences are measured on the scale of the first weight |
 | `ex4_3_es` | EconometricResults | 51 | 1.1e-11 | 1.2e-13 | 1617 | ✅ |  |
 | `ex4_3_iw_manual` | Fit | 49 | 2.5e-10 | 0 |  | ✅ |  |
 | `ex4_3_sa` | Fit | 48 | 1.1e-10 | 1.9e-13 |  | ✅ |  |

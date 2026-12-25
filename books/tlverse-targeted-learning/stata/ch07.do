@@ -30,7 +30,8 @@ forvalues k = 1/7 {
     quietly logit A`k' `names'
     quietly predict double g`k', pr
     * Arm 5: delta_momage = 0 predicts A5 = 0 perfectly; Stata drops those 18 rows
-    * from the logit and leaves g missing. R's glm (and sp.logit) keep them with a
+    * from the logit and leaves g missing. R's glm (and sp.logit with
+    * perfect_prediction="keep") keep them with a
     * fitted g near 0, which the TMLE bounds to 0.025: do the same.
     replace g`k' = 0 if missing(g`k')
     tmle_ate whz A`k' qobs q`k' g`k', ey1 gen(ic`k')

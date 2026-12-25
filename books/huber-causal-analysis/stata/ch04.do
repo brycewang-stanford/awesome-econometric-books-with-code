@@ -9,6 +9,9 @@
 *   - example 13 runs the weighted regression with HC3 standard errors (R's
 *     vcovHC), example 17 matches on the score with all ties kept (Matching::Match,
 *     teffects nnmatch) rather than with psmatch2;
+*   - the probit of the bootstrap resamples keeps a covariate that predicts
+*     treatment perfectly (option asis), as R's glm does: by default Stata drops
+*     it and the units it predicts;
 *   - the propensity scores are stored as doubles (predict double): rounded to
 *     floats, they change the nearest neighbours in 69 of the 999 resamples of
 *     example 11.
@@ -87,7 +90,7 @@ program define ipwtrim, rclass
     * dropped, normalized inverse probability weights
     syntax varname, trim(real) x(varlist)
     tempvar ps
-    quietly probit D `x'
+    quietly probit D `x', asis
     quietly predict double `ps', pr
     quietly summarize `varlist' [aw = D/`ps'] if inrange(`ps', `trim', 1-`trim'), meanonly
     local mu1 = r(mean)

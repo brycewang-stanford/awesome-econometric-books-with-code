@@ -276,13 +276,18 @@ pnum ex3_3_matched n_treated `nt' n_control `nc' bweight_t `bt' bweight_c `bc'
 
 quietly summarize pscore if mbsmoke_num == 1
 local min_treat = r(min)
+scalar lo1 = r(min)
 local max_treat = r(max)
+scalar hi1 = r(max)
 quietly summarize pscore if mbsmoke_num == 0
 local min_control = r(min)
+scalar lo0 = r(min)
 local max_control = r(max)
-local cs_min = max(`min_treat', `min_control')
-local cs_max = min(`max_treat', `max_control')
-gen in_support = pscore>=`cs_min' & pscore<=`cs_max'
+scalar hi0 = r(max)
+* The author keeps the limits in macros. A macro holds 15 significant digits, so
+* the treated minimum comes back above the score it was taken from, and that birth
+* leaves the common support. Scalars hold the numbers exactly.
+gen in_support = pscore>=max(lo1, lo0) & pscore<=min(hi1, hi0)
 count if in_support
 local k1 = r(N)
 count if mbsmoke_num == 1 & in_support

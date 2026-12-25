@@ -23,8 +23,11 @@ ddml init partial, foldvar(fold)
 ddml E[Y|X]: reg sales temp weekday cost
 ddml E[D|X]: reg price temp weekday cost
 ddml crossfit
-ddml estimate, robust
-file write pfile "ex22_5,price," %21.0g (_b[price]) "," %21.0g (_se[price]) _n
+* ddml adds a constant to the final regression and the HC1 factor n/(n-2) to its
+* variance: by default the standard error is .1475643. Here the regression has no
+* constant, and the factor n/(n-1) is taken out, as in Python's DoubleML.
+ddml estimate, robust noconstant
+file write pfile "ex22_5,price," %21.0g (_b[price]) "," %21.0g (_se[price]*sqrt((e(N) - 1)/e(N))) _n
 
 * the same residuals by hand
 gen double sales_hat = .

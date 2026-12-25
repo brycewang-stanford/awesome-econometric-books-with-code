@@ -25,7 +25,7 @@ merge 1:1 row using `split', nogenerate
 capture program drop fitstats
 program define fitstats
     * fitstats <id>: R2, adjusted R2, MSE, adjusted MSE, number of coefficients
-    local k = e(df_m) + 1
+    local k = e(N) - e(df_r)
     pnum `1' r2 e(r2) r2_adj e(r2_a) mse e(rss)/e(N) mse_adj e(rss)/e(df_r) p `k'
 end
 capture program drop testfit

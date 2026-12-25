@@ -11,18 +11,17 @@ that computes an estimate, a test or a number is redone with
 against Stata 18, one number at a time: Part I (chapters 1–16), Part II
 (chapters 17–25) and the five appendix notebooks, numbered 26–30 here.
 
-**Parity with Stata (StatsPAI 1.63.0): 203 of 204 results identical, 1 within 1e-2.** Compared: coefficients, standard errors
+**Parity with Stata (StatsPAI 1.63.0): 204 of 204 results identical.** Compared: coefficients, standard errors
 and N of every regression, t-tests and means, IV and LATE estimates,
 matching, IPW and doubly robust estimators, fixed effects, synthetic
 control weights and gaps, RD fits, DiD and SDID estimates and weights,
 cross-fitted DML, and the cumulative effect and gain curves of the
 heterogeneity chapters. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
-The difference is not a wrong number in StatsPAI:
-
-| Cause | ⚠️ / ❌ | Where |
-|---|:-:|---|
-| `sp.dml` regresses residual on residual without an intercept (HC0), `ddml` with one (HC1): 1e-4 | 1 ⚠️ | Chapter 22 |
+One reference is not the command's default: `sp.dml` (like Python's `DoubleML`)
+regresses residual on residual without an intercept and reports the HC0 standard
+error, so `ex22_5` (Chapter 22) is compared with `ddml estimate, robust noconstant`
+without the factor n/(n − 1). `ddml`'s default gives a standard error 1.1e-4 larger.
 
 ## Run it
 
@@ -70,7 +69,7 @@ in [`original/`](original/).
 | 19 | [Evaluating causal models (sensitivity bands, cumulative curves)](ch19_evaluating_causal_models.py) | [ipynb](notebooks/ch19_evaluating_causal_models.ipynb) | [do](stata/ch19.do) | 6/6 ✅ |
 | 20 | [Plug-and-play estimators (transformed outcome)](ch20_plug_and_play_estimators.py) | [ipynb](notebooks/ch20_plug_and_play_estimators.ipynb) | [do](stata/ch20.do) | 12/12 ✅ |
 | 21 | [Meta learners (S, T, X)](ch21_meta_learners.py) | [ipynb](notebooks/ch21_meta_learners.ipynb) | [do](stata/ch21.do) | 8/8 ✅ |
-| 22 | [Debiased/orthogonal machine learning](ch22_debiased_orthogonal_ml.py) | [ipynb](notebooks/ch22_debiased_orthogonal_ml.ipynb) | [do](stata/ch22.do) | 8 ✅ · 1 ⚠️ |
+| 22 | [Debiased/orthogonal machine learning](ch22_debiased_orthogonal_ml.py) | [ipynb](notebooks/ch22_debiased_orthogonal_ml.ipynb) | [do](stata/ch22.do) | 9 ✅ |
 | 23 | [Effect heterogeneity and nonlinearity](ch23_effect_heterogeneity_nonlinearity.py) | [ipynb](notebooks/ch23_effect_heterogeneity_nonlinearity.ipynb) | [do](stata/ch23.do) | 20/20 ✅ |
 | 24 | [The difference-in-differences saga (staggered adoption)](ch24_diff_in_diff_saga.py) | [ipynb](notebooks/ch24_diff_in_diff_saga.ipynb) | [do](stata/ch24.do) | 9/9 ✅ |
 | 25 | [Synthetic difference-in-differences](ch25_synthetic_diff_in_diff.py) | [ipynb](notebooks/ch25_synthetic_diff_in_diff.ipynb) | [do](stata/ch25.do) | 8/8 ✅ |

@@ -10,7 +10,7 @@ release. Here each chapter's examples are redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against the author's Stata code, run in Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 197 of 229 results match exactly (✅), 3 ⚠️, 4 with the same optimum (🎯), 25 Monte Carlo 🎲, none differ.** Every one that does not match has a note in the report. In the regressions on 420 nearly collinear controls (Chapter 9) the coefficient depends on which columns are dropped; `collinear="stata"` drops the 105 that Stata drops. The 🎯 have no unique solution, and both programs reach the same objective: synthetic-control weights around a flat optimum (Chapter 4) and quantile regressions (Chapter 8). The ⚠️ are rounding at a stored macro, weights that are zero in exact arithmetic and one non-unique quantile. Compared: coefficients, standard
+**Parity with Stata (StatsPAI 1.63.0): 199 of 229 results match exactly (✅), 1 ⚠️, 4 with the same optimum (🎯), 25 Monte Carlo 🎲, none differ.** Every one that does not match has a note in the report. In the regressions on 420 nearly collinear controls (Chapter 9) the coefficient depends on which columns are dropped; `collinear="stata"` drops the 105 that Stata drops. The 🎯 have no unique solution, and both programs reach the same objective: synthetic-control weights around a flat optimum (Chapter 4) and quantile regressions (Chapter 8). The ⚠️ is a quantile that is not unique (Chapter 8). Compared: coefficients, standard
 errors and N of every regression; matching estimates, balance tables and
 trimming rules; permutation and bootstrap p-values; event-study
 coefficients of five estimators; synthetic-control weights; RD point
@@ -57,8 +57,8 @@ within three Monte Carlo standard errors (🎲).
 | Ch. | Topic | Results | Notebook | Stata | Parity |
 |---:|---|---|---|---|:-:|
 | 2 | [Experiments](ch02_experiments.py) | balance, regression ATEs, randomisation inference, bootstrap | [ipynb](notebooks/ch02_experiments.ipynb) | [do](stata/ch02.do) | 10 ✅ · 2 🎲 |
-| 3 | [Matching and weighting](ch03_matching.py) | propensity scores, common support, IPW, `teffects` matching | [ipynb](notebooks/ch03_matching.ipynb) | [do](stata/ch03.do) | 30 ✅ · 1 ⚠️ |
-| 4 | [Difference-in-differences](ch04_difference_in_differences.py) | wild and pairs bootstrap, Bacon and dCDH decompositions, five event-study estimators, synthetic control, SDID | [ipynb](notebooks/ch04_difference_in_differences.ipynb) | [do](stata/ch04.do) | 17 ✅ · 1 ⚠️ · 1 🎯 · 1 🎲 |
+| 3 | [Matching and weighting](ch03_matching.py) | propensity scores, common support, IPW, `teffects` matching | [ipynb](notebooks/ch03_matching.ipynb) | [do](stata/ch03.do) | 31 ✅ |
+| 4 | [Difference-in-differences](ch04_difference_in_differences.py) | wild and pairs bootstrap, Bacon and dCDH decompositions, five event-study estimators, synthetic control, SDID | [ipynb](notebooks/ch04_difference_in_differences.ipynb) | [do](stata/ch04.do) | 18 ✅ · 1 🎯 · 1 🎲 |
 | 5 | [Instrumental variables](ch05_instrumental_variables.py) | 2SLS, first stages, twin-birth instruments | [ipynb](notebooks/ch05_instrumental_variables.ipynb) | [do](stata/ch05.do) | 32 ✅ |
 | 6 | [Regression discontinuity](ch06_regression_discontinuity.py) | kernels, `lpoly` (rule-of-thumb and fixed bandwidths), `rdrobust`, `rddensity`, bandwidth choices | [ipynb](notebooks/ch06_regression_discontinuity.ipynb) | [do](stata/ch06.do) | 41 ✅ |
 | 7 | [Multiple hypothesis testing](ch07_multiple_hypothesis_testing.py) | power, Bonferroni/Holm, Romano–Wolf, Anderson/PCA/sum indices, rejection-rate simulations | [ipynb](notebooks/ch07_multiple_hypothesis_testing.ipynb) | [do](stata/ch07.do) | 20 ✅ · 22 🎲 |

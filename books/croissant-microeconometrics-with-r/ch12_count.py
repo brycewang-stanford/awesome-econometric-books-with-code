@@ -139,7 +139,8 @@ sec12_3_disp.params
 
 # %%
 tr["pos"] = (tr.trips > 0).astype(float)
-zero_part = sp.cloglog("pos ~ " + " + ".join(xt), data=tr)
+# perfect_prediction="keep" is Stata's `asis`: the default leaves out the 302 households with workschl > 0
+zero_part = sp.cloglog("pos ~ " + " + ".join(xt), data=tr, perfect_prediction="keep")
 # every household with a worker or student (workschl > 0) makes a trip: workschl's
 # coefficient diverges in both zero parts (and in the inflation part of zip/zinb), so
 # it is left out of the comparison (Stata's cloglog and zip are run with `asis`)

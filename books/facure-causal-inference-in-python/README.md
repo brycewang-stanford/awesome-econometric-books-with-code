@@ -12,7 +12,7 @@ estimate, a test or a number (1–11) is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 150 of 151 results identical, 1 within 1e-2.**
+**Parity with Stata (StatsPAI 1.63.0): 151 of 151 results identical (one of them with R's `did` instead of Stata).**
 Compared:
 - coefficients, standard errors and N of every regression;
 - t-tests, confidence intervals and power;
@@ -26,11 +26,11 @@ Compared:
 
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
-The one difference is not a wrong number in StatsPAI:
-
-| Cause | ⚠️ / ❌ | Where |
-|---|:-:|---|
-| `csdid`'s `estat simple` leaves out ATT(g, t) cells that are exactly 0 (`b[k]!=0` in its Mata code). Downloads are counts, so one post-treatment cell is 0. All 273 cells agree, and without that cell the average is csdid's 2.1117. | 1 ⚠️ | Chapter 8 |
+`ex8_23` (Chapter 8), the simple average of the ATT(g, t), is compared with R's
+`did::aggte` ([`r/ch08.R`](r/ch08.R)). `csdid`'s `estat simple` leaves out cells that
+are exactly 0 (`b[k]!=0` in its Mata code). Downloads are counts, so one
+post-treatment cell is 0: `csdid` reports 2.1117, R and StatsPAI 2.0941. All 273 cells
+agree with `csdid`.
 
 ## Run it
 
@@ -64,7 +64,7 @@ book's own notebooks (code only) are in [`original/`](original/).
 | 5 | [Propensity score (matching, IPW, doubly robust, continuous treatment)](ch05_propensity_score.py) | [ipynb](notebooks/ch05_propensity_score.ipynb) | [do](stata/ch05.do) | 21/21 ✅ |
 | 6 | [Effect heterogeneity (CATE regression, gain curves)](ch06_effect_heterogeneity.py) | [ipynb](notebooks/ch06_effect_heterogeneity.ipynb) | [do](stata/ch06.do) | 11/11 ✅ |
 | 7 | [Meta-learners (T, X, S, R / Double ML)](ch07_meta_learners.py) | [ipynb](notebooks/ch07_meta_learners.ipynb) | [do](stata/ch07.do) | 21/21 ✅ |
-| 8 | [Difference-in-differences (TWFE, DR, staggered adoption)](ch08_difference_in_differences.py) | [ipynb](notebooks/ch08_difference_in_differences.ipynb) | [do](stata/ch08.do) | 22 ✅ · 1 ⚠️ |
+| 8 | [Difference-in-differences (TWFE, DR, staggered adoption)](ch08_difference_in_differences.py) | [ipynb](notebooks/ch08_difference_in_differences.ipynb) | [do](stata/ch08.do) | 23 ✅ |
 | 9 | [Synthetic control (debiased SC, synthetic DiD)](ch09_synthetic_control.py) | [ipynb](notebooks/ch09_synthetic_control.ipynb) | [do](stata/ch09.do) | 8/8 ✅ |
 | 10 | [Geo and switchback experiments](ch10_geo_switchback.py) | [ipynb](notebooks/ch10_geo_switchback.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Non-compliance and instruments (LATE, 2SLS, RDD as IV)](ch11_noncompliance_iv.py) | [ipynb](notebooks/ch11_noncompliance_iv.ipynb) | [do](stata/ch11.do) | 13/13 ✅ |
@@ -145,6 +145,6 @@ Not compared, and why:
 | fklearn gain curves | `sp.cate_gain_curve(normalize=False)` | `gaincurve.ado` | NumPy rounding of the step sizes, `pd.qcut` bins |
 | `cross_val_predict` + `sm.OLS` | `sp.dml(model_y=, model_d=, fold_indices=)` | `regress, noconstant vce(robust)` | HC0 = robust × √((N−1)/N) |
 | `smf.ols(cov_type="cluster")` | `sp.regress(cluster=)`; `sp.feols("y ~ x \| city + date", vcov={"CL1": "city"})` | `regress, vce(cluster)`; `reghdfe` | |
-| (not in the book) | `sp.callaway_santanna(parity="stata")` | `csdid` + `estat simple` | see the ⚠️ above |
+| (not in the book) | `sp.callaway_santanna(parity="stata")` | `csdid` + `estat simple` | see the note above |
 | cvxpy SC | `sp.synth(special_predictors=..., v_method="equal", standardize_predictors=False)` | `synth ..., customV()` | |
 | `IV2SLS` | `sp.ivreg("y ~ (d ~ z) + x")` | `ivregress 2sls ..., small` | StatsPAI lists the endogenous regressor last |

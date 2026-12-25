@@ -35,7 +35,7 @@ import pandas as pd
 import patsy
 import statspai as sp
 from cml_data import read, save
-from cmfit import RLasso, est, ls_rankdef, scalars
+from cmfit import RLasso, est, scalars
 
 
 def quantile7(x, q):
@@ -198,8 +198,11 @@ print(sec6_3_balance.params.to_dict())
 # %% [markdown]
 # CL, CRA (additive) and IRA (interactive, controls demeaned) with HC0
 # standard errors; the IRA standard error adds the variance of the fitted
-# heterogeneity term, as in the notebook. The full (rank-deficient) designs
-# go to Stata column for column.
+# heterogeneity term, as in the notebook. The designs are rank deficient, with
+# columns that are only nearly collinear, so the interactive estimate depends on
+# which of them are dropped; `collinear="stata"` drops the ones that Stata's
+# `regress` drops. (The notebook's statsmodels fit keeps singular values at
+# rounding level and returns −1.1e7 for the interactive design.)
 
 # %%
 Xc = patsy.dmatrix("0 + " + covs, data=penn, return_type="dataframe")
@@ -214,14 +217,13 @@ save(penn_design, "ch06_penn")
 
 yv = penn["ly"].to_numpy()
 T4 = penn["T4"].to_numpy()
-one = np.ones((len(yv), 1))
 sec6_3_cl = sp.regress("ly ~ T4", data=penn, robust="hc0")
-b, se = ls_rankdef(yv, np.column_stack([one, T4, Xcra]))
-sec6_3_cra = est(b[1], se[1])
-Xi = np.column_stack([one, T4, Xd, inter])
-b, se = ls_rankdef(yv, Xi)
-cate = inter.to_numpy() @ b[2 + Xd.shape[1]:]
-sec6_3_ira = est(b[1], np.sqrt(se[1] ** 2 + np.var(cate) / len(yv)))
+f = sp.regress("ly ~ bonus + " + " + ".join(Xcra), data=penn_design, robust="hc0", collinear="stata")
+sec6_3_cra = est(f.params["bonus"], f.std_errors["bonus"])
+f = sp.regress("ly ~ bonus + " + " + ".join([*Xd, *inter]), data=penn_design, robust="hc0", collinear="stata")
+kept = [t for t in inter if t in f.params.index]
+cate = inter[kept].to_numpy() @ f.params[kept].to_numpy()
+sec6_3_ira = est(f.params["bonus"], np.sqrt(f.std_errors["bonus"] ** 2 + np.var(cate) / len(yv)))
 pd.DataFrame({k: [v.params.iloc[-1] if k == "CL" else v.params["b"], v.std_errors.iloc[-1] if k == "CL" else v.std_errors["b"]]
               for k, v in [("CL", sec6_3_cl), ("CRA", sec6_3_cra), ("IRA", sec6_3_ira)]}, index=["estimate", "se"])
 
@@ -260,10 +262,9 @@ print(sec6_3_cra_lasso.params["b"], sec6_3_ira_lasso.params["b"])
 
 # %%
 PARITY_NOTES = {
-    "sec6_3_cra": "The 119-column interaction design is rank deficient with nearly collinear columns: "
-                  "numpy's rank tolerance and Stata's regress drop different columns, which moves the "
-                  "standard error in the fifth digit. Not a StatsPAI problem (least squares by pinv here).",
-    "sec6_3_ira": "As sec6_3_cra, for the interactive design (242 columns, rank 203): estimate -0.07522 "
-                  "against Stata's -0.07510 (0.16%). The notebook's statsmodels fit (pinv with "
-                  "rcond 1e-15) keeps near-zero singular values and returns -1.1e7 here.",
+    "sec6_3_cra": "119-column design, rank deficient with nearly collinear columns: sp.regress is run with "
+                  "collinear='stata', the rule by which regress omits columns. The do-file takes HC0 "
+                  "standard errors from regress, vce(robust) by removing its factor n/e(df_r)",
+    "sec6_3_ira": "as sec6_3_cra (242 columns, rank 203). sp.regress's default rule for collinear columns "
+                  "(R's lm) gives -0.07550, numpy's pinv -0.07522, regress and collinear='stata' -0.07510",
 }

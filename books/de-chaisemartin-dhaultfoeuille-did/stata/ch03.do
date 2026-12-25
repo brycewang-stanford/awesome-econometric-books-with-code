@@ -72,7 +72,31 @@ pvars ex3_5_es_allyears reltimeplus1 reltimeplus2 reltimeplus3 reltimeplus4 relt
 reghdfe patents reltimeminus* reltimeplus*, absorb(treatmentgroup year) cluster(subclass)
 pvars ex3_6_es reltimeminus1 reltimeminus2 reltimeminus3 reltimeminus4 reltimeminus5 reltimeminus6
 pretrends power 0.5, numpre(6)
-psc ex3_6_slope r(slope)
+* pretrends stops its root search at a tolerance of 1.2e-4: r(slope) is .0098335,
+* where the power is .50043. The search goes on here from r(slope), with the same
+* pre-test (|t| > 1.96) and the normal probability by quadrature.
+scalar slope0 = r(slope)
+mata:
+V  = st_matrix("e(V)")[1..6, 1..6]
+se = sqrt(diagonal(V))'
+real scalar pretest_power(real scalar slope, real rowvector se, real matrix V)
+{
+    return(1 - mvnormalcvqp(-1.96 * se, 1.96 * se, slope * (-6, -5, -4, -3, -2, -1), vech(V)', 800))
+}
+a = st_numscalar("slope0")
+b = .99 * a
+fa = pretest_power(a, se, V) - .5
+fb = pretest_power(b, se, V) - .5
+while (abs(b - a) > 1e-12) {
+    c = b - fb * (b - a) / (fb - fa)
+    a = b
+    fa = fb
+    b = c
+    fb = pretest_power(b, se, V) - .5
+}
+st_numscalar("slope", b)
+end
+psc ex3_6_slope slope
 
 *** 7) The variance of the effect of having been exposed to treatment for 14 years
 sdtest diffpatentswrt1918 if year==1932, by(treatmentgroup)

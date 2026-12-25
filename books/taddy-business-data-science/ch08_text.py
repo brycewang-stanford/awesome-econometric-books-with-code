@@ -148,13 +148,10 @@ plt.ylabel("mean squared error")
 plt.show()
 
 # %%
+PARITY_REF = {"sec8_2_words": "r"}
 PARITY_NOTES = {
-    "sec8_2_words": "The penalties are identical; the CV error differs by 4.5e-4 (and the "
-                    "out-of-sample R2 built from it). In folds 2-4 some bigram columns are "
-                    "linearly dependent on others within the training set: Stata's lasso drops "
-                    "them first (fold 3: t295, t380, t1472, t1489, t1804, t2512), sp.glmnet keeps "
-                    "every column, as R's glmnet does. Without those six columns StatsPAI's fold-3 "
-                    "fit equals Stata's (826 non-zero coefficients, largest difference 2.3e-7, "
-                    "held-out MSE 1.0881464 in both); with them it is 1.0860462. Folds 1 and 5 "
-                    "agree to 4e-10. Not a StatsPAI error.",
+    "sec8_2_words": "the reference is R's glmnet, the book's engine (r/ch08.R), at the same penalties and "
+                    "folds. In folds 2-4 some bigram columns are linearly dependent within the training "
+                    "set: Stata's lasso drops them first, glmnet and sp.glmnet keep every column. Stata's "
+                    "cvm_min is 1.126027 (glmnet 1.125524) and its out-of-sample R2 0.382710",
 }

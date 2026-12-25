@@ -337,6 +337,7 @@ print("zero cells:", (cells["att"] == 0).sum(),
       " average without them:", np.average(cells.query("att != 0")["att"], weights=cells.query("att != 0")["w"]))
 
 PARITY_NOTES = {
-    "ex8_23": "csdid `estat simple` drops ATT(g,t) cells that are exactly 0 (b[k]!=0 in csdid_simple); "
-              "one post cell is 0 here. All 273 cells agree; without the zero cell the average is csdid's 2.1117.",
+    "ex8_23": "csdid `estat simple` drops ATT(g,t) cells that are exactly 0 (b[k]!=0 in csdid_simple), and one "
+              "post cell is 0 here: it reports 2.1117. All 273 cells agree with csdid",
 }
+PARITY_REF = {"ex8_23": "r"}  # did::aggte, r/ch08.R

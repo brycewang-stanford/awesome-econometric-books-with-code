@@ -48,5 +48,12 @@ synth y `preds', trunit(1) trperiod(31) customV(`v')
 matrix S = e(Y_synthetic)
 matrix R = e(RMSPE)
 pnum sec10_3_sc pre_rmse R[1,1] t31 S[31,1] t32 S[32,1] t33 S[33,1] t34 S[34,1] t35 S[35,1]
+* synth rounds the donor weights to three decimals before it forms the
+* synthetic outcomes. The same command without that rounding (synth_exact.do):
+do synth_exact.do
+synth y `preds', trunit(1) trperiod(31) customV(`v')
+matrix S = e(Y_synthetic)
+matrix R = e(RMSPE)
+pnum sec10_3_sc_exact pre_rmse R[1,1] t31 S[31,1] t32 S[32,1] t33 S[33,1] t34 S[34,1] t35 S[35,1]
 
 parity_close
