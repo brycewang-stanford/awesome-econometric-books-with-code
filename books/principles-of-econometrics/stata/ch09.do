@@ -115,7 +115,8 @@ pall ex9_15_nls
 prais inf du, corc twostep
 pex ex9_15_fgls
 psc ex9_15_fgls_rho e(rho)
-arima inf du, ar(1)
+* tsfine.ado: finished with difference steps small enough for a flat or kinked likelihood
+tsfine arima inf du, ar(1)
 pex ex9_15_ml_mean
 pex ex9_15_ml_ar, eq(ARMA)
 

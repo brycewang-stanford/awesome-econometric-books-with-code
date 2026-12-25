@@ -129,13 +129,8 @@ ax.plot(ht.htgarch.to_numpy(), lw=0.8)
 ax.set(title="Figure 14.7: conditional variance, GARCH(1,1)", xlabel="t")
 plt.show()
 
-_ll = ("ML on a flat likelihood: StatsPAI's maximum is at least as high as Stata's ({}), so the "
-       "difference in the 4th digit is Stata's arch stopping slightly short of the maximum")
-PARITY_NOTES = {
-    "ex14_2_noarch": _ll.format("-284.9024121182 vs -284.9024121199"),
-    "ex14_2_arch": _ll.format("-366.8990878884 vs -366.8990880429"),
-    "ex14_6": _ll.format("-736.0281346433 vs -736.0281367836"),
-    "ex14_7": _ll.format("-730.5539667277 vs -730.5539678729"),
-    "ex14_8": _ll.format("-724.6549193206 vs -724.6549208441"),
-    "ex14_8_ht": "the conditional variances of the ARCH(1), GARCH(1,1) and GARCH-in-mean fits above",
-}
+_ll = ("at its default tolerance Stata's arch stops slightly short of the maximum of this flat likelihood (by {} in "
+       "log likelihood). The do-file takes the last Newton steps from Stata's own estimates with smaller difference "
+       "steps (stata/tsfine.ado)")
+PARITY_NOTES = {"ex14_2_noarch": _ll.format("2e-9"), "ex14_2_arch": _ll.format("2e-7"), "ex14_6": _ll.format("2e-6"),
+                "ex14_7": _ll.format("1e-6"), "ex14_8": _ll.format("2e-6")}

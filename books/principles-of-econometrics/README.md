@@ -10,18 +10,20 @@ manual has code is re-estimated with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 1,040 of 1,049 results identical, 9 within 1e-2.** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.63.0): 1,048 of 1,049 results identical, 1 within 1e-2.** Compared: coefficients, standard errors,
 N, test statistics, `lincom`/`nlcom`/`margins` results, summary statistics,
 unit-root and cointegration statistics, VAR impulse responses and the
 summaries of the Monte Carlo experiments. Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
-None of the 9 is a wrong number in StatsPAI:
+The one ⚠️ is Example 6.14, an ill-conditioned RESET regression (ŷ ≈ 11, so ŷ²
+and ŷ³ are nearly collinear): the F statistic moves in the 3rd digit with the
+rounding of ŷ.
 
-| Cause | ⚠️ | Where |
-|---|:-:|---|
-| Stata's `arima` and `arch` stop slightly short of the maximum: StatsPAI's log likelihood is at least as high, and the estimates differ in the 4th–5th digit | 8 ⚠️ | Examples 9.15, 14.2, 14.6–14.8 |
-| An ill-conditioned RESET regression (ŷ ≈ 11, so ŷ² and ŷ³ are nearly collinear): the F statistic moves in the 3rd digit with the rounding of ŷ | 1 ⚠️ | Example 6.14 |
+In Examples 9.15, 14.2 and 14.4–14.8 Stata's `arima` and `arch` stop slightly
+short of the maximum at their default tolerance; the do-files take the last
+Newton steps from Stata's own estimates with smaller difference steps
+([`stata/tsfine.ado`](stata/tsfine.ado)).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -56,12 +58,12 @@ do-files in [`stata/`](stata/) read the same cache; they need `ivreg2`
 | 6 | [Further inference in the multiple regression model](ch06_further_inference.py) | 6.1–6.20 (F tests, restricted LS, model selection, RESET, collinearity, NLS) | [ipynb](notebooks/ch06_further_inference.ipynb) | [do](stata/ch06.do) | 79 ✅ · 1 ⚠️ |
 | 7 | [Using indicator variables](ch07_indicator_variables.py) | 7.1–7.13 (Chow test, LPM, STAR, DiD) | [ipynb](notebooks/ch07_indicator_variables.ipynb) | [do](stata/ch07.do) | 47/47 ✅ |
 | 8 | [Heteroskedasticity](ch08_heteroskedasticity.py) | 8.1–8.10 (with `hetregress`), Appendix 8E (Monte Carlo) | [ipynb](notebooks/ch08_heteroskedasticity.ipynb) | [do](stata/ch08.do) | 67/67 ✅ |
-| 9 | [Time-series data: stationary variables](ch09_time_series_stationary.py) | 9.2–9.17 (AR, ARDL, lag selection, HAC, NLS/FGLS/ML for AR(1) errors, multipliers) | [ipynb](notebooks/ch09_time_series_stationary.ipynb) | [do](stata/ch09.do) | 228 ✅ · 2 ⚠️ |
+| 9 | [Time-series data: stationary variables](ch09_time_series_stationary.py) | 9.2–9.17 (AR, ARDL, lag selection, HAC, NLS/FGLS/ML for AR(1) errors, multipliers) | [ipynb](notebooks/ch09_time_series_stationary.ipynb) | [do](stata/ch09.do) | 230/230 ✅ |
 | 10 | [Endogenous regressors and moment-based estimation](ch10_endogenous_regressors.py) | 10.1–10.8, appendix data, Appendix 10F (Monte Carlo) | [ipynb](notebooks/ch10_endogenous_regressors.ipynb) | [do](stata/ch10.do) | 55/55 ✅ |
 | 11 | [Simultaneous equations models](ch11_simultaneous_equations.py) | 11.1–11.5 (2SLS, `reg3`, LIML, Fuller), appendix Monte Carlo | [ipynb](notebooks/ch11_simultaneous_equations.ipynb) | [do](stata/ch11.do) | 61/61 ✅ |
 | 12 | [Time-series data: nonstationary variables](ch12_time_series_nonstationary.py) | 12.1–12.10 (ADF, DF-GLS, Phillips–Perron, Engle–Granger, ECM) | [ipynb](notebooks/ch12_time_series_nonstationary.ipynb) | [do](stata/ch12.do) | 48/48 ✅ |
 | 13 | [VEC and VAR models](ch13_var_vec.py) | 13.1–13.2 (ECM, VAR, `varlmar`, `varsoc`, IRF, FEVD) | [ipynb](notebooks/ch13_var_vec.ipynb) | [do](stata/ch13.do) | 157/157 ✅ |
-| 14 | [Time-varying volatility and ARCH models](ch14_arch_models.py) | 14.1–14.8 (ARCH, GARCH, T-GARCH, GARCH-in-mean) | [ipynb](notebooks/ch14_arch_models.ipynb) | [do](stata/ch14.do) | 9 ✅ · 6 ⚠️ |
+| 14 | [Time-varying volatility and ARCH models](ch14_arch_models.py) | 14.1–14.8 (ARCH, GARCH, T-GARCH, GARCH-in-mean) | [ipynb](notebooks/ch14_arch_models.ipynb) | [do](stata/ch14.do) | 15/15 ✅ |
 | 15 | [Panel data models](ch15_panel_data.py) | 15.1–15.13, 15.16 (FD, FE, LSDV, cluster SEs, RE, LM and Hausman tests, Mundlak, Hausman–Taylor) | [ipynb](notebooks/ch15_panel_data.ipynb) | [do](stata/ch15.do) | 43/43 ✅ |
 | 16 | [Qualitative and limited dependent variables](ch16_qualitative_limited_dv.py) | 16.2–16.17 (probit, logit, IV probit, mlogit, conditional logit, oprobit, Poisson, Tobit, Heckit), Appendix 16D | [ipynb](notebooks/ch16_qualitative_limited_dv.ipynb) | [do](stata/ch16.do) | 98/98 ✅ |
 

@@ -248,7 +248,6 @@ ax.plot(range(12), mult, marker="o")
 ax.set(xlabel="lag", ylabel="multiplier", title="Figure 9.10: delay multipliers of g on du")
 plt.show()
 
-_ml = ("ML: StatsPAI's maximum is slightly higher than Stata's (log likelihood -89.10748040 "
-       "against -89.10748114, both evaluated with the exact AR(1) likelihood): Stata's arima "
-       "stops a little short of the maximum")
+_ml = ("ML: at its default tolerance Stata's arima stops 7e-7 below the maximum in log likelihood. The do-file takes the "
+       "last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado)")
 PARITY_NOTES = {"ex9_15_ml_mean": _ml, "ex9_15_ml_ar": _ml}
