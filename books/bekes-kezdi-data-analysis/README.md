@@ -12,7 +12,7 @@ copied to [`original/`](original/)); where a case study has only R or Python
 code (most of Chapters 15–17), the do-file in [`stata/`](stata/) was written
 for this port.
 
-**Parity with Stata (StatsPAI 1.63.0): 395 of 396 results identical, 1 within 1e-2.** In Chapter 24's synthetic control the reference is not Stata's default run: `synth, nested` stops short of the optimum (pre-2010 RMSPE 0.0843), so the do-file restarts the search from its own V until it converges (0.0679, StatsPAI's solution). Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 396 results identical.** In Chapter 24's synthetic control the reference is not Stata's default run: `synth, nested` stops short of the optimum (pre-2010 RMSPE 0.0843), so the do-file restarts the search from its own V until it converges (0.0679, StatsPAI's solution). Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -58,7 +58,7 @@ a split differ from the book's.
 | 14 | [Model building for prediction (used cars, log price; Airbnb Hackney)](ch14_model_building_for_prediction.py) | [ipynb](notebooks/ch14_model_building_for_prediction.ipynb) | [do](stata/ch14.do) | 31/31 ✅ |
 | 15 | [Regression trees — linear benchmarks only (used cars)](ch15_regression_trees.py) | [ipynb](notebooks/ch15_regression_trees.ipynb) | [do](stata/ch15.do) | 6/6 ✅ |
 | 17 | [Probability prediction and classification (firm exit)](ch17_probability_prediction.py) | [ipynb](notebooks/ch17_probability_prediction.ipynb) | [do](stata/ch17.do) | 11/11 ✅ |
-| 18 | [Forecasting from time series (swimming pool tickets; Case–Shiller LA)](ch18_forecasting_from_time_series.py) | [ipynb](notebooks/ch18_forecasting_from_time_series.ipynb) | [do](stata/ch18.do) | 8 ✅ · 1 ⚠️ |
+| 18 | [Forecasting from time series (swimming pool tickets; Case–Shiller LA)](ch18_forecasting_from_time_series.py) | [ipynb](notebooks/ch18_forecasting_from_time_series.ipynb) | [do](stata/ch18.do) | 9/9 ✅ |
 | 19 | [A framework for causal analysis (food and health)](ch19_framework_for_causal_analysis.py) | [ipynb](notebooks/ch19_framework_for_causal_analysis.ipynb) | [do](stata/ch19.do) | 7/7 ✅ |
 | 20 | [Experiments (working from home; A/B test, power)](ch20_designing_and_analyzing_experiments.py) | [ipynb](notebooks/ch20_designing_and_analyzing_experiments.ipynb) | [do](stata/ch20.do) | 33/33 ✅ |
 | 21 | [Regression and matching (founder/family ownership and management quality)](ch21_regression_and_matching_with_observational_data.py) | [ipynb](notebooks/ch21_regression_and_matching_with_observational_data.ipynb) | [do](stata/ch21.do) | 9/9 ✅ |

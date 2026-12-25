@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**1048 ✅ · 1 ⚠️ · 0 ❌**
+**1049 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_simple_linear_regression
 
@@ -193,29 +193,29 @@ relative differences over the terms of the example (constant included).
 | `ex6_8` | Fit | 1 | 2.3e-14 | 4.0e-11 |  | ✅ |  |
 | `ex6_8_f` | scalar | 1 | 8.0e-11 |  |  | ✅ |  |
 | `ex6_9` | EconometricResults | 5 | 2.4e-06 | 5.6e-07 | 30 | ✅ |  |
-| `ex6_10_full` | EconometricResults | 3 | 8.8e-08 | 1.7e-08 | 428 | ✅ |  |
-| `ex6_10_omit` | EconometricResults | 2 | 4.2e-08 | 1.8e-08 | 428 | ✅ |  |
+| `ex6_10_full` | EconometricResults | 3 | 7.6e-15 | 1.5e-15 | 428 | ✅ |  |
+| `ex6_10_omit` | EconometricResults | 2 | 3.3e-15 | 2.2e-15 | 428 | ✅ |  |
 | `ex6_10_corr` | scalar | 1 | 1.5e-15 |  |  | ✅ |  |
-| `ex6_11` | EconometricResults | 4 | 8.6e-08 | 1.7e-08 | 428 | ✅ |  |
-| `ex6_12` | EconometricResults | 6 | 1.3e-06 | 1.8e-08 | 428 | ✅ |  |
-| `ex6_12_sel1_r2` | scalar | 1 | 1.0e-07 |  |  | ✅ |  |
-| `ex6_12_sel1_r2a` | scalar | 1 | 1.0e-07 |  |  | ✅ |  |
-| `ex6_12_sel1_aic` | scalar | 1 | 2.2e-08 |  |  | ✅ |  |
-| `ex6_12_sel1_sc` | scalar | 1 | 2.3e-08 |  |  | ✅ |  |
-| `ex6_12_sel2_r2` | scalar | 1 | 7.2e-08 |  |  | ✅ |  |
-| `ex6_12_sel2_r2a` | scalar | 1 | 7.4e-08 |  |  | ✅ |  |
-| `ex6_12_sel2_aic` | scalar | 1 | 2.0e-08 |  |  | ✅ |  |
-| `ex6_12_sel2_sc` | scalar | 1 | 2.1e-08 |  |  | ✅ |  |
-| `ex6_12_sel3_r2` | scalar | 1 | 7.1e-08 |  |  | ✅ |  |
-| `ex6_12_sel3_r2a` | scalar | 1 | 7.3e-08 |  |  | ✅ |  |
-| `ex6_12_sel3_aic` | scalar | 1 | 2.1e-08 |  |  | ✅ |  |
-| `ex6_12_sel3_sc` | scalar | 1 | 2.2e-08 |  |  | ✅ |  |
-| `ex6_12_sel4_r2` | scalar | 1 | 7.4e-08 |  |  | ✅ |  |
-| `ex6_12_sel4_r2a` | scalar | 1 | 7.9e-08 |  |  | ✅ |  |
-| `ex6_12_sel4_aic` | scalar | 1 | 2.2e-08 |  |  | ✅ |  |
-| `ex6_12_sel4_sc` | scalar | 1 | 2.2e-08 |  |  | ✅ |  |
-| `ex6_14_f1` | scalar | 1 | 4.2e-05 |  |  | ✅ |  |
-| `ex6_14_f2` | scalar | 1 | 1.3e-03 |  |  | ⚠️ | ill-conditioned: yhat is about 11, so yhat^2 and yhat^3 are nearly collinear with yhat and the constant, and the F statistic moves in the third decimal with the rounding of yhat (1.2783 to 1.2870 for double or float storage); estat ovtest, which rescales the fitted values, agrees exactly (ex6_14_ovtest) |
+| `ex6_11` | EconometricResults | 4 | 5.6e-15 | 1.5e-15 | 428 | ✅ |  |
+| `ex6_12` | EconometricResults | 6 | 7.8e-14 | 6.1e-15 | 428 | ✅ |  |
+| `ex6_12_sel1_r2` | scalar | 1 | 7.4e-16 |  |  | ✅ |  |
+| `ex6_12_sel1_r2a` | scalar | 1 | 1.5e-15 |  |  | ✅ |  |
+| `ex6_12_sel1_aic` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_12_sel1_sc` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_12_sel2_r2` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_12_sel2_r2a` | scalar | 1 | 6.6e-16 |  |  | ✅ |  |
+| `ex6_12_sel2_aic` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_12_sel2_sc` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_12_sel3_r2` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_12_sel3_r2a` | scalar | 1 | 6.0e-16 |  |  | ✅ |  |
+| `ex6_12_sel3_aic` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
+| `ex6_12_sel3_sc` | scalar | 1 | 1.4e-16 |  |  | ✅ |  |
+| `ex6_12_sel4_r2` | scalar | 1 | 5.8e-16 |  |  | ✅ |  |
+| `ex6_12_sel4_r2a` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_12_sel4_aic` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_12_sel4_sc` | scalar | 1 | 0 |  |  | ✅ |  |
+| `ex6_14_f1` | scalar | 1 | 5.8e-12 |  |  | ✅ |  |
+| `ex6_14_f2` | scalar | 1 | 5.1e-09 |  |  | ✅ | data storage: lfaminc is rounded to a float, as gen does. yhat^2 and yhat^3 are nearly collinear with yhat and the constant, so with lfaminc in double precision F is 1.2857 instead of 1.2840 |
 | `ex6_14_ovtest` | scalar | 1 | 1.4e-08 |  |  | ✅ |  |
 | `ex6_13_a` | EconometricResults | 4 | 1.7e-08 | 1.6e-08 | 1057 | ✅ |  |
 | `ex6_13_b` | EconometricResults | 5 | 6.1e-08 | 1.5e-08 | 1057 | ✅ |  |
@@ -691,7 +691,7 @@ relative differences over the terms of the example (constant included).
 | `ex11_1_demand_f` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex11_1_supply` | EconometricResults | 3 | 1.3e-15 | 1.1e-15 | 30 | ✅ |  |
 | `ex11_1_supply_f` | scalar | 1 | 5.1e-16 |  |  | ✅ |  |
-| `ex11_1_reg3` | Fit | 7 | 1.1e-13 | 2.7e-14 | 30 | ✅ |  |
+| `ex11_1_reg3` | Fit | 7 | 1.1e-13 | 2.6e-14 | 30 | ✅ |  |
 | `ex11_2_rf_q` | EconometricResults | 6 | 4.9e-15 | 2.8e-16 | 111 | ✅ |  |
 | `ex11_2_rf_p` | EconometricResults | 6 | 4.0e-15 | 4.0e-16 | 111 | ✅ |  |
 | `ex11_2_f` | scalar | 1 | 3.6e-16 |  |  | ✅ |  |

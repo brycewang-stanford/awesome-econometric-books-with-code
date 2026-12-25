@@ -41,7 +41,7 @@ programs from the same page are kept unchanged in [`original/`](original/).
 | 6 | [Continuous-time models (estimating μ and σ)](ch06_continuous.py) | [ipynb](notebooks/ch06_continuous.ipynb) | [do](stata/ch06.do) | 2/2 ✅ |
 | 7 | [Extreme values, quantiles and value at risk](ch07_var.py) | [ipynb](notebooks/ch07_var.ipynb) | [do](stata/ch07.do) | 11/11 ✅ |
 | 8 | [Multivariate time series analysis](ch08_multivariate.py) | [ipynb](notebooks/ch08_multivariate.ipynb) | [do](stata/ch08.do) | 12/12 ✅ |
-| 9 | [Principal component analysis and factor models](ch09_factor.py) | [ipynb](notebooks/ch09_factor.ipynb) | [do](stata/ch09.do) | 18 ✅ · 1 ❌ |
+| 9 | [Principal component analysis and factor models](ch09_factor.py) | [ipynb](notebooks/ch09_factor.ipynb) | [do](stata/ch09.do) | 19/19 ✅ |
 | 11 | [State-space models and the Kalman filter](ch11_state_space.py) | [ipynb](notebooks/ch11_state_space.ipynb) | [do](stata/ch11.do) | 3/3 ✅ |
 
 Chapters 4 (nonlinear models), 5 (high-frequency data and duration models),

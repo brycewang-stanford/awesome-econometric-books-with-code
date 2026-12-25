@@ -7,8 +7,8 @@ Sean Becketti, *Introduction to Time Series Using Stata*, revised edition
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 389 of 391 results identical, 2
-within 1e-2 (explained below). Two residual tests of a VECM are
+**Parity with Stata (StatsPAI 1.63.0): all 391 results identical.
+Two residual tests of a VECM are
 checked against R, because Stata's depend on rows outside the sample.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

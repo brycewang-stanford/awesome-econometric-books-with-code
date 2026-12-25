@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference). A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise. 🎯: the coefficients have no unique value (near-collinear regressors, several solutions, a flat likelihood) and the two programs stop at different ones, but at the same optimum: the objective named in the chapter's `PARITY_OBJECTIVE` is ✅.
 
-**954 ✅ · 5 ⚠️ · 1 ❌ · 1 🎲 · 3 🎯**
+**958 ✅ · 2 ⚠️ · 0 ❌ · 1 🎲 · 3 🎯**
 
 ## ch03_linear_regression
 
@@ -261,7 +261,7 @@ relative differences over the terms of the example (constant included).
 | `sec7_7_ar_reg` | EconometricResults | 8 | 1.4e-13 | 5.9e-13 | 10068 | ✅ |  |
 | `sec7_7_ar0` | scalar | 1 | 1.1e-14 |  |  | ✅ |  |
 | `sec7_7_ar_m06` | scalar | 1 | 6.6e-14 |  |  | ✅ |  |
-| `sec7_7_fwl` | EconometricResults | 3 | 3.1e-04 | 7.1e-15 | 10068 | ⚠️ | the constant of a regression of residuals on residuals is zero by construction: 1.3e-16 in Stata, -1.8e-16 in StatsPAI, a difference of 3e-16 that compare.py measures against its 1e-12 floor; the slopes and all standard errors are identical |
+| `sec7_7_fwl` | EconometricResults | 3 | 2.5e-14 | 7.1e-15 | 10068 | ✅ | the constant of a regression of residuals on residuals is zero by construction (1.3e-16 in Stata, -1.8e-16 in StatsPAI): its difference is divided by its standard error |
 | `sec7_7_weakiv_ar` | scalar | 1 | 2.7e-09 |  |  | ✅ |  |
 | `sec7_7_weakiv_clr` | scalar | 1 | 7.0e-09 |  |  | ✅ |  |
 | `sec7_7_weakiv_k` | scalar | 1 | 8.3e-09 |  |  | ✅ |  |
@@ -540,7 +540,7 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec14_2_summ` | Fit | 56 | 0 | 1.5e-16 |  | ✅ |  |
 | `sec14_2_ols` | EconometricResults | 8 | 1.6e-13 | 1.1e-12 | 5384 | ✅ |  |
-| `sec14_2_uhat` | Fit | 7 | 2.6e-04 | 0 |  | ⚠️ | the mean of OLS residuals is zero; relative difference of two zeros (2.7e-16 vs 3.6e-18), other statistics identical |
+| `sec14_2_uhat` | Fit | 7 | 2.0e-12 | 0 |  | ✅ | the mean of OLS residuals is zero by construction (2.7e-16 and 3.6e-18): its difference is divided by the standard deviation of the residuals |
 | `sec14_2_fmm2` | Fit | 19 | 1.6e-05 | 2.8e-06 | 5384 | ✅ |  |
 | `sec14_2_ll2` | scalar | 1 | 6.4e-15 |  |  | ✅ |  |
 | `sec14_2_lcmean1` | scalar | 1 | 6.8e-09 |  |  | ✅ |  |
@@ -898,7 +898,7 @@ relative differences over the terms of the example (constant included).
 | `sec22_9_q25` | Fit | 5 | 3.3e-13 | 1.1e-12 | 4165 | ✅ |  |
 | `sec22_9_q75_cl` | Fit | 5 | 3.7e-13 | 3.9e-12 | 4165 | ✅ |  |
 | `sec22_9_q75` | Fit | 5 | 3.7e-13 | 3.9e-12 | 4165 | ✅ |  |
-| `sec22_9_alphahat` | Fit | 7 | 4.1e-04 | 2.2e-15 |  | ⚠️ | the mean of the individual effects is zero by construction (2 zeros compared relatively); other statistics identical |
+| `sec22_9_alphahat` | Fit | 7 | 2.9e-13 | 2.2e-15 |  | ✅ | the mean of the individual effects is zero by construction: its difference is divided by their standard deviation |
 
 ## ch23_heterogeneity_endogeneity
 
@@ -987,7 +987,7 @@ relative differences over the terms of the example (constant included).
 | `sec25_7_narrow` | Fit | 8 | 9.3e-14 | 2.6e-14 | 1297 | ✅ |  |
 | `sec25_7_bw` | Fit | 24 | 5.5e-07 | 0 | 1297 | ✅ |  |
 | `sec25_7_fuzzy` | Fit | 8 | 3.9e-09 | 1.9e-09 | 1297 | ✅ |  |
-| `sec25_12_uqte` | Fit | 3 | 1.4e-16 | 1.2e-01 | 2955 | ❌ | the effects are identical; ivqte's standard errors are larger (0.0748, 0.0644, 0.0731 against 0.0655, 0.0567, 0.0662). Estimating the propensity score lowers the variance in Firpo's (2007) formula, and sp.qte subtracts that term; ivqte's plug-in formula adds it. The bootstrap (400 draws) gives 0.0648, 0.0493, 0.0616 |
+| `sec25_12_uqte` | Fit | 3 | 1.4e-16 | 2.7e-09 | 2955 | ✅ | with `parity="stata", se="ivqte"`, the plug-in variance of ivqte. The default standard errors of `sp.qte` are 0.0655, 0.0567, 0.0662 against ivqte's 0.0748, 0.0644, 0.0731: estimating the propensity score lowers the variance in Firpo's (2007) formula, and ivqte adds that term instead |
 
 ## ch26_spatial
 
@@ -1098,6 +1098,6 @@ relative differences over the terms of the example (constant included).
 | `sec28_5_load1_3` | scalar | 1 | 6.1e-16 |  |  | ✅ |  |
 | `sec28_5_r2_pc1` | scalar | 1 | 3.8e-15 |  |  | ✅ |  |
 | `sec28_8_small` | Fit | 1 | 2.1e-15 | 1.3e-14 | 2955 | ✅ |  |
-| `sec28_8_full` | Fit | 1 | 4.8e-13 | 2.3e-13 | 2955 | ✅ |  |
+| `sec28_8_full` | Fit | 1 | 4.8e-13 | 1.6e-13 | 2955 | ✅ |  |
 | `sec28_9_iv` | EconometricResults | 7 | 2.9e-13 | 3.2e-14 | 64 | ✅ |  |
 

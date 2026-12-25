@@ -7,7 +7,7 @@ author's do-files, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 314 of 326 results identical, 2 within 1e-2, 10 differ (all in Chapter 18's synthetic control, where the two searches for the predictor weights stop at different local optima).** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 325 of 326 results identical; the predictor weights V of Chapter 18's synthetic control, which are not unique, are the 1 other (🎯: same optimum).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
@@ -56,7 +56,7 @@ sample sizes and numbers of replications are kept.
 | 15 | [Matching estimators](ch15_matching.py) | [ipynb](notebooks/ch15_matching.ipynb) | [do](stata/ch15.do) | 26/26 ✅ |
 | 16 | [Regression discontinuity design](ch16_regression_discontinuity.py) | [ipynb](notebooks/ch16_regression_discontinuity.ipynb) | [do](stata/ch16.do) | 10/10 ✅ |
 | 17 | [Difference in differences](ch17_difference_in_differences.py) | [ipynb](notebooks/ch17_difference_in_differences.ipynb) | [do](stata/ch17.do) | 21/21 ✅ |
-| 18 | [Synthetic control method](ch18_synthetic_control.py) | [ipynb](notebooks/ch18_synthetic_control.ipynb) | [do](stata/ch18.do) | 2 ✅ · 1 ⚠️ · 10 ❌ |
+| 18 | [Synthetic control method](ch18_synthetic_control.py) | [ipynb](notebooks/ch18_synthetic_control.ipynb) | [do](stata/ch18.do) | 12 ✅ · 1 🎯 |
 | 19 | [Regression control method](ch19_regression_control.py) | [ipynb](notebooks/ch19_regression_control.ipynb) | [do](stata/ch19.do) | 11/11 ✅ |
 
 Not covered: graphs (`twoway`, `rvfplot`, `tsline`, `kdensity`, the
@@ -73,8 +73,8 @@ Chapter 1 has no code.
 | `corr [fweight=freq]` | on the data expanded to 2,201 rows | `sp.pwcorr` has no weights |
 | `xtserial ..., output` | `sp.xtserial` | the first-difference regression is also `sp.panel(method="fd")`: 1980 is missing, so 1980 and 1981 have no difference |
 | `hausman FE RE, constant sigmamore` | `sp.hausman(..., constant=True, sigmamore=True)` | uses the constant of `xtreg, fe`, as Stata |
-| `estat ovtest, rhs` | `sp.estat(fit, "ovtest", rhs=True)` | with `expr` and `expr2` both in the model, Stata rescales them so that `expr`² is `expr2`, and tests a different hypothesis |
-| `dfuller` critical values | `sp.unitroot` | MacKinnon's response surface rather than Fuller's table; the statistics agree |
+| `estat ovtest, rhs` | `sp.estat(fit, "ovtest", rhs=True, version="stata")` | with `expr` and `expr2` both in the model, Stata tests another hypothesis than the default (see below) |
+| `dfuller` critical values | `sp.unitroot(critical_values="fuller")` | the default is MacKinnon's response surface rather than Fuller's table; the statistics agree |
 | `tebalance summarize` after `teffects nnmatch` | `sp.balance_diagnostics(..., variance_divisor="frequency")` | Stata divides the weighted sums of squares by Σw − 1; the default follows cobalt (Σw − Σw²/Σw) |
 | `synth ..., nested` | `sp.synth(..., v_method="nested", v_search="global")` | the loss has many local minima; Stata's search and the default one of `sp.synth` can stop at different ones |
 | `ipolate y1 year, gen(y2)` | `sp.ipolate(data, "y1", "year")` | |

@@ -99,9 +99,9 @@ relative differences over the terms of the example (constant included).
 | `sec4_8_egarch_lb` | Fit | 4 | 4.8e-06 | 0 |  | ✅ |  |
 | `sec4_9_gjr` | Fit | 5 | 8.8e-06 | 1.3e-05 | 2929 | ✅ |  |
 | `sec4_9_gjr_lb` | Fit | 4 | 1.2e-06 | 0 |  | ✅ |  |
-| `sec4_10_aparch` | Fit | 6 | 9.7e-08 | 4.8e-08 | 2929 | ✅ |  |
-| `sec4_10_aparch_d2` | Fit | 5 | 2.0e-07 | 1.0e-07 | 2929 | ✅ |  |
-| `sec4_10_ngarch` | Fit | 5 | 1.2e-11 | 1.1e-08 | 2929 | ✅ |  |
+| `sec4_10_aparch` | Fit | 6 | 9.7e-08 | 4.8e-08 | 2929 | ✅ | not Stata's own command (the text above says why): the likelihood is written in Mata (stata/tsml.do) and maximised there, with accurate second derivatives for the standard errors |
+| `sec4_10_aparch_d2` | Fit | 5 | 2.0e-07 | 1.0e-07 | 2929 | ✅ | not Stata's own command (the text above says why): the likelihood is written in Mata (stata/tsml.do) and maximised there, with accurate second derivatives for the standard errors |
+| `sec4_10_ngarch` | Fit | 5 | 1.2e-11 | 1.1e-08 | 2929 | ✅ | not Stata's own command (the text above says why): the likelihood is written in Mata (stata/tsml.do) and maximised there, with accurate second derivatives for the standard errors |
 | `sec4_11_sp_garch` | Fit | 4 | 9.0e-06 | 1.7e-05 | 524 | ✅ |  |
 
 ## ch05_correlation_portfolio

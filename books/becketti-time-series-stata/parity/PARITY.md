@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**385 ✅ · 5 ⚠️ · 1 ❌**
+**391 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch01_just_enough_stata
 
@@ -66,16 +66,16 @@ relative differences over the terms of the example (constant included).
 | `sec3_3_nlh` | Fit | 60 | 5.9e-08 | 0 |  | ✅ |  |
 | `sec3_3_mah` | Fit | 60 | 5.9e-08 | 0 |  | ✅ |  |
 | `sec3_3_nlhe` | Fit | 60 | 5.9e-08 | 0 |  | ✅ |  |
-| `sec3_3_cycle_default_alpha` | scalar | 1 | 8.4e-05 |  |  | ✅ |  |
-| `sec3_3_cycle_default` | Fit | 60 | 9.5e-04 | 0 |  | ⚠️ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
+| `sec3_3_cycle_default_alpha` | scalar | 1 | 2.0e-08 |  |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search on to the minimum of its sum of squares; the default command stops at alpha = 0.860157 instead of 0.860085 |
+| `sec3_3_cycle_default` | Fit | 60 | 2.7e-07 | 0 |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search on to the minimum of its sum of squares; see sec3_3_cycle_default_alpha |
 | `sec3_3_cycle_ewma` | Fit | 60 | 2.9e-07 | 0 |  | ✅ |  |
 | `sec3_3_ted_dewma_alpha` | scalar | 1 | 2.9e-05 |  |  | ✅ |  |
 | `sec3_3_ted_dewma` | Fit | 4 | 4.2e-06 | 0 |  | ✅ |  |
 | `sec3_3_gdp_hw` | Fit | 27 | 4.7e-08 | 0 |  | ✅ |  |
-| `sec3_3_gdp_ewma_alpha` | scalar | 1 | 1.6e-04 |  |  | ⚠️ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
-| `sec3_3_lgdp_hw_parms` | Fit | 2 | 3.0e-05 | 0 |  | ✅ |  |
-| `sec3_3_lgdp_hw` | Fit | 27 | 5.0e-08 | 0 |  | ✅ |  |
-| `sec3_3_lgdp_ewma_alpha` | scalar | 1 | 1.6e-04 |  |  | ⚠️ | smoothing coefficient chosen by optimisation: the criterion is flat near the optimum and Stata's search stops on its own tolerance; the sum of squared forecast errors here is no larger than Stata's |
+| `sec3_3_gdp_ewma_alpha` | scalar | 1 | 2.4e-08 |  |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search on to the minimum of its sum of squares; the default command stops at alpha = 0.999839, short of the bound of 1 |
+| `sec3_3_lgdp_hw_parms` | Fit | 2 | 3.0e-05 | 0 |  | ✅ | Stata settings: tolerances of 1e-12; the default command stops at alpha = 0.999992, beta = 0.543446 instead of 0.999994, 0.542947 |
+| `sec3_3_lgdp_hw` | Fit | 27 | 5.0e-08 | 0 |  | ✅ | Stata settings: tolerances of 1e-12; the default command stops at alpha = 0.999992, beta = 0.543446 instead of 0.999994, 0.542947 |
+| `sec3_3_lgdp_ewma_alpha` | scalar | 1 | 2.2e-08 |  |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search on to the minimum of its sum of squares; the default command stops at alpha = 0.999839, short of the bound of 1 |
 
 ## ch04_first_forecasts
 
@@ -91,15 +91,15 @@ relative differences over the terms of the example (constant included).
 | `sec4_1_share_small` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec4_1_share_tenth` | Fit | 3 | 0 | 0 |  | ✅ |  |
 | `sec4_1_tenth` | Fit | 12 | 1.2e-16 | 0 |  | ✅ |  |
-| `sec4_2_shw_parms` | Fit | 3 | 2.5e-07 | 0 |  | ✅ |  |
+| `sec4_2_shw_parms` | Fit | 3 | 3.3e-07 | 0 |  | ✅ | Stata settings: tolerances of 1e-12; the default command stops at beta = 0.00302445 instead of 0.00302442, with alpha and gamma equal to 6 digits |
 | `sec4_2_shw_state` | Fit | 5 | 9.8e-07 | 0 |  | ✅ |  |
 | `sec4_2_shw` | Fit | 7 | 0 | 0 |  | ✅ |  |
-| `sec4_2_backtest_parms` | Fit | 3 | 1.0e+00 | 0 |  | ❌ | coefficients chosen by optimisation: on the back-test sample the trend coefficient beta sits at its bound of 0; sp.tssmooth reaches beta = 0 and a sum of squared one-step errors of 0.0261661, Stata's logit-scale search cannot reach the bound and stops at beta = 6.5e-6 with 0.0261664 (6.1e-6 and 0.0261663 with tighter tolerances or another start), so alpha and gamma differ by about 5e-4 and the 500-week forecasts by about 1e-5 (sec4_2_backtest matches) |
-| `sec4_2_backtest` | Fit | 4 | 1.3e-05 | 0 |  | ✅ |  |
-| `sec4_3_gdp1_parms` | Fit | 2 | 1.9e-04 | 0 |  | ⚠️ | coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat |
-| `sec4_3_gdp1` | Fit | 4 | 2.9e-07 | 0 |  | ✅ |  |
-| `sec4_3_gdp4_parms` | Fit | 2 | 1.0e-04 | 0 |  | ⚠️ | coefficients chosen by optimisation: Stata's search stops on its own tolerance where the criterion is flat |
-| `sec4_3_gdp4` | Fit | 5 | 2.9e-07 | 0 |  | ✅ |  |
+| `sec4_2_backtest_parms` | Fit | 3 | 1.1e-06 | 0 |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search, on the logit scale that cannot reach a bound, on to the minimum of its sum of squares; the default command stops at alpha = 0.422173, beta = 6.5e-6, gamma = 0.384869 instead of 0.421674, 0, 0.385086 |
+| `sec4_2_backtest` | Fit | 4 | 6.8e-08 | 0 |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search, on the logit scale that cannot reach a bound, on to the minimum of its sum of squares; the default command stops at alpha = 0.422173, beta = 6.5e-6, gamma = 0.384869 instead of 0.421674, 0, 0.385086 |
+| `sec4_3_gdp1_parms` | Fit | 2 | 8.4e-08 | 0 |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search, on the logit scale that cannot reach a bound, on to the minimum of its sum of squares; the default command stops at alpha = 0.999990, beta = 0.293604 instead of 1, 0.294709. The sum of squares has a second, lower minimum near beta = 0.019, which sp.tssmooth finds by default; bk_smooth.py stays at Stata's |
+| `sec4_3_gdp1` | Fit | 4 | 5.0e-09 | 0 |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search, on the logit scale that cannot reach a bound, on to the minimum of its sum of squares; the default command stops at alpha = 0.999990, beta = 0.293604 instead of 1, 0.294709. The sum of squares has a second, lower minimum near beta = 0.019, which sp.tssmooth finds by default; bk_smooth.py stays at Stata's |
+| `sec4_3_gdp4_parms` | Fit | 2 | 9.1e-07 | 0 |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search, on the logit scale that cannot reach a bound, on to the minimum of its sum of squares; the default command stops at alpha = 0.999992, beta = 0.006258 instead of 1, 0.006179 |
+| `sec4_3_gdp4` | Fit | 5 | 4.0e-08 | 0 |  | ✅ | Stata settings: tsspolish.ado carries tssmooth's own search, on the logit scale that cannot reach a bound, on to the minimum of its sum of squares; the default command stops at alpha = 0.999992, beta = 0.006258 instead of 1, 0.006179 |
 
 ## ch05_autocorrelated_disturbances
 

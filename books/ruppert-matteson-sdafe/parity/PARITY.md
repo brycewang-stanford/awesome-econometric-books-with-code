@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**138 ✅ · 2 ⚠️ · 0 ❌**
+**140 ✅ · 0 ⚠️ · 0 ❌**
 
 ## ch02_returns
 
@@ -17,8 +17,8 @@ relative differences over the terms of the example (constant included).
 
 | Example | Result | Terms | Δb | Δse | N | Status | Note |
 |---|---|---:|---:|---:|---:|:-:|---|
-| `ex4_1_swilk` | Fit | 8 | 9.3e-04 | 0 |  | ⚠️ | sp.swilk agrees with R's shapiro.test (Royston's 1995 algorithm, the book's numbers) to 1e-10; Stata's swilk approximates the Shapiro-Wilk coefficients differently, so W differs in the fifth digit at n = 1859 and 2000 |
-| `ex4_2_ford` | Fit | 5 | 1.9e-04 | 0 |  | ⚠️ | sp.swilk agrees with R's shapiro.test (Royston's 1995 algorithm, the book's numbers) to 1e-10; Stata's swilk approximates the Shapiro-Wilk coefficients differently, so W differs in the fifth digit at n = 1859 and 2000 |
+| `ex4_1_swilk` | Fit | 8 | 1.4e-14 | 0 |  | ✅ | compared with R, not Stata; R reference: the book's shapiro.test (r/ch04.R). Stata's swilk approximates the Shapiro-Wilk coefficients differently at n = 1859 and 2000; its W is 0.953867 (DAX), 0.955402 (SMI), 0.982085 (CAC), 0.979962 (FTSE) instead of 0.953836, 0.955373, 0.982032, 0.979941 |
+| `ex4_2_ford` | Fit | 5 | 4.4e-15 | 0 |  | ✅ | compared with R, not Stata; R reference: the book's shapiro.test (r/ch04.R). Stata's swilk approximates the Shapiro-Wilk coefficients differently at n = 1859 and 2000; its W is 0.964063 instead of 0.963877 |
 
 ## ch07_multivariate
 

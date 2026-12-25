@@ -211,12 +211,19 @@ _main = ('`v_search="global"`; Stata: the same loss minimized from many random s
          "The book's command stops at a local minimum: ")
 _refit = ('`v_search="global"`; reference: R MSCMT, a global optimizer. The book\'s command stops at local minima: ')
 PARITY_OBJECTIVE = {"sec18_1_v": "sec18_1_rmspe"}
+# Zero at the minimum: the weights of the donors outside the synthetic California (1e-9 or less in Stata's
+# interior-point solver, 0 in sp.synth; the weights sum to 1), and the gap of 1975, a predictor year that is
+# matched exactly (5e-6 packs; the scale is the pre-1989 RMSPE).
+PARITY_ZERO = {"sec18_1_w": {f"w{int(u)}": 1 for u in donors if int(u) not in (4, 5, 19, 21, 34)},
+               "sec18_1_gap": {"g1975": 1.754}}
 PARITY_NOTES = {
     "sec18_1_rmspe": _main + "RMSPE 1.7963; the default search of sp.synth stops at 1.7562",
-    "sec18_1_w": _main + "Utah .345, Nevada .241, Montana .191, Colorado .152, Connecticut .060, Idaho .009",
+    "sec18_1_w": _main + "Utah .345, Nevada .241, Montana .191, Colorado .152, Connecticut .060, Idaho .009. "
+                 "The 33 zero weights are compared on the scale of the sum of the weights, 1",
     "sec18_1_v": _main + "another V. Many V give the same W, so V is not unique",
     "sec18_1_bal": _main + "RMSPE 1.7963, other donor weights",
-    "sec18_1_gap": _main + "RMSPE 1.7963, average effect -18.60 instead of -18.98",
+    "sec18_1_gap": _main + "RMSPE 1.7963, average effect -18.60 instead of -18.98. "
+                   "The gap of 1975, a matched year, is zero (5e-6) and is compared on the scale of the RMSPE",
     "sec18_2_fit": _main + "average effect -18.60, RMSPE 1.7963, R2 .9723",
     "sec18_2_mspe": _refit + "California's pre-1989 MSPE is 3.227 there and 3.077 here",
     "sec18_2_pval": _refit + "two-sided p-values .053 in ten years, .158 in 1991 and .105 in 1992; at the minimum .048 "

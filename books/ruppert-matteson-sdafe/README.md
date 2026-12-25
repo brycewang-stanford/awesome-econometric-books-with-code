@@ -8,8 +8,8 @@ authors' R scripts, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 139 of 140 results identical, 1
-within 1e-2, none differs; three results are checked against the book's R
+**Parity with Stata (StatsPAI 1.63.0): all 140 results identical;
+three results are checked against the book's R
 functions instead of Stata (`factanal`: `ex18_5_fa`; `shapiro.test`:
 `ex4_1_swilk`, `ex4_2_ford`).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -46,7 +46,7 @@ R script (`ex12_1`, `ex12_2`, ...), not the book's example numbers.
 | 9 | [Regression: basics](ch09_regression_basics.py) | [ipynb](notebooks/ch09_regression_basics.ipynb) | [do](stata/ch09.do) | 18/18 ✅ |
 | 10 | [Regression: troubleshooting](ch10_regression_troubleshooting.py) | [ipynb](notebooks/ch10_regression_troubleshooting.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Regression: advanced topics](ch11_regression_advanced.py) | [ipynb](notebooks/ch11_regression_advanced.ipynb) | [do](stata/ch11.do) | 16/16 ✅ |
-| 12 | [Time series models: basics](ch12_univariate_ts.py) | [ipynb](notebooks/ch12_univariate_ts.ipynb) | [do](stata/ch12.do) | 28 ✅ · 1 ⚠️ |
+| 12 | [Time series models: basics](ch12_univariate_ts.py) | [ipynb](notebooks/ch12_univariate_ts.ipynb) | [do](stata/ch12.do) | 29/29 ✅ |
 | 13 | [Time series models: further topics](ch13_ts_models_2.py) | [ipynb](notebooks/ch13_ts_models_2.ipynb) | [do](stata/ch13.do) | 25/25 ✅ |
 | 14 | [GARCH models](ch14_garch.py) | [ipynb](notebooks/ch14_garch.ipynb) | [do](stata/ch14.do) | 11/11 ✅ |
 | 15 | [Cointegration](ch15_cointegration.py) | [ipynb](notebooks/ch15_cointegration.ipynb) | [do](stata/ch15.do) | 7/7 ✅ |
@@ -61,10 +61,12 @@ What the differences are:
   book's numbers), which `sp.swilk` matches to 1e-10; Stata's `swilk`
   approximates the coefficients differently, so W differs in the fifth
   digit at n ≈ 2000.
-- ⚠️ `ex12_6_rf_grid`: the log likelihoods of the grid of ARMA(p, q) fits
-  of the risk-free rate. The likelihoods have several maxima; for ARMA(1,2)
-  and ARMA(2,2) `sp.arima` reaches a higher one than Stata's `arima`
-  (647.689 against 647.663, 649.178 against 648.557). The other six agree.
+- `ex12_6_rf_grid`: the log likelihoods of the grid of ARMA(p, q) fits of
+  the risk-free rate. For ARMA(1,2) and ARMA(2,2) the likelihood has several
+  maxima, and Stata's `arima` stops at a lower one from its own start
+  (647.663 and 648.557 against 647.689 and 649.178). The do-file also starts
+  it from 20 random points ([`arimams.ado`](stata/arimams.ado)) and keeps
+  the highest, which is `sp.arima`'s.
 
 Where an option or another reference was needed:
 

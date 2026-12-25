@@ -14,8 +14,8 @@ Most of the book is distribution fitting, copulas and portfolio
 optimisation, which neither StatsPAI nor Stata offers; those listings are
 listed below as not covered.
 
-**Parity with Stata (StatsPAI 1.63.0): 69 of 72 results identical, 3 within 1e-2, none
-differs by more; three of the 69 are compared with R instead of Stata.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 71 of 72 results identical, 1 within 1e-2;
+three of the 71 are compared with R instead of Stata.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -40,8 +40,8 @@ book-local `.ado` files of `stata/`.
 | 3 | [Financial market data (stylised facts)](ch03_financial_data.py) | [ipynb](notebooks/ch03_financial_data.ipynb) | [do](stata/ch03.do) | 12/12 ✅ |
 | 6 | [Suitable distributions for returns](ch06_return_distributions.py) | [ipynb](notebooks/ch06_return_distributions.ipynb) | [do](stata/ch06.do) | 7/7 ✅ |
 | 7 | [Extreme value theory](ch07_extreme_values.py) | [ipynb](notebooks/ch07_extreme_values.ipynb) | [do](stata/ch07.do) | 4/4 ✅ |
-| 8 | [Modelling volatility](ch08_volatility.py) | [ipynb](notebooks/ch08_volatility.ipynb) | [do](stata/ch08.do) | 4 ✅ · 1 ⚠️ |
-| 9 | [Modelling dependence](ch09_dependence.py) | [ipynb](notebooks/ch09_dependence.ipynb) | [do](stata/ch09.do) | 7 ✅ · 1 ⚠️ |
+| 8 | [Modelling volatility](ch08_volatility.py) | [ipynb](notebooks/ch08_volatility.ipynb) | [do](stata/ch08.do) | 5/5 ✅ |
+| 9 | [Modelling dependence](ch09_dependence.py) | [ipynb](notebooks/ch09_dependence.ipynb) | [do](stata/ch09.do) | 8/8 ✅ |
 | 10 | [Robust portfolio optimisation](ch10_robust_portfolios.py) | [ipynb](notebooks/ch10_robust_portfolios.ipynb) | [do](stata/ch10.do) | 6/6 ✅ |
 | 11 | [Diversification reconsidered](ch11_diversification.py) | [ipynb](notebooks/ch11_diversification.ipynb) | [do](stata/ch11.do) | 12/12 ✅ (3 against [R](r/ch11.R)) |
 | 13 | [Tactical asset allocation](ch13_tactical_allocation.py) | [ipynb](notebooks/ch13_tactical_allocation.ipynb) | [do](stata/ch13.do) | 17 ✅ · 1 ⚠️ |
@@ -60,9 +60,10 @@ What the differences are:
   `sp.arima(boundary="adopt")` accepts a maximum with θ = 1 as Stata does.
   The log likelihoods agree to 1e-6; what is left comes from flat
   likelihoods where the AR and MA factors nearly cancel.
-- ⚠️ `ex8_1_roll_nu`, `ex9_1_garch_cac`: t-GARCH fits
-  with the same log likelihood on both sides (to 1e-8), where the
-  likelihood is flat; ν or the GARCH terms differ by at most 3e-4.
+- `ex8_1_roll_nu`, `ex9_1_garch_cac` (✅): t-GARCH fits with a flat
+  likelihood, where Stata's `arch` stops slightly short at its default
+  steps. The do-files take the last Newton steps from Stata's own estimates
+  with smaller difference steps ([`tsfine.ado`](stata/tsfine.ado)).
 - `ex11_3_tau`, `ex11_3_lambda`, `ex11_3_wtd` are compared with the book's
   own R code ([`r/ch11.R`](r/ch11.R)):
   for two of the 457 stocks Stata's `ktau` counts returns that differ by

@@ -8,7 +8,7 @@ A. Colin Cameron and Pravin K. Trivedi, *Microeconometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 954 of 964 results identical, 5 within 1e-2, 3 with the same maximum but no unique estimates (🎯), 1 Monte Carlo p-value within its error, and 1 differs.** It is the standard errors of `ivqte`'s unconditional quantile effects (`sec25_12_uqte`: the point estimates agree). Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): 958 of 964 results identical, 2 within 1e-2, 3 with the same maximum but no unique estimates (🎯), and 1 Monte Carlo p-value within its error.** Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the
@@ -57,7 +57,7 @@ Community Stata commands used: `ivreg2`, `ranktest`, `weakivtest`, `weakiv`,
 | 19 | [Tobit and selection](ch19_tobit_selection.py) | [ipynb](notebooks/ch19_tobit_selection.ipynb) | [do](stata/ch19.do) | 58 ✅ · 1 ⚠️ |
 | 20 | [Count data](ch20_count.py) | [ipynb](notebooks/ch20_count.ipynb) | [do](stata/ch20.do) | 39 ✅ · 1 🎯 |
 | 21 | [Duration models](ch21_duration.py) | [ipynb](notebooks/ch21_duration.ipynb) | [do](stata/ch21.do) | 52/52 ✅ |
-| 22 | [Nonlinear panel data](ch22_nonlinear_panel.py) | [ipynb](notebooks/ch22_nonlinear_panel.ipynb) | [do](stata/ch22.do) | 25 ✅ · 1 ⚠️ |
+| 22 | [Nonlinear panel data](ch22_nonlinear_panel.py) | [ipynb](notebooks/ch22_nonlinear_panel.ipynb) | [do](stata/ch22.do) | 26/26 ✅ |
 | 23 | [Heterogeneity and endogeneity](ch23_heterogeneity_endogeneity.py) | [ipynb](notebooks/ch23_heterogeneity_endogeneity.ipynb) | [do](stata/ch23.do) | 19 ✅ · 1 🎯 |
 | 24 | [Treatment evaluation](ch24_treatment_evaluation.py) | [ipynb](notebooks/ch24_treatment_evaluation.ipynb) | [do](stata/ch24.do) | 23/23 ✅ |
 | 25 | [Endogenous treatment and RD](ch25_treatment_extensions.py) | [ipynb](notebooks/ch25_treatment_extensions.ipynb) | [do](stata/ch25.do) | 31/31 ✅ |
@@ -85,6 +85,7 @@ Community Stata commands used: `ivreg2`, `ranktest`, `weakivtest`, `weakiv`,
 | `spregress, ml` | `sp.sar` / `sp.sem(vce="oim")` | Stata reports the observed-information variance |
 | `spivregress` | `sp.spatial_iv(..., lag_instruments=True, lag_constant=True)` | the default lags only the exogenous regressors |
 | `xtpoisson, fe` | `sp.fepois(vcov="iid", ssc=sp.ssc("xtpoisson"))` | without `ssc` the standard errors are 18% larger |
+| `ivqte` | `sp.qte(parity="stata", se="ivqte")` | the default standard errors follow Firpo (2007) and are smaller; `ivqte` adds a term that the formula subtracts |
 | `xttobit` with y in dollars | fit y/1,000 and scale back | the same estimates in seconds instead of seven minutes |
 | `ml model lf` / `d0` | `sp.mle` with a Python log likelihood | |
 | `stcox ..., vce(robust)` / `stcrreg` | `ssc="stata"` / `small_sample=True` | Stata's small-sample factor |

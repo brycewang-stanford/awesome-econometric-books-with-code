@@ -11,8 +11,8 @@ The authors' R scripts (`chap3.R`, `chap6.R`–`chap15.R`) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 145 of 147 results identical, 2 within 1e-2, none
-differs. The standard errors of two GARCH fits are checked against R,
+**Parity with Stata (StatsPAI 1.63.0): all 147 results identical.
+The standard errors of two GARCH fits are checked against R,
 because Stata's are unreliable there (explained below).**
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
@@ -39,24 +39,23 @@ drawn here with NumPy and written to `~/.cache/tsa-data/sim/` (or
 | 5 | [Models for nonstationary time series](ch05_nonstationary.py) | [ipynb](notebooks/ch05_nonstationary.ipynb) | [do](stata/ch05.do) | 1/1 ✅ |
 | 6 | [Model specification](ch06_specification.py) | [ipynb](notebooks/ch06_specification.ipynb) | [do](stata/ch06.do) | 24/24 ✅ |
 | 7 | [Parameter estimation](ch07_estimation.py) | [ipynb](notebooks/ch07_estimation.ipynb) | [do](stata/ch07.do) | 19/19 ✅ |
-| 8 | [Model diagnostics](ch08_diagnostics.py) | [ipynb](notebooks/ch08_diagnostics.ipynb) | [do](stata/ch08.do) | 9 ✅ · 1 ⚠️ |
+| 8 | [Model diagnostics](ch08_diagnostics.py) | [ipynb](notebooks/ch08_diagnostics.ipynb) | [do](stata/ch08.do) | 10/10 ✅ |
 | 9 | [Forecasting](ch09_forecasting.py) | [ipynb](notebooks/ch09_forecasting.ipynb) | [do](stata/ch09.do) | 4/4 ✅ |
 | 10 | [Seasonal models](ch10_seasonal.py) | [ipynb](notebooks/ch10_seasonal.ipynb) | [do](stata/ch10.do) | 12/12 ✅ |
 | 11 | [Time series regression models](ch11_regression.py) | [ipynb](notebooks/ch11_regression.ipynb) | [do](stata/ch11.do) | 13/13 ✅ |
-| 12 | [Models of heteroscedasticity (GARCH)](ch12_garch.py) | [ipynb](notebooks/ch12_garch.ipynb) | [do](stata/ch12.do) | 22 ✅ (2 against [R](r/ch12.R)) · 1 ⚠️ |
+| 12 | [Models of heteroscedasticity (GARCH)](ch12_garch.py) | [ipynb](notebooks/ch12_garch.ipynb) | [do](stata/ch12.do) | 23/23 ✅ (2 against [R](r/ch12.R)) |
 | 13 | [Introduction to spectral analysis](ch13_spectral.py) | [ipynb](notebooks/ch13_spectral.ipynb) | [do](stata/ch13.do) | 9/9 ✅ |
 | 14 | [Estimating the spectrum](ch14_spectral_estimation.py) | [ipynb](notebooks/ch14_spectral_estimation.ipynb) | [do](stata/ch14.do) | 18/18 ✅ |
 | 15 | [Threshold models](ch15_threshold.py) | [ipynb](notebooks/ch15_threshold.ipynb) | [do](stata/ch15.do) | 8/8 ✅ |
 
-What the differences are:
+Two fits where Stata's default run stops slightly short of the maximum:
 
-- ⚠️ `ex12_30_m2`: the GARCH(1,2) of the CREF returns. Same maximum (log
-  likelihood −481.8246452); α₁ = −0.00449 is close to zero, so a difference
-  of 5e-7 is 1.1e-4 relative.
-- ⚠️ `ex8_15_color_arma21`: the ARMA(2,1) of the color series. The AR and MA
-  terms nearly cancel (standard errors of 1 to 2 on coefficients of 0.2 to
-  0.3), so the likelihood is flat: estimates agree within 2e-5, standard
-  errors within 1.4e-4 (relative).
+- `ex12_30_m2`, the GARCH(1,2) of the CREF returns (α₁ = −0.00449 is close
+  to zero), and `ex8_15_color_arma21`, the ARMA(2,1) of the color series
+  (the AR and MA terms nearly cancel, so the likelihood is flat). The
+  do-files take the last Newton steps from Stata's own estimates with
+  smaller difference steps ([`tsfine.ado`](stata/tsfine.ado)), and the two
+  programs then agree.
 
 Two results use an R reference ([`r/ch12.R`](r/ch12.R)) instead of Stata:
 

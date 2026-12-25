@@ -11,7 +11,7 @@ test in them that StatsPAI can compute is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 145 of 147 results identical, 2 within 1e-2, none differ (both explained: Stata's `arima` stops at a local optimum in one of 36 BIC models; Stata's `ucm` does not converge on the basic structural model).** Compared: coefficients, standard errors,
+**Parity with Stata (StatsPAI 1.63.0): 146 of 147 results identical, 1 within 1e-2 (two of 36 seasonal ARIMA models have several local maxima, explained below).** Compared: coefficients, standard errors,
 N, F, Wald, LM and χ² tests, confidence and prediction intervals, summary
 statistics and quantiles, influence measures, sandwich and HAC standard
 errors, quantile regressions, regression splines, panel and GMM estimates,
@@ -55,7 +55,7 @@ reproduced, so these numbers differ from the book's by simulation noise.
 | 3 | [Linear regression: splines, factors, WLS/FGLS, dynamic, panel, GMM, SUR](ch03_linear_regression.py) | [ipynb](notebooks/ch03_linear_regression.ipynb) | [do](stata/ch03.do) | 39/39 ✅ |
 | 4 | [Diagnostics and alternative methods: influence, tests, sandwich/HAC, quantile regression](ch04_diagnostics.py) | [ipynb](notebooks/ch04_diagnostics.ipynb) | [do](stata/ch04.do) | 31/31 ✅ |
 | 5 | [Microeconometrics: probit/logit, count, zero-inflated, hurdle, tobit, multinomial, ordered](ch05_microeconometrics.py) | [ipynb](notebooks/ch05_microeconometrics.ipynb) | [do](stata/ch05.do) | 33/33 ✅ |
-| 6 | [Time series: decomposition, SARIMA, unit roots, cointegration, structural change, GARCH](ch06_time_series.py) | [ipynb](notebooks/ch06_time_series.ipynb) | [do](stata/ch06.do) | 21 ✅ · 2 ⚠️ |
+| 6 | [Time series: decomposition, SARIMA, unit roots, cointegration, structural change, GARCH](ch06_time_series.py) | [ipynb](notebooks/ch06_time_series.ipynb) | [do](stata/ch06.do) | 22 ✅ · 1 ⚠️ |
 | 7 | [Programming: Monte Carlo power study, bootstrap, maximum likelihood](ch07_programming.py) | [ipynb](notebooks/ch07_programming.ipynb) | [do](stata/ch07.do) | 7/7 ✅ |
 
 What the differences are:
@@ -67,9 +67,10 @@ What the differences are:
   maxima. In one, Stata's `arima` stops at a lower likelihood; in the other
   StatsPAI finds a higher likelihood than R and Stata. The chosen model is
   the same.
-- ⚠️ `sec6_4_structts`: Stata's `ucm` reports "convergence not achieved"
-  (the slope and seasonal variances are at zero); StatsPAI's log likelihood
-  is higher and the level variance differs by 1.3e-4.
+- `sec6_4_structts` (✅): the slope and seasonal variances are zero at the
+  maximum, and Stata's `ucm` reports "convergence not achieved". The do-file
+  sets tighter tolerances than the default, which stops with a level
+  variance 1.3e-4 off; the two programs then agree.
 
 ## Where the StatsPAI code needed care
 

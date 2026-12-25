@@ -359,7 +359,7 @@ relative differences over the terms of the example (constant included).
 | `ex18_1_holdout` | Fit | 1 | 1.3e-15 | 0 |  | ✅ |  |
 | `ex18_2_summ` | Fit | 20 | 1.2e-16 | 0 |  | ✅ |  |
 | `ex18_2_cv` | Fit | 35 | 5.9e-07 | 0 |  | ✅ | ARIMA forecasts (M2-M4): the likelihood of these near-unit-root models is flat and Stata's arima stops short of the maximum at its default tolerance (forecasts up to 4e-4 off). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
-| `ex18_2_holdout` | Fit | 2 | 9.4e-09 | 0 |  | ✅ |  |
+| `ex18_2_holdout` | Fit | 2 | 9.4e-09 | 0 |  | ✅ | ARIMA forecasts (M2-M4): the likelihood of these near-unit-root models is flat and Stata's arima stops short of the maximum at its default tolerance (forecasts up to 4e-4 off). The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
 
 ## ch19_framework_for_causal_analysis
 

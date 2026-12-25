@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**756 ✅ · 3 ⚠️ · 0 ❌**
+**757 ✅ · 2 ⚠️ · 0 ❌**
 
 ## ch03_least_squares_algebra
 
@@ -810,8 +810,8 @@ relative differences over the terms of the example (constant included).
 |---|---|---:|---:|---:|---:|:-:|---|
 | `sec23_6_boxcox` | Fit | 3 | 5.4e-07 | 5.8e-06 | 64 | ✅ |  |
 | `sec23_7_ces` | Fit | 4 | 5.7e-07 | 1.0e-06 | 390 | ✅ |  |
-| `sec23_8_kink_rss` | scalar | 1 | 1.3e-09 |  |  | ✅ |  |
-| `sec23_8_kink` | Fit | 5 | 1.8e-06 | 1.9e-03 | 218 | ⚠️ | the coefficients and the sum of squares agree to 1e-5; the minimum is at a kink (c equals the debt ratio of one year), where the derivative in c does not exist, so the numerical derivatives behind the robust standard errors depend on each program's step |
+| `sec23_8_kink_rss` | scalar | 1 | 1.2e-16 |  |  | ✅ | Stata settings and a StatsPAI option. The minimum is at a kink of the sum of squares: c is the debt ratio of one year. Both programs start at that kink, found on a grid, and stay there; from the book's starting values nl stops at a sum of squares of 3738.2706, above the 3738.2673 here. The derivative in c is one-sided there, so its standard error needs care: differences='forward' takes it from the right, as nl does (12.02); the default of sp.nls averages the two sides (12.17) |
+| `sec23_8_kink` | Fit | 5 | 1.5e-13 | 3.1e-10 | 218 | ✅ | Stata settings and a StatsPAI option. The minimum is at a kink of the sum of squares: c is the debt ratio of one year. Both programs start at that kink, found on a grid, and stay there; from the book's starting values nl stops at a sum of squares of 3738.2706, above the 3738.2673 here. The derivative in c is one-sided there, so its standard error needs care: differences='forward' takes it from the right, as nl does (12.02); the default of sp.nls averages the two sides (12.17) |
 
 ## ch24_quantile_regression
 

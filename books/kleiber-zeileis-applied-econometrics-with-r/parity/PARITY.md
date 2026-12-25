@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**145 ✅ · 2 ⚠️ · 0 ❌**
+**146 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch01_introduction
 

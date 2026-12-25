@@ -11,7 +11,7 @@ Python edition of FPP3: its code uses Nixtla's `statsforecast`,
 example by example, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 119 results compared — 118 identical, 1 within 1e-2 (a forecast-variance convention, explained below), none differs.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 119 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
@@ -61,20 +61,18 @@ orders are compared.
 | 5 | [The forecaster's toolbox](ch05_toolbox.py) | §5.1, 5.2, 5.4–5.6, 5.8–5.10 | [ipynb](notebooks/ch05_toolbox.ipynb) | [do](stata/ch05.do) | 25/25 ✅ |
 | 7 | [Time series regression models](ch07_regression.py) | §7.1, 7.3–7.7 | [ipynb](notebooks/ch07_regression.ipynb) | [do](stata/ch07.do) | 17/17 ✅ |
 | 8 | [Exponential smoothing](ch08_exponential_smoothing.py) | §8.1–8.3, 8.6 | [ipynb](notebooks/ch08_exponential_smoothing.ipynb) | [do](stata/ch08.do) | 7/7 ✅ |
-| 9 | [ARIMA models](ch09_arima.py) | §9.1, 9.7, 9.9, 9.10 | [ipynb](notebooks/ch09_arima.ipynb) | [do](stata/ch09.do) | 27 ✅ · 1 ⚠️ |
+| 9 | [ARIMA models](ch09_arima.py) | §9.1, 9.7, 9.9, 9.10 | [ipynb](notebooks/ch09_arima.ipynb) | [do](stata/ch09.do) | 28/28 ✅ |
 | 10 | [Dynamic regression models](ch10_dynamic_regression.py) | §10.2–10.6 | [ipynb](notebooks/ch10_dynamic_regression.ipynb) | [do](stata/ch10.do) | 25/25 ✅ |
 | 12 | [Advanced methods: VAR](ch12_advanced.py) | §12.3 | [ipynb](notebooks/ch12_advanced.ipynb) | [do](stata/ch12.do) | 4/4 ✅ |
 
-What the differences are:
+A forecast-variance convention:
 
-- ⚠️ `sec9_10_cement_fc`: **a convention, not an error**. For
-  ARIMA(1,0,1)(2,1,1)₄ with a drift, the estimates and point forecasts
-  agree. StatsPAI's forecast standard errors are 0.08–0.14% larger than the
-  do-file's σ·(Σψ²)^½ (h = 1: 102.868 against σ = 102.720). StatsPAI gives
-  the exact finite-sample mean squared error of the Kalman filter, which
-  with a seasonal MA near −0.9 and 80 observations has not yet settled to
-  σ²; R's `predict.Arima` is above σ too. The ψ-weight formula is the
-  large-sample one.
+- `sec9_10_cement_fc`: for ARIMA(1,0,1)(2,1,1)₄ with a drift, StatsPAI's
+  forecast standard errors are the finite-sample ones of the Kalman filter,
+  as in R's `predict.Arima`. The do-file computes the same quantity from the
+  autocovariances at Stata's estimates. The large-sample formula σ·(Σψ²)^½
+  is 0.08–0.14% smaller here (h = 1: 102.720 against 102.868), because with
+  a seasonal MA near −0.9 and 80 observations the filter has not settled.
 
 Where the Stata reference is not the default run:
 
