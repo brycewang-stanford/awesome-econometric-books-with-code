@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**508 ✅ · 4 ⚠️ · 0 ❌**
+**511 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch04_linear_models
 
@@ -512,10 +512,10 @@ relative differences over the terms of the example (constant included).
 | `sec23_3_lin_re` | PanelResults | 2 | 2.2e-14 | 1.4e-14 | 1730 | ✅ |  |
 | `sec23_3_poisson` | EconometricResults | 2 | 2.7e-13 | 1.5e-13 | 1730 | ✅ |  |
 | `sec23_3_poisson_het` | EconometricResults | 2 | 2.7e-13 | 3.3e-13 | 1730 | ✅ |  |
-| `sec23_3_poisson_panel` | EconometricResults | 2 | 2.7e-13 | 3.3e-13 | 1730 | ✅ |  |
+| `sec23_3_poisson_panel` | EconometricResults | 2 | 2.7e-13 | 3.4e-13 | 1730 | ✅ |  |
 | `sec23_3_poisson_fe` | Fit | 1 | 1.1e-11 | 3.2e-10 | 1620 | ✅ |  |
-| `sec23_3_poisson_re_normal` | Fit | 2 | 2.1e-04 | 5.4e-04 | 1730 | ⚠️ | Stata's mepoisson stops 2e-4 short on a flat likelihood: Stata's own likelihood (12-point mean-variance adaptive quadrature) is higher at StatsPAI's estimates (-5554.0151420) than at its own (-5554.0151440) |
-| `sec23_3_poisson_re_normal_aux` | Fit | 3 | 2.3e-04 | 0 |  | ⚠️ | same estimates as above; the log likelihood StatsPAI reports (-5554.01604) differs from Stata's by 9e-4 because the two adaptive quadrature rules differ |
+| `sec23_3_poisson_re_normal` | Fit | 2 | 6.0e-11 | 1.3e-08 | 1730 | ✅ | intmethod='mvaghermite', the quadrature rule of Stata's mepoisson; with the default rule LOGR is 2e-4 (relative) away. Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the constant is 2e-7 (relative) away |
+| `sec23_3_poisson_re_normal_aux` | Fit | 3 | 4.5e-09 | 0 |  | ✅ | as sec23_3_poisson_re_normal; Stata's default rule moves ln_sig2u by 5e-7 (relative) |
 | `sec23_3_poisson_re` | Fit | 2 | 8.4e-08 | 6.3e-08 | 1730 | ✅ |  |
 | `sec23_3_poisson_re_aux` | Fit | 3 | 1.3e-08 | 0 |  | ✅ |  |
 | `sec23_3_poisson_pa` | EconometricResults | 2 | 1.4e-07 | 8.5e-08 | 1730 | ✅ |  |
@@ -568,9 +568,9 @@ relative differences over the terms of the example (constant included).
 | `sec25_8_did_controls` | EconometricResults | 10 | 2.2e-12 | 5.9e-13 | 5350 | ✅ |  |
 | `sec25_8_beforeafter` | EconometricResults | 2 | 4.5e-16 | 0 | 370 | ✅ |  |
 | `sec25_8_beforeafter_robust` | EconometricResults | 2 | 4.5e-16 | 3.4e-15 | 370 | ✅ |  |
-| `sec25_8_pscore_logit` | EconometricResults | 14 | 2.3e-04 | 2.1e-04 | 2675 | ⚠️ | the coefficient of RE75SQ (1.6e-10, earnings squared in dollars) differs by 2e-4: the score is badly scaled and the two optimizers stop at slightly different points; every other coefficient agrees to 3e-6 |
-| `sec25_8_trimmed` | Fit | 3 | 5.8e-08 | 0 |  | ✅ |  |
-| `sec25_8_pscore_reg` | EconometricResults | 4 | 4.9e-05 | 2.6e-07 | 1325 | ✅ |  |
+| `sec25_8_pscore_logit` | EconometricResults | 14 | 3.5e-07 | 2.4e-07 | 2675 | ✅ | Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule RE75SQ is 1.58078e-10 instead of 1.58042e-10 |
+| `sec25_8_trimmed` | Fit | 3 | 4.9e-10 | 0 |  | ✅ |  |
+| `sec25_8_pscore_reg` | EconometricResults | 4 | 3.6e-08 | 2.1e-09 | 1325 | ✅ | uses the propensity scores of sec25_8_pscore_logit; with Stata's default stopping rule there TREAT is 301.520 instead of 301.534 |
 | `sec25_8_strata_att` | Fit | 2 | 1.6e-13 | 0 |  | ✅ |  |
 | `sec25_8_dw02_nn` | Fit | 1 | 1.7e-15 | 2.4e-09 |  | ✅ |  |
 | `sec25_8_dw02_kernel` | Fit | 1 | 3.7e-07 | 0 |  | ✅ |  |

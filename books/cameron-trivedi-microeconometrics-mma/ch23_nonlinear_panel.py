@@ -82,7 +82,8 @@ sec23_3_poisson_panel = sp.poisson("PAT ~ LOGR", data=pat, cluster="id")
 fe_d = sp.fepois("PAT ~ LOGR | id", pat, vcov="iid", ssc=sp.ssc("xtpoisson"))
 sec23_3_poisson_fe = Fit(fe_d.params[["LOGR"]], fe_d.std_errors[["LOGR"]], fe_d.nobs)
 
-me = sp.mepoisson(pat, y="PAT", x_fixed=["LOGR"], group="id", nAGQ=12)
+me = sp.mepoisson(pat, y="PAT", x_fixed=["LOGR"], group="id", nAGQ=12,
+                   intmethod="mvaghermite")  # Stata's quadrature rule
 sec23_3_poisson_re_normal = Fit(me.params[["LOGR", "_cons"]], me.bse[["LOGR", "_cons"]], len(pat))
 s2u = me.variance_components["var(_cons)"]
 # Stata reports ln(sigma_u^2) (/lnsig2u); its s.e. by the delta method
@@ -131,11 +132,10 @@ for k, f in BOOT.items():
     globals()[f"sec23_3_bootse_{k}"] = scalars(**dict(zip(["LOGR", "cons"], se)))
 print(pd.DataFrame({k: globals()[f"sec23_3_bootse_{k}"].params for k in BOOT}).round(4))
 
+# %%
 PARITY_NOTES = {
-    "sec23_3_poisson_re_normal": "Stata's mepoisson stops 2e-4 short on a flat likelihood: Stata's own "
-                                 "likelihood (12-point mean-variance adaptive quadrature) is higher at "
-                                 "StatsPAI's estimates (-5554.0151420) than at its own (-5554.0151440)",
-    "sec23_3_poisson_re_normal_aux": "same estimates as above; the log likelihood StatsPAI reports "
-                                     "(-5554.01604) differs from Stata's by 9e-4 because the two adaptive "
-                                     "quadrature rules differ",
+    "sec23_3_poisson_re_normal": "intmethod='mvaghermite', the quadrature rule of Stata's mepoisson; with the default rule LOGR is 2e-4 "
+        "(relative) away. "
+        "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default rule the constant is 2e-7 (relative) away",
+    "sec23_3_poisson_re_normal_aux": "as sec23_3_poisson_re_normal; Stata's default rule moves ln_sig2u by 5e-7 (relative)",
 }

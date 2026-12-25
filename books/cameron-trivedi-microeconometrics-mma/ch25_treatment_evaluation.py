@@ -169,8 +169,10 @@ for k, z in CPS.items():
 print(pd.DataFrame({k: [globals()[f"sec25_8_{k}_nn"].params["att"], globals()[f"sec25_8_{k}_kernel"].params["att"]]
                     for k in CPS}, index=["nearest neighbour", "kernel"]).round(1))
 
+# %%
 PARITY_NOTES = {
-    "sec25_8_pscore_logit": "the coefficient of RE75SQ (1.6e-10, earnings squared in dollars) differs by 2e-4: "
-                            "the score is badly scaled and the two optimizers stop at slightly different points; "
-                            "every other coefficient agrees to 3e-6",
+    "sec25_8_pscore_logit": "Stata run with tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12); at its default "
+                            "rule RE75SQ is 1.58078e-10 instead of 1.58042e-10",
+    "sec25_8_pscore_reg": "uses the propensity scores of sec25_8_pscore_logit; with Stata's default stopping rule there TREAT is "
+                          "301.520 instead of 301.534",
 }

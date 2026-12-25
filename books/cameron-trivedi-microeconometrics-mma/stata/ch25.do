@@ -69,7 +69,8 @@ pex sec25_8_beforeafter_robust
 
 * ---- propensity score, trimming and strata ----
 use "$mma/nswpsid_ch25.dta", clear
-logit TREAT AGE AGESQ EDUC EDUCSQ MARR NODEGREE BLACK HISP RE74 RE75 RE74SQ RE75SQ U74BLACK
+* (tighter than the default stopping rule, which leaves the estimates short of the maximum)
+logit TREAT AGE AGESQ EDUC EDUCSQ MARR NODEGREE BLACK HISP RE74 RE75 RE74SQ RE75SQ U74BLACK, tolerance(1e-10) ltolerance(1e-14) nrtolerance(1e-12)
 pex sec25_8_pscore_logit
 predict PSCORE
 quietly summarize PSCORE if TREAT == 1

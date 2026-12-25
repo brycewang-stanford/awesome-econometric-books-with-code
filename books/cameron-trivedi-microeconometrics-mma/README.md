@@ -8,7 +8,7 @@ programs for Chapters 4–27 are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against
 Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 508 of 512 results identical, 4 within 1e-2, none differ.** Every difference is explained in the
+**Parity with Stata (StatsPAI 1.63.0): 511 of 512 results identical, 1 within 1e-2, none differ.** The difference is explained in the
 report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 **Some StatsPAI results in this book are wrong.** Do not use these without
@@ -80,9 +80,9 @@ output of `sp.xtpoisson`).
 | 20 | [Models of Count Data](ch20_count_data.py) | [ipynb](notebooks/ch20_count_data.ipynb) | [do](stata/ch20.do) | 10/10 ✅ |
 | 21 | [Linear Panel Models: Basics](ch21_linear_panel.py) | [ipynb](notebooks/ch21_linear_panel.ipynb) | [do](stata/ch21.do) | 55/55 ✅ |
 | 22 | [Linear Panel Models: Extensions (panel GMM)](ch22_panel_gmm.py) | [ipynb](notebooks/ch22_panel_gmm.ipynb) | [do](stata/ch22.do) | 24/24 ✅ |
-| 23 | [Nonlinear Panel Models](ch23_nonlinear_panel.py) | [ipynb](notebooks/ch23_nonlinear_panel.ipynb) | [do](stata/ch23.do) | 18 ✅ · 2 ⚠️ |
+| 23 | [Nonlinear Panel Models](ch23_nonlinear_panel.py) | [ipynb](notebooks/ch23_nonlinear_panel.ipynb) | [do](stata/ch23.do) | 20/20 ✅ |
 | 24 | [Stratified and Clustered Samples](ch24_clustered_data.py) | [ipynb](notebooks/ch24_clustered_data.ipynb) | [do](stata/ch24.do) | 21/21 ✅ |
-| 25 | [Treatment Evaluation](ch25_treatment_evaluation.py) | [ipynb](notebooks/ch25_treatment_evaluation.ipynb) | [do](stata/ch25.do) | 38 ✅ · 1 ⚠️ |
+| 25 | [Treatment Evaluation](ch25_treatment_evaluation.py) | [ipynb](notebooks/ch25_treatment_evaluation.ipynb) | [do](stata/ch25.do) | 39/39 ✅ |
 | 26 | [Measurement Error Models](ch26_measurement_error.py) | [ipynb](notebooks/ch26_measurement_error.ipynb) | [do](stata/ch26.do) | 7/7 ✅ |
 | 27 | [Missing Data and Imputation](ch27_missing_data.py) | [ipynb](notebooks/ch27_missing_data.ipynb) | [do](stata/ch27.do) | 24/24 ✅ |
 
