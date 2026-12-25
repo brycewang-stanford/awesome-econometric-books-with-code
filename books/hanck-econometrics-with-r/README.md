@@ -13,9 +13,10 @@ an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 288 of 291 results identical, 1 within 1e-3, 2
-Monte Carlo proportions within sampling error.** The one ⚠️ is Stata's
-`arima` stopping short of the maximum at its default tolerance (Chapter 15).
+**Parity with Stata (StatsPAI 1.63.0): 289 of 291 results identical, 2 Monte Carlo
+proportions within sampling error.** In Chapter 15 Stata's `arima` stops short
+of the maximum at its default tolerance; the do-file takes the last Newton steps
+from Stata's own estimates ([`stata/tsfine.ado`](stata/tsfine.ado)).
 Compared: coefficients, standard errors (classical, HC0/HC1/HC3, clustered,
 three kinds of HAC), N, R² and adjusted R², F, Wald and t tests, J and
 Sargan statistics, predicted probabilities, quantiles, autocorrelations,
@@ -62,7 +63,7 @@ run a chapter script before its do-file. The book's R sources are in
 | 12 | [Instrumental variables](ch12_instrumental_variables.py) | cigarette demand, TSLS, instrument relevance, J test | [ipynb](notebooks/ch12_instrumental_variables.ipynb) | [do](stata/ch12.do) | 17/17 ✅ |
 | 13 | [Experiments and quasi-experiments](ch13_experiments.py) | Project STAR, differences-in-differences, sharp and fuzzy RDD | [ipynb](notebooks/ch13_experiments.ipynb) | [do](stata/ch13.do) | 17/17 ✅ |
 | 14 | [Time series regression and forecasting](ch14_time_series_forecasting.py) | AR and ADL models, forecasts, BIC, random walks, ADF, QLR, pseudo out-of-sample forecasts, "Can you beat the market?" | [ipynb](notebooks/ch14_time_series_forecasting.ipynb) | [do](stata/ch14.do) | 35/35 ✅ |
-| 15 | [Dynamic causal effects](ch15_dynamic_causal_effects.py) | orange juice and freezes, dynamic multipliers, HAC standard errors, GLS, QLR | [ipynb](notebooks/ch15_dynamic_causal_effects.ipynb) | [do](stata/ch15.do) | 19/20 ✅ · 1 ⚠️ |
+| 15 | [Dynamic causal effects](ch15_dynamic_causal_effects.py) | orange juice and freezes, dynamic multipliers, HAC standard errors, GLS, QLR | [ipynb](notebooks/ch15_dynamic_causal_effects.ipynb) | [do](stata/ch15.do) | 20/20 ✅ |
 | 16 | [Additional topics in time series](ch16_additional_time_series.py) | VAR and forecasts, DF-GLS, cointegration and VECM, GARCH(1,1) | [ipynb](notebooks/ch16_additional_time_series.ipynb) | [do](stata/ch16.do) | 24/24 ✅ |
 
 **How the numbers compare with the book's.** The scripts follow the book's

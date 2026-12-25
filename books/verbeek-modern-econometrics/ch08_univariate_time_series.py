@@ -70,10 +70,9 @@ from vb_data import read
 from vbfit import scalars, arima_fit, arch_fit
 
 PARITY_NOTES = {
-    "ex8_7_egarch": "the EGARCH likelihood is flat at its maximum: StatsPAI's log likelihood -2065.1259299 is "
-                    "7e-7 above Stata's -2065.1259306 (Stata's Newton-Raphson backs up for ever with "
-                    "nrtolerance(1e-7) and stops at 1e-5); estimates differ by up to 5e-4 (relative), standard "
-                    "errors by 9e-5",
+    "ex8_7_egarch": "the EGARCH likelihood is flat at its maximum: with its default difference steps Stata's arch stops "
+                    "7e-7 below it in log likelihood, 5e-4 away in the estimates. The do-file takes the last Newton steps"
+                    " from Stata's own estimates with smaller difference steps (stata/tsfine.ado)",
 }
 
 

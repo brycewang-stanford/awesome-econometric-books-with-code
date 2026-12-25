@@ -69,7 +69,7 @@ parch ex8_7_garch_t
 * polishes with nrtolerance(1e-5) (1e-7 backs up for ever at this maximum)
 arch y, earch(1) egarch(1) technique(bhhh 20 nr 200) difficult iterate(60) vce(oim)
 matrix b0 = e(b)
-arch y, earch(1) egarch(1) from(b0) technique(nr) nrtolerance(1e-5) tolerance(1e-12) iterate(100) vce(oim)
+tsfine arch y, earch(1) egarch(1) from(b0) technique(nr) nrtolerance(1e-5) tolerance(1e-12) iterate(100) vce(oim)
 parch ex8_7_egarch
 
 parity_close
