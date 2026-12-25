@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**118 ✅ · 3 ⚠️ · 0 ❌**
+**120 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch01_linear_regression
 
@@ -103,8 +103,8 @@ relative differences over the terms of the example (constant included).
 | `sec6_2_mc` | Fit | 6 | 7.8e-16 | 0 |  | ✅ |  |
 | `sec6_3_balance` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `sec6_3_cl` | EconometricResults | 2 | 2.3e-14 | 3.6e-14 | 5099 | ✅ |  |
-| `sec6_3_cra` | Fit | 1 | 1.0e-13 | 1.0e-04 |  | ⚠️ | The 119-column interaction design is rank deficient with nearly collinear columns: numpy's rank tolerance and Stata's regress drop different columns, which moves the standard error in the fifth digit. Not a StatsPAI problem (least squares by pinv here). |
-| `sec6_3_ira` | Fit | 1 | 1.6e-03 | 6.6e-04 |  | ⚠️ | As sec6_3_cra, for the interactive design (242 columns, rank 203): estimate -0.07522 against Stata's -0.07510 (0.16%). The notebook's statsmodels fit (pinv with rcond 1e-15) keeps near-zero singular values and returns -1.1e7 here. |
+| `sec6_3_cra` | Fit | 1 | 6.0e-14 | 1.9e-14 |  | ✅ | 119-column design, rank deficient with nearly collinear columns: sp.regress is run with collinear='stata', the rule by which regress omits columns. The do-file takes HC0 standard errors from regress, vce(robust) by removing its factor n/e(df_r) |
+| `sec6_3_ira` | Fit | 1 | 6.0e-14 | 6.7e-15 |  | ✅ | as sec6_3_cra (242 columns, rank 203). sp.regress's default rule for collinear columns (R's lm) gives -0.07550, numpy's pinv -0.07522, regress and collinear='stata' -0.07510 |
 | `sec6_3_cra_lasso` | Fit | 1 | 2.1e-14 | 2.3e-14 |  | ✅ |  |
 | `sec6_3_ira_lasso` | Fit | 1 | 2.9e-14 | 2.3e-14 |  | ✅ |  |
 

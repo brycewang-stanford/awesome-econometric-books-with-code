@@ -65,7 +65,7 @@ capture program drop tohc0
 program define tohc0, eclass
     * rescale the HC1 variance of regress, vce(robust) to HC0
     tempname V
-    matrix `V' = e(V)*(e(N) - e(df_m) - 1)/e(N)
+    matrix `V' = e(V)*e(df_r)/e(N)
     ereturn repost V = `V'
 end
 
@@ -89,7 +89,7 @@ pex sec6_2_ira
 predict double e_ira, resid
 local bz2 = _b[zdemean]
 local bdz = _b[dz]
-local sed = _se[d]*sqrt((e(N) - e(df_m) - 1)/e(N))
+local sed = _se[d]*sqrt(e(df_r)/e(N))
 quietly summarize d
 local J = 1 - r(mean)
 local n = r(N)
@@ -169,11 +169,11 @@ regress ly bonus, vce(robust)
 tohc0
 pex sec6_3_cl
 regress ly bonus c*, vce(robust)
-local s = _se[bonus]*sqrt((e(N) - e(df_m) - 1)/e(N))
+local s = _se[bonus]*sqrt(e(df_r)/e(N))
 pest sec6_3_cra _b[bonus] `s'
 regress ly bonus x* t*, vce(robust)
 local b = _b[bonus]
-local s = _se[bonus]*sqrt((e(N) - e(df_m) - 1)/e(N))
+local s = _se[bonus]*sqrt(e(df_r)/e(N))
 gen double cate = 0
 foreach v of varlist t* {
     quietly replace cate = cate + _b[`v']*`v'
