@@ -109,8 +109,26 @@ sc = sp.synth(long, outcome="y", unit="unit", time="time", treated_unit=1, treat
               method="classic", placebo=False)
 mi = sc.model_info
 print(mi["v_method"], mi["weights"].head())
-sec10_3_sc = scalars(pre_rmse=mi["pre_treatment_rmse"],
-                     **{f"t{31 + k}": v for k, v in enumerate(mi["Y_synth"][30:])})
+
+
+def predictions(y_synth):
+    return scalars(pre_rmse=np.sqrt(np.mean((Ys[:30, 0] - y_synth[:30]) ** 2)),
+                   **{f"t{31 + k}": v for k, v in enumerate(y_synth[30:])})
+
+
+sec10_3_sc_exact = predictions(np.asarray(mi["Y_synth"]))
+print(sec10_3_sc_exact.params)
+
+# %% [markdown]
+# Stata's `synth` rounds the weights to three decimals before it forms the
+# synthetic outcomes, which moves a prediction by up to 2e-4. `sec10_3_sc`
+# compares the command as shipped, so the weights are rounded here too;
+# `sec10_3_sc_exact` compares the predictions with the weights unrounded in
+# both programs.
+
+# %%
+w3 = mi["weights"].set_index("unit")["weight"].round(3)
+sec10_3_sc = predictions(Ys[:, w3.index.to_numpy() - 1] @ w3.to_numpy())
 print(sec10_3_sc.params)
 
 plt.plot(range(1, T + 1), Ys[:, 0], lw=3, label="unit 1")
@@ -119,6 +137,9 @@ plt.axvline(30.5, color="grey")
 plt.legend()
 plt.show()
 
-PARITY_NOTES = {"sec10_3_sc": "same minimum (pre-period RMSE 0.0724693 in both); the post-period predictions differ by "
-                "up to 1.7e-4 because the objective is nearly flat in some donor weights and synth's quadratic "
-                "programme stops at its own tolerance"}
+PARITY_NOTES = {
+    "sec10_3_sc": "synth as shipped rounds the donor weights to three decimals; sp.synth's weights are rounded the "
+                  "same way for this row (unrounded, the predictions differ by up to 3e-4)",
+    "sec10_3_sc_exact": "added row: synth without its rounding of the weights (stata/synth_exact.do), sp.synth's own "
+                        "predictions; the command as shipped gives the values of sec10_3_sc",
+}

@@ -15,10 +15,11 @@ produces an estimate is redone with
 book's own algorithms, NumPy) and checked against Stata 18, one number at a
 time.
 
-**Parity with Stata (StatsPAI 1.63.0): 136 of 138 results identical, 2 within 2e-4.** The two
-⚠️ are Stata stopping short — `heckman` at its default convergence tolerance
-(Chapter 5) and `synth`'s quadratic programme on a nearly flat set of donor
-weights (Chapter 10); in both the minimum is the same. Compared:
+**Parity with Stata (StatsPAI 1.63.0): 138 of 139 results identical, 1 within 2e-4.** The
+⚠️ is Stata stopping short: `heckman` at its default convergence tolerance
+(Chapter 5). `synth` (Chapter 10) rounds the donor weights to three decimals before
+it forms the synthetic outcomes; it is compared as shipped, with StatsPAI's weights
+rounded in the same way, and without that rounding (`sec10_3_sc_exact`). Compared:
 coefficients and standard errors of OLS, probit, logit, conditional logit,
 Tobit, Heckman ML, 2SLS and two-way fixed effects; Manski bounds;
 difference-in-differences tables; synthetic-control fits; and the book's
@@ -68,7 +69,7 @@ appendices 12 and 13).
 | 7 | [Estimating games](ch07_games.py) | third and fourth down equilibrium simulation, the OLS moment | [ipynb](notebooks/ch07_games.ipynb) | [do](stata/ch07.do) | 3/3 ✅ |
 | 8 | [Estimating auction models](ch08_auctions.py) | GPV sealed-bid and Athey–Haile English estimators, timber auctions, collusion | [ipynb](notebooks/ch08_auctions.ipynb) | [do](stata/ch08.do) | 10/10 ✅ |
 | 9 | [Panel data](ch09_panel.py) | first differences, DiD, Card–Krueger, fixed effects, NLSY97 federal minimum wage | [ipynb](notebooks/ch09_panel.ipynb) | [do](stata/ch09.do) | 12/12 ✅ |
-| 10 | [Synthetic controls](ch10_synthetic_controls.py) | factor-model simulation, OLS weights, the wide-data problem, Abadie's estimator | [ipynb](notebooks/ch10_synthetic_controls.ipynb) | [do](stata/ch10.do) | 3/4 ✅ · 1 ⚠️ |
+| 10 | [Synthetic controls](ch10_synthetic_controls.py) | factor-model simulation, OLS weights, the wide-data problem, Abadie's estimator | [ipynb](notebooks/ch10_synthetic_controls.ipynb) | [do](stata/ch10.do) | 5/5 ✅ |
 | 11 | [Mixture models](ch11_mixture_models.py) | twins and returns to schooling | [ipynb](notebooks/ch11_mixture_models.ipynb) | [do](stata/ch11.do) | 2/2 ✅ |
 | 12 | [Appendix A: measuring uncertainty](ch12_uncertainty.py) | sampling, bootstrap, grid Bayes, empirical Bayes, the Sultan of the Small Sample Size | [ipynb](notebooks/ch12_uncertainty.ipynb) | [do](stata/ch12.do) | 8/8 ✅ |
 | 13 | [Appendix B: statistical programming in R](ch13_r_primer.py) | summary statistics and regression on simulated data | [ipynb](notebooks/ch13_r_primer.ipynb) | [do](stata/ch13.do) | 2/2 ✅ |

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**136 ✅ · 2 ⚠️ · 0 ❌**
+**138 ✅ · 1 ⚠️ · 0 ❌**
 
 ## ch00_introduction
 
@@ -186,7 +186,8 @@ relative differences over the terms of the example (constant included).
 | `sec10_2_ols` | EconometricResults | 5 | 3.3e-13 | 3.4e-15 | 30 | ✅ |  |
 | `sec10_2_ols_pred` | Fit | 5 | 1.0e-15 | 0 |  | ✅ |  |
 | `sec10_2_wide` | Fit | 28 | 2.1e-12 | 0 |  | ✅ |  |
-| `sec10_3_sc` | Fit | 6 | 1.7e-04 | 0 |  | ⚠️ | same minimum (pre-period RMSE 0.0724693 in both); the post-period predictions differ by up to 1.7e-4 because the objective is nearly flat in some donor weights and synth's quadratic programme stops at its own tolerance |
+| `sec10_3_sc_exact` | Fit | 6 | 6.8e-09 | 0 |  | ✅ | added row: synth without its rounding of the weights (stata/synth_exact.do), sp.synth's own predictions; the command as shipped gives the values of sec10_3_sc |
+| `sec10_3_sc` | Fit | 6 | 1.0e-05 | 0 |  | ✅ | synth as shipped rounds the donor weights to three decimals; sp.synth's weights are rounded the same way for this row (unrounded, the predictions differ by up to 3e-4) |
 
 ## ch11_mixture_models
 
