@@ -57,6 +57,23 @@ print(ex15_1.summary())
 
 想系统学习这些方法，可以读我们的免费在线教材[《用 AI 智能体做因果推断》](https://brycewang-stanford.github.io/statspai-book/zh/)：35 章，中英双语，方法配有 Python、Stata 和 R 代码。
 
+按方法对照着读：先看在线教材的一章，再看经典教材的例题在 Python 里怎么算、与 Stata 差多少。
+
+| 方法 | 在线教材 | 本仓库复现的教材 |
+|---|---|---|
+| 随机试验 | [第 4 章](https://brycewang-stanford.github.io/statspai-book/zh/04-potential-outcomes.html)、[第 5 章](https://brycewang-stanford.github.io/statspai-book/zh/05-randomized-experiments.html)、[第 7 章](https://brycewang-stanford.github.io/statspai-book/zh/07-cluster-block-power.html) | [Gerber and Green](books/gerber-green-field-experiments/)、[Imbens and Rubin](books/imbens-rubin-causal-inference/) |
+| 因果图与偏误 | [第 11 章](https://brycewang-stanford.github.io/statspai-book/zh/11-causal-graphs.html)、[第 12 章](https://brycewang-stanford.github.io/statspai-book/zh/12-bias.html) | [Cunningham](books/causal-inference-mixtape/)、[Molak](books/molak-causal-discovery-python/) |
+| 匹配与倾向得分 | [第 15 章](https://brycewang-stanford.github.io/statspai-book/zh/15-propensity-score.html) | [Guo and Fraser](books/guo-fraser-propensity-score/)、[Rosenbaum](books/rosenbaum-design-observational-studies/) |
+| 双重稳健与目标学习 | [第 16 章](https://brycewang-stanford.github.io/statspai-book/zh/16-doubly-robust.html) | [*Targeted Learning in R*](books/tlverse-targeted-learning/)、[Ding](books/ding-first-course-causal-inference/) |
+| 双重机器学习与异质性效应 | [第 17 章](https://brycewang-stanford.github.io/statspai-book/zh/17-double-ml.html)、[第 18 章](https://brycewang-stanford.github.io/statspai-book/zh/18-heterogeneous-effects.html) | [*Applied Causal Inference Powered by ML and AI*](books/causalml-book/)、[Facure](books/facure-causal-inference-in-python/) |
+| 工具变量 | [第 20 章](https://brycewang-stanford.github.io/statspai-book/zh/20-instrumental-variables.html) | [Angrist and Pischke](books/mostly-harmless-econometrics/)、[Wooldridge](books/wooldridge-introductory-econometrics/) |
+| 断点回归 | [第 21 章](https://brycewang-stanford.github.io/statspai-book/zh/21-regression-discontinuity.html) | [Cattaneo, Idrobo and Titiunik](books/practical-introduction-rd/)、[Huntington-Klein](books/the-effect/) |
+| 面板数据与固定效应 | [第 22 章](https://brycewang-stanford.github.io/statspai-book/zh/22-panel-data.html) | [Baltagi](books/baltagi-panel-data/)、[Wooldridge (panel)](books/wooldridge-cross-section-panel/) |
+| 双重差分 | [第 23 章](https://brycewang-stanford.github.io/statspai-book/zh/23-difference-in-differences.html)、[第 24 章](https://brycewang-stanford.github.io/statspai-book/zh/24-staggered-did.html) | [de Chaisemartin and D'Haultfœuille](books/de-chaisemartin-dhaultfoeuille-did/)、[Cunningham](books/causal-inference-mixtape/) |
+| 合成控制 | [第 25 章](https://brycewang-stanford.github.io/statspai-book/zh/25-synthetic-control.html) | [Cunningham](books/causal-inference-mixtape/)、[Facure](books/facure-causal-inference-in-python/) |
+| g 方法与生存分析 | [第 26 章](https://brycewang-stanford.github.io/statspai-book/zh/26-g-methods.html)、[第 27 章](https://brycewang-stanford.github.io/statspai-book/zh/27-survival.html) | [Hernán and Robins](books/causal-inference-what-if/)、[Barrett et al.](books/barrett-causal-inference-in-r/) |
+| 中介分析 | [第 28 章](https://brycewang-stanford.github.io/statspai-book/zh/28-mediation.html) | [Wodtke and Zhou](books/wodtke-zhou-causal-mediation/) |
+
 ## 目录
 
 - [复现结果](#复现结果)

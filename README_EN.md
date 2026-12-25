@@ -68,6 +68,23 @@ To learn the methods from the start, read our free online book,
 [*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/):
 35 chapters in English and Chinese, with code in Python, Stata and R.
 
+To study one method, read the chapter and then see how the classic textbooks' examples compute in Python, and how close they come to Stata.
+
+| Method | Online book | Textbooks reproduced here |
+|---|---|---|
+| Randomized experiments | [Ch. 4](https://brycewang-stanford.github.io/statspai-book/chapters/04-potential-outcomes.html), [Ch. 5](https://brycewang-stanford.github.io/statspai-book/chapters/05-randomized-experiments.html), [Ch. 7](https://brycewang-stanford.github.io/statspai-book/chapters/07-cluster-block-power.html) | [Gerber and Green](books/gerber-green-field-experiments/); [Imbens and Rubin](books/imbens-rubin-causal-inference/) |
+| Causal graphs and bias | [Ch. 11](https://brycewang-stanford.github.io/statspai-book/chapters/11-causal-graphs.html), [Ch. 12](https://brycewang-stanford.github.io/statspai-book/chapters/12-bias.html) | [Cunningham](books/causal-inference-mixtape/); [Molak](books/molak-causal-discovery-python/) |
+| Matching and propensity scores | [Ch. 15](https://brycewang-stanford.github.io/statspai-book/chapters/15-propensity-score.html) | [Guo and Fraser](books/guo-fraser-propensity-score/); [Rosenbaum](books/rosenbaum-design-observational-studies/) |
+| Doubly robust and targeted learning | [Ch. 16](https://brycewang-stanford.github.io/statspai-book/chapters/16-doubly-robust.html) | [*Targeted Learning in R*](books/tlverse-targeted-learning/); [Ding](books/ding-first-course-causal-inference/) |
+| Double machine learning and heterogeneity | [Ch. 17](https://brycewang-stanford.github.io/statspai-book/chapters/17-double-ml.html), [Ch. 18](https://brycewang-stanford.github.io/statspai-book/chapters/18-heterogeneous-effects.html) | [*Applied Causal Inference Powered by ML and AI*](books/causalml-book/); [Facure](books/facure-causal-inference-in-python/) |
+| Instrumental variables | [Ch. 20](https://brycewang-stanford.github.io/statspai-book/chapters/20-instrumental-variables.html) | [Angrist and Pischke](books/mostly-harmless-econometrics/); [Wooldridge](books/wooldridge-introductory-econometrics/) |
+| Regression discontinuity | [Ch. 21](https://brycewang-stanford.github.io/statspai-book/chapters/21-regression-discontinuity.html) | [Cattaneo, Idrobo and Titiunik](books/practical-introduction-rd/); [Huntington-Klein](books/the-effect/) |
+| Panel data and fixed effects | [Ch. 22](https://brycewang-stanford.github.io/statspai-book/chapters/22-panel-data.html) | [Baltagi](books/baltagi-panel-data/); [Wooldridge (panel)](books/wooldridge-cross-section-panel/) |
+| Difference-in-differences | [Ch. 23](https://brycewang-stanford.github.io/statspai-book/chapters/23-difference-in-differences.html), [Ch. 24](https://brycewang-stanford.github.io/statspai-book/chapters/24-staggered-did.html) | [de Chaisemartin and D'Haultfœuille](books/de-chaisemartin-dhaultfoeuille-did/); [Cunningham](books/causal-inference-mixtape/) |
+| Synthetic control | [Ch. 25](https://brycewang-stanford.github.io/statspai-book/chapters/25-synthetic-control.html) | [Cunningham](books/causal-inference-mixtape/); [Facure](books/facure-causal-inference-in-python/) |
+| G-methods and survival | [Ch. 26](https://brycewang-stanford.github.io/statspai-book/chapters/26-g-methods.html), [Ch. 27](https://brycewang-stanford.github.io/statspai-book/chapters/27-survival.html) | [Hernán and Robins](books/causal-inference-what-if/); [Barrett et al.](books/barrett-causal-inference-in-r/) |
+| Mediation | [Ch. 28](https://brycewang-stanford.github.io/statspai-book/chapters/28-mediation.html) | [Wodtke and Zhou](books/wodtke-zhou-causal-mediation/) |
+
 ## Contents
 
 - [Replication results](#replication-results)
