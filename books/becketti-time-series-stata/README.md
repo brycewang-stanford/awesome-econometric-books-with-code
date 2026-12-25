@@ -7,7 +7,7 @@ Sean Becketti, *Introduction to Time Series Using Stata*, revised edition
 with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.63.0): 383 of 391 results identical, 7
+**Parity with Stata (StatsPAI 1.63.0): 385 of 391 results identical, 5
 within 1e-2, 1 differs (explained below). Two residual tests of a VECM are
 checked against R, because Stata's depend on rows outside the sample.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
@@ -46,7 +46,7 @@ with the data and are used as they are.
 | 4 | [A first pass at forecasting](ch04_first_forecasts.py) | forecast-1, -1a, -2b; HW of gdp-1, -4 | [ipynb](notebooks/ch04_first_forecasts.ipynb) | [do](stata/ch04.do) | 16 ✅ · 2 ⚠️ · 1 ❌ |
 | 5 | [Autocorrelated disturbances](ch05_autocorrelated_disturbances.py) | ar1-1, ar1-mdl1..3 | [ipynb](notebooks/ch05_autocorrelated_disturbances.ipynb) | [do](stata/ch05.do) | 39/39 ✅ |
 | 6 | [Univariate time-series models](ch06_univariate_models.py) | bj-1, gdp-1..4 | [ipynb](notebooks/ch06_univariate_models.ipynb) | [do](stata/ch06.do) | 36/36 ✅ |
-| 7 | [Modeling time-series volatility](ch07_volatility.py) | garch-1..3 | [ipynb](notebooks/ch07_volatility.ipynb) | [do](stata/ch07.do) | 26 ✅ · 2 ⚠️ |
+| 7 | [Modeling time-series volatility](ch07_volatility.py) | garch-1..3 | [ipynb](notebooks/ch07_volatility.ipynb) | [do](stata/ch07.do) | 28/28 ✅ |
 | 8 | [Vector autoregressions](ch08_vector_autoregressions.py) | var-1..9, fig95 | [ipynb](notebooks/ch08_vector_autoregressions.ipynb) | [do](stata/ch08.do) | 78/78 ✅ |
 | 9 | [Models of nonstationary time series](ch09_cointegration.py) | coint-1..4 | [ipynb](notebooks/ch09_cointegration.ipynb) | [do](stata/ch09.do) | 136/136 ✅ (2 against [R](r/ch09.R)) |
 
@@ -69,11 +69,11 @@ What the differences are:
   cannot reach the bound and stops at β = 6.5e-6 (0.0261664; 6.1e-6 with
   tighter tolerances or another start), so α and γ differ by about 5e-4; the 500-week forecasts
   (`sec4_2_backtest`) match.
-- ⚠️ `sec7_3_egarch3` (and its Wald test `sec7_3_egarch3_test`): the
-  ARMA(2,1)-EGARCH model with three lags. Both programs reach the same
-  maximum (coefficients within 2e-6, log likelihoods within 1e-10), but
-  the OPG standard errors differ by up to 1.6e-3 (relative); with one lag
-  (`sec7_3_egarch11`) they agree.
+`sec7_3_egarch3` (and its Wald test `sec7_3_egarch3_test`), the
+ARMA(2,1)-EGARCH model with three lags, has a kinked likelihood: with its
+default difference steps Stata's OPG standard errors are up to 1.6e-3 off.
+The do-file takes the last Newton steps from Stata's own estimates with
+smaller difference steps ([`stata/tsfine.ado`](stata/tsfine.ado)).
 
 Two results use an R reference ([`r/ch09.R`](r/ch09.R)) instead of Stata:
 

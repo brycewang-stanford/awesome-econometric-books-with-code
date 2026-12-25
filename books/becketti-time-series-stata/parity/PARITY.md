@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. Where the Stata command itself is wrong, or uses another definition than the book's own R code (see the note), the example is compared with R instead (`parity/r_results/`, listed in the chapter's `PARITY_REF`).
 
-**383 ✅ · 7 ⚠️ · 1 ❌**
+**385 ✅ · 5 ⚠️ · 1 ❌**
 
 ## ch01_just_enough_stata
 
@@ -214,9 +214,9 @@ relative differences over the terms of the example (constant included).
 | `sec7_3_garch21` | Fit | 8 | 1.9e-05 | 7.0e-06 | 626 | ✅ |  |
 | `sec7_3_garch12` | Fit | 8 | 8.8e-06 | 1.1e-05 | 626 | ✅ |  |
 | `sec7_3_corr` | Fit | 1 | 2.7e-08 | 0 |  | ✅ |  |
-| `sec7_3_egarch3` | Fit | 11 | 2.2e-06 | 1.6e-03 | 626 | ⚠️ | same maximum (the coefficients agree to 2e-6 and the log likelihoods, sec7_3_egarch3_ll, to 1e-10); the OPG standard errors of sp.garch(model='egarch') with three lags differ from Stata's by up to 1.6e-3 (relative); with one lag (sec7_3_egarch11) they agree |
-| `sec7_3_egarch3_ll` | Fit | 1 | 2.7e-14 | 0 |  | ✅ |  |
-| `sec7_3_egarch3_test` | Fit | 2 | 5.7e-04 | 0 |  | ⚠️ | Wald test with the OPG covariance of sec7_3_egarch3, whose standard errors differ by up to 1.6e-3 |
+| `sec7_3_egarch3` | Fit | 11 | 1.6e-07 | 8.5e-08 | 626 | ✅ | with its default difference steps Stata's scores, and so its OPG standard errors, are up to 1.6e-3 off for three EGARCH lags. The do-file takes the last Newton steps from Stata's own estimates with smaller difference steps (stata/tsfine.ado) |
+| `sec7_3_egarch3_ll` | Fit | 1 | 0 | 0 |  | ✅ |  |
+| `sec7_3_egarch3_test` | Fit | 2 | 5.6e-08 | 0 |  | ✅ | Wald test with the covariance of sec7_3_egarch3; see there |
 | `sec7_3_egarch11` | Fit | 8 | 1.3e-05 | 7.5e-06 | 626 | ✅ |  |
 
 ## ch08_vector_autoregressions
