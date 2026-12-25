@@ -350,7 +350,8 @@ plt.tight_layout()
 plt.show()
 
 # %%
-PARITY_NOTES = {k: ("only the constant differs: it is the control-group mean of an index standardised to "
-                    "control-group mean 0, zero in exact arithmetic (Stata 3e-16 / 2e-15, here 3e-17 / 6e-17); the "
-                    "coefficient on treatment and both standard errors agree to 7e-7: swindex builds the "
+PARITY_ZERO = {k: {"_cons": "se"} for k in ("ex7_4_anderson", "ex7_4_anderson2")}
+PARITY_NOTES = {k: ("the constant is the control-group mean of an index standardised to control-group mean 0, so "
+                    "it is zero by construction (Stata 3e-16 / 2e-15, here 3e-17 / 6e-17): its difference is "
+                    "divided by its standard error. The other terms agree to 7e-7: swindex builds the "
                     "index from float intermediates, sp.summary_index in double") for k in ("ex7_4_anderson", "ex7_4_anderson2")}
