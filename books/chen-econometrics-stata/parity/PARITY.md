@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise.
 
-**308 ✅ · 7 ⚠️ · 11 ❌**
+**314 ✅ · 2 ⚠️ · 10 ❌**
 
 ## ch02_stata_basics
 
@@ -122,9 +122,9 @@ relative differences over the terms of the example (constant included).
 | `sec9_4_lag1` | EconometricResults | 5 | 2.0e-14 | 6.3e-14 | 29 | ✅ |  |
 | `sec9_5_ols` | EconometricResults | 6 | 7.0e-15 | 5.8e-15 | 758 | ✅ |  |
 | `sec9_5_reset` | Fit | 2 | 2.6e-06 | 0 |  | ✅ |  |
-| `sec9_5_reset_rhs` | Fit | 3 | 3.8e-07 | 0 |  | ✅ |  |
+| `sec9_5_reset_rhs` | Fit | 3 | 3.9e-08 | 0 |  | ✅ | StatsPAI option: version='stata' (see sec9_5_expr2_reset_rhs); here the default gives the same |
 | `sec9_5_expr2` | EconometricResults | 7 | 2.7e-14 | 3.1e-14 | 758 | ✅ |  |
-| `sec9_5_expr2_reset_rhs` | Fit | 3 | 2.7e-01 | 0 |  | ❌ | Stata quirk: with rhs, estat ovtest rescales expr and expr2 to [0, 1], so the square of expr is expr2 itself; the auxiliary regression lists the powers first and drops expr2, and then tests the square of expr with the other powers, F(11, 741) = 1.731, whose null hypothesis also removes expr2 from the model. StatsPAI drops the redundant power and tests the 10 others against the model as fitted, F(10, 741) = 1.272 (reproduced with numpy). |
+| `sec9_5_expr2_reset_rhs` | Fit | 3 | 1.3e-06 | 0 |  | ✅ | StatsPAI option version='stata'. The square of expr is expr2 itself. Stata enters the powers first, omits expr2 and tests 11 powers, F(11, 741) = 1.731, a null hypothesis that also removes expr2 from the model; the option does the same. The default of sp.estat keeps the model as fitted and tests the 10 other powers, F(10, 741) = 1.272. |
 | `sec9_6_vif` | Fit | 5 | 3.7e-08 | 0 |  | ✅ |  |
 | `sec9_6_s2` | EconometricResults | 7 | 5.0e-13 | 3.4e-13 | 758 | ✅ |  |
 | `sec9_6_s2_vif` | Fit | 6 | 5.2e-08 | 0 |  | ✅ |  |
@@ -291,17 +291,17 @@ relative differences over the terms of the example (constant included).
 | `sec14_4_iid` | EconometricResults | 2 | 1.4e-13 | 2.4e-15 | 10000 | ✅ |  |
 | `sec14_4_iid_fit` | Fit | 2 | 1.1e-08 | 0 |  | ✅ |  |
 | `sec14_6_df1` | Fit | 3 | 3.3e-13 | 0 |  | ✅ |  |
-| `sec14_6_df1_cv` | Fit | 3 | 2.5e-03 | 0 |  | ⚠️ | critical values: MacKinnon's response surface (StatsPAI) vs the interpolated Fuller table (Stata dfuller); documented in sp.unitroot |
+| `sec14_6_df1_cv` | Fit | 3 | 0 | 0 |  | ✅ | StatsPAI option: critical_values='fuller' interpolates Fuller's table, as dfuller; the default is MacKinnon's response surface, which differs by up to 0.7% |
 | `sec14_6_df9` | Fit | 3 | 1.7e-12 | 0 |  | ✅ |  |
-| `sec14_6_df9_cv` | Fit | 3 | 3.1e-04 | 0 |  | ⚠️ | critical values: MacKinnon's response surface (StatsPAI) vs the interpolated Fuller table (Stata dfuller); documented in sp.unitroot |
+| `sec14_6_df9_cv` | Fit | 3 | 1.4e-16 | 0 |  | ✅ | StatsPAI option: critical_values='fuller' interpolates Fuller's table, as dfuller; the default is MacKinnon's response surface, which differs by up to 0.7% |
 | `sec14_6_df9_reg` | EconometricResults | 12 | 3.6e-13 | 6.3e-15 | 52 | ✅ |  |
 | `sec14_6_df2` | Fit | 3 | 5.6e-13 | 0 |  | ✅ |  |
-| `sec14_6_df2_cv` | Fit | 3 | 2.4e-03 | 0 |  | ⚠️ | critical values: MacKinnon's response surface (StatsPAI) vs the interpolated Fuller table (Stata dfuller); documented in sp.unitroot |
+| `sec14_6_df2_cv` | Fit | 3 | 0 | 0 |  | ✅ | StatsPAI option: critical_values='fuller' interpolates Fuller's table, as dfuller; the default is MacKinnon's response surface, which differs by up to 0.7% |
 | `sec14_6_df2_reg` | EconometricResults | 4 | 5.2e-15 | 4.7e-16 | 60 | ✅ |  |
 | `sec14_6_dfd` | Fit | 3 | 4.9e-13 | 0 |  | ✅ |  |
-| `sec14_6_dfd_cv` | Fit | 3 | 6.1e-03 | 0 |  | ⚠️ | critical values: MacKinnon's response surface (StatsPAI) vs the interpolated Fuller table (Stata dfuller); documented in sp.unitroot |
+| `sec14_6_dfd_cv` | Fit | 3 | 0 | 0 |  | ✅ | StatsPAI option: critical_values='fuller' interpolates Fuller's table, as dfuller; the default is MacKinnon's response surface, which differs by up to 0.7% |
 | `sec14_6_dfun` | Fit | 3 | 7.9e-08 | 0 |  | ✅ |  |
-| `sec14_6_dfun_cv` | Fit | 3 | 6.8e-03 | 0 |  | ⚠️ | critical values: MacKinnon's response surface (StatsPAI) vs the interpolated Fuller table (Stata dfuller); documented in sp.unitroot |
+| `sec14_6_dfun_cv` | Fit | 3 | 1.5e-16 | 0 |  | ✅ | StatsPAI option: critical_values='fuller' interpolates Fuller's table, as dfuller; the default is MacKinnon's response surface, which differs by up to 0.7% |
 | `sec14_6_dfun_reg` | EconometricResults | 5 | 1.2e-08 | 2.7e-09 | 77 | ✅ |  |
 | `sec14_9_varsoc` | Fit | 34 | 4.3e-14 | 0 |  | ✅ |  |
 | `sec14_9_trace` | Fit | 3 | 1.2e-14 | 0 |  | ✅ |  |
