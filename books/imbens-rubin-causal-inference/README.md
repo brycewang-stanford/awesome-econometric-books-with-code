@@ -14,7 +14,7 @@ encouragement experiment — re-runs them with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checks them
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 42 of 47 results identical, 5 Monte Carlo p-values
+**Parity with Stata (StatsPAI 1.63.0): 42 of 47 results identical, 5 Monte Carlo p-values
 within Monte Carlo error, none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

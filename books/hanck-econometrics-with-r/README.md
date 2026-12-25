@@ -13,7 +13,7 @@ an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 288 of 291 results identical, 1 within 1e-3, 2
+**Parity with Stata (StatsPAI 1.63.0): 288 of 291 results identical, 1 within 1e-3, 2
 Monte Carlo proportions within sampling error.** The one ⚠️ is Stata's
 `arima` stopping short of the maximum at its default tolerance (Chapter 15).
 Compared: coefficients, standard errors (classical, HC0/HC1/HC3, clustered,

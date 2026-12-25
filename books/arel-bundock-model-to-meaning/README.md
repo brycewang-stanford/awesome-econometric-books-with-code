@@ -13,7 +13,7 @@ package. Its examples are re-run with
 `avg_` versions, and every number is checked against Stata 18's `margins`,
 `lincom` and `nlcom`.
 
-**Parity with Stata (StatsPAI 1.62.0): 131 of 132 results identical, 1 close (⚠️).** The three
+**Parity with Stata (StatsPAI 1.63.0): 131 of 132 results identical, 1 close (⚠️).** The three
 results of Chapter 12 are compared with the book's own R fit, because Stata's
 `melogit` does not reach the maximum of that model. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

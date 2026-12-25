@@ -13,7 +13,7 @@ econometric numbers are ported here. Each number is redone with
 pyfixest, statsmodels, arch, pingouin and scikit-learn's linear models,
 and checked against Stata 18.
 
-**Parity with Stata (StatsPAI 1.62.0): all 102 results identical.** Two calls ask
+**Parity with Stata (StatsPAI 1.63.0): all 102 results identical.** Two calls ask
 for Stata's convention where StatsPAI's default is another one:
 
 - `sp.spearman(pvalue="beta")` (ch02): Stata 18's `spearman` fits a beta

@@ -8,7 +8,7 @@ A. Colin Cameron and Pravin K. Trivedi, *Microeconometrics Using Stata*,
 re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 946 of 964 results identical, 12 within 1e-2, 3 with the same maximum but no unique estimates (🎯), 1 Monte Carlo p-value within its error, and 2 differ.** The two are the population-averaged Poisson model with an unstructured correlation (`sec22_8_pa`: `sp.gee` aligns the correlation by row order within a panel, not by year) and the standard errors of `ivqte`'s unconditional quantile effects (`sec25_12_uqte`: the point estimates agree). Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): 947 of 964 results identical, 12 within 1e-2, 3 with the same maximum but no unique estimates (🎯), 1 Monte Carlo p-value within its error, and 1 differs.** It is the standard errors of `ivqte`'s unconditional quantile effects (`sec25_12_uqte`: the point estimates agree). Every difference is explained in the report. Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 The original code the chapters follow is in [`original/`](original/), copied
 unchanged; its [`README.md`](original/README.md) names the sources and the

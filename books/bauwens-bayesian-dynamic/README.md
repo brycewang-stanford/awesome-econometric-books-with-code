@@ -11,7 +11,7 @@ are re-run in Python, with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) where it has the
 model, and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 28 of 28 results identical (✅, relative difference
+**Parity with Stata (StatsPAI 1.63.0): 28 of 28 results identical (✅, relative difference
 ≤ 1e-4; most agree to 1e-10).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

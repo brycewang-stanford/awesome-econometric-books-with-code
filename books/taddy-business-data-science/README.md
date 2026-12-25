@@ -7,7 +7,7 @@ to Optimize, Automate, and Accelerate Business Decisions* (McGraw-Hill,
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 138 of 141 results identical, 2 close (⚠️), 1 at the
+**Parity with Stata (StatsPAI 1.63.0): 138 of 141 results identical, 2 close (⚠️), 1 at the
 same optimum of a tie (🎯). None of the three is a StatsPAI error; the reason for each is given
 below and in the report.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 

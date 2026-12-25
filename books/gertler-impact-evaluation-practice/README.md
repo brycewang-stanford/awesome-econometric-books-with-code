@@ -13,7 +13,7 @@ the World Bank's do-file (Examples 1–16 of the technical companion) and
 Lukas F. Beiser-McGrath's R walk-through, which adds the book's tables
 the do-file skips. Every result is checked against Stata 18.
 
-**Parity with Stata (StatsPAI 1.62.0): all 60 results identical (60 ✅, 0 ⚠️, 0 ❌).** Full
+**Parity with Stata (StatsPAI 1.63.0): all 60 results identical (60 ✅, 0 ⚠️, 0 ❌).** Full
 report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

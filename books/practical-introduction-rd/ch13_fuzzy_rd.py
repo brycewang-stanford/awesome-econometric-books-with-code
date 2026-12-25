@@ -55,7 +55,7 @@ PARITY_MC = {}
 
 def ri_mc(name, res):
     globals()[f"{name}_rp"] = res.pvalue
-    PARITY_MC[f"{name}_rp"] = R
+    PARITY_MC[f"{name}_rp"] = ("doubled", R)
     return ri(res)
 
 
@@ -115,30 +115,30 @@ ex13_10 = rd(r10)
 # ```
 # Without `approx` the balance p-values are randomization p-values. The
 # recommended window depends on where they first fall below 0.15, so it is
-# a Monte Carlo result too: the book reports 0.130, this Stata run 0.240.
+# a Monte Carlo result too: the book reports 0.130, this Stata run 0.240 (see below).
 #
 # The windows, their counts and the binomial tests are identical: the score
 # has near-duplicate values (−0.04000061 and −0.04000000 are the same
 # 0.01-step score with float noise), and `sp.rdwinselect`, like Stata's,
-# takes whole runs of tied values. The balance p-values are not: each is the
-# smallest of five randomization p-values. StatsPAI computes P(|T\*| ≥ |T|),
-# rdlocrand's definition; Stata's `rdwinselect` reads `permute`'s two-sided
-# p-value, which Stata 18 computes as 2·min(one-sided) (see
-# [ch12](ch12_local_randomization.py)), and with binary and skewed covariates
-# that is another number. The balance p-values and the recommended window are
-# therefore compared with the authors' R package ([`r/ch13.R`](r/ch13.R)). R's
-# `rdwinselect` (rdlocrand 2.0) splits the near-duplicate scores and forms
-# other windows, so the R script runs `rdrandinf` in Stata's windows and then
-# applies `rdwinselect`'s rule. It recommends 0.130, like the book.
+# takes whole runs of tied values. Each balance p-value is the smallest of five
+# randomization p-values, computed with `pvalue="doubled"`, the two-sided rule
+# of Stata's `permute` (see [ch12](ch12_local_randomization.py)). With binary
+# and skewed covariates it is another number than the authors' R package gives.
+#
+# The recommended window follows the first balance p-value below 0.15, that of
+# the seventh window. Its value is about 0.12, and this Stata run (default seed
+# 666) happened to draw 0.162 and recommends 0.240. With twelve other seeds
+# Stata recommends 0.130 every time, like the book, R and StatsPAI. The window
+# is therefore compared with the authors' R package ([`r/ch13.R`](r/ch13.R)).
 
 # %%
-w11 = sp.rdwinselect(df, x="X1", covs=covariates, seed=666)
+w11 = sp.rdwinselect(df, x="X1", covs=covariates, seed=666, pvalue="doubled")
 print(w11.round(3).to_string())
 print("recommended window:", w11.attrs["recommended_window"])
 ex13_11 = ws(w11, approx=False)
 for j, p in enumerate(w11.p_value, start=1):
     globals()[f"ex13_11_bal{j}"] = p
-    PARITY_MC[f"ex13_11_bal{j}"] = R
+    PARITY_MC[f"ex13_11_bal{j}"] = ("doubled", R)
 rec = w11.attrs["recommended_window"]
 ex13_11_w = float("nan") if rec is None else rec[1]
 
@@ -156,8 +156,8 @@ ex13_11_w = float("nan") if rec is None else rec[1]
 # `rdlocrand` and StatsPAI's default use HC1. `vce="hc0"` gives Stata's.
 
 # %%
-ex13_12 = ri_mc("ex13_12", sp.rdrandinf(df, y="D", x="X1", wl=-W, wr=W, seed=666))
-ex13_13 = ri_mc("ex13_13", sp.rdrandinf(df, y="Y", x="X1", wl=-W, wr=W, seed=666))
+ex13_12 = ri_mc("ex13_12", sp.rdrandinf(df, y="D", x="X1", wl=-W, wr=W, seed=666, pvalue="doubled"))
+ex13_13 = ri_mc("ex13_13", sp.rdrandinf(df, y="Y", x="X1", wl=-W, wr=W, seed=666, pvalue="doubled"))
 r14 = sp.rdrandinf(df, y="Y", x="X1", wl=-W, wr=W, fuzzy="D", fuzzy_stat="tsls", vce="hc0",
                    seed=666)
 print(r14.summary())
@@ -196,24 +196,22 @@ ex13_15_bino = d15.model_info["binomial_tests"].pvalue.iloc[0]
 
 # %%
 ex13_16 = rd(sp.rdrobust(df, y="icfes_female", x="X1", bwselect="cerrd", rdrobust_version=RDV))
-ex13_17 = ri_mc("ex13_17", sp.rdrandinf(df, y="icfes_female", x="X1", wl=-W, wr=W, seed=666))
+ex13_17 = ri_mc("ex13_17", sp.rdrandinf(df, y="icfes_female", x="X1", wl=-W, wr=W, seed=666, pvalue="doubled"))
 rows = []
 for y in covariates:
     r = sp.rdrobust(df, y=y, x="X1", bwselect="cerrd", rdrobust_version=RDV)
     globals()[f"sec13_4_tab_{y}"] = rd(r)
     tt = sp.ttest(inwin, y=y, by="T")
     globals()[f"sec13_5_tab_{y}_t"] = tt.statistic
-    lr = sp.rdrandinf(df, y=y, x="X1", wl=-W, wr=W, seed=666)
+    lr = sp.rdrandinf(df, y=y, x="X1", wl=-W, wr=W, seed=666, pvalue="doubled")
     globals()[f"sec13_5_tab_{y}"] = ri_mc(f"sec13_5_tab_{y}", lr)
     rows.append({"covariate": y, "rdrobust estimate": r.model_info["conventional"]["estimate"],
                  "robust p": r.model_info["robust"]["pvalue"],
                  "diff. in means": lr.estimate, "randomization p": lr.pvalue})
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 
-PARITY_REF = {k: "r" for k in [f"ex13_11_bal{j}" for j in range(1, 11)] + ["ex13_11_w"]}
+PARITY_REF = {"ex13_11_w": "r"}
 PARITY_NOTES = {
-    **{k: "R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|)"
-       for k in PARITY_REF},
-    "ex13_11_w": "R rdlocrand's p-values with rdwinselect's rule; Stata's own p-values (2·min one-sided) "
-                 "lead to 0.240, the book reports 0.130",
+    "ex13_11_w": "the committed Stata run (seed 666) drew 0.162 for the seventh balance p-value and recommends 0.240; "
+                 "with twelve other seeds Stata recommends 0.130 every time, as do the book, R and StatsPAI",
 }

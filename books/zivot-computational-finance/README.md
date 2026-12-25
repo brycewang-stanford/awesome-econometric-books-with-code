@@ -8,7 +8,7 @@ chapters that compute something from data or from the book's inputs is re-run wi
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked against Stata 18, one
 number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 96 of 96 results identical (✅).** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 96 of 96 results identical (✅).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 The bootstrap results are ✅ because Python and Stata use the same resamples (see below), not
 the book's R resamples.

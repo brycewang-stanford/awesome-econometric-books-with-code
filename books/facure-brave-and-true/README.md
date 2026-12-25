@@ -11,7 +11,7 @@ that computes an estimate, a test or a number is redone with
 against Stata 18, one number at a time: Part I (chapters 1–16), Part II
 (chapters 17–25) and the five appendix notebooks, numbered 26–30 here.
 
-**Parity with Stata (StatsPAI 1.62.0): 203 of 204 results identical, 1 within 1e-2.** Compared: coefficients, standard errors
+**Parity with Stata (StatsPAI 1.63.0): 203 of 204 results identical, 1 within 1e-2.** Compared: coefficients, standard errors
 and N of every regression, t-tests and means, IV and LATE estimates,
 matching, IPW and doubly robust estimators, fixed effects, synthetic
 control weights and gaps, RD fits, DiD and SDID estimates and weights,

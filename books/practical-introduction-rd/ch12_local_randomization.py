@@ -58,7 +58,7 @@ PARITY_MC = {}
 def ri_mc(name, res):
     """Keep a randomization p-value for the Monte Carlo comparison."""
     globals()[f"{name}_rp"] = res.pvalue
-    PARITY_MC[f"{name}_rp"] = R
+    PARITY_MC[f"{name}_rp"] = ("doubled", R)
     return ri(res)
 
 
@@ -101,16 +101,16 @@ ex12_1 = rd(r1)
 # (Bernoulli) instead of keeping the numbers of treated and controls fixed.
 
 # %%
-r2 = sp.rdrandinf(df, y="Y", x="X", wl=-2.5, wr=2.5, seed=50)
+r2 = sp.rdrandinf(df, y="Y", x="X", wl=-2.5, wr=2.5, seed=50, pvalue="doubled")
 print(r2.summary())
 ex12_2 = ri_mc("ex12_2", r2)
 
 df["bern_prob"] = np.where(df.X.abs() <= 2.5, 0.5, np.nan)
-r3 = sp.rdrandinf(df, y="Y", x="X", wl=-2.5, wr=2.5, seed=50, bernoulli="bern_prob")
+r3 = sp.rdrandinf(df, y="Y", x="X", wl=-2.5, wr=2.5, seed=50, bernoulli="bern_prob", pvalue="doubled")
 ex12_3 = ri_mc("ex12_3", r3)
 
 grid = np.round(np.arange(-20, 20.0001, 0.1), 10)
-r4 = sp.rdrandinf(df, y="Y", x="X", wl=-2.5, wr=2.5, seed=50, ci=grid)
+r4 = sp.rdrandinf(df, y="Y", x="X", wl=-2.5, wr=2.5, seed=50, ci=grid, pvalue="doubled")
 print("95% Fisherian confidence interval:", r4.ci)
 ex12_4 = ri_mc("ex12_4", r4)
 ex12_4_ci_lb, ex12_4_ci_ub = r4.ci
@@ -151,7 +151,7 @@ plt.show()
 # `d(7.414)` asks for the large-sample power against an effect of 7.414.
 
 # %%
-r6 = sp.rdrandinf(df, y="Y", x="X", wl=-0.7652, wr=0.7652, seed=50, ci=grid, d=7.414)
+r6 = sp.rdrandinf(df, y="Y", x="X", wl=-0.7652, wr=0.7652, seed=50, ci=grid, d=7.414, pvalue="doubled")
 print(r6.summary())
 print("power against d = 7.414:", round(r6.model_info["power"], 3))
 ex12_6 = ri_mc("ex12_6", r6)
@@ -159,7 +159,7 @@ ex12_6_ci_lb, ex12_6_ci_ub = r6.ci
 PARITY_MC.update({"ex12_6_ci_lb": ("grid", 0.1), "ex12_6_ci_ub": ("grid", 0.1)})
 
 ex12_6_cov = ri_mc("ex12_6_cov", sp.rdrandinf(df, y="presdemvoteshlag1", x="X",
-                                               wl=-0.7652, wr=0.7652, seed=50))
+                                               wl=-0.7652, wr=0.7652, seed=50, pvalue="doubled"))
 
 # %% [markdown]
 # ## Table 2 — Falsification: the covariates in the selected window
@@ -177,7 +177,7 @@ rows = []
 for y in covs:
     tt = sp.ttest(win, y=y, by="T")
     globals()[f"sec12_2_tab_{y}_t"] = tt.statistic
-    r = sp.rdrandinf(df, y=y, x="X", wl=-0.7652, wr=0.7652, seed=50)
+    r = sp.rdrandinf(df, y=y, x="X", wl=-0.7652, wr=0.7652, seed=50, pvalue="doubled")
     globals()[f"sec12_2_tab_{y}"] = ri_mc(f"sec12_2_tab_{y}", r)
     rows.append({"covariate": y, "mean control": r.model_info["mean_left"],
                  "mean treated": r.model_info["mean_right"], "t-test p": tt.pvalue,
@@ -185,24 +185,16 @@ for y in covs:
 print(pd.DataFrame(rows).round(3).to_string(index=False))
 
 # %% [markdown]
-# **The reference for these p-values is R, not Stata.** rdlocrand defines the
-# two-sided randomization p-value as the share of permutations with
-# |T\*| ≥ |T|; the authors' R package computes that, and so does StatsPAI.
-# Stata 18's `permute` (version 3.2.0, January 2023), which `rdrandinf`
-# calls, no longer returns it: its two-sided p-value is min(1, 2 · min(lower,
-# upper one-sided p)), also under version control, and `rdrandinf` falls back
-# to it. For continuous covariates the two nearly coincide. For dummies the
-# permutation distribution is lumpy and skewed (15 controls, 25 treated) and
-# they do not: Stata gives 0.466, 0.950 and 0.242 for `demwinprv1`,
-# `demwinprv2` and `dopen`, where 200,000 permutations give P(|T\*| ≥ |T|) =
-# 0.336, 1.000 and 0.149 (and doubled one-sided p-values of 0.456, 0.993 and
-# 0.234). So the randomization p-values of this table are compared with the
-# authors' R package ([`r/ch12.R`](r/ch12.R)); everything else, with Stata.
-
-# %%
-_why = "R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|)"
-PARITY_REF = {f"sec12_2_tab_{y}_rp": "r" for y in covs}
-PARITY_NOTES = {k: _why for k in PARITY_REF}
+# **`pvalue="doubled"` is Stata's two-sided p-value.** rdlocrand defines the
+# randomization p-value as the share of permutations with |T\*| ≥ |T|; the
+# authors' R package computes that, and so does StatsPAI by default. Stata's
+# `permute`, which `rdrandinf` calls, has returned min(1, 2 · min(lower, upper
+# one-sided p)) since an update of Stata 16 (April 2020). For continuous
+# covariates the two nearly coincide. For dummies the permutation distribution
+# is lumpy and skewed (15 controls, 25 treated) and they do not: 200,000
+# permutations give 0.336, 1.000 and 0.149 for `demwinprv1`, `demwinprv2` and
+# `dopen` by the first rule, and 0.456, 0.993 and 0.234 by the second (Stata's
+# 1,000 permutations: 0.466, 0.950 and 0.242).
 
 # %% [markdown]
 # ## Density and binomial tests, placebo cutoff at 1 (not reported)
@@ -216,7 +208,7 @@ PARITY_NOTES = {k: _why for k in PARITY_REF}
 # %%
 ex12_6_dens = ws(sp.rdwinselect(df, x="X", wmin=0.7652, nwindows=1, seed=666), approx=False)
 ex12_6_bin = sp.bitest(n=41, successes=25, p=0.5).pvalue
-ex12_6_pl1 = ri_mc("ex12_6_pl1", sp.rdrandinf(df, y="Y", x="X", c=1, wl=0.2348, wr=1.7652, seed=50))
+ex12_6_pl1 = ri_mc("ex12_6_pl1", sp.rdrandinf(df, y="Y", x="X", c=1, wl=0.2348, wr=1.7652, seed=50, pvalue="doubled"))
 
 # %% [markdown]
 # ## Table 3 — Placebo cutoffs at −1 and 1
@@ -234,7 +226,7 @@ for c in (-1, 1):
     nm = "m1" if c < 0 else "1"
     globals()[f"sec12_3_tab_c{nm}_ml"] = df.Y[(df.X < c) & (df.X >= c - 0.7652)].mean()
     globals()[f"sec12_3_tab_c{nm}_mr"] = df.Y[(df.X >= c) & (df.X < c + 0.7652)].mean()
-    r = sp.rdrandinf(df, y="Y", x="X", c=c, wl=c - 0.7652, wr=c + 0.7652, seed=50)
+    r = sp.rdrandinf(df, y="Y", x="X", c=c, wl=c - 0.7652, wr=c + 0.7652, seed=50, pvalue="doubled")
     globals()[f"sec12_3_tab_c{nm}"] = ri_mc(f"sec12_3_tab_c{nm}", r)
     print(f"cutoff {c}: difference in means {r.estimate:.3f}, randomization p {r.pvalue:.3f}")
 
@@ -246,6 +238,6 @@ for c in (-1, 1):
 # ```
 
 # %%
-r7 = sp.rdrandinf(df, y="Y", x="X", wl=-0.6934, wr=0.6934, seed=50)
+r7 = sp.rdrandinf(df, y="Y", x="X", wl=-0.6934, wr=0.6934, seed=50, pvalue="doubled")
 print(r7.summary())
 ex12_7 = ri_mc("ex12_7", r7)

@@ -31,7 +31,10 @@ for scalars that are Monte Carlo estimates (a permutation p-value from R
 draws): Stata and NumPy draw different random numbers, so these cannot be
 identical; they get 🎲 when the two estimates are within three Monte Carlo
 standard errors of each other (sqrt(2 p (1 - p) / R), at least 1 / R) and
-❌ otherwise. A value ``("grid", step)`` instead of R marks the end point of a
+❌ otherwise. A value ``("doubled", R)`` marks a two-sided p-value that is twice
+the smaller one-sided one (Stata's ``permute``), whose variance is that of
+twice a proportion of p / 2: sqrt(2 p (2 - p) / R), at least 2 / R.
+A value ``("grid", step)`` instead of R marks the end point of a
 confidence interval found by inverting such tests over a grid of the given
 step: it gets 🎲 within three grid steps. 🎲 is counted apart from ✅.
 
@@ -377,13 +380,19 @@ def compare_mc(eid: str, value: float, reps, st: pd.DataFrame, source: str = "St
         return {"id": eid, "kind": "scalar", "status": "❌", "note": f"no {source} value"}
     ref = float(s.iloc[0])
     diff = abs(value - ref)
+    doubled = isinstance(reps, tuple) and reps[0] == "doubled"
+    if doubled:  # ("doubled", R): p = 2 q, q a proportion of R draws
+        reps = reps[1]
     if isinstance(reps, tuple):  # ("grid", step)
         bound = 3 * reps[1] + 1e-9
         return {"id": eid, "kind": "Monte Carlo", "terms": 1, "db": diff, "py": value, "stata": ref,
                 "status": "🎲" if diff <= bound else "❌",
                 "note": f"StatsPAI {value:.4g} vs {source} {ref:.4g}; |Δ| {diff:.3g} vs 3 grid steps {3 * reps[1]:.3g}"}
     p = min(max((ref + value) / 2, 0.0), 1.0)
-    bound = 3 * max(math.sqrt(2 * p * (1 - p) / reps), 1 / reps)
+    if doubled:
+        bound = 3 * max(math.sqrt(2 * p * (2 - p) / reps), 2 / reps)
+    else:
+        bound = 3 * max(math.sqrt(2 * p * (1 - p) / reps), 1 / reps)
     status = "🎲" if diff <= bound else "❌"
     return {"id": eid, "kind": "Monte Carlo", "terms": 1, "db": diff, "py": value, "stata": ref,
             "status": status,

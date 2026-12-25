@@ -44,13 +44,13 @@ Econometrics is taught mostly in Stata and R. The question examined here is
 whether a textbook worked through in Python from start to finish yields the
 same numerical results as the original. Of the 19,780 results compared
 in the 99 books checked so far,
-19,353 (97.8%) agree with the reference to a relative difference of
-10⁻⁴ or less. The reference is Stata 18, except for 39 results where the Stata
+19,358 (97.9%) agree with the reference to a relative difference of
+10⁻⁴ or less. The reference is Stata 18, except for 16 results where the Stata
 command is wrong or defines the quantity differently from the book's R code, which
 are compared with R. Counting results within 10⁻², simulated results that agree
 within Monte Carlo error, and results without a unique solution that reach the same
-optimum, the share is 99.8%. The cause of each of
-the remaining 32 differences is documented; see the [roadmap](#roadmap).
+optimum, the share is 99.9%. The cause of each of
+the remaining 27 differences is documented; see the [roadmap](#roadmap).
 
 ```python
 import statspai as sp
@@ -110,7 +110,7 @@ The reference is not always the default run of a Stata command. Where that stops
 a worse local optimum, or an MCMC chain does not converge, the do-file uses several
 starting values, tighter tolerances or a program of its own. Where the Stata command
 is wrong, or defines the quantity differently from the book's R code, the comparison
-is with R (39 results; the scripts are in each book's `r/` folder). Every such case is
+is with R (16 results; the scripts are in each book's `r/` folder). Every such case is
 noted in the do-file and in the report.
 
 A difference does not mean that StatsPAI is wrong. Common causes are Stata's
@@ -256,16 +256,16 @@ from WRDS (a subscription), so it is not replicated for now.
 
 ## Roadmap
 
-As of December 2026 (StatsPAI 1.62.0), of the 19,780 results compared in 99 books, 19,353 (97.8%) agree,
-154 are close, 227 agree within Monte Carlo error, 14 reach the same optimum and 32 differ
-(188 with StatsPAI 1.48.0, 145 before this round). The 32 have five causes:
+As of December 2026 (StatsPAI 1.63.0), of the 19,780 results compared in 99 books, 19,358 (97.9%) agree,
+154 are close, 227 agree within Monte Carlo error, 14 reach the same optimum and 27 differ
+(188 with StatsPAI 1.48.0, 32 with 1.62.0). The 27 have five causes:
 
 | Cause | Count | Examples | Remedy |
 |---|--:|---|---|
-| A problem in StatsPAI | 4 | the unstructured correlation of `sp.gee` is aligned by row order, not by time (1); `sp.arima` stops at lower maxima in larger models (Brooks, Chapter 11; 3) | fix it in StatsPAI |
+| A problem in StatsPAI | 3 | `sp.arima` stops at lower maxima in larger models (Brooks, Chapter 11) | fixed on the main branch of StatsPAI; to be rerun on the next release |
 | The two optimizers stop at different points | 14 | the `nested` search of synthetic control (Chen, Chapter 18; 10); Stata stops slightly below the maximum (4) | several starts and tighter tolerances were tried and do not bring them together |
-| Ill-conditioned, without a reliable reference | 6 | 420 nearly collinear controls (Clarke, Chapter 9; 3); an MA root on the unit circle; an ARIMA on a very short window; the kink of the EGARCH likelihood | documented |
-| A different convention | 6 | whether zero-weight rows count in N (Long and Freese; 3); the GMM of a spatial error model; the Heywood bound; the polynomial of `did_multiplegt_stat` | documented |
+| Ill-conditioned, without a reliable reference | 3 | an MA root on the unit circle; an ARIMA on a very short window; the kink of the EGARCH likelihood | documented |
+| A different convention | 5 | whether zero-weight rows count in N (Long and Freese; 3); the GMM of a spatial error model; the polynomial of `did_multiplegt_stat` | documented |
 | A quirk of the Stata command | 2 | `estat ovtest, rhs` rescales the regressors; the analytic variance of `ivqte` | documented |
 
 ### Done (December 2026)
@@ -276,10 +276,12 @@ As of December 2026 (StatsPAI 1.62.0), of the 19,780 results compared in 99 book
 - [x] Where the solution is not unique, the objective value is compared (`PARITY_OBJECTIVE`, "same optimum"); coefficients without a finite estimate are left out, as noted in the reports
 - [x] Quantities that are zero by construction are compared on a declared scale (`PARITY_ZERO`)
 - [x] The 8 cases that were unexplained (the lasso of Clarke's Chapter 9) are explained and resolved
+- [x] StatsPAI 1.63.0: the unstructured correlation of `sp.gee` is aligned by time; the Heywood bound of factor analysis can be set (`lower=`); randomization p-values can follow Stata's rule (`pvalue="doubled"`), so those of the regression discontinuity book are compared with Stata again
+- [x] The regressions on 420 controls in Clarke's Chapter 9 use `collinear="stata"`, which omits the same variables as Stata
 
 ### Next
 
-- [ ] Fix the 4 results of the first kind in StatsPAI and rerun the books concerned on the new release
+- [ ] Rerun Chapter 11 of Brooks (the 3 results of the first kind) once a StatsPAI release has the `sp.arima` fix
 - [ ] Review the 154 close results and tighten those caused by convergence tolerances to agreement
 - [ ] Rerun all 99 books after each StatsPAI release and update the numbers on this page (CI already runs `tools/compare.py` for every book)
 - [ ] Once the data are downloaded by hand, run the [parts skipped for now](#data-to-be-obtained-by-hand-parts-skipped-for-now) (all of Khandker; chapters of Jones, Baltagi, Verbeek and *Mastering 'Metrics*)

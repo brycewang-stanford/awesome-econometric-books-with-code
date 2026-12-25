@@ -8,7 +8,7 @@ programs for the examples of Chapters 2–7 are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 285 of 289 results identical, 4
+**Parity with Stata (StatsPAI 1.63.0): 285 of 289 results identical, 4
 within 1e-2, none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

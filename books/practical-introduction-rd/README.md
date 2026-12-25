@@ -12,7 +12,7 @@ Introduction to Regression Discontinuity Designs*, Cambridge Elements:
 code is re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity (StatsPAI 1.62.0): 309 of 365 examples identical, the other 56 agree within
+**Parity (StatsPAI 1.63.0): 309 of 365 examples identical, the other 56 agree within
 Monte Carlo error.** Each `rdrobust` example compares 8 numbers:
 the conventional and bias-corrected estimates, their standard errors, the
 bandwidths `h` and `b` on each side, and the effective N on each side. The
@@ -22,22 +22,24 @@ the Stata reference run (StatsPAI's default, `"4.0.0"`, selects bandwidths
 that differ in the fifth digit). The full report is
 [`parity/PARITY.md`](parity/PARITY.md).
 
-**24 numbers are compared with R, not Stata.** rdlocrand defines the
-two-sided randomization p-value as P(|T\*| ≥ |T|); its R package and
-StatsPAI compute that. Its Stata version reads the p-value from `permute`,
-and Stata 18's `permute` returns 2·min(one-sided p) instead. For binary
-covariates the two differ by more than Monte Carlo error. The randomization
-p-values of Extensions Tables 2 and 8 and of the window selection in
-Extensions Snippet 11 (with its recommended window: 0.130 in the book, R
-and StatsPAI, 0.240 in Stata 18) are therefore compared with the authors' R
-package; the scripts are in [`r/`](r/) (`Rscript ch12.R` from that folder).
+**The two-sided randomization p-value.** rdlocrand defines it as
+P(|T\*| ≥ |T|); its R package computes that, and so does StatsPAI by default.
+Its Stata version reads the p-value from `permute`, which since Stata 16 returns
+2·min(one-sided p). For binary covariates the two differ by more than Monte
+Carlo error. The scripts pass `pvalue="doubled"` (new in StatsPAI 1.63.0) to
+use Stata's rule. One number is compared with R, not Stata: the recommended
+window of Extensions Snippet 11. It is 0.130 in the book, R and StatsPAI, and
+0.240 in this Stata run because of one random draw; with twelve other seeds
+Stata gives 0.130 too. The R scripts and their numbers, under R's own rule,
+are in [`r/`](r/) and `parity/r_results/`.
 
 **🎲 Monte Carlo numbers.** `rdrandinf` and `rdwinselect` compute
 permutation p-values from 1,000 random re-assignments of treatment, and the
 Fisherian confidence intervals invert those tests over a grid. Stata, R and
 NumPy draw different random numbers, so these cannot be identical. They are
 marked 🎲 when they agree within three Monte Carlo standard errors (CI end
-points: within three grid steps), and ❌ otherwise. Everything else is
+points: within three grid steps), and ❌ otherwise. The standard error is that
+of twice a one-sided proportion, sqrt(p(2 − p)/R). Everything else is
 deterministic and compared exactly: observed statistics, large-sample
 p-values, window counts, binomial tests, and window selection with `approx`.
 
@@ -111,7 +113,7 @@ ones. Where the book used them, Stata and StatsPAI make the same changes:
   gives the same CR1 variance.
 - **The selected window of Extensions §3.** The authors chose 0.13000107 from
   randomization p-values. This run's Stata `rdwinselect` recommends 0.240 (a
-  Monte Carlo result). The analysis keeps the authors' 0.13000107, as their
+  Monte Carlo result; other seeds give 0.130). The analysis keeps the authors' 0.13000107, as their
   code does.
 - **The book's note on `masspoints(off) stdvars(on)`** for replicating the
   monograph with newer rdrobust is not used here. Both programs run with

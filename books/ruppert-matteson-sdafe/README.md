@@ -8,7 +8,7 @@ authors' R scripts, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 137 of 140 results identical, 3
+**Parity with Stata (StatsPAI 1.63.0): 137 of 140 results identical, 3
 within 1e-2, none differs; one result (`ex18_5_fa`) is checked against R's
 `factanal` instead of Stata.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).

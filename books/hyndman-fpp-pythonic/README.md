@@ -11,7 +11,7 @@ Python edition of FPP3: its code uses Nixtla's `statsforecast`,
 example by example, with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 119 results compared — 118 identical, 1 within 1e-2 (a forecast-variance convention, explained below), none differs.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 119 results compared — 118 identical, 1 within 1e-2 (a forecast-variance convention, explained below), none differs.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

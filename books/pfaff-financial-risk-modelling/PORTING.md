@@ -1,7 +1,7 @@
 # Porting plan: Pfaff, *Financial Risk Modelling and Portfolio Optimization with R* (2nd ed.)
 
 Status: done (2026-12-08, StatsPAI 1.47.0; refreshed with StatsPAI 1.48.0 on
-2026-12-09, which added Chapter 7's GEV and GPD fits): 72 compared; on StatsPAI 1.62.0
+2026-12-09, which added Chapter 7's GEV and GPD fits): 72 compared; on StatsPAI 1.63.0
 (2026-12-25) 66 ✅, 6 ⚠️, no ❌ (see `parity/PARITY.md` and the book's README). Where the port departs
 from the plan below:
 

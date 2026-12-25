@@ -8,7 +8,7 @@ authors' do-files (`spost13_do`) are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI), chapter by
 chapter, and checked against Stata 18 with SPost13, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 402 of 408 results identical, 3 within 1e-2, 3 differ (only in N: Stata counts 34 zero-weight survey rows with missing values).** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 402 of 408 results identical, 3 within 1e-2, 3 differ (only in N: Stata counts 34 zero-weight survey rows with missing values).** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

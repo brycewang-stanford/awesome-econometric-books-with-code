@@ -139,8 +139,8 @@ relative differences over the terms of the example (constant included).
 | `ex6_5_var3_ca` | Fit | 10 | 2.8e-11 | 4.6e-09 | 123 | ✅ |  |
 | `ex6_5_var3_us` | Fit | 10 | 6.9e-11 | 4.6e-09 | 123 | ✅ |  |
 | `ex6_6_pca` | Fit | 120 | 1.2e-13 | 0 |  | ✅ |  |
-| `ex6_6_factanal` | Fit | 10 | 6.6e-07 | 0 |  | ✅ |  |
-| `ex6_6_loadings` | Fit | 30 | 1.5e-05 | 0 |  | ✅ |  |
+| `ex6_6_factanal` | Fit | 10 | 4.6e-07 | 0 |  | ✅ |  |
+| `ex6_6_loadings` | Fit | 30 | 1.1e-05 | 0 |  | ✅ |  |
 | `ex6_7_swfore` | Fit | 5 | 8.3e-15 | 0 |  | ✅ |  |
 
 ## ch07_mvol

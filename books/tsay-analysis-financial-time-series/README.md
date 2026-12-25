@@ -9,8 +9,8 @@ against Stata 18, one number at a time. This is not the same book as Tsay's
 *An Introduction to Analysis of Financial Data with R* (2012), which is in
 [`../tsay-financial-data-r/`](../tsay-financial-data-r/).
 
-**Parity with Stata (StatsPAI 1.62.0): 107 of 112 results identical, 4
-within 1e-2, 1 differs: a Heywood case where StatsPAI follows R's bound.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
+**Parity with Stata (StatsPAI 1.63.0): 108 of 112 results identical, 4
+within 1e-2.** Full report: [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it
 
@@ -51,10 +51,11 @@ The reasons are given under "Not covered" below.
 
 What the differences are:
 
-- ❌ `sec9_5_factor_bonds`: a Heywood case. `sp.factor` bounds the
-  uniquenesses below at 0.005, as R's `factanal` does (its uniquenesses
-  are StatsPAI's to 1e-6), and the 5-year bond sits on that bound. Stata has no such bound and puts that uniqueness at
-  1e-6, which moves the other four uniquenesses by up to 1.4%.
+- ✅ `sec9_5_factor_bonds`: a Heywood case. `sp.factor` bounds the
+  uniquenesses below at 0.005 by default, as R's `factanal` does. Stata
+  lets the 5-year bond go to 1e-6, and `lower=1e-6` (new in StatsPAI 1.63.0)
+  gives its solution. The two values of that uniqueness, both zero in effect,
+  are compared on the scale 1.
 - ⚠️ `sec3_8_egarch`: Stata from its default starting values stops at a
   lower local maximum (log likelihood 1131.55, against 1166.03). From the
   neutral start in [`stata/ch03.do`](stata/ch03.do) it reaches StatsPAI's

@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference). 🎯: the coefficients have no unique value (near-collinear regressors, several solutions, a flat likelihood) and the two programs stop at different ones, but at the same optimum: the objective named in the chapter's `PARITY_OBJECTIVE` is ✅.
 
-**192 ✅ · 5 ⚠️ · 3 ❌ · 25 🎲 · 4 🎯**
+**195 ✅ · 5 ⚠️ · 0 ❌ · 25 🎲 · 4 🎯**
 
 ## ch02_experiments
 
@@ -259,11 +259,11 @@ relative differences over the terms of the example (constant included).
 | `ex9_2_post1000` | Fit | 7 | 8.1e-13 | 1.7e-14 | 2675 | ✅ |  |
 | `ex9_2_plugin` | Fit | 1 | 0 | 0 |  | ✅ |  |
 | `ex9_3_fd_viol` | Fit | 1 | 5.5e-14 | 3.9e-14 | 600 | ✅ |  |
-| `ex9_3_controls_viol` | Fit | 1 | 3.4e-01 | 5.0e-02 | 600 | ❌ | the regression on all 420 controls is numerically singular (condition number 3e10 once the exact duplicates are dropped): Stata's `regress` omits 105 columns, among them four near-collinear trend terms of income and gun laws that an in-order rule keeps (101 omitted here). Refitting with exactly Stata's omitted set gives 0.128052 against Stata's 0.128049 for violent crime, so the gap is which near-collinear columns are dropped, not the data |
+| `ex9_3_controls_viol` | Fit | 1 | 2.0e-05 | 1.7e-07 | 600 | ✅ |  |
 | `ex9_3_fd_prop` | Fit | 1 | 5.1e-14 | 8.4e-15 | 600 | ✅ |  |
-| `ex9_3_controls_prop` | Fit | 1 | 2.9e+00 | 1.0e-01 | 600 | ❌ | the regression on all 420 controls is numerically singular (condition number 3e10 once the exact duplicates are dropped): Stata's `regress` omits 105 columns, among them four near-collinear trend terms of income and gun laws that an in-order rule keeps (101 omitted here). Refitting with exactly Stata's omitted set gives 0.128052 against Stata's 0.128049 for violent crime, so the gap is which near-collinear columns are dropped, not the data |
+| `ex9_3_controls_prop` | Fit | 1 | 8.6e-06 | 1.7e-07 | 600 | ✅ |  |
 | `ex9_3_fd_murd` | Fit | 1 | 6.7e-14 | 2.7e-14 | 600 | ✅ |  |
-| `ex9_3_controls_murd` | Fit | 1 | 6.9e-01 | 4.9e-02 | 600 | ❌ | the regression on all 420 controls is numerically singular (condition number 3e10 once the exact duplicates are dropped): Stata's `regress` omits 105 columns, among them four near-collinear trend terms of income and gun laws that an in-order rule keeps (101 omitted here). Refitting with exactly Stata's omitted set gives 0.128052 against Stata's 0.128049 for violent crime, so the gap is which near-collinear columns are dropped, not the data |
+| `ex9_3_controls_murd` | Fit | 1 | 9.2e-07 | 4.0e-07 | 600 | ✅ |  |
 | `ex9_4_pds_viol` | Fit | 1 | 1.2e-13 | 4.1e-13 | 600 | ✅ |  |
 | `ex9_4_pds_selected_viol` | Fit | 2 | 0 | 0 |  | ✅ |  |
 | `ex9_4_ds_viol` | Fit | 1 | 1.2e-13 | 6.5e-13 | 600 | ✅ |  |

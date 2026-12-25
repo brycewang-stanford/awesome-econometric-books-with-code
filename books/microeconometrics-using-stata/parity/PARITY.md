@@ -5,7 +5,7 @@ Stata 18 reference run (`stata/*.do`). Δb and Δse are the largest
 relative differences over the terms of the example (constant included).
 ✅ ≤ 0.0001 (identical up to the float storage of `.dta` data), ⚠️ ≤ 0.01, ❌ otherwise. 🎲: a Monte Carlo number within Monte Carlo error of Stata's: a permutation p-value within three Monte Carlo standard errors, or the end point of a test-inversion confidence interval within three grid steps, or MCMC posterior means within three Monte Carlo standard errors of the difference (Δb is then the absolute difference). A term that is zero by construction (listed in the chapter's `PARITY_ZERO`) has its differences divided by a declared scale (a standard error, a standard deviation, an RMSE) instead of by its own Stata value, which is rounding noise. 🎯: the coefficients have no unique value (near-collinear regressors, several solutions, a flat likelihood) and the two programs stop at different ones, but at the same optimum: the objective named in the chapter's `PARITY_OBJECTIVE` is ✅.
 
-**946 ✅ · 12 ⚠️ · 2 ❌ · 1 🎲 · 3 🎯**
+**947 ✅ · 12 ⚠️ · 1 ❌ · 1 🎲 · 3 🎯**
 
 ## ch03_linear_regression
 
@@ -885,7 +885,7 @@ relative differences over the terms of the example (constant included).
 | `sec22_5_sigma2` | scalar | 1 | 1.7e-05 |  |  | ✅ |  |
 | `sec22_6_xttobit_scaled` | Fit | 9 | 6.7e-11 | 1.4e-09 | 20186 | ✅ |  |
 | `sec22_8_poisson` | EconometricResults | 7 | 3.1e-09 | 1.1e-09 | 20186 | ✅ |  |
-| `sec22_8_pa` | EconometricResults | 7 | 1.8e-02 | 1.6e-03 | 20186 | ❌ | a difference in StatsPAI: with an unstructured working correlation sp.gee pairs the observations by their row order within the panel and not by the value of time=, so people who enter late or have gaps are misaligned (270 of 5,908 enter after the first year, 12 have gaps); xtgee aligns by year. Coefficients 2% apart |
+| `sec22_8_pa` | EconometricResults | 7 | 1.9e-09 | 8.5e-05 | 20186 | ✅ |  |
 | `sec22_8_sigma2` | scalar | 1 | 9.9e-06 |  |  | ✅ |  |
 | `sec22_8_re_normal` | Fit | 7 | 6.4e-05 | 2.4e-05 | 20186 | ✅ |  |
 | `sec22_8_re_gamma` | Fit | 8 | 1.1e-09 | 4.1e-10 | 20186 | ✅ |  |
@@ -1098,6 +1098,6 @@ relative differences over the terms of the example (constant included).
 | `sec28_5_load1_3` | scalar | 1 | 6.1e-16 |  |  | ✅ |  |
 | `sec28_5_r2_pc1` | scalar | 1 | 3.8e-15 |  |  | ✅ |  |
 | `sec28_8_small` | Fit | 1 | 2.1e-15 | 1.3e-14 | 2955 | ✅ |  |
-| `sec28_8_full` | Fit | 1 | 4.8e-13 | 2.3e-13 | 2955 | ✅ |  |
+| `sec28_8_full` | Fit | 1 | 4.8e-13 | 1.6e-13 | 2955 | ✅ |  |
 | `sec28_9_iv` | EconometricResults | 7 | 2.9e-13 | 3.2e-14 | 64 | ✅ |  |
 

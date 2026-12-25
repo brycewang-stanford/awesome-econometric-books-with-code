@@ -14,7 +14,7 @@ produces an estimate, a test or a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): all 138 results identical**,
+**Parity with Stata (StatsPAI 1.63.0): all 138 results identical**,
 two of them with the book's R package `plm` instead of Stata. Compared: coefficients, standard errors, N,
 variance components (Swamy–Arora, Amemiya, Nerlove, one-way and
 two-way), F, χ² and overidentification tests, `nlcom` results, fixed

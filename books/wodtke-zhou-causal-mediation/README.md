@@ -9,7 +9,7 @@ The authors' Stata programs for chapters 3–6 are re-run with
 against Stata 18 (the authors' module `cmed` and Stata's own `mediate`,
 `margins` and `teffects`), one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 44 of 44 results identical (to 1e-4, most to 1e-8).**
+**Parity with Stata (StatsPAI 1.63.0): 44 of 44 results identical (to 1e-4, most to 1e-8).**
 Full report: [`parity/PARITY.md`](parity/PARITY.md).
 Much of the book is **not covered**: its inverse-probability-weighting,
 regression-with-residuals, multiply robust and debiased machine-learning

@@ -7,7 +7,7 @@ Ruey S. Tsay, *An Introduction to Analysis of Financial Data with R*
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 127 of 133 results identical, 6
+**Parity with Stata (StatsPAI 1.63.0): 127 of 133 results identical, 6
 within 1e-2, none differ.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 

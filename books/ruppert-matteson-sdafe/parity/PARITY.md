@@ -206,7 +206,7 @@ relative differences over the terms of the example (constant included).
 | `ex18_4_mobil` | EconometricResults | 4 | 8.5e-16 | 8.0e-16 | 360 | ✅ |  |
 | `ex18_4_rescor` | Fit | 3 | 5.5e-16 | 0 |  | ✅ |  |
 | `ex18_4_cov` | Fit | 6 | 6.9e-16 | 0 |  | ✅ |  |
-| `ex18_5_fa` | Fit | 8 | 1.6e-07 | 0 |  | ✅ | compared with R, not Stata; the book's factanal() bounds the uniquenesses below at 0.005, as sp.factor does, and GOLD and WATER sit on that bound (criterion 0.008365); Stata's factor, ml has no bound and puts them at 7e-7 and 5e-6 (0.008306), which moves the others by up to 1%. The reference is factanal(nstart=50); the best of several starts on both sides, because one start stops at a worse maximum (0.01211) |
+| `ex18_5_fa` | Fit | 8 | 7.6e-08 | 0 |  | ✅ | compared with R, not Stata; the book's factanal() bounds the uniquenesses below at 0.005, as sp.factor does, and GOLD and WATER sit on that bound (criterion 0.008365); Stata's factor, ml has no bound and puts them at 7e-7 and 5e-6 (0.008306), which moves the others by up to 1%. The reference is factanal(nstart=50); the best of several starts on both sides, because one start stops at a worse maximum (0.01211) |
 
 ## ch19_risk
 

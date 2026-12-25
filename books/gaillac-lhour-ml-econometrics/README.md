@@ -14,7 +14,7 @@ every chapter whose code produces a number is redone with
 against Stata 18, one number at a time. The authors' files are in
 [`original/`](original/) (commit `f82e49d`).
 
-**Parity with Stata (StatsPAI 1.62.0): 61 of 65 results identical, 1 within 1e-2, 3 at the same optimum with other weights (🎯).** The ⚠️ is the nested search for the predictor weights, which has many local optima: each program stops at its own (pre-1989 RMSPE 1.7562 in StatsPAI, 1.7541 in Stata). The 🎯 use placebo fits of four states that are exact, so that the donor weights are not unique; the criterion and the 35 states with unique weights agree. The do-file runs `synth`'s own solver for the placebo fits, without `synth`'s rounding of the weights to 0.001 ([`stata/synthw.ado`](stata/synthw.ado)). Compared: logit coefficients and the
+**Parity with Stata (StatsPAI 1.63.0): 61 of 65 results identical, 1 within 1e-2, 3 at the same optimum with other weights (🎯).** The ⚠️ is the nested search for the predictor weights, which has many local optima: each program stops at its own (pre-1989 RMSPE 1.7562 in StatsPAI, 1.7541 in Stata). The 🎯 use placebo fits of four states that are exact, so that the donor weights are not unique; the criterion and the 35 states with unique weights agree. The do-file runs `synth`'s own solver for the placebo fits, without `synth`'s rounding of the weights to 0.001 ([`stata/synthw.ado`](stata/synthw.ado)). Compared: logit coefficients and the
 AUC; ridge paths, OLS and singular values; the post-selection densities of
 Leeb and Pötscher; naive post-selection, double selection and cross-fitted
 double selection on 20 shared simulation draws; the LaLonde experimental

@@ -6,7 +6,7 @@ Python itself (NumPy, pandas, flow control, performance). The examples that esti
 from data are re-run here with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 61 of 62 results identical (✅), 1 ⚠️, 0 ❌.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): 61 of 62 results identical (✅), 1 ⚠️, 0 ❌.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 ## Run it

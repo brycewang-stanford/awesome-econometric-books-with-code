@@ -248,35 +248,17 @@ print(f"{len(All['viol'])} candidate controls")
 
 # %%
 # With all the controls the design is numerically singular, and the
-# coefficient depends on which near-collinear columns are dropped
-# (`sp.regress` gives 0.170 for violent crime, `sp.feols` 0.151, Stata
-# 0.128). The OLS is done here with an explicit rule: collinear regressors
-# dropped in order, CR1 standard errors with the rank as K.
-def ols_cluster(df, y, xs, cl, term):
-    d = df.dropna(subset=[y, cl] + xs)
-    X = np.column_stack([d[xs].to_numpy(float), np.ones(len(d))])
-    keep = []
-    for j in [X.shape[1] - 1] + list(range(X.shape[1] - 1)):
-        if np.linalg.matrix_rank(X[:, keep + [j]]) == len(keep) + 1:
-            keep.append(j)
-    Xk, yv = X[:, keep], d[y].to_numpy(float)
-    XtXi = np.linalg.inv(Xk.T @ Xk)
-    b = XtXi @ Xk.T @ yv
-    u = yv - Xk @ b
-    g = d[cl].to_numpy()
-    S = sum(np.outer(sc, sc) for sc in (pd.DataFrame(Xk * u[:, None]).groupby(g).sum().to_numpy()))
-    n, k, G = len(yv), len(keep), len(np.unique(g))
-    V = XtXi @ S @ XtXi * G / (G - 1) * (n - 1) / (n - k)
-    i = keep.index(xs.index(term))
-    return Fit(pd.Series({term: b[i]}), pd.Series({term: np.sqrt(V[i, i])}), n)
-
-
+# coefficient depends on which near-collinear columns are dropped.
+# `collinear="stata"` drops the columns that Stata's `regress` drops (105,
+# violent crime 0.128); the default keeps four of them, trend terms of income
+# and gun laws that are only nearly collinear (101 dropped, 0.170).
 est = bl.dropna(subset=["Dyviol", "Dviol"] + All["viol"]).reset_index(drop=True)
 fd = {}
 for nm in ("viol", "prop", "murd"):
     r = sp.regress(f"Dy{nm} ~ D{nm} + " + " + ".join(years), data=bl, cluster="statenum")
     globals()[f"ex9_3_fd_{nm}"] = coefs(r, [f"D{nm}"])
-    globals()[f"ex9_3_controls_{nm}"] = ols_cluster(bl, f"Dy{nm}", [f"D{nm}"] + All[nm] + years, "statenum", f"D{nm}")
+    r = sp.regress(f"Dy{nm} ~ D{nm} + " + " + ".join(All[nm] + years), data=bl, cluster="statenum", collinear="stata")
+    globals()[f"ex9_3_controls_{nm}"] = coefs(r, [f"D{nm}"])
 print(ex9_3_fd_viol.params, ex9_3_controls_viol.params)
 
 # %% [markdown]
@@ -356,13 +338,3 @@ orp["canadian_name_BA"] = f32(orp.ba_quality * orp.canadian_name)
 ex9_6_interactions = sp.regress("Y ~ canadian_name + canadian_name_female + canadian_name_BA + " + " + ".join(X_or),
                                 data=orp, robust="hc1")
 print(ex9_6_interactions.summary())
-
-# %%
-BEL = ("the regression on all 420 controls is numerically singular (condition number 3e10 once the exact "
-       "duplicates are dropped): Stata's `regress` omits 105 columns, among them four near-collinear trend "
-       "terms of income and gun laws that an in-order rule keeps (101 omitted here). Refitting with exactly "
-       "Stata's omitted set gives 0.128052 against Stata's 0.128049 for violent crime, so the gap is which "
-       "near-collinear columns are dropped, not the data")
-PARITY_NOTES = {}
-for _nm in ("viol", "prop", "murd"):
-    PARITY_NOTES[f"ex9_3_controls_{_nm}"] = BEL

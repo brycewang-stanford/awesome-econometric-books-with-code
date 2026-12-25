@@ -14,7 +14,7 @@ an estimate, a test or a number with a Stata counterpart is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 118 of 121 compared results agree to 1e-4 (✅), 3 within 1% (⚠️), none further apart; every ⚠️ has its reason in [parity/PARITY.md](parity/PARITY.md).** The comparisons cover:
+**Parity with Stata (StatsPAI 1.63.0): 118 of 121 compared results agree to 1e-4 (✅), 3 within 1% (⚠️), none further apart; every ⚠️ has its reason in [parity/PARITY.md](parity/PARITY.md).** The comparisons cover:
 
 - least squares with classical, HC0, HC1, HC3 and clustered standard
   errors, on designs of up to 980 columns, and out-of-sample R²;

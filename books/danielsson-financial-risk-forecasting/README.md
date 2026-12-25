@@ -9,7 +9,7 @@ The R listings of the book, chapter by chapter, are re-run with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and Python and
 checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): all 55 results identical.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 55 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 
 Most numbers in this book are VaR and ES forecasts and their backtests.

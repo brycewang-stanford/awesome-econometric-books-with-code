@@ -8,7 +8,7 @@ Methods and Applications* (2nd ed., SAGE, 2015). Support site:
 is re-run with [StatsPAI](https://github.com/brycewang-stanford/StatsPAI)
 and checked against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): all 142 results identical.** Full report:
+**Parity with Stata (StatsPAI 1.63.0): all 142 results identical.** Full report:
 [`parity/PARITY.md`](parity/PARITY.md).
 The porting plan with every example of the book is in [`PORTING.md`](PORTING.md).
 

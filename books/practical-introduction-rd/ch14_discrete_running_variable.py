@@ -50,7 +50,7 @@ PARITY_MC = {}
 
 def ri_mc(name, res):
     globals()[f"{name}_rp"] = res.pvalue
-    PARITY_MC[f"{name}_rp"] = R
+    PARITY_MC[f"{name}_rp"] = ("doubled", R)
     return ri(res)
 
 
@@ -186,10 +186,10 @@ ex14_24 = rd(r24)
 # %%
 ex14_24_bin = ws(sp.rdwinselect(df, x="X", wmin=0.01, nwindows=1, c=0.000005, seed=666), approx=False)
 ex14_25 = sp.bitest(n=275, successes=67, p=0.5).pvalue
-ex14_25_cov = ri_mc("ex14_25_cov", sp.rdrandinf(df, y="hsgrade_pct", x="X", wl=-0.005, wr=0.01, seed=50))
+ex14_25_cov = ri_mc("ex14_25_cov", sp.rdrandinf(df, y="hsgrade_pct", x="X", wl=-0.005, wr=0.01, seed=50, pvalue="doubled"))
 rows = []
 for y in covariates:
-    r = sp.rdrandinf(df, y=y, x="X", wl=-0.005, wr=0.01, seed=50)
+    r = sp.rdrandinf(df, y=y, x="X", wl=-0.005, wr=0.01, seed=50, pvalue="doubled")
     globals()[f"sec14_8_tab_{y}"] = ri_mc(f"sec14_8_tab_{y}", r)
     rows.append({"covariate": y, "diff. in means": r.estimate, "randomization p": r.pvalue,
                  "N": r.model_info["n_left"] + r.model_info["n_right"]})
@@ -204,30 +204,26 @@ print(pd.DataFrame(rows).round(3).to_string(index=False))
 # ```
 
 # %%
-w26 = sp.rdwinselect(df, x="X", covs=covariates, c=0.00005, wmin=0.01, wstep=0.01, seed=50, alpha=0.135)
+w26 = sp.rdwinselect(df, x="X", covs=covariates, c=0.00005, wmin=0.01, wstep=0.01, seed=50, alpha=0.135, pvalue="doubled")
 print(w26.round(3).to_string())
 ex14_26 = ws(w26, approx=False)
 for j, p in enumerate(w26.p_value, start=1):
     globals()[f"ex14_26_bal{j}"] = p
-    PARITY_MC[f"ex14_26_bal{j}"] = R
+    PARITY_MC[f"ex14_26_bal{j}"] = ("doubled", R)
 rec = w26.attrs["recommended_window"]
 ex14_26_w = float("nan") if rec is None else rec[1]
-r27 = sp.rdrandinf(df, y="nextGPA", x="X", wl=-0.005, wr=0.01, seed=50)
+r27 = sp.rdrandinf(df, y="nextGPA", x="X", wl=-0.005, wr=0.01, seed=50, pvalue="doubled")
 print(r27.summary())
 ex14_27 = ri_mc("ex14_27", r27)
 
 # %% [markdown]
-# The randomization p-values of Table 8 are compared with the authors' R
-# package ([`r/ch14.R`](r/ch14.R)), because the two-sided p-value of Stata 18's
-# `permute` is another number (see [ch12](ch12_local_randomization.py)). It
-# matters for the dummies `male` and `bpl_north_america`: with 100,000
-# permutations P(|T\*| ≥ |T|) is 0.667 and 0.405, the doubled one-sided
-# p-values are 0.731 and 0.466 (Stata 0.778 and 0.442).
+# Table 8 uses `pvalue="doubled"`, the two-sided rule of Stata's `permute` (see
+# [ch12](ch12_local_randomization.py)). It matters for the dummies `male` and
+# `bpl_north_america`: with 100,000 permutations P(|T\*| ≥ |T|) is 0.667 and
+# 0.405, the doubled one-sided p-values are 0.731 and 0.466 (Stata's 1,000
+# permutations: 0.778 and 0.442).
 
 # %%
-PARITY_REF = {f"sec14_8_tab_{y}_rp": "r" for y in covariates}
-PARITY_NOTES = {k: "R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|)"
-                for k in PARITY_REF}
 for y in covariates:
     fig, ax = sp.rdplot(df, y=y, x="X", y_label=y)
     globals()[f"ex14_27_plot_{y}"] = plot(fig)

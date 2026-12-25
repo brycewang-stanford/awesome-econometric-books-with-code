@@ -11,7 +11,7 @@ Every number those do-files compute is redone here with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 84 of 93 results identical, 4 within 1e-2, 4 simulated on both sides and within Monte Carlo or grid error, 1 different.**
+**Parity with Stata (StatsPAI 1.63.0): 84 of 93 results identical, 4 within 1e-2, 4 simulated on both sides and within Monte Carlo or grid error, 1 different.**
 Compared:
 - TWFE, first-difference, distributed-lag and event-study regressions
   (coefficients, clustered standard errors, N, joint pre-trend tests, the

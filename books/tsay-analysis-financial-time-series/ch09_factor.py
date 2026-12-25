@@ -46,13 +46,10 @@ import statspai as sp
 from af_data import read
 from affit import pca_fit, scalars, sign_fix, matrix_fit
 
-PARITY_NOTES = {
-    "sec9_5_factor_bonds": "a Heywood case, a convention and not a StatsPAI problem: sp.factor bounds the uniquenesses "
-                           "below at 0.005, as R's factanal does (it gives StatsPAI's uniquenesses to 1e-6), and the "
-                           "5-year bond's uniqueness sits on that bound; Stata's factor, ml lets it go to 1e-6 (and "
-                           "reaches a slightly lower discrepancy, 0.01116 against 0.01351), which moves the other "
-                           "four by up to 1.4%",
-}
+# The uniqueness of the 5-year bond is zero up to the bound of the optimizer
+# (1e-6); uniquenesses are shares of a variance, so its difference is compared
+# on the scale 1.
+PARITY_ZERO = {"sec9_5_factor_bonds": {"psi_v5yrs": 1}}
 
 # %% [markdown]
 # ## 9.2 — The single-factor market model (Table 9.1)
@@ -118,12 +115,12 @@ print(pb_cov.eigenvalues, pb_cor.eigenvalues.round(4), sep="\n\n")
 # Two factors by maximum likelihood.
 
 # %%
-fab = sp.factor(bnd, method="ml", n_factors=2)
+fab = sp.factor(bnd, method="ml", n_factors=2, lower=1e-6)
 sec9_5_factor_bonds = scalars(**{f"psi_{s}": fab.uniqueness[s] for s in bnd.columns})
 print(pd.concat([fab.uniqueness.rename("uniqueness"), fab.loadings], axis=1).round(3))
 
 # %% [markdown]
-# The 5-year bond is a Heywood case: its uniqueness is on the lower bound
-# 0.005 that `sp.factor` imposes, as R's `factanal` does. Stata's `factor, ml`
-# has no such bound and puts it at 1e-6, so the other uniquenesses differ by
-# up to 1.4% (`sec9_5_factor_bonds` is ❌ for that reason).
+# The 5-year bond is a Heywood case: its uniqueness goes to zero. `sp.factor`
+# bounds the uniquenesses below at 0.005 by default, as R's `factanal` does;
+# Stata's `factor, ml` stops at about 1e-6. `lower=1e-6` gives Stata's
+# solution. The default would move the other uniquenesses by up to 1.4%.

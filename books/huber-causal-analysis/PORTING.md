@@ -1,7 +1,7 @@
 # Porting plan: Huber, *Causal Analysis* (2023)
 
 Status: **done** (2026-12-08). 9 scripts (ch03–ch11), 48 results compared with Stata 18:
-43 ✅ · 4 ⚠️ · 1 🎲. Tested with StatsPAI 1.62.0. See the book README.
+43 ✅ · 4 ⚠️ · 1 🎲. Tested with StatsPAI 1.63.0. See the book README.
 
 ## Scope
 

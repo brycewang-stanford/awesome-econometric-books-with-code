@@ -10,7 +10,7 @@ example of the guide that produces a number is redone with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and checked
 against Stata 18, one number at a time.
 
-**Parity with Stata (StatsPAI 1.62.0): 123 of 129 results identical; 2 more differ by less
+**Parity with Stata (StatsPAI 1.63.0): 123 of 129 results identical; 2 more differ by less
 than 1e-2 and 4 by more. Three of the four are rows of the ARMA(p, q) grid,
 where the likelihoods of the larger models have several maxima and Stata,
 started from 31 points, finds higher ones than `sp.arima` in 8 of 36
@@ -90,7 +90,9 @@ What the differences are:
   of the 35 models, so the do-file starts it from 31 points
   ([`arimams.ado`](stata/arimams.ado)). 28 of the 36 models agree. In the
   other 8 **`sp.arima` stops at a lower maximum**, in five of them by 14 to
-  18 in log likelihood (ARMA(3,4), (4,4), (4,5), (5,3), (5,5)).
+  18 in log likelihood (ARMA(3,4), (4,4), (4,5), (5,3), (5,5)). This is
+  fixed in StatsPAI after 1.63.0 (`boundary="adopt"` returns the highest
+  maximum); the chapter will be rerun on that release.
 - ⚠️ `sec13_1_ses`: the sum of squares of simple exponential smoothing is
   flat in the smoothing constant; Stata's search stops 1e-4 (relative)
   from the minimum that `sp.tssmooth` finds. The sums of squares agree to

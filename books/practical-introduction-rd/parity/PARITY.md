@@ -219,60 +219,60 @@ relative differences over the terms of the example (constant included).
 | `sec12_0_tab` | Fit | 77 | 0 | 2.0e-16 |  | ✅ |  |
 | `sec12_4_fig` | Fit | 10 | 6.6e-12 | 0 | 1297 | ✅ |  |
 | `ex12_1` | Fit | 8 | 8.9e-13 | 3.9e-13 | 1297 | ✅ |  |
-| `ex12_2_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
+| `ex12_2_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.006 (R = 1000) |
 | `ex12_2` | Fit | 4 | 2.7e-12 | 0 |  | ✅ |  |
-| `ex12_3_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
+| `ex12_3_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.006 (R = 1000) |
 | `ex12_3` | Fit | 4 | 2.7e-12 | 0 |  | ✅ |  |
-| `ex12_4_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
+| `ex12_4_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.006 (R = 1000) |
 | `ex12_4` | Fit | 4 | 2.7e-12 | 0 |  | ✅ |  |
-| `ex12_4_ci_lb` | Monte Carlo | 1 | 1.0e-01 |  |  | 🎲 | StatsPAI 5.8 vs Stata 5.7; |Δ| 0.1 vs 3 grid steps 0.3 |
-| `ex12_4_ci_ub` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 12.6 vs Stata 12.6; |Δ| 0 vs 3 grid steps 0.3 |
+| `ex12_4_ci_lb` | Monte Carlo | 1 | 2.0e-01 |  |  | 🎲 | StatsPAI 5.9 vs Stata 5.7; |Δ| 0.2 vs 3 grid steps 0.3 |
+| `ex12_4_ci_ub` | Monte Carlo | 1 | 1.0e-01 |  |  | 🎲 | StatsPAI 12.7 vs Stata 12.6; |Δ| 0.1 vs 3 grid steps 0.3 |
 | `ex12_5` | Fit | 40 | 7.6e-15 | 0 |  | ✅ |  |
 | `ex12_5_w` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec12_6_fig` | Fit | 800 | 3.6e-12 | 0 |  | ✅ |  |
-| `ex12_6_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
+| `ex12_6_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.006 (R = 1000) |
 | `ex12_6` | Fit | 4 | 1.8e-12 | 0 |  | ✅ |  |
 | `ex12_6_ci_lb` | Monte Carlo | 1 | 1.0e-01 |  |  | 🎲 | StatsPAI 5.5 vs Stata 5.6; |Δ| 0.1 vs 3 grid steps 0.3 |
-| `ex12_6_ci_ub` | Monte Carlo | 1 | 2.0e-01 |  |  | 🎲 | StatsPAI 15.2 vs Stata 15; |Δ| 0.2 vs 3 grid steps 0.3 |
-| `ex12_6_cov_rp` | Monte Carlo | 1 | 2.7e-02 |  |  | 🎲 | StatsPAI 0.437 vs Stata 0.464; |Δ| 0.027 vs 3 MC s.e. 0.0668 (R = 1000) |
+| `ex12_6_ci_ub` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 15 vs Stata 15; |Δ| 0 vs 3 grid steps 0.3 |
+| `ex12_6_cov_rp` | Monte Carlo | 1 | 4.6e-02 |  |  | 🎲 | StatsPAI 0.418 vs Stata 0.464; |Δ| 0.046 vs 3 MC s.e. 0.111 (R = 1000) |
 | `ex12_6_cov` | Fit | 4 | 9.0e-16 | 0 |  | ✅ |  |
 | `sec12_2_tab_presdemvoteshlag1_t` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec12_2_tab_presdemvoteshlag1_rp` | Monte Carlo | 1 | 2.4e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.437 vs R 0.461; |Δ| 0.024 vs 3 MC s.e. 0.0667 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec12_2_tab_presdemvoteshlag1_rp` | Monte Carlo | 1 | 4.6e-02 |  |  | 🎲 | StatsPAI 0.418 vs Stata 0.464; |Δ| 0.046 vs 3 MC s.e. 0.111 (R = 1000) |
 | `sec12_2_tab_presdemvoteshlag1` | Fit | 4 | 9.0e-16 | 0 |  | ✅ |  |
 | `sec12_2_tab_demvoteshlag1_t` | scalar | 1 | 1.8e-15 |  |  | ✅ |  |
-| `sec12_2_tab_demvoteshlag1_rp` | Monte Carlo | 1 | 1.4e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.351 vs R 0.365; |Δ| 0.014 vs 3 MC s.e. 0.0643 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec12_2_tab_demvoteshlag1_rp` | Monte Carlo | 1 | 3.2e-02 |  |  | 🎲 | StatsPAI 0.336 vs Stata 0.368; |Δ| 0.032 vs 3 MC s.e. 0.102 (R = 1000) |
 | `sec12_2_tab_demvoteshlag1` | Fit | 4 | 2.2e-15 | 0 |  | ✅ |  |
 | `sec12_2_tab_demvoteshlag2_t` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec12_2_tab_demvoteshlag2_rp` | Monte Carlo | 1 | 2.0e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.59 vs R 0.57; |Δ| 0.02 vs 3 MC s.e. 0.0662 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec12_2_tab_demvoteshlag2_rp` | Monte Carlo | 1 | 2.0e-02 |  |  | 🎲 | StatsPAI 0.604 vs Stata 0.584; |Δ| 0.02 vs 3 MC s.e. 0.123 (R = 1000) |
 | `sec12_2_tab_demvoteshlag2` | Fit | 4 | 1.9e-15 | 0 |  | ✅ |  |
 | `sec12_2_tab_demwinprv1_t` | scalar | 1 | 2.1e-16 |  |  | ✅ |  |
-| `sec12_2_tab_demwinprv1_rp` | Monte Carlo | 1 | 1.3e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.341 vs R 0.354; |Δ| 0.013 vs 3 MC s.e. 0.0639 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec12_2_tab_demwinprv1_rp` | Monte Carlo | 1 | 6.0e-03 |  |  | 🎲 | StatsPAI 0.472 vs Stata 0.466; |Δ| 0.006 vs 3 MC s.e. 0.114 (R = 1000) |
 | `sec12_2_tab_demwinprv1` | Fit | 4 | 1.1e-15 | 0 |  | ✅ |  |
 | `sec12_2_tab_demwinprv2_t` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec12_2_tab_demwinprv2_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | compared with R, not Stata; StatsPAI 1 vs R 1; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec12_2_tab_demwinprv2_rp` | Monte Carlo | 1 | 5.0e-02 |  |  | 🎲 | StatsPAI 1 vs Stata 0.95; |Δ| 0.05 vs 3 MC s.e. 0.134 (R = 1000) |
 | `sec12_2_tab_demwinprv2` | Fit | 4 | 1.8e-15 | 0 |  | ✅ |  |
 | `sec12_2_tab_dmidterm_t` | scalar | 1 | 2.3e-15 |  |  | ✅ |  |
-| `sec12_2_tab_dmidterm_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | compared with R, not Stata; StatsPAI 1 vs R 1; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec12_2_tab_dmidterm_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 1 vs Stata 1; |Δ| 0 vs 3 MC s.e. 0.134 (R = 1000) |
 | `sec12_2_tab_dmidterm` | Fit | 4 | 3.5e-14 | 0 |  | ✅ |  |
 | `sec12_2_tab_dpresdem_t` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec12_2_tab_dpresdem_rp` | Monte Carlo | 1 | 4.0e-03 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.749 vs R 0.753; |Δ| 0.004 vs 3 MC s.e. 0.058 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec12_2_tab_dpresdem_rp` | Monte Carlo | 1 | 3.0e-02 |  |  | 🎲 | StatsPAI 0.796 vs Stata 0.766; |Δ| 0.03 vs 3 MC s.e. 0.131 (R = 1000) |
 | `sec12_2_tab_dpresdem` | Fit | 4 | 4.2e-16 | 0 |  | ✅ |  |
 | `sec12_2_tab_dopen_t` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec12_2_tab_dopen_rp` | Monte Carlo | 1 | 1.9e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.129 vs R 0.148; |Δ| 0.019 vs 3 MC s.e. 0.0463 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec12_2_tab_dopen_rp` | Monte Carlo | 1 | 3.8e-02 |  |  | 🎲 | StatsPAI 0.204 vs Stata 0.242; |Δ| 0.038 vs 3 MC s.e. 0.0845 (R = 1000) |
 | `sec12_2_tab_dopen` | Fit | 4 | 7.9e-16 | 0 |  | ✅ |  |
 | `ex12_6_dens` | Fit | 3 | 1.7e-15 | 0 |  | ✅ |  |
 | `ex12_6_bin` | scalar | 1 | 6.6e-16 |  |  | ✅ |  |
-| `ex12_6_pl1_rp` | Monte Carlo | 1 | 3.7e-02 |  |  | 🎲 | StatsPAI 0.385 vs Stata 0.348; |Δ| 0.037 vs 3 MC s.e. 0.0646 (R = 1000) |
+| `ex12_6_pl1_rp` | Monte Carlo | 1 | 4.2e-02 |  |  | 🎲 | StatsPAI 0.39 vs Stata 0.348; |Δ| 0.042 vs 3 MC s.e. 0.104 (R = 1000) |
 | `ex12_6_pl1` | Fit | 4 | 7.7e-16 | 0 |  | ✅ |  |
 | `sec12_3_tab_cm1_ml` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec12_3_tab_cm1_mr` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec12_3_tab_cm1_rp` | Monte Carlo | 1 | 9.0e-03 |  |  | 🎲 | StatsPAI 0.937 vs Stata 0.928; |Δ| 0.009 vs 3 MC s.e. 0.0337 (R = 1000) |
+| `sec12_3_tab_cm1_rp` | Monte Carlo | 1 | 4.0e-02 |  |  | 🎲 | StatsPAI 0.888 vs Stata 0.928; |Δ| 0.04 vs 3 MC s.e. 0.134 (R = 1000) |
 | `sec12_3_tab_cm1` | Fit | 4 | 6.3e-15 | 0 |  | ✅ |  |
 | `sec12_3_tab_c1_ml` | scalar | 1 | 0 |  |  | ✅ |  |
 | `sec12_3_tab_c1_mr` | scalar | 1 | 0 |  |  | ✅ |  |
-| `sec12_3_tab_c1_rp` | Monte Carlo | 1 | 3.7e-02 |  |  | 🎲 | StatsPAI 0.385 vs Stata 0.348; |Δ| 0.037 vs 3 MC s.e. 0.0646 (R = 1000) |
+| `sec12_3_tab_c1_rp` | Monte Carlo | 1 | 4.2e-02 |  |  | 🎲 | StatsPAI 0.39 vs Stata 0.348; |Δ| 0.042 vs 3 MC s.e. 0.104 (R = 1000) |
 | `sec12_3_tab_c1` | Fit | 4 | 7.7e-16 | 0 |  | ✅ |  |
-| `ex12_7_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
+| `ex12_7_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.006 (R = 1000) |
 | `ex12_7` | Fit | 4 | 8.3e-14 | 0 |  | ✅ |  |
 
 ## ch13_fuzzy_rd
@@ -286,47 +286,47 @@ relative differences over the terms of the example (constant included).
 | `sec13_9_fig` | Fit | 10 | 5.5e-11 | 0 | 23132 | ✅ |  |
 | `ex13_10` | Fit | 8 | 9.9e-06 | 4.7e-06 | 23132 | ✅ |  |
 | `ex13_11` | Fit | 30 | 3.4e-15 | 0 |  | ✅ |  |
-| `ex13_11_bal1` | Monte Carlo | 1 | 5.0e-03 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.207 vs R 0.212; |Δ| 0.005 vs 3 MC s.e. 0.0546 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal2` | Monte Carlo | 1 | 2.3e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.447 vs R 0.47; |Δ| 0.023 vs 3 MC s.e. 0.0669 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal3` | Monte Carlo | 1 | 4.3e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.344 vs R 0.387; |Δ| 0.043 vs 3 MC s.e. 0.0646 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal4` | Monte Carlo | 1 | 2.2e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.284 vs R 0.306; |Δ| 0.022 vs 3 MC s.e. 0.0612 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal5` | Monte Carlo | 1 | 1.8e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.365 vs R 0.383; |Δ| 0.018 vs 3 MC s.e. 0.0649 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal6` | Monte Carlo | 1 | 1.7e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.207 vs R 0.19; |Δ| 0.017 vs 3 MC s.e. 0.0535 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal7` | Monte Carlo | 1 | 1.0e-03 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.116 vs R 0.115; |Δ| 0.001 vs 3 MC s.e. 0.0429 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal8` | Monte Carlo | 1 | 1.0e-03 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.576 vs R 0.577; |Δ| 0.001 vs 3 MC s.e. 0.0663 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal9` | Monte Carlo | 1 | 2.6e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.373 vs R 0.399; |Δ| 0.026 vs 3 MC s.e. 0.0653 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_bal10` | Monte Carlo | 1 | 3.0e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.258 vs R 0.288; |Δ| 0.03 vs 3 MC s.e. 0.0598 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
-| `ex13_11_w` | scalar | 1 | 3.0e-15 |  |  | ✅ | compared with R, not Stata; R rdlocrand's p-values with rdwinselect's rule; Stata's own p-values (2·min one-sided) lead to 0.240, the book reports 0.130 |
-| `ex13_12_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
+| `ex13_11_bal1` | Monte Carlo | 1 | 1.2e-02 |  |  | 🎲 | StatsPAI 0.258 vs Stata 0.27; |Δ| 0.012 vs 3 MC s.e. 0.0908 (R = 1000) |
+| `ex13_11_bal2` | Monte Carlo | 1 | 3.8e-02 |  |  | 🎲 | StatsPAI 0.226 vs Stata 0.188; |Δ| 0.038 vs 3 MC s.e. 0.0817 (R = 1000) |
+| `ex13_11_bal3` | Monte Carlo | 1 | 2.8e-02 |  |  | 🎲 | StatsPAI 0.432 vs Stata 0.404; |Δ| 0.028 vs 3 MC s.e. 0.109 (R = 1000) |
+| `ex13_11_bal4` | Monte Carlo | 1 | 6.0e-03 |  |  | 🎲 | StatsPAI 0.348 vs Stata 0.354; |Δ| 0.006 vs 3 MC s.e. 0.102 (R = 1000) |
+| `ex13_11_bal5` | Monte Carlo | 1 | 1.8e-02 |  |  | 🎲 | StatsPAI 0.436 vs Stata 0.454; |Δ| 0.018 vs 3 MC s.e. 0.112 (R = 1000) |
+| `ex13_11_bal6` | Monte Carlo | 1 | 2.8e-02 |  |  | 🎲 | StatsPAI 0.196 vs Stata 0.224; |Δ| 0.028 vs 3 MC s.e. 0.0823 (R = 1000) |
+| `ex13_11_bal7` | Monte Carlo | 1 | 4.2e-02 |  |  | 🎲 | StatsPAI 0.12 vs Stata 0.162; |Δ| 0.042 vs 3 MC s.e. 0.0687 (R = 1000) |
+| `ex13_11_bal8` | Monte Carlo | 1 | 5.6e-02 |  |  | 🎲 | StatsPAI 0.618 vs Stata 0.562; |Δ| 0.056 vs 3 MC s.e. 0.122 (R = 1000) |
+| `ex13_11_bal9` | Monte Carlo | 1 | 8.2e-02 |  |  | 🎲 | StatsPAI 0.368 vs Stata 0.45; |Δ| 0.082 vs 3 MC s.e. 0.108 (R = 1000) |
+| `ex13_11_bal10` | Monte Carlo | 1 | 3.8e-02 |  |  | 🎲 | StatsPAI 0.304 vs Stata 0.266; |Δ| 0.038 vs 3 MC s.e. 0.0938 (R = 1000) |
+| `ex13_11_w` | scalar | 1 | 3.0e-15 |  |  | ✅ | compared with R, not Stata; the committed Stata run (seed 666) drew 0.162 for the seventh balance p-value and recommends 0.240; with twelve other seeds Stata recommends 0.130 every time, as do the book, R and StatsPAI |
+| `ex13_12_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.006 (R = 1000) |
 | `ex13_12` | Fit | 4 | 1.6e-15 | 0 |  | ✅ |  |
-| `ex13_13_rp` | Monte Carlo | 1 | 2.3e-02 |  |  | 🎲 | StatsPAI 0.059 vs Stata 0.082; |Δ| 0.023 vs 3 MC s.e. 0.0343 (R = 1000) |
+| `ex13_13_rp` | Monte Carlo | 1 | 8.0e-03 |  |  | 🎲 | StatsPAI 0.074 vs Stata 0.082; |Δ| 0.008 vs 3 MC s.e. 0.0519 (R = 1000) |
 | `ex13_13` | Fit | 4 | 2.0e-15 | 0 |  | ✅ |  |
 | `ex13_14` | scalar | 1 | 3.7e-16 |  |  | ✅ |  |
 | `ex13_14_asy` | scalar | 1 | 7.0e-15 |  |  | ✅ |  |
 | `ex13_15` | Fit | 8 | 5.3e-10 | 5.2e-11 |  | ✅ |  |
 | `ex13_15_bino` | scalar | 1 | 1.9e-16 |  |  | ✅ |  |
 | `ex13_16` | Fit | 8 | 4.5e-06 | 1.7e-06 | 23132 | ✅ |  |
-| `ex13_17_rp` | Monte Carlo | 1 | 1.7e-02 |  |  | 🎲 | StatsPAI 0.197 vs Stata 0.214; |Δ| 0.017 vs 3 MC s.e. 0.0542 (R = 1000) |
+| `ex13_17_rp` | Monte Carlo | 1 | 2.0e-03 |  |  | 🎲 | StatsPAI 0.212 vs Stata 0.214; |Δ| 0.002 vs 3 MC s.e. 0.0828 (R = 1000) |
 | `ex13_17` | Fit | 4 | 5.5e-16 | 0 |  | ✅ |  |
 | `sec13_4_tab_icfes_female` | Fit | 8 | 4.5e-06 | 1.7e-06 | 23132 | ✅ |  |
 | `sec13_5_tab_icfes_female_t` | scalar | 1 | 1.6e-16 |  |  | ✅ |  |
-| `sec13_5_tab_icfes_female_rp` | Monte Carlo | 1 | 1.7e-02 |  |  | 🎲 | StatsPAI 0.197 vs Stata 0.214; |Δ| 0.017 vs 3 MC s.e. 0.0542 (R = 1000) |
+| `sec13_5_tab_icfes_female_rp` | Monte Carlo | 1 | 2.0e-03 |  |  | 🎲 | StatsPAI 0.212 vs Stata 0.214; |Δ| 0.002 vs 3 MC s.e. 0.0828 (R = 1000) |
 | `sec13_5_tab_icfes_female` | Fit | 4 | 5.5e-16 | 0 |  | ✅ |  |
 | `sec13_4_tab_icfes_age` | Fit | 8 | 7.3e-06 | 9.3e-07 | 23072 | ✅ |  |
 | `sec13_5_tab_icfes_age_t` | scalar | 1 | 7.5e-15 |  |  | ✅ |  |
-| `sec13_5_tab_icfes_age_rp` | Monte Carlo | 1 | 2.0e-02 |  |  | 🎲 | StatsPAI 0.576 vs Stata 0.556; |Δ| 0.02 vs 3 MC s.e. 0.0665 (R = 1000) |
+| `sec13_5_tab_icfes_age_rp` | Monte Carlo | 1 | 2.8e-02 |  |  | 🎲 | StatsPAI 0.528 vs Stata 0.556; |Δ| 0.028 vs 3 MC s.e. 0.119 (R = 1000) |
 | `sec13_5_tab_icfes_age` | Fit | 4 | 8.1e-16 | 0 |  | ✅ |  |
 | `sec13_4_tab_icfes_urm` | Fit | 8 | 1.3e-05 | 2.3e-06 | 23132 | ✅ |  |
 | `sec13_5_tab_icfes_urm_t` | scalar | 1 | 9.3e-15 |  |  | ✅ |  |
-| `sec13_5_tab_icfes_urm_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 1 vs Stata 1; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
+| `sec13_5_tab_icfes_urm_rp` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 1 vs Stata 1; |Δ| 0 vs 3 MC s.e. 0.134 (R = 1000) |
 | `sec13_5_tab_icfes_urm` | Fit | 4 | 8.1e-15 | 0 |  | ✅ |  |
 | `sec13_4_tab_icfes_stratum` | Fit | 8 | 5.0e-06 | 2.3e-06 | 23073 | ✅ |  |
 | `sec13_5_tab_icfes_stratum_t` | scalar | 1 | 5.7e-15 |  |  | ✅ |  |
-| `sec13_5_tab_icfes_stratum_rp` | Monte Carlo | 1 | 1.2e-02 |  |  | 🎲 | StatsPAI 0.654 vs Stata 0.666; |Δ| 0.012 vs 3 MC s.e. 0.0636 (R = 1000) |
+| `sec13_5_tab_icfes_stratum_rp` | Monte Carlo | 1 | 3.2e-02 |  |  | 🎲 | StatsPAI 0.698 vs Stata 0.666; |Δ| 0.032 vs 3 MC s.e. 0.127 (R = 1000) |
 | `sec13_5_tab_icfes_stratum` | Fit | 4 | 2.3e-15 | 0 |  | ✅ |  |
 | `sec13_4_tab_icfes_famsize` | Fit | 8 | 3.6e-06 | 1.3e-06 | 23073 | ✅ |  |
 | `sec13_5_tab_icfes_famsize_t` | scalar | 1 | 1.3e-16 |  |  | ✅ |  |
-| `sec13_5_tab_icfes_famsize_rp` | Monte Carlo | 1 | 1.4e-02 |  |  | 🎲 | StatsPAI 0.886 vs Stata 0.9; |Δ| 0.014 vs 3 MC s.e. 0.0415 (R = 1000) |
+| `sec13_5_tab_icfes_famsize_rp` | Monte Carlo | 1 | 1.4e-02 |  |  | 🎲 | StatsPAI 0.914 vs Stata 0.9; |Δ| 0.014 vs 3 MC s.e. 0.134 (R = 1000) |
 | `sec13_5_tab_icfes_famsize` | Fit | 4 | 3.3e-15 | 0 |  | ✅ |  |
 
 ## ch14_discrete_running_variable
@@ -355,31 +355,31 @@ relative differences over the terms of the example (constant included).
 | `ex14_24` | Fit | 8 | 1.1e-07 | 2.5e-07 | 429 | ✅ |  |
 | `ex14_24_bin` | Fit | 3 | 4.6e-21 | 0 |  | ✅ |  |
 | `ex14_25` | scalar | 1 | 2.9e-20 |  |  | ✅ |  |
-| `ex14_25_cov_rp` | Monte Carlo | 1 | 1.3e-02 |  |  | 🎲 | StatsPAI 0.197 vs Stata 0.184; |Δ| 0.013 vs 3 MC s.e. 0.0527 (R = 1000) |
+| `ex14_25_cov_rp` | Monte Carlo | 1 | 3.6e-02 |  |  | 🎲 | StatsPAI 0.22 vs Stata 0.184; |Δ| 0.036 vs 3 MC s.e. 0.0809 (R = 1000) |
 | `ex14_25_cov` | Fit | 4 | 2.4e-15 | 0 |  | ✅ |  |
-| `sec14_8_tab_hsgrade_pct_rp` | Monte Carlo | 1 | 3.0e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.197 vs R 0.167; |Δ| 0.03 vs 3 MC s.e. 0.0518 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec14_8_tab_hsgrade_pct_rp` | Monte Carlo | 1 | 3.6e-02 |  |  | 🎲 | StatsPAI 0.22 vs Stata 0.184; |Δ| 0.036 vs 3 MC s.e. 0.0809 (R = 1000) |
 | `sec14_8_tab_hsgrade_pct` | Fit | 4 | 2.4e-15 | 0 |  | ✅ |  |
-| `sec14_8_tab_totcredits_year1_rp` | Monte Carlo | 1 | 1.9e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.158 vs R 0.139; |Δ| 0.019 vs 3 MC s.e. 0.0477 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec14_8_tab_totcredits_year1_rp` | Monte Carlo | 1 | 1.4e-02 |  |  | 🎲 | StatsPAI 0.2 vs Stata 0.186; |Δ| 0.014 vs 3 MC s.e. 0.0792 (R = 1000) |
 | `sec14_8_tab_totcredits_year1` | Fit | 4 | 1.4e-14 | 0 |  | ✅ |  |
-| `sec14_8_tab_age_at_entry_rp` | Monte Carlo | 1 | 2.5e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.38 vs R 0.355; |Δ| 0.025 vs 3 MC s.e. 0.0647 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec14_8_tab_age_at_entry_rp` | Monte Carlo | 1 | 2.2e-02 |  |  | 🎲 | StatsPAI 0.414 vs Stata 0.436; |Δ| 0.022 vs 3 MC s.e. 0.11 (R = 1000) |
 | `sec14_8_tab_age_at_entry` | Fit | 4 | 1.2e-14 | 0 |  | ✅ |  |
-| `sec14_8_tab_male_rp` | Monte Carlo | 1 | 1.1e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.654 vs R 0.665; |Δ| 0.011 vs 3 MC s.e. 0.0636 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec14_8_tab_male_rp` | Monte Carlo | 1 | 8.0e-02 |  |  | 🎲 | StatsPAI 0.698 vs Stata 0.778; |Δ| 0.08 vs 3 MC s.e. 0.129 (R = 1000) |
 | `sec14_8_tab_male` | Fit | 4 | 6.3e-15 | 0 |  | ✅ |  |
-| `sec14_8_tab_bpl_north_america_rp` | Monte Carlo | 1 | 1.9e-02 |  |  | 🎲 | compared with R, not Stata; StatsPAI 0.376 vs R 0.395; |Δ| 0.019 vs 3 MC s.e. 0.0653 (R = 1000); R rdlocrand: Stata 18's permute returns 2·min(one-sided p), not rdlocrand's P(|T*| ≥ |T|) |
+| `sec14_8_tab_bpl_north_america_rp` | Monte Carlo | 1 | 4.0e-03 |  |  | 🎲 | StatsPAI 0.446 vs Stata 0.442; |Δ| 0.004 vs 3 MC s.e. 0.112 (R = 1000) |
 | `sec14_8_tab_bpl_north_america` | Fit | 4 | 3.5e-15 | 0 |  | ✅ |  |
 | `ex14_26` | Fit | 30 | 1.6e-14 | 0 |  | ✅ |  |
-| `ex14_26_bal1` | Monte Carlo | 1 | 7.0e-03 |  |  | 🎲 | StatsPAI 0.177 vs Stata 0.184; |Δ| 0.007 vs 3 MC s.e. 0.0516 (R = 1000) |
-| `ex14_26_bal2` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
-| `ex14_26_bal3` | Monte Carlo | 1 | 4.0e-03 |  |  | 🎲 | StatsPAI 0.01 vs Stata 0.014; |Δ| 0.004 vs 3 MC s.e. 0.0146 (R = 1000) |
-| `ex14_26_bal4` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.003 (R = 1000) |
-| `ex14_26_bal5` | Monte Carlo | 1 | 1.3e-02 |  |  | 🎲 | StatsPAI 0.083 vs Stata 0.07; |Δ| 0.013 vs 3 MC s.e. 0.0357 (R = 1000) |
-| `ex14_26_bal6` | Monte Carlo | 1 | 5.0e-03 |  |  | 🎲 | StatsPAI 0.041 vs Stata 0.036; |Δ| 0.005 vs 3 MC s.e. 0.0258 (R = 1000) |
-| `ex14_26_bal7` | Monte Carlo | 1 | 4.1e-02 |  |  | 🎲 | StatsPAI 0.245 vs Stata 0.286; |Δ| 0.041 vs 3 MC s.e. 0.0592 (R = 1000) |
-| `ex14_26_bal8` | Monte Carlo | 1 | 4.2e-02 |  |  | 🎲 | StatsPAI 0.234 vs Stata 0.276; |Δ| 0.042 vs 3 MC s.e. 0.0585 (R = 1000) |
-| `ex14_26_bal9` | Monte Carlo | 1 | 8.0e-03 |  |  | 🎲 | StatsPAI 0.164 vs Stata 0.172; |Δ| 0.008 vs 3 MC s.e. 0.0502 (R = 1000) |
-| `ex14_26_bal10` | Monte Carlo | 1 | 4.0e-03 |  |  | 🎲 | StatsPAI 0.064 vs Stata 0.068; |Δ| 0.004 vs 3 MC s.e. 0.0333 (R = 1000) |
+| `ex14_26_bal1` | Monte Carlo | 1 | 4.0e-03 |  |  | 🎲 | StatsPAI 0.188 vs Stata 0.184; |Δ| 0.004 vs 3 MC s.e. 0.0779 (R = 1000) |
+| `ex14_26_bal2` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.006 (R = 1000) |
+| `ex14_26_bal3` | Monte Carlo | 1 | 1.0e-02 |  |  | 🎲 | StatsPAI 0.004 vs Stata 0.014; |Δ| 0.01 vs 3 MC s.e. 0.018 (R = 1000) |
+| `ex14_26_bal4` | Monte Carlo | 1 | 0 |  |  | 🎲 | StatsPAI 0 vs Stata 0; |Δ| 0 vs 3 MC s.e. 0.006 (R = 1000) |
+| `ex14_26_bal5` | Monte Carlo | 1 | 2.2e-02 |  |  | 🎲 | StatsPAI 0.092 vs Stata 0.07; |Δ| 0.022 vs 3 MC s.e. 0.0529 (R = 1000) |
+| `ex14_26_bal6` | Monte Carlo | 1 | 4.0e-03 |  |  | 🎲 | StatsPAI 0.04 vs Stata 0.036; |Δ| 0.004 vs 3 MC s.e. 0.0366 (R = 1000) |
+| `ex14_26_bal7` | Monte Carlo | 1 | 1.2e-02 |  |  | 🎲 | StatsPAI 0.274 vs Stata 0.286; |Δ| 0.012 vs 3 MC s.e. 0.0931 (R = 1000) |
+| `ex14_26_bal8` | Monte Carlo | 1 | 2.4e-02 |  |  | 🎲 | StatsPAI 0.252 vs Stata 0.276; |Δ| 0.024 vs 3 MC s.e. 0.0908 (R = 1000) |
+| `ex14_26_bal9` | Monte Carlo | 1 | 2.8e-02 |  |  | 🎲 | StatsPAI 0.144 vs Stata 0.172; |Δ| 0.028 vs 3 MC s.e. 0.0724 (R = 1000) |
+| `ex14_26_bal10` | Monte Carlo | 1 | 4.0e-03 |  |  | 🎲 | StatsPAI 0.072 vs Stata 0.068; |Δ| 0.004 vs 3 MC s.e. 0.0493 (R = 1000) |
 | `ex14_26_w` | scalar | 1 | 0 |  |  | ✅ |  |
-| `ex14_27_rp` | Monte Carlo | 1 | 1.3e-02 |  |  | 🎲 | StatsPAI 0.045 vs Stata 0.058; |Δ| 0.013 vs 3 MC s.e. 0.0297 (R = 1000) |
+| `ex14_27_rp` | Monte Carlo | 1 | 1.8e-02 |  |  | 🎲 | StatsPAI 0.04 vs Stata 0.058; |Δ| 0.018 vs 3 MC s.e. 0.0415 (R = 1000) |
 | `ex14_27` | Fit | 4 | 8.0e-15 | 0 |  | ✅ |  |
 | `ex14_27_plot_hsgrade_pct` | Fit | 12 | 3.5e-09 | 0 | 40582 | ✅ |  |
 | `ex14_27_plot_totcredits_year1` | Fit | 12 | 7.9e-08 | 0 | 40582 | ✅ |  |
