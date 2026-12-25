@@ -98,9 +98,13 @@ print("from the book's starting values: RSS", round(r.diagnostics["Residual SS"]
 # starting values both optimizers stop a little above it (StatsPAI
 # 3,738.2688, Stata 3,738.2706). For a given $c$ the model is linear, so here
 # $c$ is first profiled with least squares on a grid, in StatsPAI and in
-# Stata, and the nonlinear fit starts from the best grid point. The Stata
-# reference is therefore not the book's own `nl` command, which stays in the
-# do-file as a comment.
+# Stata, and the nonlinear fit starts from the kink next to the best grid
+# point. It stays there: no step lowers the sum of squares, but its gradient
+# is not zero, hence the convergence warning. The Stata reference is
+# therefore not the book's own `nl` command, which stays in the do-file as a
+# comment. At a kink the derivative in $c$ depends on the side;
+# `differences="forward"` takes it from the right, as `nl` does, so read the
+# standard errors with care.
 
 # %%
 def profile(c):
@@ -112,15 +116,10 @@ def profile(c):
 
 
 _, c0, _ = min((profile(i / 10) for i in range(100, 1101)), key=lambda t: t[0])
-_, c0, b0 = min((profile(c0 + i / 10_000) for i in range(-1000, 1001)), key=lambda t: t[0])
-r = sp.nls(kink, rr, y="gdp", start=dict(b1=b0[0], b2=b0[1], b3=b0[2], b4=b0[3], c=c0), vce="robust")
+_, c0, _ = min((profile(c0 + i / 10_000) for i in range(-1000, 1001)), key=lambda t: t[0])
+_, c0, b0 = profile(rr.debt1.loc[(rr.debt1 - c0).abs().idxmin()])
+r = sp.nls(kink, rr, y="gdp", start=dict(b1=b0[0], b2=b0[1], b3=b0[2], b4=b0[3], c=c0), vce="robust",
+           differences="forward")
 sec23_8_kink_rss = r.diagnostics["Residual SS"]
 print(r.summary())
 sec23_8_kink = stata_names(r, ["b1", "c", "b2", "b3", "b4"])
-
-# %%
-PARITY_NOTES = {
-    "sec23_8_kink": "the coefficients and the sum of squares agree to 1e-5; the minimum is at a kink (c equals the "
-                    "debt ratio of one year), where the derivative in c does not exist, so the numerical "
-                    "derivatives behind the robust standard errors depend on each program's step",
-}

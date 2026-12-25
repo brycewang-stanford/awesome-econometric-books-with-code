@@ -47,6 +47,17 @@ forvalues pass = 1/2 {
         }
     }
 }
+* The minimum is at the kink next to the best grid point: c equals the debt
+* ratio of one year. nl starts there and stays. Its derivative in c is the one
+* from the right (forward differences).
+gen double dist = abs(debt1 - cb)
+sort dist
+scalar cb = debt1[1]
+sort year
+quietly replace u1 = (debt1 - cb)*(debt1 < cb)
+quietly replace u2 = (debt1 - cb)*(debt1 > cb)
+quietly regress gdp u1 u2 gdp1
+matrix B = e(b)
 nl (gdp = {b1}*(debt1-{c})*(debt1<{c}) + {b2}*(debt1-{c})*(debt1>{c}) + {b3}*gdp1 + {b4}), ///
     initial(b1 `=B[1,1]' b2 `=B[1,2]' b3 `=B[1,3]' b4 `=B[1,4]' c `=cb') r eps(1e-10)
 psc sec23_8_kink_rss e(rss)

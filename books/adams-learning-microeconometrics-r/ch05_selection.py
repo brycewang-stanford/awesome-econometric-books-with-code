@@ -210,9 +210,6 @@ ZW = ["college", "south", "married", "children"]
 h = sp.heckman(hf, y="yo", x=XW, select="works", z=ZW, method="ml")
 sec5_5_heckman, sec5_5_heckman_select, sec5_5_heckman_aux = heck(h, XW, ZW)
 print(h.summary())
-PARITY_NOTES = {"sec5_5_heckman_aux": "Stata stops early: rho is flat here (se 0.39) and heckman's default "
-                "convergence tolerance leaves rho at 0.0707539; with nrtol(1e-12) ltol(1e-14) Stata gives "
-                "0.0707677, StatsPAI's value (gradient norm 4e-10)"}
 
 # %% [markdown]
 # ## 5.6 Back to school returns — NLSM
