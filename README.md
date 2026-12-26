@@ -28,15 +28,28 @@
 <p align="center"><b><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=zh">🔎 找你的教材：输入书名，直达代码</a></b><br>
 <sub>100 本主流计量教材，数据和代码免费分享。每本都有 Stata 和 Python，50 多本还带 R。</sub></p>
 
-本仓库包含两部分内容。第一部分是一份计量经济学教材清单，收录 103 本提供
-**Python、R、Stata 等语言** 代码的教材，其中 100 本在本仓库有对应的目录。第二部分是其中 99 本教材的
+<table align="center">
+  <tr>
+    <td width="150"><a href="books/causal-inference-with-ai-agents/"><img src="books/causal-inference-with-ai-agents/cover-zh.jpg" alt="《用 AI 智能体做因果推断》封面" width="140"></a></td>
+    <td>
+      <b>第一本：我们自己写的教材</b><br>
+      <b>《用 AI 智能体做因果推断》</b>，Bryce Wang、Scott Rozelle 著<br>
+      来自<b>斯坦福大学农村教育行动计划（REAP）团队</b><br><br>
+      35 章，中英双语，免费在线阅读。方法配有 Python、Stata 和 R 代码。<br><br>
+      <b><a href="https://brycewang-stanford.github.io/statspai-book/zh/">在线阅读</a> · <a href="books/causal-inference-with-ai-agents/">代码和数据</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents-zh.pdf">PDF</a></b>
+    </td>
+  </tr>
+</table>
+
+本仓库包含两部分内容。第一部分是一份计量经济学教材清单，收录 104 本提供
+**Python、R、Stata 等语言** 代码的教材，其中 101 本在本仓库有对应的目录，第一本是我们自己写的。第二部分是其中 99 本教材的
 Python 复现：每本书的例题都用
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 重新计算，并与
 Stata 18 的输出逐个数字比较，比较对象包括系数、标准误、检验统计量和样本量 N。
 另有 1 本教材（Khandker 等，*Handbook on Impact Evaluation*）的复现代码已写好，数据须在世界银行网站同意使用条款后下载，尚未与 Stata 核对，见[教材清单](#教材清单)。
 
-<p align="center"><a href="#复现结果"><img src="images/covers-wall.jpg" alt="本仓库复现的 99 本教材的封面" width="760"></a></p>
-<p align="center"><sub>本仓库复现的 99 本教材。点击图片查看各书的复现结果。</sub></p>
+<p align="center"><a href="#复现结果"><img src="images/covers-wall.jpg" alt="我们自己的教材和本仓库复现的 99 本教材的封面" width="760"></a></p>
+<p align="center"><sub>第一本是斯坦福大学 REAP 团队自己写的教材，其余 99 本是本仓库复现的教材。点击图片查看各书的复现结果。</sub></p>
 
 计量经济学教学以 Stata 和 R 为主。本仓库检验的问题是：用 Python 完整地重做
 一本教材，能否得到与原书相同的数值结果。在已完成核对的 99 本教材的
@@ -58,9 +71,7 @@ ex15_1 = sp.ivreg("lwage ~ (educ ~ fatheduc)", data=mroz)
 print(ex15_1.summary())
 ```
 
-想系统学习这些方法，可以读我们的免费在线教材[《用 AI 智能体做因果推断》](https://brycewang-stanford.github.io/statspai-book/zh/)：35 章，中英双语，方法配有 Python、Stata 和 R 代码。
-
-按方法对照着读：先看在线教材的一章，再看经典教材的例题在 Python 里怎么算、与 Stata 差多少。
+按方法对照着读：先看我们的教材[《用 AI 智能体做因果推断》](https://brycewang-stanford.github.io/statspai-book/zh/)的一章，再看经典教材的例题在 Python 里怎么算、与 Stata 差多少。
 
 | 方法 | 在线教材 | 本仓库复现的教材 |
 |---|---|---|
@@ -108,6 +119,8 @@ print(ex15_1.summary())
 
 | 教材 | 比较数 | 一致 | 接近 | 不同 | 蒙特卡洛 | 同一最优 |
 |---|--:|--:|--:|--:|--:|--:|
+| ***我们自己的教材（斯坦福大学 REAP 团队）*** | | | | | | |
+| [Wang and Rozelle, *Causal Inference with AI Agents* (2026)](books/causal-inference-with-ai-agents/) | 不计入 | – | – | – | – | – |
 | ***入门与综合计量经济学*** | | | | | | |
 | [Wooldridge, *Introductory Econometrics: A Modern Approach*, 7th ed. (2020)](books/wooldridge-introductory-econometrics/) | 369 | 369 | 0 | 0 | – | – |
 | [Heiss and Brunner, *Using Python for Introductory Econometrics*, 2nd ed. (2024)](books/heiss-using-python-intro-econometrics/) | 286 | 286 | 0 | 0 | – | – |
@@ -215,7 +228,9 @@ print(ex15_1.summary())
 | [Taddy, *Business Data Science* (2019)](books/taddy-business-data-science/) | 141 | 140 | 0 | 0 | – | 1 |
 | **合计（99 本）** | **19,785** | **19,530** | **11** | **1** | **227** | **16** |
 
-每本书的目录下有逐章的 Python 脚本、已运行的 notebook、对应的 Stata do 文件、
+我们自己的教材在正文里并排给出 Python、Stata 和 R 的代码与输出，不计入上表的合计。
+
+其余每本书的目录下有逐章的 Python 脚本、已运行的 notebook、对应的 Stata do 文件、
 原书自带的代码（`original/`）和完整的一致性报告（`parity/PARITY.md`）。
 
 ### 数据须手动获取、暂时跳过的部分
@@ -326,6 +341,7 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 已有 StatsPAI 复现和 Stata do 文件，但该书数据须在世界银行微观数据网站同意使用条款后下载，
 因此尚未与 Stata 核对；下载和核对步骤见[该书目录](books/khandker-impact-evaluation-handbook/)的 README。
 
+- [我们自己的教材（斯坦福大学 REAP 团队）](#我们自己的教材斯坦福大学-reap-团队)
 - [入门与综合计量经济学](#入门与综合计量经济学)
 - [因果推断与政策评估](#因果推断与政策评估)
 - [微观计量与面板数据](#微观计量与面板数据)
@@ -333,6 +349,12 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 - [金融计量经济学](#金融计量经济学)
 - [经济学编程及相关教材](#经济学编程及相关教材)
 - [待收录清单](#待收录清单)
+
+### 我们自己的教材（斯坦福大学 REAP 团队）
+
+| 书名 | 作者 | 代码 | 免费在线 | 本仓库目录 |
+|---|---|---|:-:|:-:|
+| [*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/)（[中文版《用 AI 智能体做因果推断》](https://brycewang-stanford.github.io/statspai-book/zh/)，2026） | Bryce Wang, Scott Rozelle（Stanford REAP） | [Python、Stata、R](https://github.com/brycewang-stanford/statspai-book) | 是 | [代码、数据和 notebook](books/causal-inference-with-ai-agents/) |
 
 ### 入门与综合计量经济学
 
@@ -531,12 +553,14 @@ books/<book>/
 ├── chNN_<topic>.py    每章一个 StatsPAI 脚本（jupytext percent 格式）
 ├── notebooks/         同一批脚本的运行结果
 ├── stata/chNN.do      Stata 参照运行
+├── r/、data/          R 脚本和数据文件（部分教材）
 ├── original/          原书自带的代码（由 fetch_original.py 下载，版权归原作者）
 └── parity/            Stata 导出的数字和 PARITY.md
 tools/
 ├── compare.py         StatsPAI 与 Stata 逐例比较
 ├── build_notebooks.py 脚本 → 已运行的 notebook
 ├── fetch_original.py  把原书代码下载到各书的 original/
+├── import_statspai_book.py  从 statspai-book 仓库生成我们自己那本书的代码
 ├── cover_wall.py      生成 README 中的两张封面墙
 └── stata/             pex / psc：把 Stata 估计结果导出为 CSV
 ```

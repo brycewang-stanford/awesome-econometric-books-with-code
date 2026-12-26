@@ -28,9 +28,22 @@
 <p align="center"><b><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=en">🔎 Find your textbook: type a title, go straight to the code</a></b><br>
 <sub>100 econometrics textbooks, data and code shared for free. Every book in Stata and Python, 50+ also in R.</sub></p>
 
-This repository has two parts. The first is a curated list of 103
+<table align="center">
+  <tr>
+    <td width="150"><a href="books/causal-inference-with-ai-agents/"><img src="books/causal-inference-with-ai-agents/cover.jpg" alt="Cover of Causal Inference with AI Agents" width="140"></a></td>
+    <td>
+      <b>First on the shelf: our own textbook</b><br>
+      <b><i>Causal Inference with AI Agents</i></b>, by Bryce Wang and Scott Rozelle<br>
+      From the <b>Rural Education Action Program (REAP) team at Stanford University</b><br><br>
+      35 chapters, free online, in English and Chinese. Methods coded in Python, Stata and R.<br><br>
+      <b><a href="https://brycewang-stanford.github.io/statspai-book/">Read online</a> · <a href="books/causal-inference-with-ai-agents/">Code and data</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents.pdf">PDF</a></b>
+    </td>
+  </tr>
+</table>
+
+This repository has two parts. The first is a curated list of 104
 econometrics textbooks that come with code in **Python, R, Stata and other languages**;
-100 of them have a folder in this repository. The
+101 of them have a folder in this repository, and the first is our own. The
 second is a Python replication of 99 of these books: the examples of
 each book are recomputed with
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) and compared with
@@ -40,8 +53,8 @@ For one more book (Khandker et al., *Handbook on Impact Evaluation*) the
 replication is written, but its data must be downloaded from the World Bank
 after accepting its terms of use, so it is not yet checked against Stata; see [the list](#the-list).
 
-<p align="center"><a href="#replication-results"><img src="images/covers-wall.jpg" alt="Covers of the 99 books replicated here" width="760"></a></p>
-<p align="center"><sub>The 99 books replicated here. Click the image for each book's replication results.</sub></p>
+<p align="center"><a href="#replication-results"><img src="images/covers-wall.jpg" alt="Covers of our own textbook and the 99 books replicated here" width="760"></a></p>
+<p align="center"><sub>First our own textbook, from the Stanford REAP team, then the 99 books replicated here. Click the image for each book's replication results.</sub></p>
 
 Econometrics is taught mostly in Stata and R. The question examined here is
 whether a textbook worked through in Python from start to finish yields the
@@ -67,11 +80,8 @@ ex15_1 = sp.ivreg("lwage ~ (educ ~ fatheduc)", data=mroz)
 print(ex15_1.summary())
 ```
 
-To learn the methods from the start, read our free online book,
-[*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/):
-35 chapters in English and Chinese, with code in Python, Stata and R.
-
-To study one method, read the chapter and then see how the classic textbooks' examples compute in Python, and how close they come to Stata.
+To study one method, read the chapter of our own book,
+[*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/), and then see how the classic textbooks' examples compute in Python, and how close they come to Stata.
 
 | Method | Online book | Textbooks reproduced here |
 |---|---|---|
@@ -124,6 +134,8 @@ book's `parity/PARITY.md`.
 
 | Book | Compared | Identical | Close | Differ | Monte Carlo | Same optimum |
 |---|--:|--:|--:|--:|--:|--:|
+| ***Our own textbook (Stanford REAP team)*** | | | | | | |
+| [Wang and Rozelle, *Causal Inference with AI Agents* (2026)](books/causal-inference-with-ai-agents/) | not counted | – | – | – | – | – |
 | ***Introductory and general econometrics*** | | | | | | |
 | [Wooldridge, *Introductory Econometrics: A Modern Approach*, 7th ed. (2020)](books/wooldridge-introductory-econometrics/) | 369 | 369 | 0 | 0 | – | – |
 | [Heiss and Brunner, *Using Python for Introductory Econometrics*, 2nd ed. (2024)](books/heiss-using-python-intro-econometrics/) | 286 | 286 | 0 | 0 | – | – |
@@ -231,7 +243,10 @@ book's `parity/PARITY.md`.
 | [Taddy, *Business Data Science* (2019)](books/taddy-business-data-science/) | 141 | 140 | 0 | 0 | – | 1 |
 | **Total (99 books)** | **19,785** | **19,530** | **11** | **1** | **227** | **16** |
 
-Each book folder holds one Python script per chapter, the executed notebooks,
+Our own textbook shows its Python, Stata and R code and output side by side in
+the text, and is not counted in the total.
+
+Each other book folder holds one Python script per chapter, the executed notebooks,
 the matching Stata do-files, the book's own code (`original/`) and the full
 parity report (`parity/PARITY.md`).
 
@@ -364,6 +379,7 @@ but its data must be downloaded from the World Bank Microdata Library after
 accepting the terms of use, so it is not yet checked against Stata; the
 steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 
+- [Our own textbook (Stanford REAP team)](#our-own-textbook-stanford-reap-team)
 - [Introductory and general econometrics](#introductory-and-general-econometrics)
 - [Causal inference and program evaluation](#causal-inference-and-program-evaluation)
 - [Microeconometrics and panel data](#microeconometrics-and-panel-data)
@@ -371,6 +387,12 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 - [Financial econometrics](#financial-econometrics)
 - [Programming for economists and related texts](#programming-for-economists-and-related-texts)
 - [Waiting list](#waiting-list)
+
+### Our own textbook (Stanford REAP team)
+
+| Book | Authors | Code | Free online | Folder here |
+|---|---|---|:-:|:-:|
+| [*Causal Inference with AI Agents*](https://brycewang-stanford.github.io/statspai-book/) ([Chinese edition](https://brycewang-stanford.github.io/statspai-book/zh/), 2026) | Bryce Wang, Scott Rozelle (Stanford REAP) | [Python, Stata, R](https://github.com/brycewang-stanford/statspai-book) | Yes | [code, data and notebooks](books/causal-inference-with-ai-agents/) |
 
 ### Introductory and general econometrics
 
@@ -571,12 +593,14 @@ books/<book>/
 ├── chNN_<topic>.py    one StatsPAI script per chapter (jupytext percent format)
 ├── notebooks/         the same scripts, executed
 ├── stata/chNN.do      the reference run in Stata
+├── r/, data/          R scripts and data files (some books)
 ├── original/          the book's own code (downloaded by fetch_original.py; copyright stays with its authors)
 └── parity/            Stata's exported numbers and PARITY.md
 tools/
 ├── compare.py         StatsPAI vs Stata, example by example
 ├── build_notebooks.py scripts → executed notebooks
 ├── fetch_original.py  downloads each book's own code into original/
+├── import_statspai_book.py  generates the code of our own book from the statspai-book repository
 ├── cover_wall.py      builds the two cover walls of the READMEs
 └── stata/             pex / psc: export Stata estimates to CSV
 ```
