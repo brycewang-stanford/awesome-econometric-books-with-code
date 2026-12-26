@@ -1,6 +1,6 @@
 <p align="center"><a href="README_EN.md">English</a> · <b>简体中文</b></p>
 
-<p align="center"><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=zh"><img src="images/banner.jpg" alt="100 本计量经济学教材，数据和代码免费" width="100%"></a></p>
+<p align="center"><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=zh"><img src="images/banner-zh.jpg" alt="100 本主流计量教材，数据＋代码全部免费" width="100%"></a></p>
 
 # 计量经济学教材及其代码：StatsPAI 复现与 Stata 核对
 
@@ -14,11 +14,11 @@
 <table>
   <tr>
     <td align="center">
-      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="320" /></a>
+      <a href="https://github.com/brycewang-stanford/StatsPAI"><img src="images/statspai-logo.png" alt="StatsPAI" width="200" /></a>
     </td>
-    <td width="56"></td>
+    <td width="24"></td>
     <td align="center">
-      <img src="images/stanford-reap-logo.png" alt="Stanford REAP - Center on China's Economy & Institutions" width="400" />
+      <img src="images/stanford-reap-logo.png" alt="Stanford REAP - Center on China's Economy & Institutions" width="250" />
     </td>
   </tr>
 </table>
