@@ -261,6 +261,8 @@ plt.show()
 # %%
 PARITY_NOTES = {
     "ex3_4_supt_p": "sup-t p-value simulated on both sides",
+    "ex3_4_supt_crit": "simulated on both sides with 1,000,000 normal draws: the draws differ across platforms, and the "
+    "difference is 4e-5 on macOS and 3e-4 on Linux, within Monte Carlo error",
     "ex3_6_slope": "the do-file continues pretrends' root search from the command's r(slope): the command stops at "
     "a tolerance of 1.2e-4 and reports 0.0098335, where the power is 0.50043 and not 0.5. "
     "StatsPAI is given the command's critical value, threshold=1.96",

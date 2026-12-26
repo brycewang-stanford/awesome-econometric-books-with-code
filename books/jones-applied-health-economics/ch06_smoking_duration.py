@@ -57,7 +57,11 @@ d = read("ch6")
 
 
 def f32(x):
-    """A variable made by ``generate`` without ``double``: Stata stores it as float."""
+    """A variable made by ``generate`` without ``double``: Stata stores it as float.
+
+    Stata evaluates the expression in double precision first, so a column that is
+    float in the file is converted before a function such as ``np.log`` is applied.
+    """
     return pd.Series(np.asarray(x, dtype=float), index=d.index).astype(np.float32).astype(float)
 
 
@@ -88,7 +92,7 @@ d["birthmdy"] = f32(np.where(by >= 87, mdy(d["birthmth"], d["birthday"], by + 18
 d["startmdy"] = f32(np.where(d["start"] == 1, d["birthmdy"] + d["agestart"] * 365.25, d["birthmdy"] + 17 * 365.25))
 start_dt = pd.Timestamp("1960-01-01") + pd.to_timedelta(d["startmdy"].apply(np.floor), unit="D")
 d["year"] = f32(start_dt.dt.year - 1904)
-d["lnyear"] = f32(np.log(d["year"].where(d["year"] > 0)))
+d["lnyear"] = f32(np.log(d["year"].astype(float).where(d["year"] > 0)))
 sm = np.where(d["quit"] == 0, (d["seenmdy"] - d["startmdy"]) / 365.25,
               np.where(d["quit"] == 1, (d["seenmdy"] - d["startmdy"] - d["exfagan"] * 365.25) / 365.25, np.nan))
 d["sm_years"] = f32(np.floor(f32(sm) + 0.5))  # round(sm_years, 1) of the float variable
@@ -100,7 +104,7 @@ d = d[~((d["exfag"] == 1) & (d["agestart"] == 0))].copy()
 sec6_5_summ = summ(d, ["age", "death", "deathage", "start", "quit", "starting", "sm_years", "lifespan"])
 print(sec6_5_summ.params.filter(like="mean_").round(3).to_string())
 
-d["lnage"] = f32(np.log(d["age"]))
+d["lnage"] = f32(np.log(d["age"].astype(float)))
 xstart = "sc12 sc45 lhqdg lhqhndA lhqnone lhqoth rural suburb mothsmo fathsmo bothsmo smother male lnage".split()
 xquit = ("sc12 sc45 lhqdg lhqhndA lhqnone lhqoth widow sepdiv single part unemp sick retd keephse wkshft1 "
          "rural suburb housown hou mothsmo fathsmo bothsmo smother male lnage lnyear").split()

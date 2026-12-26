@@ -19,7 +19,7 @@ relative differences over the terms of the example (constant included).
 | `ex3_4_pretest` | Fit | 2 | 5.7e-10 | 0 |  | ✅ |  |
 | `ex3_4_condition` | Fit | 1 | 4.3e-10 | 0 |  | ✅ |  |
 | `ex3_4_supt_p` | Monte Carlo | 1 | 3.9e-05 |  |  | 🎲 | StatsPAI 0.06763 vs Stata 0.06767; |Δ| 3.9e-05 vs 3 MC s.e. 0.0238 (R = 2000); sup-t p-value simulated on both sides |
-| `ex3_4_supt_crit` | scalar | 1 | 3.6e-05 |  |  | ✅ |  |
+| `ex3_4_supt_crit` | scalar | 1 | 3.6e-05 |  |  | ✅ | simulated on both sides with 1,000,000 normal draws: the draws differ across platforms, and the difference is 4e-5 on macOS and 3e-4 on Linux, within Monte Carlo error |
 | `ex3_4_byhand` | scalar | 1 | 0 |  |  | ✅ |  |
 | `ex3_5_es_post` | Fit | 21 | 2.5e-10 | 2.0e-12 | 289920 | ✅ |  |
 | `ex3_5_bjs` | Fit | 21 | 6.4e-07 | 5.0e-08 | 289920 | ✅ |  |

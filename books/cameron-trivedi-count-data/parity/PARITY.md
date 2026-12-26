@@ -119,10 +119,10 @@ relative differences over the terms of the example (constant included).
 | `sec5_4_hurdle_ll` | scalar | 1 | 6.1e-15 |  |  | ✅ |  |
 | `sec5_4_hurdle_aic` | scalar | 1 | 5.4e-15 |  |  | ✅ |  |
 | `sec5_4_hurdle_bic` | scalar | 1 | 4.6e-15 |  |  | ✅ |  |
-| `sec5_4_zip` | Fit | 10 | 3.9e-05 | 2.4e-06 | 126 | ✅ |  |
+| `sec5_4_zip` | Fit | 10 | 3.9e-05 | 1.5e-06 | 126 | ✅ | the inflation part has no finite estimate: it separates four of the nine zeros. The Stata reference is continued until nothing changes and equals the Poisson fit without those four rows to 1e-14; StatsPAI warns that the likelihood is flat and stops up to 6e-5 short, by an amount that differs across platforms |
 | `sec5_4_zip_aic` | scalar | 1 | 6.1e-08 |  |  | ✅ |  |
 | `sec5_4_zip_bic` | scalar | 1 | 5.3e-08 |  |  | ✅ |  |
-| `sec5_4_zip_ll` | scalar | 1 | 6.7e-08 |  |  | ✅ |  |
+| `sec5_4_zip_ll` | scalar | 1 | 6.8e-08 |  |  | ✅ |  |
 | `sec5_4_vuong` | scalar | 1 | 5.6e-06 |  |  | ✅ |  |
 
 ## ch06_empirical_illustrations
@@ -163,7 +163,7 @@ relative differences over the terms of the example (constant included).
 | `sec6_4_zip` | Fit | 15 | 4.0e-05 | 1.3e-05 | 659 | ✅ |  |
 | `sec6_4_zip_ll` | scalar | 1 | 2.2e-12 |  |  | ✅ |  |
 | `sec6_4_zinb_int` | Fit | 9 | 9.6e-12 | 4.4e-11 | 659 | ✅ |  |
-| `sec6_4_zinb` | Fit | 13 | 2.6e-06 | 7.8e-05 | 659 | ✅ | four inflation coefficients run off to infinity (left out). Stata's zinb is continued from its own estimates with tolerance(1e-10) ltolerance(1e-15) nonrtolerance; at its default rule it stops while they still grow: inflate_I is -0.202907 instead of -0.202808 |
+| `sec6_4_zinb` | Fit | 13 | 2.6e-06 | 7.8e-05 | 659 | ✅ | four inflation coefficients run off to infinity (left out). Stata's zinb is continued from its own estimates with tolerance(1e-10) ltolerance(1e-15) nonrtolerance; at its default rule it stops while they still grow: inflate_I is -0.202907 instead of -0.202808. StatsPAI's robust standard errors depend on where the search stops along these coefficients: up to 8e-5 from Stata's on macOS, 9e-4 on Linux |
 | `sec6_4_zinb_ll` | scalar | 1 | 9.8e-10 |  |  | ✅ |  |
 | `sec6_4_zinb_vuong` | scalar | 1 | 6.3e-05 |  |  | ✅ |  |
 | `sec6_5_swiss_nbfit` | Fit | 13 | 2.6e-11 | 0 |  | ✅ |  |

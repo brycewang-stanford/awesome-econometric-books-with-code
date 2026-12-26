@@ -402,9 +402,14 @@ def knn(coords: np.ndarray, k: int) -> sp.W:
 
 
 def min_threshold_distance(coords: np.ndarray) -> float:
-    """The largest nearest-neighbour distance (every unit keeps a neighbour)."""
+    """The largest nearest-neighbour distance (every unit keeps a neighbour).
+
+    One pair lies exactly at this distance. Whether it counts as within the
+    band would depend on the rounding of the machine, so the distance is
+    raised by one part in 10^9.
+    """
     d, _ = cKDTree(coords).query(coords, k=2)
-    return float(d[:, 1].max())
+    return float(d[:, 1].max()) * (1 + 1e-9)
 
 
 def distance_band(coords: np.ndarray, threshold: float, binary: bool = True,

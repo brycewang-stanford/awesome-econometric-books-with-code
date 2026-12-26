@@ -375,5 +375,6 @@ PARITY_NOTES = {
                           "659/658, standard errors 0.13% smaller",
     "sec6_4_zinb": "four inflation coefficients run off to infinity (left out). Stata's zinb is continued from its own "
                    "estimates with tolerance(1e-10) ltolerance(1e-15) nonrtolerance; at its default rule it stops while they "
-                   "still grow: inflate_I is -0.202907 instead of -0.202808",
+                   "still grow: inflate_I is -0.202907 instead of -0.202808. StatsPAI's robust standard errors depend on "
+                   "where the search stops along these coefficients: up to 8e-5 from Stata's on macOS, 9e-4 on Linux",
 }

@@ -162,6 +162,8 @@ for k in (1, 2):
         r2 = 1 - ssr / float(((est.ygrowth - est.ygrowth.mean()) ** 2).sum())
         globals()[f"sec15_6_k{k}_p{p}"] = scalars(ssrT=ssr / n, bic=bic, aic=aic, r2=r2)
         rows.append({"model": "AR" if k == 1 else "ADL", "p": p, "BIC": bic, "AIC": aic, "R2": r2})
+# without lags the R2 is zero by construction
+PARITY_ZERO = {"sec15_6_k1_p0": {"r2": 1.0}, "sec15_6_k2_p0": {"r2": 1.0}}
 tab = pd.DataFrame(rows)
 print(tab.pivot(index="p", columns="model", values=["BIC", "AIC"]).round(3))
 

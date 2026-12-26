@@ -93,7 +93,11 @@ pex sec5_4_hurdle_tpoisson
 psc sec5_4_hurdle_ll ll1 + e(ll)
 psc sec5_4_hurdle_aic -2*(ll1 + e(ll)) + 2*(k1 + e(k))
 psc sec5_4_hurdle_bic -2*(ll1 + e(ll)) + ln(126)*(k1 + e(k))
-zip NUMBIDS $XLIST, inflate($XLIST)
+* the inflation part runs off to infinity: continued from its own estimates until
+* nothing changes (at the default tolerance the count part is 3e-5 (relative) short)
+quietly zip NUMBIDS $XLIST, inflate($XLIST)
+matrix bz = e(b)
+zip NUMBIDS $XLIST, inflate($XLIST) from(bz) tolerance(1e-14) ltolerance(1e-16) nonrtolerance iterate(60)
 pex sec5_4_zip
 quietly estat ic
 matrix S = r(S)
