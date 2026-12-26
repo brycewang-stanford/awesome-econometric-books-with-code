@@ -25,6 +25,9 @@
 
 </div>
 
+<p align="center"><b><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=en">🔎 Find your textbook: type a title, go straight to the code</a></b><br>
+<sub>100 econometrics textbooks, data and code shared for free. Every book in Stata and Python, 50+ also in R.</sub></p>
+
 This repository has two parts. The first is a curated list of 103
 econometrics textbooks that come with code in **Python, R, Stata and other languages**;
 100 of them have a folder in this repository. The

@@ -25,6 +25,9 @@
 
 </div>
 
+<p align="center"><b><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=zh">🔎 找你的教材：输入书名，直达代码</a></b><br>
+<sub>100 本主流计量教材，数据和代码免费分享。每本都有 Stata 和 Python，50 多本还带 R。</sub></p>
+
 本仓库包含两部分内容。第一部分是一份计量经济学教材清单，收录 103 本提供
 **Python、R、Stata 等语言** 代码的教材，其中 100 本在本仓库有对应的目录。第二部分是其中 99 本教材的
 Python 复现：每本书的例题都用
