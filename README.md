@@ -1,5 +1,7 @@
 <p align="center"><a href="README_EN.md">English</a> · <b>简体中文</b></p>
 
+<p align="center"><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=zh"><img src="images/banner.jpg" alt="100 本计量经济学教材，数据和代码免费" width="100%"></a></p>
+
 # 计量经济学教材及其代码：StatsPAI 复现与 Stata 核对
 
 [![parity](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/actions/workflows/parity.yml/badge.svg)](https://github.com/brycewang-stanford/awesome-econometric-books-with-code/actions/workflows/parity.yml)
