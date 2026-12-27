@@ -43,7 +43,7 @@
   </tr>
 </table>
 
-本仓库包含两部分内容。第一部分是一份计量经济学教材清单，收录 104 本提供
+本仓库包含两部分内容。第一部分是一份计量经济学教材清单，收录 105 本提供
 **Python、R、Stata 等语言** 代码的教材，其中 101 本在本仓库有对应的目录，第一本是我们自己写的。第二部分是其中 99 本教材的
 Python 复现：每本书的例题都用
 [StatsPAI](https://github.com/brycewang-stanford/StatsPAI) 重新计算，并与
@@ -251,7 +251,7 @@ print(ex15_1.summary())
 | [Adams, *Learning Microeconometrics with R* (2021)](books/adams-learning-microeconometrics-r/) | 第 3、6、7 章中的部分例题 | Dominick's 扫描数据、NFL 逐场数据、储蓄实验 | 不公开 |
 | [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | 第 6 章 Nevo 谷物需求、第 9 章 JTPA | Nevo 数据、`jtpa2.dta` | 不公开 |
 
-尚未建立目录的 *Tidy Finance* 主要使用 WRDS 的 CRSP 和 Compustat 数据（须订阅），暂不复现。
+尚未建立目录的 *Tidy Finance* 和 Bali、Engle、Murray 的 *Empirical Asset Pricing* 主要使用 WRDS 的 CRSP 和 Compustat 数据（须订阅），暂不复现。
 
 ## 路线图
 
@@ -473,6 +473,7 @@ Stata，就能在每次推送时以及每周一次用最新版 StatsPAI 重新�
 | [*Introduction to Computational Finance and Financial Econometrics with R*](https://bookdown.org/compfinezbook/introFinRbook/) | Zivot | [在线草稿，含 R 示例与股票收益率案例数据](https://bookdown.org/compfinezbook/introFinRbook/Return-Calculations.html) | 是 | [96 / 96](books/zivot-computational-finance/) |
 | [*Financial Risk Forecasting*](https://www.financialriskforecasting.com/) (2011) | Daníelsson | [官方 R、MATLAB、Python、Julia 代码与配套数据](https://www.financialriskforecasting.com/book-code/) |  | [55 / 55](books/danielsson-financial-risk-forecasting/) |
 | [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [代码](https://github.com/tidy-finance/website) | 是 | ⏸ 数据须 WRDS 订阅，暂不复现 |
+| [*Empirical Asset Pricing: The Cross Section of Stock Returns*](https://www.wiley.com/en-us/empirical-asset-pricing-the-cross-section-of-stock-returns-p-9781118095041) (2016) | Bali, Engle, Murray | Python（Polars）：Ian Gow 的[配套读本](https://iangow.github.io/eap_py/)（非原书作者，在线草稿）、[代码](https://github.com/iangow/eap_py) | 是（仅配套读本） | ⏸ 数据须 WRDS 订阅，暂不复现 |
 | [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | R |  | [137 / 140](books/ruppert-matteson-sdafe/) |
 | [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | R |  | [127 / 133](books/tsay-financial-data-r/) |
 

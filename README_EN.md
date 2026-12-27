@@ -43,7 +43,7 @@
   </tr>
 </table>
 
-This repository has two parts. The first is a curated list of 104
+This repository has two parts. The first is a curated list of 105
 econometrics textbooks that come with code in **Python, R, Stata and other languages**;
 101 of them have a folder in this repository, and the first is our own. The
 second is a Python replication of 99 of these books: the examples of
@@ -271,8 +271,9 @@ the cache folder the book's README names.
 | [Adams, *Learning Microeconometrics with R* (2021)](books/adams-learning-microeconometrics-r/) | some examples of Chapters 3, 6 and 7 | Dominick's scanner data, NFL play-by-play, savings experiment | not public |
 | [Gaillac and L'Hour, *Machine Learning for Econometrics* (2025)](books/gaillac-lhour-ml-econometrics/) | Chapter 6 (Nevo cereal demand), Chapter 9 (JTPA) | Nevo data, `jtpa2.dta` | not public |
 
-*Tidy Finance*, which has no folder yet, uses mainly CRSP and Compustat
-from WRDS (a subscription), so it is not replicated for now.
+*Tidy Finance* and Bali, Engle and Murray's *Empirical Asset Pricing*, which
+have no folder yet, use mainly CRSP and Compustat from WRDS (a subscription),
+so they are not replicated for now.
 
 ## Roadmap
 
@@ -511,6 +512,7 @@ steps are in the [book's README](books/khandker-impact-evaluation-handbook/).
 | [*Introduction to Computational Finance and Financial Econometrics with R*](https://bookdown.org/compfinezbook/introFinRbook/) | Zivot | [Online draft with R examples and stock-return data](https://bookdown.org/compfinezbook/introFinRbook/Return-Calculations.html) | yes | [96 / 96](books/zivot-computational-finance/) |
 | [*Financial Risk Forecasting*](https://www.financialriskforecasting.com/) (2011) | Daníelsson | [Official R, MATLAB, Python and Julia listings with data files](https://www.financialriskforecasting.com/book-code/) |  | [55 / 55](books/danielsson-financial-risk-forecasting/) |
 | [*Tidy Finance with R* / *with Python*](https://www.tidy-finance.org/) (2023 / 2024) | Scheuch, Voigt, Weiss, Frey | Python, R: [code](https://github.com/tidy-finance/website) | yes | ⏸ data need a WRDS subscription; skipped for now |
+| [*Empirical Asset Pricing: The Cross Section of Stock Returns*](https://www.wiley.com/en-us/empirical-asset-pricing-the-cross-section-of-stock-returns-p-9781118095041) (2016) | Bali, Engle, Murray | Python (Polars): Ian Gow's [reader's companion](https://iangow.github.io/eap_py/) (not by the book's authors; online draft), [code](https://github.com/iangow/eap_py) | yes (companion only) | ⏸ data need a WRDS subscription; skipped for now |
 | [*Statistics and Data Analysis for Financial Engineering*](https://people.orie.cornell.edu/davidr/SDAFE2/) (2e, 2015) | Ruppert, Matteson | R |  | [137 / 140](books/ruppert-matteson-sdafe/) |
 | [*An Introduction to Analysis of Financial Data with R*](https://faculty.chicagobooth.edu/ruey-s-tsay/research/an-introduction-to-analysis-of-financial-data-with-r) (2012) | Tsay | R |  | [127 / 133](books/tsay-financial-data-r/) |
 
