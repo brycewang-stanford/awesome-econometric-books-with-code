@@ -28,7 +28,7 @@
 </div>
 
 <p align="center"><b><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=zh">🔎 找你的教材：输入书名，直达代码</a></b><br>
-<sub>100 本主流计量教材，数据和代码免费分享。每本都有 Stata 和 Python，50 多本还带 R。</sub></p>
+<sub>100 本主流计量教材，数据和代码免费分享。每本都有 Stata 和 Python，50 多本还带 R。<br>第一本是我们自己写的，<b>连书本身也免费</b>。</sub></p>
 
 <table align="center">
   <tr>
@@ -37,8 +37,9 @@
       <b>第一本：我们自己写的教材</b><br>
       <b>《用 AI 智能体做因果推断》</b>，Bryce Wang、Scott Rozelle 著<br>
       来自<b>斯坦福大学农村教育行动计划（REAP）团队</b><br><br>
-      35 章，中英双语，免费在线阅读。方法配有 Python、Stata 和 R 代码。<br><br>
-      <b><a href="https://brycewang-stanford.github.io/statspai-book/zh/">在线阅读</a> · <a href="books/causal-inference-with-ai-agents/">代码和数据</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents-zh.pdf">PDF</a></b>
+      <b>🎁 不仅数据和代码免费，书本身也免费：</b>全书 35 章，中英双语，在线阅读，PDF 和 EPUB 直接下载。<br>
+      方法配有 Python、Stata 和 R 代码。<br><br>
+      <b><a href="https://brycewang-stanford.github.io/statspai-book/zh/">在线阅读</a> · <a href="books/causal-inference-with-ai-agents/">代码和数据</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents-zh.pdf">免费 PDF</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents-zh.epub">免费 EPUB</a></b>
     </td>
   </tr>
 </table>

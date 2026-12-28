@@ -28,7 +28,7 @@
 </div>
 
 <p align="center"><b><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=en">🔎 Find your textbook: type a title, go straight to the code</a></b><br>
-<sub>100 econometrics textbooks, data and code shared for free. Every book in Stata and Python, 50+ also in R.</sub></p>
+<sub>100 econometrics textbooks, data and code shared for free. Every book in Stata and Python, 50+ also in R.<br>The first one is our own, and <b>the book itself is free too</b>.</sub></p>
 
 <table align="center">
   <tr>
@@ -37,8 +37,9 @@
       <b>First on the shelf: our own textbook</b><br>
       <b><i>Causal Inference with AI Agents</i></b>, by Bryce Wang and Scott Rozelle<br>
       From the <b>Rural Education Action Program (REAP) team at Stanford University</b><br><br>
-      35 chapters, free online, in English and Chinese. Methods coded in Python, Stata and R.<br><br>
-      <b><a href="https://brycewang-stanford.github.io/statspai-book/">Read online</a> · <a href="books/causal-inference-with-ai-agents/">Code and data</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents.pdf">PDF</a></b>
+      <b>🎁 Not just the data and code: the book itself is free.</b> All 35 chapters, in English and Chinese, to read online or download as PDF or EPUB.<br>
+      Methods coded in Python, Stata and R.<br><br>
+      <b><a href="https://brycewang-stanford.github.io/statspai-book/">Read online</a> · <a href="books/causal-inference-with-ai-agents/">Code and data</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents.pdf">Free PDF</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents.epub">Free EPUB</a></b>
     </td>
   </tr>
 </table>
