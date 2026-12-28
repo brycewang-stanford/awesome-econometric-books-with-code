@@ -1,6 +1,6 @@
 <p align="center"><a href="README_EN.md">English</a> · <b>简体中文</b></p>
 
-<p align="center"><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=zh"><img src="images/banner-zh.jpg" alt="100 本主流计量教材，数据＋代码全部免费" width="100%"></a></p>
+<p align="center"><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=zh"><img src="images/banner-zh.jpg" alt="100 本主流计量教材，数据＋代码全部免费；第一本是我们自己写的，书本身也免费" width="100%"></a></p>
 
 # 计量经济学教材及其代码：StatsPAI 复现与 Stata 核对
 

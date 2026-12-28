@@ -1,6 +1,6 @@
 <p align="center"><b>English</b> · <a href="README.md">简体中文</a></p>
 
-<p align="center"><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=en"><img src="images/banner.jpg" alt="100 econometrics textbooks. Data + code. Free." width="100%"></a></p>
+<p align="center"><a href="https://brycewang-stanford.github.io/awesome-econometric-books-with-code/?lang=en"><img src="images/banner.jpg" alt="100 econometrics textbooks. Data + code. Free. Book 1 is our own, and the book itself is free too." width="100%"></a></p>
 
 # Econometrics Textbooks with Code: Replications in StatsPAI, Checked against Stata
 
