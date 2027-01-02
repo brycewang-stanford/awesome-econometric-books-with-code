@@ -37,7 +37,7 @@
       <b>第一本：我们自己写的教材</b><br>
       <b>《用 AI 智能体做因果推断》</b>，Bryce Wang、Scott Rozelle 著<br>
       来自<b>斯坦福大学农村教育行动计划（REAP）团队</b><br><br>
-      <b>🎁 不仅数据和代码免费，书本身也免费：</b>全书 35 章，中英双语，在线阅读，PDF 和 EPUB 直接下载。<br>
+      <b>🎁 不仅数据和代码免费，书本身也免费：</b>全书 37 章，中英双语，在线阅读，PDF 和 EPUB 直接下载。<br>
       方法配有 Python、Stata 和 R 代码。<br><br>
       <b><a href="https://brycewang-stanford.github.io/statspai-book/zh/">在线阅读</a> · <a href="books/causal-inference-with-ai-agents/">代码和数据</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents-zh.pdf">免费 PDF</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents-zh.epub">免费 EPUB</a></b>
     </td>

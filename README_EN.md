@@ -37,7 +37,7 @@
       <b>First on the shelf: our own textbook</b><br>
       <b><i>Causal Inference with AI Agents</i></b>, by Bryce Wang and Scott Rozelle<br>
       From the <b>Rural Education Action Program (REAP) team at Stanford University</b><br><br>
-      <b>🎁 Not just the data and code: the book itself is free.</b> All 35 chapters, in English and Chinese, to read online or download as PDF or EPUB.<br>
+      <b>🎁 Not just the data and code: the book itself is free.</b> All 37 chapters, in English and Chinese, to read online or download as PDF or EPUB.<br>
       Methods coded in Python, Stata and R.<br><br>
       <b><a href="https://brycewang-stanford.github.io/statspai-book/">Read online</a> · <a href="books/causal-inference-with-ai-agents/">Code and data</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents.pdf">Free PDF</a> · <a href="https://brycewang-stanford.github.io/statspai-book/downloads/causal-inference-with-ai-agents.epub">Free EPUB</a></b>
     </td>
